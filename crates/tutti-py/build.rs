@@ -31,7 +31,10 @@ fn main() {
         let mut files = vec![root.join("Cargo.toml")];
         rust_files(&root.join("src"), &mut files);
         println!("cargo:rerun-if-changed={}", root.join("src").display());
-        println!("cargo:rerun-if-changed={}", root.join("Cargo.toml").display());
+        println!(
+            "cargo:rerun-if-changed={}",
+            root.join("Cargo.toml").display()
+        );
         for p in files {
             let rel = p.strip_prefix(&root).expect("under the crate");
             let name = rel
