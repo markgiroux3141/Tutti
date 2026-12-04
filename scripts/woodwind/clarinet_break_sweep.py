@@ -10,7 +10,7 @@ Grids: ``lower`` resizes hole 24 (hole 27 left out, as when it ran); ``split`` /
 it and size hole 27 below it, opened by the register key with R3 down and neither the G# nor the
 A key (B4-D5; adopted at 191.5 mm, b 1.2, chimney 2.5).
 
-    uv run --extra listen python scripts/woodwind/clarinet_break_sweep.py [--grid NAME]
+    uv run python scripts/woodwind/clarinet_break_sweep.py [--grid NAME]
         -> reports/woodwind/clarinet/break_sweep_<grid>.json
 """
 

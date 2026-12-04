@@ -8,7 +8,7 @@ share of the harmonics' power, read per 64 ms frame (`oboe_source.framewise_top`
 
 All files are dry, -20 LUFS, 48 kHz. `*_z_iowa.wav` and `*_z_philharmonia.wav` are the real players at mf and ff.
 The WAVs are not in git (`reports/**/*.wav` is ignored). Write them again with
-`uv run --extra fast --extra listen python scripts/woodwind/oboe_darkness.py listen` (`ff/`, `soft/`, ~1 min) and `... settled`
+`uv run python scripts/woodwind/oboe_darkness.py listen` (`ff/`, `soft/`, ~1 min) and `... settled`
 (`settled/`, ~1 min).
 
 - **`listen/ff/`: is the model's mf the players' ff?** `<note>_a_model_today_mf.wav` beside Iowa's and

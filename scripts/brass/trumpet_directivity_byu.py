@@ -10,7 +10,7 @@ spread over azimuth around the axis kept (the player, the valves and the leadpip
 axisymmetric; the model is), and the directivity index. The BEM's far field at the same
 frequency (its 25 Hz grid, nearest), axisymmetric, the same bins.
 
-    uv run --extra fast python scripts/brass/trumpet_directivity_byu.py
+    uv run python scripts/brass/trumpet_directivity_byu.py
 
 -> reports/brass/trumpet/bell/byu.json, byu.png.
 """

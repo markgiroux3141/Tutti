@@ -17,7 +17,7 @@ reports/brass/trumpet/ (WAVs at -20 LUFS dry and through the EMT 140 plate,
 spectrograms, survey.png, slots.png, the transitions' pitch and waveform plots,
 summary.json).
 
-    uv run --extra listen python scripts/brass/trumpet_study.py [--only survey transitions takes phrase]
+    uv run python scripts/brass/trumpet_study.py [--only survey transitions takes phrase]
         [--set LIP_Q=15 --name trumpet_q15]   (a preview: brass.py constants, no refit)
 """
 
@@ -32,10 +32,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from tutti.core import common  # noqa: E402
 from tutti.brass import brass
-from tutti.woodwind import study  # noqa: E402
 from tutti.brass import trumpet as tr  # noqa: E402
+from tutti.core import common  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 
 def W(name: str) -> int:  # noqa: N802  (written note -> concert MIDI)

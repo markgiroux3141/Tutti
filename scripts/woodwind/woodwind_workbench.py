@@ -7,7 +7,7 @@ Each value is a function of the note's lifetime: a start and an end (linear betw
 and its release; equal = constant), so a value can drift through a note as a player's does. The
 note's own embouchure (the main oboe's cell at that dynamic) is the default of every slider.
 
-    uv run --extra fast --extra listen python scripts/woodwind/woodwind_workbench.py [--port 8770]
+    uv run python scripts/woodwind/woodwind_workbench.py [--port 8770]
         then http://127.0.0.1:8770
     -> reports/woodwind/workbench/ (every render's settings in renders.jsonl; kept ones, the
        user's picks with a comment, in kept.jsonl: Claude reads both)

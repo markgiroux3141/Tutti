@@ -1,7 +1,7 @@
 """The flux noise's corner on the jet's Strouhal frequency (``jet.JET_NOISE_STROUHAL``), against
 the fixed corner (docs/woodwind/FLUTE_PLAN.md "Step 6, adopted", Open: step 5, the noise).
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_noise_strouhal.py
+    uv run python scripts/woodwind/flute_noise_strouhal.py
         [--notes 62 65 69 74 76 79 81 83 84 86] [--flute PATH]
 
 The main flute's noise between the harmonics is within about +-3 dB of the pp reference below G5

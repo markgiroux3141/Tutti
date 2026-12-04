@@ -7,7 +7,7 @@ input impedance (``tutti/brass/lip_analysis.py``); and, with --time, the time-do
 threshold (``trumpet_lab.threshold_pa``) at a few ratios as the check. Fletcher & Tarnopolsky's
 measured thresholds are K f, K = 4-8 Pa/Hz (7 for the professional).
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_lip_stability.py [--time]
+    uv run python scripts/brass/trumpet_lip_stability.py [--time]
 
 -> reports/brass/trumpet/fable/stability.json and a table on stdout.
 """

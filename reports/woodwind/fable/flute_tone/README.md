@@ -103,21 +103,21 @@ The Sarabande, each take against Goff (medians over the notes of C4-B4 / C5-F#5 
 ## Reproduce
 
 ```sh
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_survey.py
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_levers.py
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_search.py --name ern --set ALPHA_I_H=0.195 DELTA_D_SCALE=2.25
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_search.py --name ern --reuse --targets consensus-pp --level 80 4 1.5 100 --tag _level
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_search.py --name ern --reuse --targets consensus-pp --level 80 4 1.5 100 1.0 --tag _level2
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_floor.py --emb search_ern_pp_level
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_noise.py --grid flux_fine --emb search_ern_pp_level3
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_play.py --piece sarabande --tone b --rule player --emb search_ern_pp_level3 --emb-dir reports/woodwind/fable/flute_tone --floors reports/woodwind/fable/flute_tone/floors_search_ern_pp_level3.json --breath-from-cells --set JET_NOISE=0.008 JET_NOISE_HZ=1500 JET_NOISE_PULSED=true --name sarabande_ern_level2
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_notes.py --piece sarabande --take b=reports/woodwind/flute/player/sarabande_b.wav ern_level2=reports/woodwind/fable/flute_tone/sarabande_ern_level2.wav
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_ab.py --only dynamics tuned real
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_growth.py
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_width.py
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_width.py --pitch-table
-uv run --extra fast --extra listen python scripts/woodwind/fable_flute_play.py --piece sarabande --tone b --rule width --emb search_ern_pp_level3 --emb-dir reports/woodwind/fable/flute_tone --floors reports/woodwind/fable/flute_tone/floors_search_ern_pp_level3.json --breath-from-cells --set JET_NOISE=0.008 JET_NOISE_HZ=1500 JET_NOISE_PULSED=true --name sarabande_ern_width
-uv run --extra fast --extra listen pytest tests/test_fable_flute_tone.py
+uv run python scripts/woodwind/fable_flute_survey.py
+uv run python scripts/woodwind/fable_flute_levers.py
+uv run python scripts/woodwind/fable_flute_search.py --name ern --set ALPHA_I_H=0.195 DELTA_D_SCALE=2.25
+uv run python scripts/woodwind/fable_flute_search.py --name ern --reuse --targets consensus-pp --level 80 4 1.5 100 --tag _level
+uv run python scripts/woodwind/fable_flute_search.py --name ern --reuse --targets consensus-pp --level 80 4 1.5 100 1.0 --tag _level2
+uv run python scripts/woodwind/fable_flute_floor.py --emb search_ern_pp_level
+uv run python scripts/woodwind/fable_flute_noise.py --grid flux_fine --emb search_ern_pp_level3
+uv run python scripts/woodwind/fable_flute_play.py --piece sarabande --tone b --rule player --emb search_ern_pp_level3 --emb-dir reports/woodwind/fable/flute_tone --floors reports/woodwind/fable/flute_tone/floors_search_ern_pp_level3.json --breath-from-cells --set JET_NOISE=0.008 JET_NOISE_HZ=1500 JET_NOISE_PULSED=true --name sarabande_ern_level2
+uv run python scripts/woodwind/fable_flute_notes.py --piece sarabande --take b=reports/woodwind/flute/player/sarabande_b.wav ern_level2=reports/woodwind/fable/flute_tone/sarabande_ern_level2.wav
+uv run python scripts/woodwind/fable_flute_ab.py --only dynamics tuned real
+uv run python scripts/woodwind/fable_flute_growth.py
+uv run python scripts/woodwind/fable_flute_width.py
+uv run python scripts/woodwind/fable_flute_width.py --pitch-table
+uv run python scripts/woodwind/fable_flute_play.py --piece sarabande --tone b --rule width --emb search_ern_pp_level3 --emb-dir reports/woodwind/fable/flute_tone --floors reports/woodwind/fable/flute_tone/floors_search_ern_pp_level3.json --breath-from-cells --set JET_NOISE=0.008 JET_NOISE_HZ=1500 JET_NOISE_PULSED=true --name sarabande_ern_width
+uv run pytest tests/test_fable_flute_tone.py
 ```
 
 `search_ern_pp_level3.json` is `_level` with C4-F4 taken from `_level2` and `turb` 0.0005 in its

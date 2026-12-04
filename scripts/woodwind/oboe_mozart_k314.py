@@ -6,7 +6,7 @@ designed oboe"):
 - bars 82-90, the second solo's climb, D6 four times.
 D6 plays the main oboe's third octave (``oboe_design.THIRD_OCTAVE``).
 
-    uv run --extra listen python scripts/woodwind/oboe_mozart_k314.py [--only TAKE ...] [--dir NAME]
+    uv run python scripts/woodwind/oboe_mozart_k314.py [--only TAKE ...] [--dir NAME]
 
 The notes and articulation are read from the solo oboe part typeset by "Notenschreiber"
 (IMSLP #33631, 2009, CC BY-SA 3.0; web: https://imslp.org/wiki/Special:ImagefromIndex/33631):

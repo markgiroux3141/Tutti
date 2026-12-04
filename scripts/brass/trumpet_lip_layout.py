@@ -33,10 +33,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from tutti.brass import brass, lips  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
-from tutti.woodwind.air import Event  # noqa: E402
 from tutti.brass.brass import FS_SIM, hz  # noqa: E402
+from tutti.core import reference as ref  # noqa: E402
+from tutti.woodwind.air import Event  # noqa: E402
 
 OUT = ROOT / "reports" / "brass" / "trumpet" / "lip_layout"
 NOTES = (60, 67, 72)

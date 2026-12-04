@@ -53,7 +53,17 @@ from scipy.interpolate import PchipInterpolator
 
 from tutti.woodwind import double_reed as dr
 from tutti.woodwind import oboe as ob
-from tutti.woodwind.air import FS_SIM, LOSS_CORNERS_HZ, LOSS_REF_RADIUS_M, RHO, Bore, C, Event, hz, loss_terms
+from tutti.woodwind.air import (
+    FS_SIM,
+    LOSS_CORNERS_HZ,
+    LOSS_REF_RADIUS_M,
+    RHO,
+    Bore,
+    C,
+    Event,
+    hz,
+    loss_terms,
+)
 from tutti.woodwind.chalumeau import source_key
 
 SOURCE = (

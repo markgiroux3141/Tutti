@@ -9,7 +9,7 @@ the LSA predicts for both at the steady breath (``fable.reeds.modes``). ``--dela
 release after the key (``air.TONGUE_DELAY_S``, 12 ms: before the 15 ms breath ramp has finished;
 60 ms: the breath built first, as Li et al. 2016 measured players do).
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_clarinet_growth.py
+    uv run python scripts/woodwind/fable_clarinet_growth.py
         -> reports/woodwind/fable/r3/growth.json
 """
 

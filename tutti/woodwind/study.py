@@ -15,7 +15,6 @@ import numpy as np
 from scipy import signal
 
 from tutti.core import common
-
 from tutti.woodwind.air import FS_SIM, Controls, Event, hz, yin_track
 
 ROOT = common.REPO / "reports" / "woodwind"

@@ -9,7 +9,7 @@ law), and measured as the Iowa notes are: the time from the first sound (-35 dB 
 steady pitch, the vented first resonance's level re the fundamental in the attack's windows, the
 steady level. The Iowa pp / mf notes are measured the same way.
 
-    uv run --extra fast python scripts/woodwind/clarinet_margin_study.py [--k 1.0 1.1 1.2] [--workers 12]
+    uv run python scripts/woodwind/clarinet_margin_study.py [--k 1.0 1.1 1.2] [--workers 12]
         -> reports/woodwind/clarinet/margin.json
 """
 
@@ -29,9 +29,9 @@ from scipy import signal
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import air, loudness  # noqa: E402
 from tutti.woodwind import clarinet as cl  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 
 OUT = ROOT / "reports" / "woodwind" / "clarinet" / "margin.json"
 VELS = {"pp": 0.0, "p": 0.12, "mf": 0.25}

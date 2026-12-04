@@ -2,7 +2,7 @@
 clarinet held 4 s through a messa di voce from pp to ff and back, to see whether the reed keeps
 speaking while the breath (and on the oboe the lips) move under it.
 
-    OPENBLAS_NUM_THREADS=1 uv run --extra listen python scripts/woodwind/woodwind_swell_study.py
+    OPENBLAS_NUM_THREADS=1 uv run python scripts/woodwind/woodwind_swell_study.py
         [--only oboe clarinet]
 
 Variants:

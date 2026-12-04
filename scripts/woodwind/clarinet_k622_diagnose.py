@@ -4,7 +4,7 @@ first renders), "transposed_ideal" (the same, every key moving at once) and "wri
 clarinet's fingerings: the written notes fingered on the Bb, sounding a semitone sharp; the
 script's default since 2026-11-30).
 
-    uv run --extra listen python scripts/woodwind/clarinet_k622_diagnose.py
+    uv run python scripts/woodwind/clarinet_k622_diagnose.py
         -> reports/woodwind/mozart_k622/diagnosis/diag.json
 """
 

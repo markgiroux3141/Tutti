@@ -1,7 +1,7 @@
 """The embouchure search on another set of jet constants, kept out of the flute's own files
 (docs/fable/FLUTE_TONE_FABLE.md "Experiments": the measured jet growth).
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_flute_search.py --name ern
+    uv run python scripts/woodwind/fable_flute_search.py --name ern
         --set ALPHA_I_H=0.195 DELTA_D_SCALE=2.25 [--targets consensus-mf consensus-pp]
 
 ``flute_embouchure.py``'s search (its cells, measures, cost and coverage tuning, unchanged) on the

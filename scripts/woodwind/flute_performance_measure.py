@@ -7,7 +7,7 @@ vibrato. Writes reports/woodwind/flute/performance/<piece>.json and <piece>.png 
 with the aligned notes, to check the alignment by eye) and summary.json (what the performer
 varies per movement: ``tutti.performance.analysis``).
 
-    uv run --extra listen python scripts/woodwind/flute_performance_measure.py [--only sarabande ...]
+    uv run python scripts/woodwind/flute_performance_measure.py [--only sarabande ...]
 """
 
 from __future__ import annotations

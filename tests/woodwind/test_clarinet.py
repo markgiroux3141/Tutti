@@ -8,9 +8,9 @@ import math
 import numpy as np
 import pytest
 
+from tutti.core import reference as ref
 from tutti.woodwind import air
 from tutti.woodwind import clarinet as cl
-from tutti.core import reference as ref
 
 # Moers & Kergomard 2011, Table 2: written note -> the first opened hole(s); the clarion
 # repeats the chalumeau a twelfth up with the register hole (24) open.

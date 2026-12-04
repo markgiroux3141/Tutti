@@ -6,7 +6,7 @@ main oboe as it is (its own cell for the note), one control overridden per sampl
 - ``reed``: the reed's resonance (Hz; where the lips sit on the reed);
 - ``damping``: the lips' damping (1/s).
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_sweep_listen.py [--only NAME ...]
+    uv run python scripts/woodwind/oboe_sweep_listen.py [--only NAME ...]
         -> reports/woodwind/oboe/sweeps/<name>.wav (48 kHz, 16 bit, the whole file at -20 LUFS: levels
            inside it are true), <name>.png (the spectrogram, 0-6 kHz, edge to edge in time),
            manifest.json (every sweep: note, what moves, the value every 50 ms, and the audit's

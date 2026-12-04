@@ -2,7 +2,7 @@
 say where the reading and the ear agree.
 
     uv run python scripts/woodwind/sound_describe.py [DIR] [--labels FILE] [--midi M] [--plots]
-    uv run --extra listen python scripts/woodwind/sound_describe.py --real [--workers N]
+    uv run python scripts/woodwind/sound_describe.py --real [--workers N]
 
 --real is the held-out check: real oboes (Iowa MIS's A#3-B5 at pp / mf / ff, URMP's oboe parts in
 pieces) should read as plain notes; ``low_held_f_reedlaw`` (labelled note by note on 2026-12-03:

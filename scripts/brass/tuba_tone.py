@@ -8,7 +8,7 @@ model is a BBb fitted to a Besson BE994's impedance): a family reference, not th
 Only Iowa notes whose measured f0 is within 50 c of the note are used (its lowest notes break up
 in the recording: ``reference.TUBA``).
 
-    uv run --extra listen python scripts/brass/tuba_tone.py [--dyn mf] [--vel 0.5] [--set NAME=VALUE ...]
+    uv run python scripts/brass/tuba_tone.py [--dyn mf] [--vel 0.5] [--set NAME=VALUE ...]
 
 ``--set``: a brass.py constant for this run (an experiment, through ``tuba.engine``). ``--ab``:
 also write reports/brass/tuba/vs_iowa_<dyn>.wav: each note real (Iowa, the middle of the held
@@ -28,8 +28,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tutti.brass import brass  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 from tutti.brass import tuba as tu  # noqa: E402
+from tutti.core import reference as ref  # noqa: E402
 
 # F1 (4), Bb1, C2 (4, p3), F2, A2 (2), Bb2, D3, F3, Bb3, C4.
 NOTES = (29, 34, 36, 41, 45, 46, 50, 53, 58, 60)

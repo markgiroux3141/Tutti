@@ -3,7 +3,7 @@ started on the main oboe's embouchure, then (0.4-0.5 s) the reed is morphed to a
 resonance, beating pressure and damping) and held: if the note is still there at 0.9-1.2 s the
 first register is a stable regime at that reed, whatever an attack would find.
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_oboe_morph.py "A#3,C4"
+    uv run python scripts/woodwind/fable_oboe_morph.py "A#3,C4"
         -> reports/woodwind/fable/r1/morph.json
 """
 

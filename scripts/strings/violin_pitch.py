@@ -68,8 +68,8 @@ def _summary(rows: list, key: str) -> dict:
 
 
 def iowa() -> dict:
-    from tutti.strings.violin import reference as r
     from tutti.core import reference as wr
+    from tutti.strings.violin import reference as r
 
     bowed = {}
     for d in ("pp", "mf", "ff"):

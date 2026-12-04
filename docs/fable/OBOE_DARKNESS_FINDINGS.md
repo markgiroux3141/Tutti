@@ -11,7 +11,7 @@ share of the harmonics' power, read per 64 ms frame.
   Committed with this doc: `scripts/woodwind/oboe_darkness.py`, `tests/woodwind/test_oboe_darkness.py`, the reports' JSON and README,
   `data/datasheets/almeida_2016_fig7.csv` with its provenance.
 - **Owed by the user:** the ear on `reports/woodwind/oboe_darkness/listen/settled/` (the WAVs are not in git:
-  `uv run --extra fast --extra listen python scripts/woodwind/oboe_darkness.py settled` writes them, `... listen` the other
+  `uv run python scripts/woodwind/oboe_darkness.py settled` writes them, `... listen` the other
   two folders).
 - **The user's decisions:**
   1. Go or no go on the settled embouchure. On a go, build [HANDOFF_OBOE_SETTLE_ADOPT.md](HANDOFF_OBOE_SETTLE_ADOPT.md).
@@ -23,7 +23,7 @@ share of the harmonics' power, read per 64 ms frame.
   re-attacks, how short the move can be), which needs no switch in the instrument: `_settled_run` in the script
   does a single note, and the same arrays can be moved inside a phrase.
 - **Rerun anything:** every number below names its subcommand; the script's docstring lists them with their
-  extras. Tests: `uv run --extra fast pytest tests/woodwind/test_oboe_darkness.py` (5, about 6 s).
+  extras. Tests: `uv run pytest tests/woodwind/test_oboe_darkness.py` (5, about 6 s).
 
 ## The answer
 

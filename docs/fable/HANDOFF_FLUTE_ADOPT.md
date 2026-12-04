@@ -183,7 +183,7 @@ lever the model lacked: a scale on the jet's source that leaves the growth along
 - Commit only when the user asks. The working tree holds uncommitted work from several
   sessions.
 - Every value carries a source. Tuned values say `design:` or `fitted:`.
-- `uv run --extra fast --extra listen python ...` with `OPENBLAS_NUM_THREADS=1`. Pools of 6
+- `uv run python ...` with `OPENBLAS_NUM_THREADS=1`. Pools of 6
   workers or fewer. Never the full test suite.
 - Write patch scripts with the file-writing tool. A shell heredoc turns `\\n` into a real
   newline and the patch then matches nothing, silently. It happened twice in this work.

@@ -33,9 +33,9 @@ from scipy import signal
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from tutti.core import reference as ref  # noqa: E402
 from tutti.performance import articulation as art  # noqa: E402
 from tutti.performance import rules  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 
 
 def _load(name: str, path: str):

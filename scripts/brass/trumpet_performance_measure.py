@@ -11,7 +11,7 @@ tutti/performance/articulation.py):
   annotations list every trumpet part's notes together; each part's file keeps the notes its own
   pitch track plays (median within +-60 c of the note).
 
-    uv run --extra listen python scripts/brass/trumpet_performance_measure.py
+    uv run python scripts/brass/trumpet_performance_measure.py
 
 -> reports/brass/trumpet/performance/ (summary.json; per part <name>.json).
 """

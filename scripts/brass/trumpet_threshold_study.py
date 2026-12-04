@@ -41,7 +41,6 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.core.common import rng  # noqa: E402
 from tutti.brass import brass, lips  # noqa: E402
 from tutti.brass import lip_soft as ls  # noqa: E402
 from tutti.brass import trumpet as tr  # noqa: E402
@@ -49,6 +48,7 @@ from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
 from tutti.brass.brass import FS_SIM, hz  # noqa: E402
+from tutti.core.common import rng  # noqa: E402
 
 OUT = ROOT / "reports" / "brass" / "trumpet" / f"threshold_study{lab.tag()}"
 K = brass.BREATH_K_PA_HZ  # 7 Pa/Hz

@@ -142,7 +142,7 @@ and why it stops.
 
 - **Don't edit** `brass.py`, `trumpet.py`, `tuba.py`, `air.py` (fits key on their source). New
   physics goes in `lips.py` / `brass.rs` as options, or in modules beside them.
-- After editing Rust, run Python with `uv run --extra fast --extra listen ...` (it rebuilds
+- After editing Rust, run Python with `uv run ...` (it rebuilds
   circuitsim; plain `uv run` keeps a stale build and `tutti.core.engines` refuses it).
 - Throttle: `CARGO_BUILD_JOBS=4`, at most 6 worker processes (the other session shares the CPU).
   A held 0.6 s note costs ~0.2 s in the Rust engine.

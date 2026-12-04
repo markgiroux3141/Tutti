@@ -1,7 +1,7 @@
 """The breath's turbulence refitted on the measured jet growth
 (docs/fable/FLUTE_TONE_FABLE.md "After the user's listening").
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_flute_noise.py
+    uv run python scripts/woodwind/fable_flute_noise.py
         [--emb search_ern_pp_level] [--notes 62 65 69 74 81 84]
 
 The user heard the measured-growth take's low notes as "very breathy". Its only noise is the

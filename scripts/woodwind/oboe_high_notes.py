@@ -1,8 +1,8 @@
 """The oboe's third octave (C#6-F6): the main oboe's top notes played, and the search that
 found them.
 
-    uv run --extra listen python scripts/woodwind/oboe_high_notes.py            # render the main oboe's top
-    uv run --extra listen python scripts/woodwind/oboe_high_notes.py --search   # redo the fingering search
+    uv run python scripts/woodwind/oboe_high_notes.py            # render the main oboe's top
+    uv run python scripts/woodwind/oboe_high_notes.py --search   # redo the fingering search
 
 ``--search`` puts every one of the Woodwind Fingering Guide's third-octave "Basic" fingerings
 (web: http://www.wfg.woodwind.org/oboe/ob_bas_3.html; legend ob_fing.html: 0 = the

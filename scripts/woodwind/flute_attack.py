@@ -11,7 +11,7 @@ Each searched note (an embouchure search's chosen cell) is started from silence 
 - the chiff: the 6-16 kHz energy in the 30 ms after the breath starts over the held note's;
 - in register, in tune and the tone against the reference median (``consensus``), as the search.
 
-    uv run --extra listen python scripts/woodwind/flute_attack.py [--emb search_v3_mf] [--variants off front]
+    uv run python scripts/woodwind/flute_attack.py [--emb search_v3_mf] [--variants off front]
         [--notes 60 67 72 79 84]
 
 Writes reports/woodwind/flute/attack/<emb>_<variant>.json.

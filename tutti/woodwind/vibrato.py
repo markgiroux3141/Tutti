@@ -33,7 +33,6 @@ from dataclasses import dataclass, replace
 import numpy as np
 
 from tutti.core.common import rng
-
 from tutti.woodwind.double_reed import FS_SIM, ReedControls
 
 

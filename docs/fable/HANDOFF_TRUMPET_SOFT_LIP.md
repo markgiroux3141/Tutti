@@ -126,7 +126,7 @@ dark?**
 
 - Don't edit `brass.py`, `trumpet.py`, `tuba.py`, `air.py` (fits key on their source). New physics
   goes in `lips.py` / `brass.rs` as options, or in modules beside them.
-- After editing Rust, run Python with `uv run --extra fast --extra listen ...` (it rebuilds
+- After editing Rust, run Python with `uv run ...` (it rebuilds
   circuitsim; plain `uv run` keeps a stale build and `tutti.core.engines` refuses it).
 - Throttle: `CARGO_BUILD_JOBS=4`, at most 6 worker processes. A 2.5 s three-note cell with the
   steepening and bell costs ~14 s; estimate a run's time before calling it quick.

@@ -3,10 +3,10 @@ fitted on its input impedance, played, the reed's pull measured, the tube refitt
 embouchure per note, per dynamic and the lips per note; the chosen design frozen as the main
 oboe (``oboe_design.main_oboe()``, config/woodwind/oboe.json).
 
-    uv run --extra listen python scripts/woodwind/oboe_design_study.py --render          # the main oboe
-    uv run --extra listen python scripts/woodwind/oboe_design_study.py --freeze CANDIDATE
-    uv run --extra listen python scripts/woodwind/oboe_design_study.py --ff      # the main oboe's ff
-    uv run --extra listen python scripts/woodwind/oboe_design_study.py --design [--volumes CM3 ...]
+    uv run python scripts/woodwind/oboe_design_study.py --render          # the main oboe
+    uv run python scripts/woodwind/oboe_design_study.py --freeze CANDIDATE
+    uv run python scripts/woodwind/oboe_design_study.py --ff      # the main oboe's ff
+    uv run python scripts/woodwind/oboe_design_study.py --design [--volumes CM3 ...]
 
 ``--design`` / ``--converge`` / ``--lips`` / ``--pp`` write reports/woodwind/oboe/design/
 rounds.json (every round of every candidate: targets, passive resonances, the played survey,
@@ -33,10 +33,10 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tutti.core import common  # noqa: E402
+from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import double_reed as dr  # noqa: E402
 from tutti.woodwind import oboe as ob  # noqa: E402
 from tutti.woodwind import oboe_design as od  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import study  # noqa: E402
 
 OUT = study.ROOT / "oboe" / "design"

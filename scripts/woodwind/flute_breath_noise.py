@@ -8,7 +8,7 @@ harmonics per band (``flute_embouchure.measure``) against the reference median a
 whether the note still speaks (the noise must not knock it off its register). Writes
 reports/woodwind/flute/embouchure/breath_noise_<grid>.json.
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_breath_noise.py [--grid two_pole]
+    uv run python scripts/woodwind/flute_breath_noise.py [--grid two_pole]
         [--search search_v7x]
 """
 

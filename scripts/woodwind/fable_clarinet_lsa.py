@@ -13,7 +13,7 @@ bore's bandwidths) and its growth rate with the reed on at a mouth pressure, for
   3.2-4.0, ff 4.2-5.1 kPa; Li et al. 2016: ~2.1 kPa minimal attack 250 dB/s, ~2.6 kPa normal 800
   dB/s, ~3.0 kPa accent 1300 dB/s).
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_clarinet_lsa.py
+    uv run python scripts/woodwind/fable_clarinet_lsa.py
         -> reports/woodwind/fable/r3/lsa.json
 """
 

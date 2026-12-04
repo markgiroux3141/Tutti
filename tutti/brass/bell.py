@@ -49,7 +49,6 @@ import numpy as np
 from scipy.special import ellipk, j0, j1
 
 from tutti.acoustics import bor
-
 from tutti.brass.brass import RHO, C
 
 CACHE = Path(__file__).resolve().parents[2] / "cache" / "brass" / "bell"

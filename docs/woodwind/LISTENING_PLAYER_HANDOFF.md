@@ -114,9 +114,9 @@ does it sound natural doing it?
 ## Commands
 
 ```sh
-uv run --extra fast --extra listen python scripts/woodwind/oboe_feedback_study.py [--only CASE ...] [--latency 0.06]
-uv run --extra fast --extra listen python scripts/woodwind/oboe_sweep_listen.py [--only NAME ...]
-uv run --extra fast --extra listen python scripts/woodwind/woodwind_workbench.py        # http://127.0.0.1:8770
-uv run --extra fast --extra listen python scripts/woodwind/reed_phrases.py --inst oboe [--tag T]
-uv run --extra fast --extra listen pytest tests/woodwind/test_woodwind_feedback.py tests/woodwind/test_reed_rust.py tests/woodwind/test_oboe_design.py -q
+uv run python scripts/woodwind/oboe_feedback_study.py [--only CASE ...] [--latency 0.06]
+uv run python scripts/woodwind/oboe_sweep_listen.py [--only NAME ...]
+uv run python scripts/woodwind/woodwind_workbench.py        # http://127.0.0.1:8770
+uv run python scripts/woodwind/reed_phrases.py --inst oboe [--tag T]
+uv run pytest tests/woodwind/test_woodwind_feedback.py tests/woodwind/test_reed_rust.py tests/woodwind/test_oboe_design.py -q
 ```

@@ -6,7 +6,7 @@ lips on, the lips' damping and the closure's smoothing) and measures every attac
 bench does (settle, ms in a wrong regime, steady cents), plus the steady tone (h1-h8 at the
 staple, dB re h1) and the linear stability analysis's growth rates at the steady breath.
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_oboe_lowgrid.py --name NAME
+    uv run python scripts/woodwind/fable_oboe_lowgrid.py --name NAME
         [--notes A#3 B3 ...] [--vels 0 0.667 1] [--hz ...] [--pm ...] [--damp ...] [--smooth ...]
         [--volume CM3 ...] [--hole-viscous F] [--over PA] [--breath-scale K ...]
         -> reports/woodwind/fable/r1/<NAME>.json

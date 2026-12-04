@@ -8,7 +8,7 @@ h2..h6 re h1 against the reference median at mf, its rms, the noise between the 
 band against the reference, and how many notes still speak. Writes
 reports/woodwind/flute/embouchure/jet_shape_<grid>.json.
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_jet_shape.py [--search search_v7x]
+    uv run python scripts/woodwind/flute_jet_shape.py [--search search_v7x]
 """
 
 from __future__ import annotations

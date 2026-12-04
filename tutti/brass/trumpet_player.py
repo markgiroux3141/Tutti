@@ -38,12 +38,11 @@ from dataclasses import dataclass
 import numpy as np
 from scipy import signal
 
-from tutti.core.common import rng
-
 from tutti.brass import brass
 from tutti.brass import trumpet_lab as lab
-from tutti.woodwind.air import _Track
 from tutti.brass.brass import FS_SIM
+from tutti.core.common import rng
+from tutti.woodwind.air import _Track
 
 
 @dataclass(frozen=True)

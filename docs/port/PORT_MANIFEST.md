@@ -47,7 +47,25 @@ followed: brass in `config/brass/`, `reports/brass/` and `cache/brass/`; the vio
   for the rewritten doc comments, `SteepModel::check` made `pub`, and `brass.rs`'s `py` module,
   which moved into `tutti-py`.
 - `scripts/brass/trumpet_{phrases,pieces}.py`: the missing-plate messages.
+- Commands in docs and docstrings: `uv run --extra listen --extra fast ...` became
+  `uv run ...` (there are no extras here; the engines are a plain dependency).
 - Every text file normalized to LF.
+
+## Checked
+
+The same Python 3.12.8 and numpy 2.5.4 / scipy 1.18.1 as VST Experiments' environment (the lock
+pins numpy; on Python 3.11 / numpy 2.4.6, results differ in the last float32 bit). Renders were
+compared sample for sample. WAV files never compare byte for byte: libsndfile's PEAK chunk
+carries a timestamp, and even VST Experiments doesn't reproduce its own files' bytes.
+
+- Clarinet, K. 622 III bars 0-8, dry and plate: identical to VST Experiments' render, with the
+  mouthpiece tuning re-fitted here from scratch (its cache key moved with `air.py`'s bytes; the
+  fit reproduces 0.023684488408695258 m exactly).
+- Flute, the Sarabande BWV 1013 (`flute_play.py --piece sarabande`), dry and plate: identical.
+
+Lint: the import rewrite left 59 import blocks unsorted (fixed with `ruff --select I001`), and
+~420 lines are now over 100 characters, mostly docstrings with the longer paths
+(`docs/woodwind/...`). Those are left for an edit that re-keys the caches anyway.
 
 ## Left behind (in VST Experiments)
 

@@ -20,7 +20,7 @@ player: "sounding pretty good"; the better one becomes the default).
 Writes reports/brass/trumpet_phrases/<passage>_<take>.wav, <take>_plate.wav (through the EMT
 140, 30 % wet), both at -20 LUFS, and summary.json (the lip tensions, per note).
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_phrases.py [--only ode ...]
+    uv run python scripts/brass/trumpet_phrases.py [--only ode ...]
 """
 
 from __future__ import annotations
@@ -36,14 +36,14 @@ from scipy import signal
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.core import common  # noqa: E402
 from tutti.brass import lips
-from tutti.woodwind import study  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 from tutti.brass import trumpet as tr  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
+from tutti.core import common  # noqa: E402
+from tutti.core import reference as ref  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 VEL = tension.VEL
 NAME = "trumpet_phrases"

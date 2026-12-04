@@ -9,7 +9,7 @@ the convection jitter), each cell measured exactly as the Iowa MIS flute is meas
 - the noise between the harmonics, per band (the hiss);
 - the harmonics h1-h8 and the band shares against Iowa mf (``reference.tone``).
 
-    uv run --extra listen python scripts/woodwind/flute_embouchure.py --explore   # the levers on 5 notes
+    uv run python scripts/woodwind/flute_embouchure.py --explore   # the levers on 5 notes
 
 Writes reports/woodwind/flute/embouchure/. Cells run in parallel (12 processes); each worker
 sets the jet module's constants itself (module globals).
@@ -30,9 +30,9 @@ from scipy import signal
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
+from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import flute as fl  # noqa: E402
 from tutti.woodwind import jet  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind.air import FS_SIM, hz  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "reports" / "woodwind" / "flute" / "embouchure"

@@ -6,7 +6,7 @@ on Goff's BWV 1013 at the piece's tempo) -> the flute's player (``tutti.woodwind
 -> the jet, one simulation per phrase in parallel. The render is then measured exactly as the
 real performances were (``flute_performance_measure.py``'s pipeline) and compared with them.
 
-    uv run --extra listen python scripts/woodwind/flute_play.py --piece sarabande [--bars 1 16]
+    uv run python scripts/woodwind/flute_play.py --piece sarabande [--bars 1 16]
         [--emb SEARCHES] [--flute PATH] [--tempo 0.82] [--seed 1] [--tag _x] [--no-vibrato]
         [--set VIB_DRIVE=0.05 ...]
 

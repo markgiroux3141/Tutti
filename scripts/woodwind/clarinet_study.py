@@ -16,7 +16,7 @@ Notes are named as written (a Bb clarinet sounds a tone lower). Writes
 reports/woodwind/clarinet/ (WAVs at -20 LUFS dry and through the EMT 140 plate,
 spectrograms, survey.png, the transitions' pitch and waveform plots, summary.json).
 
-    uv run --extra listen python scripts/woodwind/clarinet_study.py [--only survey transitions takes phrase]
+    uv run python scripts/woodwind/clarinet_study.py [--only survey transitions takes phrase]
 """
 
 from __future__ import annotations

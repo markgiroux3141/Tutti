@@ -100,8 +100,8 @@ Renders, LUFS-matched, through the EMT 140 plate (`_plate`) and dry:
 Reproduce:
 
 ```sh
-uv run --extra fast --extra listen python scripts/woodwind/flute_play.py --piece sarabande --tone b --tag _b
-uv run --extra fast --extra listen python scripts/woodwind/flute_play.py --piece sarabande   # now
+uv run python scripts/woodwind/flute_play.py --piece sarabande --tone b --tag _b
+uv run python scripts/woodwind/flute_play.py --piece sarabande   # now
 ```
 
 Each takes about a minute.
@@ -208,8 +208,8 @@ Keep it readable: the user will read the opening and the plan.
   toward the real flute recordings on the measure that tracks the ear, not because the numbers
   agree with themselves.
 - **Running code:**
-  - Python is `uv run --extra fast --extra listen python`; set `OPENBLAS_NUM_THREADS=1`.
-  - After a Rust edit use `uv run --extra fast ...` so circuitsim rebuilds; plain `uv run` keeps
+  - Python is `uv run python`; set `OPENBLAS_NUM_THREADS=1`.
+  - After a Rust edit use `uv run ...` so circuitsim rebuilds; plain `uv run` keeps
     a stale build.
   - Multiprocessing needs an `if __name__ == "__main__":` guard (Windows spawns). Keep pools at
     6 workers or fewer.

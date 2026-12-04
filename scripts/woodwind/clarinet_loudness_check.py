@@ -3,7 +3,7 @@ reeds' fixes"): every note tongued from silence at pp / p / mf / ff (velocities 
 0.85, ``ideal`` fingers, seeds 1 and 2), its radiated level over 0.45 s .. the end, whether it
 speaks (``oboe.sounding``) and its pitch. Prints mf - pp and ff - mf medians (Iowa: 10.9 / 2.1 dB).
 
-    uv run --extra fast --extra listen python
+    uv run python
         scripts/woodwind/clarinet_loudness_check.py [--tag NAME]
         -> reports/woodwind/loudness/clarinet_check_<tag>.json
 """

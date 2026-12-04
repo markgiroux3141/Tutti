@@ -87,7 +87,7 @@ listening files for the user.
   isn't worth it.
 - [DIFFERENTIABLE_TUNING_PLAN.md](DIFFERENTIABLE_TUNING_PLAN.md) is slotted into the reed ladder's step 7.
 - Editing `double_reed.py` or `air.py` re-keys the oboe design's caches. After a Rust edit run
-  `uv run --extra fast ...`. Write patch scripts with the Write tool, not bash heredocs (escapes and
+  `uv run ...`. Write patch scripts with the Write tool, not bash heredocs (escapes and
   nested quotes break); `python -I` ignores `PYTHONIOENCODING` (use `sys.stdout.reconfigure`).
 - `reed_phrases.py` writes audio only for the first seed listed; the describer reads a note from a file
   name token like `_C4_` (a leading underscore).

@@ -8,7 +8,7 @@
 2. The phrase bench's ``break_down_slurred`` (slurs down across the break, the fingers as they are:
    the register key still late) with the same reeds: how many lower notes stay on the twelfth.
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_clarinet_twelfth.py
+    uv run python scripts/woodwind/fable_clarinet_twelfth.py
         -> reports/woodwind/fable/r3b/twelfth.json
 """
 

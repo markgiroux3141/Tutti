@@ -32,7 +32,8 @@ def test_the_kth_rules_keep_their_sources_signs():
     """Durational contrast shortens a 200 ms note by 16.5 ms; a singular ascending leap's first
     tone is lengthened and its target shortened; faster uphill shortens a note between a lower
     and a higher one (Friberg 1991)."""
-    from tutti.strings.violin import score, timing_rules as tr
+    from tutti.strings.violin import score
+    from tutti.strings.violin import timing_rules as tr
 
     # quarter = 300 ms; C D E G A at eighths (150 ms) then a half: E -> G is a leap after a step
     sc = [(1, [("C5", 0.5, 1, ""), ("D5", 0.5, 2, ""), ("E5", 0.5, 3, ""), ("A5", 0.5, 4, ""),
@@ -49,7 +50,8 @@ def test_the_kth_rules_keep_their_sources_signs():
 def test_a_run_lands_on_its_last_note():
     """A slurred run of equal short notes: its body and its last note marked; a two-note slur or
     a run of separate bows is no run."""
-    from tutti.strings.violin import score, timing_rules as tr
+    from tutti.strings.violin import score
+    from tutti.strings.violin import timing_rules as tr
 
     sc = [(1, [("A4", 0.25, 1, ""), ("D5", 0.25, 1, ""), ("F#5", 0.25, 1, ""), ("A5", 0.25, 1, ""),
                ("C6", 0.5, 2, ""), ("B5", 0.5, 2, ""), ("A5", 0.25, 3, ""), ("G5", 0.25, 4, ""),
@@ -65,7 +67,8 @@ def test_a_rules_timing_keeps_the_tempo_and_moves_the_bow_with_its_notes():
     time and each slur (a bow stroke) spans its notes as moved."""
     import violin_meditation as vm
 
-    from tutti.strings.violin import score, timing_rules as tr
+    from tutti.strings.violin import score
+    from tutti.strings.violin import timing_rules as tr
 
     pc = vm.piece()
     st = tr.load_style("elman_1919")

@@ -42,9 +42,8 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy import signal
 
-from tutti.woodwind.air import Event
-
 from tutti.strings.violin.engine import FS_SIM, Controls
+from tutti.woodwind.air import Event
 
 OPEN_MIDI = (55, 62, 69, 76)  # G3 D4 A4 E5
 N_FINGERS = 4

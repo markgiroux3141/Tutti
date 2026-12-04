@@ -44,8 +44,8 @@ import numpy as np
 from scipy import signal
 
 from tutti.brass import brass, steepen
-from tutti.woodwind.air import AIR_VISCOSITY
 from tutti.brass.brass import FS_SIM, LOSS_CORNERS_HZ, LOSS_REF_RADIUS_M, RHO, C, loss_terms
+from tutti.woodwind.air import AIR_VISCOSITY
 
 ENGINE = "rust"
 _DEBUG = False  # the Python loop stops at the first step whose pressures leave +-1 MPa

@@ -5,7 +5,7 @@ boundary-layer resistance, factor 1: the wide-tube theory the clarinet already h
 engine's tube takes it, ``fable.reeds.run_double(hole_viscous=1)``). Nothing else changes: the same
 tube, reed and embouchures, so the pitch column says what a retune would have to absorb.
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_oboe_holevisc_demo.py [--no-audio]
+    uv run python scripts/woodwind/fable_oboe_holevisc_demo.py [--no-audio]
         -> reports/woodwind/fable/r2/ (<phrase>_<dyn>_<main|holevisc>.wav, demo_measures.json)
 """
 

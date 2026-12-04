@@ -55,7 +55,7 @@ Read, in this order:
   **[estimate]** (derived here).
 - **Check against reality, not only self-agreement.** A new mechanism needs a real reference
   (a measured instrument, a published curve) before it is called better.
-- Running code: Python is `.venv/Scripts/python` (or `uv run --extra fast --extra listen python`).
+- Running code: Python is `.venv/Scripts/python` (or `uv run python`).
   Set `OPENBLAS_NUM_THREADS=1`. Multiprocessing needs an `if __name__ == "__main__":` guard
   (Windows spawns). Keep pools at **6 workers or fewer** (another session may be running 14). Write
   scripts with the file-writing tool, not shell heredocs (the shell collapses `\\n`), and never run

@@ -38,9 +38,9 @@ def point(args: tuple[float, float]) -> dict:
     import clarinet_attack_modes as cam
     import clarinet_tone as ct
 
+    from tutti.core import reference as ref
     from tutti.woodwind import air
     from tutti.woodwind import clarinet as cl
-    from tutti.core import reference as ref
 
     f_hz, damping = args
     air.REED_F_HZ, air.REED_DAMPING_S = f_hz, damping

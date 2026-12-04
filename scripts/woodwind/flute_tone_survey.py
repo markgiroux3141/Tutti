@@ -1,8 +1,8 @@
 """The flute's tone, frame by frame: the model's passages beside real flutes
 (docs/fable/FLUTE_TONE_FABLE.md).
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_tone_survey.py [--only NAME ...]
-    uv run --extra fast --extra listen python scripts/woodwind/flute_tone_survey.py --table
+    uv run python scripts/woodwind/flute_tone_survey.py [--only NAME ...]
+    uv run python scripts/woodwind/flute_tone_survey.py --table
 
 Every source is measured the same way (``tutti.woodwind.flute_tone``: steady frames pooled per
 note), so a model passage, Goff's recording of the same piece and anechoic single notes compare

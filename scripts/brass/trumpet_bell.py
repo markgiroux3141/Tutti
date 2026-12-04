@@ -15,7 +15,7 @@ its checks and what it changes, each against a reference.
 3. Sensitivity: the mesh (2 -> 1 mm), the wall (0.5 -> 1 mm), the tail (0.15 -> 0.3 m), the cut
    (20 -> 16.7 / 12.75 mm), on the cup -> point transfer and the impedance's peaks.
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_bell.py
+    uv run python scripts/brass/trumpet_bell.py
 
 -> reports/brass/trumpet/bell/ (summary.json, bell.png). The BEM runs are cached in
 cache/brass/bell/ (~5 min for the main grid on 6 workers).

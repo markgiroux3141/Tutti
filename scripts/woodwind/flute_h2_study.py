@@ -13,7 +13,7 @@ a reed's balance. Each note starts from its ``search_v4a`` cell and varies:
 Measured as the searches are (``flute_embouchure.measure``), against the reference median
 (``consensus-mf``). Writes reports/woodwind/flute/embouchure/h2_study_<grid>.json.
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_h2_study.py [--grid aim|profile]
+    uv run python scripts/woodwind/flute_h2_study.py [--grid aim|profile]
         [--notes 74 79 84]
 """
 

@@ -1,7 +1,7 @@
 # ruff: noqa: E501  (the tables' prints)
 """The oboe's darkness: the reed alone under an imposed staple pressure, then the lips (docs/woodwind/OBOE_LIPS_HANDOFF.md).
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_lips.py e0 [--notes A#3 E4 G4]
+    uv run python scripts/woodwind/oboe_lips.py e0 [--notes A#3 E4 G4]
         -> reports/woodwind/oboe_lips/e0.json
 
 E0, the source function: ``double_reed.simulate``'s reed lines, line for line with the played note's

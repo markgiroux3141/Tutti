@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 
 from tutti.brass import brass
-from tutti.core import reference as ref
 from tutti.brass import tuba as tu
+from tutti.core import reference as ref
 
 N = tu.midi_of
 

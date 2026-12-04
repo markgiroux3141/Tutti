@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 
 from tutti.brass import brass, impedance
-from tutti.core import reference as ref
 from tutti.brass import trumpet as tr
+from tutti.core import reference as ref
 
 LIP_MU = 7.3  # about the fitted value (cache/brass/trumpet_lips_*.json)
 

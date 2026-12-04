@@ -1,6 +1,6 @@
 """The oboe's radiation in depth (docs/woodwind/OBOE_RADIATION_HANDOFF.md), step by step.
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_radiation.py r1 [--notes G4 F#4 A4 C5]
+    uv run python scripts/woodwind/oboe_radiation.py r1 [--notes G4 F#4 A4 C5]
         -> reports/woodwind/oboe_radiation/r1.json, r1.png
 
 ``r1`` (step 1, the path alone): the engine's own grid (``double_reed.simulate``'s nodes, cells,

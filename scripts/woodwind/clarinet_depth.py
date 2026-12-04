@@ -1,9 +1,9 @@
 """The clarinet taken apart: D1-D3 of docs/woodwind/CLARINET_DEPTH_PLAN.md (and D0's baseline on the clarinet).
 
-    uv run --extra fast --extra listen python scripts/woodwind/clarinet_depth.py d1     # the reed's steady flow
-    uv run --extra fast --extra listen python scripts/woodwind/clarinet_depth.py d2     # the reed driven alone
-    uv run --extra fast --extra listen python scripts/woodwind/clarinet_depth.py d3 [--reeds main old ...]
-    uv run --extra fast --extra listen python scripts/woodwind/clarinet_depth.py d0     # the clarinet's notes, the same measures
+    uv run python scripts/woodwind/clarinet_depth.py d1     # the reed's steady flow
+    uv run python scripts/woodwind/clarinet_depth.py d2     # the reed driven alone
+    uv run python scripts/woodwind/clarinet_depth.py d3 [--reeds main old ...]
+    uv run python scripts/woodwind/clarinet_depth.py d0     # the clarinet's notes, the same measures
 
 -> reports/woodwind/depth/<d1|d2|d3|d0>/ (results.json, plots, WAVs at -20 LUFS, README.md there).
 """
@@ -1065,9 +1065,9 @@ def tone(
     pascals)."""
     import importlib.util
 
+    from tutti.core import reference as ref
     from tutti.woodwind import clarinet as cl
     from tutti.woodwind import loudness
-    from tutti.core import reference as ref
     from tutti.woodwind.depth import embouchure as emb
 
     spec = importlib.util.spec_from_file_location(

@@ -23,11 +23,10 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from tutti.woodwind.air import Event
-
 from tutti.strings.violin import body as bd
 from tutti.strings.violin import engine as en
 from tutti.strings.violin import fd, player
+from tutti.woodwind.air import Event
 
 LENGTH_M = 0.328  # G
 OPEN_HZ = tuple(440.0 * 2 ** ((m - 69) / 12) for m in player.OPEN_MIDI)

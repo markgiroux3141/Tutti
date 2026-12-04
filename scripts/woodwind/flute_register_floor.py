@@ -11,7 +11,7 @@ fourth below), over a grid of breath x lip opening. A note holds when its pitch 
 within half a semitone of the note on >= 85 % of its frames. The floor per lip opening is the
 least breath from which every higher breath on the grid holds after every predecessor.
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_register_floor.py [--emb SEARCHES]
+    uv run python scripts/woodwind/flute_register_floor.py [--emb SEARCHES]
 
 Measures the main flute's floors (or a search's cells, ``--emb``) into
 reports/woodwind/flute/player/register_floor.json. The player reads the main flute's frozen floors

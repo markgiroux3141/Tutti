@@ -318,8 +318,8 @@ def thirds_db(psd_f: np.ndarray, psd: np.ndarray) -> dict:
 
 def _iowa_segments(dyn: str) -> dict:
     """(string letter, midi) -> the held middle half of each Iowa note (44.1 kHz)."""
-    from tutti.strings.violin import reference as ref
     from tutti.core import reference as wr
+    from tutti.strings.violin import reference as ref
 
     kind = ref.string_set(dyn)
     out = {}

@@ -2,7 +2,7 @@
 "The reeds' fixes"): the main oboe's survey (every note held at pp / mf / ff: cents and
 off-harmonic dB, ``oboe_design.survey``) without and with ``hole_viscous`` = 1, side by side.
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_hole_loss_check.py [--factor 1.0]
+    uv run python scripts/woodwind/oboe_hole_loss_check.py [--factor 1.0]
         -> reports/woodwind/oboe/hole_loss/survey.json
 
 The bench and the K. 314 bars run on the candidate through ``$VARIMU_OBOE_HOLE_VISCOUS``:

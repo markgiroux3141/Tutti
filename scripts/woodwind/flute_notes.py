@@ -1,7 +1,7 @@
 """A played passage note by note beside Goff's recording of the same notes
 (docs/fable/FLUTE_TONE_FABLE.md "A metric that tracks the ear").
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_notes.py --piece bouree
+    uv run python scripts/woodwind/flute_notes.py --piece bouree
         [--take NAME=WAV ...] [--at 24.5 25.5]
 
 The model's notes are where the interpretation put them (``rules.interpret``, the take's seed:

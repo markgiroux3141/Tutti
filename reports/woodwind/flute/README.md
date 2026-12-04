@@ -4,7 +4,7 @@ docs/woodwind/FLUTE_PLAN.md has the model and what these show.
 
 ## FL1: an embouchure per note (second session) — listen to these first
 
-Regenerate with `uv run --extra listen python scripts/woodwind/flute_embouchure.py --search --name
+Regenerate with `uv run python scripts/woodwind/flute_embouchure.py --search --name
 search_v2` then `--name search_v2 --ab fl1_v2_vs_iowa_mf` (~40 min on 12 cores).
 
 - `fl1_v2_vs_iowa_mf.wav`: C4, E4, G4, A4, C5, E5, G5, A5, C6, each note **real first (Iowa
@@ -22,7 +22,7 @@ search_v2` then `--name search_v2 --ab fl1_v2_vs_iowa_mf` (~40 min on 12 cores).
 
 ## FL0: first notes
 
-Regenerate with `uv run --extra listen python scripts/woodwind/flute_study.py --survey --ab`.
+Regenerate with `uv run python scripts/woodwind/flute_study.py --survey --ab`.
 
 - `vs_iowa_mf.wav`: C4, E4, G4, A4, C5, E5, G5, A5, C6, each note **real first (the Iowa MIS
   flute, mf, non-vibrato, anechoic), then the model**, held at the median player's settings

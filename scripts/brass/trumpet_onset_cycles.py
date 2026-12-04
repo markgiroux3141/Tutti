@@ -39,11 +39,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from tutti.brass import lips
-from tutti.woodwind import study  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
 from tutti.brass.brass import hz  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 OUT = ROOT / "reports" / "brass" / "trumpet" / f"onset_cycles{lab.tag()}.json"
 BINS_S = np.arange(0.0, 0.06, 0.005)

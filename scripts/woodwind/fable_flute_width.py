@@ -1,7 +1,7 @@
 """The jet's width across the hole as the dynamic's lever (docs/fable/FLUTE_TONE_FABLE.md
 section 8).
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_flute_width.py
+    uv run python scripts/woodwind/fable_flute_width.py
         [--emb search_ern_pp_level3] [--notes 60 67 74 81 86]
 
 The model's jet is two-dimensional: the lip opening h is its thickness, and its width across

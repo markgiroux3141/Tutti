@@ -2,7 +2,7 @@
 """L-D: the oboe reed's blade as a beam, the lip as a heavy lossy load at its contact (docs/woodwind/OBOE_DEPTH_PLAN.md
 "The reed alone and the lips", L-D).
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_blade.py d0
+    uv run python scripts/woodwind/oboe_blade.py d0
         -> reports/woodwind/oboe_lips/d0.json
 
 D0, the blade alone: a tapered cane cantilever (Euler-Bernoulli elements), clamped at the tie, free at the tip,
@@ -913,8 +913,8 @@ def write_references(lst: Path, notes, dyns=("mf",)) -> None:
     from clarinet_depth import write_wav
     from scipy import signal as sg
 
-    from tutti.woodwind import oboe as ob
     from tutti.core import reference as rf
+    from tutti.woodwind import oboe as ob
 
     a = argparse.Namespace(notes=list(notes), dyns=list(dyns))
     phil = ROOT / "real instrument samples" / "Philharmonia oboe" / "oboe"

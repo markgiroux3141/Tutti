@@ -24,7 +24,7 @@ Writes reports/brass/trumpet_pieces/<piece>.wav and <piece>_plate.wav (-20 LUFS)
 <piece>_excerpt_plate.wav / <piece>_urmp_excerpt.wav (the first bars, for a quick A / B), .png,
 and <piece>.json (the interpretation, both measurements side by side).
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_pieces.py [--only air ...]
+    uv run python scripts/brass/trumpet_pieces.py [--only air ...]
         [--seed 1] [--workers 6]
 """
 
@@ -46,17 +46,17 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.core import common  # noqa: E402
-from tutti.performance import align, analysis, midi, rules  # noqa: E402
-from tutti.performance import articulation as art  # noqa: E402
-from tutti.performance.score import Note  # noqa: E402
 from tutti.brass import lips
-from tutti.woodwind import study  # noqa: E402
 from tutti.brass import trumpet as tr  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
 from tutti.brass.brass import FS_SIM  # noqa: E402
+from tutti.core import common  # noqa: E402
+from tutti.performance import align, analysis, midi, rules  # noqa: E402
+from tutti.performance import articulation as art  # noqa: E402
+from tutti.performance.score import Note  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 URMP = ROOT / "real instrument samples" / "URMP trumpet" / "Dataset"
 # a variant ($VARIMU_TRUMPET) renders beside, in reports/brass/trumpet/<variant>_door/

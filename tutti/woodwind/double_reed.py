@@ -42,7 +42,6 @@ import numpy as np
 from scipy import signal
 
 from tutti.core.common import rng
-
 from tutti.woodwind import air
 from tutti.woodwind.air import (  # noqa: F401  (re-exported)
     COURANT,

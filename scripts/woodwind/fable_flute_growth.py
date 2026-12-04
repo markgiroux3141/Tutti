@@ -1,7 +1,7 @@
 """The jet's growth against frequency, tried on held notes
 (docs/fable/FLUTE_TONE_FABLE.md WP6 and section 8).
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_flute_growth.py
+    uv run python scripts/woodwind/fable_flute_growth.py
         [--emb search_ern_pp_level3] [--notes 60 64 67 74 81 86] [--scales 0.8 1.0] [--name growth]
 
 Each note is held on its cell with the approved take's jet (the measured growth, its breath

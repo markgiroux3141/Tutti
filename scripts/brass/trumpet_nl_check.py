@@ -7,7 +7,7 @@ the checks before ears (docs/brass/TRUMPET_HANDOFF.md, task 1; docs/brass/TRUMPE
 - ``--loud``: stable and finite on every note of the phrase table (31 notes, written F#3-C6) at
   breaths up to 25 kPa (Fletcher & Tarnopolsky's player reached 25 kPa on high notes).
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_nl_check.py [--soft] [--loud]
+    uv run python scripts/brass/trumpet_nl_check.py [--soft] [--loud]
 
 -> reports/brass/trumpet/nl_check/ (soft.json, loud.json). On the trumpet's bell
 (``trumpet_lab.RAD``: the BEM's radiation at Iowa's point).

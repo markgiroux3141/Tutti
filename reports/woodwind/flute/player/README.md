@@ -38,7 +38,7 @@ docs/woodwind/FLUTE_PLAN.md "Step 6, adopted". The tone round's flute ("now") an
 their renders are gone. The sections below are this folder's history; their tables describe those
 older flutes.
 
-`uv run --extra listen python scripts/woodwind/flute_play.py --piece sarabande [--bars 1 16]` (and
+`uv run python scripts/woodwind/flute_play.py --piece sarabande [--bars 1 16]` (and
 `--piece bouree`), ~2-4 min each. FLUTE_PLAN.md "FL2: the measured player" has the design.
 
 The player reads only the score, so it can play any piece. Its rules, from music-performance

@@ -236,21 +236,21 @@ same stiffness (`REEDS_FINDINGS.md`, R4). Also remember every listening file is 
 #   fr.oboe_modes(od.main_oboe(), midi, vel)            -> each mode's Hz and growth, dB/s
 #   fr.modes(z_of_s, fr.SingleReedPoint(mouth_pa=...), f_lo, f_hi)   (the clarinet: see
 #   scripts/woodwind/fable_clarinet_lsa.py for the tube call)
-uv run --extra fast --extra listen pytest tests/woodwind/test_fable_reeds.py tests/woodwind/test_reed_rust.py -q
+uv run pytest tests/woodwind/test_fable_reeds.py tests/woodwind/test_reed_rust.py -q
 
 # the oboe's low register: a grid of reeds, lips, tongue, tube, with the held-note check
-uv run --extra fast --extra listen python scripts/woodwind/fable_oboe_lowgrid.py --name NAME --hold 1.0 \
+uv run python scripts/woodwind/fable_oboe_lowgrid.py --name NAME --hold 1.0 \
     --notes "A#3" B3 C4 "C#4" D4 --vels 0 0.3333 0.6667 1 --hz 2800 --damp 12566 --pm 11500 \
     --open 2 --du "1:0.6,2:0.6" [--over PA ...] [--hole-viscous 1] [--quiet]
-uv run --extra fast --extra listen python scripts/woodwind/fable_oboe_morph.py "A#3,C4"   # where the register exists
-uv run --extra fast --extra listen python scripts/woodwind/fable_oboe_register_lsa.py     # the second register
-uv run --extra fast --extra listen python scripts/woodwind/fable_oboe_holevisc_demo.py    # step 2 on the bench
+uv run python scripts/woodwind/fable_oboe_morph.py "A#3,C4"   # where the register exists
+uv run python scripts/woodwind/fable_oboe_register_lsa.py     # the second register
+uv run python scripts/woodwind/fable_oboe_holevisc_demo.py    # step 2 on the bench
 
 # the clarinet
-uv run --extra fast --extra listen python scripts/woodwind/fable_clarinet_reed_bench.py \
+uv run python scripts/woodwind/fable_clarinet_reed_bench.py \
     --reeds 2500:6000 1800:11300 --attack 0 2 [--audio TAG]   # the whole bench per reed; 2 = the overshoot alone
-uv run --extra fast --extra listen python scripts/woodwind/fable_clarinet_twelfth.py
-uv run --extra fast --extra listen python scripts/woodwind/fable_clarinet_lsa.py
+uv run python scripts/woodwind/fable_clarinet_twelfth.py
+uv run python scripts/woodwind/fable_clarinet_lsa.py
 ```
 
 Things that cost me time:

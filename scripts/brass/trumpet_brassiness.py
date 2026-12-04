@@ -11,7 +11,7 @@ about linear in blowing pressure, C4's line through ~2 kHz at 2 kPa and ~16 kHz 
 and C6's are C4's with the pressures times 2^(3/4) and 4^(3/4) (their eq. 8's scaling, which their
 points follow). Their Fig. 1: a low note ~92 dB(A) at 3.3 kPa, ~103 at 6.6 kPa.
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_brassiness.py [--flux ec|mp5]
+    uv run python scripts/brass/trumpet_brassiness.py [--flux ec|mp5]
 
 -> reports/brass/trumpet/brassiness/ (summary.json, brassiness.png; with --flux, a subfolder).
 On the trumpet's bell (the BEM's radiation, radiation.py) heard at F&T's point, 1 m on axis.

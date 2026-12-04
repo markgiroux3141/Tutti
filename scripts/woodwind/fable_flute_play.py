@@ -1,7 +1,7 @@
 """The measured player with its dynamics blown another way (docs/fable/FLUTE_TONE_FABLE.md
 "Experiments": the lips' inverted colour).
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_flute_play.py --piece sarabande
+    uv run python scripts/woodwind/fable_flute_play.py --piece sarabande
         --rule player [--bars 1 16] [--emb SEARCHES] [--tag _x]
 
 ``flute_play.py``'s pipeline (the same score, interpretation, seed and cells: the main flute

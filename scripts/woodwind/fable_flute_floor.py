@@ -1,6 +1,6 @@
 """Register floors for cells kept in the discovery folder (docs/fable/FLUTE_TONE_FABLE.md).
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_flute_floor.py --emb search_ern_mf
+    uv run python scripts/woodwind/fable_flute_floor.py --emb search_ern_mf
         [--out floors_ern_mf.json]
 
 ``flute_register_floor.py``'s measurement (each of D5-D6 after four predecessors, with the

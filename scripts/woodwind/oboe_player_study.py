@@ -5,9 +5,9 @@ swelled, crescendo / decrescendo, a slurred line with skips, tongued repeats) at
 several finger / breath seeds, every note judged by the whole-note audit (``tutti.woodwind.audit``:
 breaks, near-regime, pitch range; on the radiated sound, as the real oboes are judged).
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_player_study.py open [--oboe main law6]
+    uv run python scripts/woodwind/oboe_player_study.py open [--oboe main law6]
         [--seeds 1 2 3 4]       # open loop (Rust) -> reports/woodwind/oboe/player/open.json
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_player_study.py players [--only P ...]
+    uv run python scripts/woodwind/oboe_player_study.py players [--only P ...]
         [--strategies ...]      # open loop vs listening strategies on the Python reference
                                 # -> players.json, audio/<phrase>_<dyn>_s<seed>_<strategy>.wav
                                 #    (loudness-matched)

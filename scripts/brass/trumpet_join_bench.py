@@ -16,7 +16,7 @@ trumpet as it plays (door lip, steepening, bell). Per join:
   URMP's annotations: 0.97-0.98 in the lyrical parts);
 - the attack's rise (tutti.performance.articulation; URMP 15 ms, PHENICX 10).
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_join_bench.py [--variants A B ...]
+    uv run python scripts/brass/trumpet_join_bench.py [--variants A B ...]
         [--urmp]
 
 -> reports/brass/trumpet/join_bench/<variant>.json, summary.json, a .wav per line
@@ -39,13 +39,13 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.performance import align  # noqa: E402
-from tutti.performance import articulation as art  # noqa: E402
 from tutti.brass import lips
-from tutti.woodwind import study  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
+from tutti.performance import align  # noqa: E402
+from tutti.performance import articulation as art  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 
 def _load(name: str, path: str):

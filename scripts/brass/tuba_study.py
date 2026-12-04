@@ -19,7 +19,7 @@ Writes reports/brass/tuba/ (WAVs at -20 LUFS dry and through the EMT 140 plate,
 spectrograms, bore.png, survey.png, slots.png, the transitions' pitch and waveform plots,
 summary.json).
 
-    uv run --extra listen python scripts/brass/tuba_study.py [--only bore survey transitions takes phrase]
+    uv run python scripts/brass/tuba_study.py [--only bore survey transitions takes phrase]
 """
 
 from __future__ import annotations
@@ -34,10 +34,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from tutti.core import common  # noqa: E402
 from tutti.brass import brass, impedance
-from tutti.woodwind import study  # noqa: E402
 from tutti.brass import tuba as tu  # noqa: E402
+from tutti.core import common  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 N = tu.midi_of
 

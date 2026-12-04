@@ -95,5 +95,5 @@ phrases. A part is kept only if it moves a measure toward reality or the user pr
   fold-fixes-into-main). Listening files: short invented phrases that isolate the symptom, dry, loudness
   matched.
 - Editing `double_reed.py` or `air.py` re-keys the oboe design's caches (`Oboe.key`): cached fits recompute
-  on next use. After a Rust edit, run with `uv run --extra fast ...` (plain `uv run` keeps a stale build).
+  on next use. After a Rust edit, run with `uv run ...` (plain `uv run` keeps a stale build).
 - `cargo clippy --all-targets` fails on an older line in `noise.rs` (a newer clippy rule), not ours.

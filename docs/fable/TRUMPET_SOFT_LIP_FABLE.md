@@ -450,14 +450,14 @@ Boutin 2015 and Adachi & Sato's values I took from my 2026-12-02 write-up.
   grids. ruff clean.
 
 ```sh
-uv run --extra fast --extra listen python scripts/brass/trumpet_soft_lip.py linear measure   # sections 1.1, 2; 30 s
-uv run --extra fast --extra listen python scripts/brass/trumpet_soft_lip.py breath tone      # 5.2, 5.5; 6 min
-uv run --extra fast --extra listen python scripts/brass/trumpet_soft_lip.py level            # 5.2 (the bore), 5.6; 2 min
-uv run --extra fast --extra listen python scripts/brass/trumpet_soft_lip.py context          # 5.3; 6 min
-uv run --extra fast --extra listen python scripts/brass/trumpet_soft_lip.py attack           # 5.4; 5 min
-uv run --extra fast --extra listen python scripts/brass/trumpet_soft_lip.py render           # 5.7 and the wav files; 6 min
-uv run --extra fast --extra listen python -c "from tutti.woodwind import lip_soft as ls; ls.table()"   # 5.1; 3 min (any step builds it on first use)
-uv run --extra fast --extra listen pytest tests/brass/test_trumpet_lips.py tests/brass/test_trumpet.py -q
+uv run python scripts/brass/trumpet_soft_lip.py linear measure   # sections 1.1, 2; 30 s
+uv run python scripts/brass/trumpet_soft_lip.py breath tone      # 5.2, 5.5; 6 min
+uv run python scripts/brass/trumpet_soft_lip.py level            # 5.2 (the bore), 5.6; 2 min
+uv run python scripts/brass/trumpet_soft_lip.py context          # 5.3; 6 min
+uv run python scripts/brass/trumpet_soft_lip.py attack           # 5.4; 5 min
+uv run python scripts/brass/trumpet_soft_lip.py render           # 5.7 and the wav files; 6 min
+uv run python -c "from tutti.woodwind import lip_soft as ls; ls.table()"   # 5.1; 3 min (any step builds it on first use)
+uv run pytest tests/brass/test_trumpet_lips.py tests/brass/test_trumpet.py -q
 ```
 
 The selection runs behind section 4's "outcome" column and section 3.2's alternatives are kept

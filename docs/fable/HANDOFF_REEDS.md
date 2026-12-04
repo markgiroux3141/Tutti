@@ -184,7 +184,7 @@ stiffening reed, the bore's inharmonicity). Only if R1's answer touches the same
 - **A new reed or hole model needs both engines eventually**, but prototype it in Python on a copy
   of the loop (`tutti/woodwind/fable/`), check it, and only then, if a sweep needs the speed, add a
   Rust function in a **new file** under `crates/circuitsim/src/` with an agreement test against your
-  Python. `uv run --extra fast ...` rebuilds circuitsim; plain `uv run` does not (CLAUDE.md "Rebuilds").
+  Python. `uv run ...` rebuilds circuitsim; plain `uv run` does not (CLAUDE.md "Rebuilds").
 - **Never commit, stash, reset or check out.** The working tree has uncommitted work.
 - **Every value carries a source** (a paper with its table or figure, `web: <url>`, or `provisional:
   model knowledge (...)`; a designed or tuned value says so). Tag your claims **[code]**, **[docs]**,
@@ -196,7 +196,7 @@ stiffening reed, the bore's inharmonicity). Only if R1's answer touches the same
   where), the cited papers' figures. "Faster than before" is not "like a real oboe".
 - **Fixes go to the instrument, not around it.** The user's rule: a fix heard as better becomes
   the default; per-note embouchure workarounds hide physics. Say when a result is a workaround.
-- Running code: `uv run --extra fast --extra listen python ...`; `OPENBLAS_NUM_THREADS=1`; pools at
+- Running code: `uv run python ...`; `OPENBLAS_NUM_THREADS=1`; pools at
   **6 workers or fewer** with an `if __name__ == "__main__":` guard; write scripts with the
   file-writing tool, not shell heredocs (the shell collapses `\\n`); `encoding="utf-8"` on every
   `read_text` / `write_text`. Pool workers re-import modules from disk: don't edit a module a running

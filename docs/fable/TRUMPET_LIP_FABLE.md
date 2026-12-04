@@ -425,13 +425,13 @@ What to listen for:
   collision sweep on C4 only.
 
 ```sh
-uv run --extra fast --extra listen python scripts/brass/trumpet_lip2d_study.py --only one_mode adachi bounce fable fable_w10   # 5.1
-uv run --extra fast --extra listen python scripts/brass/trumpet_lip2d_study.py --notes C4 --only adachi_free c30_q3.0_ch0 c100_q3.0_ch0 c300_q3.0_ch0   # 2.2's collision sweep
-uv run --extra fast --extra listen python scripts/brass/trumpet_lip2d_study.py --only bounce_mu1.5 bounce_mu2 bounce_stiff2   # section 4, last row; section 6
-uv run --extra fast --extra listen python scripts/brass/trumpet_lip_breath.py        # 1.5, 5.2
-uv run --extra fast --extra listen python scripts/brass/trumpet_lip_stability.py --lips one_mode adachi fable fable_w10 [--time]   # section 3
-uv run --extra fast --extra listen python scripts/brass/trumpet_lip_renders.py       # section 7
-uv run --extra fast --extra listen python scripts/brass/trumpet_diag/horn_vs_iowa.py # 1.4
-uv run --extra fast --extra listen python scripts/brass/trumpet_diag/forced_lip.py C4   # section 4, second row
-uv run --extra fast --extra listen pytest tests/brass/test_trumpet_lips.py tests/brass/test_trumpet.py -q
+uv run python scripts/brass/trumpet_lip2d_study.py --only one_mode adachi bounce fable fable_w10   # 5.1
+uv run python scripts/brass/trumpet_lip2d_study.py --notes C4 --only adachi_free c30_q3.0_ch0 c100_q3.0_ch0 c300_q3.0_ch0   # 2.2's collision sweep
+uv run python scripts/brass/trumpet_lip2d_study.py --only bounce_mu1.5 bounce_mu2 bounce_stiff2   # section 4, last row; section 6
+uv run python scripts/brass/trumpet_lip_breath.py        # 1.5, 5.2
+uv run python scripts/brass/trumpet_lip_stability.py --lips one_mode adachi fable fable_w10 [--time]   # section 3
+uv run python scripts/brass/trumpet_lip_renders.py       # section 7
+uv run python scripts/brass/trumpet_diag/horn_vs_iowa.py # 1.4
+uv run python scripts/brass/trumpet_diag/forced_lip.py C4   # section 4, second row
+uv run pytest tests/brass/test_trumpet_lips.py tests/brass/test_trumpet.py -q
 ```

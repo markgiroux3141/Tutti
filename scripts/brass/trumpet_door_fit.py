@@ -13,7 +13,7 @@ docs/brass/TRUMPET_PLAN.md "The door lip adopted"): the fits that make it the tr
     table   the tension per note (lip_soft.table on a finer grid) at the mapping's pp / mf / ff
     write   freeze slide, mapping and table into config/brass/trumpet.json (--check: compare)
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_door_fit.py STEP [STEP ...]
+    uv run python scripts/brass/trumpet_door_fit.py STEP [STEP ...]
 
 -> reports/brass/trumpet/door_fit/<step>.json
 """

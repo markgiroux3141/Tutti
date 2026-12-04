@@ -12,7 +12,7 @@ measured by ``tutti.performance.articulation`` exactly as the recordings were:
 One habit at a time is swept around the base (``--sweep NAME``), or all of them (no argument);
 each row prints the measures its habit targets.
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_player_bench.py [--sweep NAME ...]
+    uv run python scripts/brass/trumpet_player_bench.py [--sweep NAME ...]
 
 -> reports/brass/trumpet/player_bench/<sweep>.json
 """
@@ -32,12 +32,12 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.performance import articulation as art  # noqa: E402
 from tutti.brass import lips
-from tutti.woodwind import study  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
+from tutti.performance import articulation as art  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("ph", ROOT / "scripts" / "brass" / "trumpet_phrases.py")
 ph = importlib.util.module_from_spec(_spec)

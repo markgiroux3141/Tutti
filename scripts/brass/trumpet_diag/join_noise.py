@@ -22,10 +22,10 @@ import soundfile as sf
 from scipy import signal
 
 from tutti.brass import brass, lips
-from tutti.woodwind import study
 from tutti.brass import trumpet_lab as lab
 from tutti.brass import trumpet_player as tp
 from tutti.brass import trumpet_tension as tension
+from tutti.woodwind import study
 
 OUT = Path("reports/brass/trumpet/join_noise")
 FS = 48000

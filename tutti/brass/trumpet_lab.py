@@ -22,9 +22,9 @@ from pathlib import Path
 import numpy as np
 
 from tutti.brass import brass, lips, radiation
-from tutti.core import reference as ref
 from tutti.brass import trumpet as tr
 from tutti.brass.brass import FS_SIM, Event, hz, pitch_hz
+from tutti.core import reference as ref
 
 GEO = tr.Geometry(
     loops_m=(0.21747624830330167, 0.11773997060675694, 0.3256416911230817),

@@ -1,6 +1,6 @@
 # The chalumeau played by its fingers: listening guide
 
-From `uv run --extra listen python scripts/woodwind/chalumeau_transitions.py` (docs/woodwind/WOODWIND_PLAN.md).
+From `uv run python scripts/woodwind/chalumeau_transitions.py` (docs/woodwind/WOODWIND_PLAN.md).
 Every file is at -20 LUFS; `*_plate.wav` is the same through the EMT 140 plate (30 %).
 The sound is the radiated pressure 1 m away (every open hole and the bell as monopoles),
 with no room. The instrument is a single reed on a 14.6 mm cylindrical bore with seven

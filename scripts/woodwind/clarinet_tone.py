@@ -25,9 +25,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import air  # noqa: E402
 from tutti.woodwind import clarinet as cl  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 
 NOTES = (50, 55, 60, 64, 67, 69, 72, 76, 79)  # concert: written E3 A3 D4 F#4 A4 B4 D5 F#5 A5
 H = 12

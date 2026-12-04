@@ -38,8 +38,8 @@ from scipy import special as sp
 from scipy.sparse.linalg import spsolve
 
 from tutti.brass import bell, brass
-from tutti.woodwind.air import LOSS_CORNERS_HZ, LOSS_REF_RADIUS_M, loss_terms
 from tutti.brass.brass import FS_SIM, RHO, C
+from tutti.woodwind.air import LOSS_CORNERS_HZ, LOSS_REF_RADIUS_M, loss_terms
 
 FIR_LATENCY = 96  # samples (1 ms at 96 kHz): room for the FIR's acausal ringing
 TOP_HZ = (21_000.0, 24_000.0)  # the BEM's band; the output rolls off to zero over this span

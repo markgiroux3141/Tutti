@@ -12,7 +12,7 @@ its own measures, and per tongued note
 The geometry is fixed for a search (``--mp`` mm, default today's tuning) so that settings compare
 on one tube; ``--retune`` tunes it for the last setting first (``clarinet.tune``, cached).
 
-    uv run --extra fast --extra listen python scripts/woodwind/clarinet_reed_attack_tune.py --name NAME
+    uv run python scripts/woodwind/clarinet_reed_attack_tune.py --name NAME
         --set F:G:OVER[:HOLD:FALL] ... [--seeds 1 2] [--retune] [--audio] [--workers 12]
         -> reports/woodwind/clarinet/reed_attack/<NAME>.json (+ <NAME>/<phrase>_<dyn>.wav)
 """

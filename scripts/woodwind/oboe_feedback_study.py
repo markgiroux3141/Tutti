@@ -8,7 +8,7 @@ C#4 held at mf) and the main oboe's D4 under a lip-pressure sweep (the sweep as 
 player has to ride). Each note judged as the whole-note audit judges it: frames more than 150 c
 off after the first 60 ms, breaks, wobble.
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_feedback_study.py [--only CASE ...]
+    uv run python scripts/woodwind/oboe_feedback_study.py [--only CASE ...]
         [--latency 0.06] [--tag NAME]
         -> reports/woodwind/oboe/feedback/<case>_<open|listening>.wav, results<_tag>.json
 """

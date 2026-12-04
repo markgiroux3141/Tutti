@@ -1,8 +1,8 @@
 """Loudness of the reeds (docs/woodwind/WOODWIND_PLAN.md "Loudness"): how far the oboe's and the
 clarinet's radiated level can move from pp to ff, against the Iowa MIS recordings.
 
-    OPENBLAS_NUM_THREADS=1 uv run --extra listen python scripts/woodwind/woodwind_loudness_study.py iowa
-    OPENBLAS_NUM_THREADS=1 uv run --extra listen python scripts/woodwind/woodwind_loudness_study.py ramp \
+    OPENBLAS_NUM_THREADS=1 uv run python scripts/woodwind/woodwind_loudness_study.py iowa
+    OPENBLAS_NUM_THREADS=1 uv run python scripts/woodwind/woodwind_loudness_study.py ramp \
         --inst oboe [--notes D4 G4 C5] [--set pm=0.8 damp=2000 ...] [--tag NAME]
 
 ``iowa``: every recorded note's rms level at pp / mf / ff (the middle half of its sounding
@@ -44,12 +44,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts" / "woodwind"))
 
+from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import air, study  # noqa: E402
 from tutti.woodwind import clarinet as cl  # noqa: E402
 from tutti.woodwind import double_reed as dr  # noqa: E402
 from tutti.woodwind import oboe as ob  # noqa: E402
 from tutti.woodwind import oboe_design as od  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 
 OUT = ROOT / "reports" / "woodwind" / "loudness"
 ON_S = 0.05

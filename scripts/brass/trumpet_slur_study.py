@@ -41,14 +41,14 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.core import common  # noqa: E402
-from tutti.performance import articulation as art  # noqa: E402
 from tutti.brass import lips
-from tutti.woodwind import study  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
 from tutti.brass.brass import FS_SIM, hz, pitch_hz  # noqa: E402
+from tutti.core import common  # noqa: E402
+from tutti.performance import articulation as art  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 OUT = ROOT / "reports" / "brass" / "trumpet" / f"slur_study{lab.tag()}"
 W = lab.written
@@ -82,8 +82,8 @@ def line_of(name: str, vel: float) -> list[tp.LineNote]:
 
 def lip_offsets(line: list[tp.LineNote], habits: tp.Habits, seed: int) -> np.ndarray:
     """Each note's drawn lip offset (cents), as trumpet_player.controls draws it."""
-    from tutti.core.common import rng
     from tutti.brass import brass
+    from tutti.core.common import rng
 
     g = rng(seed, "trumpet player")
     g.uniform(0.0, brass.VALVE_BIAS_S, min(tension.chart().n_valves, 3))

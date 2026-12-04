@@ -8,7 +8,7 @@ rate at the breath, **without and with the viscous loss of the open holes' chimn
 narrowest holes (the half-hole's perforation 1 mm across, the octave holes 2.6 mm), where a
 boundary layer matters most.
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_oboe_register_lsa.py
+    uv run python scripts/woodwind/fable_oboe_register_lsa.py
         -> reports/woodwind/fable/r2/register_lsa.json
 """
 

@@ -13,9 +13,9 @@ import soundfile as sf
 from scipy import signal
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tutti.core import reference as ref
 from tutti.woodwind import air
 from tutti.woodwind import clarinet as cl
-from tutti.core import reference as ref
 
 
 def anatomy(x, fs, midi):

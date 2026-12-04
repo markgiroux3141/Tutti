@@ -164,8 +164,8 @@ def real() -> dict:
 
 
 def iowa() -> dict:
-    from tutti.strings.violin import reference as vr
     from tutti.core import reference as wr
+    from tutti.strings.violin import reference as vr
 
     res = {}
     for dyn in ("pp", "mf", "ff"):

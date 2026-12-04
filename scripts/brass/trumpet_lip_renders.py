@@ -5,7 +5,7 @@ each at the cell its study chose against Iowa mf (``trumpet_lip2d_study.py``'s J
 the same Iowa mf note. Every file is set to -23 LUFS (the Hard rules' "Loudness lies"); per
 note also one file with the three in a row: Iowa, the one-mode lip, the prototype.
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_lip_renders.py [--lip fable_w10]
+    uv run python scripts/brass/trumpet_lip_renders.py [--lip fable_w10]
 
 -> reports/brass/trumpet/fable/<note>_{iowa_mf,one_mode,<lip>,abc}.wav (48 kHz, mono).
 """
@@ -27,9 +27,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from trumpet_lip2d_study import K_PA_HZ, OPTIONS  # noqa: E402
 
-from tutti.core import reference as ref  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass.brass import FS_SIM, hz  # noqa: E402
+from tutti.core import reference as ref  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "reports" / "brass" / "trumpet" / "fable"
 FS = 48000

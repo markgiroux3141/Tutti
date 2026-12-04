@@ -11,9 +11,9 @@ bell notes' second resonance aimed a little over 2 x the first with the reed on 
 2.00 the octave wins re-attacks, over ~2.02 the held note warbles), and every candidate judged
 on attacks and on a held note's periodicity at four dynamics and several seeds.
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_reed_law_study.py survey --name NAME
+    uv run python scripts/woodwind/oboe_reed_law_study.py survey --name NAME
         [--tube main | du:I=DV,... | cand:NAME] [--seeds 1 2] [--notes ...]
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_reed_law_study.py converge --name NAME
+    uv run python scripts/woodwind/oboe_reed_law_study.py converge --name NAME
         [--iters 6] [--harm2 25]
         -> reports/woodwind/oboe/reed_law/<NAME>.json (a survey) / <NAME>_config.json (a candidate
            in config/woodwind/oboe.json's form: play it with VARIMU_OBOE=<path>)

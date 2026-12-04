@@ -11,7 +11,7 @@ variant it then reports
 - the cup against Benade's *measured* internal spectra of a modern Bb trumpet (Benade 1973,
   Figs. 13a, 13b, 14a; read off the plots to about +-1 dB): the loud curve against the cell above.
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_lip2d_study.py [--only NAME ...]
+    uv run python scripts/brass/trumpet_lip2d_study.py [--only NAME ...]
         [--workers 6] [--notes C4 G4 ...]
 
 -> reports/brass/trumpet/fable/study_<name>.json and a table on stdout.

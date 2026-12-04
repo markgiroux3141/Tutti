@@ -6,7 +6,7 @@ h1-h8 is closest to Iowa mf among those that speak in tune (within 40 c). Prints
 reports/brass/trumpet/lip_study/<name>.json: per option the cup's h1-h6 and the radiated
 h1-h8 of the chosen cells, the rms against Iowa, the open share, the lowest over that spoke.
 
-    uv run --extra fast python scripts/brass/trumpet_lip_study.py [--only NAME ...] [--workers 6]
+    uv run python scripts/brass/trumpet_lip_study.py [--only NAME ...] [--workers 6]
 """
 
 from __future__ import annotations

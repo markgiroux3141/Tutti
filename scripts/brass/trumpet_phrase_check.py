@@ -5,7 +5,7 @@ sizzle, docs/brass/TRUMPET_PLAN.md): the 4-8, 8-16 and 16-24 kHz bands in dB re 
 measured as the recordings were (tutti.performance.articulation: attack, slur, ending, wander,
 swell, onset pitch; the targets in docs/brass/TRUMPET_PLAN.md, TP5).
 
-    uv run --extra listen python scripts/brass/trumpet_phrase_check.py
+    uv run python scripts/brass/trumpet_phrase_check.py
 """
 
 from __future__ import annotations
@@ -24,8 +24,8 @@ sys.path.insert(0, str(ROOT))
 
 from scipy import signal  # noqa: E402
 
-from tutti.performance import articulation as art  # noqa: E402
 from tutti.brass.brass import hz, pitch_hz  # noqa: E402
+from tutti.performance import articulation as art  # noqa: E402
 
 HABITS = ("rise_ms", "slur_ms", "slur_dip_db", "release_ms", "wander_cents", "level_wander_db",
           "swell_db", "settle_from_cents", "scoop_cents")  # fmt: skip

@@ -124,6 +124,6 @@ Push back if a step isn't worth it.
 - "Re h1" transfers are ill-conditioned: the played h1 sits on the steep side of the path's dip. Compare
   band powers normalized to the total.
 - Editing `double_reed.py` or `air.py` re-keys the oboe design's caches. After a Rust edit, run
-  `uv run --extra fast ...`.
+  `uv run ...`.
 - Write patch scripts with the Write tool, not bash heredocs. `python -I` ignores `PYTHONIOENCODING`
   (use `sys.stdout.reconfigure`). Set `OPENBLAS_NUM_THREADS=1` for `bor.py`'s BEM in parallel.

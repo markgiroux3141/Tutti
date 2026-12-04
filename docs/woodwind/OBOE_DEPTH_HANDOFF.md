@@ -100,7 +100,7 @@ A part is kept only if it moves a measure toward reality or the user prefers it 
 - Don't edit those files while pool workers run; they re-tune or re-fit concurrently.
 - `uv sync` fails on a loaded `circuitsim.pyd` (the woodwind workbench on port 8770 holds it). Stop processes by
   id, never python.exe broadly.
-- Rust edits need `uv run --extra fast ...` to rebuild circuitsim; plain `uv run` keeps the stale build.
+- Rust edits need `uv run ...` to rebuild circuitsim; plain `uv run` keeps the stale build.
 - Shell heredocs mangle patch scripts here: write them to a file with the Write tool. Always pass
   `encoding="utf-8"`.
 - `air.pitch_hz` with too high a guess reads a low note's third harmonic. Use `yin_track`.

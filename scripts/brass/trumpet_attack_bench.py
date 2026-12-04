@@ -34,13 +34,13 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.core import common  # noqa: E402
-from tutti.performance import articulation as art  # noqa: E402
 from tutti.brass import lips
-from tutti.woodwind import study  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
+from tutti.core import common  # noqa: E402
+from tutti.performance import articulation as art  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 
 def _load(name: str, path: str):

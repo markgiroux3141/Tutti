@@ -15,7 +15,7 @@ Nothing in ``air.py`` changes: the controls ``clarinet.perform`` returns are res
 the bench's own (settle, wrong ms), plus per tongued note ``t10_ms``: from the key until the
 note's fundamental at the mouthpiece stays within 10 dB of its steady level.
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_clarinet_attack_demo.py [--no-audio]
+    uv run python scripts/woodwind/fable_clarinet_attack_demo.py [--no-audio]
         -> reports/woodwind/fable/r3/ (<phrase>_<dyn>_<main|attack>.wav, demo_measures.json)
 """
 

@@ -24,9 +24,9 @@ from scipy import signal
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import air  # noqa: E402
 from tutti.woodwind import clarinet as cl  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 
 NOTES = ("B4", "C#5", "E5", "F5", "A5")  # written; clarion, the register key open
 WINDOWS_MS = ((0, 30), (30, 60), (60, 100), (150, 300))

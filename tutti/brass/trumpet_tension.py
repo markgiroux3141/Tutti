@@ -65,9 +65,8 @@ def note_health(x: np.ndarray, fs: float, notes) -> list[dict]:
     frames within 50 c of the note, the steadiness over the note's middle 60 % (``cyc_sd_db``,
     ``cyc_pp_db``, ``per_sd_c``, ``alt_db``; nan on a note too short for 8 cycles) and
     ``steady``."""
-    from tutti.performance import align
-
     from tutti.brass import lip_soft as ls
+    from tutti.performance import align
 
     track = align.pitch_track(x, fs, fmin=140.0, fmax=1500.0, hop_s=0.01)
     hop = int(0.01 * fs)

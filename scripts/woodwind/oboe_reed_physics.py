@@ -1,6 +1,6 @@
 """The oboe's reed and mouth in depth (docs/woodwind/OBOE_REED_PHYSICS_HANDOFF.md), step by step.
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_reed_physics.py s0 [--notes A#3 C4 ...]
+    uv run python scripts/woodwind/oboe_reed_physics.py s0 [--notes A#3 C4 ...]
         -> reports/woodwind/oboe_reed/s0.json
 
 ``s0`` (step 0, the sensitivity check): does anything the reed already has move the tone over
@@ -29,11 +29,11 @@ from scipy import signal
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import air, audit  # noqa: E402
 from tutti.woodwind import double_reed as dr  # noqa: E402
 from tutti.woodwind import oboe as ob  # noqa: E402
 from tutti.woodwind import oboe_design as od  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 
 OUT = ROOT / "reports" / "woodwind" / "oboe_reed"
 FS = air.FS_SIM

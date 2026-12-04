@@ -12,7 +12,7 @@
 Writes reports/woodwind/chalumeau/ (WAVs at -20 LUFS dry and through the EMT 140 plate,
 spectrograms, transitions_to_A3.png and _waveforms.png, summary.json). ~6 minutes.
 
-    uv run --extra listen python scripts/woodwind/chalumeau_transitions.py [--only transitions|takes|phrase]
+    uv run python scripts/woodwind/chalumeau_transitions.py [--only transitions|takes|phrase]
 """
 
 from __future__ import annotations

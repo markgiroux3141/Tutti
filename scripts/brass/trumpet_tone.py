@@ -25,8 +25,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from tutti.brass import brass  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 from tutti.brass import trumpet as tr  # noqa: E402
+from tutti.core import reference as ref  # noqa: E402
 
 # Concert MIDI: written F#3 (1+2+3), Bb3 (1), C4, E4 (1+2), G4, Bb4 (1), C5, E5, G5, C6.
 NOTES = (52, 56, 58, 62, 65, 68, 70, 74, 77, 82)

@@ -12,7 +12,7 @@ The variant (a demonstration, not a tuned instrument: only A#3-D4 are meant to b
   the note starts from the tongue's release, not from a high mode's slow instability;
 - **the tongue**: the reed opens linearly over 2 ms as the tongue leaves.
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_reed_demo.py [--no-audio]
+    uv run python scripts/woodwind/fable_reed_demo.py [--no-audio]
         -> reports/woodwind/fable/r1/ (<phrase>_<dyn>_<main|variant>.wav, demo_measures.json)
 """
 

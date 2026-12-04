@@ -1,9 +1,9 @@
 """The oboe taken apart: O0, O1 and O3 of docs/woodwind/OBOE_DEPTH_PLAN.md (the clarinet's ladder).
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_depth.py o1      # the reed alone, quasi-static
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_depth.py o0      # the main oboe's low notes
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_depth.py o3      # the reed on a plain cone
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_depth.py listen  # the listening files
+    uv run python scripts/woodwind/oboe_depth.py o1      # the reed alone, quasi-static
+    uv run python scripts/woodwind/oboe_depth.py o0      # the main oboe's low notes
+    uv run python scripts/woodwind/oboe_depth.py o3      # the reed on a plain cone
+    uv run python scripts/woodwind/oboe_depth.py listen  # the listening files
 
 -> reports/woodwind/oboe_depth/<o0|o1|o3|listen>/ (results.json, plots, WAVs at -20 LUFS; README.md).
 """
@@ -692,9 +692,9 @@ def probe(a) -> dict:
 
 
 def _tone_job(args) -> dict:
+    from tutti.core import reference as ref
     from tutti.woodwind import oboe as ob
     from tutti.woodwind import oboe_design as od
-    from tutti.core import reference as ref
 
     name, dyn, law = args
     geo = od.main_oboe()
@@ -720,8 +720,8 @@ def _tone_job(args) -> dict:
 def tone(a) -> dict:
     """The probe's tone against the Iowa oboe (``reference.tone``'s bands, the oboe design's
     measure): A#3, B3, C4 (the notes Iowa names reliably at every dynamic) at mf and ff."""
-    from tutti.woodwind import oboe as ob
     from tutti.core import reference as ref
+    from tutti.woodwind import oboe as ob
 
     laws = ("shrink", "open2", "free")
     jobs = [(n, d, law) for law in laws for n in ("A#3", "B3", "C4") for d in ("mf", "ff")]

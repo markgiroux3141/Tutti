@@ -92,6 +92,10 @@ uv run python scripts/woodwind/clarinet_mozart_k622.py --help   # scripts: scrip
   re-fits on next use (minutes to ~40 min each). Batch such edits, and estimate a run's time
   from measured rates before calling it quick.
 - **LF only** (`.gitattributes`): a CRLF checkout misses every byte-keyed cache.
+- **Bit for bit needs the same stack:** Python 3.12 (`.python-version`) and numpy pinned in
+  `uv.lock` (2.5.4, as VST Experiments). On 3.11 / numpy 2.4.6 renders and fits differ in the last
+  float32 bit, and a fit cached there poisons later runs. Compare WAVs by samples
+  (`soundfile.read`), never bytes: libsndfile's PEAK chunk has a timestamp.
 - **`$VARIMU_OBOE`, `$VARIMU_FLUTE`, `$VARIMU_TRUMPET`, `$VARIMU_OBOE_CLOSURE`,
   `$VARIMU_OBOE_HOLE_VISCOUS`** keep their old names (the docs' commands use them).
 - Write patch scripts with the Write tool, not Bash heredocs (the shell collapses `\\`), never

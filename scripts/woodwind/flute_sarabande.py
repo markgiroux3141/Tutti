@@ -1,7 +1,7 @@
 """The flute in a phrase: Bach's Sarabande (Partita in A minor, BWV 1013), bars 1-16, played
 as written on FL1's searched embouchures (docs/woodwind/FLUTE_PLAN.md "A passage").
 
-    uv run --extra listen python scripts/woodwind/flute_sarabande.py [--vibrato] [--bars 16]
+    uv run python scripts/woodwind/flute_sarabande.py [--vibrato] [--bars 16]
 
 The score: the Mutopia Project's edition (piece 1528, public domain, typeset by its
 maintainer from IMSLP; web: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1528; the

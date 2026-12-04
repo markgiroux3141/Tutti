@@ -14,7 +14,7 @@ key on the mouthpiece's pitch track (YIN, 1 ms hop):
   oboe's acceptance bar for a transition, also used for the clarinet) / wrong (steady > 60 c off) /
   silent.
 
-    uv run --extra fast --extra listen python scripts/woodwind/reed_phrases.py --inst clarinet|oboe
+    uv run python scripts/woodwind/reed_phrases.py --inst clarinet|oboe
         [--only NAME ...] [--seeds 1 2] [--tag TAG] [--no-audio]
         -> reports/woodwind/phrases/<inst>/ (<phrase>_<dyn>[_<tag>].wav, measures.json)
 """

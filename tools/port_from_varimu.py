@@ -43,8 +43,19 @@ GITHUB = "https://github.com/markgiroux3141/VST-Experiments"
 # --- What moves where -------------------------------------------------------------------------
 
 BRASS_MODULES = {
-    "bell", "brass", "impedance", "lip_analysis", "lip_soft", "lips", "radiation", "steepen",
-    "trumpet", "trumpet_lab", "trumpet_player", "trumpet_tension", "tuba",
+    "bell",
+    "brass",
+    "impedance",
+    "lip_analysis",
+    "lip_soft",
+    "lips",
+    "radiation",
+    "steepen",
+    "trumpet",
+    "trumpet_lab",
+    "trumpet_player",
+    "trumpet_tension",
+    "tuba",
 }
 CORE_MODULES = {"reference"}  # varimu/woodwind/reference.py: the reference recordings, shared
 
@@ -68,15 +79,28 @@ EXTRA_SCRIPTS = ["scripts/digitize_ft1999_fig1.py"]
 
 DOCS = {
     "woodwind": [
-        "WOODWIND_PLAN.md", "FLUTE_PLAN.md", "CLARINET_DEPTH_HANDOFF.md", "CLARINET_DEPTH_PLAN.md",
-        "CLARINET_MEASUREMENTS_PLAN.md", "LISTENING_PLAYER_HANDOFF.md",
-        "LISTENING_PLAYER_HANDOFF_2.md", "OBOE_CONTACT_SWEEP_HANDOFF.md", "OBOE_DEPTH_HANDOFF.md",
-        "OBOE_DEPTH_PLAN.md", "OBOE_LIPS_HANDOFF.md", "OBOE_RADIATION_HANDOFF.md",
-        "OBOE_REED_PHYSICS_HANDOFF.md", "OBOE_SOURCE_HANDOFF.md", "DIFFERENTIABLE_TUNING_PLAN.md",
+        "WOODWIND_PLAN.md",
+        "FLUTE_PLAN.md",
+        "CLARINET_DEPTH_HANDOFF.md",
+        "CLARINET_DEPTH_PLAN.md",
+        "CLARINET_MEASUREMENTS_PLAN.md",
+        "LISTENING_PLAYER_HANDOFF.md",
+        "LISTENING_PLAYER_HANDOFF_2.md",
+        "OBOE_CONTACT_SWEEP_HANDOFF.md",
+        "OBOE_DEPTH_HANDOFF.md",
+        "OBOE_DEPTH_PLAN.md",
+        "OBOE_LIPS_HANDOFF.md",
+        "OBOE_RADIATION_HANDOFF.md",
+        "OBOE_REED_PHYSICS_HANDOFF.md",
+        "OBOE_SOURCE_HANDOFF.md",
+        "DIFFERENTIABLE_TUNING_PLAN.md",
     ],
     "brass": ["BRASS_PLAN.md", "TRUMPET_PLAN.md", "TRUMPET_HANDOFF.md"],
     "strings": [
-        "VIOLIN_PLAN.md", "VIOLIN_HANDOFF.md", "VIOLIN_SOFT_HANDOFF.md", "BOWED_STRINGS_PLAN.md",
+        "VIOLIN_PLAN.md",
+        "VIOLIN_HANDOFF.md",
+        "VIOLIN_SOFT_HANDOFF.md",
+        "BOWED_STRINGS_PLAN.md",
         "HARP_PLAN.md",
     ],
     "voice": ["VOICE_PLAN.md"],
@@ -86,9 +110,18 @@ DOCS = {
 DOC_DIRS = {"docs/fable": "docs/fable", "docs/orchestration_mockups": "docs/orchestration/mockups"}
 
 DATASHEETS = [
-    "almeida_2002_fig10", "almeida_2007", "almeida_2007_fig13", "almeida_2016", "almeida_2016_fig7",
-    "dalmont_2003", "dalmont_2003_fig8", "matteoli_2022_be994", "matteoli_2022_be994_impedance",
-    "vergez_2003_fig12", "fletcher_tarnopolsky_1999_fig1", "fletcher_tarnopolsky_1999",
+    "almeida_2002_fig10",
+    "almeida_2007",
+    "almeida_2007_fig13",
+    "almeida_2016",
+    "almeida_2016_fig7",
+    "dalmont_2003",
+    "dalmont_2003_fig8",
+    "matteoli_2022_be994",
+    "matteoli_2022_be994_impedance",
+    "vergez_2003_fig12",
+    "fletcher_tarnopolsky_1999_fig1",
+    "fletcher_tarnopolsky_1999",
 ]
 
 RUST = {
@@ -192,49 +225,57 @@ def map_path(old: str) -> str | None:
 
 # Path prefixes rewritten in text (besides every copied file's own path). A stem entry matches
 # a longer name too (reports/woodwind/trumpet -> reports/woodwind/trumpet_pieces).
-TEXT_PREFIXES = [
-    ("varimu/woodwind/depth/", "tutti/woodwind/depth/", False),
-    ("varimu/woodwind/fable/", "tutti/woodwind/fable/", False),
-    ("varimu/woodwind/", "tutti/woodwind/", False),
-    ("varimu/violin/", "tutti/strings/violin/", False),
-    ("varimu/voice/", "tutti/voice/", False),
-    ("varimu/performance/", "tutti/performance/", False),
-    ("varimu/woodwind", "tutti/woodwind", False),
-    ("varimu/violin", "tutti/strings/violin", False),
-    ("varimu/voice", "tutti/voice", False),
-    ("varimu/performance", "tutti/performance", False),
-    ("reports/woodwind/trumpet", "reports/brass/trumpet", True),
-    ("reports/woodwind/tuba", "reports/brass/tuba", True),
-    ("reports/violin", "reports/strings/violin", False),
-    ("cache/woodwind/trumpet", "cache/brass/trumpet", True),
-    ("cache/woodwind/tuba", "cache/brass/tuba", True),
-    ("cache/woodwind/bell", "cache/brass/bell", True),
-    ("cache/violin", "cache/strings/violin", False),
-    ("config/woodwind/trumpet", "config/brass/trumpet", True),
-    ("config/violin", "config/strings/violin", False),
-    ("scripts/trumpet_diag", "scripts/brass/trumpet_diag", False),
-    ("docs/orchestration_mockups", "docs/orchestration/mockups", False),
-    ("cache/drums/emt140_t2.5_96000.npy", "data/impulse_responses/emt140_t2.5_96000.npy", False),
-] + [  # globs and stems in prose (scripts/violin_*.py, tests/test_oboe*.py)
-    (f"scripts/{s}", f"scripts/{fam}/{s}", True)
-    for fam, stems in {
-        "brass": ["trumpet", "tuba"],
-        "strings": ["violin"],
-        "voice": ["voice_"],
-        "woodwind": ["chalumeau", "clarinet", "oboe", "flute", "reed_", "woodwind_", "fable_"],
-    }.items()
-    for s in stems
-] + [
-    (f"tests/test_{s}", f"tests/{fam}/test_{s}", True)
-    for fam, stems in {
-        "brass": ["trumpet", "tuba"],
-        "strings": ["violin"],
-        "voice": ["voice"],
-        "performance": ["performance"],
-        "woodwind": ["clarinet", "oboe", "flute", "woodwind", "reed_"],
-    }.items()
-    for s in stems
-]
+TEXT_PREFIXES = (
+    [
+        ("varimu/woodwind/depth/", "tutti/woodwind/depth/", False),
+        ("varimu/woodwind/fable/", "tutti/woodwind/fable/", False),
+        ("varimu/woodwind/", "tutti/woodwind/", False),
+        ("varimu/violin/", "tutti/strings/violin/", False),
+        ("varimu/voice/", "tutti/voice/", False),
+        ("varimu/performance/", "tutti/performance/", False),
+        ("varimu/woodwind", "tutti/woodwind", False),
+        ("varimu/violin", "tutti/strings/violin", False),
+        ("varimu/voice", "tutti/voice", False),
+        ("varimu/performance", "tutti/performance", False),
+        ("reports/woodwind/trumpet", "reports/brass/trumpet", True),
+        ("reports/woodwind/tuba", "reports/brass/tuba", True),
+        ("reports/violin", "reports/strings/violin", False),
+        ("cache/woodwind/trumpet", "cache/brass/trumpet", True),
+        ("cache/woodwind/tuba", "cache/brass/tuba", True),
+        ("cache/woodwind/bell", "cache/brass/bell", True),
+        ("cache/violin", "cache/strings/violin", False),
+        ("config/woodwind/trumpet", "config/brass/trumpet", True),
+        ("config/violin", "config/strings/violin", False),
+        ("scripts/trumpet_diag", "scripts/brass/trumpet_diag", False),
+        ("docs/orchestration_mockups", "docs/orchestration/mockups", False),
+        (
+            "cache/drums/emt140_t2.5_96000.npy",
+            "data/impulse_responses/emt140_t2.5_96000.npy",
+            False,
+        ),
+    ]
+    + [  # globs and stems in prose (scripts/violin_*.py, tests/test_oboe*.py)
+        (f"scripts/{s}", f"scripts/{fam}/{s}", True)
+        for fam, stems in {
+            "brass": ["trumpet", "tuba"],
+            "strings": ["violin"],
+            "voice": ["voice_"],
+            "woodwind": ["chalumeau", "clarinet", "oboe", "flute", "reed_", "woodwind_", "fable_"],
+        }.items()
+        for s in stems
+    ]
+    + [
+        (f"tests/test_{s}", f"tests/{fam}/test_{s}", True)
+        for fam, stems in {
+            "brass": ["trumpet", "tuba"],
+            "strings": ["violin"],
+            "voice": ["voice"],
+            "performance": ["performance"],
+            "woodwind": ["clarinet", "oboe", "flute", "woodwind", "reed_"],
+        }.items()
+        for s in stems
+    ]
+)
 
 
 def post_pass(root: Path) -> int:
@@ -247,7 +288,9 @@ def post_pass(root: Path) -> int:
     for p in root.rglob("*"):
         if p.suffix not in TEXT_SUFFIXES or not p.is_file():
             continue
-        if any(x in p.parts for x in ("cache", "real instrument samples", ".venv", "target", "tools")):
+        if any(
+            x in p.parts for x in ("cache", "real instrument samples", ".venv", "target", "tools")
+        ):
             continue
         t = p.read_text(encoding="utf-8")
         u = rx.sub(lambda m: table[m[1]], t)
@@ -331,7 +374,14 @@ def rewrite_imports(text: str, rel: str, mods: Modules, warn: list[str]) -> str:
             groups: dict[str, list[str]] = {}
             for a in node.names:
                 sub = f"{absmod}.{a.name}"
-                if a.name != "*" and mods.is_module(sub) and not mods.old_file(absmod or "x", ) == mods.old_file(sub):
+                if (
+                    a.name != "*"
+                    and mods.is_module(sub)
+                    and not mods.old_file(
+                        absmod or "x",
+                    )
+                    == mods.old_file(sub)
+                ):
                     new = mods.new_module(sub)
                     if new is None:
                         warn.append(f"{rel}:{node.lineno}: unmapped import {sub}")
@@ -344,7 +394,9 @@ def rewrite_imports(text: str, rel: str, mods: Modules, warn: list[str]) -> str:
                     if new is None:
                         warn.append(f"{rel}:{node.lineno}: unmapped import {absmod}")
                         continue
-                    groups.setdefault(new, []).append(a.name + (f" as {a.asname}" if a.asname else ""))
+                    groups.setdefault(new, []).append(
+                        a.name + (f" as {a.asname}" if a.asname else "")
+                    )
             if not groups:
                 continue
             s, e = off(node.lineno, node.col_offset), off(node.end_lineno, node.end_col_offset)
@@ -455,7 +507,9 @@ def family_of(new_rel: str) -> str | None:
     return m[1] if m else None
 
 
-def rewrite_py(text: str, old_rel: str, new_rel: str, mods: Modules, pm: PathMap, warn: list[str]) -> str:
+def rewrite_py(
+    text: str, old_rel: str, new_rel: str, mods: Modules, pm: PathMap, warn: list[str]
+) -> str:
     text = rewrite_imports(text, old_rel, mods, warn)
     text = text.replace("from tutti.core import engines as fast", "from tutti.core import engines")
     text = re.sub(r"\bfast\.check_build\(\)", "engines.check_build()", text)
@@ -492,7 +546,9 @@ def rewrite_py(text: str, old_rel: str, new_rel: str, mods: Modules, pm: PathMap
 LINK = re.compile(r"(\]\()([^)\s#]+)((?:#[^)\s]*)?\))")
 
 
-def fix_links(text: str, old_rel: str, new_rel: str, files: dict[str, str], src: Path, commit: str) -> tuple[str, list[str]]:
+def fix_links(
+    text: str, old_rel: str, new_rel: str, files: dict[str, str], src: Path, commit: str
+) -> tuple[str, list[str]]:
     """Relative Markdown links re-pointed; returns the text with placeholders and their values."""
     held: list[str] = []
     old_dir = posixpath.dirname(old_rel)
@@ -521,7 +577,9 @@ def fix_links(text: str, old_rel: str, new_rel: str, files: dict[str, str], src:
     return LINK.sub(repl, text), held
 
 
-def rewrite_text(text: str, old_rel: str, new_rel: str, mods: Modules, pm: PathMap, files, src, commit) -> str:
+def rewrite_text(
+    text: str, old_rel: str, new_rel: str, mods: Modules, pm: PathMap, files, src, commit
+) -> str:
     held: list[str] = []
     if old_rel.endswith(".md"):
         text, held = fix_links(text, old_rel, new_rel, files, src, commit)
@@ -549,7 +607,9 @@ def instrument_scripts_and_tests(src: Path) -> list[str]:
         r"^(chalumeau|clarinet|oboe|flute|reed|woodwind|sound_describe|fable_(clarinet|flute|oboe|reed)"
         r"|trumpet|tuba|violin|voice|digitize_(almeida|be994|dalmont|double_reed))"
     )
-    imp_re = re.compile(r"varimu\.(woodwind|violin|performance|voice)\b|from varimu import (woodwind|violin)")
+    imp_re = re.compile(
+        r"varimu\.(woodwind|violin|performance|voice)\b|from varimu import (woodwind|violin)"
+    )
     out = []
     for rel in git_files(src, "scripts", "tests"):
         if not rel.endswith(".py"):
@@ -598,15 +658,44 @@ def collect(src: Path) -> dict[str, str]:
 # --- Untracked --------------------------------------------------------------------------------
 
 SAMPLE_DIRS = [
-    "BYU trumpet directivity", "Commons flute solo", "Commons harp techniques", "Commons trumpet solo",
-    "Elman 1919 Meditation", "Hillenbrand 1995 vowels", "Iowa MIS Bb clarinet", "Iowa MIS Bb trumpet",
-    "Iowa MIS flute", "Iowa MIS oboe", "Iowa MIS tuba", "Iowa MIS violin", "Iowa MIS violin pizz",
-    "PHENICX-Anechoic trumpet", "Philharmonia flute", "Philharmonia oboe", "Philharmonia strings",
-    "Philharmonia trumpet", "Philharmonia woodwind", "RWC harp", "TinySOL flute", "Trumpet",
-    "UNSW flute", "URMP trumpet", "URMP_woodwinds", "US Army Band bugle calls", "VCSL concert harp",
-    "VCSL folk harp", "good-sounds flute", "violin-zenodo",
+    "BYU trumpet directivity",
+    "Commons flute solo",
+    "Commons harp techniques",
+    "Commons trumpet solo",
+    "Elman 1919 Meditation",
+    "Hillenbrand 1995 vowels",
+    "Iowa MIS Bb clarinet",
+    "Iowa MIS Bb trumpet",
+    "Iowa MIS flute",
+    "Iowa MIS oboe",
+    "Iowa MIS tuba",
+    "Iowa MIS violin",
+    "Iowa MIS violin pizz",
+    "PHENICX-Anechoic trumpet",
+    "Philharmonia flute",
+    "Philharmonia oboe",
+    "Philharmonia strings",
+    "Philharmonia trumpet",
+    "Philharmonia woodwind",
+    "RWC harp",
+    "TinySOL flute",
+    "Trumpet",
+    "UNSW flute",
+    "URMP trumpet",
+    "URMP_woodwinds",
+    "US Army Band bugle calls",
+    "VCSL concert harp",
+    "VCSL folk harp",
+    "good-sounds flute",
+    "violin-zenodo",
 ]
-CACHE_DIRS = ["cache/woodwind", "cache/violin", "cache/voice", "cache/sources/harp", "cache/sources/bowed_strings"]
+CACHE_DIRS = [
+    "cache/woodwind",
+    "cache/violin",
+    "cache/voice",
+    "cache/sources/harp",
+    "cache/sources/bowed_strings",
+]
 
 
 def copy_tree_skip(src_dir: Path, dst_dir: Path, rename=None) -> tuple[int, int]:
@@ -628,9 +717,12 @@ def copy_tree_skip(src_dir: Path, dst_dir: Path, rename=None) -> tuple[int, int]
 
 def copy_untracked(src: Path, renders: list[str]) -> None:
     for d in SAMPLE_DIRS:
-        n, b = copy_tree_skip(src / "real instrument samples" / d, DST / "real instrument samples" / d)
+        n, b = copy_tree_skip(
+            src / "real instrument samples" / d, DST / "real instrument samples" / d
+        )
         print(f"samples/{d}: {n} files, {b / 1e6:.0f} MB")
     for d in CACHE_DIRS:
+
         def rename(rel: str, d=d) -> str:
             return map_path(f"{d}/{rel}") or f"{d}/{rel}"
 
@@ -659,10 +751,14 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--untracked", action="store_true", help="also copy samples, caches, renders")
     ap.add_argument("--untracked-only", action="store_true", help="only the git-ignored material")
-    ap.add_argument("--renders", type=Path, help="a text file of render paths (old repo), one a line")
+    ap.add_argument(
+        "--renders", type=Path, help="a text file of render paths (old repo), one a line"
+    )
     a = ap.parse_args()
     src = a.src.resolve()
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=src, capture_output=True, text=True, check=True).stdout.strip()
+    commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=src, capture_output=True, text=True, check=True
+    ).stdout.strip()
     files = collect(src)
     mods = Modules(src)
     pm = PathMap(files)
@@ -687,7 +783,9 @@ def main() -> None:
             data = out.encode("utf-8")
         else:
             data = sp.read_bytes()
-        rows.append({"old": old, "new": new, "sha256_old": sha(sp), "rewritten": data != sp.read_bytes()})
+        rows.append(
+            {"old": old, "new": new, "sha256_old": sha(sp), "rewritten": data != sp.read_bytes()}
+        )
         if a.dry_run:
             continue
         dp.parent.mkdir(parents=True, exist_ok=True)
@@ -696,7 +794,10 @@ def main() -> None:
         man = DST / "docs" / "port" / "port_files.json"
         man.parent.mkdir(parents=True, exist_ok=True)
         man.write_text(
-            json.dumps({"source": GITHUB, "commit": commit, "files": rows, "left_behind": LEFT_BEHIND}, indent=1),
+            json.dumps(
+                {"source": GITHUB, "commit": commit, "files": rows, "left_behind": LEFT_BEHIND},
+                indent=1,
+            ),
             encoding="utf-8",
         )
     for w in warn:

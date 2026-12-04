@@ -1,6 +1,6 @@
 # The flute in a phrase: Bach's Sarabande, bars 1-16
 
-Regenerate with `uv run --extra listen python scripts/woodwind/flute_sarabande.py` (mf) and `... --emb
+Regenerate with `uv run python scripts/woodwind/flute_sarabande.py` (mf) and `... --emb
 search_v4a_pp --tag _p` (the soft take), ~1 min each on 4 cores. The score is the Mutopia
 Project's public-domain edition of BWV 1013 (piece 1528), played as written: no slurs in it, so
 every note tongued; the two `\prall` marks as quick trills from the upper note. Tempo (quarter

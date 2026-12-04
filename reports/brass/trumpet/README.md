@@ -1,6 +1,6 @@
 # The Bb trumpet played by its valves: listening guide
 
-From `uv run --extra listen python scripts/brass/trumpet_study.py` (docs/woodwind/WOODWIND_PLAN.md, "The
+From `uv run python scripts/brass/trumpet_study.py` (docs/woodwind/WOODWIND_PLAN.md, "The
 trumpet"). Every file is at -20 LUFS; `*_plate.wav` is the same through the EMT 140 plate
 (30 %). The sound is the bell's radiated pressure 1 m away on its axis, with no room.
 

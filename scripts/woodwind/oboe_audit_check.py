@@ -8,7 +8,7 @@ The ear (``feedback.LipListener.hear``) is asked about the same frames (its 30 m
 each audit frame, the sound resampled to the engine's rate) and its answers set against the audit's
 labels (a confusion table): it should call "note" where the audit does and not elsewhere.
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_audit_check.py [--only iowa urmp renders]
+    uv run python scripts/woodwind/oboe_audit_check.py [--only iowa urmp renders]
         -> reports/woodwind/oboe/audit/check.json (per take: the summary, the notes, the ear's
            table)
 """
@@ -29,10 +29,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts" / "woodwind"))
 
+from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import air  # noqa: E402
 from tutti.woodwind import audit as au  # noqa: E402
 from tutti.woodwind import feedback as fb  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 
 OUT = ROOT / "reports" / "woodwind" / "oboe" / "audit"
 URMP = ref.SAMPLES / "URMP_woodwinds" / "Dataset"

@@ -72,7 +72,7 @@ physical levers only, no DSP on the output; judge whole notes, not attacks, agai
 ## Commands
 
 ```sh
-uv run --extra fast --extra listen python scripts/woodwind/oboe_audit_check.py [--only iowa urmp renders]
-uv run --extra fast --extra listen python scripts/woodwind/oboe_player_study.py (open | levers | rescue | players | listen) [--only P ...] [--dyn ...] [--seeds ...] [--strategies ...] [--tag T]
-uv run --extra fast --extra listen pytest tests/woodwind/test_woodwind_audit.py tests/woodwind/test_woodwind_feedback.py tests/woodwind/test_reed_rust.py -q
+uv run python scripts/woodwind/oboe_audit_check.py [--only iowa urmp renders]
+uv run python scripts/woodwind/oboe_player_study.py (open | levers | rescue | players | listen) [--only P ...] [--dyn ...] [--seeds ...] [--strategies ...] [--tag T]
+uv run pytest tests/woodwind/test_woodwind_audit.py tests/woodwind/test_woodwind_feedback.py tests/woodwind/test_reed_rust.py -q
 ```

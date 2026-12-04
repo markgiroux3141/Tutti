@@ -4,7 +4,7 @@ end stays bright", "The player's airway, tried", "The low register's coupling an
 ``scripts/woodwind/oboe_source.py``'s helpers; nothing in the engine changes (the Python reference is patched in a namespace, or the
 Rust loop runs the existing controls).
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_source_probes.py NAME
+    uv run python scripts/woodwind/oboe_source_probes.py NAME
         -> reports/woodwind/oboe_source/<the NAME's json>
 
 - ``losses``: the bore's wall loss x1 / 1.5 / 2 / 3 on A#3, C4, E4, G4, E5 (the reference patched);

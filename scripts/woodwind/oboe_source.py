@@ -1,7 +1,7 @@
 # ruff: noqa: E501  (the source patch's code lines and the tables' prints)
 """The oboe's source: why the real oboe is darker and smoother (docs/woodwind/OBOE_SOURCE_HANDOFF.md).
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_source.py t1 [--notes A#3 B3 ...]
+    uv run python scripts/woodwind/oboe_source.py t1 [--notes A#3 B3 ...]
         -> reports/woodwind/oboe_source/t1.json
 
 ``t1`` (step 1, the low notes' noise between harmonics): the main oboe's A#3-E4 held at mf (2 s,
@@ -270,8 +270,8 @@ def note_cone(geo, m: int, r, x0_x: float = 1.0):
 def read_run(out: dict, m: int, p_mouth: float, p_m: float, s0: float, smooth: float) -> dict:
     from oboe_radiation import harmonic_phasors
 
-    from tutti.woodwind import describe as ds
     from tutti.core import reference as rf
+    from tutti.woodwind import describe as ds
 
     i0, i1 = int(T2_WIN[0] * FS), int(T2_WIN[1] * FS)
     rad = out["radiated"][i0:i1]

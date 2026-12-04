@@ -315,8 +315,8 @@ def measure(out: dict, midi: int, t0: float, t1: float | None = None, bands: boo
     """A held stretch of a run's outputs: whether it sounds, its pitch (the strongest line, re
     the note), the lips' closed share and largest aperture, the levels, the radiated sound's
     steadiness and (``bands``) its tone."""
-    from tutti.core import reference as ref
     from tutti.brass.brass import FS_SIM
+    from tutti.core import reference as ref
 
     a = int(t0 * FS_SIM)
     b = None if t1 is None else int(t1 * FS_SIM)

@@ -1,7 +1,7 @@
 """How fast real flutes speak, measured as the model's speech is
 (docs/fable/FLUTE_TONE_FABLE.md "Experiments": the speech target).
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_rise_times.py
+    uv run python scripts/woodwind/flute_rise_times.py
 
 The searches cost a cell's speech beyond 25 periods (``flute_embouchure.SPEAK_FREE_CYCLES``,
 after Grobben's 20-25 cycles for a staccato), which pushed the jet's growth up (ALPHA_I_H 0.3 ->

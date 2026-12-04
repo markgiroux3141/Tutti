@@ -12,7 +12,7 @@ diagnosis, every number), then `docs/fable/TRUMPET_LIP_FABLE.md` (Fable 5.2's li
   Rust there (`crates/tutti-woodwind/src/reeds.rs`, edits to `lib.rs` / `python.rs`): don't touch
   main. Merging later: this branch adds one line each to `crates/circuitsim/src/lib.rs`
   (`pub mod brass;`) and `python.rs` (`crate::brass::register(m)?;`), everything else is new files.
-- The worktree's venv is built (`uv run --extra fast --extra listen ...` rebuilds circuitsim after a
+- The worktree's venv is built (`uv run ...` rebuilds circuitsim after a
   Rust edit; plain `uv run` keeps a stale build and `tutti.core.engines` refuses it). Its line endings
   were matched to main's (CLAUDE.md memory: a fresh worktree's CRLF breaks byte-keyed caches).
 - `real instrument samples/` in the worktree is a junction to main's (recordings are untracked).

@@ -1,8 +1,8 @@
 """The embouchure search on the drive axis (docs/woodwind/FLUTE_PLAN.md "The drive search").
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_drive_search.py --measure
+    uv run python scripts/woodwind/flute_drive_search.py --measure
         [--notes 60 ...] [--name d1] [--workers 6]
-    uv run --extra fast --extra listen python scripts/woodwind/flute_drive_search.py --choose [--name d1]
+    uv run python scripts/woodwind/flute_drive_search.py --choose [--name d1]
         [--out PATH] [--tag _x] [--level-weight 1] [--keep-main-from 77] [--strouhal 32000]
         [--vibrato 0.08 0.12]
 

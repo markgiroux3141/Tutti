@@ -8,7 +8,7 @@ on the phrase bench's measure, settle times, ms in a wrong regime). The geometry
 (``clarinet.tune()``'s), nothing cached. Chosen: b 1.05 mm, chimney 6.0 mm
 (``clarinet.LOWER_VENT`` "redesigned").
 
-    uv run --extra fast python scripts/woodwind/clarinet_lower_vent.py 1.05,1.25,1.5 5,6,7.5,9 [measured]
+    uv run python scripts/woodwind/clarinet_lower_vent.py 1.05,1.25,1.5 5,6,7.5,9 [measured]
 
 (a third argument: ``clarinet.GESTURES`` for the attacks, default "smooth").
 """

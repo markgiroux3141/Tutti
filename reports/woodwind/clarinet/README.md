@@ -1,6 +1,6 @@
 # The Bb clarinet played by its fingers and keys: listening guide
 
-From `uv run --extra listen python scripts/woodwind/clarinet_study.py` (docs/woodwind/WOODWIND_PLAN.md, "The
+From `uv run python scripts/woodwind/clarinet_study.py` (docs/woodwind/WOODWIND_PLAN.md, "The
 clarinet"). Every file is at -20 LUFS; `*_plate.wav` is the same through the EMT 140 plate
 (30 %). The sound is the radiated pressure 1 m away (every open hole and the bell as
 monopoles), with no room.

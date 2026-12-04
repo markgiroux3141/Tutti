@@ -9,7 +9,7 @@
    most pulse-like a lip could make) and for Benade's measured loud cup, both through this
    horn's impedance and transfer. No lip can do better than these on this horn.
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_lip_breath.py
+    uv run python scripts/brass/trumpet_lip_breath.py
 
 -> reports/brass/trumpet/fable/breath.json and tables on stdout.
 """

@@ -1,7 +1,7 @@
 """What the player's levers do to the model's tone (docs/fable/FLUTE_TONE_FABLE.md
 "Experiments": the breath's reach into the partials, the lips' inverted colour).
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_levers.py [--notes 67 74 81 86]
+    uv run python scripts/woodwind/flute_levers.py [--notes 67 74 81 86]
 
 Held notes on the main flute's cells (config/woodwind/flute.json; ``--emb`` a search's instead):
 

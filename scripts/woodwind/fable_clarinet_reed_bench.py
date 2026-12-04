@@ -4,7 +4,7 @@ with or without the player's attack of ``fable_clarinet_attack_demo.py`` (the br
 and a clean release). The reed is set through ``air.REED_F_HZ`` / ``air.REED_DAMPING_S`` inside a
 try / finally around each run; nothing in ``air.py`` changes.
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_clarinet_reed_bench.py
+    uv run python scripts/woodwind/fable_clarinet_reed_bench.py
         [--reeds 2500:6000 2500:24000 1800:11300] [--attack 0 1 2] [--audio TAG]
         (--attack: 0 none, 1 the overshoot and the fast release, 2 the overshoot alone)
         -> reports/woodwind/fable/r3b/bench.json (+ <phrase>_<dyn>_<TAG>.wav with --audio, the

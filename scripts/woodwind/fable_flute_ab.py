@@ -1,6 +1,6 @@
 """Short listening A/Bs for the flute's tone (docs/fable/FLUTE_TONE_FABLE.md "Experiments").
 
-    uv run --extra fast --extra listen python scripts/woodwind/fable_flute_ab.py [--only dynamics real]
+    uv run python scripts/woodwind/fable_flute_ab.py [--only dynamics real]
 
 Writes reports/woodwind/fable/flute_tone/ (48 kHz, every segment at the same LUFS, 0.3 s gaps;
 README.md there says what to listen for):
@@ -31,10 +31,10 @@ from scipy import signal
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind import flute as fl  # noqa: E402
 from tutti.woodwind import flute_lab as jetx  # noqa: E402
 from tutti.woodwind import flute_player as fp  # noqa: E402
-from tutti.core import reference as ref  # noqa: E402
 from tutti.woodwind.air import FS_SIM  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "reports" / "woodwind" / "fable" / "flute_tone"

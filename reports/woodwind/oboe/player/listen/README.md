@@ -20,4 +20,4 @@ Listen for: does the crack and recovery sound like a player catching a note, or 
 muscles' motion audible on the held notes (it should only be felt as life, not heard as wobble)?
 
 `listen_Cs4_held_mf_s1_*` are leftovers from a C#4 case that didn't break here (safe to delete).
-Rendered by `uv run --extra fast --extra listen python scripts/woodwind/oboe_player_study.py listen`.
+Rendered by `uv run python scripts/woodwind/oboe_player_study.py listen`.

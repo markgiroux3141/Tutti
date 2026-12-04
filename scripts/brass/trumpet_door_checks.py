@@ -15,7 +15,7 @@ player):
 Per note: on its pitch (10 ms frames within 50 c over its middle 60 %), steady (cycle by cycle,
 trumpet_tension.note_health), its pitch; per line the count of notes off pitch or unsteady.
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_door_checks.py [STEP ...]
+    uv run python scripts/brass/trumpet_door_checks.py [STEP ...]
 
 -> reports/brass/trumpet/door_checks/<step>.json and a .wav per line (-20 LUFS)
 """
@@ -37,13 +37,13 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.core import common  # noqa: E402
-from tutti.performance import align  # noqa: E402
 from tutti.brass import lips
-from tutti.woodwind import study  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
+from tutti.core import common  # noqa: E402
+from tutti.performance import align  # noqa: E402
+from tutti.woodwind import study  # noqa: E402
 
 OUT = ROOT / "reports" / "brass" / "trumpet" / "door_checks"
 FS = 48_000

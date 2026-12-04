@@ -100,7 +100,7 @@ found; the user fetches walled sources), which would separate the source from th
 - Short, isolating, loudness-matched listening files after each step; screen them with the describer first.
 - Walled sources: give the user the URLs, each alone in a code block (PDFs go to `cache/woodwind/sources/oboe/`).
 - Fold results into OBOE_DEPTH_PLAN.md, WOODWIND_PLAN.md and CLAUDE.md as you go. Stop background tasks by their id.
-- Editing `double_reed.py` or `air.py` re-keys the oboe design's caches. After a Rust edit run `uv run --extra fast ...`.
+- Editing `double_reed.py` or `air.py` re-keys the oboe design's caches. After a Rust edit run `uv run ...`.
 - Read harmonics at a refined f0 (`refined_period`, `measured_f0`); compare band shares, not "re h1".
 - `oboe_smoothness.py`'s between-harmonics measure now masks every harmonic below 8 kHz (its first version counted C4's
   h21-h30 as noise). Write patch scripts with the Write tool; `encoding="utf-8"` on every read / write.

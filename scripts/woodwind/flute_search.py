@@ -1,6 +1,6 @@
 """The embouchure search, played over the note before (docs/fable/HANDOFF_FLUTE_ADOPT.md step 3).
 
-    uv run --extra fast --extra listen python scripts/woodwind/flute_search.py [--notes 60 ...] [--reuse]
+    uv run python scripts/woodwind/flute_search.py [--notes 60 ...] [--reuse]
         [--name v9]
 
 ``flute_embouchure.py``'s search chose each cell from silence, held, on h1-h8 and four wide

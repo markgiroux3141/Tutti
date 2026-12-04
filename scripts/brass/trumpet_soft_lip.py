@@ -17,7 +17,7 @@ write-up from one of these steps:
     tone      the held notes' harmonics and bands against Iowa pp / mf
     render    the Air's bars 1-6 at mf and soft, beside URMP's excerpt and the trumpet's lip's
 
-    uv run --extra fast --extra listen python scripts/brass/trumpet_soft_lip.py STEP [STEP ...]
+    uv run python scripts/brass/trumpet_soft_lip.py STEP [STEP ...]
 
 -> reports/brass/trumpet/fable_soft/ (<step>.json; the renders' wav files at -20 LUFS).
 

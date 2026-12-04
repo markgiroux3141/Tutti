@@ -7,10 +7,10 @@ name = "tutti"
 dynamic = ["version"]
 description = "Orchestral instruments simulated from their physics, played by modelled players"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
-    "numpy>=1.26",
-    "scipy>=1.11",
+    "numpy>=2.5.4",
+    "scipy>=1.18.1",
     "soundfile>=0.12",
     "matplotlib>=3.8",
     "pyloudnorm>=0.1",
@@ -41,7 +41,7 @@ addopts = "-ra --import-mode=importlib"
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]

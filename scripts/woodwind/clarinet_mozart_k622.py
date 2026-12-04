@@ -6,7 +6,7 @@
 - II, bars 43-51: the Adagio's descent into the low register and the leaps back up;
 - II, bars 92-98: the Adagio's close, a trill on the clarion's top and the cadence below.
 
-    uv run --extra listen python scripts/woodwind/clarinet_mozart_k622.py [--only TAKE ...]
+    uv run python scripts/woodwind/clarinet_mozart_k622.py [--only TAKE ...]
 
 **The instrument is a Bb clarinet, the part is for clarinet in A: it is played as written**
 (the user's call, 2026-11-30: don't force one clarinet to play like the other). Written C5 is

@@ -4,15 +4,15 @@ Nothing in the engine changes: every probe drives ``oboe_design.simulate`` (Rust
 ``depth.double.run`` through per-sample controls the engines already have. Results in
 ``reports/woodwind/oboe_darkness/`` (README.md there: the tables and the listening guide).
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_darkness.py bands
-    uv run --extra fast python scripts/woodwind/oboe_darkness.py morph [--notes A#3 ...] [--tube strasser]
-    uv run --extra fast python scripts/woodwind/oboe_darkness.py frontier [--notes A#3 ...]
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_darkness.py settled
-    uv run --extra fast python scripts/woodwind/oboe_darkness.py census [--note A#3] [--n 240]
-    uv run --extra fast python scripts/woodwind/oboe_darkness.py cone [--note A#3] [--sets sourced ...]
-    uv run --extra fast python scripts/woodwind/oboe_darkness.py closing
-    uv run --extra fast --with pymupdf python scripts/woodwind/oboe_darkness.py fig7
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_darkness.py listen
+    uv run python scripts/woodwind/oboe_darkness.py bands
+    uv run python scripts/woodwind/oboe_darkness.py morph [--notes A#3 ...] [--tube strasser]
+    uv run python scripts/woodwind/oboe_darkness.py frontier [--notes A#3 ...]
+    uv run python scripts/woodwind/oboe_darkness.py settled
+    uv run python scripts/woodwind/oboe_darkness.py census [--note A#3] [--n 240]
+    uv run python scripts/woodwind/oboe_darkness.py cone [--note A#3] [--sets sourced ...]
+    uv run python scripts/woodwind/oboe_darkness.py closing
+    uv run --with pymupdf python scripts/woodwind/oboe_darkness.py fig7
+    uv run python scripts/woodwind/oboe_darkness.py listen
 
 - ``bands``: the main oboe's mf beside Iowa's pp / mf / ff, the harmonics' power per band (read
   per 64 ms frame) and the level: whose dynamic is the model's mf?

@@ -2,7 +2,7 @@
 (``Oboe.reed_opens``), the pitch pulled back with the lips (or the tube re-fitted), every step
 screened the same way before the user listens.
 
-    uv run --extra fast --extra listen python scripts/woodwind/oboe_option1.py screen --name NAME
+    uv run python scripts/woodwind/oboe_option1.py screen --name NAME
         [--config PATH] [--open M2] [--seeds 1 2] [--notes A#3 ...]
         -> reports/woodwind/oboe/option1/<NAME>.json
 

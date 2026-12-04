@@ -1,8 +1,8 @@
 """The flute's first notes (docs/woodwind/FLUTE_PLAN.md): which register each fingering speaks in at the
 median player's settings, its pitch, and its tone against the Iowa MIS flute.
 
-    uv run --extra listen python scripts/woodwind/flute_study.py --survey   # every chart note -> survey.json
-    uv run --extra listen python scripts/woodwind/flute_study.py --ab       # model vs Iowa mf, LUFS-matched
+    uv run python scripts/woodwind/flute_study.py --survey   # every chart note -> survey.json
+    uv run python scripts/woodwind/flute_study.py --ab       # model vs Iowa mf, LUFS-matched
 
 Writes reports/woodwind/flute/ (README the listening guide). Notes run in parallel, each its
 own process (pin BLAS: OPENBLAS_NUM_THREADS=1 when the machine is busy).
@@ -18,9 +18,9 @@ from pathlib import Path
 
 import numpy as np
 
+from tutti.core import reference as ref
 from tutti.woodwind import flute as fl
 from tutti.woodwind import jet
-from tutti.core import reference as ref
 from tutti.woodwind.air import FS_SIM, hz
 
 OUT = Path(__file__).resolve().parents[2] / "reports" / "woodwind" / "flute"
