@@ -96,6 +96,9 @@ imports `tutti.woodwind.fable.jetx`, which was deleted upstream in 2792fbf4.
   excerpts) and the Ode, and for the violin the Méditation with Elman's slides, the Air
   (`air_defaults`, `air_rules_white`), Vivaldi's Winter (tremolo, double stops, trills,
   portato) and the Bach Preludio.
+- Added the same day: the oboe darkness study's 98 listening files
+  (`reports/woodwind/oboe_darkness/listen/`, 20 MB), still owed the user's ear
+  (docs/fable/OBOE_DARKNESS_FINDINGS.md).
 
 ## Caches keyed on code
 
