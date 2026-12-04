@@ -1,5 +1,5 @@
 {
- "about": "the trumpet's tables on the door lip (scripts/trumpet_door_fit.py; docs/TRUMPET_PLAN.md, The door lip adopted)",
+ "about": "the trumpet's tables on the door lip (scripts/brass/trumpet_door_fit.py; docs/brass/TRUMPET_PLAN.md, The door lip adopted)",
  "lip": {
   "mu": 9.090909090909092,
   "q": 4.0,

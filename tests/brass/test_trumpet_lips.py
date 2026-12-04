@@ -146,7 +146,7 @@ def test_the_trumpets_lip_is_fables_prototype():
 
     from tutti.brass import trumpet_lab
 
-    path = Path(__file__).resolve().parents[2] / "scripts" / "trumpet_lip2d_study.py"
+    path = Path(__file__).resolve().parents[2] / "scripts" / "brass" / "trumpet_lip2d_study.py"
     spec = importlib.util.spec_from_file_location("lip2d", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

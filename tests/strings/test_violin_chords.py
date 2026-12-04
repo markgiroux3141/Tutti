@@ -14,7 +14,7 @@ from tutti.strings.violin import violin as vn
 from tutti.woodwind.air import Event
 
 FS = en.FS_SIM
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "strings"))
 
 
 def test_the_score_reads_a_chord_and_the_schedule_plays_every_note():

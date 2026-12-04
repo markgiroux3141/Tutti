@@ -535,9 +535,11 @@ def rewrite_py(
             text,
         )
     if new_rel.startswith(("scripts/", "tests/")) and fam:
+        # performance's tests import the flute's scripts
+        home = "woodwind" if fam == "performance" else fam
         text = re.sub(
-            r'\b(ROOT|REPO|root) / "scripts"(?! / "(?:woodwind|brass|strings|voice)")',
-            rf'\1 / "scripts" / "{fam}"',
+            r'/ "scripts"(?! / "(?:woodwind|brass|strings|voice)")',
+            f'/ "scripts" / "{home}"',
             text,
         )
     return text

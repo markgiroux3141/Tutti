@@ -48,7 +48,7 @@ def test_the_reader_reads_pitches_lengths_ties_slurs_and_the_upbeat():
 
 @pytest.mark.skipif(not LY.exists(), reason="the Mutopia score isn't downloaded")
 def test_the_sarabande_reads_as_the_passage_script_wrote_it():
-    sys.path.insert(0, str(ROOT / "scripts" / "performance"))
+    sys.path.insert(0, str(ROOT / "scripts" / "woodwind"))
     import flute_sarabande as fs
 
     mv = score.lilypond_movements(LY.read_text(encoding="utf-8"))["sarabande"]

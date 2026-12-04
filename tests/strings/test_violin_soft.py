@@ -69,7 +69,7 @@ def test_a_soft_attack_speaks_within_guettlers_limit() -> None:
     import sys
     from pathlib import Path
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "strings"))
     import violin_soft as vsft
 
     held = vsft._attack_run(1 / 5.5, 0.5, 0.12, "held", 0)

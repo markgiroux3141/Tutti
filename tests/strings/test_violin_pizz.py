@@ -188,7 +188,7 @@ def test_the_scores_pizz_and_arco_become_the_players_spans():
     import sys
     from pathlib import Path
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "strings"))
     import violin_meditation as vm
 
     notes = [
