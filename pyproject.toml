@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tutti"
+dynamic = ["version"]
+description = "Orchestral instruments simulated from their physics, played by modelled players"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "matplotlib>=3.8",
+    "pyloudnorm>=0.1",
+    "mido>=1.3",
+    "pyyaml>=6.0",
+    # The Rust engines (crates/tutti-py, built by maturin: needs cargo).
+    "tutti-engines",
+]
+
+[project.optional-dependencies]
+digitize = ["pymupdf"]   # scripts that read curves out of papers' PDFs
+
+[tool.uv.sources]
+tutti-engines = { path = "crates/tutti-py" }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.hatch.version]
+path = "tutti/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tutti"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]

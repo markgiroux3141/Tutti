@@ -1,0 +1,257 @@
+//! `tutti_engines`: the engine crates' time loops for the Python references. Each function
+//! takes a model built by its Python reference as JSON plus per-sample arrays, runs the loop
+//! with the GIL released and returns numpy arrays. (Moved from VST Experiments' circuitsim:
+//! its `python.rs` and `brass.rs`'s `py` module, unchanged but for the crate paths.)
+
+use numpy::{IntoPyArray, PyReadonlyArray1};
+use pyo3::exceptions::PyValueError;
+use pyo3::prelude::*;
+use tutti_brass::brass;
+use tutti_woodwind::{flute, reeds};
+
+/// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
+const SOURCE_HASH: &str = env!("TUTTI_SOURCE_HASH");
+
+fn invalid(e: impl std::fmt::Display) -> PyErr {
+    PyValueError::new_err(e.to_string())
+}
+
+/// The flute's time loop (`flute.rs`'s `run`; `tutti/woodwind/jet.py`'s `simulate` builds
+/// `model`, a `flute::FluteModel` as JSON, and the inputs). `per_sample` holds the
+/// per-sample inputs stacked in the order pm, wj, hj, y0, rw, face, turb, nz, nzt, nf, jd (11 x
+/// n, row-major); `drive` empty or n; `hole_row` the lift state per sample, `hole_table` the
+/// states' l_out, g_rad, k_hole, r_gap stacked (4 x rows x nh). Returns (emb, holes, foot, win,
+/// v, eta, uj, front), holes n x nh row-major. Releases the GIL.
+#[pyfunction]
+fn flute_run<'py>(
+    py: Python<'py>,
+    model: &str,
+    per_sample: PyReadonlyArray1<'py, f64>,
+    drive: PyReadonlyArray1<'py, f64>,
+    hole_row: PyReadonlyArray1<'py, u32>,
+    hole_table: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let m: flute::FluteModel =
+        serde_json::from_str(model).map_err(|e| invalid(format!("flute_run: {e}")))?;
+    m.check().map_err(invalid)?;
+    let ps = per_sample.as_slice().map_err(invalid)?;
+    let dr = drive.as_slice().map_err(invalid)?;
+    let hr = hole_row.as_slice().map_err(invalid)?;
+    let ht = hole_table.as_slice().map_err(invalid)?;
+    let n = hr.len();
+    if ps.len() != 11 * n || !(dr.is_empty() || dr.len() == n) || ht.len() % (4 * m.nh.max(1)) != 0
+    {
+        return Err(invalid("flute_run: inputs don't match"));
+    }
+    let rows = ht.len() / (4 * m.nh.max(1));
+    if hr.iter().any(|&r| r as usize >= rows) {
+        return Err(invalid("flute_run: a hole row past the table"));
+    }
+    let col = |k: usize| &ps[k * n..(k + 1) * n];
+    let t = rows * m.nh;
+    let inp = flute::FluteInputs {
+        pm: col(0),
+        wj: col(1),
+        hj: col(2),
+        y0: col(3),
+        rw: col(4),
+        face: col(5),
+        turb: col(6),
+        nz: col(7),
+        nzt: col(8),
+        nf: col(9),
+        jd: col(10),
+        drive: dr,
+        hole_row: hr,
+        l_out: &ht[..t],
+        g_rad: &ht[t..2 * t],
+        k_hole: &ht[2 * t..3 * t],
+        r_gap: &ht[3 * t..4 * t],
+    };
+    let o = py.detach(|| flute::run(&m, &inp));
+    Ok((
+        o.emb.into_pyarray(py),
+        o.holes.into_pyarray(py),
+        o.foot.into_pyarray(py),
+        o.win.into_pyarray(py),
+        o.v.into_pyarray(py),
+        o.eta.into_pyarray(py),
+        o.uj.into_pyarray(py),
+        o.front.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+fn reed_outputs<'py>(py: Python<'py>, o: reeds::Outputs) -> PyResult<Bound<'py, PyAny>> {
+    Ok((
+        o.holes.into_pyarray(py),
+        o.bell.into_pyarray(py),
+        o.mouthpiece.into_pyarray(py),
+        o.reed.into_pyarray(py),
+        o.extra.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// The single reed's time loop (`reeds.rs`'s `run_single`; `tutti/woodwind/reed_rust.py`
+/// builds `model`, a `reeds::SingleReed` as JSON, from `air.simulate`'s grid). `area` is the
+/// holes' open areas, n x nh row-major. Returns (holes n x nh, bell, mouthpiece, reed, mouth: the
+/// tract's mouth pressure, empty without a tract). Releases the GIL.
+#[pyfunction]
+fn single_reed_run<'py>(
+    py: Python<'py>,
+    model: &str,
+    mouth: PyReadonlyArray1<'py, f64>,
+    tongue: PyReadonlyArray1<'py, f64>,
+    area: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let r: reeds::SingleReed =
+        serde_json::from_str(model).map_err(|e| invalid(format!("single_reed_run: {e}")))?;
+    r.tube.check().map_err(invalid)?;
+    if let Some(t) = &r.tract {
+        t.check(r.tube.nk).map_err(invalid)?;
+    }
+    let (mo, tg, ar) = (
+        mouth.as_slice().map_err(invalid)?,
+        tongue.as_slice().map_err(invalid)?,
+        area.as_slice().map_err(invalid)?,
+    );
+    if tg.len() != mo.len() || ar.len() != mo.len() * r.tube.nh {
+        return Err(invalid("single_reed_run: inputs don't match"));
+    }
+    let o = py.detach(|| reeds::run_single(&r, mo, tg, ar));
+    reed_outputs(py, o)
+}
+
+/// The double reed's time loop (`reeds.rs`'s `run_double`; built by
+/// `tutti/woodwind/reed_rust.py` from `double_reed.simulate`'s grid). Per sample: the mouth
+/// pressure, the tongue, the reed's w_r^2, rest area S0, damping and closure smoothing, and
+/// optionally its area stiffness `k_s` (None: the model's); `area` n x nh. Returns (holes, bell,
+/// mouthpiece, flow area, flow). Releases the GIL.
+#[pyfunction]
+#[pyo3(signature = (model, mouth, tongue, area, w2, s0, damping, smooth, k_s=None))]
+#[allow(clippy::too_many_arguments)]
+fn double_reed_run<'py>(
+    py: Python<'py>,
+    model: &str,
+    mouth: PyReadonlyArray1<'py, f64>,
+    tongue: PyReadonlyArray1<'py, f64>,
+    area: PyReadonlyArray1<'py, f64>,
+    w2: PyReadonlyArray1<'py, f64>,
+    s0: PyReadonlyArray1<'py, f64>,
+    damping: PyReadonlyArray1<'py, f64>,
+    smooth: PyReadonlyArray1<'py, f64>,
+    k_s: Option<PyReadonlyArray1<'py, f64>>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let r: reeds::DoubleReed =
+        serde_json::from_str(model).map_err(|e| invalid(format!("double_reed_run: {e}")))?;
+    r.tube.check().map_err(invalid)?;
+    let inp = reeds::DoubleInputs {
+        mouth: mouth.as_slice().map_err(invalid)?,
+        tongue: tongue.as_slice().map_err(invalid)?,
+        area: area.as_slice().map_err(invalid)?,
+        w2: w2.as_slice().map_err(invalid)?,
+        s0: s0.as_slice().map_err(invalid)?,
+        damping: damping.as_slice().map_err(invalid)?,
+        smooth: smooth.as_slice().map_err(invalid)?,
+        k_s: match &k_s {
+            Some(k) => Some(k.as_slice().map_err(invalid)?),
+            None => None,
+        },
+    };
+    let n = inp.mouth.len();
+    if [inp.tongue, inp.w2, inp.s0, inp.damping, inp.smooth]
+        .iter()
+        .any(|a| a.len() != n)
+        || inp.k_s.is_some_and(|k| k.len() != n)
+        || inp.area.len() != n * r.tube.nh
+    {
+        return Err(invalid("double_reed_run: inputs don't match"));
+    }
+    let o = py.detach(|| reeds::run_double(&r, &inp));
+    reed_outputs(py, o)
+}
+
+/// The brass time loop (`brass.rs`'s `run`; `tutti/brass/lips.py` builds `model`, a
+/// `brass::BrassModel` as JSON). `per_sample` holds pm, tongue, lip_hz stacked (3 x n);
+/// `port_mass`, `port_k`, `shut` are n x ports, row-major. Returns (bell, mouthpiece, lips, h,
+/// flow, swing). Releases the GIL.
+#[pyfunction]
+fn brass_run<'py>(
+    py: Python<'py>,
+    model: &str,
+    per_sample: PyReadonlyArray1<'py, f64>,
+    port_mass: PyReadonlyArray1<'py, f64>,
+    port_k: PyReadonlyArray1<'py, f64>,
+    shut: PyReadonlyArray1<'py, u8>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let m: brass::BrassModel =
+        serde_json::from_str(model).map_err(|e| invalid(format!("brass_run: {e}")))?;
+    m.check().map_err(invalid)?;
+    let ps = per_sample.as_slice().map_err(invalid)?;
+    let pmass = port_mass.as_slice().map_err(invalid)?;
+    let pk = port_k.as_slice().map_err(invalid)?;
+    let sh = shut.as_slice().map_err(invalid)?;
+    if ps.len() % 3 != 0 {
+        return Err(invalid("brass_run: per_sample isn't 3 x n"));
+    }
+    let n = ps.len() / 3;
+    let np = m.pc.len();
+    if pmass.len() != n * np || pk.len() != n * np || sh.len() != n * np {
+        return Err(invalid("brass_run: port arrays don't match"));
+    }
+    let inp = brass::BrassInputs {
+        pm: &ps[..n],
+        tongue: &ps[n..2 * n],
+        lip_hz: &ps[2 * n..],
+        port_mass: pmass,
+        port_k: pk,
+        shut: sh,
+    };
+    let o = py.detach(|| brass::run(&m, &inp));
+    Ok((
+        o.bell.into_pyarray(py),
+        o.mouthpiece.into_pyarray(py),
+        o.lips.into_pyarray(py),
+        o.h.into_pyarray(py),
+        o.flow.into_pyarray(py),
+        o.swing.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// `steepen.tube` in Rust (`brass.rs`'s `tube_run`; `model` a `brass::TubeModel` as JSON).
+/// Returns the probes' pressures, probes x steps flattened. Releases the GIL.
+#[pyfunction]
+fn brass_tube<'py>(
+    py: Python<'py>,
+    model: &str,
+    drive: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, numpy::PyArray1<f64>>> {
+    let m: brass::TubeModel =
+        serde_json::from_str(model).map_err(|e| invalid(format!("brass_tube: {e}")))?;
+    if m.kp.len() != m.n + 1 || m.probes.iter().any(|&j| j > m.n) {
+        return Err(invalid("brass_tube: arrays don't match"));
+    }
+    if let Some(st) = &m.steep {
+        st.check(m.n + 1, m.n).map_err(invalid)?;
+    }
+    let d = drive.as_slice().map_err(invalid)?.to_vec();
+    let o = py.detach(|| brass::tube_run(&m, &d));
+    Ok(o.into_pyarray(py))
+}
+
+#[pymodule]
+fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add("__version__", env!("CARGO_PKG_VERSION"))?;
+    m.add("SOURCE_HASH", SOURCE_HASH)?;
+    m.add_function(wrap_pyfunction!(flute_run, m)?)?;
+    m.add_function(wrap_pyfunction!(single_reed_run, m)?)?;
+    m.add_function(wrap_pyfunction!(double_reed_run, m)?)?;
+    m.add_function(wrap_pyfunction!(brass_run, m)?)?;
+    m.add_function(wrap_pyfunction!(brass_tube, m)?)?;
+    Ok(())
+}

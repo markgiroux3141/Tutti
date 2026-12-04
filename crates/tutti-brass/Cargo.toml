@@ -1,0 +1,10 @@
+[package]
+name = "tutti-brass"
+version = "0.1.0"
+description = "The brass time loop (lips, branched bore, valves) and the steepening tube"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true

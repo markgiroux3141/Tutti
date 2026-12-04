@@ -1,0 +1,10 @@
+[package]
+name = "tutti-woodwind"
+version = "0.1.0"
+description = "The woodwinds' time loops: the single and double reeds (reeds.rs), the flute's jet (flute.rs)"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true

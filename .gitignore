@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Rust
+target/
+
+# Caches: fits (minutes to hours to redo, keyed by the code), papers (copyrighted), scratch
+cache/
+
+# Reference recordings (third-party: Iowa MIS, Philharmonia, URMP, ...; copied by hand, never committed)
+real instrument samples/
+
+# Renders: regenerated from (code, settings, seed). JSON summaries and READMEs are kept; report
+# plots stay local (the 2,000 imported ones were mostly spectrograms of superseded takes; they
+# are in VST Experiments' history). `git add -f` a plot a README needs to show.
+reports/**/*.png
+*.wav
+*.mp3
+*.flac
+reports/**/*.log
+reports/**/*_signals.npz
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

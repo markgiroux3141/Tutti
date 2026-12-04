@@ -1,0 +1,62 @@
+# Docs
+
+Plans carry their own "Status" sections, newest last; read the plan's status before its body.
+Handoffs are briefs for the next session (or for Claude Fable in `fable/`). The findings files
+are Fable's answers.
+
+- [ARCHITECTURE.md](ARCHITECTURE.md): layout, families, the Python-to-Rust path.
+
+## Woodwind
+
+- [WOODWIND_PLAN.md](woodwind/WOODWIND_PLAN.md): the chalumeau, clarinet and oboe, played by
+  their fingers; the reeds' engine, loudness, dynamics, the phrase bench, listening tools.
+- [CLARINET_DEPTH_PLAN.md](woodwind/CLARINET_DEPTH_PLAN.md) (+
+  [handoff](woodwind/CLARINET_DEPTH_HANDOFF.md)): the clarinet taken apart and put back
+  together (D0-D8).
+- [CLARINET_MEASUREMENTS_PLAN.md](woodwind/CLARINET_MEASUREMENTS_PLAN.md): measuring the user's
+  own clarinet and mouth at home (CM0-CM17).
+- [OBOE_DEPTH_PLAN.md](woodwind/OBOE_DEPTH_PLAN.md): the oboe by the same ladder; its handoffs
+  `OBOE_*_HANDOFF.md` record each step (reed physics, radiation, source, lips, contact sweep);
+  the open question, why real oboes are darker, is with Fable
+  ([HANDOFF_OBOE_DARKNESS.md](fable/HANDOFF_OBOE_DARKNESS.md),
+  [findings](fable/OBOE_DARKNESS_FINDINGS.md)).
+- [LISTENING_PLAYER_HANDOFF.md](woodwind/LISTENING_PLAYER_HANDOFF.md),
+  [\_2](woodwind/LISTENING_PLAYER_HANDOFF_2.md): a player who listens and corrects.
+- [DIFFERENTIABLE_TUNING_PLAN.md](woodwind/DIFFERENTIABLE_TUNING_PLAN.md): tuning on regimes
+  (harmonic balance), not renders.
+- [FLUTE_PLAN.md](woodwind/FLUTE_PLAN.md): the Pearl PF-661 and its jet, the measured player.
+
+## Brass
+
+- [TRUMPET_PLAN.md](brass/TRUMPET_PLAN.md) (+ [handoff](brass/TRUMPET_HANDOFF.md)): the
+  trumpet's lips, bell BEM, player and slurs.
+- [BRASS_PLAN.md](brass/BRASS_PLAN.md): what the brass still lacks (BR0-BR9); the tuba is in
+  WOODWIND_PLAN.md's "The tuba".
+
+## Strings
+
+- [VIOLIN_PLAN.md](strings/VIOLIN_PLAN.md) (+ [handoff](strings/VIOLIN_HANDOFF.md),
+  [soft playing](strings/VIOLIN_SOFT_HANDOFF.md)).
+- [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass (nothing built).
+- [HARP_PLAN.md](strings/HARP_PLAN.md): the concert pedal harp (nothing built).
+
+## Voice
+
+- [VOICE_PLAN.md](voice/VOICE_PLAN.md): speech and singing (parked 2026-11-30).
+
+## Orchestration
+
+- [ORCHESTRATION_PLAN.md](orchestration/ORCHESTRATION_PLAN.md): scores that say how an
+  instrument is played; [mockups](orchestration/mockups/index.html).
+- [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
+- [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
+
+## The port
+
+- [port/PORT_MANIFEST.md](port/PORT_MANIFEST.md): what came from VST Experiments, what stayed,
+  what was changed by hand.
+- [port/ORCHESTRA_REPO_PLAN.md](port/ORCHESTRA_REPO_PLAN.md): the plan for this repo (OS0-OS9),
+  including the later import of the room, the mic / preamp chains and the binaural head.
+
+Paths in these docs written as `varimu/...` (that weren't instrument code) refer to
+VST Experiments at afe9c421, where the circuits, rooms and mics still live.

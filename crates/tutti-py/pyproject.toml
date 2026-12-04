@@ -1,0 +1,27 @@
+[build-system]
+requires = ["maturin>=1.15,<2"]
+build-backend = "maturin"
+
+[project]
+name = "tutti-engines"
+description = "tutti's instrument engines in Rust (PyO3)"
+requires-python = ">=3.11"
+dynamic = ["version"]
+
+[tool.maturin]
+module-name = "tutti_engines"
+
+[tool.uv]
+# uv rebuilds this path dependency only when one of these changes (default: pyproject.toml);
+# the same files build.rs hashes into SOURCE_HASH (tutti/core/engines.py checks it).
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "build.rs" },
+    { file = "src/**/*.rs" },
+    { file = "../../Cargo.toml" },
+    { file = "../tutti-woodwind/Cargo.toml" },
+    { file = "../tutti-woodwind/src/**/*.rs" },
+    { file = "../tutti-brass/Cargo.toml" },
+    { file = "../tutti-brass/src/**/*.rs" },
+]

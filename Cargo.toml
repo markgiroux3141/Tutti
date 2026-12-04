@@ -1,0 +1,19 @@
+# Rust workspace. The instruments' engines, ported from their Python references one at a time
+# (docs/ARCHITECTURE.md): each family a crate (tutti-woodwind, tutti-brass, later
+# tutti-strings, ...), pure Rust without Python; tutti-py the one Python binding over them.
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: parse floats with correct rounding, so the models' JSON survives bit for bit.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[profile.test]
+opt-level = 3

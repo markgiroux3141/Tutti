@@ -1,0 +1,13 @@
+# Text is LF in the repo and in every checkout: several caches are keyed on source bytes
+# (tutti/woodwind/chalumeau.py's source_key, the tuba's and the bell's syntax-tree keys), so a
+# CRLF checkout would miss every fit cached by an LF one.
+* text=auto eol=lf
+*.wav binary
+*.npy binary
+*.npz binary
+*.png binary
+*.pdf binary
+*.mxl binary
+*.aiff binary
+*.mp3 binary
+*.flac binary

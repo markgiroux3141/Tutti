@@ -1,0 +1,101 @@
+# CLAUDE.md
+
+Tutti: orchestral instruments simulated from their physics, played by modelled players. Read
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the layout and [docs/README.md](docs/README.md)
+for the plans. Each instrument's plan has a "Status" section; read it before working on that
+instrument.
+
+The instruments came from VST Experiments
+(`D:\Claude Code Projects\VST Experiments`, github.com/markgiroux3141/VST-Experiments) at
+afe9c421, on 2026-12-04, without history: [docs/port/PORT_MANIFEST.md](docs/port/PORT_MANIFEST.md).
+That repo keeps the circuits, the room engine, the mic / preamp chains and the binaural head.
+They are ported here later, by snapshot (docs/port/ORCHESTRA_REPO_PLAN.md OS2-OS3). Gear is
+built there and imported; the instruments are maintained only here.
+
+## Where things stand (2026-12-04)
+
+- **Clarinet** (`tutti/woodwind/clarinet.py`): the designed Y250 (four switched register vents)
+  with Dalmont's embouchure, the lay's roll and players' pressures; K. 622 508 of 508 in tune.
+  Open: the squeak's player fix, written B4's vent, the breath taper by ear
+  (docs/woodwind/CLARINET_DEPTH_PLAN.md).
+- **Oboe** (`oboe_design.main_oboe()`, `config/woodwind/oboe.json`): the designed oboe with
+  per-note reed openings (Option 1). Open: why real oboes are 10-20 dB darker, with Fable
+  (docs/fable/HANDOFF_OBOE_DARKNESS.md, OBOE_DARKNESS_FINDINGS.md).
+- **Flute** (`flute.main_flute()`, `config/woodwind/flute.json`): the PF-661's jet, the drive
+  search's candidate, the measured player (Sarabande / Bourrée). Open: the top's soft octave
+  leaps, C6-D6 hiss, note endings (docs/woodwind/FLUTE_PLAN.md).
+- **Trumpet** (`tutti/brass/trumpet*.py`, `config/brass/trumpet.json`): the wider door lip, bell
+  BEM, player, upward slurs, the third slide (docs/brass/TRUMPET_PLAN.md).
+- **Tuba**: fitted to the BE994's impedance; the one-mode lip's faults are open
+  (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md).
+- **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
+  (docs/strings/VIOLIN_HANDOFF.md).
+- **Voice**: parked by the user (docs/voice/VOICE_PLAN.md).
+- **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
+  pedal harp (docs/strings/HARP_PLAN.md), a bassoon, the orchestration suite, scores, conducting
+  (docs/orchestration/).
+
+## Commands
+
+```sh
+uv sync                                   # Python env + the Rust engines (maturin; needs cargo)
+uv run pytest tests/woodwind/test_clarinet.py      # targeted tests per change (the full suite re-fits)
+uv run ruff check . && uv run ruff format --check .
+cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check
+uv run python scripts/woodwind/clarinet_mozart_k622.py --help   # scripts: scripts/<family>/
+```
+
+- `uv run` syncs first, so it rebuilds `tutti_engines` after a Rust edit (`crates/tutti-py`'s
+  cache-keys). A stale build can't slip through: `tutti.core.engines.check_build()` compares
+  `tutti_engines.SOURCE_HASH` with the tree.
+- `uv sync` is exact: it removes extras you don't name (`--extra digitize` for the PDF
+  digitizers).
+- Windows file locks: stop any Python that imported `tutti_engines` before syncing.
+- `CARGO_BUILD_JOBS=6` keeps the desktop responsive.
+
+## Hard rules
+
+- **Never present invented values as data.** Prefer a measurement, a paper or a maker's figure.
+  Web sources and model knowledge are OK to keep moving, but every value carries a source: the
+  paper, `web: <url>`, `design: optimized (...)`, or `provisional: model knowledge (...)`.
+- **Replicate, then relax.** Use real sources where they exist. Fill gaps by sweeps or fits
+  inside physical ranges, judged on several checks against real players, not one. The replica
+  stays the reference.
+- **Check against reality before calling a mechanism done.** Self-agreement isn't validation.
+  The anchors are Iowa MIS, URMP, Philharmonia and the papers. Whole notes are judged, not
+  attacks (flips, wobble, breaks inside notes).
+- **Reproducibility.** Every result is reproducible from (code, settings, seed). All randomness
+  goes through `tutti.core.common.rng(seed, name)`, per item.
+- **Loudness lies.** Every listening comparison is loudness-matched (renders at -20 LUFS).
+- **Players learn rules, not recordings.** Measured principles that apply to any piece; a
+  recording is a reference, never a template.
+- **Every engine ported to Rust keeps its Python reference** and a test that they agree.
+
+## Conventions
+
+- SI units in code; put the unit in the name where it isn't obvious (`_s`, `_hz`, `_pa`, `_m`).
+- Sketch outputs are 48 kHz (`core.common.FS`); engines run at their own rate (`FS_SIM`).
+- Listening files are invented phrases that isolate the symptom; repertoire tests the whole.
+  Test pieces serve the instrument (the Bb clarinet plays as written, never forced to act as an A).
+- Screen renders with `tutti/woodwind/describe.py` / `audit.py` before the user listens; the ear is
+  final.
+- A fix heard as better becomes the default. Delete the worse renders; keep no opt-in for the old.
+- Hard problems: cheap checks and Rust sweeps first, then a `docs/fable/` handoff with a
+  paste-ready prompt.
+- Ports of offline instruments to Rust are the user's call, one instrument at a time.
+
+## Gotchas
+
+- **Caches keyed on code.** `chalumeau.source_key` (the clarinet's, the trumpet's, the tuba's,
+  the oboe's tunings), `tuba._code_key`, `bell`, `lip_soft`, `radiation` hash source bytes or
+  syntax trees. Editing `air.py`, `brass.py`, `clarinet.py`, `oboe.py`, `double_reed.py`, ...
+  re-fits on next use (minutes to ~40 min each). Batch such edits, and estimate a run's time
+  from measured rates before calling it quick.
+- **LF only** (`.gitattributes`): a CRLF checkout misses every byte-keyed cache.
+- **`$VARIMU_OBOE`, `$VARIMU_FLUTE`, `$VARIMU_TRUMPET`, `$VARIMU_OBOE_CLOSURE`,
+  `$VARIMU_OBOE_HOLE_VISCOUS`** keep their old names (the docs' commands use them).
+- Write patch scripts with the Write tool, not Bash heredocs (the shell collapses `\\`), never
+  `python -c "..."` with backticks, and always `encoding="utf-8"` in `read_text` / `write_text`.
+- Never run `ruff --fix` / `ruff format` on a `$VAR` file list set after a step that can fail.
+  Empty means the whole repo.
+- Pin BLAS to one thread (`OPENBLAS_NUM_THREADS=1`) when another job saturates the cores.
