@@ -1,0 +1,9 @@
+device: "five Howarth S10 student oboes (African blackwood, one manufacturing run: K619, K853, K855, K856, K862), Bb3 fingering"
+curve: "Fig. 10: input impedance magnitude (MOhm, linear) against frequency, 0-2.5 kHz, measured with BIAS through a bespoke coupler: a blank staple (the cane removed) and a 253 mm3 volume (the reed's) between the BIAS head and the staple's tip"
+document: "A. Mamou-Mani, D. B. Sharp, T. Meurisse and W. Ring, Investigating the consistency of woodwind instrument manufacturing by comparing five nominally identical oboes, J. Acoust. Soc. Am. 131 (1), 728-736 (2012), doi:10.1121/1.3651088; the accepted manuscript (41 pages, Fig. 10 on p. 23)"
+scan_source: "user-supplied PDF (cache/woodwind/sources/oboe/mamou-mani_2012_five_oboes_consistency.pdf)"
+read_by: "Claude (Opus 5.5), by eye from the page rendered at 2x, 2026-12-05"
+values: "the peaks' tops, the five curves' common value (they differ by under 15 MOhm at the first peak, 5-15 % at the second and third)"
+estimated_error: "about +-10 MOhm (+-0.5 dB at 200 MOhm) and +-10 Hz"
+files: ["mamou_mani_2012_fig10_peaks.csv"]
+notes: "Iowa's oboe is a Howarth too (an S5). Only Figs. 3, 7, 8 (F6, alt F6, E5) and 10 (Bb3) show curves; Figs. 4 and 9 scatter the first peak's deviations for all 32 notes."

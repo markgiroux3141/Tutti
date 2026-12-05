@@ -1,0 +1,11 @@
+device: "a Strasser oboe (the one whose bore and holes are Tables III-IV), no reed; measured by A. H. Benade in 1970 with an impedance head (Plitnik & Strong, Sec. III)"
+curve: "Figs. 4-9, the upper (Experimental) panels: relative input impedance level (dB, arbitrary reference) against frequency, 0-3 kHz, for B3, C4, D4, E4, F4, G4"
+document: "G. R. Plitnik and W. J. Strong, Numerical method for calculating input impedances of the oboe, J. Acoust. Soc. Am. 65 (3), 816-825 (1979)"
+url: "web: https://physics.byu.edu/docs/publication/1526"
+scan_sha256: "62be2503e903d4ef38036e5508412edeb41ccb87d9f575ba35d9733d6f0b94e1"
+digitized_with: "scripts/woodwind/oboe_low_body.py ps (pages rendered at 4x with pymupdf, each panel deskewed; the grid lines give the axes; per pixel column the line's top and bottom pixel)"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: "2026-12-05"
+estimated_error: "the line is about 1 dB thick: upper_db reads a peak about 0.5 dB high, lower_db a dip about 0.5 dB low; a scanned print (slightly skewed), +-1 dB and +-15 Hz"
+files: ["plitnik_strong_1979_measured.csv"]
+notes: "the dB reference is arbitrary: use the curves' shape (peak heights re the strongest peak, peak to dip). The lower (Calculated) panels are the authors' model, not digitized."

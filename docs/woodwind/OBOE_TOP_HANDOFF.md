@@ -46,6 +46,30 @@ The aim is to get the user an intuition first, then a fix. Nothing here is adopt
   10 kHz. The 3D parts are the bell (done) and the tone holes, whose flow and mutual coupling the 1D formulas
   approximate. That matters only if the low register's impedance is wrong.
 
+## Progress (2026-12-05; superseded by OBOE_REED_HANDOFF.md)
+
+E and 1 are done. Stopped for the user's ear on `reports/woodwind/oboe/eq/listen/`.
+
+- **E** ([reports/woodwind/oboe/eq/README.md](../../reports/woodwind/oboe/eq/README.md)):
+  - At mf and ff, one EQ curve per dynamic explains the gap as well as one curve explains Iowa against
+    Philharmonia: a 6.7 dB residual against 7.0. pp depends on the note.
+  - The Hz alignment wins by the same margin as between the two references, so that test doesn't separate body
+    from reed (the closing edge is fixed in seconds).
+  - The EQ changes by +10 dB at 4-8 kHz from mf to ff, against about 3 between the references: most of the mf
+    gap is the source.
+  - Constant across dynamics: about -6 dB at 4-8 kHz (-9 in the low register), and a 2-5 dB deficit at
+    1-2 kHz.
+- **1** ([reports/woodwind/oboe/low_body/README.md](../../reports/woodwind/oboe/low_body/README.md)):
+  - The engine = its frequency domain (0.1-0.6 dB).
+  - Plitnik & Strong 1979's measured Strasser (B3-G4, digitized in
+    `data/datasheets/plitnik_strong_1979_measured.csv`): our tube's peak-to-dip is too large by +10 / +6 /
+    +4.5 dB (< 1.2 kHz, 1.2-2 kHz, 2-3 kHz). Twice the walls' loss matches all three.
+  - But in the engine x2 takes only ~3 dB off the low ff top. It detunes 30-40 c, and A#3 / B3 / D4 go
+    near-sine with today's cells.
+  - Measured, the 2-3 kHz peaks stand 15 dB under the strongest; ours 7.6, and no loss term moves that.
+  - Options for the user: (a) a sourced extra loss x1.5-2 (a refit); (b) the holes' external interaction in 1D
+    (Lefebvre et al. 2013) as a probe; (c) on to steps 2-3.
+
 ## The plan (in this order)
 
 Work on a new branch `oboe-top` from `oboe-leak` (main doesn't have the settle switch or its tools). Commit only

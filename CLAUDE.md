@@ -22,12 +22,14 @@ built there and imported; the instruments are maintained only here.
   per-note reed openings (Option 1). Open: the low notes' kazoo. The body's inversion says the
   real reed closes over 0.2-0.4 ms where ours snaps shut, and that edge alone removed the kazoo
   by ear. No reed mechanism gives it: the snap is the flow law's fold against the staple; the
-  pinched regime has the edge (E4 fully, A#3 12 dB down). The reed spike (branch spike/reed-deep):
-  the flow doesn't taper, so the pinch is needed. The measured leak: no edge, not adopted. The
-  settled embouchure (`Oboe.settle`, off; reports/woodwind/oboe/settle/README.md): robust states
-  for 9 notes (C#4, E4, F4, A#4, D#5, F5, F#5, D#6, F6), none for B3-D#4; bench equal to main's; not
-  adopted (branch oboe-leak). Next: docs/woodwind/OBOE_TOP_HANDOFF.md (our mf is the players' ff:
-  the reed at mf; the low register's body; an EQ experiment for intuition).
+  pinched regime has the edge (E4 fully, A#3 12 dB down). The reed spike
+  (reports/woodwind/reed_deep/): the flow doesn't taper, so the pinch is needed. The measured leak:
+  no edge, not adopted. The settled embouchure (`Oboe.settle`, off;
+  reports/woodwind/oboe/settle/README.md): robust states for 9 notes, none for B3-D#4; not adopted.
+  The buzz is the source (an EQ to the players moves 10 dB from mf to ff; reports/woodwind/oboe/eq/),
+  and the tube is right (Bb3 within 3 dB of five measured Howarths, reports/woodwind/oboe/low_body/).
+  Next: docs/woodwind/OBOE_REED_HANDOFF.md (the user's shallow-reed listening experiment, then a reed
+  law fitted to the players' flow, then a closed-loop player).
 - **Flute** (`flute.main_flute()`, `config/woodwind/flute.json`): the PF-661's jet, the drive
   search's candidate, the measured player (Sarabande / Bourrée). Open: the top's soft octave
   leaps, C6-D6 hiss, note endings (docs/woodwind/FLUTE_PLAN.md).

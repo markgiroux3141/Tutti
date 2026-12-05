@@ -1,0 +1,362 @@
+[
+ {
+  "file": "k314_b32-47_a_rendered.wav",
+  "lufs_in": -24.1,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "k314_b32-47_b_note.wav",
+  "lufs_in": -24.4,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "k314_b32-47_c_global.wav",
+  "lufs_in": -24.4,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "k314_b32-47_d_register.wav",
+  "lufs_in": -24.4,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "k314_b82-90_a_rendered.wav",
+  "lufs_in": -24.9,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "k314_b82-90_b_note.wav",
+  "lufs_in": -25.0,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "k314_b82-90_c_global.wav",
+  "lufs_in": -25.4,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "k314_b82-90_d_register.wav",
+  "lufs_in": -25.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "As3_mf_a_rendered.wav",
+  "lufs_in": -21.3,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "As3_mf_b_note.wav",
+  "lufs_in": -22.7,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "As3_mf_c_global.wav",
+  "lufs_in": -21.4,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "As3_mf_d_register.wav",
+  "lufs_in": -21.9,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "As3_ff_a_rendered.wav",
+  "lufs_in": -23.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "As3_ff_b_note.wav",
+  "lufs_in": -22.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "As3_ff_c_global.wav",
+  "lufs_in": -23.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "As3_ff_d_register.wav",
+  "lufs_in": -22.3,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C4_mf_a_rendered.wav",
+  "lufs_in": -19.6,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C4_mf_b_note.wav",
+  "lufs_in": -17.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C4_mf_c_global.wav",
+  "lufs_in": -17.7,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C4_mf_d_register.wav",
+  "lufs_in": -18.0,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C4_ff_a_rendered.wav",
+  "lufs_in": -19.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C4_ff_b_note.wav",
+  "lufs_in": -16.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C4_ff_c_global.wav",
+  "lufs_in": -18.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C4_ff_d_register.wav",
+  "lufs_in": -17.1,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E4_mf_a_rendered.wav",
+  "lufs_in": -18.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E4_mf_b_note.wav",
+  "lufs_in": -18.5,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E4_mf_c_global.wav",
+  "lufs_in": -19.1,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E4_mf_d_register.wav",
+  "lufs_in": -19.1,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E4_ff_a_rendered.wav",
+  "lufs_in": -18.7,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E4_ff_b_note.wav",
+  "lufs_in": -18.0,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E4_ff_c_global.wav",
+  "lufs_in": -19.1,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E4_ff_d_register.wav",
+  "lufs_in": -19.0,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "G4_mf_a_rendered.wav",
+  "lufs_in": -16.5,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "G4_mf_b_note.wav",
+  "lufs_in": -17.3,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "G4_mf_c_global.wav",
+  "lufs_in": -16.5,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "G4_mf_d_register.wav",
+  "lufs_in": -17.0,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "G4_ff_a_rendered.wav",
+  "lufs_in": -16.0,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "G4_ff_b_note.wav",
+  "lufs_in": -16.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "G4_ff_c_global.wav",
+  "lufs_in": -16.6,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "G4_ff_d_register.wav",
+  "lufs_in": -17.1,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C5_mf_a_rendered.wav",
+  "lufs_in": -19.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C5_mf_b_note.wav",
+  "lufs_in": -18.6,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C5_mf_c_global.wav",
+  "lufs_in": -19.1,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C5_mf_d_register.wav",
+  "lufs_in": -19.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C5_ff_a_rendered.wav",
+  "lufs_in": -20.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C5_ff_b_note.wav",
+  "lufs_in": -20.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C5_ff_c_global.wav",
+  "lufs_in": -20.4,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "C5_ff_d_register.wav",
+  "lufs_in": -20.5,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E5_mf_a_rendered.wav",
+  "lufs_in": -17.4,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E5_mf_b_note.wav",
+  "lufs_in": -16.1,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E5_mf_c_global.wav",
+  "lufs_in": -16.6,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E5_mf_d_register.wav",
+  "lufs_in": -16.4,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E5_ff_a_rendered.wav",
+  "lufs_in": -17.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E5_ff_b_note.wav",
+  "lufs_in": -15.7,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E5_ff_c_global.wav",
+  "lufs_in": -16.5,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "E5_ff_d_register.wav",
+  "lufs_in": -16.7,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "A5_mf_a_rendered.wav",
+  "lufs_in": -16.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "A5_mf_b_note.wav",
+  "lufs_in": -15.7,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "A5_mf_c_global.wav",
+  "lufs_in": -16.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "A5_mf_d_register.wav",
+  "lufs_in": -16.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "A5_ff_a_rendered.wav",
+  "lufs_in": -17.1,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "A5_ff_b_note.wav",
+  "lufs_in": -17.7,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "A5_ff_c_global.wav",
+  "lufs_in": -16.5,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "A5_ff_d_register.wav",
+  "lufs_in": -16.9,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "scale_tongued_mf_a_rendered.wav",
+  "lufs_in": -26.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "scale_tongued_mf_b_note.wav",
+  "lufs_in": -27.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "scale_tongued_mf_c_global.wav",
+  "lufs_in": -25.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "scale_tongued_mf_d_register.wav",
+  "lufs_in": -25.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "phrase_slurred_mf_a_rendered.wav",
+  "lufs_in": -24.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "phrase_slurred_mf_b_note.wav",
+  "lufs_in": -24.8,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "phrase_slurred_mf_c_global.wav",
+  "lufs_in": -24.2,
+  "lowered_db": 0.0
+ },
+ {
+  "file": "phrase_slurred_mf_d_register.wav",
+  "lufs_in": -24.3,
+  "lowered_db": 0.0
+ }
+]
