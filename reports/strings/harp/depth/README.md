@@ -191,7 +191,121 @@ The p-to-f level steps: model 13-14 dB; RWC 5-17 dB.
 
 ## Listening (`listen/`, -28 LUFS, every excerpt matched on its own)
 
-(Filled in when step 4's batch has run: `scripts/strings/harp_depth_listen.py`.)
+Rendered 2026-12-05 04:05-04:14 by `scripts/strings/harp_depth_listen.py` (537 s), 48 kHz mono,
+peaks -2.5 to -9.6 dBFS. Every excerpt is matched to -28 LUFS on its own, so the real level steps
+are in the tables, not in the files. The model is the rigid box (HP4's C), with a mic 2.1 m in
+front and anechoic. VCSL and RWC are rooms, and TU Berlin is anechoic. "hf" is the share above
+2 kHz in the first 30 ms. T60 is partial 1's.
+
+**Order of listening:**
+1. `old_new_10_B5.wav`, then `old_new_3_B6.wav`: what the pass changed.
+2. The six notes, low to high.
+3. `notes_26_A3.wav`.
+4. `repeated.wav`.
+
+### `old_new_10_B5.wav`, `old_new_3_B6.wav` (14 s each)
+
+Order: HP4 mf (before) | depth pass finger mf | VCSL mf | RWC M.
+
+| | HP4 | depth pass | VCSL mf | RWC M |
+|---|---|---|---|---|
+| B5 T60 | 4.9 s | 2.8 s | 2.3 s | 2.2 s |
+| B5 centroid | 1059 Hz | 2561 Hz | 1048 Hz | 999 Hz |
+| B5 hf | 0.04 | 0.44 | 0.09 | 0.14 |
+| B6 T60 | 3.8 s | 1.6 s | 1.6 s | (n/a) |
+| B6 centroid | 2009 Hz | 2934 Hz | 1974 Hz | 2016 Hz |
+| B6 hf | 0.23 | 0.53 | 0.06 | 0.002 |
+
+- **Better:**
+  - The decays are now the real ones. The air law took HP4's "bell tones" ringing out.
+  - The pluck has a fingered start instead of HP1's fade.
+- **Worse:**
+  - The steady tone is now brighter than real: B5's centroid is 2.5x the real one, where HP4's
+    matched it.
+  - Partial 5 on B5 sits at -2.5 dB, against -44 dB real.
+  - It is the step release of "What doesn't hold" 1, which call 2 (b) addresses.
+- **Listen for:**
+  - the brighter, harder ring of the depth pass;
+  - whether its shorter ring sounds like the real ones.
+
+### The notes: `notes_<string>_<note>.wav`
+
+Order in each file: finger p | mf | f | VCSL (mf), f | RWC P | M | F. E1 has no VCSL mf.
+
+| note (string) | T60 model / real | centroid model p-f / real | hf model p-f / real | f-p model / RWC |
+|---|---|---|---|---|
+| E1 (42) | 79 s / 16-40 s | 668-1047 / 225-311 Hz | 0.18-0.39 / 0.00-0.12 | 13.5 / 14.3 dB |
+| B1 (38) | 51 s / 33-56 s | 526-528 / 189-270 Hz | 0.003-0.006 / 0.000-0.004 | 12.9 / 16.4 dB |
+| E3 (28) | 6.7 s / 11-15 s | 167-168 / 181-402 Hz | 0.001 / 0.000-0.003 | 12.7 / 8.1 dB |
+| B3 (24) | 7.0 s / 4.9-10 s | 512-521 / 249-275 Hz | 0.02-0.06 / 0.000-0.005 | 13.1 / 4.8 dB |
+| E5 (14) | 4.1 s / 2.2-7.1 s | 1411-1639 / 655-783 Hz | 0.22-0.38 / 0.002-0.14 | 13.2 / 11.8 dB |
+| B5 (10) | 2.8 s / 2.2-4.3 s | 2325-2643 / 992-1385 Hz | 0.21-0.46 / 0.001-0.46 | 13.4 / 12.9 dB |
+| B6 (3) | 1.6 s / 1.2-1.6 s | 2504-3212 / 1312-3208 Hz | 0.23-0.62 / 0.002-0.80 | 13.9 / 11.0 dB |
+
+What each file shows:
+- **E1:**
+  - The body's brightness ("What doesn't hold" 2). The fundamental is weak in the real E1s too,
+    where partial 5 leads; here partial 4 leads. But the click above 2 kHz is too strong.
+  - Partial 1 rings 2-5x too long. It is at -43 dB, so you hear it as a faint hum under the
+    tail.
+  - p is brighter than f at the attack (0.39 against 0.18). It is unexplained, and the next
+    pass looks at it.
+- **B1:** the closest note. The decays are inside the real spread. The centroid is ~2x real,
+  carried by partials 4-6.
+- **E3, new:**
+  - The tone is too pure: partials 2-8 at -25 to -53 dB, against -4 to -37 dB real.
+  - It decays ~2x too fast.
+  - It hardly changes from p to f, where RWC's centroid moves from 181 to 313 Hz.
+  - B3 is short against RWC too, and A3 against TU Berlin. Le Carrou's Camac (string 31)
+    matches the decided law, so this is either a different harp's decay or the body's share.
+    The two are not separated yet.
+- **B3:** partial 2 is level with 1, against -16 to -37 dB real, so it is too bright in its
+  partials. Its 7.0 s decay is under RWC's 9.7-10.1 s and inside VCSL's 4.9-9.2 s.
+- **E5, B5, B6:** the treble release.
+  - The model is too bright at p and mf.
+  - At f, B5 and B6 land inside the real cloud. RWC F is as bright as the model.
+  - Decays are inside the real range.
+- **Level steps, f against p:** the model gives 13-14 dB on every string. RWC gives 5-16 dB, and
+  less in the middle register.
+- **Precursor:** at mf and f the model has the finger's pull before the note, 20-28 ms at
+  -48 to -57 dB. The real ones are 4-14 ms at -31 to -46 dB, when they show one at all. It
+  should be inaudible in both.
+
+### `notes_26_A3.wav` (18 s)
+
+Order: finger p | f | TU Berlin pp | ff. String 26 is tuned up 100 cents, the pedal as a
+tension.
+- **Model:** T60 7.1 s; partials 2-8 at -13 to -32 dB; hf 0.03-0.09.
+- **TU Berlin:** T60 15-17 s; -9 to -53 dB; hf 0.000-0.004.
+- Same story as E3: the model decays faster and is brighter above partial 5.
+- TU's pp to ff is 25.6 dB, against the model's p to f of 12.9 dB. The dynamics differ (pp/ff
+  against p/f), so this is not a fault.
+
+### `repeated.wav` (7.5 s, invented)
+
+B3 x 4 at 0.45 s (mf), E5 x 4 at 0.3 s (mf), E1 x 3 at 0.6 s (f).
+- Each finger lands on the ringing string and damps it, then pulls, turns and releases.
+- The finger stays on 112-187 ms.
+- Release speeds vary from note to note because the string under the finger is still moving.
+  E1's three releases are 0.78-1.58 m/s at similar displacements.
+- **Listen for:**
+  - the damping on landing: no doubled note, no click as the finger lands;
+  - the repeated notes' evenness.
+
+### What the render adds to "What doesn't hold"
+
+- **6. The middle gut strings decay ~1.5-2x faster than the recordings:** E3 against VCSL / RWC,
+  B3 against RWC, A3 against TU Berlin,
+  while string 31 matches Le Carrou's Camac.
+  - The cause is not separated: the decided air law, the body's share, or a different harp.
+  - Next, measure string 28's decay split (string, air, body) against Le Carrou before any
+    change.
+- **7. E3 is too pure.** Its upper partials are 10-30 dB under real at every dynamic.
+  - Not yet traced to the string's force or to the body's transfer.
+  - Next, string 28's end force, then the pluck point and the pad's width.
+- **8. E1's partial 1 rings 79 s** (real 16-40 s), and its attack is brighter at p than at f.
+- **Treble:** the depth pass is brighter than HP4 on B5 and B6. Call 2 (b) is the fix to try
+  first, before HP2's body options.
 
 ## Files
 

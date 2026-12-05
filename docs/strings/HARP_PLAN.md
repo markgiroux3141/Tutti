@@ -7,7 +7,7 @@ on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just b
 
 ## Status (2026-12-05, the string and finger depth pass)
 
-The depth pass is built (not merged), waiting for the user's ears and four decisions; read
+The depth pass is built and rendered (not merged), waiting for the user's ears and four decisions; read
 `reports/strings/harp/depth/README.md` first. The user's decisions were finger option C, the air
 loss x 2(d + 0.2) and gut at 1320 kg/m3 (`docs/strings/HARP_STRING_DEPTH_BUILD_HANDOFF.md`).
 
@@ -41,6 +41,14 @@ loss x 2(d + 0.2) and gut at 1320 kg/m3 (`docs/strings/HARP_STRING_DEPTH_BUILD_H
 - **The polarization split:** 0.05-0.12 Hz from the body, against 0.17-0.29 measured.
 - **No glide.**
 - B3's decay is short (7 s against 9.6-12.2: the gut's scatter).
+- **From step 4's render (`listen/`, 2026-12-05):**
+  - B5 / B6's steady tone is brighter than HP4's, which matched the real centroid (B5: 2561 Hz
+    against 1059 before and ~1000-1050 real). The decays are now the real ones.
+  - The middle gut strings decay 1.5-2x faster than the recordings (E3, B3, A3), while string 31
+    matches Le Carrou. The cause is not separated.
+  - E3 is too pure: partials 2-8 are 10-30 dB under real.
+  - E1's partial 1 rings 79 s, against 16-40 s real.
+  - The model's f against p is 13-14 dB on every string; RWC gives 5-16 dB.
 
 **Next:** the user's four calls in the README:
 1. the wound strings' air law;
