@@ -5,9 +5,10 @@
 0.20-0.45 s was "janky, the notes needing to settle"). So build it with **the move starting when the tongue lets go,
 over ~50 ms** (`oboe_emitter.py early`: all 8 notes dark on 3 seeds; 20 ms too abrupt), not 0.20-0.45 s, and aim at
 robustness (slurs, re-attacks, the breath +-5 %, the grid neighbours). It also brings the players' closing edge on
-C4-E4 (`reports/woodwind/oboe_edge/README.md`); A#3 stays short (its tube's harmonicity). **On hold until the reed
-spike ([REED_MOUTH_DEEP_PLAN.md](../woodwind/REED_MOUTH_DEEP_PLAN.md)) reports**: if the resolved flow tapers by
-itself, the pinch may not be needed.
+C4-E4 (`reports/woodwind/oboe_edge/README.md`); A#3 stays short (its tube's harmonicity). **The reed spike
+([REED_MOUTH_DEEP_PLAN.md](../woodwind/REED_MOUTH_DEEP_PLAN.md)) reported on 2026-12-05: the resolved flow doesn't
+taper, so the pinch is needed.** Build it after the leak probe
+([OBOE_LEAK_HANDOFF.md](../woodwind/OBOE_LEAK_HANDOFF.md)).
 
 Written 2026-12-04 by Claude Fable 5.2 for a later session (Opus) in this repository. It builds the one candidate
 from [OBOE_DARKNESS_FINDINGS.md](OBOE_DARKNESS_FINDINGS.md). **Build nothing until the user has listened to

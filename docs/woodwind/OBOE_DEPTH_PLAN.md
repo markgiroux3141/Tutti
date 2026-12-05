@@ -46,6 +46,15 @@ reed loses the pressure recovery Almeida et al. measured (R4).
 
 A part is kept only if it moves a measure toward reality or the user prefers it by ear.
 
+## Status (2026-12-05): the reed-deep spike's D1: the flow doesn't give the edge
+
+[REED_MOUTH_DEEP_PLAN.md](REED_MOUTH_DEEP_PLAN.md)'s Status, `reports/woodwind/reed_deep/README.md`. Resolved
+2D Navier-Stokes through A#3's closing gap: a free tip snaps like Bernoulli; a lip-flattened tip moves the fold
+to a wider gap (zeta_eff 3.0-3.8 against 3.2) instead of removing it. Almeida 2007's real reed peaks earlier than
+any flow law. Verdict: the kazoo is the embouchure regime's; the real reed also leaks ~9 % of its peak flow
+through the shut blades, ours shuts to zero. Next: [OBOE_LEAK_HANDOFF.md](OBOE_LEAK_HANDOFF.md) (the leak probe,
+then the settled embouchure). Nothing in the oboe changed.
+
 ## Status (2026-12-04, later): the reed alone, aimed at the edge: it's the fold, not the reed
 
 `scripts/woodwind/oboe_reed_edge.py` / `oboe_reed_edge_cone.py` -> `reports/woodwind/oboe_edge/README.md` (every table,

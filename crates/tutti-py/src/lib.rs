@@ -7,6 +7,7 @@ use numpy::{IntoPyArray, PyReadonlyArray1};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use tutti_brass::brass;
+use tutti_deep::flow2d;
 use tutti_woodwind::{flute, reeds};
 
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
@@ -244,6 +245,49 @@ fn brass_tube<'py>(
     Ok(o.into_pyarray(py))
 }
 
+/// The reed-deep spike's 2D flow (`tutti-deep`'s `flow2d::run`; `tutti/woodwind/depth/flow2d.py`
+/// builds `mesh`, `schedule` and `config` as JSON). `u0`: the conserved state 4 x ni x nj, or
+/// empty (at rest). Returns (t, h, mdot records x probes, p0, p_out, u, steps, t_end, error ''
+/// or the message). Releases the GIL.
+#[pyfunction]
+fn deep_flow2d_run<'py>(
+    py: Python<'py>,
+    mesh: &str,
+    schedule: &str,
+    config: &str,
+    u0: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let m: flow2d::Mesh =
+        serde_json::from_str(mesh).map_err(|e| invalid(format!("deep_flow2d_run mesh: {e}")))?;
+    m.check().map_err(invalid)?;
+    let s: flow2d::Schedule = serde_json::from_str(schedule)
+        .map_err(|e| invalid(format!("deep_flow2d_run schedule: {e}")))?;
+    s.check().map_err(invalid)?;
+    let c: flow2d::RunConfig = serde_json::from_str(config)
+        .map_err(|e| invalid(format!("deep_flow2d_run config: {e}")))?;
+    if c.probe_i.iter().any(|&i| i > m.ni) {
+        return Err(invalid("deep_flow2d_run: a probe past the i-faces"));
+    }
+    let u = u0.as_slice().map_err(invalid)?.to_vec();
+    if !(u.is_empty() || u.len() == 4 * m.ni * m.nj) {
+        return Err(invalid("deep_flow2d_run: u0 isn't 4 x ni x nj"));
+    }
+    let o = py.detach(|| flow2d::run(&m, &s, &c, &u));
+    Ok((
+        o.t.into_pyarray(py),
+        o.h.into_pyarray(py),
+        o.mdot.into_pyarray(py),
+        o.p0.into_pyarray(py),
+        o.p_out.into_pyarray(py),
+        o.u.into_pyarray(py),
+        o.steps,
+        o.t_end,
+        o.error.unwrap_or_default(),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
 #[pymodule]
 fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
@@ -253,5 +297,6 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(double_reed_run, m)?)?;
     m.add_function(wrap_pyfunction!(brass_run, m)?)?;
     m.add_function(wrap_pyfunction!(brass_tube, m)?)?;
+    m.add_function(wrap_pyfunction!(deep_flow2d_run, m)?)?;
     Ok(())
 }

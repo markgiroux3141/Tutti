@@ -8,6 +8,29 @@ are there); once the question is answered, keep what matters and pare the rest d
 Read first: [OBOE_DEPTH_PLAN.md](OBOE_DEPTH_PLAN.md)'s top two "Status" blocks and
 `reports/woodwind/oboe_edge/README.md` (the question), then `reports/woodwind/oboe_emitter/README.md` (the target).
 
+## Status (2026-12-05): D0-D1 done; the resolved flow doesn't taper
+
+Branch `spike/reed-deep`, uncommitted. Everything in `reports/woodwind/reed_deep/README.md`.
+
+- **Tools**: `crates/tutti-deep` (2D compressible Navier-Stokes, gap-fitted ALE mesh, relaxed non-reflecting
+  boundaries; `tutti_engines.deep_flow2d_run`) against its Python reference `tutti/woodwind/depth/flow2d.py`
+  (`tests/woodwind/test_reed_deep.py`: within 1e-9). The GPU wasn't needed: cases run side by side on the CPU.
+- **D0**: Poiseuille within 0.2 %; a sharp slot's Cd grid-converged but ~6-10 % above measured orifices
+  (provisional); the water film doesn't give the edge (A#3's fall 0.044-0.077 ms; E4 stops speaking or
+  sharpens).
+- **D1, the decision: no taper.** The beam's tip follows Bernoulli to ~10 um and its unsteady closing falls as
+  fast as Bernoulli's (47 against 51 us). A lip-flattened tip throttles viscously early but moves the fold up to
+  a 60-120 um gap (zeta_eff 3.8 / 3.0 against the engine's 3.2; one-way fall 0.066-0.068 ms, shorter). Almeida
+  2007's measured reed peaks at 7.4 kPa, earlier than every flow law (resolved 10.4-11.4, Bernoulli 10.7): the
+  lever is the reed's area law (stiffening as it closes from the sides), not the flow.
+- **After D1** (`scripts/woodwind/reed_deep_real.py`): a played reed's slit shuts at our pace (Almeida 2002
+  Fig. 10: 155-186 us from half open; ours 125-135 on E4), so the difference is the flow on it; the real
+  reed leaks ~9 % of its peak flow through the shut blades (Almeida 2007), ours shuts to zero.
+- **The spike's verdict**: the kazoo is the embouchure regime's, not the reed's or the flow's. D2-D5 wait.
+  Next: [OBOE_LEAK_HANDOFF.md](OBOE_LEAK_HANDOFF.md) (a leak probe, then the settled embouchure).
+  Almeida et al.'s image analysis (Acta Acustica 93(4) 2007, hal-00109075) has no open file; the user may
+  write to the author.
+
 ## The question
 
 The real oboe's reed flow closes over 0.2-0.4 ms at mf with a smooth minimum (the body inverted against Iowa and
@@ -71,8 +94,8 @@ scrape's thickness map `provisional: model knowledge` until measured (below). Ma
 (MDPI Materials 18, 2759: density 670-1060 kg/m^3 outer layer, moduli), wet values from the cane-moisture
 literature (find and fetch; the user fetches walled PDFs). Validate: the static closure (Fig. 13's area vs
 pressure), the free reed's first mode (~2-3 kHz played, measured), the played opening (Almeida et al. 2002 Fig. 10,
-`data/datasheets/almeida_2002_fig10.csv`) and the image analysis (`cache/woodwind/sources/oboe/almeida_image_hal-00109075.pdf`,
-now available). Out: the closure pattern (which part of the slit shuts first), the area-vs-time near closure, the
+`data/datasheets/almeida_2002_fig10.csv`) and the image analysis (`cache/woodwind/sources/oboe/almeida_image_hal-00109075.pdf`:
+the cached copy is a bot-check page; the user fetches the PDF). Out: the closure pattern (which part of the slit shuts first), the area-vs-time near closure, the
 modes, wet vs dry.
 
 **D3, water.** A thin film between the blades (the lubrication equation in the gap, a meniscus at its edge) and
