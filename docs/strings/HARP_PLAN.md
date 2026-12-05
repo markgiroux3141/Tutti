@@ -3,14 +3,31 @@
 2026-12-04, the user's ask: the next instrument, prepared while other sessions ran. The sources are
 found and read and the references downloaded. **HP1 (one string), HP2 (the body), HP3 (the
 coupled harp), HP4's radiation, the string and finger depth pass, the release pass and the
-shell (an option, off) are built**
+shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
-## Status (2026-12-05, next: the reference audio analysed)
+## Status (2026-12-05, the reference audio analysed)
 
-The user asked for an analysis of the reference audio, reverse-engineered into the model's
-physical values, with a verdict on whether a deeper simulation is needed. The plan and a
-paste-ready prompt are in `docs/strings/HARP_REFERENCE_ANALYSIS_HANDOFF.md`. Nothing is built yet.
+Read `reports/strings/harp/reference/README.md` (its "Your calls" and `listen/`). Nothing in the
+model changed. The handoff was `docs/strings/HARP_REFERENCE_ANALYSIS_HANDOFF.md`.
+
+**Built:** the analyser `tutti/strings/harp/analysis.py`, checked on synthetic notes, dry and
+through rooms (`tests/strings/test_harp_analysis.py`). Also: the atlas of every reference and
+model note (`atlas/`), the room's assessment, the authority table and two probes (the air's
+quadratic drag, the tension-modulation glide). TU Berlin's whole anechoic harp is downloaded
+(main checkout, `cache/sources/harp/references/tu_berlin_2017/v2_audio/`).
+
+**Found:**
+- Loud notes decay 2-3x faster than the model's in their first half second; soft ones match.
+  In a probe, the air's quadratic drag at large amplitude (C_D 1.2-2, unfitted) reproduces it.
+- Real f notes glide +4-15 c; the model has no glide.
+- From the upper-middle down, the onset is 10-15 dB too bright on partials 4-8. The middle's
+  references pluck at beta 0.41-0.48 (the model: 0.385). No body free value reaches the balance.
+- The rooms don't explain the differences: RWC's room agrees with TU's anechoic recording of
+  the same make.
+
+**Next, the user's calls:** build the nonlinear loud window (the drag, then the glide), the
+middle's plucking position, the release refit for the upper-middle / middle.
 
 ## Status (2026-12-05, the shell: built, no help; "richer" re-measured)
 
