@@ -76,7 +76,8 @@ def workers() -> int:
 
 def _save(name: str, obj) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(json.dumps(obj, indent=1), "utf-8")
+    with open(OUT / name, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(obj, indent=1))
     print("  ->", OUT / name, flush=True)
 
 
