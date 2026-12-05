@@ -29,7 +29,8 @@ What HP1's checks found (details in the report):
 - the pluck reproduces Chadefaux's release (4 mm at 5 N, 18 % kinetic at 2 m/s) **except his 15 N
   with 8 mm**: the string's static stiffness makes 15 N a 12.7 mm pull. Render <= ~10 N.
 - the model's decays are 3-10x VCSL's and its spectrum darker: the body, as expected.
-- the user has not yet listened to the HP1 set.
+- the user listened (2026-12-04): the sounds move the way they should with force, slip and
+  position; too far from a real harp to judge more, so on to the body. HP1 is accepted.
 
 Decisions taken while building (the user may overrule):
 - **Names**: the Rhodes' `harp` no longer lives in this repo, so the package is
@@ -45,8 +46,7 @@ Decisions taken while building (the user may overrule):
 - **Loudness**: the harp listening files are at -28 LUFS, not -20: a plucked note's crest factor
   clips VCSL's C5 forte at -20 (all files in a set at the same level, the rule's point).
 
-Next: the user listens to the HP1 set (and says whether the ladders move the sound as a real harp's
-do); then HP2, the body (the biggest piece: the soundboard FE from its construction, condensed to
+Next: HP2, the body (the biggest piece: the soundboard FE from its construction, condensed to
 the 47 attachment points).
 
 **The user's decisions (2026-12-04):**
