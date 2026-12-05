@@ -45,3 +45,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+
+[tool.ruff.lint.per-file-ignores]
+# the config builder carries a source string beside every value
+"scripts/strings/harp_build_config.py" = ["E501"]

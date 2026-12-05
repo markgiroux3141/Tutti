@@ -1,8 +1,53 @@
 # The harp: a concert pedal harp from physics, tuned by ear
 
-2026-12-04, the user's ask: the next instrument, prepared while other sessions ran. **Nothing is
-built.** The sources are found and read, the references downloaded, and this plan is ready to
-start from: begin at "Start here".
+2026-12-04, the user's ask: the next instrument, prepared while other sessions ran. The sources are
+found and read and the references downloaded. **HP1 (one string) is built** on the branch
+`pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
+
+## Status (2026-12-04, end of the first session)
+
+Built, on the worktree branch `pedal-harp` (not merged to main):
+- `tutti/strings/harp/strings.py`: the Atlantide's strings from the config, their modes (stiff
+  string, pinned ends), Woodhouse & Lynch-Aird's losses (air + bending; **no body yet**), and
+  `pluck()`: the harpist's pluck as a force held at a position, a finger moving at a speed, then
+  falling away over the slip time, exact in the modal domain. Output: the force on the board's end.
+- `config/strings/harp/atlantide.json` (47 strings, a `source` on every value), built by
+  `scripts/strings/harp_build_config.py` from the Le Carrou and Bell tables in
+  `cache/sources/harp/`. Total tension 11.2 kN. The wound strings (34-45) are **provisional**: their
+  mass per length is scaled from the Salvi's measured tension, their damping is a guess.
+- `data/datasheets/bell_1988_fig2_10.csv`: Bell's measured tensions, digitized (+-15 N; the sum is
+  4.6 % over his 9350 N, so a shape, not a number). HP0's Fig. 2.10 leftover is done; **Fig. 2.9
+  (eyelet positions) is not** and nothing needs it yet.
+- `tests/strings/test_harp_string.py` (9 tests, 6 s): modal against the FD string, pitch, tensions
+  against the sources, the loss law, linearity, and the release against Chadefaux's ranges.
+- `scripts/strings/harp_string_listen.py` and `reports/strings/harp/hp1/README.md`: the first
+  listening set, with its findings (read that README before the next step).
+
+What HP1's checks found (details in the report):
+- modal = FD to 0.2-1 % on strings 45 and 30 over 0.5 s, 6 % on string 16: the FD's dispersion,
+  not round-off as hoped.
+- the pluck reproduces Chadefaux's release (4 mm at 5 N, 18 % kinetic at 2 m/s) **except his 15 N
+  with 8 mm**: the string's static stiffness makes 15 N a 12.7 mm pull. Render <= ~10 N.
+- the model's decays are 3-10x VCSL's and its spectrum darker: the body, as expected.
+- the user has not yet listened to the HP1 set.
+
+Decisions taken while building (the user may overrule):
+- **Names**: the Rhodes' `harp` no longer lives in this repo, so the package is
+  `tutti/strings/harp/` (not `pedal_harp`), the config `config/strings/harp/`, scripts
+  `scripts/strings/harp_*.py`, tests `tests/strings/test_harp_*.py`, reports `reports/strings/harp/`.
+  The config is JSON, as the other frozen instruments are (the plan said yaml).
+- **Octave numbers**: Le Carrou's and Chadefaux's "Db2" (string 30, 138.6 Hz) and "Db4" (string
+  16) use the French octave (C4 = do3). In scientific pitch they are C#3 and C#5. VCSL's names are
+  scientific.
+- **Discrepancies** (HP0): string 7 stays gut (the thesis table, the measured harp; Camac's 2022
+  chart says nylon); the soundbox length 1180 vs 1330 mm is **left open** in the config and gets
+  settled at HP2 from the board's attachment span (1.263 m, so the board is at least that long).
+- **Loudness**: the harp listening files are at -28 LUFS, not -20: a plucked note's crest factor
+  clips VCSL's C5 forte at -20 (all files in a set at the same level, the rule's point).
+
+Next: the user listens to the HP1 set (and says whether the ladders move the sound as a real harp's
+do); then HP2, the body (the biggest piece: the soundboard FE from its construction, condensed to
+the 47 attachment points).
 
 **The user's decisions (2026-12-04):**
 1. **The harp is the Camac Atlantide Prestige**, its gaps filled from the Salvi "Orchestra"
@@ -22,9 +67,9 @@ moved by ear. Relaxing moves values, never adds filters or EQ.
 
 1. Read this file, then `cache/sources/harp/physics/README.md` sections 1-3 (body, strings,
    pluck) and `cache/sources/harp/instruments/README.md` "Summary" and "Next steps".
-2. Check the defaults still stand: the package lives here (`varimu/pedal_harp/`, importing
-   nothing from the circuit side, so it can move to the orchestra repo with the woodwinds); offline
-   Python; renders at 48 kHz. These are suggestions the user hasn't overruled; ask if unsure.
+2. Check the defaults still stand: the package lives here (`tutti/strings/harp/`, importing only
+   `tutti.core`, so it can move to the orchestra repo with the woodwinds); offline Python; renders at
+   48 kHz. These are suggestions the user hasn't overruled; ask if unsure.
 3. HP0's leftovers (an hour): digitize Bell's tension plot (Fig. 2.10) and eyelet positions (Fig.
    2.9), and build `config/pedal_harp/atlantide.yaml` from the Camac CSV with a `source` on every
    value.
@@ -32,10 +77,10 @@ moved by ear. Relaxing moves values, never adds filters or EQ.
 
 ## Naming
 
-Not `harp` alone: in this repo "harp" is the Rhodes' tine harp (`MK1_HARP@N`, circuitsim's
-`harp.rs`, the IR element `Harp`, the part `harp: [out]`, `varimu/rhodes/harp.py`). Use
-`varimu/pedal_harp/`, `config/pedal_harp/`, `scripts/pedal_harp_*.py`, `tests/test_pedal_harp*.py`,
-`reports/pedal_harp/`, `cache/pedal_harp/`.
+(Written in VST Experiments, where "harp" was the Rhodes' tine harp and the names were `pedal_harp`
+everywhere. That repo's circuits did not come here, so in Tutti it is plain `harp`: see "Status".)
+The paths below that still say `varimu/pedal_harp/`, `scripts/pedal_harp_*.py` etc. mean
+`tutti/strings/harp/`, `scripts/strings/harp_*.py`.
 
 ## Where things are
 

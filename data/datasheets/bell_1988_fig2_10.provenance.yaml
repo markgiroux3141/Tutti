@@ -1,0 +1,25 @@
+device: "the Salvi 'Orchestra' concert pedal harp (46 strings, 00 = 0th G ... 44 = 7th D), as strung in
+  the Salvi showrooms"
+curve: "Fig. 2.10: the string tensions (N) against string number"
+document: "An acoustical investigation of the concert harp (PhD thesis, University of St Andrews, 1988;
+  http://hdl.handle.net/10023/2768), sect. 2.5"
+publisher: "A. J. Bell (University of St Andrews)"
+date: 1988
+figure: "Fig. 2.10 (PDF p. 68; the page is printed rotated 90 degrees). Text p. 38: total string
+  tension 9350 N; a 150 N step at the gut / metal boundary"
+scan_source: "cache/sources/harp/physics/bell_1987_thesis_salvi_concert_harp.pdf (the thesis's own
+  Creative Commons copy; a scan, so raster markers, not vector paths)"
+digitized_with: "scripts/strings/harp_digitize_bell_tension.py (plus-kernel correlation on a 110 dpi render)"
+digitized_by: "Claude (Sonnet 5.5)"
+digitized_on: 2026-12-04
+axis_calibration: "by eye from the printed tick labels, not a fit: string 32 at y = 447.5 px with 20.35 px
+  per string; 100 N at x = 548 px with 0.80 px per newton. No tick residuals were computed."
+estimated_error: "about +-15 N per string. The sum of the 46 values is 9780 N, 4.6 % above Bell's printed
+  9350 N, so the calibration is probably a little off (a gain or an offset): use the values for their
+  shape and order of magnitude. Two markers (strings 36 and 43) were too faint for the detector and are
+  interpolated (the 'how' column); the string called 00 has the same marker as string 0 within the error."
+files: [bell_1988_fig2_10.csv]
+notes: "columns string_no (00 ... 44), tension_n (rounded to 5 N), how (marker / interpolated). This is
+  the Salvi's, not the Camac's: the harp's gut and nylon gauges differ, so the Camac's tensions are
+  derived (tutti/strings/harp/strings.py) and this set is a plausibility check on them, and the only
+  measured basis for the wound strings (34-45), whose core and wrap the Camac does not publish."
