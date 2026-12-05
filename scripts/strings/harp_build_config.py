@@ -52,6 +52,16 @@ CORE_FIT = 0.836
 """The wound strings' effective solid-core diameter over Bell's ratio: design: optimized (the
 measured inharmonicity's median ratio 0.489 to the model's, B ~ d^4: 0.489^(1/4); the depth
 pass, step 2). The axial stiffness (EA) and the longitudinal modes follow the same core."""
+ETA_LONG = 0.01
+ETA_LONG_SRC = (
+    "design: optimized (the wound strings' longitudinal modes' loss, used only by the axial force"
+    " in coupled._axial: the smallest of 0.002 / 0.01 / 0.025 / 0.05 / 0.1 that keeps the first"
+    " longitudinal mode under every real off-series peak of RWC 192 strings 34-40 P / M / F and"
+    " VCSL B1 / D2 / F2 (-40 to -72 dB re the strongest partial; the model at 0.01: string 34"
+    " -74 dB, 38 -63 dB; strings 41-45's real ceiling is -15 to -40 dB: met); the depth pass's"
+    " step 2b. Woodhouse 2019's polymers lose 0.02-0.04; a steel core alone ~1e-3, its wrap's"
+    " friction more)"
+)
 STEEL_E_PA = 210e9
 STEEL_RHO = 7800.0
 
@@ -380,7 +390,9 @@ def build(sources: Path) -> dict:
             eta_e = 2e-3
             t = mu * two_lf**2
             s["core_diameter_m"] = core
+            s["eta_long"] = ETA_LONG
             s["source"].update(
+                eta_long=ETA_LONG_SRC,
                 density_kg_m3="derived: the whole string's mass per length over its overall cross-section (steel core, nylon packing, copper wrap)",
                 youngs_modulus_pa="steel core 210 GPa (textbook); only the core carries the bending stiffness (the wrap and packing's share is ignored: an assumption)",
                 core_diameter_m=f"design: optimized (inharmonicity of RWC 192 strings 34-45 P / M / F and VCSL E1 / G1 / B1 / D2 / F2: measured B / the model's, median 0.489 over 11 strings, scripts/strings/harp_depth_measure.py core_fit) as an effective solid core x {CORE_FIT} on {BELL} Table 2.2's core / overall ratio for this string, applied to the Camac's overall diameter (Savarez: 'wound on steel'; solid or stranded is not published)",

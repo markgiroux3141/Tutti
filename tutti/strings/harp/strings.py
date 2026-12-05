@@ -74,6 +74,13 @@ class HarpString:
     mass_per_length_kg_m: float
     core_diameter_m: float | None
     source: dict
+    eta_long_config: float | None = None
+
+    @property
+    def eta_long(self) -> float:
+        """The longitudinal modes' loss factor (the axial force's, ``coupled._axial``): its own
+        value for the wound strings, eta_E for gut and nylon (Woodhouse 2023 Sec. 2.1)."""
+        return self.eta_e if self.eta_long_config is None else self.eta_long_config
 
     @property
     def mu(self) -> float:
@@ -200,6 +207,7 @@ def string(label: str | int) -> HarpString:
                 mass_per_length_kg_m=s["mass_per_length_kg_m"],
                 core_diameter_m=s.get("core_diameter_m"),
                 source=s["source"],
+                eta_long_config=s.get("eta_long"),
             )
     raise KeyError(label)
 

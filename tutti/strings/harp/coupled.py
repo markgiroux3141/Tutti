@@ -50,7 +50,7 @@ no weak-coupling approximation).
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from functools import cache
 
 import numpy as np
@@ -60,6 +60,7 @@ from scipy.sparse.csgraph import connected_components
 
 from tutti.core.common import rng
 from tutti.strings.harp import body as hb
+from tutti.strings.harp import finger as hf
 from tutti.strings.harp import radiation as hr
 from tutti.strings.harp import strings as hs
 
@@ -397,6 +398,20 @@ class PluckAt:
 
 
 @dataclass(frozen=True)
+class FingerAt:
+    """A fingertip's whole gesture on string ``label`` from ``t_s`` (the approach) to its release
+    (``finger.play``): the string leaves the coupled modes at the gesture's start, runs on its
+    own modes with rigid ends under the contact, its end forces driving the body, and comes back
+    at the release. The body's impedance is ~1000 x the string's, so the rigid end is a small
+    error over the window (the depth pass's check, ``tests/strings/test_harp_finger.py``)."""
+
+    t_s: float
+    label: str
+    gesture: hf.Gesture = hf.Gesture()
+    pad: hf.Pad = hf.Pad()
+
+
+@dataclass(frozen=True)
 class DampAt:
     """From ``t_s`` on, these strings are held by a hand (the set replaces the previous one)."""
 
@@ -419,6 +434,33 @@ def pluck_state(c: Coupled, label: str, p: hs.Pluck) -> np.ndarray:
     return z
 
 
+def take_string(c: Coupled, z: np.ndarray, label: str) -> tuple[np.ndarray, np.ndarray]:
+    """String ``label``'s modal state (q, v: (2, K), in-plane then sideways) in the item-space
+    state ``z``, which loses it (its items set to 0)."""
+    s = c.tuning.string(label)
+    m = _string_modes(c.tuning, label)
+    root_m = math.sqrt(m.modal_mass_kg)
+    q, v = np.zeros((2, m.n.size)), np.zeros((2, m.n.size))
+    for k, pol in enumerate((IN_PLANE, SIDEWAYS)):
+        ids = c.items.of(s.index, pol)
+        a = z[ids] / root_m
+        q[k] = a.real
+        v[k] = -m.omega_d * a.imag - m.sigma * a.real  # a = q - j (v + sigma q) / omega_d
+        z[ids] = 0.0
+    return q, v
+
+
+def put_string(c: Coupled, label: str, q: np.ndarray, v: np.ndarray) -> np.ndarray:
+    """The item-space state of string ``label`` alone in modal state (q, v: (2, K))."""
+    s = c.tuning.string(label)
+    m = _string_modes(c.tuning, label)
+    root_m = math.sqrt(m.modal_mass_kg)
+    z = np.zeros(c.items.n.size, dtype=complex)
+    for k, pol in enumerate((IN_PLANE, SIDEWAYS)):
+        z[c.items.of(s.index, pol)] = root_m * (q[k] - 1j * (v[k] + m.sigma * q[k]) / m.omega_d)
+    return z
+
+
 @dataclass
 class Performance:
     """What a list of events leaves: the port forces (94 + 47 axial, time) and the segments'
@@ -428,6 +470,7 @@ class Performance:
     axial: np.ndarray  # (47, n): the axial forces (along the string)
     segments: list  # (t0_s, t1_s, Coupled, amplitudes (N,) at t0)
     fs: float
+    windows: list = field(default_factory=list)  # (t_s, label, finger.Window) per FingerAt
 
 
 def perform(
@@ -440,9 +483,13 @@ def perform(
     body_opt: hb.Options = _BODY,
     render: bool = True,
 ) -> Performance:
-    """Play ``events`` (``PluckAt``, ``DampAt``) for ``seconds``: piecewise between events, each
-    piece a modal sum of the current coupled modes (modes below -140 dB of the largest are not
-    rendered). ``render=False`` keeps only the pieces' amplitudes (for ``components``)."""
+    """Play ``events`` (``PluckAt``, ``FingerAt``, ``DampAt``) for ``seconds``: piecewise between
+    events, each piece a modal sum of the current coupled modes (modes below -140 dB of the
+    largest are not rendered). A ``FingerAt`` takes its string out at ``t_s`` and puts it back at
+    its release (a later event, known once ``finger.play`` has run); its end forces over the
+    window are added to the string's ports (its axial force over the window is left out: the
+    contact holds it near its static stretch). ``render=False`` keeps only the pieces'
+    amplitudes (for ``components``)."""
     n_out = int(round(seconds * fs)) if render else 0
     t = np.arange(n_out) / fs
     damped: frozenset = frozenset()
@@ -452,8 +499,11 @@ def perform(
     forces = np.zeros((c.port_shapes.shape[0], n_out))
     ax = np.zeros((len(labels()), n_out))
     segments = []
-    times = sorted({e.t_s for e in events} | {seconds})
-    for t1 in times:
+    queue = sorted(events, key=lambda e: e.t_s)
+    held: dict = {}  # label -> the finger's window while it holds the string
+    windows = []  # (t_s, label, Window): what the fingers did
+    while True:
+        t1 = min(queue[0].t_s, seconds) if queue else seconds
         if t1 > t0 and np.any(amp != 0):
             if render:
                 _render(c, amp, t0, t1, t, forces, ax if axial else None)
@@ -461,15 +511,52 @@ def perform(
         if t1 >= seconds:
             break
         z = c.right @ (amp * np.exp(c.lam * (t1 - t0)))  # the state in item space at t1
-        for e in (e for e in events if e.t_s == t1):
+        while queue and queue[0].t_s == t1:
+            e = queue.pop(0)
             if isinstance(e, DampAt):
                 damped = frozenset(e.labels)
                 c = coupled(tuning, damped, only, body_opt)
+            elif isinstance(e, FingerAt):
+                if e.label in held:
+                    raise ValueError(f"string {e.label} is already held at {e.t_s} s")
+                q0, v0 = take_string(c, z, e.label)
+                w = hf.play(_string_modes(tuning, e.label), e.gesture, e.pad, q0, v0, fs_out=fs)
+                held[e.label] = w
+                windows.append((e.t_s, e.label, w))
+                if render:
+                    _add_window(c, e.label, w, e.t_s, forces)
+                rel = _Release(e.t_s + w.seconds, e.label)
+                queue.append(rel)
+                queue.sort(key=lambda x: x.t_s)
+            elif isinstance(e, _Release):
+                w = held.pop(e.label)
+                z = z + put_string(c, e.label, w.q, w.v)
             else:
                 z = z + pluck_state(c, e.label, e.pluck)
+        for lab in held:  # a held string stays out (a DampAt rebuilt the modes, a pluck added)
+            take_string(c, z, lab)
         amp = c.left @ z
         t0 = t1
-    return Performance(forces, ax, segments, fs)
+    return Performance(forces, ax, segments, fs, windows)
+
+
+@dataclass(frozen=True)
+class _Release:
+    t_s: float
+    label: str
+
+
+def _add_window(c: Coupled, label: str, w: hf.Window, t_s: float, forces: np.ndarray) -> None:
+    """A finger's window: the held string's end forces at its two ports, from ``t_s``."""
+    if forces.shape[1] == 0:
+        return
+    i = c.tuning.string(label).index
+    i0 = int(round(t_s * w.fs_out))
+    n = min(w.end_force.shape[1], forces.shape[1] - i0)
+    if n <= 0:
+        return
+    forces[2 * i, i0 : i0 + n] += w.end_force[0, :n]
+    forces[2 * i + 1, i0 : i0 + n] += w.end_force[1, :n]
 
 
 def _render(c: Coupled, amp, t0, t1, t, forces, ax) -> None:
@@ -501,8 +588,9 @@ def _axial(c: Coupled, amp, sel, tt, ax) -> None:
         y_j'' + 2 sigma_j y_j' + w_j^2 y_j = G_j = -(j pi / 4 L) (c_l^2 - c_t^2) S_j(t),
         S_j = sum over (n, m) of k_n k_m (u_n u_m + v_n v_m)
 
-    with w_j = j pi c_l / L, c_l^2 = E A / mu, and the longitudinal loss eta_E (Woodhouse 2023
-    Sec. 2.1: every longitudinal mode loses eta_E). The end is clamped *consistently*: its slope
+    with w_j = j pi c_l / L, c_l^2 = E A / mu, and the longitudinal loss ``eta_long`` (Woodhouse
+    2023 Sec. 2.1: every longitudinal mode loses eta_E; the wound strings' own value is fitted to
+    the real recordings' ceiling: the config's source). The end is clamped *consistently*: its slope
     is zero, so Eq. 15's slope-squared term is absent, and the longitudinal modes' static sum,
     which on its own rebuilds minus that term (the static solution of Eq. 14), is replaced by
     the static uniform stretch it belongs with. So the force is
@@ -570,7 +658,7 @@ def _axial(c: Coupled, amp, sel, tt, ax) -> None:
                     if a.size:
                         sj += np.sum(kx[a - 1] * kx[j - a - 1], axis=0)
             gj = -(j * math.pi / (4 * s.length_m)) * (cl2 - ct2) * sj
-            sigma_j = 0.5 * wj * s.eta_e
+            sigma_j = 0.5 * wj * s.eta_long
             h = 1.0 / (wj * wj - om * om + 2j * sigma_j * om) - 1.0 / (wj * wj)  # the dynamic part
             f3 += ea * (j * math.pi / s.length_m) * h * np.fft.rfft(gj, n_pad)
             j += 1

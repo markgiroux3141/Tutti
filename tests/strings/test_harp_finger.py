@@ -1,0 +1,141 @@
+"""The harpist's fingertip (``tutti.strings.harp.finger``) against Chadefaux's measured plucks,
+and its window inside ``coupled.perform`` (docs/strings/HARP_STRING_DEPTH_BUILD_HANDOFF.md
+"Checks before calling it done").
+
+Sources: Chadefaux et al., JASA 131, 844 (2012): Fig. 8's release states on string 30 (D_tr
+0.5-8 mm, V_tr 0.2-5 m/s, correlated), Table III's slipping times (1.2-6 ms), the kinetic share
+(15-37 %); Chadefaux et al., JASA 133, 2444 (2013): the release is sudden (the string leaves the
+pad's edge: the acceleration jumps)."""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+
+from tutti.strings.harp import coupled as hc
+from tutti.strings.harp import finger as hf
+from tutti.strings.harp import strings as hs
+
+
+@pytest.fixture(scope="module")
+def string30():
+    return hs.string("30").modes()
+
+
+@pytest.fixture(scope="module")
+def windows(string30):
+    return {dyn: hf.play(string30, g) for dyn, g in hf.DYNAMICS.items()}
+
+
+def test_release_inside_chadefaux_cloud(windows):
+    for dyn, w in windows.items():
+        r = w.release
+        assert 0.5e-3 <= r["displacement_m"] <= 8e-3, (dyn, r["displacement_m"])
+        assert 0.2 <= r["speed_m_s"] <= 5.0, (dyn, r["speed_m_s"])
+
+
+def test_release_displacement_and_speed_correlated(windows):
+    d = [windows[k].release["displacement_m"] for k in ("p", "mf", "f")]
+    v = [windows[k].release["speed_m_s"] for k in ("p", "mf", "f")]
+    assert d[0] < d[1] < d[2] and v[0] < v[1] < v[2]
+    ratio = [vi / di for vi, di in zip(v, d, strict=True)]
+    assert max(ratio) / min(ratio) < 1.5  # Fig. 8's cloud lies along a line through 0
+
+
+def test_slip_time_within_table_iii(windows):
+    for dyn, w in windows.items():
+        assert 1.2e-3 <= w.release["slip_s"] <= 6e-3, (dyn, w.release["slip_s"])
+
+
+def test_kinetic_share_within_chadefaux(windows):
+    """His share is D_tr and V_tr read as triangles over the string (2013 Eqs. 21-22)."""
+    for dyn, w in windows.items():
+        share = w.release["kinetic_share_triangles"]
+        assert 0.15 <= share <= 0.37, (dyn, share)
+
+
+def test_release_is_sudden(string30):
+    """The force on the step before the string leaves is most of the force at the slip's start:
+    it falls to zero in one step (the acceleration jumps)."""
+    w = hf.play(string30, hf.DYNAMICS["mf"], trace=True)
+    r = w.release
+    assert r["force_before_n"] > 0.5 * r["force_at_slip_n"], r
+    assert w.trace["phase"][-1] == 3
+
+
+def test_release_polarization_between_the_pull_and_the_slip(windows):
+    """The string leaves at an angle between the pull's (25 deg) and the turned pad's: Chadefaux
+    2013 Sec. IV.B.1 reads the slip's orientation at ~45 deg."""
+    for dyn, w in windows.items():
+        assert 25.0 <= w.release["angle_deg"] <= 55.0, (dyn, w.release["angle_deg"])
+
+
+def test_finger_on_a_ringing_string_damps_it(string30, windows):
+    """A repeated note: the landing finger takes up the old vibration, so the new release is
+    nearly the one from rest (what is left of the old ring is under 15 % of its energy)."""
+    m = string30
+    w1 = windows["mf"]
+    lam = -m.sigma + 1j * m.omega_d
+    z = (w1.q - 1j * (w1.v + m.sigma * w1.q) / m.omega_d) * np.exp(lam * 0.3)
+    q0, v0 = z.real, (lam * z).real
+    mass = m.modal_mass_kg
+    e_ring = 0.5 * mass * float(np.sum(v0**2 + m.omega[None, :] ** 2 * q0**2))
+    w2 = hf.play(m, hf.DYNAMICS["mf"], q0=q0, v0=v0)
+    dq, dv = w2.q - w1.q, w2.v - w1.v
+    e_left = 0.5 * mass * float(np.sum(dv**2 + m.omega[None, :] ** 2 * dq**2))
+    assert e_left < 0.15 * e_ring, (e_left, e_ring)
+
+
+def test_cost_per_pluck(string30):
+    """The handoff's estimate was 1-4 s per pluck; measured ~0.8 s (52 us a step)."""
+    import time
+
+    t0 = time.perf_counter()
+    hf.play(string30, hf.DYNAMICS["f"])
+    assert time.perf_counter() - t0 < 4.0
+
+
+@pytest.fixture(scope="module")
+def performed():
+    return hc.perform([hc.FingerAt(0.05, "30", hf.DYNAMICS["f"])], 0.6, axial=False)
+
+
+def test_perform_seam_is_continuous(performed):
+    """The window's end force runs on into the coupled modes' at the release."""
+    ts, lab, w = performed.windows[0]
+    i = hs.string(lab).index
+    ir = int(round((ts + w.seconds) * performed.fs))
+    for row in (2 * i, 2 * i + 1):
+        f = performed.forces[row]
+        typical = np.median(np.abs(np.diff(f[ir + 5 : ir + 200])))
+        assert np.max(np.abs(np.diff(f[ir - 5 : ir + 5]))) < 5 * typical + 1e-3 * np.max(np.abs(f))
+
+
+def test_rigid_end_is_a_small_error(performed):
+    """The window runs the string on rigid ends: the board under string 30 moves (the body
+    driven by the window's end forces) far less than the string at the finger."""
+    ts, lab, w = performed.windows[0]
+    s = hs.string(lab)
+    c = performed.segments[0][2]
+    b = c.body
+    n = int(round((ts + w.seconds) * performed.fs))
+    vel = hc.body_drive(b, hc.ports(b), performed.forces[:, :n], performed.fs, "velocity", s.index)
+    disp = np.cumsum(vel) / performed.fs
+    end = np.max(np.abs(disp)) * math.cos(math.radians(s.angle_deg))
+    assert end < 0.01 * w.release["displacement_m"], (end, w.release["displacement_m"])
+
+
+def test_perform_keeps_the_released_energy(performed):
+    """The string's state goes back into the coupled modes at the release: the first coupled
+    piece after it holds the window's energy (the body's share is small)."""
+    ts, lab, w = performed.windows[0]
+    t_rel = ts + w.seconds
+    seg = next(s for s in performed.segments if abs(s[0] - t_rel) < 1e-9)
+    c, amp = seg[2], seg[3]
+    z = c.right @ amp
+    q, v = hc.take_string(c, z.copy(), lab)
+    # the coupled basis mixes a few partials with near neighbours: the state, not each mode
+    assert np.linalg.norm(q - w.q) < 0.02 * np.linalg.norm(w.q)
+    assert np.linalg.norm(v - w.v) < 0.02 * np.linalg.norm(w.v)
