@@ -1,0 +1,597 @@
+"""The oboe's reed alone, constraints relaxed, aimed at the real reed's closing edge.
+
+Probes only: nothing in the engine, the instrument or its config changes
+(docs/woodwind/OBOE_EMITTER_HANDOFF.md). ``double_reed.simulate``'s source with hooks in its reed
+lines (every hook off = the reference to the last bit, ``check``), run on the main oboe's held
+notes; each run scored with ``oboe_emitter``'s tools against the real players' flows
+(``emitter.json``, ``pulses.json``). Results in ``reports/woodwind/oboe_edge/`` (README.md there).
+
+    uv run python scripts/woodwind/oboe_reed_edge.py check
+    uv run python scripts/woodwind/oboe_reed_edge.py refs
+    uv run python scripts/woodwind/oboe_reed_edge.py screen --notes A#3 --variants today lp:0.1 ...
+        [--seeds 1 2 3] [--words] [--out NAME.json --append]
+    uv run python scripts/woodwind/oboe_reed_edge.py listen --notes A#3 --variants label=variant ...
+
+A hook ramps in after the note speaks with ``@t0-t1`` (s), e.g. ``ks:3.0+pm:0.8+dm:2@0.2-0.45``.
+
+A variant is ``+``-joined hooks, each ``name:v1,v2,...`` (``today``: none):
+
+- ``lp:tau_ms`` (c, non-physical): a first-order low-pass on the slit's flow area inside the loop;
+- ``dp:tau_ms`` (b): the reed driven by a low-passed pressure difference (it can't follow a step);
+- ``fr:x`` / ``dm:x`` (b): the reed's resonance x (more mass: the static law kept) / its damping x;
+- ``sq:g_ref,h_ref[,g_max]`` (b, physical form): squeeze-film damping on the closing blades,
+  g = g_ref (h_ref / h)^3 per s, h = S / S0_tip, capped at g_max (default 2e6 1/s);
+- ``sc:k,at[,n,g]`` (a): a soft progressive contact from S = at x S0_tip: extra stiffness
+  k x w_r^2 x (pen^n) S_c (pen the share of S_c closed; n 2 default), damping g x pen;
+- ``nw:1``: the hard contact at S = 0 off (with ``sc``: no wall);
+- ``vol:x`` (d): the reed's lumped volume x (a smoother pressure at the reed; moves the pitch);
+- ``pm:x`` / ``ks:x`` / ``br:x`` / ``sm:x``: the beating pressure, the area stiffness, the breath,
+  the closure's smoothing x;
+- ``vs:l_mm[,share]``: the slit's Poiseuille resistance in series with Bernoulli (``share`` of its
+  drop on the reed); ``ji:l_mm``: the jet's inertia (unsteady Bernoulli over a length l);
+- ``ch:l_mm,area_mm2[,vol_share]`` (d): the reed's channel as a duct ahead of the staple;
+- ``lx:factor,l_mm`` (d): the bore's wall loss x factor over its first l_mm (the staple).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "woodwind"))
+
+from tutti.woodwind import air  # noqa: E402
+from tutti.woodwind import double_reed as dr  # noqa: E402
+from tutti.woodwind import oboe as ob  # noqa: E402
+from tutti.woodwind import oboe_design as od  # noqa: E402
+
+OUT = ROOT / "reports" / "woodwind" / "oboe_edge"
+EMIT = ROOT / "reports" / "woodwind" / "oboe_emitter"
+FS = air.FS_SIM
+MF = 2 / 3
+HELD_S = 1.8
+A0, A1 = 0.6, 1.6  # the analysed stretch (s)
+SILENT_DB = -30.0  # the held stretch's radiated level (dB re 1 Pa at 1 m) under which it is silent
+NL = chr(10)
+
+# Every hook's "off" value: the reference to the last bit.
+HOOKS_OFF = {
+    "LP_TAU": 0.0,
+    "DP_TAU": 0.0,
+    "SQ_G": 0.0,
+    "SQ_H": 0.1,
+    "SQ_GMAX": 2e6,
+    "SC_K": 0.0,
+    "SC_AT": 0.1,
+    "SC_N": 2.0,
+    "SC_G": 0.0,
+    "NO_WALL": 0.0,
+    "VISC_K": 0.0,
+    "VISC_SHARE": 0.5,
+    "JI_L": 0.0,
+    "RAMP_T": None,
+    "LX_F": 1.0,
+    "LX_L": 0.0,
+}
+MU_AIR = 1.81e-5  # Pa s, air at 20 C (any table)
+SLIT_W_M = 5.5e-3  # the tip's slit, Almeida et al. 2002 Fig. 11: 5.3-5.9 mm (oboe_source.SLIT_W_M)
+
+
+def visc_k(l_m: float) -> float:
+    """A slit of width w, height se / w, length l: Poiseuille's R = 12 mu l w^2 / se^3."""
+    return 12 * MU_AIR * l_m * SLIT_W_M**2
+
+
+# The flow's solve with the slit's viscosity (R_v = VISC_K / se^3 in series) and the jet's inertia
+# (unsteady Bernoulli: rho l dv/dt = dp - rho / 2 v|v| g - R_v se v, U = se v, the jet's velocity
+# v a state that a shut slit resets): both implicit with the staple's node, as the reference's.
+_SOLVE_OLD = NL.join([
+    "        if se > 1e-13 and d != 0:",
+    "            inv_s2 = 1.0 / (se * se)",
+    "            gq = max(inv_s2 - inv_sc2, RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2",
+    "            aa = 0.5 * RHO * gq",
+    "            qr = math.copysign("
+    "2 * abs(d) / (kp0 + math.sqrt(kp0 * kp0 + 4 * aa * abs(d))), d)",
+    "            dpc = 0.5 * RHO * qr * abs(qr) * inv_s2",
+    "        else:",
+    "            qr = 0.0",
+    "            dpc = d",
+]) + NL  # fmt: skip
+_SOLVE_NEW = NL.join([
+    "        rv = VISC_K * rf / (se * se * se) if VISC_K > 0 and se > 1e-13 else 0.0",
+    "        jl = JI_L * rf",
+    "        if jl > 0:",
+    "            if se > 1e-13:",
+    "                cc = d + RHO * jl * v_jet / dt",
+    "                g_ = max(1.0 - inv_sc2 * se * se, RECOVERY_FLOOR) if cc > 0 else 1.0",
+    "                aa = 0.5 * RHO * g_",
+    "                bb = RHO * jl / dt + (kp0 + rv) * se",
+    "                v_jet = math.copysign("
+    "2 * abs(cc) / (bb + math.sqrt(bb * bb + 4 * aa * abs(cc))), cc)",
+    "                qr = se * v_jet",
+    "                dpc = 0.5 * RHO * v_jet * abs(v_jet) + VISC_SHARE * rv * qr",
+    "            else:",
+    "                v_jet = 0.0",
+    "                qr = 0.0",
+    "                dpc = d",
+    "        elif se > 1e-13 and d != 0:",
+    "            inv_s2 = 1.0 / (se * se)",
+    "            gq = max(inv_s2 - inv_sc2, RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2",
+    "            aa = 0.5 * RHO * gq",
+    "            kk = kp0 + rv",
+    "            qr = math.copysign("
+    "2 * abs(d) / (kk + math.sqrt(kk * kk + 4 * aa * abs(d))), d)",
+    "            dpc = 0.5 * RHO * qr * abs(qr) * inv_s2 + VISC_SHARE * rv * qr",
+    "        else:",
+    "            qr = 0.0",
+    "            dpc = d",
+]) + NL  # fmt: skip
+
+
+def edge_src() -> str:
+    """``double_reed.simulate``'s source with the hooks (HOOKS_OFF: off) inserted. ``RAMP_T``
+    (t0, t1) s: every hook's strength ramps in linearly from 0 at t0 to full at t1 (None: full
+    throughout)."""
+    import inspect
+
+    src = inspect.getsource(dr.simulate)
+    reps = [
+        ("    kp0 = float(kp[0])" + NL,
+         "    kp0 = float(kp[0])" + NL
+         + "    se_lp = 0.0" + NL + "    dpc_f = 0.0" + NL + "    v_jet = 0.0" + NL
+         + "    r_t0, r_t1 = RAMP_T if RAMP_T is not None else (-1.0, 0.0)" + NL),
+        ("        # The reed, from the constriction's pressure difference at step i." + NL,
+         "        # The reed, from the constriction's pressure difference at step i." + NL
+         + "        rf = min(max((i * dt - r_t0) / (r_t1 - r_t0), 0.0), 1.0)" + NL),
+        ("        force = -(w2 / ks) * dpc - w2 * (s - s0_tip)" + NL,
+         "        if DP_TAU > 0 and rf > 0:" + NL
+         + "            dpc_f += (1 - math.exp(-dt / (DP_TAU * rf))) * (dpc - dpc_f)" + NL
+         + "        else:" + NL + "            dpc_f = dpc" + NL
+         + "        force = -(w2 / ks) * dpc_f - w2 * (s - s0_tip)" + NL),
+        ("        if s < 0:" + NL + "            force -= w2_c * s" + NL
+         + "            g += g_c" + NL,
+         "        if s < 0 and NO_WALL == 0:" + NL + "            force -= w2_c * s" + NL
+         + "            g += g_c" + NL
+         + "        if SC_K > 0:" + NL
+         + "            sc_ = SC_AT * s0_tip" + NL
+         + "            if s < sc_:" + NL
+         + "                pen_ = (sc_ - s) / sc_" + NL
+         + "                force += rf * w2 * SC_K * sc_ * pen_ ** SC_N" + NL
+         + "                g += rf * SC_G * pen_" + NL
+         + "        if SQ_G > 0:" + NL
+         + "            hn_ = max(s / s0_tip, 1e-6)" + NL
+         + "            g += rf * min(SQ_G * (SQ_H / hn_) ** 3, SQ_GMAX)" + NL),
+        ("        if SIDE_SHARE > 0:" + NL + "            se += side_area(s0, dpc, ks, tg)" + NL,
+         "        if SIDE_SHARE > 0:" + NL + "            se += side_area(s0, dpc, ks, tg)" + NL
+         + "        if LP_TAU > 0 and rf > 0:" + NL
+         + "            se_lp += (1 - math.exp(-dt / (LP_TAU * rf))) * (se - se_lp)" + NL
+         + "            se = se_lp" + NL
+         + "        else:" + NL + "            se_lp = se" + NL),
+        (_SOLVE_OLD, _SOLVE_NEW),
+        ("    scale = LOSS_REF_RADIUS_M / r_half" + NL,
+         "    scale = LOSS_REF_RADIUS_M / r_half" + NL
+         + "    if LX_F != 1.0:" + NL
+         + "        scale = scale * np.where(x_node[:-1] + dx / 2 < LX_L, LX_F, 1.0)" + NL),
+    ]  # fmt: skip
+    for a, b in reps:
+        assert src.count(a) == 1, a
+        src = src.replace(a, b)
+    return src
+
+
+_COMPILED = None
+
+
+def edge_simulate(bore, ctl, reed, hooks: dict) -> dict:
+    """The patched reference with ``hooks`` (missing: off)."""
+    global _COMPILED
+    if _COMPILED is None:
+        _COMPILED = compile(edge_src(), "<edge simulate>", "exec")
+    ns = dict(vars(dr))
+    ns.update(HOOKS_OFF)
+    ns.update(hooks)
+    exec(_COMPILED, ns)
+    return ns["simulate"](bore, ctl, reed)
+
+
+def parse_variant(name: str) -> tuple[dict, dict]:
+    """A variant's name -> (hooks, control factors)."""
+    hooks, fac = {}, {}
+    if name == "today":
+        return hooks, fac
+    name, _, ramp_s = name.partition("@")
+    if ramp_s:
+        t0, t1 = (float(x) for x in ramp_s.split("-"))
+        hooks["RAMP_T"] = (t0, t1)
+    for part in name.split("+"):
+        key, _, vals = part.partition(":")
+        v = [float(x) for x in vals.split(",")] if vals else []
+        if key == "lp":
+            hooks["LP_TAU"] = v[0] * 1e-3
+        elif key == "dp":
+            hooks["DP_TAU"] = v[0] * 1e-3
+        elif key == "sq":
+            hooks["SQ_G"], hooks["SQ_H"] = v[0], v[1]
+            if len(v) > 2:
+                hooks["SQ_GMAX"] = v[2]
+        elif key == "sc":
+            hooks["SC_K"], hooks["SC_AT"] = v[0], v[1]
+            if len(v) > 2:
+                hooks["SC_N"] = v[2]
+            if len(v) > 3:
+                hooks["SC_G"] = v[3]
+        elif key == "nw":
+            hooks["NO_WALL"] = v[0] if v else 1.0
+        elif key == "vs":
+            hooks["VISC_K"] = visc_k(v[0] * 1e-3)
+            if len(v) > 1:
+                hooks["VISC_SHARE"] = v[1]
+        elif key == "lx":
+            hooks["LX_F"], hooks["LX_L"] = v[0], v[1] * 1e-3
+        elif key == "ji":
+            hooks["JI_L"] = v[0] * 1e-3
+        elif key == "ch":
+            fac["ch"] = (v[0] * 1e-3, v[1] * 1e-6, v[2] if len(v) > 2 else 1.0)
+        elif key in ("fr", "dm", "pm", "ks", "br", "vol", "sm"):
+            fac[key] = v[0]
+        else:
+            raise ValueError(f"unknown hook {key!r} in {name!r}")
+    return hooks, fac
+
+
+def with_channel(bore, reed, l_m: float, a_m2: float, vol_share: float = 1.0):
+    """(d) The reed's channel as a duct: ``l_m`` of area ``a_m2`` ahead of the staple (its last 40 %
+    tapering into the staple's top), the lumped volume reduced by ``vol_share`` x the duct's own
+    volume (the lumped volume stands in for the channel's compliance)."""
+    import dataclasses
+
+    r_ch = math.sqrt(a_m2 / math.pi)
+    xs = (0.0, 0.6 * l_m) + tuple(x + l_m for x in bore.profile_x_m)
+    rs = (r_ch, r_ch) + tuple(bore.profile_r_m)
+    duct_v = a_m2 * 0.6 * l_m + 0.4 * l_m * math.pi * (r_ch**2 + r_ch * rs[2] + rs[2] ** 2) / 3
+    nb = dataclasses.replace(
+        bore,
+        length_m=bore.length_m + l_m,
+        profile_x_m=xs,
+        profile_r_m=rs,
+        hole_x_m=tuple(x + l_m for x in bore.hole_x_m),
+    )
+    vol = max(reed.volume_m3 - vol_share * duct_v, 1e-9)
+    return nb, dataclasses.replace(reed, volume_m3=vol)
+
+
+def held(geo, m: int, seed: int = 1, vel: float = MF):
+    """``oboe_darkness.held_ctl`` with the seed free: a tongued note held 1.8 s, every embouchure
+    array filled."""
+    ev = [air.Event(0.05, m, True, vel), air.Event(HELD_S - 0.1, m, False)]
+    ctl = od.perform(geo, ev, HELD_S, seed=seed)
+    n = ctl.mouth_pa.size
+    for k, f in (
+        ("reed_hz", lambda: geo.embouchure_at(m, vel)),
+        ("p_m_pa", lambda: geo.lip_pressure_at(m, vel)),
+        ("damping_s", lambda: geo.damping_at(m, vel)),
+        ("smooth_s", lambda: geo.smoothing_at(m, vel)),
+        ("k_s_pa_m2", lambda: geo.stiffness_at(m)),
+    ):
+        if getattr(ctl, k) is None:
+            setattr(ctl, k, np.full(n, f()))
+    for k in ("reed_hz", "p_m_pa", "damping_s", "smooth_s", "k_s_pa_m2", "mouth_pa"):
+        setattr(ctl, k, np.array(getattr(ctl, k), dtype=float))
+    return ctl
+
+
+def run(note: str, variant: str, seed: int = 1, vel: float = MF) -> tuple[dict, object, object]:
+    """One held note with a variant: (out, ctl, the reed's rest opening S0 m^2)."""
+    import dataclasses
+
+    hooks, fac = parse_variant(variant)
+    geo = od.main_oboe()
+    m = ob.midi_of(note)
+    ctl = held(geo, m, seed, vel)
+    n = ctl.mouth_pa.size
+    t0, t1 = hooks.get("RAMP_T") or (-1.0, 0.0)
+    u = np.clip((np.arange(n) / FS - t0) / (t1 - t0), 0.0, 1.0)
+    for k, attr in (("fr", "reed_hz"), ("dm", "damping_s"), ("pm", "p_m_pa"), ("ks", "k_s_pa_m2"),
+                    ("br", "mouth_pa"), ("sm", "smooth_s")):  # fmt: skip
+        if k in fac:
+            setattr(ctl, attr, getattr(ctl, attr) * fac[k] ** u)
+    reed = geo.reed()
+    if "vol" in fac:
+        reed = dataclasses.replace(reed, volume_m3=reed.volume_m3 * fac["vol"])
+    bore = geo.bore()
+    if "ch" in fac:
+        bore, reed = with_channel(bore, reed, *fac["ch"])
+    keep = dr.SMOOTH_S, dr.HOLE_VISCOUS
+    if geo.smooth_s is not None:
+        dr.SMOOTH_S = geo.smooth_s
+    if geo.hole_viscous is not None:
+        dr.HOLE_VISCOUS = geo.hole_viscous
+    try:
+        out = edge_simulate(bore, ctl, reed, hooks)
+    finally:
+        dr.SMOOTH_S, dr.HOLE_VISCOUS = keep
+    s0 = float(np.median(ctl.p_m_pa / ctl.k_s_pa_m2))
+    return out, ctl, s0
+
+
+# --- scoring ----------------------------------------------------------------------------------
+
+
+def _r(v, nd=2):
+    return None if v is None or not np.isfinite(v) else round(float(v), nd)
+
+
+def lufs(x: np.ndarray) -> float:
+    import pyloudnorm
+    from scipy import signal
+
+    y = signal.resample_poly(x, 1, 2)
+    return float(pyloudnorm.Meter(48000).integrated_loudness(y))
+
+
+def top_of(power: np.ndarray, fk: np.ndarray) -> float:
+    return 10 * np.log10(power[fk >= 4000].sum() / power.sum())
+
+
+def mid_of(power: np.ndarray, fk: np.ndarray) -> float:
+    return 10 * np.log10(power[(fk >= 1500) & (fk < 4000)].sum() / power.sum())
+
+
+def score(out: dict, s0: float, note: str, a0: float = A0) -> dict:
+    """The run's held stretch: does it speak and at what pitch / level; its flow's closing edge
+    (``fit_pulse``'s fall and softening, ``shape_stats``' steepest fall and flat bottom), the shut
+    share, the radiated top (the 4-16 kHz share of the harmonics, frame-wise f0)."""
+    from oboe_emitter import align, coherent, fit_pulse, period, shape_stats
+
+    m = ob.midi_of(note)
+    f_note = air.hz(m)
+    n_h = int(16_000 // f_note)
+    i0, i1 = int(a0 * FS), int(A1 * FS)
+    rad = out["radiated"][i0:i1]
+    flow = out["flow"][i0:i1]
+    rms = float(np.sqrt(np.mean(rad**2)))
+    if not np.isfinite(rms) or 20 * np.log10(rms + 1e-30) < SILENT_DB:
+        return {"speaks": False, "level_db": _r(20 * np.log10(rms + 1e-30), 1)}
+    # the pitch, unconstrained (YIN over the stretch): the register it plays in
+    _t, fy, _e = air.yin_track(rad, FS, fmin=0.4 * f_note, fmax=2.6 * f_note)
+    voiced = np.isfinite(fy)
+    f_yin = float(np.median(fy[voiced])) if voiced.any() else float("nan")
+    guess = f_yin if np.isfinite(f_yin) and abs(1200 * math.log2(f_yin / f_note)) < 150 else f_note
+    uf, f0s = coherent(flow, FS, guess, n_h)
+    pr, _ = coherent(rad, FS, guess, n_h)
+    f0 = float(np.median(f0s))
+    fk = f0 * np.arange(1, n_h + 1)
+    u_pow = np.mean(np.abs(uf) ** 2, axis=0)
+    p_pow = np.mean(np.abs(pr) ** 2, axis=0)
+    # the spectrum's strongest peak below 1.2 kHz vs f0 (a capture or an octave reads here)
+    seg = rad - rad.mean()
+    sp = np.abs(np.fft.rfft(seg * np.hanning(seg.size)))
+    fr = np.fft.rfftfreq(seg.size, 1 / FS)
+    band = (fr > 0.6 * f_note) & (fr < 1200)
+    f_peak = float(fr[band][np.argmax(sp[band])])
+    u_ac = period(align(uf))
+    fit = fit_pulse(u_pow, f0)
+    reed = out["reed"][i0:i1]
+    # coherence: how much of the radiated power is the frozen period (a warble / breaks lower it)
+    k_ = np.arange(1, n_h + 1)
+    rot = pr * np.exp(-1j * k_[None, :] * np.angle(pr[:, :1]))
+    coh = float(np.sum(np.abs(rot.mean(axis=0)) ** 2) / np.sum(p_pow))
+    return {
+        "speaks": True,
+        "f0": _r(f0, 2),
+        "cents": _r(1200 * math.log2(f_yin / f_note), 1) if np.isfinite(f_yin) else None,
+        "voiced": _r(float(voiced.mean()), 2),
+        "f_peak": _r(f_peak, 1),
+        "level_db": _r(20 * np.log10(rms), 2),
+        # level measures that don't count the top: the radiated harmonics under 1 kHz, the flow's
+        # fundamental, and the loudness (K-weighted, ITU-R BS.1770 via pyloudnorm, at 48 kHz)
+        "low_db": _r(10 * np.log10(p_pow[fk < 1000].sum() + 1e-30), 2),
+        "h1_flow_db": _r(10 * np.log10(u_pow[0] + 1e-30) + 120, 2),
+        "lufs": _r(lufs(rad), 2),
+        "top": _r(top_of(p_pow, fk), 1),
+        "mid": _r(mid_of(p_pow, fk), 1),
+        "flow_top": _r(top_of(u_pow, fk), 1),
+        "fall_ms": fit["fall_ms"],
+        "ta_ms": fit["ta_ms"],
+        "fit_misfit_db": fit["rms_db"],
+        "tp": fit["tp"],
+        **shape_stats(u_ac),
+        "shut": _r(float(np.mean(reed < 0.02 * s0)), 3),
+        "reed_min": _r(float(np.percentile(reed, 1) / s0), 3),
+        "coherence": _r(coh, 3),
+    }
+
+
+def references(notes) -> dict:
+    """The players' scores from last session's files plus their radiated top by ``score``'s
+    measure (Iowa mf / Philharmonia mf, frame-wise f0)."""
+    from oboe_emitter import coherent
+    from oboe_emitter import references as refs
+
+    em = json.loads((EMIT / "emitter.json").read_text("utf-8"))
+    pu = json.loads((EMIT / "pulses.json").read_text("utf-8"))
+    res = {}
+    for note in notes:
+        m = ob.midi_of(note)
+        f_note = air.hz(m)
+        n_h = int(16_000 // f_note)
+        row = {}
+        rr = refs(note, m)
+        for who in ("model", "iowa_mf", "iowa_ff", "phil_mf", "phil_ff"):
+            e = em.get(note, {}).get(who)
+            p = pu.get(note, {}).get(who)
+            if e is None or p is None:
+                continue
+            r = {"fall_ms": p["pulse"]["fall_ms"], "ta_ms": p["pulse"]["ta_ms"]} | e["shape"]
+            if who in rr:
+                x, fs = rr[who]
+                pr, f0r = coherent(x, fs, f_note, n_h)
+                fk = float(np.median(f0r)) * np.arange(1, n_h + 1)
+                pw = np.mean(np.abs(pr) ** 2, axis=0)
+                r["top"] = _r(top_of(pw, fk), 1)
+                r["mid"] = _r(mid_of(pw, fk), 1)
+            row[who] = r
+        res[note] = row
+    return res
+
+
+def window_start(variant: str) -> float:
+    """The analysed stretch starts at A0, or 0.25 s after a ramp's end."""
+    _n, _, r = variant.partition("@")
+    return max(A0, float(r.split("-")[1]) + 0.25) if r else A0
+
+
+def describe_words(out: dict, note: str) -> list[str]:
+    from tutti.woodwind import describe as ds
+
+    d = ds.describe(out["radiated"], FS, ob.midi_of(note), 0.0, HELD_S - 0.15)
+    return sorted({s["word"] for s in d["segments"]})
+
+
+def _job(args) -> dict:
+    note, variant, seed, words = args
+    try:
+        out, _ctl, s0 = run(note, variant, seed)
+        row = {"note": note, "variant": variant, "seed": seed} | score(
+            out, s0, note, window_start(variant)
+        )
+        if words and row.get("speaks"):
+            row["words"] = describe_words(out, note)
+    except Exception as e:  # noqa: BLE001 (a probe: report and go on)
+        row = {"note": note, "variant": variant, "seed": seed, "error": repr(e)}
+    return row
+
+
+def _pool_map(jobs, workers: int):
+    from multiprocessing import get_context
+
+    with get_context("spawn").Pool(workers, initializer=_init_worker) as pool:
+        yield from pool.imap_unordered(_job, jobs)
+
+
+def _init_worker():
+    import os
+
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+
+
+FMT_KEYS = (
+    "cents",
+    "voiced",
+    "level_db",
+    "low_db",
+    "h1_flow_db",
+    "lufs",
+    "top",
+    "mid",
+    "flow_top",
+    "fall_ms",
+    "ta_ms",
+    "steepest_fall",
+    "near_min",
+    "shut",
+    "reed_min",
+    "coherence",
+)
+
+
+def fmt_row(r: dict) -> str:
+    if "error" in r:
+        return f"  {r['variant']:34s} s{r['seed']} ERROR {r['error'][:80]}"
+    if not r.get("speaks"):
+        return f"  {r['variant']:34s} s{r['seed']} SILENT {r.get('level_db')}"
+    cells = " ".join(f"{k.split('_')[0][:5]} {r[k]}" for k in FMT_KEYS if r.get(k) is not None)
+    w = r.get("words")
+    return f"  {r['variant']:34s} s{r['seed']} {cells}" + (f" {w}" if w else "")
+
+
+def screen(a) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    seeds = a.seeds
+    jobs = [(n, v, s, a.words) for n in a.notes for v in a.variants for s in seeds]
+    path = OUT / a.out
+    old = json.loads(path.read_text("utf-8")) if path.exists() and a.append else []
+    rows = []
+    for row in _pool_map(jobs, a.workers):
+        rows.append(row)
+        print(f"{row['note']:4s}" + fmt_row(row), flush=True)
+    keyed = {(r["note"], r["variant"], r["seed"]): r for r in old}
+    keyed.update({(r["note"], r["variant"], r["seed"]): r for r in rows})
+    path.write_text(json.dumps(list(keyed.values()), indent=1), "utf-8")
+
+
+def refs_cmd(a) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    res = references(a.notes)
+    for note, row in res.items():
+        print(f"== {note}")
+        for who, r in row.items():
+            print(f"  {who:8s} " + " ".join(f"{k} {v}" for k, v in r.items()))
+    (OUT / "references.json").write_text(json.dumps(res, indent=1), "utf-8")
+
+
+def check(a) -> None:
+    """Every hook off (and each hook at a value that can't act) = the reference, to the last bit."""
+    from tutti.woodwind import reed_rust  # noqa: F401  (the engines' build check)
+
+    geo = od.main_oboe()
+    for note in a.notes:
+        m = ob.midi_of(note)
+        ctl = held(geo, m)
+        ref = od.simulate(geo, ctl, engine="python")
+        out, _c, _s = run(note, "today")
+        d = max(float(np.max(np.abs(ref[k] - out[k]))) for k in ("flow", "radiated", "reed"))
+        print(f"{note}: hooks off vs double_reed.simulate, max |diff| {d:.3g}")
+        assert d == 0.0
+
+
+def listen(a) -> None:
+    """-20 LUFS files of whole notes (attack, held, release): today's, each variant's, Iowa and
+    Philharmonia mf beside them."""
+    from clarinet_depth import write_wav
+    from oboe_blade import write_references
+
+    lst = OUT / "listen"
+    for note in a.notes:
+        tag = note.replace("#", "s")
+        for k, spec in enumerate(["today=today", *a.variants]):
+            label, _, v = spec.partition("=")
+            if not v:
+                label, v = v.replace(":", "").replace(",", "_").replace("+", "__"), label
+            out, _c, _s = run(note, v)
+            write_wav(lst / f"{tag}_{k}_{label}.wav", out["radiated"][int(0.05 * FS) :])
+            print(f"  wrote {tag}_{k}_{label}.wav  ({v})", flush=True)
+        write_references(lst, [note], dyns=("mf",))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split(NL)[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("check")
+    p.add_argument("--notes", nargs="+", default=["A#3"])
+    p = sub.add_parser("refs")
+    p.add_argument("--notes", nargs="+", default=["A#3", "C4", "D4", "E4"])
+    for name in ("screen",):
+        p = sub.add_parser(name)
+        p.add_argument("--notes", nargs="+", default=["A#3"])
+        p.add_argument("--variants", nargs="+", default=["today"])
+        p.add_argument("--seeds", nargs="+", type=int, default=[1])
+        p.add_argument("--words", action="store_true")
+        p.add_argument("--workers", type=int, default=12)
+        p.add_argument("--out", default="screen.json")
+        p.add_argument("--append", action="store_true")
+    p = sub.add_parser("listen")
+    p.add_argument("--notes", nargs="+", default=["A#3"])
+    p.add_argument("--variants", nargs="+", default=[])
+    a = ap.parse_args()
+    {"check": check, "refs": refs_cmd, "screen": screen, "listen": listen}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

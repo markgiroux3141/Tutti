@@ -20,6 +20,8 @@ are Fable's answers.
   the open question, why real oboes are darker, is with Fable
   ([HANDOFF_OBOE_DARKNESS.md](fable/HANDOFF_OBOE_DARKNESS.md),
   [findings](fable/OBOE_DARKNESS_FINDINGS.md)).
+- [REED_MOUTH_DEEP_PLAN.md](woodwind/REED_MOUTH_DEEP_PLAN.md): a spike, the double reed and the
+  mouth simulated in depth (cane shells, the flow through the closing gap, water, lips, mouth).
 - [LISTENING_PLAYER_HANDOFF.md](woodwind/LISTENING_PLAYER_HANDOFF.md),
   [\_2](woodwind/LISTENING_PLAYER_HANDOFF_2.md): a player who listens and corrects.
 - [DIFFERENTIABLE_TUNING_PLAN.md](woodwind/DIFFERENTIABLE_TUNING_PLAN.md): tuning on regimes

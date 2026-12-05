@@ -21,7 +21,10 @@ built there and imported; the instruments are maintained only here.
 - **Oboe** (`oboe_design.main_oboe()`, `config/woodwind/oboe.json`): the designed oboe with
   per-note reed openings (Option 1). Open: the low notes' kazoo. The body's inversion says the
   real reed closes over 0.2-0.4 ms where ours snaps shut, and that edge alone removed the kazoo
-  by ear. Next: the reed alone, aimed at that edge (docs/woodwind/OBOE_EMITTER_HANDOFF.md).
+  by ear. No reed mechanism gives it: the snap is the flow law's fold against the staple; the
+  pinched regime has the edge (E4 fully, A#3 12 dB down). Next: a spike, the reed and mouth
+  simulated in depth (docs/woodwind/REED_MOUTH_DEEP_PLAN.md); after it, the settled embouchure
+  moved with the tongue, approved by ear (docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md).
 - **Flute** (`flute.main_flute()`, `config/woodwind/flute.json`): the PF-661's jet, the drive
   search's candidate, the measured player (Sarabande / Bourrée). Open: the top's soft octave
   leaps, C6-D6 hiss, note endings (docs/woodwind/FLUTE_PLAN.md).

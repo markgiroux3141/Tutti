@@ -1,6 +1,14 @@
 # Oboe: the reed alone, aimed at the emitter (handoff, 2026-12-04)
 
-## Where this stands
+## Done (2026-12-04, the next session): the plan below was run
+
+`reports/woodwind/oboe_edge/README.md`. No reed mechanism gives A#3 the edge while it plays: the vertical edge
+is the static flow law's fold against the staple's load (zeta_eff 3.2 on A#3, ~1 on E4), held by the loop.
+The pinched, damped regime has the players' edge (E4 at Iowa's top for -4.4 LUFS; A#3 only 12 dB down), and on
+A#3's cone a slow edge is accepted only inside the harmonicity window. Options there (C4-E4: the lipped opening;
+A#3: the tube's harmonicity first; the squeeze film for the smooth minimum only): the user's call.
+
+## Where this stands (before that session)
 
 `scripts/woodwind/oboe_emitter.py` -> `reports/woodwind/oboe_emitter/` (**README.md there: every table and
 the listening guide**). Probes only: no engine, instrument or config change.

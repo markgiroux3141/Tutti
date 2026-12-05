@@ -46,6 +46,23 @@ reed loses the pressure recovery Almeida et al. measured (R4).
 
 A part is kept only if it moves a measure toward reality or the user prefers it by ear.
 
+## Status (2026-12-04, later): the reed alone, aimed at the edge: it's the fold, not the reed
+
+`scripts/woodwind/oboe_reed_edge.py` / `oboe_reed_edge_cone.py` -> `reports/woodwind/oboe_edge/README.md` (every table,
+the listening guide). Probes only, the Python reference with hooks (off = bit for bit). **No reed-side mechanism
+gives A#3 the players' edge while it plays**: the reed's mass, damping, a delayed drive, a soft progressive
+contact and squeeze-film damping reshape the slit near closure but not the flow, which Bernoulli holds at the
+tube's demand until the slit is almost shut (the staple's pressure dives, dp to 2.4 p_M). The vertical edge is
+the **fold** of the static flow law against the staple's load: zeta_eff = Z_c x max |dU/d dp| = 3.2 (A#3), 2.3
+(C4), 1.2 (D4), 1.0 (E4), 1.1 (G4), ordered as the kazoo. Flow-side hooks go partway or stop the note (a
+non-physical 0.1 ms area low-pass: fall 0.29 ms, top -31, h1 intact, -54 c; the slit's viscosity at l 8 mm: top
+-25.7; jet inertia brighter; a channel duct brighter; staple loss nothing). **The regime has the edge**: Fable's
+settled states (opening pinched, the lips' damping up) close like the players on 3 seeds (E4: fall 0.24 ms, top
+-39.0 vs Iowa 0.20 / -39.1, -4.4 LUFS; C4 / D4 the edge with part of the top), but A#3 only 12 dB down (the pinch
+cuts zeta and the flow together). On A#3's cone a slow edge is accepted only inside the harmonicity window (f2/f1
+2.013: fall 0.29-0.39 ms, top -40 to -45; 2.000: refused); the instrument's A#3 is 1.992, its upper impedance
+peaks 4-5 dB over the first. Options in the README's last section, the user's call; nothing changed.
+
 ## Status (2026-12-04): the emitter
 
 Inverting the body against Iowa and Philharmonia gives the reed flow a real player makes. It closes over
