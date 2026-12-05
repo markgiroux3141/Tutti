@@ -1,8 +1,44 @@
 # The harp: a concert pedal harp from physics, tuned by ear
 
 2026-12-04, the user's ask: the next instrument, prepared while other sessions ran. The sources are
-found and read and the references downloaded. **HP1 (one string) is built** on the branch
-`pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
+found and read and the references downloaded. **HP1 (one string) and HP2 (the body) are built**
+on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
+
+## Status (2026-12-04, end of the second session: HP2)
+
+HP2 is built (not merged), waiting for the user's ears and a choice among the options in
+`reports/strings/harp/hp2/README.md` (read it first):
+- `tutti/strings/harp/body.py`: the soundboard (a Rayleigh-Ritz tapered orthotropic plate with
+  the rib and bars), the box's air (a 1-D horn, 70 cells, five holes), the whole-body modes 1, 2,
+  3, 5 as measured, per-mode damping, statistical modes 2.5-12 kHz per unit. It solves in 0.24 s.
+  It also has the string on the body (`body_sigma`, `pluck_on_body`; HP3 joins them both ways),
+  the knock, and a provisional sound (monopoles at 1 m; HP4 is the radiation).
+- The config's `body` block (`scripts/strings/harp_build_config.py`), every value sourced. The fitted
+  ones are `design: optimized`, fitted by `scripts/strings/harp_body_fit.py`. Two figures are
+  digitized in `data/datasheets/`: Le Carrou 2007 Fig. 3 (point 23's mobility) and Bell Fig. 7.22.
+- `tests/strings/test_harp_body.py` (13 tests + 2 documented xfails, 8 s);
+  `scripts/strings/harp_body_listen.py` (~3 min).
+- Holds:
+  - T1 / A0 within 2.6 %, A0's damping within 1.9x;
+  - Fig. 3 within 5.0 dB rms to 181 Hz;
+  - the holes' phases as Le Carrou measured;
+  - Table II's A0 shifts.
+- Doesn't hold:
+  - Table II's T1 shifts (T1's mass is about half the real one: the shell is missing);
+  - Fig. 3 above 181 Hz;
+  - Bell 7.22's slope (a spring's +20 dB / decade; probably not a target for this board).
+- The sound is too dark (knock 2-5 kHz -12 to -19 dB vs the Commons knock) and string 30's upper
+  partials decay 3-10x too slowly: the board's mid-band mobility is too low (and the radiation is
+  provisional).
+- Decisions:
+  - the soundbox is **1.33 m** (JASA's 1180 mm is a vertical height);
+  - the long edges are pinned with a rotational spring (fitted);
+  - mode 5 is whole-body;
+  - the box's compliance is x1.25 (the shell yields; from a grid scan).
+
+Next:
+- the user listens (`reports/strings/harp/hp2/listen/`) and picks among options A-E (README);
+- then HP3, the coupling.
 
 ## Status (2026-12-04, end of the first session)
 
@@ -41,13 +77,13 @@ Decisions taken while building (the user may overrule):
   16) use the French octave (C4 = do3). In scientific pitch they are C#3 and C#5. VCSL's names are
   scientific.
 - **Discrepancies** (HP0): string 7 stays gut (the thesis table, the measured harp; Camac's 2022
-  chart says nylon); the soundbox length 1180 vs 1330 mm is **left open** in the config and gets
-  settled at HP2 from the board's attachment span (1.263 m, so the board is at least that long).
+  chart says nylon); the soundbox length 1180 vs 1330 mm was **left open** in the config and was
+  settled at HP2 from the board's attachment span (1.263 m): 1.33 m, see above.
 - **Loudness**: the harp listening files are at -28 LUFS, not -20: a plucked note's crest factor
   clips VCSL's C5 forte at -20 (all files in a set at the same level, the rule's point).
 
-Next: HP2, the body (the biggest piece: the soundboard FE from its construction, condensed to
-the 47 attachment points).
+Next (then): HP2, the body (the biggest piece: the soundboard FE from its construction, condensed
+to the 47 attachment points). Done in the second session, above.
 
 **The user's decisions (2026-12-04):**
 1. **The harp is the Camac Atlantide Prestige**, its gaps filled from the Salvi "Orchestra"
@@ -415,7 +451,7 @@ Each one has a done-when and a listening set; work one at a time. Offline Python
   - Listen: string 30 (Db2) at three forces, and string 16 (Db4), beside VCSL's and RWC's same
     notes.
   - Ladders: slip time, pluck position, string loss.
-- **HP2, the body.**
+- **HP2, the body (built 2026-12-04; the user's ears and options pending, see Status).**
   - Build: the soundboard FE and the air, condensed to 47 points.
   - Done when: Le Carrou 2007's six modes within ~5 % and their dampings within ~2x; the mobility
     at point 23 (Fig. 3) within ~6 dB; the admittance's shape along the strings like Bell Fig.

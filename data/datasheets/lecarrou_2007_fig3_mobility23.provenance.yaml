@@ -1,0 +1,21 @@
+device: "the Camac Atlantide Prestige, strung and tuned, strings damped with paper"
+curve: "Fig. 3: the measured mobility at point 23 on the soundboard, |w'_23 / F|, the shaker at point 34
+  (through hole 4, between the 103.8 and 116.5 Hz strings' attachments)"
+document: "J.-L. Le Carrou, F. Gautier, E. Foltete, 'Experimental study of A0 and T1 modes of the
+  concert harp', JASA 121(1), 559-567 (2007), author copy"
+date: 2007
+figure: "Fig. 3, p. 561; the reference printed in the caption: 'Ref. 1 dB: 5 x 10^-8 m s^-1 N^-1',
+  read as 0 dB = 5e-8 m/s/N (so 89 dB = 1.4e-3 m/s/N)"
+scan_source: "cache/sources/harp/physics/lecarrou_2007_a0_t1_modes.pdf"
+digitized_with: "by eye from a 250 dpi render (pdftoppm). Frequency axis from the six modes' vertical
+  lines (54.8 ... 168.5 Hz at x = 155 ... 591 px: 3.835 px / Hz), level axis from the right-hand
+  0-100 % scale, which shares the left's 20-100 dB range (4.51 px / dB)"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-04
+estimated_error: "about +-2 dB in level, +-1 Hz in frequency"
+point_23: "Fig. 2's front view: about 150 mm left of the centre line and about 190 mm up the board from
+  its bottom end (160 mm vertical over cos 31 deg), +-30 mm. Near the bass end's edge, off the centre
+  line (so it also sees the pitch mode, 5)"
+files: [lecarrou_2007_fig3_mobility23.csv]
+notes: "Above 181 Hz only the measured (dashed) curve: the modes there were not identified (too dense).
+  The cross-transfer (drive at 34, response at 23) is what was measured, not a driving point."

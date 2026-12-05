@@ -56,6 +56,208 @@ def read_rows(path: Path) -> list[dict]:
         return list(csv.DictReader(line for line in f if not line.startswith("#")))
 
 
+LC07 = "Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp"
+BELL_SB = f"{BELL} sect. 2.3 and Fig. 2.4 (the Salvi 'Orchestra'; provisional: Salvi construction applied to the Camac)"
+GUNJI = "Gunji, Obataya & Aoyama, J Wood Sci 58, 322-326 (2012), Table 1 (Sitka spruce, harp soundboard stock)"
+WOOD_HB = "provisional: model knowledge (USDA Wood Handbook FPL-GTR-282 (2021) Table 5-1's Sitka spruce ratios)"
+
+
+def body() -> dict:
+    """The body (HP2): the soundboard, the box's air, the whole-body modes, the measured targets.
+
+    The replica's values, each with its source. The ``free`` block is the free values of
+    docs/strings/HARP_PLAN.md as scales on the replica: 1.0 (or the stated start) until a fit
+    or the ear moves them, and then the source says which (``design: optimized`` / ``by ear``).
+    """
+    return {
+        "board": {
+            "length_m": 1.33,
+            "width_bass_m": 0.41,
+            "width_treble_m": 0.10,
+            "thickness_bass_m": 0.010,
+            "thickness_treble_m": 0.003,
+            "veneer_m": 0.001,
+            "edges": "clamped",
+            "source": {
+                "length_m": "Le Carrou 2006 thesis Annexe A.2 (1330 mm), chosen over JASA 2007 Fig. 2's 1180 mm: "
+                "that 1180 mm is a VERTICAL dimension (its dashed lines are horizontal) and the board is tilted "
+                "~31 deg from vertical in the same figure's side view; the board's slant length measured on that "
+                "view at its own scale (470 mm base) is ~1330 mm (1180 / cos 31 deg = 1376). The attachments run "
+                "to 1.263 m (string 00), which 1.18 m could not hold (HP2, 2026-12-04)",
+                "width_bass_m": f"{BELL_SB}: 41 -> 10 cm; the Camac's box is 400 mm wide at the base ({LC07}, Fig. 2)",
+                "width_treble_m": BELL_SB,
+                "thickness_bass_m": f"{BELL_SB}: 10 -> 3 mm, tapering 'in the same manner' as the width (linear)",
+                "thickness_treble_m": BELL_SB,
+                "veneer_m": f"{BELL_SB}: ~1 mm, grain along the board (the plate's grain runs across). The Camac's "
+                "own board is western red cedar with a maple veneer (Le Carrou 2006 thesis pp. 16-18): not used, "
+                "the plan's Gunji spruce is (an option for the ear: docs/strings/HARP_PLAN.md)",
+                "edges": f"{LC07}: T1 'corresponds to the first bending mode of a quasi-clamped plate' (p. 561); "
+                "Bell p. 35: the edge sandwiched between a holding bar and the rim bar, epoxied",
+            },
+        },
+        "wood": {
+            "density_kg_m3": 420.0,
+            "e_grain_pa": 14.3e9,
+            "e_cross_pa": 0.936e9,
+            "loss_grain": 0.0068,
+            "loss_cross": 0.0206,
+            "g_shear_pa": 0.064 * 14.3e9,
+            "poisson_grain_cross": 0.372,
+            "source": {
+                "density_kg_m3": GUNJI,
+                "e_grain_pa": GUNJI,
+                "e_cross_pa": f"{GUNJI} (the R direction)",
+                "loss_grain": f"{GUNJI} (Q^-1)",
+                "loss_cross": f"{GUNJI} (Q^-1, R)",
+                "g_shear_pa": f"{WOOD_HB}: G_LR / E_L = 0.064",
+                "poisson_grain_cross": f"{WOOD_HB}: nu_LR = 0.372",
+            },
+        },
+        "rib": {
+            "equivalent_e_pa": 5.9e9,
+            "equivalent_second_moment_m4": 38.9e-8,
+            "equivalent_density_kg_m3": 553.0,
+            "equivalent_section_m2": 38.3e-4,
+            "profile": {
+                "s": [0.0, 0.09, 0.14, 0.19, 0.25, 0.35, 0.45, 0.56, 0.66, 0.76, 0.87, 1.0],
+                "depth": [0.84, 0.89, 0.95, 1.0, 0.95, 0.79, 0.67, 0.56, 0.46, 0.34, 0.26, 0.23],
+                "width": [1.0, 1.0, 0.99, 0.97, 0.95, 0.93, 0.87, 0.81, 0.75, 0.69, 0.63, 0.58],
+            },
+            "torsion_gj_n_m2": 82.0,
+            "rotary_inertia_kg_m": 6.7e-5,
+            "loss": 0.01,
+            "source": {
+                "equivalent_e_pa": "Le Carrou, Gautier & Badeau, Acta Acust. 95, 744 (2009) pp. 20-21 and the 2006 "
+                "thesis Tab. 7.1 (p. 126): the board as a 1 m clamped-clamped beam, E FITTED (5.9 GPa) so the "
+                "beam-and-35-strings first mode is 150 Hz. Here E J is the whole board's bending stiffness along "
+                "its length; the rib gets what the plate and the side bars do not carry",
+                "equivalent_second_moment_m4": "Le Carrou 2009 / thesis Tab. 7.1: the isolated board's mean second "
+                "moment, measured",
+                "equivalent_density_kg_m3": "Le Carrou 2009 / thesis Tab. 7.1: board mass / volume, measured",
+                "equivalent_section_m2": "Le Carrou 2009 / thesis Tab. 7.1: the mean section, measured",
+                "profile": f"{BELL_SB}, Fig. 2.4(d), the beech straining bar's side and front views traced on a 150 dpi "
+                "render (PDF p. 63): its depth over its maximum and its width over the bass end's, at s = x / L from "
+                "the bass end. The text (p. 35) checks the trace: 'the thickness of the bar increases from 2 cm to "
+                "2.5 cm, before thinning towards the treble' (traced: 0.84 -> 1.0, then 0.23 at the top, ~0.6 cm). "
+                "The rib's E I goes as width x depth^3 and its mass as width x depth, scaled so their means along the "
+                "board are Le Carrou's (the Camac's own taper is unpublished: the Salvi's shape applied)",
+                "torsion_gj_n_m2": "provisional: model knowledge (a beech bar ~30 x 25 mm, Bell's straining bar's "
+                "section, G ~0.9 GPa (Wood Handbook beech G_LR / E_L 0.075), J = 0.196 a b^3)",
+                "rotary_inertia_kg_m": "provisional: model knowledge (the same bar, 700 kg/m^3)",
+                "loss": "provisional: model knowledge (hardwood along the grain, ~1e-2; the Camac's rib is spruce "
+                "over aluminium)",
+            },
+        },
+        "harmonic_bars": {
+            "length_m": 1.05,
+            "across": 0.5,
+            "height_bass_m": 0.015,
+            "height_treble_m": 0.007,
+            "width_bass_m": 0.00925,
+            "width_treble_m": 0.004,
+            "source": f"{BELL_SB}, Fig. 2.4(c): two spruce bars, 105 cm long from the bass end, 15 -> 7 mm tall, "
+            "trapezoid sections 7 / 11.5 mm (bass) and 3 / 5 mm (treble) wide (the mean widths here); 'they "
+            "approximately bisect the distance from the centre of the plate to its edge' (p. 35: across = 0.5 "
+            "of the half-width). The Camac has Oregon-pine side bars on a carbon layer (Le Carrou thesis pp. "
+            "16-18), dimensions unpublished",
+        },
+        "box": {
+            "air_volume_m3": 0.029,
+            "length_m": 1.33,
+            "wall_m": 0.006,
+            "source": f"{LC07} p. 560: 'a 6-mm-thick semi-conical shell with a total volume of the enclosed air "
+            "of 0.029 m^3'. Its length is the board's (above). Its section is a half-ellipse as wide as the "
+            "board with a constant depth / width ratio set by the volume (provisional: model knowledge, the "
+            "'semi-conical' shell); the walls are rigid in the air model (the shell's own modes are not in HP2)",
+        },
+        "holes": {
+            "major_m": [0.166, 0.172, 0.177, 0.181, 0.185],
+            "minor_m": [0.048, 0.056, 0.070, 0.080, 0.093],
+            "wall_m": 0.006,
+            "along": [0.904, 0.761, 0.586, 0.393, 0.154],
+            "source": {
+                "major_m": f"{LC07} Table I (hole 1 top ... 5 bottom); the thesis's Annexe A.3 agrees to 0.5 cm",
+                "minor_m": f"{LC07} Table I",
+                "wall_m": "Le Carrou 2006 thesis Annexe A.3 (0.6 cm)",
+                "along": f"{LC07} Fig. 2 (back view): the holes' centres at these fractions of the box's 1180 mm "
+                "height, measured on a 220 dpi render (+-0.02), taken as the same fractions of the box's length",
+            },
+        },
+        "whole_body_modes": {
+            "f_hz": [54.8, 80.9, 123.4, 161.9],
+            "damping": [0.055, 0.048, 0.025, 0.009],
+            "shapes": ["rigid", "pinned_free_1", "pinned_free_2", "torsion"],
+            "source": f"{LC07} Fig. 4, p. 561 and the conclusion (p. 566: 'four correspond to global motions of the "
+            "soundbox, which do not induce a change in the volume'): modes 1-3 and 5. Mode 1 'has no nodes' (a "
+            "rotation about the base here), modes 2-3 'similar to the first two mode shapes of a simply "
+            "supported-free beam' (the base pinned, the top free), mode 5 a pitch mode whose nodal line is the "
+            "centre line (the strings do not drive it). Put in as MEASURED (frequencies, damping); the shapes "
+            "are this reading (provisional), the masses are fitted to Fig. 3 ('free')",
+        },
+        "points": {
+            "p23": [0.19, -0.15],
+            "p34": [0.415, -0.01],
+            "source": f"{LC07} Fig. 2: point 34 is the shaker, on the centre line between the 103.8 and 116.5 Hz "
+            "strings' attachments (strings 33 and 32: 0.400 and 0.430 m), 'close to the central line' (p. 562: 1 cm off it here, provisional, so it excites the pitch mode a little as measured); point 23 read off the front view, "
+            "~150 mm left of the centre line, ~190 mm up the board (+-30 mm). (along the board from its bass "
+            "end, across from the centre line) in metres",
+        },
+        "measured": {
+            "modes_hz": [54.8, 80.9, 123.4, 152.2, 161.9, 168.5],
+            "damping": [0.055, 0.048, 0.025, 0.023, 0.009, 0.014],
+            "labels": ["body 1", "body 2", "body 3", "T1", "pitch", "A0"],
+            "table_ii_hz": {
+                "T1": {"normal": 153.5, "mass": 148.5, "chimney": 152.0, "closed": 156.0},
+                "A0": {"normal": 172.0, "mass": 168.5, "chimney": 169.0, "closed": None},
+            },
+            "table_ii_mass_kg": 0.2,
+            "table_ii_chimney_m": 0.02,
+            "mobility_23": "data/datasheets/lecarrou_2007_fig3_mobility23.csv",
+            "bell_admittance": "data/datasheets/bell_1988_fig7_22.csv",
+            "source": f"{LC07}: Fig. 4 (modes, damping ratios), Table II (peaks at point 34 with 200 g each side "
+            "of the centre line, a 2 cm chimney in hole 5, the holes closed), Fig. 3 (digitized). Bell Fig. 7.22 "
+            "(digitized; its SHAPE only)",
+        },
+        "free": {
+            "thickness_scale": 1.0,
+            "taper_ratio": 10.0 / 3.0,
+            "cross_grain_scale": 1.0,
+            "rib_stiffness_scale": 1.0,
+            "loss_scale": 1.0,
+            "holes_area_scale": 1.0,
+            "end_correction": 1.3832,
+            "extra_loss": 0.03531,
+            "whole_body_mass_kg": [4.81, 3.68, 19.2, 0.8],
+            "edge_rotation_n_rad": 1358.5,
+            "box_compliance_scale": 1.25,
+            "source": {
+                "thickness_scale": f"the replica: {BELL_SB}",
+                "taper_ratio": f"the replica: {BELL_SB} (10 / 3)",
+                "cross_grain_scale": f"the replica: {GUNJI}",
+                "rib_stiffness_scale": "the replica: Le Carrou's equivalent beam",
+                "loss_scale": f"the replica: {GUNJI}",
+                "holes_area_scale": f"the replica: {LC07} Table I",
+                "end_correction": f"design: optimized (scripts/strings/harp_body_fit.py, 2026-12-04: with the edges, "
+                f"to {LC07}'s T1 152.2 / A0 168.5 Hz; bounded to 1.2-1.7, unflanged to flanged both ends, Kinsler et "
+                "al.: L' = L + beta a, a = sqrt(A / pi); started at 1.7)",
+                "extra_loss": f"design: optimized (harp_body_fit.py: T1's damping, 2.3 %, {LC07} Fig. 4; the "
+                "mounting, the shell and the paper-damped strings' share, added in proportion to each mode's strain "
+                "energy in the structure)",
+                "whole_body_mass_kg": f"design: optimized (harp_body_fit.py: each to its own peak in {LC07} Fig. 3, "
+                "digitized; the torsion mode's (0.8 kg) only means something with point 34's 1 cm offset)",
+                "edge_rotation_n_rad": f"design: optimized (harp_body_fit.py: with the end correction, to T1 / A0). "
+                f"Clamped (the replica, {LC07}'s 'quasi-clamped plate') put the board's first mode at 268 Hz in "
+                "vacuo, T1 out of reach without thinning the board below every source's 10 -> 3 mm; the edge "
+                "yields (the box moved 'the same order of magnitude' as the board, p. 563). N m / rad per metre",
+                "box_compliance_scale": "design: optimized (a scan of 1 / 1.25 / 1.5 / 2 in harp_body_fit's "
+                "development: the smallest with T1 and A0 within 3 % and the end correction inside 1.2-1.7; at 1.0 "
+                "the best is 146.9 / 176.0 Hz). Replaces"
+                f" the replica: rigid walls (the shell's own yielding, which {LC07} p. 563 saw: 'displacements of the soundbox have the same order of magnitude as those of the soundboard', is not modelled)",
+            },
+        },
+    }
+
+
 def build(sources: Path) -> dict:
     camac = read_rows(sources / "instruments" / "camac_atlantide_prestige_strings_lecarrou2006.csv")
     salvi = {
@@ -175,26 +377,7 @@ def build(sources: Path) -> dict:
             "angle_deg": 25.0,
             "source": "Chadefaux, Le Carrou, Fabre & Daudet, JASA 131, 844 (2012): ten harpists on this harp, string 30: force up to 15 N (Fmax 1.3-8.2 N in musical context), plucked at 1/3-2/5 of the length from the board, contact ~2 cm, slipping 1.2-6.1 ms, polarization 7-44 deg. provisional: the defaults (5 N mf, 0.35 L, 3 ms, 25 deg) are mid-range picks, to be moved by ear (docs/strings/HARP_PLAN.md 'The free values')",
         },
-        "body": {
-            "air_volume_m3": 0.029,
-            "low_modes_hz_damping": [
-                [54.8, 0.055],
-                [80.9, 0.048],
-                [123.4, 0.025],
-                [152.2, 0.023],
-                [161.9, 0.009],
-                [168.5, 0.014],
-            ],
-            "equivalent_beam": {
-                "youngs_modulus_pa": 5.9e9,
-                "density_kg_m3": 553.0,
-                "section_m2": 38.3e-4,
-                "second_moment_m4": 38.9e-8,
-                "length_m": 1.0,
-            },
-            "soundbox_length_m": {"jasa_2007_fig2": 1.18, "thesis_annex_a2": 1.33, "chosen": None},
-            "source": "Le Carrou, Chaigne & Rousseau, JASA 121(1), 559 (2007) and Le Carrou 2006 thesis ch. 7 p. 126, as recorded in docs/strings/HARP_PLAN.md and cache/sources/harp/instruments/README.md; the beam's E = 5.9 GPa is FITTED to put its first mode at 150 Hz. Not used until HP2 (re-check each value against the paper then). The soundbox length is two sources that disagree (unresolved: settle at HP2 from the board's attachment span, 1.263 m)",
-        },
+        "body": body(),
         "strings": strings,
     }
 
