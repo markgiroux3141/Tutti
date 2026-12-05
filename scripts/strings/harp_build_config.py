@@ -48,6 +48,10 @@ GUT_RHO_SRC = (
     "user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the "
     "27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)"
 )
+CORE_FIT = 0.836
+"""The wound strings' effective solid-core diameter over Bell's ratio: design: optimized (the
+measured inharmonicity's median ratio 0.489 to the model's, B ~ d^4: 0.489^(1/4); the depth
+pass, step 2). The axial stiffness (EA) and the longitudinal modes follow the same core."""
 STEEL_E_PA = 210e9
 STEEL_RHO = 7800.0
 
@@ -371,7 +375,7 @@ def build(sources: Path) -> dict:
             l_s, f_s = float(sv["vibrating_length_m"]), float(sv["frequency_hz_printed"])
             mu_s = t_s / (2.0 * l_s * f_s) ** 2
             mu = mu_s * ratio**2
-            core = core_s * ratio
+            core = core_s * ratio * CORE_FIT
             e_pa, rho = STEEL_E_PA, mu / area  # rho: the effective density of the whole string
             eta_e = 2e-3
             t = mu * two_lf**2
@@ -379,7 +383,7 @@ def build(sources: Path) -> dict:
             s["source"].update(
                 density_kg_m3="derived: the whole string's mass per length over its overall cross-section (steel core, nylon packing, copper wrap)",
                 youngs_modulus_pa="steel core 210 GPa (textbook); only the core carries the bending stiffness (the wrap and packing's share is ignored: an assumption)",
-                core_diameter_m=f"provisional: {BELL} Table 2.2's core / overall ratio for this string, applied to the Camac's overall diameter",
+                core_diameter_m=f"design: optimized (inharmonicity of RWC 192 strings 34-45 P / M / F and VCSL E1 / G1 / B1 / D2 / F2: measured B / the model's, median 0.489 over 11 strings, scripts/strings/harp_depth_measure.py core_fit) as an effective solid core x {CORE_FIT} on {BELL} Table 2.2's core / overall ratio for this string, applied to the Camac's overall diameter (Savarez: 'wound on steel'; solid or stranded is not published)",
                 eta_e="provisional: model knowledge (no wound string's damping is measured in any source found; 2e-3 is a guess to be moved by ear)",
                 tension_n="provisional: mass per length scaled (d^2) from the Salvi's measured tension (Bell Fig. 2.10, digitized, +-15 N, data/datasheets/bell_1988_fig2_10.csv) at the same flat pitch; T = (2 L f)^2 mu",
             )

@@ -61,12 +61,14 @@ def test_t1_and_a0_phase_of_the_holes_as_measured():
     and the holes opposite, A0 the same.
 
     Hole 2 is weaker here than measured: under 1 % of hole 5 (he counts it), so its phase is
-    not checked; holes 3-5 are."""
+    not checked; holes 3-5 are. Holes 1 and 2 are both under 0.3 % of hole 5, so their order is
+    not checked either (the depth pass's slimmer wound cores swapped them in one mode: 0.28 %
+    against 0.26 % of hole 5)."""
     b = _low()
     i, j = fit.pair(b)
     hv, bv = b.detail["hole_volume"], b.detail["board_volume"]
     for k in (i, j):
-        assert np.all(np.diff(np.abs(hv[k])) > 0)
+        assert np.all(np.diff(np.abs(hv[k, 1:])) > 0)
         assert abs(hv[k, 0]) < 0.1 * abs(hv[k, -1])  # "far smaller"
         assert np.all(np.sign(hv[k, 2:]) == np.sign(hv[k, -1]))
     assert np.sign(bv[i] * hv[i, -1]) < 0
@@ -75,15 +77,16 @@ def test_t1_and_a0_phase_of_the_holes_as_measured():
 
 def test_the_strings_axial_springs_stiffen_the_board():
     """Woodhouse 2023 Eq. 11: each string's longitudinal stiffness EA sin^2(theta) / L loads the
-    board at its attachment (627 kN/m in all). With the fitted edges, taking them away lowers T1
-    by 2-3 % (they carry that share of the board's stiffness)."""
+    board at its attachment (496 kN/m in all; 627 before the depth pass fitted the wound strings'
+    cores to the measured inharmonicity, x 0.836 in diameter). With the fitted edges, taking them
+    away lowers T1 by 1-3 % (they carry that share of the board's stiffness)."""
     on = _low()
     off = _low(hb.Setup(strings_axial=False))
     i_on, i_off = fit.pair(on)[0], fit.pair(off)[0]
     drop = 1 - off.f_hz[i_off] / on.f_hz[i_on]
     assert 0.01 < drop < 0.05
     ks, _ = hb.string_axial_stiffness()
-    assert 5e5 < ks.sum() < 8e5
+    assert 4e5 < ks.sum() < 8e5
 
 
 def test_whole_body_modes_as_measured_and_the_pitch_mode_off_the_strings():
