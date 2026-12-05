@@ -6,6 +6,16 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-05, the loud window built: an option, awaiting the ear)
+
+`tutti/strings/harp/loud.py` (a8427d7): after the release, the air's quadratic drag and the
+tension's rise on the string, then back into the coupled harp; `perform(loud=Loud())`, off by
+default (bit-identical renders). On all 47 strings it brings the f decays onto the references,
+leaves p nearly alone (the upper-middle 2-4 dB fast), and glides right in the treble, 3-8x short
+below. Read `reports/strings/harp/loud/README.md` and its `listen/`. The user's calls: the window
+as default; the gut's stiffness (the references' inharmonicity says ~2x the config's E); an f
+pluck that grows from the upper-middle down.
+
 ## Status (2026-12-05, the reference audio analysed)
 
 Read `reports/strings/harp/reference/README.md` (its "Your calls" and `listen/`). Nothing in the
