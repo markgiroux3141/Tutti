@@ -36,9 +36,10 @@ HP2 is built (not merged), waiting for the user's ears and a choice among the op
   - mode 5 is whole-body;
   - the box's compliance is x1.25 (the shell yields; from a grid scan).
 
-Next:
-- the user listens (`reports/strings/harp/hp2/listen/`) and picks among options A-E (README);
-- then HP3, the coupling.
+**The user's decision (2026-12-04): option A.** HP2 is accepted as is; the colour is judged once
+the harp starts sounding like one (after HP4's radiation). B-E stay open for then.
+
+Next: HP3, the coupling.
 
 ## Status (2026-12-04, end of the first session)
 
@@ -451,7 +452,7 @@ Each one has a done-when and a listening set; work one at a time. Offline Python
   - Listen: string 30 (Db2) at three forces, and string 16 (Db4), beside VCSL's and RWC's same
     notes.
   - Ladders: slip time, pluck position, string loss.
-- **HP2, the body (built 2026-12-04; the user's ears and options pending, see Status).**
+- **HP2, the body (built and accepted 2026-12-04, option A: colour judged after HP4).**
   - Build: the soundboard FE and the air, condensed to 47 points.
   - Done when: Le Carrou 2007's six modes within ~5 % and their dampings within ~2x; the mobility
     at point 23 (Fig. 3) within ~6 dB; the admittance's shape along the strings like Bell Fig.

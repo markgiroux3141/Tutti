@@ -151,6 +151,9 @@ edges and the box's shell). That is HP4's.
   direct test of the mid-band diagnosis. It relaxes measured values (Le Carrou's equivalent
   beam), so the user decides.
 
-Recommendation: **A, with B and D as cheap next steps**; C when Table II matters (it does for HP3's
+**The user chose A (2026-12-04)**: it is hard to judge the colour until the harp sounds like one.
+B-E are revisited after HP4.
+
+Recommendation (before the choice): **A, with B and D as cheap next steps**; C when Table II matters (it does for HP3's
 sympathetic modes only through T1's mass, weakly). E only after HP4's radiation is in. Judging
 colour before that risks moving the board to make up for the monopole sum.
