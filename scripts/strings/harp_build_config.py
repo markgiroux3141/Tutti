@@ -258,6 +258,31 @@ def body() -> dict:
     }
 
 
+LC10 = "Le Carrou, Leclere & Gautier, JASA 127(5), 3203-3211 (2010), this harp"
+
+
+def radiation() -> dict:
+    """The harp in the room (HP4): where the board sits, and the listening microphone."""
+    return {
+        "tilt_deg": 31.0,
+        "base_height_m": 0.15,
+        "hole_major_along_box": True,
+        "listening_mic": {"distance_m": 2.1, "height_m": 1.4, "azimuth_deg": 0.0},
+        "source": {
+            "tilt_deg": f"{LC07} Fig. 2 (side view): the board ~31 deg from vertical (the same reading as "
+            "body.board.length_m's); the top of the box leans back toward the player",
+            "base_height_m": f"provisional: read off {LC10} Fig. 5 (the soundbox's profile: its lower end "
+            "~0.15 m above the floor, +-0.05 m)",
+            "hole_major_along_box": f"provisional: {LC07} Fig. 2 (back view) shows the holes elongated along "
+            "the box",
+            "listening_mic": "design: the user's choice (2026-12-04): TU Berlin's array radius (Weinzierl et al. "
+            f"2017, 2.1 m) at {LC10} Fig. 2's height (1.4 m), in the strings' plane on the board's side "
+            "(azimuth 0: the horizontal projection of the board's normal), from the vertical axis through the "
+            "box's middle; anechoic, no floor",
+        },
+    }
+
+
 def build(sources: Path) -> dict:
     camac = read_rows(sources / "instruments" / "camac_atlantide_prestige_strings_lecarrou2006.csv")
     salvi = {
@@ -378,6 +403,7 @@ def build(sources: Path) -> dict:
             "source": "Chadefaux, Le Carrou, Fabre & Daudet, JASA 131, 844 (2012): ten harpists on this harp, string 30: force up to 15 N (Fmax 1.3-8.2 N in musical context), plucked at 1/3-2/5 of the length from the board, contact ~2 cm, slipping 1.2-6.1 ms, polarization 7-44 deg. provisional: the defaults (5 N mf, 0.35 L, 3 ms, 25 deg) are mid-range picks, to be moved by ear (docs/strings/HARP_PLAN.md 'The free values')",
         },
         "body": body(),
+        "radiation": radiation(),
         "strings": strings,
     }
 

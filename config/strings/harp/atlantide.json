@@ -276,6 +276,22 @@
    }
   }
  },
+ "radiation": {
+  "tilt_deg": 31.0,
+  "base_height_m": 0.15,
+  "hole_major_along_box": true,
+  "listening_mic": {
+   "distance_m": 2.1,
+   "height_m": 1.4,
+   "azimuth_deg": 0.0
+  },
+  "source": {
+   "tilt_deg": "Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp Fig. 2 (side view): the board ~31 deg from vertical (the same reading as body.board.length_m's); the top of the box leans back toward the player",
+   "base_height_m": "provisional: read off Le Carrou, Leclere & Gautier, JASA 127(5), 3203-3211 (2010), this harp Fig. 5 (the soundbox's profile: its lower end ~0.15 m above the floor, +-0.05 m)",
+   "hole_major_along_box": "provisional: Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp Fig. 2 (back view) shows the holes elongated along the box",
+   "listening_mic": "design: the user's choice (2026-12-04): TU Berlin's array radius (Weinzierl et al. 2017, 2.1 m) at Le Carrou, Leclere & Gautier, JASA 127(5), 3203-3211 (2010), this harp Fig. 2's height (1.4 m), in the strings' plane on the board's side (azimuth 0: the horizontal projection of the board's normal), from the vertical axis through the box's middle; anechoic, no floor"
+  }
+ },
  "strings": [
   {
    "label": "00",

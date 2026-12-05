@@ -1,9 +1,70 @@
 # The harp: a concert pedal harp from physics, tuned by ear
 
 2026-12-04, the user's ask: the next instrument, prepared while other sessions ran. The sources are
-found and read and the references downloaded. **HP1 (one string), HP2 (the body) and HP3 (the
-coupled harp) are built**
+found and read and the references downloaded. **HP1 (one string), HP2 (the body), HP3 (the
+coupled harp) and HP4's radiation are built**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
+
+## Status (2026-12-05, HP4 built: the radiation)
+
+HP4's radiation is built (not merged), waiting for the user's ears; read
+`reports/strings/harp/hp4/README.md` first. The user chose B, then C (2026-12-04).
+
+**Built:**
+- The board radiates as 700 patches (`body.board_patches`, `BodyModes.rad_volume`), plus the 5
+  holes and HP2's 14 statistical strips.
+- B, free field (`radiation(kind="free")`).
+- C, the box as a rigid scatterer (the default):
+  - a 3-D BEM (`tutti/acoustics/bem3d.py`, checked against the rigid sphere: 0.2-1.1 % to
+    ka 4.5);
+  - a 2104-panel half-ellipse box, solved by reciprocity at 20 Hz-2.5 kHz and cached per
+    microphone;
+  - the half-space limit above 2.5 kHz.
+- The listening microphone: 2.1 m in front, 1.4 m up, anechoic (the user's choice).
+- `coupled.sound()` renders through the box.
+- Le Carrou 2010 Fig. 2 digitized.
+- `tests/strings/test_harp_radiation.py` (6 tests, ~75 s).
+- `scripts/strings/harp_radiation_check.py` (~17 min cold, the BEM; cached after).
+- `scripts/strings/harp_radiation_listen.py`.
+
+**Holds:**
+- Omnidirectional below 220 Hz (Le Carrou Fig. 3: 0.9-1.6 dB round the ring).
+- Le Carrou's front + back at 460 / 486 / 644 Hz.
+- TU Berlin's directivity at 100-200, 400 and 800 Hz (correlation 0.6-0.78).
+- The holes radiate the low band and the board the upper band.
+
+**Doesn't hold (the body's, not the radiation's):**
+- Fig. 2's level is 10-17 dB high per band, and 23 dB at T1 / A0. HP2's monopoles had the same
+  gap.
+- Front/back is wrong at 250, 384 and 688 Hz, and too front-heavy above 700 Hz.
+- The 250-375 Hz source is one hole too high.
+- At 2-4 kHz the real harp radiates behind too: the shell (Bell, cited in LC10).
+- So the holes are too strong against the board, and the shell is missing. Those are HP2's
+  options B-E.
+- More work on the radiation has diminishing returns.
+
+**The listening (2026-12-05):** the user heard it as "pretty synthetic": an instant pluck, a very
+pure tone, the high strings like bells. Measured on the renders (README "What the user heard"):
+- **The pluck:** HP1's smooth 3 ms force fade strips the treble. B6 loses 23 dB of energy and
+  partials 2-8 are 6-21 dB weaker.
+- **The decays:** 2-4x too long from B3 up, so the done-when fails.
+  - Woodhouse's (d + 0.2 mm) air correction is missing.
+  - The body takes almost nothing in the treble.
+- **The dynamics:** p to f is 4 dB at the string.
+- **The bass:** the wound strings' longitudinal mode rings as a second note (`eta_e` is a guess).
+- **E1 / E3 / E5** were rendered on the G strings (41 / 27 / 13); fixed in the script, not
+  re-rendered.
+
+**HP4 is not done.**
+
+**Next:** a string and finger depth pass, started from
+`docs/strings/HARP_STRING_DEPTH_HANDOFF.md`:
+- the finger simulated;
+- the losses completed;
+- the measured harp-string materials;
+- the polarization split.
+
+Then HP2's options for the body's mid/high loss, then HP4's listening again.
 
 ## Status (2026-12-04, HP3 built)
 
@@ -387,9 +448,10 @@ Sympathetic strings then come out of the physics, and Le Carrou 2009's string 31
 
 ### Radiation
 
-The violin's radiation: each mode a monopole of an effective area, the holes as volume flow.
-Checked against Le Carrou 2010's omnidirectional limit and its equivalent sources, and against
-TU Berlin's directivities. Later, for the Room view, a harp directivity preset (the room
+Planned as the violin's radiation (each mode a monopole of an effective area, the holes as volume
+flow). Built at HP4 as the board's 700 patches and the holes, either in free field or around the
+box as a rigid scatterer (3-D BEM), checked against Le Carrou 2010 (Figs. 2, 3, 6) and TU
+Berlin's directivities (`reports/strings/harp/hp4/README.md`). Later, for the Room view, a harp directivity preset (the room
 engine's `directivity.py` caps are spheres; a harp is a tall box).
 
 ### The player

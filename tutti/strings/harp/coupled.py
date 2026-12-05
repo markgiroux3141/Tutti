@@ -60,6 +60,7 @@ from scipy.sparse.csgraph import connected_components
 
 from tutti.core.common import rng
 from tutti.strings.harp import body as hb
+from tutti.strings.harp import radiation as hr
 from tutti.strings.harp import strings as hs
 
 WINDOW_HZ = 10.0  # pairs of items further apart than this are not coupled
@@ -585,19 +586,24 @@ def body_drive(
     fs: float,
     out: str = "pressure",
     at: int | str | None = None,
+    rad: hr.Radiation | None = None,
 ) -> np.ndarray:
     """The body's response to forces at several ports at once (exact for the linear body, as
-    ``body.drive``): ``shapes`` (P, n_modes), ``forces`` (P, n). ``out`` 'pressure' (Pa at the
-    microphone) or 'velocity' (m/s on the board's normal at ``at``)."""
+    ``body.drive``): ``shapes`` (P, n_modes), ``forces`` (P, n). ``out`` 'pressure' (Pa at
+    ``rad``'s microphone; HP2's provisional monopoles if ``rad`` is None) or 'velocity' (m/s on
+    the board's normal at ``at``)."""
     n = forces.shape[1]
     nfft = 1 << int(math.ceil(math.log2(n + int(4.0 * fs))))
     spec = np.fft.rfft(forces, nfft, axis=1)
     fr = np.fft.rfftfreq(nfft, 1 / fs)
     h = np.zeros(fr.size, dtype=complex)
+    t_grid = rad.transfer_modes(b) if (rad is not None and out == "pressure") else None
     for lo in range(0, fr.size, 8192):
         ff = fr[lo : lo + 8192]
         sp_ = spec[:, lo : lo + 8192]
-        if out == "pressure":
+        if out == "pressure" and rad is not None:
+            h[lo : lo + 8192] = hr.pressure_ports(b, rad, ff, shapes, sp_, t_grid)
+        elif out == "pressure":
             h[lo : lo + 8192] = b.pressure_ports(ff, shapes, sp_)
         else:
             s_ = 2j * math.pi * ff
@@ -606,9 +612,25 @@ def body_drive(
     return np.fft.irfft(h, nfft)[:n]
 
 
-def sound(perf: Performance, body: hb.BodyModes | None = None, axial: bool = True) -> np.ndarray:
-    """The provisional sound (HP2's monopoles at the microphone) of a performance."""
+@cache
+def listening(fs: float, kind: str = "box") -> hr.Radiation:
+    """The radiation to the listening microphone (the config's), up to fs / 2."""
+    return hr.radiation(kind, f_top_hz=fs / 2)
+
+
+def sound(
+    perf: Performance,
+    body: hb.BodyModes | None = None,
+    axial: bool = True,
+    rad: hr.Radiation | str | None = None,
+) -> np.ndarray:
+    """The sound of a performance at the listening microphone (Pa): HP4's radiation, the box
+    (``rad`` None or 'box'), the free-field patches ('free'), another microphone (a
+    ``Radiation``), or HP2's provisional monopoles ('hp2', for comparison)."""
     b = body or perf.segments[0][2].body
+    if rad is None or isinstance(rad, str):
+        kind = rad or "box"
+        rad = None if kind == "hp2" else listening(perf.fs, kind)
     shapes = [ports(b)]
     forces = [perf.forces]
     if axial:
@@ -617,7 +639,7 @@ def sound(perf: Performance, body: hb.BodyModes | None = None, axial: bool = Tru
     shp = np.concatenate(shapes)
     frc = np.concatenate(forces)
     live = np.nonzero(np.any(frc != 0, axis=1))[0]
-    return body_drive(b, shp[live], frc[live], perf.fs)
+    return body_drive(b, shp[live], frc[live], perf.fs, rad=rad)
 
 
 def components(perf: Performance, at_shape: np.ndarray, t_s: float) -> list[dict]:

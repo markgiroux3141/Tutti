@@ -76,6 +76,10 @@ C_AIR = 343.0
 NU_AIR = 1.5e-5
 N_SRC = 14  # the board's radiating strips
 MIC_M = (0.6, 0.0, 1.0)  # the provisional sound's microphone: 1 m in front of the board, 0.6 m up
+# HP4's radiating patches on the board (radiation.py): one row per air cell along (1.9 cm, a
+# seventh of a wavelength at the Ritz reach, 2.5 kHz), equal shares of the width across
+N_PATCH_ALONG = 70
+N_PATCH_ACROSS = 10
 
 
 # --- the free values ---------------------------------------------------------------------------
@@ -385,6 +389,35 @@ def eyelet_lever_m() -> np.ndarray:
     return 0.5 * geo.thickness(_string_points())
 
 
+def board_patches(
+    geo: Geometry,
+    nx: int,
+    ny: int,
+    pinned: bool,
+    n_along: int = N_PATCH_ALONG,
+    n_across: int = N_PATCH_ACROSS,
+) -> np.ndarray:
+    """The board cut into patches on the mapped grid (x along, u = y / b(x) across, equal steps of
+    each): each patch's outward volume per unit of each Ritz coefficient, (n_basis, n_patch), by
+    3 x 3 Gauss in (x, u) with dA = b(x) dx du. Patch k is (i along, j across),
+    k = i n_across + j."""
+    g, w = leg.leggauss(3)
+    xe = np.linspace(0.0, geo.length_m, n_along + 1)
+    ue = np.linspace(-1.0, 1.0, n_across + 1)
+    hx, hu = np.diff(xe)[:, None], np.diff(ue)[:, None]
+    xg = xe[:-1, None] + 0.5 * hx * (g[None, :] + 1)  # (n_along, 3)
+    ug = ue[:-1, None] + 0.5 * hu * (g[None, :] + 1)  # (n_across, 3)
+    wx = 0.5 * hx * w[None, :]
+    wu = 0.5 * hu * w[None, :]
+    # every point (i, j, a, c): x = xg[i, a], u = ug[j, c]
+    xx = np.broadcast_to(xg[:, None, :, None], (n_along, n_across, 3, 3))
+    uu = np.broadcast_to(ug[None, :, None, :], (n_along, n_across, 3, 3))
+    ww = wx[:, None, :, None] * wu[None, :, None, :] * geo.half_width(xx)
+    bs = basis_at(geo, nx, ny, xx.ravel(), (uu * geo.half_width(xx)).ravel(), pinned)
+    f = bs.f.reshape(nx * ny, n_along * n_across, 9)
+    return np.einsum("bkq,kq->bk", f, ww.reshape(n_along * n_across, 9))
+
+
 @cache
 def system(
     free: Free, setup: Setup = Setup(), nx: int = 24, ny: int = 9, n_cells: int = 70
@@ -565,6 +598,10 @@ class BodyModes:
     kind: np.ndarray  # 'board' (Ritz, with the air), 'whole' (measured whole-body), 'stat'
     detail: dict = field(default_factory=dict)  # per-mode diagnostics (Ritz modes only)
     slope_strings: np.ndarray | None = None  # (n_modes, 47): dw/dy at the attachments (rad/m)
+    # HP4's sources (radiation.py), (n_modes, n_patch + 5 + 14): the board's patches (Ritz modes),
+    # the holes (Ritz and statistical modes), HP2's strips (statistical modes only, whose volumes
+    # are drawn per strip). The whole-body modes move no volume.
+    rad_volume: np.ndarray | None = None
 
     @property
     def volume_m3(self) -> np.ndarray:
@@ -738,6 +775,9 @@ def modes(
     )  # (modes, strings): dw/dy on the centre line
     vol = (sys_.src_rows @ phi).T  # (modes, n_src)
     hole_vol = np.array([phi[r] for r in sys_.hole_rows]).T if sys_.hole_rows else None
+    n_patch = N_PATCH_ALONG * N_PATCH_ACROSS
+    patch = phi[: sys_.n_board].T @ board_patches(geo, sys_.nx, sys_.ny, free.pinned)
+    rad = [np.hstack([patch, vol[:, N_SRC:], np.zeros((omega.size, N_SRC))])]
     f = omega / (2 * math.pi)
     kinds = ["board"] * f.size
     detail = {
@@ -769,6 +809,7 @@ def modes(
             z_list.append(np.array([zt]))
             s_list.append(sh[None, :])
             v_list.append(np.zeros((1, vol.shape[1])))
+            rad.append(np.zeros((1, rad[0].shape[1])))
             kinds.append("whole")
     stat = _statistical(f, zeta, shape, vol, allx, opt, unit)
     if stat is not None:
@@ -778,6 +819,7 @@ def modes(
         z_list.append(zs_)
         s_list.append(ss_)
         v_list.append(vs_)
+        rad.append(np.hstack([np.zeros((fs_.size, n_patch)), vs_[:, N_SRC:], vs_[:, :N_SRC]]))
         kinds += ["stat"] * fs_.size
     f_all = np.concatenate(f_list)
     z_all = np.concatenate(z_list)
@@ -796,6 +838,7 @@ def modes(
         kind=np.array(kinds)[order],
         detail=detail,
         slope_strings=d_all[order],
+        rad_volume=np.concatenate(rad, axis=0)[order],
     )
 
 
