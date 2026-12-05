@@ -7,7 +7,7 @@ All 47 strings joined to the body, both polarizations, with the axial force
 |---|---|---|
 | Le Carrou 2009 Table II, replayed | `uv run python scripts/strings/harp_lecarrou_2009.py` | ~5 s |
 | this listening set | `uv run python scripts/strings/harp_coupled_listen.py` | ~4 min |
-| the tests | `uv run pytest tests/strings/test_harp_coupled.py` | ~18 s |
+| the tests | `uv run pytest tests/strings/test_harp_coupled.py` | ~30 s |
 
 The WAVs and spectrograms are git-ignored; `listen/manifest.json` is tracked.
 
@@ -119,8 +119,14 @@ inside their 0.06 Hz coupling. So they share two modes:
 Plucking string 30 leaves a quarter of its fundamental ringing on string 37. That is the piano's
 double decay, and it is physical. But a real harp is never tuned that exactly: Le Carrou's
 measured harp had strings 38 and 42 about 5 cents flat, and 5 cents at 138 Hz is 0.4 Hz, far
-outside the coupling. **Option for you: a per-unit tuning scatter** (e.g. σ = 3 cents, drawn per
-harp, seeded). It is provisional; no tuning-accuracy source has been found yet.
+outside the coupling.
+
+**Adopted (your choice): a tuning scatter.**
+- `coupled.HARP_TUNING` puts every string off by a normal draw with σ = 3 cents, one seeded
+  stream per string. It is provisional; no source on tuning accuracy has been found.
+- String 30's fundamental now keeps 0.98 of its mode's energy (0.75 at exact tuning), and the
+  slow shared mode is gone (a test).
+- The Le Carrou replay keeps its own tunings: the three measured strings, the rest exact.
 
 ## The sound (`listen/`, all at −28 LUFS)
 
@@ -129,15 +135,21 @@ Still HP2's provisional monopoles at 1 m; the radiation is HP4.
 | File | What to listen for | Numbers |
 |---|---|---|
 | `lecarrou_by_ear.wav` | String 31 plucked three times, one gain for the file: (1) left to ring; (3) stopped at 2 s, so what rings on is the sympathy of strings 38 and 42; (4) stopped together with 24, 35, 38 and 42, which leaves silence. | After the stop, relative to before: (1) −2.8 dB, (3) −14.2 dB, (4) −44.9 dB |
-| `chord_coupled_vs_alone.wav` | A rolled Cb major chord (strings 38, 31, 29, 27, 24, 60 ms apart): on the coupled harp, then each string alone on the body, summed. The coupled harp's tail should bloom a little. | Tail (4-6 s) relative to the attack (0-1 s): coupled −20.5 dB, alone −23.9 dB. Centroid 162 / 160 Hz |
-| `axial_on_off.wav` | Strings 30 (gut) and 37 (wound), each with the axial force and then without. | Axial force rms relative to the transverse: 30 −18 dB, 37 −3 dB (see below) |
-| `s30_hp2_vs_hp3.wav` | String 30: HP2 (one way, in-plane only), then HP3. | T60 of partials 1-6 (s): HP2 18.0, 22.1, 19.2, 14.2, 8.0, 8.5; HP3 18.6, (beats), 29.6, 12.7, 8.0, 8.5 |
+| `chord_coupled_vs_alone.wav` | A rolled Cb major chord (strings 38, 31, 29, 27, 24, 60 ms apart): on the coupled harp, then each string alone on the body, summed. The coupled harp's tail should bloom a little. | Tail (4-6 s) relative to the attack (0-1 s): coupled −19.6 dB, alone −25.5 dB. Centroid 163 / 160 Hz |
+| `axial_on_off.wav` | Strings 30 (gut) and 37 (wound), each with the axial force and then without. | Axial force rms relative to the transverse: 30 −19 dB, 37 −3 dB (see below) |
+| `s30_hp2_vs_hp3.wav` | String 30: HP2 (one way, in-plane only), then HP3. | T60 fitted to partials 1-6 (s): HP2 18.3, 22.1, 19.2, 14.2, 8.1, 8.5; HP3 15.4, 4.9, 5.4, 13.4, 8.0, 8.5 (2 and 3 beat: below) |
 
-String 30's partials in HP3 share their energy with exactly tuned neighbours, so the fit breaks:
-- partial 2 (277.2 Hz) is string 23's fundamental, and they beat, so the T60 fit fails;
-- partial 3 (415.8 Hz) sits 2 cents from string 26's, and its T60 grows from 19 to 30 s.
+The listening set is on the scattered harp (`HARP_TUNING`).
 
-This is the equal-temperament finding above.
+String 30's partials 2 and 3 do not decay faster in HP3. They beat, and the T60 fit reads the beat
+as a decay.
+- **Partial 2** (277.01 Hz) is carried by a mode at 0.27 /s (T60 26 s; 0.93 of its energy on
+  string 30). String 34's third partial is 0.23 Hz above and holds a quarter of its amplitude.
+- **Partial 3** (415.59 Hz) is carried by a mode at 0.35 /s (T60 20 s). String 33's fourth
+  partial is 0.17 Hz above.
+
+Beats like these, a few seconds long and between strings a few cents apart, are what a real harp
+has. Exact equal temperament gave shared slow modes instead (above).
 
 ## The axial force in the bass: checked against a real harp
 
@@ -180,7 +192,6 @@ That is HP1's to fix, with the other wound strings checked against VCSL's E1, G1
 
 - **The body's middle band** (HP2's options B-E, after HP4): string 31 decays 3× too slowly, the
   sound is dark.
-- **Tuning scatter** (above): your call.
 - **The wound strings' bending stiffness** (above): 1.7 times VCSL's B1, HP1's to fix.
 - **The polarizations' own split** and Le Carrou's sideways component: a string-termination
   property, for the ear later.

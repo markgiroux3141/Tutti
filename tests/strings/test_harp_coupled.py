@@ -56,7 +56,7 @@ def test_engine_matches_the_exact_lagrangian():
 def test_a_lone_mode_loses_what_hp2_said():
     """Where no other string is near, a mode's body loss is HP2's one-way ``body_sigma``."""
     c = hc.coupled()
-    s = hs.string("20")
+    s = c.tuning.string("20")
     m = s.modes()
     a = c.items.of(s.index, hc.IN_PLANE)[0]
     lost = -c.s_items[a].real - c.items.sigma[a]
@@ -69,6 +69,24 @@ def test_every_mode_decays():
     assert (
         c.info["max_self_coupling_per_s"] < 0.5 * c.info["smallest_body_bandwidth_per_s_below_2k5"]
     )
+
+
+def test_tuning_scatter_breaks_the_octave_sympathy():
+    """At exact equal temperament string 30's fundamental and 37's second partial (0.017 Hz
+    apart) share their modes: 0.75 of the mode's energy on 30. The harp's tuning scatter (seed
+    0, reproducible) leaves each its own (0.98)."""
+    assert hc.Tuning.scattered(0) == hc.HARP_TUNING
+    cents = np.array([c for _, c in hc.HARP_TUNING.cents])
+    assert cents.size == 47 and 1.5 < cents.std() < 4.5
+
+    def share(c: hc.Coupled) -> float:
+        a = c.items.of(hs.string("30").index, hc.IN_PLANE)[0]
+        k = int(np.argmax(np.abs(c.right.tocsr()[a].toarray().ravel())))
+        col = np.abs(c.right[:, k].toarray().ravel()) ** 2
+        return float(col[a] / col.sum())
+
+    assert share(hc.coupled(hc.Tuning())) < 0.8
+    assert share(hc.coupled()) > 0.95
 
 
 def test_le_carrou_which_components_remain(table):
@@ -144,7 +162,7 @@ def test_phantoms_are_adjacent_sums():
     """Woodhouse 2023 / Conklin: the odd partials' phantoms are the sums of adjacent pairs (here
     2+3, 3+4, 4+5 by string 30's partials 5, 7, 9: the strongest axial peak within 0.3 Hz of the
     pair's sum, a few Hz below the transverse partial: inharmonicity parts them)."""
-    s = hs.string("30")
+    s = hc.HARP_TUNING.string("30")
     perf = hc.perform([hc.PluckAt(0.0, "30")], 8.0, only=frozenset({"30"}))
     ax = perf.axial[s.index]
     fa = np.abs(np.fft.rfft(ax * np.hanning(ax.size)))

@@ -58,6 +58,7 @@ import scipy.sparse as sp
 from scipy import linalg
 from scipy.sparse.csgraph import connected_components
 
+from tutti.core.common import rng
 from tutti.strings.harp import body as hb
 from tutti.strings.harp import strings as hs
 
@@ -70,6 +71,14 @@ model knowledge (a palm laid on the strings stops them within a few tenths of a 
 hands proper are HP6."""
 
 AXIAL_SHARE = 1e-3  # the axial force is computed for strings with this share of the energy
+
+TUNING_SCATTER_CENTS = 3.0
+"""The standard deviation of each string's tuning about the config's (cents), drawn per string
+from ``rng(seed, 'harp tuning <label>')``. Provisional: model knowledge (a harp tuned by ear or a
+clip-on tuner is a few cents off per string; Le Carrou 2009's measured harp had strings 38 and
+42 ~5 cents flat). Without it, exact equal temperament puts octave partials within the body's
+coupling of each other (string 30 and 37's second partial 0.017 Hz apart), and they share a slow
+mode no real harp has (HP3 README). The user's choice, 2026-12-04."""
 
 IN_PLANE, SIDEWAYS = 0, 1
 _BODY = hb.Options()  # HP2's body
@@ -86,6 +95,22 @@ class Tuning:
         c = dict(self.cents).get(label, 0.0)
         return replace(s, frequency_hz=s.frequency_hz * 2.0 ** (c / 1200.0)) if c else s
 
+    @classmethod
+    def scattered(
+        cls,
+        seed: int = 0,
+        sigma_cents: float = TUNING_SCATTER_CENTS,
+        fixed: tuple[tuple[str, float], ...] = (),
+    ) -> Tuning:
+        """One harp's tuning: every string off by a normal draw (``TUNING_SCATTER_CENTS``), one
+        stream per string; ``fixed`` overrides strings by label."""
+        d = {
+            lab: sigma_cents * float(rng(seed, f"harp tuning {lab}").standard_normal())
+            for lab in labels()
+        }
+        d.update(dict(fixed))
+        return cls(tuple(sorted(d.items())))
+
 
 def cents_for_partial(label: str, n: int, f_hz: float) -> float:
     """The tuning (cents from the config's) that puts string ``label``'s n-th partial at ``f_hz``,
@@ -99,6 +124,9 @@ def cents_for_partial(label: str, n: int, f_hz: float) -> float:
 
 def labels() -> list[str]:
     return [s["label"] for s in hs.load()["strings"]]
+
+
+HARP_TUNING = Tuning.scattered(0)  # the default harp: seed 0's scatter
 
 
 # --- the items and the ports -------------------------------------------------------------------
@@ -208,7 +236,7 @@ class Coupled:
 
 @cache
 def coupled(
-    tuning: Tuning = Tuning(),
+    tuning: Tuning = HARP_TUNING,
     damped: frozenset = frozenset(),
     only: frozenset | None = None,
     body_opt: hb.Options = _BODY,
@@ -405,7 +433,7 @@ def perform(
     events: list,
     seconds: float,
     fs: float = 48_000.0,
-    tuning: Tuning = Tuning(),
+    tuning: Tuning = HARP_TUNING,
     axial: bool = True,
     only: frozenset | None = None,
     body_opt: hb.Options = _BODY,

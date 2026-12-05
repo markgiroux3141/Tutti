@@ -19,7 +19,7 @@ HP3 is built (not merged); read `reports/strings/harp/hp3/README.md` first.
 - The body now carries the strings' axial springs (Woodhouse 2023 Eq. 11). Its edge spring was
   refitted from 1358 to 591 N/rad, and HP2's checks and listening set were re-run.
 - `scripts/strings/harp_lecarrou_2009.py` replays Le Carrou 2009 Table II.
-- `tests/strings/test_harp_coupled.py`: 11 tests + 1 documented xfail, ~18 s.
+- `tests/strings/test_harp_coupled.py`: 12 tests + 1 documented xfail, ~30 s.
 - `scripts/strings/harp_coupled_listen.py`: the listening set.
 
 **Holds:**
@@ -44,8 +44,10 @@ HP3 is built (not merged); read `reports/strings/harp/hp3/README.md` first.
 
 **Found:** at exact equal temperament, octave partials sit within the coupling. For example,
 string 30 and string 37's second partial are 0.017 Hz apart, so they share a slow mode
-(0.08 /s). Le Carrou's measured harp was ~5 cents off on strings 38 and 42. A per-unit tuning
-scatter is an option for the user.
+(0.08 /s). Le Carrou's measured harp was ~5 cents off on strings 38 and 42.
+- **The user chose a tuning scatter:** `coupled.HARP_TUNING`, 3 cents per string, seeded,
+  provisional.
+- String 30's fundamental now keeps 0.98 of its mode (0.75 at exact tuning).
 
 **Decisions:**
 - the engine (the user's);
@@ -55,7 +57,8 @@ scatter is an option for the user.
 - the stop comes at 2 s (Le Carrou: "a few seconds");
 - the replay uses the measured tunings of strings 31, 38 and 42, cited to Table II.
 
-**Next:** the user listens (`reports/strings/harp/hp3/listen/`), then HP4, the radiation.
+**Next:** HP4, the radiation. The user heard HP3 ("everything sounds good so far"). Start from
+`docs/strings/HARP_HP4_HANDOFF.md`, which has the paste-ready prompt.
 
 ## Status (2026-12-04, end of the second session: HP2)
 

@@ -151,7 +151,7 @@ def axial_file() -> dict:
 
 
 def s30_file() -> dict:
-    s = hs.string("30")
+    s = hc.HARP_TUNING.string("30")  # the same (scattered) string on both
     one_way, _ = hb.pluck_on_body(s, hs.Pluck(), hb.modes(), seconds=4.0)
     both = hc.sound(hc.perform([hc.PluckAt(0.0, "30")], 4.0))
     x = np.concatenate([h1.matched(one_way), gap(), h1.matched(both)])
