@@ -6,6 +6,12 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-05, next: the reference audio analysed)
+
+The user asked for an analysis of the reference audio, reverse-engineered into the model's
+physical values, with a verdict on whether a deeper simulation is needed. The plan and a
+paste-ready prompt are in `docs/strings/HARP_REFERENCE_ANALYSIS_HANDOFF.md`. Nothing is built yet.
+
 ## Status (2026-12-05, the shell: built, no help; "richer" re-measured)
 
 The user chose HP2's option C (the shell) for "richer". Read `reports/strings/harp/shell/README.md`
