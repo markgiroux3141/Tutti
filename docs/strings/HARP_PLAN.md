@@ -2,8 +2,49 @@
 
 2026-12-04, the user's ask: the next instrument, prepared while other sessions ran. The sources are
 found and read and the references downloaded. **HP1 (one string), HP2 (the body), HP3 (the
-coupled harp), HP4's radiation and the string and finger depth pass are built**
+coupled harp), HP4's radiation, the string and finger depth pass and the release pass are
+built**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
+
+## Status (2026-12-05, the release pass: darker treble; "richer" is the body's)
+
+Built from `docs/strings/HARP_DARKER_RICHER_HANDOFF.md` (leads A-D), rendered, not merged. Read
+`reports/strings/harp/release/README.md` first (its "Your calls" and listening guide).
+
+**Built:**
+- **The fingertip's rounded end** (`finger.Pad.tip_radius_m`, 1 mm):
+  - the string goes round it as it leaves (a radial contact in the surface's frame), so the force
+    fades over ~0.1-0.3 ms instead of stepping;
+  - a fade against the treble's period, still the "sudden" release Chadefaux filmed on string 30;
+  - p / mf / f grips refitted to 3 / 4.5 / 10 N (`design: optimized`, one fit with R: 112 notes
+    through the box against VCSL / RWC's B6 / B5 / E5 brightness per dynamic and RWC's level steps,
+    string 30 held inside Chadefaux).
+- **Lead A:** no per-string grip source exists (Chadefaux measured string 30 only), and none is
+  needed: one gesture gives RWC's level profile across the treble.
+- **Leads C and D measured, no change:**
+  - E3's purity is the body's transfer (the string's force is the ideal pluck's);
+  - the middle decays are the gut's air law plus the body at T1 / A0 (strings 27-30 lose ~45 % of
+    partial 1's decay to it).
+- `scripts/strings/harp_release_grid.py`, `harp_release_fit.py`, `harp_release_split.py`,
+  `harp_release_listen.py`; `tests/strings/test_harp_finger.py` (13 tests).
+
+**Holds:** B5 and E5's brightness at p / mf / f against VCSL / RWC (B5 centroid 1100 -> 1460 Hz,
+RWC 992 -> 1321); p darker than f; string 30 inside Chadefaux (its kinetic share at p 0.374
+against his "~37 %").
+
+**Doesn't hold:**
+- **The body under strings 24-31**, which is the missing richness:
+  - partial 1 is 20-30 dB too strong against partials 2-8 on E3 / string 30;
+  - B3's partial 2 is too strong;
+  - partial 1's decay is halved on 27-30.
+- The gut's air loss is short (E3 alone 8.8 s against 11-15 s).
+- B6's first 30 ms at mf (its centroid matches).
+- The depth pass's E1, wound-string decays, polarization split, glide.
+
+**Next, the user's calls (the release README):**
+1. the body (HP2's options B-E with the strings' numbers; my pick: the shell);
+2. the gut's air law, after the body;
+3. the depth pass's calls 1 / 3 / 4.
 
 ## Status (2026-12-05, the string and finger depth pass)
 

@@ -1,5 +1,13 @@
 # Harp: darker and richer (handoff, 2026-12-05)
 
+**Done (the release pass, 2026-12-05): `reports/strings/harp/release/README.md`.**
+- A + B: the fingertip's rounded end and refitted grips; no per-register grip.
+- C + D: measured. Both are the body (and the gut's air law), so they wait on the user's calls.
+- Two numbers below don't hold on recomputation:
+  - the release speeds in A's table are the ideal pluck's F / 2 Z0, the same release shape on
+    every string;
+  - B5's "+54 cents" glide is +7 (see the release README).
+
 The string and finger depth pass is built, rendered and committed on `pedal-harp` (worktree
 `D:\Claude Code Projects\Tutti-pedal-harp`, not merged; last commit d826a7d). Read
 `reports/strings/harp/depth/README.md` first, and the Status section of `docs/strings/HARP_PLAN.md`.

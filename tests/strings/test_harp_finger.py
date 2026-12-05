@@ -50,19 +50,63 @@ def test_slip_time_within_table_iii(windows):
 
 
 def test_kinetic_share_within_chadefaux(windows):
-    """His share is D_tr and V_tr read as triangles over the string (2013 Eqs. 21-22)."""
+    """His share is D_tr and V_tr read as triangles over the string (2013 Eqs. 21-22). His range
+    is two example points' shares, "~15 %" and "~37 %" (2012 Sec. IV.B.1), so the bound is what
+    rounds to them (p with the rounded end gives 0.374)."""
     for dyn, w in windows.items():
         share = w.release["kinetic_share_triangles"]
-        assert 0.15 <= share <= 0.37, (dyn, share)
+        assert 0.145 <= share < 0.375, (dyn, share)
 
 
-def test_release_is_sudden(string30):
-    """The force on the step before the string leaves is most of the force at the slip's start:
-    it falls to zero in one step (the acceleration jumps)."""
-    w = hf.play(string30, hf.DYNAMICS["mf"], trace=True)
-    r = w.release
-    assert r["force_before_n"] > 0.5 * r["force_at_slip_n"], r
-    assert w.trace["phase"][-1] == 3
+def _fall_s(w) -> float:
+    """The release's last fall: the time from the force's last step at 90 % of its value 0.5 ms
+    before the release, to the release (one step for a sharp edge)."""
+    f = np.hypot(w.trace["f_n"], w.trace["f_t"])
+    ref = f[-1 - int(0.5e-3 * hf.FS_SIM)]
+    above = np.nonzero(f >= 0.9 * ref)[0]
+    return (len(f) - 1 - int(above.max())) / hf.FS_SIM
+
+
+def test_release_is_sudden_on_string_30(string30):
+    """Chadefaux 2012 found the release where "the string acceleration suddenly jumps", on film
+    with ~0.58 ms of uncertainty (three frames), on string 30 (a 7 ms period): the rounded end's
+    fall from half the slip's force to the release is inside that."""
+    for dyn in ("p", "mf", "f"):
+        w = hf.play(string30, hf.DYNAMICS[dyn], trace=True)
+        assert w.trace["phase"][-1] == 3
+        assert _fall_s(w) < 0.58e-3, (dyn, _fall_s(w))
+
+
+def test_treble_release_fades_over_its_period():
+    """The rounded end's point: the same geometry is a fade against a treble string's period
+    (B5, 1 ms): at p the last fall takes over a sixth of the period (the depth pass's sharp edge:
+    one step); a stronger pluck runs off the end faster (f: ~0.1 ms, still not a step), so p is
+    darker than f (the bridge force's share above 2 kHz)."""
+    m = hs.string("10").modes()
+    shares, falls = {}, {}
+    for dyn in ("p", "f"):
+        w = hf.play(m, hf.DYNAMICS[dyn], trace=True)
+        falls[dyn] = _fall_s(w)
+        z = w.q - 1j * (w.v + m.sigma * w.q) / m.omega_d
+        amp2 = np.sum(np.abs(m.bridge_force_gain()[None, :] * z) ** 2, axis=0)
+        shares[dyn] = float(amp2[m.f_hz > 2000].sum() / amp2.sum())
+    assert falls["p"] > (1 / 6) / hs.string("10").frequency_hz, falls
+    assert falls["p"] > falls["f"] > 5.0 / hf.FS_SIM, falls
+    assert shares["p"] < shares["f"], shares
+
+
+def test_sharp_edge_is_the_step():
+    """R = 0 is the depth pass's release: the force on the step before is most of the slip's."""
+    import dataclasses
+
+    w = hf.play(
+        hs.string("10").modes(),
+        hf.DYNAMICS["mf"],
+        pad=dataclasses.replace(hf.Pad(), tip_radius_m=0.0),
+        trace=True,
+    )
+    assert w.release["force_before_n"] > 0.5 * w.release["force_at_slip_n"], w.release
+    assert _fall_s(w) < 2.0 / hf.FS_SIM
 
 
 def test_release_polarization_between_the_pull_and_the_slip(windows):

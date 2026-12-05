@@ -35,9 +35,17 @@ linear in the force: the violin's finger and bow are the pattern,
    turns around the string"): the pad's surface tilts under the string, so the tangential share
    of the force grows until it passes mu (the friction angle, ~44 deg at mu 0.97) and the
    string slides;
-4. after ``slide_m`` of sliding the string reaches the pad's edge and leaves (Chadefaux 2013
-   Fig. 2): the contact ends. The force falls as a step, softened only by the skin's compliance:
-   a stronger pull slides faster, so the slip is shorter and the release brighter.
+4. after ``slide_m`` of sliding (Chadefaux 2013's d_s, "the initial distance between the
+   fingertip and the string") the string reaches the fingertip's rounded end (``Pad.tip_radius_m``,
+   a circle tangent to the pad) and goes round it: the contact's normal turns with it, the gap is
+   radial, and the string leaves when the end falls away from it. Going round, the string slides
+   back toward its rest and the force falls over the last part of the slip (Chadefaux 2012
+   Sec. IV.A.1: the force "reach[es] its maximum at the onset of the slipping phase, and then
+   decrease[s] during the slipping phase"; Table IV: the string's angle "monotonically
+   decreases"). The fall takes about the time the string needs to cross the round end, so it is a
+   step against a bass string's period and a fade against a treble one's (darker), and a weak
+   pluck, whose displacement is not much more than the radius, gives back most of it (darker and
+   quieter: Chadefaux 2013 Table III, his model's D_tr 0.03-7.4 mm for F_max 1-10 N on string 30).
 
 The release's numbers (the string's displacement and velocity at the contact, the kinetic share,
 the slipping time, the polarization) emerge; they are checked against Chadefaux 2012's measured
@@ -81,6 +89,16 @@ class Pad:
     Hayward 2007, J. Biomech. 40, cited by Chadefaux 2013, to source)."""
     mu: float = 0.97
     width_m: float = 0.02  # the contact along the string (Chadefaux et al. 2012 Sec. IV.A.5)
+    tip_radius_m: float = 1.0e-3
+    """The fingertip's rounded end past the slide, the radius of the circle the string goes round
+    as it leaves (0: a sharp edge, the string leaves in one step, the depth pass's release).
+    design: optimized (scratch grip_grid / grip_fit, reports/strings/harp/release/README.md: R 1-3
+    mm x the grips 2-10 N through the box, against VCSL / RWC's B6 / B5 / E5 brightness per dynamic
+    (the share above 2 kHz in the first 30 ms, the centroid) and RWC's p-mf-f level steps on
+    strings 3 / 10 / 14 / 30, string 30 held inside Chadefaux 2012's release ranges); inside 0-6
+    mm, the round end of the robotic fingertip that reproduced harpists' plucks (Chadefaux et al.,
+    IROS 2012, Fig. 3 and Sec. V: "cylindrical with round-fingertip" against flat ends). The
+    loaded pulp's contact edge, not the fingertip's whole curvature."""
 
 
 @dataclass(frozen=True)
@@ -112,13 +130,18 @@ class Gesture:
 
 
 DYNAMICS = {
-    "p": Gesture(grip_n=2.0, slide_m=0.4e-3),
-    "mf": Gesture(grip_n=5.0, slide_m=0.8e-3),
-    "f": Gesture(grip_n=8.0, slide_m=1.2e-3),
+    "p": Gesture(grip_n=3.0, slide_m=0.53e-3),
+    "mf": Gesture(grip_n=4.5, slide_m=0.73e-3),
+    "f": Gesture(grip_n=10.0, slide_m=1.47e-3),
 }
-"""p / mf / f as gestures: the grip and the slide grow together (Chadefaux 2013 Sec. VI: "when the
-player touches the string from a longer distance ds from the fingertip, it may be induced by the
-intention to play the note louder"; Tables III and V's ranges). provisional: the mapping."""
+"""p / mf / f as gestures, one for every string: the grip and the slide grow together (Chadefaux
+2013 Sec. VI: "when the player touches the string from a longer distance ds from the fingertip, it
+may be induced by the intention to play the note louder"), the slide 0.4 mm at 2 N plus 0.133 mm a
+newton (the depth pass's mapping). The grips: design: optimized (with ``Pad.tip_radius_m``, the same
+fit; p 3 and f 10 N its best, mf 4.5 N between its two best, 4 and 5 N, for RWC's median p-to-mf
+step of 5.5 dB); inside the measured forces (Chadefaux 2013 Tables III / V: 1-10 N on string 30;
+2012: "up to 15 N"). The fit found no need for a grip per register: with the rounded end one
+gesture gives RWC's level profile across the treble (B6 / B5 / E5 within 2-4 dB)."""
 
 POSITION_POINTS = ((9, 0.33), (16, 0.35), (23, 0.385), (30, 0.385))
 """Where harpists pluck (fraction of L from the board), by string: Chadefaux et al. 2012 Fig. 7;
@@ -207,8 +230,10 @@ def play(
     v_pull = travel / max(g.stick_s - 0.5 * g.ramp_s, 1e-3)
     phase = 0  # 0 approach, 1 pull, 2 turn, 3 released
     t_land = t_turn = t_slip = -1.0
-    stuck_off = 0.0  # the string's tangential place on the skin while it sticks
+    stuck_pt = (0.0, 0.0)  # the string's place on the skin (n, t) while it sticks
+    off_edge = 0.0  # the fingertip end's start, along t (set when the slide starts)
     slid = 0.0
+    slide_dir = 1.0  # the slide's direction along tan (toward the fingertip's end)
     sliding = False
     tilt = 0.0
     tilt_slip = float("nan")
@@ -260,31 +285,75 @@ def play(
         f_n = f_t = 0.0
         if phase < 3:
             rel = xf - bone  # the string rel. the bone
-            gap = float(rel @ nrm) - y_n0
+            # the string rel. the skin's surface point, in the pad's frame (n along nrm, t along
+            # tan), after the free step
+            r_n = float(rel @ nrm) - y_n0
+            r_t = float(rel @ tan) - y_t0
+            # the surface under the string: the flat pad, or past the slide (slide_m) the
+            # fingertip's rounded end, a circle of radius R tangent to the pad at the edge: the
+            # gap is radial and the normal turns as the string goes round
+            nl_n, nl_t = 1.0, 0.0  # the local outward normal
+            gap = r_n
+            on_end = False
+            if sliding and pad.tip_radius_m > 0 and slide_dir * (r_t - off_edge) > 0.0:
+                on_end = True
+                d_n, d_t = r_n + pad.tip_radius_m, r_t - off_edge
+                dist = math.hypot(d_n, d_t)
+                gap = dist - pad.tip_radius_m
+                nl_n, nl_t = d_n / dist, d_t / dist
+                if d_n < -0.5 * pad.tip_radius_m:  # wrapped 30 deg under the tip: gone
+                    gap = 1.0
+            tl_n, tl_t = -nl_t, nl_n
             if gap < 0.0:  # touching: stick first
                 if phase == 0:
                     phase, t_land = 1, t
-                    stuck_off = float(rel @ tan) - y_t0
-                f_n = -gap / (comp + cn)
-                f_t = (stuck_off - (float(rel @ tan) - y_t0)) / (comp + ct)
+                    stuck_pt = (0.0, r_t)
+                # the force a n_l + b t_l; the step's compliances G = diag(gn, gt) (the string's
+                # patch and the skin node, in series)
+                gn, gt = comp + cn, comp + ct
+                gnn = gn * nl_n * nl_n + gt * nl_t * nl_t
+                gnt = gn * nl_n * tl_n + gt * nl_t * tl_t
+                gtt = gn * tl_n * tl_n + gt * tl_t * tl_t
+                d_s = (stuck_pt[0] - r_n) * tl_n + (stuck_pt[1] - r_t) * tl_t
+                det = gnn * gtt - gnt * gnt
+                a = (-gap * gtt - gnt * d_s) / det
+                b = (gnn * d_s + gnt * gap) / det
                 mu = pad.mu
                 if rng_ridge is not None and sliding:
                     mu *= 1.0 + g.ridge_noise * float(rng_ridge.standard_normal())
-                if abs(f_t) > mu * f_n:
-                    f_t = math.copysign(mu * f_n, f_t)
-                    new_off = float(rel @ tan) - y_t0 + (comp + ct) * f_t
-                    slid += abs(new_off - stuck_off)
-                    stuck_off = new_off
+                slipping = abs(b) > mu * a
+                if slipping:
+                    sgn = math.copysign(1.0, b)
+                    den = gnn + sgn * mu * gnt
+                    a = -gap / den if den > 0.0 else 0.0
+                    b = sgn * mu * a
+                if a <= 0.0:
+                    a = b = 0.0
+                f_n = a * nl_n + b * tl_n
+                f_t = a * nl_t + b * tl_t
+                if slipping and a > 0.0:
+                    new_pt = (r_n + gn * f_n, r_t + gt * f_t)
+                    if not sliding and phase == 2:
+                        slide_dir = math.copysign(1.0, new_pt[1] - stuck_pt[1])
+                    slid += abs((new_pt[0] - stuck_pt[0]) * tl_n + (new_pt[1] - stuck_pt[1]) * tl_t)
                     if not sliding and phase == 2:
                         sliding, t_slip, tilt_slip = True, t, tilt
                         at_slip = (math.hypot(f_n, f_t), math.hypot(*xf))
+                        off_edge = new_pt[1] + slide_dir * max(g.slide_m - slid, 0.0)
+                    stuck_pt = new_pt
                 felt += (math.hypot(f_n, f_t) - felt) * h / g.sense_s
                 if phase == 1 and felt >= g.grip_n:
                     phase, t_turn = 2, t
-                if sliding and slid >= g.slide_m:
-                    phase = 3  # the pad's edge: the string leaves
+                if sliding and pad.tip_radius_m <= 0.0 and slid >= g.slide_m:
+                    phase = 3  # the pad's sharp edge: the string leaves
                     release_i = i
                     f_n = f_t = 0.0
+                elif on_end and a <= 0.0:
+                    phase = 3  # the string has come off the fingertip's end
+                    release_i = i
+            elif on_end:
+                phase = 3  # the end fell away from the string: it leaves
+                release_i = i
         f_vec = f_n * nrm + f_t * tan
         # --- apply: the string and the skin node
         z[0] += hz * f_vec[0]
