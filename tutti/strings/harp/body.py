@@ -69,6 +69,7 @@ import numpy as np
 from numpy.polynomial import legendre as leg
 from scipy import linalg
 
+from tutti.strings.harp import shell as hsh
 from tutti.strings.harp import strings as hs
 
 RHO_AIR = 1.2
@@ -104,6 +105,7 @@ class Free:
         1.0  # the cavity's compliance over its air's (> 1: the shell yields)
     )
     whole_body_mass_kg: tuple[float, ...] = (30.0, 15.0, 30.0, 10.0)
+    joint_n_rad: float = 2.0e4  # the board's edge to the shell's rim, per metre (with the shell)
 
     @property
     def pinned(self) -> bool:
@@ -266,6 +268,77 @@ class System:
     geo: Geometry
     nx: int
     ny: int
+    pinned: bool = False  # the board's basis: its long edges free to turn
+    n_shell: int = 0  # the shell's reduced coordinates, after the board's
+    k_full: dict = field(default_factory=dict)  # name -> (matrix, loss factor, slice of the dofs)
+    shell_panel: np.ndarray | None = None  # (n_back_panels, ndof): the shell's volume per BEM panel
+
+
+# --- the shell ---------------------------------------------------------------------------------
+
+
+def shell_box(geo: Geometry, n_cells: int) -> hsh.Box:
+    """The shell's box: the air model's (the half-ellipse's depth ratio from the air's volume, by
+    the midpoint rule on its cells, as ``radiation.box``)."""
+    cfg = hs.load()["body"]
+    edges = np.linspace(0.0, geo.length_m, n_cells + 1)
+    xc = 0.5 * (edges[:-1] + edges[1:])
+    w_c = 2 * geo.half_width(xc)
+    ratio = cfg["box"]["air_volume_m3"] / np.sum(math.pi * w_c**2 / 4 * np.diff(edges))
+    return hsh.Box(geo.length_m, geo.w0, geo.w1, float(ratio), n_cells, SHELL_AROUND)
+
+
+SHELL_AROUND = 18  # the shell's panels round the back: radiation.N_AROUND (the BEM's)
+
+
+def shell_params() -> hsh.Params:
+    s = hs.load()["body"]["shell"]
+    mat = hsh.Material(
+        e_pa=s["e_along_pa"],
+        nu=s["poisson"],
+        density_kg_m3=s["density_kg_m3"],
+        e_around_pa=s["e_around_pa"],
+        g_pa=s["g_pa"],
+    )
+    return hsh.Params(
+        thickness_m=s["thickness_m"],
+        material=mat,
+        loss=s["loss"],
+        hoops_at=tuple(s["hoops_at"]),
+        hoop_width_m=s["hoop_width_m"],
+        hoop_depth_m=s["hoop_depth_m"],
+    )
+
+
+def shell_reduced(geo: Geometry, n_cells: int, holes_area_scale: float = 1.0) -> hsh.Reduced:
+    holes = hs.load()["body"]["holes"]
+    sa = math.sqrt(holes_area_scale)
+    key = (
+        ("along", tuple(holes["along"])),
+        ("major_m", tuple(v * sa for v in holes["major_m"])),
+        ("minor_m", tuple(v * sa for v in holes["minor_m"])),
+    )
+    return hsh.reduced(shell_box(geo, n_cells), shell_params(), key)
+
+
+def _joint(geo: Geometry, nx: int, ny: int, sr: hsh.Reduced) -> tuple[np.ndarray, np.ndarray]:
+    """The joint's rows: per Gauss point on each rim, the board's edge rotation about the rim's
+    tangent per Ritz coefficient (omega_board = (w_y, -w_x), so omega . t = w_y t_x - w_x t_y),
+    and the shell's (its rim edge's unknown). Returns (L_board (nb, P), L_shell (P, n_q)) and,
+    as weights, folded in: each row is scaled by sqrt(its length weight)."""
+    g, w = leg.leggauss(2)
+    lb, ls = [], []
+    x0, x1 = sr.rim_x[:-1], sr.rim_x[1:]
+    seg = (x1 - x0) * math.sqrt(1 + geo.db_dx**2)
+    for side, sgn in ((0, 1.0), (1, -1.0)):
+        t = sr.rim_tangent[side]
+        for gi, wi in zip(g, w, strict=True):
+            xg = 0.5 * (x0 + x1) + 0.5 * (x1 - x0) * gi
+            bs = basis_at(geo, nx, ny, xg, sgn * geo.half_width(xg), pinned_edges=True)
+            sq = np.sqrt(0.5 * wi * seg)
+            lb.append((bs.fy * t[:, 0] - bs.fx * t[:, 1]) * sq[None, :])
+            ls.append(sr.rim_rotation[side] * sq[:, None])
+    return np.hstack(lb), np.vstack(ls)
 
 
 def _quadrature(geo: Geometry, n_cells: int, nq_cell: int, nq_u: int):
@@ -420,9 +493,16 @@ def board_patches(
 
 @cache
 def system(
-    free: Free, setup: Setup = Setup(), nx: int = 24, ny: int = 9, n_cells: int = 70
+    free: Free,
+    setup: Setup = Setup(),
+    nx: int = 24,
+    ny: int = 9,
+    n_cells: int = 70,
+    shell: bool = False,
 ) -> System:
-    """Assemble K and M (board + air + holes) for these free values and this setup."""
+    """Assemble K and M (board + air + holes) for these free values and this setup: HP2's rigid
+    walls, the board's long edges on a rotational spring to ground. ``shell=True``: the shell's
+    walls (shell.py), the board's edges joined to its rim (``Free.joint_n_rad``)."""
     cfg = hs.load()["body"]
     geo = geometry(free)
     big_l = geo.length_m
@@ -432,7 +512,7 @@ def system(
     bq = geo.half_width(xq)
     yy = (gu[None, :] * bq[:, None]).ravel()
     wq = (wxq[:, None] * wu[None, :] * bq[:, None]).ravel()  # dx dy = dx (b du)
-    pin = free.pinned
+    pin = free.pinned or shell
     bs = basis_at(geo, nx, ny, xx, yy, pin)
     nb = nx * ny
     d11, d22, d12, d66, eta11, eta22, eta_shear, mass_a = (
@@ -471,7 +551,7 @@ def system(
         pb = basis_at(geo, nx, ny, np.array([x0]), np.array([y0]), pin)
         m_board += kg * np.outer(pb.f[:, 0], pb.f[:, 0])
     k_edge = np.zeros((nb, nb))
-    if pin:  # the long edges' rotational spring: k_theta along each edge, (dw/dn)^2 ~ w_y^2
+    if pin and not shell:  # the long edges' rotational spring: k_theta along each edge, ~ w_y^2
         ds = wxq * math.sqrt(1 + geo.db_dx**2)
         for side in (-1.0, 1.0):
             eb = basis_at(geo, nx, ny, xq, side * bq, pin)
@@ -517,18 +597,28 @@ def system(
     dx_f = np.diff(xc)
     n_flow = n_cells - 1
     n_holes = 0 if setup.holes_closed else len(holes["major_m"])
-    ndof = nb + n_flow + n_holes
+    sr = shell_reduced(geo, n_cells, free.holes_area_scale) if shell else None
+    ns = sr.omega.size if sr is not None else 0
+    na0 = nb + ns  # the air's first dof
+    ndof = na0 + n_flow + n_holes
     g = np.zeros((n_cells, ndof))
     g[:, :nb] = -vol_board
+    if sr is not None:
+        g[
+            :, nb:na0
+        ] = -sr.cell_volume  # the shell's outward motion grows the cavity, as the board's
     for j in range(n_flow):
-        g[j, nb + j] = -1.0  # out of cell j
-        g[j + 1, nb + j] = 1.0  # into cell j + 1
+        g[j, na0 + j] = -1.0  # out of cell j
+        g[j + 1, na0 + j] = 1.0  # into cell j + 1
     m = np.zeros((ndof, ndof))
     m[:nb, :nb] = m_board
-    m[nb : nb + n_flow, nb : nb + n_flow] = np.diag(RHO_AIR * dx_f / area_f)
+    m[nb:na0, nb:na0] = np.eye(ns)
+    m[na0 : na0 + n_flow, na0 : na0 + n_flow] = np.diag(RHO_AIR * dx_f / area_f)
     hole_rows, hole_resist = [], []
     volume_row = np.zeros(ndof)
     volume_row[:nb] = vol_board.sum(axis=0)
+    if sr is not None:
+        volume_row[nb:na0] = sr.cell_volume.sum(axis=0)
     for i in range(n_holes):
         a_h = math.pi * holes["major_m"][i] * holes["minor_m"][i] / 4 * free.holes_area_scale
         a_eq = math.sqrt(a_h / math.pi)
@@ -536,7 +626,7 @@ def system(
         if i == n_holes - 1:
             l_eff += setup.chimney_m
         k_cell = min(int(holes["along"][i] * n_cells), n_cells - 1)
-        row = nb + n_flow + i
+        row = na0 + n_flow + i
         g[k_cell, row] = -1.0
         m[row, row] = RHO_AIR * l_eff / a_h
         volume_row[row] = 1.0
@@ -549,8 +639,26 @@ def system(
         hole_resist.append(RHO_AIR * perim * l_eff / a_h**2)
     k = g.T @ np.diag(RHO_AIR * C_AIR**2 / (v_cell * free.box_compliance_scale)) @ g
     k[:nb, :nb] += k_board
+    k_full = {}
+    shell_panel = None
+    if sr is not None:
+        k_sh = np.diag(sr.omega**2)
+        k[nb:na0, nb:na0] += k_sh
+        k_full["shell"] = (k_sh, sr.loss, slice(nb, na0))
+        # the joint: k_j / 2 sum (omega_board . t - omega_shell . t)^2 along both rims
+        lb, ls = _joint(geo, nx, ny, sr)
+        jm = np.zeros((na0, na0))
+        jm[:nb, :nb] = lb @ lb.T
+        jm[nb:, nb:] = ls.T @ ls
+        jm[:nb, nb:] = -lb @ ls
+        jm[nb:, :nb] = jm[:nb, nb:].T
+        jm *= free.joint_n_rad
+        k[:na0, :na0] += jm
+        k_full["joint"] = (jm, loss["loss_cross"] * free.loss_scale, slice(0, na0))
+        shell_panel = np.zeros((sr.panel_volume.shape[0], ndof))
+        shell_panel[:, nb:na0] = sr.panel_volume
     # the radiating sources: the board in N_SRC strips along it (on its face), each hole on the
-    # back (the box's depth behind the board)
+    # back (the box's depth behind the board), the shell in N_SRC strips (on the back's middle)
     groups = np.array_split(np.arange(n_cells), N_SRC)
     rows, pos = [], []
     for grp in groups:
@@ -565,6 +673,12 @@ def system(
         xh = holes["along"][i] * big_l
         rows.append(row)
         pos.append([xh, 0.0, -float(np.interp(xh, xc, depth))])
+    if sr is not None:  # only with the shell: the rigid box's sources stay HP2's
+        for grp in groups:
+            row = np.zeros(ndof)
+            row[nb:na0] = sr.cell_volume[grp].sum(axis=0)
+            rows.append(row)
+            pos.append([xc[grp].mean(), 0.0, -float(depth[grp].mean())])
     return System(
         k=k,
         m=m,
@@ -578,6 +692,10 @@ def system(
         geo=geo,
         nx=nx,
         ny=ny,
+        pinned=pin,
+        n_shell=ns,
+        k_full=k_full,
+        shell_panel=shell_panel,
     )
 
 
@@ -598,9 +716,10 @@ class BodyModes:
     kind: np.ndarray  # 'board' (Ritz, with the air), 'whole' (measured whole-body), 'stat'
     detail: dict = field(default_factory=dict)  # per-mode diagnostics (Ritz modes only)
     slope_strings: np.ndarray | None = None  # (n_modes, 47): dw/dy at the attachments (rad/m)
-    # HP4's sources (radiation.py), (n_modes, n_patch + 5 + 14): the board's patches (Ritz modes),
-    # the holes (Ritz and statistical modes), HP2's strips (statistical modes only, whose volumes
-    # are drawn per strip). The whole-body modes move no volume.
+    # HP4's sources (radiation.py), (n_modes, n_patch + 5 + 14 + n_back + 14): the board's patches
+    # (Ritz modes), the holes (Ritz and statistical modes), HP2's strips (statistical modes only,
+    # whose volumes are drawn per strip), the shell's back panels (Ritz modes) and its strips
+    # (statistical modes). The whole-body modes move no volume.
     rad_volume: np.ndarray | None = None
 
     @property
@@ -708,6 +827,12 @@ def _damping(
             eta_num += 0.5 * np.einsum("im,ij,jm->m", a, keta, a)
         else:
             eta_num += eta * u
+    u_shell = np.zeros(phi.shape[1])
+    for kmat, eta, sl in sys_.k_full.values():  # the shell and its joint to the board
+        u = 0.5 * np.einsum("im,ij,jm->m", phi[sl], kmat, phi[sl])
+        u_struct += u
+        u_shell += u
+        eta_num += eta * u
     zeta_mat = 0.5 * eta_num / u_total
     zeta_extra = 0.5 * free.extra_loss * u_struct / u_total
     # radiation: the sources' mutual radiation resistance, rho w^2 / (4 pi c) sinc(k d_ij) (free
@@ -729,6 +854,7 @@ def _damping(
         "radiation": zeta_rad,
         "holes_viscous": zeta_visc,
         "strain_share_structure": u_struct / u_total,
+        "strain_share_shell": u_shell / u_total,
     }
     return zeta_mat + zeta_extra + zeta_rad + zeta_visc, parts
 
@@ -743,6 +869,9 @@ class Options:
     reach_hz: float = 2500.0  # the Ritz modes kept; statistical ones above
     stat_to_hz: float = 12_000.0
     whole_body: bool = True
+    # the shell (shell.py): off by default. Built and measured 2026-12-05, it barely moves at
+    # T1 / A0 and changes the middle strings' partials ~1 dB (reports/strings/harp/shell/README.md)
+    shell: bool = False
 
 
 @cache
@@ -752,7 +881,7 @@ def modes(
     """The body's modes for these free values (the config's by default) and this harp (``unit``)."""
     free = free or Free.from_config()
     cfg = hs.load()["body"]
-    sys_ = system(free, setup, opt.nx, opt.ny, opt.n_cells)
+    sys_ = system(free, setup, opt.nx, opt.ny, opt.n_cells, opt.shell)
     w2, phi = linalg.eigh(sys_.k, sys_.m)
     w2 = np.maximum(w2, 0.0)
     keep = (w2 > (2 * math.pi * 5.0) ** 2) & (w2 < (2 * math.pi * opt.reach_hz) ** 2)
@@ -767,17 +896,23 @@ def modes(
     py = np.array([pts[n][1] for n in names])
     allx = np.concatenate([xs, px])
     ally = np.concatenate([np.zeros_like(xs), py])
-    bp = basis_at(geo, sys_.nx, sys_.ny, allx, ally, free.pinned)
+    bp = basis_at(geo, sys_.nx, sys_.ny, allx, ally, sys_.pinned)
     fb = bp.f  # (nb, points)
     shape = phi[: sys_.n_board].T @ fb  # (modes, points)
     slope = (
         phi[: sys_.n_board].T @ bp.fy[:, : xs.size]
     )  # (modes, strings): dw/dy on the centre line
-    vol = (sys_.src_rows @ phi).T  # (modes, n_src)
+    vol = (sys_.src_rows @ phi).T  # (modes, n_src): board strips, holes, (shell strips)
     hole_vol = np.array([phi[r] for r in sys_.hole_rows]).T if sys_.hole_rows else None
     n_patch = N_PATCH_ALONG * N_PATCH_ACROSS
-    patch = phi[: sys_.n_board].T @ board_patches(geo, sys_.nx, sys_.ny, free.pinned)
-    rad = [np.hstack([patch, vol[:, N_SRC:], np.zeros((omega.size, N_SRC))])]
+    n_h = len(sys_.hole_rows)
+    with_shell = sys_.shell_panel is not None
+    n_back = N_PATCH_ALONG * SHELL_AROUND
+    patch = phi[: sys_.n_board].T @ board_patches(geo, sys_.nx, sys_.ny, sys_.pinned)
+    z_s = np.zeros((omega.size, N_SRC))
+    rad = [np.hstack([patch, vol[:, N_SRC : N_SRC + n_h], z_s])]
+    if with_shell:  # the shell's back panels, then its strips (statistical modes only)
+        rad[0] = np.hstack([rad[0], (sys_.shell_panel @ phi).T, z_s])
     f = omega / (2 * math.pi)
     kinds = ["board"] * f.size
     detail = {
@@ -788,6 +923,8 @@ def modes(
         "hole_kinetic": sum(
             (sys_.m[r, r] * phi[r] ** 2 for r in sys_.hole_rows), np.zeros(phi.shape[1])
         ),
+        # the shell's share (its reduced coordinates are mass-normalised: M = I)
+        "shell_kinetic": (phi[sys_.n_board : sys_.n_board + sys_.n_shell] ** 2).sum(axis=0),
     }
     f_list, z_list = [f], [zeta]
     s_list, v_list = [shape], [vol]
@@ -819,7 +956,10 @@ def modes(
         z_list.append(zs_)
         s_list.append(ss_)
         v_list.append(vs_)
-        rad.append(np.hstack([np.zeros((fs_.size, n_patch)), vs_[:, N_SRC:], vs_[:, :N_SRC]]))
+        parts = [np.zeros((fs_.size, n_patch)), vs_[:, N_SRC : N_SRC + n_h], vs_[:, :N_SRC]]
+        if with_shell:
+            parts += [np.zeros((fs_.size, n_back)), vs_[:, N_SRC + n_h :]]
+        rad.append(np.hstack(parts))
         kinds += ["stat"] * fs_.size
     f_all = np.concatenate(f_list)
     z_all = np.concatenate(z_list)

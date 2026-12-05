@@ -122,9 +122,10 @@ def test_table_ii_a0_shifts():
 
 @pytest.mark.xfail(
     strict=True,
-    reason="T1's modal mass is about half the real one (the shell's "
-    "moving mass is not modelled): -7.3 Hz with the masses (measured -5), +16.0 Hz "
-    "with the holes closed (measured +2.5). HP2 README, 'What does not hold'.",
+    reason="T1's modal mass is about half the real one: -7.3 Hz with the masses (measured -5), "
+    "+16.0 Hz with the holes closed (measured +2.5). HP2 README, 'What does not hold'. Not the "
+    "shell: modelled (shell.py), it barely moves at T1 and the shifts stay -7.5 / +15.8 Hz "
+    "(reports/strings/harp/shell/README.md).",
 )
 def test_table_ii_t1_shifts():
     b = _low()

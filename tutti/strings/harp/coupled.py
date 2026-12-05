@@ -701,9 +701,10 @@ def body_drive(
 
 
 @cache
-def listening(fs: float, kind: str = "box") -> hr.Radiation:
-    """The radiation to the listening microphone (the config's), up to fs / 2."""
-    return hr.radiation(kind, f_top_hz=fs / 2)
+def listening(fs: float, kind: str = "box", shell: bool = False) -> hr.Radiation:
+    """The radiation to the listening microphone (the config's), up to fs / 2 (``shell``: with
+    the shell's sources, for a body with the shell)."""
+    return hr.radiation(kind, f_top_hz=fs / 2, shell=shell)
 
 
 def sound(
@@ -718,7 +719,8 @@ def sound(
     b = body or perf.segments[0][2].body
     if rad is None or isinstance(rad, str):
         kind = rad or "box"
-        rad = None if kind == "hp2" else listening(perf.fs, kind)
+        has_shell = b.rad_volume.shape[1] > hr.N_SRC_PATCH + hr.N_HOLES + hb.N_SRC
+        rad = None if kind == "hp2" else listening(perf.fs, kind, has_shell)
     shapes = [ports(b)]
     forces = [perf.forces]
     if axial:

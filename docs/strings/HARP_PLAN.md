@@ -2,9 +2,37 @@
 
 2026-12-04, the user's ask: the next instrument, prepared while other sessions ran. The sources are
 found and read and the references downloaded. **HP1 (one string), HP2 (the body), HP3 (the
-coupled harp), HP4's radiation, the string and finger depth pass and the release pass are
-built**
+coupled harp), HP4's radiation, the string and finger depth pass, the release pass and the
+shell (an option, off) are built**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
+
+## Status (2026-12-05, the shell: built, no help; "richer" re-measured)
+
+The user chose HP2's option C (the shell) for "richer". Read `reports/strings/harp/shell/README.md`
+(its "Your calls" and `listen/anechoic_25_A3.wav`).
+
+**Built:**
+- `tutti/strings/harp/shell.py`, a facet shell (CST + Morley), checked against closed forms;
+- the harp's shell in the body, `body.Options(shell=True)`: joined to the board's edge, on the
+  air, radiating through the BEM's back panels;
+- off by default, and every render is bit-for-bit as before.
+
+**Found:**
+- The 6 mm beech shell barely moves at T1 / A0, so it doesn't supply T1's missing mass. It
+  yields 0.5 % of the air's compliance, not HP2's fitted 25 %. It changes the middle strings'
+  partials ~1 dB.
+- Against TU Berlin's anechoic harp (the fair reference), the model's A3 is *brighter*. "Too
+  pure" holds only for E3 / string 30, on T1 / A0 (measured on this Camac; the references are
+  other harps, in rooms).
+- The middle register's fault is where the body's peaks fall (150-175 Hz and 440-500 Hz), not
+  too little content.
+
+**Next, the user's calls (the shell README):**
+1. keep the shell as an option (my pick) or remove it;
+2. judge "richer" against the anechoic reference and the register's average (my pick), or bring
+   the room in (a port, the user's call);
+3. then HP2's option B / E if the peaks are heard as the fault;
+4. the gut's air law, still open.
 
 ## Status (2026-12-05, the release pass: darker treble; "richer" is the body's)
 

@@ -135,7 +135,37 @@
    "air_volume_m3": 0.029,
    "length_m": 1.33,
    "wall_m": 0.006,
-   "source": "Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp p. 560: 'a 6-mm-thick semi-conical shell with a total volume of the enclosed air of 0.029 m^3'. Its length is the board's (above). Its section is a half-ellipse as wide as the board with a constant depth / width ratio set by the volume (provisional: model knowledge, the 'semi-conical' shell); the walls are rigid in the air model (the shell's own modes are not in HP2)"
+   "source": "Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp p. 560: 'a 6-mm-thick semi-conical shell with a total volume of the enclosed air of 0.029 m^3'. Its length is the board's (above). Its section is a half-ellipse as wide as the board with a constant depth / width ratio set by the volume (provisional: model knowledge, the 'semi-conical' shell). HP2 left the walls rigid; since 2026-12-05 they are the shell (below)"
+  },
+  "shell": {
+   "thickness_m": 0.006,
+   "e_along_pa": 6300000000.0,
+   "e_around_pa": 6300000000.0,
+   "poisson": 0.07,
+   "g_pa": 920000000.0,
+   "density_kg_m3": 720.0,
+   "loss": 0.015,
+   "hoops_at": [
+    0.2735,
+    0.4895,
+    0.6735,
+    0.8325
+   ],
+   "hoop_width_m": 0.02,
+   "hoop_depth_m": 0.02,
+   "source": {
+    "what": "Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp p. 560: 'a 6-mm-thick semi-conical shell'; Le Carrou 2006 thesis p. 18: 'La caisse de resonance est fabriquee en multiplis de hetre. Des arceaux interieurs, en multiplis de hetre renforces d'aluminium, permettent la mise en forme et le soutien de l'ensemble'; Waltham et al., Canadian Acoustics 36(4) 2008: 'built up by bonding hardwood veneer (e.g. beech) around a mold ... Inside the back of the soundbox are strong U-shaped ribs'. Added 2026-12-05, HP2's option C (the user's choice): tutti/strings/harp/shell.py",
+    "thickness_m": "Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp p. 560",
+    "e_along_pa": "provisional: model knowledge (USDA Wood Handbook FPL-GTR-282 (2021): American beech MOE 11.9 GPa at 12 % (Table 5-3a), E_T / E_L 0.058 (Table 5-1); cross-banded veneers, half each way: (1 + 0.058) / 2 x 11.9 GPa. The lay-up is unpublished, so the same both ways)",
+    "e_around_pa": "provisional: model knowledge (as e_along_pa)",
+    "poisson": "provisional: model knowledge (cross-banded plywood in its plane, small)",
+    "g_pa": "provisional: model knowledge (Wood Handbook Table 5-1, American beech G_LT / E_L 0.077 x 11.9 GPa: plywood's in-plane shear is its veneers')",
+    "density_kg_m3": "provisional: model knowledge (Wood Handbook Table 5-3a, American beech specific gravity 0.64 at 12 % moisture)",
+    "loss": "provisional: model knowledge (hardwood ~0.01 along the grain, ~0.02 across; the plywood's glue lines)",
+    "hoops_at": "provisional: Bell 1987 sect. 2.4 (the Salvi): 'Four struts run across the box from the rim bars to the inner bars', bounding the apertures; here four hoops midway between this harp's holes (fractions of the box's length). Their number and places on the Camac are unpublished",
+    "hoop_width_m": "provisional: model knowledge (a beech-plywood hoop; unpublished)",
+    "hoop_depth_m": "provisional: model knowledge (its depth on the shell, the aluminium left out; unpublished)"
+   }
   },
   "holes": {
    "major_m": [
@@ -261,7 +291,9 @@
    ],
    "edge_rotation_n_rad": 590.6,
    "box_compliance_scale": 1.25,
+   "joint_n_rad": 707.0,
    "source": {
+    "joint_n_rad": "design: optimized (2026-12-05, with the end correction, to T1 / A0 with the shell on (body.Options(shell=True)), the box's compliance scale at 1.25 and the hoops provisional: 149.2 / 172.5 Hz, end correction 1.372). Used only with the shell, which is off by default (reports/strings/harp/shell/README.md). The board's edge glued and screwed to the shell's rim, its rotational stiffness per metre (N m / rad / m)",
     "thickness_scale": "the replica: Bell 1988 thesis (hdl.handle.net/10023/2768) sect. 2.3 and Fig. 2.4 (the Salvi 'Orchestra'; provisional: Salvi construction applied to the Camac)",
     "taper_ratio": "the replica: Bell 1988 thesis (hdl.handle.net/10023/2768) sect. 2.3 and Fig. 2.4 (the Salvi 'Orchestra'; provisional: Salvi construction applied to the Camac) (10 / 3)",
     "cross_grain_scale": "the replica: Gunji, Obataya & Aoyama, J Wood Sci 58, 322-326 (2012), Table 1 (Sitka spruce, harp soundboard stock)",

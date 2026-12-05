@@ -63,6 +63,8 @@ N_RINGS = 4  # rings on each end cap
 N_CHIEF = 40
 N_SRC_PATCH = hb.N_PATCH_ALONG * hb.N_PATCH_ACROSS
 N_HOLES = 5
+N_SRC_BACK = hb.N_PATCH_ALONG * N_AROUND  # the shell's panels: the back's, one to one
+assert N_AROUND == hb.SHELL_AROUND
 
 
 # --- the placement ------------------------------------------------------------------------------
@@ -241,7 +243,7 @@ def source_weights(holes_area_scale: float = 1.0) -> np.ndarray:
     """(n_src, n_panel): each radiation source as an area-weighted set of panels, in
     ``BodyModes.rad_volume``'s order: the board's patches (its panels), the holes (the back's
     panels inside each hole's ellipse, its major axis along the box), HP2's strips (the board's
-    panel rows in each)."""
+    panel rows in each). The shell's sources, which follow with the shell: ``shell_weights``."""
     m = mesh()
     cfg = hs.load()["body"]
     holes = cfg["holes"]
@@ -268,6 +270,23 @@ def source_weights(holes_area_scale: float = 1.0) -> np.ndarray:
     for s, grp in enumerate(np.array_split(np.arange(hb.N_PATCH_ALONG), hb.N_SRC)):
         sel = np.nonzero(np.isin(rows, grp))[0]
         w[N_SRC_PATCH + N_HOLES + s, sel] = area[sel] / area[sel].sum()
+    return w
+
+
+@cache
+def shell_weights() -> np.ndarray:
+    """(n_src, n_panel): the shell's sources (``BodyModes.rad_volume`` after the rigid box's
+    when the body has the shell): its back panels (the BEM's back panels, one to one), then its
+    strips (the back's panel rows in each; the statistical modes')."""
+    m = mesh()
+    if not np.all(m.tag[N_SRC_PATCH : N_SRC_PATCH + N_SRC_BACK] == 1):
+        raise ValueError("the back's panels must follow the board's in the mesh")
+    w = np.zeros((N_SRC_BACK + hb.N_SRC, m.n))
+    w[np.arange(N_SRC_BACK), N_SRC_PATCH + np.arange(N_SRC_BACK)] = 1.0
+    back_rows = np.arange(N_SRC_BACK) // N_AROUND
+    for s, grp in enumerate(np.array_split(np.arange(hb.N_PATCH_ALONG), hb.N_SRC)):
+        sel = N_SRC_PATCH + np.nonzero(np.isin(back_rows, grp))[0]
+        w[N_SRC_BACK + s, sel] = m.area[sel] / m.area[sel].sum()
     return w
 
 
@@ -382,10 +401,16 @@ class Radiation:
     r_ref: float
     floor: bool = False
     detail: dict = field(default_factory=dict)
+    g_shell: np.ndarray | None = None  # the shell's sources (``shell_weights``), the same way
 
     def transfer_modes(self, b: hb.BodyModes) -> np.ndarray:
         """T_m on the grid (delay removed), (F_grid, n_modes)."""
-        return self.g_ref @ b.rad_volume.T
+        n = self.g_ref.shape[1]
+        if b.rad_volume.shape[1] == n:
+            return self.g_ref @ b.rad_volume.T
+        if self.g_shell is None:
+            raise ValueError("a body with the shell needs radiation(..., shell=True)")
+        return self.g_ref @ b.rad_volume[:, :n].T + self.g_shell @ b.rad_volume[:, n:].T
 
     def at(self, t_grid: np.ndarray, f_hz: np.ndarray) -> np.ndarray:
         """Interpolate grid values (F_grid, ...) to ``f_hz`` and restore the delay."""
@@ -405,10 +430,12 @@ def source_green(
     floor: bool = False,
     holes_area_scale: float | None = None,
     verbose: bool = False,
-) -> np.ndarray:
+    shell: bool = False,
+):
     """g from every source to every microphone (world coordinates), (F, n_src, M). ``floor``:
     with the floor's image (a rigid floor; Le Carrou 2010's semi-anechoic room. The replica is
-    anechoic). The box's own image is left out: its effect on the box's field is second order."""
+    anechoic). The box's own image is left out: its effect on the box's field is second order.
+    ``shell``: also the shell's sources, returned second."""
     place = Placement.from_config()
     mw = np.atleast_2d(np.asarray(mics_world, dtype=float))
     mics = np.vstack([mw, place.floor_image(mw)]) if floor else mw
@@ -419,7 +446,10 @@ def source_green(
     if holes_area_scale is None:
         holes_area_scale = hb.Free.from_config().holes_area_scale
     w = source_weights(holes_area_scale)
-    return np.moveaxis(np.moveaxis(g, 2, 1) @ w.T, 2, 1)  # (F, M, P) @ (P, S) -> (F, S, M)
+    out = np.moveaxis(np.moveaxis(g, 2, 1) @ w.T, 2, 1)  # (F, M, P) @ (P, S) -> (F, S, M)
+    if not shell:
+        return out
+    return out, np.moveaxis(np.moveaxis(g, 2, 1) @ shell_weights().T, 2, 1)
 
 
 def radiation(
@@ -429,16 +459,27 @@ def radiation(
     floor: bool = False,
     holes_area_scale: float | None = None,
     verbose: bool = False,
+    shell: bool = False,
 ) -> Radiation:
     """The transfer to ``mic_world`` (the listening microphone by default), on a grid from 0 to
-    ``f_top_hz``."""
+    ``f_top_hz``; ``shell``: with the shell's sources too (for a body with the shell)."""
     place = Placement.from_config()
     mw = listening_mic() if mic_world is None else np.asarray(mic_world, dtype=float)
     f_grid = np.arange(0.0, f_top_hz + DF_GRID_HZ, DF_GRID_HZ)
-    g_src = source_green(kind, mw, f_grid, floor, holes_area_scale, verbose)[:, :, 0]
+    got = source_green(kind, mw, f_grid, floor, holes_area_scale, verbose, shell)
+    g_src, g_sh = (got[0][:, :, 0], got[1][:, :, 0]) if shell else (got[:, :, 0], None)
     r_ref = float(np.linalg.norm(place.to_board(mw)[0] - box().middle))
     k = 2 * math.pi * f_grid / hb.C_AIR
-    return Radiation(kind, mw, f_grid, g_src * np.exp(1j * k * r_ref)[:, None], r_ref, floor)
+    delay = np.exp(1j * k * r_ref)[:, None]
+    return Radiation(
+        kind,
+        mw,
+        f_grid,
+        g_src * delay,
+        r_ref,
+        floor,
+        g_shell=None if g_sh is None else g_sh * delay,
+    )
 
 
 def pressure_ports(
