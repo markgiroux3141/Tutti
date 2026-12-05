@@ -1,0 +1,130 @@
+"""The loud window (tutti/strings/harp/loud.py): its linear limit, its energy, the tension's
+pitch rise against the Duffing estimate, and the drag's amplitude dependence."""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from tutti.strings.harp import coupled as hc
+from tutti.strings.harp import loud as hl
+
+FS = 48_000.0
+
+
+def _modes(label: str = "17"):
+    return hc._string_modes(hc.HARP_TUNING, label)
+
+
+def _lossless(m) -> np.ndarray:
+    return np.stack([1j * m.omega, 1j * m.omega])
+
+
+def _lossy(m) -> np.ndarray:
+    lam = -m.sigma + 1j * m.omega_d
+    return np.stack([lam, lam])
+
+
+def _energy(m, q, v, ea, with_stretch=True):
+    mass = m.modal_mass_kg
+    e = 0.5 * mass * float(np.sum(v * v + (m.omega**2)[None, :] * q * q))
+    if with_stretch:
+        kn = m.n * math.pi / m.string.length_m
+        s = float(np.sum((kn**2)[None, :] * q * q))
+        e += ea * m.string.length_m * s * s / 32.0
+    return e
+
+
+def _pluck(m, a=1e-3):
+    """A triangle at 0.35 L of height a in-plane, a / 2 sideways, at rest."""
+    x0 = 0.35
+    n = m.n
+    shape = 2 * np.sin(n * math.pi * x0) / ((n * math.pi) ** 2 * x0 * (1 - x0))
+    q = np.stack([a * shape, 0.5 * a * shape])
+    return q, np.zeros_like(q)
+
+
+def _fixed(**kw) -> hl.Loud:
+    return hl.Loud(end_share=-1.0, end_rise=-1.0, **kw)
+
+
+def test_linear_limit():
+    """No drag, no tension: the window is the linear modes, exactly."""
+    m = _modes()
+    lam = _lossy(m)
+    q0, v0 = _pluck(m)
+    r = hl.ring(m, lam, q0, v0, _fixed(c_d=0.0, tension_modulation=False, max_s=0.05), FS)
+    sig, wd = -lam.real, lam.imag
+    z0 = q0 - 1j * (v0 + sig * q0) / wd
+    z1 = z0 * np.exp(lam * r.n_steps / FS)
+    assert np.allclose(r.q, z1.real, rtol=1e-9, atol=1e-15)
+    assert np.allclose(r.v, (lam * z1).real, rtol=1e-9, atol=1e-12)
+
+
+def test_tension_keeps_energy():
+    """Lossless, tension only: the transverse plus the stretch's energy is kept (the split's
+    error oscillates, it does not drift)."""
+    m = _modes()
+    s = m.string
+    d = s.core_diameter_m or s.diameter_m
+    ea = s.youngs_modulus_pa * math.pi * d * d / 4
+    q0, v0 = _pluck(m, a=3e-3)
+    e0 = _energy(m, q0, v0, ea)
+    assert m.n.size <= hl.Loud().k_max  # every mode nonlinear (f_max 20 kHz below)
+    r = hl.ring(m, _lossless(m), q0, v0, _fixed(c_d=0.0, max_s=0.3, f_max_hz=20_000.0), FS)
+    e1 = _energy(m, r.q, r.v, ea)
+    assert abs(e1 / e0 - 1) < 2e-3
+
+
+def test_tension_pitch_rise_is_duffing():
+    """One mode, lossless: the frequency rises by 3 E A k^2 a^2 / (32 mu w0^2) of itself (the
+    Kirchhoff-Carrier string's Duffing estimate, small amplitude)."""
+    m = _modes()
+    s = m.string
+    d = s.core_diameter_m or s.diameter_m
+    ea = s.youngs_modulus_pa * math.pi * d * d / 4
+    a = 1.5e-3
+    q0 = np.zeros((2, m.n.size))
+    q0[0, 0] = a
+    v0 = np.zeros_like(q0)
+    lam = _lossless(m)
+    r = hl.ring(m, lam, q0, v0, _fixed(c_d=0.0, max_s=0.25), FS)
+    y = r.end_force[0]
+    # the period from the zero crossings (linear interpolation)
+    i = np.nonzero((y[:-1] < 0) & (y[1:] >= 0))[0]
+    t = (i + y[i] / (y[i] - y[i + 1])) / FS
+    f = (t.size - 1) / (t[-1] - t[0])
+    k = math.pi / s.length_m
+    w0 = float(m.omega[0])
+    expected = 3 * ea * k**4 * a * a / (32 * s.mu * w0 * w0)
+    assert abs((f / (w0 / (2 * math.pi)) - 1) / expected - 1) < 0.05
+
+
+def test_drag_grows_with_amplitude():
+    """Drag only: the extra loss over 0.2 s grows with the amplitude (quadratic drag), and a
+    pluck 10 x smaller is nearly linear."""
+    m = _modes()
+    lam = _lossy(m)
+    out = {}
+    for a in (0.2e-3, 2e-3):
+        q0, v0 = _pluck(m, a)
+        lin = hl.ring(m, lam, q0, v0, _fixed(c_d=0.0, tension_modulation=False, max_s=0.2), FS)
+        drg = hl.ring(m, lam, q0, v0, _fixed(c_d=1.5, tension_modulation=False, max_s=0.2), FS)
+        e_lin = _energy(m, lin.q, lin.v, 0.0, with_stretch=False)
+        e_drg = _energy(m, drg.q, drg.v, 0.0, with_stretch=False)
+        out[a] = 10 * math.log10(e_lin / e_drg)
+    assert out[2e-3] > 3 * out[0.2e-3]
+    assert out[0.2e-3] < 1.5
+    assert out[2e-3] > 1.0
+
+
+def test_window_ends():
+    """At f the window ends by itself, and the string comes back with less energy than linear."""
+    m = _modes("10")
+    lam = _lossy(m)
+    q0, v0 = _pluck(m, 2e-3)
+    r = hl.ring(m, lam, q0, v0, hl.Loud(), FS)
+    assert r.seconds < hl.Loud().max_s
+    assert r.drag_share[-1] < hl.Loud().end_share
+    assert np.all(np.isfinite(r.end_force))

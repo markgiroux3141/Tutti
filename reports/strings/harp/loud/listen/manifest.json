@@ -1,0 +1,50 @@
+{
+ "lufs": -28.0,
+ "files": [
+  {
+   "file": "string10_B5_loud_window.wav",
+   "seconds": 21.0,
+   "string": "10",
+   "note": "B5",
+   "order": [
+    "model f, linear",
+    "model f, loud window (cd1.5)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)",
+    "model p, linear",
+    "model p, loud window (cd1.5)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "string17_B4_loud_window.wav",
+   "seconds": 21.0,
+   "string": "17",
+   "note": "B4",
+   "order": [
+    "model f, linear",
+    "model f, loud window (cd1.5)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)",
+    "model p, linear",
+    "model p, loud window (cd1.5)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "string25_A#3_loud_window.wav",
+   "seconds": 21.0,
+   "string": "25",
+   "note": "A#3",
+   "order": [
+    "model f, linear",
+    "model f, loud window (cd1.5)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)",
+    "model p, linear",
+    "model p, loud window (cd1.5)",
+    "RWC P (a room)"
+   ]
+  }
+ ]
+}

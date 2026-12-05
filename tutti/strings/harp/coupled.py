@@ -61,6 +61,7 @@ from scipy.sparse.csgraph import connected_components
 from tutti.core.common import rng
 from tutti.strings.harp import body as hb
 from tutti.strings.harp import finger as hf
+from tutti.strings.harp import loud as hl
 from tutti.strings.harp import radiation as hr
 from tutti.strings.harp import strings as hs
 
@@ -471,6 +472,7 @@ class Performance:
     segments: list  # (t0_s, t1_s, Coupled, amplitudes (N,) at t0)
     fs: float
     windows: list = field(default_factory=list)  # (t_s, label, finger.Window) per FingerAt
+    rings: list = field(default_factory=list)  # (t_s, label, loud.Ring) per loud window
 
 
 def perform(
@@ -482,6 +484,7 @@ def perform(
     only: frozenset | None = None,
     body_opt: hb.Options = _BODY,
     render: bool = True,
+    loud: hl.Loud | None = None,
 ) -> Performance:
     """Play ``events`` (``PluckAt``, ``FingerAt``, ``DampAt``) for ``seconds``: piecewise between
     events, each piece a modal sum of the current coupled modes (modes below -140 dB of the
@@ -489,7 +492,9 @@ def perform(
     its release (a later event, known once ``finger.play`` has run); its end forces over the
     window are added to the string's ports (its axial force over the window is left out: the
     contact holds it near its static stretch). ``render=False`` keeps only the pieces'
-    amplitudes (for ``components``)."""
+    amplitudes (for ``components``). ``loud`` (a ``loud.Loud``): after each finger's release the
+    string stays out for the loud window (the air's quadratic drag, tension modulation), its end
+    and axial forces driving the body, and comes back when the window ends."""
     n_out = int(round(seconds * fs)) if render else 0
     t = np.arange(n_out) / fs
     damped: frozenset = frozenset()
@@ -502,6 +507,7 @@ def perform(
     queue = sorted(events, key=lambda e: e.t_s)
     held: dict = {}  # label -> the finger's window while it holds the string
     windows = []  # (t_s, label, Window): what the fingers did
+    rings = []  # (t_s, label, loud.Ring): the loud windows
     while True:
         t1 = min(queue[0].t_s, seconds) if queue else seconds
         if t1 > t0 and np.any(amp != 0):
@@ -520,12 +526,21 @@ def perform(
                 if e.label in held:
                     raise ValueError(f"string {e.label} is already held at {e.t_s} s")
                 q0, v0 = take_string(c, z, e.label)
-                w = hf.play(_string_modes(tuning, e.label), e.gesture, e.pad, q0, v0, fs_out=fs)
-                held[e.label] = w
+                m = _string_modes(tuning, e.label)
+                w = hf.play(m, e.gesture, e.pad, q0, v0, fs_out=fs)
+                r = None
+                if loud is not None:
+                    si = c.tuning.string(e.label).index
+                    lam = np.stack([c.s_items[c.items.of(si, p)] for p in (IN_PLANE, SIDEWAYS)])
+                    r = hl.ring(m, lam, w.q, w.v, loud, fs)
+                    rings.append((e.t_s + w.seconds, e.label, r))
+                held[e.label] = r if r is not None else w
                 windows.append((e.t_s, e.label, w))
                 if render:
                     _add_window(c, e.label, w, e.t_s, forces)
-                rel = _Release(e.t_s + w.seconds, e.label)
+                    if r is not None:
+                        _add_ring(c, e.label, r, e.t_s + w.seconds, forces, ax if axial else None)
+                rel = _Release(e.t_s + w.seconds + (r.seconds if r is not None else 0.0), e.label)
                 queue.append(rel)
                 queue.sort(key=lambda x: x.t_s)
             elif isinstance(e, _Release):
@@ -537,13 +552,29 @@ def perform(
             take_string(c, z, lab)
         amp = c.left @ z
         t0 = t1
-    return Performance(forces, ax, segments, fs, windows)
+    return Performance(forces, ax, segments, fs, windows, rings)
 
 
 @dataclass(frozen=True)
 class _Release:
     t_s: float
     label: str
+
+
+def _add_ring(c: Coupled, label: str, r: hl.Ring, t_s: float, forces: np.ndarray, ax) -> None:
+    """A loud window: the string's end forces at its two ports and its axial force, from ``t_s``."""
+    if forces.shape[1] == 0:
+        return
+    s = c.tuning.string(label)
+    i0 = int(round(t_s * r.fs))
+    n = min(r.n_steps, forces.shape[1] - i0)
+    if n <= 0:
+        return
+    forces[2 * s.index, i0 : i0 + n] += r.end_force[0, :n]
+    forces[2 * s.index + 1, i0 : i0 + n] += r.end_force[1, :n]
+    rows = [sl for sl in r.slopes if sl.shape[0]]
+    if ax is not None and rows:
+        ax[s.index, i0 : i0 + n] += axial_force(s, rows, r.fs, r.n_steps)[:n]
 
 
 def _add_window(c: Coupled, label: str, w: hf.Window, t_s: float, forces: np.ndarray) -> None:
@@ -612,8 +643,6 @@ def _axial(c: Coupled, amp, sel, tt, ax) -> None:
     if total == 0:
         return
     fs = 1.0 / (tt[1] - tt[0]) if tt.size > 1 else 48_000.0
-    n_pad = 1 << int(math.ceil(math.log2(tt.size + int(0.2 * fs))))
-    om = 2 * math.pi * np.fft.rfftfreq(n_pad, 1 / fs)
     for i, lab in enumerate(labels()):
         mine = it.string == i
         if not mine.any() or energy[mine].sum() < AXIAL_SHARE * total:
@@ -634,37 +663,44 @@ def _axial(c: Coupled, amp, sel, tt, ax) -> None:
             on_t = np.nonzero(on[:top])[0]
             x[on_t] = np.real(zz[on_t][:, None] * np.exp(np.outer(c.s_items[ids[on_t]], tt)))
             rows.append(x * k[:top, None])  # k_n x_n
-        d = s.core_diameter_m or s.diameter_m
-        ea = s.youngs_modulus_pa * math.pi * d * d / 4
-        cl2, ct2 = ea / s.mu, s.tension_n / s.mu
         if not rows:
             continue
-        stretch = sum(
-            np.sum(kx * kx, axis=0) for kx in rows
-        )  # sum k_n^2 x_n^2: integral u_z^2 = L / 2 this
-        f3 = np.fft.rfft((ea - s.tension_n) / 4.0 * stretch, n_pad)
-        j = 1
-        while True:
-            wj = j * math.pi * math.sqrt(cl2) / s.length_m
-            if wj > math.pi * fs:
-                break
-            sj = np.zeros(tt.size)
-            for kx in rows:
-                n_modes = kx.shape[0]
-                if j < n_modes:
-                    sj += 2.0 * np.sum(kx[:-j] * kx[j:], axis=0)  # |n - m| = j, both orders
-                if 2 <= j <= 2 * n_modes:
-                    a = np.arange(max(1, j - n_modes), min(j - 1, n_modes) + 1)  # n + m = j
-                    if a.size:
-                        sj += np.sum(kx[a - 1] * kx[j - a - 1], axis=0)
-            gj = -(j * math.pi / (4 * s.length_m)) * (cl2 - ct2) * sj
-            sigma_j = 0.5 * wj * s.eta_long
-            h = 1.0 / (wj * wj - om * om + 2j * sigma_j * om) - 1.0 / (wj * wj)  # the dynamic part
-            f3 += ea * (j * math.pi / s.length_m) * h * np.fft.rfft(gj, n_pad)
-            j += 1
-        out = np.fft.irfft(f3, n_pad)[: tt.size]
         idx = np.nonzero(sel)[0]
-        ax[i, idx] += out
+        ax[i, idx] += axial_force(s, rows, fs, tt.size)
+
+
+def axial_force(s: hs.HarpString, rows: list, fs: float, n: int) -> np.ndarray:
+    """String ``s``'s axial force at the board (n samples at ``fs``) from its modes' slopes
+    ``rows`` (per polarization, (top, n): k_n x_n(t)): ``_axial``'s formula."""
+    n_pad = 1 << int(math.ceil(math.log2(n + int(0.2 * fs))))
+    om = 2 * math.pi * np.fft.rfftfreq(n_pad, 1 / fs)
+    d = s.core_diameter_m or s.diameter_m
+    ea = s.youngs_modulus_pa * math.pi * d * d / 4
+    cl2, ct2 = ea / s.mu, s.tension_n / s.mu
+    stretch = sum(
+        np.sum(kx * kx, axis=0) for kx in rows
+    )  # sum k_n^2 x_n^2: integral u_z^2 = L/2 this
+    f3 = np.fft.rfft((ea - s.tension_n) / 4.0 * stretch, n_pad)
+    j = 1
+    while True:
+        wj = j * math.pi * math.sqrt(cl2) / s.length_m
+        if wj > math.pi * fs:
+            break
+        sj = np.zeros(n)
+        for kx in rows:
+            n_modes = kx.shape[0]
+            if j < n_modes:
+                sj += 2.0 * np.sum(kx[:-j] * kx[j:], axis=0)  # |n - m| = j, both orders
+            if 2 <= j <= 2 * n_modes:
+                a = np.arange(max(1, j - n_modes), min(j - 1, n_modes) + 1)  # n + m = j
+                if a.size:
+                    sj += np.sum(kx[a - 1] * kx[j - a - 1], axis=0)
+        gj = -(j * math.pi / (4 * s.length_m)) * (cl2 - ct2) * sj
+        sigma_j = 0.5 * wj * s.eta_long
+        h = 1.0 / (wj * wj - om * om + 2j * sigma_j * om) - 1.0 / (wj * wj)  # the dynamic part
+        f3 += ea * (j * math.pi / s.length_m) * h * np.fft.rfft(gj, n_pad)
+        j += 1
+    return np.fft.irfft(f3, n_pad)[:n]
 
 
 def body_drive(
