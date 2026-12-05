@@ -2,8 +2,53 @@
 
 2026-12-04, the user's ask: the next instrument, prepared while other sessions ran. The sources are
 found and read and the references downloaded. **HP1 (one string), HP2 (the body), HP3 (the
-coupled harp) and HP4's radiation are built**
+coupled harp), HP4's radiation and the string and finger depth pass are built**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
+
+## Status (2026-12-05, the string and finger depth pass)
+
+The depth pass is built (not merged), waiting for the user's ears and four decisions; read
+`reports/strings/harp/depth/README.md` first. The user's decisions were finger option C, the air
+loss x 2(d + 0.2) and gut at 1320 kg/m3 (`docs/strings/HARP_STRING_DEPTH_BUILD_HANDOFF.md`).
+
+**Built:**
+- The air loss as W&LA printed it, x 2(d + 0.2); gut at 1320.
+- The wound strings' cores fitted to the measured inharmonicity (x 0.836), and their
+  longitudinal loss (`eta_long` 0.01) fitted to the real recordings' ceiling: the bass's
+  "second note" is gone.
+- `finger.py`: the fingertip on the string (Chadefaux's pulp, Wiertlewski & Hayward's skin,
+  stick / slip), in `perform` as `FingerAt`. ~0.8 s a pluck.
+- `tests/strings/test_harp_finger.py` (11 tests).
+- The scripts `harp_attacks.py`, `harp_depth_measure.py`, `harp_eta_long_scan.py`,
+  `harp_finger_screen.py` and `harp_depth_listen.py`.
+
+**Holds:**
+- Chadefaux on string 30: D, V, the slip, the kinetic share, the polarization, a sudden
+  release.
+- A repeated note's landing finger takes up 93-96 % of the ring.
+- Le Carrou's string 31 decay: 0.67 /s against 0.68 measured.
+- B5 / B6 decays inside the real ranges.
+- The bass inharmonicity.
+- The attack's share above 2 kHz from B1 to B3.
+
+**Doesn't hold:**
+- **The treble at p / mf is too bright, and its brightness doesn't move with the dynamic.**
+  The release is a step, as in Chadefaux's model. RWC F's glide confirms the excess
+  independently: B5 implies 54 cents against 3.
+- **E1 is too bright, and that's the body under strings 41-45, not the string.**
+- **Le Carrou's wound-string sympathetic decays are ~1.7x too fast:** the decided air law on
+  wound strings.
+- **The polarization split:** 0.05-0.12 Hz from the body, against 0.17-0.29 measured.
+- **No glide.**
+- B3's decay is short (7 s against 9.6-12.2: the gut's scatter).
+
+**Next:** the user's four calls in the README:
+1. the wound strings' air law;
+2. the treble release: a pad edge, fitted to the brightness and the glide;
+3. the polarization split's pin;
+4. the glide.
+
+Then HP2's body options (the bass's brightness, the mid/high loss), then HP4's listening again.
 
 ## Status (2026-12-05, HP4 built: the radiation)
 
