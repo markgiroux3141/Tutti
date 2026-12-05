@@ -31,7 +31,8 @@ WH22 = "Woodhouse 2022, JSV (the tested nylon string's eta_E about 0.035)"
 BELL = "Bell 1988 thesis (hdl.handle.net/10023/2768)"
 
 # Le Carrou's Tab. 7.1: string groups (lo, hi) -> E [GPa], rho [kg/m^3] (strings 11-33 only: the
-# table has no nylon and gives the wound strings as solid steel, which this config does not use)
+# table has no nylon and gives the wound strings as solid steel, which this config does not use).
+# Only E is used: the gut's density is Lynch-Aird's measured 1320 (GUT_RHO)
 TAB_7_1 = {
     (31, 33): (2.52, 1680.0),
     (26, 30): (3.39, 1180.0),
@@ -40,6 +41,13 @@ TAB_7_1 = {
     (13, 15): (2.83, 1780.0),
     (11, 12): (3.50, 1470.0),
 }
+GUT_RHO = 1320.0
+GUT_RHO_SRC = (
+    "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b "
+    "1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the "
+    "user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the "
+    "27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)"
+)
 STEEL_E_PA = 210e9
 STEEL_RHO = 7800.0
 
@@ -337,15 +345,14 @@ def build(sources: Path) -> dict:
             )
         elif material == "gut":
             tab = tab71(no)
-            if tab is None:  # strings 7-10: no density in Tab. 7.1
-                e_pa, rho = 6.0e9, 1320.0
-                s["source"].update(
-                    density_kg_m3=f"provisional: {WH19} natural gut 1320 (Tab. 7.1 has no value for strings 7-10)",
-                    youngs_modulus_pa=f"provisional: {WH19} natural gut 6.0 GPa",
-                )
+            rho = GUT_RHO
+            s["source"]["density_kg_m3"] = GUT_RHO_SRC
+            if tab is None:  # strings 7-10: no modulus in Tab. 7.1
+                e_pa = 6.0e9
+                s["source"]["youngs_modulus_pa"] = f"provisional: {WH19} natural gut 6.0 GPa"
             else:
-                e_pa, rho = tab[0] * 1e9, tab[1]
-                s["source"].update(density_kg_m3=LC_T71, youngs_modulus_pa=LC_T71)
+                e_pa = tab[0] * 1e9
+                s["source"]["youngs_modulus_pa"] = LC_T71
             eta_e = 0.04
             mu = rho * area
             t = mu * two_lf**2

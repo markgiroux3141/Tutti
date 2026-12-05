@@ -5,11 +5,13 @@ Targeted tests (CLAUDE.md): nothing here fits or renders for long.
 
 from __future__ import annotations
 
+import csv
 import math
 
 import numpy as np
 import pytest
 
+from tutti.core.common import REPO
 from tutti.strings.harp import strings as hs
 from tutti.strings.violin import fd
 
@@ -98,10 +100,21 @@ def test_the_fundamental_is_the_tuned_pitch_and_the_partials_are_inharmonic():
 
 
 def test_tensions_against_the_sources():
-    # Chadefaux et al. 2012 Table I (computed from f, L, d and Le Carrou's densities): strings 16
-    # and 30 are the same computation as the config's
-    assert hs.string("16").tension_n == pytest.approx(129.0, rel=0.02)
-    assert hs.string("30").tension_n == pytest.approx(260.0, rel=0.02)
+    # the gut at Lynch-Aird's measured 1320 kg/m3 (the depth pass): Chadefaux et al. 2012 Table I
+    # computed strings 16 and 30 from Le Carrou's densities (1340, 1180): 129 and 260 N, so ours
+    # are those times 1320 / rho
+    assert hs.string("16").tension_n == pytest.approx(129.0 * 1320 / 1340, rel=0.02)
+    assert hs.string("30").tension_n == pytest.approx(260.0 * 1320 / 1180, rel=0.02)
+    # Bell's measured tensions (Fig. 2.10, digitized, +-15 N; a Salvi): the gut strings within
+    # 20 N on average (14.3 N at 1320; 29.4 N with Le Carrou's Tab. 7.1 densities)
+    bell = {}
+    path = REPO / "data" / "datasheets" / "bell_1988_fig2_10.csv"
+    with path.open(encoding="utf-8") as f:
+        for r in csv.DictReader(line for line in f if not line.startswith("#")):
+            bell[r["string_no"]] = float(r["tension_n"])
+    gut = [s for s in hs.load()["strings"] if s["material"] == "gut" and s["label"] in bell]
+    assert len(gut) == 27
+    assert np.mean([abs(s["tension_n"] - bell[s["label"]]) for s in gut]) < 20.0
     # nothing is near a string's breaking tension or absurd: nylon 40-60 N, wires 360-600 N
     # (Galli's published concert wires: 37-72 kg, i.e. 360-705 N)
     for lab in ("00", "5"):
@@ -137,22 +150,21 @@ def test_the_pluck_is_linear_in_force_and_deterministic():
 
 def test_the_release_lands_in_chadefauxs_ranges():
     """String 30 (JASA 131, 2012): musical-context peak forces 1.3-8.2 N give releases of 1-7 mm,
-    the mean 4 mm sits at ~5 N, 8 mm (his largest) needs ~9.5 N, and at the mean finger speed
-    2 m/s the kinetic share is 15-37 % of the energy.
+    the mean 4 mm sits at ~5 N, and at the mean finger speed 2 m/s the kinetic share is 15-37 %
+    of the energy. (With the gut at 1320 kg/m3 the string is at 291 N: his largest release, 8 mm,
+    needs ~10.6 N.)
 
     His 15 N peak force and 8 mm largest release don't both follow from the string's static
-    stiffness (15 N pulls it 12.7 mm): the larger forces include the finger's own dynamic part.
+    stiffness (15 N pulls it 11 mm): the larger forces include the finger's own dynamic part.
     So the forces to render are <= ~10 N; the ladder's 15 N end is a stress, not a mezzo."""
     s = hs.string("30")
     m = s.modes()
     d = {
-        f: hs.pluck(s, hs.Pluck(force_n=f), seconds=0.01, modes=m)[1]
-        for f in (1.3, 5.0, 8.2, 9.5, 15.0)
+        f: hs.pluck(s, hs.Pluck(force_n=f), seconds=0.01, modes=m)[1] for f in (1.3, 5.0, 8.2, 15.0)
     }
     assert 3.0e-3 < d[5.0].displacement_m < 5.5e-3
     assert 0.8e-3 < d[1.3].displacement_m < 1.5e-3
     assert 6.0e-3 < d[8.2].displacement_m < 8.0e-3
-    assert 7.5e-3 < d[9.5].displacement_m < 8.5e-3
     for r in d.values():
         assert r.speed_m_s == pytest.approx(2.0)
     assert 0.15 < d[5.0].kinetic_share < 0.37

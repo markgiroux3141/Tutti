@@ -19,10 +19,25 @@ prefers for the axial coupling comes at HP3):
 Losses (Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Sec. 2): the modal loss factor
 eta_n = eta_air + eta_bend (+ the body's, which comes from the coupling at HP3, not here), with
 
-    eta_air  = (rho_air / rho) (2 sqrt2 M + 1) / (2 M^2),  M = (d / 4) sqrt(2 pi f / nu_air)
+    eta_air  = (rho_air / rho) (2 sqrt2 M + 1) / M^2 x (d_mm + 0.2)
+    M        = (d / 4) sqrt(2 pi f / nu_air)
     eta_bend = lambda eta_E,  lambda = EI k^2 / (T + EI k^2)  (the bending share of the energy)
 
 and the amplitude decay rate sigma_n = pi f_n eta_n (a 60 dB fall in 3 ln 10 / sigma_n).
+
+eta_air is W&LA 2019's Eq. 11 as printed (Woodhouse 2023 Eq. 6 prints the same) and as plotted
+(their Fig. 2's dashed line, read at 300 dpi: 0.50 mm at 1 kHz ~1.0e-3, at 20 kHz ~2e-4; 1.68 mm
+at 1 kHz ~7e-4, each this law), with their empirical (d + 0.2) correction (d in mm, fitted on 20
+strings: "slightly underestimates the damping of thick strings and overestimates that of thin
+strings"). Checked on the Camac: Le Carrou 2009 Table II, string 31 with the others damped,
+decays at 0.54-0.57 /s; this law gives its partial 1 0.67 /s (rigid ends, gut at 1320 kg/m3), the
+classical form below a quarter of that (the user's decision, 2026-12-05,
+docs/strings/HARP_STRING_DEPTH_BUILD_HANDOFF.md).
+
+The derivation for the record: Stokes' oscillating-cylinder drag (Fletcher & Rossing's classical
+form) gives (rho_air / rho) (2 sqrt2 M + 1) / (2 M^2), half the printed law, tending to
+sqrt2 (rho_air / rho) / M at large M (the boundary layer's loss); the printed law and the
+measurements sit at twice that.
 """
 
 from __future__ import annotations
@@ -88,13 +103,15 @@ class HarpString:
         return self.ei * (math.pi / self.length_m) ** 2 / self.tension_n
 
     def loss_factor(self, f_hz: np.ndarray, n: np.ndarray, air: dict) -> np.ndarray:
-        """eta_n = eta_air + eta_bend (Woodhouse & Lynch-Aird 2019)."""
+        """eta_n = eta_air + eta_bend (Woodhouse & Lynch-Aird 2019 Eq. 11 as printed, with their
+        (d + 0.2) correction: the module's docstring)."""
         f = np.asarray(f_hz, dtype=float)
         m = (self.diameter_m / 4.0) * np.sqrt(2.0 * math.pi * f / air["kinematic_viscosity_m2_s"])
         eta_air = (
             (air["density_kg_m3"] / self.density_kg_m3)
             * (2.0 * math.sqrt(2.0) * m + 1.0)
-            / (2.0 * m * m)
+            / (m * m)
+            * (1e3 * self.diameter_m + 0.2)
         )
         k = np.asarray(n, dtype=float) * math.pi / self.length_m
         lam = self.ei * k**2 / (self.tension_n + self.ei * k**2)

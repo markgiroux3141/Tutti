@@ -525,7 +525,7 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "provisional: Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I natural gut 1320 (Tab. 7.1 has no value for strings 7-10)",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "provisional: Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I natural gut 6.0 GPa",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
@@ -552,7 +552,7 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "provisional: Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I natural gut 1320 (Tab. 7.1 has no value for strings 7-10)",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "provisional: Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I natural gut 6.0 GPa",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
@@ -579,7 +579,7 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "provisional: Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I natural gut 1320 (Tab. 7.1 has no value for strings 7-10)",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "provisional: Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I natural gut 6.0 GPa",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
@@ -606,7 +606,7 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "provisional: Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I natural gut 1320 (Tab. 7.1 has no value for strings 7-10)",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "provisional: Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I natural gut 6.0 GPa",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
@@ -633,16 +633,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1470.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3500000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0007024192766381811,
-   "tension_n": 106.67443553686354
+   "mass_per_length_kg_m": 0.00063074384024653,
+   "tension_n": 95.78928905351012
   },
   {
    "label": "12",
@@ -660,16 +660,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1470.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3500000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0007763095358506129,
-   "tension_n": 109.41973132478907
+   "mass_per_length_kg_m": 0.0006970942770903463,
+   "tension_n": 98.25445261817795
   },
   {
    "label": "13",
@@ -687,16 +687,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1780.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2830000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0011323870719864412,
-   "tension_n": 148.884848064808
+   "mass_per_length_kg_m": 0.0008397477163045519,
+   "tension_n": 110.40898845255424
   },
   {
    "label": "14",
@@ -714,16 +714,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1780.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2830000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0012352805145768137,
-   "tension_n": 150.82852416607756
+   "mass_per_length_kg_m": 0.0009160507186749406,
+   "tension_n": 111.8503662355182
   },
   {
    "label": "15",
@@ -741,16 +741,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1780.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2830000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0013426475851058986,
-   "tension_n": 172.50695284279516
+   "mass_per_length_kg_m": 0.0009956712428875203,
+   "tension_n": 127.92650435533123
   },
   {
    "label": "16",
@@ -768,16 +768,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1340.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2860000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.001094951853926265,
-   "tension_n": 129.36739868500013
+   "mass_per_length_kg_m": 0.001078609288942291,
+   "tension_n": 127.43654198820909
   },
   {
    "label": "17",
@@ -795,16 +795,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1340.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2860000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.00118251432436712,
-   "tension_n": 127.9478289067791
+   "mass_per_length_kg_m": 0.0011648648568392526,
+   "tension_n": 126.03815981861823
   },
   {
    "label": "18",
@@ -822,16 +822,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1340.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2860000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0012734445821326228,
-   "tension_n": 143.47940971215522
+   "mass_per_length_kg_m": 0.0012544379465784046,
+   "tension_n": 141.33792598510814
   },
   {
    "label": "19",
@@ -849,16 +849,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1340.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2860000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0014161545700145926,
-   "tension_n": 148.60168221197083
+   "mass_per_length_kg_m": 0.0013950179346412404,
+   "tension_n": 146.38374665656826
   },
   {
    "label": "20",
@@ -876,16 +876,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1340.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2860000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.001566442079377021,
-   "tension_n": 154.20891933511683
+   "mass_per_length_kg_m": 0.0015430623468490057,
+   "tension_n": 151.90729367339867
   },
   {
    "label": "21",
@@ -903,16 +903,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1340.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2860000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0016182218094934878,
-   "tension_n": 148.79492224759863
+   "mass_per_length_kg_m": 0.0015940692451726897,
+   "tension_n": 146.57410251255988
   },
   {
    "label": "22",
@@ -930,16 +930,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1340.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2860000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0017243071102199087,
-   "tension_n": 166.8839771529066
+   "mass_per_length_kg_m": 0.001698571183201701,
+   "tension_n": 164.39317152375875
   },
   {
    "label": "23",
@@ -957,16 +957,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1360.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3430000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0018611297534690508,
-   "tension_n": 168.04348065816518
+   "mass_per_length_kg_m": 0.0018063906430729024,
+   "tension_n": 163.10102534468973
   },
   {
    "label": "24",
@@ -984,16 +984,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1360.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3430000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.002093557344352238,
-   "tension_n": 176.4987705087321
+   "mass_per_length_kg_m": 0.0020319821283418782,
+   "tension_n": 171.30763019965175
   },
   {
    "label": "25",
@@ -1011,16 +1011,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1360.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3430000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.002339657146463848,
-   "tension_n": 210.24162504908878
+   "mass_per_length_kg_m": 0.0022708437009796175,
+   "tension_n": 204.05804784176266
   },
   {
    "label": "26",
@@ -1038,16 +1038,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1180.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3390000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.00231358821062436,
-   "tension_n": 195.62084340706244
+   "mass_per_length_kg_m": 0.002588081727139115,
+   "tension_n": 218.83009601468004
   },
   {
    "label": "27",
@@ -1065,16 +1065,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1180.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3390000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0026157151761200905,
-   "tension_n": 211.21090640265635
+   "mass_per_length_kg_m": 0.0029260542648123044,
+   "tension_n": 236.26982750127658
   },
   {
    "label": "28",
@@ -1092,16 +1092,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1180.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3390000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.0029363775382720008,
-   "tension_n": 224.01357482215917
+   "mass_per_length_kg_m": 0.003284761313999187,
+   "tension_n": 250.5914565807204
   },
   {
    "label": "29",
@@ -1119,16 +1119,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1180.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3390000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.00334563909644045,
-   "tension_n": 266.54641230790776
+   "mass_per_length_kg_m": 0.00374257932822152,
+   "tension_n": 298.1705629207104
   },
   {
    "label": "30",
@@ -1146,16 +1146,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1180.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 3390000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.003560278989719012,
-   "tension_n": 260.0636865715553
+   "mass_per_length_kg_m": 0.003982684971550081,
+   "tension_n": 290.9187002325873
   },
   {
    "label": "31",
@@ -1173,16 +1173,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1680.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2520000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.005818857912979016,
-   "tension_n": 376.62236698988465
+   "mass_per_length_kg_m": 0.0045719597887692275,
+   "tension_n": 295.91757406348086
   },
   {
    "label": "32",
@@ -1200,16 +1200,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1680.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2520000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.006386229546217332,
-   "tension_n": 405.1424543256875
+   "mass_per_length_kg_m": 0.005017751786313618,
+   "tension_n": 318.3262141130402
   },
   {
    "label": "33",
@@ -1227,16 +1227,16 @@
     "angle_deg": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146",
     "position_m": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146; origin not stated (the soundboard's bottom end, presumably)",
     "material": "Le Carrou 2006 thesis (theses.hal.science/tel-00133443), Annexe A.1, pp. 145-146 (the table marks string 7 gut; Camac's 2022 chart has nylon to 7: the table is the measured harp's)",
-    "density_kg_m3": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
+    "density_kg_m3": "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b 1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the user's decision 2026-12-05 (Bell's measured tensions fit it: mean |T - Bell| 14.3 N over the 27 gut strings against 29.4 N with Tab. 7.1's 1180-1780, another harp's values)",
     "youngs_modulus_pa": "Le Carrou 2006 thesis, Tab. 7.1 (p. 126): the values his model used, gut properties from Bell & Firth 1986 / Bell 1987, measured on another harp",
     "eta_e": "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I: natural gut E'' / E = 0.24 / 6.0 = 0.04",
     "tension_n": "derived: T = (2 L f)^2 rho pi d^2 / 4 (Le Carrou 2006 p. 125 computed his the same way)"
    },
-   "density_kg_m3": 1680.0,
+   "density_kg_m3": 1320.0,
    "youngs_modulus_pa": 2520000000.0,
    "eta_e": 0.04,
-   "mass_per_length_kg_m": 0.007348914066242159,
-   "tension_n": 405.8548321502318
+   "mass_per_length_kg_m": 0.005774146766333125,
+   "tension_n": 318.88593954661076
   },
   {
    "label": "34",

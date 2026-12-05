@@ -73,8 +73,9 @@ def test_every_mode_decays():
 
 def test_tuning_scatter_breaks_the_octave_sympathy():
     """At exact equal temperament string 30's fundamental and 37's second partial (0.017 Hz
-    apart) share their modes: 0.75 of the mode's energy on 30. The harp's tuning scatter (seed
-    0, reproducible) leaves each its own (0.98)."""
+    apart) share their modes: 0.81 of the mode's energy on 30 (0.75 before the depth pass's air
+    loss: 30's faster decay now detunes it a little in the complex plane). The harp's tuning
+    scatter (seed 0, reproducible) leaves each its own (0.98)."""
     assert hc.Tuning.scattered(0) == hc.HARP_TUNING
     cents = np.array([c for _, c in hc.HARP_TUNING.cents])
     assert cents.size == 47 and 1.5 < cents.std() < 4.5
@@ -85,7 +86,7 @@ def test_tuning_scatter_breaks_the_octave_sympathy():
         col = np.abs(c.right[:, k].toarray().ravel()) ** 2
         return float(col[a] / col.sum())
 
-    assert share(hc.coupled(hc.Tuning())) < 0.8
+    assert share(hc.coupled(hc.Tuning())) < 0.85
     assert share(hc.coupled()) > 0.95
 
 
@@ -117,6 +118,16 @@ def test_le_carrou_which_components_remain(table):
     assert {"31-38", "31-42"} <= kinds(table["1"]["model"])
 
 
+WOUND_AIR = (
+    "the wound strings' air loss with W&LA's (d + 0.2) (the depth pass's decision): 38's "
+    "second partial decays at 0.35 /s (measured 0.21-0.22), 42's third at 0.20 (measured "
+    "0.10-0.11). W&LA fitted (d + 0.2) on monofilaments and put metal-wound strings 'outside the "
+    "scope'; without it on the wound strings (option b): 0.26 / 0.11. The user's call: "
+    "reports/strings/harp/depth/README.md."
+)
+
+
+@pytest.mark.xfail(strict=True, reason=WOUND_AIR)
 def test_le_carrou_sympathetic_decays_within_2x(table):
     for k in ("1", "3", "5", "6", "7", "8"):
         for r in table[k]["model"]:
@@ -125,18 +136,21 @@ def test_le_carrou_sympathetic_decays_within_2x(table):
                     assert 0.5 < r["decay_per_s"] / d_m < 2.0, (k, r, f_m, d_m)
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason="31-38 at -12.1 dB comes before 31-42 at -14.8 dB (measured the other way; HP3 had "
+    "them at -26 / -25 dB): 42's mode loses too much, " + WOUND_AIR,
+)
 def test_le_carrou_strongest_order(table):
     """Configuration (1): string 31 strongest, then 31-42, then 31-38, as measured."""
     f = [r["f_hz"] for r in table["1"]["model"]]
     assert abs(f[0] - 123.43) < 0.05 and abs(f[1] - 123.34) < 0.05 and abs(f[2] - 123.06) < 0.05
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="string 31's in-plane decay is 0.21 /s, measured 0.68: the "
-    "body takes too little in the middle band (HP2's finding). HP3 README.",
-)
 def test_le_carrou_string_31_decay(table):
+    """String 31's in-plane decay, all strings free: 0.68 /s measured. HP3 had 0.21 (an xfail);
+    with W&LA's air loss as printed and their (d + 0.2) correction, and the gut at 1320 kg/m3
+    (the depth pass), 0.75."""
     r = table["1"]["model"][0]
     assert 0.5 < r["decay_per_s"] / 0.68 < 2.0
 
