@@ -95,8 +95,14 @@ class Gesture:
     stick_s: float = 0.15  # the pull (2012 Table II: 56-431 ms; ~150 chord, ~250 arpeggio)
     angle_deg: float = 25.0  # the pull's direction from the in-plane polarization (HP1's)
     position: float | None = None  # from the board, a fraction of L (None: ``plucking_position``)
-    land_speed_m_s: float = 0.1  # provisional: model knowledge
-    gap_m: float = 0.5e-3  # the skin's distance from the string when the gesture starts
+    # The finger is placed on the string, not struck (harp technique's "placing"), so the landing
+    # is silent: at 0.1 m/s it was a click 39 dB under the note, mostly above 500 Hz, heard before
+    # the note (the user, 2026-12-05: "you can hear the finger in ours, not in the real one").
+    # The click falls 20 dB a decade of speed: at 4 mm/s it is 67 dB under the note, and the pull
+    # is unchanged (-52 dB, below 500 Hz). design: by ear (the user's report; measured on strings
+    # 24 / 10 at mf, scratch landing_audible.py)
+    land_speed_m_s: float = 0.004
+    gap_m: float = 0.04e-3  # the skin's distance from the string at the gesture's start (~10 ms)
     ramp_s: float = 0.02  # the pull's speed ramp. provisional: model knowledge
     ridge_noise: float = 0.0  # the fingerprint's friction noise (off: not yet checked)
     sense_s: float = 0.01

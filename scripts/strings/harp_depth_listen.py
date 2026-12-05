@@ -14,9 +14,12 @@ dynamics are heard as timbre; their unmatched level steps are in the manifest).
   E1 x 3 at 0.6 s): each finger lands on its still-ringing string.
 - ``old_new_10_B5.wav`` / ``old_new_3_B6.wav``: HP4's model at mf (its listening file, before the
   depth pass), the depth pass's finger at mf, then VCSL mf and RWC M.
+- ``landing.wav``: the finger's landing, struck at 0.1 m/s (before 2026-12-05) against placed
+  at 4 mm/s (now), on B3 and B5 at mf.
 
     uv run python scripts/strings/harp_depth_listen.py     (~30-45 min; RWC split cached by
                                                              harp_attacks.py)
+    uv run python scripts/strings/harp_depth_listen.py landing    (that file alone, ~1 min)
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ import os
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")  # a busy machine's threaded BLAS crawls
 
+import dataclasses  # noqa: E402
 import json  # noqa: E402
 import sys  # noqa: E402
 import time  # noqa: E402
@@ -212,9 +216,53 @@ def old_new_file(string: str, note: str, seconds: float) -> dict:
     )
 
 
+OLD_LANDING = {"land_speed_m_s": 0.1, "gap_m": 0.5e-3}  # the finger's landing before 2026-12-05
+
+
+def landing_file() -> dict:
+    """The finger's landing, struck (before) against placed (now), on B3 and B5 at mf: the
+    landing was a click before the note (the user heard the finger; the real harps have none)."""
+    parts = []
+    for string, note in (("24", "B3"), ("10", "B5")):
+        f0 = hs.string(string).frequency_hz
+        for what, g in (
+            ("struck", dataclasses.replace(hf.DYNAMICS["mf"], **OLD_LANDING)),
+            ("placed", hf.DYNAMICS["mf"]),
+        ):
+            perf = hc.perform([hc.FingerAt(LEAD_S, string, g)], 2.4)
+            w = perf.windows[0][2]
+            parts.append((f"{note} {what}", h4.cut(hc.sound(perf), 2.0), f0, w))
+    x = np.concatenate([p for _, y, _, _ in parts for p in (h1.matched(y), gap())])
+    return h1.write(
+        "landing",
+        x,
+        {
+            "order": [w for w, _, _, _ in parts],
+            "steps": [
+                {
+                    "what": what,
+                    "landed_to_release_s": w.seconds - w.landed_s,
+                    **measures(y, f0),
+                }
+                for what, y, f0, w in parts
+            ],
+        },
+    )
+
+
 def main() -> None:
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1:] == ["landing"]:  # this file alone, merged into the manifest
+        man = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
+        files = [f for f in man["files"] if f["file"] != "landing.wav"] + [landing_file()]
+        (OUT / "manifest.json").write_text(
+            json.dumps({**man, "files": files}, indent=1, default=float) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        print(f"landing: {time.time() - t0:.0f} s")
+        return
     files = []
     for string, note, seconds in REGISTERS:
         files.append(register_file(string, note, seconds))
@@ -225,6 +273,7 @@ def main() -> None:
     print(f"repeated: {time.time() - t0:.0f} s", flush=True)
     for string, note, seconds in (("10", "B5", 3.0), ("3", "B6", 3.0)):
         files.append(old_new_file(string, note, seconds))
+    files.append(landing_file())
     (OUT / "manifest.json").write_text(
         json.dumps({"lufs": h1.LUFS, "files": files}, indent=1, default=float) + "\n",
         encoding="utf-8",

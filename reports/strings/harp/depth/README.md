@@ -292,6 +292,19 @@ B3 x 4 at 0.45 s (mf), E5 x 4 at 0.3 s (mf), E1 x 3 at 0.6 s (f).
   - the damping on landing: no doubled note, no click as the finger lands;
   - the repeated notes' evenness.
 
+### `landing.wav` (after the user's listening, 2026-12-05)
+
+The user heard the finger touch the string before the note, which the real recordings don't
+have.
+- The landing was the cause: at 0.1 m/s (`provisional`) it was a click 39 dB under the note,
+  mostly above 500 Hz. Nothing masks it, because it comes ~150 ms before the note.
+- The finger is now placed at 4 mm/s (harp technique's "placing"; `design: by ear`). The click
+  is 67 dB under the note, and the pull is unchanged (-52 dB, below 500 Hz).
+- Chadefaux's checks on string 30 are unchanged (11 tests pass).
+
+The file's order: B3 struck | B3 placed | B5 struck | B5 placed. All the other files in
+`listen/` still have the struck landing.
+
 ### What the render adds to "What doesn't hold"
 
 - **6. The middle gut strings decay ~1.5-2x faster than the recordings:** E3 against VCSL / RWC,
