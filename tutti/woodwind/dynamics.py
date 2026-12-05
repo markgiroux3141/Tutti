@@ -159,11 +159,26 @@ def oboe_embouchure(geo, hold: Sequence[str] = OBOE_HOLD_LIPS) -> dict:
     def per_note(f):
         return lambda m, v: f(m, 2 / 3) if m in held else f(m, v)
 
+    settle = getattr(geo, "settle", ())
+    if not settle:
+        return {
+            "reed_hz": (per_note(geo.embouchure_at), "ratio"),
+            "p_m_pa": (per_note(geo.lip_pressure_at), "add"),
+            "damping_s": (per_note(geo.damping_at), "add"),
+            "smooth_s": (per_note(geo.smoothing_at), "add"),
+        }
+
+    # The settled embouchure (``Oboe.settle``) follows the dynamic too: its factors fade out
+    # toward pp and ff (``oboe_design.settle_weight``), the area stiffness with them.
+    def settled(f, k: int):
+        return lambda m, v: f(m, v) * geo.settle_factor(m, v)[k]
+
     return {
-        "reed_hz": (per_note(geo.embouchure_at), "ratio"),
-        "p_m_pa": (per_note(geo.lip_pressure_at), "add"),
-        "damping_s": (per_note(geo.damping_at), "add"),
+        "reed_hz": (per_note(settled(geo.embouchure_at, 3)), "ratio"),
+        "p_m_pa": (per_note(settled(geo.lip_pressure_at, 1)), "add"),
+        "damping_s": (per_note(settled(geo.damping_at, 2)), "add"),
         "smooth_s": (per_note(geo.smoothing_at), "add"),
+        "k_s_pa_m2": (per_note(settled(lambda m, _v: geo.stiffness_at(m), 0)), "ratio"),
     }
 
 

@@ -184,6 +184,28 @@ class Oboe(ob.Geometry):
     # the high ones (docs/woodwind/OBOE_DEPTH_PLAN.md "Option 1, worked"); a note not listed takes
     # ``reed_open_m2`` or, None, the reed's own stiffness. Empty: as before.
     reed_opens: tuple[tuple[int, float], ...] = ()
+    # The settled embouchure (2026-12-05, docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md): a note is
+    # tongued on its cell and, once the tongue lets go, the lips settle to a pinched, more damped
+    # one with the breath held. Per note (MIDI, k_s x, p_M x, damping x, reed Hz x) on the note's
+    # cell at mf, fading out toward pp and ff (``settle_weight``); moved over ``settle_s`` from
+    # ``settle_start_s`` after the tongue lets go; on a slur straight to the next note's settled
+    # cell over the lips' slur time ("straight") or back through its attack cell ("attack").
+    # Not in ``key``: ``blow`` / ``played`` (the fits, ``ideal``) never settle. Empty: as before.
+    settle: tuple[tuple[int, float, float, float, float], ...] = ()
+    settle_start_s: float = 0.0
+    settle_s: float = 0.05
+    settle_slur: str = "straight"
+    # "attack": how long a slurred note stays on its attack cell before it settles (s from the key)
+    settle_slur_s: float = 0.0
+
+    def settle_factor(self, midi: int, vel: float) -> tuple[float, float, float, float]:
+        """The settled move's factors (k_s, p_M, damping, reed Hz) a note plays at ``vel``
+        once settled (``settle_weight`` of the way; 1 for a note without a settle)."""
+        x = next((x for m, *x in self.settle if m == midi), None)
+        if x is None:
+            return (1.0, 1.0, 1.0, 1.0)
+        w = settle_weight(vel)
+        return tuple(v**w for v in x)
 
     def opening(self, midi: int) -> float | None:
         """The note's rest opening under the lips at mf (m^2), or None: its beating pressure /
@@ -352,6 +374,7 @@ def main_oboe_from(d: dict) -> Oboe:
     midi = ob.midi_of
     ff = d.get("ff", {})
     soft = d.get("soft", {})
+    st = d.get("settle", {})
     pp = d["embouchure"]["pp"] | soft.get("slots", {})
     base = replace(
         strasser(d["reed"]["volume_m3"]),
@@ -373,6 +396,11 @@ def main_oboe_from(d: dict) -> Oboe:
         tongue_open_s=d.get("tongue_open_s"),
         reed_open_m2=d["reed"].get("open_m2"),
         reed_opens=tuple((midi(n), a) for n, a in d["reed"].get("opens", {}).items()),
+        settle=tuple((midi(n), *map(float, x)) for n, x in st.get("notes", {}).items()),
+        settle_start_s=st.get("start_s", 0.0),
+        settle_s=st.get("dur_s", 0.05),
+        settle_slur=st.get("slur", "straight"),
+        settle_slur_s=st.get("slur_s", 0.0),
     )
 
 
@@ -772,7 +800,94 @@ def perform(geo: Oboe, events, seconds, seed=1, ideal=False, start_midi=None, br
     )  # fmt: skip
     if geo.tongue_open_s is not None:
         tongue_opening(ctl, geo.keys(), events, geo.tongue_open_s)
+    if geo.settle and not ideal:
+        settle_embouchure(ctl, geo, events)
     return ctl
+
+
+SETTLE_RETURN_S = 0.01  # back to the attack cell once the tongue stops the reed (design: chosen)
+
+
+class _LinearTrack:
+    """``air._Track`` with a linear ramp (geometric on the factors, as ``oboe_emitter.py early``'s
+    move, heard by the user; a raised cosine there squeaks A#3's attack)."""
+
+    def __init__(self, n: int) -> None:
+        self.a = np.zeros(n)
+
+    def ramp(self, t_s: float, dur_s: float, target: float) -> None:
+        i0 = min(max(int(round(t_s * FS_SIM)), 0), self.a.size - 1)
+        start = self.a[i0]
+        nd = max(int(round(dur_s * FS_SIM)), 1)
+        seg = start + (target - start) * np.arange(1, nd + 1) / nd
+        end = min(i0 + nd, self.a.size)
+        self.a[i0:end] = seg[: end - i0]
+        self.a[end:] = target
+
+
+def settle_weight(vel: float) -> float:
+    """How much of a note's settled move plays at ``vel``: all of it from mp to mf, none at pp
+    (the soft embouchure) or ff (the note's cell, today's: it measures as the players' ff),
+    blended as ``pp_share`` / ``ff_share`` blend the cells."""
+    return (1.0 - ff_share(vel)) * (1.0 - pp_share(vel))
+
+
+def settle_embouchure(ctl, geo: Oboe, events) -> None:
+    """``Oboe.settle`` on ``dr.perform``'s embouchure arrays, in place: per note a factor on
+    each of the area stiffness, the beating pressure, the lips' damping and the reed's
+    resonance, moved in log space. A note from silence starts on its cell and settles over
+    ``settle_s`` from ``settle_start_s`` after the tongue lets go (``dr.TONGUE_DELAY_S``); a
+    slur goes straight to the next note's settled cell over ``dr.EMBOUCHURE_S`` (the cells'
+    own slur time), or with ``settle_slur`` "attack" back to its cell, held to
+    ``settle_slur_s`` after the key, and settles again; once
+    the tongue stops the reed the factors return to 1 over ``SETTLE_RETURN_S``."""
+    keys = geo.keys()
+    xs = {m: tuple(math.log(v) for v in x) for m, *x in geo.settle}
+    n = ctl.mouth_pa.size
+    names = ("k_s_pa_m2", "p_m_pa", "damping_s", "reed_hz")
+    fill = {"k_s_pa_m2": dr.K_S_PA_M2, "p_m_pa": geo.p_m_pa, "reed_hz": dr.REED_F_HZ,
+            "damping_s": dr.REED_DAMPING_S if geo.damping_s is None else geo.damping_s}  # fmt: skip
+    logs = [_LinearTrack(n) for _ in names]
+
+    def to(t: float, dur: float, midi: int | None, vel: float = MF_VEL) -> None:
+        x = xs.get(midi) if midi is not None else None
+        w = settle_weight(vel)
+        for k, tr in enumerate(logs):
+            tr.ramp(t, dur, w * x[k] if x else 0.0)
+
+    def slur(t: float, midi: int, vel: float) -> None:
+        if geo.settle_slur == "attack":
+            to(t, dr.EMBOUCHURE_S, None)
+            to(t + max(dr.EMBOUCHURE_S, geo.settle_slur_s), geo.settle_s, midi, vel)
+        else:
+            to(t, dr.EMBOUCHURE_S, midi, vel)
+
+    held: list[int] = []
+    vel_of: dict[int, float] = {}
+    for e in sorted((e for e in events if keys.fingering(e.midi) is not None),
+                    key=lambda e: (e.t_s, e.on)):  # fmt: skip
+        if e.on:
+            vel_of[e.midi] = e.vel
+            legato = bool(held)
+            held = [h for h in held if h != e.midi] + [e.midi]
+            if legato:
+                slur(e.t_s, e.midi, e.vel)
+            else:
+                t_go = e.t_s + dr.TONGUE_DELAY_S + geo.settle_start_s
+                to(t_go, geo.settle_s, e.midi, e.vel)
+        else:
+            was = held[-1] if held else None
+            held = [h for h in held if h != e.midi]
+            if e.midi != was:
+                continue
+            if held:
+                slur(e.t_s, held[-1], vel_of[held[-1]])
+            else:
+                to(e.t_s, SETTLE_RETURN_S, None)
+    for name, tr in zip(names, logs, strict=True):
+        cur = getattr(ctl, name)
+        base = np.full(n, fill[name]) if cur is None else np.asarray(cur, dtype=float)
+        setattr(ctl, name, base * np.exp(tr.a))
 
 
 def tongue_opening(ctl, keys, events, open_s: float) -> None:

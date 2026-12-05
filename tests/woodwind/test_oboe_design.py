@@ -224,3 +224,60 @@ def test_a_candidate_config_reads_back(tmp_path, monkeypatch):
     assert geo.tongue_open_s == 0.002
     monkeypatch.delenv("VARIMU_OBOE")
     assert od.main_oboe().tongue_open_s is None
+
+
+def test_the_settle_moves_from_the_tongue_and_returns_at_the_release():
+    """``Oboe.settle``: tongued on the note's cell, the factors reached ``settle_s`` after the
+    tongue lets go, back to 1 once the tongue stops the reed; other notes, ``ideal`` runs (the
+    fits) and an empty settle untouched."""
+    from tutti.woodwind import double_reed as dr
+
+    geo = od.main_oboe()
+    m = ob.midi_of("E4")
+    x = (1.5, 0.8, 4.0, 1.25)
+    sg = replace(geo, settle=((m, *x),))
+    ev = [od.Event(0.05, m, True, 2 / 3), od.Event(0.6, m, False)]
+    ref = od.perform(geo, ev, 0.7)
+    ctl = od.perform(sg, ev, 0.7)
+    fs = dr.FS_SIM
+    t_go = 0.05 + dr.TONGUE_DELAY_S
+    names = ("k_s_pa_m2", "p_m_pa", "damping_s", "reed_hz")
+    for k, name in enumerate(names):
+        r = np.asarray(getattr(ctl, name)) / np.asarray(getattr(ref, name))
+        assert r[int((t_go - 0.002) * fs)] == pytest.approx(1.0)
+        assert r[int((t_go + 0.025) * fs)] == pytest.approx(math.sqrt(x[k]), rel=1e-3)
+        assert r[int((t_go + 0.06) * fs)] == pytest.approx(x[k])
+        assert r[int(0.62 * fs)] == pytest.approx(1.0)
+    np.testing.assert_array_equal(ctl.mouth_pa, ref.mouth_pa)
+    other = [od.Event(0.05, ob.midi_of("G4"), True, 2 / 3), od.Event(0.6, ob.midi_of("G4"), False)]
+    a, b = od.perform(geo, other, 0.7), od.perform(sg, other, 0.7)
+    for name in names:
+        np.testing.assert_array_equal(getattr(a, name), getattr(b, name))
+    a, b = od.perform(geo, ev, 0.7, ideal=True), od.perform(sg, ev, 0.7, ideal=True)
+    for name in names:
+        np.testing.assert_array_equal(getattr(a, name), getattr(b, name))
+    assert sg.key() == geo.key()
+
+
+def test_the_settle_plays_from_mp_to_mf_and_fades_toward_pp_and_ff():
+    assert od.settle_weight(2 / 3) == 1.0
+    assert od.settle_weight(1 / 3) == 1.0
+    assert od.settle_weight(1.0) == 0.0
+    assert od.settle_weight(0.0) == 0.0
+    assert 0.0 < od.settle_weight(0.85) < 1.0
+    geo = replace(od.main_oboe(), settle=((ob.midi_of("E4"), 1.5, 0.8, 4.0, 1.25),))
+    assert geo.settle_factor(ob.midi_of("E4"), 1.0) == (1.0, 1.0, 1.0, 1.0)
+    assert geo.settle_factor(ob.midi_of("G4"), 2 / 3) == (1.0, 1.0, 1.0, 1.0)
+    assert geo.settle_factor(ob.midi_of("E4"), 2 / 3) == (1.5, 0.8, 4.0, 1.25)
+
+
+def test_a_settle_block_reads_back():
+    import json
+
+    d = json.loads(od.MAIN_CONFIG.read_text(encoding="utf-8"))
+    assert "settle" not in d  # today's oboe: no settle
+    d["settle"] = {"notes": {"E4": [1.5, 0.8, 4.0, 1.25]}, "start_s": 0.0, "dur_s": 0.05,
+                   "slur": "attack", "slur_s": 0.04}  # fmt: skip
+    geo = od.main_oboe_from(d)
+    assert geo.settle == ((ob.midi_of("E4"), 1.5, 0.8, 4.0, 1.25),)
+    assert (geo.settle_s, geo.settle_slur, geo.settle_slur_s) == (0.05, "attack", 0.04)

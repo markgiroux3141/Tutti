@@ -1,0 +1,59 @@
+{
+ "states": {
+  "C#4": [
+   1.2,
+   0.8,
+   1.5,
+   1.0
+  ],
+  "E4": [
+   1.2,
+   0.9,
+   6.0,
+   1.3
+  ],
+  "F4": [
+   2.0,
+   0.8,
+   4.0,
+   0.85
+  ],
+  "A#4": [
+   1.2,
+   1.0,
+   1.5,
+   0.85
+  ],
+  "D#5": [
+   1.2,
+   0.9,
+   3.0,
+   1.3
+  ],
+  "F5": [
+   1.4,
+   0.9,
+   6.0,
+   1.3
+  ],
+  "F#5": [
+   2.0,
+   1.0,
+   1.5,
+   1.15
+  ],
+  "D#6": [
+   2.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "F6": [
+   1.7,
+   0.8,
+   1.0,
+   1.0
+  ]
+ },
+ "source": "design: searched (scripts/woodwind/oboe_settle.py search: the tongued note settled over 50 ms, steady and in tune on 3 seeds, the breath 0.88-1.05 x mf, its grid neighbours too; the level nearest Iowa's mf - ff step under today's cell, then the darkest (4-16 kHz top)); G#4 left on today's cell (its robust states are brighter); A#3 left on today's cell (its darkest robust state fails 45 ms re-tonguing at mp / mf: gate_searched.json)"
+}

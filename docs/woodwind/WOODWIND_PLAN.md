@@ -1995,6 +1995,17 @@ engines changed). Found:
   level. The low register (A#3, C4, D4) stays 5-17 dB short, unexplained (a lead: the tube's resonances at 1.5-2.6
   kHz stand 5-9 dB over a measured oboe's). Candidate for the ear: the settled embouchure,
   [fable/HANDOFF_OBOE_SETTLE_ADOPT.md](../fable/HANDOFF_OBOE_SETTLE_ADOPT.md).
+- **The leak and the settled embouchure built** (2026-12-05, branch `oboe-leak`; OBOE_DEPTH_PLAN.md "Status
+  (2026-12-05)"). The reed's measured leak (Almeida 2007, ~0.03 S0) moves neither the edge nor the top and silences
+  the settled cells: not adopted (the user). The settled embouchure (`oboe_design.Oboe.settle`, off by default;
+  `scripts/woodwind/oboe_settle.py`, `reports/woodwind/oboe/settle/README.md`): the darkness study's states break in
+  phrases (63 of 426 vs 15) and sit on their breath threshold. Searched for states that hold (breath 0.88-1.05 x
+  mf, 3 seeds, the grid's neighbours), 11 of 32 notes have one, none of B3-D#4. The candidate darkens 9 notes
+  (C#4, E4, F4, A#4, D#5, F5, F#5, D#6, F6) by 4-14 dB at mf and gives them the players' rise to ff. Bench 70 of
+  688 and K. 314 equal to main's. It doesn't reach the kazoo. The user: "not a bad oboe"; not adopted. Next:
+  [OBOE_TOP_HANDOFF.md](OBOE_TOP_HANDOFF.md) (from F#4 up our ff matches Iowa's ff and our mf is the
+  players' ff: the reed at mf, not the body; the low register 8 dB bright at ff too; an EQ experiment, the
+  low register's impedance, a reed law fitted to the players' flow, a player who keeps the reed soft).
 
 ## Queued (the user's, 2026-11-29)
 

@@ -31,6 +31,15 @@ A variant is ``+``-joined hooks, each ``name:v1,v2,...`` (``today``: none):
   drop on the reed); ``ji:l_mm``: the jet's inertia (unsteady Bernoulli over a length l);
 - ``ch:l_mm,area_mm2[,vol_share]`` (d): the reed's channel as a duct ahead of the staple;
 - ``lx:factor,l_mm`` (d): the bore's wall loss x factor over its first l_mm (the staple).
+- ``lk:share``: the reed's leak (docs/woodwind/OBOE_LEAK_HANDOFF.md): a constant area share x S0
+  (S0 = p_M / k_s, the cell's slit at rest, per sample) in parallel with the slit, in the flow
+  line only (q = (se + S_lk) sqrt(2 dp / rho), the staple's recovery on the total); never in the
+  reed's force or contact, nor in ``out["reed"]`` (the slit alone). A tongue on the tip seals it
+  (x (1 - tongue), as ``double_reed.side_area``). Not ramped by ``@t0-t1``: the reed's own.
+  Source: Almeida, Vergez & Causse 2007 Sec. III / Fig. 13 (no lips): the shut reed passes
+  ~9 % of its peak flow, 27 ml/s at 46 kPa = ~0.10 mm^2 = ~0.03 x the bare reed's S0
+  (``data/datasheets/almeida_2007_fig13.csv``); 0.01-0.05 brackets the lips sealing part of it
+  (provisional: model knowledge, no lipped reed's leak is measured).
 """
 
 from __future__ import annotations
@@ -78,6 +87,7 @@ HOOKS_OFF = {
     "RAMP_T": None,
     "LX_F": 1.0,
     "LX_L": 0.0,
+    "LK_SHARE": 0.0,  # the reed's leak, x S0 (0: off)
 }
 MU_AIR = 1.81e-5  # Pa s, air at 20 C (any table)
 SLIT_W_M = 5.5e-3  # the tip's slit, Almeida et al. 2002 Fig. 11: 5.3-5.9 mm (oboe_source.SLIT_W_M)
@@ -172,8 +182,12 @@ def edge_src() -> str:
          + "        if LP_TAU > 0 and rf > 0:" + NL
          + "            se_lp += (1 - math.exp(-dt / (LP_TAU * rf))) * (se - se_lp)" + NL
          + "            se = se_lp" + NL
-         + "        else:" + NL + "            se_lp = se" + NL),
+         + "        else:" + NL + "            se_lp = se" + NL
+         + "        se_slit = se" + NL
+         + "        if LK_SHARE > 0:" + NL
+         + "            se = se + LK_SHARE * s0 * max(1.0 - tg, 0.0)" + NL),
         (_SOLVE_OLD, _SOLVE_NEW),
+        ("        out_s[i] = max(se, 0.0)" + NL, "        out_s[i] = max(se_slit, 0.0)" + NL),
         ("    scale = LOSS_REF_RADIUS_M / r_half" + NL,
          "    scale = LOSS_REF_RADIUS_M / r_half" + NL
          + "    if LX_F != 1.0:" + NL
@@ -236,6 +250,8 @@ def parse_variant(name: str) -> tuple[dict, dict]:
             hooks["LX_F"], hooks["LX_L"] = v[0], v[1] * 1e-3
         elif key == "ji":
             hooks["JI_L"] = v[0] * 1e-3
+        elif key == "lk":
+            hooks["LK_SHARE"] = v[0]
         elif key == "ch":
             fac["ch"] = (v[0] * 1e-3, v[1] * 1e-6, v[2] if len(v) > 2 else 1.0)
         elif key in ("fr", "dm", "pm", "ks", "br", "vol", "sm"):
@@ -536,6 +552,47 @@ def refs_cmd(a) -> None:
     (OUT / "references.json").write_text(json.dumps(res, indent=1), "utf-8")
 
 
+TABLE_KEYS = ("cents", "h1_flow_db", "lufs", "top", "mid", "fall_ms", "steepest_fall", "near_min",
+              "shut", "coherence", "voiced")  # fmt: skip
+
+
+def table(a) -> None:
+    """A screen's JSON as a markdown table: per note and variant, the median over seeds (the
+    range where the seeds spread), the describer's words, and the players' rows (``refs``)."""
+    rows = json.loads((OUT / a.src).read_text("utf-8"))
+    refs = json.loads((OUT / "references.json").read_text("utf-8"))
+    hdr = ["note", "variant", "speaks", *(k.split("_")[0] for k in TABLE_KEYS), "words"]
+    lines = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
+    seen = []
+    for r in rows:
+        if (r["note"], r["variant"]) not in seen:
+            seen.append((r["note"], r["variant"]))
+    for note in dict.fromkeys(n for n, _v in seen):
+        for who in ("iowa_mf", "phil_mf"):
+            p = refs.get(note, {}).get(who, {})
+            cells = [str(p.get(k, "")) for k in TABLE_KEYS]
+            lines.append(f"| {note} | *{who}* | | " + " | ".join(cells) + " | |")
+        for n_, v in seen:
+            if n_ != note:
+                continue
+            grp = [r for r in rows if r["note"] == note and r["variant"] == v]
+            ok = [r for r in grp if r.get("speaks")]
+            cells = []
+            for k in TABLE_KEYS:
+                xs = sorted(r[k] for r in ok if r.get(k) is not None)
+                if not xs:
+                    cells.append("")
+                    continue
+                med = round(float(np.median(xs)), 3)
+                spread = xs[-1] - xs[0]
+                big = spread > max(0.1 * abs(med), {"cents": 3, "lufs": 1, "top": 1.5}.get(k, 0))
+                cells.append(f"{med:g} ({xs[0]:g}..{xs[-1]:g})" if big else f"{med:g}")
+            words = sorted({w for r in ok for w in r.get("words", [])})
+            lines.append(f"| {note} | {v} | {len(ok)}/{len(grp)} | " + " | ".join(cells)
+                         + f" | {' '.join(words)} |")  # fmt: skip
+    print(NL.join(lines))
+
+
 def check(a) -> None:
     """Every hook off (and each hook at a value that can't act) = the reference, to the last bit."""
     from tutti.woodwind import reed_rust  # noqa: F401  (the engines' build check)
@@ -557,7 +614,7 @@ def listen(a) -> None:
     from clarinet_depth import write_wav
     from oboe_blade import write_references
 
-    lst = OUT / "listen"
+    lst = OUT / a.dir
     for note in a.notes:
         tag = note.replace("#", "s")
         for k, spec in enumerate(["today=today", *a.variants]):
@@ -568,6 +625,47 @@ def listen(a) -> None:
             write_wav(lst / f"{tag}_{k}_{label}.wav", out["radiated"][int(0.05 * FS) :])
             print(f"  wrote {tag}_{k}_{label}.wav  ({v})", flush=True)
         write_references(lst, [note], dyns=("mf",))
+
+
+# An invented phrase that isolates the low notes (reed_phrases' groups): tongued up, slurred down.
+LOW_PHRASE = [
+    [("A#3", 0.6, "t"), ("C4", 0.6, "t"), ("D4", 0.6, "t"), ("E4", 0.6, "t")],
+    [("E4", 0.5, "s"), ("D4", 0.5, "s"), ("C4", 0.5, "s"), ("A#3", 1.2, "s")],
+]
+
+
+def phrase(a) -> None:
+    """``LOW_PHRASE`` at mf with each variant (flow-side hooks only: no control factors), the
+    describer's words per note, -20 LUFS files in ``listen/`` (``--dir``)."""
+    from clarinet_depth import write_wav
+    from reed_phrases import controls, schedule
+
+    from tutti.woodwind import describe as ds
+
+    lst = OUT / a.dir
+    ev, notes, _sw, seconds = schedule("oboe", LOW_PHRASE, MF)
+    for k, spec in enumerate(["today=today", *a.variants]):
+        label, _, v = spec.partition("=")
+        hooks, fac = parse_variant(v)
+        if fac:
+            raise ValueError(f"phrase takes flow-side hooks only, not {sorted(fac)}")
+        geo, ctl = controls("oboe", ev, seconds, a.seed, [])
+        keep = dr.SMOOTH_S, dr.HOLE_VISCOUS
+        if geo.smooth_s is not None:
+            dr.SMOOTH_S = geo.smooth_s
+        if geo.hole_viscous is not None:
+            dr.HOLE_VISCOUS = geo.hole_viscous
+        try:
+            out = edge_simulate(geo.bore(), ctl, geo.reed(), hooks)
+        finally:
+            dr.SMOOTH_S, dr.HOLE_VISCOUS = keep
+        x = out["radiated"]
+        words = []
+        for m, t0, t1, _kind in notes:
+            d = ds.describe(x, FS, m, t0, t1)
+            words.append(f"{ob.name_of(m)}:" + "/".join(sorted({s["word"] for s in d["segments"]})))
+        write_wav(lst / f"phrase_{k}_{label}.wav", x)
+        print(f"  phrase_{k}_{label}.wav  ({v})  " + " ".join(words), flush=True)
 
 
 def main() -> None:
@@ -589,8 +687,17 @@ def main() -> None:
     p = sub.add_parser("listen")
     p.add_argument("--notes", nargs="+", default=["A#3"])
     p.add_argument("--variants", nargs="+", default=[])
+    p.add_argument("--dir", default="listen", help="relative to oboe_edge/")
+    p = sub.add_parser("table")
+    p.add_argument("--src", default="screen.json", help="a screen's JSON, relative to oboe_edge/")
+    p = sub.add_parser("phrase")
+    p.add_argument("--variants", nargs="+", default=[])
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--dir", default="listen", help="relative to oboe_edge/")
     a = ap.parse_args()
-    {"check": check, "refs": refs_cmd, "screen": screen, "listen": listen}[a.cmd](a)
+    cmds = {"check": check, "refs": refs_cmd, "screen": screen, "listen": listen, "table": table,
+            "phrase": phrase}  # fmt: skip
+    cmds[a.cmd](a)
 
 
 if __name__ == "__main__":

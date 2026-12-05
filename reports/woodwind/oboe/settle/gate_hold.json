@@ -1,0 +1,10967 @@
+[
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 13.6,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "warble"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "squeak",
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "squeak",
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -10.5,
+  "faults": [
+   "near_twelfth",
+   "range",
+   "aperiodic"
+  ],
+  "words": [
+   "squeak"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": -10.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "warble"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "squeak",
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "squeak",
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.7,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -0.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.7,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -1.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 16.5,
+  "faults": [],
+  "words": [
+   "squeak",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 3.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 16.5,
+  "faults": [],
+  "words": [
+   "squeak",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": -1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 17.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.2,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 7.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": -1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 18.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.2,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 15.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 15.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 3.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 16.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.5,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 8.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 16.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -20.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -22.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -3.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -18.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -4.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -20.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 17.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -20.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -22.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -5.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -3.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -18.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 0.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -20.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 17.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -15.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -18.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -14.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -15.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -15.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -18.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -14.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -1.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -15.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -13.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -16.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": 1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -11.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -13.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 16.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -13.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -15.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": 1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -11.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -13.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_attack",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 16.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 13.6,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "warble"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "squeak"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "squeak"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "squeak",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": -1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "warble"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "squeak"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "squeak"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": null,
+  "faults": [
+   "break"
+  ],
+  "words": [
+   "unpitched"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": -1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.7,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -0.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.7,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 16.5,
+  "faults": [],
+  "words": [
+   "squeak",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 16.5,
+  "faults": [],
+  "words": [
+   "squeak",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": -1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -5.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 17.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.2,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 7.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": -1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 17.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.2,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 15.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 15.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 3.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 16.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.4,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 8.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 16.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -20.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -22.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -3.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -18.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -4.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -20.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 17.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -20.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -22.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -5.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -3.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -18.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -5.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -20.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 17.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -15.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -18.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -14.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -15.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -15.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -18.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -14.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -1.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -15.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -13.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -15.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": 1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -11.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -13.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 16.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -13.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -15.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": 1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -11.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -13.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.04",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 16.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 13.6,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "warble"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -4.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": -1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "warble"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": -1.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.7,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.7,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 12.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 16.5,
+  "faults": [],
+  "words": [
+   "squeak",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 16.5,
+  "faults": [],
+  "words": [
+   "squeak",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": -1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 14.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.2,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 7.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": -1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 0.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 15.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.2,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 15.5,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 15.5,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 16.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 16.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.5,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -20.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -22.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -3.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -18.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -4.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -20.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.0,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -20.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -22.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -3.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -18.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -4.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -20.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -15.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -18.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -14.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -1.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -15.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.5,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -15.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -18.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -14.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -1.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -15.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.5,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -13.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -16.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": 1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -11.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -13.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 16.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -13.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -15.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": 1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -11.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -13.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.08",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 16.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 13.6,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "warble"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -4.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": -0.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "warble"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 0.4,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -4.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": -1.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.7,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -1.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 1.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 12.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 15.7,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -1.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 1.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 12.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 16.5,
+  "faults": [],
+  "words": [
+   "squeak",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 3.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 5.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 16.5,
+  "faults": [],
+  "words": [
+   "squeak",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 5.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_up",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 7.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": -0.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 0.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.2,
+  "faults": [
+   "range",
+   "wrong_start"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.2,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 7.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": -0.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": -1.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -4.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -5.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 11.6,
+  "faults": [
+   "range",
+   "wrong_start"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.0,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 1.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 3.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 15.5,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 12.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 1.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 5.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 4.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -1.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 15.5,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 5.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 16.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": null,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E5",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": 11.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C5",
+  "t0_s": 0.65,
+  "kind": "s",
+  "cents": 9.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A4",
+  "t0_s": 1.15,
+  "kind": "s",
+  "cents": 8.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "G4",
+  "t0_s": 1.65,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 5.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 2.65,
+  "kind": "s",
+  "cents": 3.3,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.15,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 3.65,
+  "kind": "s",
+  "cents": 16.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_down",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.15,
+  "kind": "t",
+  "cents": 52.2,
+  "faults": [
+   "aperiodic"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -20.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -22.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -5.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -3.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -2.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -18.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -2.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 0.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -20.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 11.1,
+  "faults": [
+   "range",
+   "wrong_start"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -20.1,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -22.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -3.8,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": -2.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -18.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": -2.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -4.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 0.5,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -20.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mp",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 11.1,
+  "faults": [
+   "range",
+   "wrong_start"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -15.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -18.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 0.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -14.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 0.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 8.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -15.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.5,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -15.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 8.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -18.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": -0.7,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 0.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -14.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 0.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": -0.6,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 8.2,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -15.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "mf",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 15.5,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -13.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -15.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": 1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 5.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -11.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 5.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -13.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 1,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 16.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note",
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 0.15,
+  "kind": "s",
+  "cents": -13.3,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "note"
+  ],
+  "bad": true
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 0.55,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C#4",
+  "t0_s": 0.95,
+  "kind": "s",
+  "cents": -15.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 1.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D#4",
+  "t0_s": 1.75,
+  "kind": "s",
+  "cents": 1.1,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.15,
+  "kind": "s",
+  "cents": 5.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "F4",
+  "t0_s": 2.55,
+  "kind": "s",
+  "cents": -11.0,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "E4",
+  "t0_s": 2.95,
+  "kind": "s",
+  "cents": 5.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "D4",
+  "t0_s": 3.35,
+  "kind": "s",
+  "cents": 3.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "C4",
+  "t0_s": 3.75,
+  "kind": "s",
+  "cents": 7.9,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "B3",
+  "t0_s": 4.15,
+  "kind": "s",
+  "cents": -13.4,
+  "faults": [],
+  "words": [
+   "note"
+  ],
+  "bad": false
+ },
+ {
+  "config": "recipe_hold0.15",
+  "phrase": "slur_mixed",
+  "dyn": "f",
+  "seed": 2,
+  "note": "A#3",
+  "t0_s": 4.55,
+  "kind": "t",
+  "cents": 16.2,
+  "faults": [
+   "range"
+  ],
+  "words": [
+   "onset",
+   "note",
+   "note"
+  ],
+  "bad": true
+ }
+]

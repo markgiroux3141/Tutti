@@ -137,3 +137,27 @@ def test_the_held_notes_keep_their_lips_and_follow_on_the_breath():
     for f in ("reed_hz", "p_m_pa", "damping_s", "smooth_s"):
         assert np.array_equal(getattr(out, f), getattr(ctl, f)), f
     assert not np.array_equal(out.mouth_pa, ctl.mouth_pa)
+
+
+def test_a_settled_note_unsettles_in_a_crescendo_to_ff():
+    """``Oboe.settle`` follows the dynamic: settled at mf, a crescendo to ff hands the note back to
+    its cell (``settle_weight`` 0 at ff), the area stiffness with it; without a settle the
+    embouchure set is today's."""
+    from dataclasses import replace
+
+    base = od.main_oboe()
+    assert "k_s_pa_m2" not in dy.oboe_embouchure(base)
+    m = ob.midi_of("E4")
+    x = (1.5, 0.8, 4.0, 1.25)
+    geo = replace(base, settle=((m, *x),))
+    ev = [dr.Event(0.05, m, True, 2 / 3), dr.Event(1.0, m, False)]
+    ctl = od.perform(geo, ev, 1.2)
+    ref = od.perform(base, ev, 1.2)
+    s = dy.curve(0.3, 1.0, m, 2 / 3, marks="<100")
+    out = dy.apply(ctl, [s], ob.breath_pa, dy.oboe_embouchure(geo))
+    i0, i1 = int(0.25 * FS), int(0.99 * FS)
+    assert out.k_s_pa_m2[i0] / ref.k_s_pa_m2[i0] == pytest.approx(x[0], rel=1e-9)
+    assert out.k_s_pa_m2[i1] / ref.k_s_pa_m2[i1] == pytest.approx(1.0, rel=1e-9)
+    assert out.reed_hz[i1] == pytest.approx(geo.embouchure_at(m, 1.0), rel=1e-9)
+    assert out.p_m_pa[i1] == pytest.approx(geo.lip_pressure_at(m, 1.0), rel=1e-9)
+    assert out.damping_s[i1] == pytest.approx(geo.damping_at(m, 1.0), rel=1e-9)

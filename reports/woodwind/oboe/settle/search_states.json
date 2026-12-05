@@ -1,0 +1,71 @@
+{
+ "states": {
+  "A#3": [
+   2.0,
+   0.9,
+   1.5,
+   1.15
+  ],
+  "C#4": [
+   1.4,
+   0.9,
+   1.0,
+   1.0
+  ],
+  "E4": [
+   1.2,
+   0.9,
+   1.5,
+   0.85
+  ],
+  "F4": [
+   2.0,
+   0.8,
+   3.0,
+   1.0
+  ],
+  "G#4": [
+   1.4,
+   1.15,
+   2.0,
+   1.3
+  ],
+  "A#4": [
+   1.2,
+   1.0,
+   1.5,
+   0.85
+  ],
+  "D#5": [
+   1.2,
+   0.9,
+   3.0,
+   1.3
+  ],
+  "F5": [
+   1.7,
+   1.0,
+   3.0,
+   1.0
+  ],
+  "F#5": [
+   1.7,
+   1.0,
+   1.5,
+   1.3
+  ],
+  "D#6": [
+   1.7,
+   1.15,
+   1.0,
+   1.0
+  ],
+  "F6": [
+   2.5,
+   1.15,
+   1.0,
+   0.85
+  ]
+ },
+ "source": "design: searched (scripts/woodwind/oboe_settle.py search: the tongued note settled over 50 ms, steady and in tune on 3 seeds, the breath 0.88-1.05 x mf, its grid neighbours too; the level nearest Iowa's mf - ff step under today's cell, then the swing nearest 1.1 p_M)"
+}

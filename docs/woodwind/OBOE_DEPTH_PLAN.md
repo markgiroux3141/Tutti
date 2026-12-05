@@ -46,6 +46,31 @@ reed loses the pressure recovery Almeida et al. measured (R4).
 
 A part is kept only if it moves a measure toward reality or the user prefers it by ear.
 
+## Status (2026-12-05): the leak probe (not adopted) and the settled embouchure (a candidate, behind a switch)
+
+Branch `oboe-leak` from main (the reed spike `spike/reed-deep` unmerged; its handoffs
+`docs/woodwind/OBOE_LEAK_HANDOFF.md` and `docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md` live there).
+
+- **The leak** (`oboe_reed_edge.py` hook `lk:share`, Almeida, Vergez & Causse 2007's ~0.10 mm2 = 0.03 S0 in
+  parallel with the slit; `reports/woodwind/oboe_leak/README.md`): it doesn't move the closing edge or the top on
+  today's cells, and at 0.03-0.05 S0 it silences the settled cells. The user: "no leak".
+- **The settled embouchure** (`oboe_design.Oboe.settle`, off in `config/woodwind/oboe.json`;
+  `scripts/woodwind/oboe_settle.py`; `reports/woodwind/oboe/settle/README.md`): tongued on the note's cell, the
+  lips move over 50 ms after the tongue lets go to a pinched, damped cell, in full from mp to mf, none at pp / ff.
+  The darkness study's recipe breaks in phrases (gate 63 of 426 vs main 15; mp's breath less 5 % silences 7 of
+  8 notes). A search over 720 states per note, kept only where they hold across breath (0.88-1.05 x mf), 3 seeds
+  and the grid's neighbours, finds robust states for 11 of 32 notes. **None exists for B3, C4, D4, D#4**, and A#3's
+  fails fast re-tonguing, so the kazoo notes aren't reached. The candidate (`searched_mix3_config.json`: C#4, E4, F4,
+  A#4, D#5, F5, F#5, D#6, F6) equals main on the bench (70 of 688) and K. 314 (162 vs 163 of 664), gate 16 vs
+  15. On its 9 notes the mf top falls 4-14 dB, the mf -> ff rise of the top goes from ~0 to 3-16 dB (Iowa's median
+  10), the tuning nearer on 7. The user: "not a bad oboe", the Mozart takes "pretty good"; not adopted.
+- **Next** ([OBOE_TOP_HANDOFF.md](OBOE_TOP_HANDOFF.md)): why the top won't roll off. The body is linear,
+  and from F#4 up our ff matches Iowa's ff while our mf is the players' ff, so the gap there is the reed at mf;
+  A#3-F4 stay 8 dB bright even at ff (the body's lead). Plan: E, an EQ from our notes to the players' as
+  intuition (how uniform, Hz or harmonic number, mf vs ff, Mozart re-rendered: the user's experiment);
+  1, the low register's impedance against measured oboes (3D only if a gap is left); 2, a reed law fitted
+  to the inverted players' flow; 3, a player who keeps the reed from slamming.
+
 ## Status (2026-12-04, later): the reed alone, aimed at the edge: it's the fold, not the reed
 
 `scripts/woodwind/oboe_reed_edge.py` / `oboe_reed_edge_cone.py` -> `reports/woodwind/oboe_edge/README.md` (every table,
