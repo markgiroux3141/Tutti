@@ -224,21 +224,11 @@ class Release:
     energy_j: float
 
 
-def pluck(
-    s: HarpString,
-    p: Pluck = Pluck(),
-    seconds: float = 4.0,
-    fs: float = 48_000.0,
-    modes: Modes | None = None,
-    f_max_hz: float = F_MAX_HZ,
-) -> tuple[np.ndarray, Release]:
-    """The in-plane force on the board's end (N) for ``seconds`` at ``fs``, and the release.
-
-    Exact for the linear string: the slipping window is integrated per mode with the
-    exponential integrator (the force piecewise constant over 2 us), the free decay after it is
-    the modes' closed form.
-    """
-    m = modes or s.modes(min(f_max_hz, 0.45 * fs))
+def release_state(s: HarpString, p: Pluck, m: Modes) -> tuple[np.ndarray, np.ndarray, Release]:
+    """The string's modal state (displacement q, velocity v per mode, along the pull) when the
+    finger has gone (the end of the slipping phase), and the release's numbers. Exact for the
+    linear string: the slipping window is integrated per mode with the exponential integrator
+    (the force piecewise constant over 2 us)."""
     x_p = p.position * s.length_m
     sw = m.spread_weights(x_p, p.width_m)  # s_n
     mass = m.modal_mass_kg
@@ -267,13 +257,31 @@ def pluck(
         q_new = qe + e * (d * (c + sg / wd * sn) + v / wd * sn)
         v_new = e * (v * (c - sg / wd * sn) - d * (w**2 / wd) * sn)
         q, v = q_new, v_new
+    return q, v, release
+
+
+def pluck(
+    s: HarpString,
+    p: Pluck = Pluck(),
+    seconds: float = 4.0,
+    fs: float = 48_000.0,
+    modes: Modes | None = None,
+    f_max_hz: float = F_MAX_HZ,
+) -> tuple[np.ndarray, Release]:
+    """The in-plane force on the board's end (N) for ``seconds`` at ``fs``, and the release.
+
+    Exact for the linear string: ``release_state`` then the modes' closed-form free decay.
+    """
+    m = modes or s.modes(min(f_max_hz, 0.45 * fs))
+    q, v, release = release_state(s, p, m)
+    sg, wd = m.sigma, m.omega_d
     # the free decay from the release: complex amplitude a_n of q = Re(a e^{(-sg + i wd) t})
     a = q - 1j * (v + sg * q) / wd
     n_out = int(round(seconds * fs))
     t = np.arange(n_out) / fs
     gain = m.bridge_force_gain() * math.cos(math.radians(p.angle_deg))  # the in-plane share
     out = np.zeros(n_out)
-    chunk = max(1, int(4_000_000 // max(len(w), 1)))
+    chunk = max(1, int(4_000_000 // max(len(sg), 1)))
     for lo in range(0, n_out, chunk):
         tt = t[lo : lo + chunk]
         z = np.exp(np.outer(-sg + 1j * wd, tt))  # (modes, time)

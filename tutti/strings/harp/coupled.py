@@ -1,0 +1,675 @@
+"""The harp's 47 strings joined to its body: the coupled modes (HP3 of docs/strings/HARP_PLAN.md).
+
+**The engine** (the user's choice, 2026-12-04, over the plan's per-sample Udwadia-Kalaba: that
+costs 8-16 s per second of audio for the whole harp in numpy, and its truncated free-end strings
+play ~20 %/N sharp, wider than the sympathetic modes' spacing). The harp is linear apart from its
+contacts, and the body's impedance at the attachments is ~1000 x the strings', so the coupling
+is weak: each string mode keeps its identity except where another string's mode sits within the
+coupling of it. So:
+
+- every string mode of every string, both polarizations, is an *item*: its own complex
+  frequency s = -sigma + j omega (HP1's losses), its end force per unit modal displacement
+  g = T k + E I k^3, its modal mass M;
+- the body (HP2) is seen through its admittance between *ports*: per string, the in-plane
+  polarization's end moves the board along its normal by cos(theta) (theta the string's angle to
+  the board: Woodhouse 2023 Eq. 10), the sideways one turns the board across the rib through the
+  eyelet's lever (``body.eyelet_lever_m``);
+- items a, b couple by (in coordinates scaled by sqrt(M))
+
+      Delta_ab = -g_a g_b Y_pa,pb(w) / (2 w^2 sqrt(M_a M_b))
+
+  (the weak-coupling result of Gough 1981 / Weinreich 1977, for a pinned string on a moving
+  support: a mass-like support raises the frequency, a resistive one adds decay; the diagonal is
+  HP2's ``body_sigma`` with the frequency shift added);
+- items within the window whose coupling is strong against their detuning (> ``STRONG``) are
+  joined into clusters and solved exactly; weaker links (> ``WEAK``) are added to first order
+  (the tails of each mode on its neighbours) and second order (their shift of its frequency).
+
+Each coupled mode is then a damped sinusoid with a shape over the items; rendering is a modal
+sum of the strings' end forces into the body (``body.BodyModes.pressure_ports``). Sympathetic
+strings come out: a mode of string 31 that sits near string 38's second partial is shared by
+both. The body's own modes are not perturbed by the strings here (the strings' axial springs are
+in the body already; their transverse loading of a body mode is second order).
+
+**Contacts** are switches between mode sets with the state carried over: a damped (stopped)
+string is the same items with the hand's loss added (``HAND_SIGMA``), and the state in item
+coordinates is re-projected onto the new coupled modes. Discs (HP5) and the hands (HP6) are the
+same mechanism.
+
+**The axial force** (phantom partials): the plucked strings' transverse motion drives their
+longitudinal modes (Woodhouse 2023 Eq. 14, after Bank & Sujbert 2005), whose force at the board
+end pushes the board along the string, its normal share sin(theta). Woodhouse's finding for the
+harp is kept: the squared-slope term of his Eq. 15 is dropped (a clamped end), which matched his
+measurements and the pinned one did not.
+
+The check of the engine is ``lagrange_reference``: the same strings and body joined exactly (the
+constraint eliminated from the Lagrangian of Craig-Bampton strings, a full complex eigen-solution;
+no weak-coupling approximation).
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, replace
+from functools import cache
+
+import numpy as np
+import scipy.sparse as sp
+from scipy import linalg
+from scipy.sparse.csgraph import connected_components
+
+from tutti.strings.harp import body as hb
+from tutti.strings.harp import strings as hs
+
+WINDOW_HZ = 10.0  # pairs of items further apart than this are not coupled
+STRONG = 0.1  # |Delta_ab| / |detuning| above this: solved exactly in a cluster
+WEAK = 1e-3  # above this: first and second order; below: dropped (-60 dB)
+HAND_SIGMA = 30.0
+"""A damping hand's decay rate on every mode of the string (1/s; 60 dB in 0.23 s). Provisional:
+model knowledge (a palm laid on the strings stops them within a few tenths of a second); the
+hands proper are HP6."""
+
+AXIAL_SHARE = 1e-3  # the axial force is computed for strings with this share of the energy
+
+IN_PLANE, SIDEWAYS = 0, 1
+_BODY = hb.Options()  # HP2's body
+
+
+@dataclass(frozen=True)
+class Tuning:
+    """Offsets from the config's flat tuning, in cents, by string label."""
+
+    cents: tuple[tuple[str, float], ...] = ()
+
+    def string(self, label: str) -> hs.HarpString:
+        s = hs.string(label)
+        c = dict(self.cents).get(label, 0.0)
+        return replace(s, frequency_hz=s.frequency_hz * 2.0 ** (c / 1200.0)) if c else s
+
+
+def cents_for_partial(label: str, n: int, f_hz: float) -> float:
+    """The tuning (cents from the config's) that puts string ``label``'s n-th partial at ``f_hz``,
+    its stiffness included."""
+    s = hs.string(label)
+    f1 = f_hz / n
+    for _ in range(6):
+        f1 *= f_hz / float(replace(s, frequency_hz=f1).mode_hz(n))
+    return 1200.0 * math.log2(f1 / s.frequency_hz)
+
+
+def labels() -> list[str]:
+    return [s["label"] for s in hs.load()["strings"]]
+
+
+# --- the items and the ports -------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Items:
+    """Every string mode of every polarization (index a), in string order then polarization."""
+
+    string: np.ndarray  # 0 (string 00) ... 46 (string 45)
+    pol: np.ndarray  # IN_PLANE or SIDEWAYS
+    n: np.ndarray  # the mode number
+    omega: np.ndarray
+    sigma: np.ndarray  # the string's own loss (and a hand's, if damped)
+    gain: np.ndarray  # g = T k + E I k^3, N per m of modal displacement
+    mass: np.ndarray  # mu L / 2
+
+    @property
+    def port(self) -> np.ndarray:
+        return 2 * self.string + self.pol
+
+    def of(self, string: int, pol: int | None = None) -> np.ndarray:
+        sel = self.string == string
+        if pol is not None:
+            sel &= self.pol == pol
+        return np.nonzero(sel)[0]
+
+
+@cache
+def _string_modes(tuning: Tuning, label: str) -> hs.Modes:
+    return tuning.string(label).modes()
+
+
+def items(tuning: Tuning, damped: frozenset, only: frozenset | None) -> Items:
+    cols = {k: [] for k in ("string", "pol", "n", "omega", "sigma", "gain", "mass")}
+    for i, lab in enumerate(labels()):
+        if only is not None and lab not in only:
+            continue
+        m = _string_modes(tuning, lab)
+        sig = m.sigma + (HAND_SIGMA if lab in damped else 0.0)
+        for pol in (IN_PLANE, SIDEWAYS):
+            k = m.n.size
+            cols["string"].append(np.full(k, i))
+            cols["pol"].append(np.full(k, pol))
+            cols["n"].append(m.n)
+            cols["omega"].append(m.omega)
+            cols["sigma"].append(sig)
+            cols["gain"].append(m.bridge_force_gain())
+            cols["mass"].append(np.full(k, m.modal_mass_kg))
+    return Items(**{k: np.concatenate(v) for k, v in cols.items()})
+
+
+def ports(b: hb.BodyModes) -> np.ndarray:
+    """(94, n_modes): row 2 i the in-plane end of string i on the board's normal, cos(theta)
+    times the board's shape there; row 2 i + 1 its sideways end, the eyelet's lever times the
+    board's slope across the rib."""
+    cos_t = np.array([math.cos(math.radians(s["angle_deg"])) for s in hs.load()["strings"]])
+    lever = hb.eyelet_lever_m()
+    out = np.empty((2 * cos_t.size, b.f_hz.size))
+    out[0::2] = (b.phi_strings * cos_t[None, :]).T
+    out[1::2] = (b.slope_strings * lever[None, :]).T
+    return out
+
+
+def axial_ports(b: hb.BodyModes) -> np.ndarray:
+    """(47, n_modes): each string's axial force on the board's normal: sin(theta) times the
+    board's shape there."""
+    sin_t = np.array([math.sin(math.radians(s["angle_deg"])) for s in hs.load()["strings"]])
+    return (b.phi_strings * sin_t[None, :]).T
+
+
+def _y(b: hb.BodyModes, f_hz: np.ndarray, ua: np.ndarray, ub: np.ndarray) -> np.ndarray:
+    """Y between port shapes ua[i] and ub[i] at f_hz[i] (row by row)."""
+    s = 2j * math.pi * f_hz
+    return s * (ua * ub / b._den(f_hz)).sum(axis=1)
+
+
+# --- the coupled modes -------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Coupled:
+    """The coupled modes: ``lam`` (N,) complex frequencies, ``right`` (N items x N modes) and
+    ``left`` (N modes x N items) their shapes, so an item-space state z(t) = R e^{lam t} L z(0)
+    (z_a = sqrt(M_a) times the analytic amplitude of item a's modal displacement)."""
+
+    items: Items
+    lam: np.ndarray
+    s_items: np.ndarray  # each item's own complex frequency with its body coupling (diagonal)
+    right: sp.csc_matrix
+    left: sp.csr_matrix
+    port_shapes: np.ndarray
+    body: hb.BodyModes
+    tuning: Tuning
+    damped: frozenset
+    info: dict
+
+    def end_force(self) -> sp.csr_matrix:
+        """(94 ports x N modes): each port's end force per unit modal amplitude."""
+        it = self.items
+        g = sp.csr_matrix(
+            (it.gain / np.sqrt(it.mass), (it.port, np.arange(it.n.size))),
+            shape=(self.port_shapes.shape[0], it.n.size),
+        )
+        return (g @ self.right).tocsr()
+
+
+@cache
+def coupled(
+    tuning: Tuning = Tuning(),
+    damped: frozenset = frozenset(),
+    only: frozenset | None = None,
+    body_opt: hb.Options = _BODY,
+) -> Coupled:
+    """The coupled modes of the strings (all, or ``only`` these labels) on HP2's body (its
+    ``Options``), with the strings in ``damped`` held by a hand."""
+    b = hb.modes(None, hb.Setup(), 0, body_opt)
+    it = items(tuning, damped, only)
+    pshape = ports(b)
+    n_items = it.n.size
+    w = it.omega
+    f = w / (2 * math.pi)
+    u = pshape[it.port]  # (N, n_body)
+    scale = it.gain / np.sqrt(it.mass)
+    s_own = -it.sigma + 1j * np.sqrt(np.maximum(w * w - it.sigma**2, 0.0))
+    d_self = np.empty(n_items, dtype=complex)
+    for lo in range(0, n_items, 4000):
+        sl = slice(lo, lo + 4000)
+        y = _y(b, f[sl], u[sl], u[sl])
+        d_self[sl] = -(scale[sl] ** 2) * y / (2 * w[sl] ** 2)
+    s_t = s_own + d_self
+    # the pairs within the window
+    order = np.argsort(w, kind="stable")
+    ws = w[order]
+    end = np.searchsorted(ws, ws + 2 * math.pi * WINDOW_HZ, side="right")
+    counts = end - np.arange(n_items) - 1
+    pa_s = np.repeat(np.arange(n_items), counts)
+    starts = np.cumsum(counts) - counts
+    pb_s = pa_s + 1 + (np.arange(pa_s.size) - np.repeat(starts, counts))
+    pa, pb = order[pa_s], order[pb_s]
+    delta = np.empty(pa.size, dtype=complex)
+    for lo in range(0, pa.size, 6000):
+        a, c = pa[lo : lo + 6000], pb[lo : lo + 6000]
+        wbar = 0.5 * (w[a] + w[c])
+        y = _y(b, wbar / (2 * math.pi), u[a], u[c])
+        delta[lo : lo + 6000] = -scale[a] * scale[c] * y / (2 * wbar**2)
+    detune = np.abs(s_t[pa] - s_t[pb])
+    ratio = np.abs(delta) / np.maximum(detune, 1e-12)
+    strong = ratio > STRONG
+    keep = ratio > WEAK
+    pa, pb, delta, strong = pa[keep], pb[keep], delta[keep], strong[keep]
+    g = sp.coo_matrix((np.ones(strong.sum()), (pa[strong], pb[strong])), shape=(n_items, n_items))
+    n_comp, comp = connected_components(g, directed=False)
+    inside = comp[pa] == comp[pb]  # pairs inside a cluster: solved exactly
+    outside = ~inside
+    # build each cluster's matrix; singletons vectorised
+    size = np.bincount(comp, minlength=n_comp)
+    lam = s_t.copy()
+    r_rows, r_cols, r_vals = [], [], []
+    l_rows, l_cols, l_vals = [], [], []
+    # the weak links across clusters, both directions: (member a, outsider o, Delta)
+    oa = np.concatenate([pa[outside], pb[outside]])
+    oo = np.concatenate([pb[outside], pa[outside]])
+    od = np.concatenate([delta[outside], delta[outside]])
+    single = size[comp] == 1
+    # singletons: second-order shift, then first-order tails
+    s_mask = single[oa]
+    shift = np.zeros(n_items, dtype=complex)
+    np.add.at(shift, oa[s_mask], od[s_mask] ** 2 / (s_t[oa[s_mask]] - s_t[oo[s_mask]]))
+    lam[single] = s_t[single] + shift[single]
+    idx = np.nonzero(single)[0]
+    r_rows.append(idx)
+    r_cols.append(idx)
+    r_vals.append(np.ones(idx.size, dtype=complex))
+    l_rows.append(idx)
+    l_cols.append(idx)
+    l_vals.append(np.ones(idx.size, dtype=complex))
+    a_s, o_s, d_s = oa[s_mask], oo[s_mask], od[s_mask]
+    tail = d_s / (lam[a_s] - s_t[o_s])
+    r_rows.append(o_s)
+    r_cols.append(a_s)
+    r_vals.append(tail)
+    l_rows.append(a_s)
+    l_cols.append(o_s)
+    l_vals.append(tail)
+    # clusters
+    multi = np.nonzero(size > 1)[0]
+    members = {c: np.nonzero(comp == c)[0] for c in multi}
+    in_pairs = {c: [] for c in multi}
+    for k in np.nonzero(inside)[0]:
+        c = comp[pa[k]]
+        if c in in_pairs:
+            in_pairs[c].append(k)
+    out_by = {c: [] for c in multi}
+    for k in np.nonzero(~s_mask)[0]:
+        out_by[comp[oa[k]]].append(k)
+    largest = 0
+    for c in multi:
+        mem = members[c]
+        largest = max(largest, mem.size)
+        pos = {a: i for i, a in enumerate(mem)}
+        mat = np.diag(s_t[mem]).astype(complex)
+        for k in in_pairs[c]:
+            i, j = pos[pa[k]], pos[pb[k]]
+            mat[i, j] += delta[k]
+            mat[j, i] += delta[k]
+        links = out_by[c]
+        centre = np.mean(s_t[mem])
+        if links:  # second order through the outsiders (Lowdin partitioning)
+            la, lo_, ld = oa[links], oo[links], od[links]
+            outs = np.unique(lo_)
+            cpl = np.zeros((mem.size, outs.size), dtype=complex)
+            opos = {o: i for i, o in enumerate(outs)}
+            for a_, o_, d_ in zip(la, lo_, ld, strict=True):
+                cpl[pos[a_], opos[o_]] += d_
+            mat += (cpl / (centre - s_t[outs])[None, :]) @ cpl.T
+        ev, vr = linalg.eig(mat)
+        vl = linalg.inv(vr)
+        lam[mem] = ev
+        rr, cc = np.meshgrid(mem, mem, indexing="ij")
+        r_rows.append(rr.ravel())
+        r_cols.append(cc.ravel())
+        r_vals.append(vr.ravel())
+        l_rows.append(cc.ravel())  # left: (mode, item)
+        l_cols.append(rr.ravel())
+        l_vals.append(vl.T.ravel())
+        if links:
+            tails_r = (cpl.T @ vr) / (ev[None, :] - s_t[outs][:, None])  # (outs, modes)
+            tails_l = (vl @ cpl) / (ev[:, None] - s_t[outs][None, :])  # (modes, outs)
+            ro, co = np.meshgrid(outs, mem, indexing="ij")
+            r_rows.append(ro.ravel())
+            r_cols.append(co.ravel())
+            r_vals.append(tails_r.ravel())
+            lm, lo2 = np.meshgrid(mem, outs, indexing="ij")
+            l_rows.append(lm.ravel())
+            l_cols.append(lo2.ravel())
+            l_vals.append(tails_l.ravel())
+    right = sp.csc_matrix(
+        (np.concatenate(r_vals), (np.concatenate(r_rows), np.concatenate(r_cols))),
+        shape=(n_items, n_items),
+    )
+    left = sp.csr_matrix(
+        (np.concatenate(l_vals), (np.concatenate(l_rows), np.concatenate(l_cols))),
+        shape=(n_items, n_items),
+    )
+    bw = b.zeta * b.omega
+    info = {
+        "items": int(n_items),
+        "pairs_kept": int(pa.size),
+        "strong_pairs": int(strong.sum()),
+        "clusters": int(multi.size),
+        "largest_cluster": int(largest),
+        "max_self_coupling_per_s": float(np.max(np.abs(d_self))),
+        "smallest_body_bandwidth_per_s_below_2k5": float(np.min(bw[b.f_hz < 2500.0])),
+    }
+    return Coupled(it, lam, s_t, right, left, pshape, b, tuning, damped, info)
+
+
+# --- playing it ---------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class PluckAt:
+    t_s: float
+    label: str
+    pluck: hs.Pluck = hs.Pluck()
+
+
+@dataclass(frozen=True)
+class DampAt:
+    """From ``t_s`` on, these strings are held by a hand (the set replaces the previous one)."""
+
+    t_s: float
+    labels: frozenset
+
+
+def pluck_state(c: Coupled, label: str, p: hs.Pluck) -> np.ndarray:
+    """The item-space state (N,) a pluck leaves: HP1's release (the slip phase on the string's
+    own modes), split into the polarizations by the pull's angle from the board's plane."""
+    s = c.tuning.string(label)
+    m = _string_modes(c.tuning, label)
+    q, v, _ = hs.release_state(s, p, m)
+    a = q - 1j * (v + m.sigma * q) / m.omega_d
+    z = np.zeros(c.items.n.size, dtype=complex)
+    ang = math.radians(p.angle_deg)
+    root_m = math.sqrt(m.modal_mass_kg)
+    z[c.items.of(s.index, IN_PLANE)] = root_m * a * math.cos(ang)
+    z[c.items.of(s.index, SIDEWAYS)] = root_m * a * math.sin(ang)
+    return z
+
+
+@dataclass
+class Performance:
+    """What a list of events leaves: the port forces (94 + 47 axial, time) and the segments'
+    coupled amplitudes (for the measurements: ``components``)."""
+
+    forces: np.ndarray  # (94, n): the strings' transverse end forces at the ports
+    axial: np.ndarray  # (47, n): the axial forces (along the string)
+    segments: list  # (t0_s, t1_s, Coupled, amplitudes (N,) at t0)
+    fs: float
+
+
+def perform(
+    events: list,
+    seconds: float,
+    fs: float = 48_000.0,
+    tuning: Tuning = Tuning(),
+    axial: bool = True,
+    only: frozenset | None = None,
+    body_opt: hb.Options = _BODY,
+    render: bool = True,
+) -> Performance:
+    """Play ``events`` (``PluckAt``, ``DampAt``) for ``seconds``: piecewise between events, each
+    piece a modal sum of the current coupled modes (modes below -140 dB of the largest are not
+    rendered). ``render=False`` keeps only the pieces' amplitudes (for ``components``)."""
+    n_out = int(round(seconds * fs)) if render else 0
+    t = np.arange(n_out) / fs
+    damped: frozenset = frozenset()
+    c = coupled(tuning, damped, only, body_opt)
+    amp = np.zeros(c.items.n.size, dtype=complex)  # coupled-mode amplitudes at t0
+    t0 = 0.0
+    forces = np.zeros((c.port_shapes.shape[0], n_out))
+    ax = np.zeros((len(labels()), n_out))
+    segments = []
+    times = sorted({e.t_s for e in events} | {seconds})
+    for t1 in times:
+        if t1 > t0 and np.any(amp != 0):
+            if render:
+                _render(c, amp, t0, t1, t, forces, ax if axial else None)
+            segments.append((t0, t1, c, amp.copy()))
+        if t1 >= seconds:
+            break
+        z = c.right @ (amp * np.exp(c.lam * (t1 - t0)))  # the state in item space at t1
+        for e in (e for e in events if e.t_s == t1):
+            if isinstance(e, DampAt):
+                damped = frozenset(e.labels)
+                c = coupled(tuning, damped, only, body_opt)
+            else:
+                z = z + pluck_state(c, e.label, e.pluck)
+        amp = c.left @ z
+        t0 = t1
+    return Performance(forces, ax, segments, fs)
+
+
+def _render(c: Coupled, amp, t0, t1, t, forces, ax) -> None:
+    sel = (t >= t0) & (t < t1)
+    tt = t[sel] - t0
+    big = np.max(np.abs(amp))
+    act = np.nonzero(np.abs(amp) > 1e-7 * big)[0]
+    q = c.end_force()[:, act].tocsr()
+    coef = q.multiply(amp[act][None, :]).tocsr()  # (ports, active modes)
+    lam = c.lam[act]
+    rows = np.nonzero(np.asarray(abs(coef).sum(axis=1)).ravel())[0]
+    dense = coef[rows].toarray()
+    seg = forces[:, sel]
+    chunk = max(1, int(8_000_000 // max(act.size, 1)))
+    for lo in range(0, tt.size, chunk):
+        z = np.exp(np.outer(lam, tt[lo : lo + chunk]))
+        seg[rows, lo : lo + chunk] += np.real(dense @ z)
+    forces[:, sel] = seg
+    if ax is not None:
+        _axial(c, amp, sel, tt, ax)
+
+
+def _axial(c: Coupled, amp, sel, tt, ax) -> None:
+    """The axial force at the board end of each sounding string (Woodhouse 2023 Eqs. 14-15, his
+    clamped end). The transverse modes (both polarizations, each followed alone over the piece at
+    its own coupled frequency: the mixing is weak) drive the longitudinal modes j through the
+    pairs n + m = j and |n - m| = j:
+
+        y_j'' + 2 sigma_j y_j' + w_j^2 y_j = G_j = -(j pi / 4 L) (c_l^2 - c_t^2) S_j(t),
+        S_j = sum over (n, m) of k_n k_m (u_n u_m + v_n v_m)
+
+    with w_j = j pi c_l / L, c_l^2 = E A / mu, and the longitudinal loss eta_E (Woodhouse 2023
+    Sec. 2.1: every longitudinal mode loses eta_E). The end is clamped *consistently*: its slope
+    is zero, so Eq. 15's slope-squared term is absent, and the longitudinal modes' static sum,
+    which on its own rebuilds minus that term (the static solution of Eq. 14), is replaced by
+    the static uniform stretch it belongs with. So the force is
+
+        f = (E A - T) / (2 L) integral(u_z^2 + v_z^2) dz
+            + E A sum_j (j pi / L) (y_j - G_j / w_j^2)
+
+    the stretch giving 2 f_n only, the longitudinal modes' dynamic part the phantom partials with
+    Bank & Sujbert's selection rules (Woodhouse: "far too many phantom peaks" otherwise). The
+    dynamic part falls as 1 / j^2, so the sum to Nyquist converges. Transverse modes below
+    fs / 4 (their sums stay below Nyquist) and above -80 dB of the string's largest,
+    longitudinal modes below Nyquist;
+    only strings holding at least ``AXIAL_SHARE`` of the energy (the force is quadratic in the
+    motion: a sympathetic string at -20 dB gives -40 dB)."""
+    it = c.items
+    z = c.right @ amp  # the items' amplitudes at the piece's start
+    energy = np.abs(z) ** 2
+    total = energy.sum()
+    if total == 0:
+        return
+    fs = 1.0 / (tt[1] - tt[0]) if tt.size > 1 else 48_000.0
+    n_pad = 1 << int(math.ceil(math.log2(tt.size + int(0.2 * fs))))
+    om = 2 * math.pi * np.fft.rfftfreq(n_pad, 1 / fs)
+    for i, lab in enumerate(labels()):
+        mine = it.string == i
+        if not mine.any() or energy[mine].sum() < AXIAL_SHARE * total:
+            continue
+        s = c.tuning.string(lab)
+        m = _string_modes(c.tuning, lab)
+        low = m.f_hz < fs / 4
+        k = (m.n * math.pi / s.length_m)[low]
+        rows = []
+        for pol in (IN_PLANE, SIDEWAYS):
+            ids = it.of(i, pol)[low]
+            zz = z[ids] / np.sqrt(it.mass[ids])
+            if not np.any(zz):
+                continue
+            on = np.abs(k * zz) > 1e-4 * np.max(np.abs(k * zz))  # the slopes, -80 dB
+            top = int(np.nonzero(on)[0].max()) + 1
+            x = np.zeros((top, tt.size))
+            on_t = np.nonzero(on[:top])[0]
+            x[on_t] = np.real(zz[on_t][:, None] * np.exp(np.outer(c.s_items[ids[on_t]], tt)))
+            rows.append(x * k[:top, None])  # k_n x_n
+        d = s.core_diameter_m or s.diameter_m
+        ea = s.youngs_modulus_pa * math.pi * d * d / 4
+        cl2, ct2 = ea / s.mu, s.tension_n / s.mu
+        if not rows:
+            continue
+        stretch = sum(
+            np.sum(kx * kx, axis=0) for kx in rows
+        )  # sum k_n^2 x_n^2: integral u_z^2 = L / 2 this
+        f3 = np.fft.rfft((ea - s.tension_n) / 4.0 * stretch, n_pad)
+        j = 1
+        while True:
+            wj = j * math.pi * math.sqrt(cl2) / s.length_m
+            if wj > math.pi * fs:
+                break
+            sj = np.zeros(tt.size)
+            for kx in rows:
+                n_modes = kx.shape[0]
+                if j < n_modes:
+                    sj += 2.0 * np.sum(kx[:-j] * kx[j:], axis=0)  # |n - m| = j, both orders
+                if 2 <= j <= 2 * n_modes:
+                    a = np.arange(max(1, j - n_modes), min(j - 1, n_modes) + 1)  # n + m = j
+                    if a.size:
+                        sj += np.sum(kx[a - 1] * kx[j - a - 1], axis=0)
+            gj = -(j * math.pi / (4 * s.length_m)) * (cl2 - ct2) * sj
+            sigma_j = 0.5 * wj * s.eta_e
+            h = 1.0 / (wj * wj - om * om + 2j * sigma_j * om) - 1.0 / (wj * wj)  # the dynamic part
+            f3 += ea * (j * math.pi / s.length_m) * h * np.fft.rfft(gj, n_pad)
+            j += 1
+        out = np.fft.irfft(f3, n_pad)[: tt.size]
+        idx = np.nonzero(sel)[0]
+        ax[i, idx] += out
+
+
+def body_drive(
+    b: hb.BodyModes,
+    shapes: np.ndarray,
+    forces: np.ndarray,
+    fs: float,
+    out: str = "pressure",
+    at: int | str | None = None,
+) -> np.ndarray:
+    """The body's response to forces at several ports at once (exact for the linear body, as
+    ``body.drive``): ``shapes`` (P, n_modes), ``forces`` (P, n). ``out`` 'pressure' (Pa at the
+    microphone) or 'velocity' (m/s on the board's normal at ``at``)."""
+    n = forces.shape[1]
+    nfft = 1 << int(math.ceil(math.log2(n + int(4.0 * fs))))
+    spec = np.fft.rfft(forces, nfft, axis=1)
+    fr = np.fft.rfftfreq(nfft, 1 / fs)
+    h = np.zeros(fr.size, dtype=complex)
+    for lo in range(0, fr.size, 8192):
+        ff = fr[lo : lo + 8192]
+        sp_ = spec[:, lo : lo + 8192]
+        if out == "pressure":
+            h[lo : lo + 8192] = b.pressure_ports(ff, shapes, sp_)
+        else:
+            s_ = 2j * math.pi * ff
+            modal = sp_.T @ shapes  # (freqs, modes)
+            h[lo : lo + 8192] = s_ * (modal * b._shape(at)[None, :] / b._den(ff)).sum(axis=1)
+    return np.fft.irfft(h, nfft)[:n]
+
+
+def sound(perf: Performance, body: hb.BodyModes | None = None, axial: bool = True) -> np.ndarray:
+    """The provisional sound (HP2's monopoles at the microphone) of a performance."""
+    b = body or perf.segments[0][2].body
+    shapes = [ports(b)]
+    forces = [perf.forces]
+    if axial:
+        shapes.append(axial_ports(b))
+        forces.append(perf.axial)
+    shp = np.concatenate(shapes)
+    frc = np.concatenate(forces)
+    live = np.nonzero(np.any(frc != 0, axis=1))[0]
+    return body_drive(b, shp[live], frc[live], perf.fs)
+
+
+def components(perf: Performance, at_shape: np.ndarray, t_s: float) -> list[dict]:
+    """The coupled modes present at ``t_s`` in the board's normal velocity at a point (its shape
+    over the body's modes): frequency, decay rate and amplitude (m/s), strongest first, as an
+    ESPRIT analysis of a measured signal would list them (Le Carrou 2009 Table II)."""
+    for seg in perf.segments:
+        if seg[0] <= t_s < seg[1]:
+            t0, _, c, amp = seg
+            break
+    else:
+        return []
+    b = c.body
+    q = c.end_force()
+    act = np.nonzero(np.abs(amp) > 1e-9 * np.max(np.abs(amp)))[0]
+    lam = c.lam[act]
+    f = np.abs(lam.imag) / (2 * math.pi)
+    port_f = q[:, act].toarray() * amp[act][None, :]  # (ports, modes)
+    s_ = 1j * np.abs(lam.imag)
+    den = b._den(f)  # (modes, body modes)
+    modal = (port_f.T @ c.port_shapes) / den  # (modes, body modes)
+    vel = s_ * (modal * at_shape[None, :]).sum(axis=1)
+    a_t = np.abs(vel) * np.exp(lam.real * (t_s - t0))
+    order = np.argsort(-a_t)
+    return [
+        {
+            "f_hz": float(f[k]),
+            "decay_per_s": float(-lam[k].real),
+            "amp": float(a_t[k]),
+            "mode": int(act[k]),
+        }
+        for k in order
+    ]
+
+
+# --- the reference: the same strings joined exactly -----------------------------------------
+
+
+def lagrange_reference(
+    labels_: list[str], tuning: Tuning, b: hb.BodyModes, f_max_hz: float = 2000.0
+) -> np.ndarray:
+    """The complex frequencies of these strings (in-plane only) on the body, joined exactly: each
+    string is its pinned modes below ``f_max_hz`` plus its end's static shape w (1 - z / L)
+    (Craig-Bampton), the end tied to the board (w = cos(theta) times the board's shape there),
+    the constraint eliminated from the Lagrangian, and the damped system solved in full
+    (state-space eig). No weak-coupling approximation: the check of ``coupled``."""
+    nb = b.f_hz.size
+    cos_t = {s["label"]: math.cos(math.radians(s["angle_deg"])) for s in hs.load()["strings"]}
+    blocks = []
+    for lab in labels_:
+        s = tuning.string(lab)
+        m = _string_modes(tuning, lab)
+        keep = m.f_hz < f_max_hz
+        blocks.append(
+            (s, m.n[keep], m.omega[keep], m.sigma[keep], cos_t[lab] * b.phi_strings[:, s.index])
+        )
+    n_dof = nb + sum(x[1].size for x in blocks)
+    mm = np.zeros((n_dof, n_dof))
+    kk = np.zeros((n_dof, n_dof))
+    cc = np.zeros((n_dof, n_dof))
+    mm[:nb, :nb] = np.eye(nb)
+    kk[:nb, :nb] = np.diag(b.omega**2)
+    cc[:nb, :nb] = np.diag(2 * b.zeta * b.omega)
+    pos = nb
+    for s, n, w, sig, a in blocks:
+        mu, big_l, t = s.mu, s.length_m, s.tension_n
+        mn = mu * big_l / 2
+        sl = slice(pos, pos + n.size)
+        mm[sl, sl] = np.diag(np.full(n.size, mn))
+        kk[sl, sl] = np.diag(mn * w * w)
+        cc[sl, sl] = np.diag(2 * sig * mn)
+        # the end's static shape: kinetic mu L / 3 w'^2 and mu L / (n pi) w' x_n',
+        # potential T / L w^2
+        coup = mu * big_l / (n * math.pi)
+        mm[:nb, :nb] += mu * big_l / 3 * np.outer(a, a)
+        mm[:nb, sl] += np.outer(a, coup)
+        mm[sl, :nb] += np.outer(coup, a)
+        kk[:nb, :nb] += t / big_l * np.outer(a, a)
+        pos += n.size
+    minv = linalg.inv(mm)
+    state = np.block([[np.zeros((n_dof, n_dof)), np.eye(n_dof)], [-minv @ kk, -minv @ cc]])
+    ev = linalg.eigvals(state)
+    return ev[ev.imag > 0]

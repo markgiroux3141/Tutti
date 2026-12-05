@@ -251,15 +251,15 @@
    "rib_stiffness_scale": 1.0,
    "loss_scale": 1.0,
    "holes_area_scale": 1.0,
-   "end_correction": 1.3832,
-   "extra_loss": 0.03531,
+   "end_correction": 1.3804,
+   "extra_loss": 0.03883,
    "whole_body_mass_kg": [
-    4.81,
-    3.68,
-    19.2,
+    4.79,
+    3.67,
+    19.11,
     0.8
    ],
-   "edge_rotation_n_rad": 1358.5,
+   "edge_rotation_n_rad": 590.6,
    "box_compliance_scale": 1.25,
    "source": {
     "thickness_scale": "the replica: Bell 1988 thesis (hdl.handle.net/10023/2768) sect. 2.3 and Fig. 2.4 (the Salvi 'Orchestra'; provisional: Salvi construction applied to the Camac)",
@@ -268,10 +268,10 @@
     "rib_stiffness_scale": "the replica: Le Carrou's equivalent beam",
     "loss_scale": "the replica: Gunji, Obataya & Aoyama, J Wood Sci 58, 322-326 (2012), Table 1 (Sitka spruce, harp soundboard stock)",
     "holes_area_scale": "the replica: Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp Table I",
-    "end_correction": "design: optimized (scripts/strings/harp_body_fit.py, 2026-12-04: with the edges, to Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp's T1 152.2 / A0 168.5 Hz; bounded to 1.2-1.7, unflanged to flanged both ends, Kinsler et al.: L' = L + beta a, a = sqrt(A / pi); started at 1.7)",
-    "extra_loss": "design: optimized (harp_body_fit.py: T1's damping, 2.3 %, Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp Fig. 4; the mounting, the shell and the paper-damped strings' share, added in proportion to each mode's strain energy in the structure)",
+    "end_correction": "design: optimized (scripts/strings/harp_body_fit.py, 2026-12-04, refitted at HP3 with the strings' axial springs: with the edges, to Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp's T1 152.2 / A0 168.5 Hz; bounded to 1.2-1.7, unflanged to flanged both ends, Kinsler et al.: L' = L + beta a, a = sqrt(A / pi); started at 1.7)",
+    "extra_loss": "design: optimized (harp_body_fit.py: T1's damping, 2.3 %, Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp Fig. 4; the mounting, the shell and the paper-damped strings' share, added in proportion to each mode's strain energy in the wood (not in the strings' axial springs, which lose their own eta_E))",
     "whole_body_mass_kg": "design: optimized (harp_body_fit.py: each to its own peak in Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp Fig. 3, digitized; the torsion mode's (0.8 kg) only means something with point 34's 1 cm offset)",
-    "edge_rotation_n_rad": "design: optimized (harp_body_fit.py: with the end correction, to T1 / A0). Clamped (the replica, Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp's 'quasi-clamped plate') put the board's first mode at 268 Hz in vacuo, T1 out of reach without thinning the board below every source's 10 -> 3 mm; the edge yields (the box moved 'the same order of magnitude' as the board, p. 563). N m / rad per metre",
+    "edge_rotation_n_rad": "design: optimized (harp_body_fit.py: with the end correction, to T1 / A0; refitted at HP3 with the strings' axial springs on the board (Woodhouse 2023 Eq. 11), which carry part of what the edges carried: 1358.5 -> 590.6). Clamped (the replica, Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp's 'quasi-clamped plate') put the board's first mode at 268 Hz in vacuo, T1 out of reach without thinning the board below every source's 10 -> 3 mm; the edge yields (the box moved 'the same order of magnitude' as the board, p. 563). N m / rad per metre",
     "box_compliance_scale": "design: optimized (a scan of 1 / 1.25 / 1.5 / 2 in harp_body_fit's development: the smallest with T1 and A0 within 3 % and the end correction inside 1.2-1.7; at 1.0 the best is 146.9 / 176.0 Hz). Replaces the replica: rigid walls (the shell's own yielding, which Le Carrou, Gautier & Foltete, JASA 121(1), 559-567 (2007), this harp p. 563 saw: 'displacements of the soundbox have the same order of magnitude as those of the soundboard', is not modelled)"
    }
   }

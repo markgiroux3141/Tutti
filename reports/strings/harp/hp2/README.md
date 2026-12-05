@@ -19,6 +19,10 @@ The WAVs and spectrograms are git-ignored; `listen/manifest.json` is tracked.
   harp spruce across the board with a 1 mm veneer along it. The rib is Le Carrou's measured
   equivalent beam less the plate's share, tapered like Bell's straining bar. Bell's two harmonic
   bars stiffen it. The ends are clamped; the long edges are pinned with a rotational spring.
+- **The strings' axial springs** (added at HP3, the user's choice, 2026-12-04): each string's
+  longitudinal stiffness EA sin^2(theta) / L at its attachment (Woodhouse 2023 Eq. 11; 627 kN/m
+  in all), losing its eta_E. Without them and unfitted, T1 / A0 sit 2.5 % lower. Le Carrou measured
+  with the strings on, so the replica has them, and the edge spring was refitted.
 - **The air**: the box as a 1-D horn (70 cells, the board's volume per cell is the coupling) and
   the five holes as masses of air. One symmetric K, M; 290 DOFs, solved in 0.24 s.
 - **The whole-body modes** 1, 2, 3 and 5 (54.8, 80.9, 123.4, 161.9 Hz), put in as measured: Le Carrou
@@ -38,13 +42,15 @@ The WAVs and spectrograms are git-ignored; `listen/manifest.json` is tracked.
 
 ### Fitted values (`config/strings/harp/atlantide.json` `body.free`, each `design: optimized (...)`)
 
+Refitted at HP3 with the strings' axial springs on (the first fit's value in brackets).
+
 | Value | Fit | To |
 |---|---|---|
-| `edge_rotation_n_rad` | 1358 N/rad | T1 152.2 / A0 168.5 Hz, with `end_correction` |
+| `edge_rotation_n_rad` | 591 N/rad (1358) | T1 152.2 / A0 168.5 Hz, with `end_correction` |
 | `end_correction` | 1.38 (the holes' L' = wall + 1.38 r) | the same (bounded 1.2-1.7, the flanged-to-unflanged range) |
 | `box_compliance_scale` | 1.25 | a grid scan of T1 / A0 / the closed-hole shift (the shell yields; a 3-value fit flipped labels) |
-| `extra_loss` | 0.035 | T1's damping, 2.3 % |
-| `whole_body_mass_kg` | 4.8, 3.7, 19.2, 0.8 | modes 1, 2, 3, 5 at their own peaks in Fig. 3 |
+| `extra_loss` | 0.0388 (0.0353) | T1's damping, 2.3 % (on the wood's strain only) |
+| `whole_body_mass_kg` | 4.8, 3.7, 19.1, 0.8 | modes 1, 2, 3, 5 at their own peaks in Fig. 3 |
 
 Everything else is the replica: thickness, taper, holes' area, cross-grain stiffness, the rib and
 the loss scales all stay 1.
@@ -66,14 +72,14 @@ the loss scales all stay 1.
 
 | Check | Model | Measured | |
 |---|---|---|---|
-| T1 | 149.1 Hz, 2.30 % | 152.2 Hz, 2.3 % (fitted) | -2.0 % ✓ |
-| A0 | 172.8 Hz, 2.63 % | 168.5 Hz, 1.4 % | +2.6 %, damping 1.9x ✓ |
+| T1 | 149.4 Hz, 2.30 % | 152.2 Hz, 2.3 % (fitted) | -1.9 % ✓ |
+| A0 | 172.4 Hz, 2.62 % | 168.5 Hz, 1.4 % | +2.3 %, damping 1.9x ✓ |
 | Modes 1, 2, 3, 5 | as measured | 54.8, 80.9, 123.4, 161.9 Hz | put in |
-| Holes vs the board (Le Carrou Sec. IV) | holes 2-5 together, hole 1 ~0; T1 in phase, A0 out of phase | the same | ✓ |
-| Fig. 3 mobility, 30-181 Hz | rms 5.0 dB (max 12.3 at 135 Hz) | | ✓ (<= 6 dB) |
-| Fig. 3, 181-300 Hz | rms 14 dB, 10-23 dB low at 200-210 and 300 Hz | | ✗ (below) |
-| Table II, A0 | 2 x 200 g -4.8 Hz; chimney -3.8 Hz | -3.5; -3 | ✓ (within 2 Hz) |
-| Table II, T1 | 2 x 200 g -7.9 Hz; chimney -4.3; holes closed +15.6 | -5; -1.5; +2.5 | ✗ xfail (below) |
+| Holes vs the board (Le Carrou Sec. IV) | holes 3-5 together, holes 1-2 under 1 % of hole 5; T1 in phase, A0 out of phase | holes 2-5 together, hole 1 negligible | ✓ (hole 2 weaker than measured) |
+| Fig. 3 mobility, 30-181 Hz | rms 5.3 dB (max 13.7) | | ✓ (<= 6 dB) |
+| Fig. 3, 181-300 Hz | rms 15 dB, 10-23 dB low at 200-210 and 300 Hz | | ✗ (below) |
+| Table II, A0 | 2 x 200 g -4.2 Hz; chimney -3.9 Hz | -3.5; -3 | ✓ (within 2 Hz) |
+| Table II, T1 | 2 x 200 g -7.3 Hz; chimney -4.2; holes closed +16.0 | -5; -1.5; +2.5 | ✗ xfail (below) |
 | Bell Fig. 7.22's shape | correlation -0.11, slope 0.0 dB / string | slope -0.86 dB / string | ✗ xfail (below) |
 | The air alone vs a lumped Helmholtz | -0.1 % in the lumped limit; -26 % at the real holes | | the box is a horn |
 | Passivity, reciprocity, linearity | Re Y >= 0, Y_23,34 = Y_34,23, exact | | ✓ |
@@ -115,10 +121,10 @@ The replica's step is the middle one of each ladder.
 
 | | Model | Real |
 |---|---|---|
-| Knock centroid | 172-378 Hz | 454 Hz |
-| Knock, 2-5 kHz share | -30 to -37 dB | -18 dB |
+| Knock centroid | 173-351 Hz | 454 Hz |
+| Knock, 2-5 kHz share | -30 to -38 dB | -18 dB |
 | String 30, centroid | 141 Hz (rigid: 145) | VCSL C3: 371 Hz |
-| String 30, T60 partials 1-6 (s) | 17, 22, 19, 14, 8.0, 8.5 (rigid: 37, 26, 20, 15, 11, 8.7) | 11, 12, 3.5, 4.3, 6.4, 4.4 |
+| String 30, T60 partials 1-6 (s) | 18, 22, 19, 14, 8.0, 8.5 (rigid: 37, 26, 20, 15, 11, 8.7) | 11, 12, 3.5, 4.3, 6.4, 4.4 |
 
 So the body works the right way: it shortens the decays, and the ladders move T1 and A0 as they
 should. But the result is still **too dark and too long-ringing**:

@@ -32,6 +32,12 @@ symmetric:
 (a the board's Ritz coefficients, B_k a its outward volume over cell k, X the volume moved
 between cells, H out through the holes.)
 
+**The strings' axial springs**: each string pulls on the board at an angle theta, so the board's
+normal motion stretches it, and its longitudinal stiffness EA / L loads the board with
+EA sin^2(theta) / L at its attachment (Woodhouse 2023, Eq. 11, quasi-static: below each string's
+first longitudinal mode), losing the string's eta_E (his Sec. 2.1). Le Carrou measured with the
+strings on, so they belong in the replica (``Setup.strings_axial``).
+
 **The whole-body modes** 1-3 and 5 (the box on the neck and the pillar, and its pitching about
 the centre line; Le Carrou 2007 calls them global motions, no volume change) are put in as
 measured, with shapes along the board read from Le Carrou 2007's Fig. 4 (``config``); their
@@ -47,7 +53,9 @@ Modal (real modes, proportional per mode); the complex modes of the coupling are
 their spacing, mass at each string and volume from the Ritz model's top band.
 
 Outputs: each mode's frequency, damping, mass-normalised shape at the strings and named points,
-and its net outward volume (for the provisional sound: a monopole, HP4 does the radiation).
+its slope across the board at the strings (the rib's turn, which the strings' sideways
+polarization drives through the eyelet's lever, HP3), and its net outward volume (for the
+provisional sound: a monopole, HP4 does the radiation).
 """
 
 from __future__ import annotations
@@ -113,6 +121,7 @@ class Setup:
     masses: tuple[tuple[float, float, float], ...] = ()  # (x_m, y_m, kg) on the board
     holes_closed: bool = False
     chimney_m: float = 0.0  # a chimney this tall on hole 5 (the bottom one)
+    strings_axial: bool = True  # the strings' longitudinal stiffness on the board (Woodhouse 2023)
 
 
 TABLE_II_MASSES = ((0.40, 0.06, 0.2), (0.40, -0.06, 0.2))
@@ -353,6 +362,30 @@ def _rib(geo: Geometry, free: Free, xq: np.ndarray, wxq: np.ndarray):
 
 
 @cache
+def string_axial_stiffness() -> tuple[np.ndarray, np.ndarray]:
+    """Each string's longitudinal stiffness on the board's normal, EA sin^2(theta) / L (N/m), and
+    its loss factor eta_E (Woodhouse 2023 Sec. 2.1: the longitudinal modes lose eta_E). A wound
+    string's EA is its core's (the wrap carries no load: the config's assumption for E I too)."""
+    ks, eta = [], []
+    for st in hs.load()["strings"]:
+        h = hs.string(st["label"])
+        d = h.core_diameter_m or h.diameter_m
+        ea = h.youngs_modulus_pa * math.pi * d * d / 4
+        ks.append(ea * math.sin(math.radians(h.angle_deg)) ** 2 / h.length_m)
+        eta.append(h.eta_e)
+    return np.array(ks), np.array(eta)
+
+
+def eyelet_lever_m() -> np.ndarray:
+    """How far each string's eyelet (the board's top face) sits above the axis the board turns
+    about across the rib: half the board's thickness (Kirchhoff kinematics: a section turns about
+    its mid-plane, so a point at height z moves sideways by z times the turn). Provisional: model
+    knowledge; the eyelet's own height above the face is ignored."""
+    geo = geometry(Free.from_config())
+    return 0.5 * geo.thickness(_string_points())
+
+
+@cache
 def system(
     free: Free, setup: Setup = Setup(), nx: int = 24, ny: int = 9, n_cells: int = 70
 ) -> System:
@@ -410,7 +443,14 @@ def system(
         for side in (-1.0, 1.0):
             eb = basis_at(geo, nx, ny, xq, side * bq, pin)
             k_edge += quad(eb.fy, eb.fy, ds * free.edge_rotation_n_rad)
-    k_board = k11 + k22 + k12 + k66 + k_rib + k_bar + k_edge
+    k_str = np.zeros((nb, nb))
+    k_str_eta = np.zeros((nb, nb))
+    if setup.strings_axial:
+        ks, eta = string_axial_stiffness()
+        sb = basis_at(geo, nx, ny, _string_points(), np.zeros(ks.size), pin).f
+        k_str = (sb * ks[None, :]) @ sb.T
+        k_str_eta = (sb * (ks * eta)[None, :]) @ sb.T
+    k_board = k11 + k22 + k12 + k66 + k_rib + k_bar + k_edge + k_str
     loss = hs.load()["body"]["wood"]
     k_parts = {
         "plate_along": (k11, None, k11_eta),
@@ -420,6 +460,7 @@ def system(
         "rib": (k_rib, r["loss"] * free.loss_scale, None),
         "bars": (k_bar, loss["loss_grain"] * free.loss_scale, None),
         "edges": (k_edge, loss["loss_cross"] * free.loss_scale, None),
+        "strings_axial": (k_str, None, k_str_eta),
     }
     # the board's outward volume over each air cell
     vol_board = np.zeros((n_cells, nb))
@@ -523,6 +564,7 @@ class BodyModes:
     src_pos: np.ndarray  # (n_src, 3)
     kind: np.ndarray  # 'board' (Ritz, with the air), 'whole' (measured whole-body), 'stat'
     detail: dict = field(default_factory=dict)  # per-mode diagnostics (Ritz modes only)
+    slope_strings: np.ndarray | None = None  # (n_modes, 47): dw/dy at the attachments (rad/m)
 
     @property
     def volume_m3(self) -> np.ndarray:
@@ -550,6 +592,28 @@ class BodyModes:
         d = a if drive is None else self._shape(drive)
         s = 2j * math.pi * np.asarray(f_hz, dtype=float)
         return s * ((a * d)[None, :] / self._den(f_hz)).sum(axis=1)
+
+    def port_admittance(self, f_hz: float, ports: np.ndarray) -> np.ndarray:
+        """The (P, P) admittance between ports at one frequency: velocity along port i per unit
+        force along port j. ``ports`` (P, n_modes): each port's displacement per unit modal
+        coordinate (a string's normal share, or its eyelet's sideways share)."""
+        s = 2j * math.pi * float(f_hz)
+        den = self._den(np.array([f_hz]))[0]
+        return s * (ports / den[None, :]) @ ports.T
+
+    def pressure_ports(
+        self, f_hz: np.ndarray, ports: np.ndarray, forces: np.ndarray, mic_m=MIC_M
+    ) -> np.ndarray:
+        """``pressure`` for several ports at once: ``forces`` (P, len(f)) the force spectrum at
+        each port, ``ports`` (P, n_modes) as in ``port_admittance``."""
+        f = np.asarray(f_hz, dtype=float)
+        s = 2j * math.pi * f
+        r = np.linalg.norm(self.src_pos - np.asarray(mic_m)[None, :], axis=1)
+        prop = np.exp(-s[:, None] * r[None, :] / C_AIR) / r[None, :]  # (freqs, n_src)
+        coef = prop @ self.src_volume.T  # (freqs, modes)
+        modal_force = forces.T @ ports  # (freqs, modes)
+        out = (coef * modal_force / self._den(f)).sum(axis=1)
+        return RHO_AIR / (4 * math.pi) * s * s * out
 
     def pressure(self, f_hz: np.ndarray, drive: int | str, mic_m=MIC_M) -> np.ndarray:
         """The provisional sound, Pa per N at ``drive``: the sources (the board's strips, the
@@ -599,9 +663,10 @@ def _damping(
     u_total = 0.5 * np.einsum("im,ij,jm->m", phi, sys_.k, phi)
     eta_num = np.zeros(phi.shape[1])
     u_struct = np.zeros(phi.shape[1])
-    for kmat, eta, keta in sys_.k_parts.values():
+    for name, (kmat, eta, keta) in sys_.k_parts.items():
         u = 0.5 * np.einsum("im,ij,jm->m", a, kmat, a)
-        u_struct += u
+        if name != "strings_axial":  # the extra loss is the wood's and the mounting's
+            u_struct += u
         if keta is not None:
             eta_num += 0.5 * np.einsum("im,ij,jm->m", a, keta, a)
         else:
@@ -665,8 +730,12 @@ def modes(
     py = np.array([pts[n][1] for n in names])
     allx = np.concatenate([xs, px])
     ally = np.concatenate([np.zeros_like(xs), py])
-    fb = basis_at(geo, sys_.nx, sys_.ny, allx, ally, free.pinned).f  # (nb, points)
+    bp = basis_at(geo, sys_.nx, sys_.ny, allx, ally, free.pinned)
+    fb = bp.f  # (nb, points)
     shape = phi[: sys_.n_board].T @ fb  # (modes, points)
+    slope = (
+        phi[: sys_.n_board].T @ bp.fy[:, : xs.size]
+    )  # (modes, strings): dw/dy on the centre line
     vol = (sys_.src_rows @ phi).T  # (modes, n_src)
     hole_vol = np.array([phi[r] for r in sys_.hole_rows]).T if sys_.hole_rows else None
     f = omega / (2 * math.pi)
@@ -682,12 +751,20 @@ def modes(
     }
     f_list, z_list = [f], [zeta]
     s_list, v_list = [shape], [vol]
+    d_list = [slope]
     if opt.whole_body:
         wb = cfg["whole_body_modes"]
         for fh, zt, nm, mass in zip(
             wb["f_hz"], wb["damping"], wb["shapes"], free.whole_body_mass_kg, strict=True
         ):
             sh = _whole_body_shape(nm, allx, ally, geo) / math.sqrt(mass)
+            # across the centre line only the torsion turns: (y / b) sin(pi s) -> sin(pi s) / b
+            dsh = (
+                np.sin(math.pi * xs / geo.length_m) / geo.half_width(xs)
+                if nm == "torsion"
+                else np.zeros(xs.size)
+            ) / math.sqrt(mass)
+            d_list.append(dsh[None, :])
             f_list.append(np.array([fh]))
             z_list.append(np.array([zt]))
             s_list.append(sh[None, :])
@@ -696,6 +773,7 @@ def modes(
     stat = _statistical(f, zeta, shape, vol, allx, opt, unit)
     if stat is not None:
         fs_, zs_, ss_, vs_ = stat
+        d_list.append(_statistical_slope(f, slope, xs, fs_, opt, unit))
         f_list.append(fs_)
         z_list.append(zs_)
         s_list.append(ss_)
@@ -705,6 +783,7 @@ def modes(
     z_all = np.concatenate(z_list)
     s_all = np.concatenate(s_list, axis=0)
     v_all = np.concatenate(v_list, axis=0)
+    d_all = np.concatenate(d_list, axis=0)
     n_s = xs.size
     order = np.argsort(f_all, kind="stable")
     return BodyModes(
@@ -716,6 +795,7 @@ def modes(
         src_pos=sys_.src_pos,
         kind=np.array(kinds)[order],
         detail=detail,
+        slope_strings=d_all[order],
     )
 
 
@@ -749,6 +829,23 @@ def _statistical(f, zeta, shape, vol, allx, opt: Options, unit: int):
     if not fr:
         return None
     return np.array(fr), np.array(zr), np.array(sr), np.array(vr)
+
+
+def _statistical_slope(
+    f: np.ndarray, slope: np.ndarray, xs: np.ndarray, f_stat: np.ndarray, opt: Options, unit: int
+) -> np.ndarray:
+    """The statistical modes' slope across the board at the strings: the Ritz top band's mean
+    square at each string, a sine along the board with its own random phase. Its own random
+    stream, so the shapes and volumes drawn by ``_statistical`` stay as they were."""
+    top = (f > opt.reach_hz / 2) & (f <= opt.reach_hz)
+    g = np.random.default_rng([unit, zlib.crc32(b"harp body slope")])
+    ms = np.mean(slope[top] ** 2, axis=0)
+    k_reach = _wavenumber_at_reach(f[top], slope[top], xs)
+    out = np.empty((f_stat.size, xs.size))
+    for i, fc in enumerate(f_stat):
+        k = k_reach * math.sqrt(fc / opt.reach_hz)
+        out[i] = np.sqrt(2 * ms) * np.sin(k * xs + g.uniform(0, 2 * math.pi))
+    return out
 
 
 def _wavenumber_at_reach(f: np.ndarray, shape: np.ndarray, allx: np.ndarray) -> float:

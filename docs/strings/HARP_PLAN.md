@@ -1,8 +1,61 @@
 # The harp: a concert pedal harp from physics, tuned by ear
 
 2026-12-04, the user's ask: the next instrument, prepared while other sessions ran. The sources are
-found and read and the references downloaded. **HP1 (one string) and HP2 (the body) are built**
+found and read and the references downloaded. **HP1 (one string), HP2 (the body) and HP3 (the
+coupled harp) are built**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
+
+## Status (2026-12-04, HP3 built)
+
+HP3 is built (not merged); read `reports/strings/harp/hp3/README.md` first.
+
+**Built:**
+- `tutti/strings/harp/coupled.py`: the 47 strings joined to the body as **coupled modes**.
+  - It includes both polarizations; the sideways one turns the board through the eyelet's lever.
+  - Stops are switches between mode sets with the state carried over (a hand's loss).
+  - The axial force (phantom partials): Woodhouse 2023, his clamped end, made consistent.
+  - The whole harp builds in ~1 s; a 4 s note renders in ~15 s.
+  - Checked against the exact constrained Lagrangian: under 0.001 Hz, about 1.5 % in decay.
+- The body now carries the strings' axial springs (Woodhouse 2023 Eq. 11). Its edge spring was
+  refitted from 1358 to 591 N/rad, and HP2's checks and listening set were re-run.
+- `scripts/strings/harp_lecarrou_2009.py` replays Le Carrou 2009 Table II.
+- `tests/strings/test_harp_coupled.py`: 11 tests + 1 documented xfail, ~18 s.
+- `scripts/strings/harp_coupled_listen.py`: the listening set.
+
+**Holds:**
+- Le Carrou's stopping experiment: which components remain in configurations 3-8 (6/6).
+- The sympathetic modes' decays (31-38: 0.22-0.25 against 0.21-0.26; 31-42 within 1.6x).
+- The order of strength in configuration 1.
+- Phantom partials: at the sums of adjacent pairs (2+3, 3+4, 4+5 by partials 5, 7, 9) and
+  quadratic in the pluck.
+- The phantoms in the bass against a real harp (VCSL's B1, string 38):
+  - the model puts them where the real harp has them;
+  - they are no stronger than the real harp's (3-13 dB below the partials at forte);
+  - in the wound strings the axial force rivals the transverse force, which is the textbook
+    tension modulation (EA / T is 250-700).
+
+**Doesn't hold:**
+- String 31's in-plane decay is 0.21 /s against 0.68 measured: HP2's mid-band body.
+- Its sideways component is invisible at Le Carrou's point A: on the centre line, where the
+  board's antisymmetric modes don't move.
+- Its 0.29 Hz polarization split is not modelled.
+- The wound strings' inharmonicity is 1.7 times the real B1's (B 9.8e-5 against 5.6e-5): their
+  bending stiffness counts the steel core as solid. That is HP1's to fix.
+
+**Found:** at exact equal temperament, octave partials sit within the coupling. For example,
+string 30 and string 37's second partial are 0.017 Hz apart, so they share a slow mode
+(0.08 /s). Le Carrou's measured harp was ~5 cents off on strings 38 and 42. A per-unit tuning
+scatter is an option for the user.
+
+**Decisions:**
+- the engine (the user's);
+- the axial springs, refitted (the user's);
+- the clamped axial force, made consistent: the quasi-static part is the uniform stretch;
+- the hand's loss is 30 /s (provisional);
+- the stop comes at 2 s (Le Carrou: "a few seconds");
+- the replay uses the measured tunings of strings 31, 38 and 42, cited to Table II.
+
+**Next:** the user listens (`reports/strings/harp/hp3/listen/`), then HP4, the radiation.
 
 ## Status (2026-12-04, end of the second session: HP2)
 
@@ -279,6 +332,15 @@ The repo has FE precedents: the Rhodes' beams, the Clavinet's strings, the Wurli
 
 ### Coupling: Udwadia-Kalaba on complex modes
 
+**Built differently at HP3 (the user's choice, 2026-12-04): coupled modes, not Udwadia-Kalaba per
+sample.** Measured: the per-sample engine costs 8-16 s per second of audio for the whole harp in
+numpy (195 s at Fabre's 1.2 MHz), and its truncated free-end strings play ~20 %/N sharp (0.2 %
+for string 31's ~100 modes, wider than the sympathetic modes' 0.2-0.4 Hz spacing). The harp's
+weak coupling (body impedance ~1000 x the strings') is solved instead as clusters of near-coincident
+string partials against the body's complex admittance (`tutti/strings/harp/coupled.py`), checked
+against the exact constrained Lagrangian. Contacts switch mode sets with the state carried over.
+What follows is the plan as written.
+
 Fabre, Le Carrou & Chomette (JASA 2023, JSV 2024; `physics/fabre_2024_*.pdf`) join a
 non-proportionally damped body's complex modes to strings by Udwadia-Kalaba constraints, on
 Central African harps. That is exactly this structure:
@@ -460,7 +522,7 @@ Each one has a done-when and a listening set; work one at a time. Offline Python
   - Listen: the body knocked at strings 10 / 20 / 30 / 40 (the "knocking" technique is real:
     `Commons harp techniques/`), and string 30 on the body against on a rigid end.
   - Ladders: board thickness, the taper, the holes' area.
-- **HP3, the coupled harp.**
+- **HP3, the coupled harp (built 2026-12-04 as coupled modes; see Status).**
   - Build: all strings on the body by Udwadia-Kalaba.
   - Done when: Le Carrou 2009 Table II's string-31 modes (both polarizations, 31-38, 31-42) come
     out within ~0.1 %, their decay rates within a factor of 2, and Woodhouse 2022's phantom

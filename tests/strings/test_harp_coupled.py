@@ -1,0 +1,185 @@
+"""HP3 of docs/strings/HARP_PLAN.md: the strings joined to the body (the coupled modes).
+
+Targeted tests (CLAUDE.md): the whole harp's coupled modes build in ~1 s; the renders here are
+one string for a few seconds. The checks that do not hold are xfail with their numbers
+(reports/strings/harp/hp3/README.md).
+"""
+
+from __future__ import annotations
+
+import math
+import sys
+
+import numpy as np
+import pytest
+from scipy.signal import find_peaks
+
+from tutti.core.common import REPO
+from tutti.strings.harp import body as hb
+from tutti.strings.harp import coupled as hc
+from tutti.strings.harp import strings as hs
+
+sys.path.insert(0, str(REPO / "scripts" / "strings"))
+import harp_lecarrou_2009 as lc  # noqa: E402
+
+LOW = hb.Options(stat_to_hz=0.0)
+
+
+@pytest.fixture(scope="module")
+def table() -> dict:
+    return lc.table()
+
+
+def test_cents_for_partial():
+    for lab, n, f in (("31", 1, 123.49), ("38", 2, 123.08), ("42", 3, 123.34)):
+        s = hc.Tuning(((lab, hc.cents_for_partial(lab, n, f)),)).string(lab)
+        assert abs(float(s.mode_hz(n)) - f) < 1e-6
+
+
+def test_engine_matches_the_exact_lagrangian():
+    """Strings 31, 38, 42 (Le Carrou's) on the body: the weak-coupling engine against the same
+    system joined exactly (Craig-Bampton strings, the constraint eliminated, full eig). Every
+    string-like root near 123 Hz within 0.002 Hz and its decay within 5 %."""
+    tun = lc.tuning()
+    only = frozenset({"31", "38", "42"})
+    c = hc.coupled(tun, frozenset(), only, LOW)
+    ref = hc.lagrange_reference(["31", "38", "42"], tun, hb.modes(None, hb.Setup(), 0, LOW))
+    near = ref[(np.abs(ref.imag / (2 * math.pi) - 123.3) < 1.0) & (-ref.real < 5.0)]
+    assert near.size == 3  # 31, 38's second partial, 42's third (the body's mode 3 is excluded)
+    eng = c.lam[c.items.pol == hc.IN_PLANE]
+    for r in near:
+        e = eng[np.argmin(np.abs(eng - r))]
+        assert abs(e.imag - r.imag) / (2 * math.pi) < 0.002
+        assert abs(e.real / r.real - 1) < 0.05
+
+
+def test_a_lone_mode_loses_what_hp2_said():
+    """Where no other string is near, a mode's body loss is HP2's one-way ``body_sigma``."""
+    c = hc.coupled()
+    s = hs.string("20")
+    m = s.modes()
+    a = c.items.of(s.index, hc.IN_PLANE)[0]
+    lost = -c.s_items[a].real - c.items.sigma[a]
+    assert abs(lost / hb.body_sigma(s, m, c.body)[0] - 1) < 1e-9
+
+
+def test_every_mode_decays():
+    c = hc.coupled()
+    assert np.all(c.lam.real < 0)
+    assert (
+        c.info["max_self_coupling_per_s"] < 0.5 * c.info["smallest_body_bandwidth_per_s_below_2k5"]
+    )
+
+
+def test_le_carrou_which_components_remain(table):
+    """Le Carrou 2009 Table II, configurations 3-8: stopping strings removes exactly the
+    components he saw go (31-38 near 123.08 Hz, 31-42 near 123.34 Hz)."""
+
+    def kinds(rows):
+        out = set()
+        for r in rows:
+            if abs(r["f_hz"] - 123.07) < 0.05:
+                out.add("31-38")
+            elif abs(r["f_hz"] - 123.34) < 0.05:
+                out.add("31-42")
+            else:
+                out.add(f"{r['f_hz']:.2f}")
+        return out
+
+    want = {
+        "3": {"31-38", "31-42"},
+        "4": set(),
+        "5": {"31-38", "31-42"},
+        "6": {"31-38", "31-42"},
+        "7": {"31-42"},
+        "8": {"31-38"},
+    }
+    for k, w in want.items():
+        assert kinds(table[k]["model"]) == w, k
+    assert {"31-38", "31-42"} <= kinds(table["1"]["model"])
+
+
+def test_le_carrou_sympathetic_decays_within_2x(table):
+    for k in ("1", "3", "5", "6", "7", "8"):
+        for r in table[k]["model"]:
+            for f_m, d_m in table[k]["measured"]:
+                if abs(r["f_hz"] - f_m) < 0.05:
+                    assert 0.5 < r["decay_per_s"] / d_m < 2.0, (k, r, f_m, d_m)
+
+
+def test_le_carrou_strongest_order(table):
+    """Configuration (1): string 31 strongest, then 31-42, then 31-38, as measured."""
+    f = [r["f_hz"] for r in table["1"]["model"]]
+    assert abs(f[0] - 123.43) < 0.05 and abs(f[1] - 123.34) < 0.05 and abs(f[2] - 123.06) < 0.05
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="string 31's in-plane decay is 0.21 /s, measured 0.68: the "
+    "body takes too little in the middle band (HP2's finding). HP3 README.",
+)
+def test_le_carrou_string_31_decay(table):
+    r = table["1"]["model"][0]
+    assert 0.5 < r["decay_per_s"] / 0.68 < 2.0
+
+
+def test_linear_and_the_axial_force_quadratic():
+    """The transverse forces are linear in the pluck (force and finger speed together), the axial
+    force quadratic (+12 dB for +6 dB)."""
+    only = frozenset({"30"})
+    i = hs.string("30").index
+    out = []
+    for f, v in ((2.5, 1.0), (5.0, 2.0)):
+        perf = hc.perform([hc.PluckAt(0.0, "30", hs.Pluck(force_n=f, speed_m_s=v))], 0.5, only=only)
+        out.append((perf.forces[2 * i], perf.axial[i]))
+    np.testing.assert_allclose(
+        out[1][0], 2 * out[0][0], rtol=1e-9, atol=1e-9 * np.max(np.abs(out[1][0]))
+    )
+    np.testing.assert_allclose(
+        out[1][1], 4 * out[0][1], rtol=1e-9, atol=1e-9 * np.max(np.abs(out[1][1]))
+    )
+
+
+def test_phantoms_are_adjacent_sums():
+    """Woodhouse 2023 / Conklin: the odd partials' phantoms are the sums of adjacent pairs (here
+    2+3, 3+4, 4+5 by string 30's partials 5, 7, 9: the strongest axial peak within 0.3 Hz of the
+    pair's sum, a few Hz below the transverse partial: inharmonicity parts them)."""
+    s = hs.string("30")
+    perf = hc.perform([hc.PluckAt(0.0, "30")], 8.0, only=frozenset({"30"}))
+    ax = perf.axial[s.index]
+    fa = np.abs(np.fft.rfft(ax * np.hanning(ax.size)))
+    fr = np.fft.rfftfreq(ax.size, 1 / perf.fs)
+    for n in (5, 7, 9):
+        a, b = (n - 1) // 2, (n + 1) // 2
+        target = float(s.mode_hz(a) + s.mode_hz(b))
+        band = (fr > float(s.mode_hz(n)) - 5) & (fr < float(s.mode_hz(n)) + 1)
+        pk, _ = find_peaks(fa[band])
+        top = fr[band][pk[np.argmax(fa[band][pk])]]
+        assert abs(top - target) < 0.3, (n, top, target)
+        assert float(s.mode_hz(n)) - target > 0.5
+
+
+def test_a_stopped_string_falls_silent():
+    s = hs.string("30")
+    perf = hc.perform(
+        [hc.PluckAt(0.0, "30"), hc.DampAt(0.5, frozenset({"30"}))],
+        1.0,
+        only=frozenset({"30"}),
+        axial=False,
+    )
+    f = perf.forces[2 * s.index]
+    fs = int(perf.fs)
+    before = np.sqrt(np.mean(f[int(0.4 * fs) : int(0.5 * fs)] ** 2))
+    after = np.sqrt(np.mean(f[int(0.9 * fs) : fs] ** 2))
+    assert 20 * math.log10(after / before) < -40.0
+
+
+def test_the_sideways_polarization_turns_the_board():
+    """The sideways ports see only the board's turn across the rib: the pitch mode (whole-body 5,
+    the board turning about its centre line) and the antisymmetric Ritz modes; the in-plane ports
+    do not see the pitch mode."""
+    b = hb.modes()
+    p = hc.ports(b)
+    pitch = np.nonzero((b.kind == "whole") & np.isclose(b.f_hz, 161.9))[0][0]
+    assert np.max(np.abs(p[0::2, pitch])) < 1e-12
+    assert np.max(np.abs(p[1::2, pitch])) > 0

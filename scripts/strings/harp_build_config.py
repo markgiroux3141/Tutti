@@ -225,10 +225,10 @@ def body() -> dict:
             "rib_stiffness_scale": 1.0,
             "loss_scale": 1.0,
             "holes_area_scale": 1.0,
-            "end_correction": 1.3832,
-            "extra_loss": 0.03531,
-            "whole_body_mass_kg": [4.81, 3.68, 19.2, 0.8],
-            "edge_rotation_n_rad": 1358.5,
+            "end_correction": 1.3804,
+            "extra_loss": 0.03883,
+            "whole_body_mass_kg": [4.79, 3.67, 19.11, 0.8],
+            "edge_rotation_n_rad": 590.6,
             "box_compliance_scale": 1.25,
             "source": {
                 "thickness_scale": f"the replica: {BELL_SB}",
@@ -237,15 +237,15 @@ def body() -> dict:
                 "rib_stiffness_scale": "the replica: Le Carrou's equivalent beam",
                 "loss_scale": f"the replica: {GUNJI}",
                 "holes_area_scale": f"the replica: {LC07} Table I",
-                "end_correction": f"design: optimized (scripts/strings/harp_body_fit.py, 2026-12-04: with the edges, "
+                "end_correction": f"design: optimized (scripts/strings/harp_body_fit.py, 2026-12-04, refitted at HP3 with the strings' axial springs: with the edges, "
                 f"to {LC07}'s T1 152.2 / A0 168.5 Hz; bounded to 1.2-1.7, unflanged to flanged both ends, Kinsler et "
                 "al.: L' = L + beta a, a = sqrt(A / pi); started at 1.7)",
                 "extra_loss": f"design: optimized (harp_body_fit.py: T1's damping, 2.3 %, {LC07} Fig. 4; the "
                 "mounting, the shell and the paper-damped strings' share, added in proportion to each mode's strain "
-                "energy in the structure)",
+                "energy in the wood (not in the strings' axial springs, which lose their own eta_E))",
                 "whole_body_mass_kg": f"design: optimized (harp_body_fit.py: each to its own peak in {LC07} Fig. 3, "
                 "digitized; the torsion mode's (0.8 kg) only means something with point 34's 1 cm offset)",
-                "edge_rotation_n_rad": f"design: optimized (harp_body_fit.py: with the end correction, to T1 / A0). "
+                "edge_rotation_n_rad": f"design: optimized (harp_body_fit.py: with the end correction, to T1 / A0; refitted at HP3 with the strings' axial springs on the board (Woodhouse 2023 Eq. 11), which carry part of what the edges carried: 1358.5 -> 590.6). "
                 f"Clamped (the replica, {LC07}'s 'quasi-clamped plate') put the board's first mode at 268 Hz in "
                 "vacuo, T1 out of reach without thinning the board below every source's 10 -> 3 mm; the edge "
                 "yields (the box moved 'the same order of magnitude' as the board, p. 563). N m / rad per metre",
