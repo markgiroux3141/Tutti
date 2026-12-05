@@ -46,6 +46,14 @@ reed loses the pressure recovery Almeida et al. measured (R4).
 
 A part is kept only if it moves a measure toward reality or the user prefers it by ear.
 
+## Status (2026-12-04): the emitter
+
+Inverting the body against Iowa and Philharmonia gives the reed flow a real player makes. It closes over
+0.2-0.4 ms at mf, with a smooth minimum; ours closes in 0.05-0.13 ms onto a hard plateau. Swapping in
+only the real closing edge removed the kazoo by ear (A#3). Fable's settled embouchure lands dark without the
+bright half second when it moves with the tongue (over 50 ms). Next: the reed alone, aimed at that edge.
+Read `docs/woodwind/OBOE_EMITTER_HANDOFF.md` and `reports/woodwind/oboe_emitter/README.md`.
+
 ## Status (2026-12-03): O0, O1, O3 built, before the user's ear
 
 Code: `tutti/woodwind/depth/double.py` (the double reed's static law exactly, parametrized by the

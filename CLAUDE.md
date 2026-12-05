@@ -19,8 +19,9 @@ built there and imported; the instruments are maintained only here.
   Open: the squeak's player fix, written B4's vent, the breath taper by ear
   (docs/woodwind/CLARINET_DEPTH_PLAN.md).
 - **Oboe** (`oboe_design.main_oboe()`, `config/woodwind/oboe.json`): the designed oboe with
-  per-note reed openings (Option 1). Open: why real oboes are 10-20 dB darker, with Fable
-  (docs/fable/HANDOFF_OBOE_DARKNESS.md, OBOE_DARKNESS_FINDINGS.md).
+  per-note reed openings (Option 1). Open: the low notes' kazoo. The body's inversion says the
+  real reed closes over 0.2-0.4 ms where ours snaps shut, and that edge alone removed the kazoo
+  by ear. Next: the reed alone, aimed at that edge (docs/woodwind/OBOE_EMITTER_HANDOFF.md).
 - **Flute** (`flute.main_flute()`, `config/woodwind/flute.json`): the PF-661's jet, the drive
   search's candidate, the measured player (Sarabande / Bourrée). Open: the top's soft octave
   leaps, C6-D6 hiss, note endings (docs/woodwind/FLUTE_PLAN.md).
