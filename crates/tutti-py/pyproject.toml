@@ -24,4 +24,6 @@ cache-keys = [
     { file = "../tutti-woodwind/src/**/*.rs" },
     { file = "../tutti-brass/Cargo.toml" },
     { file = "../tutti-brass/src/**/*.rs" },
+    { file = "../tutti-deep/Cargo.toml" },
+    { file = "../tutti-deep/src/**/*.rs" },
 ]

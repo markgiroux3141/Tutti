@@ -287,6 +287,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "tutti-deep"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "tutti-py"
 version = "0.1.0"
 dependencies = [
@@ -294,6 +302,7 @@ dependencies = [
  "pyo3",
  "serde_json",
  "tutti-brass",
+ "tutti-deep",
  "tutti-woodwind",
 ]
 

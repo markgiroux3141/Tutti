@@ -16,3 +16,4 @@ pyo3 = { version = "0.29", features = ["abi3-py311", "extension-module"] }
 numpy = "0.29"
 tutti-woodwind = { path = "../tutti-woodwind" }
 tutti-brass = { path = "../tutti-brass" }
+tutti-deep = { path = "../tutti-deep" }

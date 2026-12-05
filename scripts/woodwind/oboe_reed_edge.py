@@ -40,6 +40,9 @@ A variant is ``+``-joined hooks, each ``name:v1,v2,...`` (``today``: none):
   ~9 % of its peak flow, 27 ml/s at 46 kPa = ~0.10 mm^2 = ~0.03 x the bare reed's S0
   (``data/datasheets/almeida_2007_fig13.csv``); 0.01-0.05 brackets the lips sealing part of it
   (provisional: model knowledge, no lipped reed's leak is measured).
+- ``wf:hw_um,lw_mm[,hr_um,block,cap,sq,rup]``: the water film between the blades (reed-deep D0):
+  films hw_um thick over the tip's last lw_mm; adhesion x cap, squeeze x sq, the slit's
+  share blocked while bridged, roughness floor hr_um, rupture at rup x the bridging gap.
 """
 
 from __future__ import annotations
@@ -88,9 +91,33 @@ HOOKS_OFF = {
     "LX_F": 1.0,
     "LX_L": 0.0,
     "LK_SHARE": 0.0,  # the reed's leak, x S0 (0: off)
+    # the water film (reed-deep spike D0, docs/woodwind/REED_MOUTH_DEEP_PLAN.md): WF_HW 0 = off
+    "WF_HW": 0.0,
+    "WF_LW": 1e-3,
+    "WF_LMAX": 3e-3,
+    "WF_HR": 2e-6,
+    "WF_RUP": 2.0,
+    "WF_BLOCK": 1.0,
+    "WF_CAP": 1.0,
+    "WF_SQ": 1.0,
 }
 MU_AIR = 1.81e-5  # Pa s, air at 20 C (any table)
 SLIT_W_M = 5.5e-3  # the tip's slit, Almeida et al. 2002 Fig. 11: 5.3-5.9 mm (oboe_source.SLIT_W_M)
+# The water film between the blades (the hook ``wf``). A film WF_HW thick on each blade's inner face
+# over the tip's last WF_LW; when the mean gap h = S / SLIT_W falls under 2 WF_HW the films bridge,
+# the liquid spreading over L_f = 2 WF_HW WF_LW / h (<= WF_LMAX) as the gap shrinks. The bridge
+# pulls the blades together with Laplace's pressure 2 gamma / h over SLIT_W x L_f (contact
+# angle 0 on wet cane: provisional) and resists their motion as Reynolds' squeeze film,
+# F = mu L_f^3 dS/dt / h^3 (both ends open; it is also Stefan's adhesion on opening); it ruptures
+# once h > WF_RUP x 2 WF_HW
+# and blocks WF_BLOCK of the slit's flow while it stands. h floors at WF_HR, the cane's roughness
+# (provisional, model knowledge: 2-5 um). Forces enter the area law as the uniform pressure giving
+# the same tip deflection: WF_G Pa per N, a load over the tip's last 1 mm on ``oboe_blade.Beam``
+# (kappa fitted to Almeida's k_s; 1.80e4 at 0.5 mm, 1.65e4 at 2 mm).
+WF_GAMMA = 0.072  # N/m, water at 25 C (CRC Handbook); saliva is lower (provisional)
+WF_MU = 1.0e-3  # Pa s, water at 20 C (CRC Handbook); 0.72e-3 at 35 C
+# Pa / N: design: computed (oboe_blade.Beam, kappa 20.787, load over the tip's last 1 mm)
+WF_G = 1.75e4
 
 
 def visc_k(l_m: float) -> float:
@@ -155,6 +182,7 @@ def edge_src() -> str:
         ("    kp0 = float(kp[0])" + NL,
          "    kp0 = float(kp[0])" + NL
          + "    se_lp = 0.0" + NL + "    dpc_f = 0.0" + NL + "    v_jet = 0.0" + NL
+         + "    wf_b = 0" + NL
          + "    r_t0, r_t1 = RAMP_T if RAMP_T is not None else (-1.0, 0.0)" + NL),
         ("        # The reed, from the constriction's pressure difference at step i." + NL,
          "        # The reed, from the constriction's pressure difference at step i." + NL
@@ -176,13 +204,25 @@ def edge_src() -> str:
          + "                g += rf * SC_G * pen_" + NL
          + "        if SQ_G > 0:" + NL
          + "            hn_ = max(s / s0_tip, 1e-6)" + NL
-         + "            g += rf * min(SQ_G * (SQ_H / hn_) ** 3, SQ_GMAX)" + NL),
+         + "            g += rf * min(SQ_G * (SQ_H / hn_) ** 3, SQ_GMAX)" + NL
+         + "        if WF_HW > 0 and rf > 0:" + NL
+         + "            hw_ = max(s / SLIT_W_M, WF_HR)" + NL
+         + "            if wf_b == 0 and hw_ < 2 * WF_HW:" + NL
+         + "                wf_b = 1" + NL
+         + "            elif wf_b == 1 and hw_ > WF_RUP * 2 * WF_HW:" + NL
+         + "                wf_b = 0" + NL
+         + "            if wf_b:" + NL
+         + "                lf_ = min(2 * WF_HW * WF_LW / hw_, WF_LMAX)" + NL
+         + "                force -= (rf * WF_CAP * (w2 / ks) * WF_G" + NL
+         + "                          * (2 * WF_GAMMA / hw_) * SLIT_W_M * lf_)" + NL
+         + "                g += rf * WF_SQ * (w2 / ks) * WF_G * WF_MU * lf_ ** 3 / hw_ ** 3" + NL),
         ("        if SIDE_SHARE > 0:" + NL + "            se += side_area(s0, dpc, ks, tg)" + NL,
          "        if SIDE_SHARE > 0:" + NL + "            se += side_area(s0, dpc, ks, tg)" + NL
          + "        if LP_TAU > 0 and rf > 0:" + NL
          + "            se_lp += (1 - math.exp(-dt / (LP_TAU * rf))) * (se - se_lp)" + NL
          + "            se = se_lp" + NL
          + "        else:" + NL + "            se_lp = se" + NL
+         + "        if wf_b:" + NL + "            se *= 1.0 - rf * WF_BLOCK" + NL
          + "        se_slit = se" + NL
          + "        if LK_SHARE > 0:" + NL
          + "            se = se + LK_SHARE * s0 * max(1.0 - tg, 0.0)" + NL),
@@ -209,6 +249,7 @@ def edge_simulate(bore, ctl, reed, hooks: dict) -> dict:
         _COMPILED = compile(edge_src(), "<edge simulate>", "exec")
     ns = dict(vars(dr))
     ns.update(HOOKS_OFF)
+    ns.update(SLIT_W_M=SLIT_W_M, WF_GAMMA=WF_GAMMA, WF_MU=WF_MU, WF_G=WF_G)
     ns.update(hooks)
     exec(_COMPILED, ns)
     return ns["simulate"](bore, ctl, reed)
@@ -252,6 +293,12 @@ def parse_variant(name: str) -> tuple[dict, dict]:
             hooks["JI_L"] = v[0] * 1e-3
         elif key == "lk":
             hooks["LK_SHARE"] = v[0]
+        elif key == "wf":
+            # wf:hw_um,lw_mm[,hr_um,block,cap,sq,rup]
+            hooks["WF_HW"], hooks["WF_LW"] = v[0] * 1e-6, v[1] * 1e-3
+            for k_, x_, sc_ in zip(("WF_HR", "WF_BLOCK", "WF_CAP", "WF_SQ", "WF_RUP"), v[2:],
+                                   (1e-6, 1.0, 1.0, 1.0, 1.0), strict=False):  # fmt: skip
+                hooks[k_] = x_ * sc_
         elif key == "ch":
             fac["ch"] = (v[0] * 1e-3, v[1] * 1e-6, v[2] if len(v) > 2 else 1.0)
         elif key in ("fr", "dm", "pm", "ks", "br", "vol", "sm"):

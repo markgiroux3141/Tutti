@@ -1,0 +1,11 @@
+[package]
+name = "tutti-deep"
+version = "0.1.0"
+description = "Resolved physics behind the instruments' lumped models (the reed-deep spike): 2D compressible flow through the double reed's slit (flow2d.rs)"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

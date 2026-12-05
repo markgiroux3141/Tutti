@@ -46,10 +46,22 @@ reed loses the pressure recovery Almeida et al. measured (R4).
 
 A part is kept only if it moves a measure toward reality or the user prefers it by ear.
 
+## Status (2026-12-05, latest): the buzz is the reed, the tube is right
+
+- **E** (`scripts/woodwind/oboe_eq.py`, `reports/woodwind/oboe/eq/README.md`): an EQ from our notes to Iowa /
+  Philharmonia. One curve per dynamic explains the gap as well as one curve explains Iowa -> Philharmonia
+  (6.7 against 7.0 dB residual); it moves +10 dB at 4-8 kHz from mf to ff (the references: ~3), so the mf
+  buzz is the source.
+- **The low register's body** (`scripts/woodwind/oboe_low_body.py`, `reports/woodwind/oboe/low_body/README.md`):
+  the engine equals its frequency domain (0.1-0.6 dB); Bb3 is within 3 dB of five Howarth S10s measured with
+  BIAS (Mamou-Mani et al. 2012, absolute units); more wall loss takes ~3 dB off the low ff top and detunes.
+- **The user's decision:** leave the tube, work on the reed. Next: [OBOE_REED_HANDOFF.md](OBOE_REED_HANDOFF.md)
+  (the user's shallow-reed listening experiment, a reed law fitted to the players' flow, a closed-loop player).
+
 ## Status (2026-12-05): the leak probe (not adopted) and the settled embouchure (a candidate, behind a switch)
 
-Branch `oboe-leak` from main (the reed spike `spike/reed-deep` unmerged; its handoffs
-`docs/woodwind/OBOE_LEAK_HANDOFF.md` and `docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md` live there).
+Merged to main on 2026-12-05 with the reed spike (its handoffs `docs/woodwind/OBOE_LEAK_HANDOFF.md` and
+`docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md`).
 
 - **The leak** (`oboe_reed_edge.py` hook `lk:share`, Almeida, Vergez & Causse 2007's ~0.10 mm2 = 0.03 S0 in
   parallel with the slit; `reports/woodwind/oboe_leak/README.md`): it doesn't move the closing edge or the top on
@@ -70,6 +82,15 @@ Branch `oboe-leak` from main (the reed spike `spike/reed-deep` unmerged; its han
   intuition (how uniform, Hz or harmonic number, mf vs ff, Mozart re-rendered: the user's experiment);
   1, the low register's impedance against measured oboes (3D only if a gap is left); 2, a reed law fitted
   to the inverted players' flow; 3, a player who keeps the reed from slamming.
+
+## Status (2026-12-05): the reed-deep spike's D1: the flow doesn't give the edge
+
+[REED_MOUTH_DEEP_PLAN.md](REED_MOUTH_DEEP_PLAN.md)'s Status, `reports/woodwind/reed_deep/README.md`. Resolved
+2D Navier-Stokes through A#3's closing gap: a free tip snaps like Bernoulli; a lip-flattened tip moves the fold
+to a wider gap (zeta_eff 3.0-3.8 against 3.2) instead of removing it. Almeida 2007's real reed peaks earlier than
+any flow law. Verdict: the kazoo is the embouchure regime's; the real reed also leaks ~9 % of its peak flow
+through the shut blades, ours shuts to zero. Next: [OBOE_LEAK_HANDOFF.md](OBOE_LEAK_HANDOFF.md) (the leak probe,
+then the settled embouchure). Nothing in the oboe changed.
 
 ## Status (2026-12-04, later): the reed alone, aimed at the edge: it's the fold, not the reed
 
