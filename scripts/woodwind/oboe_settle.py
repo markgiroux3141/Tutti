@@ -170,7 +170,7 @@ def held(a) -> None:
         )
     if a.out:
         OUT.mkdir(parents=True, exist_ok=True)
-        (OUT / a.out).write_text(json.dumps(rows, indent=1), encoding="utf-8")
+        (OUT / a.out).write_text(json.dumps(rows, indent=1), encoding="utf-8", newline=NL)
 
 
 # Invented phrases for the handoff's step 2 (slurs and re-attacks before any search). A note:
@@ -255,7 +255,7 @@ def phrases(a) -> None:
                   f"{r['note']:4s} t {r['t0_s']:5.2f} {r['faults']} {r['words']}")  # fmt: skip
     if a.out:
         OUT.mkdir(parents=True, exist_ok=True)
-        (OUT / a.out).write_text(json.dumps(rows, indent=1), encoding="utf-8")
+        (OUT / a.out).write_text(json.dumps(rows, indent=1), encoding="utf-8", newline=NL)
 
 
 # --- the search, per note (the handoff's step 3) ------------------------------------------------
@@ -348,7 +348,7 @@ def _run_jobs(jobs, path: Path, workers: int, label: str) -> list[dict]:
             for k, r in enumerate(pool.imap_unordered(_search_job, todo, chunksize=4), 1):
                 rows.append(r)
                 if k % 200 == 0 or k == len(todo):
-                    path.write_text(json.dumps(rows), encoding="utf-8")
+                    path.write_text(json.dumps(rows), encoding="utf-8", newline=NL)
                     el = time.time() - t0
                     left = el / k * (len(todo) - k) / 60
                     print(f"  {k}/{len(todo)}  {el / 60:.1f} min, ~{left:.0f}"
@@ -459,20 +459,24 @@ def search(a) -> None:
                   f"{rep['state']['cents']:+.0f} c swing {rep['state']['swing']}"
                   + ("" if rep["in_window"] else " (outside the level window)")
                   if n in chosen else "no robust state: stays on today's cell"))  # fmt: skip
-    (OUT / "search.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    (OUT / "search.json").write_text(json.dumps(report, indent=1), encoding="utf-8", newline=NL)
     states = {"states": chosen,
               "source": "design: searched (scripts/woodwind/oboe_settle.py search: the tongued "
               "note settled over 50 ms, steady and in tune on 3 seeds, the breath 0.88-1.05 x mf, "
               "its grid neighbours too; the level nearest Iowa's mf - ff step under today's cell, "
               "then the swing nearest 1.1 p_M)"}  # fmt: skip
-    (OUT / "search_states.json").write_text(json.dumps(states, indent=1), encoding="utf-8")
+    (OUT / "search_states.json").write_text(
+        json.dumps(states, indent=1), encoding="utf-8", newline=NL
+    )
     dark = {
         "states": chosen_dark,
         "source": states["source"].replace(
             "then the swing nearest 1.1 p_M", "then the darkest (4-16 kHz top)"
         ),
     }
-    (OUT / "search_states_dark.json").write_text(json.dumps(dark, indent=1), encoding="utf-8")
+    (OUT / "search_states_dark.json").write_text(
+        json.dumps(dark, indent=1), encoding="utf-8", newline=NL
+    )
 
 
 # --- the checks against the players (the handoff's step 5) and the listening files ------------
@@ -529,7 +533,7 @@ def players(notes) -> dict:
                 row[f"phil_{dyn}_db"] = round(10 * math.log10(float(np.mean(q**2))), 2)
         res[note] = row
     OUT.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    path.write_text(json.dumps(res, indent=1), encoding="utf-8", newline=NL)
     return res
 
 
@@ -584,7 +588,9 @@ def checks(a) -> None:
         if a.verbose:
             print(NL.join(lines))
     (OUT / f"checks_{'_'.join(a.config)}.json").write_text(
-        json.dumps({"summary": summary, "rows": rows, "players": pl}, indent=1), encoding="utf-8"
+        json.dumps({"summary": summary, "rows": rows, "players": pl}, indent=1),
+        encoding="utf-8",
+        newline=NL,
     )
 
 
