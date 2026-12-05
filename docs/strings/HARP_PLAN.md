@@ -50,7 +50,17 @@ loss x 2(d + 0.2) and gut at 1320 kg/m3 (`docs/strings/HARP_STRING_DEPTH_BUILD_H
   - E1's partial 1 rings 79 s, against 16-40 s real.
   - The model's f against p is 13-14 dB on every string; RWC gives 5-16 dB.
 
-**Next:** the user's four calls in the README:
+**The user's listening (2026-12-05):** "sounding better but still too bright; the real harp is
+darker, with much richer harmonic content". They could also hear the finger touch the string
+before the note.
+- Fixed: the finger is now placed, not struck (d826a7d; `listen/landing.wav`).
+- Next: `docs/strings/HARP_DARKER_RICHER_HANDOFF.md`:
+  - A + B: the treble leaves at 5.5-12.9 m/s against Chadefaux's 0.2-5, with the same grip on
+    every string; and the release is a step (call 2 (b), now going ahead);
+  - C: E3 too pure;
+  - D: the middle decays.
+
+**Still open:** the user's four calls in the README (2 going ahead as above):
 1. the wound strings' air law;
 2. the treble release: a pad edge, fitted to the brightness and the glide;
 3. the polarization split's pin;
