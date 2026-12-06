@@ -13,7 +13,7 @@ Per register, the median over its notes of:
 - the onset level of the strongest partial against TU Berlin (dB; both Pa at 2.1 m on the
   board's normal: the only calibrated pair).
 
-Out: reports/strings/harp/tone2/step0.json (tone/ holds the pass before) and a markdown table
+Out: reports/strings/harp/tone3/step0.json (tone/ and tone2/ hold the passes before) and a table
 on stdout.
 
     python scripts/strings/harp_tone_table.py     (~5 s)
@@ -34,7 +34,7 @@ import harp_reference_reverse as rv  # noqa: E402
 
 from tutti.core.common import REPO  # noqa: E402
 
-OUT = REPO / "reports" / "strings" / "harp" / "tone2"
+OUT = REPO / "reports" / "strings" / "harp" / "tone3"
 TIMBRE = REPO / "reports" / "strings" / "harp" / "timbre" / "timbre.json"
 SETS = {
     "f": (

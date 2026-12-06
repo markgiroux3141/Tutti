@@ -1,0 +1,390 @@
+{
+ "17:f": {
+  "1": {
+   "refs_onset": [
+    0.0,
+    0.0
+   ],
+   "refs_decay_per_s": [
+    2.563,
+    1.724
+   ],
+   "model": {
+    "onset": 0.0,
+    "decay_per_s": 2.60173
+   },
+   "pos_0.40": {
+    "onset": 0.0,
+    "decay_per_s": 2.59893
+   }
+  },
+  "2": {
+   "refs_onset": [
+    -15.6,
+    -16.9
+   ],
+   "refs_decay_per_s": [
+    2.599,
+    2.344
+   ],
+   "model": {
+    "onset": -20.875320000000002,
+    "decay_per_s": 2.63659
+   },
+   "pos_0.40": {
+    "onset": -16.453439999999997,
+    "decay_per_s": 2.49072
+   }
+  },
+  "3": {
+   "refs_onset": [
+    -24.8,
+    -17.1
+   ],
+   "refs_decay_per_s": [
+    7.297,
+    3.809
+   ],
+   "model": {
+    "onset": -17.94245,
+    "decay_per_s": 3.28479
+   },
+   "pos_0.40": {
+    "onset": -20.421760000000003,
+    "decay_per_s": 3.28552
+   }
+  },
+  "4": {
+   "refs_onset": [
+    -24.4,
+    -41.8
+   ],
+   "refs_decay_per_s": [
+    6.506,
+    5.224
+   ],
+   "model": {
+    "onset": -39.12439,
+    "decay_per_s": 4.27799
+   },
+   "pos_0.40": {
+    "onset": -29.500490000000003,
+    "decay_per_s": 4.26649
+   }
+  },
+  "5": {
+   "refs_onset": [
+    -32.7,
+    -44.3
+   ],
+   "refs_decay_per_s": [
+    10.221,
+    9.288
+   ],
+   "model": {
+    "onset": -36.8043,
+    "decay_per_s": 5.21527
+   },
+   "pos_0.40": {
+    "onset": -50.93632000000001,
+    "decay_per_s": 5.6099499999999995
+   }
+  },
+  "6": {
+   "refs_onset": [
+    -50.0,
+    -40.6
+   ],
+   "refs_decay_per_s": [
+    5.473,
+    9.754
+   ],
+   "model": {
+    "onset": -42.36378,
+    "decay_per_s": 6.57342
+   },
+   "pos_0.40": {
+    "onset": -37.54514,
+    "decay_per_s": 7.04254
+   }
+  },
+  "7": {
+   "refs_onset": [
+    -39.0
+   ],
+   "refs_decay_per_s": [
+    9.988
+   ],
+   "model": {
+    "onset": -30.136589999999998,
+    "decay_per_s": 7.2057400000000005
+   },
+   "pos_0.40": {
+    "onset": -26.864300000000004,
+    "decay_per_s": 7.213620000000001
+   }
+  },
+  "8": {
+   "refs_onset": [
+    -40.9
+   ],
+   "refs_decay_per_s": [
+    23.862
+   ],
+   "model": {
+    "onset": -51.402860000000004,
+    "decay_per_s": 10.1689
+   },
+   "pos_0.40": {
+    "onset": -52.68094000000001,
+    "decay_per_s": 9.962619999999998
+   }
+  },
+  "9": {
+   "refs_onset": [],
+   "refs_decay_per_s": [],
+   "model": {
+    "onset": -61.826440000000005,
+    "decay_per_s": 9.76444
+   },
+   "pos_0.40": {
+    "onset": -46.78097000000001,
+    "decay_per_s": 15.0279
+   }
+  },
+  "10": {
+   "refs_onset": [
+    -50.2
+   ],
+   "refs_decay_per_s": [
+    16.753
+   ],
+   "model": {
+    "onset": -59.59218,
+    "decay_per_s": 11.10502
+   },
+   "pos_0.40": {
+    "onset": null,
+    "decay_per_s": null
+   }
+  },
+  "11": {
+   "refs_onset": [],
+   "refs_decay_per_s": [],
+   "model": {
+    "onset": -63.44145,
+    "decay_per_s": 13.266349999999997
+   },
+   "pos_0.40": {
+    "onset": -47.45179,
+    "decay_per_s": 17.87497
+   }
+  },
+  "12": {
+   "refs_onset": [],
+   "refs_decay_per_s": [],
+   "model": {
+    "onset": -54.219350000000006,
+    "decay_per_s": 15.62942
+   },
+   "pos_0.40": {
+    "onset": -61.18549,
+    "decay_per_s": 31.785250000000005
+   }
+  }
+ },
+ "17:p": {
+  "1": {
+   "refs_onset": [
+    0.0,
+    0.0
+   ],
+   "refs_decay_per_s": [
+    1.438,
+    1.517
+   ],
+   "model": {
+    "onset": 0.0,
+    "decay_per_s": 2.39981
+   },
+   "pos_0.40": {
+    "onset": 0.0,
+    "decay_per_s": 2.43134
+   }
+  },
+  "2": {
+   "refs_onset": [
+    -19.4,
+    -29.0
+   ],
+   "refs_decay_per_s": [
+    0.514,
+    4.317
+   ],
+   "model": {
+    "onset": -32.33885,
+    "decay_per_s": 2.28232
+   },
+   "pos_0.40": {
+    "onset": -22.38592,
+    "decay_per_s": 2.24687
+   }
+  },
+  "3": {
+   "refs_onset": [
+    -20.0
+   ],
+   "refs_decay_per_s": [
+    2.971
+   ],
+   "model": {
+    "onset": -28.14521,
+    "decay_per_s": 3.10691
+   },
+   "pos_0.40": {
+    "onset": -24.59709,
+    "decay_per_s": 3.11043
+   }
+  },
+  "4": {
+   "refs_onset": [
+    -12.2,
+    -37.7
+   ],
+   "refs_decay_per_s": [
+    3.699,
+    4.436
+   ],
+   "model": {
+    "onset": -49.86588,
+    "decay_per_s": 4.1364399999999995
+   },
+   "pos_0.40": {
+    "onset": -28.843199999999996,
+    "decay_per_s": 4.115900000000001
+   }
+  },
+  "5": {
+   "refs_onset": [
+    -26.0
+   ],
+   "refs_decay_per_s": [
+    5.928
+   ],
+   "model": {
+    "onset": -47.577890000000004,
+    "decay_per_s": 5.13796
+   },
+   "pos_0.40": {
+    "onset": -75.58513,
+    "decay_per_s": 5.1226
+   }
+  },
+  "6": {
+   "refs_onset": [
+    -34.7
+   ],
+   "refs_decay_per_s": [
+    8.483
+   ],
+   "model": {
+    "onset": -67.80019000000001,
+    "decay_per_s": 6.362900000000001
+   },
+   "pos_0.40": {
+    "onset": -27.436030000000002,
+    "decay_per_s": 7.148149999999999
+   }
+  },
+  "7": {
+   "refs_onset": [
+    -37.1
+   ],
+   "refs_decay_per_s": [
+    10.687
+   ],
+   "model": {
+    "onset": -52.531150000000004,
+    "decay_per_s": 7.520910000000001
+   },
+   "pos_0.40": {
+    "onset": -26.93869000000001,
+    "decay_per_s": 8.49416
+   }
+  },
+  "8": {
+   "refs_onset": [
+    -24.1
+   ],
+   "refs_decay_per_s": [
+    12.756
+   ],
+   "model": {
+    "onset": -61.264469999999996,
+    "decay_per_s": 12.269549999999999
+   },
+   "pos_0.40": {
+    "onset": -41.69211,
+    "decay_per_s": 12.358400000000001
+   }
+  },
+  "9": {
+   "refs_onset": [
+    -35.9
+   ],
+   "refs_decay_per_s": [
+    29.787
+   ],
+   "model": {
+    "onset": -61.49787,
+    "decay_per_s": 14.832220000000001
+   },
+   "pos_0.40": {
+    "onset": -43.05739,
+    "decay_per_s": 16.17555
+   }
+  },
+  "10": {
+   "refs_onset": [
+    -34.7
+   ],
+   "refs_decay_per_s": [
+    21.298
+   ],
+   "model": {
+    "onset": -55.160450000000004,
+    "decay_per_s": 20.471979999999995
+   },
+   "pos_0.40": {
+    "onset": null,
+    "decay_per_s": null
+   }
+  },
+  "11": {
+   "refs_onset": [],
+   "refs_decay_per_s": [],
+   "model": {
+    "onset": -74.47551000000001,
+    "decay_per_s": 27.201349999999994
+   },
+   "pos_0.40": {
+    "onset": -40.19482000000001,
+    "decay_per_s": 25.037879999999998
+   }
+  },
+  "12": {
+   "refs_onset": [
+    -38.0
+   ],
+   "refs_decay_per_s": [],
+   "model": {
+    "onset": -69.76768999999999,
+    "decay_per_s": 31.687260000000002
+   },
+   "pos_0.40": {
+    "onset": -56.39219,
+    "decay_per_s": 31.355949999999996
+   }
+  }
+ }
+}

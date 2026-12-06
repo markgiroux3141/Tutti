@@ -6,6 +6,25 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-06, tone3: the 1-2 mm end from string 28 down; the harmonic differences)
+
+Read `reports/strings/harp/tone3/README.md` (its "Your calls" and `listen/`).
+- **Built (the user's call 7):** the fingertip end p 1 / mf 1.5 / f 2 mm from string 28 down
+  (`finger.TIP_LOW_*`). The 141 notes were re-rendered and re-measured.
+  - At f it brings the low middle's partials 6-11 toward the references.
+  - At p the wound strings come out brighter than at f (partials 8-12 +9 to +13 dB). A 2 mm
+    end at p takes 3-9 dB off that (set 1, call 1).
+  - String 30 is just past Chadefaux's kinetic share (p 0.379 against < 0.375; a strict xfail).
+- **Found:**
+  - each register's fixed plucking position nulls the same partial on every note (the top's
+    3rd, the upper-middle's 2nd, the low middle's 4th / 8th, the wound strings' 7th). A
+    per-pluck scatter fills the nulls (call 2).
+  - the decays have too little slope across frequency: gut below 500 Hz loses too fast (call
+    4's air law), and everything above ~1 kHz rings 1.4-2.5x too long. The levers by band:
+    the wound strings' eta_E (tone2 call 2), and the body's high-frequency loss in the treble
+    (step D's refit, now with a second target).
+- Next: the user's calls, then step D (`docs/strings/HARP_TONE3_HANDOFF.md`).
+
 ## Status (2026-12-05, later: the late click fixed, the snap found)
 
 The user heard a click ~1.5 s into the low notes and missed a "snap" at the attack. Read

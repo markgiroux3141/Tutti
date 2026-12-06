@@ -19,14 +19,11 @@ from tutti.strings.harp import coupled as hc
 from tutti.strings.harp import finger as hf
 from tutti.strings.harp import strings as hs
 
-TIP_5MM = (
-    "the fingertip end growing with the press from string 14 down, p 3 / mf 4 / f 5 mm"
-    " (finger.TIP_GRIP_POINTS, the user's choice by ear, 2026-12-05) takes string 30's plucks at"
-    " Chadefaux's position (0.36) outside his measured release: kinetic share p 0.51 / angle 53"
-    " deg, mf 0.48 / 50 deg, f 0.40 / 44 deg (the bound < 0.375; 1 mm: p 0.36 / 42 deg). At the"
-    " default's 0.25 on string 30 it is p 0.63, mf 0.59, f 0.47. Inside Chadefaux needs p 1.2 /"
-    " mf 1.9 / f 4.3 mm, brighter than every reference on A#3 (reports/strings/harp/tone/"
-    "README.md section 4)"
+TIP_LOW = (
+    "the low end at p 1 / mf 1.5 / f 2 mm from string 28 down (finger.TIP_LOW_GRIP_POINTS, the"
+    " user's choice, 2026-12-05, tone2 call 7) leaves string 30 at Chadefaux's position just past"
+    " his '~37 %': p 0.379, mf 0.379, f 0.352 (the bound < 0.375; p needs 0.8 mm, mf 1.2 mm;"
+    " 3 / 4 / 5 mm gave p 0.51 / mf 0.48 / f 0.40)"
 )
 CHADEFAUX_POSITION = 0.36
 """String 30's plucking position in Chadefaux et al. 2012 Fig. 7 (0.33-0.385, his ten harpists):
@@ -47,12 +44,16 @@ def windows(string30):
 
 
 def test_tip_grows_with_the_press():
-    """From string 14 down the end is p 3 / mf 4 / f 5 mm at the dynamics' grips, interpolated in
-    the grip; the treble keeps 1 mm at every grip through string 10."""
+    """Strings 14-27: the end is p 3 / mf 4 / f 5 mm at the dynamics' grips, interpolated in the
+    grip; from string 28 down p 1 / mf 1.5 / f 2 mm (the snap, tone2 call 7); the treble keeps
+    1 mm at every grip through string 10."""
     grips = {dyn: g.grip_n for dyn, g in hf.DYNAMICS.items()}
-    for lab in ("14", "25", "30", "44"):
+    for lab in ("14", "25", "27"):
         got = {dyn: round(hf.tip_radius(lab, gn) * 1e3, 6) for dyn, gn in grips.items()}
         assert got == {"p": 3.0, "mf": 4.0, "f": 5.0}, (lab, got)
+    for lab in ("28", "30", "44", "45"):
+        got = {dyn: round(hf.tip_radius(lab, gn) * 1e3, 6) for dyn, gn in grips.items()}
+        assert got == {"p": 1.0, "mf": 1.5, "f": 2.0}, (lab, got)
     assert 4.0e-3 < hf.tip_radius("25", 7.0) < 5.0e-3
     for lab in ("00", "5", "10"):
         assert all(hf.tip_radius(lab, gn) == 1.0e-3 for gn in grips.values()), lab
@@ -87,7 +88,7 @@ def test_slip_time_within_table_iii(windows):
         assert 1.2e-3 <= w.release["slip_s"] <= 6e-3, (dyn, w.release["slip_s"])
 
 
-@pytest.mark.xfail(strict=True, reason=TIP_5MM)
+@pytest.mark.xfail(strict=True, reason=TIP_LOW)
 def test_kinetic_share_within_chadefaux(windows):
     """His share is D_tr and V_tr read as triangles over the string (2013 Eqs. 21-22). His range
     is two example points' shares, "~15 %" and "~37 %" (2012 Sec. IV.B.1), so the bound is what

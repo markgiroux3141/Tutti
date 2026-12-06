@@ -177,9 +177,21 @@ by ear (the user, 2026-12-05, the tone pass's call 3 (b)) and the references (A#
 Hz against 235-273; B4 p 496 against 529-587; reports/strings/harp/tone/README.md section 4).
 5 mm at f is the earlier fit (the user, 2026-12-05, with the position 0.47; B4 / A#3: the onset's
 centroid and 0.8-3 kHz share onto TU Berlin / RWC at p and f, the roll-off -11 to -13 dB / octave
-against the references' -11 to -15; reports/strings/harp/timbre/candidates.json). Known
-conflict: string 30's p / mf releases leave Chadefaux's kinetic share (tests/strings/
-test_harp_finger.py, xfail)."""
+against the references' -11 to -15; reports/strings/harp/timbre/candidates.json). From string
+``TIP_LOW_FROM`` down, ``TIP_LOW_GRIP_POINTS`` instead."""
+
+TIP_LOW_FROM = 28
+TIP_LOW_GRIP_POINTS = ((3.0, 1.0e-3), (4.5, 1.5e-3), (10.0, 2.0e-3))
+"""From string 28 (the low middle) down: p 1 / mf 1.5 / f 2 mm, still growing with the press.
+The 3-5 mm end spread the release's last ~5 N drop over ~1 ms and took the attack's snap (the
+body answers a sharp force step with a spike); at 1-2 mm it takes 0.1-0.2 ms. On A#2 the 1-2 mm
+ends move both the first pulse and the sustain's brightness toward TU Berlin ff (pulse -6.5 /
+-5.3 dB against -5.4, now -9.4; above 4 kHz -56 / -50 against -45, now -65), where B4 / A#3 go
+past the references' brightness, so the upper-middle keeps 3-5 mm (reports/strings/harp/tone2/
+README.md, "After listening", probes/snap.json). design: chosen by ear (the user, 2026-12-05,
+tone2 call 7 (b), "1-2 mm from string 28 down"); the press's growth inside it, so that string 30
+at Chadefaux's position stays inside his measured kinetic share (it needs p <= 1.2 / mf <= 1.9 /
+f <= 4.3 mm). The step at 27 / 28 is the plucking position's (players move the hand down)."""
 
 
 def plucking_position(label: str) -> float:
@@ -191,6 +203,9 @@ def plucking_position(label: str) -> float:
 def tip_radius(label: str, grip_n: float = DYNAMICS["f"].grip_n) -> float:
     """The fingertip end's radius on string ``label`` for a gesture of grip ``grip_n``."""
     i = -1 if label == "00" else int(label)
+    if i >= TIP_LOW_FROM:
+        lx, ly = zip(*TIP_LOW_GRIP_POINTS, strict=True)
+        return float(np.interp(grip_n, lx, ly))
     gx, gy = zip(*TIP_GRIP_POINTS, strict=True)
     low = float(np.interp(grip_n, gx, gy))  # string 14 and down
     i_top, r_top = TIP_TREBLE

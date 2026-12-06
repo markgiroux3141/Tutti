@@ -154,7 +154,8 @@ VARIANTS = {
     "model": Variant(
         "the model as it is (2026-12-05 tone2: the axial force continuous through the release,"
         " the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud"
-        " window's end without its click)"
+        " window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string"
+        " 28 down)"
     ),
     "pre_click": Variant(
         "the model at 807f6b7, before the loud window's end lost its click (rendered there, never"
@@ -176,6 +177,13 @@ VARIANTS = {
     "rad_free": Variant("the free-field radiation patches instead of the box", rad="free"),
     "pos_0.25": Variant("plucked at 0.25 of L", gesture={"*": {"position": 0.25}}),
     "pos_0.49": Variant("plucked at 0.49 of L", gesture={"*": {"position": 0.49}}),
+    # --- the comb's nulls (tone3: the exact positions null whole partials: 0.25 -> 4, 8; 0.43 -> 7;
+    # 0.47 -> 2 nearly), each off its null inside the references' combs
+    "pos_0.22": Variant("plucked at 0.22 of L", gesture={"*": {"position": 0.22}}),
+    "pos_0.28": Variant("plucked at 0.28 of L", gesture={"*": {"position": 0.28}}),
+    "pos_0.40": Variant("plucked at 0.40 of L", gesture={"*": {"position": 0.40}}),
+    "pos_0.42": Variant("plucked at 0.42 of L", gesture={"*": {"position": 0.42}}),
+    "pos_0.45": Variant("plucked at 0.45 of L", gesture={"*": {"position": 0.45}}),
     "pos25_rib2": Variant(
         "plucked at 0.25 with the rib x 2",
         _body(rib_stiffness_scale=2.0),
@@ -423,7 +431,7 @@ def main() -> None:
         raise SystemExit(__doc__)
 
 
-LISTEN = REPO / "reports" / "strings" / "harp" / "tone2" / "listen"
+LISTEN = REPO / "reports" / "strings" / "harp" / "tone3" / "listen"
 LISTEN_REAL = {"f": ("ff", "F"), "mf": (None, "M"), "p": ("pp", "P")}
 
 
