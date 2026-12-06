@@ -1,0 +1,172 @@
+[
+ {
+  "take": "I_p0",
+  "notes": 64,
+  "helmholtz": 1.0,
+  "settled_90ms": 0.984,
+  "spl_db_rms": 62.8,
+  "peak_dbfs": -22.0,
+  "not_helmholtz": []
+ },
+ {
+  "take": "I_p1",
+  "notes": 64,
+  "helmholtz": 0.984,
+  "settled_90ms": 0.984,
+  "spl_db_rms": 63.0,
+  "peak_dbfs": -20.9,
+  "not_helmholtz": [
+   "b11:D5=multiple"
+  ]
+ },
+ {
+  "take": "I_p2",
+  "notes": 64,
+  "helmholtz": 1.0,
+  "settled_90ms": 0.969,
+  "spl_db_rms": 62.9,
+  "peak_dbfs": -20.1,
+  "not_helmholtz": []
+ },
+ {
+  "take": "I_p3",
+  "notes": 64,
+  "helmholtz": 0.984,
+  "settled_90ms": 0.984,
+  "spl_db_rms": 62.8,
+  "peak_dbfs": -19.8,
+  "not_helmholtz": [
+   "b7:C#5=multiple"
+  ]
+ },
+ {
+  "take": "II_p0",
+  "notes": 72,
+  "helmholtz": 0.972,
+  "settled_90ms": 0.931,
+  "spl_db_rms": 64.3,
+  "peak_dbfs": -21.7,
+  "not_helmholtz": [
+   "b6:C5=multiple",
+   "b7:A#4=multiple"
+  ]
+ },
+ {
+  "take": "II_p1",
+  "notes": 72,
+  "helmholtz": 0.944,
+  "settled_90ms": 0.917,
+  "spl_db_rms": 64.2,
+  "peak_dbfs": -20.3,
+  "not_helmholtz": [
+   "b3:C#5=multiple",
+   "b4:C#5=multiple",
+   "b5:C#5=multiple",
+   "b7:A#4=raucous"
+  ]
+ },
+ {
+  "take": "II_p2",
+  "notes": 72,
+  "helmholtz": 0.972,
+  "settled_90ms": 0.944,
+  "spl_db_rms": 64.2,
+  "peak_dbfs": -18.9,
+  "not_helmholtz": [
+   "b5:C#5=raucous",
+   "b7:A#4=raucous"
+  ]
+ },
+ {
+  "take": "II_p3",
+  "notes": 72,
+  "helmholtz": 0.958,
+  "settled_90ms": 0.889,
+  "spl_db_rms": 64.2,
+  "peak_dbfs": -21.0,
+  "not_helmholtz": [
+   "b4:C#5=multiple",
+   "b6:C5=multiple",
+   "b11:B4=multiple"
+  ]
+ },
+ {
+  "take": "solo_p0",
+  "notes": 64,
+  "helmholtz": 0.672,
+  "settled_90ms": 0.969,
+  "spl_db_rms": 62.5,
+  "peak_dbfs": -21.6,
+  "not_helmholtz": [
+   "b4:A#5=trill-unsettled",
+   "b4:A#5=trill-unsettled",
+   "b5:A#5=trill-unsettled",
+   "b5:A#5=trill-unsettled",
+   "b6:G#5=trill-unsettled",
+   "b6:G#5=trill-unsettled",
+   "b7:C#5=trill-unsettled",
+   "b7:C#5=trill-unsettled",
+   "b7:C#5=trill-unsettled",
+   "b8:D#5=trill-unsettled",
+   "b8:D#5=trill-unsettled",
+   "b9:D5=trill-unsettled",
+   "b9:D5=trill-unsettled",
+   "b9:D5=trill-unsettled",
+   "b9:D5=trill-unsettled",
+   "b9:D5=trill-unsettled",
+   "b10:D#5=trill-unsettled",
+   "b10:D#5=trill-unsettled",
+   "b10:D#5=trill-unsettled",
+   "b11:D5=trill-unsettled",
+   "b11:D5=trill-unsettled"
+  ]
+ },
+ {
+  "take": "va_p0",
+  "notes": 80,
+  "helmholtz": 0.963,
+  "settled_90ms": 0.95,
+  "spl_db_rms": 61.1,
+  "peak_dbfs": -22.3,
+  "not_helmholtz": [
+   "b3:G4=multiple",
+   "b6:G#4=raucous",
+   "b9:G4=multiple"
+  ]
+ },
+ {
+  "take": "va_p1",
+  "notes": 80,
+  "helmholtz": 0.988,
+  "settled_90ms": 0.975,
+  "spl_db_rms": 60.7,
+  "peak_dbfs": -23.5,
+  "not_helmholtz": [
+   "b9:G4=multiple"
+  ]
+ },
+ {
+  "take": "va_p2",
+  "notes": 80,
+  "helmholtz": 0.975,
+  "settled_90ms": 0.912,
+  "spl_db_rms": 60.9,
+  "peak_dbfs": -22.4,
+  "not_helmholtz": [
+   "b7:F4=multiple",
+   "b9:G4=multiple"
+  ]
+ },
+ {
+  "take": "va_p3",
+  "notes": 80,
+  "helmholtz": 0.975,
+  "settled_90ms": 0.9,
+  "spl_db_rms": 61.1,
+  "peak_dbfs": -21.5,
+  "not_helmholtz": [
+   "b7:F4=multiple",
+   "b9:G4=raucous"
+  ]
+ }
+]

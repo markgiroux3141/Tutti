@@ -1,0 +1,13 @@
+{
+ "piece": "G. P. Telemann, Concerto in G for four violins, TWV 40:201, III Adagio",
+ "players_per_part": 1,
+ "takes": [
+  "I_p0",
+  "II_p0",
+  "III_p0",
+  "IV_p0"
+ ],
+ "peak_dbfs_dry": -18.711068225856927,
+ "seconds": 45.8418125,
+ "note": "dry sum at the fixed playback level (0 dBFS = 2 Pa at 1 m per take), no room"
+}

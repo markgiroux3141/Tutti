@@ -421,7 +421,7 @@ def _spectral_diff(note: str, dyn: str, trem: dict, normal: dict) -> dict:
 def _vn_defaults() -> dict:
     import ast
 
-    src = (ROOT / "varimu" / "violin" / "violin.py").read_text(encoding="utf-8")
+    src = (ROOT / "tutti" / "strings" / "violin" / "violin.py").read_text(encoding="utf-8")
     out = {}
     for node in ast.parse(src).body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1:

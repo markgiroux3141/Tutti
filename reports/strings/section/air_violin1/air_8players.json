@@ -1,0 +1,17 @@
+{
+ "piece": "J. S. Bach, Air, BWV 1068, violin I",
+ "players_per_part": 8,
+ "takes": [
+  "I_p0",
+  "I_p1",
+  "I_p2",
+  "I_p3",
+  "I_p4",
+  "I_p5",
+  "I_p6",
+  "I_p7"
+ ],
+ "peak_dbfs_dry": -12.148570426031128,
+ "seconds": 109.2388125,
+ "note": "dry sum at the fixed playback level (0 dBFS = 2 Pa at 1 m per take), no room"
+}

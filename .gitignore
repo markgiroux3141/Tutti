@@ -25,6 +25,7 @@ reports/**/*.png
 *.mp3
 *.flac
 reports/**/*.log
+reports/**/logs/
 reports/**/*_signals.npz
 
 # OS / editors
