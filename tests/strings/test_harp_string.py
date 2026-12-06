@@ -60,7 +60,9 @@ def _fd_free_decay(s: hs.HarpString, t60, shape_fn, x_obs: float, n_steps: int):
 
 @pytest.mark.parametrize(
     ("label", "bound"),
-    [("45", 0.01), ("30", 0.02), ("16", 0.08)],  # measured 0.0016, 0.0096, 0.063 at 0.5 s
+    # measured 0.0016, (30 inside), 0.088 at 0.5 s. String 16 was 0.063 with the gut at 2.86 GPa;
+    # at 6 GPa (2026-12-05) its FD grid is coarser (70 nodes against 76), so it drifts more
+    [("45", 0.01), ("30", 0.02), ("16", 0.10)],
 )
 def test_the_modal_string_is_the_fd_string(label, bound):
     """Same PDE, same loss law: the modal string and Bilbao's FD string agree on a release.

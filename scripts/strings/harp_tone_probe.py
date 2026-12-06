@@ -11,7 +11,7 @@ like the reference renders, so a variant's render compares with every other.
     python scripts/strings/harp_tone_probe.py measure OUT_NAME VARIANT,VARIANT,... LABEL:DYN ...
 
 Renders: cache/harp/tone_probe/<variant>/<label>_<dyn>_<seconds>s.npy (resumable). Measures:
-reports/strings/harp/tone/probes/<OUT_NAME>.json, and a table on stdout.
+reports/strings/harp/tone2/probes/<OUT_NAME>.json, and a table on stdout (tone/ holds the last pass).
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ import harp_reference_reverse as rv  # noqa: E402
 import harp_timbre as tb  # noqa: E402
 
 CACHE = REPO / "cache" / "harp" / "tone_probe"
-OUT = REPO / "reports" / "strings" / "harp" / "tone" / "probes"
+OUT = REPO / "reports" / "strings" / "harp" / "tone2" / "probes"
 FS = 48_000.0
 REAL = {
     "f": (("tub_front", "ff"), ("rwc", "F"), ("vcsl", "f")),
@@ -106,87 +106,32 @@ def _both(*patches: Callable[[], None]) -> Callable[[], None]:
     return patch
 
 
-def _axial_continuous() -> None:
-    """The axial force without the release's step (a candidate, patched into ``coupled``):
-
-    1. the longitudinal modes start each piece in their static equilibrium with the stretch
-       there (y_j(0) = G_j(0) / w_j^2, at rest), so the dynamic part is driven by G_j - G_j(0)
-       alone. The model started them from zero: a step of G_j at the release rang them (E1's
-       761 / 1523 / 2284 Hz were the strongest peaks of its first 50 ms at f);
-    2. the stretch builds over the finger's window, quasi-statically (the pull lasts ~150 ms
-       against the longitudinal modes' ~1 ms): the stretch is quadratic in the displacement and
-       the end force linear in it, so the window carries the release's stretch force times
-       (|end force(t)| / |end force at the release|)^2. The model left it out over the window and
-       stepped it in at the release (a click on the board)."""
+def _air_law(scale: Callable[[float], float]) -> Callable[[], None]:
+    """Every string's air loss times ``scale(d_mm)`` against the model's law (W&LA 2019 Eq. 11
+    as printed, times their empirical (d_mm + 0.2)), patched into ``strings.HarpString``."""
     import math
 
-    orig_play = hf.play
-    last: dict = {}
+    def patch() -> None:
+        def loss_factor(self, f_hz, n, air):
+            f = np.asarray(f_hz, dtype=float)
+            m = (self.diameter_m / 4.0) * np.sqrt(
+                2.0 * math.pi * f / air["kinematic_viscosity_m2_s"]
+            )
+            d_mm = 1e3 * self.diameter_m
+            eta_air = (
+                (air["density_kg_m3"] / self.density_kg_m3)
+                * (2.0 * math.sqrt(2.0) * m + 1.0)
+                / (m * m)
+                * (d_mm + 0.2)
+                * scale(d_mm)
+            )
+            k = np.asarray(n, dtype=float) * math.pi / self.length_m
+            lam = self.ei * k**2 / (self.tension_n + self.ei * k**2)
+            return eta_air + lam * self.eta_e
 
-    def play(*a, **k):
-        w = orig_play(*a, **k)
-        last["w"] = w
-        return w
+        hs.HarpString.loss_factor = loss_factor
 
-    def axial_force(s, rows, fs, n):
-        n_pad = 1 << int(math.ceil(math.log2(n + int(0.2 * fs))))
-        om = 2 * math.pi * np.fft.rfftfreq(n_pad, 1 / fs)
-        d = s.core_diameter_m or s.diameter_m
-        ea = s.youngs_modulus_pa * math.pi * d * d / 4
-        cl2, ct2 = ea / s.mu, s.tension_n / s.mu
-        stretch = sum(np.sum(kx * kx, axis=0) for kx in rows)
-        f3 = np.fft.rfft((ea - s.tension_n) / 4.0 * stretch, n_pad)
-        j = 1
-        while True:
-            wj = j * math.pi * math.sqrt(cl2) / s.length_m
-            if wj > math.pi * fs:
-                break
-            sj = np.zeros(n)
-            for kx in rows:
-                n_modes = kx.shape[0]
-                if j < n_modes:
-                    sj += 2.0 * np.sum(kx[:-j] * kx[j:], axis=0)
-                if 2 <= j <= 2 * n_modes:
-                    a = np.arange(max(1, j - n_modes), min(j - 1, n_modes) + 1)
-                    if a.size:
-                        sj += np.sum(kx[a - 1] * kx[j - a - 1], axis=0)
-            gj = -(j * math.pi / (4 * s.length_m)) * (cl2 - ct2) * sj
-            gj = gj - gj[0]  # 1: from static equilibrium
-            sigma_j = 0.5 * wj * s.eta_long
-            h = 1.0 / (wj * wj - om * om + 2j * sigma_j * om) - 1.0 / (wj * wj)
-            f3 += ea * (j * math.pi / s.length_m) * h * np.fft.rfft(gj, n_pad)
-            j += 1
-        return np.fft.irfft(f3, n_pad)[:n]
-
-    orig_ring = hc._add_ring
-
-    def add_ring(c, label, r, t_s, forces, ax):
-        orig_ring(c, label, r, t_s, forces, ax)
-        w = last.get("w")
-        if ax is None or w is None or forces.shape[1] == 0:
-            return
-        s = c.tuning.string(label)
-        rows = [sl[:, :1] for sl in r.slopes if sl.shape[0]]
-        if not rows:
-            return
-        d = s.core_diameter_m or s.diameter_m
-        ea = s.youngs_modulus_pa * math.pi * d * d / 4
-        f_rel = (ea - s.tension_n) / 4.0 * sum(float(np.sum(kx * kx)) for kx in rows)
-        mag = np.hypot(w.end_force[0], w.end_force[1])
-        nz = np.nonzero(mag)[0]
-        if nz.size == 0:
-            return
-        mag = mag.copy()
-        mag[nz[-1] + 1 :] = mag[nz[-1]]  # the window's last step can be empty
-        shape = (mag / mag[nz[-1]]) ** 2
-        i1 = int(round(t_s * r.fs))
-        i0 = i1 - shape.size
-        lo = max(i0, 0)
-        ax[s.index, lo:i1] += f_rel * shape[lo - i0 :]
-
-    hc.axial_force = axial_force
-    hf.play = play
-    hc._add_ring = add_ring
+    return patch
 
 
 def slide_for(grip_n: float) -> float:
@@ -205,20 +150,19 @@ class Variant:
 
 
 VARIANTS = {
-    "model": Variant("the model as it is (the adopted pluck, the loud window)"),
+    "model": Variant(
+        "the model as it is (2026-12-05 tone2: the axial force continuous through the release,"
+        " the gut at 6 GPa, the end growing with the press, the low middle at 0.25)"
+    ),
+    "old": Variant(
+        "the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's"
+        " E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here"
+    ),
     # --- the wound strings' brightness
     "axial_off": Variant("the axial force left out (no phantoms, no 2f stretch)", axial=False),
-    "axial_cont": Variant(
-        "the axial force continuous through the release (``_axial_continuous``)",
-        _axial_continuous,
-    ),
-    "axial_cont_eta10": Variant(
-        "the axial force continuous, with the wound strings' eta_E x 10 (0.02: Woodhouse &"
-        " Lynch-Aird 2019's polymers 0.02-0.04; the config's 2e-3 is a guess)",
-        _both(_axial_continuous, _strings("wound", eta_e=10.0)),
-    ),
     "wound_eta_x10": Variant(
-        "the wound strings' eta_E x 10 (0.02; the config's 2e-3 is a guess)",
+        "the wound strings' eta_E x 10 (0.02: Woodhouse & Lynch-Aird 2019's polymers 0.02-0.04;"
+        " the config's 2e-3 is a guess)",
         _strings("wound", eta_e=10.0),
     ),
     "wound_eta_x50": Variant("the wound strings' eta_E x 50 (0.1)", _strings("wound", eta_e=50.0)),
@@ -249,27 +193,35 @@ VARIANTS = {
         " share < 0.375): p 1.2 / mf 1.9 / f 4.3 mm (scratch tip_sweep.py)",
         tip_mm={"p": 1.2, "mf": 1.9, "f": 4.3},
     ),
-    "tip_grow3": Variant(
-        "the end grows with the press, p 3 / mf 4 / f 5 mm (p and mf outside Chadefaux)",
-        tip_mm={"p": 3.0, "mf": 4.0, "f": 5.0},
-    ),
     # --- the gut's stiffness
     "gut_E_x2": Variant("the gut's E x 2", _strings("gut", youngs_modulus_pa=2.0)),
-    "gut_E_6": Variant(
-        "the gut's E at 6 GPa (Woodhouse & Lynch-Aird 2019 p. 520: 'for gut strings ... fixed"
-        " values E' = 6 GPa, eta_E = 0.04'; the config: 3.39 / 2.52 GPa, Bell & Firth via Le"
-        " Carrou 2006 Tab. 7.1)",
-        _set_strings("gut", youngs_modulus_pa=6.0e9),
+    # --- the air law (step C's probe: Le Carrou 2009's sideways 0.15 /s on string 31 is the
+    # string's own loss; the model's law gives 0.67 there, the classical form 0.14)
+    "air_no_d02": Variant(
+        "the air loss without W&LA's empirical (d_mm + 0.2): their Eq. 11 as printed, twice the"
+        " classical Stokes form (every string; the thick ones move most)",
+        _air_law(lambda d_mm: 1.0 / (d_mm + 0.2)),
+    ),
+    "air_stokes": Variant(
+        "the air loss as the classical Stokes oscillating cylinder (Fletcher & Rossing): half of"
+        " W&LA's Eq. 11, no (d_mm + 0.2); string 31's partial 1 0.14 /s against Le Carrou's"
+        " sideways 0.15",
+        _air_law(lambda d_mm: 0.5 / (d_mm + 0.2)),
     ),
     # --- the f pluck
-    "gutE6_grip15": Variant(
-        "the gut at 6 GPa, f with a 15 N grip",
-        _set_strings("gut", youngs_modulus_pa=6.0e9),
+    "f_grip_15": Variant(
+        "f with a 15 N grip (Chadefaux 2012's 'up to 15 N'); the end held at 5 mm",
         gesture={"f": {"grip_n": 15.0, "slide_m": slide_for(15.0)}},
     ),
-    "f_grip_15": Variant(
-        "f with a 15 N grip (Chadefaux 2012's 'up to 15 N')",
+    "f_grip_12": Variant(
+        "f with a 12 N grip; the end held at 5 mm",
+        gesture={"f": {"grip_n": 12.0, "slide_m": slide_for(12.0)}},
+    ),
+    "f_grip_15_r6": Variant(
+        "f with a 15 N grip and the end on the press line extended (4.5 -> 10 N: 4 -> 5 mm, so"
+        " 5.9 mm at 15 N; an extrapolation, outside the decided points)",
         gesture={"f": {"grip_n": 15.0, "slide_m": slide_for(15.0)}},
+        tip_mm={"f": 5.0 + (15.0 - 10.0) / 5.5},
     ),
 }
 
@@ -416,6 +368,8 @@ def main() -> None:
     cmd = args.pop(0)
     if cmd == "render":
         name = args.pop(0)
+        if name == "old":
+            raise SystemExit("'old' is rendered in a worktree at 9bec01e (see its variant text)")
         v = VARIANTS[name]
         if v.patch is not None:
             v.patch()
@@ -457,7 +411,7 @@ def main() -> None:
         raise SystemExit(__doc__)
 
 
-LISTEN = REPO / "reports" / "strings" / "harp" / "tone" / "listen"
+LISTEN = REPO / "reports" / "strings" / "harp" / "tone2" / "listen"
 LISTEN_REAL = {"f": ("ff", "F"), "mf": (None, "M"), "p": ("pp", "P")}
 
 

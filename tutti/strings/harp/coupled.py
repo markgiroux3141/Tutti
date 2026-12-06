@@ -491,8 +491,9 @@ def perform(
     events, each piece a modal sum of the current coupled modes (modes below -140 dB of the
     largest are not rendered). A ``FingerAt`` takes its string out at ``t_s`` and puts it back at
     its release (a later event, known once ``finger.play`` has run); its end forces over the
-    window are added to the string's ports (its axial force over the window is left out: the
-    contact holds it near its static stretch). ``render=False`` keeps only the pieces'
+    window are added to the string's ports, and its axial force there as the stretch's static
+    part, built up quasi-statically with the pull (``window_axial``), so the axial force is
+    continuous through the release. ``render=False`` keeps only the pieces'
     amplitudes (for ``components``). ``loud`` (a ``loud.Loud``, on by default; None: the linear
     harp, for the engine's checks): after each finger's release the
     string stays out for the loud window (the air's quadratic drag, tension modulation), its end
@@ -514,7 +515,7 @@ def perform(
         t1 = min(queue[0].t_s, seconds) if queue else seconds
         if t1 > t0 and np.any(amp != 0):
             if render:
-                _render(c, amp, t0, t1, t, forces, ax if axial else None)
+                _render(c, amp, t0, t1, t, fs, forces, ax if axial else None)
             segments.append((t0, t1, c, amp.copy()))
         if t1 >= seconds:
             break
@@ -530,19 +531,27 @@ def perform(
                 q0, v0 = take_string(c, z, e.label)
                 m = _string_modes(tuning, e.label)
                 w = hf.play(m, e.gesture, e.pad, q0, v0, fs_out=fs)
+                t_rel = e.t_s + w.seconds
+                i_rel = sample_at(t_rel, fs)  # the loud window's or the next piece's first sample
                 r = None
                 if loud is not None:
                     si = c.tuning.string(e.label).index
                     lam = np.stack([c.s_items[c.items.of(si, p)] for p in (IN_PLANE, SIDEWAYS)])
-                    r = hl.ring(m, lam, w.q, w.v, loud, fs)
-                    rings.append((e.t_s + w.seconds, e.label, r))
+                    # the loud window starts on that sample: the release state runs on freely
+                    # for the fraction of a sample (< 1 / fs) to it
+                    zr = (w.q - 1j * (w.v - lam.real * w.q) / lam.imag) * np.exp(
+                        lam * (i_rel / fs - t_rel)
+                    )
+                    r = hl.ring(m, lam, zr.real, (lam * zr).real, loud, fs)
+                    t_rel = i_rel / fs
+                    rings.append((t_rel, e.label, r))
                 held[e.label] = r if r is not None else w
                 windows.append((e.t_s, e.label, w))
                 if render:
-                    _add_window(c, e.label, w, e.t_s, forces)
+                    _add_window(c, e.label, w, e.t_s, forces, ax if axial else None, i_rel)
                     if r is not None:
-                        _add_ring(c, e.label, r, e.t_s + w.seconds, forces, ax if axial else None)
-                rel = _Release(e.t_s + w.seconds + (r.seconds if r is not None else 0.0), e.label)
+                        _add_ring(c, e.label, r, t_rel, forces, ax if axial else None)
+                rel = _Release(t_rel + (r.seconds if r is not None else 0.0), e.label)
                 queue.append(rel)
                 queue.sort(key=lambda x: x.t_s)
             elif isinstance(e, _Release):
@@ -563,12 +572,22 @@ class _Release:
     label: str
 
 
+def sample_at(t_s: float, fs: float) -> int:
+    """The first output sample at or after ``t_s``: the one rule for where every piece, finger's
+    window and loud window starts and ends, so consecutive ones tile the output with no sample
+    counted twice or left out. (Before 2026-12-05 the windows rounded and the pieces took
+    t >= t0: a release on a half sample rounded down counted the end force twice, a full-size
+    one-sample click on the board, reports/strings/harp/tone2/README.md.) The tolerance takes
+    float error off exact sample times."""
+    return int(math.ceil(t_s * fs - 1e-6))
+
+
 def _add_ring(c: Coupled, label: str, r: hl.Ring, t_s: float, forces: np.ndarray, ax) -> None:
     """A loud window: the string's end forces at its two ports and its axial force, from ``t_s``."""
     if forces.shape[1] == 0:
         return
     s = c.tuning.string(label)
-    i0 = int(round(t_s * r.fs))
+    i0 = sample_at(t_s, r.fs)
     n = min(r.n_steps, forces.shape[1] - i0)
     if n <= 0:
         return
@@ -579,21 +598,65 @@ def _add_ring(c: Coupled, label: str, r: hl.Ring, t_s: float, forces: np.ndarray
         ax[s.index, i0 : i0 + n] += axial_force(s, rows, r.fs, r.n_steps)[:n]
 
 
-def _add_window(c: Coupled, label: str, w: hf.Window, t_s: float, forces: np.ndarray) -> None:
-    """A finger's window: the held string's end forces at its two ports, from ``t_s``."""
+def _add_window(
+    c: Coupled,
+    label: str,
+    w: hf.Window,
+    t_s: float,
+    forces: np.ndarray,
+    ax: np.ndarray | None = None,
+    i_rel: int | None = None,
+) -> None:
+    """A finger's window: the held string's end forces at its two ports and (``ax``) its axial
+    force (``window_axial``), from ``t_s`` up to the release's first sample ``i_rel`` (the loud
+    window's or the next piece's, which carries the release state on)."""
     if forces.shape[1] == 0:
         return
-    i = c.tuning.string(label).index
-    i0 = int(round(t_s * w.fs_out))
+    s = c.tuning.string(label)
+    i = s.index
+    i0 = sample_at(t_s, w.fs_out)
     n = min(w.end_force.shape[1], forces.shape[1] - i0)
+    if i_rel is not None:
+        n = min(n, i_rel - i0)
     if n <= 0:
         return
     forces[2 * i, i0 : i0 + n] += w.end_force[0, :n]
     forces[2 * i + 1, i0 : i0 + n] += w.end_force[1, :n]
+    if ax is not None and i_rel is not None:
+        f = window_axial(s, _string_modes(c.tuning, label), w, i_rel - i0)
+        hi = min(i0 + f.size, ax.shape[1])
+        ax[i, i0:hi] += f[: hi - i0]
 
 
-def _render(c: Coupled, amp, t0, t1, t, forces, ax) -> None:
-    sel = (t >= t0) & (t < t1)
+def window_axial(s: hs.HarpString, m: hs.Modes, w: hf.Window, n: int) -> np.ndarray:
+    """The axial force at the board over a finger's window (``n`` samples at ``w.fs_out``, up to
+    the release). The pull lasts ~50-400 ms (Chadefaux et al. 2012 Table II) against the
+    longitudinal modes' ~1 ms, so the stretch builds quasi-statically and they stay in equilibrium
+    with it: the force is the stretch's (E A - T) / 4 sum_n (k_n q_n)^2 at the release (both
+    polarizations, the modes below fs / 4: ``_axial``'s), scaled by (|end force(t)| / |end force
+    at the release|)^2 (the stretch quadratic in the displacement, the end force linear in it).
+    At the release it equals the first value ``axial_force`` gives the free string, whose
+    longitudinal modes start in that equilibrium: no step (the old step rang the wound strings'
+    longitudinal modes, reports/strings/harp/tone/README.md section 1)."""
+    if n <= 0:
+        return np.zeros(0)
+    low = m.f_hz < w.fs_out / 4
+    k = m.n[low] * math.pi / s.length_m
+    d = s.core_diameter_m or s.diameter_m
+    ea = s.youngs_modulus_pa * math.pi * d * d / 4
+    f_rel = (ea - s.tension_n) / 4.0 * float(np.sum((k[None, :] * w.q[:, low]) ** 2))
+    mag = np.hypot(w.end_force[0], w.end_force[1])[:n]
+    mag = np.concatenate([mag, np.zeros(n - mag.size)])
+    nz = np.nonzero(mag)[0]
+    if nz.size == 0:
+        return np.zeros(n)
+    mag[nz[-1] + 1 :] = mag[nz[-1]]  # the window's last sample can be empty (decimation)
+    return f_rel * (mag / mag[nz[-1]]) ** 2
+
+
+def _render(c: Coupled, amp, t0, t1, t, fs, forces, ax) -> None:
+    sel = np.zeros(t.size, dtype=bool)
+    sel[sample_at(t0, fs) : sample_at(t1, fs)] = True
     tt = t[sel] - t0
     big = np.max(np.abs(amp))
     act = np.nonzero(np.abs(amp) > 1e-7 * big)[0]
@@ -632,7 +695,13 @@ def _axial(c: Coupled, amp, sel, tt, ax) -> None:
             + E A sum_j (j pi / L) (y_j - G_j / w_j^2)
 
     the stretch giving 2 f_n only, the longitudinal modes' dynamic part the phantom partials with
-    Bank & Sujbert's selection rules (Woodhouse: "far too many phantom peaks" otherwise). The
+    Bank & Sujbert's selection rules (Woodhouse: "far too many phantom peaks" otherwise). Each
+    piece starts the longitudinal modes in static equilibrium with the stretch there (y_j(0) =
+    G_j(0) / w_j^2, at rest), so only G_j - G_j(0) drives the dynamic part: the stretch is
+    continuous through a release (the finger's window carries it, ``window_axial``) and the
+    longitudinal modes (~1 ms) follow the transverse motion's slow changes. Started from rest
+    instead, a release stepped G_j in and rang them (E1 f: 72 % of its onset in 0.8-3 kHz,
+    reports/strings/harp/tone/README.md section 1). The
     dynamic part falls as 1 / j^2, so the sum to Nyquist converges. Transverse modes below
     fs / 4 (their sums stay below Nyquist) and above -80 dB of the string's largest,
     longitudinal modes below Nyquist;
@@ -698,6 +767,7 @@ def axial_force(s: hs.HarpString, rows: list, fs: float, n: int) -> np.ndarray:
                 if a.size:
                     sj += np.sum(kx[a - 1] * kx[j - a - 1], axis=0)
         gj = -(j * math.pi / (4 * s.length_m)) * (cl2 - ct2) * sj
+        gj = gj - gj[0]  # the longitudinal modes start in equilibrium: only the change drives
         sigma_j = 0.5 * wj * s.eta_long
         h = 1.0 / (wj * wj - om * om + 2j * sigma_j * om) - 1.0 / (wj * wj)  # the dynamic part
         f3 += ea * (j * math.pi / s.length_m) * h * np.fft.rfft(gj, n_pad)

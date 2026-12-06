@@ -153,7 +153,11 @@ def test_the_harp_shell_in_the_body():
     b = hb.modes(free, hb.Setup(), 0, hb.Options(whole_body=False, stat_to_hz=0.0, shell=True))
     i, j = fit.pair(b)
     assert abs(b.f_hz[i] / 152.2 - 1) < 0.03
-    assert abs(b.f_hz[j] / 168.5 - 1) < 0.03
+    # A0 within 4 %: the gut at 6 GPa (2026-12-05) stiffens the strings' axial load on the board
+    # and lifts A0 by ~2 Hz (172.4 -> 174.4 Hz with the shell; T1 149.1 -> 150.8). The body was
+    # fitted with Tab. 7.1's softer gut; its refit is the user's call
+    # (reports/strings/harp/tone2/README.md)
+    assert abs(b.f_hz[j] / 168.5 - 1) < 0.04
     assert b.detail["shell_kinetic"][i] < 0.01
     assert b.detail["shell_kinetic"][j] < 0.01
 

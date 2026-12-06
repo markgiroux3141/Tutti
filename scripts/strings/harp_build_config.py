@@ -30,9 +30,11 @@ WH19 = "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, 516-529, Table I"
 WH22 = "Woodhouse 2022, JSV (the tested nylon string's eta_E about 0.035)"
 BELL = "Bell 1988 thesis (hdl.handle.net/10023/2768)"
 
-# Le Carrou's Tab. 7.1: string groups (lo, hi) -> E [GPa], rho [kg/m^3] (strings 11-33 only: the
+# Le Carrou's Tab. 7.1 (LC_T71): string groups (lo, hi) -> E [GPa], rho [kg/m^3] (strings 11-33 only: the
 # table has no nylon and gives the wound strings as solid steel, which this config does not use).
-# Only E is used: the gut's density is Lynch-Aird's measured 1320 (GUT_RHO)
+# Neither is used now, kept as the record: the gut's density is Lynch-Aird's measured 1320
+# (GUT_RHO) and its E Woodhouse & Lynch-Aird's 6 GPa (GUT_E_PA; Tab. 7.1's E, from another harp,
+# gave 1.5-2.9x too little inharmonicity against TU Berlin / RWC / VCSL)
 TAB_7_1 = {
     (31, 33): (2.52, 1680.0),
     (26, 30): (3.39, 1180.0),
@@ -42,6 +44,12 @@ TAB_7_1 = {
     (11, 12): (3.50, 1470.0),
 }
 GUT_RHO = 1320.0
+GUT_E_PA = 6.0e9
+GUT_E_SRC = (
+    "Woodhouse & Lynch-Aird 2019, Acta Acust. 105, p. 520: fixed values E' = 6 GPa, eta_E = 0.04"
+    " for gut; agrees with TU Berlin / RWC / VCSL's inharmonicity (Le Carrou 2006 Tab. 7.1's"
+    " 2.52-3.5 GPa gave 1.5-2.9x too little), reports/strings/harp/tone/README.md"
+)
 GUT_RHO_SRC = (
     "Lynch-Aird & Woodhouse: 24 harp gut strings measured at 1283-1329 kg/m3 (2018 Table 1: G2b "
     "1320, G3b/c 1325, G5b/c 1320; 2023 Table 1: 1283-1329); 1320 for every gut string, the "
@@ -64,13 +72,6 @@ ETA_LONG_SRC = (
 )
 STEEL_E_PA = 210e9
 STEEL_RHO = 7800.0
-
-
-def tab71(no: int) -> tuple[float, float] | None:
-    for (lo, hi), v in TAB_7_1.items():
-        if lo <= no <= hi:
-            return v
-    return None
 
 
 def read_rows(path: Path) -> list[dict]:
@@ -403,15 +404,10 @@ def build(sources: Path) -> dict:
                 tension_n="derived: T = (2 L f)^2 rho pi d^2 / 4",
             )
         elif material == "gut":
-            tab = tab71(no)
             rho = GUT_RHO
             s["source"]["density_kg_m3"] = GUT_RHO_SRC
-            if tab is None:  # strings 7-10: no modulus in Tab. 7.1
-                e_pa = 6.0e9
-                s["source"]["youngs_modulus_pa"] = f"provisional: {WH19} natural gut 6.0 GPa"
-            else:
-                e_pa = tab[0] * 1e9
-                s["source"]["youngs_modulus_pa"] = LC_T71
+            e_pa = GUT_E_PA  # every gut string (Tab. 7.1's 2.52-3.5 GPa replaced, 2026-12-05)
+            s["source"]["youngs_modulus_pa"] = GUT_E_SRC
             eta_e = 0.04
             mu = rho * area
             t = mu * two_lf**2

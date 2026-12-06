@@ -9,6 +9,7 @@ pad's edge: the acceleration jumps)."""
 
 from __future__ import annotations
 
+import dataclasses
 import math
 
 import numpy as np
@@ -19,12 +20,17 @@ from tutti.strings.harp import finger as hf
 from tutti.strings.harp import strings as hs
 
 TIP_5MM = (
-    "the fingertip end at 5 mm from string 14 down (finger.TIP_POINTS, the user's choice by ear,"
-    " 2026-12-05) takes string 30's soft plucks outside Chadefaux's measured release: p kinetic"
-    " share 0.63 / angle 65 deg, mf 0.50 / 52 deg (1 mm: 0.36 / 42); f stays inside (0.38 / 43)."
-    " The position (0.453 there) is not the cause. Open: an end that grows with the press (the"
-    " pulp flattening), docs/strings/HARP_TONE_HANDOFF.md"
+    "the fingertip end growing with the press from string 14 down, p 3 / mf 4 / f 5 mm"
+    " (finger.TIP_GRIP_POINTS, the user's choice by ear, 2026-12-05) takes string 30's plucks at"
+    " Chadefaux's position (0.36) outside his measured release: kinetic share p 0.51 / angle 53"
+    " deg, mf 0.48 / 50 deg, f 0.40 / 44 deg (the bound < 0.375; 1 mm: p 0.36 / 42 deg). At the"
+    " default's 0.25 on string 30 it is p 0.63, mf 0.59, f 0.47. Inside Chadefaux needs p 1.2 /"
+    " mf 1.9 / f 4.3 mm, brighter than every reference on A#3 (reports/strings/harp/tone/"
+    "README.md section 4)"
 )
+CHADEFAUX_POSITION = 0.36
+"""String 30's plucking position in Chadefaux et al. 2012 Fig. 7 (0.33-0.385, his ten harpists):
+the release tests replay his condition, not the default's 0.25 (finger.POSITION_POINTS)."""
 
 
 @pytest.fixture(scope="module")
@@ -34,7 +40,31 @@ def string30():
 
 @pytest.fixture(scope="module")
 def windows(string30):
-    return {dyn: hf.play(string30, g) for dyn, g in hf.DYNAMICS.items()}
+    return {
+        dyn: hf.play(string30, dataclasses.replace(g, position=CHADEFAUX_POSITION))
+        for dyn, g in hf.DYNAMICS.items()
+    }
+
+
+def test_tip_grows_with_the_press():
+    """From string 14 down the end is p 3 / mf 4 / f 5 mm at the dynamics' grips, interpolated in
+    the grip; the treble keeps 1 mm at every grip through string 10."""
+    grips = {dyn: g.grip_n for dyn, g in hf.DYNAMICS.items()}
+    for lab in ("14", "25", "30", "44"):
+        got = {dyn: round(hf.tip_radius(lab, gn) * 1e3, 6) for dyn, gn in grips.items()}
+        assert got == {"p": 3.0, "mf": 4.0, "f": 5.0}, (lab, got)
+    assert 4.0e-3 < hf.tip_radius("25", 7.0) < 5.0e-3
+    for lab in ("00", "5", "10"):
+        assert all(hf.tip_radius(lab, gn) == 1.0e-3 for gn in grips.values()), lab
+    assert 1.0e-3 < hf.tip_radius("12", grips["p"]) < hf.tip_radius("12", grips["f"]) < 5.0e-3
+
+
+def test_low_middle_plucked_at_a_quarter():
+    """Strings 28-33 at 0.25 (the references' combs), their neighbours unchanged."""
+    assert hf.plucking_position("27") == 0.47
+    for lab in range(28, 34):
+        assert hf.plucking_position(str(lab)) == 0.25, lab
+    assert hf.plucking_position("34") == 0.43
 
 
 def test_release_inside_chadefaux_cloud(windows):
@@ -44,7 +74,6 @@ def test_release_inside_chadefaux_cloud(windows):
         assert 0.2 <= r["speed_m_s"] <= 5.0, (dyn, r["speed_m_s"])
 
 
-@pytest.mark.xfail(strict=True, reason=TIP_5MM)
 def test_release_displacement_and_speed_correlated(windows):
     d = [windows[k].release["displacement_m"] for k in ("p", "mf", "f")]
     v = [windows[k].release["speed_m_s"] for k in ("p", "mf", "f")]
@@ -107,8 +136,6 @@ def test_treble_release_fades_over_its_period():
 
 def test_sharp_edge_is_the_step():
     """R = 0 is the depth pass's release: the force on the step before is most of the slip's."""
-    import dataclasses
-
     w = hf.play(
         hs.string("10").modes(),
         hf.DYNAMICS["mf"],
@@ -119,7 +146,6 @@ def test_sharp_edge_is_the_step():
     assert _fall_s(w) < 2.0 / hf.FS_SIM
 
 
-@pytest.mark.xfail(strict=True, reason=TIP_5MM)
 def test_release_polarization_between_the_pull_and_the_slip(windows):
     """The string leaves at an angle between the pull's (25 deg) and the turned pad's: Chadefaux
     2013 Sec. IV.B.1 reads the slip's orientation at ~45 deg."""
@@ -137,7 +163,8 @@ def test_finger_on_a_ringing_string_damps_it(string30, windows):
     q0, v0 = z.real, (lam * z).real
     mass = m.modal_mass_kg
     e_ring = 0.5 * mass * float(np.sum(v0**2 + m.omega[None, :] ** 2 * q0**2))
-    w2 = hf.play(m, hf.DYNAMICS["mf"], q0=q0, v0=v0)
+    g = dataclasses.replace(hf.DYNAMICS["mf"], position=CHADEFAUX_POSITION)
+    w2 = hf.play(m, g, q0=q0, v0=v0)
     dq, dv = w2.q - w1.q, w2.v - w1.v
     e_left = 0.5 * mass * float(np.sum(dv**2 + m.omega[None, :] ** 2 * dq**2))
     assert e_left < 0.15 * e_ring, (e_left, e_ring)
@@ -157,15 +184,40 @@ def performed():
     return hc.perform([hc.FingerAt(0.05, "30", hf.DYNAMICS["f"])], 0.6, axial=False, loud=None)
 
 
+def seam_is_smooth(f: np.ndarray, ir: int) -> tuple[float, float]:
+    """The end force's curvature (second difference) at a seam ``ir`` and its largest nearby
+    (6-40 samples either side): a step, a doubled or a dropped sample shows at the seam alone."""
+    d2 = np.abs(np.diff(f, 2))
+    at = float(np.max(d2[ir - 4 : ir + 3]))
+    near = float(max(np.max(d2[ir - 40 : ir - 6]), np.max(d2[ir + 6 : ir + 40])))
+    return at, near
+
+
 def test_perform_seam_is_continuous(performed):
-    """The window's end force runs on into the coupled modes' at the release."""
+    """The window's end force runs on into the coupled modes' at the release (string 30 f at the
+    default's 0.25, released on a half sample: the window and the piece share one sample rule)."""
     ts, lab, w = performed.windows[0]
     i = hs.string(lab).index
-    ir = int(round((ts + w.seconds) * performed.fs))
+    ir = hc.sample_at(ts + w.seconds, performed.fs)
     for row in (2 * i, 2 * i + 1):
         f = performed.forces[row]
-        typical = np.median(np.abs(np.diff(f[ir + 5 : ir + 200])))
-        assert np.max(np.abs(np.diff(f[ir - 5 : ir + 5]))) < 5 * typical + 1e-3 * np.max(np.abs(f))
+        at, near = seam_is_smooth(f, ir)
+        assert at < 2 * near + 1e-4 * np.max(np.abs(f)), (row, at, near)
+
+
+@pytest.mark.parametrize("label,dyn", [("30", "f"), ("25", "p"), ("17", "f")])
+def test_loud_release_seam_is_continuous(label, dyn):
+    """The default path, the finger's window into the loud window: no sample counted twice or
+    left out (before the one sample rule, a release on a half sample rounded down doubled the end
+    force for a sample: string 30 f 7.48 N against 3.75, a click)."""
+    perf = hc.perform([hc.FingerAt(0.05, label, hf.DYNAMICS[dyn])], 0.25, axial=False)
+    ts, lab, w = perf.windows[0]
+    i = hs.string(lab).index
+    ir = hc.sample_at(ts + w.seconds, perf.fs)
+    for row in (2 * i, 2 * i + 1):
+        f = perf.forces[row]
+        at, near = seam_is_smooth(f, ir)
+        assert at < 2 * near + 1e-4 * np.max(np.abs(f)), (label, dyn, row, at, near)
 
 
 def test_rigid_end_is_a_small_error(performed):

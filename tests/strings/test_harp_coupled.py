@@ -172,23 +172,25 @@ def test_linear_and_the_axial_force_quadratic():
     )
 
 
-def test_phantoms_are_adjacent_sums():
-    """Woodhouse 2023 / Conklin: the odd partials' phantoms are the sums of adjacent pairs (here
-    2+3, 3+4, 4+5 by string 30's partials 5, 7, 9: the strongest axial peak within 0.3 Hz of the
-    pair's sum, a few Hz below the transverse partial: inharmonicity parts them)."""
+def test_phantoms_are_pair_sums():
+    """Woodhouse 2023 / Conklin: the phantoms are the sums of pairs of transverse partials, a few
+    Hz below the transverse partial n = a + b (inharmonicity parts them). On string 30's partials
+    5, 7, 9 the strongest axial peak sits within 0.3 Hz of one pair's sum. Which pair depends on
+    the pluck's slopes (at 0.35: 1+8 and 2+7 outweigh 4+5) and is resolved only when the gut is
+    stiff enough: at 6 GPa the strongest are 1+4 (2+3 is 0.3 Hz away), 3+4 and 2+7; at the old
+    2.5-3.5 GPa the pairs merged within ~1 Hz around the adjacent pair's sum."""
     s = hc.HARP_TUNING.string("30")
     perf = hc.perform([hc.PluckAt(0.0, "30")], 8.0, only=frozenset({"30"}))
     ax = perf.axial[s.index]
     fa = np.abs(np.fft.rfft(ax * np.hanning(ax.size)))
     fr = np.fft.rfftfreq(ax.size, 1 / perf.fs)
     for n in (5, 7, 9):
-        a, b = (n - 1) // 2, (n + 1) // 2
-        target = float(s.mode_hz(a) + s.mode_hz(b))
-        band = (fr > float(s.mode_hz(n)) - 5) & (fr < float(s.mode_hz(n)) + 1)
+        sums = np.array([float(s.mode_hz(a) + s.mode_hz(n - a)) for a in range(1, (n + 1) // 2)])
+        band = (fr > float(s.mode_hz(n)) - 8) & (fr < float(s.mode_hz(n)) + 1)
         pk, _ = find_peaks(fa[band])
         top = fr[band][pk[np.argmax(fa[band][pk])]]
-        assert abs(top - target) < 0.3, (n, top, target)
-        assert float(s.mode_hz(n)) - target > 0.5
+        assert np.min(np.abs(top - sums)) < 0.3, (n, top, sums)
+        assert float(s.mode_hz(n)) - sums.max() > 0.5, (n, sums)
 
 
 def test_a_stopped_string_falls_silent():

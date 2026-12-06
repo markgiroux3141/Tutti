@@ -140,7 +140,7 @@ step of 5.5 dB); inside the measured forces (Chadefaux 2013 Tables III / V: 1-10
 2012: "up to 15 N"). The fit found no need for a grip per register: with the rounded end one
 gesture gives RWC's level profile across the treble (B6 / B5 / E5 within 2-4 dB)."""
 
-POSITION_POINTS = ((2, 0.33), (9, 0.47), (27, 0.47), (34, 0.43))
+POSITION_POINTS = ((2, 0.33), (9, 0.47), (27, 0.47), (28, 0.25), (33, 0.25), (34, 0.43))
 """Where the string is plucked (a fraction of L from the board, the comb's beta), by string, held
 at the ends. design: by ear and the references (the user, 2026-12-05: 0.47 "sounds the best",
 against B5 / B4 / A#3 renders; reports/strings/harp/timbre/README.md). The references' onset
@@ -148,18 +148,38 @@ combs put the pluck at 0.40-0.48 in the upper / upper-middle / middle registers 
 VCSL; most 0.46-0.48) and 0.40-0.45 on the wound strings (hence 0.43 there; not yet judged by
 ear). The top's 0.33 is Chadefaux et al. 2012 Fig. 7's (no reference comb there). Chadefaux's
 0.33-0.385 for the rest (his ten harpists on this harp) gave the "plucked near the end, twangy"
-tone: no even-partial dip, where the references have 5-13 dB."""
+tone: no even-partial dip, where the references have 5-13 dB.
 
-TIP_POINTS = ((10, 1.0e-3), (14, 5.0e-3))
-"""The fingertip's rounded end by string (``Pad.tip_radius_m`` None), held at the ends. 1 mm
-through string 10 (B5): the release pass's fit there (design: optimized, scratch grip_grid /
-grip_fit, reports/strings/harp/release/README.md: R 1-3 mm x the grips 2-10 N through the box,
-against VCSL / RWC's B6 / B5 / E5 brightness per dynamic and RWC's p-mf-f level steps); a bigger
-end makes a soft treble pluck brighter (it barely clears the end). 5 mm from string 14 (the
-upper-middle) down: design: by ear (the user, 2026-12-05, with the position 0.47) and the
-references (B4 / A#3: the onset's centroid and 0.8-3 kHz share onto TU Berlin / RWC at p and f;
-the roll-off -11 to -13 dB / octave against the references' -11 to -15;
-reports/strings/harp/timbre/candidates.json)."""
+The low middle, strings 28-33, at 0.25: the references' onset combs on strings 28-33 read
+0.16-0.27, TU Berlin, RWC, VCSL (reports/strings/harp/reference/spectra.json 'beta', low middle);
+the user's pick, 2026-12-05 (reports/strings/harp/tone/README.md, call 5 (a)). Players move the
+hand down for the bass, so the step falls between strings 27 / 28 and 33 / 34. Chadefaux et al.
+2012 Fig. 7's 0.33-0.385 on string 30 is this harp's own players, kept as the replica here."""
+
+TIP_TREBLE = (10, 1.0e-3)
+"""The fingertip's rounded end by string (``Pad.tip_radius_m`` None): 1 mm through string 10
+(B5), at every grip: the release pass's fit there (design:
+optimized, scratch grip_grid / grip_fit, reports/strings/harp/release/README.md: R 1-3 mm x the
+grips 2-10 N through the box, against VCSL / RWC's B6 / B5 / E5 brightness per dynamic and RWC's
+p-mf-f level steps); a bigger end makes a soft treble pluck brighter (it barely clears the end).
+From string ``TIP_PRESS_FROM`` (14, the upper-middle) down the end grows with the press,
+``TIP_GRIP_POINTS``; between strings 10 and 14 it is interpolated."""
+
+TIP_PRESS_FROM = 14
+TIP_GRIP_POINTS = ((3.0, 3.0e-3), (4.5, 4.0e-3), (10.0, 5.0e-3))
+"""From string 14 down, the end's radius by the gesture's grip (N), held at the ends: p 3 / mf 4
+/ f 5 mm at the grips 3 / 4.5 / 10 N. The mechanism: the pulp flattens with the press, so the
+loaded contact's edge, which the string goes round, grows (Serina, Mote & Rempel 1998, J.
+Biomech. 31, 639: the fingertip's contact area measured against a rigid surface at 0.25-7 N;
+Pawluk & Howe 1999, J. Biomech. Eng. 121, 178: the fingerpad's pressure distribution under a flat
+probe at 0-2 N; read from their abstracts only, so the radii are not theirs). The radii: design:
+by ear (the user, 2026-12-05, the tone pass's call 3 (b)) and the references (A#3 p centroid 249
+Hz against 235-273; B4 p 496 against 529-587; reports/strings/harp/tone/README.md section 4).
+5 mm at f is the earlier fit (the user, 2026-12-05, with the position 0.47; B4 / A#3: the onset's
+centroid and 0.8-3 kHz share onto TU Berlin / RWC at p and f, the roll-off -11 to -13 dB / octave
+against the references' -11 to -15; reports/strings/harp/timbre/candidates.json). Known
+conflict: string 30's p / mf releases leave Chadefaux's kinetic share (tests/strings/
+test_harp_finger.py, xfail)."""
 
 
 def plucking_position(label: str) -> float:
@@ -168,10 +188,13 @@ def plucking_position(label: str) -> float:
     return float(np.interp(i, xs, ys))
 
 
-def tip_radius(label: str) -> float:
+def tip_radius(label: str, grip_n: float = DYNAMICS["f"].grip_n) -> float:
+    """The fingertip end's radius on string ``label`` for a gesture of grip ``grip_n``."""
     i = -1 if label == "00" else int(label)
-    xs, ys = zip(*TIP_POINTS, strict=True)
-    return float(np.interp(i, xs, ys))
+    gx, gy = zip(*TIP_GRIP_POINTS, strict=True)
+    low = float(np.interp(grip_n, gx, gy))  # string 14 and down
+    i_top, r_top = TIP_TREBLE
+    return float(np.interp(i, (i_top, TIP_PRESS_FROM), (r_top, low)))
 
 
 @dataclass
@@ -214,7 +237,7 @@ def play(
     s = m.string
     h = 1.0 / FS_SIM
     pos = g.position if g.position is not None else plucking_position(s.label)
-    r_tip = pad.tip_radius_m if pad.tip_radius_m is not None else tip_radius(s.label)
+    r_tip = pad.tip_radius_m if pad.tip_radius_m is not None else tip_radius(s.label, g.grip_n)
     sw = m.spread_weights(pos * s.length_m, pad.width_m)
     mass = m.modal_mass_kg
     lam = -m.sigma + 1j * m.omega_d
@@ -261,7 +284,10 @@ def play(
     at_slip = (float("nan"), float("nan"))
     n_max = int(max_s * FS_SIM)
     decim = round(FS_SIM / fs_out)
+    # end_f[:, k] is the end force at k / fs_out exactly (the state after step k decim - 1;
+    # k = 0 the start), so the window lines up with the output's samples at its seams
     end_f = np.zeros((2, n_max // decim + 2))
+    end_f[:, 0] = [float(gain @ q0[0]), float(gain @ q0[1])]
     rec = {k: [] for k in ("f_n", "f_t", "x_a", "x_b", "phase")} if trace else None
     f_vec = np.zeros(2)
     felt = 0.0  # the pull as the hand feels it (low-passed over sense_s)
@@ -388,8 +414,8 @@ def play(
         e_p = y_n - e_s_new
         e_s = e_s_new
         e_t = y_t
-        if i % decim == 0:
-            end_f[:, i // decim] = [float(gain @ z[0].real), float(gain @ z[1].real)]
+        if (i + 1) % decim == 0:
+            end_f[:, (i + 1) // decim] = [float(gain @ z[0].real), float(gain @ z[1].real)]
         if rec is not None:
             rec["f_n"].append(f_n)
             rec["f_t"].append(f_t)
@@ -436,7 +462,7 @@ def play(
         "static_stiffness_n_m": k_static,
         "position": pos,
     }
-    out = end_f[:, : n_steps // decim + 1]
+    out = end_f[:, : n_steps // decim + 1]  # the samples up to the release, inclusive
     return Window(
         q=q,
         v=v,

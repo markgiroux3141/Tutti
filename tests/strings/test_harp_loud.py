@@ -141,12 +141,32 @@ def test_loud_seam_is_continuous(performed_loud):
     """At the loud window's end the string's end force runs on into the coupled modes'."""
     t_s, lab, r = performed_loud.rings[0]
     i = hc.HARP_TUNING.string(lab).index
-    ir = int(round(t_s * performed_loud.fs)) + r.n_steps
+    ir = hc.sample_at(t_s, performed_loud.fs) + r.n_steps
     for row in (2 * i, 2 * i + 1):
         f = performed_loud.forces[row]
-        typical = np.median(np.abs(np.diff(f[ir + 5 : ir + 200])))
-        jump = np.max(np.abs(np.diff(f[ir - 5 : ir + 5])))
-        assert jump < 5 * typical + 1e-3 * np.max(np.abs(f))
+        d2 = np.abs(np.diff(f, 2))
+        at = np.max(d2[ir - 4 : ir + 3])
+        near = max(np.max(d2[ir - 40 : ir - 6]), np.max(d2[ir + 6 : ir + 40]))
+        assert at < 2 * near + 1e-4 * np.max(np.abs(f)), (row, at, near)
+
+
+@pytest.mark.parametrize("loud", [hl.Loud(), None], ids=["loud", "linear"])
+def test_axial_force_has_no_step_at_the_release(loud):
+    """E1 (string 42) at f: the axial force builds over the finger's window and runs on through
+    the release (``coupled.window_axial``, the longitudinal modes starting each piece in
+    equilibrium). Its jump over one sample there is small against its range over the window (the
+    old step: the whole stretch in one sample, which rang the core's longitudinal modes)."""
+    perf = hc.perform([hc.FingerAt(0.02, "42", hf.DYNAMICS["f"])], 0.8, loud=loud)
+    t_s, lab, w = perf.windows[0]
+    i = hc.HARP_TUNING.string(lab).index
+    i_rel = hc.sample_at(t_s + w.seconds, perf.fs)
+    a = perf.axial[i]
+    i0 = hc.sample_at(t_s, perf.fs)
+    rng_win = np.ptp(a[i0:i_rel])
+    assert rng_win > 0
+    jump = np.max(np.abs(np.diff(a[i_rel - 3 : i_rel + 3])))
+    typical = np.median(np.abs(np.diff(a[i_rel + 3 : i_rel + 200])))
+    assert jump < 0.05 * rng_win + 5 * typical, (jump, rng_win, typical)
 
 
 def test_loud_hands_back_its_state(performed_loud):
