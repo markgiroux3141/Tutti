@@ -102,6 +102,9 @@ class Pad:
     measured ~450 N/m at 0.6 N of push, stiffer with the push; harp grips are 2-8 N; Wang &
     Hayward 2007, J. Biomech. 40, cited by Chadefaux 2013, to source)."""
     mu: float = 0.97
+    contact_k_n_m: float = 0.0
+    """The flesh's give where the string touches, a spring in series with the skin layer along
+    the normal (0: none, the contact rigid). An experiment for the flick's grazing, off."""
     place_z_frac: float = 0.05
     """The placed finger's loss on a ringing string, a fraction of the string's 2 Z0 (the
     impedance a point of it presents). design: fitted to RWC's staccato damps (the fall from -3 to
@@ -148,6 +151,16 @@ class Gesture:
     place_s: float = 0.0
     """The finger rests on the string this long before the gesture (placing; 0: none), stopping a
     ringing string (``_place``). The score's choice (it moves the release later by as much)."""
+    flick: bool = False
+    """A flick through the string instead of a pull (the user's request, 2026-12-06: a guitarist's
+    free stroke on a ringing string): the bone starts ``gap_m`` from the string's rest (not its
+    present place), moves at ``land_speed_m_s`` throughout, and the finger turns from where the
+    pad crosses the string's rest line (``turn_deg`` per ``turn_s``; the motion is ballistic: a
+    ringing string that slaps the finger earlier doesn't start the curl, or a fast string throws
+    off a finger already turned; on a silent string it is the touch), so the release comes from
+    the motion; no grip is sensed and nothing is placed. An experiment, off."""
+    flick_depth_m: float = 0.0
+    """How far past the string's rest line the flicking finger pushes before it curls."""
     place_firm: float = 1.0
     """The placing's pressure: its loss is this times ``Pad.place_z_frac``'s, up to the skin's
     ``Pad.skin_r_n_s_m`` (a player presses the placing finger firmer when the music leaves less
@@ -322,7 +335,8 @@ def play(
     nrm = pull.copy()  # the pad's outward normal (it pushes the string along the pull)
     tan = _rot(nrm, math.pi / 2)
     x = np.array([float(sw @ q0[0]), float(sw @ q0[1])])  # the patch, (in-plane, sideways)
-    bone = x - g.gap_m * nrm  # the pad surface's rest point
+    # the pad surface's rest point (a flick starts from the string's rest, wherever it swings)
+    bone = (np.zeros(2) if g.flick else x) - g.gap_m * nrm
     y = bone.copy()  # the skin node
     w = np.zeros(2)  # its velocity
     e_p = e_s = e_t = 0.0  # the pulp's and skin layer's extensions (n), the skin's shear (t)
@@ -331,7 +345,7 @@ def play(
     travel = g.grip_n * (
         1 / k_static + 1 / pad.skin_k_n_m + 1 / (pad.pulp_k_n_m + pad.pulp_c_a_n_s_m / g.stick_s)
     )
-    v_pull = travel / max(g.stick_s - 0.5 * g.ramp_s, 1e-3)
+    v_pull = g.land_speed_m_s if g.flick else travel / max(g.stick_s - 0.5 * g.ramp_s, 1e-3)
     phase = 0  # 0 approach, 1 pull, 2 turn, 3 released
     t_land = t_turn = t_slip = -1.0
     stuck_pt = (0.0, 0.0)  # the string's place on the skin (n, t) while it sticks
@@ -350,6 +364,7 @@ def play(
     rec = {k: [] for k in ("f_n", "f_t", "x_a", "x_b", "phase")} if trace else None
     f_vec = np.zeros(2)
     felt = 0.0  # the pull as the hand feels it (low-passed over sense_s)
+    travelled = 0.0  # the bone's travel along the pull
     i = 0
     speed = g.land_speed_m_s
     m_h2 = pad.skin_mass_kg / (h * h)
@@ -366,6 +381,9 @@ def play(
         else:
             speed = 0.0
         bone = bone + speed * h * pull
+        travelled += speed * h
+        if g.flick and phase < 2 and travelled >= g.gap_m + g.flick_depth_m:  # the curl
+            phase, t_turn = 2, t
         if phase == 2:  # the turn: the pad's surface tilts under the string (about the bone)
             d_ang = math.radians(g.turn_deg) / g.turn_s * h
             nrm, tan = _rot(nrm, d_ang), _rot(tan, d_ang)
@@ -421,12 +439,16 @@ def play(
                     gap = 1.0
             tl_n, tl_t = -nl_t, nl_n
             if gap < 0.0:  # touching: stick first
-                if phase == 0:
-                    phase, t_land = 1, t
+                if t_land < 0.0:
+                    t_land = t
                     stuck_pt = (0.0, r_t)
+                if phase == 0:
+                    phase = 1
                 # the force a n_l + b t_l; the step's compliances G = diag(gn, gt) (the string's
                 # patch and the skin node, in series)
                 gn, gt = comp + cn, comp + ct
+                if pad.contact_k_n_m > 0.0:  # the flesh's give at the touch, in series
+                    gn += 1.0 / pad.contact_k_n_m
                 gnn = gn * nl_n * nl_n + gt * nl_t * nl_t
                 gnt = gn * nl_n * tl_n + gt * nl_t * tl_t
                 gtt = gn * tl_n * tl_n + gt * tl_t * tl_t

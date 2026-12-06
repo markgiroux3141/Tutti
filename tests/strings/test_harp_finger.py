@@ -337,6 +337,36 @@ def test_quick_gesture_keeps_the_release():
     assert abs(w.release["kinetic_share"] - w0.release["kinetic_share"]) < 0.05
 
 
+def test_flick_through_a_ringing_string():
+    """The flick (``Gesture.flick``): a finger moving through the string at a steady speed, curling
+    from the touch. From rest, 0.3 m/s over a 10 ms turn is about the mf pull's level with a
+    ~15 ms touch, and a faster finger is louder; on a ringing string it still lets go."""
+    m = hs.string("10").modes()
+    e_mf = hf.play(m, hf.DYNAMICS["mf"]).release["energy_j"]
+
+    def flick(v: float) -> hf.Gesture:
+        return dataclasses.replace(
+            hf.DYNAMICS["mf"],
+            flick=True,
+            land_speed_m_s=v,
+            gap_m=3e-3,
+            turn_s=0.01,
+            flick_depth_m=1e-3,
+        )
+
+    w3, w6 = hf.play(m, flick(0.3)), hf.play(m, flick(0.6))
+    assert abs(10 * math.log10(w3.release["energy_j"] / e_mf)) < 3.0
+    assert 0.008 < w3.seconds - w3.landed_s < 0.025
+    assert w6.release["energy_j"] > 2.0 * w3.release["energy_j"]
+    # wherever the string is in its swing when the finger comes, the pluck is nearly the same
+    # (with no push before the curl, a third of the phases threw the string off: -25 dB)
+    per = 1.0 / hs.string("10").frequency_hz
+    for k in range(4):
+        _, _, q0, v0, _ = _ringing(m, 1.0 + k * per / 4)
+        e = hf.play(m, flick(0.3), q0=q0, v0=v0).release["energy_j"]
+        assert abs(10 * math.log10(e / w3.release["energy_j"])) < 3.0, k
+
+
 def test_cost_per_pluck(string30):
     """The handoff's estimate was 1-4 s per pluck; measured ~0.8 s (52 us a step)."""
     import time
