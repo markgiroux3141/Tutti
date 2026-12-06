@@ -54,6 +54,9 @@ built there and imported; the instruments are maintained only here.
   (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md).
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
   (docs/strings/VIOLIN_HANDOFF.md).
+  Ensembles (`scripts/strings/violin_ensemble.py`, docs/strings/STRING_SECTION_PLAN.md): first
+  takes (Telemann's 4 parts, the Air's violin I at 1 / 4 / 8, Winter's sections) await the ear;
+  a take is ~13-16x real time, render only on an idle machine.
 - **Voice**: parked by the user (docs/voice/VOICE_PLAN.md).
 - **Harp** (`tutti/strings/harp/`, `config/strings/harp/`): the concert pedal harp (a Camac
   replica): coupled strings and body, BEM radiation, a contact-simulated fingertip, the loud
