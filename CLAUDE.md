@@ -32,8 +32,10 @@ built there and imported; the instruments are maintained only here.
   with Iowa's reed opening, closed loop, sounds like Iowa, so the tube and the flow law are right and the
   reed's closing is the fault (it slams; the real one closes gently). The closing with real physics
   (reports/woodwind/oboe/closing/): kappa 1.5 with heavy lips per note is dark but fundamental-heavy (no 1-2 kHz
-  formant) and fragile in phrases; not adopted. **Pivot (the user, 2026-12-05):** a behavioural reed first (the
-  god puppet made an instrument), aiming at a realistic K. 314: docs/woodwind/OBOE_BEHAVIOUR_HANDOFF.md.
+  formant) and fragile in phrases; not adopted. The behavioural reed (the god puppet made an instrument,
+  reports/woodwind/oboe/behaviour/): K. 314 heard "fake and synthesized" (2026-12-06), falsified; the reed stays
+  physical. It measured the real reed's response (flat ~0.05 mm^2/kPa to 1.7 kHz, a 15-35 deg lag, nearly shut),
+  now the target: docs/woodwind/OBOE_REED_RESPONSE_PLAN.md (R1 negative: today's knobs can't reach it; next the lag).
 - **Flute** (`flute.main_flute()`, `config/woodwind/flute.json`): the PF-661's jet, the drive
   search's candidate, the measured player (Sarabande / Bourrée). Open: the top's soft octave
   leaps, C6-D6 hiss, note endings (docs/woodwind/FLUTE_PLAN.md).

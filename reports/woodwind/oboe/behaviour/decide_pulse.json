@@ -1,0 +1,5665 @@
+{
+ "table": [
+  {
+   "key": "A#3_pp",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "2-4k"
+     ]
+    },
+    "top": -46.4,
+    "cents": 18.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -33.3,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -36.2,
+    "cents": 18.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -22.2,
+    "cents": -30.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A#3_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -49.0,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -27.1,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -33.5,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -22.2,
+    "cents": -30.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A#3_ff",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "4-8k"
+     ]
+    },
+    "top": -34.7,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.1,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.4,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -22.4,
+    "cents": -20.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "B3_pp",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "2-4k"
+     ]
+    },
+    "top": -47.8,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -33.9,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -37.3,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.5,
+    "cents": -14.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "B3_mf",
+   "own": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -36.8,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -30.5,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -34.2,
+    "cents": -18.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.5,
+    "cents": -14.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "B3_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -30.6,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -27.8,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "top_db"
+     ]
+    },
+    "top": -28.4,
+    "cents": -14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.5,
+    "cents": -14.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C4_pp",
+   "own": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -32.1,
+    "cents": -18.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -32.3,
+    "cents": 12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -28.1,
+    "cents": -24.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -20.4,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C4_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -37.1,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.4,
+    "cents": 12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -30.2,
+    "cents": -24.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -20.3,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C4_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -25.4,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db"
+     ]
+    },
+    "top": -26.1,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "centroid_oct"
+     ]
+    },
+    "top": -24.6,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -19.4,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C#4_mf",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -28.5,
+    "cents": -12.0,
+    "words": [
+     "warble"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "centroid_oct"
+     ]
+    },
+    "top": -28.0,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "cents"
+     ]
+    },
+    "top": -31.3,
+    "cents": -26.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -15.7,
+    "cents": -18.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C#4_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -19.6,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "2-4k"
+     ]
+    },
+    "top": -26.1,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct"
+     ]
+    },
+    "top": -26.2,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -16.1,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D4_pp",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "top_db"
+     ]
+    },
+    "top": -38.7,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -33.1,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -33.6,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -22.5,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D4_mf",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:attack/squeak"
+     ]
+    },
+    "top": -39.1,
+    "cents": 4.0,
+    "words": [
+     "attack",
+     "squeak",
+     "transient"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -29.8,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -31.4,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -26.8,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D4_ff",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "4-8k"
+     ]
+    },
+    "top": -30.4,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k"
+     ]
+    },
+    "top": -27.0,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "top_db",
+      "words:attack/squeak/warble"
+     ]
+    },
+    "top": -32.0,
+    "cents": -4.0,
+    "words": [
+     "attack",
+     "squeak",
+     "transient",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "centroid_oct"
+     ]
+    },
+    "top": -27.4,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D#4_pp",
+   "own": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -32.1,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.8,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -34.7,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.7,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D#4_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -33.7,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -26.0,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -29.3,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.2,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D#4_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -31.4,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -22.1,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -23.1,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 2,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -21.1,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "E4_pp",
+   "own": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -30.8,
+    "cents": -8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "top_db"
+     ]
+    },
+    "top": -35.6,
+    "cents": 12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "1-2k",
+      "2-4k",
+      "top_db"
+     ]
+    },
+    "top": -38.6,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "E4_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -38.9,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -27.2,
+    "cents": -8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -34.1,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -18.6,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "E4_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -34.6,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -22.4,
+    "cents": -8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.3,
+    "cents": 6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 2,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -18.2,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F4_pp",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "top_db"
+     ]
+    },
+    "top": -26.1,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -30.3,
+    "cents": -18.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -32.6,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -22.2,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F4_mf",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "top_db"
+     ]
+    },
+    "top": -33.9,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -31.4,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -29.4,
+    "cents": -18.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -13.9,
+    "cents": -16.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F4_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -28.7,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.7,
+    "cents": -18.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db"
+     ]
+    },
+    "top": -29.6,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -15.3,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F#4_pp",
+   "own": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -27.2,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -29.7,
+    "cents": -14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "top_db"
+     ]
+    },
+    "top": -33.0,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.3,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F#4_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -31.1,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.9,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -30.0,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -20.7,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F#4_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -22.3,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "centroid_oct"
+     ]
+    },
+    "top": -22.7,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -22.1,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "2-4k"
+     ]
+    },
+    "top": -21.9,
+    "cents": 6.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G4_pp",
+   "own": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.0,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -30.0,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.4,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G4_mf",
+   "own": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -18.2,
+    "cents": 6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -29.8,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -16.7,
+    "cents": 40.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -20.6,
+    "cents": -8.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G4_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -16.3,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "2-4k"
+     ]
+    },
+    "top": -20.7,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k"
+     ]
+    },
+    "top": -21.5,
+    "cents": 20.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -21.2,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G#4_pp",
+   "own": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -24.4,
+    "cents": -34.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "top_db"
+     ]
+    },
+    "top": -33.3,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -21.8,
+    "cents": -22.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G#4_mf",
+   "own": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "words:in_between"
+     ]
+    },
+    "top": -30.1,
+    "cents": 2.0,
+    "words": [
+     "in_between"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "cents",
+      "words:warble"
+     ]
+    },
+    "top": -27.4,
+    "cents": -26.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -56.1,
+    "cents": -60.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 2,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -16.7,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G#4_ff",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -17.2,
+    "cents": 2.0,
+    "words": [
+     "note",
+     "transient",
+     "warble"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "1-2k",
+      "cents",
+      "words:warble"
+     ]
+    },
+    "top": -15.5,
+    "cents": -34.0,
+    "words": [
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "2-4k",
+      "words:warble"
+     ]
+    },
+    "top": -20.4,
+    "cents": -4.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "cents"
+     ]
+    },
+    "top": -15.7,
+    "cents": -22.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A4_pp",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "4-8k"
+     ]
+    },
+    "top": -40.1,
+    "cents": 6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -31.4,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "top_db"
+     ]
+    },
+    "top": -35.9,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -26.4,
+    "cents": -24.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A4_mf",
+   "own": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "words:warble"
+     ]
+    },
+    "top": -37.3,
+    "cents": 4.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -34.2,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "2-4k"
+     ]
+    },
+    "top": -38.9,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.1,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A4_ff",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -21.2,
+    "cents": -2.0,
+    "words": [
+     "warble"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "2-4k"
+     ]
+    },
+    "top": -23.2,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -27.3,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "2-4k"
+     ]
+    },
+    "top": -21.4,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A#4_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -36.4,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -25.6,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -30.0,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "top_db"
+     ]
+    },
+    "top": -34.6,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A#4_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -39.7,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -29.6,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -32.1,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -21.5,
+    "cents": 18.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A#4_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -26.9,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -17.8,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -20.2,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -18.3,
+    "cents": 24.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "B4_pp",
+   "own": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   },
+   "rule": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "formant_oct"
+     ]
+    },
+    "top": -29.1,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "formant_oct"
+     ]
+    },
+    "top": -28.9,
+    "cents": -14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "formant_oct"
+     ]
+    },
+    "top": -44.7,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "B4_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -35.6,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "4-8k",
+      "top_db",
+      "cents",
+      "words:warble"
+     ]
+    },
+    "top": -21.9,
+    "cents": 24.0,
+    "words": [
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "words:warble"
+     ]
+    },
+    "top": -34.3,
+    "cents": 0.0,
+    "words": [
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -21.7,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "B4_ff",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -22.5,
+    "cents": 8.0,
+    "words": [
+     "warble"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "2-4k"
+     ]
+    },
+    "top": -20.3,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -21.9,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k"
+     ]
+    },
+    "top": -21.5,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C5_pp",
+   "own": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   },
+   "rule": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -25.0,
+    "cents": -16.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -27.1,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "centroid_oct"
+     ]
+    },
+    "top": -21.7,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C5_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -25.5,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db"
+     ]
+    },
+    "top": -26.6,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "h1_db",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -55.9,
+    "cents": 60.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.0,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C5_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -19.7,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "4-8k",
+      "top_db",
+      "words:warble"
+     ]
+    },
+    "top": -15.1,
+    "cents": -16.0,
+    "words": [
+     "note",
+     "transient",
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "words:warble"
+     ]
+    },
+    "top": -17.0,
+    "cents": 20.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "1-2k"
+     ]
+    },
+    "top": -16.8,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C#5_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -33.4,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -36.3,
+    "cents": 6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k"
+     ]
+    },
+    "top": -37.9,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "cents"
+     ]
+    },
+    "top": -26.0,
+    "cents": -28.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C#5_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -27.8,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -34.3,
+    "cents": 12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -32.0,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.1,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C#5_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -17.3,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -24.5,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -25.5,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "centroid_oct"
+     ]
+    },
+    "top": -21.6,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D5_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -42.2,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -32.5,
+    "cents": 6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k"
+     ]
+    },
+    "top": -33.6,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   }
+  },
+  {
+   "key": "D5_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -25.5,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "2-4k"
+     ]
+    },
+    "top": -28.8,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -20.3,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -17.4,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D5_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -28.4,
+    "cents": 6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -19.6,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -21.4,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.8,
+    "cents": 12.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D#5_pp",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "formant_oct"
+     ]
+    },
+    "top": -39.5,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "2-4k"
+     ]
+    },
+    "top": -29.3,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "2-4k"
+     ]
+    },
+    "top": -30.2,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   }
+  },
+  {
+   "key": "D#5_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -31.3,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -26.6,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.0,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -26.5,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D#5_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -25.3,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "words:warble"
+     ]
+    },
+    "top": -16.9,
+    "cents": -4.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 2,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "words:warble"
+     ]
+    },
+    "top": -19.1,
+    "cents": 6.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 2,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -20.6,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "E5_pp",
+   "own": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -32.5,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -31.5,
+    "cents": -8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -23.5,
+    "cents": -8.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "E5_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -37.9,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -31.0,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 1,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -25.7,
+    "cents": -28.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -22.6,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "E5_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -26.4,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -19.6,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -21.8,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -21.6,
+    "cents": 0.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F5_pp",
+   "own": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "1-2k",
+      "top_db"
+     ]
+    },
+    "top": -30.5,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "top_db"
+     ]
+    },
+    "top": -30.7,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -27.3,
+    "cents": -32.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F5_mf",
+   "own": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents",
+      "words:below"
+     ]
+    },
+    "top": -24.5,
+    "cents": -26.0,
+    "words": [
+     "below"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.7,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -21.6,
+    "cents": -18.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -18.3,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F5_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -29.9,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -18.2,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -22.0,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "h1_db",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -23.0,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F#5_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -39.3,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -32.5,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "top_db"
+     ]
+    },
+    "top": -32.3,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -60.8,
+    "cents": -18.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F#5_mf",
+   "own": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "2-4k",
+      "4-8k",
+      "cents",
+      "words:unpitched"
+     ]
+    },
+    "top": -49.7,
+    "cents": 60.0,
+    "words": [
+     "unpitched"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -30.1,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db",
+      "words:warble"
+     ]
+    },
+    "top": -23.7,
+    "cents": 14.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -31.4,
+    "cents": -24.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "F#5_ff",
+   "own": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "words:unpitched"
+     ]
+    },
+    "top": -18.8,
+    "cents": 6.0,
+    "words": [
+     "unpitched"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -21.1,
+    "cents": 12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -22.8,
+    "cents": 18.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "1-2k",
+      "4-8k"
+     ]
+    },
+    "top": -29.5,
+    "cents": -18.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G5_pp",
+   "own": {
+    "score": {
+     "pass": 0,
+     "of": 1,
+     "fails": [
+      "silent"
+     ]
+    },
+    "top": null,
+    "cents": null,
+    "words": null
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -30.3,
+    "cents": 34.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -28.5,
+    "cents": 16.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -67.3,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G5_mf",
+   "own": {
+    "score": {
+     "pass": 1,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "words:twelfth"
+     ]
+    },
+    "top": -17.7,
+    "cents": 8.0,
+    "words": [
+     "twelfth"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 1,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -26.8,
+    "cents": 36.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 1,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -22.2,
+    "cents": 24.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 2,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -26.4,
+    "cents": 16.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G5_ff",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "1-2k"
+     ]
+    },
+    "top": -20.2,
+    "cents": 12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "h1_db",
+      "2-4k",
+      "cents"
+     ]
+    },
+    "top": -18.9,
+    "cents": 32.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "2-4k"
+     ]
+    },
+    "top": -21.2,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -22.5,
+    "cents": 16.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G#5_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -31.1,
+    "cents": -8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -23.6,
+    "cents": 16.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -22.3,
+    "cents": -8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -47.5,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G#5_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -27.1,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -19.6,
+    "cents": 20.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 1,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -24.3,
+    "cents": 26.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -18.6,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "G#5_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -13.1,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "words:warble"
+     ]
+    },
+    "top": -11.1,
+    "cents": 20.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "words:warble"
+     ]
+    },
+    "top": -10.6,
+    "cents": -2.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -17.5,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A5_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -35.5,
+    "cents": 20.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "top_db",
+      "cents",
+      "words:warble"
+     ]
+    },
+    "top": -30.9,
+    "cents": 28.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -38.5,
+    "cents": 16.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k"
+     ]
+    },
+    "top": -34.1,
+    "cents": -14.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A5_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -27.3,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "cents"
+     ]
+    },
+    "top": -31.2,
+    "cents": 32.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -19.8,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -19.0,
+    "cents": -8.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A5_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -22.3,
+    "cents": 16.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "cents"
+     ]
+    },
+    "top": -23.7,
+    "cents": 32.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "cents",
+      "words:warble"
+     ]
+    },
+    "top": -26.9,
+    "cents": 26.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "2-4k"
+     ]
+    },
+    "top": -26.1,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A#5_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -35.3,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -25.9,
+    "cents": 22.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -34.8,
+    "cents": -12.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k"
+     ]
+    },
+    "top": -43.6,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A#5_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -28.6,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -24.2,
+    "cents": 26.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "2-4k"
+     ]
+    },
+    "top": -25.4,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -19.3,
+    "cents": -12.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "A#5_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -20.1,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "cents",
+      "words:warble"
+     ]
+    },
+    "top": -17.5,
+    "cents": 28.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k"
+     ]
+    },
+    "top": -17.8,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "cents"
+     ]
+    },
+    "top": -25.0,
+    "cents": -24.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "B5_pp",
+   "own": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -34.4,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -18.0,
+    "cents": 24.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -34.0,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -52.0,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "B5_mf",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -21.7,
+    "cents": -6.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db",
+      "cents"
+     ]
+    },
+    "top": -13.0,
+    "cents": 26.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -20.7,
+    "cents": -10.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k"
+     ]
+    },
+    "top": -24.7,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "B5_ff",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -15.2,
+    "cents": -6.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 2,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db",
+      "cents",
+      "words:warble"
+     ]
+    },
+    "top": -9.5,
+    "cents": 28.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "words:warble"
+     ]
+    },
+    "top": -22.6,
+    "cents": -4.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k"
+     ]
+    },
+    "top": -23.4,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C6_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -27.4,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -21.4,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -19.7,
+    "cents": 2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -34.1,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C6_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -21.1,
+    "cents": 6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -17.8,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -20.5,
+    "cents": 12.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "2-4k"
+     ]
+    },
+    "top": -25.4,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C6_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -22.4,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -11.6,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db",
+      "words:warble"
+     ]
+    },
+    "top": -18.8,
+    "cents": 4.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k"
+     ]
+    },
+    "top": -24.7,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C#6_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -31.8,
+    "cents": 6.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "cents"
+     ]
+    },
+    "top": -31.8,
+    "cents": 22.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -35.2,
+    "cents": 8.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "top_db"
+     ]
+    },
+    "top": -30.2,
+    "cents": 10.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C#6_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -13.1,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "cents"
+     ]
+    },
+    "top": -29.7,
+    "cents": 32.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -24.8,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k"
+     ]
+    },
+    "top": -25.9,
+    "cents": 12.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "C#6_ff",
+   "own": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -11.0,
+    "cents": -2.0,
+    "words": [
+     "warble"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "cents"
+     ]
+    },
+    "top": -24.9,
+    "cents": 32.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 3,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "words:warble"
+     ]
+    },
+    "top": -21.9,
+    "cents": 2.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 4,
+     "of": 9,
+     "fails": [
+      "formant_oct",
+      "h1_db",
+      "1-2k",
+      "2-4k",
+      "cents"
+     ]
+    },
+    "top": -19.9,
+    "cents": -30.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D6_pp",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -36.8,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db",
+      "words:warble"
+     ]
+    },
+    "top": -22.3,
+    "cents": -14.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -20.2,
+    "cents": 14.0,
+    "words": [
+     "note"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -18.5,
+    "cents": -6.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D6_mf",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -27.6,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 5,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "2-4k",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -24.3,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db",
+      "words:warble"
+     ]
+    },
+    "top": -22.7,
+    "cents": 6.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -17.4,
+    "cents": -10.0,
+    "words": [
+     "note"
+    ]
+   }
+  },
+  {
+   "key": "D6_ff",
+   "own": {
+    "score": {
+     "pass": 9,
+     "of": 9,
+     "fails": []
+    },
+    "top": -25.2,
+    "cents": 4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "rule": {
+    "score": {
+     "pass": 6,
+     "of": 9,
+     "fails": [
+      "centroid_oct",
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -13.4,
+    "cents": -4.0,
+    "words": [
+     "note"
+    ]
+   },
+   "hybrid": {
+    "score": {
+     "pass": 8,
+     "of": 9,
+     "fails": [
+      "words:warble"
+     ]
+    },
+    "top": -25.9,
+    "cents": 6.0,
+    "words": [
+     "note",
+     "warble"
+    ]
+   },
+   "today": {
+    "score": {
+     "pass": 7,
+     "of": 9,
+     "fails": [
+      "4-8k",
+      "top_db"
+     ]
+    },
+    "top": -19.2,
+    "cents": -2.0,
+    "words": [
+     "note"
+    ]
+   }
+  }
+ ],
+ "totals": {
+  "own": [
+   645,
+   710
+  ],
+  "rule": [
+   473,
+   774
+  ],
+  "hybrid": [
+   518,
+   774
+  ],
+  "today": [
+   418,
+   758
+  ]
+ }
+}
