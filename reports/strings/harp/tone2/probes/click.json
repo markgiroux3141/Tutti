@@ -1,0 +1,80 @@
+{
+ "30 p": {
+  "window_end_s": 2.1241,
+  "pre_click": {
+   "frame_ms": 5,
+   "excess_re_band_db": -72.3,
+   "frame_re_neighbours_db": 41.8
+  },
+  "model": {
+   "frame_ms": 5,
+   "excess_re_band_db": -115.0,
+   "frame_re_neighbours_db": 3.1
+  }
+ },
+ "32 f": {
+  "window_end_s": 2.2343,
+  "pre_click": {
+   "frame_ms": 5,
+   "excess_re_band_db": -54.8,
+   "frame_re_neighbours_db": 48.6
+  },
+  "model": {
+   "frame_ms": 5,
+   "excess_re_band_db": -98.9,
+   "frame_re_neighbours_db": 8.1
+  }
+ },
+ "32 p": {
+  "window_end_s": 2.2342,
+  "pre_click": {
+   "frame_ms": 5,
+   "excess_re_band_db": -58.5,
+   "frame_re_neighbours_db": 53.6
+  },
+  "model": {
+   "frame_ms": 5,
+   "excess_re_band_db": -115.3,
+   "frame_re_neighbours_db": 3.1
+  }
+ },
+ "25 p": {
+  "window_end_s": 2.2351,
+  "pre_click": {
+   "frame_ms": 5,
+   "excess_re_band_db": -55.4,
+   "frame_re_neighbours_db": 36.7
+  },
+  "model": {
+   "frame_ms": 15,
+   "excess_re_band_db": -96.3,
+   "frame_re_neighbours_db": 1.2
+  }
+ },
+ "25 f": {
+  "window_end_s": 2.2351,
+  "pre_click": {
+   "frame_ms": 5,
+   "excess_re_band_db": -60.2,
+   "frame_re_neighbours_db": 24.4
+  },
+  "model": {
+   "frame_ms": -20,
+   "excess_re_band_db": -87.6,
+   "frame_re_neighbours_db": 1.4
+  }
+ },
+ "17 f": {
+  "window_end_s": 2.0741,
+  "pre_click": {
+   "frame_ms": 5,
+   "excess_re_band_db": -42.8,
+   "frame_re_neighbours_db": 14.3
+  },
+  "model": {
+   "frame_ms": -20,
+   "excess_re_band_db": -67.1,
+   "frame_re_neighbours_db": 0.4
+  }
+ }
+}

@@ -16,6 +16,10 @@ The 141 reference notes are re-rendered and re-measured (`tone2/step0.json`).
 - Step C: the late decay's lever is the air law (W&LA's empirical (d_mm + 0.2) makes thick
   strings lose 2-5x the classical air loss), not a polarization pin. Le Carrou's sideways 0.15 /s
   on string 31 measures the string's own loss.
+- After listening (the same day): the click ~2 s into the low notes is fixed and is the
+  default. It was the loud window's end: the basis' inverse, the longitudinal modes' restart
+  and the sympathy's restart (tone2 README "After listening"). The attack's missing snap is
+  found: the 3-5 mm end spreads the release's last drop over ~1 ms (call 7, set 5).
 
 ## First: the user's calls (tone2 README "Your calls")
 
@@ -26,7 +30,12 @@ Ask for, or read, the user's answers to:
   "provisional: Woodhouse & Lynch-Aird 2019's polymer range 0.02-0.04, chosen by ear (set 2)",
   then regenerate the config;
 - **3, the f grip:** my pick, keep 10 N;
-- **4, the air law (a / b / c)** and **5, the body**: these decide the next build.
+- **4, the air law (a / b / c)** and **5, the body**: these decide the next build;
+- **7, the snap (a-d):** the fingertip end by register (`tip_2mm` / `tip_1mm` in
+  `harp_tone_probe.py`). If (b) or (c), change `finger.TIP_GRIP_POINTS` / `TIP_PRESS_FROM` or
+  add a register step, with the source "design: chosen by ear (tone2 set 5), Chadefaux's
+  kinetic share inside", then rerun `harp_snap_probe.py` and the finger tests. The xfail
+  `test_kinetic_share_within_chadefaux` may come back inside.
 
 Don't build any of them before the user decides. A fix heard as better becomes the default, and
 the worse renders are deleted.
@@ -70,6 +79,11 @@ This is a session of its own, in two steps.
   law, which changes the onset's balance little, and the body.
 - **The p dynamic** in the upper-middle and wound strings (compressed against RWC:
   `tone2/probes/dyn_steps.json`).
+- **The onset's build-up:** the real notes are at full size in their first half-cycle, and
+  the model builds up over ~6 ms whatever the fingertip end. The body's response to a force
+  step puts its low part 4-6 ms behind the spike. Probe the body's low modes (their mass and
+  loss) against Le Carrou's / Bell's admittance before anything else (scratch: a force step at
+  string 32's port through `coupled.sound`).
 
 ## Rules (the user's, unchanged)
 
@@ -87,8 +101,8 @@ Those of `docs/strings/HARP_TONE_ADOPT_HANDOFF.md` "Rules":
 Also:
 - the config builder needs `--sources "D:/Claude Code Projects/Tutti Physics Based
   Instruments/cache/sources/harp"`: the worktree has no `cache/sources`;
-- `harp_tone_probe.py`'s "old" variant is 9bec01e's renders in `cache/harp/tone_probe/old/`:
-  never render it here.
+- `harp_tone_probe.py`'s "old" variant is 9bec01e's renders in `cache/harp/tone_probe/old/`,
+  and "pre_click" is 807f6b7's in `cache/harp/tone_probe/pre_click/`: never render them here.
 
 ## Paste-ready prompt
 
@@ -99,9 +113,10 @@ reports/strings/harp/tone2/README.md and the top Status of docs/strings/HARP_PLA
 
 Last session built the tone pass's four picks as the default, fixed a release click (a sample
 counted twice), re-measured against TU Berlin / RWC / VCSL, and probed the f pluck and the late
-decay. The late decay's lever turned out to be the air law, not a polarization pin. My calls on
-tone2's "Your calls": [1 keep / ..., 2 eta_E 0.02 yes / no, 3 grip ..., 4 air law a / b / c,
-5 body ...]. Build what I decided, following the handoff's branch for call 4, with options and
+decay. The late decay's lever turned out to be the air law, not a polarization pin. Then it
+fixed the click at the loud window's end and found the attack's missing snap (the fingertip
+end's last drop). My calls on tone2's "Your calls": [1 keep / ..., 2 eta_E 0.02 yes / no,
+3 grip ..., 4 air law a / b / c, 5 body ..., 7 snap a / b / c / d]. Build what I decided, following the handoff's branch for call 4, with options and
 numbers before anything else that changes every note. Re-render step 0 in 4 shards, give me a
 before / after set at -28 LUFS, and write reports/strings/harp/tone3/README.md with "Your
 calls".

@@ -199,6 +199,99 @@ inside their (wide) spread. Both drop string 31's in-plane decay under Le Carrou
 body takes more. That is HP2 / HP3's old shortfall ("the body takes too little in the middle
 band"), which the air law has been covering.
 
+## After listening: the late click fixed, the snap found (2026-12-05, later)
+
+You heard two things on the new default: a click about 1.5 s into the low notes, and a missing
+"snap" at the attack.
+
+### The late click: the loud window's end (fixed; `probes/click.json`, set 6)
+
+The click sat where the loud window hands the string back to the coupled modes. On the low notes
+that is 1.9-2.0 s after the release: the window ends by its drag test or at its 2 s cap. Three
+faults made a step there, and all three are fixed:
+
+1. **The coupled basis didn't invert.**
+   - The first-order tails left each mode's left and right shapes overlapping by
+     1 + (sum of the tails squared). R L put string 32's fundamental back as 1.0019 of itself,
+     so the force stepped by 0.2 % (1.07e-3 N on 0.47 N, 32 f).
+   - Fix: the left rows are normalised (L R has a unit diagonal), and `perform` refines the
+     projection twice. The error falls from up to 1.6e-2 of the state to 5e-6.
+   - Every note's amplitudes move by at most 0.2 %.
+2. **The longitudinal modes restarted at rest in every piece.**
+   - Each coupled piece started them in equilibrium. That is right at a release, but wrong for a
+     string that is already sounding: their forced (phantom) motion stepped to zero and rang them
+     (+58 dB above 2 kHz in 32 f's axial force at the window's end).
+   - Fix: each piece's axial force starts from the string's past slopes (the window's, or the
+     previous piece's), going back as far as its slowest longitudinal mode needs to forget its
+     start (-80 dB, at most 0.4 s).
+   - This also removes the same step at every later event in a phrase, since every new note
+     starts a new piece for every sounding string.
+   - Separately, the axial FFT's drive now fades out over its padding. A step-off there leaked
+     back as a smaller burst near Nyquist (+11.5 dB above 2 kHz).
+3. **The other strings' sympathy restarted from zero.**
+   - In the window the string is out of the coupled modes, so nothing drove the other strings.
+     At the hand-back their sympathetic motion started from zero (+45 dB above 2 kHz from their
+     ports, 30 p).
+   - Fix, in two parts. The window now drives them: each sample, every other port gets the force
+     the string's own coupled modes give for the window's own state (`coupled.others`,
+     `loud.ring(drive=...)`). The string then comes back on its own modes (`coupled.own_modes`),
+     so the other strings carry straight on.
+   - A near-unison partner in a strong cluster starts at rest and beats in, as it would.
+   - A linear stand-in for the string can't do this: the window's pitch glide puts it out of
+     phase within 2 s (0 to +5 dB error).
+
+| note | worst 5 ms above 2 kHz at the window's end, re the whole band there: 807f6b7 -> now | frame / neighbours: 807f6b7 -> now |
+|---|---|---|
+| B4 f (17) | -42.8 -> -67.1 dB | +14.3 -> +0.4 dB |
+| A#3 f (25) | -60.2 -> -87.6 | +24.4 -> +1.4 |
+| A#3 p | -55.4 -> -96.3 | +36.7 -> +1.2 |
+| C#3 p (30) | -72.3 -> -115.0 | +41.8 -> +3.1 |
+| A#2 f (32) | -54.8 -> -98.9 | +48.6 -> +8.1 |
+| A#2 p | -58.5 -> -115.3 | +53.6 -> +3.1 |
+
+- **What it changes in every note:** the other strings now sound during the window too, at
+  -14 to -39 dB under the note (whole band: 32 f -24, 25 p -15, 17 f -39). That is about where the
+  coupled modes already put them once the window ended.
+- **A correction:** I first told you the burst was gone after the axial fade. It wasn't. The fade
+  fixed only the smaller pre-ring; the main burst was faults 1-3.
+- **Tests:**
+  - new: `test_the_left_shapes_invert_the_right` and `test_loud_window_end_has_no_click`. Each
+    fault put back alone fails the second (+18.7 dB; an axial slope step of 4.4x; +16.4 dB);
+  - the targeted harp tests pass (77 plus the 2 new; the same 5 xfail).
+
+### The snap: the release's last drop (`probes/snap.json`, set 5)
+
+- **What it is:**
+  - During the slip the contact force bleeds off from ~10 N to ~5 N (32 f). The last ~5 N goes
+    as the string leaves the fingertip, and the rounded end sets how fast: 0.1 ms at 1 mm,
+    0.3 ms at 3 mm, ~1 ms at 5 mm.
+  - At the board this is the corner arriving: 32 f's end force steps 5.5 N within 0.8 ms.
+  - The body answers a sharp force step with a sharp broadband spike. Spread over 0.8 ms, the
+    spike is lost.
+  - So the end that grows with the press (3 / 4 / 5 mm from string 14 down) took the snap.
+- **What it costs:** the same drop sets the upper partials, so a sharper release also brightens
+  the sustain.
+
+| note | first pulse (dB re 20-50 ms): now / 2 mm / 1 mm / sharp / TU | > 4 kHz at 20-50 ms (dB re whole band): now / 2 mm / 1 mm / sharp / TU |
+|---|---|---|
+| B4 f | -11.7 / -10.2 / -8.5 / -4.9 / **-4.2** | -39.0 / -31.3 / -26.5 / -21.6 / **-44.1** |
+| A#3 f | -9.5 / -6.0 / -5.9 / -4.8 / **-14.9** | -45.4 / -36.1 / -29.3 / -23.7 / **-57.3** |
+| A#3 p | -9.7 / -8.1 / -6.6 / -3.4 / **-4.3** | -54.2 / -49.8 / -42.4 / -25.1 / (pp: noise floor) |
+| A#2 f | -9.4 / -6.5 / -5.3 / -4.1 / **-5.4** | -64.6 / -56.1 / -49.9 / -43.5 / **-45.4** |
+| A#2 p | -9.5 / -9.5 / -7.8 / -3.8 / **-9.6** | -75.8 / -69.6 / -63.3 / -45.2 / (pp: noise floor) |
+
+- **A#2:** the 1-2 mm ends move both the first pulse and the sustain's brightness toward TU ff.
+- **B4 and A#3:** the smaller ends pass the real brightness (B4 at 1 mm -26.5 against TU's -44),
+  while B4's pulse still falls short of TU's.
+- **Chadefaux's kinetic share** (measured < 0.375) is inside at 1-2 mm everywhere. With the
+  current end it is outside at p (0.42-0.47).
+- **Not explained yet:**
+  - the real notes reach full size in their first half-cycle, while every model variant builds
+    up over ~6 ms. The body's low-frequency response rings up: its response to a force step
+    puts the low part 4-6 ms behind the spike;
+  - TU's A#2 also starts with partial 2 leading;
+  - each TU note is one take; RWC is in the files.
+
 ## Listening (`listen/`, -28 LUFS, every excerpt matched on its own, 2.5 s each)
 
 Each file holds the variants in order, then TU Berlin (anechoic, mic 2), then RWC (a room).
@@ -210,6 +303,8 @@ Each file holds the variants in order, then TU Berlin (anechoic, mic 2), then RW
 | 2 wound eta_E | `2_wound_eta_string42_E1_f / _p`, `38_B1_f` | default, eta_E 0.02, TU, RWC | what is left of the metallic start in 1, gone further in 2 |
 | 3 air law | `3_air_law_string25_A#3_f / _p`, `32_A#2_f / _p`, `30_C#3_f`, `17_B4_f` | default, Eq. 11 without (d + 0.2), Stokes, TU, RWC | 1 dying faster than the references; 2-3 ringing on |
 | 4 f grip | `4_f_grip_string25_A#3_f`, `32_A#2_f` | default (10 N), 15 N, 15 N + 5.9 mm, TU, RWC | 2-3 louder (before matching), sharper at the start, brighter on A#3 |
+| 5 snap | `5_snap_string17_B4_f`, `25_A#3_f / _p`, `32_A#2_f / _p` | default (3-5 mm end), 2 mm, 1 mm, sharp edge, TU, RWC | the first milliseconds: a snap from 2 mm down, and the sustain brightening with it |
+| 6 click | `6_click_string30_C#3_p`, `32_A#2_f / _p`, `25_A#3_p` | 807f6b7, now, TU, RWC | the tick ~2 s in (1.9 s on C#3 p) gone in 2 |
 
 ## Your calls
 
@@ -249,6 +344,18 @@ Each file holds the variants in order, then TU Berlin (anechoic, mic 2), then RW
    pick: leave it to step D's refit, which call 4 (c) needs anyway.
 6. **The p dynamic in the upper-middle and wound strings** (compressed against RWC). My pick:
    look at it after call 4, since decays change what "loud" sounds like.
+7. **The snap** (set 5). Changes every note's attack and brightness from string 14 down. The
+   options:
+   - (a) keep the end as it is: no snap;
+   - (b) a 1-2 mm end at every dynamic from the low middle down (28-45): on A#2 the snap and
+     the brightness both move toward TU, and B4 / A#3 keep their tone;
+   - (c) 1-2 mm from string 14 down: the snap everywhere, with the upper-middle past the
+     references' brightness at f (B4, A#3);
+   - (d) look for an early loss of the upper partials that lets a sharp release ring dark (the
+     body's high-frequency damping or the gut's frequency-dependent loss; a probe first).
+
+   My pick: listen to set 5 first. If 2 mm sounds right on A#2, take (b) at 2 mm. The slow
+   build-up of the first ~6 ms is the next thing to look at either way.
 
 **Open, with its next probe:** the low glide (A#3 down 3-10x short; C#3 at about TU's level but
 a tenth of its glide). Check that the analyser's glide reads the model and the references
@@ -271,4 +378,10 @@ export PYTHONPATH="D:/Claude Code Projects/Tutti-pedal-harp" OPENBLAS_NUM_THREAD
 "$PY" scripts/strings/harp_tone_probe.py render VARIANT 25:f 32:p ...
 "$PY" scripts/strings/harp_tone_probe.py measure NAME model,VARIANT 25:f ... [--cols stiff|decay]
 "$PY" scripts/strings/harp_tone_probe.py listen SET old,model 25:f ...
+# after listening (pre_click = 807f6b7's renders, kept in cache/harp/tone_probe/pre_click/)
+"$PY" scripts/strings/harp_tone_probe.py render tip_2mm 17:f 25:f 25:p 32:f 32:p  # and tip_1mm, tip_0, model
+"$PY" scripts/strings/harp_click_probe.py 30:p 32:f 32:p 25:p 25:f 17:f       # -> probes/click.json
+"$PY" scripts/strings/harp_snap_probe.py 17:f 25:f 25:p 32:f 32:p            # -> probes/snap.json
+"$PY" scripts/strings/harp_tone_probe.py listen 5_snap model,tip_2mm,tip_1mm,tip_0 17:f 25:f 25:p 32:f 32:p
+"$PY" scripts/strings/harp_tone_probe.py listen 6_click pre_click,model 30:p 32:f 32:p 25:p
 ```

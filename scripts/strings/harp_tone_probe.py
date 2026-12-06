@@ -11,7 +11,8 @@ like the reference renders, so a variant's render compares with every other.
     python scripts/strings/harp_tone_probe.py measure OUT_NAME VARIANT,VARIANT,... LABEL:DYN ...
 
 Renders: cache/harp/tone_probe/<variant>/<label>_<dyn>_<seconds>s.npy (resumable). Measures:
-reports/strings/harp/tone2/probes/<OUT_NAME>.json, and a table on stdout (tone/ holds the last pass).
+reports/strings/harp/tone2/probes/<OUT_NAME>.json, and a table on stdout (tone/ holds the last
+pass).
 """
 
 from __future__ import annotations
@@ -152,7 +153,12 @@ class Variant:
 VARIANTS = {
     "model": Variant(
         "the model as it is (2026-12-05 tone2: the axial force continuous through the release,"
-        " the gut at 6 GPa, the end growing with the press, the low middle at 0.25)"
+        " the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud"
+        " window's end without its click)"
+    ),
+    "pre_click": Variant(
+        "the model at 807f6b7, before the loud window's end lost its click (rendered there, never"
+        " here: cache/harp/tone_probe/pre_click)"
     ),
     "old": Variant(
         "the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's"
@@ -187,6 +193,12 @@ VARIANTS = {
         _body(rib_stiffness_scale=2.0),
     ),
     "tip_10mm": Variant("the fingertip's end at 10 mm", tip_mm={"*": 10.0}),
+    # --- the attack's snap (tone2, the user's 'little snap' at the release): the end's last drop
+    "tip_2mm": Variant("the fingertip's end at 2 mm at every dynamic", tip_mm={"*": 2.0}),
+    "tip_1mm": Variant("the fingertip's end at 1 mm at every dynamic", tip_mm={"*": 1.0}),
+    "tip_0": Variant(
+        "a sharp edge: the string leaves in one step (the depth pass's)", tip_mm={"*": 0.0}
+    ),
     # --- the fingertip's end against Chadefaux on string 30
     "tip_grow": Variant(
         "the end grows with the press, the largest inside Chadefaux's string-30 window (kinetic"
@@ -368,8 +380,8 @@ def main() -> None:
     cmd = args.pop(0)
     if cmd == "render":
         name = args.pop(0)
-        if name == "old":
-            raise SystemExit("'old' is rendered in a worktree at 9bec01e (see its variant text)")
+        if name in ("old", "pre_click"):
+            raise SystemExit(f"'{name}' is not rendered from this tree (see its variant text)")
         v = VARIANTS[name]
         if v.patch is not None:
             v.patch()

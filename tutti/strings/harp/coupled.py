@@ -227,6 +227,7 @@ class Coupled:
     tuning: Tuning
     damped: frozenset
     info: dict
+    cluster: np.ndarray  # (N,) each item's cluster (a singleton its own): mode k is item k's
 
     def end_force(self) -> sp.csr_matrix:
         """(94 ports x N modes): each port's end force per unit modal amplitude."""
@@ -376,6 +377,14 @@ def coupled(
         (np.concatenate(l_vals), (np.concatenate(l_rows), np.concatenate(l_cols))),
         shape=(n_items, n_items),
     )
+    # the first-order tails leave each mode's left and right shapes overlapping by 1 + sum of the
+    # tails squared (second order): normalise the left rows so that L R has a unit diagonal. Without
+    # it R L was not the identity (string 32's fundamental put back as 1.0019 of itself), so every
+    # hand-back into the coupled modes stepped the force by ~0.2 % of the fundamental: at -54 dB,
+    # masked at a pluck, a click at the loud window's end once the note has decayed (32 f: +35 dB
+    # above 2 kHz there; reports/strings/harp/tone2/README.md)
+    nrm = np.asarray(left.multiply(right.T.tocsr()).sum(axis=1)).ravel()
+    left = (sp.diags(1.0 / nrm) @ left).tocsr()
     bw = b.zeta * b.omega
     info = {
         "items": int(n_items),
@@ -386,7 +395,7 @@ def coupled(
         "max_self_coupling_per_s": float(np.max(np.abs(d_self))),
         "smallest_body_bandwidth_per_s_below_2k5": float(np.min(bw[b.f_hz < 2500.0])),
     }
-    return Coupled(it, lam, s_t, right, left, pshape, b, tuning, damped, info)
+    return Coupled(it, lam, s_t, right, left, pshape, b, tuning, damped, info, comp)
 
 
 # --- playing it ---------------------------------------------------------------------------------
@@ -497,7 +506,9 @@ def perform(
     amplitudes (for ``components``). ``loud`` (a ``loud.Loud``, on by default; None: the linear
     harp, for the engine's checks): after each finger's release the
     string stays out for the loud window (the air's quadratic drag, tension modulation), its end
-    and axial forces driving the body, and comes back when the window ends."""
+    and axial forces driving the body and its state driving the other strings' forced motion
+    (``others``), and comes back on its own modes when the window ends (``own_modes``), its
+    axial force going on from the window's (``axial_force``'s ``pre``)."""
     n_out = int(round(seconds * fs)) if render else 0
     t = np.arange(n_out) / fs
     damped: frozenset = frozenset()
@@ -511,11 +522,13 @@ def perform(
     held: dict = {}  # label -> the finger's window while it holds the string
     windows = []  # (t_s, label, Window): what the fingers did
     rings = []  # (t_s, label, loud.Ring): the loud windows
+    hist: dict = {}  # label -> its last slopes, for the axial force's next piece (_history)
+    back = np.zeros(c.items.n.size, dtype=complex)  # released strings, on their own modes
     while True:
         t1 = min(queue[0].t_s, seconds) if queue else seconds
         if t1 > t0 and np.any(amp != 0):
             if render:
-                _render(c, amp, t0, t1, t, fs, forces, ax if axial else None)
+                _render(c, amp, t0, t1, t, fs, forces, ax if axial else None, hist)
             segments.append((t0, t1, c, amp.copy()))
         if t1 >= seconds:
             break
@@ -529,6 +542,7 @@ def perform(
                 if e.label in held:
                     raise ValueError(f"string {e.label} is already held at {e.t_s} s")
                 q0, v0 = take_string(c, z, e.label)
+                hist.pop(e.label, None)  # its axial force is the window's, then the ring's
                 m = _string_modes(tuning, e.label)
                 w = hf.play(m, e.gesture, e.pad, q0, v0, fs_out=fs)
                 t_rel = e.t_s + w.seconds
@@ -542,7 +556,7 @@ def perform(
                     zr = (w.q - 1j * (w.v - lam.real * w.q) / lam.imag) * np.exp(
                         lam * (i_rel / fs - t_rel)
                     )
-                    r = hl.ring(m, lam, zr.real, (lam * zr).real, loud, fs)
+                    r = hl.ring(m, lam, zr.real, (lam * zr).real, loud, fs, others(c, e.label))
                     t_rel = i_rel / fs
                     rings.append((t_rel, e.label, r))
                 held[e.label] = r if r is not None else w
@@ -556,14 +570,72 @@ def perform(
                 queue.sort(key=lambda x: x.t_s)
             elif isinstance(e, _Release):
                 w = held.pop(e.label)
-                z = z + put_string(c, e.label, w.q, w.v)
+                back = back + own_modes(c, e.label, put_string(c, e.label, w.q, w.v))
+                if isinstance(w, hl.Ring):  # the coupled piece's axial goes on from the ring's
+                    hist[e.label] = _history(c.tuning.string(e.label), w.slopes, fs)
+                else:  # a finger's release: the window's quasi-static stretch, at rest
+                    hist.pop(e.label, None)
             else:
                 z = z + pluck_state(c, e.label, e.pluck)
+                hist.pop(e.label, None)  # released from rest
         for lab in held:  # a held string stays out (a DampAt rebuilt the modes, a pluck added)
             take_string(c, z, lab)
+        # the modes' amplitudes, refined twice: the tails make L only nearly R's inverse (up to
+        # 1.6e-2 of a string's state misplaced, 2.4e-4 after one refinement, 5e-6 after two;
+        # a step at every hand-back)
         amp = c.left @ z
+        for _ in range(2):
+            amp = amp + c.left @ (z - c.right @ amp)
+        amp = amp + back
+        back[:] = 0.0
         t0 = t1
     return Performance(forces, ax, segments, fs, windows, rings)
+
+
+def own_modes(c: Coupled, label: str, z: np.ndarray) -> np.ndarray:
+    """The coupled modes' amplitudes (N,) that put string ``label``'s item state ``z`` (only its
+    items set) back on its own modes. Mode k belongs to item k (a singleton with its first-order
+    tails, or a cluster member), so the string's modes are its items' and those of the strong
+    clusters it is in: solved for the string's items at ``z`` and the clusters' other strings'
+    items at rest. The weak links' tails then carry the other strings' forced (sympathetic) motion,
+    which goes on from the loud window (``others``), while a near-unison partner in a cluster starts
+    at rest and beats in, as it would. ``left @ z`` instead set every other item to zero, and
+    their sympathetic motion restarted at each release: a click at the loud window's end, when the
+    string comes back after up to 2 s out of the coupled modes (30 p: +45 dB above 2 kHz from the
+    other strings' ports, reports/strings/harp/tone2/README.md)."""
+    ids, rows, inv = _own(c, c.tuning.string(label).index)
+    amp = np.zeros(c.items.n.size, dtype=complex)
+    amp[rows] = inv @ z[ids]
+    return amp
+
+
+_OWN: dict = {}
+
+
+def _own(c: Coupled, si: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """String ``si``'s items, its modes (its items' and its clusters' members) and the map
+    (len(rows), len(ids)) from its items' state to their amplitudes."""
+    key = (id(c), si)
+    if key not in _OWN:
+        ids = c.items.of(si)
+        rows = np.nonzero(np.isin(c.cluster, c.cluster[ids]))[0]  # ids and their partners
+        r = c.right[rows][:, rows].toarray()
+        inv = np.linalg.inv(r)[:, np.searchsorted(rows, ids)]
+        _OWN[key] = (ids, rows, inv)
+    return _OWN[key]
+
+
+def others(c: Coupled, label: str) -> np.ndarray:
+    """(94, 2 K): every port's force but the string's own, linear in string ``label``'s item
+    state, through its own modes (``own_modes``): the other strings' forced (sympathetic) motion
+    while it is out of the coupled modes in the loud window, driven by the window's own motion,
+    so they are already in it when the string comes back (and a string's pitch glide there
+    drives them, as a linear stand-in could not: it ran out of phase within 2 s)."""
+    si = c.tuning.string(label).index
+    _, rows, inv = _own(c, si)
+    e = c.end_force()[:, rows].toarray()
+    e[2 * si : 2 * si + 2] = 0.0  # its own ports: the window's end forces
+    return e @ inv
 
 
 @dataclass(frozen=True)
@@ -593,6 +665,8 @@ def _add_ring(c: Coupled, label: str, r: hl.Ring, t_s: float, forces: np.ndarray
         return
     forces[2 * s.index, i0 : i0 + n] += r.end_force[0, :n]
     forces[2 * s.index + 1, i0 : i0 + n] += r.end_force[1, :n]
+    if r.driven is not None:  # the other strings' forced motion at their ports
+        forces[:, i0 : i0 + n] += r.driven[:, :n]
     rows = [sl for sl in r.slopes if sl.shape[0]]
     if ax is not None and rows:
         ax[s.index, i0 : i0 + n] += axial_force(s, rows, r.fs, r.n_steps)[:n]
@@ -654,7 +728,7 @@ def window_axial(s: hs.HarpString, m: hs.Modes, w: hf.Window, n: int) -> np.ndar
     return f_rel * (mag / mag[nz[-1]]) ** 2
 
 
-def _render(c: Coupled, amp, t0, t1, t, fs, forces, ax) -> None:
+def _render(c: Coupled, amp, t0, t1, t, fs, forces, ax, hist: dict | None = None) -> None:
     sel = np.zeros(t.size, dtype=bool)
     sel[sample_at(t0, fs) : sample_at(t1, fs)] = True
     tt = t[sel] - t0
@@ -672,10 +746,10 @@ def _render(c: Coupled, amp, t0, t1, t, fs, forces, ax) -> None:
         seg[rows, lo : lo + chunk] += np.real(dense @ z)
     forces[:, sel] = seg
     if ax is not None:
-        _axial(c, amp, sel, tt, ax)
+        _axial(c, amp, sel, tt, ax, hist)
 
 
-def _axial(c: Coupled, amp, sel, tt, ax) -> None:
+def _axial(c: Coupled, amp, sel, tt, ax, hist: dict | None = None) -> None:
     """The axial force at the board end of each sounding string (Woodhouse 2023 Eqs. 14-15, his
     clamped end). The transverse modes (both polarizations, each followed alone over the piece at
     its own coupled frequency: the mixing is weak) drive the longitudinal modes j through the
@@ -706,18 +780,24 @@ def _axial(c: Coupled, amp, sel, tt, ax) -> None:
     fs / 4 (their sums stay below Nyquist) and above -80 dB of the string's largest,
     longitudinal modes below Nyquist;
     only strings holding at least ``AXIAL_SHARE`` of the energy (the force is quadratic in the
-    motion: a sympathetic string at -20 dB gives -40 dB)."""
+    motion: a sympathetic string at -20 dB gives -40 dB). ``hist`` (label -> its last slopes,
+    ``_history``), kept from piece to piece by ``perform``: a string sounding on from before starts
+    from its past (``axial_force``'s ``pre``); it is updated here."""
     it = c.items
     z = c.right @ amp  # the items' amplitudes at the piece's start
     energy = np.abs(z) ** 2
     total = energy.sum()
+    on_now: set = set()
     if total == 0:
+        if hist is not None:
+            hist.clear()
         return
     fs = 1.0 / (tt[1] - tt[0]) if tt.size > 1 else 48_000.0
     for i, lab in enumerate(labels()):
         mine = it.string == i
         if not mine.any() or energy[mine].sum() < AXIAL_SHARE * total:
             continue
+        on_now.add(lab)
         s = c.tuning.string(lab)
         m = _string_modes(c.tuning, lab)
         low = m.f_hz < fs / 4
@@ -727,6 +807,7 @@ def _axial(c: Coupled, amp, sel, tt, ax) -> None:
             ids = it.of(i, pol)[low]
             zz = z[ids] / np.sqrt(it.mass[ids])
             if not np.any(zz):
+                rows.append(np.zeros((0, tt.size)))
                 continue
             on = np.abs(k * zz) > 1e-4 * np.max(np.abs(k * zz))  # the slopes, -80 dB
             top = int(np.nonzero(on)[0].max()) + 1
@@ -734,15 +815,58 @@ def _axial(c: Coupled, amp, sel, tt, ax) -> None:
             on_t = np.nonzero(on[:top])[0]
             x[on_t] = np.real(zz[on_t][:, None] * np.exp(np.outer(c.s_items[ids[on_t]], tt)))
             rows.append(x * k[:top, None])  # k_n x_n
-        if not rows:
-            continue
         idx = np.nonzero(sel)[0]
-        ax[i, idx] += axial_force(s, rows, fs, tt.size)
+        pre = hist.get(lab) if hist is not None else None
+        ax[i, idx] += axial_force(s, rows, fs, tt.size, pre)
+        if hist is not None:
+            hist[lab] = _history(s, _join(pre, rows), fs)
+    if hist is not None:  # a string that stopped counting starts afresh
+        for lab in [lab for lab in hist if lab not in on_now]:
+            del hist[lab]
 
 
-def axial_force(s: hs.HarpString, rows: list, fs: float, n: int) -> np.ndarray:
+def pre_roll_n(s: hs.HarpString, fs: float) -> int:
+    """The samples of a string's past slopes its axial force starts from: until its slowest
+    longitudinal mode has forgotten the start (-80 dB; at most 0.4 s, the wound strings' 0.39)."""
+    d = s.core_diameter_m or s.diameter_m
+    w1 = math.pi * math.sqrt(s.youngs_modulus_pa * math.pi * d * d / 4 / s.mu) / s.length_m
+    return int(min(0.4, 9.2 / (0.5 * w1 * s.eta_long)) * fs)
+
+
+def _join(pre: list | None, rows: list) -> list:
+    """The past slopes ``pre`` and the piece's ``rows`` (per polarization) end to end in time, the
+    mode counts padded to the larger with zeros."""
+    if pre is None:
+        return rows
+    out = []
+    for a, b in zip(pre, rows, strict=True):
+        top = max(a.shape[0], b.shape[0])
+        a = np.pad(a, ((0, top - a.shape[0]), (0, 0)))
+        b = np.pad(b, ((0, top - b.shape[0]), (0, 0)))
+        out.append(np.concatenate([a, b], axis=1))
+    return out
+
+
+def _history(s: hs.HarpString, rows: list, fs: float) -> list:
+    """The last ``pre_roll_n`` samples of a string's slopes, for the next piece's axial force."""
+    n = pre_roll_n(s, fs)
+    return [r[:, -n:].copy() for r in rows]
+
+
+def axial_force(
+    s: hs.HarpString, rows: list, fs: float, n: int, pre: list | None = None
+) -> np.ndarray:
     """String ``s``'s axial force at the board (n samples at ``fs``) from its modes' slopes
-    ``rows`` (per polarization, (top, n): k_n x_n(t)): ``_axial``'s formula."""
+    ``rows`` (per polarization, (top, n): k_n x_n(t)): ``_axial``'s formula. ``pre`` (per
+    polarization, (top, n_pre)): the slopes just before, when the string was already sounding:
+    the longitudinal modes then start in equilibrium that far back and enter the piece in the
+    motion its past drove (the phantom partials' forced motion), not at rest; without it a piece
+    starting on a sounding string stepped their dynamic part to zero and rang them (the loud
+    window's end on 32 f: +58 dB above 2 kHz, the click ~2 s into the low notes,
+    reports/strings/harp/tone2/README.md)."""
+    if pre is not None and any(p.shape[1] for p in pre):
+        n_pre = pre[0].shape[1]
+        return axial_force(s, _join(pre, rows), fs, n_pre + n)[n_pre:]
     n_pad = 1 << int(math.ceil(math.log2(n + int(0.2 * fs))))
     om = 2 * math.pi * np.fft.rfftfreq(n_pad, 1 / fs)
     d = s.core_diameter_m or s.diameter_m
@@ -752,6 +876,13 @@ def axial_force(s: hs.HarpString, rows: list, fs: float, n: int) -> np.ndarray:
         np.sum(kx * kx, axis=0) for kx in rows
     )  # sum k_n^2 x_n^2: integral u_z^2 = L/2 this
     f3 = np.fft.rfft((ea - s.tension_n) / 4.0 * stretch, n_pad)
+    # the drive fades out over the padding (a raised cosine, >= 0.2 s) instead of stepping to zero
+    # after the piece's last sample: the FFT's kernel holds the oscillators only up to Nyquist, so
+    # it is not strictly causal, and a step-off leaked back before the piece's end as a burst
+    # near Nyquist (C#3 f, at the loud window's end: +11.5 dB above 2 kHz, a click ~2 s into the
+    # low notes; reports/strings/harp/tone2/README.md). Over 0.2 s the longitudinal modes follow
+    # quasi-statically, so the fade adds nothing inside the piece.
+    fade = 0.5 * (1.0 + np.cos(np.pi * np.arange(n_pad - n) / (n_pad - n)))
     j = 1
     while True:
         wj = j * math.pi * math.sqrt(cl2) / s.length_m
@@ -770,7 +901,8 @@ def axial_force(s: hs.HarpString, rows: list, fs: float, n: int) -> np.ndarray:
         gj = gj - gj[0]  # the longitudinal modes start in equilibrium: only the change drives
         sigma_j = 0.5 * wj * s.eta_long
         h = 1.0 / (wj * wj - om * om + 2j * sigma_j * om) - 1.0 / (wj * wj)  # the dynamic part
-        f3 += ea * (j * math.pi / s.length_m) * h * np.fft.rfft(gj, n_pad)
+        g_ext = np.concatenate([gj, gj[-1] * fade])
+        f3 += ea * (j * math.pi / s.length_m) * h * np.fft.rfft(g_ext, n_pad)
         j += 1
     return np.fft.irfft(f3, n_pad)[:n]
 

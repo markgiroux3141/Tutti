@@ -7,6 +7,7 @@ import math
 
 import numpy as np
 import pytest
+from scipy.signal import butter, sosfiltfilt
 
 from tutti.strings.harp import coupled as hc
 from tutti.strings.harp import finger as hf
@@ -167,6 +168,35 @@ def test_axial_force_has_no_step_at_the_release(loud):
     jump = np.max(np.abs(np.diff(a[i_rel - 3 : i_rel + 3])))
     typical = np.median(np.abs(np.diff(a[i_rel + 3 : i_rel + 200])))
     assert jump < 0.05 * rng_win + 5 * typical, (jump, rng_win, typical)
+
+
+def test_loud_window_end_has_no_click():
+    """C#3 (string 30) at p, its loud window cut at 0.5 s: at the window's end the string's own
+    end forces and axial force run on with no step in value or slope, and the sound has no burst
+    above 2 kHz. Three faults made a click there (reports/strings/harp/tone2/README.md): the
+    coupled basis' left shapes off R's inverse by 0.2 % (the string's own force stepped), the
+    longitudinal modes restarted at rest (the axial force rang) and the other strings'
+    sympathetic motion restarted from zero (+45 dB above 2 kHz from their ports)."""
+    perf = hc.perform([hc.FingerAt(0.05, "30", hf.DYNAMICS["p"])], 1.0, loud=hl.Loud(max_s=0.5))
+    t_s, lab, r = perf.rings[0]
+    i_end = hc.sample_at(t_s + r.seconds, perf.fs)
+    i = hc.HARP_TUNING.string(lab).index
+    for name, f in (
+        ("in-plane", perf.forces[2 * i]),
+        ("sideways", perf.forces[2 * i + 1]),
+        ("axial", perf.axial[i]),
+    ):
+        d2 = np.abs(np.diff(f, 2))
+        at = np.max(d2[i_end - 3 : i_end + 1])
+        near = max(np.max(d2[i_end - 60 : i_end - 6]), np.max(d2[i_end + 6 : i_end + 60]))
+        assert at < 3 * near, (name, at, near)
+    y = hc.sound(perf)
+    y = y[0] if y.ndim == 2 else y
+    hp = sosfiltfilt(butter(4, 2000, "highpass", fs=perf.fs, output="sos"), y)
+    w = int(0.005 * perf.fs)
+    e = np.array([np.mean(hp[i_end + k * w : i_end + (k + 1) * w] ** 2) for k in range(-8, 8)])
+    ref = np.median(np.r_[e[:6], e[10:]])
+    assert np.max(e[6:10]) < 10**0.6 * ref, 10 * np.log10(e[6:10] / ref)  # < +6 dB
 
 
 def test_loud_hands_back_its_state(performed_loud):

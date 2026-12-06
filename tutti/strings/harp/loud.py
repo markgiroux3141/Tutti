@@ -80,6 +80,7 @@ class Ring:
     n_steps: int
     drag_share: np.ndarray  # (n_checks,) the drag's share of the losses' power, per check
     tension_rise: np.ndarray  # (n_checks,) dT / T, per check
+    driven: np.ndarray | None = None  # (P, n): ``drive``'s outputs over the window, at fs
 
     @property
     def seconds(self) -> float:
@@ -93,11 +94,15 @@ def ring(
     v0: np.ndarray,
     loud: Loud = Loud(),
     fs: float = 48_000.0,
+    drive: np.ndarray | None = None,
 ) -> Ring:
     """Run string ``m`` from its release state (q0, v0: (2, K)) with each mode at the complex
     frequency ``lam`` ((2, K): the coupled items' own, ``Coupled.s_items``) and the loud window's
     forces, until the drag fades. Exact steps at ``fs``: the tension's rise held in each mode's
-    stiffness over the step, the drag an impulse after it."""
+    stiffness over the step, the drag an impulse after it. ``drive`` (P, 2 K complex): outputs
+    linear in the string's item-space state (``coupled.put_string``'s, in-plane then sideways),
+    recorded each sample in ``Ring.driven`` (the other strings' forced motion at their ports,
+    ``coupled.perform``)."""
     s = m.string
     big_k = m.n.size
     h = 1.0 / fs
@@ -132,6 +137,8 @@ def ring(
     end_f = np.zeros((2, n_max))
     slopes = [np.zeros((tops[p], n_max)) for p in range(2)]
     n_check = max(1, int(round(loud.check_s * fs)))
+    driven = None if drive is None else np.zeros((drive.shape[0], n_max))
+    root_m = math.sqrt(mass)
     # the nonlinear modes step as real (q, v) by a symplectic split (Strang): half a kick of the
     # nonlinear forces, the exact linear step (each a damped oscillator at its item's frequency),
     # the other half kick. The tension's force is the gradient of the stretch's energy
@@ -188,6 +195,11 @@ def ring(
                 slopes[p][:t_nl, i] = kn[:t_nl] * qn[p, :t_nl]
                 if tops[p] > k_nl:
                     slopes[p][k_nl:, i] = kn[k_nl : tops[p]] * qq[p, : tops[p] - k_nl]
+        if driven is not None:
+            q_all = np.concatenate([qn, qq], axis=1)
+            v_all = np.concatenate([vn, vv], axis=1)
+            a_all = root_m * (q_all - 1j * (v_all + m.sigma * q_all) / m.omega_d)
+            driven[:, i] = (drive @ a_all.ravel()).real
         vn = vn + 0.5 * h * acc
         qn, vn = a_qq * qn + a_qv * vn, a_vq * qn + a_vv * vn
         acc, dt_rise, pw = kick_acc(qn, vn)
@@ -214,4 +226,5 @@ def ring(
         n_steps=n,
         drag_share=np.array(shares),
         tension_rise=np.array(rises),
+        driven=None if driven is None else driven[:, :n],
     )

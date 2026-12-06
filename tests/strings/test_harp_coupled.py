@@ -63,6 +63,26 @@ def test_a_lone_mode_loses_what_hp2_said():
     assert abs(lost / hb.body_sigma(s, m, c.body)[0] - 1) < 1e-9
 
 
+def test_the_left_shapes_invert_the_right():
+    """A string put into the coupled modes and read back is itself: L R has a unit diagonal (the
+    first-order tails' second-order overlap normalised out), and ``perform``'s
+    two refinements bring R L z back to z (string 32's fundamental came back as 1.0019 of
+    itself, a step at
+    every hand-back; reports/strings/harp/tone2/README.md)."""
+    c = hc.coupled()
+    d = np.asarray(c.left.multiply(c.right.T.tocsr()).sum(axis=1)).ravel()
+    assert np.max(np.abs(d - 1.0)) < 1e-9
+    for lab in ("17", "32", "42"):
+        m = hc._string_modes(hc.HARP_TUNING, lab)
+        q = np.zeros((2, m.n.size))
+        q[0, :3] = 1e-3
+        z = hc.put_string(c, lab, q, np.zeros_like(q))
+        amp = c.left @ z
+        for _ in range(2):
+            amp = amp + c.left @ (z - c.right @ amp)
+        assert np.max(np.abs(c.right @ amp - z)) < 2e-5 * np.max(np.abs(z)), lab  # L z: 2e-3
+
+
 def test_every_mode_decays():
     c = hc.coupled()
     assert np.all(c.lam.real < 0)

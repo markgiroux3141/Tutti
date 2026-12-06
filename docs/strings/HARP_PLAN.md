@@ -6,6 +6,24 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-05, later: the late click fixed, the snap found)
+
+The user heard a click ~1.5 s into the low notes and missed a "snap" at the attack. Read
+`reports/strings/harp/tone2/README.md`, "After listening", sets 5-6, call 7.
+- **The click (fixed, the default):** the loud window's end. Three faults made a step there:
+  - the coupled basis' left shapes were 0.2 % off R's inverse (normalised, and refined twice);
+  - the longitudinal modes restarted at rest in every piece (each piece now starts from the
+    string's past slopes);
+  - the other strings' sympathy restarted from zero (the window now drives them, and the
+    string comes back on its own modes).
+
+  The click is 25-57 dB smaller depending on the note (-55 -> -99 dB re the whole band on A#2
+  f). New tests catch each fault.
+- **The snap (call 7):** the release's last ~5 N drop, which the 3-5 mm fingertip end spreads
+  over ~1 ms. A smaller end brings it back but brightens the sustain: on A#2 both move toward
+  TU, on B4 / A#3 they go past it. The first ~6 ms build-up (the body's low end ringing up) is
+  not explained yet.
+
 ## Status (2026-12-05, tone2: the four picks built; the f pluck and the late decay probed)
 
 Read `reports/strings/harp/tone2/README.md` (its "Your calls" and `listen/`). Built as the

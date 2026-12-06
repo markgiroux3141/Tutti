@@ -301,6 +301,142 @@
     "TU Berlin ff (anechoic, mic 2)",
     "RWC F (a room)"
    ]
+  },
+  {
+   "file": "5_snap_string17_B4_f.wav",
+   "seconds": 18.0,
+   "set": "5_snap",
+   "string": "17",
+   "note": "B4",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "model tip_1mm: the fingertip's end at 1 mm at every dynamic",
+    "model tip_0: a sharp edge: the string leaves in one step (the depth pass's)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "5_snap_string25_A#3_f.wav",
+   "seconds": 18.0,
+   "set": "5_snap",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "model tip_1mm: the fingertip's end at 1 mm at every dynamic",
+    "model tip_0: a sharp edge: the string leaves in one step (the depth pass's)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "5_snap_string25_A#3_p.wav",
+   "seconds": 18.0,
+   "set": "5_snap",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "model tip_1mm: the fingertip's end at 1 mm at every dynamic",
+    "model tip_0: a sharp edge: the string leaves in one step (the depth pass's)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "5_snap_string32_A#2_f.wav",
+   "seconds": 18.0,
+   "set": "5_snap",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "model tip_1mm: the fingertip's end at 1 mm at every dynamic",
+    "model tip_0: a sharp edge: the string leaves in one step (the depth pass's)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "5_snap_string32_A#2_p.wav",
+   "seconds": 18.0,
+   "set": "5_snap",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "model tip_1mm: the fingertip's end at 1 mm at every dynamic",
+    "model tip_0: a sharp edge: the string leaves in one step (the depth pass's)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "6_click_string30_C#3_p.wav",
+   "seconds": 12.0,
+   "set": "6_click",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "p",
+   "order": [
+    "model pre_click: the model at 807f6b7, before the loud window's end lost its click (rendered there, never here: cache/harp/tone_probe/pre_click)",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "6_click_string32_A#2_f.wav",
+   "seconds": 12.0,
+   "set": "6_click",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "f",
+   "order": [
+    "model pre_click: the model at 807f6b7, before the loud window's end lost its click (rendered there, never here: cache/harp/tone_probe/pre_click)",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "6_click_string32_A#2_p.wav",
+   "seconds": 12.0,
+   "set": "6_click",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "p",
+   "order": [
+    "model pre_click: the model at 807f6b7, before the loud window's end lost its click (rendered there, never here: cache/harp/tone_probe/pre_click)",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "6_click_string25_A#3_p.wav",
+   "seconds": 12.0,
+   "set": "6_click",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "p",
+   "order": [
+    "model pre_click: the model at 807f6b7, before the loud window's end lost its click (rendered there, never here: cache/harp/tone_probe/pre_click)",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
   }
  ],
  "lufs": -28.0
