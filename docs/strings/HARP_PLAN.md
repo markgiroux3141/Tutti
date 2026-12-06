@@ -6,6 +6,17 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-05, the loud window is the default; the tone measured)
+
+The user heard the loud window as better: it is the default (5a83e8c). Their next report: ours
+sounds "plucked near the end of the string, twangy" against the real "plucked in the middle,
+round". It is measured in `reports/strings/harp/timbre/README.md`:
+- no even-partial dip: the references pluck at 0.40-0.48, the model at 0.33-0.385;
+- at f, a roll-off 4-6 dB/oct too slow from the upper-middle down.
+
+Candidates (position 0.47, a fingertip end of 3 / 5 mm) and a listening set await the user's
+ear.
+
 ## Status (2026-12-05, the loud window built: an option, awaiting the ear)
 
 `tutti/strings/harp/loud.py` (a8427d7): after the release, the air's quadratic drag and the
