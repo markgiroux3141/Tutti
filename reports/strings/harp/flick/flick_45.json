@@ -1,0 +1,35 @@
+{
+ "45_placed": {
+  "file": "45_placed.wav",
+  "seconds": 6.5,
+  "string": "45",
+  "take": "placed",
+  "notes": [
+   {
+    "release_s": 0.5,
+    "level_re_first_db": 0.0,
+    "touch_hf_re_attack_db": -28.4
+   },
+   {
+    "release_s": 1.5074,
+    "level_re_first_db": -0.1,
+    "touch_hf_re_attack_db": -12.9
+   },
+   {
+    "release_s": 2.4958,
+    "level_re_first_db": 0.3,
+    "touch_hf_re_attack_db": -12.0
+   },
+   {
+    "release_s": 3.5013,
+    "level_re_first_db": -0.3,
+    "touch_hf_re_attack_db": -18.7
+   },
+   {
+    "release_s": 4.497,
+    "level_re_first_db": 0.3,
+    "touch_hf_re_attack_db": -15.8
+   }
+  ]
+ }
+}

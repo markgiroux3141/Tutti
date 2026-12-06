@@ -137,16 +137,19 @@ def main() -> None:
         for k in range(1, N_AGAIN + 1):
             t = FIRST_S + k * EVERY_S
             if take == "placed":
-                placed = [
-                    dataclasses.replace(x, gap_m=hf.LAND_TOL_M) for x in (g, hf.quick_gesture(m, g))
-                ]
-                gest, _ = k299.plan_repeat(
+                tol = max(hf.LAND_TOL_M, hf.LAND_TOL_FRAC * w_first.release["displacement_m"])
+                placed = [dataclasses.replace(x, gap_m=tol) for x in (g, hf.quick_gesture(m, g))]
+                got = k299.plan_repeat(
                     m,
                     t - prev,
                     hf.play(m, dataclasses.replace(gest_prev, place_s=0.0), fs_out=FS),
                     placed,
                     lambda x: hf.play(m, x, fs_out=FS).seconds,
+                    tol,
                 )
+                if got is None:
+                    raise SystemExit(f"string {lab}: no placing settles it in {t - prev:.2f} s")
+                gest = got[0]
             elif take in SOFT:
                 gest = flick(v_soft)
             else:

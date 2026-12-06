@@ -93,6 +93,38 @@ body; level re the first note / touch re the attack, as above):
 - **"softer" fails on G4:** the replucks swing by 23 dB and the release times wander (the touch
   metric reads the wrong window). Not a candidate.
 
+## Where the flick works: strings 14 and up (`scratch flick_scan.py`)
+
+The user picked "soft" by ear and heard the passage with every replay a soft flick
+(`pieces/k299_entry_flick.wav`; one sudden rise away from the notes against the placed take's 16)
+and the lowest string (`45_soft`: "kind of a mess"). Per string, the soft flick at the pull's
+loudness on the string ringing 0.25 / 0.5 / 1 s after a pluck, at 8 arrival phases over a period:
+
+| strings | the repluck's spread | its release, against the flick from rest |
+|---|---|---|
+| 6, 10, 14 | 0.1-2.1 dB | within 2.3 ms |
+| 17-26 | 9-15 dB at 0.25-0.5 s (1-4 dB at 1 s) | up to 28 ms late |
+| 28 (plucked at 0.25) | 2.0-2.5 dB | within 1.2 ms |
+| 30-45 | 3.3-14 dB | up to 30 ms late from 36 down |
+
+The failures start once the swing at the finger passes ~0.5 mm. The finger then catches the
+string on its way back, a swing late. The lowest string still swings 2.2-2.8 mm a second after
+an mf pluck.
+
+**The rule** (`harp_mozart_k299.FLICK_LOWEST` = 14, the default since 2026-12-06): from string 14
+up, a replay too quick to damp (the placing plan's only answer is a handover, or none) is a soft
+flick. Everything else is placed. In the K. 299 entry that is the two G5s (rings 100 and 71 ms
+before them, against the handover's 25 and 18). `--repluck flick` flicks every replay from string
+14 up (`pieces/k299_entry_flick14.wav`: 2 rises away from the notes, the loudest −6 dB re the
+loudest attack).
+
+**The bass, damped.** The landing's tolerance now scales with the string's own swing
+(`finger.LAND_TOL_FRAC`: 0.4 % of its mf release displacement, at least 5 µm; the gut strings are
+unchanged). At 5 µm no fingertip placing settled the lowest string within a second; at 15 µm it
+does. `45_placed` (a replay every second): it rings 555 ms, then 389 ms of placing at x2, then
+the quick pull. The replucks land within 0.3 dB of the first, and the damp's sound is −12 to −19 dB
+above 4 kHz re the attack (RWC's wound damps −10, IQR −15..0).
+
 ## Open
 
 - Measured finger speeds and fingertip surface stiffness at light touch (to source the speeds,

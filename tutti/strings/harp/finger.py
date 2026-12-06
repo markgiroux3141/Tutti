@@ -576,6 +576,12 @@ LAND_TOL_M = 5.0e-6
 """The string's swing at the patch (its envelope, either polarization) under which the gesture
 lands on it cleanly. design: probed (scratch place2_probe.py: G4 / C4 / B5 / C6 under it land at
 -13 to -23 dB re the attack above 4 kHz; at 0.02-0.07 mm the landing bounces, -12 to +10 dB)."""
+LAND_TOL_FRAC = 0.004
+"""The landing's tolerance for a string that swings wide: this share of its own mf release
+displacement, when that is more than ``LAND_TOL_M`` (C6: 4.8 um; the lowest string: ~15 um).
+design: probed (scratch settle45.py: string 45 at 20 um lands at +0.1 dB above 4 kHz re the
+attack and string 38 at 20-50 um at -8 to -12, inside RWC's wound damps' -15..0; at 5 um the
+lowest string needs over a second to settle)."""
 QUICK = {"stick_s": 0.03, "ramp_s": 0.01, "turn_s": 0.01}
 """The quick gesture's pull: the contact ~54 ms, Chadefaux et al. 2012 Table II's shortest
 (56 ms), for repeats too fast for the full pull (its grip from ``quick_gesture``)."""
@@ -650,6 +656,29 @@ def settle_time(
         lv = round((0.5 - 0.5 * math.cos(math.pi * frac)) * PLACE_LEVELS)
         x = _level_matrix(m, sw, r, lv, steps) @ x
     return None
+
+
+FLICK = {"flick": True, "gap_m": 3.0e-3, "turn_s": 0.01, "flick_depth_m": 1.0e-3}
+"""The flick (``Gesture.flick``): from 3 mm off the string's rest line, a 1 mm push past it, a
+45 deg curl in 10 ms (reports/strings/harp/flick/README.md). provisional: model knowledge."""
+SOFT_PAD = {"skin_mass_kg": 2.0e-5, "contact_k_n_m": 1000.0}
+"""The soft fingertip for the flick (the user's pick by ear, 2026-12-06: "soft sounds better"): a
+lighter skin surface and the flesh's give at the touch, so the grazes of a ringing string don't
+tick like a nail. provisional: model knowledge (reports/strings/harp/flick/README.md)."""
+
+
+def flick_gesture(m: hs.Modes, g: Gesture, pad: Pad) -> Gesture:
+    """A flick with ``pad`` at the speed that releases ``g``'s energy (from rest), bisected."""
+    e0 = play(m, g).release["energy_j"]
+    lo, hi = 0.05, 3.0
+    for _ in range(16):
+        mid = 0.5 * (lo + hi)
+        try:
+            e = play(m, replace(g, **FLICK, land_speed_m_s=mid), pad, max_s=0.5).release["energy_j"]
+        except RuntimeError:
+            e = 0.0
+        lo, hi = (lo, mid) if e > e0 else (mid, hi)
+    return replace(g, **FLICK, land_speed_m_s=0.5 * (lo + hi))
 
 
 def quick_gesture(m: hs.Modes, g: Gesture, pad: Pad = Pad()) -> Gesture:
