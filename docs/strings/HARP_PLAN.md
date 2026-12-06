@@ -6,6 +6,15 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-06, night: the soft flick; the player parked)
+
+- The soft flick (a finger moving through a ringing string, a soft fingertip) replays a string
+  from 14 up when there is no time to damp; the bass is damped (the landing's tolerance scales
+  with the swing). Reports: `reports/strings/harp/flick/README.md`, the damp README.
+- The player's detail work is parked by the user to build other instruments first:
+  [HARP_PLAYER_PLAN.md](HARP_PLAYER_PLAN.md) (where it stands, the decisions, P1-P5, the open
+  items, a paste-ready prompt).
+
 ## Status (2026-12-06, evening: placing late and gently; the G5 handovers)
 
 The user heard the first placing as "very sudden ... like midi" and asked for the G5s to be played

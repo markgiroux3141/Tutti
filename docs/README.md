@@ -38,7 +38,11 @@ are Fable's answers.
 - [VIOLIN_PLAN.md](strings/VIOLIN_PLAN.md) (+ [handoff](strings/VIOLIN_HANDOFF.md),
   [soft playing](strings/VIOLIN_SOFT_HANDOFF.md)).
 - [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass (nothing built).
-- [HARP_PLAN.md](strings/HARP_PLAN.md): the concert pedal harp (nothing built).
+- [HARP_PLAN.md](strings/HARP_PLAN.md): the concert pedal harp (built on branch `pedal-harp`,
+  unmerged).
+- [HARP_PLAYER_PLAN.md](strings/HARP_PLAYER_PLAN.md): the harp's player, its playing rules'
+  detail work (placing, the soft flick; next: fingers and hands, hand damping, pedal changes,
+  expression, ornaments). Parked 2026-12-06.
 
 ## Voice
 
