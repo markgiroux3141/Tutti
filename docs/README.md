@@ -26,6 +26,8 @@ are Fable's answers.
   [\_2](woodwind/LISTENING_PLAYER_HANDOFF_2.md): a player who listens and corrects.
 - [DIFFERENTIABLE_TUNING_PLAN.md](woodwind/DIFFERENTIABLE_TUNING_PLAN.md): tuning on regimes
   (harmonic balance), not renders.
+- [TONE_HOLE_PLAN.md](woodwind/TONE_HOLE_PLAN.md): each tone hole's own end corrections and
+  series mass, and the open holes heard by each other (TH0-TH5, nothing built).
 - [FLUTE_PLAN.md](woodwind/FLUTE_PLAN.md): the Pearl PF-661 and its jet, the measured player.
 
 ## Brass
