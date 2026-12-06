@@ -179,7 +179,7 @@ def main() -> None:
         )
     }
     out["beta"] = {f"{s} {d}": betas(s, d) for s, d in sets}
-    out["beta"]["model's plucking_position (Chadefaux 2012 Fig. 7)"] = model_positions()
+    out["beta"]["model's plucking_position (finger.POSITION_POINTS)"] = model_positions()
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
     # print the headline tables
     print("balance (partials 2-8 re 1, dB), per register")

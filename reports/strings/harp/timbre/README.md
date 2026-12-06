@@ -1,5 +1,15 @@
 # The tone: "plucked near the end" against "round, an oo" (2026-12-05)
 
+**Adopted (the user, 2026-12-05: "0.47 and 5 mm sounds the best, let's go with this"):** the
+pluck at 0.47 of L from string 9 to 27, easing to 0.43 on the wound strings (the references'
+0.40-0.45; not yet judged by ear); the fingertip's end 1 mm through string 10, 5 mm from string
+14 down (`finger.POSITION_POINTS`, `finger.TIP_POINTS`).
+
+Known conflict: the 5 mm end takes string 30's p / mf releases outside Chadefaux's measurements
+(three finger tests xfail with the numbers; f stays inside). The next session's first item is in
+`docs/strings/HARP_TONE_HANDOFF.md`. The listening set was deleted after the decision (its
+manifest stays).
+
 The user, after the loud window: "ours still sounds more like a guitar string than a harp... a
 gentler plucking sound, rounder, more like an 'oooo' vowel than ours, which is more nasal". Then:
 "the difference between plucking a guitar string near the nut, where it sounds twangy, and in the

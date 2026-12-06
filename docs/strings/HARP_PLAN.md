@@ -6,6 +6,18 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-05, the pluck at 0.47 with a 5 mm fingertip end adopted; the tone's handoff)
+
+The user, on the tone set: "0.47 and 5 mm sounds the best, let's go with this", and "it's getting
+closer but not quite there". It is the default (`finger.POSITION_POINTS`, `finger.TIP_POINTS`):
+the pluck at 0.47 of L from string 9 to 27 (0.33 at the top, 0.43 on the wound strings); the
+fingertip's end 1 mm through string 10, 5 mm from string 14 down.
+- Known conflict: string 30's p / mf releases leave Chadefaux's measurements (three finger
+  tests xfail, strict, with the numbers); f stays inside.
+- The reference renders of the model (`cache/harp/reference/model/`) were deleted as stale.
+- Next: `docs/strings/HARP_TONE_HANDOFF.md` (paste-ready prompt): re-measure, then the
+  remaining tone differences, in order.
+
 ## Status (2026-12-05, the loud window is the default; the tone measured)
 
 The user heard the loud window as better: it is the default (5a83e8c). Their next report: ours

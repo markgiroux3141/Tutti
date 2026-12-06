@@ -89,16 +89,13 @@ class Pad:
     Hayward 2007, J. Biomech. 40, cited by Chadefaux 2013, to source)."""
     mu: float = 0.97
     width_m: float = 0.02  # the contact along the string (Chadefaux et al. 2012 Sec. IV.A.5)
-    tip_radius_m: float = 1.0e-3
+    tip_radius_m: float | None = None
     """The fingertip's rounded end past the slide, the radius of the circle the string goes round
-    as it leaves (0: a sharp edge, the string leaves in one step, the depth pass's release).
-    design: optimized (scratch grip_grid / grip_fit, reports/strings/harp/release/README.md: R 1-3
-    mm x the grips 2-10 N through the box, against VCSL / RWC's B6 / B5 / E5 brightness per dynamic
-    (the share above 2 kHz in the first 30 ms, the centroid) and RWC's p-mf-f level steps on
-    strings 3 / 10 / 14 / 30, string 30 held inside Chadefaux 2012's release ranges); inside 0-6
-    mm, the round end of the robotic fingertip that reproduced harpists' plucks (Chadefaux et al.,
-    IROS 2012, Fig. 3 and Sec. V: "cylindrical with round-fingertip" against flat ends). The
-    loaded pulp's contact edge, not the fingertip's whole curvature."""
+    as it leaves (0: a sharp edge, the string leaves in one step, the depth pass's release; None:
+    per string, ``tip_radius``). The loaded pulp's contact edge, not the fingertip's whole
+    curvature; inside 0-6 mm, the round end of the robotic fingertip that reproduced harpists'
+    plucks (Chadefaux et al., IROS 2012, Fig. 3 and Sec. V: "cylindrical with round-fingertip"
+    against flat ends)."""
 
 
 @dataclass(frozen=True)
@@ -143,14 +140,37 @@ step of 5.5 dB); inside the measured forces (Chadefaux 2013 Tables III / V: 1-10
 2012: "up to 15 N"). The fit found no need for a grip per register: with the rounded end one
 gesture gives RWC's level profile across the treble (B6 / B5 / E5 within 2-4 dB)."""
 
-POSITION_POINTS = ((9, 0.33), (16, 0.35), (23, 0.385), (30, 0.385))
-"""Where harpists pluck (fraction of L from the board), by string: Chadefaux et al. 2012 Fig. 7;
-held at the ends."""
+POSITION_POINTS = ((2, 0.33), (9, 0.47), (27, 0.47), (34, 0.43))
+"""Where the string is plucked (a fraction of L from the board, the comb's beta), by string, held
+at the ends. design: by ear and the references (the user, 2026-12-05: 0.47 "sounds the best",
+against B5 / B4 / A#3 renders; reports/strings/harp/timbre/README.md). The references' onset
+combs put the pluck at 0.40-0.48 in the upper / upper-middle / middle registers (TU Berlin, RWC,
+VCSL; most 0.46-0.48) and 0.40-0.45 on the wound strings (hence 0.43 there; not yet judged by
+ear). The top's 0.33 is Chadefaux et al. 2012 Fig. 7's (no reference comb there). Chadefaux's
+0.33-0.385 for the rest (his ten harpists on this harp) gave the "plucked near the end, twangy"
+tone: no even-partial dip, where the references have 5-13 dB."""
+
+TIP_POINTS = ((10, 1.0e-3), (14, 5.0e-3))
+"""The fingertip's rounded end by string (``Pad.tip_radius_m`` None), held at the ends. 1 mm
+through string 10 (B5): the release pass's fit there (design: optimized, scratch grip_grid /
+grip_fit, reports/strings/harp/release/README.md: R 1-3 mm x the grips 2-10 N through the box,
+against VCSL / RWC's B6 / B5 / E5 brightness per dynamic and RWC's p-mf-f level steps); a bigger
+end makes a soft treble pluck brighter (it barely clears the end). 5 mm from string 14 (the
+upper-middle) down: design: by ear (the user, 2026-12-05, with the position 0.47) and the
+references (B4 / A#3: the onset's centroid and 0.8-3 kHz share onto TU Berlin / RWC at p and f;
+the roll-off -11 to -13 dB / octave against the references' -11 to -15;
+reports/strings/harp/timbre/candidates.json)."""
 
 
 def plucking_position(label: str) -> float:
     i = -1 if label == "00" else int(label)
     xs, ys = zip(*POSITION_POINTS, strict=True)
+    return float(np.interp(i, xs, ys))
+
+
+def tip_radius(label: str) -> float:
+    i = -1 if label == "00" else int(label)
+    xs, ys = zip(*TIP_POINTS, strict=True)
     return float(np.interp(i, xs, ys))
 
 
@@ -194,6 +214,7 @@ def play(
     s = m.string
     h = 1.0 / FS_SIM
     pos = g.position if g.position is not None else plucking_position(s.label)
+    r_tip = pad.tip_radius_m if pad.tip_radius_m is not None else tip_radius(s.label)
     sw = m.spread_weights(pos * s.length_m, pad.width_m)
     mass = m.modal_mass_kg
     lam = -m.sigma + 1j * m.omega_d
@@ -295,13 +316,13 @@ def play(
             nl_n, nl_t = 1.0, 0.0  # the local outward normal
             gap = r_n
             on_end = False
-            if sliding and pad.tip_radius_m > 0 and slide_dir * (r_t - off_edge) > 0.0:
+            if sliding and r_tip > 0 and slide_dir * (r_t - off_edge) > 0.0:
                 on_end = True
-                d_n, d_t = r_n + pad.tip_radius_m, r_t - off_edge
+                d_n, d_t = r_n + r_tip, r_t - off_edge
                 dist = math.hypot(d_n, d_t)
-                gap = dist - pad.tip_radius_m
+                gap = dist - r_tip
                 nl_n, nl_t = d_n / dist, d_t / dist
-                if d_n < -0.5 * pad.tip_radius_m:  # wrapped 30 deg under the tip: gone
+                if d_n < -0.5 * r_tip:  # wrapped 30 deg under the tip: gone
                     gap = 1.0
             tl_n, tl_t = -nl_t, nl_n
             if gap < 0.0:  # touching: stick first
@@ -344,7 +365,7 @@ def play(
                 felt += (math.hypot(f_n, f_t) - felt) * h / g.sense_s
                 if phase == 1 and felt >= g.grip_n:
                     phase, t_turn = 2, t
-                if sliding and pad.tip_radius_m <= 0.0 and slid >= g.slide_m:
+                if sliding and r_tip <= 0.0 and slid >= g.slide_m:
                     phase = 3  # the pad's sharp edge: the string leaves
                     release_i = i
                     f_n = f_t = 0.0

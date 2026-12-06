@@ -18,6 +18,14 @@ from tutti.strings.harp import coupled as hc
 from tutti.strings.harp import finger as hf
 from tutti.strings.harp import strings as hs
 
+TIP_5MM = (
+    "the fingertip end at 5 mm from string 14 down (finger.TIP_POINTS, the user's choice by ear,"
+    " 2026-12-05) takes string 30's soft plucks outside Chadefaux's measured release: p kinetic"
+    " share 0.63 / angle 65 deg, mf 0.50 / 52 deg (1 mm: 0.36 / 42); f stays inside (0.38 / 43)."
+    " The position (0.453 there) is not the cause. Open: an end that grows with the press (the"
+    " pulp flattening), docs/strings/HARP_TONE_HANDOFF.md"
+)
+
 
 @pytest.fixture(scope="module")
 def string30():
@@ -36,6 +44,7 @@ def test_release_inside_chadefaux_cloud(windows):
         assert 0.2 <= r["speed_m_s"] <= 5.0, (dyn, r["speed_m_s"])
 
 
+@pytest.mark.xfail(strict=True, reason=TIP_5MM)
 def test_release_displacement_and_speed_correlated(windows):
     d = [windows[k].release["displacement_m"] for k in ("p", "mf", "f")]
     v = [windows[k].release["speed_m_s"] for k in ("p", "mf", "f")]
@@ -49,6 +58,7 @@ def test_slip_time_within_table_iii(windows):
         assert 1.2e-3 <= w.release["slip_s"] <= 6e-3, (dyn, w.release["slip_s"])
 
 
+@pytest.mark.xfail(strict=True, reason=TIP_5MM)
 def test_kinetic_share_within_chadefaux(windows):
     """His share is D_tr and V_tr read as triangles over the string (2013 Eqs. 21-22). His range
     is two example points' shares, "~15 %" and "~37 %" (2012 Sec. IV.B.1), so the bound is what
@@ -109,6 +119,7 @@ def test_sharp_edge_is_the_step():
     assert _fall_s(w) < 2.0 / hf.FS_SIM
 
 
+@pytest.mark.xfail(strict=True, reason=TIP_5MM)
 def test_release_polarization_between_the_pull_and_the_slip(windows):
     """The string leaves at an angle between the pull's (25 deg) and the turned pad's: Chadefaux
     2013 Sec. IV.B.1 reads the slip's orientation at ~45 deg."""
