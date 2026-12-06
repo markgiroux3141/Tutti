@@ -1,5 +1,8 @@
 # Harp: adopt the tone pass's picks, then the f pluck and the low middle's decay (handoff, 2026-12-05)
 
+**Done 2026-12-05:** `reports/strings/harp/tone2/README.md`; the successor is
+`docs/strings/HARP_TONE3_HANDOFF.md`.
+
 The harp is on `pedal-harp` (worktree `D:\Claude Code Projects\Tutti-pedal-harp`, not merged).
 Read, in order:
 1. this file;

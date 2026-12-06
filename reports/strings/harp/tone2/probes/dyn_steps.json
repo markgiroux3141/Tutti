@@ -1,0 +1,80 @@
+{
+ "rwc": {
+  "top 00-6": {
+   "mf - p dB": 5.2,
+   "f - p dB": 17.8
+  },
+  "upper 7-13": {
+   "mf - p dB": 2.8,
+   "f - p dB": 20.4
+  },
+  "upper-middle 14-20": {
+   "mf - p dB": 9.8,
+   "f - p dB": 20.0
+  },
+  "middle 21-27": {
+   "mf - p dB": 3.2,
+   "f - p dB": 8.6
+  },
+  "low middle 28-33": {
+   "mf - p dB": 3.0,
+   "f - p dB": 10.5
+  },
+  "wound 34-45": {
+   "mf - p dB": 7.8,
+   "f - p dB": 17.6
+  }
+ },
+ "model": {
+  "top 00-6": {
+   "mf - p dB": 7.6,
+   "f - p dB": 12.7
+  },
+  "upper 7-13": {
+   "mf - p dB": 5.1,
+   "f - p dB": 12.7
+  },
+  "upper-middle 14-20": {
+   "mf - p dB": 5.4,
+   "f - p dB": 15.3
+  },
+  "middle 21-27": {
+   "mf - p dB": 4.2,
+   "f - p dB": 12.4
+  },
+  "low middle 28-33": {
+   "mf - p dB": 4.2,
+   "f - p dB": 13.0
+  },
+  "wound 34-45": {
+   "mf - p dB": 4.2,
+   "f - p dB": 12.9
+  }
+ },
+ "model before": {
+  "top 00-6": {
+   "mf - p dB": 7.6,
+   "f - p dB": 12.7
+  },
+  "upper 7-13": {
+   "mf - p dB": 5.0,
+   "f - p dB": 15.4
+  },
+  "upper-middle 14-20": {
+   "mf - p dB": 12.8,
+   "f - p dB": 28.2
+  },
+  "middle 21-27": {
+   "mf - p dB": 7.6,
+   "f - p dB": 16.7
+  },
+  "low middle 28-33": {
+   "mf - p dB": 4.9,
+   "f - p dB": 13.1
+  },
+  "wound 34-45": {
+   "mf - p dB": 6.2,
+   "f - p dB": 17.8
+  }
+ }
+}

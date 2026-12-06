@@ -6,6 +6,24 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-05, tone2: the four picks built; the f pluck and the late decay probed)
+
+Read `reports/strings/harp/tone2/README.md` (its "Your calls" and `listen/`). Built as the
+default (807f6b7): the axial force continuous through the release, the gut at 6 GPa, the end
+growing with the press (p 3 / mf 4 / f 5 mm), the low middle at 0.25.
+- **A bug fixed on the way:** the release's sample rule. A release on a half sample counted
+  the end force twice (a full-size one-sample click, about a quarter of the notes).
+- **Re-measured:** the wound onset share 6.2 -> 1.5 %, the gut's B ~1, the glide x2 in the
+  upper-middle / middle, the low middle's partial 2 up 13-16 dB, A#2 inside the references.
+  Costs: A#3 f brighter, A0 +2 Hz, p louder in the upper-middle.
+- **Step B:** the upper-middle's glide is right at 10 N. Below A#3 no grip inside 15 N closes
+  it (open).
+- **Step C:** a polarization pin can't slow the late decay. Le Carrou's 0.15 /s on string 31
+  is the string's own loss, which the classical air law gives (0.144). The model's W&LA x
+  (d + 0.2) law gives 0.667, standing in for the body's share. The air law is the lever: an
+  option, with the body's refit (step D).
+- Next: `docs/strings/HARP_TONE3_HANDOFF.md`, after the user's calls.
+
 ## Status (2026-12-05, the tone pass's picks decided; the adoption's handoff)
 
 The user: "it's getting closer. let's do your recommended next steps, and yes we should definitely

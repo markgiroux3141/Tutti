@@ -1,0 +1,101 @@
+{
+ "le_carrou_2009_table_ii_string_31": {
+  "in-plane (all free)": "123.49 Hz, 0.68 /s",
+  "second component": "123.78 Hz, 0.15 /s (gone with string 31 stopped)",
+  "with the others damped": "0.54-0.57 /s (strings.py's docstring)"
+ },
+ "strings": {
+  "28": {
+   "f_hz": 164.8,
+   "d_mm": 1.78,
+   "sigma own (model)": 0.785,
+   "sigma air, model's law (Eq. 11 x (d_mm + 0.2))": 0.781,
+   "sigma air, classical Stokes": 0.197,
+   "sigma bending (config E, eta_E)": 0.0034,
+   "sigma coupled in-plane": 1.337,
+   "sigma coupled sideways": 0.787,
+   "split sideways - in-plane (Hz)": 0.047
+  },
+  "29": {
+   "f_hz": 155.6,
+   "d_mm": 1.9,
+   "sigma own (model)": 0.755,
+   "sigma air, model's law (Eq. 11 x (d_mm + 0.2))": 0.752,
+   "sigma air, classical Stokes": 0.179,
+   "sigma bending (config E, eta_E)": 0.003,
+   "sigma coupled in-plane": 1.663,
+   "sigma coupled sideways": 0.755,
+   "split sideways - in-plane (Hz)": -0.102
+  },
+  "30": {
+   "f_hz": 138.6,
+   "d_mm": 1.96,
+   "sigma own (model)": 0.712,
+   "sigma air, model's law (Eq. 11 x (d_mm + 0.2))": 0.709,
+   "sigma air, classical Stokes": 0.164,
+   "sigma bending (config E, eta_E)": 0.0027,
+   "sigma coupled in-plane": 0.885,
+   "sigma coupled sideways": 0.712,
+   "split sideways - in-plane (Hz)": 0.112
+  },
+  "31": {
+   "f_hz": 123.5,
+   "d_mm": 2.1,
+   "sigma own (model)": 0.667,
+   "sigma air, model's law (Eq. 11 x (d_mm + 0.2))": 0.665,
+   "sigma air, classical Stokes": 0.144,
+   "sigma bending (config E, eta_E)": 0.0028,
+   "sigma coupled in-plane": 0.766,
+   "sigma coupled sideways": 0.667,
+   "split sideways - in-plane (Hz)": 0.046
+  },
+  "32": {
+   "f_hz": 116.5,
+   "d_mm": 2.2,
+   "sigma own (model)": 0.645,
+   "sigma air, model's law (Eq. 11 x (d_mm + 0.2))": 0.642,
+   "sigma air, classical Stokes": 0.134,
+   "sigma bending (config E, eta_E)": 0.0027,
+   "sigma coupled in-plane": 0.685,
+   "sigma coupled sideways": 0.645,
+   "split sideways - in-plane (Hz)": 0.036
+  },
+  "33": {
+   "f_hz": 103.8,
+   "d_mm": 2.36,
+   "sigma own (model)": 0.605,
+   "sigma air, model's law (Eq. 11 x (d_mm + 0.2))": 0.602,
+   "sigma air, classical Stokes": 0.118,
+   "sigma bending (config E, eta_E)": 0.0029,
+   "sigma coupled in-plane": 0.631,
+   "sigma coupled sideways": 0.605,
+   "split sideways - in-plane (Hz)": 0.014
+  },
+  "38": {
+   "f_hz": 61.7,
+   "d_mm": 2.04,
+   "sigma own (model)": 0.113,
+   "sigma air, model's law (Eq. 11 x (d_mm + 0.2))": 0.113,
+   "sigma air, classical Stokes": 0.025,
+   "sigma bending (config E, eta_E)": 0.0,
+   "sigma coupled in-plane": 0.134,
+   "sigma coupled sideways": 0.113,
+   "split sideways - in-plane (Hz)": 0.013,
+   "sigma own partial 2": 0.155,
+   "sigma own partial 3": 0.187
+  },
+  "42": {
+   "f_hz": 41.2,
+   "d_mm": 2.44,
+   "sigma own (model)": 0.086,
+   "sigma air, model's law (Eq. 11 x (d_mm + 0.2))": 0.086,
+   "sigma air, classical Stokes": 0.016,
+   "sigma bending (config E, eta_E)": 0.0,
+   "sigma coupled in-plane": 0.086,
+   "sigma coupled sideways": 0.086,
+   "split sideways - in-plane (Hz)": 0.002,
+   "sigma own partial 2": 0.117,
+   "sigma own partial 3": 0.141
+  }
+ }
+}

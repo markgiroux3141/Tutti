@@ -1,0 +1,307 @@
+{
+ "files": [
+  {
+   "file": "1_before_after_string17_B4_p.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "17",
+   "note": "B4",
+   "dyn": "p",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_before_after_string17_B4_f.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "17",
+   "note": "B4",
+   "dyn": "f",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "1_before_after_string25_A#3_p.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "p",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_before_after_string25_A#3_f.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "f",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "1_before_after_string30_C#3_p.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "p",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_before_after_string30_C#3_f.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "f",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "1_before_after_string32_A#2_p.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "p",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_before_after_string32_A#2_f.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "f",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "1_before_after_string42_E1_p.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "42",
+   "note": "E1",
+   "dyn": "p",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_before_after_string42_E1_f.wav",
+   "seconds": 12.0,
+   "set": "1_before_after",
+   "string": "42",
+   "note": "E1",
+   "dyn": "f",
+   "order": [
+    "model old: the default before tone2 (9bec01e: the axial step at the release, the gut at Tab. 7.1's E, the 5 mm end, the low middle at 0.45); rendered in a worktree at 9bec01e, never here",
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "2_wound_eta_string42_E1_f.wav",
+   "seconds": 12.0,
+   "set": "2_wound_eta",
+   "string": "42",
+   "note": "E1",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model wound_eta_x10: the wound strings' eta_E x 10 (0.02: Woodhouse & Lynch-Aird 2019's polymers 0.02-0.04; the config's 2e-3 is a guess)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "2_wound_eta_string42_E1_p.wav",
+   "seconds": 12.0,
+   "set": "2_wound_eta",
+   "string": "42",
+   "note": "E1",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model wound_eta_x10: the wound strings' eta_E x 10 (0.02: Woodhouse & Lynch-Aird 2019's polymers 0.02-0.04; the config's 2e-3 is a guess)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "2_wound_eta_string38_B1_f.wav",
+   "seconds": 12.0,
+   "set": "2_wound_eta",
+   "string": "38",
+   "note": "B1",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model wound_eta_x10: the wound strings' eta_E x 10 (0.02: Woodhouse & Lynch-Aird 2019's polymers 0.02-0.04; the config's 2e-3 is a guess)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "3_air_law_string25_A#3_f.wav",
+   "seconds": 15.0,
+   "set": "3_air_law",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model air_no_d02: the air loss without W&LA's empirical (d_mm + 0.2): their Eq. 11 as printed, twice the classical Stokes form (every string; the thick ones move most)",
+    "model air_stokes: the air loss as the classical Stokes oscillating cylinder (Fletcher & Rossing): half of W&LA's Eq. 11, no (d_mm + 0.2); string 31's partial 1 0.14 /s against Le Carrou's sideways 0.15",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "3_air_law_string25_A#3_p.wav",
+   "seconds": 15.0,
+   "set": "3_air_law",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model air_no_d02: the air loss without W&LA's empirical (d_mm + 0.2): their Eq. 11 as printed, twice the classical Stokes form (every string; the thick ones move most)",
+    "model air_stokes: the air loss as the classical Stokes oscillating cylinder (Fletcher & Rossing): half of W&LA's Eq. 11, no (d_mm + 0.2); string 31's partial 1 0.14 /s against Le Carrou's sideways 0.15",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "3_air_law_string32_A#2_f.wav",
+   "seconds": 15.0,
+   "set": "3_air_law",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model air_no_d02: the air loss without W&LA's empirical (d_mm + 0.2): their Eq. 11 as printed, twice the classical Stokes form (every string; the thick ones move most)",
+    "model air_stokes: the air loss as the classical Stokes oscillating cylinder (Fletcher & Rossing): half of W&LA's Eq. 11, no (d_mm + 0.2); string 31's partial 1 0.14 /s against Le Carrou's sideways 0.15",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "3_air_law_string32_A#2_p.wav",
+   "seconds": 15.0,
+   "set": "3_air_law",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model air_no_d02: the air loss without W&LA's empirical (d_mm + 0.2): their Eq. 11 as printed, twice the classical Stokes form (every string; the thick ones move most)",
+    "model air_stokes: the air loss as the classical Stokes oscillating cylinder (Fletcher & Rossing): half of W&LA's Eq. 11, no (d_mm + 0.2); string 31's partial 1 0.14 /s against Le Carrou's sideways 0.15",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "3_air_law_string30_C#3_f.wav",
+   "seconds": 15.0,
+   "set": "3_air_law",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model air_no_d02: the air loss without W&LA's empirical (d_mm + 0.2): their Eq. 11 as printed, twice the classical Stokes form (every string; the thick ones move most)",
+    "model air_stokes: the air loss as the classical Stokes oscillating cylinder (Fletcher & Rossing): half of W&LA's Eq. 11, no (d_mm + 0.2); string 31's partial 1 0.14 /s against Le Carrou's sideways 0.15",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "3_air_law_string17_B4_f.wav",
+   "seconds": 15.0,
+   "set": "3_air_law",
+   "string": "17",
+   "note": "B4",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model air_no_d02: the air loss without W&LA's empirical (d_mm + 0.2): their Eq. 11 as printed, twice the classical Stokes form (every string; the thick ones move most)",
+    "model air_stokes: the air loss as the classical Stokes oscillating cylinder (Fletcher & Rossing): half of W&LA's Eq. 11, no (d_mm + 0.2); string 31's partial 1 0.14 /s against Le Carrou's sideways 0.15",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "4_f_grip_string25_A#3_f.wav",
+   "seconds": 15.0,
+   "set": "4_f_grip",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model f_grip_15: f with a 15 N grip (Chadefaux 2012's 'up to 15 N'); the end held at 5 mm",
+    "model f_grip_15_r6: f with a 15 N grip and the end on the press line extended (4.5 -> 10 N: 4 -> 5 mm, so 5.9 mm at 15 N; an extrapolation, outside the decided points)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "4_f_grip_string32_A#2_f.wav",
+   "seconds": 15.0,
+   "set": "4_f_grip",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25)",
+    "model f_grip_15: f with a 15 N grip (Chadefaux 2012's 'up to 15 N'); the end held at 5 mm",
+    "model f_grip_15_r6: f with a 15 N grip and the end on the press line extended (4.5 -> 10 N: 4 -> 5 mm, so 5.9 mm at 15 N; an extrapolation, outside the decided points)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  }
+ ],
+ "lufs": -28.0
+}
