@@ -1,0 +1,25 @@
+device: "the Camac Atlantide Prestige (the same harp as Le Carrou 2007 / 2009), in a semi-anechoic
+  room (1000 m^3, valid 70 Hz - 20 kHz, a reflecting floor)"
+curve: "Fig. 2: the radiated pressure per unit force |P_7 / F| at the microphone placed in the plane
+  containing the harp, in the direction normal to the soundboard, 1.4 m above the floor, on the
+  arch 2.35 m from the turntable's axis; the shaker (white noise, through a rod) at S2, between
+  strings 30 (Db5, 138.6 Hz) and 31 (Cb5, 123.5 Hz)"
+document: "J.-L. Le Carrou, Q. Leclere, F. Gautier, 'Some characteristics of the concert harp's
+  acoustic radiation', JASA 127(5), 3203-3211 (2010), author copy"
+date: 2010
+figure: "Fig. 2, p. 3205; the caption's reference 'Ref 1 dB: 2 x 10^-5 Pa/N', read as 0 dB = 2e-5 Pa/N
+  (so 60 dB = 0.02 Pa/N). The floor's reflection is in the measurement (the paper's Eq. 1 models it as
+  an image)"
+scan_source: "cache/sources/harp/physics/lecarrou_2010_harp_radiation.pdf"
+digitized_with: "scripts/strings/harp_digitize_lecarrou_2010.py: page 3 rendered at 300 dpi (pdftoppm),
+  the axes from their ticks (100 Hz at x = 132 px, 84 px / 100 Hz; 60 dB at y = 76.5 px, 10.6 px / dB),
+  the black curve followed column by column (0.84 px per Hz: one point per ~1.2 Hz). Checked by eye
+  against an overlay of the trace on the figure"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-04
+estimated_error: "about +-0.5 dB in level and +-1.5 Hz in frequency on the smooth parts; the deep notches
+  (135, 270, 850 Hz) are under-read where the line is steep, and the 850 Hz notch is clipped at the axis
+  (~24.5 dB). column_min_db / column_max_db give the curve's vertical span in each pixel column"
+files: [lecarrou_2010_fig2_frf.csv]
+notes: "Range 1 (below ~270 Hz, the dashed line) is where the paper finds the harp non-directional.
+  The blue circles mark the 13 frequencies of Fig. 3's directivity patterns"

@@ -1,0 +1,21 @@
+device: "the Salvi 'Orchestra' concert pedal harp, completed and strung (Bell's harp had no action,
+  varnish or finish: p. 149)"
+curve: "Fig. 7.22: the input admittance at each string's position on the rib, at that string's own
+  fundamental, strings 33 to 10"
+document: "An acoustical investigation of the concert harp (PhD thesis, University of St Andrews, 1988;
+  http://hdl.handle.net/10023/2768), ch. 7, pp. 147-160"
+publisher: "A. J. Bell (University of St Andrews)"
+date: 1988
+figure: "Fig. 7.22 (PDF p. 309). The level's reference is printed on p. 149: 116 dB = 1 s/kg, so
+  |Y| = 10^((dB - 116) / 20) s/kg"
+scan_source: "cache/sources/harp/physics/bell_1987_thesis_salvi_concert_harp.pdf"
+digitized_with: "by eye from a 90 dpi render of the page (pdftoppm), the axis from its tick labels: 70 dB at
+  y = 397 px, 100 dB at y = 196 px (6.7 px / dB); strings 32 ... 10 at x = 227 ... 602 px"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-04
+estimated_error: "about +-1.5 dB per point (the line's vertices read by eye)"
+files: [bell_1988_fig7_22.csv]
+notes: "THE SHAPE IS THE DATA, NOT THE LEVEL. Bell's absolute level is 5-100x Le Carrou's on the Camac
+  (cache/sources/harp/physics/README.md, 'What could not be verified'). HP2 compares the shape: the rise
+  from string 33 to 10 (about +20 dB), the dip at string 31 and the peaks at 32 and 21 are the Salvi's own
+  modes against its strings' pitches, so on the Camac they are expected to move."

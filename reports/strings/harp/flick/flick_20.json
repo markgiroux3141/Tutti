@@ -1,0 +1,210 @@
+{
+ "20_flick0.15": {
+  "file": "20_flick0.15.wav",
+  "seconds": 6.5,
+  "string": "20",
+  "take": "flick0.15",
+  "notes": [
+   {
+    "release_s": 0.5,
+    "level_re_first_db": 0.0,
+    "touch_hf_re_attack_db": -23.8
+   },
+   {
+    "release_s": 1.4996,
+    "level_re_first_db": -9.1,
+    "touch_hf_re_attack_db": 9.5
+   },
+   {
+    "release_s": 2.5001,
+    "level_re_first_db": -10.5,
+    "touch_hf_re_attack_db": 5.9
+   },
+   {
+    "release_s": 3.4998,
+    "level_re_first_db": -10.1,
+    "touch_hf_re_attack_db": 9.4
+   },
+   {
+    "release_s": 4.5,
+    "level_re_first_db": -10.5,
+    "touch_hf_re_attack_db": 6.4
+   }
+  ]
+ },
+ "20_flick0.25": {
+  "file": "20_flick0.25.wav",
+  "seconds": 6.5,
+  "string": "20",
+  "take": "flick0.25",
+  "notes": [
+   {
+    "release_s": 0.5,
+    "level_re_first_db": 0.0,
+    "touch_hf_re_attack_db": -23.8
+   },
+   {
+    "release_s": 1.5002,
+    "level_re_first_db": -2.2,
+    "touch_hf_re_attack_db": 7.7
+   },
+   {
+    "release_s": 2.5002,
+    "level_re_first_db": -2.3,
+    "touch_hf_re_attack_db": 7.1
+   },
+   {
+    "release_s": 3.5002,
+    "level_re_first_db": -2.3,
+    "touch_hf_re_attack_db": 7.3
+   },
+   {
+    "release_s": 4.5002,
+    "level_re_first_db": -2.3,
+    "touch_hf_re_attack_db": 7.0
+   }
+  ]
+ },
+ "20_flick0.4": {
+  "file": "20_flick0.4.wav",
+  "seconds": 6.5,
+  "string": "20",
+  "take": "flick0.4",
+  "notes": [
+   {
+    "release_s": 0.5,
+    "level_re_first_db": 0.0,
+    "touch_hf_re_attack_db": -23.8
+   },
+   {
+    "release_s": 1.5,
+    "level_re_first_db": 3.9,
+    "touch_hf_re_attack_db": 4.5
+   },
+   {
+    "release_s": 2.5001,
+    "level_re_first_db": 4.1,
+    "touch_hf_re_attack_db": 4.2
+   },
+   {
+    "release_s": 3.5001,
+    "level_re_first_db": 4.0,
+    "touch_hf_re_attack_db": 4.4
+   },
+   {
+    "release_s": 4.5001,
+    "level_re_first_db": 4.0,
+    "touch_hf_re_attack_db": 3.9
+   }
+  ]
+ },
+ "20_placed": {
+  "file": "20_placed.wav",
+  "seconds": 6.5,
+  "string": "20",
+  "take": "placed",
+  "notes": [
+   {
+    "release_s": 0.5,
+    "level_re_first_db": 0.0,
+    "touch_hf_re_attack_db": -23.8
+   },
+   {
+    "release_s": 1.5029,
+    "level_re_first_db": 0.5,
+    "touch_hf_re_attack_db": -23.9
+   },
+   {
+    "release_s": 2.5029,
+    "level_re_first_db": 0.6,
+    "touch_hf_re_attack_db": -24.2
+   },
+   {
+    "release_s": 3.5029,
+    "level_re_first_db": 0.6,
+    "touch_hf_re_attack_db": -24.0
+   },
+   {
+    "release_s": 4.5029,
+    "level_re_first_db": 0.6,
+    "touch_hf_re_attack_db": -24.2
+   }
+  ]
+ },
+ "20_soft": {
+  "file": "20_soft.wav",
+  "seconds": 6.5,
+  "string": "20",
+  "take": "soft",
+  "notes": [
+   {
+    "release_s": 0.5,
+    "level_re_first_db": 0.0,
+    "touch_hf_re_attack_db": -23.8
+   },
+   {
+    "release_s": 1.5003,
+    "level_re_first_db": -0.7,
+    "touch_hf_re_attack_db": -8.0
+   },
+   {
+    "release_s": 2.4999,
+    "level_re_first_db": -1.1,
+    "touch_hf_re_attack_db": -11.5
+   },
+   {
+    "release_s": 3.5002,
+    "level_re_first_db": -1.5,
+    "touch_hf_re_attack_db": -9.9
+   },
+   {
+    "release_s": 4.5,
+    "level_re_first_db": -1.3,
+    "touch_hf_re_attack_db": -10.5
+   }
+  ],
+  "pad": {
+   "skin_mass_kg": 2e-05,
+   "contact_k_n_m": 1000.0
+  },
+  "speed_m_s": 0.385
+ },
+ "20_softer": {
+  "file": "20_softer.wav",
+  "seconds": 6.5,
+  "string": "20",
+  "take": "softer",
+  "notes": [
+   {
+    "release_s": 0.5,
+    "level_re_first_db": 0.0,
+    "touch_hf_re_attack_db": -23.8
+   },
+   {
+    "release_s": 1.5006,
+    "level_re_first_db": -12.4,
+    "touch_hf_re_attack_db": -33.2
+   },
+   {
+    "release_s": 2.4995,
+    "level_re_first_db": 3.8,
+    "touch_hf_re_attack_db": -86.6
+   },
+   {
+    "release_s": 3.5319,
+    "level_re_first_db": -19.4,
+    "touch_hf_re_attack_db": 8.3
+   },
+   {
+    "release_s": 4.4999,
+    "level_re_first_db": -0.4,
+    "touch_hf_re_attack_db": -96.2
+   }
+  ],
+  "pad": {
+   "skin_mass_kg": 2e-05,
+   "contact_k_n_m": 300.0
+  },
+  "speed_m_s": 0.526
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "files": [
+  {
+   "file": "1_p_end_string30_C#3_p.wav",
+   "seconds": 12.0,
+   "set": "1_p_end",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string 28 down)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_p_end_string32_A#2_p.wav",
+   "seconds": 12.0,
+   "set": "1_p_end",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string 28 down)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_p_end_string36_D#2_p.wav",
+   "seconds": 12.0,
+   "set": "1_p_end",
+   "string": "36",
+   "note": "D#2",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string 28 down)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_p_end_string38_B1_p.wav",
+   "seconds": 12.0,
+   "set": "1_p_end",
+   "string": "38",
+   "note": "B1",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string 28 down)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_p_end_string42_E1_p.wav",
+   "seconds": 12.0,
+   "set": "1_p_end",
+   "string": "42",
+   "note": "E1",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string 28 down)",
+    "model tip_2mm: the fingertip's end at 2 mm at every dynamic",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "2_position_string30_C#3_f.wav",
+   "seconds": 15.0,
+   "set": "2_position",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string 28 down)",
+    "model pos_0.22: plucked at 0.22 of L",
+    "model pos_0.28: plucked at 0.28 of L",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "2_position_string32_A#2_f.wav",
+   "seconds": 15.0,
+   "set": "2_position",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string 28 down)",
+    "model pos_0.22: plucked at 0.22 of L",
+    "model pos_0.28: plucked at 0.28 of L",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "2_position_string30_C#3_p.wav",
+   "seconds": 15.0,
+   "set": "2_position",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string 28 down)",
+    "model pos_0.22: plucked at 0.22 of L",
+    "model pos_0.28: plucked at 0.28 of L",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "2_position_string32_A#2_p.wav",
+   "seconds": 15.0,
+   "set": "2_position",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click; 2026-12-06: the end p 1 / mf 1.5 / f 2 mm from string 28 down)",
+    "model pos_0.22: plucked at 0.22 of L",
+    "model pos_0.28: plucked at 0.28 of L",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  }
+ ],
+ "lufs": -28.0
+}

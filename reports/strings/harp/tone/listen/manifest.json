@@ -1,0 +1,203 @@
+{
+ "files": [
+  {
+   "file": "1_wound_string42_E1_f.wav",
+   "seconds": 15.0,
+   "set": "1_wound",
+   "string": "42",
+   "note": "E1",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model axial_cont: the axial force continuous through the release (``_axial_continuous``)",
+    "model axial_cont_eta10: the axial force continuous, with the wound strings' eta_E x 10 (0.02: Woodhouse & Lynch-Aird 2019's polymers 0.02-0.04; the config's 2e-3 is a guess)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "1_wound_string42_E1_p.wav",
+   "seconds": 15.0,
+   "set": "1_wound",
+   "string": "42",
+   "note": "E1",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model axial_cont: the axial force continuous through the release (``_axial_continuous``)",
+    "model axial_cont_eta10: the axial force continuous, with the wound strings' eta_E x 10 (0.02: Woodhouse & Lynch-Aird 2019's polymers 0.02-0.04; the config's 2e-3 is a guess)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "1_wound_string38_B1_f.wav",
+   "seconds": 15.0,
+   "set": "1_wound",
+   "string": "38",
+   "note": "B1",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model axial_cont: the axial force continuous through the release (``_axial_continuous``)",
+    "model axial_cont_eta10: the axial force continuous, with the wound strings' eta_E x 10 (0.02: Woodhouse & Lynch-Aird 2019's polymers 0.02-0.04; the config's 2e-3 is a guess)",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "2_tip_string17_B4_p.wav",
+   "seconds": 15.0,
+   "set": "2_tip",
+   "string": "17",
+   "note": "B4",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model tip_grow3: the end grows with the press, p 3 / mf 4 / f 5 mm (p and mf outside Chadefaux)",
+    "model tip_grow: the end grows with the press, the largest inside Chadefaux's string-30 window (kinetic share < 0.375): p 1.2 / mf 1.9 / f 4.3 mm (scratch tip_sweep.py)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "2_tip_string25_A#3_p.wav",
+   "seconds": 15.0,
+   "set": "2_tip",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model tip_grow3: the end grows with the press, p 3 / mf 4 / f 5 mm (p and mf outside Chadefaux)",
+    "model tip_grow: the end grows with the press, the largest inside Chadefaux's string-30 window (kinetic share < 0.375): p 1.2 / mf 1.9 / f 4.3 mm (scratch tip_sweep.py)",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "2_tip_string25_A#3_mf.wav",
+   "seconds": 12.0,
+   "set": "2_tip",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "mf",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model tip_grow3: the end grows with the press, p 3 / mf 4 / f 5 mm (p and mf outside Chadefaux)",
+    "model tip_grow: the end grows with the press, the largest inside Chadefaux's string-30 window (kinetic share < 0.375): p 1.2 / mf 1.9 / f 4.3 mm (scratch tip_sweep.py)",
+    "RWC M (a room)"
+   ]
+  },
+  {
+   "file": "3_gut_f_string17_B4_f.wav",
+   "seconds": 15.0,
+   "set": "3_gut_f",
+   "string": "17",
+   "note": "B4",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model gut_E_6: the gut's E at 6 GPa (Woodhouse & Lynch-Aird 2019 p. 520: 'for gut strings ... fixed values E' = 6 GPa, eta_E = 0.04'; the config: 3.39 / 2.52 GPa, Bell & Firth via Le Carrou 2006 Tab. 7.1)",
+    "model gutE6_grip15: the gut at 6 GPa, f with a 15 N grip",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "3_gut_f_string25_A#3_f.wav",
+   "seconds": 15.0,
+   "set": "3_gut_f",
+   "string": "25",
+   "note": "A#3",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model gut_E_6: the gut's E at 6 GPa (Woodhouse & Lynch-Aird 2019 p. 520: 'for gut strings ... fixed values E' = 6 GPa, eta_E = 0.04'; the config: 3.39 / 2.52 GPa, Bell & Firth via Le Carrou 2006 Tab. 7.1)",
+    "model gutE6_grip15: the gut at 6 GPa, f with a 15 N grip",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "3_gut_f_string30_C#3_f.wav",
+   "seconds": 15.0,
+   "set": "3_gut_f",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model gut_E_6: the gut's E at 6 GPa (Woodhouse & Lynch-Aird 2019 p. 520: 'for gut strings ... fixed values E' = 6 GPa, eta_E = 0.04'; the config: 3.39 / 2.52 GPa, Bell & Firth via Le Carrou 2006 Tab. 7.1)",
+    "model gutE6_grip15: the gut at 6 GPa, f with a 15 N grip",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "4_low_middle_string28_E3_f.wav",
+   "seconds": 18.0,
+   "set": "4_low_middle",
+   "string": "28",
+   "note": "E3",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model pos_0.25: plucked at 0.25 of L",
+    "model pos25_rib2: plucked at 0.25 with the rib x 2",
+    "model thick_1.3: the board's thickness x 1.3",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "4_low_middle_string30_C#3_f.wav",
+   "seconds": 18.0,
+   "set": "4_low_middle",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model pos_0.25: plucked at 0.25 of L",
+    "model pos25_rib2: plucked at 0.25 with the rib x 2",
+    "model thick_1.3: the board's thickness x 1.3",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "4_low_middle_string30_C#3_p.wav",
+   "seconds": 18.0,
+   "set": "4_low_middle",
+   "string": "30",
+   "note": "C#3",
+   "dyn": "p",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model pos_0.25: plucked at 0.25 of L",
+    "model pos25_rib2: plucked at 0.25 with the rib x 2",
+    "model thick_1.3: the board's thickness x 1.3",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "4_low_middle_string32_A#2_f.wav",
+   "seconds": 18.0,
+   "set": "4_low_middle",
+   "string": "32",
+   "note": "A#2",
+   "dyn": "f",
+   "order": [
+    "model model: the model as it is (the adopted pluck, the loud window)",
+    "model pos_0.25: plucked at 0.25 of L",
+    "model pos25_rib2: plucked at 0.25 with the rib x 2",
+    "model thick_1.3: the board's thickness x 1.3",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  }
+ ],
+ "lufs": -28.0
+}

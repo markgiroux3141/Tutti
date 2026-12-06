@@ -1,0 +1,2262 @@
+{
+ "files": [
+  {
+   "file": "old_new_42_E1.wav",
+   "seconds": 65.0,
+   "string": "42",
+   "note": "E1",
+   "f0_hz": 41.2,
+   "order": [
+    "old (depth pass) p",
+    "new (rounded end) p",
+    "old (depth pass) mf",
+    "new (rounded end) mf",
+    "old (depth pass) f",
+    "new (rounded end) f",
+    "VCSL E1 f",
+    "RWC Horngacher E1 P",
+    "RWC Horngacher E1 M",
+    "RWC Horngacher E1 F"
+   ],
+   "level_steps_unmatched_db": {
+    "old_mf_minus_p": 8.7,
+    "old_f_minus_p": 13.0,
+    "new_mf_minus_p": 4.3,
+    "new_f_minus_p": 12.3,
+    "new_mf_minus_old_mf": -1.9,
+    "rwc_M_minus_P": 6.8,
+    "rwc_F_minus_P": 14.3,
+    "vcsl_f_minus_mf": null
+   },
+   "steps": [
+    {
+     "what": "old (depth pass) p",
+     "t60_s": {
+      "1": 80.64339595186104,
+      "2": 43.106420955304365,
+      "3": 61.520026904256916,
+      "4": 46.998057274576524
+     },
+     "centroid_hz": 717.0,
+     "partials_db": [
+      -44.1,
+      -32.7,
+      -22.2,
+      0.0,
+      -30.6,
+      -10.6,
+      -24.0,
+      -26.6
+     ],
+     "hf_share_0_30ms": 0.149,
+     "hf_share_30_300ms": 0.035,
+     "precursor_ms": 25.2,
+     "precursor_db_re_peak": -45.9,
+     "release": {
+      "displacement_m": 0.0014166666081951993,
+      "speed_m_s": 0.27232917300922327,
+      "slip_s": 0.0030312499999999853
+     }
+    },
+    {
+     "what": "new (rounded end) p",
+     "t60_s": {
+      "1": 80.6260331505577,
+      "2": 41.99849410609258,
+      "3": 60.09601542105717,
+      "4": 49.275325232601325
+     },
+     "centroid_hz": 499.0,
+     "partials_db": [
+      -43.3,
+      -31.2,
+      -21.6,
+      0.0,
+      -30.3,
+      -10.4,
+      -23.8,
+      -26.8
+     ],
+     "hf_share_0_30ms": 0.076,
+     "hf_share_30_300ms": 0.002,
+     "precursor_ms": 26.1,
+     "precursor_db_re_peak": -45.1,
+     "release": {
+      "displacement_m": 0.00202240244702077,
+      "speed_m_s": 0.4096405280732949,
+      "slip_s": 0.0034479166666666616
+     }
+    },
+    {
+     "what": "old (depth pass) mf",
+     "t60_s": {
+      "1": 78.4357331476242,
+      "2": 40.76146462797806,
+      "3": 60.9347772956178,
+      "4": 52.87237784888505
+     },
+     "centroid_hz": 592.0,
+     "partials_db": [
+      -44.0,
+      -30.1,
+      -21.7,
+      0.0,
+      -29.4,
+      -8.5,
+      -23.5,
+      -30.5
+     ],
+     "hf_share_0_30ms": 0.164,
+     "hf_share_30_300ms": 0.035,
+     "precursor_ms": 25.5,
+     "precursor_db_re_peak": -47.0,
+     "release": {
+      "displacement_m": 0.003603084751367668,
+      "speed_m_s": 0.685593705114985,
+      "slip_s": 0.002656249999999999
+     }
+    },
+    {
+     "what": "new (rounded end) mf",
+     "t60_s": {
+      "1": 78.57602982138185,
+      "2": 40.9578623243478,
+      "3": 61.25127626763451,
+      "4": 51.96165261078093
+     },
+     "centroid_hz": 386.0,
+     "partials_db": [
+      -43.4,
+      -30.0,
+      -21.5,
+      0.0,
+      -29.6,
+      -8.8,
+      -23.5,
+      -29.7
+     ],
+     "hf_share_0_30ms": 0.101,
+     "hf_share_30_300ms": 0.002,
+     "precursor_ms": 25.8,
+     "precursor_db_re_peak": -46.0,
+     "release": {
+      "displacement_m": 0.0031082786962221124,
+      "speed_m_s": 0.616968743950905,
+      "slip_s": 0.0031354166666666683
+     }
+    },
+    {
+     "what": "old (depth pass) f",
+     "t60_s": {
+      "1": 79.3049860703293,
+      "2": 39.60162525212556,
+      "3": 57.88861283368205,
+      "4": 60.95215318046302
+     },
+     "centroid_hz": 657.0,
+     "partials_db": [
+      -43.4,
+      -27.5,
+      -21.0,
+      0.0,
+      -29.0,
+      -7.6,
+      -23.0,
+      -31.3
+     ],
+     "hf_share_0_30ms": 0.176,
+     "hf_share_30_300ms": 0.036,
+     "precursor_ms": 9.7,
+     "precursor_db_re_peak": -46.8,
+     "release": {
+      "displacement_m": 0.00578799622836685,
+      "speed_m_s": 1.0991314207232683,
+      "slip_s": 0.0025624999999999953
+     }
+    },
+    {
+     "what": "new (rounded end) f",
+     "t60_s": {
+      "1": 80.93959569516258,
+      "2": 39.386786184948015,
+      "3": 53.57516904089964,
+      "4": 67.94912300795446
+     },
+     "centroid_hz": 614.0,
+     "partials_db": [
+      -42.7,
+      -25.7,
+      -20.3,
+      0.0,
+      -28.8,
+      -6.9,
+      -22.6,
+      -29.1
+     ],
+     "hf_share_0_30ms": 0.155,
+     "hf_share_30_300ms": 0.012,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null,
+     "release": {
+      "displacement_m": 0.007107011651002179,
+      "speed_m_s": 1.3775761122739103,
+      "slip_s": 0.002760416666666682
+     }
+    },
+    {
+     "what": "VCSL E1 f",
+     "t60_s": {
+      "1": 39.901106579790635,
+      "2": 16.803957213363255,
+      "3": 31.61288352932907,
+      "4": null
+     },
+     "centroid_hz": 254.0,
+     "partials_db": [
+      -10.9,
+      -28.2,
+      -15.1,
+      -29.7,
+      0.0,
+      -26.4,
+      -16.9,
+      -19.8
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 3.8,
+     "precursor_db_re_peak": -37.0
+    },
+    {
+     "what": "RWC Horngacher E1 P",
+     "t60_s": {
+      "1": 15.581261929463668,
+      "2": 82.67591134578986,
+      "3": 31.32190829368544,
+      "4": 18.227538459083043
+     },
+     "centroid_hz": 225.0,
+     "partials_db": [
+      -23.6,
+      -15.2,
+      -26.7,
+      -2.8,
+      0.0,
+      -0.2,
+      -6.5,
+      -2.0
+     ],
+     "hf_share_0_30ms": 0.12,
+     "hf_share_30_300ms": 0.001,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher E1 M",
+     "t60_s": {
+      "1": 2.230188667067622,
+      "2": 17.87656727031109,
+      "3": null,
+      "4": 14.8563560738497
+     },
+     "centroid_hz": 231.0,
+     "partials_db": [
+      -31.8,
+      -24.9,
+      -33.4,
+      -13.2,
+      0.0,
+      -11.4,
+      -31.1,
+      -5.9
+     ],
+     "hf_share_0_30ms": 0.004,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher E1 F",
+     "t60_s": {
+      "1": 38.10737391821105,
+      "2": 24.676861847303947,
+      "3": 49.17701872599692,
+      "4": 12.723463061351923
+     },
+     "centroid_hz": 311.0,
+     "partials_db": [
+      -25.8,
+      -21.4,
+      -41.2,
+      -9.6,
+      0.0,
+      -5.7,
+      -31.8,
+      -1.6
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    }
+   ]
+  },
+  {
+   "file": "old_new_38_B1.wav",
+   "seconds": 71.5,
+   "string": "38",
+   "note": "B1",
+   "f0_hz": 61.7,
+   "order": [
+    "old (depth pass) p",
+    "new (rounded end) p",
+    "old (depth pass) mf",
+    "new (rounded end) mf",
+    "old (depth pass) f",
+    "new (rounded end) f",
+    "VCSL B1 mf",
+    "VCSL B1 f",
+    "RWC Horngacher B1 P",
+    "RWC Horngacher B1 M",
+    "RWC Horngacher B1 F"
+   ],
+   "level_steps_unmatched_db": {
+    "old_mf_minus_p": 8.5,
+    "old_f_minus_p": 12.8,
+    "new_mf_minus_p": 4.4,
+    "new_f_minus_p": 12.4,
+    "new_mf_minus_old_mf": -2.2,
+    "rwc_M_minus_P": 7.5,
+    "rwc_F_minus_P": 16.4,
+    "vcsl_f_minus_mf": 12.9
+   },
+   "steps": [
+    {
+     "what": "old (depth pass) p",
+     "t60_s": {
+      "1": 51.57596112151201,
+      "2": 23.800371336489114,
+      "3": 24.60720633806098,
+      "4": 8.441311732808266
+     },
+     "centroid_hz": 533.0,
+     "partials_db": [
+      -28.9,
+      -9.2,
+      -8.3,
+      -1.0,
+      -27.1,
+      0.0,
+      -8.5,
+      -16.7
+     ],
+     "hf_share_0_30ms": 0.009,
+     "hf_share_30_300ms": 0.005,
+     "precursor_ms": 24.7,
+     "precursor_db_re_peak": -44.5,
+     "release": {
+      "displacement_m": 0.0009215845214936954,
+      "speed_m_s": 0.2857618116611514,
+      "slip_s": 0.003458333333333341
+     }
+    },
+    {
+     "what": "new (rounded end) p",
+     "t60_s": {
+      "1": 51.60206024096139,
+      "2": 23.830291006070773,
+      "3": 24.54254219859653,
+      "4": 8.55970400856752
+     },
+     "centroid_hz": 339.0,
+     "partials_db": [
+      -28.0,
+      -8.1,
+      -7.8,
+      -0.5,
+      -26.8,
+      0.0,
+      -9.0,
+      -17.7
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 25.5,
+     "precursor_db_re_peak": -44.7,
+     "release": {
+      "displacement_m": 0.0012657173600167978,
+      "speed_m_s": 0.42306416544906694,
+      "slip_s": 0.003916666666666679
+     }
+    },
+    {
+     "what": "old (depth pass) mf",
+     "t60_s": {
+      "1": 51.505923678905276,
+      "2": 23.75468940701808,
+      "3": 24.467012644374897,
+      "4": 8.78424495865537
+     },
+     "centroid_hz": 543.0,
+     "partials_db": [
+      -29.3,
+      -8.5,
+      -7.6,
+      -1.9,
+      -28.0,
+      0.0,
+      -8.8,
+      -16.9
+     ],
+     "hf_share_0_30ms": 0.008,
+     "hf_share_30_300ms": 0.006,
+     "precursor_ms": 24.3,
+     "precursor_db_re_peak": -45.8,
+     "release": {
+      "displacement_m": 0.002377589803516389,
+      "speed_m_s": 0.7242056453580474,
+      "slip_s": 0.0030208333333333337
+     }
+    },
+    {
+     "what": "new (rounded end) mf",
+     "t60_s": {
+      "1": 51.48571072194237,
+      "2": 23.818371064562896,
+      "3": 24.454544316872447,
+      "4": 8.74754905357385
+     },
+     "centroid_hz": 395.0,
+     "partials_db": [
+      -28.7,
+      -7.8,
+      -7.9,
+      -1.2,
+      -27.4,
+      0.0,
+      -8.7,
+      -17.5
+     ],
+     "hf_share_0_30ms": 0.003,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 26.3,
+     "precursor_db_re_peak": -45.3,
+     "release": {
+      "displacement_m": 0.0019859044027098097,
+      "speed_m_s": 0.6417094378458764,
+      "slip_s": 0.0035520833333333446
+     }
+    },
+    {
+     "what": "old (depth pass) f",
+     "t60_s": {
+      "1": 51.50929910481549,
+      "2": 23.809106728577376,
+      "3": 24.294217796357845,
+      "4": 9.218614195926973
+     },
+     "centroid_hz": 544.0,
+     "partials_db": [
+      -29.4,
+      -7.3,
+      -7.4,
+      -2.3,
+      -28.3,
+      0.0,
+      -8.9,
+      -17.4
+     ],
+     "hf_share_0_30ms": 0.008,
+     "hf_share_30_300ms": 0.006,
+     "precursor_ms": 23.9,
+     "precursor_db_re_peak": -46.4,
+     "release": {
+      "displacement_m": 0.003834780036632168,
+      "speed_m_s": 1.1627875962522276,
+      "slip_s": 0.0028958333333333475
+     }
+    },
+    {
+     "what": "new (rounded end) f",
+     "t60_s": {
+      "1": 51.50816727476438,
+      "2": 23.91117495990035,
+      "3": 24.166941949761902,
+      "4": 9.594773744625495
+     },
+     "centroid_hz": 492.0,
+     "partials_db": [
+      -29.4,
+      -6.7,
+      -7.5,
+      -2.7,
+      -28.5,
+      0.0,
+      -9.2,
+      -17.9
+     ],
+     "hf_share_0_30ms": 0.004,
+     "hf_share_30_300ms": 0.001,
+     "precursor_ms": 25.1,
+     "precursor_db_re_peak": -46.4,
+     "release": {
+      "displacement_m": 0.004636524266179705,
+      "speed_m_s": 1.444911715348999,
+      "slip_s": 0.0031354166666666683
+     }
+    },
+    {
+     "what": "VCSL B1 mf",
+     "t60_s": {
+      "1": null,
+      "2": 40.82727710052119,
+      "3": 26.547763725649144,
+      "4": 10.59827561917173
+     },
+     "centroid_hz": 270.0,
+     "partials_db": [
+      -55.4,
+      -16.9,
+      0.0,
+      -4.7,
+      -11.7,
+      -12.1,
+      -21.8,
+      -6.2
+     ],
+     "hf_share_0_30ms": 0.004,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "VCSL B1 f",
+     "t60_s": {
+      "1": null,
+      "2": 48.084987552172386,
+      "3": 30.074544900292196,
+      "4": 11.738227580890698
+     },
+     "centroid_hz": 270.0,
+     "partials_db": [
+      -38.7,
+      -20.6,
+      0.0,
+      -1.4,
+      -6.9,
+      -11.6,
+      -41.3,
+      -6.2
+     ],
+     "hf_share_0_30ms": 0.002,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 11.4,
+     "precursor_db_re_peak": -41.2
+    },
+    {
+     "what": "RWC Horngacher B1 P",
+     "t60_s": {
+      "1": 35.18175071732616,
+      "2": 172.5051106081118,
+      "3": 66.66392302162865,
+      "4": 7.710286540299562
+     },
+     "centroid_hz": 189.0,
+     "partials_db": [
+      -23.9,
+      -13.5,
+      0.0,
+      -2.7,
+      -33.8,
+      -30.5,
+      -23.1,
+      -29.2
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher B1 M",
+     "t60_s": {
+      "1": 56.00296275011375,
+      "2": null,
+      "3": 9.246030250755256,
+      "4": 7.153547915500328
+     },
+     "centroid_hz": 242.0,
+     "partials_db": [
+      -26.5,
+      -21.6,
+      0.0,
+      -4.8,
+      -13.9,
+      -4.5,
+      -26.0,
+      -20.7
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher B1 F",
+     "t60_s": {
+      "1": 32.519658992933174,
+      "2": 15.886705414486094,
+      "3": 21.776693113491927,
+      "4": 10.818656196810323
+     },
+     "centroid_hz": 232.0,
+     "partials_db": [
+      -28.0,
+      -20.5,
+      0.0,
+      -0.9,
+      -14.0,
+      -9.0,
+      -21.3,
+      -21.5
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 4.1,
+     "precursor_db_re_peak": -35.5
+    }
+   ]
+  },
+  {
+   "file": "old_new_28_E3.wav",
+   "seconds": 60.5,
+   "string": "28",
+   "note": "E3",
+   "f0_hz": 164.8,
+   "order": [
+    "old (depth pass) p",
+    "new (rounded end) p",
+    "old (depth pass) mf",
+    "new (rounded end) mf",
+    "old (depth pass) f",
+    "new (rounded end) f",
+    "VCSL E3 mf",
+    "VCSL E3 f",
+    "RWC Horngacher E3 P",
+    "RWC Horngacher E3 M",
+    "RWC Horngacher E3 F"
+   ],
+   "level_steps_unmatched_db": {
+    "old_mf_minus_p": 8.4,
+    "old_f_minus_p": 12.5,
+    "new_mf_minus_p": 3.9,
+    "new_f_minus_p": 11.1,
+    "new_mf_minus_old_mf": -1.3,
+    "rwc_M_minus_P": 2.8,
+    "rwc_F_minus_P": 8.1,
+    "vcsl_f_minus_mf": 6.1
+   },
+   "steps": [
+    {
+     "what": "old (depth pass) p",
+     "t60_s": {
+      "1": 6.73768317420316,
+      "2": 6.802866308860568,
+      "3": 4.680564389349281,
+      "4": 4.293458963290735
+     },
+     "centroid_hz": 167.0,
+     "partials_db": [
+      0.0,
+      -29.0,
+      -25.0,
+      -31.9,
+      -50.8,
+      -42.4,
+      -37.8,
+      -47.3
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null,
+     "release": {
+      "displacement_m": 0.0012218339234700147,
+      "speed_m_s": 0.9795027067746489,
+      "slip_s": 0.002479166666666671
+     }
+    },
+    {
+     "what": "new (rounded end) p",
+     "t60_s": {
+      "1": 6.73827356476846,
+      "2": 6.7685256377606136,
+      "3": 4.663252145893133,
+      "4": 4.29617776900914
+     },
+     "centroid_hz": 166.0,
+     "partials_db": [
+      0.0,
+      -29.1,
+      -25.4,
+      -33.2,
+      -52.6,
+      -45.5,
+      -41.8,
+      -52.9
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 2.1,
+     "precursor_db_re_peak": -43.6,
+     "release": {
+      "displacement_m": 0.001576839596753169,
+      "speed_m_s": 1.4352202970515162,
+      "slip_s": 0.0028124999999999956
+     }
+    },
+    {
+     "what": "old (depth pass) mf",
+     "t60_s": {
+      "1": 6.73853644257868,
+      "2": 6.713999979637612,
+      "3": 4.627254980152525,
+      "4": 4.308979084505486
+     },
+     "centroid_hz": 167.0,
+     "partials_db": [
+      0.0,
+      -28.7,
+      -24.9,
+      -31.9,
+      -51.6,
+      -42.4,
+      -37.9,
+      -47.7
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null,
+     "release": {
+      "displacement_m": 0.003153691744719096,
+      "speed_m_s": 2.4918156787779204,
+      "slip_s": 0.0021979166666666605
+     }
+    },
+    {
+     "what": "new (rounded end) mf",
+     "t60_s": {
+      "1": 6.738420698076818,
+      "2": 6.729667956733574,
+      "3": 4.638508041341775,
+      "4": 4.303020803438391
+     },
+     "centroid_hz": 166.0,
+     "partials_db": [
+      0.0,
+      -28.9,
+      -25.1,
+      -32.6,
+      -52.1,
+      -43.9,
+      -40.0,
+      -50.1
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null,
+     "release": {
+      "displacement_m": 0.002529366225184589,
+      "speed_m_s": 2.190545995203601,
+      "slip_s": 0.0025624999999999953
+     }
+    },
+    {
+     "what": "old (depth pass) f",
+     "t60_s": {
+      "1": 6.739449927084698,
+      "2": 6.630133763405497,
+      "3": 4.570536256738389,
+      "4": 4.324988873387788
+     },
+     "centroid_hz": 167.0,
+     "partials_db": [
+      0.0,
+      -28.4,
+      -24.7,
+      -31.9,
+      -51.8,
+      -42.4,
+      -38.0,
+      -47.7
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null,
+     "release": {
+      "displacement_m": 0.0050850808795249594,
+      "speed_m_s": 3.9960612823113224,
+      "slip_s": 0.002124999999999988
+     }
+    },
+    {
+     "what": "new (rounded end) f",
+     "t60_s": {
+      "1": 6.740068012036488,
+      "2": 6.57739378939069,
+      "3": 4.53697150336313,
+      "4": 4.324060933117127
+     },
+     "centroid_hz": 167.0,
+     "partials_db": [
+      0.0,
+      -28.2,
+      -24.6,
+      -32.1,
+      -51.9,
+      -42.8,
+      -38.6,
+      -48.4
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null,
+     "release": {
+      "displacement_m": 0.006027838956697154,
+      "speed_m_s": 4.960529041963322,
+      "slip_s": 0.0022812500000000124
+     }
+    },
+    {
+     "what": "VCSL E3 mf",
+     "t60_s": {
+      "1": 15.128240770883613,
+      "2": 10.45726177741626,
+      "3": 9.654672994634462,
+      "4": 4.352851756397126
+     },
+     "centroid_hz": 343.0,
+     "partials_db": [
+      0.0,
+      -17.5,
+      -3.1,
+      -7.2,
+      -15.0,
+      -42.1,
+      -20.2,
+      -35.3
+     ],
+     "hf_share_0_30ms": 0.002,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 14.0,
+     "precursor_db_re_peak": -41.7
+    },
+    {
+     "what": "VCSL E3 f",
+     "t60_s": {
+      "1": 14.168517295340756,
+      "2": 11.61323226091092,
+      "3": 8.6722795382345,
+      "4": 3.674040018683534
+     },
+     "centroid_hz": 402.0,
+     "partials_db": [
+      0.0,
+      -8.7,
+      -3.4,
+      -6.0,
+      -10.2,
+      -20.2,
+      -10.1,
+      -24.8
+     ],
+     "hf_share_0_30ms": 0.003,
+     "hf_share_30_300ms": 0.002,
+     "precursor_ms": 8.5,
+     "precursor_db_re_peak": -40.1
+    },
+    {
+     "what": "RWC Horngacher E3 P",
+     "t60_s": {
+      "1": 14.184871092027002,
+      "2": 5.598768212043877,
+      "3": 7.583226608408533,
+      "4": 4.998727047100087
+     },
+     "centroid_hz": 181.0,
+     "partials_db": [
+      0.0,
+      -17.8,
+      -14.9,
+      -23.6,
+      -25.0,
+      -33.5,
+      -31.5,
+      -43.5
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher E3 M",
+     "t60_s": {
+      "1": 10.869802299950933,
+      "2": 8.204524684855619,
+      "3": 6.859019373870074,
+      "4": 6.0842364116316725
+     },
+     "centroid_hz": 199.0,
+     "partials_db": [
+      0.0,
+      -6.8,
+      -16.6,
+      -25.0,
+      -36.8,
+      -23.3,
+      -35.5,
+      -32.0
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 4.3,
+     "precursor_db_re_peak": -35.8
+    },
+    {
+     "what": "RWC Horngacher E3 F",
+     "t60_s": {
+      "1": 12.136102649673655,
+      "2": 8.115302629286347,
+      "3": 9.709297001159825,
+      "4": 5.502112830982234
+     },
+     "centroid_hz": 313.0,
+     "partials_db": [
+      0.0,
+      -3.9,
+      -12.0,
+      -27.6,
+      -7.3,
+      -15.4,
+      -22.5,
+      -29.3
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    }
+   ]
+  },
+  {
+   "file": "old_new_24_B3.wav",
+   "seconds": 49.5,
+   "string": "24",
+   "note": "B3",
+   "f0_hz": 246.9,
+   "order": [
+    "old (depth pass) p",
+    "new (rounded end) p",
+    "old (depth pass) mf",
+    "new (rounded end) mf",
+    "old (depth pass) f",
+    "new (rounded end) f",
+    "VCSL B3 mf",
+    "VCSL B3 f",
+    "RWC Horngacher B3 P",
+    "RWC Horngacher B3 M",
+    "RWC Horngacher B3 F"
+   ],
+   "level_steps_unmatched_db": {
+    "old_mf_minus_p": 8.5,
+    "old_f_minus_p": 12.9,
+    "new_mf_minus_p": 4.1,
+    "new_f_minus_p": 11.9,
+    "new_mf_minus_old_mf": -1.5,
+    "rwc_M_minus_P": 1.9,
+    "rwc_F_minus_P": 4.8,
+    "vcsl_f_minus_mf": 2.5
+   },
+   "steps": [
+    {
+     "what": "old (depth pass) p",
+     "t60_s": {
+      "1": 7.031283481657503,
+      "2": 3.9717196568327013,
+      "3": 4.307222991524061,
+      "4": 4.9233041191888285
+     },
+     "centroid_hz": 455.0,
+     "partials_db": [
+      0.0,
+      -0.7,
+      -26.1,
+      -10.5,
+      -18.4,
+      -10.0,
+      -13.5,
+      -29.0
+     ],
+     "hf_share_0_30ms": 0.021,
+     "hf_share_30_300ms": 0.006,
+     "precursor_ms": 26.4,
+     "precursor_db_re_peak": -50.5,
+     "release": {
+      "displacement_m": 0.0012427734872716908,
+      "speed_m_s": 1.463714695428104,
+      "slip_s": 0.002250000000000002
+     }
+    },
+    {
+     "what": "new (rounded end) p",
+     "t60_s": {
+      "1": 7.031372428471861,
+      "2": 3.9891909912086514,
+      "3": 4.287093672769989,
+      "4": 4.9187769039808
+     },
+     "centroid_hz": 381.0,
+     "partials_db": [
+      0.0,
+      -0.7,
+      -27.1,
+      -12.8,
+      -21.5,
+      -15.7,
+      -21.0,
+      -39.5
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 24.5,
+     "precursor_db_re_peak": -50.5,
+     "release": {
+      "displacement_m": 0.0015397611788812715,
+      "speed_m_s": 2.1356463363022913,
+      "slip_s": 0.0025416666666666643
+     }
+    },
+    {
+     "what": "old (depth pass) mf",
+     "t60_s": {
+      "1": 7.03179036883941,
+      "2": 3.944772986916274,
+      "3": 4.249183225138697,
+      "4": 4.940632008689612
+     },
+     "centroid_hz": 450.0,
+     "partials_db": [
+      0.0,
+      -0.3,
+      -25.8,
+      -11.1,
+      -18.2,
+      -10.4,
+      -13.7,
+      -29.4
+     ],
+     "hf_share_0_30ms": 0.021,
+     "hf_share_30_300ms": 0.006,
+     "precursor_ms": 25.8,
+     "precursor_db_re_peak": -51.0,
+     "release": {
+      "displacement_m": 0.00320799525674691,
+      "speed_m_s": 3.731276514767788,
+      "slip_s": 0.0019687499999999913
+     }
+    },
+    {
+     "what": "new (rounded end) mf",
+     "t60_s": {
+      "1": 7.031644109283321,
+      "2": 3.9569276496142534,
+      "3": 4.2636028950384866,
+      "4": 4.93752017533379
+     },
+     "centroid_hz": 408.0,
+     "partials_db": [
+      0.0,
+      -0.4,
+      -26.4,
+      -11.8,
+      -19.4,
+      -12.8,
+      -17.4,
+      -34.1
+     ],
+     "hf_share_0_30ms": 0.003,
+     "hf_share_30_300ms": 0.001,
+     "precursor_ms": 24.5,
+     "precursor_db_re_peak": -51.0,
+     "release": {
+      "displacement_m": 0.0025037829727673263,
+      "speed_m_s": 3.2862824156892194,
+      "slip_s": 0.002291666666666664
+     }
+    },
+    {
+     "what": "old (depth pass) f",
+     "t60_s": {
+      "1": 7.03226451156772,
+      "2": 3.891380716533097,
+      "3": 4.189166857245356,
+      "4": 4.956307541867794
+     },
+     "centroid_hz": 451.0,
+     "partials_db": [
+      -0.3,
+      0.0,
+      -25.8,
+      -11.6,
+      -17.9,
+      -10.9,
+      -14.1,
+      -29.8
+     ],
+     "hf_share_0_30ms": 0.021,
+     "hf_share_30_300ms": 0.006,
+     "precursor_ms": 25.8,
+     "precursor_db_re_peak": -51.1,
+     "release": {
+      "displacement_m": 0.005174509556355973,
+      "speed_m_s": 5.999226617312396,
+      "slip_s": 0.0018958333333333188
+     }
+    },
+    {
+     "what": "new (rounded end) f",
+     "t60_s": {
+      "1": 7.032535101565729,
+      "2": 3.8561449139583868,
+      "3": 4.164378714504611,
+      "4": 4.968983241110814
+     },
+     "centroid_hz": 443.0,
+     "partials_db": [
+      -0.8,
+      0.0,
+      -26.2,
+      -12.3,
+      -17.7,
+      -12.0,
+      -15.5,
+      -31.4
+     ],
+     "hf_share_0_30ms": 0.011,
+     "hf_share_30_300ms": 0.004,
+     "precursor_ms": 24.5,
+     "precursor_db_re_peak": -51.5,
+     "release": {
+      "displacement_m": 0.0060764707126948515,
+      "speed_m_s": 7.444099079002258,
+      "slip_s": 0.002020833333333333
+     }
+    },
+    {
+     "what": "VCSL B3 mf",
+     "t60_s": {
+      "1": 4.896100763602984,
+      "2": 7.274920943593306,
+      "3": 2.025062051406154,
+      "4": 3.1506063217576594
+     },
+     "centroid_hz": 262.0,
+     "partials_db": [
+      0.0,
+      -31.7,
+      -15.3,
+      -35.1,
+      -24.8,
+      -41.1,
+      -40.1,
+      -44.5
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 10.4,
+     "precursor_db_re_peak": -45.8
+    },
+    {
+     "what": "VCSL B3 f",
+     "t60_s": {
+      "1": 9.21001291045172,
+      "2": 5.673446761912281,
+      "3": 3.31020216627344,
+      "4": 1.947413972533353
+     },
+     "centroid_hz": 275.0,
+     "partials_db": [
+      0.0,
+      -16.3,
+      -14.8,
+      -26.0,
+      -23.9,
+      -34.3,
+      -41.3,
+      -34.4
+     ],
+     "hf_share_0_30ms": 0.005,
+     "hf_share_30_300ms": 0.001,
+     "precursor_ms": 9.6,
+     "precursor_db_re_peak": -46.8
+    },
+    {
+     "what": "RWC Horngacher B3 P",
+     "t60_s": {
+      "1": 10.08527067423094,
+      "2": 8.642234692229959,
+      "3": 4.061834575418486,
+      "4": 4.233494411885247
+     },
+     "centroid_hz": 249.0,
+     "partials_db": [
+      0.0,
+      -37.2,
+      -26.7,
+      -56.9,
+      -46.5,
+      -66.5,
+      -51.7,
+      -82.9
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher B3 M",
+     "t60_s": {
+      "1": 9.845576508485419,
+      "2": 7.96290973214477,
+      "3": 3.541373492784203,
+      "4": 4.200300701132453
+     },
+     "centroid_hz": 251.0,
+     "partials_db": [
+      0.0,
+      -29.2,
+      -22.9,
+      -46.2,
+      -57.7,
+      -51.0,
+      -54.6,
+      -58.6
+     ],
+     "hf_share_0_30ms": 0.0,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher B3 F",
+     "t60_s": {
+      "1": 9.675753666702242,
+      "2": 7.441833849954054,
+      "3": 3.701068005963773,
+      "4": 2.7736308894305135
+     },
+     "centroid_hz": 275.0,
+     "partials_db": [
+      0.0,
+      -26.9,
+      -13.5,
+      -32.5,
+      -37.9,
+      -38.5,
+      -34.2,
+      -43.2
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.0,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    }
+   ]
+  },
+  {
+   "file": "old_new_14_E5.wav",
+   "seconds": 49.5,
+   "string": "14",
+   "note": "E5",
+   "f0_hz": 659.3,
+   "order": [
+    "old (depth pass) p",
+    "new (rounded end) p",
+    "old (depth pass) mf",
+    "new (rounded end) mf",
+    "old (depth pass) f",
+    "new (rounded end) f",
+    "VCSL E5 mf",
+    "VCSL E5 f",
+    "RWC Horngacher E5 P",
+    "RWC Horngacher E5 M",
+    "RWC Horngacher E5 F"
+   ],
+   "level_steps_unmatched_db": {
+    "old_mf_minus_p": 8.6,
+    "old_f_minus_p": 12.9,
+    "new_mf_minus_p": 4.6,
+    "new_f_minus_p": 12.8,
+    "new_mf_minus_old_mf": -2.7,
+    "rwc_M_minus_P": 5.3,
+    "rwc_F_minus_P": 11.8,
+    "vcsl_f_minus_mf": 3.5
+   },
+   "steps": [
+    {
+     "what": "old (depth pass) p",
+     "t60_s": {
+      "1": 4.053273658893329,
+      "2": 3.2305659583332,
+      "3": 2.0859280387566095,
+      "4": 1.424699827334275
+     },
+     "centroid_hz": 1118.0,
+     "partials_db": [
+      0.0,
+      -14.8,
+      -19.3,
+      -8.3,
+      -15.1,
+      -41.1,
+      -16.7,
+      -19.3
+     ],
+     "hf_share_0_30ms": 0.401,
+     "hf_share_30_300ms": 0.243,
+     "precursor_ms": 2.0,
+     "precursor_db_re_peak": -33.9,
+     "release": {
+      "displacement_m": 0.0006712996822759183,
+      "speed_m_s": 2.0953454790656667,
+      "slip_s": 0.0027291666666666714
+     }
+    },
+    {
+     "what": "new (rounded end) p",
+     "t60_s": {
+      "1": 4.055955123752013,
+      "2": 3.2192707227834063,
+      "3": 2.3357166755825283,
+      "4": 1.3693650704190043
+     },
+     "centroid_hz": 700.0,
+     "partials_db": [
+      0.0,
+      -18.0,
+      -26.8,
+      -19.9,
+      -27.6,
+      -56.5,
+      -32.7,
+      -37.3
+     ],
+     "hf_share_0_30ms": 0.025,
+     "hf_share_30_300ms": 0.018,
+     "precursor_ms": 25.3,
+     "precursor_db_re_peak": -47.5,
+     "release": {
+      "displacement_m": 0.0005829361758678692,
+      "speed_m_s": 2.9664661214591783,
+      "slip_s": 0.0029687499999999922
+     }
+    },
+    {
+     "what": "old (depth pass) mf",
+     "t60_s": {
+      "1": 4.056397297848952,
+      "2": 3.2056681039024166,
+      "3": 1.9736006679905118,
+      "4": 1.4206123817007068
+     },
+     "centroid_hz": 1100.0,
+     "partials_db": [
+      0.0,
+      -14.6,
+      -17.1,
+      -8.5,
+      -15.5,
+      -41.4,
+      -17.1,
+      -19.7
+     ],
+     "hf_share_0_30ms": 0.382,
+     "hf_share_30_300ms": 0.229,
+     "precursor_ms": 1.7,
+     "precursor_db_re_peak": -33.4,
+     "release": {
+      "displacement_m": 0.0017602554110133543,
+      "speed_m_s": 5.545783878486385,
+      "slip_s": 0.0023437500000000056
+     }
+    },
+    {
+     "what": "new (rounded end) mf",
+     "t60_s": {
+      "1": 4.056804580942804,
+      "2": 3.2013179056845247,
+      "3": 2.308909482514372,
+      "4": 1.350918678617379
+     },
+     "centroid_hz": 748.0,
+     "partials_db": [
+      0.0,
+      -15.6,
+      -21.1,
+      -16.6,
+      -25.4,
+      -54.4,
+      -27.1,
+      -32.9
+     ],
+     "hf_share_0_30ms": 0.056,
+     "hf_share_30_300ms": 0.037,
+     "precursor_ms": 27.5,
+     "precursor_db_re_peak": -47.7,
+     "release": {
+      "displacement_m": 0.0011092533182235516,
+      "speed_m_s": 4.7940727781251935,
+      "slip_s": 0.0026666666666666783
+     }
+    },
+    {
+     "what": "old (depth pass) f",
+     "t60_s": {
+      "1": 4.068639137548662,
+      "2": 3.158014150717578,
+      "3": 0.8699628906592447,
+      "4": 1.4204987429680425
+     },
+     "centroid_hz": 1103.0,
+     "partials_db": [
+      0.0,
+      -14.5,
+      -15.0,
+      -8.6,
+      -15.6,
+      -41.7,
+      -17.1,
+      -19.8
+     ],
+     "hf_share_0_30ms": 0.375,
+     "hf_share_30_300ms": 0.221,
+     "precursor_ms": 1.5,
+     "precursor_db_re_peak": -33.2,
+     "release": {
+      "displacement_m": 0.002851491552984517,
+      "speed_m_s": 8.947692661853003,
+      "slip_s": 0.002250000000000002
+     }
+    },
+    {
+     "what": "new (rounded end) f",
+     "t60_s": {
+      "1": 4.054828743317444,
+      "2": 3.1280068596693327,
+      "3": 0.8176566300593238,
+      "4": 1.3932914048311948
+     },
+     "centroid_hz": 934.0,
+     "partials_db": [
+      0.0,
+      -14.4,
+      -14.8,
+      -10.6,
+      -19.2,
+      -45.5,
+      -21.4,
+      -26.7
+     ],
+     "hf_share_0_30ms": 0.183,
+     "hf_share_30_300ms": 0.127,
+     "precursor_ms": 1.7,
+     "precursor_db_re_peak": -32.9,
+     "release": {
+      "displacement_m": 0.003141084390644228,
+      "speed_m_s": 11.142345836706923,
+      "slip_s": 0.0023437500000000056
+     }
+    },
+    {
+     "what": "VCSL E5 mf",
+     "t60_s": {
+      "1": 7.117319767373392,
+      "2": 2.2932225404478137,
+      "3": 1.2422048085606743,
+      "4": 0.9482033699622738
+     },
+     "centroid_hz": 702.0,
+     "partials_db": [
+      0.0,
+      -28.3,
+      -13.3,
+      -35.0,
+      -38.3,
+      -62.0,
+      -49.1,
+      -69.7
+     ],
+     "hf_share_0_30ms": 0.025,
+     "hf_share_30_300ms": 0.002,
+     "precursor_ms": 4.7,
+     "precursor_db_re_peak": -44.9
+    },
+    {
+     "what": "VCSL E5 f",
+     "t60_s": {
+      "1": 5.690545546795265,
+      "2": 1.6996348989018062,
+      "3": 1.3089768413945928,
+      "4": null
+     },
+     "centroid_hz": 783.0,
+     "partials_db": [
+      0.0,
+      -19.3,
+      -9.7,
+      -36.8,
+      -32.6,
+      -48.0,
+      -38.6,
+      -61.1
+     ],
+     "hf_share_0_30ms": 0.141,
+     "hf_share_30_300ms": 0.009,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher E5 P",
+     "t60_s": {
+      "1": 4.047156775226525,
+      "2": 1.8778017116327936,
+      "3": 1.3981617441081242,
+      "4": 1.4449499287934007
+     },
+     "centroid_hz": 655.0,
+     "partials_db": [
+      0.0,
+      -27.9,
+      -33.0,
+      -36.8,
+      -40.6,
+      -40.6,
+      -50.2,
+      -45.0
+     ],
+     "hf_share_0_30ms": 0.017,
+     "hf_share_30_300ms": 0.002,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher E5 M",
+     "t60_s": {
+      "1": 3.5714888252838586,
+      "2": 2.9794073204731357,
+      "3": 0.7648194138996719,
+      "4": 2.1057948808547287
+     },
+     "centroid_hz": 686.0,
+     "partials_db": [
+      0.0,
+      -19.4,
+      -18.9,
+      -38.7,
+      -33.4,
+      -48.2,
+      -50.8,
+      -46.0
+     ],
+     "hf_share_0_30ms": 0.002,
+     "hf_share_30_300ms": 0.005,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher E5 F",
+     "t60_s": {
+      "1": 2.169834940458731,
+      "2": 2.171234851082186,
+      "3": 0.8120329994276307,
+      "4": 0.9782560748747393
+     },
+     "centroid_hz": 740.0,
+     "partials_db": [
+      0.0,
+      -21.0,
+      -14.9,
+      -22.3,
+      -30.7,
+      -39.3,
+      -40.3,
+      -45.3
+     ],
+     "hf_share_0_30ms": 0.034,
+     "hf_share_30_300ms": 0.014,
+     "precursor_ms": 12.1,
+     "precursor_db_re_peak": -31.4
+    }
+   ]
+  },
+  {
+   "file": "old_new_10_B5.wav",
+   "seconds": 38.5,
+   "string": "10",
+   "note": "B5",
+   "f0_hz": 987.8,
+   "order": [
+    "old (depth pass) p",
+    "new (rounded end) p",
+    "old (depth pass) mf",
+    "new (rounded end) mf",
+    "old (depth pass) f",
+    "new (rounded end) f",
+    "VCSL B5 mf",
+    "VCSL B5 f",
+    "RWC Horngacher B5 P",
+    "RWC Horngacher B5 M",
+    "RWC Horngacher B5 F"
+   ],
+   "level_steps_unmatched_db": {
+    "old_mf_minus_p": 8.6,
+    "old_f_minus_p": 13.0,
+    "new_mf_minus_p": 5.1,
+    "new_f_minus_p": 13.8,
+    "new_mf_minus_old_mf": -3.4,
+    "rwc_M_minus_P": 1.3,
+    "rwc_F_minus_P": 12.9,
+    "vcsl_f_minus_mf": -0.9
+   },
+   "steps": [
+    {
+     "what": "old (depth pass) p",
+     "t60_s": {
+      "1": 2.8192583933694713,
+      "2": 2.037822930099384,
+      "3": 1.2156926896657205,
+      "4": 1.180156167411234
+     },
+     "centroid_hz": 1725.0,
+     "partials_db": [
+      0.0,
+      -6.4,
+      -25.5,
+      -30.5,
+      -6.8,
+      -49.8,
+      -27.9,
+      -29.5
+     ],
+     "hf_share_0_30ms": 0.448,
+     "hf_share_30_300ms": 0.263,
+     "precursor_ms": 1.8,
+     "precursor_db_re_peak": -34.2,
+     "release": {
+      "displacement_m": 0.0006816208590002792,
+      "speed_m_s": 3.300500597445521,
+      "slip_s": 0.002739583333333323
+     }
+    },
+    {
+     "what": "new (rounded end) p",
+     "t60_s": {
+      "1": 2.8136273475260216,
+      "2": 2.074571455071253,
+      "3": 1.1477653341174119,
+      "4": 1.1029217263944255
+     },
+     "centroid_hz": 1100.0,
+     "partials_db": [
+      0.0,
+      -11.1,
+      -27.5,
+      -25.3,
+      -20.7,
+      -59.1,
+      -44.3,
+      -43.4
+     ],
+     "hf_share_0_30ms": 0.034,
+     "hf_share_30_300ms": 0.021,
+     "precursor_ms": 27.6,
+     "precursor_db_re_peak": -50.3,
+     "release": {
+      "displacement_m": 0.0005572241816735737,
+      "speed_m_s": 4.430473949004084,
+      "slip_s": 0.0028750000000000164
+     }
+    },
+    {
+     "what": "old (depth pass) mf",
+     "t60_s": {
+      "1": 2.8194824594549637,
+      "2": 2.0185543845536023,
+      "3": 1.2011108650779363,
+      "4": 1.1708505430237286
+     },
+     "centroid_hz": 1696.0,
+     "partials_db": [
+      0.0,
+      -6.4,
+      -17.7,
+      -31.3,
+      -7.2,
+      -42.0,
+      -28.3,
+      -30.0
+     ],
+     "hf_share_0_30ms": 0.441,
+     "hf_share_30_300ms": 0.253,
+     "precursor_ms": 1.7,
+     "precursor_db_re_peak": -34.3,
+     "release": {
+      "displacement_m": 0.001789449304643261,
+      "speed_m_s": 8.614071340806172,
+      "slip_s": 0.002375000000000016
+     }
+    },
+    {
+     "what": "new (rounded end) mf",
+     "t60_s": {
+      "1": 2.8156701257151644,
+      "2": 2.0577197458955263,
+      "3": 1.15564559687156,
+      "4": 1.115530319463173
+     },
+     "centroid_hz": 1217.0,
+     "partials_db": [
+      0.0,
+      -8.5,
+      -21.2,
+      -24.1,
+      -16.0,
+      -51.2,
+      -39.8,
+      -39.1
+     ],
+     "hf_share_0_30ms": 0.092,
+     "hf_share_30_300ms": 0.053,
+     "precursor_ms": 27.5,
+     "precursor_db_re_peak": -51.3,
+     "release": {
+      "displacement_m": 0.0011073464643162553,
+      "speed_m_s": 7.508090796507427,
+      "slip_s": 0.002614583333333337
+     }
+    },
+    {
+     "what": "old (depth pass) f",
+     "t60_s": {
+      "1": 2.819839900448514,
+      "2": 1.9993439481612507,
+      "3": 1.197736898398151,
+      "4": 0.8469203842085835
+     },
+     "centroid_hz": 1728.0,
+     "partials_db": [
+      0.0,
+      -5.9,
+      -13.5,
+      -31.0,
+      -7.2,
+      -37.8,
+      -28.4,
+      -30.1
+     ],
+     "hf_share_0_30ms": 0.456,
+     "hf_share_30_300ms": 0.264,
+     "precursor_ms": 1.6,
+     "precursor_db_re_peak": -34.1,
+     "release": {
+      "displacement_m": 0.0028988492510436015,
+      "speed_m_s": 13.909746279995197,
+      "slip_s": 0.002270833333333333
+     }
+    },
+    {
+     "what": "new (rounded end) f",
+     "t60_s": {
+      "1": 2.818452337486509,
+      "2": 2.0246917508072886,
+      "3": 1.1730391972853056,
+      "4": 1.1714624226740509
+     },
+     "centroid_hz": 1460.0,
+     "partials_db": [
+      0.0,
+      -6.4,
+      -12.5,
+      -27.4,
+      -11.4,
+      -39.0,
+      -34.9,
+      -35.0
+     ],
+     "hf_share_0_30ms": 0.269,
+     "hf_share_30_300ms": 0.157,
+     "precursor_ms": 1.6,
+     "precursor_db_re_peak": -33.3,
+     "release": {
+      "displacement_m": 0.0030896111076256136,
+      "speed_m_s": 17.245484609741524,
+      "slip_s": 0.0023437500000000056
+     }
+    },
+    {
+     "what": "VCSL B5 mf",
+     "t60_s": {
+      "1": 2.3280711061452015,
+      "2": 0.7645249768152019,
+      "3": 0.7881062171460747,
+      "4": null
+     },
+     "centroid_hz": 1048.0,
+     "partials_db": [
+      0.0,
+      -11.9,
+      -28.1,
+      -32.9,
+      -44.2,
+      -57.8,
+      -56.4,
+      -69.1
+     ],
+     "hf_share_0_30ms": 0.085,
+     "hf_share_30_300ms": 0.004,
+     "precursor_ms": 6.5,
+     "precursor_db_re_peak": -45.3
+    },
+    {
+     "what": "VCSL B5 f",
+     "t60_s": {
+      "1": 4.262275948976107,
+      "2": 1.4589573979835215,
+      "3": 0.8434514895143359,
+      "4": null
+     },
+     "centroid_hz": 1385.0,
+     "partials_db": [
+      0.0,
+      -10.2,
+      -8.7,
+      -20.4,
+      -23.1,
+      -41.1,
+      -40.9,
+      -52.1
+     ],
+     "hf_share_0_30ms": 0.417,
+     "hf_share_30_300ms": 0.265,
+     "precursor_ms": 8.4,
+     "precursor_db_re_peak": -44.3
+    },
+    {
+     "what": "RWC Horngacher B5 P",
+     "t60_s": {
+      "1": 2.6027803655977166,
+      "2": 1.5610738074461348,
+      "3": null,
+      "4": null
+     },
+     "centroid_hz": 992.0,
+     "partials_db": [
+      0.0,
+      -27.7,
+      -22.2,
+      -42.4,
+      -33.7,
+      -42.1,
+      -45.3,
+      -59.7
+     ],
+     "hf_share_0_30ms": 0.001,
+     "hf_share_30_300ms": 0.026,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher B5 M",
+     "t60_s": {
+      "1": 2.1543217204068177,
+      "2": 1.7827022855627823,
+      "3": 2.3220301441456375,
+      "4": 0.7027017486195624
+     },
+     "centroid_hz": 999.0,
+     "partials_db": [
+      0.0,
+      -15.1,
+      -30.3,
+      -29.7,
+      -43.9,
+      -39.7,
+      -52.2,
+      -68.0
+     ],
+     "hf_share_0_30ms": 0.137,
+     "hf_share_30_300ms": 0.015,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher B5 F",
+     "t60_s": {
+      "1": 2.2162275049448956,
+      "2": 0.9492958236758006,
+      "3": 1.020037724247284,
+      "4": null
+     },
+     "centroid_hz": 1321.0,
+     "partials_db": [
+      0.0,
+      -15.8,
+      -12.3,
+      -31.5,
+      -28.6,
+      -45.4,
+      -48.4,
+      -58.0
+     ],
+     "hf_share_0_30ms": 0.457,
+     "hf_share_30_300ms": 0.509,
+     "precursor_ms": 12.6,
+     "precursor_db_re_peak": -45.9
+    }
+   ]
+  },
+  {
+   "file": "old_new_3_B6.wav",
+   "seconds": 38.5,
+   "string": "3",
+   "note": "B6",
+   "f0_hz": 1975.0,
+   "order": [
+    "old (depth pass) p",
+    "new (rounded end) p",
+    "old (depth pass) mf",
+    "new (rounded end) mf",
+    "old (depth pass) f",
+    "new (rounded end) f",
+    "VCSL B6 mf",
+    "VCSL B6 f",
+    "RWC Horngacher B6 P",
+    "RWC Horngacher B6 M",
+    "RWC Horngacher B6 F"
+   ],
+   "level_steps_unmatched_db": {
+    "old_mf_minus_p": 8.8,
+    "old_f_minus_p": 13.3,
+    "new_mf_minus_p": 6.9,
+    "new_f_minus_p": 16.5,
+    "new_mf_minus_old_mf": -3.9,
+    "rwc_M_minus_P": 2.9,
+    "rwc_F_minus_P": 11.0,
+    "vcsl_f_minus_mf": 13.8
+   },
+   "steps": [
+    {
+     "what": "old (depth pass) p",
+     "t60_s": {
+      "1": 1.627288460563107,
+      "2": 0.962288526273188,
+      "3": 0.5753218475522687,
+      "4": null
+     },
+     "centroid_hz": 2228.0,
+     "partials_db": [
+      0.0,
+      -11.2,
+      -36.1,
+      -20.4,
+      -40.3,
+      -65.1,
+      -78.9,
+      -75.0
+     ],
+     "hf_share_0_30ms": 0.457,
+     "hf_share_30_300ms": 0.133,
+     "precursor_ms": 28.2,
+     "precursor_db_re_peak": -52.3,
+     "release": {
+      "displacement_m": 0.00046809347706204904,
+      "speed_m_s": 4.885483865557488,
+      "slip_s": 0.0029895833333333233
+     }
+    },
+    {
+     "what": "new (rounded end) p",
+     "t60_s": {
+      "1": 1.6267011922188856,
+      "2": 0.9276592147098118,
+      "3": 0.6028651920780714,
+      "4": null
+     },
+     "centroid_hz": 1990.0,
+     "partials_db": [
+      0.0,
+      -20.6,
+      -49.6,
+      -53.0,
+      -80.0,
+      -100.0,
+      -95.3,
+      -113.8
+     ],
+     "hf_share_0_30ms": 0.074,
+     "hf_share_30_300ms": 0.014,
+     "precursor_ms": 28.5,
+     "precursor_db_re_peak": -48.5,
+     "release": {
+      "displacement_m": 0.00019561242259685506,
+      "speed_m_s": 2.003071321141555,
+      "slip_s": 0.0031145833333333095
+     }
+    },
+    {
+     "what": "old (depth pass) mf",
+     "t60_s": {
+      "1": 1.6280084969978175,
+      "2": 0.9766837768116752,
+      "3": 0.574488567418239,
+      "4": null
+     },
+     "centroid_hz": 2271.0,
+     "partials_db": [
+      0.0,
+      -11.3,
+      -27.9,
+      -20.6,
+      -40.5,
+      -66.1,
+      -78.4,
+      -75.5
+     ],
+     "hf_share_0_30ms": 0.531,
+     "hf_share_30_300ms": 0.14,
+     "precursor_ms": 27.8,
+     "precursor_db_re_peak": -53.3,
+     "release": {
+      "displacement_m": 0.0012375416454223059,
+      "speed_m_s": 12.906505392558405,
+      "slip_s": 0.0025312500000000127
+     }
+    },
+    {
+     "what": "new (rounded end) mf",
+     "t60_s": {
+      "1": 1.626402928747808,
+      "2": 1.0014292424635534,
+      "3": 0.5819974185291797,
+      "4": null
+     },
+     "centroid_hz": 2054.0,
+     "partials_db": [
+      0.0,
+      -16.6,
+      -34.5,
+      -30.9,
+      -51.7,
+      -86.4,
+      -80.8,
+      -92.5
+     ],
+     "hf_share_0_30ms": 0.208,
+     "hf_share_30_300ms": 0.039,
+     "precursor_ms": 28.2,
+     "precursor_db_re_peak": -50.1,
+     "release": {
+      "displacement_m": 0.0005571468140200099,
+      "speed_m_s": 8.785115156917806,
+      "slip_s": 0.002739583333333351
+     }
+    },
+    {
+     "what": "old (depth pass) f",
+     "t60_s": {
+      "1": 1.6282930390375951,
+      "2": 1.0182844535796205,
+      "3": 0.5744615469405264,
+      "4": null
+     },
+     "centroid_hz": 2363.0,
+     "partials_db": [
+      0.0,
+      -11.3,
+      -23.7,
+      -20.6,
+      -40.5,
+      -65.4,
+      -76.4,
+      -72.0
+     ],
+     "hf_share_0_30ms": 0.62,
+     "hf_share_30_300ms": 0.175,
+     "precursor_ms": 27.4,
+     "precursor_db_re_peak": -54.4,
+     "release": {
+      "displacement_m": 0.0019986586726949383,
+      "speed_m_s": 20.91588917287164,
+      "slip_s": 0.0024062500000000264
+     }
+    },
+    {
+     "what": "new (rounded end) f",
+     "t60_s": {
+      "1": 1.6281636648265039,
+      "2": null,
+      "3": 0.5749433051485261,
+      "4": null
+     },
+     "centroid_hz": 2312.0,
+     "partials_db": [
+      0.0,
+      -11.5,
+      -23.3,
+      -22.6,
+      -45.9,
+      -76.7,
+      -76.7,
+      -76.3
+     ],
+     "hf_share_0_30ms": 0.555,
+     "hf_share_30_300ms": 0.152,
+     "precursor_ms": 27.7,
+     "precursor_db_re_peak": -53.5,
+     "release": {
+      "displacement_m": 0.001798705687402752,
+      "speed_m_s": 24.45052755522426,
+      "slip_s": 0.0024270833333333297
+     }
+    },
+    {
+     "what": "VCSL B6 mf",
+     "t60_s": {
+      "1": 1.5898090276807368,
+      "2": null,
+      "3": null,
+      "4": null
+     },
+     "centroid_hz": 1974.0,
+     "partials_db": [
+      0.0,
+      -20.0,
+      -47.6,
+      -44.0,
+      -45.0,
+      -56.2,
+      -68.2,
+      -70.3
+     ],
+     "hf_share_0_30ms": 0.057,
+     "hf_share_30_300ms": 0.036,
+     "precursor_ms": 10.9,
+     "precursor_db_re_peak": -37.0
+    },
+    {
+     "what": "VCSL B6 f",
+     "t60_s": {
+      "1": 1.5231148836158337,
+      "2": null,
+      "3": null,
+      "4": null
+     },
+     "centroid_hz": 2020.0,
+     "partials_db": [
+      0.0,
+      -16.9,
+      -31.6,
+      -35.0,
+      -56.4,
+      -73.9,
+      -73.9,
+      -79.9
+     ],
+     "hf_share_0_30ms": 0.105,
+     "hf_share_30_300ms": 0.083,
+     "precursor_ms": 7.8,
+     "precursor_db_re_peak": -42.9
+    },
+    {
+     "what": "RWC Horngacher B6 P",
+     "t60_s": {
+      "1": 1.6103009309563612,
+      "2": null,
+      "3": null,
+      "4": 2.0671243970089646
+     },
+     "centroid_hz": 1312.0,
+     "partials_db": [
+      -4.7,
+      0.0,
+      -15.1,
+      -19.1,
+      -30.6,
+      -29.8,
+      -40.1,
+      -57.1
+     ],
+     "hf_share_0_30ms": 0.004,
+     "hf_share_30_300ms": 0.602,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher B6 M",
+     "t60_s": {
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": 1.5933006919016308
+     },
+     "centroid_hz": 2016.0,
+     "partials_db": [
+      0.0,
+      -12.5,
+      -28.4,
+      -36.6,
+      -55.9,
+      -47.1,
+      -61.6,
+      -73.6
+     ],
+     "hf_share_0_30ms": 0.002,
+     "hf_share_30_300ms": 0.329,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    },
+    {
+     "what": "RWC Horngacher B6 F",
+     "t60_s": {
+      "1": 1.1638036260830467,
+      "2": null,
+      "3": null,
+      "4": null
+     },
+     "centroid_hz": 3208.0,
+     "partials_db": [
+      -3.2,
+      0.0,
+      -16.0,
+      -24.3,
+      -33.4,
+      -43.6,
+      -35.7,
+      -59.0
+     ],
+     "hf_share_0_30ms": 0.799,
+     "hf_share_30_300ms": 0.754,
+     "precursor_ms": 0.0,
+     "precursor_db_re_peak": null
+    }
+   ]
+  }
+ ],
+ "lufs": -28.0
+}

@@ -1,0 +1,22 @@
+frequency_hz,mobility_db_re_5e-8_m_s_n,note
+30,60.6,
+40,65.0,
+54.8,76.5,mode 1 peak
+58,72.8,dip
+70,80.0,
+80.9,88.3,mode 2 peak
+100,73.9,
+113,66.1,minimum
+123.4,79.9,mode 3 peak
+135,78.8,
+152.2,89.0,mode 4 (T1) peak
+158,80.5,dip
+161.9,89.0,mode 5 (pitch) peak
+165,82.7,dip
+168.5,87.2,mode 6 (A0) peak
+180,82.0,
+200,87.8,above the identified band (dashed: measured only)
+210,90.5,above the identified band
+250,86.0,above the identified band
+265,76.0,above the identified band
+300,80.5,above the identified band

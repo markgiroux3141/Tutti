@@ -1,0 +1,84 @@
+[
+ {
+  "file": "lecarrou_by_ear.wav",
+  "seconds": 19.5,
+  "note": "Le Carrou 2009: string 31 plucked; (1) left, (3) stopped at 2 s, (4) stopped with 24, 35, 38, 42. One gain for the file: listen to what rings on after the stop in (3), and its absence in (4)",
+  "tuning_cents": {
+   "31": -0.14018657030755627,
+   "38": -4.750468220664303,
+   "42": -4.848065893482894
+  },
+  "steps": [
+   {
+    "configuration": "1",
+    "what": "all strings free",
+    "after_stop_db_re_before": -2.8
+   },
+   {
+    "configuration": "3",
+    "what": "string 31 stopped",
+    "after_stop_db_re_before": -14.2
+   },
+   {
+    "configuration": "4",
+    "what": "strings 24, 31, 35, 38, 42 stopped",
+    "after_stop_db_re_before": -44.9
+   }
+  ]
+ },
+ {
+  "file": "chord_coupled_vs_alone.wav",
+  "seconds": 12.5,
+  "note": "a rolled Cb major chord, strings 38, 31, 29, 27, 24 (60 ms apart): on the coupled harp, then each string alone on the body (no sympathy); each at -28 LUFS",
+  "tail_4_6_s_db_re_0_1_s": {
+   "coupled": -19.6,
+   "alone": -25.5
+  },
+  "centroid_hz": {
+   "coupled": 163.2,
+   "alone": 159.8
+  }
+ },
+ {
+  "file": "axial_on_off.wav",
+  "seconds": 14.0,
+  "note": "string 30 with the axial force, without; then string 37 (wound) with, without; each at -28 LUFS",
+  "steps": [
+   {
+    "string": "30",
+    "axial_rms_db_re_transverse": -19.1
+   },
+   {
+    "string": "37",
+    "axial_rms_db_re_transverse": -3.3
+   }
+  ]
+ },
+ {
+  "file": "s30_hp2_vs_hp3.wav",
+  "seconds": 8.5,
+  "note": "string 30: HP2 (one way, in-plane only) then HP3 (coupled: both polarizations, sympathy, axial); each at -28 LUFS",
+  "centroid_hz": {
+   "hp2": 140.3,
+   "hp3": 140.3
+  },
+  "t60_s_partials_1_6": {
+   "hp2": [
+    18.252839494811003,
+    22.078551638203702,
+    19.1620176507455,
+    14.157496950065578,
+    8.131092385134352,
+    8.49237919566999
+   ],
+   "hp3": [
+    15.420844029431631,
+    4.9058973872014695,
+    5.375455469057647,
+    13.410328053748904,
+    8.039928915952146,
+    8.475291619885034
+   ]
+  }
+ }
+]

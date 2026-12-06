@@ -1,0 +1,165 @@
+{
+ "variants": {
+  "model": "the model as it is (2026-12-05 tone2: the axial force continuous through the release, the gut at 6 GPa, the end growing with the press, the low middle at 0.25; and the loud window's end without its click)",
+  "tip_2mm": "the fingertip's end at 2 mm at every dynamic",
+  "tip_1mm": "the fingertip's end at 1 mm at every dynamic",
+  "tip_0": "a sharp edge: the string leaves in one step (the depth pass's)"
+ },
+ "notes": {
+  "17 f": {
+   "model": {
+    "pulse_db": -11.65,
+    "snap_band_db": -2.85,
+    "hf_20_50_db": -39.05,
+    "kinetic_share": 0.4
+   },
+   "tip_2mm": {
+    "pulse_db": -10.17,
+    "snap_band_db": -3.44,
+    "hf_20_50_db": -31.25,
+    "kinetic_share": 0.17
+   },
+   "tip_1mm": {
+    "pulse_db": -8.54,
+    "snap_band_db": -3.85,
+    "hf_20_50_db": -26.48,
+    "kinetic_share": 0.09
+   },
+   "tip_0": {
+    "pulse_db": -4.85,
+    "snap_band_db": -3.64,
+    "hf_20_50_db": -21.62,
+    "kinetic_share": 0.01
+   },
+   "TU ff": {
+    "pulse_db": -4.2,
+    "snap_band_db": 0.95,
+    "hf_20_50_db": -44.12
+   }
+  },
+  "25 f": {
+   "model": {
+    "pulse_db": -9.48,
+    "snap_band_db": -6.51,
+    "hf_20_50_db": -45.37,
+    "kinetic_share": 0.22
+   },
+   "tip_2mm": {
+    "pulse_db": -6.0,
+    "snap_band_db": -2.63,
+    "hf_20_50_db": -36.07,
+    "kinetic_share": 0.11
+   },
+   "tip_1mm": {
+    "pulse_db": -5.86,
+    "snap_band_db": -2.62,
+    "hf_20_50_db": -29.33,
+    "kinetic_share": 0.07
+   },
+   "tip_0": {
+    "pulse_db": -4.8,
+    "snap_band_db": -2.79,
+    "hf_20_50_db": -23.69,
+    "kinetic_share": 0.02
+   },
+   "TU ff": {
+    "pulse_db": -14.88,
+    "snap_band_db": -7.59,
+    "hf_20_50_db": -57.33
+   }
+  },
+  "25 p": {
+   "model": {
+    "pulse_db": -9.66,
+    "snap_band_db": -5.49,
+    "hf_20_50_db": -54.23,
+    "kinetic_share": 0.47
+   },
+   "tip_2mm": {
+    "pulse_db": -8.14,
+    "snap_band_db": -1.5,
+    "hf_20_50_db": -49.84,
+    "kinetic_share": 0.3
+   },
+   "tip_1mm": {
+    "pulse_db": -6.6,
+    "snap_band_db": -1.07,
+    "hf_20_50_db": -42.4,
+    "kinetic_share": 0.16
+   },
+   "tip_0": {
+    "pulse_db": -3.38,
+    "snap_band_db": -1.01,
+    "hf_20_50_db": -25.12,
+    "kinetic_share": 0.02
+   },
+   "TU pp": {
+    "pulse_db": -4.32,
+    "snap_band_db": 1.15,
+    "hf_20_50_db": -5.54
+   }
+  },
+  "32 f": {
+   "model": {
+    "pulse_db": -9.38,
+    "snap_band_db": -3.55,
+    "hf_20_50_db": -64.64,
+    "kinetic_share": 0.2
+   },
+   "tip_2mm": {
+    "pulse_db": -6.49,
+    "snap_band_db": -2.84,
+    "hf_20_50_db": -56.11,
+    "kinetic_share": 0.1
+   },
+   "tip_1mm": {
+    "pulse_db": -5.26,
+    "snap_band_db": -2.12,
+    "hf_20_50_db": -49.95,
+    "kinetic_share": 0.06
+   },
+   "tip_0": {
+    "pulse_db": -4.06,
+    "snap_band_db": -1.13,
+    "hf_20_50_db": -43.54,
+    "kinetic_share": 0.02
+   },
+   "TU ff": {
+    "pulse_db": -5.4,
+    "snap_band_db": -3.9,
+    "hf_20_50_db": -45.43
+   }
+  },
+  "32 p": {
+   "model": {
+    "pulse_db": -9.47,
+    "snap_band_db": -5.0,
+    "hf_20_50_db": -75.85,
+    "kinetic_share": 0.42
+   },
+   "tip_2mm": {
+    "pulse_db": -9.47,
+    "snap_band_db": -2.94,
+    "hf_20_50_db": -69.55,
+    "kinetic_share": 0.28
+   },
+   "tip_1mm": {
+    "pulse_db": -7.82,
+    "snap_band_db": -3.96,
+    "hf_20_50_db": -63.27,
+    "kinetic_share": 0.15
+   },
+   "tip_0": {
+    "pulse_db": -3.82,
+    "snap_band_db": -1.25,
+    "hf_20_50_db": -45.24,
+    "kinetic_share": 0.02
+   },
+   "TU pp": {
+    "pulse_db": -9.64,
+    "snap_band_db": -7.2,
+    "hf_20_50_db": -6.49
+   }
+  }
+ }
+}

@@ -27,7 +27,11 @@ digitize = ["pymupdf"]   # scripts that read curves out of papers' PDFs
 tutti-engines = { path = "crates/tutti-py" }
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = [
+    "h5py>=3.10",
+    "pytest>=8",
+    "ruff>=0.6",
+]
 
 [tool.hatch.version]
 path = "tutti/__init__.py"
@@ -45,3 +49,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+
+[tool.ruff.lint.per-file-ignores]
+# the config builder carries a source string beside every value
+"scripts/strings/harp_build_config.py" = ["E501"]

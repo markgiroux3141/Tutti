@@ -1,0 +1,495 @@
+[
+ {
+  "file": "knock.wav",
+  "seconds": 7.6,
+  "note": "a knuckle's knock (0.5 ms, 20 N) on the rib at strings 40, 30, 20, 10; each matched to -28 LUFS (level_dbfs_raw_pa: their levels before)",
+  "steps": [
+   {
+    "at_string": "40",
+    "position_m": 0.192,
+    "level_dbfs_raw_pa": -40.0,
+    "centroid_hz": 273.3,
+    "band_share_db": {
+     "30-200": -1.4,
+     "200-500": -8.1,
+     "500-1000": -10.0,
+     "1000-2000": -15.4,
+     "2000-5000": -33.0,
+     "5000-20000": -52.9
+    },
+    "to_minus_30_db_s": 0.08
+   },
+   {
+    "at_string": "30",
+    "position_m": 0.488,
+    "level_dbfs_raw_pa": -36.1,
+    "centroid_hz": 172.9,
+    "band_share_db": {
+     "30-200": -0.2,
+     "200-500": -14.7,
+     "500-1000": -20.3,
+     "1000-2000": -23.2,
+     "2000-5000": -36.9,
+     "5000-20000": -59.6
+    },
+    "to_minus_30_db_s": 0.12
+   },
+   {
+    "at_string": "20",
+    "position_m": 0.762,
+    "level_dbfs_raw_pa": -34.1,
+    "centroid_hz": 189.4,
+    "band_share_db": {
+     "30-200": -0.5,
+     "200-500": -11.0,
+     "500-1000": -18.4,
+     "1000-2000": -21.0,
+     "2000-5000": -38.2,
+     "5000-20000": -58.4
+    },
+    "to_minus_30_db_s": 0.12
+   },
+   {
+    "at_string": "10",
+    "position_m": 1.018,
+    "level_dbfs_raw_pa": -31.8,
+    "centroid_hz": 350.9,
+    "band_share_db": {
+     "30-200": -6.5,
+     "200-500": -1.8,
+     "500-1000": -10.3,
+     "1000-2000": -15.9,
+     "2000-5000": -30.2,
+     "5000-20000": -55.8
+    },
+    "to_minus_30_db_s": 0.08
+   }
+  ]
+ },
+ {
+  "file": "ref_knock.wav",
+  "seconds": 2.0,
+  "source": "Wikimedia Commons, 'Daniel Musiklexikon', public domain: Klopfen.ogg (knocking on the harp), 1.6-3.6 s; high-passed at 20 Hz (a DC offset)",
+  "first_knock": {
+   "centroid_hz": 454.4,
+   "band_share_db": {
+    "30-200": -5.0,
+    "200-500": -2.6,
+    "500-1000": -12.3,
+    "1000-2000": -13.3,
+    "2000-5000": -18.1,
+    "5000-20000": -20.1
+   },
+   "to_minus_30_db_s": 0.28
+  }
+ },
+ {
+  "file": "s30_rigid_body.wav",
+  "seconds": 12.8,
+  "note": "string 30 (C#3, 138.6 Hz), 5 N: on a rigid end (the board's force), on the body (its sound), then VCSL C3 mf (a semitone below; the discs are HP5); each at -28 LUFS",
+  "rigid": {
+   "t60_s_measured": {
+    "1": 37.28169270653917,
+    "2": 25.90217583988414,
+    "3": 19.640968371376317,
+    "4": 14.994017087273974,
+    "5": 11.432554986409112,
+    "6": 8.685067863790481
+   },
+   "centroid_hz": 145.31738094391116
+  },
+  "body": {
+   "t60_s_measured": {
+    "1": 18.0446432901443,
+    "2": 22.102014889604366,
+    "3": 19.150494679554537,
+    "4": 14.18666775559898,
+    "5": 7.989588913643291,
+    "6": 8.490736870782417
+   },
+   "centroid_hz": 140.30173459200907
+  },
+  "vcsl_c3_mf": {
+   "t60_s_measured": {
+    "1": 11.001862110896468,
+    "2": 12.037339646641506,
+    "3": 3.538859624848835,
+    "4": 4.325675646816401,
+    "5": 6.400632255021824,
+    "6": 4.4406986074434105
+   },
+   "centroid_hz": 371.38564998173604
+  },
+  "t60_s_model_rigid": [
+   37.3,
+   25.9,
+   19.6,
+   15.0,
+   11.4,
+   8.7
+  ],
+  "t60_s_model_on_body": [
+   18.0,
+   22.1,
+   19.2,
+   14.2,
+   8.0,
+   8.5
+  ],
+  "release_mm": 4.221934949909616
+ },
+ {
+  "file": "ladder_thickness.wav",
+  "seconds": 28.25,
+  "ladder": "thickness_scale",
+  "note": "the board's thickness, a scale on Bell's 10 -> 3 mm (1.0 the replica); strings 40, 30, 16",
+  "strings": [
+   "40",
+   "30",
+   "16"
+  ],
+  "steps": [
+   {
+    "thickness_scale": 0.7,
+    "T1_hz": 116.5,
+    "A0_hz": 163.1,
+    "T1_zeta": 0.0226,
+    "A0_zeta": 0.0263,
+    "notes": {
+     "40": {
+      "centroid_hz": 206.5,
+      "rms_db_raw_pa": -37.8
+     },
+     "30": {
+      "centroid_hz": 141.2,
+      "rms_db_raw_pa": -24.4
+     },
+     "16": {
+      "centroid_hz": 579.5,
+      "rms_db_raw_pa": -42.2
+     }
+    }
+   },
+   {
+    "thickness_scale": 0.85,
+    "T1_hz": 133.6,
+    "A0_hz": 165.6,
+    "T1_zeta": 0.0224,
+    "A0_zeta": 0.0267,
+    "notes": {
+     "40": {
+      "centroid_hz": 210.7,
+      "rms_db_raw_pa": -39.8
+     },
+     "30": {
+      "centroid_hz": 138.7,
+      "rms_db_raw_pa": -16.4
+     },
+     "16": {
+      "centroid_hz": 563.8,
+      "rms_db_raw_pa": -40.7
+     }
+    }
+   },
+   {
+    "thickness_scale": 1.0,
+    "T1_hz": 149.4,
+    "A0_hz": 172.4,
+    "T1_zeta": 0.023,
+    "A0_zeta": 0.0262,
+    "notes": {
+     "40": {
+      "centroid_hz": 205.3,
+      "rms_db_raw_pa": -38.7
+     },
+     "30": {
+      "centroid_hz": 140.3,
+      "rms_db_raw_pa": -19.8
+     },
+     "16": {
+      "centroid_hz": 564.9,
+      "rms_db_raw_pa": -38.8
+     }
+    }
+   },
+   {
+    "thickness_scale": 1.2,
+    "T1_hz": 157.7,
+    "A0_hz": 198.4,
+    "T1_zeta": 0.0252,
+    "A0_zeta": 0.0236,
+    "notes": {
+     "40": {
+      "centroid_hz": 216.4,
+      "rms_db_raw_pa": -36.2
+     },
+     "30": {
+      "centroid_hz": 254.4,
+      "rms_db_raw_pa": -22.5
+     },
+     "16": {
+      "centroid_hz": 567.0,
+      "rms_db_raw_pa": -42.3
+     }
+    }
+   },
+   {
+    "thickness_scale": 1.4,
+    "T1_hz": 159.7,
+    "A0_hz": 234.5,
+    "T1_zeta": 0.026,
+    "A0_zeta": 0.0216,
+    "notes": {
+     "40": {
+      "centroid_hz": 244.7,
+      "rms_db_raw_pa": -38.8
+     },
+     "30": {
+      "centroid_hz": 258.9,
+      "rms_db_raw_pa": -25.6
+     },
+     "16": {
+      "centroid_hz": 585.4,
+      "rms_db_raw_pa": -42.9
+     }
+    }
+   }
+  ]
+ },
+ {
+  "file": "ladder_taper.wav",
+  "seconds": 28.25,
+  "ladder": "taper_ratio",
+  "note": "the board's taper: bass over treble thickness at the same mean (3.33 = Bell's 10 / 3)",
+  "strings": [
+   "40",
+   "30",
+   "16"
+  ],
+  "steps": [
+   {
+    "taper_ratio": 2.0,
+    "T1_hz": 148.6,
+    "A0_hz": 172.2,
+    "T1_zeta": 0.0228,
+    "A0_zeta": 0.0263,
+    "notes": {
+     "40": {
+      "centroid_hz": 243.6,
+      "rms_db_raw_pa": -35.4
+     },
+     "30": {
+      "centroid_hz": 144.1,
+      "rms_db_raw_pa": -19.0
+     },
+     "16": {
+      "centroid_hz": 567.4,
+      "rms_db_raw_pa": -39.4
+     }
+    }
+   },
+   {
+    "taper_ratio": 2.67,
+    "T1_hz": 149.1,
+    "A0_hz": 172.4,
+    "T1_zeta": 0.0229,
+    "A0_zeta": 0.0262,
+    "notes": {
+     "40": {
+      "centroid_hz": 226.9,
+      "rms_db_raw_pa": -37.5
+     },
+     "30": {
+      "centroid_hz": 141.4,
+      "rms_db_raw_pa": -19.5
+     },
+     "16": {
+      "centroid_hz": 564.9,
+      "rms_db_raw_pa": -38.7
+     }
+    }
+   },
+   {
+    "taper_ratio": 3.3333333333333335,
+    "T1_hz": 149.4,
+    "A0_hz": 172.4,
+    "T1_zeta": 0.023,
+    "A0_zeta": 0.0262,
+    "notes": {
+     "40": {
+      "centroid_hz": 205.3,
+      "rms_db_raw_pa": -38.7
+     },
+     "30": {
+      "centroid_hz": 140.3,
+      "rms_db_raw_pa": -19.8
+     },
+     "16": {
+      "centroid_hz": 564.9,
+      "rms_db_raw_pa": -38.8
+     }
+    }
+   },
+   {
+    "taper_ratio": 4.0,
+    "T1_hz": 149.5,
+    "A0_hz": 172.4,
+    "T1_zeta": 0.0231,
+    "A0_zeta": 0.0261,
+    "notes": {
+     "40": {
+      "centroid_hz": 195.0,
+      "rms_db_raw_pa": -39.2
+     },
+     "30": {
+      "centroid_hz": 139.8,
+      "rms_db_raw_pa": -20.0
+     },
+     "16": {
+      "centroid_hz": 561.7,
+      "rms_db_raw_pa": -39.0
+     }
+    }
+   },
+   {
+    "taper_ratio": 5.0,
+    "T1_hz": 149.7,
+    "A0_hz": 172.3,
+    "T1_zeta": 0.0231,
+    "A0_zeta": 0.026,
+    "notes": {
+     "40": {
+      "centroid_hz": 185.6,
+      "rms_db_raw_pa": -39.5
+     },
+     "30": {
+      "centroid_hz": 139.5,
+      "rms_db_raw_pa": -20.3
+     },
+     "16": {
+      "centroid_hz": 560.9,
+      "rms_db_raw_pa": -39.2
+     }
+    }
+   }
+  ]
+ },
+ {
+  "file": "ladder_holes.wav",
+  "seconds": 28.25,
+  "ladder": "holes_area_scale",
+  "note": "the five holes' area, a scale on Le Carrou's Table I (A0 moves; 1.0 the replica)",
+  "strings": [
+   "40",
+   "30",
+   "16"
+  ],
+  "steps": [
+   {
+    "holes_area_scale": 0.5,
+    "T1_hz": 134.2,
+    "A0_hz": 165.8,
+    "T1_zeta": 0.0192,
+    "A0_zeta": 0.0229,
+    "notes": {
+     "40": {
+      "centroid_hz": 258.1,
+      "rms_db_raw_pa": -37.8
+     },
+     "30": {
+      "centroid_hz": 138.8,
+      "rms_db_raw_pa": -11.0
+     },
+     "16": {
+      "centroid_hz": 573.2,
+      "rms_db_raw_pa": -41.3
+     }
+    }
+   },
+   {
+    "holes_area_scale": 0.75,
+    "T1_hz": 143.8,
+    "A0_hz": 168.7,
+    "T1_zeta": 0.0218,
+    "A0_zeta": 0.0242,
+    "notes": {
+     "40": {
+      "centroid_hz": 232.4,
+      "rms_db_raw_pa": -38.9
+     },
+     "30": {
+      "centroid_hz": 139.2,
+      "rms_db_raw_pa": -14.3
+     },
+     "16": {
+      "centroid_hz": 568.0,
+      "rms_db_raw_pa": -40.1
+     }
+    }
+   },
+   {
+    "holes_area_scale": 1.0,
+    "T1_hz": 149.4,
+    "A0_hz": 172.4,
+    "T1_zeta": 0.023,
+    "A0_zeta": 0.0262,
+    "notes": {
+     "40": {
+      "centroid_hz": 205.3,
+      "rms_db_raw_pa": -38.7
+     },
+     "30": {
+      "centroid_hz": 140.3,
+      "rms_db_raw_pa": -19.8
+     },
+     "16": {
+      "centroid_hz": 564.9,
+      "rms_db_raw_pa": -38.8
+     }
+    }
+   },
+   {
+    "holes_area_scale": 1.25,
+    "T1_hz": 152.6,
+    "A0_hz": 176.5,
+    "T1_zeta": 0.0234,
+    "A0_zeta": 0.0286,
+    "notes": {
+     "40": {
+      "centroid_hz": 191.9,
+      "rms_db_raw_pa": -38.5
+     },
+     "30": {
+      "centroid_hz": 141.7,
+      "rms_db_raw_pa": -22.9
+     },
+     "16": {
+      "centroid_hz": 561.9,
+      "rms_db_raw_pa": -37.7
+     }
+    }
+   },
+   {
+    "holes_area_scale": 1.5,
+    "T1_hz": 154.5,
+    "A0_hz": 180.8,
+    "T1_zeta": 0.0234,
+    "A0_zeta": 0.0311,
+    "notes": {
+     "40": {
+      "centroid_hz": 189.1,
+      "rms_db_raw_pa": -39.0
+     },
+     "30": {
+      "centroid_hz": 143.5,
+      "rms_db_raw_pa": -24.9
+     },
+     "16": {
+      "centroid_hz": 560.0,
+      "rms_db_raw_pa": -37.0
+     }
+    }
+   }
+  ]
+ }
+]

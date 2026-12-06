@@ -1,0 +1,159 @@
+{
+ "string_own_t60_s": 2.49,
+ "items_partial_1_coupled_t60_s": [
+  2.01,
+  2.38
+ ],
+ "modes_near_partial_1": [
+  {
+   "f_hz": 1973.943,
+   "t60_s": 2.0,
+   "end_force_at_string_3": 0.19760419449380637,
+   "items": [
+    {
+     "string": "3",
+     "pol": "in-plane",
+     "n": 1,
+     "weight": 1.0
+    },
+    {
+     "string": "34",
+     "pol": "in-plane",
+     "n": 21,
+     "weight": 0.057
+    },
+    {
+     "string": "3",
+     "pol": "sideways",
+     "n": 1,
+     "weight": 0.056
+    }
+   ]
+  },
+  {
+   "f_hz": 1973.965,
+   "t60_s": 2.38,
+   "end_force_at_string_3": 0.0051033786703121396,
+   "items": [
+    {
+     "string": "3",
+     "pol": "sideways",
+     "n": 1,
+     "weight": 1.0
+    },
+    {
+     "string": "3",
+     "pol": "in-plane",
+     "n": 1,
+     "weight": 0.057
+    },
+    {
+     "string": "34",
+     "pol": "sideways",
+     "n": 21,
+     "weight": 0.004
+    }
+   ]
+  },
+  {
+   "f_hz": 1973.536,
+   "t60_s": 9.81,
+   "end_force_at_string_3": 0.0006424994973875135,
+   "items": [
+    {
+     "string": "34",
+     "pol": "in-plane",
+     "n": 21,
+     "weight": 1.0
+    },
+    {
+     "string": "3",
+     "pol": "in-plane",
+     "n": 1,
+     "weight": 0.057
+    },
+    {
+     "string": "14",
+     "pol": "in-plane",
+     "n": 3,
+     "weight": 0.01
+    }
+   ]
+  },
+  {
+   "f_hz": 1976.125,
+   "t60_s": 4.75,
+   "end_force_at_string_3": 0.0001939516223167739,
+   "items": [
+    {
+     "string": "14",
+     "pol": "in-plane",
+     "n": 3,
+     "weight": 1.0
+    },
+    {
+     "string": "14",
+     "pol": "sideways",
+     "n": 3,
+     "weight": 0.041
+    },
+    {
+     "string": "3",
+     "pol": "in-plane",
+     "n": 1,
+     "weight": 0.031
+    }
+   ]
+  },
+  {
+   "f_hz": 1980.187,
+   "t60_s": 3.72,
+   "end_force_at_string_3": 3.209020431012353e-05,
+   "items": [
+    {
+     "string": "17",
+     "pol": "in-plane",
+     "n": 4,
+     "weight": 1.0
+    },
+    {
+     "string": "24",
+     "pol": "in-plane",
+     "n": 8,
+     "weight": 0.024
+    },
+    {
+     "string": "3",
+     "pol": "in-plane",
+     "n": 1,
+     "weight": 0.013
+    }
+   ]
+  },
+  {
+   "f_hz": 1971.148,
+   "t60_s": 3.46,
+   "end_force_at_string_3": 2.132096102570457e-05,
+   "items": [
+    {
+     "string": "10",
+     "pol": "in-plane",
+     "n": 2,
+     "weight": 1.0
+    },
+    {
+     "string": "10",
+     "pol": "sideways",
+     "n": 2,
+     "weight": 0.045
+    },
+    {
+     "string": "3",
+     "pol": "in-plane",
+     "n": 1,
+     "weight": 0.01
+    }
+   ]
+  }
+ ]
+}
