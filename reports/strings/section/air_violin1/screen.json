@@ -1,0 +1,129 @@
+[
+ {
+  "take": "I_p0",
+  "notes": 141,
+  "helmholtz": 0.965,
+  "settled_90ms": 0.887,
+  "spl_db_rms": 62.1,
+  "peak_dbfs": -23.5,
+  "not_helmholtz": [
+   "b5:E5=multiple",
+   "b6:C#5=multiple",
+   "b8:C#5=raucous",
+   "b11:C#5=multiple",
+   "b13:C#5=multiple"
+  ]
+ },
+ {
+  "take": "I_p1",
+  "notes": 141,
+  "helmholtz": 0.943,
+  "settled_90ms": 0.936,
+  "spl_db_rms": 61.9,
+  "peak_dbfs": -24.4,
+  "not_helmholtz": [
+   "b2:B4=multiple",
+   "b3:E5=raucous",
+   "b6:C#5=multiple",
+   "b8:D5=multiple",
+   "b8:B4=multiple",
+   "b12:F#5=multiple",
+   "b13:C#5=multiple",
+   "b19:C#5=multiple"
+  ]
+ },
+ {
+  "take": "I_p2",
+  "notes": 141,
+  "helmholtz": 0.957,
+  "settled_90ms": 0.901,
+  "spl_db_rms": 61.7,
+  "peak_dbfs": -24.9,
+  "not_helmholtz": [
+   "b6:B4=raucous",
+   "b6:C#5=multiple",
+   "b8:C#5=multiple",
+   "b13:A4=multiple",
+   "b13:C#5=multiple",
+   "b13:B4=multiple"
+  ]
+ },
+ {
+  "take": "I_p3",
+  "notes": 141,
+  "helmholtz": 0.957,
+  "settled_90ms": 0.887,
+  "spl_db_rms": 61.8,
+  "peak_dbfs": -23.4,
+  "not_helmholtz": [
+   "b5:D5=multiple",
+   "b8:D5=multiple",
+   "b8:C#5=multiple",
+   "b13:C#5=multiple",
+   "b18:B4=multiple",
+   "b19:D5=multiple"
+  ]
+ },
+ {
+  "take": "I_p4",
+  "notes": 141,
+  "helmholtz": 0.965,
+  "settled_90ms": 0.943,
+  "spl_db_rms": 62.0,
+  "peak_dbfs": -22.6,
+  "not_helmholtz": [
+   "b4:F#5=multiple",
+   "b5:D5=multiple",
+   "b5:E5=multiple",
+   "b6:B4=multiple",
+   "b13:C#5=multiple"
+  ]
+ },
+ {
+  "take": "I_p5",
+  "notes": 141,
+  "helmholtz": 0.972,
+  "settled_90ms": 0.95,
+  "spl_db_rms": 61.9,
+  "peak_dbfs": -23.2,
+  "not_helmholtz": [
+   "b2:C#5=multiple",
+   "b8:C#5=multiple",
+   "b12:D5=raucous",
+   "b13:C#5=raucous"
+  ]
+ },
+ {
+  "take": "I_p6",
+  "notes": 141,
+  "helmholtz": 0.972,
+  "settled_90ms": 0.887,
+  "spl_db_rms": 61.9,
+  "peak_dbfs": -23.3,
+  "not_helmholtz": [
+   "b6:C#5=multiple",
+   "b6:C#5=raucous",
+   "b8:C#5=multiple",
+   "b19:C#5=multiple"
+  ]
+ },
+ {
+  "take": "I_p7",
+  "notes": 141,
+  "helmholtz": 0.936,
+  "settled_90ms": 0.879,
+  "spl_db_rms": 62.0,
+  "peak_dbfs": -24.6,
+  "not_helmholtz": [
+   "b2:G5=multiple",
+   "b2:F#5=raucous",
+   "b2:B4=multiple",
+   "b6:C#5=multiple",
+   "b8:C#5=multiple",
+   "b12:F#5=multiple",
+   "b13:C#5=multiple",
+   "b19:D5=multiple",
+   "b19:C#5=multiple"
+  ]
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "take": "I_p0",
+  "notes": 15,
+  "helmholtz": 1.0,
+  "settled_90ms": 0.867,
+  "spl_db_rms": 61.3,
+  "peak_dbfs": -23.5,
+  "not_helmholtz": []
+ },
+ {
+  "take": "II_p0",
+  "notes": 17,
+  "helmholtz": 1.0,
+  "settled_90ms": 0.824,
+  "spl_db_rms": 60.6,
+  "peak_dbfs": -25.3,
+  "not_helmholtz": []
+ },
+ {
+  "take": "III_p0",
+  "notes": 22,
+  "helmholtz": 1.0,
+  "settled_90ms": 0.955,
+  "spl_db_rms": 60.6,
+  "peak_dbfs": -23.4,
+  "not_helmholtz": []
+ },
+ {
+  "take": "IV_p0",
+  "notes": 17,
+  "helmholtz": 1.0,
+  "settled_90ms": 0.941,
+  "spl_db_rms": 59.5,
+  "peak_dbfs": -26.4,
+  "not_helmholtz": []
+ }
+]

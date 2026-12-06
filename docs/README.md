@@ -39,6 +39,8 @@ are Fable's answers.
 
 - [VIOLIN_PLAN.md](strings/VIOLIN_PLAN.md) (+ [handoff](strings/VIOLIN_HANDOFF.md),
   [soft playing](strings/VIOLIN_SOFT_HANDOFF.md)).
+- [STRING_SECTION_PLAN.md](strings/STRING_SECTION_PLAN.md): violins in ensemble, several parts
+  and sections (first takes rendered, awaiting the ear).
 - [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass (nothing built).
 - [HARP_PLAN.md](strings/HARP_PLAN.md): the concert pedal harp (nothing built).
 

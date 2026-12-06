@@ -1,0 +1,22 @@
+{
+ "piece": "A. Vivaldi, Winter, Op. 8 No. 4, I, bars 1-11 (solo, violins I / II, viola line)",
+ "players_per_part": 4,
+ "takes": [
+  "solo_p0",
+  "I_p0",
+  "I_p1",
+  "I_p2",
+  "I_p3",
+  "II_p0",
+  "II_p1",
+  "II_p2",
+  "II_p3",
+  "va_p0",
+  "va_p1",
+  "va_p2",
+  "va_p3"
+ ],
+ "peak_dbfs_dry": -7.4924801911626275,
+ "seconds": 28.542395833333334,
+ "note": "dry sum at the fixed playback level (0 dBFS = 2 Pa at 1 m per take), no room"
+}
