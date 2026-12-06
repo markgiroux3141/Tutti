@@ -1,0 +1,95 @@
+{
+ "lufs": -28.0,
+ "files": [
+  {
+   "file": "string10_B5_f_tone.wav",
+   "seconds": 18.0,
+   "string": "10",
+   "note": "B5",
+   "dyn": "f",
+   "order": [
+    "model model",
+    "model pos0.47",
+    "model pos0.47_tip3",
+    "model pos0.47_tip5",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "string10_B5_p_tone.wav",
+   "seconds": 18.0,
+   "string": "10",
+   "note": "B5",
+   "dyn": "p",
+   "order": [
+    "model model",
+    "model pos0.47",
+    "model pos0.47_tip3",
+    "model pos0.47_tip5",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "string17_B4_f_tone.wav",
+   "seconds": 18.0,
+   "string": "17",
+   "note": "B4",
+   "dyn": "f",
+   "order": [
+    "model model",
+    "model pos0.47",
+    "model pos0.47_tip3",
+    "model pos0.47_tip5",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "string17_B4_p_tone.wav",
+   "seconds": 18.0,
+   "string": "17",
+   "note": "B4",
+   "dyn": "p",
+   "order": [
+    "model model",
+    "model pos0.47",
+    "model pos0.47_tip3",
+    "model pos0.47_tip5",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  },
+  {
+   "file": "string25_A#3_f_tone.wav",
+   "seconds": 18.0,
+   "string": "25",
+   "note": "A#3",
+   "dyn": "f",
+   "order": [
+    "model model",
+    "model pos0.47",
+    "model pos0.47_tip3",
+    "model pos0.47_tip5",
+    "TU Berlin ff (anechoic, mic 2)",
+    "RWC F (a room)"
+   ]
+  },
+  {
+   "file": "string25_A#3_p_tone.wav",
+   "seconds": 18.0,
+   "string": "25",
+   "note": "A#3",
+   "dyn": "p",
+   "order": [
+    "model model",
+    "model pos0.47",
+    "model pos0.47_tip3",
+    "model pos0.47_tip5",
+    "TU Berlin pp (anechoic, mic 2)",
+    "RWC P (a room)"
+   ]
+  }
+ ]
+}

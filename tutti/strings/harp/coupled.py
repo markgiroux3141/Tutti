@@ -74,6 +74,7 @@ model knowledge (a palm laid on the strings stops them within a few tenths of a 
 hands proper are HP6."""
 
 AXIAL_SHARE = 1e-3  # the axial force is computed for strings with this share of the energy
+LOUD = hl.Loud()  # the loud window, on by default (reports/strings/harp/loud/README.md)
 
 TUNING_SCATTER_CENTS = 3.0
 """The standard deviation of each string's tuning about the config's (cents), drawn per string
@@ -484,7 +485,7 @@ def perform(
     only: frozenset | None = None,
     body_opt: hb.Options = _BODY,
     render: bool = True,
-    loud: hl.Loud | None = None,
+    loud: hl.Loud | None = LOUD,
 ) -> Performance:
     """Play ``events`` (``PluckAt``, ``FingerAt``, ``DampAt``) for ``seconds``: piecewise between
     events, each piece a modal sum of the current coupled modes (modes below -140 dB of the
@@ -492,7 +493,8 @@ def perform(
     its release (a later event, known once ``finger.play`` has run); its end forces over the
     window are added to the string's ports (its axial force over the window is left out: the
     contact holds it near its static stretch). ``render=False`` keeps only the pieces'
-    amplitudes (for ``components``). ``loud`` (a ``loud.Loud``): after each finger's release the
+    amplitudes (for ``components``). ``loud`` (a ``loud.Loud``, on by default; None: the linear
+    harp, for the engine's checks): after each finger's release the
     string stays out for the loud window (the air's quadratic drag, tension modulation), its end
     and axial forces driving the body, and comes back when the window ends."""
     n_out = int(round(seconds * fs)) if render else 0

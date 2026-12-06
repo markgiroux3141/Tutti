@@ -1,9 +1,10 @@
 # The loud window: the air's quadratic drag and tension modulation (2026-12-05)
 
 From the reference analysis's first call (`../reference/README.md`, "A deeper simulation" 1-2).
-**Built behind an option, off by default:** `coupled.perform(..., loud=loud.Loud())`. Renders
-without it are bit-identical (checked on string 17 f). It becomes the default when you hear it as
-better.
+**The default since the user's verdict (2026-12-05: "it does sound better, so make it the
+default")**: `coupled.perform(loud=loud.Loud())`; `loud=None` is the linear harp, kept for the
+engine's checks. The listening set below was deleted after the verdict (its manifest stays); the
+next question, the tone, is in `../timbre/README.md`.
 
 ## What it is (`tutti/strings/harp/loud.py`)
 

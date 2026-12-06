@@ -143,7 +143,7 @@ def test_cost_per_pluck(string30):
 
 @pytest.fixture(scope="module")
 def performed():
-    return hc.perform([hc.FingerAt(0.05, "30", hf.DYNAMICS["f"])], 0.6, axial=False)
+    return hc.perform([hc.FingerAt(0.05, "30", hf.DYNAMICS["f"])], 0.6, axial=False, loud=None)
 
 
 def test_perform_seam_is_continuous(performed):

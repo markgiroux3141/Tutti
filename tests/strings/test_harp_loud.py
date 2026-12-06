@@ -6,8 +6,10 @@ from __future__ import annotations
 import math
 
 import numpy as np
+import pytest
 
 from tutti.strings.harp import coupled as hc
+from tutti.strings.harp import finger as hf
 from tutti.strings.harp import loud as hl
 
 FS = 48_000.0
@@ -128,3 +130,31 @@ def test_window_ends():
     assert r.seconds < hl.Loud().max_s
     assert r.drag_share[-1] < hl.Loud().end_share
     assert np.all(np.isfinite(r.end_force))
+
+
+@pytest.fixture(scope="module")
+def performed_loud():
+    return hc.perform([hc.FingerAt(0.05, "17", hf.DYNAMICS["f"])], 2.6, axial=False)
+
+
+def test_loud_seam_is_continuous(performed_loud):
+    """At the loud window's end the string's end force runs on into the coupled modes'."""
+    t_s, lab, r = performed_loud.rings[0]
+    i = hc.HARP_TUNING.string(lab).index
+    ir = int(round(t_s * performed_loud.fs)) + r.n_steps
+    for row in (2 * i, 2 * i + 1):
+        f = performed_loud.forces[row]
+        typical = np.median(np.abs(np.diff(f[ir + 5 : ir + 200])))
+        jump = np.max(np.abs(np.diff(f[ir - 5 : ir + 5])))
+        assert jump < 5 * typical + 1e-3 * np.max(np.abs(f))
+
+
+def test_loud_hands_back_its_state(performed_loud):
+    """The first coupled piece after the window holds the string's state at its end."""
+    t_s, lab, r = performed_loud.rings[0]
+    t_end = t_s + r.seconds
+    seg = next(s for s in performed_loud.segments if abs(s[0] - t_end) < 1e-6)
+    c, amp = seg[2], seg[3]
+    q, v = hc.take_string(c, (c.right @ amp).copy(), lab)
+    assert np.linalg.norm(q - r.q) < 0.02 * np.linalg.norm(r.q)
+    assert np.linalg.norm(v - r.v) < 0.02 * np.linalg.norm(r.v)

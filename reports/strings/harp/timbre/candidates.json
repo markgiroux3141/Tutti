@@ -1,0 +1,426 @@
+{
+ "10 p": {
+  "model": {
+   "even_odd_db": -6.93,
+   "roll_off_db_oct": -11.73,
+   "beta": 0.16,
+   "mid_share 0-50 ms": 95.8,
+   "centroid 0-50 ms": 1254,
+   "mid_share 50-200 ms": 98.2,
+   "centroid 50-200 ms": 1137,
+   "mid_share 0.2-0.5 s": 99.7,
+   "centroid 0.2-0.5 s": 1043
+  },
+  "pos0.47": {
+   "even_odd_db": -6.1,
+   "roll_off_db_oct": -11.02,
+   "beta": 0.15,
+   "mid_share 0-50 ms": 96.2,
+   "centroid 0-50 ms": 1372,
+   "mid_share 50-200 ms": 98.6,
+   "centroid 50-200 ms": 1231,
+   "mid_share 0.2-0.5 s": 99.9,
+   "centroid 0.2-0.5 s": 1080
+  },
+  "pos0.47_tip3": {
+   "even_odd_db": -15.1,
+   "roll_off_db_oct": -10.1,
+   "beta": 0.48,
+   "mid_share 0-50 ms": 96.0,
+   "centroid 0-50 ms": 1542,
+   "mid_share 50-200 ms": 98.4,
+   "centroid 50-200 ms": 1372,
+   "mid_share 0.2-0.5 s": 99.8,
+   "centroid 0.2-0.5 s": 1139
+  },
+  "pos0.47_tip5": {
+   "even_odd_db": -15.52,
+   "roll_off_db_oct": -9.85,
+   "beta": 0.48,
+   "mid_share 0-50 ms": 91.0,
+   "centroid 0-50 ms": 2315,
+   "mid_share 50-200 ms": 95.7,
+   "centroid 50-200 ms": 2024,
+   "mid_share 0.2-0.5 s": 99.4,
+   "centroid 0.2-0.5 s": 1475
+  },
+  "tub_front pp": {
+   "even_odd_db": null,
+   "roll_off_db_oct": null,
+   "beta": null
+  },
+  "rwc P": {
+   "even_odd_db": -18.12,
+   "roll_off_db_oct": -15.27,
+   "beta": 0.49,
+   "mid_share 0-50 ms": 99.2,
+   "centroid 0-50 ms": 1112,
+   "mid_share 50-200 ms": 99.9,
+   "centroid 50-200 ms": 1027,
+   "mid_share 0.2-0.5 s": 100.0,
+   "centroid 0.2-0.5 s": 995
+  },
+  "vcsl mf": {
+   "even_odd_db": -0.79,
+   "roll_off_db_oct": -11.05,
+   "beta": null,
+   "mid_share 0-50 ms": 99.0,
+   "centroid 0-50 ms": 1115,
+   "mid_share 50-200 ms": 99.8,
+   "centroid 50-200 ms": 1041,
+   "mid_share 0.2-0.5 s": 100.0,
+   "centroid 0.2-0.5 s": 1031
+  }
+ },
+ "10 f": {
+  "model": {
+   "even_odd_db": -4.01,
+   "roll_off_db_oct": -9.9,
+   "beta": 0.16,
+   "mid_share 0-50 ms": 86.8,
+   "centroid 0-50 ms": 1969,
+   "mid_share 50-200 ms": 92.5,
+   "centroid 50-200 ms": 1569,
+   "mid_share 0.2-0.5 s": 98.9,
+   "centroid 0.2-0.5 s": 1146
+  },
+  "pos0.47": {
+   "even_odd_db": -6.79,
+   "roll_off_db_oct": -7.86,
+   "beta": 0.15,
+   "mid_share 0-50 ms": 92.9,
+   "centroid 0-50 ms": 2272,
+   "mid_share 50-200 ms": 96.2,
+   "centroid 50-200 ms": 2020,
+   "mid_share 0.2-0.5 s": 99.5,
+   "centroid 0.2-0.5 s": 1407
+  },
+  "pos0.47_tip3": {
+   "even_odd_db": -6.14,
+   "roll_off_db_oct": -9.81,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 97.1,
+   "centroid 0-50 ms": 1466,
+   "mid_share 50-200 ms": 99.0,
+   "centroid 50-200 ms": 1322,
+   "mid_share 0.2-0.5 s": 99.9,
+   "centroid 0.2-0.5 s": 1119
+  },
+  "pos0.47_tip5": {
+   "even_odd_db": -6.96,
+   "roll_off_db_oct": -11.95,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 98.9,
+   "centroid 0-50 ms": 1300,
+   "mid_share 50-200 ms": 99.7,
+   "centroid 50-200 ms": 1228,
+   "mid_share 0.2-0.5 s": 100.0,
+   "centroid 0.2-0.5 s": 1092
+  },
+  "tub_front ff": {
+   "even_odd_db": null,
+   "roll_off_db_oct": null,
+   "beta": null,
+   "mid_share 0-50 ms": 99.7,
+   "centroid 0-50 ms": 1025,
+   "mid_share 50-200 ms": 99.8,
+   "centroid 50-200 ms": 1026,
+   "mid_share 0.2-0.5 s": 100.0,
+   "centroid 0.2-0.5 s": 1002
+  },
+  "rwc F": {
+   "even_odd_db": -14.11,
+   "roll_off_db_oct": -9.19,
+   "beta": 0.48,
+   "mid_share 0-50 ms": 96.9,
+   "centroid 0-50 ms": 2005,
+   "mid_share 50-200 ms": 98.7,
+   "centroid 50-200 ms": 1839,
+   "mid_share 0.2-0.5 s": 100.0,
+   "centroid 0.2-0.5 s": 1029
+  },
+  "vcsl f": {
+   "even_odd_db": -4.58,
+   "roll_off_db_oct": -7.43,
+   "beta": null,
+   "mid_share 0-50 ms": 93.1,
+   "centroid 0-50 ms": 1995,
+   "mid_share 50-200 ms": 95.9,
+   "centroid 50-200 ms": 1536,
+   "mid_share 0.2-0.5 s": 99.8,
+   "centroid 0.2-0.5 s": 1295
+  }
+ },
+ "17 p": {
+  "model": {
+   "even_odd_db": -7.26,
+   "roll_off_db_oct": -13.02,
+   "beta": 0.36,
+   "mid_share 0-50 ms": 3.6,
+   "centroid 0-50 ms": 534,
+   "mid_share 50-200 ms": 1.6,
+   "centroid 50-200 ms": 509,
+   "mid_share 0.2-0.5 s": 1.5,
+   "centroid 0.2-0.5 s": 504
+  },
+  "pos0.47": {
+   "even_odd_db": -12.84,
+   "roll_off_db_oct": -11.6,
+   "beta": 0.48,
+   "mid_share 0-50 ms": 4.2,
+   "centroid 0-50 ms": 545,
+   "mid_share 50-200 ms": 2.0,
+   "centroid 50-200 ms": 516,
+   "mid_share 0.2-0.5 s": 1.6,
+   "centroid 0.2-0.5 s": 510
+  },
+  "pos0.47_tip3": {
+   "even_odd_db": -13.19,
+   "roll_off_db_oct": -16.39,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 0.2,
+   "centroid 0-50 ms": 496,
+   "mid_share 50-200 ms": 0.1,
+   "centroid 50-200 ms": 495,
+   "mid_share 0.2-0.5 s": 0.1,
+   "centroid 0.2-0.5 s": 495
+  },
+  "pos0.47_tip5": {
+   "even_odd_db": -8.31,
+   "roll_off_db_oct": -10.88,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 0.3,
+   "centroid 0-50 ms": 499,
+   "mid_share 50-200 ms": 0.1,
+   "centroid 50-200 ms": 496,
+   "mid_share 0.2-0.5 s": 0.1,
+   "centroid 0.2-0.5 s": 496
+  },
+  "tub_front pp": {
+   "even_odd_db": null,
+   "roll_off_db_oct": null,
+   "beta": null,
+   "mid_share 0-50 ms": 6.7,
+   "centroid 0-50 ms": 587,
+   "mid_share 50-200 ms": 5.4,
+   "centroid 50-200 ms": 564,
+   "mid_share 0.2-0.5 s": 3.4,
+   "centroid 0.2-0.5 s": 530
+  },
+  "rwc P": {
+   "even_odd_db": -6.12,
+   "roll_off_db_oct": -8.11,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 1.4,
+   "centroid 0-50 ms": 529,
+   "mid_share 50-200 ms": 0.4,
+   "centroid 50-200 ms": 501,
+   "mid_share 0.2-0.5 s": 0.2,
+   "centroid 0.2-0.5 s": 497
+  }
+ },
+ "17 f": {
+  "model": {
+   "even_odd_db": -0.17,
+   "roll_off_db_oct": -9.88,
+   "beta": 0.36,
+   "mid_share 0-50 ms": 8.0,
+   "centroid 0-50 ms": 690,
+   "mid_share 50-200 ms": 3.5,
+   "centroid 50-200 ms": 555,
+   "mid_share 0.2-0.5 s": 3.0,
+   "centroid 0.2-0.5 s": 524
+  },
+  "pos0.47": {
+   "even_odd_db": -6.16,
+   "roll_off_db_oct": -8.44,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 10.5,
+   "centroid 0-50 ms": 672,
+   "mid_share 50-200 ms": 5.1,
+   "centroid 50-200 ms": 564,
+   "mid_share 0.2-0.5 s": 4.0,
+   "centroid 0.2-0.5 s": 538
+  },
+  "pos0.47_tip3": {
+   "even_odd_db": -10.18,
+   "roll_off_db_oct": -11.56,
+   "beta": 0.48,
+   "mid_share 0-50 ms": 4.6,
+   "centroid 0-50 ms": 549,
+   "mid_share 50-200 ms": 2.1,
+   "centroid 50-200 ms": 517,
+   "mid_share 0.2-0.5 s": 1.5,
+   "centroid 0.2-0.5 s": 510
+  },
+  "pos0.47_tip5": {
+   "even_odd_db": -12.12,
+   "roll_off_db_oct": -12.74,
+   "beta": 0.48,
+   "mid_share 0-50 ms": 2.0,
+   "centroid 0-50 ms": 516,
+   "mid_share 50-200 ms": 0.8,
+   "centroid 50-200 ms": 503,
+   "mid_share 0.2-0.5 s": 0.6,
+   "centroid 0.2-0.5 s": 501
+  },
+  "tub_front ff": {
+   "even_odd_db": 0.55,
+   "roll_off_db_oct": -16.53,
+   "beta": null,
+   "mid_share 0-50 ms": 3.4,
+   "centroid 0-50 ms": 522,
+   "mid_share 50-200 ms": 2.4,
+   "centroid 50-200 ms": 514,
+   "mid_share 0.2-0.5 s": 1.0,
+   "centroid 0.2-0.5 s": 506
+  },
+  "rwc F": {
+   "even_odd_db": -6.15,
+   "roll_off_db_oct": -14.77,
+   "beta": 0.22,
+   "mid_share 0-50 ms": 3.9,
+   "centroid 0-50 ms": 525,
+   "mid_share 50-200 ms": 3.3,
+   "centroid 50-200 ms": 527,
+   "mid_share 0.2-0.5 s": 1.3,
+   "centroid 0.2-0.5 s": 508
+  }
+ },
+ "25 p": {
+  "model": {
+   "even_odd_db": 1.21,
+   "roll_off_db_oct": -10.28,
+   "beta": 0.38,
+   "mid_share 0-50 ms": 7.0,
+   "centroid 0-50 ms": 393,
+   "mid_share 50-200 ms": 5.9,
+   "centroid 50-200 ms": 384,
+   "mid_share 0.2-0.5 s": 3.6,
+   "centroid 0.2-0.5 s": 349
+  },
+  "pos0.47": {
+   "even_odd_db": -6.4,
+   "roll_off_db_oct": -9.27,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 6.9,
+   "centroid 0-50 ms": 342,
+   "mid_share 50-200 ms": 5.6,
+   "centroid 50-200 ms": 327,
+   "mid_share 0.2-0.5 s": 2.7,
+   "centroid 0.2-0.5 s": 285
+  },
+  "pos0.47_tip3": {
+   "even_odd_db": -5.64,
+   "roll_off_db_oct": -12.54,
+   "beta": 0.12,
+   "mid_share 0-50 ms": 0.5,
+   "centroid 0-50 ms": 249,
+   "mid_share 50-200 ms": 0.4,
+   "centroid 50-200 ms": 248,
+   "mid_share 0.2-0.5 s": 0.2,
+   "centroid 0.2-0.5 s": 243
+  },
+  "pos0.47_tip5": {
+   "even_odd_db": 1.03,
+   "roll_off_db_oct": -12.78,
+   "beta": 0.2,
+   "mid_share 0-50 ms": 0.0,
+   "centroid 0-50 ms": 234,
+   "mid_share 50-200 ms": 0.0,
+   "centroid 50-200 ms": 233,
+   "mid_share 0.2-0.5 s": 0.0,
+   "centroid 0.2-0.5 s": 233
+  },
+  "tub_front pp": {
+   "even_odd_db": null,
+   "roll_off_db_oct": null,
+   "beta": null,
+   "mid_share 0-50 ms": 0.6,
+   "centroid 0-50 ms": 273,
+   "mid_share 50-200 ms": 0.6,
+   "centroid 50-200 ms": 269,
+   "mid_share 0.2-0.5 s": 4.0,
+   "centroid 0.2-0.5 s": 386
+  },
+  "rwc P": {
+   "even_odd_db": -19.08,
+   "roll_off_db_oct": -12.95,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 0.0,
+   "centroid 0-50 ms": 235,
+   "mid_share 50-200 ms": 0.0,
+   "centroid 50-200 ms": 235,
+   "mid_share 0.2-0.5 s": 0.0,
+   "centroid 0.2-0.5 s": 234
+  }
+ },
+ "25 f": {
+  "model": {
+   "even_odd_db": 1.96,
+   "roll_off_db_oct": -6.56,
+   "beta": 0.38,
+   "mid_share 0-50 ms": 16.6,
+   "centroid 0-50 ms": 546,
+   "mid_share 50-200 ms": 11.9,
+   "centroid 50-200 ms": 470,
+   "mid_share 0.2-0.5 s": 6.8,
+   "centroid 0.2-0.5 s": 386
+  },
+  "pos0.47": {
+   "even_odd_db": -6.53,
+   "roll_off_db_oct": -5.94,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 18.4,
+   "centroid 0-50 ms": 531,
+   "mid_share 50-200 ms": 15.0,
+   "centroid 50-200 ms": 464,
+   "mid_share 0.2-0.5 s": 6.3,
+   "centroid 0.2-0.5 s": 338
+  },
+  "pos0.47_tip3": {
+   "even_odd_db": -6.16,
+   "roll_off_db_oct": -9.07,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 8.4,
+   "centroid 0-50 ms": 370,
+   "mid_share 50-200 ms": 6.9,
+   "centroid 50-200 ms": 352,
+   "mid_share 0.2-0.5 s": 2.9,
+   "centroid 0.2-0.5 s": 293
+  },
+  "pos0.47_tip5": {
+   "even_odd_db": -6.32,
+   "roll_off_db_oct": -10.35,
+   "beta": 0.47,
+   "mid_share 0-50 ms": 2.8,
+   "centroid 0-50 ms": 299,
+   "mid_share 50-200 ms": 2.2,
+   "centroid 50-200 ms": 292,
+   "mid_share 0.2-0.5 s": 0.9,
+   "centroid 0.2-0.5 s": 267
+  },
+  "tub_front ff": {
+   "even_odd_db": -21.61,
+   "roll_off_db_oct": -16.68,
+   "beta": 0.49,
+   "mid_share 0-50 ms": 0.2,
+   "centroid 0-50 ms": 265,
+   "mid_share 50-200 ms": 0.4,
+   "centroid 50-200 ms": 260,
+   "mid_share 0.2-0.5 s": 0.4,
+   "centroid 0.2-0.5 s": 268
+  },
+  "rwc F": {
+   "even_odd_db": -20.12,
+   "roll_off_db_oct": -10.55,
+   "beta": 0.49,
+   "mid_share 0-50 ms": 0.7,
+   "centroid 0-50 ms": 249,
+   "mid_share 50-200 ms": 0.5,
+   "centroid 50-200 ms": 257,
+   "mid_share 0.2-0.5 s": 0.1,
+   "centroid 0.2-0.5 s": 255
+  }
+ }
+}

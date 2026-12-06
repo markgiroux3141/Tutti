@@ -278,9 +278,9 @@ def _two_exp(t, y):
         l0 = a[1]
         p0 = [
             l0 + 10 * math.log10(split),
-            s0 * f_fast,
+            min(s0 * f_fast, 499.0),  # inside the bounds (a partial decaying > 83 /s)
             l0 + 10 * math.log10(1 - split),
-            s0 * f_slow,
+            min(s0 * f_slow, 499.0),
         ]
         r = least_squares(
             lambda p: _two_exp_db(p, t) - y,
