@@ -1,0 +1,38 @@
+{
+ "scale_tongued/a_today": [
+  "A#3:note/onset",
+  "C4:note/onset",
+  "D4:note/onset",
+  "E4:note/onset",
+  "F4:note/onset",
+  "G4:note/onset"
+ ],
+ "scale_tongued/b_candidate": [
+  "A#3:note/onset",
+  "C4:note/onset",
+  "D4:note/onset",
+  "E4:note/onset",
+  "F4:note/onset",
+  "G4:in_between/note/onset"
+ ],
+ "phrase_slurred/a_today": [
+  "C4:note/onset",
+  "D4:note/onset",
+  "E4:note/onset",
+  "F4:note/onset",
+  "E4:note/onset",
+  "D4:note/onset",
+  "C4:note/onset",
+  "A#3:note/onset"
+ ],
+ "phrase_slurred/b_candidate": [
+  "C4:note/onset",
+  "D4:note/onset",
+  "E4:note/onset",
+  "F4:note/onset",
+  "E4:note/onset",
+  "D4:note/onset",
+  "C4:note/onset",
+  "A#3:note/onset"
+ ]
+}

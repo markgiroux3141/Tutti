@@ -1,0 +1,589 @@
+[
+ {
+  "note": "B3",
+  "variant": "pm:0.6+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": false
+ },
+ {
+  "note": "B3",
+  "variant": "pm:0.5+dm:4+fr:0.4",
+  "seed": 1,
+  "speaks": false
+ },
+ {
+  "note": "B3",
+  "variant": "pm:0.5+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": false
+ },
+ {
+  "note": "C4",
+  "variant": "pm:0.5+dm:4+fr:0.4",
+  "seed": 1,
+  "speaks": false
+ },
+ {
+  "note": "B3",
+  "variant": "pm:0.7+dm:4+fr:0.7",
+  "seed": 1,
+  "speaks": false
+ },
+ {
+  "note": "C4",
+  "variant": "pm:0.5+dm:5+fr:0.7",
+  "seed": 1,
+  "speaks": true,
+  "top": -29.0,
+  "cents": 5.6,
+  "cents_sd": 0.1,
+  "level_db": -20.22,
+  "words": [
+   "note",
+   "onset"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.2037,
+  "open_max_s0": 0.3631,
+  "shut": 0.2188,
+  "close_ms": 0.962,
+  "reopen_ms": 0.596,
+  "dpc_mean_kpa": 3.906,
+  "dpc_pp_kpa": 11.249,
+  "distance": 0.685,
+  "top_vs_iowa": 8.7,
+  "top_vs_phil": 16.3,
+  "early": {
+   "30-130ms": -32.4,
+   "80-180ms": -35.5,
+   "150-300ms": -29.1,
+   "300-500ms": -29.0
+  }
+ },
+ {
+  "note": "A#3",
+  "variant": "pm:0.5+dm:5+fr:0.7",
+  "seed": 1,
+  "speaks": true,
+  "top": -51.4,
+  "cents": 1141.9,
+  "cents_sd": 0.1,
+  "level_db": -13.3,
+  "words": [
+   "in_between",
+   "octave"
+  ],
+  "held_words": [
+   "octave"
+  ],
+  "open_mean_s0": 0.2247,
+  "open_max_s0": 0.3736,
+  "shut": 0.2031,
+  "close_ms": 0.403,
+  "reopen_ms": 0.316,
+  "dpc_mean_kpa": 3.836,
+  "dpc_pp_kpa": 13.372,
+  "distance": 0.4568,
+  "top_vs_iowa": -5.6,
+  "top_vs_phil": 2.9,
+  "early": {
+   "30-130ms": -45.9,
+   "80-180ms": -48.4,
+   "150-300ms": -54.8,
+   "300-500ms": -60.3
+  }
+ },
+ {
+  "note": "A#3",
+  "variant": "pm:0.5+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": true,
+  "top": -32.1,
+  "cents": 5.5,
+  "cents_sd": 0.1,
+  "level_db": -16.02,
+  "words": [
+   "note",
+   "onset"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.2261,
+  "open_max_s0": 0.3739,
+  "shut": 0.1777,
+  "close_ms": 1.088,
+  "reopen_ms": 0.586,
+  "dpc_mean_kpa": 3.842,
+  "dpc_pp_kpa": 14.558,
+  "distance": 0.4258,
+  "top_vs_iowa": 13.7,
+  "top_vs_phil": 22.2,
+  "early": {
+   "30-130ms": -38.6,
+   "80-180ms": -32.2,
+   "150-300ms": -31.9,
+   "300-500ms": -32.1
+  }
+ },
+ {
+  "note": "A#3",
+  "variant": "pm:0.5+dm:4+fr:0.4",
+  "seed": 1,
+  "speaks": true,
+  "top": -40.7,
+  "cents": -34.0,
+  "cents_sd": 0.2,
+  "level_db": -23.88,
+  "words": [
+   "note",
+   "onset",
+   "transient"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.1756,
+  "open_max_s0": 0.2925,
+  "shut": 0.1387,
+  "close_ms": 1.104,
+  "reopen_ms": 0.83,
+  "dpc_mean_kpa": 3.821,
+  "dpc_pp_kpa": 7.779,
+  "distance": 0.3904,
+  "top_vs_iowa": 5.1,
+  "top_vs_phil": 13.6,
+  "early": {
+   "30-130ms": -50.1,
+   "80-180ms": -53.1,
+   "150-300ms": -37.2,
+   "300-500ms": -40.6
+  }
+ },
+ {
+  "note": "A#3",
+  "variant": "pm:0.6+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": true,
+  "top": -31.0,
+  "cents": -20.4,
+  "cents_sd": 0.1,
+  "level_db": -15.8,
+  "words": [
+   "note",
+   "onset"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.2952,
+  "open_max_s0": 0.4639,
+  "shut": 0.1328,
+  "close_ms": 1.249,
+  "reopen_ms": 0.535,
+  "dpc_mean_kpa": 3.852,
+  "dpc_pp_kpa": 15.42,
+  "distance": 0.6278,
+  "top_vs_iowa": 14.8,
+  "top_vs_phil": 23.3,
+  "early": {
+   "30-130ms": -44.0,
+   "80-180ms": -31.8,
+   "150-300ms": -31.2,
+   "300-500ms": -31.0
+  }
+ },
+ {
+  "note": "A#3",
+  "variant": "pm:0.7+dm:4+fr:0.7",
+  "seed": 1,
+  "speaks": true,
+  "top": -26.1,
+  "cents": -19.7,
+  "cents_sd": 0.1,
+  "level_db": -11.63,
+  "words": [
+   "note",
+   "warble"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.4118,
+  "open_max_s0": 0.62,
+  "shut": 0.1211,
+  "close_ms": 1.505,
+  "reopen_ms": 0.289,
+  "dpc_mean_kpa": 3.883,
+  "dpc_pp_kpa": 21.495,
+  "distance": 1.0972,
+  "top_vs_iowa": 19.7,
+  "top_vs_phil": 28.2,
+  "early": {
+   "30-130ms": -26.7,
+   "80-180ms": -26.9,
+   "150-300ms": -30.5,
+   "300-500ms": -26.1
+  }
+ },
+ {
+  "note": "B3",
+  "variant": "pm:0.5+dm:5+fr:0.7",
+  "seed": 1,
+  "speaks": true,
+  "top": -40.8,
+  "cents": -9.9,
+  "cents_sd": 0.1,
+  "level_db": -24.49,
+  "words": [
+   "note",
+   "onset"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.1778,
+  "open_max_s0": 0.3142,
+  "shut": 0.166,
+  "close_ms": 1.267,
+  "reopen_ms": 0.685,
+  "dpc_mean_kpa": 3.856,
+  "dpc_pp_kpa": 7.191,
+  "distance": 0.4991,
+  "top_vs_iowa": 1.7,
+  "top_vs_phil": 7.8,
+  "early": {
+   "30-130ms": -47.7,
+   "80-180ms": -53.2,
+   "150-300ms": -62.7,
+   "300-500ms": -41.1
+  }
+ },
+ {
+  "note": "D4",
+  "variant": "pm:0.5+dm:4+fr:0.4",
+  "seed": 1,
+  "speaks": false
+ },
+ {
+  "note": "C4",
+  "variant": "pm:0.6+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": false
+ },
+ {
+  "note": "C4",
+  "variant": "pm:0.5+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": true,
+  "top": -35.4,
+  "cents": -17.5,
+  "cents_sd": 0.1,
+  "level_db": -24.61,
+  "words": [
+   "note",
+   "onset"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.1773,
+  "open_max_s0": 0.3077,
+  "shut": 0.1797,
+  "close_ms": 0.884,
+  "reopen_ms": 0.725,
+  "dpc_mean_kpa": 3.897,
+  "dpc_pp_kpa": 8.014,
+  "distance": 0.6631,
+  "top_vs_iowa": 2.3,
+  "top_vs_phil": 9.9,
+  "early": {
+   "30-130ms": -54.5,
+   "80-180ms": -42.0,
+   "150-300ms": -34.8,
+   "300-500ms": -35.3
+  }
+ },
+ {
+  "note": "D4",
+  "variant": "pm:0.5+dm:5+fr:0.7",
+  "seed": 1,
+  "speaks": true,
+  "top": -39.1,
+  "cents": -3.5,
+  "cents_sd": 0.1,
+  "level_db": -24.35,
+  "words": [
+   "note",
+   "squeak"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.1332,
+  "open_max_s0": 0.2673,
+  "shut": 0.2754,
+  "close_ms": 0.806,
+  "reopen_ms": 0.527,
+  "dpc_mean_kpa": 3.97,
+  "dpc_pp_kpa": 7.139,
+  "distance": 0.732,
+  "top_vs_iowa": -6.4,
+  "top_vs_phil": 8.4,
+  "early": {
+   "30-130ms": -55.7,
+   "80-180ms": -48.3,
+   "150-300ms": -39.5,
+   "300-500ms": -39.1
+  }
+ },
+ {
+  "note": "C4",
+  "variant": "pm:0.7+dm:4+fr:0.7",
+  "seed": 1,
+  "speaks": true,
+  "top": -27.6,
+  "cents": -26.1,
+  "cents_sd": 0.1,
+  "level_db": -17.86,
+  "words": [
+   "note",
+   "squeak"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.3658,
+  "open_max_s0": 0.5657,
+  "shut": 0.1172,
+  "close_ms": 1.4,
+  "reopen_ms": 0.388,
+  "dpc_mean_kpa": 3.916,
+  "dpc_pp_kpa": 13.325,
+  "distance": 0.9577,
+  "top_vs_iowa": 10.1,
+  "top_vs_phil": 17.7,
+  "early": {
+   "30-130ms": -41.8,
+   "80-180ms": -30.5,
+   "150-300ms": -26.4,
+   "300-500ms": -27.5
+  }
+ },
+ {
+  "note": "D4",
+  "variant": "pm:0.5+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": false
+ },
+ {
+  "note": "D4",
+  "variant": "pm:0.6+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": false
+ },
+ {
+  "note": "E4",
+  "variant": "pm:0.5+dm:5+fr:0.7",
+  "seed": 1,
+  "speaks": true,
+  "top": -39.2,
+  "cents": 1181.5,
+  "cents_sd": 0.1,
+  "level_db": -21.2,
+  "words": [
+   "in_between",
+   "octave"
+  ],
+  "held_words": [
+   "octave"
+  ],
+  "open_mean_s0": 0.1196,
+  "open_max_s0": 0.2551,
+  "shut": 0.3145,
+  "close_ms": 0.255,
+  "reopen_ms": 0.282,
+  "dpc_mean_kpa": 4.136,
+  "dpc_pp_kpa": 8.57,
+  "distance": 1.0983,
+  "top_vs_iowa": 0.1,
+  "top_vs_phil": 8.9,
+  "early": {
+   "30-130ms": -33.0,
+   "80-180ms": -29.9,
+   "150-300ms": -30.0,
+   "300-500ms": -36.3
+  }
+ },
+ {
+  "note": "E4",
+  "variant": "pm:0.5+dm:4+fr:0.4",
+  "seed": 1,
+  "speaks": true,
+  "top": -67.0,
+  "cents": -24.0,
+  "cents_sd": 0.1,
+  "level_db": -29.16,
+  "words": [
+   "note",
+   "onset",
+   "transient"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.0875,
+  "open_max_s0": 0.1659,
+  "shut": 0.252,
+  "close_ms": 0.529,
+  "reopen_ms": 0.691,
+  "dpc_mean_kpa": 4.135,
+  "dpc_pp_kpa": 5.173,
+  "distance": 0.6941,
+  "top_vs_iowa": -27.7,
+  "top_vs_phil": -18.9,
+  "early": {
+   "30-130ms": -49.3,
+   "80-180ms": -57.6,
+   "150-300ms": -66.0,
+   "300-500ms": -67.2
+  }
+ },
+ {
+  "note": "E4",
+  "variant": "pm:0.7+dm:4+fr:0.7",
+  "seed": 1,
+  "speaks": true,
+  "top": -48.6,
+  "cents": 1162.8,
+  "cents_sd": 0.0,
+  "level_db": -19.51,
+  "words": [
+   "in_between",
+   "octave"
+  ],
+  "held_words": [
+   "octave"
+  ],
+  "open_mean_s0": 0.2357,
+  "open_max_s0": 0.4221,
+  "shut": 0.2051,
+  "close_ms": 0.315,
+  "reopen_ms": 0.212,
+  "dpc_mean_kpa": 4.144,
+  "dpc_pp_kpa": 10.748,
+  "distance": 2.3131,
+  "top_vs_iowa": -9.3,
+  "top_vs_phil": -0.5,
+  "early": {
+   "30-130ms": -34.8,
+   "80-180ms": -42.2,
+   "150-300ms": -42.1,
+   "300-500ms": -51.4
+  }
+ },
+ {
+  "note": "D4",
+  "variant": "pm:0.7+dm:4+fr:0.7",
+  "seed": 1,
+  "speaks": true,
+  "top": -61.5,
+  "cents": -19.8,
+  "cents_sd": 0.5,
+  "level_db": -27.13,
+  "words": [
+   "note",
+   "squeak",
+   "transient"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.263,
+  "open_max_s0": 0.4242,
+  "shut": 0.0,
+  "close_ms": NaN,
+  "reopen_ms": NaN,
+  "dpc_mean_kpa": 3.949,
+  "dpc_pp_kpa": 5.929,
+  "distance": 1.3361,
+  "top_vs_iowa": -28.8,
+  "top_vs_phil": -14.0,
+  "early": {
+   "30-130ms": -58.5,
+   "80-180ms": -54.3,
+   "150-300ms": -48.1,
+   "300-500ms": -60.3
+  }
+ },
+ {
+  "note": "E4",
+  "variant": "pm:0.5+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": true,
+  "top": -57.7,
+  "cents": 1155.5,
+  "cents_sd": 0.1,
+  "level_db": -25.58,
+  "words": [
+   "attack",
+   "in_between",
+   "note",
+   "octave"
+  ],
+  "held_words": [
+   "octave"
+  ],
+  "open_mean_s0": 0.0919,
+  "open_max_s0": 0.1881,
+  "shut": 0.2637,
+  "close_ms": 0.311,
+  "reopen_ms": 0.773,
+  "dpc_mean_kpa": 4.112,
+  "dpc_pp_kpa": 5.546,
+  "distance": 0.7539,
+  "top_vs_iowa": -18.4,
+  "top_vs_phil": -9.6,
+  "early": {
+   "30-130ms": -61.8,
+   "80-180ms": -47.3,
+   "150-300ms": -45.6,
+   "300-500ms": -48.3
+  }
+ },
+ {
+  "note": "E4",
+  "variant": "pm:0.6+dm:4+fr:0.5",
+  "seed": 1,
+  "speaks": true,
+  "top": -36.7,
+  "cents": -14.9,
+  "cents_sd": 0.1,
+  "level_db": -23.55,
+  "words": [
+   "note",
+   "onset"
+  ],
+  "held_words": [
+   "note"
+  ],
+  "open_mean_s0": 0.1633,
+  "open_max_s0": 0.2882,
+  "shut": 0.1934,
+  "close_ms": 0.82,
+  "reopen_ms": 0.545,
+  "dpc_mean_kpa": 4.147,
+  "dpc_pp_kpa": 9.235,
+  "distance": 1.3577,
+  "top_vs_iowa": 2.6,
+  "top_vs_phil": 11.4,
+  "early": {
+   "30-130ms": -60.6,
+   "80-180ms": -49.4,
+   "150-300ms": -36.6,
+   "300-500ms": -36.8
+  }
+ }
+]

@@ -1,0 +1,194 @@
+{
+ "scale_tongued/a_today": {
+  "variant": "today",
+  "words": [
+   "A#3:note/onset",
+   "C4:note/onset",
+   "D4:note/onset",
+   "E4:note/onset",
+   "F4:note/onset",
+   "G4:note/onset"
+  ]
+ },
+ "scale_tongued/b_damp2": {
+  "variant": "dm:2",
+  "words": [
+   "A#3:note/onset",
+   "C4:note/onset",
+   "D4:note/squeak",
+   "E4:note/onset",
+   "F4:note/onset",
+   "G4:note/unpitched"
+  ]
+ },
+ "scale_tongued/c_damp4": {
+  "variant": "dm:4",
+  "words": [
+   "A#3:note/onset",
+   "C4:note/onset/squeak",
+   "D4:in_between/note/onset/squeak",
+   "E4:note/onset",
+   "F4:note/onset",
+   "G4:note/unpitched"
+  ]
+ },
+ "scale_tongued/d_limit1.5": {
+  "variant": "xl:1.5",
+  "words": [
+   "A#3:note/onset",
+   "C4:note/onset",
+   "D4:note/onset",
+   "E4:note/onset",
+   "F4:note/onset",
+   "G4:note/onset"
+  ]
+ },
+ "scale_tongued/e_limit1_knee4": {
+  "variant": "xl:1,4",
+  "words": [
+   "A#3:note/onset",
+   "C4:note/onset",
+   "D4:note/onset/squeak",
+   "E4:note/onset",
+   "F4:note/onset",
+   "G4:note/onset"
+  ]
+ },
+ "scale_tongued/f_limit1": {
+  "variant": "xl:1",
+  "words": [
+   "A#3:note/onset",
+   "C4:note/onset",
+   "D4:note/squeak",
+   "E4:note/onset",
+   "F4:note/onset",
+   "G4:note/onset"
+  ]
+ },
+ "scale_tongued/g_scale0.8": {
+  "variant": "xs:0.8",
+  "words": [
+   "A#3:note/squeak",
+   "C4:note/onset",
+   "D4:note/onset/squeak",
+   "E4:note/squeak",
+   "F4:note/unpitched",
+   "G4:attack/note/unpitched"
+  ]
+ },
+ "scale_tongued/h_scale0.7_breath1.2": {
+  "variant": "xs:0.7+br:1.2",
+  "words": [
+   "A#3:note/onset",
+   "C4:note/onset",
+   "D4:squeak",
+   "E4:attack/note/squeak",
+   "F4:unpitched",
+   "G4:attack/note/squeak/unpitched"
+  ]
+ },
+ "phrase_slurred/a_today": {
+  "variant": "today",
+  "words": [
+   "C4:note/onset",
+   "D4:note/onset",
+   "E4:note/onset",
+   "F4:note/onset",
+   "E4:note/onset",
+   "D4:note/onset",
+   "C4:note/onset",
+   "A#3:note/onset"
+  ]
+ },
+ "phrase_slurred/b_damp2": {
+  "variant": "dm:2",
+  "words": [
+   "C4:note/onset",
+   "D4:note/onset",
+   "E4:note/onset",
+   "F4:note/onset",
+   "E4:note/onset",
+   "D4:note/onset",
+   "C4:note/onset",
+   "A#3:note/onset"
+  ]
+ },
+ "phrase_slurred/c_damp4": {
+  "variant": "dm:4",
+  "words": [
+   "C4:attack/note/squeak",
+   "D4:unpitched",
+   "E4:in_between/onset",
+   "F4:in_between/unpitched",
+   "E4:in_between/onset",
+   "D4:in_between/unpitched",
+   "C4:unpitched",
+   "A#3:unpitched"
+  ]
+ },
+ "phrase_slurred/d_limit1.5": {
+  "variant": "xl:1.5",
+  "words": [
+   "C4:note/onset",
+   "D4:note/onset",
+   "E4:note/onset",
+   "F4:note/onset",
+   "E4:note/onset",
+   "D4:note/onset",
+   "C4:note/onset",
+   "A#3:note/onset"
+  ]
+ },
+ "phrase_slurred/e_limit1_knee4": {
+  "variant": "xl:1,4",
+  "words": [
+   "C4:note/onset",
+   "D4:note/onset",
+   "E4:note/onset",
+   "F4:note/onset",
+   "E4:note/onset",
+   "D4:note/onset",
+   "C4:note/onset",
+   "A#3:note/onset"
+  ]
+ },
+ "phrase_slurred/f_limit1": {
+  "variant": "xl:1",
+  "words": [
+   "C4:note/onset",
+   "D4:note/onset/squeak",
+   "E4:attack/note/onset",
+   "F4:note/onset",
+   "E4:note/onset",
+   "D4:note/onset",
+   "C4:note/onset",
+   "A#3:note/onset"
+  ]
+ },
+ "phrase_slurred/g_scale0.8": {
+  "variant": "xs:0.8",
+  "words": [
+   "C4:note/onset",
+   "D4:note/onset",
+   "E4:note/onset",
+   "F4:note/onset",
+   "E4:note/onset",
+   "D4:note/onset",
+   "C4:note/onset",
+   "A#3:note/onset"
+  ]
+ },
+ "phrase_slurred/h_scale0.7_breath1.2": {
+  "variant": "xs:0.7+br:1.2",
+  "words": [
+   "C4:note/onset",
+   "D4:note/onset",
+   "E4:note/onset",
+   "F4:note/onset",
+   "E4:note/onset",
+   "D4:note/onset",
+   "C4:note/onset",
+   "A#3:note/onset"
+  ]
+ }
+}

@@ -2006,6 +2006,20 @@ engines changed). Found:
   [OBOE_TOP_HANDOFF.md](OBOE_TOP_HANDOFF.md) (from F#4 up our ff matches Iowa's ff and our mf is the
   players' ff: the reed at mf, not the body; the low register 8 dB bright at ff too; an EQ experiment, the
   low register's impedance, a reed law fitted to the players' flow, a player who keeps the reed soft).
+- **The hand of God** (2026-12-05, OBOE_DEPTH_PLAN.md "Status (2026-12-05, latest)";
+  `reports/woodwind/oboe/god/README.md`). Our oboe sounds like Iowa when the reed's opening is Iowa's (closed
+  loop, the flow law live). The tube and the flow law are right; the reed's closing is the fault: it slams where
+  the real one closes gently. The shallow reed (R1) was heard and not usable. Next:
+  [OBOE_CLOSING_HANDOFF.md](OBOE_CLOSING_HANDOFF.md) (real physics that resists closure).
+- **The closing with real physics** (2026-12-05, OBOE_DEPTH_PLAN.md "Status (2026-12-05, latest)";
+  `reports/woodwind/oboe/closing/README.md`). A heavy, overdamped, nearly shut reed (the lips per note: p_M
+  6.5-9 kPa, resonance 0.6-1.6 kHz, damping x 4-5) with Grothe's measured closing law (kappa 1.5) plays A#3-E4 at mf
+  as dark as Iowa, clean, in tune, from the attack, self-oscillating. The lips make the darkness; the law makes it
+  speak softer and in tune. No single set; F4, ff and a louder breath (the octave) and the level (10-16 dB quiet)
+  open. **Not adopted** by ear: fundamental-heavy (no 1-2 kHz formant), chaotic in phrases.
+- **Pivot: the behavioural reed** (the user, 2026-12-05): the real reed's behaviour as a function driving the
+  opening in the closed loop (the god puppet made an instrument), aiming at a realistic K. 314; the physical reed
+  after, with its behaviour as the specification. [OBOE_BEHAVIOUR_HANDOFF.md](OBOE_BEHAVIOUR_HANDOFF.md).
 
 ## Queued (the user's, 2026-11-29)
 

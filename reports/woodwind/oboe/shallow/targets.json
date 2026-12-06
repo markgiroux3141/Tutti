@@ -1,0 +1,314 @@
+{
+ "A#3": {
+  "iowa_mf": {
+   "fall_ms": 0.389,
+   "ta_ms": 0.067,
+   "near_min": 0.021,
+   "near_max": 0.031,
+   "steepest_fall": 15.9,
+   "steepest_rise": 8.0,
+   "top": -45.8
+  },
+  "iowa_ff": {
+   "fall_ms": 0.243,
+   "ta_ms": 0.006,
+   "near_min": 0.033,
+   "near_max": 0.029,
+   "steepest_fall": 15.3,
+   "steepest_rise": 9.5,
+   "top": -31.8
+  },
+  "phil_mf": {
+   "fall_ms": 0.283,
+   "ta_ms": 0.399,
+   "near_min": 0.039,
+   "near_max": 0.049,
+   "steepest_fall": 7.0,
+   "steepest_rise": 4.8,
+   "top": -54.3
+  },
+  "phil_ff": {
+   "fall_ms": 0.173,
+   "ta_ms": 0.078,
+   "near_min": 0.045,
+   "near_max": 0.033,
+   "steepest_fall": 18.9,
+   "steepest_rise": 12.9,
+   "top": -33.1
+  },
+  "source": "oboe_emitter pulses.json / emitter.json"
+ },
+ "B3": {
+  "iowa_mf": {
+   "fall_ms": 0.258,
+   "ta_ms": 0.14,
+   "near_min": 0.025,
+   "near_max": 0.023,
+   "steepest_fall": 15.1,
+   "steepest_rise": 11.1,
+   "top": -42.5
+  },
+  "iowa_ff": {
+   "fall_ms": 0.135,
+   "ta_ms": 0.166,
+   "near_min": 0.025,
+   "near_max": 0.023,
+   "steepest_fall": 14.7,
+   "steepest_rise": 10.6,
+   "top": -31.0
+  },
+  "phil_mf": {
+   "fall_ms": 0.278,
+   "ta_ms": 0.158,
+   "near_min": 0.025,
+   "near_max": 0.041,
+   "steepest_fall": 12.6,
+   "steepest_rise": 11.7,
+   "top": -48.6
+  },
+  "phil_ff": {
+   "fall_ms": 0.155,
+   "ta_ms": 0.118,
+   "near_min": 0.02,
+   "near_max": 0.023,
+   "steepest_fall": 18.3,
+   "steepest_rise": 12.4,
+   "top": -30.4
+  },
+  "source": "computed here"
+ },
+ "C4": {
+  "iowa_mf": {
+   "fall_ms": 0.206,
+   "ta_ms": 0.3,
+   "near_min": 0.033,
+   "near_max": 0.023,
+   "steepest_fall": 11.0,
+   "steepest_rise": 12.8,
+   "top": -37.7
+  },
+  "iowa_ff": {
+   "fall_ms": 0.151,
+   "ta_ms": 0.103,
+   "near_min": 0.027,
+   "near_max": 0.021,
+   "steepest_fall": 13.6,
+   "steepest_rise": 14.4,
+   "top": -25.0
+  },
+  "phil_mf": {
+   "fall_ms": 0.289,
+   "ta_ms": 0.105,
+   "near_min": 0.064,
+   "near_max": 0.027,
+   "steepest_fall": 9.0,
+   "steepest_rise": 8.5,
+   "top": -45.3
+  },
+  "phil_ff": {
+   "fall_ms": 0.232,
+   "ta_ms": 0.109,
+   "near_min": 0.027,
+   "near_max": 0.041,
+   "steepest_fall": 11.2,
+   "steepest_rise": 10.3,
+   "top": -42.1
+  },
+  "source": "oboe_emitter pulses.json / emitter.json"
+ },
+ "D4": {
+  "iowa_mf": {
+   "fall_ms": 0.169,
+   "ta_ms": 0.17,
+   "near_min": 0.039,
+   "near_max": 0.027,
+   "steepest_fall": 12.5,
+   "steepest_rise": 13.0,
+   "top": -32.7
+  },
+  "iowa_ff": {
+   "fall_ms": 0.141,
+   "ta_ms": 0.062,
+   "near_min": 0.016,
+   "near_max": 0.039,
+   "steepest_fall": 17.0,
+   "steepest_rise": 14.1,
+   "top": -27.4
+  },
+  "phil_mf": {
+   "fall_ms": 0.197,
+   "ta_ms": 0.189,
+   "near_min": 0.037,
+   "near_max": 0.037,
+   "steepest_fall": 14.2,
+   "steepest_rise": 7.9,
+   "top": -47.5
+  },
+  "phil_ff": {
+   "fall_ms": 0.154,
+   "ta_ms": 0.098,
+   "near_min": 0.023,
+   "near_max": 0.031,
+   "steepest_fall": 17.1,
+   "steepest_rise": 12.1,
+   "top": -28.7
+  },
+  "source": "oboe_emitter pulses.json / emitter.json"
+ },
+ "E4": {
+  "iowa_mf": {
+   "fall_ms": 0.199,
+   "ta_ms": 0.099,
+   "near_min": 0.023,
+   "near_max": 0.039,
+   "steepest_fall": 13.7,
+   "steepest_rise": 14.7,
+   "top": -39.3
+  },
+  "iowa_ff": {
+   "fall_ms": 0.165,
+   "ta_ms": 0.054,
+   "near_min": 0.035,
+   "near_max": 0.025,
+   "steepest_fall": 16.2,
+   "steepest_rise": 16.1,
+   "top": -34.5
+  },
+  "phil_mf": {
+   "fall_ms": 0.208,
+   "ta_ms": 0.487,
+   "near_min": 0.029,
+   "near_max": 0.049,
+   "steepest_fall": 11.7,
+   "steepest_rise": 7.1,
+   "top": -48.1
+  },
+  "phil_ff": {
+   "fall_ms": 0.144,
+   "ta_ms": 0.13,
+   "near_min": 0.047,
+   "near_max": 0.025,
+   "steepest_fall": 12.1,
+   "steepest_rise": 11.1,
+   "top": -40.8
+  },
+  "source": "oboe_emitter pulses.json / emitter.json"
+ },
+ "F4": {
+  "iowa_mf": {
+   "fall_ms": 0.167,
+   "ta_ms": 0.114,
+   "near_min": 0.025,
+   "near_max": 0.021,
+   "steepest_fall": 14.7,
+   "steepest_rise": 13.1,
+   "top": -41.3
+  },
+  "iowa_ff": {
+   "fall_ms": 0.3,
+   "ta_ms": 0.02,
+   "near_min": 0.023,
+   "near_max": 0.021,
+   "steepest_fall": 15.4,
+   "steepest_rise": 12.1,
+   "top": -30.4
+  },
+  "phil_mf": {
+   "fall_ms": 0.182,
+   "ta_ms": 0.206,
+   "near_min": 0.021,
+   "near_max": 0.086,
+   "steepest_fall": 13.7,
+   "steepest_rise": 14.7,
+   "top": -44.5
+  },
+  "phil_ff": {
+   "fall_ms": 0.144,
+   "ta_ms": 0.092,
+   "near_min": 0.023,
+   "near_max": 0.023,
+   "steepest_fall": 14.8,
+   "steepest_rise": 14.4,
+   "top": -35.2
+  },
+  "source": "computed here"
+ },
+ "G4": {
+  "iowa_mf": {
+   "fall_ms": 0.137,
+   "ta_ms": 0.123,
+   "near_min": 0.025,
+   "near_max": 0.016,
+   "steepest_fall": 21.2,
+   "steepest_rise": 20.4,
+   "top": -33.3
+  },
+  "iowa_ff": {
+   "fall_ms": 0.146,
+   "ta_ms": 0.033,
+   "near_min": 0.016,
+   "near_max": 0.031,
+   "steepest_fall": 22.7,
+   "steepest_rise": 20.7,
+   "top": -17.7
+  },
+  "phil_mf": {
+   "fall_ms": 0.2,
+   "ta_ms": 0.182,
+   "near_min": 0.021,
+   "near_max": 0.037,
+   "steepest_fall": 14.2,
+   "steepest_rise": 10.9,
+   "top": -46.3
+  },
+  "phil_ff": {
+   "fall_ms": 0.173,
+   "ta_ms": 0.101,
+   "near_min": 0.041,
+   "near_max": 0.043,
+   "steepest_fall": 14.4,
+   "steepest_rise": 15.8,
+   "top": -34.8
+  },
+  "source": "oboe_emitter pulses.json / emitter.json"
+ },
+ "C5": {
+  "iowa_mf": {
+   "fall_ms": 0.324,
+   "ta_ms": 0.03,
+   "near_min": 0.025,
+   "near_max": 0.029,
+   "steepest_fall": 12.9,
+   "steepest_rise": 9.1,
+   "top": -26.4
+  },
+  "iowa_ff": {
+   "fall_ms": 0.145,
+   "ta_ms": 0.02,
+   "near_min": 0.049,
+   "near_max": 0.023,
+   "steepest_fall": 16.6,
+   "steepest_rise": 11.6,
+   "top": -18.5
+  },
+  "phil_mf": {
+   "fall_ms": 0.172,
+   "ta_ms": 0.122,
+   "near_min": 0.035,
+   "near_max": 0.037,
+   "steepest_fall": 9.6,
+   "steepest_rise": 9.5,
+   "top": -47.2
+  },
+  "phil_ff": {
+   "fall_ms": 0.179,
+   "ta_ms": 0.058,
+   "near_min": 0.039,
+   "near_max": 0.035,
+   "steepest_fall": 9.6,
+   "steepest_rise": 8.6,
+   "top": -33.5
+  },
+  "source": "computed here"
+ }
+}

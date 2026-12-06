@@ -49,6 +49,18 @@ All work is on `main`; every oboe branch is merged. Commit only when the user sa
 
 ### R1. The user's experiment: a shallower reed, to hear it (do this first)
 
+**Status (2026-12-05): heard and not usable.** The user: "it sounds a little darker with the f limit, but most of the
+notes squeaked and warbled". R2-R3 were superseded the same day by the hand-of-God probe
+([reports/woodwind/oboe/god/README.md](../../reports/woodwind/oboe/god/README.md)). The next step is
+[OBOE_CLOSING_HANDOFF.md](OBOE_CLOSING_HANDOFF.md).
+[reports/woodwind/oboe/shallow/README.md](../../reports/woodwind/oboe/shallow/README.md), with the listening set in
+`listen/` and the driver `scripts/woodwind/oboe_shallow.py`.
+- The depth limiter (`xl:`) is the only probe that gives the players' closing edge in tune. E4 goes -18.6 → -32.4 dB
+  and A#3 -22.2 → -29.2, with a fall of 0.19-0.26 ms. Its window is narrow and per note: depth 1, 1 with knee 4,
+  or 1.5. Below that every low note breaks.
+- Damping mostly lowers the pitch.
+- The scale stops the notes at 0.7 unless the breath rises.
+
 This isn't real physics. It is a way to hear what the low notes sound like when the reed vibrates less deeply. If
 one of these sounds like the players, its numbers become the target for R2 and R3. Three ways, from the most
 physical to the least:

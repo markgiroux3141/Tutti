@@ -46,7 +46,53 @@ reed loses the pressure recovery Almeida et al. measured (R4).
 
 A part is kept only if it moves a measure toward reality or the user prefers it by ear.
 
-## Status (2026-12-05, latest): the buzz is the reed, the tube is right
+## Status (2026-12-05, latest): the closing with real physics (OBOE_CLOSING_HANDOFF.md C0-C5)
+
+`scripts/woodwind/oboe_closing.py`, hooks `fa` / `an` / `kp` / `sd` / `sdr` in `oboe_reed_edge.py` (all off = bit
+for bit), `reports/woodwind/oboe/closing/README.md` (and `C2_inventory.md`, the sourced comparison with a real reed).
+Probes only; nothing in the oboe changed. **The user's ear (2026-12-05): not adopted.** Darker, but without Iowa's
+upper mids (the profile: fundamental-heavy, centroid 570-805 Hz against Iowa's 1.1-1.5 kHz formant; dark by being
+low-passed near threshold) and chaotic in phrases (F4 / G4 13 dB loud; each tongued note at its breath window's
+top). **Pivot:** a behavioural reed first, aiming at a realistic K. 314:
+[OBOE_BEHAVIOUR_HANDOFF.md](OBOE_BEHAVIOUR_HANDOFF.md).
+
+- **C0**: the god reference in from the note's first 50 ms is dark from the attack on A#3-F4 (B3 and E4 at lower,
+  also feasible gains; D4's reads "squeak").
+- **C1**: the player's opening against the drop is convex: the main slit shut by 2-3 kPa (below the breath), a stiff
+  0.2-0.6 mm^2 remainder closing slowly to 7.5-15 kPa; it reopens over 0.9-3.3 ms (ours 0.1-0.2) with a 5-15 kPa
+  swing (ours 18-32).
+- **C2**: the one measured closing law that resists closure is Grothe's S = S0 (1 - dp / p_M)^1.5 (bassoon, optical;
+  the blades meet from the corners). Lipless reeds on artificial mouths slam too.
+- **C3**: no mechanism alone darkens the playing oboe more than 2 dB (588 notes); near the target the notes jump to
+  the octave or twelfth (the hand of God's clock had chosen the register). The roll, the lens, the sides, the
+  recovered pressure and the viscous tip find dark states on a few notes only.
+- **C4 (replicate)**: kappa 1.5 (`kp:1.5`) with the lips per note (p_M x 0.5-0.7 = 6.5-9 kPa, damping x 4-5, the
+  reed's resonance x 0.4-0.7 = 0.6-1.6 kHz: heavy, overdamped, nearly shut) plays A#3, B3, C4, D4, E4 at mf clean, in
+  tune (0 to -12 c), dark from the attack, tops -37.8 / -42.1 / -35.6 / -33.8 / -39.3 (Iowa -45.8 / -42.5 / -37.7 /
+  -32.7 / -39.3; today -22 to -27), 3 seeds alike. The lips make the darkness; without the law they go flat and fall
+  silent at breath x 0.88-0.95. **Relax: no single set** (each note's lips play only their note). F4: none found.
+- **C5**: the low phrases clean (G4 in-between: no candidate); 14-31 dB darker than today in context. **Open**: ff and
+  breath x 1.05 jump to the octave on B3, D4, E4 (A#3 and C4 hold but stay mf-dark at ff); 10-16 dB quieter than
+  today; F4. Slur gate and bench not run (the candidate exists for A#3-E4 at mf only).
+- **Options** (the user's): listen; if it is the players' tone, adopt kappa 1.5 (both engines, behind a switch) and
+  re-search the embouchure cells with the lips' mass over the range and the dynamics.
+
+## Status (2026-12-05, earlier): the reed's closing is the fault (the hand of God)
+
+- **R1, the shallow reed** (`scripts/woodwind/oboe_shallow.py`, `reports/woodwind/oboe/shallow/README.md`). Three
+  probes: more damping, a limit on how far the opening the air sees can close, and the motion scaled for the air.
+  Heard by the user: a little darker at the deepest limit, but most notes squeaked or warbled. Not usable.
+- **The hand of God** (`scripts/woodwind/oboe_god.py`, `reports/woodwind/oboe/god/README.md`).
+  - Iowa's flow forced into our oboe gives Iowa's top within 1 dB, A#3-F4.
+  - Iowa's *opening*, closed loop with the flow law live, sounds like Iowa on all six notes.
+  - So the tube and the flow law are right. Our reed slams where the real one closes gently; shape matters more
+    than size.
+  - A linear reed fitted to that opening (p_M ~half, no ringing) still slams in the real engine, and so does a
+    breath governor holding Iowa's swing.
+- **The user's decision:** real physics for the closing. Next:
+  [OBOE_CLOSING_HANDOFF.md](OBOE_CLOSING_HANDOFF.md).
+
+## Status (2026-12-05, earlier): the buzz is the reed, the tube is right
 
 - **E** (`scripts/woodwind/oboe_eq.py`, `reports/woodwind/oboe/eq/README.md`): an EQ from our notes to Iowa /
   Philharmonia. One curve per dynamic explains the gap as well as one curve explains Iowa -> Philharmonia

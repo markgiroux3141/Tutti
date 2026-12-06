@@ -43,6 +43,38 @@ A variant is ``+``-joined hooks, each ``name:v1,v2,...`` (``today``: none):
 - ``wf:hw_um,lw_mm[,hr_um,block,cap,sq,rup]``: the water film between the blades (reed-deep D0):
   films hw_um thick over the tip's last lw_mm; adhesion x cap, squeeze x sq, the slit's
   share blocked while bridged, roughness floor hr_um, rupture at rup x the bridging gap.
+- ``xl:depth[,knee]`` (R1 of docs/woodwind/OBOE_REED_HANDOFF.md, non-physical: the user's
+  shallow-reed experiment): a depth limiter on what the air sees. The reed moves as it likes; the
+  flow line sees S0_tip - L tanh((S0_tip - s) / L) below rest, L = depth x S0_tip (``knee`` n > 0:
+  the n-norm x / (1 + x^n)^(1/n) for tanh, harder as n grows), then the closure's smoothing as
+  today. The reed's force and contact lines are untouched; ``out["reed"]`` stays the reed's own
+  slit, ``out["air"]`` is the limited one. Ramped by ``@t0-t1``.
+- ``xs:alpha`` (R1, non-physical): the reed's motion scaled for the air, S0_tip + alpha (s -
+  S0_tip), every swing shrunk; as ``xl`` otherwise (with ``xl``: the limiter first).
+
+The closing's physics (docs/woodwind/OBOE_CLOSING_HANDOFF.md C3; scripts/woodwind/oboe_closing.py):
+
+- ``fa:share`` (a): where the closing force acts. ``share`` of the blade sees the staple's
+  recovered pressure p_r instead of the constriction's p_c: the reed is driven by
+  dpc - share x C_P rho q|q| / (2 S_c^2) (last step's flow). Ramped by ``@t0-t1``.
+- ``an:n`` (b): the slit's shape. Two curved blades make a lens whose width shrinks as the tip
+  closes: below rest the air sees S0_tip (s / S0_tip)^n of the tip's deflection s (in area
+  units, the reed's own oscillator, its force law untouched); at and above rest s (the
+  lens fully formed). Then the closure's smoothing as today. Ramped by ``@t0-t1``.
+- ``sd:area_mm2,p_kpa`` (c'): the blades' sides as a second, stiff slit in parallel (the
+  engine's measured closure, ``double_reed.side_area``, in absolute terms): area x
+  max(1 - dpc / p, 0), quasi-static, a tongue shuts it. Almeida, Vergez & Causse 2007 Fig. 13
+  (bare reed, no lips): 0.26 mm^2 closing at ~80 kPa (``double_reed.MEASURED_*``: share 0.078 of
+  the bare S0 3.37 mm^2, stiffness 29.7 k_s). ``sdr:share,pfac``: the same relative to the
+  lipped cell, share x S0 closing at pfac x p_M (the measured closure: 0.078, 2.31).
+  Ramped by ``@t0-t1``.
+- ``kp:kappa`` (c): the measured closing law as the reed's stiffness. Grothe (bassoon reed,
+  optical, every embouchure; reports/woodwind/oboe/closing/C2_inventory.md) measured
+  S = S0 (1 - dp / p_M)^kappa, kappa 1.5 +- 0.05; Almeida 2007 Fig. 13 fits 1.36-2.11. Below rest
+  the restoring force w_r^2 (S - S0) becomes -w_r^2 S0 (1 - (S / S0)^(1 / kappa)), so the static
+  law is exactly that; its stiffness grows without bound toward closure (the blades meeting from
+  the corners). S / S0 floors at 1e-3 in the power (numerics: the stiffness stays finite; the
+  contact at 0 as today). Ramped by ``@t0-t1``.
 """
 
 from __future__ import annotations
@@ -100,7 +132,41 @@ HOOKS_OFF = {
     "WF_BLOCK": 1.0,
     "WF_CAP": 1.0,
     "WF_SQ": 1.0,
+    # the shallow reed (docs/woodwind/OBOE_REED_HANDOFF.md R1): what the flow line sees
+    "XL_D": 0.0,  # the depth limiter's depth x S0_tip (0: off)
+    "XL_N": 0.0,  # its knee: 0 tanh, n > 0 the n-norm x / (1 + x^n)^(1/n) (larger: harder)
+    "XS_A": 1.0,  # the motion's scale for the air (1: off)
+    # the hand of God (scripts/woodwind/oboe_god.py; non-physical): None = off
+    "GOD_Q": None,  # the reed's flow prescribed per sample (m^3/s): no reed, no flow law
+    "GOD_S": None,  # the slit's area the air sees prescribed per sample (m^2); the flow law live
+    "GOD_PUPPET": None,  # an object: step(i, s, se, p_staple) -> the area the air sees
+    # the closing (docs/woodwind/OBOE_CLOSING_HANDOFF.md C3)
+    "FA_SHARE": 0.0,  # (a) the blade's share seeing the recovered pressure (0: off)
+    "AN_N": 1.0,  # (b) the lens: the air's area ~ deflection^n below rest (1: off)
+    "SD_A": 0.0,  # (c') the sides' slit, m^2 at rest (0: off)
+    "SD_P": 1.0,  # its closing pressure, Pa
+    "SDR_SHARE": 0.0,  # (c') the sides relative to the cell: x S0 (0: off)
+    "SDR_PFAC": 1.0,  # their closing pressure x p_M
+    "KP_K": 1.0,  # (c) the closing law's exponent as a stiffness (1: off)
 }
+
+
+def air_opening(s: float, s0_tip: float, rf: float, depth: float, knee: float, alpha: float):
+    """The opening the flow line sees for the reed's own ``s`` (R1, non-physical probes): the
+    depth limiter, S0_tip - L lim((S0_tip - s) / L), L = depth x S0_tip, below rest only
+    (lim = tanh, or the n-norm with ``knee`` n); then every swing about S0_tip x ``alpha``; the
+    lot ramped in by ``rf``."""
+    sa = s
+    if depth > 0 and s < s0_tip:
+        ll = depth * s0_tip
+        x = (s0_tip - s) / ll
+        lim = math.tanh(x) if knee <= 0 else x / (1 + x**knee) ** (1 / knee)
+        sa = s0_tip - ll * lim
+    if alpha != 1.0:
+        sa = s0_tip + alpha * (sa - s0_tip)
+    return s + rf * (sa - s)
+
+
 MU_AIR = 1.81e-5  # Pa s, air at 20 C (any table)
 SLIT_W_M = 5.5e-3  # the tip's slit, Almeida et al. 2002 Fig. 11: 5.3-5.9 mm (oboe_source.SLIT_W_M)
 # The water film between the blades (the hook ``wf``). A film WF_HW thick on each blade's inner face
@@ -182,7 +248,7 @@ def edge_src() -> str:
         ("    kp0 = float(kp[0])" + NL,
          "    kp0 = float(kp[0])" + NL
          + "    se_lp = 0.0" + NL + "    dpc_f = 0.0" + NL + "    v_jet = 0.0" + NL
-         + "    wf_b = 0" + NL
+         + "    wf_b = 0" + NL + "    qr = 0.0" + NL
          + "    r_t0, r_t1 = RAMP_T if RAMP_T is not None else (-1.0, 0.0)" + NL),
         ("        # The reed, from the constriction's pressure difference at step i." + NL,
          "        # The reed, from the constriction's pressure difference at step i." + NL
@@ -191,7 +257,13 @@ def edge_src() -> str:
          "        if DP_TAU > 0 and rf > 0:" + NL
          + "            dpc_f += (1 - math.exp(-dt / (DP_TAU * rf))) * (dpc - dpc_f)" + NL
          + "        else:" + NL + "            dpc_f = dpc" + NL
-         + "        force = -(w2 / ks) * dpc_f - w2 * (s - s0_tip)" + NL),
+         + "        if FA_SHARE > 0:" + NL
+         + "            dpc_f = dpc_f - FA_SHARE * rf * 0.5 * RHO * qr * abs(qr) * inv_sc2" + NL
+         + "        force = -(w2 / ks) * dpc_f - w2 * (s - s0_tip)" + NL
+         + "        if KP_K != 1.0 and s < s0_tip:" + NL
+         + "            sr_ = max(s / s0_tip, 1e-3)" + NL
+         + "            force += rf * w2 * ((s - s0_tip) + s0_tip * (1.0 - sr_ ** (1.0 / KP_K)))"
+         + NL),
         ("        if s < 0:" + NL + "            force -= w2_c * s" + NL
          + "            g += g_c" + NL,
          "        if s < 0 and NO_WALL == 0:" + NL + "            force -= w2_c * s" + NL
@@ -218,6 +290,11 @@ def edge_src() -> str:
          + "                g += rf * WF_SQ * (w2 / ks) * WF_G * WF_MU * lf_ ** 3 / hw_ ** 3" + NL),
         ("        if SIDE_SHARE > 0:" + NL + "            se += side_area(s0, dpc, ks, tg)" + NL,
          "        if SIDE_SHARE > 0:" + NL + "            se += side_area(s0, dpc, ks, tg)" + NL
+         + "        if SD_A > 0:" + NL
+         + "            se += rf * SD_A * max(1.0 - dpc / SD_P, 0.0) * max(1.0 - tg, 0.0)" + NL
+         + "        if SDR_SHARE > 0:" + NL
+         + "            se += rf * SDR_SHARE * s0 * max(1.0 - dpc / (SDR_PFAC * s0 * ks), 0.0)"
+         + " * max(1.0 - tg, 0.0)" + NL
          + "        if LP_TAU > 0 and rf > 0:" + NL
          + "            se_lp += (1 - math.exp(-dt / (LP_TAU * rf))) * (se - se_lp)" + NL
          + "            se = se_lp" + NL
@@ -227,7 +304,33 @@ def edge_src() -> str:
          + "        if LK_SHARE > 0:" + NL
          + "            se = se + LK_SHARE * s0 * max(1.0 - tg, 0.0)" + NL),
         (_SOLVE_OLD, _SOLVE_NEW),
-        ("        out_s[i] = max(se, 0.0)" + NL, "        out_s[i] = max(se_slit, 0.0)" + NL),
+        ("        out_s[i] = max(se, 0.0)" + NL,
+         "        if XL_D > 0 or XS_A != 1.0:" + NL
+         + "            out_s[i] = max(se_own, 0.0)" + NL
+         + "        else:" + NL
+         + "            out_s[i] = max(se_slit, 0.0)" + NL
+         + "        out_air[i] = max(se_slit, 0.0)" + NL),
+        ("        se = s * s / (s + sm * s0) if s > 0 else 0.0" + NL,
+         "        se = s * s / (s + sm * s0) if s > 0 else 0.0" + NL
+         + "        se_own = se" + NL
+         + "        if XL_D > 0 or XS_A != 1.0:" + NL
+         + "            sa_ = air_opening(s, s0_tip, rf, XL_D, XL_N, XS_A)" + NL
+         + "            se = sa_ * sa_ / (sa_ + sm * s0) if sa_ > 0 else 0.0" + NL
+         + "        if AN_N != 1.0 and 0 < s < s0_tip:" + NL
+         + "            sa_ = s + rf * (s0_tip * (s / s0_tip) ** AN_N - s)" + NL
+         + "            se = sa_ * sa_ / (sa_ + sm * s0)" + NL
+         + "        if GOD_S is not None:" + NL
+         + "            se = GOD_S[i]" + NL
+         + "        if GOD_PUPPET is not None:" + NL
+         + "            se = GOD_PUPPET.step(i, s, se, p[0])" + NL),
+        ("        p[0] = base + kp0 * qr" + NL,
+         "        if GOD_Q is not None:" + NL
+         + "            qr = GOD_Q[i]" + NL
+         + "            dpc = d - kp0 * qr" + NL
+         + "        p[0] = base + kp0 * qr" + NL),
+        ("    out_s = np.zeros(n)" + NL, "    out_s = np.zeros(n)" + NL
+         + "    out_air = np.zeros(n)" + NL),
+        ('"reed": out_s, "flow": out_q}', '"reed": out_s, "flow": out_q, "air": out_air}'),
         ("    scale = LOSS_REF_RADIUS_M / r_half" + NL,
          "    scale = LOSS_REF_RADIUS_M / r_half" + NL
          + "    if LX_F != 1.0:" + NL
@@ -242,17 +345,20 @@ def edge_src() -> str:
 _COMPILED = None
 
 
-def edge_simulate(bore, ctl, reed, hooks: dict) -> dict:
-    """The patched reference with ``hooks`` (missing: off)."""
+def edge_simulate(bore, ctl, reed, hooks: dict, player=None) -> dict:
+    """The patched reference with ``hooks`` (missing: off); ``player``: ``double_reed.simulate``'s
+    (None: none, as before)."""
     global _COMPILED
     if _COMPILED is None:
         _COMPILED = compile(edge_src(), "<edge simulate>", "exec")
     ns = dict(vars(dr))
     ns.update(HOOKS_OFF)
-    ns.update(SLIT_W_M=SLIT_W_M, WF_GAMMA=WF_GAMMA, WF_MU=WF_MU, WF_G=WF_G)
+    ns.update(SLIT_W_M=SLIT_W_M, WF_GAMMA=WF_GAMMA, WF_MU=WF_MU, WF_G=WF_G, air_opening=air_opening)
     ns.update(hooks)
     exec(_COMPILED, ns)
-    return ns["simulate"](bore, ctl, reed)
+    if player is None:
+        return ns["simulate"](bore, ctl, reed)
+    return ns["simulate"](bore, ctl, reed, player=player)
 
 
 def parse_variant(name: str) -> tuple[dict, dict]:
@@ -293,6 +399,22 @@ def parse_variant(name: str) -> tuple[dict, dict]:
             hooks["JI_L"] = v[0] * 1e-3
         elif key == "lk":
             hooks["LK_SHARE"] = v[0]
+        elif key == "xl":
+            hooks["XL_D"] = v[0]
+            if len(v) > 1:
+                hooks["XL_N"] = v[1]
+        elif key == "xs":
+            hooks["XS_A"] = v[0]
+        elif key == "fa":
+            hooks["FA_SHARE"] = v[0]
+        elif key == "kp":
+            hooks["KP_K"] = v[0]
+        elif key == "an":
+            hooks["AN_N"] = v[0]
+        elif key == "sd":
+            hooks["SD_A"], hooks["SD_P"] = v[0] * 1e-6, v[1] * 1e3
+        elif key == "sdr":
+            hooks["SDR_SHARE"], hooks["SDR_PFAC"] = v[0], v[1]
         elif key == "wf":
             # wf:hw_um,lw_mm[,hr_um,block,cap,sq,rup]
             hooks["WF_HW"], hooks["WF_LW"] = v[0] * 1e-6, v[1] * 1e-3
@@ -329,11 +451,11 @@ def with_channel(bore, reed, l_m: float, a_m2: float, vol_share: float = 1.0):
     return nb, dataclasses.replace(reed, volume_m3=vol)
 
 
-def held(geo, m: int, seed: int = 1, vel: float = MF):
-    """``oboe_darkness.held_ctl`` with the seed free: a tongued note held 1.8 s, every embouchure
-    array filled."""
-    ev = [air.Event(0.05, m, True, vel), air.Event(HELD_S - 0.1, m, False)]
-    ctl = od.perform(geo, ev, HELD_S, seed=seed)
+def held(geo, m: int, seed: int = 1, vel: float = MF, seconds: float = HELD_S):
+    """``oboe_darkness.held_ctl`` with the seed free: a tongued note held ``seconds`` (1.8 s),
+    every embouchure array filled."""
+    ev = [air.Event(0.05, m, True, vel), air.Event(seconds - 0.1, m, False)]
+    ctl = od.perform(geo, ev, seconds, seed=seed)
     n = ctl.mouth_pa.size
     for k, f in (
         ("reed_hz", lambda: geo.embouchure_at(m, vel)),
@@ -349,14 +471,15 @@ def held(geo, m: int, seed: int = 1, vel: float = MF):
     return ctl
 
 
-def run(note: str, variant: str, seed: int = 1, vel: float = MF) -> tuple[dict, object, object]:
+def run(note: str, variant: str, seed: int = 1, vel: float = MF,
+        seconds: float = HELD_S, player=None) -> tuple[dict, object, object]:  # fmt: skip
     """One held note with a variant: (out, ctl, the reed's rest opening S0 m^2)."""
     import dataclasses
 
     hooks, fac = parse_variant(variant)
     geo = od.main_oboe()
     m = ob.midi_of(note)
-    ctl = held(geo, m, seed, vel)
+    ctl = held(geo, m, seed, vel, seconds)
     n = ctl.mouth_pa.size
     t0, t1 = hooks.get("RAMP_T") or (-1.0, 0.0)
     u = np.clip((np.arange(n) / FS - t0) / (t1 - t0), 0.0, 1.0)
@@ -376,7 +499,7 @@ def run(note: str, variant: str, seed: int = 1, vel: float = MF) -> tuple[dict, 
     if geo.hole_viscous is not None:
         dr.HOLE_VISCOUS = geo.hole_viscous
     try:
-        out = edge_simulate(bore, ctl, reed, hooks)
+        out = edge_simulate(bore, ctl, reed, hooks, player)
     finally:
         dr.SMOOTH_S, dr.HOLE_VISCOUS = keep
     s0 = float(np.median(ctl.p_m_pa / ctl.k_s_pa_m2))
@@ -441,6 +564,7 @@ def score(out: dict, s0: float, note: str, a0: float = A0) -> dict:
     u_ac = period(align(uf))
     fit = fit_pulse(u_pow, f0)
     reed = out["reed"][i0:i1]
+    air_s = out["air"][i0:i1] if "air" in out else reed
     # coherence: how much of the radiated power is the frozen period (a warble / breaks lower it)
     k_ = np.arange(1, n_h + 1)
     rot = pr * np.exp(-1j * k_[None, :] * np.angle(pr[:, :1]))
@@ -467,6 +591,9 @@ def score(out: dict, s0: float, note: str, a0: float = A0) -> dict:
         **shape_stats(u_ac),
         "shut": _r(float(np.mean(reed < 0.02 * s0)), 3),
         "reed_min": _r(float(np.percentile(reed, 1) / s0), 3),
+        # what the flow line sees (the air hooks ``xl`` / ``xs``; else the slit as the reed's)
+        "air_shut": _r(float(np.mean(air_s < 0.02 * s0)), 3),
+        "air_min": _r(float(np.percentile(air_s, 1) / s0), 3),
         "coherence": _r(coh, 3),
     }
 

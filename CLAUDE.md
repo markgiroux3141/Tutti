@@ -28,8 +28,12 @@ built there and imported; the instruments are maintained only here.
   reports/woodwind/oboe/settle/README.md): robust states for 9 notes, none for B3-D#4; not adopted.
   The buzz is the source (an EQ to the players moves 10 dB from mf to ff; reports/woodwind/oboe/eq/),
   and the tube is right (Bb3 within 3 dB of five measured Howarths, reports/woodwind/oboe/low_body/).
-  Next: docs/woodwind/OBOE_REED_HANDOFF.md (the user's shallow-reed listening experiment, then a reed
-  law fitted to the players' flow, then a closed-loop player).
+  The shallow reed (R1) was heard and not usable. The hand of God (reports/woodwind/oboe/god/): our oboe
+  with Iowa's reed opening, closed loop, sounds like Iowa, so the tube and the flow law are right and the
+  reed's closing is the fault (it slams; the real one closes gently). The closing with real physics
+  (reports/woodwind/oboe/closing/): kappa 1.5 with heavy lips per note is dark but fundamental-heavy (no 1-2 kHz
+  formant) and fragile in phrases; not adopted. **Pivot (the user, 2026-12-05):** a behavioural reed first (the
+  god puppet made an instrument), aiming at a realistic K. 314: docs/woodwind/OBOE_BEHAVIOUR_HANDOFF.md.
 - **Flute** (`flute.main_flute()`, `config/woodwind/flute.json`): the PF-661's jet, the drive
   search's candidate, the measured player (Sarabande / Bourrée). Open: the top's soft octave
   leaps, C6-D6 hiss, note endings (docs/woodwind/FLUTE_PLAN.md).
