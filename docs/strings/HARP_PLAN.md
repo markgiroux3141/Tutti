@@ -6,6 +6,18 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-05, the tone pass's picks decided; the adoption's handoff)
+
+The user: "it's getting closer. let's do your recommended next steps, and yes we should definitely
+fix the wound string click, it's very obvious." Decided, not yet built:
+- the axial force continuous through the release;
+- the gut's E at 6 GPa;
+- the fingertip end growing with the press (p 3 / mf 4 / f 5 mm from string 14);
+- the low middle (strings 28-33) plucked at 0.25.
+
+Next: `docs/strings/HARP_TONE_ADOPT_HANDOFF.md` (paste-ready prompt). Build the four, re-measure,
+then the f pluck by register and the polarization pin.
+
 ## Status (2026-12-05, the tone re-measured; the levers probed, awaiting the ear)
 
 Read `reports/strings/harp/tone/README.md` (its "Your calls" and `listen/`). Nothing in the model
