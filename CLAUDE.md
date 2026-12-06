@@ -55,9 +55,14 @@ built there and imported; the instruments are maintained only here.
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
   (docs/strings/VIOLIN_HANDOFF.md).
 - **Voice**: parked by the user (docs/voice/VOICE_PLAN.md).
-- **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
-  pedal harp (docs/strings/HARP_PLAN.md), a bassoon, the orchestration suite, scores, conducting
-  (docs/orchestration/).
+- **Harp** (`tutti/strings/harp/`, `config/strings/harp/`): the concert pedal harp (a Camac
+  replica): coupled strings and body, BEM radiation, a contact-simulated fingertip, the loud
+  window; K. 299's entry played with placing and the soft flick
+  (`scripts/strings/harp_mozart_k299.py`). The player is parked by the user:
+  docs/strings/HARP_PLAYER_PLAN.md (next: fingers and hands, hand damping, pedal changes);
+  the tone's open calls in docs/strings/HARP_PLAN.md.
+- **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
+  bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 
 ## Commands
 

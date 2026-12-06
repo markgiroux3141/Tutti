@@ -2,8 +2,8 @@
 
 The harp sounds right note by note (HP1-HP4 and the tone passes, `HARP_PLAN.md`). This plan is
 the player: how a harpist's hands play a piece. The user parked it on 2026-12-06 to build other
-instruments first. Everything here is on branch `pedal-harp` (worktree
-`D:\Claude Code Projects\Tutti-pedal-harp`, unmerged), last commit 287ca0d plus this document.
+instruments first. Everything here was built on branch `pedal-harp` and merged into main on
+2026-12-06.
 
 ## Where it stands
 
@@ -156,17 +156,16 @@ flick where a high note repeats too fast to damp, a handover below string 14.
 
 ## How to run
 
-The worktree, with the main checkout's venv and the worktree on the path:
+From the main checkout (`uv sync` first: h5py is a dev dependency):
 
 ```sh
-cd "D:/Claude Code Projects/Tutti-pedal-harp"
-export PYTHONPATH="D:/Claude Code Projects/Tutti-pedal-harp" OPENBLAS_NUM_THREADS=4
-PY="D:/Claude Code Projects/Tutti Physics Based Instruments/.venv/Scripts/python.exe"
-"$PY" scripts/strings/harp_mozart_k299.py entry --plan           # the plan only, seconds
-"$PY" scripts/strings/harp_mozart_k299.py entry                  # ~25 min on a free machine
-"$PY" scripts/strings/harp_mozart_k299.py entry --repluck flick  # every replay from 14 up flicked
-"$PY" scripts/strings/harp_flick_listen.py 20 --take soft placed # one string, ~3 min a take
-"$PY" -m pytest -q tests/strings/test_harp_finger.py             # ~2 min
+export OPENBLAS_NUM_THREADS=4
+PY="uv run python"
+$PY scripts/strings/harp_mozart_k299.py entry --plan           # the plan only, seconds
+$PY scripts/strings/harp_mozart_k299.py entry                  # ~25 min on a free machine
+$PY scripts/strings/harp_mozart_k299.py entry --repluck flick  # every replay from 14 up flicked
+$PY scripts/strings/harp_flick_listen.py 20 --take soft placed # one string, ~3 min a take
+$PY -m pytest -q tests/strings/test_harp_finger.py             # ~2 min
 ```
 
 Python buffers its output when redirected: a render's log stays empty until it ends.
@@ -174,9 +173,8 @@ Python buffers its output when redirected: a render's log stays empty until it e
 ## Paste-ready prompt
 
 ```text
-We're resuming the harp's player in Tutti. Work only in the worktree
-D:\Claude Code Projects\Tutti-pedal-harp (branch pedal-harp, unmerged), with the main checkout's
-venv python and PYTHONPATH set to the worktree (no -I). Read docs/strings/HARP_PLAYER_PLAN.md
+We're resuming the harp's player in Tutti (merged into main; if another session is working in
+the main checkout, make a worktree for this). Read docs/strings/HARP_PLAYER_PLAN.md
 first, then reports/strings/harp/damp/README.md ("Second pass") and
 reports/strings/harp/flick/README.md.
 
