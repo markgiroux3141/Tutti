@@ -7,6 +7,7 @@ one string for a few seconds. The checks that do not hold are xfail with their n
 
 from __future__ import annotations
 
+import dataclasses
 import math
 import sys
 
@@ -237,3 +238,43 @@ def test_the_sideways_polarization_turns_the_board():
     pitch = np.nonzero((b.kind == "whole") & np.isclose(b.f_hz, 161.9))[0][0]
     assert np.max(np.abs(p[0::2, pitch])) < 1e-12
     assert np.max(np.abs(p[1::2, pitch])) > 0
+
+
+def test_pedal_discs_shorten_at_the_same_tension():
+    """A disc stops the string at 2^(-n/12) of its length (natural 0.944, sharp 0.891) at the
+    tension of its flat tuning (the pedals don't retune: HARP_PLAN "Pedals")."""
+    flat = hc.Tuning()
+    nat = flat.with_pedals({k: hc.NATURAL for k in hc.PEDAL_LETTERS})
+    sharp = flat.with_pedals({"C": hc.SHARP})
+    for lab in ("10", "24", "40"):
+        s0, s1 = flat.string(lab), nat.string(lab)
+        assert math.isclose(s1.length_m / s0.length_m, 2 ** (-1 / 12), rel_tol=1e-12)
+        assert math.isclose(s1.frequency_hz / s0.frequency_hz, 2 ** (1 / 12), rel_tol=1e-12)
+        assert math.isclose(s1.tension_n, s0.tension_n, rel_tol=5e-3)  # the stiffness term moves
+        assert nat.midi(lab) == flat.midi(lab) + 1
+    c = next(lab for lab in hc.labels() if hc.letter(lab) == "C")
+    assert math.isclose(sharp.string(c).length_m / flat.string(c).length_m, 2 ** (-2 / 12))
+    assert sharp.midi(c) == flat.midi(c) + 2
+    assert nat.midi("24") == 60  # C4 with every pedal natural
+    with pytest.raises(ValueError):
+        flat.with_pedals({"H": hc.NATURAL})
+
+
+def test_a_string_played_again_inside_its_loud_window():
+    """The loud window ends before the string's next gesture starts (the finger takes the string),
+    and a gesture that starts before the last one's release is refused."""
+    from tutti.strings.harp import finger as hf
+
+    g = hf.DYNAMICS["mf"]
+    gp = dataclasses.replace(g, place_s=0.04)
+    only = frozenset({"10"})
+    perf = hc.perform(
+        [hc.FingerAt(0.0, "10", g), hc.FingerAt(0.25, "10", gp)], 0.7, only=only, axial=False
+    )
+    (t_rel, _, r0), (t_rel2, _, _) = perf.rings
+    assert t_rel + r0.seconds < 0.25
+    assert t_rel2 > 0.25 + 0.04
+    with pytest.raises(ValueError):
+        hc.perform(
+            [hc.FingerAt(0.0, "10", g), hc.FingerAt(0.1, "10", g)], 0.5, only=only, axial=False
+        )

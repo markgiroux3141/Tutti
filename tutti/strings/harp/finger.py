@@ -51,6 +51,17 @@ The release's numbers (the string's displacement and velocity at the contact, th
 the slipping time, the polarization) emerge; they are checked against Chadefaux 2012's measured
 ranges in ``tests/strings/test_harp_finger.py``.
 
+**Placing** (``Gesture.place_s``, the score's choice; 0: none): the finger is set on the string
+before the pull, as harpists place, and a ringing string stops under it. The string pressed into
+the pad, the skin's loss (``Pad.skin_r_n_s_m``) acts on the patch's velocity, fading in over
+``place_ramp_s`` as the pulp takes the string; solved exactly on the string's modes with the
+damper's full matrix (it pins the treble, where it exceeds the string's 2 Z0, and damps the bass),
+then the gesture starts from what is left. A silent string is unchanged (the window only starts
+earlier). The contact model alone could not place: a ringing string's swing (+-0.6 mm on G4)
+bounces off the one-sided pad, and every bounce is a click (+26 dB re the note's attack above
+4 kHz; reports/strings/harp/damp/README.md); placing as a loss adds nothing audible, as RWC's
+real damps (the same README).
+
 **Skin noise** (the friction modulated by the fingerprint's ridges) is an option, off: not yet
 checked against the real precursor.
 """
@@ -61,6 +72,7 @@ import math
 from dataclasses import dataclass, field
 
 import numpy as np
+from scipy.linalg import expm
 
 from tutti.strings.harp import strings as hs
 
@@ -124,6 +136,13 @@ class Gesture:
     """The time constant over which the hand feels the pull (the turn starts when the force,
     low-passed over it, reaches the grip: a player cannot answer a ringing string's audio-rate
     force). provisional: model knowledge (the fastest reflex loops are ~20-50 ms)."""
+    place_s: float = 0.0
+    """The finger rests on the string this long before the gesture (placing; 0: none), stopping a
+    ringing string (``_place``). The score's choice (it moves the release later by as much)."""
+    place_ramp_s: float = 0.02
+    """The placing's loss fades in over this (the pulp taking the string; a step in the loss is a
+    force step R v, a click). provisional: model knowledge (the landing's ~10 ms to the pull's
+    ramp_s, 20 ms); checked against RWC's damps (reports/strings/harp/damp/README.md)."""
 
 
 DYNAMICS = {
@@ -266,6 +285,11 @@ def play(
     k_static = 1.0 / float(np.sum(sw * sw / (mass * w2)))  # the patch's static stiffness
     q0 = np.zeros((2, sw.size)) if q0 is None else np.asarray(q0, float)
     v0 = np.zeros((2, sw.size)) if v0 is None else np.asarray(v0, float)
+    decim = round(FS_SIM / fs_out)
+    n_place, ef_place = 0, None
+    if g.place_s > 0.0:
+        n_place = round(g.place_s * fs_out) * decim
+        q0, v0, ef_place = _place(m, sw, q0, v0, pad.skin_r_n_s_m, g.place_ramp_s, n_place, decim)
     z = q0 - 1j * (v0 + m.sigma * q0) / m.omega_d  # (2, K)
     rng_ridge = None
     if g.ridge_noise > 0:
@@ -298,7 +322,6 @@ def play(
     tilt_slip = float("nan")
     at_slip = (float("nan"), float("nan"))
     n_max = int(max_s * FS_SIM)
-    decim = round(FS_SIM / fs_out)
     # end_f[:, k] is the end force at k / fs_out exactly (the state after step k decim - 1;
     # k = 0 the start), so the window lines up with the output's samples at its seams
     end_f = np.zeros((2, n_max // decim + 2))
@@ -478,18 +501,66 @@ def play(
         "position": pos,
     }
     out = end_f[:, : n_steps // decim + 1]  # the samples up to the release, inclusive
+    if ef_place is not None:  # its last sample is the gesture's first (the same state)
+        out = np.concatenate([ef_place[:, :-1], out], axis=1)
+    t_off = n_place * h
     return Window(
         q=q,
         v=v,
         end_force=out,
         fs_out=FS_SIM / decim,
-        n_steps=n_steps,
-        landed_s=t_land,
-        turn_s=t_turn,
-        slip_s=t_slip,
+        n_steps=n_place + n_steps,
+        landed_s=t_land + t_off,
+        turn_s=t_turn + t_off,
+        slip_s=t_slip + t_off,
         release=release,
         trace={k: np.array(val) for k, val in rec.items()} if rec is not None else {},
     )
+
+
+PLACE_LEVELS = 64  # the placing's loss is stepped through this many levels as it fades in
+
+
+def _place(
+    m: hs.Modes,
+    sw: np.ndarray,
+    q0: np.ndarray,
+    v0: np.ndarray,
+    r_n_s_m: float,
+    ramp_s: float,
+    n: int,
+    decim: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The finger placed on the string for ``n`` steps (FS_SIM) from the state (q0, v0): a damper
+    ``r_n_s_m`` on the patch's velocity (spread weights ``sw``), both polarizations, fading in
+    (raised cosine) over ``ramp_s`` through ``PLACE_LEVELS`` levels, each step exact for its level
+    (the modal state space q'' + 2 sigma q' + w^2 q = -R sw (sw . q') / M). Returns the state after
+    it and the end forces (2, n / decim + 1) at the output rate from the start, inclusive."""
+    k = sw.size
+    gain = m.bridge_force_gain()
+    ef = np.zeros((2, n // decim + 1))
+    ef[:, 0] = [float(gain @ q0[0]), float(gain @ q0[1])]
+    if not (np.any(q0) or np.any(v0)):
+        return q0, v0, ef
+    mass = np.broadcast_to(np.asarray(m.modal_mass_kg, float), (k,))
+    a0 = np.zeros((2 * k, 2 * k))
+    a0[:k, k:] = np.eye(k)
+    a0[k:, :k] = -np.diag(m.omega**2)
+    a0[k:, k:] = -np.diag(2.0 * m.sigma)
+    damp = np.zeros((2 * k, 2 * k))
+    damp[k:, k:] = -np.outer(sw / mass, sw)
+    h = 1.0 / FS_SIM
+    steps: dict = {}
+    x = np.vstack([q0.T, v0.T])  # (2K, 2): the polarizations as columns
+    for i in range(n):
+        frac = min((i + 0.5) * h / ramp_s, 1.0) if ramp_s > 0 else 1.0
+        lv = round((0.5 - 0.5 * math.cos(math.pi * frac)) * PLACE_LEVELS)
+        if lv not in steps:
+            steps[lv] = expm((a0 + r_n_s_m * lv / PLACE_LEVELS * damp) * h)
+        x = steps[lv] @ x
+        if (i + 1) % decim == 0:
+            ef[:, (i + 1) // decim] = gain @ x[:k]
+    return x[:k].T.copy(), x[k:].T.copy(), ef
 
 
 def _last_force(rec: dict | None) -> tuple[float, float] | None:

@@ -171,6 +171,97 @@ def test_finger_on_a_ringing_string_damps_it(string30, windows):
     assert e_left < 0.15 * e_ring, (e_left, e_ring)
 
 
+def _ringing(m, ring_s: float) -> tuple[hf.Window, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """String ``m`` plucked mf from rest: the window, its end force on to 15 ms after the release
+    (the attack), the state ``ring_s`` after the release and the end force over the 20 ms before
+    it (rigid ends)."""
+    w1 = hf.play(m, hf.DYNAMICS["mf"])
+    lam = -m.sigma + 1j * m.omega_d
+    z0 = w1.q - 1j * (w1.v + m.sigma * w1.q) / m.omega_d
+    gain = m.bridge_force_gain()
+
+    def free(t: np.ndarray) -> np.ndarray:
+        return sum(
+            (gain * (z0[p][None, :] * np.exp(lam[None, :] * t[:, None])).real).sum(1)
+            for p in (0, 1)
+        )
+
+    fs = w1.fs_out
+    attack = np.concatenate([w1.end_force.sum(0), free(np.arange(1, int(0.015 * fs) + 1) / fs)])
+    before = free(ring_s - np.arange(int(0.02 * fs), 0, -1) / fs)
+    z = z0 * np.exp(lam * ring_s)
+    return w1, attack, z.real, (lam * z).real, before
+
+
+def _hf_db(x: np.ndarray, fs: float) -> np.ndarray:
+    """The level above 4 kHz in 5 ms bins (dB), causal (the bins' order is time's)."""
+    from scipy.signal import butter, sosfilt
+
+    y = sosfilt(butter(4, 4000, "high", fs=fs, output="sos"), x)
+    n = int(0.005 * fs)
+    k = y.size // n
+    return 10 * np.log10(np.mean(y[: k * n].reshape(k, n) ** 2, axis=1) + 1e-30)
+
+
+def test_placing_leaves_a_string_at_rest_unchanged():
+    """Placing on a silent string only starts the window earlier: the release is bit for bit the
+    one without it, and the placing's own end force is zero."""
+    m = hs.string("20").modes()
+    g = hf.DYNAMICS["mf"]
+    w0 = hf.play(m, g)
+    wp = hf.play(m, dataclasses.replace(g, place_s=0.05))
+    assert np.array_equal(w0.q, wp.q) and np.array_equal(w0.v, wp.v)
+    n_place = round(0.05 * w0.fs_out)
+    assert wp.end_force.shape[1] == w0.end_force.shape[1] + n_place
+    assert not np.any(wp.end_force[:, :n_place])
+    assert math.isclose(wp.landed_s - w0.landed_s, n_place / w0.fs_out, abs_tol=1e-12)
+
+
+def test_placing_without_loss_is_the_free_string():
+    """The placing's stepping is exact: with no loss it is the free ringing (z e^(lambda t))."""
+    m = hs.string("20").modes()
+    _, _, q0, v0, _ = _ringing(m, 0.3)
+    sw = m.spread_weights(hf.plucking_position("20") * m.string.length_m, hf.Pad().width_m)
+    n = 960  # 10 ms at FS_SIM
+    q, v, _ = hf._place(m, sw, q0, v0, 0.0, 0.02, n, 2)
+    lam = -m.sigma + 1j * m.omega_d
+    z = (q0 - 1j * (v0 + m.sigma * q0) / m.omega_d) * np.exp(lam * n / hf.FS_SIM)
+    assert np.allclose(q, z.real, rtol=0, atol=1e-9 * np.abs(q0).max())
+    assert np.allclose(v, (lam * z).real, rtol=0, atol=1e-9 * np.abs(v0).max())
+
+
+@pytest.mark.parametrize(
+    "label, ring_s, place_s, re_attack_db",
+    [
+        # RWC's staccato damps (reports/strings/harp/damp/reference.json, the damp's level above
+        # 4 kHz re the attack): upper-middle median -20 (IQR -25..-15), middle -8.6 (-15..-3),
+        # wound -10.3 (-15..0)
+        ("20", 0.316, 0.07, -8.0),
+        ("24", 0.5, 0.07, -8.0),
+        ("35", 0.32, 0.1, 0.0),
+    ],
+)
+def test_placing_stops_a_ringing_string_quietly(label, ring_s, place_s, re_attack_db):
+    """A string played again while it rings, the finger placed first: nothing above 4 kHz over
+    the whole window (placing, landing, pull) louder than RWC's real damps re the note's attack,
+    and the new release nearly the one from rest. Without placing the finger lands on the
+    swinging string and the bounces click (G4: +26 dB re the attack)."""
+    m = hs.string(label).modes()
+    w1, attack, q0, v0, before = _ringing(m, ring_s)
+    att = _hf_db(attack, w1.fs_out)[-3:].max()
+    g = dataclasses.replace(hf.DYNAMICS["mf"], place_s=place_s, place_ramp_s=0.04)
+    w2 = hf.play(m, g, q0=q0, v0=v0)
+    # the ringing before it runs into the filter (a causal high-pass started on the window's
+    # first sample would ring by itself)
+    x = np.concatenate([before, w2.end_force.sum(0)])
+    assert _hf_db(x, w2.fs_out)[4:].max() - att < re_attack_db
+    mass = m.modal_mass_kg
+    dq, dv = w2.q - w1.q, w2.v - w1.v
+    e_left = 0.5 * mass * float(np.sum(dv**2 + m.omega[None, :] ** 2 * dq**2))
+    e1 = w1.release["energy_j"]
+    assert e_left < 0.01 * e1, (e_left, e1)
+
+
 def test_cost_per_pluck(string30):
     """The handoff's estimate was 1-4 s per pluck; measured ~0.8 s (52 us a step)."""
     import time

@@ -6,6 +6,28 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-06, later: the first piece, K. 299; pedals as discs; placing)
+
+Read `reports/strings/harp/damp/README.md`.
+- **The first piece:** Mozart's K. 299, the harp's entry, bars 58-64
+  (`scripts/strings/harp_mozart_k299.py`; Mutopia's public-domain edition, its MIDI).
+- **Pedals (part of HP5):** `coupled.Tuning.with_pedals` sets static discs. A disc shortens the
+  string to 2^(−n/12) at its flat tuning's tension. Changing pedals mid-piece isn't built.
+- **A string played again inside its loud window:** the window now ends before the next gesture
+  starts.
+- **The clicks the user heard:** the finger landing on a string still ringing. The one-sided pad
+  bounced off the swing (up to +26 dB re the note's attack above 4 kHz).
+- **Placing (built):** `finger.Gesture.place_s`, the score's choice. The finger rests on the
+  string first, and the skin's loss stops it.
+  - It is solved exactly on the string's modes and pins the treble.
+  - It matches RWC's real damps, measured in `reference.json` (G4 at the spread's edge).
+  - The score places every replayed string. Fast repeats use a 60 ms pull at the grip that keeps
+    the dynamic.
+  - In bars 58-59 the level between the notes fell from +10 to −3 dB re the loudest attack.
+- **Contact-only placing failed** (probes, recorded in the README): the bounces go, but a pinned
+  segment rings.
+- Next: the user's ear on the passage. Then HP6's hand damping, and tone3's calls.
+
 ## Status (2026-12-06, tone3: the 1-2 mm end from string 28 down; the harmonic differences)
 
 Read `reports/strings/harp/tone3/README.md` (its "Your calls" and `listen/`).

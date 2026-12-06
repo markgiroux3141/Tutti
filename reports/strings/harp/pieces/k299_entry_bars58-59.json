@@ -1,0 +1,266 @@
+{
+ "file": "k299_entry_bars58-59.wav",
+ "seconds": 5.710395833333333,
+ "passage": "Allegro, bars 58-63 and the downbeat of 64 (the harp's first solo)",
+ "bars": [
+  58,
+  59
+ ],
+ "tempo_bpm": 120.0,
+ "dyn": "mf",
+ "pedals": {
+  "D": 0,
+  "C": 0,
+  "B": 0,
+  "E": 0,
+  "F": 0,
+  "G": 0,
+  "A": 0
+ },
+ "lufs": -28.0,
+ "render_s": 186.3,
+ "rules": {
+  "ring_min_frac": 0.4,
+  "place_min_s": 0.03,
+  "place_max_s": 0.1,
+  "place_ramp_s": 0.04,
+  "fast_stick_s": 0.06
+ },
+ "notes": [
+  {
+   "t_s": 0.5854,
+   "midi": 60,
+   "string": "24",
+   "hand": "LH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 0.5854,
+   "midi": 72,
+   "string": "17",
+   "hand": "RH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 0.8354,
+   "midi": 67,
+   "string": "20",
+   "hand": "LH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 0.8354,
+   "midi": 74,
+   "string": "16",
+   "hand": "RH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 0.9604,
+   "midi": 76,
+   "string": "15",
+   "hand": "RH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.0854,
+   "midi": 64,
+   "string": "22",
+   "hand": "LH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.0854,
+   "midi": 77,
+   "string": "14",
+   "hand": "RH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.2104,
+   "midi": 79,
+   "string": "13",
+   "hand": "RH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.3354,
+   "midi": 67,
+   "string": "20",
+   "hand": "LH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.3354,
+   "midi": 81,
+   "string": "12",
+   "hand": "RH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.4604,
+   "midi": 83,
+   "string": "11",
+   "hand": "RH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.5854,
+   "midi": 60,
+   "string": "24",
+   "hand": "LH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.5854,
+   "midi": 84,
+   "string": "10",
+   "hand": "RH",
+   "place_ms": 0.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.7104,
+   "midi": 83,
+   "string": "11",
+   "hand": "RH",
+   "place_ms": 44.7,
+   "stick_ms": 60,
+   "grip_n": 3.07
+  },
+  {
+   "t_s": 1.8354,
+   "midi": 67,
+   "string": "20",
+   "hand": "LH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 1.8354,
+   "midi": 84,
+   "string": "10",
+   "hand": "RH",
+   "place_ms": 45.0,
+   "stick_ms": 60,
+   "grip_n": 3.22
+  },
+  {
+   "t_s": 1.9604,
+   "midi": 83,
+   "string": "11",
+   "hand": "RH",
+   "place_ms": 44.7,
+   "stick_ms": 60,
+   "grip_n": 3.07
+  },
+  {
+   "t_s": 2.0854,
+   "midi": 64,
+   "string": "22",
+   "hand": "LH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 2.0854,
+   "midi": 84,
+   "string": "10",
+   "hand": "RH",
+   "place_ms": 45.0,
+   "stick_ms": 60,
+   "grip_n": 3.22
+  },
+  {
+   "t_s": 2.2104,
+   "midi": 83,
+   "string": "11",
+   "hand": "RH",
+   "place_ms": 44.7,
+   "stick_ms": 60,
+   "grip_n": 3.07
+  },
+  {
+   "t_s": 2.3354,
+   "midi": 67,
+   "string": "20",
+   "hand": "LH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 2.3354,
+   "midi": 81,
+   "string": "12",
+   "hand": "RH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 2.4604,
+   "midi": 79,
+   "string": "13",
+   "hand": "RH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 2.5854,
+   "midi": 60,
+   "string": "24",
+   "hand": "LH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 2.5854,
+   "midi": 84,
+   "string": "10",
+   "hand": "RH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  },
+  {
+   "t_s": 2.7104,
+   "midi": 72,
+   "string": "17",
+   "hand": "RH",
+   "place_ms": 100.0,
+   "stick_ms": 150,
+   "grip_n": 4.5
+  }
+ ],
+ "merged": []
+}

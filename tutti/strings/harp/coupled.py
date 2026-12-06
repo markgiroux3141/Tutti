@@ -88,16 +88,52 @@ IN_PLANE, SIDEWAYS = 0, 1
 _BODY = hb.Options()  # HP2's body
 
 
+NOTE_NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+PEDAL_LETTERS = ("D", "C", "B", "E", "F", "G", "A")  # left foot D C B, right foot E F G A
+FLAT, NATURAL, SHARP = -1, 0, 1  # a pedal's three notches
+
+
 @dataclass(frozen=True)
 class Tuning:
-    """Offsets from the config's flat tuning, in cents, by string label."""
+    """Offsets from the config's flat tuning, in cents, by string label; and the discs engaged
+    (0 flat, 1 natural, 2 sharp), by label.
+
+    A disc is static here: it shortens the speaking length to 2^(-n/12) of the flat length (0.944
+    natural, 0.891 sharp: docs/strings/HARP_PLAN.md, "Pedals", the physics' start) with the
+    tension unchanged, so the pitch rises n semitones and the board end, the plucking position's
+    fraction and the string's own loss law stay. Not here (HP5): the grip's added tension that
+    regulation trims (unmeasured), the disc as a contact, a pedal moved under a ringing string,
+    buzz; and the body's axial springs keep the flat length (``body.string_axial_stiffness``, 6 /
+    12 % soft on a natural / sharp string)."""
 
     cents: tuple[tuple[str, float], ...] = ()
+    discs: tuple[tuple[str, int], ...] = ()
 
     def string(self, label: str) -> hs.HarpString:
         s = hs.string(label)
+        n = dict(self.discs).get(label, 0)
+        if n:
+            r = 2.0 ** (n / 12.0)
+            s = replace(s, frequency_hz=s.frequency_hz * r, length_m=s.length_m / r)
         c = dict(self.cents).get(label, 0.0)
         return replace(s, frequency_hz=s.frequency_hz * 2.0 ** (c / 1200.0)) if c else s
+
+    def with_pedals(self, pedals: dict) -> Tuning:
+        """This tuning with the pedals set (letter -> ``FLAT`` / ``NATURAL`` / ``SHARP``; letters
+        not named stay flat): every string of a letter gets that many discs."""
+        bad = set(pedals) - set(PEDAL_LETTERS)
+        if bad:
+            raise ValueError(f"no pedal for {sorted(bad)}")
+        discs = tuple(
+            (lab, pedals.get(letter(lab), FLAT) + 1)
+            for lab in labels()
+            if pedals.get(letter(lab), FLAT) != FLAT
+        )
+        return replace(self, discs=discs)
+
+    def midi(self, label: str) -> int:
+        """The string's sounding pitch (MIDI note) under the discs, the cents scatter aside."""
+        return natural_midi(label) - 1 + dict(self.discs).get(label, 0)
 
     @classmethod
     def scattered(
@@ -128,6 +164,18 @@ def cents_for_partial(label: str, n: int, f_hz: float) -> float:
 
 def labels() -> list[str]:
     return [s["label"] for s in hs.load()["strings"]]
+
+
+@cache
+def natural_midi(label: str) -> int:
+    """String ``label``'s pitch with its natural disc (the config's flat tuning + 1 semitone)."""
+    f = hs.string(label).frequency_hz
+    return round(69.0 + 12.0 * math.log2(f / 440.0)) + 1
+
+
+def letter(label: str) -> str:
+    """The string's letter (its pedal): C ... B."""
+    return NOTE_NAMES[natural_midi(label) % 12]
 
 
 HARP_TUNING = Tuning.scattered(0)  # the default harp: seed 0's scatter
@@ -549,6 +597,21 @@ def perform(
                 i_rel = sample_at(t_rel, fs)  # the loud window's or the next piece's first sample
                 r = None
                 if loud is not None:
+                    # the window ends before the string's next gesture lands (a string plucked
+                    # again inside it: its drag still runs, but the finger takes the string)
+                    nxt = next(
+                        (q.t_s for q in queue if isinstance(q, FingerAt) and q.label == e.label),
+                        None,
+                    )
+                    lo = loud
+                    if nxt is not None:
+                        n_cap = math.floor((nxt - i_rel / fs) * fs) - 1
+                        if n_cap < 1:
+                            raise ValueError(
+                                f"string {e.label}: the gesture at {nxt} s lands before the one"
+                                f" at {e.t_s} s is released ({t_rel:.4f} s)"
+                            )
+                        lo = replace(loud, max_s=min(loud.max_s, n_cap / fs))
                     si = c.tuning.string(e.label).index
                     lam = np.stack([c.s_items[c.items.of(si, p)] for p in (IN_PLANE, SIDEWAYS)])
                     # the loud window starts on that sample: the release state runs on freely
@@ -556,7 +619,7 @@ def perform(
                     zr = (w.q - 1j * (w.v - lam.real * w.q) / lam.imag) * np.exp(
                         lam * (i_rel / fs - t_rel)
                     )
-                    r = hl.ring(m, lam, zr.real, (lam * zr).real, loud, fs, others(c, e.label))
+                    r = hl.ring(m, lam, zr.real, (lam * zr).real, lo, fs, others(c, e.label))
                     t_rel = i_rel / fs
                     rings.append((t_rel, e.label, r))
                 held[e.label] = r if r is not None else w
