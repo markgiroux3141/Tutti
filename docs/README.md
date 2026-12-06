@@ -41,6 +41,8 @@ are Fable's answers.
 
 - [VIOLIN_PLAN.md](strings/VIOLIN_PLAN.md) (+ [handoff](strings/VIOLIN_HANDOFF.md),
   [soft playing](strings/VIOLIN_SOFT_HANDOFF.md)).
+- [VIOLIN_BODY_SPREAD_PLAN.md](strings/VIOLIN_BODY_SPREAD_PLAN.md): violin bodies drawn from a
+  seed around the measured Stoppani, judged by ear (BS0-BS5, nothing built).
 - [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass (nothing built).
 - [HARP_PLAN.md](strings/HARP_PLAN.md): the concert pedal harp (nothing built).
 
