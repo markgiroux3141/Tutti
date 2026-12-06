@@ -6,6 +6,23 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-05, the tone re-measured; the levers probed, awaiting the ear)
+
+Read `reports/strings/harp/tone/README.md` (its "Your calls" and `listen/`). Nothing in the model
+changed: the candidates are in-memory variants (`scripts/strings/harp_tone_probe.py`).
+- Step 0 re-rendered and re-measured the adopted model (`tone/step0.json`). The upper-middle and
+  middle's "nasal" excess is gone. Remaining: the low middle is too pure (partial 2 16-20 dB
+  under 1, against 2-11 dB over), the f glide 1-4 c against 5-14, B 1.5-2.9x on the gut, the
+  wound strings' onset click, and fast late decays.
+- Found: the wound strings' brightness is an artefact. The axial force stepped in at the
+  release and rang the longitudinal modes (E1: 72 % in 0.8-3 kHz at the onset). Made
+  continuous: 7.7 % (refs ≤ 0.35), the gut notes unchanged.
+- Sourced: the gut's E = 6 GPa (Woodhouse & Lynch-Aird 2019 p. 520, the paper the config's eta_E
+  comes from). It agrees with the references' inharmonicity.
+- Next, the user's calls: the axial fix, the gut's E, the fingertip end at p / mf, the low
+  middle's position (0.25, the references' combs), then the f pluck by register, the
+  polarization pin, the body.
+
 ## Status (2026-12-05, the pluck at 0.47 with a 5 mm fingertip end adopted; the tone's handoff)
 
 The user, on the tone set: "0.47 and 5 mm sounds the best, let's go with this", and "it's getting
