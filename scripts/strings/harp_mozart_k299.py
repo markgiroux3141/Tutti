@@ -22,17 +22,21 @@ What the harp can't do yet, so this player doesn't:
 
 The note sounds at the finger's release, so each gesture starts its window before the note. A
 string played again while it rings is placed first (``finger.Gesture.place_s``: the finger set on
-it stops it, as harpists place; without it the finger landed on the swinging string and every
-bounce clicked, reports/strings/harp/damp/README.md), by these rules (provisional: model
+it lets it die, as harpists place; without it the finger landed on the swinging string and every
+bounce clicked, reports/strings/harp/damp/README.md). The player places as late as the gap
+allows (the old note rings as long as it can) and only as long as the string needs to settle
+under the finger for a clean landing (``finger.settle_time``), by these rules (provisional: model
 knowledge, harp technique):
-- the previous note rings at least ``RING_MIN_FRAC`` of the gap; the placing takes what is left
-  of it after the gesture, ``PLACE_MIN_S`` to ``PLACE_MAX_S`` (the wound strings need ~100 ms:
-  the skin's loss is small against their impedance);
-- a repeat too fast for the full gesture (~184 ms) is played with a short pull (``FAST_STICK_S``,
-  Chadefaux et al. 2012 Table II's shortest contact, 56 ms) at the grip that keeps the dynamic's
-  release energy (the player aims at the same loudness; a faster pull at the same grip is louder);
-- a repeat faster than any gesture (the edition's grace G5 96 ms after a G5) is left to the
-  ringing string: listed as ``merged`` in the JSON.
+- the old note rings at least ``RING_MIN_FRAC`` of the gap;
+- the gentlest placing that settles the string in time (``Gesture.place_firm`` 1, the fit to
+  RWC's damps), with the full pull, else the quick pull (``finger.QUICK``: a ~54 ms contact,
+  Chadefaux et al. 2012 Table II's shortest, at the grip that keeps the release energy), else
+  firmer (x2 at a time, up to the skin's whole loss);
+- a repeat too fast for that (beat 12's G5 sixteenth, 125 ms; the edition's grace G5, 96 ms) is a
+  handover: the next finger is placed ``HANDOVER_RING_S`` after the last one lets go (harpists
+  alternate fingers on fast repeated notes), so the old note barely rings;
+- at least ``PLACE_MIN_S`` of placing; the placed finger's pull starts from the string (its
+  ``gap_m`` the landing's tolerance, ``finger.LAND_TOL_M``: the placing was its approach).
 
 The tempo is provisional (``--tempo``, default 120 beats a minute: model knowledge, an Allegro in
 4/4; the edition's MIDI runs at 110).
@@ -70,11 +74,9 @@ CACHE = REPO / "cache" / "harp" / "pieces"
 FS = 48_000.0
 LEAD_S = 0.3  # silence before the first landing
 TAIL_S = 3.0  # after the last note
-RING_MIN_FRAC = 0.4
-PLACE_MIN_S = 0.03
-PLACE_MAX_S = 0.1
-PLACE_RAMP_S = 0.04  # the placing's fade-in, at most half the placing
-FAST_STICK_S = 0.06
+RING_MIN_FRAC = 0.5
+HANDOVER_RING_S = 0.015
+PLACE_MIN_S = 0.02
 
 NAT = hc.NATURAL
 PASSAGES = {
@@ -113,25 +115,31 @@ def notes(spec: dict, bars: tuple[int, int]) -> list[tuple[float, int, str]]:
     return [(t - t0, p, h) for t, p, h in out]
 
 
-def _slide(grip_n: float) -> float:
-    """The slide that goes with a grip (``finger.DYNAMICS``' mapping: 0.4 mm at 2 N plus 0.133 mm
-    a newton)."""
-    return 0.4e-3 + 0.133e-3 * (grip_n - 2.0)
-
-
-def fast_gesture(m, g: hf.Gesture) -> hf.Gesture:
-    """``g`` with the short pull, its grip (and slide) bisected to keep ``g``'s release energy."""
-    e0 = hf.play(m, g).release["energy_j"]
-    lo, hi = 1.0, g.grip_n
-    for _ in range(12):
-        mid = 0.5 * (lo + hi)
-        f = dataclasses.replace(g, stick_s=FAST_STICK_S, grip_n=mid, slide_m=_slide(mid))
-        if hf.play(m, f).release["energy_j"] > e0:
-            hi = mid
-        else:
-            lo = mid
-    grip = 0.5 * (lo + hi)
-    return dataclasses.replace(g, stick_s=FAST_STICK_S, grip_n=grip, slide_m=_slide(grip))
+def plan_repeat(m, gap_s: float, prev: hf.Window, gestures: list, window) -> tuple | None:
+    """The placing for a string played again ``gap_s`` after its last release (``prev``: that
+    release, from rest): (the gesture with its placing, the tier), or None. ``gestures``: the full
+    and the quick pull; ``window``: a gesture's window from rest (s)."""
+    lam = -m.sigma + 1j * m.omega_d
+    z0 = prev.q - 1j * (prev.v + m.sigma * prev.q) / m.omega_d
+    firms, f = [], 1.0
+    while True:
+        firms.append(f)
+        if f >= hf.max_firm(m):
+            break
+        f = min(2.0 * f, hf.max_firm(m))
+    for tier, ring_min in (("ring", RING_MIN_FRAC * gap_s), ("handover", HANDOVER_RING_S)):
+        z = z0 * np.exp(lam * ring_min)  # the earliest the placing may start
+        q, v = z.real, (lam * z).real
+        for firm in firms:
+            for gest in gestures:
+                avail = gap_s - ring_min - window(gest)
+                if avail < PLACE_MIN_S:
+                    continue
+                gf = dataclasses.replace(gest, place_firm=firm)
+                t_set = hf.settle_time(m, q, v, gf, max_s=avail)
+                if t_set is not None:
+                    return dataclasses.replace(gf, place_s=max(t_set, PLACE_MIN_S)), tier
+    return None
 
 
 def main() -> None:
@@ -143,6 +151,7 @@ def main() -> None:
         "--bars", type=int, nargs=2, help="bars A to B's downbeat (a sub-range, for timing runs)"
     )
     ap.add_argument("--name")
+    ap.add_argument("--plan", action="store_true", help="print the placing plan, don't render")
     a = ap.parse_args()
     spec = PASSAGES[a.passage]
     bars = tuple(a.bars) if a.bars else spec["bars"]
@@ -157,27 +166,31 @@ def main() -> None:
     modes = {lab: hc._string_modes(tuning, lab) for lab in {by_pitch[p] for _, p, _ in ns}}
     windows: dict = {}
 
-    def window(lab: str, gest: hf.Gesture) -> float:
+    def solo(lab: str, gest: hf.Gesture) -> hf.Window:
         if (lab, gest) not in windows:
-            windows[lab, gest] = hf.play(modes[lab], gest, fs_out=FS).seconds
+            windows[lab, gest] = hf.play(modes[lab], gest, fs_out=FS)
         return windows[lab, gest]
 
-    fast: dict = {}
+    def window(lab: str, gest: hf.Gesture) -> float:
+        return solo(lab, gest).seconds
+
+    quick: dict = {}
     chosen, plan, merged = [], [], []
-    last: dict = {}  # string -> its previous note's time (beats -> s from the passage's start)
+    last: dict = {}  # string -> (its previous note's time, s from the passage's start; gesture)
     for beat, p, hand in ns:
         lab = by_pitch[p]
         t = beat * spb
-        gest = g
+        gest, tier, ring = g, "", None
         if lab in last:
-            gap = t - last[lab]
-            room = gap * (1.0 - RING_MIN_FRAC)  # the window's time: placing and gesture
-            if room - window(lab, g) < PLACE_MIN_S:
-                if lab not in fast:
-                    fast[lab] = fast_gesture(modes[lab], g)
-                gest = fast[lab]
-            # the gap may only allow the gesture: then the ringing string stands for the note
-            if room - window(lab, gest) < PLACE_MIN_S:
+            t_prev, g_prev = last[lab]
+            gap = t - t_prev
+            if lab not in quick:
+                quick[lab] = hf.quick_gesture(modes[lab], g)
+            prev = solo(lab, dataclasses.replace(g_prev, place_s=0.0))
+            # a placed finger pulls from the string: its approach was the placing
+            placed = [dataclasses.replace(x, gap_m=hf.LAND_TOL_M) for x in (g, quick[lab])]
+            got = plan_repeat(modes[lab], gap, prev, placed, lambda x, lab=lab: window(lab, x))
+            if got is None:  # no finger could: the ringing string stands for the note
                 merged.append(
                     {
                         "beat": round(beat, 3),
@@ -187,11 +200,9 @@ def main() -> None:
                     }
                 )
                 continue
-            place = min(room - window(lab, gest), PLACE_MAX_S)
-            gest = dataclasses.replace(
-                gest, place_s=place, place_ramp_s=min(PLACE_RAMP_S, place / 2)
-            )
-        last[lab] = t
+            gest, tier = got
+            ring = gap - window(lab, gest)
+        last[lab] = (t, gest)
         chosen.append((t, lab, gest))
         plan.append(
             {
@@ -200,6 +211,9 @@ def main() -> None:
                 "string": lab,
                 "hand": hand,
                 "place_ms": round(gest.place_s * 1e3, 1),
+                "place_firm": round(gest.place_firm, 2),
+                "ring_ms": round(ring * 1e3, 1) if ring is not None else None,
+                "tier": tier,
                 "stick_ms": round(gest.stick_s * 1e3),
                 "grip_n": round(gest.grip_n, 2),
             }
@@ -212,6 +226,15 @@ def main() -> None:
         x["t_s"] = round(x["t_s"] + lead, 4)
     if merged:
         print(f"merged into the ringing string (too fast to replay): {merged}")
+    if a.plan:
+        for x in plan:
+            if x["tier"]:
+                print(
+                    f"  {x['t_s']:7.3f} s string {x['string']:>2s} ring {x['ring_ms']:6.1f} ms"
+                    f" place {x['place_ms']:5.1f} ms x{x['place_firm']:<5g} {x['tier']:8s}"
+                    f" stick {x['stick_ms']} ms"
+                )
+        return
     seconds = max(x["t_s"] for x in plan) + TAIL_S
     name = a.name or f"k299_{a.passage}" + (f"_bars{bars[0]}-{bars[1]}" if a.bars else "")
     print(f"{name}: {len(plan)} notes on {len(modes)} strings, {seconds:.1f} s, tempo {a.tempo:g}")
@@ -237,10 +260,12 @@ def main() -> None:
             "render_s": round(t2 - t0, 1),
             "rules": {
                 "ring_min_frac": RING_MIN_FRAC,
+                "handover_ring_s": HANDOVER_RING_S,
                 "place_min_s": PLACE_MIN_S,
-                "place_max_s": PLACE_MAX_S,
-                "place_ramp_s": PLACE_RAMP_S,
-                "fast_stick_s": FAST_STICK_S,
+                "place_z_frac": hf.Pad().place_z_frac,
+                "place_ramp_s": hf.Gesture().place_ramp_s,
+                "land_tol_m": hf.LAND_TOL_M,
+                "quick": hf.QUICK,
             },
             "notes": plan,
             "merged": merged,

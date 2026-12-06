@@ -231,26 +231,31 @@ def test_placing_without_loss_is_the_free_string():
 
 
 @pytest.mark.parametrize(
-    "label, ring_s, place_s, re_attack_db",
+    "label, ring_s, firm, re_attack_db",
     [
         # RWC's staccato damps (reports/strings/harp/damp/reference.json, the damp's level above
         # 4 kHz re the attack): upper-middle median -20 (IQR -25..-15), middle -8.6 (-15..-3),
-        # wound -10.3 (-15..0)
-        ("20", 0.316, 0.07, -8.0),
-        ("24", 0.5, 0.07, -8.0),
-        ("35", 0.32, 0.1, 0.0),
+        # wound -10.3 (-15..0); the wound string placed firmer, as the score does when short of
+        # time
+        ("20", 0.316, 1.0, -15.0),
+        ("24", 0.5, 1.0, -8.0),
+        ("35", 0.32, 2.0, 0.0),
     ],
 )
-def test_placing_stops_a_ringing_string_quietly(label, ring_s, place_s, re_attack_db):
-    """A string played again while it rings, the finger placed first: nothing above 4 kHz over
-    the whole window (placing, landing, pull) louder than RWC's real damps re the note's attack,
-    and the new release nearly the one from rest. Without placing the finger lands on the
-    swinging string and the bounces click (G4: +26 dB re the attack)."""
+def test_placing_stops_a_ringing_string_quietly(label, ring_s, firm, re_attack_db):
+    """A string played again while it rings, the finger placed until it settles
+    (``settle_time``), its pull from the string: nothing above 4 kHz over the whole window
+    (placing, landing, pull) louder than RWC's real damps re the note's attack, and the new
+    release nearly the one from rest. Without placing the finger lands on the swinging string and
+    the bounces click (G4: +26 dB re the attack)."""
     m = hs.string(label).modes()
     w1, attack, q0, v0, before = _ringing(m, ring_s)
     att = _hf_db(attack, w1.fs_out)[-3:].max()
-    g = dataclasses.replace(hf.DYNAMICS["mf"], place_s=place_s, place_ramp_s=0.04)
-    w2 = hf.play(m, g, q0=q0, v0=v0)
+    g = dataclasses.replace(hf.DYNAMICS["mf"], place_firm=firm, gap_m=hf.LAND_TOL_M)
+    t_set = hf.settle_time(m, q0, v0, g)
+    assert t_set is not None
+    w2 = hf.play(m, dataclasses.replace(g, place_s=t_set), q0=q0, v0=v0)
+    w1 = hf.play(m, g)
     # the ringing before it runs into the filter (a causal high-pass started on the window's
     # first sample would ring by itself)
     x = np.concatenate([before, w2.end_force.sum(0)])
@@ -260,6 +265,76 @@ def test_placing_stops_a_ringing_string_quietly(label, ring_s, place_s, re_attac
     e_left = 0.5 * mass * float(np.sum(dv**2 + m.omega[None, :] ** 2 * dq**2))
     e1 = w1.release["energy_j"]
     assert e_left < 0.01 * e1, (e_left, e1)
+
+
+def _fall_10db_ms(m, before: np.ndarray, ef: np.ndarray) -> float:
+    """From -3 dB to -10 dB re the 20 ms before the finger, on 2 ms frames (the RWC measure,
+    scratch damp_shape2.py)."""
+    x = np.concatenate([before, ef])
+    n = int(0.002 * 48_000)
+    k = x.size // n
+    lv = 10 * np.log10(np.mean(x[: k * n].reshape(k, n) ** 2, axis=1) + 1e-30)
+    i0 = before.size // n
+    ref = float(np.median(lv[i0 - 10 : i0]))
+    after = lv[i0:]
+    i3 = int(np.flatnonzero(after < ref - 3)[0])
+    return float(np.flatnonzero(after[i3:] < ref - 10)[0]) * 2.0
+
+
+@pytest.mark.parametrize(
+    "label, iqr_ms",
+    # RWC's staccato damps, the fall from -3 to -10 dB, IQR (reports/strings/harp/damp/README.md
+    # "The fall"): upper-middle 12-34, middle 8-31, low middle 22-151, wound 36-300
+    [("17", (12, 34)), ("24", (8, 31)), ("30", (22, 151)), ("38", (36, 300))],
+)
+def test_placing_falls_like_rwc(label, iqr_ms):
+    """The gentle placing (``Pad.place_z_frac``, ``Gesture.place_ramp_s``) lets a ringing string
+    die as fast as real harpists' damps, not in the 2-12 ms of the skin's whole loss."""
+    m = hs.string(label).modes()
+    w1, _, q0, v0, _ = _ringing(m, 0.3)
+    lam = -m.sigma + 1j * m.omega_d
+    z0 = q0 - 1j * (v0 + m.sigma * q0) / m.omega_d
+    t = -np.arange(int(0.04 * w1.fs_out), 0, -1) / w1.fs_out
+    gain = m.bridge_force_gain()
+    before = sum(
+        (gain * (z0[p][None, :] * np.exp(lam[None, :] * t[:, None])).real).sum(1) for p in (0, 1)
+    )
+    sw = m.spread_weights(hf.plucking_position(label) * m.string.length_m, hf.Pad().width_m)
+    r = hf.place_loss(m, hf.Gesture())
+    _, _, ef = hf._place(m, sw, q0, v0, r, hf.Gesture().place_ramp_s, int(0.4 * hf.FS_SIM), 2)
+    fall = _fall_10db_ms(m, before, ef.sum(0))
+    assert iqr_ms[0] <= fall <= iqr_ms[1], fall
+
+
+def test_firmer_placing_settles_sooner():
+    """The score's lever when time is short: pressing the placing finger firmer (up to the
+    skin's whole loss) settles the string sooner."""
+    m = hs.string("20").modes()
+    _, _, q0, v0, _ = _ringing(m, 0.3)
+    g = hf.DYNAMICS["mf"]
+    t1 = hf.settle_time(m, q0, v0, g)
+    t4 = hf.settle_time(m, q0, v0, dataclasses.replace(g, place_firm=4.0))
+    assert t1 is not None and t4 is not None and t4 < 0.7 * t1, (t1, t4)
+    assert hf.place_loss(m, dataclasses.replace(g, place_firm=1e3)) == hf.Pad().skin_r_n_s_m
+
+
+def test_quick_gesture_keeps_the_release():
+    """The quick pull: the whole contact about Chadefaux's shortest (56 ms), the grip inside his
+    1.3-8.2 N, and the release the full pull's (energy by construction; displacement and kinetic
+    share close)."""
+    m = hs.string("10").modes()
+    g = hf.DYNAMICS["mf"]
+    w0 = hf.play(m, g)
+    q = hf.quick_gesture(m, g)
+    w = hf.play(m, q)
+    assert 0.045 <= w.seconds - w.landed_s <= 0.065, w.seconds - w.landed_s
+    assert 1.3 <= q.grip_n <= 8.2, q.grip_n
+    assert math.isclose(w.release["energy_j"], w0.release["energy_j"], rel_tol=0.01)
+    assert math.isclose(w.release["displacement_m"], w0.release["displacement_m"], rel_tol=0.08), (
+        w.release["displacement_m"],
+        w0.release["displacement_m"],
+    )
+    assert abs(w.release["kinetic_share"] - w0.release["kinetic_share"]) < 0.05
 
 
 def test_cost_per_pluck(string30):

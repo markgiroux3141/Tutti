@@ -52,15 +52,17 @@ the slipping time, the polarization) emerge; they are checked against Chadefaux 
 ranges in ``tests/strings/test_harp_finger.py``.
 
 **Placing** (``Gesture.place_s``, the score's choice; 0: none): the finger is set on the string
-before the pull, as harpists place, and a ringing string stops under it. The string pressed into
-the pad, the skin's loss (``Pad.skin_r_n_s_m``) acts on the patch's velocity, fading in over
-``place_ramp_s`` as the pulp takes the string; solved exactly on the string's modes with the
-damper's full matrix (it pins the treble, where it exceeds the string's 2 Z0, and damps the bass),
-then the gesture starts from what is left. A silent string is unchanged (the window only starts
-earlier). The contact model alone could not place: a ringing string's swing (+-0.6 mm on G4)
-bounces off the one-sided pad, and every bounce is a click (+26 dB re the note's attack above
-4 kHz; reports/strings/harp/damp/README.md); placing as a loss adds nothing audible, as RWC's
-real damps (the same README).
+before the pull, as harpists place, and a ringing string dies under it. The pulp taking the string
+is a loss on the patch's velocity, ``Pad.place_z_frac`` of the string's 2 Z0, fading in (raised
+cosine) over ``place_ramp_s`` from the placing's start. It goes on through the approach and the
+pull (the finger stays on the string) and lets go over the turn, as the string starts to slide.
+Over ``place_s`` it is solved exactly on the string's modes with the damper's full matrix; in the
+gesture, semi-implicitly on the patch (the loss is a twentieth of the patch's impedance). A silent
+string is unchanged (the window only starts earlier). The contact model alone could not place: a
+ringing string's swing (+-0.6 mm on G4) bounces off the one-sided pad, and every bounce is a click
+(+26 dB re the note's attack above 4 kHz). The skin's whole loss (1 N s/m) placed stopped the
+string 10-20x faster than RWC's real damps (the "sudden, like MIDI" damp; the fit and the checks:
+reports/strings/harp/damp/README.md).
 
 **Skin noise** (the friction modulated by the fingerprint's ridges) is an option, off: not yet
 checked against the real precursor.
@@ -69,7 +71,7 @@ checked against the real precursor.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 from scipy.linalg import expm
@@ -100,6 +102,13 @@ class Pad:
     measured ~450 N/m at 0.6 N of push, stiffer with the push; harp grips are 2-8 N; Wang &
     Hayward 2007, J. Biomech. 40, cited by Chadefaux 2013, to source)."""
     mu: float = 0.97
+    place_z_frac: float = 0.05
+    """The placed finger's loss on a ringing string, a fraction of the string's 2 Z0 (the
+    impedance a point of it presents). design: fitted to RWC's staccato damps (the fall from -3 to
+    -10 dB with ``Gesture.place_ramp_s`` 100 ms: inside RWC's IQR on strings 17 / 24 / 30 / 38,
+    at its edge on 10, 3x fast on 3; reports/strings/harp/damp/README.md "The fall"). The skin's
+    1 N s/m (the pluck's press) stopped the string 10-20x too fast; a light placed finger takes
+    less, and less from a thin string, which sinks less into the pulp."""
     width_m: float = 0.02  # the contact along the string (Chadefaux et al. 2012 Sec. IV.A.5)
     tip_radius_m: float | None = None
     """The fingertip's rounded end past the slide, the radius of the circle the string goes round
@@ -139,10 +148,14 @@ class Gesture:
     place_s: float = 0.0
     """The finger rests on the string this long before the gesture (placing; 0: none), stopping a
     ringing string (``_place``). The score's choice (it moves the release later by as much)."""
-    place_ramp_s: float = 0.02
-    """The placing's loss fades in over this (the pulp taking the string; a step in the loss is a
-    force step R v, a click). provisional: model knowledge (the landing's ~10 ms to the pull's
-    ramp_s, 20 ms); checked against RWC's damps (reports/strings/harp/damp/README.md)."""
+    place_firm: float = 1.0
+    """The placing's pressure: its loss is this times ``Pad.place_z_frac``'s, up to the skin's
+    ``Pad.skin_r_n_s_m`` (a player presses the placing finger firmer when the music leaves less
+    time to settle the string). provisional: model knowledge (harp technique)."""
+    place_ramp_s: float = 0.1
+    """The placing's loss fades in over this from the placing's start, on into the gesture if it
+    is longer than ``place_s`` (the finger settling into the string; a step in the loss is a force
+    step R v, a click). design: fitted with ``Pad.place_z_frac`` to RWC's damps."""
 
 
 DYNAMICS = {
@@ -287,9 +300,17 @@ def play(
     v0 = np.zeros((2, sw.size)) if v0 is None else np.asarray(v0, float)
     decim = round(FS_SIM / fs_out)
     n_place, ef_place = 0, None
-    if g.place_s > 0.0:
+    r_place = place_loss(m, g, pad)
+    placed = g.place_s > 0.0 and bool(np.any(q0) or np.any(v0))
+    if placed:
         n_place = round(g.place_s * fs_out) * decim
-        q0, v0, ef_place = _place(m, sw, q0, v0, pad.skin_r_n_s_m, g.place_ramp_s, n_place, decim)
+        q0, v0, ef_place = _place(m, sw, q0, v0, r_place, g.place_ramp_s, n_place, decim)
+    elif g.place_s > 0.0:
+        n_place = round(g.place_s * fs_out) * decim
+        ef_place = np.zeros((2, n_place // decim + 1))
+    # the placed loss in the gesture: the patch's velocity response to a force held over a step
+    hv = -m.omega_d * hz.imag - m.sigma * hz.real
+    comp_v = float(np.sum(sw * hv))
     z = q0 - 1j * (v0 + m.sigma * q0) / m.omega_d  # (2, K)
     rng_ridge = None
     if g.ridge_noise > 0:
@@ -365,6 +386,16 @@ def play(
         y_t0 = ct * (b_t + m_h2 * float(free @ tan))
         # --- the string's free step
         z = z * e_step
+        if placed and phase < 3:
+            # the placed finger's loss, still fading in, letting go over the turn
+            lv = 0.5 - 0.5 * math.cos(math.pi * min((n_place * h + t) / g.place_ramp_s, 1.0))
+            if phase == 2:
+                lv *= 0.5 + 0.5 * math.cos(math.pi * min((t - t_turn) / g.turn_s, 1.0))
+            r = r_place * lv
+            if r > 0.0:
+                for p in (0, 1):
+                    vp = float(sw @ (-m.omega_d * z[p].imag - m.sigma * z[p].real))
+                    z[p] += hz * (-r * vp / (1.0 + r * comp_v))
         xf = np.array([float(sw @ z[0].real), float(sw @ z[1].real)])
         # --- the contact
         f_n = f_t = 0.0
@@ -519,6 +550,104 @@ def play(
 
 
 PLACE_LEVELS = 64  # the placing's loss is stepped through this many levels as it fades in
+LAND_TOL_M = 5.0e-6
+"""The string's swing at the patch (its envelope, either polarization) under which the gesture
+lands on it cleanly. design: probed (scratch place2_probe.py: G4 / C4 / B5 / C6 under it land at
+-13 to -23 dB re the attack above 4 kHz; at 0.02-0.07 mm the landing bounces, -12 to +10 dB)."""
+QUICK = {"stick_s": 0.03, "ramp_s": 0.01, "turn_s": 0.01}
+"""The quick gesture's pull: the contact ~54 ms, Chadefaux et al. 2012 Table II's shortest
+(56 ms), for repeats too fast for the full pull (its grip from ``quick_gesture``)."""
+
+
+def place_loss(m: hs.Modes, g: Gesture, pad: Pad = Pad()) -> float:
+    """The placed finger's loss (N s/m) at the gesture's pressure, capped at the skin's."""
+    s = m.string
+    gentle = pad.place_z_frac * 2.0 * math.sqrt(s.tension_n * s.mu)
+    return min(gentle * g.place_firm, max(gentle, pad.skin_r_n_s_m))
+
+
+def max_firm(m: hs.Modes, pad: Pad = Pad()) -> float:
+    """The firmest placing: the skin's whole loss (1 where the gentle loss is already more)."""
+    return max(1.0, pad.skin_r_n_s_m / place_loss(m, Gesture(), pad))
+
+
+_STEPS: dict = {}
+
+
+def _level_steps(m: hs.Modes, sw: np.ndarray, r_n_s_m: float) -> dict:
+    """The placing's exact one-step matrices per level, built on demand (cached per string,
+    contact and loss)."""
+    key = (m.string.label, m.f_hz.tobytes(), sw.tobytes(), r_n_s_m)
+    if key not in _STEPS:
+        if len(_STEPS) > 64:
+            _STEPS.clear()
+        _STEPS[key] = {}
+    return _STEPS[key]
+
+
+def _level_matrix(m: hs.Modes, sw: np.ndarray, r_n_s_m: float, lv: int, steps: dict):
+    if lv not in steps:
+        k = sw.size
+        mass = np.broadcast_to(np.asarray(m.modal_mass_kg, float), (k,))
+        a = np.zeros((2 * k, 2 * k))
+        a[:k, k:] = np.eye(k)
+        a[k:, :k] = -np.diag(m.omega**2)
+        a[k:, k:] = -np.diag(2.0 * m.sigma) - r_n_s_m * lv / PLACE_LEVELS * np.outer(sw / mass, sw)
+        steps[lv] = expm(a / FS_SIM)
+    return steps[lv]
+
+
+def settle_time(
+    m: hs.Modes,
+    q0: np.ndarray,
+    v0: np.ndarray,
+    g: Gesture,
+    pad: Pad = Pad(),
+    max_s: float = 1.0,
+    tol_m: float = LAND_TOL_M,
+) -> float | None:
+    """How long the finger, placed at ``g``'s pressure on the string in the state (q0, v0), takes
+    to bring its swing at the patch under ``tol_m`` (the clean landing); None if not within
+    ``max_s``. The player's estimate: the string on rigid ends, alone."""
+    s = m.string
+    pos = g.position if g.position is not None else plucking_position(s.label)
+    sw = m.spread_weights(pos * s.length_m, pad.width_m)
+    k = sw.size
+    r = place_loss(m, g, pad)
+    steps = _level_steps(m, sw, r)
+    x = np.vstack([np.asarray(q0, float).T, np.asarray(v0, float).T])
+    h = 1.0 / FS_SIM
+    check = int(0.5e-3 * FS_SIM)
+    for i in range(int(max_s * FS_SIM)):
+        if i % check == 0:
+            q, v = x[:k].T, x[k:].T
+            z = q - 1j * (v + m.sigma * q) / m.omega_d
+            if float(np.abs(z @ sw).max()) <= tol_m:
+                return i * h
+        frac = min((i + 0.5) * h / g.place_ramp_s, 1.0) if g.place_ramp_s > 0 else 1.0
+        lv = round((0.5 - 0.5 * math.cos(math.pi * frac)) * PLACE_LEVELS)
+        x = _level_matrix(m, sw, r, lv, steps) @ x
+    return None
+
+
+def quick_gesture(m: hs.Modes, g: Gesture, pad: Pad = Pad()) -> Gesture:
+    """``g`` with the quick pull (``QUICK``), its grip and slide bisected to keep ``g``'s release
+    energy: a player aims at the same loudness (a faster pull at the same grip is far louder: the
+    bone overshoots the grip within the turn). The slide goes with the grip (``DYNAMICS``'
+    mapping: 0.4 mm at 2 N plus 0.133 mm a newton)."""
+    e0 = play(m, g, pad).release["energy_j"]
+    lo, hi = 0.2, g.grip_n
+
+    def at(grip: float) -> Gesture:
+        return replace(g, **QUICK, grip_n=grip, slide_m=0.4e-3 + 0.133e-3 * (grip - 2.0))
+
+    for _ in range(14):
+        mid = 0.5 * (lo + hi)
+        if play(m, at(mid), pad).release["energy_j"] > e0:
+            hi = mid
+        else:
+            lo = mid
+    return at(0.5 * (lo + hi))
 
 
 def _place(
@@ -542,22 +671,13 @@ def _place(
     ef[:, 0] = [float(gain @ q0[0]), float(gain @ q0[1])]
     if not (np.any(q0) or np.any(v0)):
         return q0, v0, ef
-    mass = np.broadcast_to(np.asarray(m.modal_mass_kg, float), (k,))
-    a0 = np.zeros((2 * k, 2 * k))
-    a0[:k, k:] = np.eye(k)
-    a0[k:, :k] = -np.diag(m.omega**2)
-    a0[k:, k:] = -np.diag(2.0 * m.sigma)
-    damp = np.zeros((2 * k, 2 * k))
-    damp[k:, k:] = -np.outer(sw / mass, sw)
     h = 1.0 / FS_SIM
-    steps: dict = {}
+    steps = _level_steps(m, sw, r_n_s_m)
     x = np.vstack([q0.T, v0.T])  # (2K, 2): the polarizations as columns
     for i in range(n):
         frac = min((i + 0.5) * h / ramp_s, 1.0) if ramp_s > 0 else 1.0
         lv = round((0.5 - 0.5 * math.cos(math.pi * frac)) * PLACE_LEVELS)
-        if lv not in steps:
-            steps[lv] = expm((a0 + r_n_s_m * lv / PLACE_LEVELS * damp) * h)
-        x = steps[lv] @ x
+        x = _level_matrix(m, sw, r_n_s_m, lv, steps) @ x
         if (i + 1) % decim == 0:
             ef[:, (i + 1) // decim] = gain @ x[:k]
     return x[:k].T.copy(), x[k:].T.copy(), ef

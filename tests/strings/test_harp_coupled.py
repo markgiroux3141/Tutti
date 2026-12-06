@@ -260,6 +260,26 @@ def test_pedal_discs_shorten_at_the_same_tension():
         flat.with_pedals({"H": hc.NATURAL})
 
 
+def test_two_releases_inside_one_sample():
+    """Two notes released less than a sample apart while another rings (the K. 299 render's
+    crash: two notes on one beat, placed, released microseconds apart): the empty piece between
+    them renders nothing, with the axial force on (it indexed the piece's first sample)."""
+    from tutti.strings.harp import finger as hf
+
+    g = hf.DYNAMICS["mf"]
+    w = {
+        lab: hf.play(hc._string_modes(hc.HARP_TUNING, lab), g, fs_out=48_000.0).seconds
+        for lab in ("11", "12")
+    }
+    events = [
+        hc.FingerAt(0.0, "10", g),
+        hc.FingerAt(0.40001 - w["11"], "11", g),  # both release inside sample 19201
+        hc.FingerAt(0.400015 - w["12"], "12", g),
+    ]
+    perf = hc.perform(events, 0.6, only=frozenset({"10", "11", "12"}), loud=None)
+    assert np.all(np.isfinite(perf.forces))
+
+
 def test_a_string_played_again_inside_its_loud_window():
     """The loud window ends before the string's next gesture starts (the finger takes the string),
     and a gesture that starts before the last one's release is refused."""

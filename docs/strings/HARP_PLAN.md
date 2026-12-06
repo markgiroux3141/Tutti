@@ -6,6 +6,25 @@ coupled harp), HP4's radiation, the string and finger depth pass, the release pa
 shell (an option, off) are built; the reference audio is analysed**
 on the branch `pedal-harp` (worktree `../Tutti-pedal-harp`): see "Status" just below.
 
+## Status (2026-12-06, evening: placing late and gently; the G5 handovers)
+
+The user heard the first placing as "very sudden ... like midi" and asked for the G5s to be played
+and for more accurate technique (reports/strings/harp/damp/README.md, "Second pass").
+
+- **Measured:** the skin's whole loss stopped the gut strings 10-20x faster than RWC's real damps
+  (−3 to −20 dB in 2-12 ms against 66-178 ms).
+- **Built:**
+  - the placed finger's loss is 0.05 of the string's 2 Z0, fading in over 100 ms
+    (`Pad.place_z_frac`, fitted to RWC's fall: 4 of 6 registers inside the IQR). It goes on
+    through the pull and lets go at the turn;
+  - `finger.settle_time`: the player places until the swing under the finger is below 5 µm (the
+    clean landing), as late as the gap allows, firmer only when short of time (`place_firm`);
+  - the quick pull (`finger.QUICK`, `quick_gesture`): a 54 ms contact, Chadefaux's shortest;
+  - the handover for repeats too fast for one finger. Both G5s are played; nothing is merged.
+- **The plan:** the old notes ring a median of 71 % of the gap (40 % before).
+- **Open:** HP6 hand damping; the top register's fall 2-3x fast; the handover's brief octave
+  harmonic (physical, by ear); the provisional rules.
+
 ## Status (2026-12-06, later: the first piece, K. 299; pedals as discs; placing)
 
 Read `reports/strings/harp/damp/README.md`.

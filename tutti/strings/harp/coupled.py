@@ -795,6 +795,8 @@ def _render(c: Coupled, amp, t0, t1, t, fs, forces, ax, hist: dict | None = None
     sel = np.zeros(t.size, dtype=bool)
     sel[sample_at(t0, fs) : sample_at(t1, fs)] = True
     tt = t[sel] - t0
+    if tt.size == 0:  # two events inside one sample: nothing to render between them
+        return
     big = np.max(np.abs(amp))
     act = np.nonzero(np.abs(amp) > 1e-7 * big)[0]
     q = c.end_force()[:, act].tocsr()
