@@ -44,7 +44,7 @@ one pedal setting (all natural).
 
 | file | what | the user's verdict |
 |---|---|---|
-| `pieces/k299_entry.wav` | the default rules above | (rendered at the end of the session) |
+| `pieces/k299_entry.wav` | the default rules above (rendered last; 12 sudden rises away from the notes, the placed-only take had 16) | not heard yet |
 | `pieces/k299_entry_flick.wav` | every replay a soft flick | "a good experiment"; the technique has a place |
 | `pieces/k299_entry_flick14.wav` | every replay from string 14 up a soft flick | |
 | `pieces/k299_entry_bars58-60.wav` | the placing's second pass, the bar first heard | |
@@ -136,7 +136,7 @@ flick where a high note repeats too fast to damp, a handover below string 14.
 ## Open from this session
 
 - **Landing ticks.** A placed quick pull ticks 45-57 ms before its release, at −20 to −30 dB re
-  the passage's loudest attack (16 in the default take). The landing on what is left of the
+  the passage's loudest attack (12 in the default take). The landing on what is left of the
   swing; from rest the same gesture ticks −30 to −36 dB under its own attack on string 19, the
   full pull too. Not judged by ear yet.
 - **The top register's damp** falls 2-3x faster than RWC's (rooms not separated).
