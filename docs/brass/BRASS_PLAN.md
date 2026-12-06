@@ -169,6 +169,8 @@ amplitude.
 
 ### BR8. More brass on the same engine
 
+Planned in detail in [TROMBONE_HORN_PLAN.md](TROMBONE_HORN_PLAN.md) (2026-12-06).
+
 - **The trombone first:** OpenWInD has a measured trombone bore, Matteoli's lip values are a bass
   trombone's, and the slide is a continuous length (a moving junction: the glissando and the
   slide's own timing between positions). No valves needed, and BR7 matters most here.

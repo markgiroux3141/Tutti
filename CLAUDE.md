@@ -64,8 +64,8 @@ built there and imported; the instruments are maintained only here.
   (`scripts/strings/harp_mozart_k299.py`). The player is parked by the user:
   docs/strings/HARP_PLAYER_PLAN.md (next: fingers and hands, hand damping, pedal changes);
   the tone's open calls in docs/strings/HARP_PLAN.md.
-- **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
-  bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
+- **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
+  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), a bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 
 ## Commands
 
