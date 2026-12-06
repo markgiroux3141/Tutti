@@ -44,6 +44,11 @@ beat; the lengths (a slur's last note 70 %, staccato 45 %, unmarked notes 80-88 
 
 ## Checked: a pitch track over every note longer than 80 ms (the mouthpiece, YIN)
 
+**2026-12-06: re-rendered with the fingers' soft landing** (`tutti/woodwind/fingers.py`; docs/woodwind/WOODWIND_PLAN.md
+"The fingers' clicks"): the holes seal over 0.5 ms instead of in a corner, so slurred closings no longer click
+(II b1-8 take 2: 6 -> 0). Every take still in tune (328 of 328 per take set; the `_flat` and taper takes too), 0
+notes faulted by the audit. The `AB_*` files predate it. The clicks left are the tongued attacks, an open item.
+
 **2026-12-03 (third session): re-rendered on today's clarinet** (Dalmont's embouchure, the reed rolling onto
 the lay, the players' pascals; docs/woodwind/CLARINET_DEPTH_PLAN.md), with the two new passages: every take of all six
 passages in tune (328 of 328 per take set, the `_flat` takes too), and since today also the whole-note audit

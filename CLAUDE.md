@@ -15,9 +15,10 @@ built there and imported; the instruments are maintained only here.
 ## Where things stand (2026-12-04)
 
 - **Clarinet** (`tutti/woodwind/clarinet.py`): the designed Y250 (four switched register vents)
-  with Dalmont's embouchure, the lay's roll and players' pressures; K. 622 508 of 508 in tune.
-  Open: the squeak's player fix, written B4's vent, the breath taper by ear
-  (docs/woodwind/CLARINET_DEPTH_PLAN.md).
+  with Dalmont's embouchure, the lay's roll and players' pressures, the holes sealing softly
+  (`fingers.py`: no finger clicks); K. 622 508 of 508 in tune. Open: the squeak's player fix,
+  written B4's vent, the breath taper by ear (docs/woodwind/CLARINET_DEPTH_PLAN.md); the tongued
+  attacks' click (WOODWIND_PLAN.md "The fingers' clicks").
 - **Oboe** (`oboe_design.main_oboe()`, `config/woodwind/oboe.json`): the designed oboe with
   per-note reed openings (Option 1). **Dynamics: the lip law** (2026-12-06, the user's priority, heard
   and made the default; `Oboe.lip_law`, docs/woodwind/OBOE_DYNAMICS_PLAN.md D1-D2): under mf the dynamic

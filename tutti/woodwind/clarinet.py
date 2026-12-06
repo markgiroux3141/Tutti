@@ -71,6 +71,7 @@ from tutti.woodwind.air import (  # noqa: F401  (re-exported)
 from tutti.woodwind.air import perform as _perform
 from tutti.woodwind.air import simulate as _simulate
 from tutti.woodwind.chalumeau import source_key
+from tutti.woodwind.fingers import land_softly
 
 CACHE = Path(__file__).resolve().parents[2] / "cache" / "woodwind"
 SOURCE = "web: https://arxiv.org/abs/1101.4742 (Moers & Kergomard 2011, Appendix A, Table 1)"
@@ -790,7 +791,7 @@ def perform(
         ctl = breath_release(ctl, events, seconds, list(releases))
     elif releases != "tongue":
         raise ValueError(f"unknown releases {releases!r}")
-    return ctl
+    return land_softly(ctl)  # the covers seal over SEAL_S: no click at a closing (fingers.py)
 
 
 def blow(

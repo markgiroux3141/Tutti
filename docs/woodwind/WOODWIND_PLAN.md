@@ -2021,6 +2021,54 @@ engines changed). Found:
   opening in the closed loop (the god puppet made an instrument), aiming at a realistic K. 314; the physical reed
   after, with its behaviour as the specification. [OBOE_BEHAVIOUR_HANDOFF.md](OBOE_BEHAVIOUR_HANDOFF.md).
 
+## The fingers' clicks (2026-12-06, the user: real clarinettists' fingers are silent, ours audible)
+
+**Adopted for the clarinet** (`tutti/woodwind/fingers.py`, called by `clarinet.perform`;
+`tests/woodwind/test_fingers.py`). The probes were scratch scripts; their numbers are here and in
+`fingers.py`.
+
+- **Against real players.** Sharp 6-16 kHz transients (>= 15 dB over the local median, 2 ms
+  windows), per 10 s:
+  - our K. 622 takes, dry: 7.6 (II b1-8) and 27 (III b0-8);
+  - five URMP solo clarinet tracks: 0.2-0.9.
+
+  Through the EMT 140 plate ours read 0: the room hides them, but they are the model's.
+- **Where they are.** A chalumeau slur up and down clicked at every closing (the way down,
+  +17 to +25 dB, 10-15 ms after the key) and at no opening.
+  - Ideal fingers (0.3 ms) clicked at every change, +20 to +49 dB.
+  - The click is the bore's answer to the hole's area falling to zero in about 1 ms with a corner:
+    `air.perform`'s finger speeds up into the hole, and the curtain only shrinks in the last
+    millimetres. The wave runs between the hole and the mouthpiece and leaves mostly by the bell.
+- **What it isn't:**
+  - the flute's cause, the pad gap's viscous resistance (`jet.PAD_GAP_VISCOUS`): no change with the
+    clarinet's reed. A first probe seemed to fix it, but it ran on `air`'s generic reed by mistake
+    (copied outside `clarinet.air_reed`), which is also why that take sounded brighter and buzzy;
+  - the reed's roll onto the lay. Without it the clicks read gone, but their absolute level is
+    unchanged: the roll darkens the note by 16 dB at 6-16 kHz, which is what exposes them. The
+    reed never touches the lay in the slur.
+- **The soft landing.** Each hole's open area passes through a critically damped second-order
+  low-pass (`SEAL_S` 0.5 ms; provisional: a fingertip or pad sealing gradually):
+  - the slur's closings fell from -41..-35 dB to -58..-55, the note's own floor being -60;
+  - the tone bands stayed within 0.5 dB below 8 kHz;
+  - 0.5, 1, 2 and 4 ms all worked; the user chose 0.5 ms by ear;
+  - a held fingering is untouched bit for bit, so the tuning refit reproduced `mp_short_m`
+    exactly.
+- **K. 622 re-rendered:** every take still in tune (the main takes 328 of 328 per take set, the
+  taper and `_flat` takes too), 0 notes faulted by the audit. II b1-8 take 2: clicks at slurred
+  changes 6 -> 0.
+- **Open: the tongued attacks click too.** The 10 events left in II b1-8 take 2 are all tongued
+  starts, +29-30 dB, about 7 ms before the note. The flute had the same, and fixed it with the
+  tongue closing over 4 ms (FLUTE_PLAN.md item 9).
+- **The oboe: tried, not adopted** (the user's call).
+  - What it gained, K. 314 b82-90: clicks at slurs 6 -> 0, at tongued changes 39 -> 14. Most of
+    that came from the octave vents.
+  - What it broke: bar 83's F#5 (slurred from D6, the design's weakest note) went "lost" in both
+    takes.
+  - The variants tried: closings only, or 0.25 ms, broke it too. Keyed vents (radius under
+    1.5 mm) left hard kept it, but kept most of the tongued changes' clicks (32).
+  - Its releases (the tongue stopping the reed) read as many events as before (31-56 per take),
+    a separate open item.
+
 ## Queued (the user's, 2026-11-29)
 
 The flute is its own plan since 2026-12-01: [FLUTE_PLAN.md](FLUTE_PLAN.md) (`jet.py`, `flute.py`).
