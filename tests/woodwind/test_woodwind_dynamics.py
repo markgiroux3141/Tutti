@@ -98,7 +98,10 @@ def test_the_oboes_embouchure_reaches_the_ff_cell_inside_a_crescendo():
 
 
 def test_the_pp_embouchure_blends_into_mf_up_to_mp():
-    geo = od.main_oboe()
+    from dataclasses import replace
+
+    # the cells and the settle play with the lip law off
+    geo = replace(od.main_oboe(), lip_law=None)
     m, f_pp, pm_pp = geo.pp_slots[0]
     f_mf, pm_mf = geo.embouchure(m), geo.lip_pressure(m)
     assert od.pp_share(0.0) == 1.0 and od.pp_share(od.PP_VEL) == 1.0 and od.pp_share(1 / 3) == 0.0
@@ -145,7 +148,8 @@ def test_a_settled_note_unsettles_in_a_crescendo_to_ff():
     embouchure set is today's."""
     from dataclasses import replace
 
-    base = od.main_oboe()
+    # the cells and the settle play with the lip law off
+    base = replace(od.main_oboe(), lip_law=None)
     assert "k_s_pa_m2" not in dy.oboe_embouchure(base)
     m = ob.midi_of("E4")
     x = (1.5, 0.8, 4.0, 1.25)

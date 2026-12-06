@@ -20,6 +20,12 @@ are Fable's answers.
   the open question, why real oboes are darker, is with Fable
   ([HANDOFF_OBOE_DARKNESS.md](fable/HANDOFF_OBOE_DARKNESS.md),
   [findings](fable/OBOE_DARKNESS_FINDINGS.md)).
+- [OBOE_REED_RESPONSE_PLAN.md](woodwind/OBOE_REED_RESPONSE_PLAN.md): the real reed's measured response
+  as the target (R0-R2, every option negative).
+- [OBOE_DYNAMICS_PLAN.md](woodwind/OBOE_DYNAMICS_PLAN.md): the lip law (the dynamic as the reed's
+  opening under the lips, the default), K. 314's phrasing on it, the half-hole at 0.5 mm (D0-D3).
+- [OBOE_BRIGHTNESS_PLAN.md](woodwind/OBOE_BRIGHTNESS_PLAN.md): the one flaw left by ear, parked
+  (a pinched mf first).
 - [REED_MOUTH_DEEP_PLAN.md](woodwind/REED_MOUTH_DEEP_PLAN.md): a spike, the double reed and the
   mouth simulated in depth (cane shells, the flow through the closing gap, water, lips, mouth).
 - [LISTENING_PLAYER_HANDOFF.md](woodwind/LISTENING_PLAYER_HANDOFF.md),

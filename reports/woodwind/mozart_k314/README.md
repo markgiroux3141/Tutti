@@ -14,14 +14,17 @@ the trills' upper-note start and their turn where none is written, short grace n
 beat, the eighth-note appoggiatura taking half its note, and the hairpins on the long notes
 (below).
 
-**Dynamics within a note** (since 2026-12-01, `tutti/woodwind/dynamics.py`): every note
-follows the phrase arc while it sounds, and the long notes carry hairpins (marks in the
-script's score): the entrance's held C6 a crescendo over its four bars (velocity 0.45 to 0.85),
-a messa di voce on the tied G5 of bars 37-38 and on bar 88's E5, the phrase ends dying away
-(bar 38's G5, bar 47's C5), a crescendo up to bar 83's D6. An fp is now a forte held 40 ms
-that falls to the piano over 120 ms. The breath and the embouchure (the pp / mf / ff cells and
-lips, blended) follow the dynamic, except D4 and C#4, whose lips hold
-(`../swells/README.md`).
+**Dynamics within a note** (since 2026-12-01, `tutti/woodwind/dynamics.py`; the lip law since
+2026-12-06, `docs/woodwind/OBOE_DYNAMICS_PLAN.md` D2): every note follows the phrase arc while it
+sounds (velocity 0.12-0.68: on the lip law most of the dB lie below 0.3), and the long notes carry
+hairpins (marks in the script's score): the entrance's held C6 a crescendo over its four bars
+(0.12 to 0.80), a messa di voce on the tied G5 of bars 37-38 and on bar 88's E5, the phrase ends
+dying away (bar 38's G5, bar 47's C5, to 0.05), a crescendo up to bar 83's D6. Not printed,
+added as Classical phrasing: a two-note slur's second note a sigh; an unmarked long note (0.6 s
+and more) a gentle messa di voce; every long messa di voce grown from piano (0.20 under its arc).
+An fp is a forte held 40 ms that falls to the piano over 120 ms. Below mf the lips make the
+dynamic (the reed's opening and their loading on it, at Ob1's breath); from mf up the ff cell
+blends in.
 
 **How it is played:**
 - A slur: the next key goes down before the last comes up; the breath carries on, and only
@@ -40,8 +43,6 @@ lips, blended) follow the dynamic, except D4 and C#4, whose lips hold
 | `k314_b32-47.wav` (+ `_take2`) | 32-47 | the solo's entrance: the trill, the run, C6 held four bars swelling with vibrato, the turn up to D6, then the first phrase |
 | `k314_b39-47.wav` (+ `_take2`) | 39-47 | the first phrase alone |
 | `k314_b82-90.wav` (+ `_take2`) | 82-90 | the second solo's climb: D6 in bars 83, 85 (twice) and 90 (fp), staccato triplets |
-| `k314_b32-47_breath.wav`, `k314_b82-90_breath.wav` | | the dynamics with the breath alone (the lips stay where each note began) |
-| `k314_b32-47_flat.wav`, `k314_b82-90_flat.wav` | | no dynamics within notes: each note at the velocity it starts with (as before 2026-12-01, without the old messa di voce) |
 | `long_notes_vibrato.wav` | | G4, C5, C6 held 2 s each: plain, then with vibrato |
 
 The two takes of each passage differ in the fingers' timing.
@@ -71,3 +72,16 @@ dynamics add no cracks. **What they change is small.** The held C6's crescendo m
 37-38 swells brighter than flat (spectral centroid ~1090 Hz against ~960 at its middle); the
 fp's piano is ~1 dB under the flat take's. The oboe's level hardly follows its dynamics
 (2.5 dB pp to ff, a real oboe ~13 dB): docs/woodwind/WOODWIND_PLAN.md "Dynamics within a note".
+
+**Re-rendered 2026-12-06 with the lip law** (`docs/woodwind/OBOE_DYNAMICS_PLAN.md` D2). The held notes
+now swell: inside the note the level moves 3.3-3.8 dB on the messa di voce (G5 b37, C5 b82, E5 b88;
+0.7-1.3 dB with the law off), and the entrance C6 rises about 7 dB over its crescendo (3 with the law
+off). Screened by `tutti/woodwind/audit.py` per note: no breaks in any take; bar 83's F#5 speaks
+now. The describer reads vibrato as "warble", so the held notes' flags are the vibrato. A tongued
+soft note starts on the mf opening, its first ~0.4 s a few dB over its dynamic. The breath / flat
+comparisons are gone (they compared the old player's modes).
+
+**Re-rendered 2026-12-06 with the half-hole's perforation at 0.5 mm** (Table IV's; the design had
+0.34 mm; `docs/woodwind/OBOE_DYNAMICS_PLAN.md` D3): the short D5s (bar 32's trill start, bars 41-43,
+82, 88, 90) no longer squeak from the octave below; nothing new broke.
+

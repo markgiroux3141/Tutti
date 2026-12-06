@@ -68,6 +68,16 @@ The closing's physics (docs/woodwind/OBOE_CLOSING_HANDOFF.md C3; scripts/woodwin
   the bare S0 3.37 mm^2, stiffness 29.7 k_s). ``sdr:share,pfac``: the same relative to the
   lipped cell, share x S0 closing at pfac x p_M (the measured closure: 0.078, 2.31).
   Ramped by ``@t0-t1``.
+- ``pw:beta`` (D1 of docs/woodwind/OBOE_DYNAMICS_PLAN.md): the power-law stiffness of Almeida,
+  Vergez, Causse & Rodet 2004 (ISMA Nara, Eq. 8: dp = 2.85e5 |z - H|^0.4, the flow blocked, the
+  loading branch), closing at the cell's p_M: below rest the restoring force is w_r^2 S0 x^beta,
+  x = 1 - S / S0, so statically 1 - S / S0 = (dp / p_M)^(1 / beta) (stiff near rest, softer
+  toward closure: the opposite shape to ``kp``). Linear under x = 0.02 (numerics: finite
+  stiffness at rest, x 10.5 at beta 0.4). Ramped by ``@t0-t1``.
+- ``cp:x``: the staple's pressure recovery ``double_reed.C_P`` (0.8) set to x; the 2004 paper's
+  Psi = -2 (pr = p + rho / 2 Psi (q / S_ra)^2, fitted to its quasi-static characteristic) is
+  ``cp:2`` if S_ra is the constriction's S_c (4 mm^2; Psi = -C_P (S_ra / S_c)^2, provisional
+  mapping: the paper's S_ra is an average over the reed). Not ramped.
 - ``kp:kappa`` (c): the measured closing law as the reed's stiffness. Grothe (bassoon reed,
   optical, every embouchure; reports/woodwind/oboe/closing/C2_inventory.md) measured
   S = S0 (1 - dp / p_M)^kappa, kappa 1.5 +- 0.05; Almeida 2007 Fig. 13 fits 1.36-2.11. Below rest
@@ -75,6 +85,31 @@ The closing's physics (docs/woodwind/OBOE_CLOSING_HANDOFF.md C3; scripts/woodwin
   law is exactly that; its stiffness grows without bound toward closure (the blades meeting from
   the corners). S / S0 floors at 1e-3 in the power (numerics: the stiffness stays finite; the
   contact at 0 as today). Ramped by ``@t0-t1``.
+
+The reed's lag (docs/woodwind/OBOE_REED_RESPONSE_PLAN.md R2;
+scripts/woodwind/oboe_reed_response.py):
+
+- ``ve:k0[,a1,tau1_ms,a2,tau2_ms,...]``: a viscoelastic reed, the generalized Maxwell (Zener)
+  solid in area units. The static spring w_r^2 (S - S0) x k0, plus branches w_r^2 a_j (S - z_j)
+  with z_j' = (S - z_j) / tau_j: at DC (relaxed) the stiffness is k0 (the static law closes at
+  k0 x p_M), in the band k0 + sum a_j, and between them the opening lags the drop (the real
+  reed's 15-35 deg, ``oboe_behaviour.py response``). The resonance's mass and the drive
+  (w_r^2 / k_s) are the cell's. z_j start at the reed's rest and follow S (exact first-order
+  steps). Ramped by ``@t0-t1``. Sizes: ``design: fitted to R0`` (``oboe_reed_response.py
+  design``); the loss itself is the lips' tissue and the wet cane's (sources in the plan).
+
+The register's probes (the plan's "After R2"; scripts/woodwind/oboe_register.py):
+
+- ``hr:x``: the open holes' radiation resistance x (the parallel R = rho c / A of each hole's
+  radiation, with its outer end correction's mass): x < 1 radiates more above the cutoff, a
+  stand-in for the lattice's external interaction a 1D model leaves out (Lefebvre, Scavone &
+  Kergomard 2013: 3-7 dB above the cutoff). Not ramped. Closed holes don't radiate (A ~ 0).
+- ``tr:1[,vowel]``: the player's airway in series with the reed (``tutti/woodwind/tract.py``:
+  Fritz & Wolfe 2005's model, Story 2018's adult male tract for /ɔ/; the clarinettists' measured
+  tract, provisional for an oboist). The lungs hold the mean mouth pressure, so it adds only the
+  acoustic load; ``out["mouth"]`` the mouth's pressure.
+- ``hf:x`` / ``hf:x150,x700,x3000``: the walls' loss terms per corner x (``air.loss_terms``;
+  one value: the 3 kHz corner only, a loss mostly above ~1.5 kHz). Not ramped.
 """
 
 from __future__ import annotations
@@ -148,6 +183,19 @@ HOOKS_OFF = {
     "SDR_SHARE": 0.0,  # (c') the sides relative to the cell: x S0 (0: off)
     "SDR_PFAC": 1.0,  # their closing pressure x p_M
     "KP_K": 1.0,  # (c) the closing law's exponent as a stiffness (1: off)
+    # the 2004 paper's power-law stiffness (docs/woodwind/OBOE_DYNAMICS_PLAN.md D1): 0 = off
+    "PW_B": 0.0,
+    # the viscoelastic reed (docs/woodwind/OBOE_REED_RESPONSE_PLAN.md R2): the static spring x VE_K0
+    # plus relaxation branches VE_A[j] (x the spring) with times VE_TAU[j] (s); () and 1: off
+    "VE_K0": 1.0,
+    "VE_A": (),
+    "VE_TAU": (),
+    # the register's probes (docs/woodwind/OBOE_REED_RESPONSE_PLAN.md "After R2"): the open holes'
+    # radiation resistance x HR_X, the walls' loss terms x HF_X per corner (LOSS_CORNERS_HZ order)
+    "HR_X": 1.0,
+    "HF_X": (1.0, 1.0, 1.0),
+    # the player's airway (tutti/woodwind/tract.py, Fritz & Wolfe 2005's model): None = off
+    "TRACT": None,
 }
 
 
@@ -214,7 +262,7 @@ _SOLVE_NEW = NL.join([
     "                cc = d + RHO * jl * v_jet / dt",
     "                g_ = max(1.0 - inv_sc2 * se * se, RECOVERY_FLOOR) if cc > 0 else 1.0",
     "                aa = 0.5 * RHO * g_",
-    "                bb = RHO * jl / dt + (kp0 + rv) * se",
+    "                bb = RHO * jl / dt + (kp0 + rv + kpm_) * se",
     "                v_jet = math.copysign("
     "2 * abs(cc) / (bb + math.sqrt(bb * bb + 4 * aa * abs(cc))), cc)",
     "                qr = se * v_jet",
@@ -227,7 +275,7 @@ _SOLVE_NEW = NL.join([
     "            inv_s2 = 1.0 / (se * se)",
     "            gq = max(inv_s2 - inv_sc2, RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2",
     "            aa = 0.5 * RHO * gq",
-    "            kk = kp0 + rv",
+    "            kk = kp0 + rv + kpm_",
     "            qr = math.copysign("
     "2 * abs(d) / (kk + math.sqrt(kk * kk + 4 * aa * abs(d))), d)",
     "            dpc = 0.5 * RHO * qr * abs(qr) * inv_s2 + VISC_SHARE * rv * qr",
@@ -235,6 +283,57 @@ _SOLVE_NEW = NL.join([
     "            qr = 0.0",
     "            dpc = d",
 ]) + NL  # fmt: skip
+
+
+_REED_LINE = "        # The reed, from the constriction's pressure difference at step i." + NL
+# The player's airway (the hook ``tr``): air.simulate's tract, line for line, at the oboe's reed.
+_TR_SETUP = """    if TRACT is not None:  # the airway: the bore's scheme on its areas
+        at = np.asarray(TRACT.area_m2)
+        nt = at.size
+        vol_t = at * dx
+        vol_t[0] /= 2
+        vol_t[-1] /= 2
+        kpt = dt * RHO * C * C / vol_t
+        at_half = 0.5 * (at[1:] + at[:-1])
+        scale_t = LOSS_REF_RADIUS_M / np.sqrt(at_half / math.pi)
+        a0_t = COURANT * alpha0 * dx * scale_t
+        c0_t = (1 - a0_t) / (1 + a0_t)
+        c1_t = COURANT / (RHO * C / at_half * (1 + a0_t))
+        c2_t = 2 * COURANT * dx * alpha_k[:, None] * scale_t[None, :] / (1 + a0_t)[None, :]
+        wm_t, wr_t, wk_t = tract_wall_constants()
+        wall_a = tract_wall_area(TRACT)
+        k_hold = 1 - math.exp(-2 * math.pi * TRACT.hold_hz * dt)
+        pt = np.zeros(nt)
+        qt = np.zeros(nt - 1)
+        mt = np.zeros((len(LOSS_CORNERS_HZ), nt - 1))
+        wv = np.zeros(nt)
+        wy = np.zeros(nt)
+        ug = ug_lp = 0.0
+    kpm_ = 0.0
+    out_mouth = np.zeros(ctl.mouth_pa.size)
+"""
+_TR_STEP = """        if TRACT is not None:  # the airway's flows and walls at step i
+            dqt = qt - mt
+            mt += km * dqt
+            qt *= c0_t
+            qt -= c1_t * (pt[1:] - pt[:-1])
+            qt -= (c2_t * dqt).sum(axis=0)
+            ug = (TRACT.glottis_l * ug / dt + pm_arr[i] - pt[0] + TRACT.glottis_r * ug_lp) / (
+                TRACT.glottis_l / dt + TRACT.glottis_r)
+            ug_lp += k_hold * (ug - ug_lp)
+            wv = (wv + dt / wm_t * (pt - wk_t * wy)) / (1 + dt * wr_t / wm_t)
+            wy += dt * wv
+            u_wall = wall_a * wv
+"""
+_TR_MOUTH = """        if TRACT is not None:  # the mouth node loses the reed's flow, implicit too
+            pt[0] += kpt[0] * (ug - qt[0] - u_wall[0])
+            pt[1:-1] -= kpt[1:-1] * (qt[1:] - qt[:-1] + u_wall[1:-1])
+            base_m = pt[-1] + kpt[-1] * (qt[-1] - u_wall[-1])
+            kpm_ = kpt[-1]
+            d = base_m - base
+        else:
+            d = pm - base
+"""
 
 
 def edge_src() -> str:
@@ -263,7 +362,24 @@ def edge_src() -> str:
          + "        if KP_K != 1.0 and s < s0_tip:" + NL
          + "            sr_ = max(s / s0_tip, 1e-3)" + NL
          + "            force += rf * w2 * ((s - s0_tip) + s0_tip * (1.0 - sr_ ** (1.0 / KP_K)))"
-         + NL),
+         + NL
+         + "        if PW_B > 0.0 and s < s0_tip:" + NL
+         + "            x_ = 1.0 - s / s0_tip" + NL
+         + "            g_ = x_**PW_B if x_ > 0.02 else 0.02**PW_B * x_ / 0.02" + NL
+         + "            force += rf * w2 * ((s - s0_tip) + s0_tip * g_)" + NL
+         + "        if VE_K0 != 1.0:" + NL
+         + "            force += rf * w2 * (1.0 - VE_K0) * (s - s0_tip)" + NL
+         + "        for j_ in range(ve_n):" + NL
+         + "            force -= rf * w2 * VE_A[j_] * (s - ve_z[j_])" + NL),
+        ("        s_prev, s = s, s_new" + NL,
+         "        s_prev, s = s, s_new" + NL
+         + "        for j_ in range(ve_n):" + NL
+         + "            ve_z[j_] += ve_c[j_] * (s - ve_z[j_])" + NL),
+        ("    s = s_prev = float(s0_arr[0]) * (1.0 - SIDE_SHARE)" + NL,
+         "    s = s_prev = float(s0_arr[0]) * (1.0 - SIDE_SHARE)" + NL
+         + "    ve_n = len(VE_A)" + NL
+         + "    ve_z = [s] * ve_n" + NL
+         + "    ve_c = [1.0 - math.exp(-dt / t_) for t_ in VE_TAU]" + NL),
         ("        if s < 0:" + NL + "            force -= w2_c * s" + NL
          + "            g += g_c" + NL,
          "        if s < 0 and NO_WALL == 0:" + NL + "            force -= w2_c * s" + NL
@@ -330,7 +446,21 @@ def edge_src() -> str:
          + "        p[0] = base + kp0 * qr" + NL),
         ("    out_s = np.zeros(n)" + NL, "    out_s = np.zeros(n)" + NL
          + "    out_air = np.zeros(n)" + NL),
-        ('"reed": out_s, "flow": out_q}', '"reed": out_s, "flow": out_q, "air": out_air}'),
+        ('"reed": out_s, "flow": out_q}',
+         '"reed": out_s, "flow": out_q, "air": out_air, "mouth": out_mouth}'),
+        ("    g_rad = 1.0 / (ah / (RHO * C) + dt / l_out)" + NL,
+         "    g_rad = 1.0 / (ah / (RHO * C * HR_X) + dt / l_out)" + NL),
+        ("    alpha0, alpha_k = loss_terms()" + NL,
+         "    alpha0, alpha_k = loss_terms()" + NL
+         + "    alpha_k = alpha_k * np.asarray(HF_X, dtype=float)" + NL),
+        ("    n = ctl.mouth_pa.size" + NL, _TR_SETUP + "    n = ctl.mouth_pa.size" + NL),
+        (_REED_LINE, _TR_STEP + _REED_LINE),
+        ("        d = pm - base" + NL, _TR_MOUTH),
+        ("        out_flow[i] = bell_out + u.sum()" + NL,
+         "        if TRACT is not None:" + NL
+         + "            pt[-1] = base_m - kpm_ * qr" + NL
+         + "            out_mouth[i] = pt[-1]" + NL
+         + "        out_flow[i] = bell_out + u.sum()" + NL),
         ("    scale = LOSS_REF_RADIUS_M / r_half" + NL,
          "    scale = LOSS_REF_RADIUS_M / r_half" + NL
          + "    if LX_F != 1.0:" + NL
@@ -353,7 +483,10 @@ def edge_simulate(bore, ctl, reed, hooks: dict, player=None) -> dict:
         _COMPILED = compile(edge_src(), "<edge simulate>", "exec")
     ns = dict(vars(dr))
     ns.update(HOOKS_OFF)
+    from tutti.woodwind import tract as tr_
+
     ns.update(SLIT_W_M=SLIT_W_M, WF_GAMMA=WF_GAMMA, WF_MU=WF_MU, WF_G=WF_G, air_opening=air_opening)
+    ns.update(tract_wall_constants=tr_.wall_constants, tract_wall_area=tr_.wall_area_m2)
     ns.update(hooks)
     exec(_COMPILED, ns)
     if player is None:
@@ -372,7 +505,7 @@ def parse_variant(name: str) -> tuple[dict, dict]:
         hooks["RAMP_T"] = (t0, t1)
     for part in name.split("+"):
         key, _, vals = part.partition(":")
-        v = [float(x) for x in vals.split(",")] if vals else []
+        v = [float(x) for x in vals.split(",")] if vals and key != "tr" else []
         if key == "lp":
             hooks["LP_TAU"] = v[0] * 1e-3
         elif key == "dp":
@@ -409,6 +542,27 @@ def parse_variant(name: str) -> tuple[dict, dict]:
             hooks["FA_SHARE"] = v[0]
         elif key == "kp":
             hooks["KP_K"] = v[0]
+        elif key == "pw":
+            hooks["PW_B"] = v[0]
+        elif key == "cp":  # the staple's recovery coefficient (double_reed.C_P, 0.8)
+            hooks["C_P"] = v[0]
+        elif key == "tr":
+            # tr:1 (Story's adult male tract for the vowel /ɔ/, as the clarinet's), tr:1,<vowel>
+            from tutti.woodwind import tract as tr_
+
+            hooks["TRACT"] = tr_.from_story(vals.split(",")[1] if "," in vals else "ɔ")
+        elif key == "hr":
+            hooks["HR_X"] = v[0]
+        elif key == "hf":
+            # hf:x (the 3 kHz corner) or hf:x150,x700,x3000
+            hooks["HF_X"] = (1.0, 1.0, v[0]) if len(v) == 1 else tuple(v)
+        elif key == "ve":
+            # ve:k0[,a1,tau1_ms,a2,tau2_ms,...]
+            hooks["VE_K0"] = v[0]
+            hooks["VE_A"] = tuple(v[1::2])
+            hooks["VE_TAU"] = tuple(x * 1e-3 for x in v[2::2])
+            if len(hooks["VE_A"]) != len(hooks["VE_TAU"]):
+                raise ValueError(f"ve wants k0 then (a, tau_ms) pairs: {name!r}")
         elif key == "an":
             hooks["AN_N"] = v[0]
         elif key == "sd":

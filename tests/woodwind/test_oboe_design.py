@@ -232,7 +232,8 @@ def test_the_settle_moves_from_the_tongue_and_returns_at_the_release():
     fits) and an empty settle untouched."""
     from tutti.woodwind import double_reed as dr
 
-    geo = od.main_oboe()
+    # the cells and the settle play with the lip law off
+    geo = replace(od.main_oboe(), lip_law=None)
     m = ob.midi_of("E4")
     x = (1.5, 0.8, 4.0, 1.25)
     sg = replace(geo, settle=((m, *x),))
@@ -259,13 +260,48 @@ def test_the_settle_moves_from_the_tongue_and_returns_at_the_release():
     assert sg.key() == geo.key()
 
 
+def test_the_lip_law_makes_the_dynamic_the_reeds_opening():
+    """``Oboe.lip_law`` (2026-12-06, docs/woodwind/OBOE_DYNAMICS_PLAN.md D1-D2): the opening x is
+    margin x the note's stop at pp, 1 at mf, ff_open at ff, rising between; under mf the mf cell
+    and Ob1's breath; the lips' loading only where they pinch; a tongued pp note starts on the mf
+    opening and the lips close in ``lip_start_s`` after the tongue lets go."""
+    from tutti.woodwind import double_reed as dr
+
+    geo = od.main_oboe()
+    assert geo.lip_law is not None
+    fr, dm, ff_open, margin = geo.lip_law
+    m = ob.midi_of("E4")
+    assert geo.pinch_at(m, 0.0) == pytest.approx(min(1.0, margin * dict(geo.lip_stop)[m]))
+    assert geo.pinch_at(m, od.MF_VEL) == pytest.approx(1.0)
+    assert geo.pinch_at(m, 1.0) == pytest.approx(ff_open)
+    fs = [geo.pinch_at(m, v) for v in np.linspace(0.0, 1.0, 31)]
+    assert all(b >= a - 1e-12 for a, b in zip(fs, fs[1:], strict=False))
+    assert geo.lip_factor(m, od.MF_VEL) == pytest.approx((1.0, 1.0, 1.0, 1.0))
+    f = geo.pinch_at(m, 0.0)
+    u = math.log(f) / math.log(od.LIP_DEEP)
+    x = geo.lip_factor(m, 0.0)
+    assert x == pytest.approx((1 / f, 1.0, dm**u, fr**u))
+    for v in (0.0, 0.3):
+        assert geo.embouchure_at(m, v) == geo.embouchure_at(m, od.MF_VEL)
+        assert geo.lip_pressure_at(m, v) == geo.lip_pressure_at(m, od.MF_VEL)
+        assert geo.breath_at(m, v) == ob.breath_pa(m, v)
+    pp = od.perform(geo, [od.Event(0.05, m, True, 0.0), od.Event(0.8, m, False)], 0.9)
+    mf = od.perform(geo, [od.Event(0.05, m, True, od.MF_VEL), od.Event(0.8, m, False)], 0.9)
+    t_go = 0.05 + dr.TONGUE_DELAY_S + geo.lip_start_s
+    fs_sim = dr.FS_SIM
+    for k, name in enumerate(("k_s_pa_m2", "p_m_pa", "damping_s", "reed_hz")):
+        r = np.asarray(getattr(pp, name)) / np.asarray(getattr(mf, name))
+        assert r[int((t_go - 0.002) * fs_sim)] == pytest.approx(1.0)
+        assert r[int((t_go + geo.lip_dur_s + 0.01) * fs_sim)] == pytest.approx(x[k])
+
+
 def test_the_settle_plays_from_mp_to_mf_and_fades_toward_pp_and_ff():
     assert od.settle_weight(2 / 3) == 1.0
     assert od.settle_weight(1 / 3) == 1.0
     assert od.settle_weight(1.0) == 0.0
     assert od.settle_weight(0.0) == 0.0
     assert 0.0 < od.settle_weight(0.85) < 1.0
-    geo = replace(od.main_oboe(), settle=((ob.midi_of("E4"), 1.5, 0.8, 4.0, 1.25),))
+    geo = replace(od.main_oboe(), lip_law=None, settle=((ob.midi_of("E4"), 1.5, 0.8, 4.0, 1.25),))
     assert geo.settle_factor(ob.midi_of("E4"), 1.0) == (1.0, 1.0, 1.0, 1.0)
     assert geo.settle_factor(ob.midi_of("G4"), 2 / 3) == (1.0, 1.0, 1.0, 1.0)
     assert geo.settle_factor(ob.midi_of("E4"), 2 / 3) == (1.5, 0.8, 4.0, 1.25)

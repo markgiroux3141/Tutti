@@ -159,7 +159,7 @@ def oboe_embouchure(geo, hold: Sequence[str] = OBOE_HOLD_LIPS) -> dict:
     def per_note(f):
         return lambda m, v: f(m, 2 / 3) if m in held else f(m, v)
 
-    settle = getattr(geo, "settle", ())
+    settle = getattr(geo, "settle", ()) or getattr(geo, "lip_law", None) is not None
     if not settle:
         return {
             "reed_hz": (per_note(geo.embouchure_at), "ratio"),
@@ -169,7 +169,9 @@ def oboe_embouchure(geo, hold: Sequence[str] = OBOE_HOLD_LIPS) -> dict:
         }
 
     # The settled embouchure (``Oboe.settle``) follows the dynamic too: its factors fade out
-    # toward pp and ff (``oboe_design.settle_weight``), the area stiffness with them.
+    # toward pp and ff (``oboe_design.settle_weight``), the area stiffness with them. The lip law
+    # (``Oboe.lip_law``, 2026-12-06) the same way: its factors are the opening and the lips' loading
+    # at the velocity, on the note's mf cell.
     def settled(f, k: int):
         return lambda m, v: f(m, v) * geo.settle_factor(m, v)[k]
 

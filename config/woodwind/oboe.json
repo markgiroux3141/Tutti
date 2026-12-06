@@ -74,7 +74,7 @@
    -0.13241844224097774,
    -0.8578934054757706,
    -0.9707896255553494,
-   -0.9854698710301887
+   0.0
   ],
   "targets_c": {
    "58": 59.6,
@@ -105,7 +105,7 @@
    "83": 97.43,
    "84": 45.44
   },
-  "source": "design: optimized (oboe_design.design; the 50 variables on the Strasser)"
+  "source": "design: optimized (oboe_design.design; the 50 variables on the Strasser); the half-hole's perforation (u[-1], was -0.9855: 0.337 mm, the fit's bound) set to 0, Table IV's measured 0.5 mm radius (2026-12-06, the user's choice: the tongued D5 settled from the D4 regime in >100 ms at p, 10 ms at 0.5 mm; docs/woodwind/OBOE_DYNAMICS_PLAN.md D3)"
  },
  "embouchure": {
   "mf": {
@@ -869,5 +869,48 @@
   "C#5": 1.15,
   "D#5": 0.8629
  },
- "lips_tuned_source": "the opened notes' pitch pulled back with the lips (scripts/oboe_option1.py lips: the reed's resonance x lips_tuned, +-15 %)"
+ "lips_tuned_source": "the opened notes' pitch pulled back with the lips (scripts/oboe_option1.py lips: the reed's resonance x lips_tuned, +-15 %)",
+ "lip_law": {
+  "source": "design: swept (docs/woodwind/OBOE_DYNAMICS_PLAN.md D1, scripts/woodwind/oboe_dynamics.py law / candidate, heard by the user 2026-12-06); the dynamic as the reed's opening: Grothe 2014 Sec. 4.3, Fuks & Sundberg 1996 (the breath barely moves); the lips' loading: Almeida et al. 2004's footnote (mass, damping); stop: measured (oboe_dynamics.py stops); ff_open 1.0 with the fitted ff cell above mf: E5 overblew at ff on the mf cell (any opening), A#3 died at ff with 1.1 on the ff cell (D2); C#5, D5 re-measured on the 0.5 mm perforation (D3)",
+  "fr": 0.85,
+  "dm": 4.0,
+  "ff_open": 1.0,
+  "margin": 1.1,
+  "start_s": 0.095,
+  "dur_s": 0.15,
+  "stop": {
+   "A#3": 0.4975,
+   "B3": 0.6032,
+   "C4": 0.4856,
+   "C#4": 0.3638,
+   "D4": 0.5347,
+   "D#4": 0.5611,
+   "E4": 0.4856,
+   "F4": 0.3148,
+   "F#4": 0.4741,
+   "G4": 0.5888,
+   "G#4": 0.3467,
+   "A4": 0.5096,
+   "A#4": 0.4741,
+   "B4": 0.4741,
+   "C5": 0.5096,
+   "C#5": 0.4203,
+   "D5": 0.6032,
+   "D#5": 0.5096,
+   "E5": 0.5347,
+   "F5": 0.4103,
+   "F#5": 0.6329,
+   "G5": 0.6483,
+   "G#5": 0.5096,
+   "A5": 0.5611,
+   "A#5": 0.4203,
+   "B5": 0.6483,
+   "C6": 0.5611,
+   "C#6": 0.6032,
+   "D6": 0.522,
+   "D#6": 0.4203,
+   "E6": 0.3817,
+   "F6": 0.3073
+  }
+ }
 }

@@ -98,6 +98,10 @@ MP_VEL = 1 / 3
 # little (0.01-0.16 of the way) and the change is smooth at mf. design: chosen, not measured
 # (players open the lips as they push into ff; how far per dynamic isn't published).
 MF_VEL = 2 / 3
+# The lip law (``Oboe.lip_law``): the deepest pinch its loading is scaled to (D1's sweep, 0.3 x
+# the opening) and a note's stop when ``lip_stop`` lacks it (design: D1's notes stop at 0.4-0.6).
+LIP_DEEP = 0.3
+LIP_STOP_DEFAULT = 0.6
 
 
 def ff_share(vel: float) -> float:
@@ -197,15 +201,48 @@ class Oboe(ob.Geometry):
     settle_slur: str = "straight"
     # "attack": how long a slurred note stays on its attack cell before it settles (s from the key)
     settle_slur_s: float = 0.0
+    # The lip law (2026-12-06, docs/woodwind/OBOE_DYNAMICS_PLAN.md D1-D2; heard by the user and made
+    # the default): under mf the dynamic is the reed's opening under the lips, at Ob1's breath and
+    # the note's mf cell; from mf up the fitted ff cell blends in as before. (fr, dm, ff_open,
+    # margin): the opening x 1 at mf, x ff_open at ff, at pp x margin times the note's own stop
+    # (``lip_stop``: the opening x where it stops sounding at its pp breath, as a player learns how
+    # far a note closes), log-linear in velocity between; as the lips pinch the reed they load it,
+    # its resonance x fr^u and their damping x dm^u, u = log(opening x) / log(LIP_DEEP). A note
+    # from silence is tongued on its mf opening and the lips close to the dynamic ``lip_start_s``
+    # after the tongue lets go, over ``lip_dur_s`` (``settle_embouchure``); a slur goes straight.
+    # Under it the pp / soft cells and ``settle`` don't play. None: as before.
+    lip_law: tuple[float, float, float, float] | None = None
+    lip_stop: tuple[tuple[int, float], ...] = ()
+    lip_start_s: float = 0.095
+    lip_dur_s: float = 0.15
 
     def settle_factor(self, midi: int, vel: float) -> tuple[float, float, float, float]:
         """The settled move's factors (k_s, p_M, damping, reed Hz) a note plays at ``vel``
         once settled (``settle_weight`` of the way; 1 for a note without a settle)."""
+        if self.lip_law is not None:
+            return self.lip_factor(midi, vel)
         x = next((x for m, *x in self.settle if m == midi), None)
         if x is None:
             return (1.0, 1.0, 1.0, 1.0)
         w = settle_weight(vel)
         return tuple(v**w for v in x)
+
+    def pinch_at(self, midi: int, vel: float) -> float:
+        """The lip law's opening x a note plays at ``vel`` (1 at mf; ``lip_law``)."""
+        _fr, _dm, ff_open, margin = self.lip_law
+        stop = next((x for m, x in self.lip_stop if m == midi), LIP_STOP_DEFAULT)
+        if vel < MF_VEL:
+            f_pp = min(1.0, margin * stop)
+            return math.exp(math.log(f_pp) * (1.0 - max(vel, 0.0) / MF_VEL))
+        return math.exp(math.log(ff_open) * min((vel - MF_VEL) / (1.0 - MF_VEL), 1.0))
+
+    def lip_factor(self, midi: int, vel: float) -> tuple[float, float, float, float]:
+        """The lip law's factors (k_s, p_M, damping, reed Hz) at ``vel``: the opening x f is the
+        area stiffness / f, p_M held; the lips' loading where pinched."""
+        fr, dm, _ff, _mg = self.lip_law
+        f = self.pinch_at(midi, vel)
+        u = max(0.0, math.log(min(f, 1.0)) / math.log(LIP_DEEP))
+        return (1.0 / f, 1.0, dm**u, fr**u)
 
     def opening(self, midi: int) -> float | None:
         """The note's rest opening under the lips at mf (m^2), or None: its beating pressure /
@@ -219,6 +256,8 @@ class Oboe(ob.Geometry):
         return dr.K_S_PA_M2 if a is None else self.lip_pressure_at(midi, MF_VEL) / a
 
     def embouchure_at(self, midi: int, vel: float) -> float:
+        if self.lip_law is not None:  # under mf the mf cell: the lips work the opening
+            vel = max(vel, MF_VEL)
         w = pp_share(vel)
         if w > 0.0:
             pp = next((f for m, f, _ in self.pp_slots if m == midi), None)
@@ -236,6 +275,8 @@ class Oboe(ob.Geometry):
         return f
 
     def lip_pressure_at(self, midi: int, vel: float) -> float:
+        if self.lip_law is not None:  # under mf the mf cell: the lips work the opening
+            vel = max(vel, MF_VEL)
         w = pp_share(vel)
         if w > 0.0:
             pp = next((pm for m, _, pm in self.pp_slots if m == midi), None)
@@ -253,6 +294,8 @@ class Oboe(ob.Geometry):
         return pm
 
     def damping_at(self, midi: int, vel: float) -> float:
+        if self.lip_law is not None:  # under mf the mf cell: the lips work the opening
+            vel = max(vel, MF_VEL)
         own = dr.REED_DAMPING_S if self.damping_s is None else self.damping_s
         d = next((d for m, d, _ in self.lips if m == midi), own)
         w = pp_share(vel)
@@ -268,6 +311,8 @@ class Oboe(ob.Geometry):
         return d
 
     def smoothing_at(self, midi: int, vel: float) -> float:
+        if self.lip_law is not None:  # under mf the mf cell: the lips work the opening
+            vel = max(vel, MF_VEL)
         own = dr.SMOOTH_S if self.smooth_s is None else self.smooth_s
         s = next((s for m, _, s in self.lips if m == midi), own)
         w = pp_share(vel)
@@ -286,6 +331,8 @@ class Oboe(ob.Geometry):
         """The mouth pressure (Pa): Ob1's (``oboe.breath_pa``), x the soft embouchure's
         factor at pp, blended out by mp (``pp_share``)."""
         p = ob.breath_pa(midi, vel)
+        if self.lip_law is not None:  # Ob1's breath: the lips make the dynamic
+            return p
         w = pp_share(vel)
         if w > 0.0:
             k = next((k for m, k in self.pp_breath if m == midi), None)
@@ -375,6 +422,7 @@ def main_oboe_from(d: dict) -> Oboe:
     ff = d.get("ff", {})
     soft = d.get("soft", {})
     st = d.get("settle", {})
+    lw = d.get("lip_law") or {}
     pp = d["embouchure"]["pp"] | soft.get("slots", {})
     base = replace(
         strasser(d["reed"]["volume_m3"]),
@@ -401,7 +449,11 @@ def main_oboe_from(d: dict) -> Oboe:
         settle_s=st.get("dur_s", 0.05),
         settle_slur=st.get("slur", "straight"),
         settle_slur_s=st.get("slur_s", 0.0),
-    )
+        lip_law=(tuple(float(lw[k]) for k in ("fr", "dm", "ff_open", "margin")) if lw else None),
+        lip_stop=tuple((midi(n), float(x)) for n, x in lw.get("stop", {}).items()),
+        lip_start_s=lw.get("start_s", 0.095),
+        lip_dur_s=lw.get("dur_s", 0.15),
+    )  # fmt: skip
 
 
 def reed_law(
@@ -800,7 +852,9 @@ def perform(geo: Oboe, events, seconds, seed=1, ideal=False, start_midi=None, br
     )  # fmt: skip
     if geo.tongue_open_s is not None:
         tongue_opening(ctl, geo.keys(), events, geo.tongue_open_s)
-    if geo.settle and not ideal:
+    # The lip law plays ``ideal`` too: a note's controls at its velocity are its pinch (and
+    # ``dynamics.apply`` follows relative to them); at mf its factors are 1 (the fits unchanged).
+    if (geo.settle and not ideal) or geo.lip_law is not None:
         settle_embouchure(ctl, geo, events)
     return ctl
 
@@ -849,16 +903,21 @@ def settle_embouchure(ctl, geo: Oboe, events) -> None:
             "damping_s": dr.REED_DAMPING_S if geo.damping_s is None else geo.damping_s}  # fmt: skip
     logs = [_LinearTrack(n) for _ in names]
 
+    lip = geo.lip_law is not None
+    start_s, dur_s = (geo.lip_start_s, geo.lip_dur_s) if lip else (geo.settle_start_s, geo.settle_s)
+
     def to(t: float, dur: float, midi: int | None, vel: float = MF_VEL) -> None:
-        x = xs.get(midi) if midi is not None else None
-        w = settle_weight(vel)
+        if lip and midi is not None:
+            x, w = tuple(math.log(v) for v in geo.lip_factor(midi, vel)), 1.0
+        else:
+            x, w = (xs.get(midi) if midi is not None else None), settle_weight(vel)
         for k, tr in enumerate(logs):
             tr.ramp(t, dur, w * x[k] if x else 0.0)
 
     def slur(t: float, midi: int, vel: float) -> None:
-        if geo.settle_slur == "attack":
+        if geo.settle_slur == "attack" and not lip:
             to(t, dr.EMBOUCHURE_S, None)
-            to(t + max(dr.EMBOUCHURE_S, geo.settle_slur_s), geo.settle_s, midi, vel)
+            to(t + max(dr.EMBOUCHURE_S, geo.settle_slur_s), dur_s, midi, vel)
         else:
             to(t, dr.EMBOUCHURE_S, midi, vel)
 
@@ -873,8 +932,8 @@ def settle_embouchure(ctl, geo: Oboe, events) -> None:
             if legato:
                 slur(e.t_s, e.midi, e.vel)
             else:
-                t_go = e.t_s + dr.TONGUE_DELAY_S + geo.settle_start_s
-                to(t_go, geo.settle_s, e.midi, e.vel)
+                t_go = e.t_s + dr.TONGUE_DELAY_S + start_s
+                to(t_go, dur_s, e.midi, e.vel)
         else:
             was = held[-1] if held else None
             held = [h for h in held if h != e.midi]

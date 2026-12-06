@@ -1,6 +1,6 @@
 """Mozart's Oboe Concerto in C, K. 314, first movement, passages played on the main oboe
-(``oboe_design.main_oboe()``) by its fingers, tongue and breath (docs/woodwind/WOODWIND_PLAN.md, "The
-designed oboe"):
+(``oboe_design.main_oboe()``) by its fingers, tongue and breath (docs/woodwind/WOODWIND_PLAN.md,
+"The designed oboe"):
 - bars 39-47, the solo's first phrase inside the chart's range (Bb3-C6);
 - bars 32-47, the solo's entrance (the run, the C6 held four bars, the turn up to D6) into it;
 - bars 82-90, the second solo's climb, D6 four times.
@@ -16,17 +16,22 @@ printed, performance practice (provisional: model knowledge of Classical style):
 - a trill's upper-note start and its Nachschlag (where the part writes none);
 - a short grace note on the beat; an eighth-note appoggiatura takes half its note;
 - the lengths: a slur's last note lifted (70 %), staccato 45 %, unmarked 80-88 %;
-- the dynamics (the part prints only fp here): a phrase arc (velocity 0.45-0.8), followed
-  through every note, and hairpins on the long notes (``tutti/woodwind/dynamics.py``): the
-  entrance's held C6 a crescendo over its four bars (0.45 to 0.85), messa di voce on the tied
-  G5 of bars 37-38 and bar 88's E5, the phrase ends dying away (bars 38, 47), a crescendo up to
-  bar 83's D6; the fp a forte that falls to the piano at once.
+- the dynamics (the part prints only fp here; 2026-12-06 for the lip law, where pp to ff is the
+  reed's opening and most of the dB lie below velocity 0.3, as in Iowa's pp / mf / ff): a phrase
+  arc (velocity 0.12-0.68), followed through every note, and hairpins
+  (``tutti/woodwind/dynamics.py``): the entrance's held C6 a crescendo over its four bars (0.12 to
+  0.80; from 0.03 the tongued pp attack dipped near the note's stop), messa di voce on the tied
+  G5 of bars 37-38 and bar 88's E5, the phrase ends dying away (bars 38, 47, to 0.05), bar 40
+  an echo, crescendos up through bars 41, 45 and to bar 83's D6; a two-note slur's second note
+  a sigh (SIGH softer); an unmarked long note (LONG_SWELL_S and longer) a gentle messa di voce,
+  and every long messa di voce grown from piano (LONG_DIP under the arc); the fp a forte (0.88)
+  that falls to the piano at once.
 
-Dynamics within a note (2026-12-01): the breath and the embouchure (the main oboe's pp / mf /
-ff cells and lips, blended: ``oboe_design.Oboe.*_at``) follow each note's dynamic, relative to
-where the note started. ``--mode breath`` moves the breath only (the lips stay where the note
-began), ``--mode flat`` holds every note at the velocity it started with (as before
-2026-12-01, without the old messa di voce): takes ``*_breath`` / ``*_flat``.
+Dynamics within a note (2026-12-01; the lip law since 2026-12-06, ``oboe_design.Oboe.lip_law``):
+the breath (Ob1's) and the lips (the reed's opening and their loading on it) follow each note's
+dynamic, relative to where the note started. ``with_dynamics``'s modes "breath" (the lips stay
+where the note began) and "flat" (every note at the velocity it started with) stay for comparisons;
+the default takes play "lips".
 
 How the articulation becomes physics: a slurred note's key goes down before the last one's
 comes up (the player keeps the breath; only the fingers move: ``double_reed.perform``'s
@@ -79,12 +84,12 @@ BARS_32_38: list[list[tuple]] = [
      ("B4", 1, "."), ("C5", 1, "."), ("D5", 1, "."), ("E5", 1, "."),
      ("F5", 1, "."), ("G5", 1, "."), ("A5", 1, "."), ("B5", 1, ".")],
     # 33-36: C6 held, tied into bar 37
-    [("C6", 16, "~<85")], *[[("C6", 16, "~")] for _ in range(3)],
+    [("C6", 16, "~<80")], *[[("C6", 16, "~")] for _ in range(3)],
     # 37
     [("C6", 2, ""), ("B5", 1, "("), ("C6", 1, ")"), ("D6", 1, "("), ("C6", 1, ")"),
-     ("B5", 1, "."), ("A5", 1, "."), ("G5", 4, ""), ("G5", 4, "~<>80")],
+     ("B5", 1, "."), ("A5", 1, "."), ("G5", 4, ""), ("G5", 4, "~<>62")],
     # 38
-    [("G5", 6, ""), ("A5", 1, "("), ("F#5", 1, ")"), ("G5", 4, ">50"), ("r", 4, "")],
+    [("G5", 6, ""), ("A5", 1, "("), ("F#5", 1, ")"), ("G5", 4, ">5"), ("r", 4, "")],
 ]  # fmt: skip
 BARS: list[list[tuple]] = [  # bars 39-47
     # 39
@@ -118,7 +123,7 @@ BARS: list[list[tuple]] = [  # bars 39-47
     [("E4", 1, "("), ("G4", 1, ")"), ("C5", 1, "."), ("E5", 1, "."),
      ("G5", 2, ""), ("r", 1, ""), ("C5", 1, ""), ("D5", 8, "tr")],
     # 47
-    [("C5", 4, ">45"), ("r", 4, ""), ("r", 8, "")],
+    [("C5", 4, ">5"), ("r", 4, ""), ("r", 8, "")],
 ]  # fmt: skip
 BARS_82_90: list[list[tuple]] = [
     # 82
@@ -144,7 +149,7 @@ BARS_82_90: list[list[tuple]] = [
      ("E5", 1, "("), ("D5", 1, ")"), ("C5", 1, "."), ("D5", 1, "."),
      ("C5", 1, "("), ("B4", 1, ")"), ("A4", 1, "."), ("B4", 1, ".")],
     # 88
-    [("A4", 1, "("), ("B4", 1, ""), ("C5", 1, ""), ("D5", 1, ")"), ("E5", 8, "<>80"),
+    [("A4", 1, "("), ("B4", 1, ""), ("C5", 1, ""), ("D5", 1, ")"), ("E5", 8, "<>70"),
      ("D5", 0, "g("), ("C5", 2, ")"), ("B4", 1, "("), ("A4", 1, ")")],
     # 89
     [("D5", 4, ""), ("C5", 0, "ga("), ("B4", 2, ")"), ("A4", 1, "("), ("G4", 1, ")"),
@@ -158,15 +163,25 @@ PASSAGES = {"39-47": (39, BARS), "32-47": (32, BARS_32_38 + BARS), "82-90": (82,
 # Quarter notes per minute per bar (cadences ease).
 TEMPO = {b: 120 for b in range(32, 91)} | {45: 119, 46: 115, 47: 110, 89: 116}
 # The phrase arc as velocity (breath), per bar: (start, end), interpolated along the bar.
-ARC = {
-    32: (0.60, 0.70), 33: (0.45, 0.45), 34: (0.45, 0.45), 35: (0.45, 0.45), 36: (0.45, 0.45),
-    37: (0.72, 0.66), 38: (0.64, 0.60),
-    39: (0.74, 0.60), 40: (0.60, 0.60), 41: (0.62, 0.70), 42: (0.70, 0.66),
-    43: (0.66, 0.58), 44: (0.56, 0.58), 45: (0.58, 0.68), 46: (0.68, 0.72), 47: (0.62, 0.62),
-    82: (0.56, 0.58), 83: (0.58, 0.74), 84: (0.68, 0.70), 85: (0.68, 0.74), 86: (0.64, 0.68),
-    87: (0.66, 0.58), 88: (0.58, 0.64), 89: (0.62, 0.58), 90: (0.60, 0.72),
+ARC = {  # on the lip law's range (2026-12-06): pp 0 (the dB live below 0.3), p ~0.15, mf 0.5-0.65
+    32: (0.33, 0.51), 33: (0.12, 0.12), 34: (0.12, 0.12), 35: (0.12, 0.12), 36: (0.12, 0.12),
+    37: (0.55, 0.35), 38: (0.47, 0.21),
+    39: (0.61, 0.47), 40: (0.33, 0.23), 41: (0.30, 0.56), 42: (0.63, 0.51),
+    43: (0.51, 0.30), 44: (0.21, 0.28), 45: (0.30, 0.51), 46: (0.56, 0.63), 47: (0.38, 0.33),
+    82: (0.38, 0.33), 83: (0.35, 0.68), 84: (0.56, 0.47), 85: (0.49, 0.63), 86: (0.51, 0.56),
+    87: (0.54, 0.30), 88: (0.28, 0.42), 89: (0.44, 0.35), 90: (0.33, 0.68),
 }  # fmt: skip
-FP_VEL = 0.80
+FP_VEL = 0.88
+# Rules of Classical phrasing (provisional: model knowledge; the part prints none of them): the
+# last note of a two-note slur sighs this much softer; a long note the score leaves unmarked swells
+# (a messa di voce peaking this much over its arc) when it lasts at least LONG_SWELL_S; and a long
+# note's messa di voce (written or added) starts and ends LONG_DIP under its arc (not under
+# LONG_FLOOR), so it grows from piano (the lip law moves ~2 dB from mp to mf, ~6 from p).
+SIGH = 0.10
+LONG_SWELL = 0.15
+LONG_SWELL_S = 0.6
+LONG_DIP = 0.20
+LONG_FLOOR = 0.10
 SLUR_LAST = 0.70  # a slur's last note sounds this share of its value (lifted)
 STACCATO = 0.45
 DETACHED_SHORT = 0.80  # unmarked 16ths and 8ths
@@ -196,6 +211,7 @@ def perform(deadpan: bool = False, passage: str = "39-47") -> list[Played]:
     out: list[Played] = []
     t = 0.3
     in_slur = False
+    slur_len = 0  # notes in the slur so far
     after_trill = False  # a trill's resolution is reached legato from its Nachschlag
     tie_from: Played | None = None
     grace = None  # a pending grace note: (midi, vel, slurred_in, appoggiatura)
@@ -215,6 +231,7 @@ def perform(deadpan: bool = False, passage: str = "39-47") -> list[Played]:
             ) and not deadpan
             if starts:
                 in_slur = True
+                slur_len = 0
             if pitch == "r":
                 t += float(n16) * s16
                 pos += n16
@@ -256,15 +273,30 @@ def perform(deadpan: bool = False, passage: str = "39-47") -> list[Played]:
                     p = Played(t + gd, dur, m, vel, True, b, marks)
                     grace = None
                 else:
-                    accent = 0.03 if (starts and not deadpan and "fp" not in marks) else 0.0
-                    p = Played(t, value * frac, m, min(vel + accent, FP_VEL), slurred_in, b, marks)
+                    accent = 0.05 if (starts and not deadpan and "fp" not in marks) else 0.0
+                    if ends and slur_len == 1 and not deadpan:  # a sigh
+                        accent = -SIGH
+                    v = min(max(vel + accent, 0.0), FP_VEL)
+                    p = Played(t, value * frac, m, v, slurred_in, b, marks)
                 out.append(p)
+                if in_slur:
+                    slur_len += 1
                 if "~" in marks:
                     tie_from = p
             if ends:
                 in_slur = False
             t += value
             pos += n16
+    if not deadpan:  # the long notes' messa di voce, from piano
+        for p in out:
+            if p.dur_s < LONG_SWELL_S or "fp" in p.marks:
+                continue
+            hp = dy.hairpin(p.marks)
+            if hp is None:
+                p.marks += f"<>{round(100 * min(p.vel + LONG_SWELL, 0.95))}"
+            elif hp[0] != "<>":
+                continue
+            p.vel = max(p.vel - LONG_DIP, min(p.vel, LONG_FLOOR))
     return out
 
 
@@ -414,11 +446,6 @@ def main() -> None:
         (f"k314_b{passage}{'_take2' if seed == 2 else ''}", seed, passage, "lips")
         for passage in ("32-47", "39-47", "82-90")
         for seed in (1, 2)
-    ]
-    jobs += [  # what the dynamics within notes add, and what the lips add to the breath
-        (f"k314_b{passage}_{mode}", 1, passage, mode)
-        for passage in ("32-47", "82-90")
-        for mode in ("breath", "flat")
     ]
     longs = [("long_notes_vibrato", 1)]
     if args.only:

@@ -19,7 +19,14 @@ built there and imported; the instruments are maintained only here.
   Open: the squeak's player fix, written B4's vent, the breath taper by ear
   (docs/woodwind/CLARINET_DEPTH_PLAN.md).
 - **Oboe** (`oboe_design.main_oboe()`, `config/woodwind/oboe.json`): the designed oboe with
-  per-note reed openings (Option 1). Open: the low notes' kazoo. The body's inversion says the
+  per-note reed openings (Option 1). **Dynamics: the lip law** (2026-12-06, the user's priority, heard
+  and made the default; `Oboe.lip_law`, docs/woodwind/OBOE_DYNAMICS_PLAN.md D1-D2): under mf the dynamic
+  is the reed's opening under the lips (to 1.1 x each note's stop at pp) with their loading, at Ob1's
+  breath; from mf the ff cell. Swells pp -> ff +5-14 dB (Iowa +10-18), most of it below vel 0.3; K. 314
+  re-rendered on that range (reports/woodwind/mozart_k314/). The half-hole's perforation is Table IV's
+  0.5 mm since 2026-12-06 (the design's 0.34 mm made short D5s squeak; D3). Open: A5's pp 29 c flat, the
+  tongued pp attack's mf blip, the low notes' depth, held vel-0 pp dying on 9 notes. The user: "this
+  sounds like an oboe", a bit bright: parked in docs/woodwind/OBOE_BRIGHTNESS_PLAN.md. Open: the low notes' kazoo. The body's inversion says the
   real reed closes over 0.2-0.4 ms where ours snaps shut, and that edge alone removed the kazoo
   by ear. No reed mechanism gives it: the snap is the flow law's fold against the staple; the
   pinched regime has the edge (E4 fully, A#3 12 dB down). The reed spike
@@ -35,7 +42,9 @@ built there and imported; the instruments are maintained only here.
   formant) and fragile in phrases; not adopted. The behavioural reed (the god puppet made an instrument,
   reports/woodwind/oboe/behaviour/): K. 314 heard "fake and synthesized" (2026-12-06), falsified; the reed stays
   physical. It measured the real reed's response (flat ~0.05 mm^2/kPa to 1.7 kHz, a 15-35 deg lag, nearly shut),
-  now the target: docs/woodwind/OBOE_REED_RESPONSE_PLAN.md (R1 negative: today's knobs can't reach it; next the lag).
+  now the target: docs/woodwind/OBOE_REED_RESPONSE_PLAN.md (R1, R2 negative; overnight
+  2026-12-07 every option falsified (bore peaks, airway, lag in K. 314) and R0's "nearly shut" shown to be
+  Bernoulli's artifact; E4-A5's h1 excess unmoved in 981 runs; next is the user's call, "What is left").
 - **Flute** (`flute.main_flute()`, `config/woodwind/flute.json`): the PF-661's jet, the drive
   search's candidate, the measured player (Sarabande / Bourrée). Open: the top's soft octave
   leaps, C6-D6 hiss, note endings (docs/woodwind/FLUTE_PLAN.md).
