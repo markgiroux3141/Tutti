@@ -2,107 +2,107 @@
  {
   "t_s": 0.8,
   "hz": 166.0,
-  "spread_db": 1.14
+  "spread_db": 0.93
  },
  {
   "t_s": 0.9,
   "hz": 167.0,
-  "spread_db": 1.04
+  "spread_db": 0.87
  },
  {
   "t_s": 1.0,
   "hz": 167.9,
-  "spread_db": 1.06
+  "spread_db": 0.87
  },
  {
   "t_s": 1.1,
   "hz": 168.9,
-  "spread_db": 1.16
+  "spread_db": 0.93
  },
  {
   "t_s": 1.2,
   "hz": 169.9,
-  "spread_db": 1.14
+  "spread_db": 0.97
  },
  {
   "t_s": 1.3,
   "hz": 170.9,
-  "spread_db": 1.1
+  "spread_db": 0.9
  },
  {
   "t_s": 1.4,
   "hz": 171.9,
-  "spread_db": 0.98
+  "spread_db": 0.88
  },
  {
   "t_s": 1.5,
   "hz": 172.9,
-  "spread_db": 0.97
+  "spread_db": 0.89
  },
  {
   "t_s": 1.6,
   "hz": 173.9,
-  "spread_db": 0.97
+  "spread_db": 0.87
  },
  {
   "t_s": 1.7,
   "hz": 174.9,
-  "spread_db": 1.13
+  "spread_db": 0.96
  },
  {
   "t_s": 1.8,
   "hz": 175.9,
-  "spread_db": 1.22
+  "spread_db": 0.93
  },
  {
   "t_s": 1.9,
   "hz": 176.9,
-  "spread_db": 1.14
+  "spread_db": 0.94
  },
  {
   "t_s": 2.0,
   "hz": 177.9,
-  "spread_db": 1.15
+  "spread_db": 0.95
  },
  {
   "t_s": 2.1,
   "hz": 178.9,
-  "spread_db": 1.05
+  "spread_db": 1.0
  },
  {
   "t_s": 2.2,
   "hz": 180.0,
-  "spread_db": 1.1
+  "spread_db": 0.92
  },
  {
   "t_s": 2.3,
   "hz": 181.0,
-  "spread_db": 1.03
+  "spread_db": 1.04
  },
  {
   "t_s": 2.4,
   "hz": 182.1,
-  "spread_db": 1.08
+  "spread_db": 0.88
  },
  {
   "t_s": 2.5,
   "hz": 183.1,
-  "spread_db": 1.12
+  "spread_db": 0.92
  },
  {
   "t_s": 2.6,
   "hz": 184.2,
-  "spread_db": 1.06
+  "spread_db": 0.89
  },
  {
   "t_s": 2.7,
   "hz": 185.3,
-  "spread_db": 0.99
+  "spread_db": 1.01
  },
  {
   "t_s": 2.8,
   "hz": 186.3,
-  "spread_db": 0.97
+  "spread_db": 0.99
  },
  {
   "t_s": 2.9,
@@ -112,27 +112,27 @@
  {
   "t_s": 3.0,
   "hz": 188.5,
-  "spread_db": 1.03
+  "spread_db": 0.96
  },
  {
   "t_s": 3.1,
   "hz": 189.6,
-  "spread_db": 1.06
+  "spread_db": 0.99
  },
  {
   "t_s": 3.2,
   "hz": 190.7,
-  "spread_db": 1.08
+  "spread_db": 0.84
  },
  {
   "t_s": 3.3,
   "hz": 191.8,
-  "spread_db": 1.14
+  "spread_db": 0.9
  },
  {
   "t_s": 3.4,
   "hz": 192.9,
-  "spread_db": 1.16
+  "spread_db": 0.89
  },
  {
   "t_s": 3.5,
@@ -142,42 +142,42 @@
  {
   "t_s": 3.6,
   "hz": 195.1,
-  "spread_db": 0.94
+  "spread_db": 0.9
  },
  {
   "t_s": 3.7,
   "hz": 196.3,
-  "spread_db": 1.08
+  "spread_db": 1.01
  },
  {
   "t_s": 3.8,
   "hz": 197.4,
-  "spread_db": 1.1
+  "spread_db": 0.8
  },
  {
   "t_s": 3.9,
   "hz": 198.6,
-  "spread_db": 1.11
+  "spread_db": 1.03
  },
  {
   "t_s": 4.0,
   "hz": 199.7,
-  "spread_db": 1.11
+  "spread_db": 0.89
  },
  {
   "t_s": 4.1,
   "hz": 200.9,
-  "spread_db": 1.03
+  "spread_db": 1.02
  },
  {
   "t_s": 4.2,
   "hz": 202.0,
-  "spread_db": 1.16
+  "spread_db": 0.84
  },
  {
   "t_s": 4.3,
   "hz": 203.2,
-  "spread_db": 1.12
+  "spread_db": 1.08
  },
  {
   "t_s": 4.4,
@@ -187,16 +187,16 @@
  {
   "t_s": 4.5,
   "hz": 205.6,
-  "spread_db": 1.05
+  "spread_db": 0.91
  },
  {
   "t_s": 4.6,
   "hz": 206.7,
-  "spread_db": 1.06
+  "spread_db": 0.83
  },
  {
   "t_s": 4.7,
   "hz": 207.6,
-  "spread_db": 1.1
+  "spread_db": 0.8
  }
 ]

@@ -2,8 +2,8 @@
  "open_strings": {
   "take": "open_strings",
   "seconds": 9.0,
-  "peak_dbfs_dry": -7.052374301704523,
-  "peak_dbfs_plate": -7.494376349884099,
+  "peak_dbfs_dry": -7.149573951176098,
+  "peak_dbfs_plate": -7.279074276524449,
   "notes": [
    [
     0.2,
@@ -48,37 +48,37 @@
   ],
   "motion": [
    "helmholtz",
-   "raucous",
+   "helmholtz",
    "helmholtz",
    "helmholtz"
   ],
-  "helmholtz_share": 0.75,
+  "helmholtz_share": 1.0,
   "onsets_s": [
    [
-    0.178,
+    0.147,
     1.5
    ],
    [
-    0.055,
+    0.054,
     1.5
    ],
    [
-    0.053,
+    0.045,
     1.5
    ],
    [
-    0.049,
+    0.054,
     1.5
    ]
   ],
   "helmholtz_within_half_note": 1.0,
-  "spl_db_rms_1m": 65.3
+  "spl_db_rms_1m": 65.6
  },
  "scale_c": {
   "take": "scale_c",
   "seconds": 16.95,
-  "peak_dbfs_dry": -5.535089001154212,
-  "peak_dbfs_plate": -5.534683714867148,
+  "peak_dbfs_dry": -5.224897581811082,
+  "peak_dbfs_plate": -5.749922113838746,
   "notes": [
    [
     0.2,
@@ -372,76 +372,56 @@
    ]
   ],
   "motion": [
-   "helmholtz",
-   "helmholtz",
    "raucous",
-   "helmholtz",
+   "multiple",
+   "raucous",
+   "raucous",
    "multiple",
    "helmholtz",
    "helmholtz",
    "raucous",
    "helmholtz",
+   "multiple",
+   "multiple",
    "helmholtz",
    "helmholtz",
    "helmholtz",
    "helmholtz",
    "helmholtz",
+   "raucous",
    "helmholtz",
+   "multiple",
+   "multiple",
    "helmholtz",
    "raucous",
    "helmholtz",
    "helmholtz",
    "multiple",
-   "helmholtz",
-   "helmholtz",
    "raucous",
    "helmholtz",
-   "raucous",
-   "raucous",
    "helmholtz",
-   "multiple",
    "raucous"
   ],
-  "helmholtz_share": 0.655,
+  "helmholtz_share": 0.483,
   "onsets_s": [
    [
-    0.178,
+    0.162,
     0.55
    ],
    [
-    0.068,
+    0.299,
     0.55
    ],
    [
-    0.178,
+    0.066,
     0.55
    ],
    [
-    0.085,
+    0.172,
     0.55
    ],
    [
-    0.064,
-    0.55
-   ],
-   [
-    0.076,
-    0.55
-   ],
-   [
-    0.063,
-    0.55
-   ],
-   [
-    0.064,
-    0.55
-   ],
-   [
-    0.058,
-    0.55
-   ],
-   [
-    0.053,
+    null,
     0.55
    ],
    [
@@ -449,71 +429,91 @@
     0.55
    ],
    [
-    0.073,
-    0.55
-   ],
-   [
-    0.062,
-    0.55
-   ],
-   [
-    0.05,
-    0.55
-   ],
-   [
-    0.06,
-    0.55
-   ],
-   [
-    0.054,
-    0.55
-   ],
-   [
-    0.158,
-    0.55
-   ],
-   [
-    0.08,
-    0.55
-   ],
-   [
-    0.154,
-    0.55
-   ],
-   [
-    0.063,
-    0.55
-   ],
-   [
-    0.154,
-    0.55
-   ],
-   [
-    0.083,
-    0.55
-   ],
-   [
     0.072,
     0.55
    ],
    [
-    0.153,
+    0.073,
     0.55
    ],
    [
-    0.091,
+    0.051,
     0.55
    ],
    [
-    0.108,
+    0.065,
     0.55
    ],
    [
-    0.054,
+    0.07,
     0.55
    ],
    [
-    null,
+    0.085,
+    0.55
+   ],
+   [
+    0.049,
+    0.55
+   ],
+   [
+    0.059,
+    0.55
+   ],
+   [
+    0.048,
+    0.55
+   ],
+   [
+    0.044,
+    0.55
+   ],
+   [
+    0.182,
+    0.55
+   ],
+   [
+    0.084,
+    0.55
+   ],
+   [
+    0.154,
+    0.55
+   ],
+   [
+    0.077,
+    0.55
+   ],
+   [
+    0.155,
+    0.55
+   ],
+   [
+    0.093,
+    0.55
+   ],
+   [
+    0.085,
+    0.55
+   ],
+   [
+    0.092,
+    0.55
+   ],
+   [
+    0.092,
+    0.55
+   ],
+   [
+    0.126,
+    0.55
+   ],
+   [
+    0.099,
+    0.55
+   ],
+   [
+    0.133,
     0.55
    ],
    [
@@ -521,14 +521,14 @@
     1.35
    ]
   ],
-  "helmholtz_within_half_note": 0.931,
-  "spl_db_rms_1m": 65.0
+  "helmholtz_within_half_note": 0.897,
+  "spl_db_rms_1m": 65.1
  },
  "legato_tenor": {
   "take": "legato_tenor",
   "seconds": 8.9,
-  "peak_dbfs_dry": -8.119249321253818,
-  "peak_dbfs_plate": -8.369252216277745,
+  "peak_dbfs_dry": -7.6514917899796355,
+  "peak_dbfs_plate": -8.04600716963747,
   "notes": [
    [
     0.2,
@@ -639,18 +639,18 @@
    "helmholtz",
    "helmholtz",
    "helmholtz",
-   "multiple",
-   "multiple",
+   "helmholtz",
+   "helmholtz",
    "helmholtz"
   ],
-  "helmholtz_share": 0.8,
+  "helmholtz_share": 1.0,
   "onsets_s": [
    [
-    0.074,
+    0.069,
     0.9
    ],
    [
-    0.059,
+    0.063,
     0.45
    ],
    [
@@ -658,15 +658,15 @@
     0.45
    ],
    [
-    0.004,
+    0.003,
     1.2
    ],
    [
-    0.079,
+    0.08,
     0.9
    ],
    [
-    0.009,
+    0.01,
     0.45
    ],
    [
@@ -674,26 +674,26 @@
     0.45
    ],
    [
-    0.187,
+    0.05,
     0.9
    ],
    [
-    0.254,
+    0.137,
     0.6
    ],
    [
-    0.021,
+    0.037,
     1.5
    ]
   ],
   "helmholtz_within_half_note": 1.0,
-  "spl_db_rms_1m": 66.1
+  "spl_db_rms_1m": 66.4
  },
  "dynamics_g2": {
   "take": "dynamics_g2",
   "seconds": 12.2,
-  "peak_dbfs_dry": -4.05182067324015,
-  "peak_dbfs_plate": -4.540703857862135,
+  "peak_dbfs_dry": -5.802696846616604,
+  "peak_dbfs_plate": -5.569872684613531,
   "notes": [
    [
     0.2,
@@ -769,16 +769,16 @@
   "motion": [
    "helmholtz",
    "helmholtz",
-   "multiple",
+   "helmholtz",
    "multiple",
    "multiple",
    "multiple",
    "multiple"
   ],
-  "helmholtz_share": 0.286,
+  "helmholtz_share": 0.429,
   "onsets_s": [
    [
-    0.098,
+    0.15,
     1.5
    ],
    [
@@ -790,7 +790,7 @@
     1.5
    ],
    [
-    0.279,
+    0.37,
     1.5
    ],
    [
@@ -798,22 +798,22 @@
     1.5
    ],
    [
-    0.076,
+    0.154,
     1.5
    ],
    [
-    0.314,
+    0.351,
     1.5
    ]
   ],
   "helmholtz_within_half_note": 0.857,
-  "spl_db_rms_1m": 66.7
+  "spl_db_rms_1m": 66.4
  },
  "bach_1007": {
   "take": "bach_1007",
   "seconds": 15.545458333333332,
-  "peak_dbfs_dry": -5.891091876509914,
-  "peak_dbfs_plate": -6.3854388451817465,
+  "peak_dbfs_dry": -5.6417772862365725,
+  "peak_dbfs_plate": -5.8849885085941045,
   "notes": [
    [
     0.2,
@@ -1457,56 +1457,56 @@
    ]
   ],
   "motion": [
-   "raucous",
-   "multiple",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "multiple",
-   "helmholtz",
-   "helmholtz",
-   "multiple",
-   "helmholtz",
-   "helmholtz",
    "multiple",
    "helmholtz",
    "helmholtz",
    "helmholtz",
    "helmholtz",
-   "multiple",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "multiple",
-   "helmholtz",
-   "helmholtz",
-   "multiple",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "multiple",
-   "multiple",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "multiple",
-   "multiple",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "helmholtz",
-   "multiple",
    "multiple",
    "raucous",
+   "helmholtz",
+   "multiple",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "multiple",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "multiple",
+   "multiple",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "multiple",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "multiple",
+   "multiple",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "multiple",
+   "helmholtz",
+   "multiple",
+   "multiple",
+   "helmholtz",
    "helmholtz",
    "helmholtz",
    "helmholtz",
@@ -1522,30 +1522,14 @@
    "helmholtz",
    "decaying"
   ],
-  "helmholtz_share": 0.719,
+  "helmholtz_share": 0.75,
   "onsets_s": [
    [
-    0.088,
+    0.149,
     0.227
    ],
    [
-    0.167,
-    0.227
-   ],
-   [
-    0.03,
-    0.227
-   ],
-   [
-    0.014,
-    0.227
-   ],
-   [
-    0.014,
-    0.227
-   ],
-   [
-    null,
+    0.066,
     0.227
    ],
    [
@@ -1553,11 +1537,19 @@
     0.227
    ],
    [
-    0.031,
+    0.014,
     0.227
    ],
    [
-    null,
+    0.014,
+    0.227
+   ],
+   [
+    0.116,
+    0.227
+   ],
+   [
+    0.062,
     0.227
    ],
    [
@@ -1565,31 +1557,19 @@
     0.227
    ],
    [
-    0.059,
-    0.227
-   ],
-   [
-    0.026,
-    0.227
-   ],
-   [
-    0.008,
-    0.227
-   ],
-   [
-    0.064,
-    0.227
-   ],
-   [
-    0.079,
-    0.227
-   ],
-   [
-    0.041,
-    0.227
-   ],
-   [
     null,
+    0.227
+   ],
+   [
+    0.004,
+    0.227
+   ],
+   [
+    0.054,
+    0.227
+   ],
+   [
+    0.025,
     0.227
    ],
    [
@@ -1597,79 +1577,11 @@
     0.227
    ],
    [
-    0.098,
+    0.075,
     0.227
    ],
    [
-    0.012,
-    0.227
-   ],
-   [
-    0.012,
-    0.227
-   ],
-   [
-    0.091,
-    0.227
-   ],
-   [
-    0.046,
-    0.227
-   ],
-   [
-    0.055,
-    0.227
-   ],
-   [
-    null,
-    0.227
-   ],
-   [
-    0.006,
-    0.227
-   ],
-   [
-    0.055,
-    0.227
-   ],
-   [
-    0.199,
-    0.227
-   ],
-   [
-    0.003,
-    0.227
-   ],
-   [
-    0.047,
-    0.227
-   ],
-   [
-    0.076,
-    0.227
-   ],
-   [
-    0.031,
-    0.227
-   ],
-   [
-    null,
-    0.227
-   ],
-   [
-    0.003,
-    0.227
-   ],
-   [
-    0.057,
-    0.227
-   ],
-   [
-    0.003,
-    0.227
-   ],
-   [
-    0.001,
+    0.064,
     0.227
    ],
    [
@@ -1677,11 +1589,99 @@
     0.227
    ],
    [
-    0.047,
+    null,
     0.227
    ],
    [
-    0.069,
+    0.004,
+    0.227
+   ],
+   [
+    0.087,
+    0.227
+   ],
+   [
+    0.01,
+    0.227
+   ],
+   [
+    0.01,
+    0.227
+   ],
+   [
+    0.052,
+    0.227
+   ],
+   [
+    0.058,
+    0.227
+   ],
+   [
+    null,
+    0.227
+   ],
+   [
+    null,
+    0.227
+   ],
+   [
+    0.0,
+    0.227
+   ],
+   [
+    0.077,
+    0.227
+   ],
+   [
+    0.014,
+    0.227
+   ],
+   [
+    0.005,
+    0.227
+   ],
+   [
+    0.05,
+    0.227
+   ],
+   [
+    0.058,
+    0.227
+   ],
+   [
+    0.027,
+    0.227
+   ],
+   [
+    null,
+    0.227
+   ],
+   [
+    0.02,
+    0.227
+   ],
+   [
+    0.044,
+    0.227
+   ],
+   [
+    0.002,
+    0.227
+   ],
+   [
+    0.0,
+    0.227
+   ],
+   [
+    0.045,
+    0.227
+   ],
+   [
+    0.052,
+    0.227
+   ],
+   [
+    0.07,
     0.227
    ],
    [
@@ -1693,7 +1693,15 @@
     0.227
    ],
    [
-    0.046,
+    0.064,
+    0.227
+   ],
+   [
+    0.041,
+    0.227
+   ],
+   [
+    0.002,
     0.227
    ],
    [
@@ -1701,19 +1709,7 @@
     0.227
    ],
    [
-    0.004,
-    0.227
-   ],
-   [
-    0.039,
-    0.227
-   ],
-   [
-    0.055,
-    0.227
-   ],
-   [
-    0.067,
+    0.037,
     0.227
    ],
    [
@@ -1721,27 +1717,31 @@
     0.227
    ],
    [
-    0.1,
+    null,
     0.227
    ],
    [
-    0.029,
+    0.064,
     0.227
    ],
    [
-    0.037,
+    0.053,
     0.227
    ],
    [
-    0.001,
+    0.067,
     0.227
    ],
    [
-    0.05,
+    0.002,
     0.227
    ],
    [
-    0.049,
+    0.038,
+    0.227
+   ],
+   [
+    0.034,
     0.227
    ],
    [
@@ -1753,11 +1753,11 @@
     0.227
    ],
    [
-    0.035,
+    0.041,
     0.227
    ],
    [
-    0.061,
+    0.076,
     0.227
    ],
    [
@@ -1769,11 +1769,11 @@
     0.227
    ],
    [
-    0.059,
+    0.038,
     0.227
    ],
    [
-    0.054,
+    0.057,
     0.227
    ],
    [
@@ -1781,7 +1781,7 @@
     1.027
    ]
   ],
-  "helmholtz_within_half_note": 0.828,
+  "helmholtz_within_half_note": 0.812,
   "spl_db_rms_1m": 65.0
  },
  "iowa_open_c_mf": {

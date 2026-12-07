@@ -267,30 +267,70 @@ is open. `compare.png` / `compare.json` (reports/strings/cello/tone/): the model
   and noise floor).
 Open: pp / ff pizzicato, the left hand's.
 
+## Smoothness (session 4, 2026-12-07)
+
+The user: the eliminator's A / B "a scratchy mess in both"; the cello "scratchy and bright sounding
+in general and not nearly as smooth as a real cello". The slip counter (one slip a period =
+Helmholtz) had passed those notes: it is blind to scratch, and the wolf report measured a steady
+bow where the WAVs had the natural player.
+- **The measure, against Iowa:** a held note's share of energy between its harmonics (60 Hz-6
+  kHz, its pitch by a harmonic comb, the mask +-max(4 % f0, 1.2 % k f0, 1.5 bins)). Iowa's held
+  notes: median 0.23 / 0.08 / 0.35 % at pp / mf / ff, every one under ~1 %. The model (the tone
+  set, natural player, the thermal bow): 1.3 / 1.0 / 9.0 %, the worst tenth at ff 33 %. The share
+  above 2 kHz was within 1-2 dB of Iowa's: the "bright" is the scratch's noise, not the body. For
+  phrases, frame-wise periodicity (40 ms frames): Iowa's held notes 4-5 % of frames under 0.95.
+- **What makes it** (eight bad notes, one cause off at a time): the thermal bow (W03, "full") the
+  most, then the bow's wander (CNSM) at pp / mf; the rosin noise, the eliminator, the torsion
+  hardly. The ribbon bow without heat is periodic but slips twice a period at ff (12 % Helmholtz)
+  and its pp is 5-9 dB too bright in harmonics 7-12; the thermal bow's harmonic profile is
+  Iowa's within ~1-3 dB. The thermal contact at 0.5 or 4 N: no better. Kept: the thermal bow.
+- **The window:** a force sweep x 0.3-1.7 per string and dynamic (steady bow): the thermal bow is
+  clean (Iowa's level) over a wide range; the player's ff forces sat at or past its top (C 7.1 N,
+  clean to ~5; G 4.9, D 3.3, A 2.7 at their edges), the open C at mf under its bottom (double
+  slips below 3.8 N). Wofford 2018 (W18): a note's force 1.7 +- 0.7 N, its maximum 2.5 +- 0.9,
+  one 9.6 N over 1297 notes; per string C 1.8, G 1.9, D 1.7, A 1.6 N (speeds C 284 -> A 452
+  mm/s); "nearly always plays with healthy margins from both the upper and lower limits".
+- **Adopted: the loud forces** (`cello.LOUD_FORCE` 0.65 on f and ff, `FORCE_Z_POWER` (1.25, 0.85),
+  `BOW_X_M` f / ff 54 / 49 mm): the tone set's ff 9.0 -> 0.65 % between the harmonics (worst tenth
+  33 -> 4.8 %), its held notes in Helmholtz 73 -> 79 %; the mf -> ff step 4.1 -> 4.4 dB (Iowa 4.7;
+  the lighter force alone 3.3, the nearer bow gives it back); the LTAS fit 5.0 dB rms; ff's share
+  above 2 kHz 3.5 dB under Iowa's (darker). The phrases: the G's swell (to ff) rough frames 33 ->
+  17 %; the mf phrases unchanged (the Bach 76 %, the scale 70, the legato 28, the open strings 31).
+  The eliminator off (`ELIMINATOR_FITTED` kept): it cleaned the wolf's own note and roughened its
+  neighbours.
+- **Left, the thermal bow's narrow window at pp / mf:** (1) the open C at mf rough throughout
+  (under the window's bottom at 2.7 N, where W18's cellist plays the C at 1.8 N, clean); (2) notes
+  at an open string's pitch or harmonic (D3, G2, A3, C3, A2, G3) rough: the open string's sympathy
+  (the open D detuned 50 cents: D3 on the C 8.6 -> 1.1 %, on the G 4.6 -> 0.9 %), which Iowa's
+  cello plays clean (0.1-0.5 %); the ribbon bow takes them to 1-3 %; (3) the wander at pp. The
+  bowed pitch is not it (the model's stopped notes -4 c at mf, Iowa's player's -13). Mansour's
+  thesis (2016) judged the thermal model "not yet usable". Next: the thermal law (its memory,
+  the contact on a cello string), checked on this measure; the violin shares the bow (the user
+  suspects it is scratchy too, unverified).
+
 ## Status
 
-2026-12-06 (branch `cello`, not merged; sessions 1-2 committed 1dca72f, 9f28ec4; session 3, the
-wolf, on top):
+2026-12-07 (branch `cello`, not merged; sessions 1-3 committed 1dca72f, 9f28ec4, 353086a; session
+4, smoothness, on top):
 - **Built:** CE1 (Mansour's strings, Valette's loss), CE2 (the body from the sources' peaks, the
   wolf mode at 175.1 Hz), tuning in situ and by the bow, CE4 (radiation fitted to Iowa), CE5 (the
   cellist's hand, W18's bow at a distance from the bridge, dynamics on the impedances with a
-  dynamic power, URMP's vibrato, attacks and crossings), the wolf's acceptance test and the wolf
-  eliminator (CE3: 8.4 g on the G's afterlength), CE6's pizzicato fitted to Iowa. Tests:
-  tests/strings/test_cello.py (24, ~70 s).
+  dynamic power, URMP's vibrato, attacks and crossings, the loud forces in the bow's window), the
+  wolf's acceptance test, the wolf eliminator (CE3, off: an option), CE6's pizzicato fitted to
+  Iowa. Tests: tests/strings/test_cello.py (25, ~140 s).
 - **The user's ear:** session 1's takes "moving in the right direction"; session 2's wolf "janky"
   (octave flips, beats) -> session 3: tame it as a cellist would first, changing the body kept as
-  the fallback.
-- **Checks against reality:** the tone 5.4 dB rms off Iowa's LTAS (pp 4.9, mf 4.8, ff 4.3; 5.1
-  bare); the dynamic steps (pp -> mf 11.6 dB, Iowa 12.1; mf -> ff 4.1, 4.7); the wolf at the
-  mode's note, bare; pizzicato's centroid (within 0.4 harmonics), its T20 x 0.75 (bare 1.08);
-  URMP's vibrato.
-- **Held notes (the tone set's 161):** Helmholtz pp 100 %, mf 92.5 %, ff 73 % (bare 100 / 96 /
-  76; ff on the low strings: Helmholtz with a secondary slip, CE5).
-- **Phrases (reports/strings/cello/listen/, -20 LUFS):** notes in Helmholtz within half their
-  length: open strings 100 %, the legato phrase 100 %, the C scale 93 %, the Bach 83 %, the G's
-  swell 86 %.
-- **Open, in order:** (1) the eliminator by ear (reports/strings/cello/wolf/ab/): keep it, or the
-  bare wolf, or the fallback (the body's mode moved / damped), the user's call; (2) ff's secondary
-  slip; (3) the crossing's slowdown by ear (the Bach's bow 0.15 m/s); (4) the A's bowed
-  flattening; (5) the torsion (M16's numbers, off); (6) thumb position, the extensions above the
-  neck; (7) the viola and the bass on the same profile.
+  the fallback; the eliminator's A / B "a scratchy mess in both", the cello "scratchy and bright"
+  -> session 4 ("Smoothness").
+- **Checks against reality:** the texture ("Smoothness": between the harmonics pp 1.3 / mf 1.0 /
+  ff 0.65 %, Iowa 0.23 / 0.08 / 0.35); the tone 5.0 dB rms off Iowa's LTAS; the dynamic steps (pp
+  -> mf 11.5 dB, Iowa 12.5; mf -> ff 4.4, 4.7); the wolf at the mode's note; pizzicato's decays
+  (T20 x 1.08) and centroid; URMP's vibrato.
+- **Held notes (the tone set's 161):** Helmholtz pp 100 %, mf 96 %, ff 79 %.
+- **Phrases (reports/strings/cello/listen/, -20 LUFS; before/: session 3's):** rough frames (under
+  0.95; Iowa's held notes ~5 %): the G's swell 17 % (33), the legato 28, the open strings 31 (the
+  open C), the scale 70, the Bach 76.
+- **Open, in order:** (1) the thermal bow's narrow window at pp / mf ("Smoothness": the open C,
+  the open strings' sympathy, the wander); (2) the wolf (bare again; the eliminator an option, the
+  body's mode the fallback, the user's call); (3) the crossing's slowdown by ear; (4) the A's bowed
+  flattening; (5) the torsion; (6) thumb position; (7) the viola and the bass on the same profile.

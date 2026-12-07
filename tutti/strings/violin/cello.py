@@ -263,8 +263,11 @@ def with_eliminator(wolf: bd.Mode, e: Eliminator) -> tuple[bd.Mode, bd.Mode]:
 # 8 of 42 bare, 3 of 42 at 180, 185 or 190 Hz on the G or 185 on the C, F3 on the D no longer
 # breaking to the octave, G3 (the upper split peak's note) clean; 185 Hz is the middle of that
 # plateau, ~14 mm from the bridge (CELLO_PLAN.md CE3). Its sleeve's damping q 5: provisional,
-# model knowledge (a rubber sleeve; the admittance's peak falls as q does, 15 -> 4).
-ELIMINATOR: Eliminator | None = Eliminator(mass_kg=0.0084, string=1, tuned_hz=185.0, q=5.0)
+# model knowledge (a rubber sleeve; the admittance's peak falls as q does, 15 -> 4). Off since
+# session 4: by the texture against Iowa (CELLO_PLAN.md "Smoothness") it cleaned the wolf's own
+# note and roughened its neighbours, no net gain, and the user heard little difference; an option.
+ELIMINATOR_FITTED = Eliminator(mass_kg=0.0084, string=1, tuned_hz=185.0, q=5.0)
+ELIMINATOR: Eliminator | None = None
 
 
 def _spec(wolf_trim: float, eliminator: Eliminator | None = None) -> bd.BodySpec:
@@ -460,8 +463,11 @@ def impedances() -> tuple[float, ...]:
 # stopped mf note lost (1.5: 0.17 s). Kept to f and ff, 1.25 pushed the low strings toward the
 # maximum: the held ff notes' Helmholtz share 77 -> 61 %, the wolf on the C at f spread from F3
 # over D#3-F#3. So 1.25 up to mf's force, 1 from f's, log-interpolated on the bow's force
-# (``_force_by_dynamic``; design: chosen inside Schelleng's 1-2, CELLO_PLAN.md CE5).
-FORCE_Z_POWER = (1.25, 1.0)  # at mf's force, at f's (the A-referred map, ``DYNAMICS_POINTS``)
+# (``_force_by_dynamic``; design: chosen inside Schelleng's 1-2, CELLO_PLAN.md CE5). Since session
+# 4 0.85 from f's: the thermal bow's clean window at ff (a force sweep per string, CELLO_PLAN.md
+# "Smoothness") is narrower on the C than Z0 gives (C 2.5-5 N, G 3.4-6, D 1.4-4, A 1-3.3), and
+# Wofford 2018's cellist leans little on the low strings (mean C 1.8, G 1.9, D 1.7, A 1.6 N).
+FORCE_Z_POWER = (1.25, 0.85)  # at mf's force, at f's (the A-referred map, ``DYNAMICS_POINTS``)
 
 
 def force_scale() -> tuple[float, ...]:
@@ -604,8 +610,11 @@ TETRA = {1: 1, 2: 2, 3: 3, 4: 4}
 # provisional: the spread over dynamics is not in W18). Below ``BOW_KNEE_M`` of speaking length
 # the distance shrinks with the stop (high positions: the bow follows the shorter string, beta
 # held under the player's 0.22, the fingerboard's end). Checked on the notes that slipped twice
-# with the violin's betas (CELLO_PLAN.md CE5).
-BOW_X_M = (0.088, 0.072, 0.063, 0.058)
+# with the violin's betas (CELLO_PLAN.md CE5). Session 4: f and ff 15 % nearer the bridge (54 / 49
+# mm; W18 18.8-102 mm over 1297 notes), as cellists play loud ("closer to the bridge, she tends to
+# use more force and less bow speed", W18 9.3), with ``LOUD_FORCE``: Iowa's mf -> ff step back
+# (4.4 dB, Iowa 4.7; 3.3 with the lighter force at 63 / 58 mm). Design (CELLO_PLAN.md "Smoothness").
+BOW_X_M = (0.088, 0.072, 0.054, 0.049)
 BOW_KNEE_M = BOW_X_M[0] / player.BETA_RANGE[1]  # 0.40 m: pp's distance at beta 0.22
 _VIOLIN_BOW_LENGTH = player._bow_length
 
@@ -623,11 +632,22 @@ def _bow_length(speaking: np.ndarray, force: np.ndarray) -> np.ndarray:
 PP_SPEED_M_S = 0.09
 
 
+# The loud forces (f, ff): the violin's (Schoonderwaldt's f, a provisional ff) on the impedance
+# ratio put the C at 6.6 N at f and 8.4 N at the tone set's ff, past the thermal bow's clean window
+# (C 2.5-5 N at ff) and near Wofford 2018's one extreme over 1297 notes (9.6 N; a note's maximum
+# 2.5 +- 0.9 N): the held ff notes' sound had 9 % of its energy between the harmonics (Iowa's
+# 0.35 %), the scratch the user heard. x 0.65 (with the f power 0.85 and the nearer bow): 0.65 %,
+# the worst tenth 33 -> 4.8 % (x 0.5 0.63 %, darker). Design: the window's middle, Wofford's
+# "healthy margins from both the upper and lower limits" (W18 7.1.2; CELLO_PLAN.md "Smoothness").
+LOUD_FORCE = 0.65
+
+
 def _dynamics_points() -> tuple:
     zv = math.sqrt(vn.tensions_n()[2] * vn.STRINGS[2].rho_l)
     r = impedances()[3] / zv
     pts = player.DYNAMICS_POINTS
     out = [(v, s, f * r, x) for (v, s, f, _), x in zip(pts, BOW_X_M, strict=True)]
+    out[2:] = [(v, s, f * LOUD_FORCE, x) for v, s, f, x in out[2:]]
     out[0] = (out[0][0], PP_SPEED_M_S, *out[0][2:])
     return tuple(out), r
 
