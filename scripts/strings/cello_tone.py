@@ -55,10 +55,13 @@ def _key(radiation: bool = False) -> str:
     h = hashlib.sha256()
     for p in sorted((ROOT / "tutti" / "strings" / "violin").glob("*.py")):
         h.update(ast.dump(ast.parse(p.read_text(encoding="utf-8"))).encode())
-    for name in ("tuning.json", "radiation.json") if radiation else ("tuning.json",):
-        t = ROOT / "config" / "strings" / "cello" / name
-        if t.exists():
-            h.update(t.read_bytes())
+    # tuning.json: only its tension factors (the inputs; a --verify rewrites the measured cents)
+    t = ROOT / "config" / "strings" / "cello" / "tuning.json"
+    if t.exists():
+        h.update(repr(json.loads(t.read_text(encoding="utf-8"))["tension_factor"]).encode())
+    t = ROOT / "config" / "strings" / "cello" / "radiation.json"
+    if radiation and t.exists():
+        h.update(t.read_bytes())
     return h.hexdigest()[:12]
 
 

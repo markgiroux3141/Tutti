@@ -1,9 +1,9 @@
 {
- "air": 0.39203022519650277,
- "plate": 0.17387900328051534,
- "stat": 5.455121267460636,
- "knee_hz": 1069.6836174239122,
- "slope": -1.5505213245569527,
+ "air": 0.4147663407015034,
+ "plate": 0.1840669634043785,
+ "stat": 5.20143878609528,
+ "knee_hz": 1094.5511547853405,
+ "slope": -1.4973598023460326,
  "unit": 1,
  "source": "fitted to the Iowa MIS cello (pp / mf / ff held notes, anechoic) by scripts/strings/cello_tone.py fit: 161 notes' bridge forces through the body's radiativity, the third-octave LTAS' shape 70 Hz-11 kHz, mf weighted x 2"
 }

@@ -37,10 +37,52 @@ def test_valette_q_peaks_at_the_second_or_third_mode() -> None:
 
 
 def test_wolf_mode_peaks_where_measured() -> None:
-    assert ce._wolf_peak_hz(ce.BODY) == pytest.approx(ce.WOLF_HZ, abs=0.3)
+    bare = ce._spec(ce.WOLF_TRIM)  # the body without the eliminator, as the sources measured it
+    assert ce._wolf_peak_hz(bare) == pytest.approx(ce.WOLF_HZ, abs=0.3)
     f = np.geomspace(60, 3000, 600)
-    y = np.abs(bd.admittance(ce.body(), f))
+    y = np.abs(bd.admittance(bd.state_space(bare, bd.unit_modes(bare, ce.BODY_UNIT)), f))
     assert 165 < f[np.argmax(y)] < 185  # the strongest peak is the wolf's (ZW14)
+
+
+def test_eliminator_is_clamped_where_it_tunes() -> None:
+    e = ce.ELIMINATOR
+    assert e is not None and 0.003 <= e.mass_kg <= 0.013  # the cellos' 3-13 g
+    a = ce.eliminator_place_m(e)
+    assert 0.005 < a < ce.AFTERLENGTH_M / 2  # near the bridge, on the afterlength
+    t = ce.nominal_tensions_n()[e.string]
+    k = t / a + t / (ce.AFTERLENGTH_M - a)
+    assert math.sqrt(k / e.mass_kg) / (2 * math.pi) == pytest.approx(e.tuned_hz, rel=1e-6)
+
+
+def test_eliminator_splits_and_lowers_the_wolf() -> None:
+    f = np.linspace(140, 230, 901)
+
+    def adm(spec: bd.BodySpec) -> np.ndarray:
+        return np.abs(bd.admittance(bd.state_space(spec, bd.unit_modes(spec, ce.BODY_UNIT)), f))
+
+    bare, fitted = adm(ce._spec(ce.WOLF_TRIM)), adm(ce.BODY)
+    assert fitted.max() < 0.45 * bare.max()
+    near = (f > 165) & (f < 185)
+    assert fitted[near].max() < 0.5 * bare[near].max()  # the wolf's own notes freed
+
+
+def test_f3_on_the_d_is_helmholtz_with_the_eliminator() -> None:
+    # bare, the D's F3 at mf broke to the octave (a second slip every period, CE3)
+    ctl, _ = ce.perform_plan(
+        [Event(0.05, 53, True, 0.5), Event(2.1, 53, False)],
+        2.3,
+        seed=5,
+        natural=False,
+        vibrato=False,
+        only_string=2,
+    )
+    out = ce.simulate(ctl)
+    fs = en.FS_SIM
+    seg = slice(int(0.6 * fs), int(2.0 * fs))
+    vb = float(np.median(np.abs(ctl.bow_v_m_s[seg])))
+    st = ce.slip_starts(out["slip"][seg, 2] * np.sign(ctl.bow_v_m_s[seg]), vb)
+    iv = np.diff(st) / (fs / (440 * 2 ** ((53 - 69) / 12)))
+    assert np.mean(np.abs(iv - 1) < 0.1) > 0.95  # one slip a period
 
 
 @pytest.mark.parametrize(
@@ -166,6 +208,8 @@ def _crossing_onset_s(seed: int) -> float:
 
 
 def test_slurred_crossing_reaches_helmholtz_quickly() -> None:
-    # CELLO_PLAN.md CE5: 30 crossings' median 0.04 s; the violinist's speed through it, 0.26 s
+    # CELLO_PLAN.md CE5: 30 crossings' median 0.04 s; the violinist's speed through it, 0.26 s.
+    # The wolf eliminator's lower split peak lifts the open D's admittance 12 %: this crossing's
+    # median over six seeds 0.08 -> 0.14 s, its worst 0.28 -> 0.20 s (CE3)
     on = [_crossing_onset_s(seed) for seed in (1, 2, 3)]
-    assert np.median(on) < 0.12 and max(on) < 0.3
+    assert np.median(on) < 0.2 and max(on) < 0.3

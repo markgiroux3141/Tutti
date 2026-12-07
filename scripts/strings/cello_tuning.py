@@ -48,12 +48,17 @@ def bowed_and_free(args: tuple[int, tuple[float, ...]]) -> tuple[float, float]:
     # median interval
     st = ce.slip_starts(out["slip"][seg, s] * np.sign(ctl.bow_v_m_s[seg]), vb)
     bowed = fs / float(np.median(np.diff(st)))
+    # the free string: its spectral peak within a semitone of f0 (zero crossings in a band read
+    # the sum with the sympathetic strings: with the wolf eliminator the D rings out faster and
+    # the open C's second harmonic, 131 Hz, as loud, read the D 114 cents flat at 146.3 Hz)
     x = out["bridge_n"][int(1.8 * fs) : int(2.95 * fs)]
-    sos = signal.butter(2, [0.8 * f0, 1.25 * f0], "bandpass", fs=fs, output="sos")
-    y = signal.sosfiltfilt(sos, x)
-    z = np.flatnonzero((y[:-1] < 0) & (y[1:] >= 0))
-    zf = z + (-y[z]) / (y[z + 1] - y[z])
-    free = fs * (zf.size - 1) / (zf[-1] - zf[0])
+    n = 1 << 21
+    sp = np.abs(np.fft.rfft(x * signal.windows.hann(x.size), n))
+    f = np.fft.rfftfreq(n, 1 / fs)
+    band = np.flatnonzero((f > f0 * 2 ** (-1 / 12)) & (f < f0 * 2 ** (1 / 12)))
+    i = band[np.argmax(sp[band])]
+    a, b, c = np.log(sp[i - 1 : i + 2])
+    free = f[i] + (a - c) / (2 * (a - 2 * b + c)) * (f[1] - f[0])
     return 1200 * np.log2(bowed / f0), 1200 * np.log2(free / f0)
 
 

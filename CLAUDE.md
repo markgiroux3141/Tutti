@@ -67,11 +67,14 @@ built there and imported; the instruments are maintained only here.
 - **Cello** (`tutti/strings/violin/cello.py`, `config/strings/cello/`, branch `cello`, worktree
   `../Tutti-cello`, unmerged): the violin's engine and player through `cello.playing()` (no
   refactor); Mansour's strings, a body from the sources' peaks (the wolf at 175.1 Hz, F3), tuned
-  by the bow, radiation fitted to Iowa (5.1 dB rms), W18's bow kept at a distance from the bridge,
-  URMP's vibrato, pizzicato fitted to Iowa. Held notes Helmholtz pp 100 / mf 96 / ff 76 %; phrase
-  notes in Helmholtz within half their length 83-100 % (crossings slow the bow, heavy strings
-  pressed harder when soft). The user: "moving in the right direction". Open: the wolf's strength
-  (the user's call). docs/strings/CELLO_PLAN.md "Status".
+  by the bow, radiation fitted to Iowa (5.4 dB rms), W18's bow kept at a distance from the bridge,
+  URMP's vibrato, pizzicato fitted to Iowa. The wolf tamed as cellists do: a wolf eliminator
+  (`cello.ELIMINATOR`, 8.4 g on the G's afterlength, a two-mass absorber on the wolf mode): wolf
+  notes out of Helmholtz 7 -> 1 of 36; its costs measured (notes under its split peaks, faster
+  pizzicato decay, CELLO_PLAN.md CE3). Held notes Helmholtz pp 100 / mf 92.5 / ff 73 %; phrase
+  notes in Helmholtz within half their length 83-100 %. The user: "moving in the right direction".
+  Open: the eliminator by ear (reports/strings/cello/wolf/ab/; changing the body itself is the
+  fallback, the user's call). docs/strings/CELLO_PLAN.md "Status".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 

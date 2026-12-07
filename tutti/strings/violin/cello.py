@@ -202,10 +202,81 @@ AREA_SCALE = (0.750 / 0.355) ** 2
 # ``_wolf_trim`` below.
 
 
-def _spec(wolf_trim: float) -> bd.BodySpec:
-    wolf = _at_foot("B1-", WOLF_HZ, WOLF_Q, WOLF_KG, 1.2e-2 * AREA_SCALE)
-    wolf = bd.Mode(wolf.name, wolf.f_hz * wolf_trim, wolf.q * wolf_trim, wolf.mass_kg, wolf.area_m2)
-    return _spec_with(wolf)
+# -- the wolf eliminator: a mass clamped on a string's afterlength (bridge to tailpiece), as
+# cellists fit against the wolf. The string's tension holds it from both sides, T / a toward the
+# bridge and T / b toward the tailpiece (a + b the afterlength; the mass slid to tune it), so it
+# is a small resonator hung on the bridge: with the wolf mode a two-mass system, solved for its
+# normal modes, each handed to the body with its effective mass at the bridge (the eliminator
+# doesn't radiate: the modes keep the wolf's area). Its sleeve's rubber damps it (``q``).
+AFTERLENGTH_M = LENGTH_M / 6  # provisional: model knowledge (luthiers' ~1/6 of the string)
+
+
+@dataclass(frozen=True)
+class Eliminator:
+    mass_kg: float
+    string: int  # whose afterlength (0 C .. 3 A)
+    tuned_hz: float  # its own frequency where it is clamped (the place slid to)
+    q: float  # its own damping (the sleeve's rubber)
+
+
+def eliminator_place_m(e: Eliminator) -> float:
+    """The clamp's distance from the bridge ``a`` giving ``e.tuned_hz``: T (1 / a + 1 / b) = m w^2,
+    b = afterlength - a (the nearer root: a clamp near the bridge)."""
+    t = STRINGS[e.string].rho_l * (2 * LENGTH_M * 440 * 2 ** ((OPEN_MIDI[e.string] - 69) / 12)) ** 2
+    k = e.mass_kg * (2 * math.pi * e.tuned_hz) ** 2
+    ln = AFTERLENGTH_M
+    # T / a + T / (L - a) = k  ->  k a^2 - k L a + T L = 0
+    disc = (k * ln) ** 2 - 4 * k * t * ln
+    if disc < 0:
+        raise ValueError(f"{e.tuned_hz} Hz is below the afterlength's lowest tuning")
+    return (k * ln - math.sqrt(disc)) / (2 * k)
+
+
+def with_eliminator(wolf: bd.Mode, e: Eliminator) -> tuple[bd.Mode, bd.Mode]:
+    """The wolf mode (at the bridge's top) and the eliminator as two normal modes (proportional
+    damping per mode: each mode's damping its share of the two dashpots)."""
+    t = STRINGS[e.string].rho_l * (2 * LENGTH_M * 440 * 2 ** ((OPEN_MIDI[e.string] - 69) / 12)) ** 2
+    a = eliminator_place_m(e)
+    ka, kb = t / a, t / (AFTERLENGTH_M - a)
+    w0 = 2 * math.pi * wolf.f_hz
+    m1, m2 = wolf.mass_kg, e.mass_kg
+    k1 = m1 * w0**2
+    mm = np.diag([m1, m2])
+    kk = np.array([[k1 + ka, -ka], [-ka, ka + kb]])
+    wa = math.sqrt((ka + kb) / m2)
+    cc = np.diag([m1 * w0 / wolf.q, m2 * wa / e.q])
+    lam, vec = np.linalg.eig(np.linalg.solve(mm, kk))
+    out = []
+    for i in np.argsort(lam.real):
+        phi = vec[:, i].real / vec[0, i].real  # the bridge's motion 1
+        mu = float(phi @ mm @ phi)
+        w = math.sqrt(lam[i].real)
+        q = mu * w / float(phi @ cc @ phi)
+        out.append(bd.Mode(f"{wolf.name}{'ab'[len(out)]}", w / (2 * math.pi), q, mu, wolf.area_m2))
+    return out[0], out[1]
+
+
+# The cello's: a brass 8.4 g (web: https://www.thomann.de/be/mberg_lupx_wolf_eliminator_ce_84g.htm,
+# Mberg LupX CE; cellos' are sold at 3-13 g, web: https://www.swstrings.com/product/accessories/cello/WEC)
+# on the G's afterlength (sold for the C or the G), slid as a cellist slides it, to where the wolf
+# is least: held D#3-A3 on C / G / D at mf and f (scripts/strings/cello_wolf.py's marks), not clean
+# 8 of 42 bare, 3 of 42 at 180, 185 or 190 Hz on the G or 185 on the C, F3 on the D no longer
+# breaking to the octave, G3 (the upper split peak's note) clean; 185 Hz is the middle of that
+# plateau, ~14 mm from the bridge (CELLO_PLAN.md CE3). Its sleeve's damping q 5: provisional,
+# model knowledge (a rubber sleeve; the admittance's peak falls as q does, 15 -> 4).
+ELIMINATOR: Eliminator | None = Eliminator(mass_kg=0.0084, string=1, tuned_hz=185.0, q=5.0)
+
+
+def _spec(wolf_trim: float, eliminator: Eliminator | None = None) -> bd.BodySpec:
+    # the eliminator hangs on the bridge's top, where the sources measured the mode: the pair is
+    # solved there, each of its modes then taken to the foot and trimmed as the bare mode
+    top = bd.Mode("B1-", WOLF_HZ, WOLF_Q, WOLF_KG, 1.2e-2 * AREA_SCALE)
+    pair = (top,) if eliminator is None else with_eliminator(top, eliminator)
+    wolves = []
+    for m in pair:
+        f = _at_foot(m.name, m.f_hz, m.q, m.mass_kg, m.area_m2)
+        wolves.append(bd.Mode(f.name, f.f_hz * wolf_trim, f.q * wolf_trim, f.mass_kg, f.area_m2))
+    return _spec_with(tuple(wolves))
 
 
 # A0's peak in the bridge admittance over the wolf mode's. No cello measurement at hand; the
@@ -216,13 +287,14 @@ def _spec(wolf_trim: float) -> bd.BodySpec:
 A0_PEAK = 1 / 9
 
 
-def _spec_with(wolf: bd.Mode) -> bd.BodySpec:
+def _spec_with(wolf: bd.Mode | tuple[bd.Mode, ...]) -> bd.BodySpec:
+    wolves = (wolf,) if isinstance(wolf, bd.Mode) else tuple(wolf)
     return bd.BodySpec(
         signature=(
             # A0, the air mode (ZWS16 ~97 Hz): Q the violin's (McLennan's 18), its bridge peak
             # ``A0_PEAK`` of the wolf mode's; the f-holes' area scaled
             _at_foot("A0", 97.0, 18.0, _peak_mass(97.0, 18.0, A0_PEAK), 1.2e-2 * AREA_SCALE),
-            wolf,
+            *wolves,
             # ZWS16's small peaks, I08's 2 % damping (Q 25), each a half of the wolf's peak and the
             # violin's CBR / B1+ areas (provisional)
             _at_foot("P200", 200.0, 25.0, _peak_mass(200.0, 25.0, 0.5), 2e-3 * AREA_SCALE),
@@ -263,7 +335,7 @@ def _wolf_trim() -> float:
 
 
 WOLF_TRIM = 1.0456  # _wolf_trim() (test_cello.py checks it still lands the peak at WOLF_HZ)
-BODY = _spec(WOLF_TRIM)
+BODY = _spec(WOLF_TRIM, ELIMINATOR)
 
 # The radiation law over the provisional areas (``body.Radiation``): fitted to the Iowa MIS cello
 # (CE4: scripts/strings/cello_tone.py fit -> config/strings/cello/radiation.json), or 1s (the areas

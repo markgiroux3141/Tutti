@@ -106,17 +106,63 @@ numbers):
   F4, 349 Hz), a double slip every period at f; E3 beats at mf (3.5 dB).
 - **Why the D's is worst:** in first position its F3 is a long string, so the bow's 72 mm is a
   small share of it (beta 0.12, where the C's and G's F3, higher on the neck, take 0.19-0.22), and
-  Schelleng's minimum force goes as 1 / beta^2. Nothing a player does here gives Helmholtz on any
-  string at F3: force x 1.5-3 turns the D's octave into a beating wolf (4-8 dB), the place x 0.8 or
-  x 1.25 likewise. Moving the mode away (to ~159 or ~241 Hz) makes the D's F3 clean: it is the
-  wolf, not the note.
-- **Its strength is a choice (the user's):** it rests on M16's 120 g (a one-mode wolf) at ZW14's
-  Q 13.4 (a cello studied for its wolf). Iowa's cello shows none at F3 (the G at mf / ff: spread
-  1.3-1.5 dB, wobble 4-6 cents; the D at ff 2.7 dB, 9 cents), a different instrument. The wolf
-  mode x 1.5 (re-trimmed to 175.1 Hz): E3 on the D and F3 on the C at mf become Helmholtz, F3 on
-  the D still breaks; x 2: likewise. Options: keep the sourced wolf; a heavier mode; or a wolf
-  eliminator (a tuned mass on a string's afterlength, as cellists fit), to model. WAVs:
-  `held_*` and `glide_*`.
+  Schelleng's minimum force goes as 1 / beta^2. Moving the mode away (to ~159 or ~241 Hz) makes the
+  D's F3 clean: it is the wolf, not the note.
+- **The strength rests on** M16's 120 g (a one-mode wolf) at ZW14's Q 13.4 (a cello studied for
+  its wolf). Iowa's cello shows none at F3 (the G at mf / ff: spread 1.3-1.5 dB, wobble 4-6 cents;
+  the D at ff 2.7 dB, 9 cents), a different instrument. The wolf mode x 1.5-2 (re-trimmed to
+  175.1 Hz) frees E3 on the D and F3 on the C at mf; F3 on the D still breaks.
+- **What a cellist does, first the hands** (session 3, the user: tame it naturally first; changing
+  the body is the fallback): a grid of force x 1 / 1.5 / 2.5, bow speed x 1 / 0.6, place x 1 / 1.3,
+  vibrato on / off over the D's F3 and E3 at mf and the C's and G's F3 at f. The D's two go clean
+  with more force and a slower bow, or with the bow further from the bridge (at most 2 of the 4 in
+  one setting); F3 on the C and G at f never; vibrato doesn't help. Not adopted: the player would
+  have to know where its cello's wolf is, and it leaves the loud ones.
+- **Then the wolf eliminator** (`cello.ELIMINATOR`, session 3): a brass mass clamped on a string's
+  afterlength, held by the string's tension from both sides (T / a toward the bridge, T / b toward
+  the tailpiece; the afterlength L / 6, provisional), so a small resonator hung on the bridge. With
+  the wolf mode, at the bridge's top where it was measured, it is a two-mass system: solved for its
+  two normal modes, each taken to the foot with its effective mass at the bridge, its share of the
+  two dampings and the wolf's radiating area (`cello.with_eliminator`). Cellos' are sold at 3-13 g
+  (web: https://www.swstrings.com/product/accessories/cello/WEC; Mberg's LupX 5.5 and 8.4 g, web:
+  https://www.thomann.de/be/mberg_lupx_wolf_eliminator_ce_84g.htm), for the C or the G, slid along
+  it to where the wolf is least. Here too:
+  - **the bridge's admittance** (the bare peak 0.254 s/kg at 175 Hz): 5 g best at 175 Hz (0.091), 8 g
+    at 185 (0.088), 12 g at 200 (0.086), the C and the G alike; the peak splits in two, ~163 and
+    ~197 Hz, each a third of the bare one. More rubber (the sleeve's q, 15 -> 4) lowers it;
+  - **held D#3-A3 on C / G / D at mf and f** (42 notes; not clean = not Helmholtz, or an envelope
+    spread over 2.5 dB): bare 8; 5 g C 175 Hz 5; 8 g G 185 2; 12 g G 200 2; 8.4 g at 180, 185,
+    190 Hz on the G or 185 on the C 3 each; 7 g 2-6. F3 on the D no longer breaks to the octave
+    with any of them; G3 (196 Hz, under the upper split peak) stays clean;
+  - **its cost, the open D** (147 Hz, under the lower split peak): the D's admittance +7 % (5 g),
+    +12 % (8.4 g), +16 % (12 g). After a slurred G -> D crossing the D's time to Helmholtz over six
+    seeds goes 0.08 s (bare, worst 0.28) -> 0.14 s (8.4 g G 185, worst 0.20); 5 g keeps the bare's
+    0.08; 7 g and 12 g are slower (0.11-0.18, worst 0.27-0.40, some seeds ending 45-88 cents out);
+    the sleeve at q 3 0.38 s. The free D rings out ~5 dB faster over 1.4 s (an eliminator drains
+    the notes near it, as cellists say of them);
+  - **the sleeve's damping** (q 5 / 10 / 15): a lightly damped eliminator makes a wolf of its own
+    under the lower split peak (163 Hz, E3): at q 10 / 15 E3 on the D breaks to the octave again
+    and 8 / 9 of the 42 aren't clean (q 5: 1). The open strings' free decay is the same at all
+    three (bare -7.8 / -17.0 / -17.2 / -21.9 dB/s on C / G / D / A, with it -8.6 / -19.2 / -18.6
+    / -26.1): damped it must be, as the real ones' rubber sleeves are;
+  - **adopted: 8.4 g on the G at 185 Hz** (~14 mm from the bridge, q 5 provisional): the plateau's
+    middle on the wolf notes, the quickest crossings of the eliminators, all in tune. The wolf
+    report (`cello_wolf.py notes`, held D#3-G#3, 36 notes): out of Helmholtz 7 -> 1 (E3 on the C
+    at f, a second slip in 10 % of the periods, as bare); F3 on the D's pitch wobble 590 -> 4
+    cents, F3 on the C at f 60 -> 8; the glide 166-208 Hz 0.9-1.2 dB throughout.
+  - **its costs, measured:** (a) the held set (161 notes): F3 on the G at mf gained; D3 on the C,
+    the open G and D#3 on the D at mf, F#3 and G#3 on the G at ff lost Helmholtz (mf 96 -> 92.5 %,
+    ff 76 -> 73 %), notes under the two split peaks (147-156, 185-208 Hz; the open G's second
+    harmonic 196 Hz); (b) pizzicato rings out faster where a partial meets a split peak: T20 x 1.08
+    -> 0.75 of Iowa's (the open C 1.29 -> 0.88 s, Iowa 1.23; the open D 1.25 -> 0.71, Iowa 0.88);
+    (c) the slurred crossing onto the open D 0.08 -> 0.14 s. The phrases' notes in Helmholtz
+    within half their length unchanged (open strings 100 %, the scale 93, the legato 100, the
+    swell 86, the Bach 83). The ear decides whether the trade is a cellist's:
+    reports/strings/cello/wolf/ab/ (bare / eliminator, -20 LUFS: F3 and E3 on the D at mf, F3 on
+    the C and the G at f, E3 on the C at f, the open G at mf).
+  - **The fallback** (no cello can): moving or damping the body's mode itself (the mode at ~159 or
+    ~241 Hz cleans F3 on the D), kept for the user's call.
+  WAVs: `held_*` and `glide_*` (with the eliminator), `ab/`.
 
 ## CE4 the radiation
 
@@ -215,29 +261,36 @@ is open. `compare.png` / `compare.json` (reports/strings/cello/tone/): the model
   Iowa's (+1.9 before: too bright). The single harmonics stay 14-15 dB rms apart, note by note
   (+-20-38 dB): two bodies' resonances, not fittable to another cello;
 - **the stop** (`cello.FINGER` k x 2.36, the tension ratio, so the stop gives as the violin's:
-  T / k the same): the stopped notes' T20 x 1.08 of Iowa's (0.62 on the violin's k); the open
+  T / k the same): the stopped notes' T20 x 1.08 of Iowa's (0.62 on the violin's k; x 0.75 with
+  the wolf eliminator, CE3); the open
   strings x 1.09. The T60s x 0.4-0.5 (Iowa's late decay, 14-20 s on the G and D, likely its room
   and noise floor).
 Open: pp / ff pizzicato, the left hand's.
 
 ## Status
 
-2026-12-06 (branch `cello`, not merged; session 1 committed 1dca72f, session 2 on top):
+2026-12-06 (branch `cello`, not merged; sessions 1-2 committed 1dca72f, 9f28ec4; session 3, the
+wolf, on top):
 - **Built:** CE1 (Mansour's strings, Valette's loss), CE2 (the body from the sources' peaks, the
   wolf mode at 175.1 Hz), tuning in situ and by the bow, CE4 (radiation fitted to Iowa), CE5 (the
   cellist's hand, W18's bow at a distance from the bridge, dynamics on the impedances with a
-  dynamic power, URMP's vibrato, attacks and crossings), the wolf's acceptance test, CE6's
-  pizzicato fitted to Iowa. Tests: tests/strings/test_cello.py (21, ~50 s).
-- **The user's ear (session 1's takes):** "moving in the right direction".
-- **Checks against reality:** the tone 5.1 dB rms off Iowa's LTAS (pp 4.5, mf 4.5, ff 4.1); the
-  dynamic steps (pp -> mf 11.6 dB, Iowa 12.1; mf -> ff 4.1, 4.7); the wolf at the mode's note;
-  pizzicato's decays (T20 x 1.08-1.09) and centroid (within 0.4 harmonics); URMP's vibrato.
-- **Held notes (the tone set's 161):** Helmholtz pp 100 %, mf 96 %, ff 76 % (ff on the low
-  strings: Helmholtz with a secondary slip, CE5).
+  dynamic power, URMP's vibrato, attacks and crossings), the wolf's acceptance test and the wolf
+  eliminator (CE3: 8.4 g on the G's afterlength), CE6's pizzicato fitted to Iowa. Tests:
+  tests/strings/test_cello.py (24, ~70 s).
+- **The user's ear:** session 1's takes "moving in the right direction"; session 2's wolf "janky"
+  (octave flips, beats) -> session 3: tame it as a cellist would first, changing the body kept as
+  the fallback.
+- **Checks against reality:** the tone 5.4 dB rms off Iowa's LTAS (pp 4.9, mf 4.8, ff 4.3; 5.1
+  bare); the dynamic steps (pp -> mf 11.6 dB, Iowa 12.1; mf -> ff 4.1, 4.7); the wolf at the
+  mode's note, bare; pizzicato's centroid (within 0.4 harmonics), its T20 x 0.75 (bare 1.08);
+  URMP's vibrato.
+- **Held notes (the tone set's 161):** Helmholtz pp 100 %, mf 92.5 %, ff 73 % (bare 100 / 96 /
+  76; ff on the low strings: Helmholtz with a secondary slip, CE5).
 - **Phrases (reports/strings/cello/listen/, -20 LUFS):** notes in Helmholtz within half their
-  length: open strings 100 %, the legato phrase 100 %, the C scale 90 %, the Bach 83 %, the G's
-  swell 86 % (session 1: the Bach's 0.1 s windows 23 %).
-- **Open, in order:** (1) the wolf's strength (the user's call, CE3); (2) ff's secondary slip;
-  (3) the crossing's slowdown by ear (the Bach's bow 0.15 m/s); (4) the A's bowed flattening; (5)
-  the torsion (M16's numbers, off); (6) thumb position, the extensions above the neck; (7) the
-  viola and the bass on the same profile.
+  length: open strings 100 %, the legato phrase 100 %, the C scale 93 %, the Bach 83 %, the G's
+  swell 86 %.
+- **Open, in order:** (1) the eliminator by ear (reports/strings/cello/wolf/ab/): keep it, or the
+  bare wolf, or the fallback (the body's mode moved / damped), the user's call; (2) ff's secondary
+  slip; (3) the crossing's slowdown by ear (the Bach's bow 0.15 m/s); (4) the A's bowed
+  flattening; (5) the torsion (M16's numbers, off); (6) thumb position, the extensions above the
+  neck; (7) the viola and the bass on the same profile.
