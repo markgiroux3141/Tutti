@@ -123,6 +123,8 @@ its tuning.
 
 ## The cello (CE1-CE6)
 
+Begun 2026-12-06: [CELLO_PLAN.md](CELLO_PLAN.md) has what was built and its Status.
+
 The best documented of the three. A new hand, torsion data for once, and the wolf.
 
 - **CE1 strings.** Mansour's 2016 McGill thesis, Table 2.1 (`cello/`): a full Kaplan set,

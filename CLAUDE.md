@@ -64,7 +64,13 @@ built there and imported; the instruments are maintained only here.
   (`scripts/strings/harp_mozart_k299.py`). The player is parked by the user:
   docs/strings/HARP_PLAYER_PLAN.md (next: fingers and hands, hand damping, pedal changes);
   the tone's open calls in docs/strings/HARP_PLAN.md.
-- **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
+- **Cello** (`tutti/strings/violin/cello.py`, `config/strings/cello/`, branch `cello`, worktree
+  `../Tutti-cello`, unmerged): the violin's engine and player through `cello.playing()` (no
+  refactor); Mansour's strings, a body from the sources' peaks (the wolf at 175.1 Hz, F3), tuned
+  by the bow, radiation fitted to Iowa (5.1 dB rms), W18's bow kept at a distance from the bridge,
+  URMP's vibrato. Held notes Helmholtz pp 100 / mf 98 / ff 77 %; the attacks and slurred crossings
+  slip twice (the Bach's 16ths). Unheard. docs/strings/CELLO_PLAN.md "Status".
+- **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 
 ## Commands

@@ -1,0 +1,126 @@
+"""The cello (docs/strings/CELLO_PLAN.md): its strings against their source, the cellist's hand, the
+body's wolf mode where it was measured, the violin untouched by the cellist's profile, and an open
+string bowed at mf in Helmholtz motion and in tune."""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+
+from tutti.strings.violin import body as bd
+from tutti.strings.violin import cello as ce
+from tutti.strings.violin import engine as en
+from tutti.strings.violin import player
+from tutti.strings.violin import violin as vn
+from tutti.woodwind.air import Event
+
+
+def test_strings_match_mansour_table_2_1() -> None:
+    # M16 Table 2.1: tensions 131.5 / 135.5 / 135.9 / 171 N, Z0 1.46 / 1.00 / 0.67 / 0.56 kg/s,
+    # B 97.8 / 28.7 / 37.9 / 39.5 x 1e-6
+    for t, want in zip(ce.nominal_tensions_n(), (131.5, 135.5, 135.9, 171.0), strict=True):
+        assert t == pytest.approx(want, rel=0.005)
+    for s, t, b in zip(ce.STRINGS, ce.nominal_tensions_n(), (97.8, 28.7, 37.9, 39.5), strict=True):
+        assert s.ei * math.pi**2 / (t * ce.LENGTH_M**2) * 1e6 == pytest.approx(b, rel=0.02)
+    # tuned on the instrument: within 3 % of the rigid bridge's
+    for t, t0 in zip(ce.tensions_n(), ce.nominal_tensions_n(), strict=True):
+        assert abs(t / t0 - 1) < 0.03
+
+
+def test_valette_q_peaks_at_the_second_or_third_mode() -> None:
+    # M16: "the highest Q factor occurs at the second or the third mode"
+    for s, t, f0 in zip(ce.STRINGS, ce.nominal_tensions_n(), ce.OPEN_HZ, strict=True):
+        qs = [ce.valette_q(s, t, n * f0) for n in range(1, 8)]
+        assert int(np.argmax(qs)) + 1 in (2, 3)
+
+
+def test_wolf_mode_peaks_where_measured() -> None:
+    assert ce._wolf_peak_hz(ce.BODY) == pytest.approx(ce.WOLF_HZ, abs=0.3)
+    f = np.geomspace(60, 3000, 600)
+    y = np.abs(bd.admittance(ce.body(), f))
+    assert 165 < f[np.argmax(y)] < 185  # the strongest peak is the wolf's (ZW14)
+
+
+@pytest.mark.parametrize(
+    "midi, string, finger",
+    [
+        (36, 0, 0),
+        (38, 0, 1),
+        (39, 0, 2),
+        (40, 0, 3),
+        (41, 0, 4),
+        (42, 0, 4),
+        (43, 1, 0),
+        (47, 1, 3),
+        (57, 3, 0),
+        (59, 3, 1),
+    ],
+)
+def test_cellist_hand_in_first_position(midi: int, string: int, finger: int) -> None:
+    with ce.playing():
+        p = player.choose(midi, 1)
+    assert (p.string, p.finger) == (string, finger)
+
+
+def test_profile_leaves_the_violin_as_it_was() -> None:
+    ev = [
+        Event(0.05, 62, True, 0.5),
+        Event(0.5, 66, True, 0.5),
+        Event(0.49, 62, False),
+        Event(0.9, 66, False),
+    ]
+    before = vn.perform(ev, 1.0, seed=3)
+    ce.perform(ev[:1] + [Event(0.9, 62, False)], 1.0, seed=3)
+    after = vn.perform(ev, 1.0, seed=3)
+    for k in ("bow_v_m_s", "bow_force_n", "bow_x_m", "finger_x_m", "finger_press"):
+        np.testing.assert_array_equal(getattr(before, k), getattr(after, k))
+    assert player.OPEN_MIDI == (55, 62, 69, 76) and player.finger_of(0, 1) is None
+    assert vn.tensions_n()[0] < 60  # the violin's G
+
+
+def test_open_d_bowed_at_mf_is_helmholtz_and_in_tune() -> None:
+    ev = [Event(0.05, 50, True, 0.5), Event(1.2, 50, False)]
+    ctl = ce.perform(ev, 1.3, seed=1, natural=False, vibrato=False)
+    out = ce.simulate(ctl)
+    fs = en.FS_SIM
+    seg = slice(int(0.5 * fs), int(1.1 * fs))
+    vb = float(np.median(np.abs(ctl.bow_v_m_s[seg])))
+    st = ce.slip_starts(out["slip"][seg, 2] * np.sign(ctl.bow_v_m_s[seg]), vb)
+    period = fs / ce.OPEN_HZ[2]
+    iv = np.diff(st) / period
+    assert np.mean(np.abs(iv - 1) < 0.1) > 0.95  # one slip a period
+    f = fs * (st.size - 1) / float(st[-1] - st[0])
+    assert abs(1200 * math.log2(f / ce.OPEN_HZ[2])) < 3.0
+
+
+def test_bow_place_is_the_cellists() -> None:
+    # W18: 70 +- 9 mm from the bridge whatever the note; pp / ff within 2 sd
+    mm = [x * 1000 for *_, x in ce.DYNAMICS_POINTS]
+    assert all(70 - 18 <= x <= 70 + 18 for x in mm)
+    assert mm == sorted(mm, reverse=True)  # louder nearer the bridge (Schelleng)
+
+
+def test_a_rounded_slip_counts_once() -> None:
+    # one period: stick at 0, a broad slip whose shoulder crosses -2 v_b twice
+    v_b = 0.3
+    one = np.r_[np.zeros(80), -2.5 * v_b, -1.9 * v_b, -2.6 * v_b, -3 * v_b, -1 * v_b, np.zeros(15)]
+    dv = np.tile(one, 10)
+    assert ce.slip_starts(dv, v_b).size == 10
+    assert ce.classify_motion(dv, 1.0 / one.size, v_b, fs=1.0) == "helmholtz"
+
+
+def test_bow_keeps_its_distance_down_to_the_knee() -> None:
+    ev = [Event(0.05, 43, True, 0.5), Event(0.6, 43, False), Event(0.6, 50, True, 0.5)]
+    ev += [Event(1.2, 50, False), Event(1.2, 66, True, 0.5), Event(1.8, 66, False)]
+    ctl, _plan = ce.perform_plan(ev, 1.9, seed=1, natural=False, vibrato=False, only_string=1)
+    fs = en.FS_SIM
+
+    def x_at(a: float, b: float) -> float:
+        return float(np.median(ctl.bow_x_m[int(a * fs) : int(b * fs)]))
+
+    assert x_at(0.3, 0.55) == pytest.approx(ce.BOW_X_M[1], rel=0.1)  # the open G
+    assert x_at(0.9, 1.15) == pytest.approx(x_at(0.3, 0.55), rel=0.05)  # a fifth up: the same
+    stop = ce.LENGTH_M * 2 ** (-(66 - 43) / 12)  # F#4 on the G: a 0.18 m stop, under the knee
+    assert x_at(1.5, 1.75) / stop < player.BETA_RANGE[1] * 1.05

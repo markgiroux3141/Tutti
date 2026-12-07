@@ -1,0 +1,613 @@
+"""The cello (docs/strings/CELLO_PLAN.md; docs/strings/BOWED_STRINGS_PLAN.md "The cello"): the
+violin's engine and player with the cello's strings, body, bow and left hand, each value with its
+source. ``simulate`` / ``perform`` as ``violin``'s.
+
+The replica (BOWED_STRINGS_PLAN.md "replicate, then relax"): built from its sources as far as they
+go, the gaps filled from the violin's values scaled by physics and marked so. Sources:
+- **M16** Mansour, *The bowed string and its playability: theory, simulation and analysis*, PhD
+  thesis, McGill 2016: Table 2.1, a D'Addario Kaplan Solutions set (KS510 4/4M) on a 690 mm
+  string length: tensions, masses per length, bending stiffness, Valette's loss coefficients (Q
+  of the first 30 modes over 7 sets on a granite base: the strings' own losses); sec. 3.3, the
+  torsion (Q 34; the fundamental 758 Hz on the D, 300 Hz on the C; impedance 1.8 / 2.6 kg/s);
+  Table 3.1, the cello bow (290 hairs at 70 N); the wolf as one mode (172 Hz, Q 40, 120 g).
+- **ZW14** Zhang & Woodhouse, "Reliability of the input admittance of bowed-string instruments
+  measured by the hammer method", JASA 136 (2014): a cello's wolf-causing mode 171.7-176.5 Hz
+  by support, **175.1 Hz, Q 13.4 held by a player**.
+- **ZWS16** Zhang, Woodhouse & Stoppani, "Motion of the cello bridge", JASA 140 (2016): A0 ~97
+  Hz, the body mode 173 Hz, peaks 200, 209, 281 Hz, the bridge's first resonance ~1.2 kHz
+  (1.2-1.5 kHz over three cellos).
+- **I08** Inácio's thesis (2008) via Gourc et al., JSV 2022: a cello's main resonance 196 Hz,
+  damping ratio 0.7 %, its other peaks ~2 %.
+- **W18** Wofford, *Study of the interaction between the musician and the instrument*, PhD
+  thesis, Sorbonne 2018: one professional cellist over 1297 notes: force 1.7 +- 0.7 N, speed
+  0.34 +- 0.11 m/s, bow-bridge distance 70 +- 9 mm; the bow's ribbon ~610 x 10 mm, 175-200
+  hairs; a vibrato width of 28 cents.
+- **URMP** Li et al., IEEE Trans. Multimedia 2019: the dataset's cellists (scripts/strings/
+  cello_vibrato_urmp.py: 223 notes with vibrato, 5.57 Hz, half swing 13.5 cents).
+- **May26** Mayer & Pàmies-Vilà, Forum Acusticum 2026: a maple cello bridge 23.6 g.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from contextlib import contextmanager
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from tutti.strings.violin import body as bd
+from tutti.strings.violin import engine as en
+from tutti.strings.violin import fd, player
+from tutti.strings.violin import violin as vn
+from tutti.woodwind.air import Event
+
+LENGTH_M = 0.69  # M16 Table 2.1 (W18 measured at 690 mm too)
+OPEN_MIDI = (36, 43, 50, 57)  # C2 G2 D3 A3
+OPEN_HZ = tuple(440.0 * 2 ** ((m - 69) / 12) for m in OPEN_MIDI)
+
+
+@dataclass(frozen=True)
+class StringSpec:
+    name: str
+    rho_l: float  # kg/m
+    ei: float  # N m^2
+    eta_f: float  # Valette's internal friction (M16 eq. 2.24)
+    eta_b: float  # Valette's bending (visco- / thermoelastic) loss
+    eta_a: float  # Valette's air loss, 1/s (taken over omega_n)
+    source: str
+
+
+# M16 Table 2.1 (C G D A). The tension follows from the mass, the length and the pitch (M16's own
+# tensions 131.5 / 135.5 / 135.9 / 171 N agree within 0.3 %).
+STRINGS = (
+    StringSpec("C", 16.14e-3, 6.20e-4, 12e-5, 4.7e-2, 0.07, "M16 Table 2.1 (Kaplan Solutions C2)"),
+    StringSpec("G", 7.40e-3, 1.88e-4, 20e-5, 13e-2, 0.04, "M16 Table 2.1 (Kaplan Solutions G2)"),
+    StringSpec("D", 3.31e-3, 2.48e-4, 23e-5, 12.5e-2, 0.11, "M16 Table 2.1 (Kaplan Solutions D3)"),
+    StringSpec("A", 1.85e-3, 3.26e-4, 22e-5, 11.4e-2, 0.12, "M16 Table 2.1 (Kaplan Solutions A3)"),
+)
+# The scheme's loss has two terms (``fd.losses``: a T60 at two frequencies); Valette's Q (M16 eq.
+# 2.24) peaks at the 2nd-3rd mode and falls as f^-1..-2 above. Taken at the fundamental and at
+# ``LOSS_F2_HZ``: between them the scheme's T60 is within ~25 % of Valette's (scripts/strings/
+# cello_strings.py), above it the scheme's loss grows slower than Valette's (the C at 4 kHz: T60
+# 0.13 s against 0.05 s). 2 kHz: the middle of a bowed corner's energy above the body's bands.
+LOSS_F2_HZ = 2000.0
+
+
+def valette_q(s: StringSpec, tension_n: float, f_hz: float) -> float:
+    """M16 eq. 2.24 at a frequency (the wavenumber from the stiff string's dispersion)."""
+    c2 = tension_n / s.rho_l
+    kap2 = s.ei / s.rho_l
+    w = 2 * math.pi * f_hz
+    k2 = (-c2 + math.sqrt(c2 * c2 + 4 * kap2 * w * w)) / (2 * kap2)
+    num = tension_n + s.ei * k2
+    den = tension_n * (s.eta_f + s.eta_a / w) + s.ei * s.eta_b * k2
+    return num / den
+
+
+def t60_s(s: StringSpec, tension_n: float, f_hz: float) -> float:
+    return 6.91 * valette_q(s, tension_n, f_hz) / (math.pi * f_hz)
+
+
+@dataclass(frozen=True)
+class TorsionSpec:
+    speed_ratio: float  # torsional / transverse wave speed
+    mass_frac: float  # the surface's mass per length I / r^2, over rho_l
+    q: float
+    source: str
+
+
+# M16 sec. 3.3: the torsional fundamental over the transverse one, and the torsional impedance
+# Z_T = mass_frac * speed_ratio * Z0, so mass_frac = Z_T / (speed_ratio Z0).
+TORSION = (
+    TorsionSpec(
+        300.0 / 65.4, 2.6 / (300.0 / 65.4 * 1.46), 34.0, "M16 sec. 3.3 (C2: 300 Hz, 2.6 kg/s, Q 34)"
+    ),
+    TorsionSpec(
+        4.9,
+        0.45,
+        34.0,
+        "provisional: between M16's C and D (Mores 2019's steel G 5.54, Matusiak 2024's "
+        "Dominant G 6.2)",
+    ),
+    TorsionSpec(
+        758.0 / 146.8,
+        1.8 / (758.0 / 146.8 * 0.67),
+        34.0,
+        "M16 sec. 3.3 (D3: 758 Hz, 1.8 kg/s, Q 34)",
+    ),
+    TorsionSpec(
+        7.0,
+        0.5,
+        34.0,
+        "provisional: a lightly wound steel core (a solid wire 10.4; I / r^2 = rho_l / 2), Q M16's",
+    ),
+)
+TORSION_ON = False
+
+FRICTION = vn.FRICTION  # S08's hyperbolic rosin: mu_s 0.8, mu_d 0.4 (Percival 2013's cello bounds
+# 0.8-1.2 / 0.3-0.5; one rosin for both instruments)
+
+# The bow (W18 / M16): the ribbon's 10 mm; the hair's longitudinal stiffness at the bow's middle E A
+# (1 / L1 + 1 / L2) from the violin's per hair (``violin.HAIR_K_N_M``: ~160 hairs over 0.65 m) with
+# W18's ~190 hairs over 0.61 m: provisional, scaled.
+RIBBON_WIDTH_M = 0.010
+BOW_HAIR_M = 0.61  # W18: the ribbon ~610 mm
+BOW_HAIRS = 190  # W18: 175-200 (M16's bow: 290)
+HAIR_K_N_M = vn.HAIR_K_N_M * (BOW_HAIRS / 160) * (0.65 / BOW_HAIR_M)
+# the thermal kernel's contact (``thermal.kernel``'s disc at a force): W18's mean bow force
+THERMAL_FORCE_N = 1.7
+THERMAL_SPEED_M_S = 0.34  # W18's mean speed, when a run gives none
+BOW = "full"
+
+# The stop: the violin's finger (fitted on S08's violin D: ``violin.FINGER``), provisional on the
+# cello's strings; a cellist's fingertip is wider on thicker strings (provisional: 10 mm).
+FINGER = en.Finger(k_n_m=vn.FINGER.k_n_m, r_n_s_m=vn.FINGER.r_n_s_m, width_m=0.010)
+
+# The plucking fingertip: the violin's (``violin.PLUCK``), provisional (CE6 refits it to Iowa's
+# cello pizz); a wider pad on the thicker strings.
+PLUCK = en.Pluck(
+    k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.012, slip_s=vn.PLUCK_SLIP_S
+)
+
+
+# The body seen from the bridge (``body.state_space``: modes driven through the bridge's rocking).
+# No open cello admittance exists (cache/sources/bowed_strings/cello/README.md, topic 1): the
+# signature modes from the measured peaks, masses where a source gives a peak, the rest provisional.
+WOLF_HZ = 175.1  # ZW14, held by a player
+WOLF_Q = 13.4  # ZW14, held by a player
+WOLF_KG = 0.12  # M16 / Mansour et al. 2017's one-mode wolf (172 Hz, Q 40, 120 g)
+
+
+def _peak_mass(f_hz: float, q: float, peak_ratio: float) -> float:
+    """The mass whose admittance peak Q / (m w) is ``peak_ratio`` of the wolf mode's."""
+    y_wolf = WOLF_Q / (WOLF_KG * 2 * math.pi * WOLF_HZ)
+    return q / (2 * math.pi * f_hz * peak_ratio * y_wolf)
+
+
+# the bridge: its rocking resonance ZWS16's 1.2 kHz; the mass at its top the violin's 1.5 g times
+# May26's 23.6 g bridge over a violin's ~2.2 g (provisional); Q the violin's 3
+BRIDGE_KG = 1.5e-3 * 23.6 / 2.2
+BRIDGE_HZ = 1200.0
+
+
+def _at_foot(name: str, f_hz: float, q: float, mass_kg: float, area_m2: float) -> bd.Mode:
+    """A mode measured at the bridge's top (the sources' hammer at the bridge's corner) as the
+    mode ``body.state_space`` drives through the bridge's foot: below the bridge's resonance the
+    bridge moves with the top, so the top's mass is the mode's plus the bridge's. Without this
+    the bridge's 16 g pulled the 175 Hz mode to 161 Hz (and the open D 23 cents flat)."""
+    m = mass_kg - BRIDGE_KG
+    r = math.sqrt(mass_kg / m)
+    return bd.Mode(name, f_hz * r, q / r, m, area_m2)
+
+
+# Areas: the violin's (``violin.BODY``) times the cello's plate area over the violin's, (750 / 355
+# mm body lengths)^2 = 4.46 (provisional: model knowledge of the bodies' lengths); refit to Iowa's
+# cello by ``radiation`` (CE4).
+AREA_SCALE = (0.750 / 0.355) ** 2
+# The wolf mode's frequency at the foot over ``_at_foot``'s, so the coupled admittance peaks at
+# WOLF_HZ (its neighbours P200 / P209 and A0 pull it ~3 % down): ``WOLF_TRIM``, found by
+# ``_wolf_trim`` below.
+
+
+def _spec(wolf_trim: float) -> bd.BodySpec:
+    wolf = _at_foot("B1-", WOLF_HZ, WOLF_Q, WOLF_KG, 1.2e-2 * AREA_SCALE)
+    wolf = bd.Mode(wolf.name, wolf.f_hz * wolf_trim, wolf.q * wolf_trim, wolf.mass_kg, wolf.area_m2)
+    return _spec_with(wolf)
+
+
+# A0's peak in the bridge admittance over the wolf mode's. No cello measurement at hand; the
+# violin's third (provisional) put A0 within 1 Hz of the open G (98 Hz) so strongly that the open G
+# slipped twice per period at pp, mf and ff, where Iowa's open G is steady at all three: a ninth
+# (-19 dB) lets it speak (as with A0 off), a bound from the bowing, not a measurement
+# (CELLO_PLAN.md CE2).
+A0_PEAK = 1 / 9
+
+
+def _spec_with(wolf: bd.Mode) -> bd.BodySpec:
+    return bd.BodySpec(
+        signature=(
+            # A0, the air mode (ZWS16 ~97 Hz): Q the violin's (McLennan's 18), its bridge peak
+            # ``A0_PEAK`` of the wolf mode's; the f-holes' area scaled
+            _at_foot("A0", 97.0, 18.0, _peak_mass(97.0, 18.0, A0_PEAK), 1.2e-2 * AREA_SCALE),
+            wolf,
+            # ZWS16's small peaks, I08's 2 % damping (Q 25), each a half of the wolf's peak and the
+            # violin's CBR / B1+ areas (provisional)
+            _at_foot("P200", 200.0, 25.0, _peak_mass(200.0, 25.0, 0.5), 2e-3 * AREA_SCALE),
+            _at_foot("P209", 209.0, 25.0, _peak_mass(209.0, 25.0, 0.5), 4e-3 * AREA_SCALE),
+            _at_foot("B1+", 281.0, 25.0, _peak_mass(281.0, 25.0, 0.5), -1.0e-2 * AREA_SCALE),
+        ),
+        # the statistical modes: M16 fitted 67 modes over 90 Hz-2 kHz and 166 over 2-7 kHz (spacing
+        # ~29-30 Hz); I08's ~2 % damping; a mode's mean effective mass at the bridge the violin's
+        # provisional 0.08 kg times the plates' mass ratio (a top ~300 g against ~70 g: x 4.5,
+        # provisional, model knowledge), so the mean admittance 1 / (4 m spacing) falls x 2.5
+        # (M16's fit stops at 7 kHz with its measurement; above, the violin's 12 kHz, provisional)
+        stat_from_hz=320.0,
+        stat_to_hz=12_000.0,
+        spacing_hz=30.0,
+        q_stat=25.0,
+        mass_stat_kg=0.08 * 4.5,
+        area_stat_m2=2.5e-3 * AREA_SCALE,
+        bridge_mass_kg=BRIDGE_KG,
+        bridge_f_hz=BRIDGE_HZ,
+        bridge_q=3.0,
+    )
+
+
+BODY_UNIT = 1
+
+
+def _wolf_peak_hz(spec: bd.BodySpec) -> float:
+    f = np.linspace(150.0, 195.0, 451)
+    y = np.abs(bd.admittance(bd.state_space(spec, bd.unit_modes(spec, BODY_UNIT)), f))
+    return float(f[np.argmax(y)])
+
+
+def _wolf_trim() -> float:
+    trim = 1.0
+    for _ in range(4):
+        trim *= WOLF_HZ / _wolf_peak_hz(_spec(trim))
+    return round(trim, 4)
+
+
+WOLF_TRIM = 1.0456  # _wolf_trim() (test_cello.py checks it still lands the peak at WOLF_HZ)
+BODY = _spec(WOLF_TRIM)
+
+# The radiation law over the provisional areas (``body.Radiation``): fitted to the Iowa MIS cello
+# (CE4: scripts/strings/cello_tone.py fit -> config/strings/cello/radiation.json), or 1s (the areas
+# as BODY gives them) without the file.
+RADIATION_JSON = (
+    Path(__file__).resolve().parents[3] / "config" / "strings" / "cello" / "radiation.json"
+)
+
+
+def _radiation() -> bd.Radiation:
+    if not RADIATION_JSON.exists():
+        return bd.Radiation(1.0, 1.0, 1.0, 1e9, 0.0, "provisional: the areas as BODY gives them")
+    r = json.loads(RADIATION_JSON.read_text(encoding="utf-8"))
+    return bd.Radiation(r["air"], r["plate"], r["stat"], r["knee_hz"], r["slope"], r["source"])
+
+
+RADIATION = _radiation()
+
+
+def body(unit: int | None = None, law: bd.Radiation | None = None) -> en.Body:
+    """The cello's body: ``BODY``'s signature modes and one draw (``unit``) of its statistical
+    ones, the areas scaled by ``law`` (``RADIATION``): A0 by ``air``, the other signature modes by
+    ``plate``, the statistical ones by ``stat_scale``."""
+    law = RADIATION if law is None else law
+    modes = bd.unit_modes(BODY, BODY_UNIT if unit is None else unit)
+    names = {m.name for m in BODY.signature}
+    out = []
+    for m in modes:
+        if m.name == "A0":
+            a = m.area_m2 * law.air
+        elif m.name in names:
+            a = m.area_m2 * law.plate
+        else:
+            a = m.area_m2 * law.stat_scale(m.f_hz)
+        out.append(bd.Mode(m.name, m.f_hz, m.q, m.mass_kg, a))
+    return bd.state_space(BODY, out)
+
+
+def nominal_tensions_n() -> list[float]:
+    """The strings' tensions on a rigid bridge (M16's)."""
+    return [s.rho_l * (2 * LENGTH_M * f0) ** 2 for s, f0 in zip(STRINGS, OPEN_HZ, strict=True)]
+
+
+# Tuned on the instrument (a cellist tunes the open strings by ear): the bridge's admittance at an
+# open string's pitch moves its end, by T Re(Y / i w) (a compliance below a body mode lengthens the
+# string, a mass above one shortens it), so each tension is set for the open string to sound in tune
+# in situ. On a rigid bridge the open D sat under the 175 Hz mode and sounded 18 cents flat.
+TUNE_IN_SITU = True
+
+
+def _tuned(unit: int) -> tuple[float, ...]:
+    key = (unit, BODY, LENGTH_M, STRINGS)
+    if key in _TUNED_CACHE:
+        return _TUNED_CACHE[key]
+    b = body(unit)
+    out = []
+    for s, f0, t in zip(STRINGS, OPEN_HZ, nominal_tensions_n(), strict=True):
+        w = 2 * math.pi * f0
+        x_per_n = (bd.admittance(b, np.array([f0]))[0] / (1j * w)).real
+        for _ in range(8):
+            t = s.rho_l * (2 * (LENGTH_M + t * x_per_n) * f0) ** 2
+        out.append(t)
+    _TUNED_CACHE[key] = tuple(out)
+    return _TUNED_CACHE[key]
+
+
+_TUNED_CACHE: dict = {}
+
+
+# Tuned by the bow (as a cellist tunes, bowing the open strings): bowed, an open string's Helmholtz
+# period is set by its corner's round trip, whose partials meet the body's admittance each at its
+# own end correction, so it sounds 8-13 cents from its free pitch on the C, G and A and +3 on the
+# D. ``config/strings/cello/tuning.json`` (scripts/strings/cello_tuning.py) holds each string's
+# tension factor over the in-situ tuning that puts its bowed mf open string at pitch.
+TUNE_BY_BOW = True
+TUNING_JSON = Path(__file__).resolve().parents[3] / "config" / "strings" / "cello" / "tuning.json"
+
+
+def bow_tuning() -> tuple[float, ...]:
+    if not TUNE_BY_BOW or not TUNING_JSON.exists():
+        return (1.0,) * 4
+    return tuple(json.loads(TUNING_JSON.read_text(encoding="utf-8"))["tension_factor"])
+
+
+def tensions_n() -> list[float]:
+    """The strings' tensions as tuned (``TUNE_IN_SITU``, ``TUNE_BY_BOW``) or nominal."""
+    if not TUNE_IN_SITU:
+        return nominal_tensions_n()
+    return [t * k for t, k in zip(_tuned(BODY_UNIT), bow_tuning(), strict=True)]
+
+
+def grids(fs: float = en.FS_SIM) -> list[fd.Grid]:
+    out = []
+    for s, f0, t in zip(STRINGS, OPEN_HZ, tensions_n(), strict=True):
+        t60 = (f0, t60_s(s, t, f0), LOSS_F2_HZ, t60_s(s, t, LOSS_F2_HZ))
+        out.append(fd.build(LENGTH_M, t, s.rho_l, s.ei, t60, fs))
+    return out
+
+
+def torsion_grids(fs: float = en.FS_SIM) -> list[fd.Grid]:
+    out = []
+    for s, ts, f0 in zip(STRINGS, TORSION, OPEN_HZ, strict=True):
+        c = ts.speed_ratio * 2 * LENGTH_M * f0
+        m = ts.mass_frac * s.rho_l
+        f1 = c / (2 * LENGTH_M)
+        t60 = 6.91 * ts.q / (math.pi * f1)
+        out.append(fd.build(LENGTH_M, m * c * c, m, 0.0, (f1, t60, 4 * f1, t60 / 4), fs))
+    return out
+
+
+def impedances() -> tuple[float, ...]:
+    """Each string's wave impedance sqrt(T rho_l), kg/s (M16: 1.46 / 1.00 / 0.67 / 0.56)."""
+    return tuple(math.sqrt(t * s.rho_l) for t, s in zip(tensions_n(), STRINGS, strict=True))
+
+
+def force_scale() -> tuple[float, ...]:
+    """The player's force per string relative to the A's: each string's impedance over the A's
+    (the violin's ``player.STRING_FORCE`` "z0": Schelleng's limits scale with Z0)."""
+    z = impedances()
+    return tuple(zi / z[3] for zi in z)
+
+
+def stop_correction_m() -> tuple[float, ...]:
+    """How much nearer the bridge the cellist stops than the geometric place: the stop's
+    compliance lengthens the string by T / k, which a player corrects by ear (the violin's
+    ``stop_correction_m`` counts only the change from its fitted finger: on the cello's tensions
+    the whole of it, 1.2-1.6 mm, is 4-8 cents)."""
+    return tuple(t / FINGER.k_n_m for t in tensions_n())
+
+
+def bow_model(kind: str = BOW, speed_m_s: float | None = None) -> en.BowModel | None:
+    """As ``violin.bow_model``, with the cello's hair and contact."""
+    from tutti.strings.violin import thermal
+
+    if kind == "point":
+        return None
+    if kind == "ribbon":
+        return en.BowModel(width_m=RIBBON_WIDTH_M, hair_k_n_m=HAIR_K_N_M)
+    if kind == "full":
+        v = THERMAL_SPEED_M_S if speed_m_s is None else max(round(float(speed_m_s), 2), 0.02)
+        return en.BowModel(
+            width_m=RIBBON_WIDTH_M,
+            hair_k_n_m=HAIR_K_N_M,
+            thermal=thermal.kernel(force_n=THERMAL_FORCE_N, bow_speed_m_s=v),
+            max_points=vn.RIBBON_POINTS,
+        )
+    raise ValueError(kind)
+
+
+def bowing_speed(ctl: en.Controls) -> float:
+    v = np.abs(ctl.bow_v_m_s)
+    v = v[v > 0.02]
+    return float(np.median(v)) if v.size else THERMAL_SPEED_M_S
+
+
+def simulate(
+    ctl: en.Controls,
+    unit: int | None = None,
+    torsion: bool | None = None,
+    bow: str | None = None,
+    law: bd.Radiation | None = None,
+) -> dict:
+    tor = TORSION_ON if torsion is None else torsion
+    return en.simulate(
+        grids(),
+        body(unit, law),
+        FRICTION,
+        (FINGER,) * 4,
+        0.0,
+        ctl,
+        torsion=torsion_grids() if tor else None,
+        bow_model=bow_model(BOW if bow is None else bow, bowing_speed(ctl)),
+        pluck=PLUCK if ctl.pluck_string is not None else None,
+    )
+
+
+# -- the cellist: the violinist's player (``player``) with the cello's hand, bow and dynamics. The
+# player keeps its values as module constants; ``playing`` sets the cello's for a call and puts
+# the violin's back, so the violin renders bit for bit as before (tests/strings/test_cello.py).
+
+
+def slip_starts(dv: np.ndarray, v_bow: float) -> np.ndarray:
+    """The samples where slips start: ``dv`` (the relative velocity, signed along the bow) falls
+    below -2 v_bow, and a slip counts again only once ``dv`` is back above -0.5 v_bow."""
+    starts, slipping = [], False
+    below = dv < -2.0 * v_bow
+    above = dv > -0.5 * v_bow
+    for i in np.flatnonzero(below | above):
+        if below[i] and not slipping:
+            starts.append(i)
+            slipping = True
+        elif above[i]:
+            slipping = False
+    return np.asarray(starts, dtype=int)
+
+
+def classify_motion(dv: np.ndarray, f0_hz: float, v_bow: float, fs: float = en.FS_SIM) -> str:
+    """S08's classes (Helmholtz: one slip a period at the period's interval; multiple: more,
+    regularly; raucous: irregular) with a slip's end required: a slip starts where the relative
+    velocity ``dv`` (signed along the bow) falls below -2 v_bow and ends only when it is back near
+    sticking (above -0.5 v_bow). The cello's thermal ribbon rounds a low string's slip into one
+    broad dip with a shoulder near -2 v_bow, which a bare threshold counted twice (the first tone
+    run's "multiple" at ff: Helmholtz on the waveform)."""
+    period = fs / f0_hz
+    st = slip_starts(dv, v_bow)
+    per = st.size / (dv.size / period)
+    if st.size < 3:
+        return "decaying"
+    iv = np.diff(st) / period
+    if abs(per - 1) < 0.07 and np.mean(np.abs(iv - 1) < 0.1) > 0.9:
+        return "helmholtz"
+    if per > 1.07:
+        return "multiple"
+    return "raucous"
+
+
+def finger_of(offset: int, base: int) -> int | None:
+    """The cellist's finger for ``offset`` semitones with the hand at ``base`` (its first finger at
+    base + 1, as ``player.finger_of``): a semitone a finger in the neck positions (1-2-3-4 span a
+    minor third), the first finger's backward extension (base), the fourth's forward extension
+    (base + 5: the first and second a whole tone apart). Duport 1806 via
+    cache/sources/bowed_strings/cello/README.md topic 6 (the standard system; W18 ch. 2)."""
+    return {0: 1, 1: 1, 2: 2, 3: 3, 4: 4, 5: 4}.get(offset - base)
+
+
+# the resting fingers' places above base (``player.TETRA``): the closed hand, a semitone apart
+TETRA = {1: 1, 2: 2, 3: 3, 4: 4}
+
+
+# Dynamics: the violin's map (Schoonderwaldt's violinists, ``player.DYNAMICS_POINTS``) with the
+# force scaled by the strings' impedance (BOWED_STRINGS_PLAN.md CE5): Schelleng's limits go as
+# Z0 v / beta, so at the violinists' speeds and betas the cello's A (0.56 kg/s) takes its
+# impedance over the violin's A (0.21 kg/s) times their force. Checked on W18: at mf the four
+# strings' mean force (``force_scale``) is 1.5 N (W18: 1.7 +- 0.7 N); the speeds (0.18-0.40 m/s,
+# W18 0.34 +- 0.11) kept. The bow's place is the cellist's, not the violinists': W18 measured
+# 70 +- 9 mm from the bridge over 1297 notes, its per-note means only 66-74 mm: the cellist keeps a
+# distance, where the violinists' map keeps beta, a share of the stopped length (the violin's ff
+# beta, 0.06, put the cello's bow 41 mm off the open C, and stopped notes nearer still). So the
+# map's fourth column is here a distance in metres (``BOW_X_M``) and ``_bow_length`` gives the
+# player a unit length: mf / f on W18's mean (72 / 63 mm), pp / ff within 2 sd (88 / 58 mm,
+# provisional: the spread over dynamics is not in W18). Below ``BOW_KNEE_M`` of speaking length
+# the distance shrinks with the stop (high positions: the bow follows the shorter string, beta
+# held under the player's 0.22, the fingerboard's end). Checked on the notes that slipped twice
+# with the violin's betas (CELLO_PLAN.md CE5).
+BOW_X_M = (0.088, 0.072, 0.063, 0.058)
+BOW_KNEE_M = BOW_X_M[0] / player.BETA_RANGE[1]  # 0.40 m: pp's distance at beta 0.22
+_VIOLIN_BOW_LENGTH = player._bow_length
+
+
+def _bow_length(speaking: np.ndarray, force: np.ndarray) -> np.ndarray:
+    """The cellist's ``player._bow_length``: 1 (the map's distance as it is) down to a speaking
+    length of ``BOW_KNEE_M``, then the stop's share of it; a new stop glides as the violin's."""
+    return _VIOLIN_BOW_LENGTH(np.minimum(np.asarray(speaking) / BOW_KNEE_M, 1.0), force)
+
+
+# pp's bow speed: the violinists' 0.18 m/s left the cello's pp only 6 dB under its mf, where the
+# Iowa cello's pp is 12.1 dB under (median over 27 notes held at both, IQR 6.9-15.1): 0.09 m/s gives
+# 11.9 dB on ten notes over the four strings, all Helmholtz (design: fitted to Iowa's level step;
+# below W18's 0.34 +- 0.11 m/s, a study at no stated dynamic). mf to ff kept (4.2 dB, Iowa 4.7).
+PP_SPEED_M_S = 0.09
+
+
+def _dynamics_points() -> tuple:
+    zv = math.sqrt(vn.tensions_n()[2] * vn.STRINGS[2].rho_l)
+    r = impedances()[3] / zv
+    pts = player.DYNAMICS_POINTS
+    out = [(v, s, f * r, x) for (v, s, f, _), x in zip(pts, BOW_X_M, strict=True)]
+    out[0] = (out[0][0], PP_SPEED_M_S, *out[0][2:])
+    return tuple(out), r
+
+
+DYNAMICS_POINTS, FORCE_RE_VIOLIN = _dynamics_points()
+
+VIBRATO_HZ = 5.57  # URMP's cellists (scripts/strings/cello_vibrato_urmp.py), 223 notes
+VIBRATO_CENTS = 13.5  # ditto, half the swing (W18: "a width of 28 cents")
+
+# The pizzicato's place: the violin's 6 cm from the bridge over the fingerboard's end, scaled by the
+# string length (provisional); its forces the violin's times the tension (the same pull aside)
+PIZZ_X_M = player.PIZZ_X_M * LENGTH_M / vn.LENGTH_M
+PIZZ_FORCE = tuple(
+    (v, f * float(np.mean(tensions_n())) / float(np.mean(vn.tensions_n())))
+    for v, f in player.PIZZ_FORCE
+)
+
+PROFILE = {
+    "OPEN_MIDI": OPEN_MIDI,
+    "finger_of": finger_of,
+    "TETRA": TETRA,
+    "BOW_LENGTH_M": BOW_HAIR_M,
+    "HAIR_LENGTH_M": BOW_HAIR_M,
+    "DYNAMICS_POINTS": DYNAMICS_POINTS,
+    "_bow_length": _bow_length,
+    "VIBRATO_HZ": VIBRATO_HZ,
+    "VIBRATO_CENTS": VIBRATO_CENTS,
+    "PIZZ_X_M": PIZZ_X_M,
+    "PIZZ_FORCE": PIZZ_FORCE,
+    # the bow's place wanders as the violinists' (CNSM), scaled by the string length (provisional)
+    "WANDER_X_M": player.WANDER_X_M * LENGTH_M / vn.LENGTH_M,
+    # the finger's damping map's top: the cello's finger (``player.touch_press``)
+    "FINGER_FULL_R": FINGER.r_n_s_m,
+    "FINGER_CLAMP_FROM": FINGER.clamp_from,
+}
+# the violin's functions the player reads (``player.perform`` imports ``violin`` for them)
+VIOLIN_PROFILE = {
+    "stop_correction_m": stop_correction_m,
+    "tensions_n": tensions_n,
+    "force_scale": force_scale,
+}
+
+
+@contextmanager
+def playing():
+    """The cellist's hand and bow on ``player`` (and the cello's strings where the player asks
+    ``violin`` for them) for the block; the violin's values back after it."""
+    saved = {k: getattr(player, k) for k in PROFILE}
+    saved_vn = {k: getattr(vn, k) for k in VIOLIN_PROFILE}
+    try:
+        for k, v in PROFILE.items():
+            setattr(player, k, v)
+        for k, v in VIOLIN_PROFILE.items():
+            setattr(vn, k, v)
+        yield
+    finally:
+        for k, v in saved.items():
+            setattr(player, k, v)
+        for k, v in saved_vn.items():
+            setattr(vn, k, v)
+
+
+def perform(
+    events: list[Event],
+    seconds: float,
+    seed: int = 1,
+    natural: bool = True,
+    vibrato: bool = True,
+    **kw,
+) -> en.Controls:
+    """The cello as played (``violin.perform``'s defaults: a human's variation and vibrato)."""
+    ctl, _ = perform_plan(events, seconds, seed, natural, vibrato, **kw)
+    return ctl
+
+
+def perform_plan(events, seconds, seed=1, natural=True, vibrato=True, **kw):
+    """``perform`` with the player's ``Plan`` (where each note was played)."""
+    kw.setdefault("tensions_n", tuple(tensions_n()))
+    kw.setdefault("pad_k_n_m", PLUCK.k_n_m)
+    # the per-string force: the player's "z0" renormalized to the A, here from the cello's strings
+    kw.setdefault("force_scale", force_scale())
+    with playing():
+        return player.perform(
+            events, seconds, (LENGTH_M,) * 4, seed=seed, natural=natural, vibrato=vibrato, **kw
+        )
+
+
+def to_wav(x: np.ndarray, fs_out: int = 48_000) -> np.ndarray:
+    from scipy import signal
+
+    return signal.resample_poly(x, fs_out, en.FS_SIM)

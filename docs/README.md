@@ -51,7 +51,9 @@ are Fable's answers.
   seed around the measured Stoppani, judged by ear (BS0-BS5, nothing built).
 - [STRING_SECTION_PLAN.md](strings/STRING_SECTION_PLAN.md): violins in ensemble, several parts
   and sections (first takes rendered, awaiting the ear).
-- [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass (nothing built).
+- [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass.
+- [CELLO_PLAN.md](strings/CELLO_PLAN.md): the cello (CE1-CE6), begun 2026-12-06 in the worktree
+  `../Tutti-cello`: strings, body, tuning, the player's profile, radiation fitted to Iowa.
 - [HARP_PLAN.md](strings/HARP_PLAN.md): the concert pedal harp (built; merged into main
   2026-12-06).
 - [HARP_PLAYER_PLAN.md](strings/HARP_PLAYER_PLAN.md): the harp's player, its playing rules'
