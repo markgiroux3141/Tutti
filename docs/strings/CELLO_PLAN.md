@@ -403,10 +403,57 @@ Next: the attacks' octave flip, then ideas for a smoother tone.
   rough frames: the open strings 16.7 %, the scale 57, the swell 13.2, the legato 24.5, the Bach
   73 (listen/; before/ now holds session 5's).
 
+## The stopped notes' force, the rosin, the bow's place (session 6, 2026-12-07)
+
+The user: still scratchier than Iowa even with the rosin's grain off. Held mf notes, measured on
+the radiated sound in 0.5 s windows (the floor between the harmonics, its 0.5-2 kHz part, the
+share above 2 kHz, the pitch's sd in 0.1 s windows) against Iowa's same notes:
+- **The player's variations are not the fault, the string's response to them is:** with the
+  rosin off, taking out the place / speed / force wander or the tremor one at a time leaves most
+  of the floor (0.130 % median of 9 notes -> 0.068-0.138); all of them out, 0.001. Nor the contact:
+  rigid hair 0.110, hair x 4 0.106, one contact point 0.439, no thermal law 0.383, the point bow
+  0.219. Nor the stop: its damping x 0.25-16 and stiffness x 0.25-4 leave the stopped notes'
+  pitch sd at 8.4-9.4 c.
+- **The stopped notes' pitch jumped:** 30-40 c within a held note on E3 / A2 / F2 / B3 (sd ~10 c;
+  the open strings 1 c, Iowa's ~1), sitting 20-40 c flat; the floor follows the pitch's range
+  (r 0.71 over 48 windows). The bow at a distance from the bridge (W18) raises beta on a stop
+  (A2 on the C: 0.10 -> 0.18) and lowers Schelleng's maximum (~ v / beta) to the stop's share; the
+  map's force then sat at the window's top (the flattening, flipping with the wander).
+- **Adopted: the force follows the stop** (`player.STOP_FORCE`, None for the violin;
+  `cello._stop_force`, `STOP_FORCE_POWER` 1: x speaking / open length, held below `BOW_KNEE_M`,
+  glided as the bow's place): 10 stopped notes' pitch sd 5.2 -> 2.2 c, floor 0.35 -> 0.19 %, the
+  level -0.6 dB, all Helmholtz; A2 on the C -31 -> +2 c, E3 on the G -19 c (Iowa's -21). Cellists
+  keep "healthy margins from both the upper and lower limits" (W18 7.1.2).
+- **Adopted: the rosin's grain x 0.25** (`PROFILE["ROSIN_NOISE"]`, the violin keeps 0.03), the
+  user's choice by ear (reports/strings/cello/rosin_ab/, texture_ab/).
+- **Adopted: the bow x 0.6 nearer the bridge** (`BOW_PLACE`: mf 72 -> 43 mm, the force x 1 / 0.6,
+  each note at its share of the window; W18 9.3 "closer to the bridge ... more force"): the open
+  D's floor 0.082 -> 0.024 %, A2 on the C's pitch 5.6 -> 2.3 c; 90 mm the worst. The user
+  (bowplace_ab/): "90 is definitely the worst, 43 sounds pretty good". W18's cellist's per-note
+  means 66-74 mm, the notes 18.8-102: inside a cellist's range, nearer than that one's habit.
+- **On the new defaults** (9 notes C2 / A2 on the C, G3 / E3 on the G, D3 / A3 / B3 on the D, A3 /
+  E4 on the A): between the harmonics 0.063 % (Iowa 0.081), at 0.5-2 kHz 0.034 (0.061), pitch sd
+  1.6 c (1.0), the share above 2 kHz Iowa's median but 6.1 dB rms per note. The C's two notes stay
+  noisy (0.48 / 0.36 %, Iowa 0.12 / 0.09) and 9-11 dB bright, bright even with every noise off: the
+  body, not the noise.
+- **The unknowns swept** (the strings are measured, M16; the body above 320 Hz is not: no open
+  cello admittance exists): the string loss's second match 3 / 5 kHz, the bridge's Q x 0.5 / 2, the
+  tremor x 0.5: no change. The bridge's mass x 2 (provisional 16 g): 0.019 %, the C 0.33 / 0.21,
+  brightness rms 5.3 dB. The statistical modes' mass x 0.5 (provisional 0.36 kg): 0.008 %, rms
+  4.6 dB, the G's notes noisier. The statistical draw (`BODY_UNIT`, one plausible cello of many):
+  unit 2 puts the C's notes on Iowa's (0.10 / 0.10 %, rms 4.8 dB) and G3 at 0.35 %; units 3 / 4
+  between. The body moves the trouble from note to note: it is to be chosen on the whole tone set.
+- **Next (the user starts it; the machine is busy):** a body search, draws x the statistical
+  mass x the bridge's mass, each refitted for radiation (CE4) and scored on the tone set's 161
+  notes against Iowa (the floor, the share above 2 kHz per note, the LTAS), the best two or three
+  rendered beside the present body for the ear. Then the routine (tuning --verify, tone render /
+  compare, texture, wolf, pizz, listen, tests) on the defaults above, not yet run on them.
+
 ## Status
 
 2026-12-07 (branch `cello`, not merged; sessions 1-5 committed 1dca72f, 9f28ec4, 353086a, 03801cc,
-2ef17fd; session 6, the attacks, on top):
+2ef17fd; session 6: the attacks 3bd8463, then the stopped notes' force, the rosin, the bow's place;
+the reports below are 3bd8463's, the routine not yet run on the last three):
 - **Built:** CE1 (Mansour's strings, Valette's loss), CE2 (the body from the sources' peaks, the
   wolf mode at 175.1 Hz), tuning in situ and by the bow, CE4 (radiation fitted to Iowa), CE5 (the
   cellist's hand, W18's bow at a distance from the bridge, dynamics on the impedances with a
@@ -431,10 +478,8 @@ Next: the attacks' octave flip, then ideas for a smoother tone.
 - **Phrases (reports/strings/cello/listen/, -20 LUFS; before/: session 5's):** rough frames 16.7 %
   (the open strings), 57 (the scale), 13.2 (the swell), 24.5 (the legato), 73 (the Bach); URMP's
   cellists 34-81 %.
-- **Open, in order:** (1) the texture: the rosin's grain and the wander make the 0.5-2 kHz floor
-  (4-10 x Iowa's upper bound; options for the user); (2) the pitch's drift (the flattening
-  bistable against the bow's place, the compliant hair; 4.9 c sd against Iowa's ~1); (3) the
-  attacks' octave on more notes than Iowa's; (4) the wolf's fallback (the body's mode) only if the
-  ear asks; (5) the torsion (the G's figures); (6) the crossing's slowdown by ear; (7) thumb
-  position; (8) the viola and the bass; the violin could take "g04" too (its own check against
-  Iowa's violin first).
+- **Open, in order:** (1) the body search ("The stopped notes' force ..." Next), then the routine on
+  the session's defaults; (2) the G string's remaining flattening (E3 -19 c, A2 on the G -15 c with
+  the stop's force); (3) the attacks' octave on more notes than Iowa's; (4) the torsion (the G's
+  figures); (5) the crossing's slowdown by ear; (6) thumb position; (7) the viola and the bass; the
+  violin could take "g04", the stop's force and its own rosin check (against Iowa's violin first).

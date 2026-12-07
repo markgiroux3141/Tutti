@@ -639,6 +639,25 @@ def _bow_length(speaking: np.ndarray, force: np.ndarray) -> np.ndarray:
     return _VIOLIN_BOW_LENGTH(np.minimum(np.asarray(speaking) / BOW_KNEE_M, 1.0), force)
 
 
+# The force on a stopped string (session 6, CELLO_PLAN.md "The stopped notes' force"): with the bow
+# at a distance from the bridge, a stop raises beta (A2 on the C, 9 semitones: 0.10 -> 0.18) and
+# lowers Schelleng's maximum (~ v / beta) to the stop's share of the open string's; the map's force
+# then sat at the window's top, where the pitch flattened (20-40 c) and flipped with the player's
+# slow wander (10 c sd within a held note; Iowa's ~1): the floor between the harmonics. Cellists
+# keep "healthy margins from both the upper and lower limits" (W18 7.1.2), so the force follows
+# the window: x (speaking / open length)^``STOP_FORCE_POWER``, held below ``BOW_KNEE_M`` (there
+# the bow follows the stop, beta held), glided as the bow's place is. 1: on 10 stopped mf notes
+# (natural player) the pitch's sd 5.2 -> 2.2 c, the floor at 0.5-2 kHz 0.35 -> 0.19 %, the level
+# -0.6 dB, all Helmholtz (0.5: 3.1 c, 0.23 %); the user heard it better (texture_ab/).
+STOP_FORCE_POWER = 1.0
+
+
+def _stop_force(speaking: np.ndarray, force: np.ndarray) -> np.ndarray:
+    """The factor on the map's force for the stop (``player.STOP_FORCE``)."""
+    s = _VIOLIN_BOW_LENGTH(np.maximum(np.asarray(speaking, dtype=float), BOW_KNEE_M), force)
+    return (s / LENGTH_M) ** STOP_FORCE_POWER
+
+
 # pp's bow speed: the violinists' 0.18 m/s left the cello's pp only 6 dB under its mf, where the
 # Iowa cello's pp is 12.1 dB under (median over 27 notes held at both, IQR 6.9-15.1): 0.09 m/s gives
 # 11.9 dB on ten notes over the four strings, all Helmholtz (design: fitted to Iowa's level step;
@@ -664,6 +683,18 @@ PP_FORCE = 0.7
 LOUD_FORCE = 0.65
 
 
+# The bow nearer the bridge (session 6, CELLO_PLAN.md "The bow's place"): every dynamic's distance
+# x 0.6 (mf 72 -> 43 mm) and its force x 1 / 0.6, each note kept at its share of Schelleng's window
+# (the maximum ~ v / beta), as a cellist nearer the bridge "tends to use more force" (W18 9.3).
+# On four held mf notes (stopped on the C / G / D, the open D) the floor between the harmonics at
+# 0.5-2 kHz fell (the open D 0.082 -> 0.024 %, E3 on the G 0.083 -> 0.032) and the stopped notes'
+# pitch steadied (A2 on the C 5.6 -> 2.3 c sd); x 1.25 (90 mm) the worst (B3 on the D 0.53 %).
+# The user by ear (bowplace_ab/): "90 is definitely the worst, 43 sounds pretty good". W18's
+# cellist's per-note means were 66-74 mm, the notes 18.8-102 mm: inside a cellist's range,
+# nearer than that one's habit (design: by ear and the floor).
+BOW_PLACE = 0.6
+
+
 def _dynamics_points() -> tuple:
     zv = math.sqrt(vn.tensions_n()[2] * vn.STRINGS[2].rho_l)
     r = impedances()[3] / zv
@@ -671,6 +702,7 @@ def _dynamics_points() -> tuple:
     out = [(v, s, f * r, x) for (v, s, f, _), x in zip(pts, BOW_X_M, strict=True)]
     out[2:] = [(v, s, f * LOUD_FORCE, x) for v, s, f, x in out[2:]]
     out[0] = (out[0][0], PP_SPEED_M_S, out[0][2] * PP_FORCE, out[0][3])
+    out = [(v, s, f / BOW_PLACE, x * BOW_PLACE) for v, s, f, x in out]
     return tuple(out), r
 
 
@@ -697,6 +729,7 @@ PROFILE = {
     "HAIR_LENGTH_M": BOW_HAIR_M,
     "DYNAMICS_POINTS": DYNAMICS_POINTS,
     "_bow_length": _bow_length,
+    "STOP_FORCE": _stop_force,
     # a slurred crossing: the bow slowed to half the note's speed over the tilt, back over 60 ms
     # (``player.crossing``; the violinist's 1, no measurement). The new string is caught by a bow
     # already at speed while the tilt's force still rises: an attack at full speed and low
@@ -728,6 +761,12 @@ PROFILE = {
     # within a note 2.2 +- 2.3 mm over 1297 notes (W18 Table 6.2; the violinists' CNSM 1.7 mm
     # scaled by the string length, 3.6 mm, until session 5)
     "WANDER_X_M": 2.2e-3,
+    # the rosin's grain (``player.ROSIN_NOISE``, the violin's 0.03 fitted to Philharmonia's
+    # violinist) x 0.25: at the violin's the cello's floor between the harmonics at 0.5-2 kHz was
+    # 4-10 x Iowa's, which holds the room's background too (an upper bound); x 0.25 puts the
+    # open C on Iowa's (0.12 %, 0.13), the open D still over it (the wander's share). The user
+    # chose it by ear (rosin_ab/, texture_ab/: "a lower rosin value sounds better ... even 25").
+    "ROSIN_NOISE": 0.25 * player.ROSIN_NOISE,
     # the finger's damping map's top: the cello's finger (``player.touch_press``)
     "FINGER_FULL_R": FINGER.r_n_s_m,
     "FINGER_CLAMP_FROM": FINGER.clamp_from,

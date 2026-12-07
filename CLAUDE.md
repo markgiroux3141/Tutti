@@ -75,9 +75,11 @@ built there and imported; the instruments are maintained only here.
   law overheated (Galluzzo 2004); its slope carried to 0.1 ("g04", the cello's only), pp's bow at
   72 mm x 0.7 force, W18's place wander: pp 1.27 -> 0.47 %, Helmholtz ff 79 -> 97 %. Session 6:
   the eliminator on (the user's ear; the wolf 0 of 36), the attack's acceleration matched to the
-  force (the attacks' octave in Iowa's range). Open: the texture's 0.5-2 kHz floor is the rosin's
-  grain (the violin's fit) and the wander, 4-10 x Iowa's; the pitch's drift (bistable flattening,
-  4.9 c vs Iowa ~1). docs/strings/CELLO_PLAN.md "The attacks", "Status".
+  force (the attacks' octave in Iowa's range); the force following the stop (stopped notes sat at
+  the window's top: flattened, flipping), the rosin x 0.25, the bow at 43 mm (all by ear): held
+  notes' floor at Iowa's but the C's notes 9-11 dB bright. Next, when the user frees the machine:
+  a body search (the statistical draw / mass, the bridge's mass), then the routine (not yet run on
+  these). docs/strings/CELLO_PLAN.md "The stopped notes' force ...", "Status".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 

@@ -299,6 +299,11 @@ REST_TURN_ATTACK = False
 # (``_bow_length``; provisional: the player's beta change, ``beta.ramp``'s 0.05 s). 0: the bow's
 # place stepped with the speaking length (sessions 1-17).
 BOW_X_GLIDE_S = 0.05
+# The bow's force on a stopped string: None, the map's force on every stop (the violinists' map
+# keeps beta, a share of the speaking length, so their window's share stays put); or a function
+# of (the speaking length (n,), the force (n,)) giving a factor (n,): the cellist's, who keeps a
+# distance from the bridge (``cello._stop_force``).
+STOP_FORCE = None
 # The score's dynamic held through a rest while the bow is still on the string
 # (``_dynamic_ratios``).
 # False: the ratios fell to pp's at a note's end (sessions 9-17).
@@ -1548,6 +1553,8 @@ def perform(
     share = share * share * (3 - 2 * share)
     bow_speed = speed.a
     bow_f = force.a
+    if STOP_FORCE is not None:
+        bow_f = bow_f * STOP_FORCE(speaking.a, force.a)
     x_bow = beta.a * _bow_length(speaking.a, force.a)
     if dynamic is not None:
         rs, rf, rb = _dynamic_ratios(np.asarray(dynamic, dtype=float)[:n], vel_track.a)
