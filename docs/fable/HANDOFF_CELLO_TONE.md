@@ -48,7 +48,8 @@ A measure that reads "done" while the ear says "far" is itself a finding worth m
 4. Code: `tutti/strings/violin/engine.py` (its docstring has the physics), `cello.py` (every cello
    value, each with a source comment), `thermal.py` (the friction laws), `player.py` (the bowing),
    `body.py`.
-5. The sources' notes: `D:Claude Code ProjectsTutti Physics Based Instrumentschesourcesbowed_stringslloREADME.md`
+5. The sources' notes:
+   `D:\Claude Code Projects\Tutti Physics Based Instruments\cache\sources\bowed_strings\cello\README.md`
    (the main checkout; git-ignored, with the papers beside it).
 
 ## What is established (don't redo)
