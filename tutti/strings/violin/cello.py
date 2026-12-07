@@ -272,11 +272,14 @@ def with_eliminator(wolf: bd.Mode, e: Eliminator) -> tuple[bd.Mode, bd.Mode]:
 # 8 of 42 bare, 3 of 42 at 180, 185 or 190 Hz on the G or 185 on the C, F3 on the D no longer
 # breaking to the octave, G3 (the upper split peak's note) clean; 185 Hz is the middle of that
 # plateau, ~14 mm from the bridge (CELLO_PLAN.md CE3). Its sleeve's damping q 5: provisional,
-# model knowledge (a rubber sleeve; the admittance's peak falls as q does, 15 -> 4). Off since
-# session 4: by the texture against Iowa (CELLO_PLAN.md "Smoothness") it cleaned the wolf's own
-# note and roughened its neighbours, no net gain, and the user heard little difference; an option.
+# model knowledge (a rubber sleeve; the admittance's peak falls as q does, 15 -> 4). Off in
+# session 4 (with W03's law it cleaned the wolf's own note and roughened its neighbours, and the
+# user heard little difference); on again since session 5: with the "g04" law all 36 notes of the
+# wolf report in Helmholtz (bare 32), F3 on the C at f 23.6 -> 2.9 % between the harmonics, the
+# neighbours unchanged, and the user: "seems like it's doing something now which is good"
+# (CELLO_PLAN.md "The friction law").
 ELIMINATOR_FITTED = Eliminator(mass_kg=0.0084, string=1, tuned_hz=185.0, q=5.0)
-ELIMINATOR: Eliminator | None = None
+ELIMINATOR: Eliminator | None = ELIMINATOR_FITTED
 
 
 def _spec(wolf_trim: float, eliminator: Eliminator | None = None) -> bd.BodySpec:
@@ -703,6 +706,20 @@ PROFILE = {
     # crossings it slows the whole stroke (the Bach's 16ths 0.28 -> 0.15 m/s, -1.8 dB).
     # Design: fitted to the attack's time, CELLO_PLAN.md CE5.
     "CROSS_SPEED": 0.5,
+    # The attack's acceleration (``player.ATTACK_ACCEL``, Schoonderwaldt's violinists' soft /
+    # neutral / strong attacks at pp / mf / f) times the force's own factor at that dynamic
+    # (``PP_FORCE``, ``LOUD_FORCE``): Guettler's attack diagram asks a force for an acceleration,
+    # and the cello's forces (the violin's on the impedance ratio, which carries the diagram's Z0)
+    # were cut at pp and f / ff in sessions 4-5. With the violinists' accelerations the strings
+    # slipped twice a period (the octave the user heard in the swell) for 35 % of the first 0.3 s
+    # at pp, 16-23 % at ff (6 notes x 5 seeds); force-matched 22 % and 8-13 %. On the radiated
+    # sound (the odd harmonics 6 dB under the sustain's, 10 notes) it is Iowa's: pp / mf / ff
+    # 13.9 / 7.8 / 3.4 % of the first 0.3 s, Iowa's 14 / 2.7 / 13.7; the swell's f / ff strokes
+    # 8-12 -> 4-5 % (CELLO_PLAN.md "The attacks").
+    "ATTACK_ACCEL": tuple(
+        (v, a * k)
+        for (v, a), k in zip(player.ATTACK_ACCEL, (PP_FORCE, 1.0, LOUD_FORCE), strict=True)
+    ),
     "VIBRATO_HZ": VIBRATO_HZ,
     "VIBRATO_CENTS": VIBRATO_CENTS,
     "PIZZ_X_M": PIZZ_X_M,
