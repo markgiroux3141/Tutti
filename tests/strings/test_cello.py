@@ -124,3 +124,48 @@ def test_bow_keeps_its_distance_down_to_the_knee() -> None:
     assert x_at(0.9, 1.15) == pytest.approx(x_at(0.3, 0.55), rel=0.05)  # a fifth up: the same
     stop = ce.LENGTH_M * 2 ** (-(66 - 43) / 12)  # F#4 on the G: a 0.18 m stop, under the knee
     assert x_at(1.5, 1.75) / stop < player.BETA_RANGE[1] * 1.05
+
+
+def test_force_leans_on_heavy_strings_when_soft() -> None:
+    # Schelleng: the minimum force as Z0 ** 2, the maximum as Z0; soft Z0 ** 1.25, loud Z0
+    zr = np.array(ce.force_scale())
+    for vel, power in ((0.5, ce.FORCE_Z_POWER[0]), (0.8, ce.FORCE_Z_POWER[1])):
+        ev = [Event(0.05, 36, True, vel), Event(0.5, 36, False)]
+        ctl, _ = ce.perform_plan(ev, 0.6, seed=1, natural=False, vibrato=False)
+        i = int(0.3 * en.FS_SIM)
+        f_a = ctl.bow_force_n[i, 0] / zr[0] ** power  # the A-referred force
+        pts = ce.DYNAMICS_POINTS
+        a_force = np.interp(vel, [p[0] for p in pts], [p[2] for p in pts])
+        assert f_a == pytest.approx(a_force, rel=0.05)
+
+
+def test_a_window_opening_mid_slip_does_not_count_it() -> None:
+    v_b = 0.3
+    one = np.r_[np.zeros(80), -3 * np.ones(10) * v_b, np.zeros(10)]
+    dv = np.tile(one, 5)[85:]  # opens inside the first slip
+    assert ce.slip_starts(dv, v_b).size == 4
+
+
+def _crossing_onset_s(seed: int) -> float:
+    """Open G slurred to open D at mf: the D's time to Helmholtz (ten slips a period apart)."""
+    t1 = 0.6
+    ev = [Event(0.05, 43, True, 0.5), Event(t1, 50, True, 0.5), Event(t1 + 0.005, 43, False)]
+    ev.append(Event(1.3, 50, False))
+    ctl, plan = ce.perform_plan(
+        ev, 1.4, seed=seed, natural=True, vibrato=False, strokes=[(0.05, 1.3)]
+    )
+    assert [p.string for _t, _m, p, _s in plan.notes] == [1, 2]
+    out = ce.simulate(ctl)
+    fs = en.FS_SIM
+    seg = slice(int(t1 * fs), int(1.25 * fs))
+    vb = float(np.median(np.abs(ctl.bow_v_m_s[seg])))
+    st = ce.slip_starts(out["slip"][seg, 2] * np.sign(ctl.bow_v_m_s[seg]), vb)
+    ok = np.abs(np.diff(st) / (fs / ce.OPEN_HZ[2]) - 1) < 0.1
+    first = next((i for i in range(ok.size - 9) if ok[i : i + 10].all()), None)
+    return math.inf if first is None else st[first] / fs
+
+
+def test_slurred_crossing_reaches_helmholtz_quickly() -> None:
+    # CELLO_PLAN.md CE5: 30 crossings' median 0.04 s; the violinist's speed through it, 0.26 s
+    on = [_crossing_onset_s(seed) for seed in (1, 2, 3)]
+    assert np.median(on) < 0.12 and max(on) < 0.3

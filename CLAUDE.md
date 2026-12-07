@@ -68,8 +68,10 @@ built there and imported; the instruments are maintained only here.
   `../Tutti-cello`, unmerged): the violin's engine and player through `cello.playing()` (no
   refactor); Mansour's strings, a body from the sources' peaks (the wolf at 175.1 Hz, F3), tuned
   by the bow, radiation fitted to Iowa (5.1 dB rms), W18's bow kept at a distance from the bridge,
-  URMP's vibrato. Held notes Helmholtz pp 100 / mf 98 / ff 77 %; the attacks and slurred crossings
-  slip twice (the Bach's 16ths). Unheard. docs/strings/CELLO_PLAN.md "Status".
+  URMP's vibrato, pizzicato fitted to Iowa. Held notes Helmholtz pp 100 / mf 96 / ff 76 %; phrase
+  notes in Helmholtz within half their length 83-100 % (crossings slow the bow, heavy strings
+  pressed harder when soft). The user: "moving in the right direction". Open: the wolf's strength
+  (the user's call). docs/strings/CELLO_PLAN.md "Status".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 

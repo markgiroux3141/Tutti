@@ -95,21 +95,28 @@ bridge's foot through the rocking bridge):
 
 Nothing in the model is written for the wolf: it has to come from the strings on the 175.1 Hz mode
 (`scripts/strings/cello_wolf.py`, reports/strings/cello/wolf/: held D#3-G#3 on C / G / D at mf and
-f, and a glide E3 -> G#3 on the G). It comes, at the mode's note and nowhere else:
-- **F3 (174.6 Hz) on the C** (17 semitones up): the envelope beats (spread 3.8 / 4.4 dB at mf / f,
-  a 2-20 Hz share 0.92 / 0.52), the pitch wobbles +-66 / 59 cents, a second slip in 37 / 52 % of the
-  periods: a wolf as described (Raman's alternation, ZW14). E3 and F#3 beside it are steady
-  (spread 0.6-0.9 dB, wobble 4 cents).
-- **F3 on the G**: steady at mf (spread 0.7 dB, the glide through 166-208 Hz 0.7-1.0 dB throughout),
-  a wolf at f (a second slip in 33 % of the periods, wobble 13 cents).
-- **F3 on the D** (3 semitones up, first position): the strongest, no Helmholtz at mf or f
-  (double slips in every period at mf, wobble 150-590 cents: the note breaks), and E3 beats
-  (spread 2.9-3.7 dB).
-Open: the literature's wolf is worst on the lower strings; here the D's is worst. Iowa's cello can't
-settle it (another instrument, its wolf unknown): its F3 is steady on the G at mf / ff (spread
-1.3-1.5 dB, wobble 4-6 cents) and mild on the D at ff (2.7 dB, 9 cents), nothing like the model's D.
-The wolf's strength rests on M16's 120 g and ZW14's Q 13.4; the D's breaking may say the mode is
-too light for this bridge, or the D's bow too near the bridge. WAVs: `held_*` and `glide_*`.
+f, no wander, and a glide E3 -> G#3 on the G at mf). It comes, at the mode's note (session 2's
+numbers):
+- **F3 (174.6 Hz) on the C** (17 semitones up): the envelope beats (spread 2.7 / 4.9 dB at mf / f),
+  the pitch wobbles +-29 / 60 cents, a second slip in 61 / 59 % of the periods: a wolf as
+  described (Raman's alternation, ZW14). E3 mildly at f (2.9 dB), D#3 and F#3 steady.
+- **F3 on the G**: Helmholtz at mf (2.0 dB, 14 cents), a wolf at f (a second slip in 39 % of the
+  periods); the glide through 166-208 Hz at mf 0.7-1.0 dB throughout.
+- **F3 on the D** (first position): breaks to the octave at mf (a steady double slip, sounding
+  F4, 349 Hz), a double slip every period at f; E3 beats at mf (3.5 dB).
+- **Why the D's is worst:** in first position its F3 is a long string, so the bow's 72 mm is a
+  small share of it (beta 0.12, where the C's and G's F3, higher on the neck, take 0.19-0.22), and
+  Schelleng's minimum force goes as 1 / beta^2. Nothing a player does here gives Helmholtz on any
+  string at F3: force x 1.5-3 turns the D's octave into a beating wolf (4-8 dB), the place x 0.8 or
+  x 1.25 likewise. Moving the mode away (to ~159 or ~241 Hz) makes the D's F3 clean: it is the
+  wolf, not the note.
+- **Its strength is a choice (the user's):** it rests on M16's 120 g (a one-mode wolf) at ZW14's
+  Q 13.4 (a cello studied for its wolf). Iowa's cello shows none at F3 (the G at mf / ff: spread
+  1.3-1.5 dB, wobble 4-6 cents; the D at ff 2.7 dB, 9 cents), a different instrument. The wolf
+  mode x 1.5 (re-trimmed to 175.1 Hz): E3 on the D and F3 on the C at mf become Helmholtz, F3 on
+  the D still breaks; x 2: likewise. Options: keep the sourced wolf; a heavier mode; or a wolf
+  eliminator (a tuned mass on a string's afterlength, as cellists fit), to model. WAVs:
+  `held_*` and `glide_*`.
 
 ## CE4 the radiation
 
@@ -120,9 +127,9 @@ spectrum (0.8-2.0 s) and fits the modes' radiating areas, by group, to Iowa's th
 *shape* (70 Hz-11 kHz, 22 bands, mf weighted x 2; the level is matched per dynamic). The radiation
 is linear in the areas, so the fit runs on a precomputed basis without re-simulating
 (`radiativity_basis`). The law (`body.Radiation`, `config/strings/cello/radiation.json`): A0's
-area x 0.37, the signature plate modes' x 0.17, the statistical modes' x 5.6 at the knee, rising
-as f^1.53 below it (knee 1.14 kHz) and flat above. A falloff-only law (the violin's form) fitted
-to 9.4 dB rms; the rising one 5.1 dB (from 16.5 unfitted; pp 4.7, mf 4.4, ff 4.1 dB), with the
+area x 0.39, the signature plate modes' x 0.17, the statistical modes' x 5.5 at the knee, rising
+as f^1.55 below it (knee 1.07 kHz) and flat above. A falloff-only law (the violin's form) fitted
+to 9.4 dB rms; the rising one 5.1 dB (from 16.3 unfitted; pp 4.5, mf 4.5, ff 4.1 dB), with the
 statistical modes extended to 12 kHz (they stopped at 7 kHz, where Iowa still has energy). Refit
 after every change to the body or the player (`cello_tone.py render`, `fit`, `compare`, ~10 min).
 The knee sits near the bridge's 1.2 kHz resonance (ZWS16); whether that is cause or coincidence
@@ -165,45 +172,72 @@ is open. `compare.png` / `compare.json` (reports/strings/cello/tone/): the model
   Neither the force (x 0.6-1.7), the bow model (point / ribbon / full: the full thermal ribbon is
   the best) nor the torsion (M16's, on: 5 of 14 at ff against 6) did better. The whole set with
   the distance: see Status.
+- **attacks and crossings** (session 2, the time to Helmholtz: six to ten slips in a row a
+  period apart, within 10 %, from the note's start). A note from the string was already quick
+  (0.05-0.12 s on single notes; the alternatives were all slower: the point or cold ribbon bow,
+  the thermal kernel at the note's force, the attack's acceleration x 2 or x 0.25, no wander, the
+  torsion). The phrases' trouble was two others:
+  1. **the open C from rest** (0.39 s median over 8 seeds, 2 never; the G's and D's 0.06-0.08 s):
+     not the G string's sympathy (stopping it didn't help); the force. The player's per-string
+     force went as Z0 (the violin's rule, its strings within 1.7 x of the A); Schelleng's maximum
+     goes as Z0, his minimum as Z0^2, so a heavy string falls toward the minimum when soft, and the
+     cello's C is 2.6 x its A. Z0^1.25 at every dynamic: 0.12 s, none failing, no stopped mf note
+     lost (1.5: 0.17 s), but loud it pushed the low strings toward the maximum (the held ff notes'
+     Helmholtz share 77 -> 61 %, the wolf on the C at f spread from F3 over D#3-F#3). So the power
+     falls with the dynamic (`cello.FORCE_Z_POWER` (1.25, 1.0) at mf's and f's force,
+     log-interpolated on the bow's force, `_force_by_dynamic`): the open C 0.12 s, the wolf on the
+     C at f back to F3 alone. The mf mean force over the strings 1.8 N (W18 1.7 +- 0.7);
+  2. **slurred crossings** (the Bach's 16ths): the new string caught by a bow already at speed
+     while the tilt's force still rises, an attack at full speed and low force (the double-slip
+     side of Guettler's diagram). Over 18 slurred pairs the second note took 0.26 s, 3 never; the
+     bow slowed to half the note's speed over the tilt (`player.CROSS_SPEED` 0.5 in the cello's
+     profile, the violinist's 1): 0.06 s, none (0.6: 0.11 s, 2 never; 0.7-0.8 worse; the landing
+     force x 1.5-2: 0.20-0.23 s; a quicker tilt: 0.24 s). With both: 30 pairs, 0.04 s, 1 never
+     (down to the open G, the slowest: 0.08-0.26 s). In a run of crossings it slows the stroke
+     (the Bach's bow 0.28 -> 0.15 m/s, -1.8 dB): the ear decides whether that is a cellist's.
+  The takes, notes in Helmholtz within half their length: open strings 100 %, the legato phrase
+  100 % (median 0.02 s), the Bach 83 % (0.045 s), the scale 86 %, the G's swell 86 % (its ff).
+- **ff on the low strings is Helmholtz with a secondary slip**: the waveform (C2 and D3 at ff)
+  slips once a period to ~8 v_bow and again, shallowly (2-3 v_bow), a quarter period after;
+  `classify_motion`'s -2 v_bow threshold counts the second, so the tone set calls them multiple.
+  Force x 0.7-1.4, the place x 1.25, the torsion don't remove it; the ff LTAS is 4.1 dB off
+  Iowa's. Open: whether real cellos' ff has it (a bowing-machine measurement would say).
 - **vibrato:** measured on URMP's cellists (`scripts/strings/cello_vibrato_urmp.py`): 223 notes,
   5.57 Hz (IQR 5.30-5.81), half swing 13.5 cents (IQR 10-16); deeper up the register (C2-B2 11.2,
   C3-B3 14.7, C4- 17.3: Hu et al. 2025's trend). W18's "28 cents width" is the same depth.
 
-## CE6 pizzicato (first look, not tuned)
+## CE6 pizzicato
 
-`scripts/strings/cello_pizz.py` plucks four notes a string at mf with the violin's pluck scaled
-(`cello.PLUCK` 12 mm wide; `PIZZ_X_M` by the length ratio, `PIZZ_FORCE` by the tension's) and
-measures them as Iowa's (reports/strings/cello/pizz/notes_mf.json; run before A0's change): the
-first 20 dB of decay is right on open strings (T20 x 0.98 of Iowa's) and short stopped (x 0.62);
-the T60s x 0.28-0.35 (Iowa's late decay, 14-20 s on the G and D, may be the room's tail and its
-noise floor); too bright (the first 100 ms's centroid at harmonic 5 against Iowa's 2-3; the first
-eight harmonics 13.3 dB rms off). Next: the pluck's place and width (a cellist plucks over the
-fingerboard with the finger's flesh), the stopped string's finger loss.
+`scripts/strings/cello_pizz.py` plucks four notes a string at mf and measures them as Iowa's
+(`reference.pluck_measure`; reports/strings/cello/pizz/notes_mf.json, 13 notes matched). Session 2:
+- **the release and the place** (`cello.PLUCK` slip 1.6 ms, the violin's 0.8; `PIZZ_X_M` 0.13 m,
+  the violin's place scaled was 8.4 cm): the first 100 ms's centroid came within 0.4 harmonics of
+  Iowa's (+1.9 before: too bright). The single harmonics stay 14-15 dB rms apart, note by note
+  (+-20-38 dB): two bodies' resonances, not fittable to another cello;
+- **the stop** (`cello.FINGER` k x 2.36, the tension ratio, so the stop gives as the violin's:
+  T / k the same): the stopped notes' T20 x 1.08 of Iowa's (0.62 on the violin's k); the open
+  strings x 1.09. The T60s x 0.4-0.5 (Iowa's late decay, 14-20 s on the G and D, likely its room
+  and noise floor).
+Open: pp / ff pizzicato, the left hand's.
 
 ## Status
 
-2026-12-06, end of the first session (branch `cello`, not merged):
+2026-12-06 (branch `cello`, not merged; session 1 committed 1dca72f, session 2 on top):
 - **Built:** CE1 (Mansour's strings, Valette's loss), CE2 (the body from the sources' peaks, the
-  wolf mode at 175.1 Hz), tuning in situ and by the bow, CE4 (radiation fitted to Iowa, 5.1 dB rms
-  on the third-octave LTAS), CE5 (the cellist's hand, W18's bow and its distance from the bridge,
-  dynamics on the impedances, URMP's vibrato), the wolf's acceptance test, a pizzicato first look.
-  Tests: tests/strings/test_cello.py (18, ~15 s).
-- **Checks against reality:** the tone 5.1 dB rms off Iowa's LTAS (pp 4.7, mf 4.4, ff 4.1);
-  the dynamic steps on 27-41 notes held at both: pp -> mf 11.6 dB (Iowa 12.1), mf -> ff 4.1 (4.7),
-  pp -> ff 15.9 (15.7); the wolf at the mode's note; the vibrato URMP's.
-- **Held notes (the tone set's 161, 0.8-1.9 s):** Helmholtz pp 100 %, mf 98 %, ff 77 % (the ff
-  failures: the C, G and D strings low on the neck, double slipping whatever the force x 0.7-1.4,
-  the place x 1.25, the torsion; the thermal kernel taken at the note's force helped 2 of 6).
-- **Phrases (reports/strings/cello/listen/, -20 LUFS, with the Iowa references):** the attacks are
-  the weak point. A note from the string slips twice for 0.2-0.5 s before Helmholtz at mf (0.8 s
-  at f, never at ff), and the Bach's 16ths, each a slurred crossing, mostly never get there (23 %
-  of 0.1 s windows Helmholtz; the legato tenor phrase 85 %). Tried: the attack's acceleration
-  halved (Guettler's limits go with Z0 a T0, so the cello's longer period asks for less):
-  no change, falsified; the crossing's landing force x 1.5: the Bach 23 -> 35 %, not adopted
-  (unheard, small).
-- **Open, in order:** (1) the attacks and slurred crossings (the transient, not the sustain:
-  the bow's landing, the thermal kernel's force and speed per note, the crossing's force); (2) ff
-  on the low strings; (3) the wolf on the D; (4) pizzicato's brightness and stopped decay;
-  (5) the A's bowed flattening; (6) the torsion (M16's numbers, off); (7) thumb position, the
-  extensions above the neck.
-- **The ear:** nothing here has been heard. The listening set is the first thing to play.
+  wolf mode at 175.1 Hz), tuning in situ and by the bow, CE4 (radiation fitted to Iowa), CE5 (the
+  cellist's hand, W18's bow at a distance from the bridge, dynamics on the impedances with a
+  dynamic power, URMP's vibrato, attacks and crossings), the wolf's acceptance test, CE6's
+  pizzicato fitted to Iowa. Tests: tests/strings/test_cello.py (21, ~50 s).
+- **The user's ear (session 1's takes):** "moving in the right direction".
+- **Checks against reality:** the tone 5.1 dB rms off Iowa's LTAS (pp 4.5, mf 4.5, ff 4.1); the
+  dynamic steps (pp -> mf 11.6 dB, Iowa 12.1; mf -> ff 4.1, 4.7); the wolf at the mode's note;
+  pizzicato's decays (T20 x 1.08-1.09) and centroid (within 0.4 harmonics); URMP's vibrato.
+- **Held notes (the tone set's 161):** Helmholtz pp 100 %, mf 96 %, ff 76 % (ff on the low
+  strings: Helmholtz with a secondary slip, CE5).
+- **Phrases (reports/strings/cello/listen/, -20 LUFS):** notes in Helmholtz within half their
+  length: open strings 100 %, the legato phrase 100 %, the C scale 90 %, the Bach 83 %, the G's
+  swell 86 % (session 1: the Bach's 0.1 s windows 23 %).
+- **Open, in order:** (1) the wolf's strength (the user's call, CE3); (2) ff's secondary slip;
+  (3) the crossing's slowdown by ear (the Bach's bow 0.15 m/s); (4) the A's bowed flattening; (5)
+  the torsion (M16's numbers, off); (6) thumb position, the extensions above the neck; (7) the
+  viola and the bass on the same profile.

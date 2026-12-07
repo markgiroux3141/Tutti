@@ -141,15 +141,26 @@ THERMAL_FORCE_N = 1.7
 THERMAL_SPEED_M_S = 0.34  # W18's mean speed, when a run gives none
 BOW = "full"
 
-# The stop: the violin's finger (fitted on S08's violin D: ``violin.FINGER``), provisional on the
-# cello's strings; a cellist's fingertip is wider on thicker strings (provisional: 10 mm).
-FINGER = en.Finger(k_n_m=vn.FINGER.k_n_m, r_n_s_m=vn.FINGER.r_n_s_m, width_m=0.010)
-
-# The plucking fingertip: the violin's (``violin.PLUCK``), provisional (CE6 refits it to Iowa's
-# cello pizz); a wider pad on the thicker strings.
-PLUCK = en.Pluck(
-    k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.012, slip_s=vn.PLUCK_SLIP_S
+# The stop: the violin's finger (fitted on S08's violin D: ``violin.FINGER``) with its stiffness
+# times the strings' mean tension ratio (2.39), so the stop gives as the violin's does (T / k, the
+# stop's correction, the same); a cellist's fingertip wider on thicker strings (provisional: 10
+# mm). On the violin's k the stopped pizzicato died too soon: T20 x 0.70 of Iowa's (9 notes, the
+# open strings x 1.09); x 2 1.18, x 4 1.22 (the damping x 0.25 1.01; design: by Iowa's stopped
+# decay and the tension, CELLO_PLAN.md CE6).
+TENSION_RE_VIOLIN = sum(
+    st.rho_l * (2 * LENGTH_M * 440 * 2 ** ((m - 69) / 12)) ** 2
+    for st, m in zip(STRINGS, OPEN_MIDI, strict=True)
+) / sum(vn.tensions_n())
+FINGER = en.Finger(
+    k_n_m=vn.FINGER.k_n_m * TENSION_RE_VIOLIN, r_n_s_m=vn.FINGER.r_n_s_m, width_m=0.010
 )
+
+# The plucking fingertip: the violin's (``violin.PLUCK``), a wider pad on the thicker strings
+# (provisional), its slipping phase 1.6 ms (the violin's 0.8, fitted on Iowa's violin; guitarists
+# ~0.5, harpists 3: Chadefaux 2012): with the place (``PIZZ_X_M``) it brings the first 100 ms's
+# spectral centroid within 0.4 harmonics of Iowa's cello pizzicato (13 notes at mf; 0.8 ms at
+# the violin's scaled place: +1.9 harmonics, too bright). Design: fitted, CELLO_PLAN.md CE6.
+PLUCK = en.Pluck(k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.012, slip_s=1.6e-3)
 
 
 # The body seen from the bridge (``body.state_space``: modes driven through the bridge's rocking).
@@ -368,11 +379,35 @@ def impedances() -> tuple[float, ...]:
     return tuple(math.sqrt(t * s.rho_l) for t, s in zip(tensions_n(), STRINGS, strict=True))
 
 
+# The per-string force: the impedance's ratio to the A's, to a power that falls with the dynamic.
+# Schelleng's maximum force scales as Z0, his minimum as Z0 ** 2: soft playing sits near the
+# minimum, loud near the maximum, so a player leaning on a heavy string by Z0 alone (the
+# violin's ``player.STRING_FORCE`` "z0", its strings within 1.7 x of the A) falls under the
+# minimum when soft. The cello's C is 2.6 x its A: on Z0 alone its open C at mf took a median
+# 0.39 s from rest to Helmholtz (2 of 8 seeds never); Z0 ** 1.25 gives 0.12 s, none failing, no
+# stopped mf note lost (1.5: 0.17 s). Kept to f and ff, 1.25 pushed the low strings toward the
+# maximum: the held ff notes' Helmholtz share 77 -> 61 %, the wolf on the C at f spread from F3
+# over D#3-F#3. So 1.25 up to mf's force, 1 from f's, log-interpolated on the bow's force
+# (``_force_by_dynamic``; design: chosen inside Schelleng's 1-2, CELLO_PLAN.md CE5).
+FORCE_Z_POWER = (1.25, 1.0)  # at mf's force, at f's (the A-referred map, ``DYNAMICS_POINTS``)
+
+
 def force_scale() -> tuple[float, ...]:
-    """The player's force per string relative to the A's: each string's impedance over the A's
-    (the violin's ``player.STRING_FORCE`` "z0": Schelleng's limits scale with Z0)."""
+    """The player's force per string relative to the A's, Z0 / Z0_A (``_force_by_dynamic``
+    raises it toward ``FORCE_Z_POWER``'s first power when soft)."""
     z = impedances()
     return tuple(zi / z[3] for zi in z)
+
+
+def _force_by_dynamic(ctl: en.Controls) -> None:
+    """Each string's force times (Z0 / Z0_A) ** (p - 1), p from ``FORCE_Z_POWER`` by the bow's
+    force referred to the A (the strings' shares summed: a crossing doesn't read as softer)."""
+    zr = np.asarray(force_scale())
+    f_a = (ctl.bow_force_n / zr[None, :]).sum(axis=1)
+    lo, hi = DYNAMICS_POINTS[1][2], DYNAMICS_POINTS[2][2]
+    w = np.clip(np.log(np.maximum(f_a, 1e-9) / lo) / math.log(hi / lo), 0.0, 1.0)
+    pw = FORCE_Z_POWER[0] + (FORCE_Z_POWER[1] - FORCE_Z_POWER[0]) * w
+    ctl.bow_force_n = ctl.bow_force_n * zr[None, :] ** (pw[:, None] - 1.0)
 
 
 def stop_correction_m() -> tuple[float, ...]:
@@ -436,8 +471,9 @@ def simulate(
 
 def slip_starts(dv: np.ndarray, v_bow: float) -> np.ndarray:
     """The samples where slips start: ``dv`` (the relative velocity, signed along the bow) falls
-    below -2 v_bow, and a slip counts again only once ``dv`` is back above -0.5 v_bow."""
-    starts, slipping = [], False
+    below -2 v_bow, and a slip counts again only once ``dv`` is back above -0.5 v_bow. A window
+    opening mid-slip doesn't count that slip (it started before the window)."""
+    starts, slipping = [], bool(dv.size) and bool(dv[0] < -0.5 * v_bow)
     below = dv < -2.0 * v_bow
     above = dv > -0.5 * v_bow
     for i in np.flatnonzero(below | above):
@@ -486,7 +522,7 @@ TETRA = {1: 1, 2: 2, 3: 3, 4: 4}
 # force scaled by the strings' impedance (BOWED_STRINGS_PLAN.md CE5): Schelleng's limits go as
 # Z0 v / beta, so at the violinists' speeds and betas the cello's A (0.56 kg/s) takes its
 # impedance over the violin's A (0.21 kg/s) times their force. Checked on W18: at mf the four
-# strings' mean force (``force_scale``) is 1.5 N (W18: 1.7 +- 0.7 N); the speeds (0.18-0.40 m/s,
+# strings' mean force (``force_scale``) is 1.8 N (W18: 1.7 +- 0.7 N); the speeds (0.18-0.40 m/s,
 # W18 0.34 +- 0.11) kept. The bow's place is the cellist's, not the violinists': W18 measured
 # 70 +- 9 mm from the bridge over 1297 notes, its per-note means only 66-74 mm: the cellist keeps a
 # distance, where the violinists' map keeps beta, a share of the stopped length (the violin's ff
@@ -529,9 +565,11 @@ DYNAMICS_POINTS, FORCE_RE_VIOLIN = _dynamics_points()
 VIBRATO_HZ = 5.57  # URMP's cellists (scripts/strings/cello_vibrato_urmp.py), 223 notes
 VIBRATO_CENTS = 13.5  # ditto, half the swing (W18: "a width of 28 cents")
 
-# The pizzicato's place: the violin's 6 cm from the bridge over the fingerboard's end, scaled by the
-# string length (provisional); its forces the violin's times the tension (the same pull aside)
-PIZZ_X_M = player.PIZZ_X_M * LENGTH_M / vn.LENGTH_M
+# The pizzicato's place: 13 cm from the bridge, a little above the fingerboard's end (~11 cm on a
+# 0.69 m string: provisional, model knowledge), where cellists pluck; fitted with the slip on
+# Iowa's centroid (8.4 cm, the violin's place scaled: +0.65 harmonics at 1.6 ms, 13 cm +0.38, 18
+# cm +0.15 with the open strings' decay x 1.19). Its forces the violin's times the tension.
+PIZZ_X_M = 0.13
 PIZZ_FORCE = tuple(
     (v, f * float(np.mean(tensions_n())) / float(np.mean(vn.tensions_n())))
     for v, f in player.PIZZ_FORCE
@@ -545,6 +583,15 @@ PROFILE = {
     "HAIR_LENGTH_M": BOW_HAIR_M,
     "DYNAMICS_POINTS": DYNAMICS_POINTS,
     "_bow_length": _bow_length,
+    # a slurred crossing: the bow slowed to half the note's speed over the tilt, back over 60 ms
+    # (``player.crossing``; the violinist's 1, no measurement). The new string is caught by a bow
+    # already at speed while the tilt's force still rises: an attack at full speed and low
+    # force, the double-slipping side of Guettler's diagram. Over 18 slurred pairs (six
+    # crossings, three seeds) the second note took a median 0.26 s to Helmholtz, 3 never; at 0.5
+    # 0.06 s, none (0.6: 0.11 s, 2 never; a landing force x 2: 0.20 s, 2 never). In a passage of
+    # crossings it slows the whole stroke (the Bach's 16ths 0.28 -> 0.15 m/s, -1.8 dB).
+    # Design: fitted to the attack's time, CELLO_PLAN.md CE5.
+    "CROSS_SPEED": 0.5,
     "VIBRATO_HZ": VIBRATO_HZ,
     "VIBRATO_CENTS": VIBRATO_CENTS,
     "PIZZ_X_M": PIZZ_X_M,
@@ -599,12 +646,17 @@ def perform_plan(events, seconds, seed=1, natural=True, vibrato=True, **kw):
     """``perform`` with the player's ``Plan`` (where each note was played)."""
     kw.setdefault("tensions_n", tuple(tensions_n()))
     kw.setdefault("pad_k_n_m", PLUCK.k_n_m)
-    # the per-string force: the player's "z0" renormalized to the A, here from the cello's strings
+    # the per-string force: the player's "z0" renormalized to the A, here from the cello's strings,
+    # then leaned on by the dynamic (a caller's own ``force_scale`` is taken as it is)
+    by_dynamic = "force_scale" not in kw
     kw.setdefault("force_scale", force_scale())
     with playing():
-        return player.perform(
+        ctl, plan = player.perform(
             events, seconds, (LENGTH_M,) * 4, seed=seed, natural=natural, vibrato=vibrato, **kw
         )
+    if by_dynamic:
+        _force_by_dynamic(ctl)
+    return ctl, plan
 
 
 def to_wav(x: np.ndarray, fs_out: int = 48_000) -> np.ndarray:

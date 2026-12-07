@@ -125,16 +125,24 @@ def render(name: str) -> dict:
     ctl, plan = ce.perform_plan(ev, seconds, seed=7, natural=True, vibrato=vib, **kw)
     out = ce.simulate(ctl)
     fs = en.FS_SIM
-    motion = []
+    motion, onsets = [], []
     times = [nt[0] for nt in plan.notes] + [seconds]
     for k, (t, midi, p, _leg) in enumerate(plan.notes):
         t1 = min(times[k + 1], t + 1.5)
+        f0 = 440 * 2 ** ((midi - 69) / 12)
+        # the note's time to Helmholtz: six slips in a row a period apart (within 10 %)
+        i0, i1 = int(t * fs), int(t1 * fs)
+        vb0 = float(np.median(np.abs(ctl.bow_v_m_s[i0:i1])))
+        st = ce.slip_starts(out["slip"][i0:i1, p.string] * np.sign(ctl.bow_v_m_s[i0:i1]), vb0)
+        ok = np.abs(np.diff(st) / (fs / f0) - 1) < 0.1 if st.size > 7 else np.zeros(0, bool)
+        first = next((i for i in range(ok.size - 5) if ok[i : i + 6].all()), None)
+        onsets.append((round(st[first] / fs, 3) if first is not None else None, round(t1 - t, 3)))
         a, b = int((t + min(0.12, 0.4 * (t1 - t))) * fs), int(t1 * fs)
         if b - a < int(0.05 * fs):
             continue
         vb = float(np.median(np.abs(ctl.bow_v_m_s[a:b])))
         dv = out["slip"][a:b, p.string] * np.sign(ctl.bow_v_m_s[a:b])
-        motion.append(ce.classify_motion(dv, 440 * 2 ** ((midi - 69) / 12), vb, fs))
+        motion.append(ce.classify_motion(dv, f0, vb, fs))
     x = ce.to_wav(out["radiated"], common.FS)
     s_ = common.finish(NAME, name, x, root=OUT)
     return {
@@ -148,6 +156,10 @@ def render(name: str) -> dict:
         "helmholtz_share": round(float(np.mean([r == "helmholtz" for r in motion])), 3)
         if motion
         else None,
+        "onsets_s": onsets,
+        "helmholtz_within_half_note": round(
+            float(np.mean([o is not None and o < 0.5 * d for o, d in onsets])), 3
+        ),
         "spl_db_rms_1m": round(
             float(20 * np.log10(np.sqrt(np.mean(out["radiated"] ** 2)) / 2e-5)), 1
         ),
@@ -167,7 +179,7 @@ def main() -> None:
     old.update({r["take"]: r for r in res})
     path.write_text(json.dumps(old, indent=1) + "\n", encoding="utf-8", newline="\n")
     for r in res:
-        print(r["take"], r.get("helmholtz_share"), r.get("motion"))
+        print(r["take"], r.get("helmholtz_within_half_note"), r.get("helmholtz_share"))
 
 
 if __name__ == "__main__":
