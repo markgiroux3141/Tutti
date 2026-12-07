@@ -68,13 +68,13 @@ built there and imported; the instruments are maintained only here.
   `../Tutti-cello`, unmerged): the violin's engine and player through `cello.playing()` (no
   refactor); Mansour's strings, a body from the sources' peaks (the wolf at 175.1 Hz, F3), tuned
   by the bow, radiation fitted to Iowa (5.4 dB rms), W18's bow kept at a distance from the bridge,
-  URMP's vibrato, pizzicato fitted to Iowa. The wolf tamed as cellists do: a wolf eliminator
-  (`cello.ELIMINATOR`, 8.4 g on the G's afterlength, a two-mass absorber on the wolf mode): wolf
-  notes out of Helmholtz 7 -> 1 of 36; its costs measured (notes under its split peaks, faster
-  pizzicato decay, CELLO_PLAN.md CE3). Held notes Helmholtz pp 100 / mf 92.5 / ff 73 %; phrase
-  notes in Helmholtz within half their length 83-100 %. The user: "moving in the right direction".
-  Open: the eliminator by ear (reports/strings/cello/wolf/ab/; changing the body itself is the
-  fallback, the user's call). docs/strings/CELLO_PLAN.md "Status".
+  URMP's vibrato, pizzicato fitted to Iowa. The user: the cello "scratchy and bright"; the slip
+  counter was blind to it, so the texture is screened against Iowa (`scripts/strings/cello_texture.py`:
+  energy between the harmonics, Iowa's under ~1 %). The loud forces were past the thermal bow's
+  window (x 0.65 now, the loud bow nearer the bridge: ff 9 -> 0.65 %). Left: the thermal bow's
+  narrow window at pp / mf (the open C, open strings' sympathy, the wander; the violin shares the
+  bow). The wolf eliminator (CE3) off, an option; the wolf itself open (the user's call).
+  docs/strings/CELLO_PLAN.md "Smoothness", "Status".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 
