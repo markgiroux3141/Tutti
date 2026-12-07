@@ -57,3 +57,49 @@ def test_embouchure_is_grothes_tables():
     # a tighter lip closes the reed sooner and leaves it smaller
     tight = br.embouchure(4.0)
     assert tight.s0_m2 < reed.s0_m2 and tight.p_m_pa < reed.p_m_pa
+
+
+def test_chimney_resonance_is_petersens():
+    """The closed chimney's first mode, c / (4 (t + HOLE_INNER_CORR b)), against Petersen 2021
+    Table II's resonance for each of his ten measured holes (within 3 %)."""
+    import csv
+    from pathlib import Path
+
+    from tutti.woodwind.air import HOLE_INNER_CORR, C
+
+    path = Path(__file__).resolve().parents[2] / "data/datasheets/petersen_2021_table2.csv"
+    with open(path, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 10
+    for r in rows:
+        t, b = float(r["chimney_m"]), float(r["hole_radius_m"])
+        f0 = C / (4 * (t + HOLE_INNER_CORR * b))
+        assert abs(f0 / float(r["f_res_hz"]) - 1) < 0.03, r["hole"]
+
+
+def _chimney_case(closed: bool, chimneys: bool) -> dict[str, np.ndarray]:
+    bore = Bore(0.40, (0.0, 0.40), (0.0015, 0.010), (0.15, 0.25), (0.003, 0.003), (0.025, 0.004))
+    n = 12000
+    mouth = np.full(n, 8e3)
+    mouth[:200] = np.linspace(0, 8e3, 200)
+    area = np.array([[0.0 if closed else math.pi * 0.003**2, math.pi * 0.003**2]])
+    ctl = Controls(mouth_pa=mouth, tongue=np.zeros(n), hole_area_m2=area)
+    return br.simulate(bore, ctl, br.BassoonReed(p_m_pa=20e3), chimneys=chimneys)
+
+
+def test_chimneys_leave_open_holes_and_the_pitch():
+    """chimneys=True changes nothing when every hole is open; with a closed 25 mm chimney the
+    note's pitch stays within 5 cents (the low-frequency volume is the same), the sound does not."""
+    a, b = _chimney_case(False, False), _chimney_case(False, True)
+    assert np.array_equal(a["radiated"], b["radiated"])
+    off, on = _chimney_case(True, False), _chimney_case(True, True)
+    assert not np.allclose(off["radiated"], on["radiated"])
+
+    def f0(x):
+        x = x[6000:] - x[6000:].mean()
+        spec = np.abs(np.fft.rfft(x * np.hanning(x.size), 1 << 20))
+        f = np.fft.rfftfreq(1 << 20, 1 / FS_SIM)
+        m = (f > 100) & (f < 1500)
+        return f[m][np.argmax(spec[m])]
+
+    assert abs(1200 * math.log2(f0(on["mouthpiece"]) / f0(off["mouthpiece"]))) < 5

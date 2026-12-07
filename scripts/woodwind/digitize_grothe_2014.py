@@ -1,0 +1,275 @@
+"""Digitize Grothe's thesis (T. Grothe, "Experimental investigation of bassoon acoustics", TU
+Dresden 2014) for docs/woodwind/BASSOON_PLAN.md B3:
+
+- **Fig. 5.28** (p. 126): the tuning a professional bassoonist hears on each note Bb1-D5 when
+  playing without embouchure corrections (three bassoons x three bocals x two cane reeds; f0 by
+  autocorrelation; I = 1200 log2(f0 / f0_nom), equal temperament at A4 = 443 Hz, Sec. 5.1), and the
+  literature's sharp / flat notes ("some critical notes regarding special attendance", his ref.
+  [34]): the bassoon's intonation tendency. ->
+  ``data/datasheets/grothe_2014_fig5_28_intonation.csv``: note, midi, dot_c (the black dot, "the
+  mean values", p. 126), bar_lo_c / bar_hi_c (the thick grey bar), whisker_lo_c / whisker_hi_c (the
+  thin grey line; the caption calls both "gray errorbars" and doesn't say which statistic each is),
+  literature ('sharp', 'flat' or '').
+- **Fig. 2.14 (e) and (g)** (p. 33): the measured (grey, 'exp') and his computed ('num') input
+  impedance modulus at the bocal's tip of a bassoon with all holes closed (Bb1) and all open (F3),
+  0-2.5 kHz. -> ``data/datasheets/grothe_2014_fig2_14_impedance.csv``: panel, fingering, curve,
+  f_hz, z_pa_s_m3.
+
+The figures are vector drawings, read from the PDF's drawing stream (PyMuPDF, ``uv sync --extra
+digitize``): Fig. 5.28's x on the dotted gridlines at the natural notes named by their labels, y on
+the left axis' five ticks named by their labels; Fig. 2.14's x on its tick labels' centres (500-2500
+Hz), y (log10) on its 10^6 / 10^8 labels' centres.
+
+    uv run --extra digitize python scripts/woodwind/digitize_grothe_2014.py
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import sys
+from pathlib import Path
+
+import numpy as np
+import pymupdf
+
+ROOT = Path(__file__).resolve().parents[2]
+PDF = ROOT / "cache/woodwind/sources/oboe/experimental investigation of bassoon acoustics.pdf"
+OUT = ROOT / "data/datasheets/grothe_2014_fig5_28_intonation.csv"
+OUT_Z = ROOT / "data/datasheets/grothe_2014_fig2_14_impedance.csv"
+NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+
+
+def midi(name: str) -> int:
+    name = name.replace("Bb", "A#")
+    return 12 * (int(name[-1]) + 1) + NAMES.index(name[:-1])
+
+
+def note(m: int) -> str:
+    return f"{NAMES[m % 12]}{m // 12 - 1}"
+
+
+def kinds(d: dict) -> tuple[str, ...]:
+    return tuple(i[0] for i in d["items"])
+
+
+def fig5_28(doc) -> None:
+    k_page = next(i for i, p in enumerate(doc) if "Figure 5.28" in p.get_text())
+    pg = doc[k_page]
+    print(f"page index {k_page} (printed p. 126)")
+    dr = pg.get_drawings()
+    words = pg.get_text("words")
+    # the axes: the frame's verticals (the left axis carries the ticks)
+    ticks = sorted(
+        {
+            round(d["rect"].y0, 3)
+            for d in dr
+            if d["type"] == "s"
+            and kinds(d) == ("l",)
+            and d["rect"].height < 0.01
+            and 3.0 < d["rect"].width < 3.4
+            and d["rect"].x0 < 160
+        }
+    )
+    x_axis = min(
+        d["rect"].x0
+        for d in dr
+        if d["type"] == "s"
+        and kinds(d) == ("l",)
+        and d["rect"].height < 0.01
+        and 3.0 < d["rect"].width < 3.4
+    )
+    labels = []
+    for w in words:
+        t = w[4].replace("−", "-").replace("?", "-")
+        try:
+            v = float(t)
+        except ValueError:
+            continue
+        if w[2] < x_axis + 1 and w[2] > x_axis - 15:
+            labels.append((0.5 * (w[1] + w[3]), v))
+    pts = [(min(ticks, key=lambda y: abs(y - yc)), v) for yc, v in labels]
+    y, v = np.array(pts).T
+    b, a = np.polyfit(y, v, 1)
+    print(f"y: ticks {v.tolist()}, residuals max {np.abs(v - (a + b * y)).max():.3f} c")
+    grid = sorted(
+        {
+            round(d["rect"].x0, 3)
+            for d in dr
+            if d["type"] == "s"
+            and kinds(d) == ("l",)
+            and d["rect"].width < 0.01
+            and (d.get("dashes") or "").startswith("[ .46829")
+        }
+    )
+    named = []
+    for w in words:
+        if w[4][:1] in "ABCDEFG" and w[4][-1].isdigit() and len(w[4]) <= 3 and w[1] > ticks[-1]:
+            xc = 0.5 * (w[0] + w[2])
+            g = min(grid, key=lambda x: abs(x - xc))
+            if abs(g - xc) < 2:
+                named.append((midi(w[4]) - 34, g))
+    n, x = np.array(named, float).T
+    k, x0 = np.polyfit(n, x, 1)
+    print(
+        f"x: {len(named)} named gridlines, {k:.4f} pt a semitone, residuals max "
+        f"{np.abs(x - (x0 + k * n)).max():.4f} pt"
+    )
+
+    def m_of(xc: float) -> tuple[int, float]:
+        s = (xc - x0) / k
+        return 34 + round(s), (s - round(s)) * k
+
+    def cents(yy: float) -> float:
+        return a + b * yy
+
+    legend = [
+        w
+        for w in words
+        if w[4].startswith("literature") or w[4].startswith("I") and "musician" in w[4]
+    ]
+    leg_y = min(w[1] for w in legend) - 8 if legend else 1e9
+    leg_x = max(w[2] for w in legend) if legend else -1e9
+    rows: dict[int, dict] = {}
+    for d in dr:
+        r = d["rect"]
+        xc, yc = 0.5 * (r.x0 + r.x1), 0.5 * (r.y0 + r.y1)
+        if yc > leg_y and xc < leg_x:
+            continue  # the legend
+        if d["type"] == "fs" and kinds(d) == ("c",) * 4 and d.get("fill") == (0.0, 0.0, 0.0):
+            m, off = m_of(xc)
+            if abs(off) > 0.3 or not 34 <= m <= 74:
+                print(f"  dot off the grid at x {xc:.1f} ({note(m)}{off:+.2f} pt): skipped")
+                continue
+            rows.setdefault(m, {})
+            if "dot_c" in rows[m] and abs(rows[m]["dot_c"] - cents(yc)) > 1e-3:
+                sys.exit(f"{note(m)}: two dots")
+            rows[m]["dot_c"] = cents(yc)
+        elif (
+            d["type"] == "s"
+            and kinds(d) == ("l",)
+            and r.width < 0.01
+            and abs(d["color"][0] - 0.5) < 0.05
+        ):
+            m, off = m_of(r.x0)
+            if abs(off) > 0.3:
+                continue
+            key = "bar" if (d.get("width") or 0) > 2 else "whisker"
+            rows.setdefault(m, {})
+            rows[m][f"{key}_lo_c"] = cents(r.y1)
+            rows[m][f"{key}_hi_c"] = cents(r.y0)
+        elif kinds(d) == ("l",) * 3 and d["type"] in ("s", "fs") and 8 < r.width < 9:
+            m, off = m_of(xc)
+            p = [it[1] for it in d["items"]]
+            apex_up = min(q.y for q in p) < r.y0 + 0.5 and sum(q.y < yc for q in p) == 1
+            rows.setdefault(m, {})["literature"] = "sharp" if apex_up else "flat"
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, lineterminator="\n")
+        cols = ("dot_c", "bar_lo_c", "bar_hi_c", "whisker_lo_c", "whisker_hi_c")
+        w.writerow(("note", "midi") + cols + ("literature",))
+        for m in sorted(rows):
+            row = rows[m]
+            w.writerow(
+                [note(m), m]
+                + [f"{row[c]:.2f}" if c in row else "" for c in cols]
+                + [row.get("literature", "")]
+            )
+    n_dot = sum("dot_c" in r for r in rows.values())
+    lit = {note(m): r["literature"] for m, r in sorted(rows.items()) if "literature" in r}
+    print(f"{n_dot} dots, literature {lit}")
+    print(f"-> {OUT}")
+
+
+def _label_centres(words, pred) -> list[tuple[float, float, str]]:
+    return [(0.5 * (w[0] + w[2]), 0.5 * (w[1] + w[3]), w[4]) for w in words if pred(w)]
+
+
+def fig2_14(doc) -> None:
+    """Panels (e) Bb1 and (g) F3: the axes are the white boxes at x 110.1-261.8; each panel's x from
+    its five frequency labels, y from its '10' + exponent labels (10^6 at the foot, 10^8)."""
+    k_page = next(i for i, p in enumerate(doc) if "Figure 2.14" in p.get_text())
+    pg = doc[k_page]
+    print(f"Fig. 2.14: page index {k_page} (printed p. 33)")
+    dr = pg.get_drawings()
+    words = pg.get_text("words")
+    axes = sorted(
+        (
+            d["rect"]
+            for d in dr
+            if d["type"] == "f"
+            and kinds(d) == ("re",)
+            and abs(d["rect"].x0 - 110.1) < 0.5
+            and 140 < d["rect"].width < 160
+        ),
+        key=lambda r: r.y0,
+    )
+    if len(axes) != 5:
+        sys.exit(f"Fig. 2.14: expected 5 modulus panels, found {len(axes)}")
+    rows = []
+    for panel, fing, ax in (("e", "A#1", axes[2]), ("g", "F3", axes[3])):
+        xl = _label_centres(
+            words,
+            lambda w, ax=ax: (
+                w[4] in ("500", "1000", "1500", "2000", "2500")
+                and ax.y1 < w[1] < ax.y1 + 8
+                and ax.x0 - 10 < w[0] < ax.x1 + 10
+            ),
+        )
+        fx = np.array([float(t) for _x, _y, t in xl])
+        px = np.array([x for x, _y, _t in xl])
+        kx, bx = np.polyfit(px, fx, 1)
+        # the exponents: '6' / '8' right of a '10' left of the axis
+        ex = _label_centres(
+            words,
+            lambda w, ax=ax: (
+                w[4] in ("6", "8") and ax.x0 - 8 < w[0] < ax.x0 and ax.y0 - 15 < w[1] < ax.y1 + 5
+            ),
+        )
+        tens = _label_centres(
+            words,
+            lambda w, ax=ax: w[4] == "10" and w[2] < ax.x0 - 2 and ax.y0 - 15 < w[1] < ax.y1 + 5,
+        )
+        ys = []
+        for _xe, _ye, t in ex:
+            y10 = min(tens, key=lambda u, ye=_ye: abs(u[1] - ye - 3))[1]  # the base's centre
+            ys.append((y10, float(t)))
+        (ya, ea), (yb, eb) = sorted(ys)
+        ky = (ea - eb) / (ya - yb)
+        print(
+            f"  ({panel}) {fing}: x {kx:.3f} Hz/pt, residuals max "
+            f"{np.abs(kx * px + bx - fx).max():.2f} Hz; y {ky:.4f} decades/pt "
+            f"(10^{eb:g} at {yb:.1f}, 10^{ea:g} at {ya:.1f})"
+        )
+        for curve, grey_ in (("exp", True), ("num", False)):
+            pts = []
+            for d in dr:
+                c = d.get("color")
+                if d["type"] != "s" or c is None or len(d["items"]) < 20:
+                    continue
+                if (abs(c[0] - 0.8) < 0.05) != grey_ or not ax.intersects(d["rect"]):
+                    continue
+                for it in d["items"]:
+                    if it[0] == "l":
+                        pts += [(it[1].x, it[1].y), (it[2].x, it[2].y)]
+            pts = sorted(set(pts))
+            for x, y in pts:
+                if ax.x0 - 0.01 <= x <= ax.x1 + 0.01 and ax.y0 - 0.01 <= y <= ax.y1 + 0.01:
+                    rows.append((panel, fing, curve, kx * x + bx, 10 ** (eb + ky * (y - yb))))
+            print(f"    {curve}: {sum(1 for r in rows if r[0] == panel and r[2] == curve)} points")
+    with open(OUT_Z, "w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("panel", "fingering", "curve", "f_hz", "z_pa_s_m3"))
+        for panel, fing, curve, fz, z in rows:
+            w.writerow((panel, fing, curve, f"{fz:.2f}", f"{z:.5g}"))
+    print(f"-> {OUT_Z}")
+
+
+def main() -> None:
+    print("sha256", hashlib.sha256(PDF.read_bytes()).hexdigest())
+    doc = pymupdf.open(PDF)
+    fig5_28(doc)
+    fig2_14(doc)
+
+
+if __name__ == "__main__":
+    main()

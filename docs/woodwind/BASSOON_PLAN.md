@@ -1,4 +1,4 @@
-# The bassoon (2026-12-06; B0-B1 begun: the passive tube)
+# The bassoon (2026-12-06; B1-B2 built, B3 first pass)
 
 A modern German (Heckel-system) bassoon on the oboe's engine (`double_reed.py`, the Rust double-reed loop), built
 the way the oboe ended up being built, with the oboe's lessons applied from the start. The sources are in
@@ -32,6 +32,40 @@ the way the oboe ended up being built, with the oboe's lessons applied from the 
   closed share in Grothe's 0.1-0.45. Off: thresholds 3-4 kPa (2.1), B♭1 45-70 c sharp (+30), the octave falling
   back at 2-3 kPa (7.2), no wolf, and tighter lips start the twelfth instead of B♭1 (the cone's upper peaks stand
   5-8 dB taller). Details: reports/woodwind/bassoon/reed/README.md. Options in "Open decisions" 7.
+- 2026-12-06, B3 first pass (the user chose 7(a)). Grothe 2015 Figs. 3-4 digitized from the PDF's vectors
+  (`digitize_grothe_2015.py`: mouth pressure, lip force, reed-pressure rms, flow; five bassoons, Bb1-D5), and
+  thesis Figs. 5.28 (the musicians' intonation) and 2.14 (e, g) (measured Bb1 / F3 impedance)
+  (`digitize_grothe_2014.py`). `scripts/woodwind/bassoon_b3.py` plays Bb1-F3 at pp / mf / ff (Bn1's breath,
+  Grothe's lips, the oboe's tongued attack, the pip shut), judged on whole notes (four windows of the sustain).
+  - **Grothe's lips at their means: 31 / 60 whole notes.** **Paired as he plays them** (pp at the largest in-tune
+    lip force, ff at the smallest; thesis Fig. 5.27): **40 / 60**, B1-F#2 at every dynamic, ff flow 2.0-2.7e-4
+    (his 2.2e-4). Still sharp low: B1-F#2 +9..+69 c re A440 (his lips are in tune at A443, +12 c).
+  - Notes start untongued at 2.4-3.2 kPa but sustain down to 0.6-0.9 kPa: Bn1's pp lies in the sustain range, the
+    start is what fails (B♭1 pp / mf silent even tongued).
+  - The reed pulls the low notes 6-67 c above the tube's first peak; the upper peaks are stretched (B♭1:
+    2.09 / 3.23 / 4.35 x f1). Not the peak heights: Grothe's measured B♭1 is more top-heavy than ours.
+  - Our reed's equivalent volume is ~1.2 cm³ (channel 0.85 + pumping 0.32-0.45) against Grothe's 1.9.
+    **Probe: a lump to 1.9 cm³: 44 / 60**, B1-F2 within -31..+25 c, formants 550 / 1304 / 2133 / 3100 Hz (his
+    540 / 1200 / 1900 / 3100; without it 670 / 1427 / 2385 / 3446), centroid 855 Hz (TinySOL 614, unlumped
+    1279). G#2 / F#2 ff go to the octave. **Probe: the blades' Sr x 2** (inside Grothe's "factor 2"): 45 / 60,
+    the best tendency (50 c rms), A2 and D#3 play, but bright as before.
+  - Off: A2-B2 unstable or octave, D3 / D#3 / E3 off pitch (the stuck fingerings), the upper notes' flow half
+    Grothe's. `describe.py` reads every note under G2 as "below", TinySOL's too (B0's recalibration is open).
+  - Speed: Python 5x slower than real time idle (9-13x loaded); the 60-note grid takes 90-170 s on 10 workers.
+    Rust estimated 0.7-0.8x real time. Details: reports/woodwind/bassoon/b3/README.md. Options in "Open
+    decisions" 8.
+- 2026-12-06, B3 second pass (the user chose 8(a) and (b), then "keep trying to improve the tone").
+  - Defaults now: paired lips, and the reed's volume made up to Grothe's 1.9 cm³
+    (`bassoon_reed.with_grothe_veq`).
+  - **The resonant closed chimneys** (`simulate(chimneys=True)`, Petersen's region of rejection)
+    matched the bands (4 kHz +16.4 -> +1.2 dB) but were heard worse. The user: "no chim is better
+    for sure". They are off, kept behind the switch.
+  - G2: mf / ff ~80 c flat (pp ~60 c above them: the lips 5.1 -> 3.3 N); mf beats at 4 Hz (an
+    unlocked component at 472 Hz).
+  - **pp**: 6 dB under ff against TinySOL's 17, +19 dB at 2 kHz. The reed has no soft regime.
+    Grothe's flow parameter at 0.8 helps a little; below his range it softens but loses the
+    register (`scripts/woodwind/bassoon_pp_probe.py`). The pp work continues from
+    docs/woodwind/BASSOON_PP_HANDOFF.md (decision 9).
 
 ## What the oboe taught, and what it means here
 
@@ -168,6 +202,29 @@ the oboe's alone. Engine changes (the distributed chimney, the pip) go behind sw
    - (c) Port the reed loop to Rust now (the Python loop runs at ~5x real time with no holes and slower with them;
      B3's note grid will want it). The reeds' Rust port was approved 2026-12-02, but this is a new reed law.
    - **Chosen: (a)** (the user, 2026-12-06): B3 next, in a fresh session.
+8. **After B3's first pass (2026-12-06).** Numbers in reports/woodwind/bassoon/b3/README.md.
+   - (a) The player's lips: Grothe's pairing (pp at F_l,max, ff at F_l,min) as the rule, the lip law's measured
+     direction. 31 -> 40 whole notes, no physics change. Recommended.
+   - (b) The reed's missing volume (~0.7 cm³ to Grothe's Veq):
+     - (b1) a lump at the reed (a compliance, in the bassoon's own loop, no shared file touched): 44 / 60, the low
+       register in tune, Grothe's formants. It costs G#2 / F#2 ff (octave). Recommended to adopt and then listen.
+     - (b2) the blades' Sr x 2 (Grothe's stated uncertainty): 45 / 60, the best tendency, still bright.
+     - (b3) both, to measure (not yet run).
+   - (c) The remaining faults, in this order:
+     - the stuck fingerings (A2, D3, D#3, E3): decision 6's (b) distributed chimneys in `bore_impedance` first;
+     - B♭1's start at pp / mf: a bassoon attack (a stronger tongue overshoot, provisional) or the pip open;
+     - G#2-A#2's octave: the pip (B4) is the bassoon's own cure, the whisper key held E2-G#3;
+     - the remaining brightness above 2 kHz: the closed long chimneys (B1's switch).
+   - (d) The Rust port of this reed law: estimated ~6-7x over the Python (0.7-0.8x real time). B3's grid doesn't
+     need it; an embouchure search (~3 CPU-h Python vs ~30 CPU-min), the tube's refit with the reed, and K. 191
+     (~30 vs ~5 min a take) would.
+   - (e) Recalibrate `describe.py` for the bassoon's low register (B0), before any low note goes to the ear.
+   - **Chosen: (a) and (b1)** (the user, 2026-12-06), then "keep trying to improve the tone": the chimneys
+     followed (Status).
+9. **The tone after B3's second pass (2026-12-06).** The user heard main against the chimneys
+   (chimneys worse) and chose the pp regime next: docs/woodwind/BASSOON_PP_HANDOFF.md. Also open:
+   G2 (flat mf / ff, the 4 Hz beat), the G#2-A#2 octaves, the stuck D#3 / E3, mf / ff +5 dB at
+   1-2.5 kHz, the Rust port (8d), `describe.py` (8e).
 
 ## For the user to fetch
 

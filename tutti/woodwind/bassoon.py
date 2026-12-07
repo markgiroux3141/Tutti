@@ -21,6 +21,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
+import numpy as np
+
 from tutti.woodwind.air import Bore
 
 # The bore's radius (m) from the bocal's input. Sources:
@@ -144,6 +146,13 @@ class Body:
     @property
     def hole_b_m(self) -> tuple[float, ...]:
         return tuple(h.b_m for h in self.holes)
+
+    def reed_channel_m3(self) -> float:
+        """The reed channel's volume as ``bore(reed=True)`` has it, from the tip to the bocal's."""
+        bore = self.bore(reed=True)
+        shift = bore.hole_x_m[0] - self.holes[0].x_m
+        xs = np.linspace(0.0, shift, 400)
+        return float(np.trapezoid(math.pi * bore.radius(xs) ** 2, xs))
 
     def bore(self, reed: bool = True) -> Bore:
         """The air column. reed=False: from the bocal's input, as Petersen measured (no reed); True:

@@ -70,8 +70,12 @@ built there and imported; the instruments are maintained only here.
   Fig. 7's places, the key map from the measured impedances, fitted to Petersen's 20 fingerings
   (46 c rms; A2, A#2, D3, D#3, F3 stuck at 75-100 c, the user chose to go on). B2, the reed
   (`bassoon_reed.py`): Grothe's measured reed with stiffening blades and his lips, a gentle
-  closing; on Shimizu's cone the right regimes in order, thresholds high, B♭1 sharp. Next is
-  decision 7 in docs/woodwind/BASSOON_PLAN.md.
+  closing; on Shimizu's cone the right regimes in order, thresholds high, B♭1 sharp. B3, the reed
+  on the tube (`scripts/woodwind/bassoon_b3.py`, reports/woodwind/bassoon/b3/): Grothe 2015's lips
+  and flows digitized. Defaults: his paired lips and the reed's volume made up to his 1.9 cm³
+  (44 / 60 whole notes Bb1-F3, his formants). The resonant closed chimneys were heard worse (kept
+  off). Next: pp, which is too loud and bright (the reed has no soft regime):
+  docs/woodwind/BASSOON_PP_HANDOFF.md.
 - **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).

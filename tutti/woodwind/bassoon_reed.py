@@ -29,7 +29,7 @@ oboe's recovery it gives ``double_reed.simulate``'s output (tests/woodwind/test_
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -57,6 +57,27 @@ GROTHE_FR_HZ = 1306.0  # Table 3.2
 GROTHE_QR = 4.3  # Table 3.2
 GROTHE_SR_M2 = 26e-6  # Table 3.2 (rough, x 2)
 GROTHE_W_M = 14e-3  # Table 3.1 / 3.2: the channel's width at the tip
+# The closed chimneys (``simulate(chimneys=True)``): a closed hole is a side tube shut at its
+# far end, admittance j (S_h / rho c) tan(k t_e), t_e = t + HOLE_INNER_CORR b (with 0.7 b this
+# gives Petersen 2021 Table II's measured chimney resonances to ~2 %: 2909 / 2579 / 2681 Hz against
+# 2913 / 2599 / 2747). The engine's closed hole is that admittance's low-frequency limit, the
+# chimney's volume S_h t on the bore, which cannot resonate. Petersen 2021 Secs. V-VI: the closed
+# chimneys' resonances (2.2-3.7 kHz) make a "region of rejection", 2200-3500 Hz (TL > 30 dB at
+# 2800 Hz), the reason the radiated spectrum lacks harmonics above ~2.2 kHz below C3. With chimneys
+# on, each closed hole is tan's partial fractions to the first pole, tan x = 8 x / (pi^2 - 4 x^2) +
+# the rest (~ (1 - 8 / pi^2) x at low frequency): a series mass-volume branch (volume 8 / pi^2 S_h
+# t, resonance pi c / (2 t_e)) beside the remaining 1 - 8 / pi^2 of the volume on the bore. The
+# low-frequency volume is unchanged, so the tuning stays. Its loss is the wall's, 2 alpha c with
+# alpha = 3e-5 sqrt(f) / b (Fletcher & Rossing, The Physics of Musical Instruments, 2nd ed.,
+# Eq. 8.20): Q ~ 40. Only chimneys resonating below CHIMNEY_MAX_HZ get the branch (the whisper
+# pip's 2 mm resonates at ~36 kHz, beyond the band and the explicit step's limit).
+CHIMNEY_BRANCH = 8 / math.pi**2
+WALL_ALPHA = 3e-5  # Fletcher & Rossing Eq. 8.20: alpha = 3e-5 sqrt(f) / a (1 / m; f Hz, a m)
+CLOSED_AREA_M2 = 1e-12  # an area at or below this is a closed hole
+CHIMNEY_MAX_HZ = FS_SIM / 8
+# Thesis Sec. 2.4.2: the reed's equivalent volume, 1.9 cm^3 (a cylinder r 3.6 mm, l 47 mm; ~2.3 x
+# the reed's geometric volume), from the played pitches against the tube's resonances.
+GROTHE_VEQ_M3 = 1.9e-6
 
 
 @dataclass(frozen=True)
@@ -73,6 +94,9 @@ class BassoonReed:
     smooth_s: float = 0.0  # double_reed's closure smoothing (x S0); 0: Grothe's area as is
     inv_sc2: float = 0.0  # double_reed's recovery C_P / S_c^2 (Grothe: none)
     volume_m3: float = 0.0  # a lumped volume at the first node (the channel is in the bore)
+    # Grothe's global flow parameter (thesis Sec. 4.2.3: the vena contracta and the duct's losses
+    # lumped, 0.8-1.2 measured, ~1): q = flow_coef S sqrt(2 dp / rho)
+    flow_coef: float = 1.0
 
     @property
     def k_pa_m2(self) -> float:
@@ -149,6 +173,19 @@ def embouchure(
     return BassoonReed(s0_m2=s0, p_m_pa=pm, gamma=1.5, **kw)
 
 
+def pump_volume_m3(reed: BassoonReed) -> float:
+    """The blades' pumped flow as a small-signal volume at rest: rho c^2 l_b |dS/dp|."""
+    return RHO * C * C * reed.swept_length_m * reed.gamma * reed.s0_m2 / reed.p_m_pa
+
+
+def with_grothe_veq(reed: BassoonReed, channel_m3: float) -> BassoonReed:
+    """The reed with a lumped volume at its tip that makes its equivalent volume Grothe's (the
+    channel, in the bore, plus the blades' pumping, plus the lump = GROTHE_VEQ_M3): B3, decision
+    8(b) (the user, 2026-12-06). It brings the low notes to pitch and the formants to Grothe's."""
+    lump = max(GROTHE_VEQ_M3 - channel_m3 - pump_volume_m3(reed), 0.0)
+    return replace(reed, volume_m3=lump)
+
+
 def _elastic(s: float, s0: float, inv_gamma: float) -> float:
     """1 - sgn(s) |s / s0|^(1 / gamma): the spring's pressure / pM (linear for gamma 1)."""
     if inv_gamma == 1.0:
@@ -157,10 +194,12 @@ def _elastic(s: float, s0: float, inv_gamma: float) -> float:
     return 1.0 - math.copysign(r**inv_gamma, s) if r > 0 else 1.0
 
 
-def simulate(bore: Bore, ctl: Controls, reed: BassoonReed) -> dict[str, np.ndarray]:
+def simulate(
+    bore: Bore, ctl: Controls, reed: BassoonReed, chimneys: bool = False
+) -> dict[str, np.ndarray]:
     """Runs the instrument (``double_reed.simulate``'s tube; this reed). Returns 'radiated' (Pa at
     1 m), 'mouthpiece' (Pa at the first node), 'reed' (the intake's area, m^2) and 'flow' (m^3/s),
-    at FS_SIM."""
+    at FS_SIM. ``chimneys``: the closed holes resonate (CHIMNEY_BRANCH; a fixed fingering only)."""
     dt = 1.0 / FS_SIM
     dx = C * dt / COURANT
     n_cells = int(bore.length_m / dx)
@@ -187,14 +226,29 @@ def simulate(bore: Bore, ctl: Controls, reed: BassoonReed) -> dict[str, np.ndarr
     w_hole = np.zeros((nn, nh))
     w_hole[j, np.arange(nh)] += 1 - a
     w_hole[j + 1, np.arange(nh)] += a
-    vol += w_hole @ (hole_s * t)
+    ah = np.maximum(
+        np.asarray(ctl.hole_area_m2, float).reshape(-1, nh) if nh else np.ones((1, 0)), 1e-14
+    )
+    shut = np.zeros(nh, bool)
+    if chimneys and nh:
+        f_chim = C / (4 * (t + HOLE_INNER_CORR * b))
+        shut = (ah[0] <= CLOSED_AREA_M2) & (f_chim < CHIMNEY_MAX_HZ)
+        if np.any((ah <= CLOSED_AREA_M2) != (ah[:1] <= CLOSED_AREA_M2)):
+            raise NotImplementedError("chimneys=True needs a fixed fingering")
+    vol += w_hole @ (hole_s * t * np.where(shut, 1 - CHIMNEY_BRANCH, 1.0))
+    ib = np.flatnonzero(shut)
+    t_e = t[ib] + HOLE_INNER_CORR * b[ib]
+    c_br = CHIMNEY_BRANCH * hole_s[ib] * t[ib] / (RHO * C * C)
+    w0_br = math.pi * C / (2 * t_e)
+    m_br = 1 / (w0_br**2 * c_br)
+    r_br = 2 * WALL_ALPHA * np.sqrt(w0_br / (2 * math.pi)) / b[ib] * C * m_br
+    u_br = np.zeros(ib.size)
+    v_br = np.zeros(ib.size)
     kp = dt * RHO * C * C / vol
     kp_in = kp[1:-1]
     w_inj = kp[:, None] * w_hole
     w_t = np.ascontiguousarray(w_hole.T)
-    ah = np.maximum(
-        np.asarray(ctl.hole_area_m2, float).reshape(-1, nh) if nh else np.ones((1, 0)), 1e-14
-    )
+    w_inj_br = w_inj[:, ib]
     l_in = RHO * (t + HOLE_INNER_CORR * b) / hole_s
     l_out = RHO * HOLE_OUTER_CORR * b / ah
     k_hole = HOLE_LOSS * RHO / (2 * ah * ah)
@@ -230,6 +284,7 @@ def simulate(bore: Bore, ctl: Controls, reed: BassoonReed) -> dict[str, np.ndarr
     g_c = 2 * math.sqrt(w2_c)
     sm = reed.smooth_s
     inv_sc2 = reed.inv_sc2
+    cf = reed.flow_coef
     lb = reed.swept_length_m
     kp0 = float(kp[0])
 
@@ -271,6 +326,9 @@ def simulate(bore: Bore, ctl: Controls, reed: BassoonReed) -> dict[str, np.ndarr
                     l_in / dt + k_hole[ih] * np.abs(u) + gr
                 )
             phi_o += dt * gr * (u - phi_o / lo)
+            if ib.size:  # the closed chimneys' mode, symplectic Euler (no numerical damping)
+                u_br = (m_br * u_br / dt + ph[ib] - v_br / c_br) / (m_br / dt + r_br)
+                v_br += dt * u_br
         # The reed, from the constriction's pressure difference at step i.
         pm = pm_arr[i]
         tg = tongue_arr[i]
@@ -290,6 +348,8 @@ def simulate(bore: Bore, ctl: Controls, reed: BassoonReed) -> dict[str, np.ndarr
         p[1:-1] -= kp_in * (q[1:] - q[:-1])
         if nh:
             p -= w_inj @ u
+            if ib.size:
+                p -= w_inj_br @ u_br
         pn0 = p[-1]
         pn1 = (pn0 + kpn * (q[-1] - u_bell - beta * pn0 / 2)) / den_n
         u_bell_new = u_bell + beta * (pn0 + pn1)
@@ -301,7 +361,7 @@ def simulate(bore: Bore, ctl: Controls, reed: BassoonReed) -> dict[str, np.ndarr
         d = pm - base
         se = s * s / (s + sm * s0) if s > 0 else 0.0
         if se > 1e-13 and d != 0:
-            inv_s2 = 1.0 / (se * se)
+            inv_s2 = 1.0 / (cf * cf * se * se)
             gq = max(inv_s2 - inv_sc2, dr.RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2
             aa = 0.5 * RHO * gq
             qr = math.copysign(2 * abs(d) / (kp0 + math.sqrt(kp0 * kp0 + 4 * aa * abs(d))), d)
