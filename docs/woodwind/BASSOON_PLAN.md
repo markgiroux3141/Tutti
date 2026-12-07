@@ -167,6 +167,7 @@ the oboe's alone. Engine changes (the distributed chimney, the pip) go behind sw
      against Shimizu again.
    - (c) Port the reed loop to Rust now (the Python loop runs at ~5x real time with no holes and slower with them;
      B3's note grid will want it). The reeds' Rust port was approved 2026-12-02, but this is a new reed law.
+   - **Chosen: (a)** (the user, 2026-12-06): B3 next, in a fresh session.
 
 ## For the user to fetch
 
