@@ -214,8 +214,9 @@ W03_KNEE = 0.1  # the knee's rounding, of the fall (provisional: the figure's "f
 G04_FLOOR = 0.1
 
 
-def law(kind: str, mu_s: float, mu_d: float, v0_m_s: float):
-    """mu(T) for T above ambient in kelvin (the module's docstring)."""
+def law_params(kind: str, mu_s: float, mu_d: float, v0_m_s: float) -> dict:
+    """``law``'s numbers (the Rust engine's too, crates/tutti-strings): "softplus" (W03's family)
+    with mu_d, d_mu, fall_k, knee, norm; or "steady" with mu_d, d_mu, scale."""
     fall_k = W03_FALL_K
     if kind == "w03":
         mu_s, mu_d = W03_MU
@@ -226,6 +227,20 @@ def law(kind: str, mu_s: float, mu_d: float, v0_m_s: float):
     if kind in ("w03", "w03_s08", "g04"):
         d = W03_KNEE
         norm = d * math.log1p(math.exp(1 / d))
+        return {"kind": "softplus", "mu_d": mu_d, "d_mu": d_mu, "fall_k": fall_k, "knee": d,
+                "norm": norm}  # fmt: skip
+    if kind == "steady":
+        return {"kind": "steady", "mu_d": mu_d, "d_mu": d_mu,
+                "scale": temperature_scale_k(v0_m_s=v0_m_s)}  # fmt: skip
+    raise ValueError(kind)
+
+
+def law(kind: str, mu_s: float, mu_d: float, v0_m_s: float):
+    """mu(T) for T above ambient in kelvin (the module's docstring)."""
+    p = law_params(kind, mu_s, mu_d, v0_m_s)
+    mu_d, d_mu = p["mu_d"], p["d_mu"]
+    if p["kind"] == "softplus":
+        fall_k, d, norm = p["fall_k"], p["knee"], p["norm"]
 
         def mu_w03(t_k: float) -> float:
             x = (1.0 - t_k / fall_k) / d
@@ -233,14 +248,12 @@ def law(kind: str, mu_s: float, mu_d: float, v0_m_s: float):
             return mu_d + d_mu * d * sp / norm
 
         return mu_w03
-    if kind == "steady":
-        scale = temperature_scale_k(v0_m_s=v0_m_s)
+    scale = p["scale"]
 
-        def mu_steady(t_k: float) -> float:
-            return mu_of_theta(t_k / scale, mu_d, d_mu)
+    def mu_steady(t_k: float) -> float:
+        return mu_of_theta(t_k / scale, mu_d, d_mu)
 
-        return mu_steady
-    raise ValueError(kind)
+    return mu_steady
 
 
 def mu_of_theta(theta: float, mu_d: float, d_mu: float) -> float:

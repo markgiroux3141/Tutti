@@ -9,7 +9,13 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-const CRATES: [&str; 4] = ["tutti-brass", "tutti-deep", "tutti-py", "tutti-woodwind"];
+const CRATES: [&str; 5] = [
+    "tutti-brass",
+    "tutti-deep",
+    "tutti-py",
+    "tutti-strings",
+    "tutti-woodwind",
+];
 
 fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
     for entry in fs::read_dir(dir).expect("read src") {

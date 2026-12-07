@@ -534,12 +534,20 @@ def bowing_speed(ctl: en.Controls) -> float:
     return float(np.median(v)) if v.size else THERMAL_SPEED_M_S
 
 
+# The engine (``engine.simulate``'s ``engine``): "rust" (crates/tutti-strings, ``engine_rust``; the
+# same as the Python reference to rounding, tests/strings/test_bowed_rust.py) or "python". The
+# cello's (the user's call, 2026-12-07: the body search's hundreds of renders); the violin keeps
+# the reference.
+ENGINE = "rust"
+
+
 def simulate(
     ctl: en.Controls,
     unit: int | None = None,
     torsion: bool | None = None,
     bow: str | None = None,
     law: bd.Radiation | None = None,
+    engine: str | None = None,
 ) -> dict:
     tor = TORSION_ON if torsion is None else torsion
     return en.simulate(
@@ -552,6 +560,7 @@ def simulate(
         torsion=torsion_grids() if tor else None,
         bow_model=bow_model(BOW if bow is None else bow, bowing_speed(ctl)),
         pluck=PLUCK if ctl.pluck_string is not None else None,
+        engine=ENGINE if engine is None else engine,
     )
 
 

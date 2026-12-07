@@ -140,10 +140,11 @@ def test_open_d_bowed_at_mf_is_helmholtz_and_in_tune() -> None:
 
 
 def test_bow_place_is_the_cellists() -> None:
-    # W18: 70 +- 9 mm from the bridge over 1297 notes (18.8-102 mm); pp / mf within 2 sd, f / ff
-    # nearer (session 4, the loud forces), inside W18's range
+    # W18: 70 +- 9 mm from the bridge over 1297 notes (18.8-102 mm); the map's pp / mf within 2 sd
+    # of it, f / ff nearer (session 4, the loud forces); the player at ``BOW_PLACE`` of the map
+    # (session 6, the user's ear: 43 mm at mf), inside W18's range
     mm = [x * 1000 for *_, x in ce.DYNAMICS_POINTS]
-    assert all(70 - 18 <= x <= 70 + 18 for x in mm[:2])
+    assert all(70 - 18 <= x / ce.BOW_PLACE <= 70 + 18 for x in mm[:2])
     assert all(18.8 <= x <= 102 for x in mm)
     assert mm == sorted(mm, reverse=True)  # louder nearer the bridge (Schelleng)
 
@@ -166,7 +167,7 @@ def test_bow_keeps_its_distance_down_to_the_knee() -> None:
     def x_at(a: float, b: float) -> float:
         return float(np.median(ctl.bow_x_m[int(a * fs) : int(b * fs)]))
 
-    assert x_at(0.3, 0.55) == pytest.approx(ce.BOW_X_M[1], rel=0.1)  # the open G
+    assert x_at(0.3, 0.55) == pytest.approx(ce.BOW_X_M[1] * ce.BOW_PLACE, rel=0.1)  # the open G
     assert x_at(0.9, 1.15) == pytest.approx(x_at(0.3, 0.55), rel=0.05)  # a fifth up: the same
     stop = ce.LENGTH_M * 2 ** (-(66 - 43) / 12)  # F#4 on the G: a 0.18 m stop, under the knee
     assert x_at(1.5, 1.75) / stop < player.BETA_RANGE[1] * 1.05

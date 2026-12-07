@@ -449,11 +449,49 @@ share above 2 kHz, the pitch's sd in 0.1 s windows) against Iowa's same notes:
   rendered beside the present body for the ear. Then the routine (tuning --verify, tone render /
   compare, texture, wolf, pizz, listen, tests) on the defaults above, not yet run on them.
 
+## The engine in Rust (session 6, 2026-12-07)
+
+The user's call (2026-12-07, "we could port now and do the main run when the computer frees up"):
+the body search's hundreds of renders. `engine.simulate`'s loop is in `crates/tutti-strings`
+(`bowed.rs`, every branch of the reference: the ribbon and the point, hair springs and waves, the
+thermal laws, the rosin, torsion, stopping fingers with their pulp, plucking fingers, the second
+polarization, the stick, the landing's scaling), bound as `tutti_engines.bowed_run`;
+`tutti/strings/violin/engine_rust.py` builds the same setup (the operators on the state's layout,
+the body's exact step, the thermal law's numbers, `thermal.law_params`) and returns the reference's
+outputs. `engine.simulate(..., engine="rust")`; `cello.ENGINE = "rust"`, the violin keeps the
+reference.
+
+- **Agreement** (tests/strings/test_bowed_rust.py, 9 phrases covering the branches): to 1e-10 of
+  each output's peak on most, 1e-7 on the point bow without the ribbon. The engines part at the last
+  bit (numpy's dot products go through BLAS, whose order the port can't follow) and the slips grow
+  it: on a chaotic attack ~100x per 25 ms, smoothly (1e-22 at the first sample apart, 1e-16 by 30
+  ms, 1e-7 by 80 ms, whole by 0.15 s): rounding's growth, not a jump. The phrases are short and the
+  tolerance 1e-6. The banded operators (`Band`, by diagonals) sum each row in CSR's order: bit for
+  bit with the CSR loop (a Rust test).
+- **Speed** (one thread, with the user's other job running): the cello 0.54 s per second of sound
+  against Python's ~7 (13x); the body's eig (0.5 s, 766 modes) is cached per body in
+  `engine_rust`. test_cello.py ~30 s (Python 112 s). A body candidate's 161 notes (~320 s of sound)
+  ~3 min on one core.
+- **Caches:** `cello_tone._key` adds the engine crates' hash (`engines.source_hash()`) while the
+  cello's engine is Rust. The worktree has its own `.venv` (its `tutti_engines` built there; the
+  main checkout's untouched).
+- **What the tests found on session 6's defaults (bb724c8, committed without them):** two tests
+  still asserted W18's 72 mm (updated to `BOW_PLACE`); the open D 6.2 c sharp at mf (limit 3; the
+  tensions were tuned by the bow at the old place: the routine's tuning); and the onsets slowed.
+  The slurred G -> D crossing's time to Helmholtz, six seeds' median, 0.088 s before session 6:
+  0.18 s with the rosin x 0.25 alone, 0.18 with the bow at 43 mm alone, 0.19 with all (the stop's
+  force changes nothing here); cellists 0.04 s (CE5). F3 on the D with the eliminator settles at
+  0.70 s, not by 0.60 (one slip a period 86 % of 0.6-2 s, the test's 95 %). Less grain, and the
+  nearer bow's narrower window, let the string wander longer before it catches. The two tests
+  fail, kept as they are: the user's call (accept the slower catch, or look for what a cellist
+  does at the crossing that the player doesn't).
+
 ## Status
 
 2026-12-07 (branch `cello`, not merged; sessions 1-5 committed 1dca72f, 9f28ec4, 353086a, 03801cc,
-2ef17fd; session 6: the attacks 3bd8463, then the stopped notes' force, the rosin, the bow's place;
-the reports below are 3bd8463's, the routine not yet run on the last three):
+2ef17fd; session 6: the attacks 3bd8463, then the stopped notes' force, the rosin, the bow's place
+bb724c8, the engine in Rust; the reports below are 3bd8463's, the routine not yet run on the last
+three):
 - **Built:** CE1 (Mansour's strings, Valette's loss), CE2 (the body from the sources' peaks, the
   wolf mode at 175.1 Hz), tuning in situ and by the bow, CE4 (radiation fitted to Iowa), CE5 (the
   cellist's hand, W18's bow at a distance from the bridge, dynamics on the impedances with a
@@ -461,7 +499,10 @@ the reports below are 3bd8463's, the routine not yet run on the last three):
   bow, W18's place wander, the attack's acceleration matched to the force), the friction law
   "g04" (Galluzzo's remedy for W03's overheating), the wolf's acceptance test, the wolf
   eliminator (CE3, on since session 6), CE6's pizzicato fitted to
-  Iowa. Tests: tests/strings/test_cello.py (25, ~140 s).
+  Iowa. The engine in Rust (`cello.ENGINE`, crates/tutti-strings). Tests:
+  tests/strings/test_cello.py (25, ~30 s on Rust; 3 fail on session 6's defaults: the open D's
+  tuning, the F3 and the crossing's onsets, "The engine in Rust"), tests/strings/test_bowed_rust.py
+  (9).
 - **The user's ear:** session 1's takes "moving in the right direction"; session 2's wolf "janky"
   (octave flips, beats) -> session 3: tame it as a cellist would first, changing the body kept as
   the fallback; the eliminator's A / B "a scratchy mess in both", the cello "scratchy and bright"
@@ -479,7 +520,8 @@ the reports below are 3bd8463's, the routine not yet run on the last three):
   (the open strings), 57 (the scale), 13.2 (the swell), 24.5 (the legato), 73 (the Bach); URMP's
   cellists 34-81 %.
 - **Open, in order:** (1) the body search ("The stopped notes' force ..." Next), then the routine on
-  the session's defaults; (2) the G string's remaining flattening (E3 -19 c, A2 on the G -15 c with
+  the session's defaults (the retune puts the open D back in tune); (1b) the onsets session 6
+  slowed (the crossing 0.088 -> 0.19 s, the F3's catch; "The engine in Rust"), the user's call; (2) the G string's remaining flattening (E3 -19 c, A2 on the G -15 c with
   the stop's force); (3) the attacks' octave on more notes than Iowa's; (4) the torsion (the G's
   figures); (5) the crossing's slowdown by ear; (6) thumb position; (7) the viola and the bass; the
   violin could take "g04", the stop's force and its own rosin check (against Iowa's violin first).

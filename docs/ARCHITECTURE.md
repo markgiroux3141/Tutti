@@ -38,6 +38,7 @@ tutti/                      Python: research and the reference implementations
 crates/                     Rust: the product, ported engine by engine
   tutti-woodwind/           reeds.rs (single + double reed loops), flute.rs (the jet)
   tutti-brass/              brass.rs (lips + valves loop, steepening tube)
+  tutti-strings/            bowed.rs (the violin family's loop: bow, fingers, plucks, body)
   tutti-py/                 the one PyO3 binding: Python module `tutti_engines`
 scripts/<family>/           studies, fits, renders (flat per family; scripts import siblings)
 tests/<family>/             pytest; pytest runs with --import-mode=importlib

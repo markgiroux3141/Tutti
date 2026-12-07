@@ -77,9 +77,12 @@ built there and imported; the instruments are maintained only here.
   the eliminator on (the user's ear; the wolf 0 of 36), the attack's acceleration matched to the
   force (the attacks' octave in Iowa's range); the force following the stop (stopped notes sat at
   the window's top: flattened, flipping), the rosin x 0.25, the bow at 43 mm (all by ear): held
-  notes' floor at Iowa's but the C's notes 9-11 dB bright. Next, when the user frees the machine:
-  a body search (the statistical draw / mass, the bridge's mass), then the routine (not yet run on
-  these). docs/strings/CELLO_PLAN.md "The stopped notes' force ...", "Status".
+  notes' floor at Iowa's but the C's notes 9-11 dB bright. The engine in Rust
+  (`crates/tutti-strings`, `cello.ENGINE = "rust"`, 13x; the violin keeps the reference; the
+  worktree has its own `.venv`). Session 6 slowed the onsets (the crossing 0.088 -> 0.19 s, two
+  tests fail; the user's call). Next, when the user frees the machine: a body search (the
+  statistical draw / mass, the bridge's mass), then the routine (not yet run on these).
+  docs/strings/CELLO_PLAN.md "The engine in Rust", "Status".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 

@@ -314,12 +314,24 @@ def simulate(
     pluck: Pluck | None = None,
     vertical: float | None = None,
     stick: Stick | None = None,
+    engine: str = "python",
 ) -> dict[str, np.ndarray]:
     """The sound (``radiated``, Pa at 1 m), the bridge's horizontal force (``bridge_n``), the
     bow's relative slip per string (``slip``, n x strings; with a ``bow_model`` its points'
     mean) and the bow's friction force (``bow_n``); with a thermal bow, each string's mean
     contact temperature above ambient (``temperature_k``); with plucking fingers, each one's
-    force on the string (``pluck_n``, n x P) and the samples it let go at (``pluck_release``)."""
+    force on the string (``pluck_n``, n x P) and the samples it let go at (``pluck_release``).
+    ``engine``: "python" (this loop, the reference) or "rust" (``engine_rust``, the same to
+    rounding)."""
+    if engine == "rust":
+        from tutti.strings.violin import engine_rust
+
+        return engine_rust.simulate(
+            grids, body, friction, finger, bow_width_m, ctl, probes, torsion, bow_model, pluck,
+            vertical, stick,
+        )  # fmt: skip
+    if engine != "python":
+        raise ValueError(f"engine {engine!r}: 'python' or 'rust'")
     k = 1.0 / FS_SIM
     n = ctl.bow_v_m_s.size
     nh = len(grids)  # the strings (their horizontal polarization)

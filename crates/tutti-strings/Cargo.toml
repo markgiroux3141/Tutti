@@ -1,0 +1,10 @@
+[package]
+name = "tutti-strings"
+version = "0.1.0"
+description = "The bowed strings' time loop (bowed.rs): the violin family's coupled strings, bow, fingers and body"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true

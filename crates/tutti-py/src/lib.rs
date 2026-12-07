@@ -8,6 +8,7 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use tutti_brass::brass;
 use tutti_deep::flow2d;
+use tutti_strings::bowed;
 use tutti_woodwind::{flute, reeds};
 
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
@@ -288,6 +289,69 @@ fn deep_flow2d_run<'py>(
         .into_any())
 }
 
+/// The bowed strings' time loop (`bowed.rs`'s `run`; `tutti/strings/violin/engine_rust.py`
+/// builds `model`, a `bowed::Model` as JSON, from `engine.simulate`'s arguments). The 2-D
+/// controls row-major (n x strings, n x fingers, n x rosin columns, n x plucks); the optional
+/// ones (noise, rosin, contact, the plucks') empty when off. Returns (radiated, bridge, slip,
+/// bow, probe, temperature, hair, stick, pluck, releases), the 2-D ones row-major, the absent
+/// ones empty. Releases the GIL.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn bowed_run<'py>(
+    py: Python<'py>,
+    model: &str,
+    bow_v: PyReadonlyArray1<'py, f64>,
+    bow_f: PyReadonlyArray1<'py, f64>,
+    bow_x: PyReadonlyArray1<'py, f64>,
+    finger_string: PyReadonlyArray1<'py, i64>,
+    finger_x: PyReadonlyArray1<'py, f64>,
+    finger_press: PyReadonlyArray1<'py, f64>,
+    noise: PyReadonlyArray1<'py, f64>,
+    rosin: PyReadonlyArray1<'py, f64>,
+    contact: PyReadonlyArray1<'py, f64>,
+    pluck_string: PyReadonlyArray1<'py, i64>,
+    pluck_x: PyReadonlyArray1<'py, f64>,
+    pluck_y: PyReadonlyArray1<'py, f64>,
+    pluck_press: PyReadonlyArray1<'py, f64>,
+    pluck_release: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let m: bowed::Model =
+        serde_json::from_str(model).map_err(|e| invalid(format!("bowed_run: {e}")))?;
+    m.check().map_err(invalid)?;
+    let ctl = bowed::Controls {
+        bow_v: bow_v.as_slice().map_err(invalid)?,
+        bow_f: bow_f.as_slice().map_err(invalid)?,
+        bow_x: bow_x.as_slice().map_err(invalid)?,
+        finger_string: finger_string.as_slice().map_err(invalid)?,
+        finger_x: finger_x.as_slice().map_err(invalid)?,
+        finger_press: finger_press.as_slice().map_err(invalid)?,
+        noise: noise.as_slice().map_err(invalid)?,
+        rosin: rosin.as_slice().map_err(invalid)?,
+        contact: contact.as_slice().map_err(invalid)?,
+        pluck_string: pluck_string.as_slice().map_err(invalid)?,
+        pluck_x: pluck_x.as_slice().map_err(invalid)?,
+        pluck_y: pluck_y.as_slice().map_err(invalid)?,
+        pluck_press: pluck_press.as_slice().map_err(invalid)?,
+        pluck_release: pluck_release.as_slice().map_err(invalid)?,
+    };
+    let n = ctl.check(&m).map_err(invalid)?;
+    let o = py.detach(|| bowed::run(&m, &ctl, n));
+    Ok((
+        o.radiated.into_pyarray(py),
+        o.bridge.into_pyarray(py),
+        o.slip.into_pyarray(py),
+        o.bow.into_pyarray(py),
+        o.probe.into_pyarray(py),
+        o.temperature.into_pyarray(py),
+        o.hair.into_pyarray(py),
+        o.stick.into_pyarray(py),
+        o.pluck.into_pyarray(py),
+        o.releases.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
 #[pymodule]
 fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
@@ -298,5 +362,6 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(brass_run, m)?)?;
     m.add_function(wrap_pyfunction!(brass_tube, m)?)?;
     m.add_function(wrap_pyfunction!(deep_flow2d_run, m)?)?;
+    m.add_function(wrap_pyfunction!(bowed_run, m)?)?;
     Ok(())
 }
