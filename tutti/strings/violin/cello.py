@@ -124,6 +124,11 @@ TORSION = (
         "provisional: a lightly wound steel core (a solid wire 10.4; I / r^2 = rho_l / 2), Q M16's",
     ),
 )
+# Off, like the violin's (session 5 tried it: with the "g04" law and the compliant hair the bowed
+# pitch is bistable against the bow's place, which the torsion takes away on a steady bow, but with
+# the natural player the tone set's G and C notes went rougher: mf G2 0.6 -> 15 %, ff B2 on the C
+# 1.4 -> 20 %, the G's measured speed ratios (Mores 5.54, Matusiak 6.2) no better; CELLO_PLAN.md
+# "The friction law")
 TORSION_ON = False
 
 FRICTION = vn.FRICTION  # S08's hyperbolic rosin: mu_s 0.8, mu_d 0.4 (Percival 2013's cello bounds
@@ -140,6 +145,10 @@ HAIR_K_N_M = vn.HAIR_K_N_M * (BOW_HAIRS / 160) * (0.65 / BOW_HAIR_M)
 THERMAL_FORCE_N = 1.7
 THERMAL_SPEED_M_S = 0.34  # W18's mean speed, when a run gives none
 BOW = "full"
+# the contact's friction against its temperature: W03's slope carried below its 0.35 floor
+# (``thermal.law`` "g04", Galluzzo 2004's remedy for the overheating contact; the violin keeps
+# "w03")
+THERMAL_LAW = "g04"
 
 # The stop: the violin's finger (fitted on S08's violin D: ``violin.FINGER``) with its stiffness
 # times the strings' mean tension ratio (2.39), so the stop gives as the violin's does (T / k, the
@@ -510,6 +519,7 @@ def bow_model(kind: str = BOW, speed_m_s: float | None = None) -> en.BowModel | 
             width_m=RIBBON_WIDTH_M,
             hair_k_n_m=HAIR_K_N_M,
             thermal=thermal.kernel(force_n=THERMAL_FORCE_N, bow_speed_m_s=v),
+            thermal_law=THERMAL_LAW,
             max_points=vn.RIBBON_POINTS,
         )
     raise ValueError(kind)
@@ -607,15 +617,16 @@ TETRA = {1: 1, 2: 2, 3: 3, 4: 4}
 # beta, 0.06, put the cello's bow 41 mm off the open C, and stopped notes nearer still). So the
 # map's fourth column is here a distance in metres (``BOW_X_M``) and ``_bow_length`` gives the
 # player a unit length: mf / f on W18's mean (72 / 63 mm), pp / ff within 2 sd (88 / 58 mm,
-# provisional: the spread over dynamics is not in W18). Below ``BOW_KNEE_M`` of speaking length
-# the distance shrinks with the stop (high positions: the bow follows the shorter string, beta
-# held under the player's 0.22, the fingerboard's end). Checked on the notes that slipped twice
+# provisional: the spread over dynamics is not in W18; pp since session 5 at mf's 72 mm, below).
+# Below ``BOW_KNEE_M`` (0.40 m, sessions 1-4's pp at beta 0.22) of speaking length the distance
+# shrinks with the stop (high positions: the bow follows the shorter string, beta held under the
+# player's 0.22, the fingerboard's end). Checked on the notes that slipped twice
 # with the violin's betas (CELLO_PLAN.md CE5). Session 4: f and ff 15 % nearer the bridge (54 / 49
 # mm; W18 18.8-102 mm over 1297 notes), as cellists play loud ("closer to the bridge, she tends to
 # use more force and less bow speed", W18 9.3), with ``LOUD_FORCE``: Iowa's mf -> ff step back
 # (4.4 dB, Iowa 4.7; 3.3 with the lighter force at 63 / 58 mm). Design (CELLO_PLAN.md "Smoothness").
-BOW_X_M = (0.088, 0.072, 0.054, 0.049)
-BOW_KNEE_M = BOW_X_M[0] / player.BETA_RANGE[1]  # 0.40 m: pp's distance at beta 0.22
+BOW_X_M = (0.072, 0.072, 0.054, 0.049)
+BOW_KNEE_M = 0.088 / player.BETA_RANGE[1]  # 0.40 m: sessions 1-4's pp distance at beta 0.22
 _VIOLIN_BOW_LENGTH = player._bow_length
 
 
@@ -630,6 +641,14 @@ def _bow_length(speaking: np.ndarray, force: np.ndarray) -> np.ndarray:
 # 11.9 dB on ten notes over the four strings, all Helmholtz (design: fitted to Iowa's level step;
 # below W18's 0.34 +- 0.11 m/s, a study at no stated dynamic). mf to ff kept (4.2 dB, Iowa 4.7).
 PP_SPEED_M_S = 0.09
+# pp's bow, session 5: at 88 mm and the violinists' force (on the impedance ratio) the slow bow sat
+# at the top of the thermal bow's window (Schelleng's maximum goes as v / beta): the steady player's
+# pp notes had 2.45 % of their energy between the harmonics (median of 10; Iowa's pp 0.23 %), the
+# speed doubled 0.48 %, speed and force doubled 2.6 %. At W18's mean distance (72 mm, mf's) and
+# force x 0.7: 0.49 %, worst 2.6 % (the sympathetic D3 on the G), the level +0.3 dB (the pp -> mf
+# step kept); 62 mm at full force 0.60 % but +3.4 dB (design: a grid of distance x force x speed,
+# CELLO_PLAN.md "The friction law"; the force still within W18's per-note minima, 0.9 +- 0.5 N).
+PP_FORCE = 0.7
 
 
 # The loud forces (f, ff): the violin's (Schoonderwaldt's f, a provisional ff) on the impedance
@@ -648,7 +667,7 @@ def _dynamics_points() -> tuple:
     pts = player.DYNAMICS_POINTS
     out = [(v, s, f * r, x) for (v, s, f, _), x in zip(pts, BOW_X_M, strict=True)]
     out[2:] = [(v, s, f * LOUD_FORCE, x) for v, s, f, x in out[2:]]
-    out[0] = (out[0][0], PP_SPEED_M_S, *out[0][2:])
+    out[0] = (out[0][0], PP_SPEED_M_S, out[0][2] * PP_FORCE, out[0][3])
     return tuple(out), r
 
 
@@ -688,8 +707,10 @@ PROFILE = {
     "VIBRATO_CENTS": VIBRATO_CENTS,
     "PIZZ_X_M": PIZZ_X_M,
     "PIZZ_FORCE": PIZZ_FORCE,
-    # the bow's place wanders as the violinists' (CNSM), scaled by the string length (provisional)
-    "WANDER_X_M": player.WANDER_X_M * LENGTH_M / vn.LENGTH_M,
+    # the bow's place wanders as Wofford 2018's cellist's: the distance from the bridge's sd
+    # within a note 2.2 +- 2.3 mm over 1297 notes (W18 Table 6.2; the violinists' CNSM 1.7 mm
+    # scaled by the string length, 3.6 mm, until session 5)
+    "WANDER_X_M": 2.2e-3,
     # the finger's damping map's top: the cello's finger (``player.touch_press``)
     "FINGER_FULL_R": FINGER.r_n_s_m,
     "FINGER_CLAMP_FROM": FINGER.clamp_from,

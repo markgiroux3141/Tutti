@@ -71,10 +71,12 @@ built there and imported; the instruments are maintained only here.
   URMP's vibrato, pizzicato fitted to Iowa. The user: the cello "scratchy and bright"; the slip
   counter was blind to it, so the texture is screened against Iowa (`scripts/strings/cello_texture.py`:
   energy between the harmonics, Iowa's under ~1 %). The loud forces were past the thermal bow's
-  window (x 0.65 now, the loud bow nearer the bridge: ff 9 -> 0.65 %). Left: the thermal bow's
-  narrow window at pp / mf (the open C, open strings' sympathy, the wander; the violin shares the
-  bow). The wolf eliminator (CE3) off, an option; the wolf itself open (the user's call).
-  docs/strings/CELLO_PLAN.md "Smoothness", "Status".
+  window (x 0.65 now, the loud bow nearer the bridge: ff 9 -> 0.65 %). Session 5: W03's friction
+  law overheated (Galluzzo 2004); its slope carried to 0.1 ("g04", the cello's only), pp's bow at
+  72 mm x 0.7 force, W18's place wander: pp 1.27 -> 0.47 %, Helmholtz ff 79 -> 97 %. Open: the
+  attacks' octave flips, the pitch's drift (bistable flattening, 4.9 c vs Iowa ~1), the wolf (F3
+  on C / D; the eliminator now cleans it, off until the user's ear on wolf/ab/).
+  docs/strings/CELLO_PLAN.md "The friction law", "Status".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 
