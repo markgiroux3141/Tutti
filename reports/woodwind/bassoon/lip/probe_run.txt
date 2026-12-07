@@ -1,0 +1,36 @@
+300 runs in 533 s
+
+base: whole 44/60, low notes |c| median 12.86768901985599
+  ours - TinySOL pp (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 7: [-1.2, 13.4, 23.7, 24.9]
+  ours - TinySOL mf (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 10: [-0.6, 8.3, 10.5, 16.0]
+  ours - TinySOL ff (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 9: [-3.7, 5.8, 7.9, 12.5]
+  1-1.4 kHz pp->ff: ours 2.4459690139225128 dB (11 notes), TinySOL 13.3; level ff/pp 6.867367629516127
+  Bb1 ff - DAGA (0.5-1 .. 6-10 kHz): [-3.5, 6.0, 16.2, 17.3, 18.3, 16.1]
+
+q1.5: whole 44/60, low notes |c| median 16.427737872822444
+  ours - TinySOL pp (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 7: [-1.7, 12.4, 22.3, 25.8]
+  ours - TinySOL mf (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 9: [-1.7, 5.8, 10.2, 13.7]
+  ours - TinySOL ff (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 8: [-3.9, 3.9, 8.1, 11.1]
+  1-1.4 kHz pp->ff: ours 2.0706670848184823 dB (12 notes), TinySOL 13.3; level ff/pp 6.4974797846139465
+  Bb1 ff - DAGA (0.5-1 .. 6-10 kHz): [-4.3, 4.7, 14.9, 15.6, 17.2, 15.2]
+
+q0.65: whole 41/60, low notes |c| median 23.81248401164063
+  ours - TinySOL pp (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 9: [-3.0, 12.2, 20.4, 24.1]
+  ours - TinySOL mf (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 8: [-2.8, 3.7, 10.1, 14.4]
+  ours - TinySOL ff (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 7: [-4.0, 5.2, 4.4, 9.6]
+  1-1.4 kHz pp->ff: ours 2.2682324315515547 dB (10 notes), TinySOL 13.3; level ff/pp 7.059193813365365
+  Bb1 ff - DAGA (0.5-1 .. 6-10 kHz): [-5.4, 4.9, 11.4, 14.1, 16.1, 13.4]
+
+g_x5: whole 44/60, low notes |c| median 14.206356467165229
+  ours - TinySOL pp (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 7: [-1.5, 12.6, 22.6, 25.7]
+  ours - TinySOL mf (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 9: [-2.0, 6.7, 10.3, 15.4]
+  ours - TinySOL ff (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 9: [-3.7, 5.8, 8.3, 11.4]
+  1-1.4 kHz pp->ff: ours 2.4276742134096487 dB (12 notes), TinySOL 13.3; level ff/pp 6.443091233552078
+  Bb1 ff - DAGA (0.5-1 .. 6-10 kHz): [-4.0, 5.2, 15.4, 16.2, 17.6, 15.6]
+
+g_x11: whole 42/60, low notes |c| median 14.585950542956926
+  ours - TinySOL pp (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 8: [-2.3, 12.6, 21.3, 24.5]
+  ours - TinySOL mf (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 9: [-1.0, 2.3, 10.0, 12.6]
+  ours - TinySOL ff (0.5-1k 1-1.4k 1.4-2k 2-4k), median of 9: [-3.1, 5.8, 7.2, 9.9]
+  1-1.4 kHz pp->ff: ours 2.2595253534839115 dB (12 notes), TinySOL 13.3; level ff/pp 7.268294896748144
+  Bb1 ff - DAGA (0.5-1 .. 6-10 kHz): [-4.6, 4.1, 14.3, 15.1, 16.8, 14.7]

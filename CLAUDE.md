@@ -77,9 +77,12 @@ built there and imported; the instruments are maintained only here.
   off). pp (2026-12-07, reports/woodwind/bassoon/pp/): too loud and bright (our pp is brighter
   than a real ff). The tube's wall loss is fitted to Grothe Fig. 2.14 (`--wall grothe`, off: it
   costs 10 whole notes); the hand of God says the real pp is a non-beating reed; the brightness is
-  made at the reed's shutting and reopening corners. Next (the user's order): the reed's corners
-  against Shimizu 1989's measured edges, physics first, the low-pass only as a reference; then a
-  phrase, then the range: docs/woodwind/BASSOON_REED_CORNERS_HANDOFF.md.
+  made at the reed's shutting and reopening corners, which match the measured reed. Our onset is
+  inverse (no quiet non-beating state); every reference we match is an artificial mouth. The pp and
+  the darkness are one problem on both double reeds (ours slams shut, a real reed lives nearly
+  shut): the user's "white whale". Next: docs/woodwind/REED_LAB_HANDOFF.md (cheap checks, then a
+  distributed reed-and-lips "reed lab", distilled into the fast reed). A player's waver
+  (`bassoon_reed.simulate(reed_track=)`) sounds more natural; kept for later.
 - **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).

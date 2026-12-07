@@ -86,6 +86,35 @@ Medians over the notes, ours minus his (dB):
   Grothe's artificially blown ones, and ours is an artificially blown one.** Our lips are his
   measured artificial lips (B3), so that is what a replica of his rig should give.
 
+## A bassoonist on Grothe's bassoon (DAGA 2021 Fig. 3; decision 12 (b), 2026-12-07)
+
+- Grothe, Amengual Garí & Baskind, DAGA 2021, Fig. 3: a bassoonist playing Bb1 on Grothe's bassoon, in a
+  room, the partials' averaged levels to 22 kHz. The dynamic isn't stated.
+- Read from the PDF's vector stems: `scripts/woodwind/digitize_grothe_2021.py` ->
+  `data/datasheets/grothe_2021_fig3.csv` (+ provenance, data test). All 380 partials on k x 58.01 Hz
+  within 0.3 c; the calibration is exact.
+- `bassoon_reed_to_room.py daga` -> `daga.json`: the harmonics' power per band re 50-500 Hz (dB).
+
+| Bb1 | 0.5-1k | 1-1.4k | 1.4-2k | 2-4k | 4-6k | 6-10k |
+|---|---|---|---|---|---|---|
+| DAGA 2021 bassoonist (room) | -1.0 | -20.0 | -27.5 | -31.9 | -49.2 | -54.3 |
+| Iowa pp / mf / ff | -4.8 / -1.8 / -3.8 | -16.3 / -13.2 / -14.5 | -36.8 / -28.0 / -26.1 | -38.5 / -31.4 / -30.4 | -58.1 / -49.6 / -39.2 | -62.6 / -56.5 / -33.4 |
+| TinySOL pp / mf / ff | -5.7 / -3.4 / -1.3 | -37.0 / -23.9 / -16.0 | -36.3 / -20.7 / -21.1 | -45.7 / -41.5 / -28.4 | -61.7 / -56.8 / -47.5 | -63.4 / -61.8 / -47.2 |
+| Philharmonia p / mp / f / ff | -5.6 / -4.8 / -5.0 / -3.9 | -27.6 / -16.0 / -15.2 / -13.9 | -39.3 / -31.1 / -26.0 / -20.0 | -38.8 / -28.4 / -26.3 / -24.1 | -58.2 / -44.5 / -39.5 / -29.1 | -61.6 / -52.4 / -42.1 / -26.4 |
+| **ours ff** | -4.5 | -14.0 | **-11.4** | **-14.6** | -31.0 | -38.1 |
+| ours ff - DAGA | -3.5 | +6.0 | +16.1 | +17.3 | +18.2 | +16.2 |
+
+- **Grothe's own bassoon, played by a person, is as dark as the recordings.** The DAGA bassoonist lies
+  on Iowa's mf within 2.2 dB in every band but 1-1.4 kHz (6.8 dB darker).
+- The room barely tilts it: Grothe 2019's Bb1 h_s,r, room minus anechoic, is +2.7 / -1.5 dB at 0.5-1 /
+  1-1.4 kHz re 50-500 Hz.
+- On Bb1 our excess is small where our pipe is measured right (1-1.4 kHz: +6 against DAGA, +0..+2 against
+  the players' ff). It is large above 1.4 kHz: +16..+18 against DAGA, +9..+16 at 1.4-4 kHz against the
+  players' ff.
+- Every reference we match is an artificial mouth: Grothe 2014 / 2015, the 2019 valve, Ishibashi 1985
+  (silicone-rubber lips). Every human-played reference is darker: DAGA, TinySOL, Iowa, Philharmonia.
+- Bb1 pp / mf don't sound in our model (known), so only ff is compared.
+
 ## What's left (the user's call: BASSOON_PLAN.md decision 12)
 
 1. **The recordings' microphone** (cheap): how much the 1-4 kHz bands move with direction, from

@@ -117,6 +117,57 @@ the way the oboe ended up being built, with the oboe's lessons applied from the 
     players 8-16. The pipe is linear, so that excess is the source at the players' dynamics: **our
     bassoon is an artificially blown one, and players are darker.**
   - Options are the user's (decision 12).
+- 2026-12-07, decision 12 worked in order (the user: all of (a)-(d), numbers after each).
+  - (a) **The microphone** (reports/woodwind/bassoon/directivity/README.md; `bassoon_directivity.py`).
+    Grothe & Kob 2019's measured F3 directivity moves the 1-2 kHz bands re 50-500 Hz by ~+-3 dB over a
+    recording's plausible directions (5-95 %: an 8 dB span). That can't explain the dynamic's tilt: a
+    fixed microphone adds the same offset at pp and ff. Our abeam listener sits on our model's dark
+    side (-4..-6 dB at 1-2 kHz re its sphere's mean).
+  - (b) **A bassoonist on Grothe's bassoon** (DAGA 2021 Fig. 3, `digitize_grothe_2021.py`;
+    reed_to_room/README.md). The same bassoon our pipe and reed match, played by a person, is as dark
+    as the recordings (on Iowa's mf within 2.2 dB in every band but 1-1.4 kHz). Our Bb1 ff against it:
+    +6 dB at 1-1.4 kHz, +16..+18 above 1.4 kHz. Every reference we match is an artificial mouth; every
+    human-played one is darker.
+  - (c) **The human lip** (reports/woodwind/bassoon/lip/README.md; `bassoon_lip_probe.py`). Grothe's
+    lip is Gazengel 2007's glycerin design, which has 5-11x less damping than a human lip and is 3-15x
+    softer. That damping on our reed (Q 1.5 / 0.65, or the lip's share x5 / x11), all 60 notes: 1-5 dB
+    darker at 1-4 kHz, pp -> ff still +2 dB (TinySOL +13), Q 0.65 costs 3 whole notes and the low
+    notes' pitch (13 -> 24 c). Not the mechanism. Open: the lips' places (two lips, an overbite) and
+    the reed alone (the crow), from the user's video stills and clips (decision 13).
+- 2026-12-07, the crow (13 (b); reports/woodwind/bassoon/crow/README.md, `bassoon_crow.py`). One
+  player's cane reed from the user's video against our reed alone. Ours sounds the "too tight" single
+  tone (840-990 Hz against her 830-906), rising with the lip as she describes, and is no brighter than
+  her crow. Without Grothe's volume lump it is too high (1.0-1.3 kHz), a check on decision 8 (b1). Her
+  good crow is a subharmonic-rich buzz (period 190-417 Hz, peak ~780). Ours enters it only with a
+  loose lip, low breath and the lipped resonance at 1.1-1.4 kHz. The crow shows no darker source;
+  the stills show the whole blade in the mouth, the wires at the lips.
+  The user heard hers "fluctuate enormously", ours "a waveform from a synthesizer". Measured: her slow
+  waver is 3 x the oboe player's muscle wander, her tremor 10 x its tremor (`bassoon_crow.py human`,
+  through the new `bassoon_reed.simulate(reed_track=)`, default off); her fast flicker (> 15 Hz) isn't
+  reached by any muscle scale or 10 x the breath turbulence: the crow's own irregularity. The user's
+  ear: much more natural; most crow-like at 3 x wander, 10 x tremor and 10 x turbulence (0.03).
+- 2026-12-07, the pp regime (13 (c); reports/woodwind/bassoon/pp_regime/README.md,
+  `bassoon_pp_regime.py`). **No quiet non-beating state: an inverse onset on every note but F3.** The
+  softest held note beats (closed 3-20 %), a median 8.4 dB under ff (TinySOL's pp 12.5-20.5), > 1 kHz
+  -15 (TinySOL -17..-32); a tongued attack needs 1.32 kPa, a fall holds to 1.13. Eight reed / flow
+  variants (gamma 1 / 2.5, Q / 2, no lump, recovery, flow 0.8 / 1.2) move where the note dies, not the
+  onset's kind. Decision 14.
+- 2026-12-07, decision 14 (a), the tube's half (pp_regime/README.md, `bassoon_onset_dgk.py`). DGK's
+  second-order criterion says direct on 18 of 20 notes; our model, seeded and held, has no small
+  oscillation wider than a sliver (< 5 % of the breath), even with a near-massless reed. The criterion
+  can't judge the tube, so the tube isn't shown to be the fault. Grothe's artificial mouth swings
+  1.1-1.3 pm at pp too: the large branch is real; a player's pp keeps the reed off the staple under it.
+- 2026-12-07, the player's waver on the instrument (the user's question; `bassoon_pp_regime.py human`).
+  The crow's most crow-like waver on all 20 notes at pp and mf: no quieter or darker pp (closed the same,
+  level <= 1.1 dB, > 1 kHz <= 1.5 dB), but borderline notes change regime: pp whole notes 15 -> 17 of 20
+  (A2, A#2, C3 rescued; E3 breaks), mf 15 -> 14. Listening: pp_regime/listen/. The user: "much more
+  natural, although it's pretty out of control"; kept for later (and the oboe).
+- 2026-12-07, **next: docs/woodwind/REED_LAB_HANDOFF.md** (decision 15, the user's): the pp and the darkness
+  are one problem on both double reeds (ours slams shut; a real reed lives nearly shut). Two cheap checks
+  on the bassoon (the viscous slit at a nearly-shut point; the lipped resonance lowered on the tube), a
+  side probe (the oboe's listening player there), then a reed lab: distributed orthotropic blades, lips as
+  bodies, progressive closure, the slit's viscous and inertial flow; validated on Grothe's tables, then
+  distilled into the fast reed.
 
 ## What the oboe taught, and what it means here
 
@@ -318,6 +369,35 @@ the oboe's alone. Engine changes (the distributed chimney, the pip) go behind sw
       blades, against the silicone lips replicated in B3. The likely mechanism for a darker tone
       whose brightness follows the dynamic.
     - (d) The pp regime on its own, as 11 (d).
+    - **Chosen: all, in order** (the user, 2026-12-07). (a)-(c) done (Status); (c)'s damping falsified.
+13. **After the human lip's damping (2026-12-07; reports/woodwind/bassoon/lip/README.md).** Our reed
+    beats at every dynamic, so its brightness can't grow with the breath; the players' grows 13 dB at
+    1-1.4 kHz from pp to ff.
+    - (a) **The lips' places** (cheap, sourced inside 7-12 mm): Grothe's tables at 7 mm (nearer the tip)
+      against today's 10.75, all 60 notes, ~3 min a position. The user's video stills of players would
+      say where a real lower lip sits; under 7 mm extrapolates his fit (provisional).
+    - (b) **The crow** (an afternoon): our reed alone (no bocal or tube) under Grothe's lip against
+      players' crows, squeak to crow (the user's YouTube clips: pitch first, then the low/high balance).
+      It measures the human lipped reed in vivo, which no paper does.
+    - (c) **The pp regime alone** (12 (d) / 11 (d)): what keeps a real reed off the staple at pp, the hand
+      of God's non-beating reed. The most direct route to a tilt that grows with the dynamic.
+    - Done: (b) and (c) (Status, 2026-12-07); (a) not run.
+14. **After the pp regime (2026-12-07; reports/woodwind/bassoon/pp_regime/README.md).** Our onset is
+    inverse on 18 of 19 notes whatever the reed and the quasi-static flow; a real pp doesn't shut. The
+    oboe spent many sessions on the same question, so each option is timeboxed:
+    - (a) **The tube's half (an hour, no model change):** DGK 2000's criterion (Eq. 11) from the
+      impedance at f and 2f, ours against Petersen 2021's measured 20 fingerings. If the real tube's
+      Y2 / Y1 says direct (or barely inverse) where ours says strongly inverse, the fault is in B1's
+      tube (its inharmonicity, already 75-100 c off on A2, A#2, D3, D#3, F3), and the fix is there.
+    - (b) **The flow at small openings (an afternoon, behind a switch):** a viscous term in the slit
+      (Poiseuille, 12 mu L / (w h^3); h 0.1-0.3 mm at pp), sourced (van Zon et al. 1990; Hirschberg),
+      which changes the flow law's curvature at the onset that Bernoulli sets.
+    - (c) **The players' waver at pp:** the `reed_track` muscles on the instrument, on the chance that a
+      moving player holds an inverse branch's quiet end (cheap; doubtful: the branch has no quiet end).
+    - (d) **Accept the floor for now** (~8 dB under ff, brighter than a real pp) and go on with the
+      listening files, a phrase and the range, coming back with (a) later.
+    - **Chosen: (a)** (the user, 2026-12-07). Done: inconclusive (Status); its full form (a modal
+      time-domain model with Petersen's peaks, 2-3 h) has a low prior.
 
 ## For the user to fetch
 

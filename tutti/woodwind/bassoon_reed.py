@@ -210,6 +210,8 @@ def simulate(
     forced_area_m2: np.ndarray | None = None,
     probe_x_m: float | None = None,
     drive_flow_m3s: np.ndarray | None = None,
+    sources: bool = False,
+    reed_track: dict[str, np.ndarray] | None = None,
 ) -> dict[str, np.ndarray]:
     """Runs the instrument (``double_reed.simulate``'s tube; this reed). Returns 'radiated' (Pa at
     1 m), 'mouthpiece' (Pa at the first node), 'reed' (the intake's area, m^2) and 'flow' (m^3/s),
@@ -221,7 +223,12 @@ def simulate(
     tip (linear between the nodes; Ishibashi & Idogawa 1985's probe sat 30-40 mm in, Grothe 2015's
     at 30 mm). ``drive_flow_m3s``: the volume flow into the first node per sample, in place of the
     reed's (held at rest, no pumping): a linear flow source, as Grothe & Amengual Gari 2019's valve
-    (the reed-to-room transfer, scripts/woodwind/bassoon_reed_to_room.py)."""
+    (the reed-to-room transfer, scripts/woodwind/bassoon_reed_to_room.py). ``sources``: also return
+    'hole_flows' (n x holes) and 'bell_flow' (m^3/s out of each opening), to radiate to other places
+    (scripts/woodwind/bassoon_directivity.py). ``reed_track``: the reed under a moving lip, per
+    sample: 's0_m2', 'p_m_pa', 'f_hz', 'q' (arrays of n; the blades' position carries over, the
+    lump stays ``reed.volume_m3``; scripts/woodwind/bassoon_crow.py's human takes). None: ``reed``
+    throughout."""
     dt = 1.0 / FS_SIM
     dx = C * dt / COURANT
     n_cells = int(bore.length_m / dx)
@@ -342,6 +349,9 @@ def simulate(
         ap = probe_x_m / dx - jp
         out_probe = np.zeros(n)
     pm_arr, tongue_arr = ctl.mouth_pa, ctl.tongue
+    if reed_track is not None:
+        tr_s0, tr_pm = reed_track["s0_m2"], reed_track["p_m_pa"]
+        tr_f, tr_q = reed_track["f_hz"], reed_track["q"]
     one_row = ah.shape[0] == 1
     for i in range(n):
         ih = 0 if one_row else i
@@ -370,6 +380,14 @@ def simulate(
         # The reed, from the constriction's pressure difference at step i.
         pm = pm_arr[i]
         tg = tongue_arr[i]
+        if reed_track is not None:
+            s0 = float(tr_s0[i])
+            pm_r = float(tr_pm[i])
+            w2 = (2 * math.pi * float(tr_f[i])) ** 2
+            k_r = pm_r / (reed.gamma * s0)
+            g_reed = 2 * math.pi * float(tr_f[i]) / float(tr_q[i])
+            w2_c = dr.CONTACT_STIFFNESS * w2
+            g_c = 2 * math.sqrt(w2_c)
         force = -(w2 / k_r) * (dpc - pm_r * _elastic(s, s0, inv_gamma))
         g = g_reed
         if s < 0:
@@ -443,4 +461,7 @@ def simulate(
     out = {"radiated": radiated, "mouthpiece": out_mp, "reed": out_s, "flow": out_q}
     if probe_x_m is not None:
         out["probe"] = out_probe
+    if sources:
+        out["hole_flows"] = u_hist
+        out["bell_flow"] = bell_hist
     return out

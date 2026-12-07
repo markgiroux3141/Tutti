@@ -126,6 +126,22 @@ def test_grothe_amengual_2019_reed_to_room():
     assert np.mean(db[(f > 900) & (f < 1400)]) - np.mean(db[(f > 80) & (f < 120)]) > 15
 
 
+def test_grothe_2021_bassoonist_bb1():
+    """DAGA 2021 Fig. 3 (vector stems): a bassoonist's Bb1 in the room, every partial 1-380 on
+    k x 58 Hz (the caption), within the axes; the strongest near the bassoon's first formant
+    (Grothe 2014: ~540 Hz), the fundamental weak (his Fig. 5.17's text: the first harmonic isn't
+    the strongest below G2)."""
+    rows = _rows("grothe_2021_fig3.csv")
+    k = np.array([int(r["harmonic"]) for r in rows])
+    f = np.array([float(r["f_hz"]) for r in rows])
+    db = np.array([float(r["db_spl"]) for r in rows])
+    assert list(k) == list(range(1, 381))
+    assert np.max(np.abs(1200 * np.log2(f / (58.0 * k)))) < 1.0
+    assert -20.01 <= db.min() and db.max() <= 80.01
+    assert 400 < f[np.argmax(db)] < 700
+    assert db[0] < db[1] - 20
+
+
 def test_grothe_2014_fig5_17_spectra():
     """Grothe 2014 Fig. 5.17: 41 notes Bb1-D5 in both panels, levels within -24..0 dB re each note's
     strongest; the text (p. 113): the reed pressure's first harmonic is usually the strongest,

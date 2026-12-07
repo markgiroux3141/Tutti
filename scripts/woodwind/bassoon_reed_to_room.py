@@ -368,14 +368,132 @@ def g517(jobs: int) -> None:
         print(f"  {dyn}: " + " ".join(f"{v:+5.1f}" for v in vals))
 
 
+DAGA_BANDS = ((500, 1000), (1000, 1400), (1400, 2000), (2000, 4000), (4000, 6000), (6000, 10000))
+IOWA_BN = ROOT / "real instrument samples/Iowa MIS bassoon"
+PHIL_BN = ROOT / "real instrument samples/Philharmonia bassoon/bassoon"
+
+
+def harmonic_bands(fk: np.ndarray, pk: np.ndarray) -> list[float]:
+    """Harmonic power per DAGA_BANDS, dB re REF_BAND's."""
+
+    def bp(lo, hi):
+        return float(np.sum(pk[(fk >= lo) & (fk < hi)]))
+
+    ref = bp(*REF_BAND)
+    return [10 * math.log10(bp(lo, hi) / ref + 1e-30) for lo, hi in DAGA_BANDS]
+
+
+def harmonic_powers(x: np.ndarray, fs: float, f0: float, top_hz: float = 10000) -> tuple:
+    x = x - x.mean()
+    nfft = 1 << int(math.ceil(math.log2(x.size)) + 2)
+    sp = np.abs(np.fft.rfft(x * np.hanning(x.size), nfft)) ** 2
+    f = np.fft.rfftfreq(nfft, 1 / fs)
+    fk = f0 * np.arange(1, int(top_hz / f0) + 1)
+    return fk, np.array([sp[np.abs(f - h) < 0.3 * f0].max() for h in fk])
+
+
+def first_note(x: np.ndarray, fs: float) -> np.ndarray:
+    """The first note of a recording (Iowa's files hold several): its loud part, 0.1 s in from each
+    end (within 6 dB of its median), as bassoon_b3.tinysol."""
+    hop = int(0.01 * fs)
+    lv = np.array(
+        [10 * np.log10(np.mean(x[k : k + hop] ** 2) + 1e-20) for k in range(0, x.size - hop, hop)]
+    )
+    on = lv > lv.max() - 30
+    start = int(np.argmax(on))
+    end = start + int(np.argmax(~on[start:])) if not on[start:].all() else lv.size
+    seg = lv[start:end]
+    med = np.median(seg)
+    idx = np.flatnonzero(seg > med - 6) + start
+    a, b = idx[0] + 10, idx[-1] - 10
+    return x[a * hop : b * hop]
+
+
+def _daga_ours(dyn: str) -> dict:
+    r = b3.play("A#1", dyn, full=True)
+    a = b3.analyse(r)
+    rad = np.asarray(r["radiated"][int(b3.BODY_S * FS_SIM / 2) :], float)
+    mp = np.asarray(r["mouthpiece_full"][int(b3.BODY_S * FS_SIM) :], float)
+    f0 = f0_of(mp, FS_SIM, b3.hz(b3.midi("A#1")))
+    rms = float(np.sqrt(np.mean(rad**2)))
+    return {
+        "dyn": dyn,
+        "regime": a.get("regime"),
+        "rms": rms,
+        "bands": harmonic_bands(*harmonic_powers(rad, FS_SIM / 2, f0)),
+    }
+
+
+def daga(jobs: int) -> None:
+    """DAGA 2021 Fig. 3 (a bassoonist's Bb1 in a room, Grothe's bassoon) against our Bb1 and the
+    recorded players' Bb1 (TinySOL, Iowa, Philharmonia): harmonic power per band re 50-500 Hz.
+    Also the room's own tilt to 1.4 kHz: Grothe 2019's Bb1 h_s,r in the room minus anechoic."""
+    import digitize_grothe_2021 as g21
+    import soundfile as sf
+
+    k, f, db = g21.load()
+    rows: dict = {"DAGA 2021 player (room)": harmonic_bands(f, 10 ** (db / 10))}
+    with ProcessPoolExecutor(min(jobs, 3)) as ex:
+        ours = list(ex.map(_daga_ours, ("pp", "mf", "ff")))
+    for o in ours:
+        rows[f"ours {o['dyn']} ({o['regime']}, rms {o['rms']:.2g} Pa)"] = o["bands"]
+    nom = b3.hz(b3.midi("A#1"))
+    for dyn in ("pp", "mf", "ff"):
+        ts = b3.tinysol("A#1", dyn)
+        if ts is not None:
+            x, fs = ts
+            rows[f"TinySOL {dyn}"] = harmonic_bands(*harmonic_powers(x, fs, f0_of(x, fs, nom)))
+        p = IOWA_BN / f"Bassoon.{dyn}.Bb1B1.aiff"
+        if p.exists():
+            x, fs = sf.read(p)
+            x = first_note(x if x.ndim == 1 else x.mean(axis=1), fs)
+            rows[f"Iowa {dyn}"] = harmonic_bands(*harmonic_powers(x, fs, f0_of(x, fs, nom)))
+    for dyn in ("piano", "mezzo-piano", "forte", "fortissimo"):
+        for length in ("15", "1", "05"):
+            p = PHIL_BN / f"bassoon_As1_{length}_{dyn}_normal.mp3"
+            if p.exists():
+                x, fs = sf.read(p)
+                x = first_note(x if x.ndim == 1 else x.mean(axis=1), fs)
+                rows[f"Philharmonia {dyn} ({length})"] = harmonic_bands(
+                    *harmonic_powers(x, fs, f0_of(x, fs, nom))
+                )
+                break
+    hdr = " ".join(f"{lo / 1000:g}-{hi / 1000:g}k".rjust(7) for lo, hi in DAGA_BANDS)
+    print(f"Bb1: harmonic power per band re 50-500 Hz (dB)\n{'':42} {hdr}")
+    for name, v in rows.items():
+        print(f"{name:42} " + " ".join(f"{x:+7.1f}" for x in v))
+    # the room's tilt: Grothe 2019 Bb1 h_s,r, room minus anechoic, at the harmonics k x 58.74 Hz
+    meas = g19.load()
+    fh = 58.74 * np.arange(1, int(1400 / 58.74) + 1)
+    lv = {room: np.interp(fh, *meas[("Bb1", "hsr", room)]) for room in ("anechoic", "room")}
+    tilt = {}
+    for room, v in lv.items():
+        p = 10 ** (v / 10)
+        ref = p[(fh >= 50) & (fh < 500)].sum()
+        tilt[room] = [
+            10 * math.log10(p[(fh >= lo) & (fh < hi)].sum() / ref)
+            for lo, hi in ((500, 1000), (1000, 1400))
+        ]
+    room_tilt = np.subtract(tilt["room"], tilt["anechoic"]).round(1).tolist()
+    print(
+        "Grothe 2019 Bb1 h_s,r, room minus anechoic, 0.5-1 / 1-1.4 kHz re 50-500 Hz: "
+        f"{room_tilt} dB"
+    )
+    out = {"bands_hz": DAGA_BANDS, "rows": rows, "room_minus_anechoic_2019": room_tilt}
+    (OUT / "daga.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("run", "show", "split", "g517"))
+    ap.add_argument("cmd", choices=("run", "show", "split", "g517", "daga"))
     ap.add_argument("--variants", nargs="+", default=list(VARIANTS))
     ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args()
     if a.cmd == "g517":
         g517(a.jobs)
+        return
+    if a.cmd == "daga":
+        daga(a.jobs)
         return
     if a.cmd == "split":
         split(a.jobs)
