@@ -173,9 +173,12 @@ def play(
     chimneys: bool = False,
     reed_kw: dict | None = None,
     wall: str = "engine",
+    full: bool = False,
 ) -> dict:
     """One note. ``reed_kw``: probes, BassoonReed fields set after the embouchure (and 'q_scale',
-    the reed's Qr scaled). ``wall``: the bore's wall loss, a key of WALLS."""
+    the reed's Qr scaled). ``wall``: the bore's wall loss, a key of WALLS. ``full``: also keep the
+    reed's area / S0, the mouthpiece pressure and the flow at FS_SIM ('*_full'; the edges'
+    measure, scripts/woodwind/bassoon_corners.py)."""
     m = midi(note)
     body = main_bassoon()
     bore = body.bore(reed=True)
@@ -197,13 +200,26 @@ def play(
     if veq:
         reed = br.with_grothe_veq(reed, body.reed_channel_m3())
     t0 = time.perf_counter()
-    out = br.simulate(bore, ctl, reed, chimneys=chimneys, wall=WALLS[wall])
+    out = br.simulate(
+        bore, ctl, reed, chimneys=chimneys, wall=WALLS[wall], probe_x_m=PROBE_X_M if full else None
+    )
     el = time.perf_counter() - t0
     tr = signal.decimate(
         np.stack([out["mouthpiece"], out["reed"] / reed.s0_m2, out["flow"]]), DEC, ftype="fir"
     )
     rad = signal.decimate(out["radiated"], 2, ftype="fir")
+    extra = (
+        {
+            "reed_s0_full": out["reed"] / reed.s0_m2,
+            "mouthpiece_full": out["mouthpiece"],
+            "flow_full": out["flow"],
+            "probe_full": out["probe"],
+        }
+        if full
+        else {}
+    )
     return {
+        **extra,
         "note": note,
         "midi": m,
         "dyn": dyn,
@@ -222,6 +238,10 @@ def play(
         ),
     }
 
+
+# ``play(full=True)``'s pressure probe, from the reed's tip: Ishibashi & Idogawa 1985's probe
+# microphone sat 30-40 mm in (the bocal's entrance, p. 753), Grothe 2015's reed pressure at 30 mm.
+PROBE_X_M = 0.035
 
 # The bore's wall loss: the engine's (air.loss_terms, series only) or fitted to Grothe's measured
 # impedance (bassoon_reed.GROTHE_WALL; docs/woodwind/BASSOON_PP_HANDOFF.md lead 1).

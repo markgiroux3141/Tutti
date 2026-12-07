@@ -91,6 +91,32 @@ the way the oboe ended up being built, with the oboe's lessons applied from the 
   - **The user chose the reed's corners next, physics first**, a low-pass only as the reference:
     docs/woodwind/BASSOON_REED_CORNERS_HANDOFF.md (Shimizu 1989's measured edges first). Then a
     phrase for the ear, then the range.
+- 2026-12-07, the corners against the measured reed (reports/woodwind/bassoon/corners/README.md).
+  - Shimizu 1989 shows no reed opening (p. 277). Ishibashi & Idogawa 1985 does: G2's opening loud /
+    soft and C2 / E2's opening spectra, digitized (`digitize_ishibashi_1985.py`).
+  - **Our reed's edges match the measured reed**: closing ½ -> 10 % 0.26-0.37 ms (measured
+    0.24-0.45), reopening 0.16-0.24 (0.14-0.60); E2's opening spectrum within -2..+7 dB, C2's +10..+19
+    at 1-2 kHz. Our internal pressure is darker than the measured.
+  - `smooth_s` up to 0.4 darkens the radiated sound by <= 2.6 dB (12-17 wanted) and loses G2.
+  - The excess brightness is in the passive path from the reed to the room: ours gains +2..+16 dB
+    from internal pressure to radiated above 1 kHz, the real bassoon loses 7-34 (rough bar).
+  - Options are the user's (decision 11).
+  - The user chose to work all of decision 11's options; the corner probes (c) stopped, (a) and (b)
+    done, next.
+- 2026-12-07, the reed-to-room path against the measured (reports/woodwind/bassoon/reed_to_room/README.md).
+  - Grothe & Amengual Garí 2019 fetched (Fig. 3's vector curves: `digitize_grothe_2019.py`). Ours by a
+    flow pulse in place of the reed (`bassoon_reed.simulate(drive_flow_m3s=...)`).
+  - **Our reed-to-room transfer matches the measured** from 100 Hz to 1.4 kHz: Bb1's band shapes
+    within +-5 dB, peak for peak. F3's second resonance sits at 322 Hz against 357, B1's known fault.
+  - Our input impedance to 2.5 kHz rings *less* above 1 kHz than Grothe's measured (Fig. 2.14). The
+    wall loss is not too small; the chimneys act only above 1.4 kHz.
+  - Grothe 2014 Fig. 5.17 (`digitize_grothe_2014.py`): our reed pressure is as dark as or darker than
+    his artificially blown bassoon's through harmonic 10 (reed > 1 kHz: -5..-12 dB). Our radiated
+    sound is no brighter than his.
+  - Against TinySOL ours is +2..+21 dB at 1-1.4 kHz. It gains 1-6 dB there from pp to ff, the
+    players 8-16. The pipe is linear, so that excess is the source at the players' dynamics: **our
+    bassoon is an artificially blown one, and players are darker.**
+  - Options are the user's (decision 12).
 
 ## What the oboe taught, and what it means here
 
@@ -262,6 +288,36 @@ the oboe's alone. Engine changes (the distributed chimney, the pip) go behind sw
       levels) and win the register back by a per-note embouchure search around his lip ranges on
       the new tube. ~3 CPU-hours in Python, ~30 CPU-minutes after the Rust port (8d).
     - (d) Park pp; G2, the octaves and D#3 / E3 instead.
+    - **Chosen: (a)**, then the corners (decision 10's (b), physics first): Status.
+11. **After the corners (2026-12-07; reports/woodwind/bassoon/corners/README.md).** The reed's
+    edges and opening spectrum match Ishibashi & Idogawa 1985; the brightness is between the reed
+    and the room (+2..+16 dB from internal pressure to radiated above 1 kHz, where the real one
+    loses 7-34).
+    - (a) **The passive path, cheap checks first** (minutes each, no reed change): what in the tube
+      makes its pressure-to-radiated transfer bright. The closed chimneys (on: 4 kHz +16 -> +1 dB,
+      heard worse), the wall loss above 1 kHz, the radiation model. Measured against the reed's
+      own pressure and TinySOL.
+    - (b) **Fetch the measured reed-to-room transfer** (Grothe & Amengual Garí, Acta Acustica
+      united with Acustica, Dec. 2019) as the reference for (a).
+    - (c) The handoff's probes (b)-(d) anyway (soft contact, Kergomard's regularized flow, the
+      channel's air mass). They can only move the opening away from the measured one; (a) gave
+      <= 2.6 dB.
+    - (d) The pp regime on its own (the hand of God's non-beating reed), apart from the brightness.
+    - **Chosen (2026-12-07): all of them, in order.** (c) stopped after (a) showed the opening
+      matches. (a) and (b) worked together, giving decision 12.
+12. **After the reed-to-room path (2026-12-07; reports/woodwind/bassoon/reed_to_room/README.md).**
+    Where measured, the pipe (to 1.4 kHz, its impedance to 2.5 kHz) and the reed pressure (harmonics
+    1-10) match Grothe's artificially blown bassoon. The excess against players is above ~1.4 kHz
+    and in the dynamics' tilt.
+    - (a) **The recordings' microphone** (cheap): Grothe & Kob 2019's measured directivity (F3, 12
+      harmonics to 2.1 kHz). How far the 1-2 kHz harmonics move with direction says how loose
+      TinySOL's single microphone is as a bar.
+    - (b) **A human player through Grothe's chain** (cheap): DAGA 2021 Fig. 3 (a bassoonist's Bb1
+      in the room, to 10 kHz) against our Bb1 ff and TinySOL's Bb1.
+    - (c) **The human lip** (physics, a source to find): a real lip's damping and mass on the
+      blades, against the silicone lips replicated in B3. The likely mechanism for a darker tone
+      whose brightness follows the dynamic.
+    - (d) The pp regime on its own, as 11 (d).
 
 ## For the user to fetch
 

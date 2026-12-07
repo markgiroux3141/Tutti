@@ -1,0 +1,64 @@
+== base {}
+ G2  pp o  -17c closed 0.14 >1k -13.0 (TinySOL -30.5) | close 0.37 open 0.24 foot 0.48 w50 2.31 w90 1.70 plateau 0.22 | 1.0 pulses/period
+ G2  mf o  -74c closed 0.17 >1k -14.3 | close 0.33 open 0.18 foot 0.68 w50 1.55 w90 1.06 plateau 0.26 | 2.0 pulses/period
+ G2  ff o  -78c closed 0.19 >1k -12.3 (TinySOL -16.3) | close 0.26 open 0.16 foot 0.81 w50 1.55 w90 1.13 plateau 0.26 | 2.0 pulses/period
+ C2  pp o  +25c closed 0.08 >1k -13.7 | close 0.28 open 0.19 foot 0.22 w50 1.88 w90 1.41 plateau 0.22 | 1.0 pulses/period
+      opening re Ishibashi  +1.1 +10.2  +0.1  -2.5 | pressure  -9.1  -7.6 -16.8 -27.5
+ C2  mf o  +11c closed 0.07 >1k -10.2 (TinySOL -24.6) | close 0.38 open 0.16 foot 0.38 w50 1.83 w90 1.29 plateau 0.29 | 1.0 pulses/period
+      opening re Ishibashi  +1.5 +15.7  +7.1  -1.3 | pressure  -6.5  -4.7 -13.4 -22.0
+ C2  ff o   +5c closed 0.07 >1k  -9.1 (TinySOL -12.6) | close 0.48 open 0.15 foot 11.15 w50 1.94 w90 1.32 plateau 0.36 | 1.0 pulses/period
+      opening re Ishibashi  +2.2 +18.5  +4.7  +0.9 | pressure  -4.2  -4.6  -9.8 -17.0
+ E2  pp o  +17c closed 0.11 >1k -13.9 (TinySOL -26.0) | close 0.20 open 0.22 foot 0.17 w50 1.86 w90 1.44 plateau 0.17 | 1.0 pulses/period
+      opening re Ishibashi  +0.1  -2.1  +2.2  +4.7 | pressure  -7.7 -11.7  -9.6 -22.1
+ E2  mf o   +8c closed 0.10 >1k -12.5 | close 0.25 open 0.18 foot 0.23 w50 1.83 w90 1.40 plateau 0.22 | 1.0 pulses/period
+      opening re Ishibashi  -0.1  +2.9  +4.2  +5.7 | pressure  -7.3  -8.3  -5.9 -17.2
+ E2  ff o   -5c closed 0.10 >1k -11.3 (TinySOL -19.5) | close 0.32 open 0.16 foot 0.58 w50 1.86 w90 1.37 plateau 0.29 | 1.0 pulses/period
+      opening re Ishibashi  -0.1  +6.3  +5.3  +6.8 | pressure  -6.1  -5.6  -3.6 -12.8
+== wall {"_wall": "grothe"}
+ G2  pp .   - closed 0.12 >1k -13.2 (TinySOL -30.5) | close 0.63 open 0.25 foot 0.33 w50 1.81 w90 0.93 plateau 0.19 | 2.0 pulses/period
+ G2  mf .   - closed 0.17 >1k -10.8 | close 0.57 open 0.19 foot 0.34 w50 1.86 w90 1.10 plateau 0.22 | 2.0 pulses/period
+ G2  ff .   - closed 0.19 >1k -11.1 (TinySOL -16.3) | close 0.48 open 0.18 foot 0.49 w50 1.83 w90 1.17 plateau 0.26 | 2.0 pulses/period
+ C2  pp o  +13c closed 0.06 >1k -11.4 | close 0.39 open 0.23 foot 0.29 w50 1.75 w90 1.13 plateau 0.27 | 1.0 pulses/period
+      opening re Ishibashi  +1.0 +10.2  -0.7  -4.8 | pressure -10.6  -7.0 -19.4 -27.6
+ C2  mf .   - closed 0.00 >1k -84.9 (TinySOL -24.6) | no closing pulses
+      opening re Ishibashi -92.1 -85.2 -84.1 -84.7 | pressure -99.5 -97.6 -100.3 -103.6
+ C2  ff .   - closed 0.00 >1k -74.2 (TinySOL -12.6) | no closing pulses
+      opening re Ishibashi -79.0 -69.8 -69.0 -70.3 | pressure -86.9 -82.3 -87.2 -92.3
+ E2  pp o  +10c closed 0.09 >1k -15.1 (TinySOL -26.0) | close 0.28 open 0.23 foot 0.21 w50 1.72 w90 1.21 plateau 0.21 | 1.0 pulses/period
+      opening re Ishibashi  -0.5  -3.8  -0.2  +2.1 | pressure  -8.4 -10.4 -11.1 -23.0
+ E2  mf o   +0c closed 0.09 >1k -12.8 | close 0.29 open 0.19 foot 0.27 w50 1.77 w90 1.28 plateau 0.23 | 1.0 pulses/period
+      opening re Ishibashi  -0.0  +2.6  +4.7  +5.1 | pressure  -7.3  -6.9  -5.6 -16.8
+ E2  ff o  -14c closed 0.09 >1k -11.3 (TinySOL -19.5) | close 0.35 open 0.17 foot 0.52 w50 1.85 w90 1.33 plateau 0.29 | 1.0 pulses/period
+      opening re Ishibashi  +0.3  +5.9  +6.1  +6.3 | pressure  -5.7  -4.7  -2.7 -12.8
+== smooth0.1 {"smooth_s": 0.1}
+ G2  pp .   - closed 0.15 >1k -12.1 (TinySOL -30.5) | close 0.56 open 0.23 foot 0.30 w50 1.91 w90 1.11 plateau 0.22 | 2.0 pulses/period
+ G2  mf .   - closed 0.19 >1k -11.4 | close 0.51 open 0.18 foot 0.32 w50 1.93 w90 1.23 plateau 0.25 | 2.0 pulses/period
+ G2  ff o  -66c closed 0.20 >1k -11.8 (TinySOL -16.3) | close 0.49 open 0.17 foot 0.58 w50 1.89 w90 1.21 plateau 0.28 | 2.0 pulses/period
+ C2  pp o  +27c closed 0.09 >1k -14.7 | close 0.25 open 0.20 foot 0.20 w50 1.93 w90 1.47 plateau 0.22 | 1.0 pulses/period
+      opening re Ishibashi  +0.7  +8.7  -1.3  -4.4 | pressure  -9.1  -9.3 -19.0 -30.5
+ C2  mf o  +18c closed 0.08 >1k -11.4 (TinySOL -24.6) | close 0.34 open 0.17 foot 0.31 w50 1.88 w90 1.37 plateau 0.28 | 1.0 pulses/period
+      opening re Ishibashi  +1.5 +14.4  +3.9  -1.3 | pressure  -7.2  -5.0 -16.9 -24.2
+ C2  ff o  +13c closed 0.08 >1k -10.5 (TinySOL -12.6) | close 0.40 open 0.16 foot 11.03 w50 1.96 w90 1.41 plateau 0.36 | 1.0 pulses/period
+      opening re Ishibashi  +2.1 +17.6  +3.7  -0.3 | pressure  -5.1  -5.7 -14.5 -18.9
+ E2  pp o  +19c closed 0.11 >1k -13.6 (TinySOL -26.0) | close 0.19 open 0.22 foot 0.19 w50 1.93 w90 1.51 plateau 0.17 | 1.0 pulses/period
+      opening re Ishibashi  -0.2  -2.5  +2.3  +4.1 | pressure  -7.9 -13.8 -11.3 -24.7
+ E2  mf o  +13c closed 0.11 >1k -12.4 | close 0.21 open 0.19 foot 0.21 w50 1.89 w90 1.48 plateau 0.22 | 1.0 pulses/period
+      opening re Ishibashi  +0.3  +2.3  +4.1  +5.0 | pressure  -6.7 -10.3  -6.5 -19.6
+ E2  ff o   +4c closed 0.11 >1k -11.5 (TinySOL -19.5) | close 0.27 open 0.17 foot 0.55 w50 1.91 w90 1.47 plateau 0.29 | 1.0 pulses/period
+      opening re Ishibashi  +0.4  +5.9  +4.9  +6.3 | pressure  -6.0  -8.2  -3.2 -15.4
+== smooth0.4 {"smooth_s": 0.4}
+ G2  pp .   - closed 0.16 >1k -15.6 (TinySOL -30.5) | close 0.42 open 0.30 foot 0.26 w50 2.00 w90 1.28 plateau 0.21 | 2.0 pulses/period
+ G2  mf .   - closed 0.21 >1k -14.3 | close 0.36 open 0.26 foot 0.27 w50 2.04 w90 1.43 plateau 0.23 | 2.0 pulses/period
+ G2  ff .   - closed 0.24 >1k -13.7 (TinySOL -16.3) | close 0.34 open 0.23 foot 0.31 w50 2.07 w90 1.50 plateau 0.27 | 2.0 pulses/period
+ C2  pp o  +31c closed 0.09 >1k -16.3 | close 0.26 open 0.24 foot 0.19 w50 1.99 w90 1.49 plateau 0.23 | 1.0 pulses/period
+      opening re Ishibashi  -0.2  +4.1  -4.9  -9.8 | pressure -10.6 -13.7 -25.1 -36.8
+ C2  mf o  +26c closed 0.08 >1k -13.9 (TinySOL -24.6) | close 0.27 open 0.20 foot 0.23 w50 1.94 w90 1.46 plateau 0.25 | 1.0 pulses/period
+      opening re Ishibashi  +0.9 +11.3  +0.5  -6.4 | pressure  -8.3  -7.6 -18.9 -32.4
+ C2  ff o  +25c closed 0.09 >1k -12.5 (TinySOL -12.6) | close 0.30 open 0.18 foot 0.44 w50 2.00 w90 1.52 plateau 0.33 | 1.0 pulses/period
+      opening re Ishibashi  +1.7 +15.0  +1.4  -3.5 | pressure  -6.7  -6.4 -14.1 -25.8
+ E2  pp o  +22c closed 0.11 >1k -14.7 (TinySOL -26.0) | close 0.23 open 0.26 foot 0.21 w50 2.05 w90 1.56 plateau 0.16 | 1.0 pulses/period
+      opening re Ishibashi  -2.7  -3.9  +0.6  +0.5 | pressure  -7.1 -16.0 -16.5 -31.0
+ E2  mf o  +19c closed 0.11 >1k -12.5 | close 0.20 open 0.22 foot 0.23 w50 1.98 w90 1.56 plateau 0.20 | 1.0 pulses/period
+      opening re Ishibashi  -0.2  -0.9  +1.9  +3.3 | pressure  -6.9 -12.1 -10.4 -23.7
+ E2  ff o  +15c closed 0.11 >1k -11.5 (TinySOL -19.5) | close 0.21 open 0.20 foot 0.48 w50 1.98 w90 1.57 plateau 0.27 | 1.0 pulses/period
+      opening re Ishibashi  +0.8  +3.5  +2.8  +4.5 | pressure  -5.8  -9.3  -6.2 -18.9

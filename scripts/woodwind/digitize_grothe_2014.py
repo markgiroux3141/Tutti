@@ -14,6 +14,14 @@ Dresden 2014) for docs/woodwind/BASSOON_PLAN.md B3:
   impedance modulus at the bocal's tip of a bassoon with all holes closed (Bb1) and all open (F3),
   0-2.5 kHz. -> ``data/datasheets/grothe_2014_fig2_14_impedance.csv``: panel, fingering, curve,
   f_hz, z_pa_s_m3.
+- **Fig. 5.17** (p. 113): the harmonic spectra (harmonics 1-10, dB re each note's strongest,
+  -24..0 dB) of the reed pressure (a) and of the sound at 1.5 m (b), five modern German bassoons
+  blown by the artificial mouth at a moderate dynamic (p_m ~ 0.5 (p_m,max + p_m,min)), Bb1-D5.
+  -> ``data/datasheets/grothe_2014_fig5_17_spectra.csv``: panel ('reed' / 'sound'), note, midi,
+  harmonic, db. Read from the dots' grey fill: the colorbar is a shading the drawing stream doesn't
+  expose, so the grey is taken as linear, black 0 dB to white -24 dB (provisional: MATLAB's 'gray'
+  map flipped, as the bar looks). Rows by the note labels (one per semitone, 4.26 pt), columns by
+  the harmonic labels.
 
 The figures are vector drawings, read from the PDF's drawing stream (PyMuPDF, ``uv sync --extra
 digitize``): Fig. 5.28's x on the dotted gridlines at the natural notes named by their labels, y on
@@ -37,6 +45,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PDF = ROOT / "cache/woodwind/sources/oboe/experimental investigation of bassoon acoustics.pdf"
 OUT = ROOT / "data/datasheets/grothe_2014_fig5_28_intonation.csv"
 OUT_Z = ROOT / "data/datasheets/grothe_2014_fig2_14_impedance.csv"
+OUT_S = ROOT / "data/datasheets/grothe_2014_fig5_17_spectra.csv"
 NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
 
 
@@ -264,11 +273,84 @@ def fig2_14(doc) -> None:
     print(f"-> {OUT_Z}")
 
 
+def fig5_17(doc) -> None:
+    """The dots of Fig. 5.17 (a) and (b): grey fill -> dB (linear, provisional), row -> note,
+    column -> harmonic."""
+    k_page = next(i for i, p in enumerate(doc) if "Figure 5.17" in p.get_text())
+    page = doc[k_page]
+    spans = [
+        (sp["text"].strip(), sp["bbox"])
+        for blk in page.get_text("dict")["blocks"]
+        for ln in blk.get("lines", [])
+        for sp in ln["spans"]
+    ]
+    rows = []
+    for panel, x_lo, x_hi in (("reed", 60, 300), ("sound", 300, 540)):
+        notes = [
+            ((b[1] + b[3]) / 2, midi(s))
+            for s, b in spans
+            if x_lo < b[0] < x_hi
+            and 360 < b[1] < 550  # Fig. 5.16 above it on the page names the same notes
+            and len(s) in (2, 3)
+            and s[0] in "ABCDEFG"
+            and s[-1].isdigit()
+        ]
+        harm = [
+            ((b[0] + b[2]) / 2, int(s))
+            for s, b in spans
+            if x_lo < b[0] < x_hi and s.isdigit() and 545 < b[1] < 555
+        ]
+        if len(notes) < 10 or len(harm) != 10:
+            raise RuntimeError(
+                f"Fig. 5.17 {panel}: labels {len(notes)} notes, {len(harm)} harmonics"
+            )
+        yn, mn = np.array(notes).T
+        sl, y0 = np.polyfit(mn, yn, 1)  # pt per semitone, y at midi 0
+        xh, nh = np.array(harm).T
+        sx, x0 = np.polyfit(nh, xh, 1)
+        dots = []
+        for dr in page.get_drawings():
+            r = dr["rect"]
+            fill = dr.get("fill")
+            if fill is None or abs(r.width - 4.7) > 0.2 or kinds(dr) != ("c",) * 4:
+                continue
+            cx, cy = (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2
+            if x_lo < cx < x_hi and yn.min() - 4 < cy < yn.max() + 4:
+                dots.append((cx, cy, fill))
+        # the labels' text boxes sit a fixed fraction of a row off the dots: take it from the dots
+        frac = np.array([(cy - y0) / sl for _, cy, _ in dots])
+        y0 += sl * float(np.median(frac - np.round(frac)))
+        for cx, cy, fill in dots:
+            m = (cy - y0) / sl
+            n = (cx - x0) / sx
+            if abs(m - round(m)) > 0.2 or abs(n - round(n)) > 0.2:
+                raise RuntimeError(f"Fig. 5.17 {panel}: a dot off the grid at {cx:.1f}, {cy:.1f}")
+            rows.append(
+                (panel, note(int(round(m))), int(round(m)), int(round(n)), -24.0 * float(fill[0]))
+            )
+    rows.sort(key=lambda r: (r[0], r[2], r[3]))
+    seen = {(r[0], r[2], r[3]) for r in rows}
+    if len(seen) != len(rows):
+        raise RuntimeError("Fig. 5.17: two dots on one place")
+    with open(OUT_S, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("panel", "note", "midi", "harmonic", "db"))
+        for panel, nm, m, n, db in rows:
+            w.writerow((panel, nm, m, n, f"{db:.2f}"))
+    for panel in ("reed", "sound"):
+        print(
+            f"Fig. 5.17 {panel}: {sum(r[0] == panel for r in rows)} dots, "
+            f"{len({r[2] for r in rows if r[0] == panel})} notes"
+        )
+    print(f"-> {OUT_S}")
+
+
 def main() -> None:
     print("sha256", hashlib.sha256(PDF.read_bytes()).hexdigest())
     doc = pymupdf.open(PDF)
     fig5_28(doc)
     fig2_14(doc)
+    fig5_17(doc)
 
 
 if __name__ == "__main__":

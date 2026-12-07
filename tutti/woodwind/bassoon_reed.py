@@ -208,6 +208,8 @@ def simulate(
     chimneys: bool = False,
     wall: WallLoss | None = None,
     forced_area_m2: np.ndarray | None = None,
+    probe_x_m: float | None = None,
+    drive_flow_m3s: np.ndarray | None = None,
 ) -> dict[str, np.ndarray]:
     """Runs the instrument (``double_reed.simulate``'s tube; this reed). Returns 'radiated' (Pa at
     1 m), 'mouthpiece' (Pa at the first node), 'reed' (the intake's area, m^2) and 'flow' (m^3/s),
@@ -215,7 +217,11 @@ def simulate(
     ``wall``: the bore's wall loss (``bore_impedance.WallLoss``; None: the engine's).
     ``forced_area_m2``: the intake's area per sample, imposed in place of the reed's motion (the
     "hand of God" diagnostic, scripts/woodwind/bassoon_pp_god.py; the flow law, the blades' pumping
-    and the tube stay)."""
+    and the tube stay). ``probe_x_m``: also return 'probe', the bore's pressure that far from the
+    tip (linear between the nodes; Ishibashi & Idogawa 1985's probe sat 30-40 mm in, Grothe 2015's
+    at 30 mm). ``drive_flow_m3s``: the volume flow into the first node per sample, in place of the
+    reed's (held at rest, no pumping): a linear flow source, as Grothe & Amengual Gari 2019's valve
+    (the reed-to-room transfer, scripts/woodwind/bassoon_reed_to_room.py)."""
     dt = 1.0 / FS_SIM
     dx = C * dt / COURANT
     n_cells = int(bore.length_m / dx)
@@ -331,6 +337,10 @@ def simulate(
     out_mp = np.zeros(n)
     out_s = np.zeros(n)
     out_q = np.zeros(n)
+    if probe_x_m is not None:
+        jp = min(int(probe_x_m / dx), nn - 2)
+        ap = probe_x_m / dx - jp
+        out_probe = np.zeros(n)
     pm_arr, tongue_arr = ctl.mouth_pa, ctl.tongue
     one_row = ah.shape[0] == 1
     for i in range(n):
@@ -372,6 +382,8 @@ def simulate(
         s_new = (2 * s - (1 - hg) * s_prev + dt * dt * force) / (1 + hg)
         if forced_area_m2 is not None:
             s_new = forced_area_m2[i]
+        if drive_flow_m3s is not None:
+            s_new = s
         u_swept = -lb * (max(s_new, 0.0) - max(s, 0.0)) / dt
         s_prev, s = s, s_new
         # Pressures to step i + 1.
@@ -394,7 +406,10 @@ def simulate(
         base = p[0] + kp0 * (u_swept - q[0])
         d = pm - base
         se = s * s / (s + sm * s0) if s > 0 else 0.0
-        if se > 1e-13 and d != 0:
+        if drive_flow_m3s is not None:
+            qr = float(drive_flow_m3s[i])
+            dpc = d
+        elif se > 1e-13 and d != 0:
             inv_s2 = 1.0 / (cf * cf * se * se)
             gq = max(inv_s2 - inv_sc2, dr.RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2
             aa = 0.5 * RHO * gq
@@ -410,6 +425,8 @@ def simulate(
         out_mp[i] = p[0]
         out_s[i] = max(se, 0.0)
         out_q[i] = qr
+        if probe_x_m is not None:
+            out_probe[i] = (1 - ap) * p[jp] + ap * p[jp + 1]
     if LISTENER_M > 0:  # each source from its own distance and delay, abeam the middle
         t_s = np.arange(n) * dt
         mid = bore.length_m / 2
@@ -423,4 +440,7 @@ def simulate(
         radiated *= RHO / (4 * math.pi)
     else:
         radiated = RHO / (4 * math.pi) * np.gradient(out_flow, dt)
-    return {"radiated": radiated, "mouthpiece": out_mp, "reed": out_s, "flow": out_q}
+    out = {"radiated": radiated, "mouthpiece": out_mp, "reed": out_s, "flow": out_q}
+    if probe_x_m is not None:
+        out["probe"] = out_probe
+    return out

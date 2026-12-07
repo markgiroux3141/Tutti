@@ -62,3 +62,83 @@ def test_grothe_2014_intonation_and_impedance():
         )
         assert f.min() < 60 and f.max() > 2400  # the panel's span
         assert 1e6 <= m.min() and m.max() < 2e8  # the log axis 1e6 .. ~1.8e8
+
+
+def test_ishibashi_1985_reed_motion():
+    """Ishibashi & Idogawa 1985 Figs. 8 and 12 (docs/woodwind/BASSOON_REED_CORNERS_HANDOFF.md):
+    the G2 pulses one period apart, the flanks and the spectra as the text reads them."""
+    rows = _rows("ishibashi_1985_fig8_fig12.csv")
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["figure"], r["panel"], r["kind"].split("_")[0])].append(
+            (float(r["x"]), float(r["y"]), r["kind"])
+        )
+    for panel in ("G2_loud", "G2_soft"):
+        rise = by[("8", panel, "rise")]
+        pulses = sorted({k.split("_")[-1] for _x, _y, k in rise})
+        assert len(pulses) == 2
+        t50 = [
+            np.median([x for x, y, k in rise if k.endswith(p) and abs(y - 0.5) < 0.012])
+            for p in pulses
+        ]
+        period = abs(t50[1] - t50[0])
+        assert 1 / 100.0 < period * 1e-3 < 1 / 97.5  # G2 98 Hz, tuned 0..+2 Hz (p. 755)
+        for x, y, _k in rise + by[("8", panel, "fall")]:
+            assert -0.02 <= y <= 1.02 and 0.0 <= x <= 20.0
+        # the reed is open most of the period and shuts in a short pulse (p. 755, 3.3 (2))
+        upper = [y for _x, y, _k in by[("8", panel, "upper")]]
+        assert 0.1 < np.median(upper) < 0.4
+    for panel in ("C2_opening", "C2_pressure", "E2_opening", "E2_pressure"):
+        e = np.array([(x, y) for x, y, _k in by[("12", panel, "envelope")]])
+        assert e[:, 0].min() < 300 and e[:, 0].max() > 4500
+        assert e[:, 1].max() == 0.0 and e[:, 1].min() > -70  # the frames span ~69 dB
+    # the openings fall ~45 dB by 2-3 kHz (read off the figure: ~4.5 ticks), and faster than
+    # the pressures above 2 kHz at both notes
+    for note in ("C2", "E2"):
+        e = np.array([(x, y) for x, y, _k in by[("12", f"{note}_opening", "envelope")]])
+        assert -50 < np.mean(e[(e[:, 0] > 2000) & (e[:, 0] < 3000), 1]) < -40
+    for note in ("C2", "E2"):
+        o = np.array([(x, y) for x, y, _k in by[("12", f"{note}_opening", "envelope")]])
+        p = np.array([(x, y) for x, y, _k in by[("12", f"{note}_pressure", "envelope")]])
+        hi = lambda a: a[a[:, 0] > 2000, 1].mean()  # noqa: E731
+        assert hi(o) < hi(p) - 5
+
+
+def test_grothe_amengual_2019_reed_to_room():
+    """Grothe & Amengual Gari 2019 Fig. 3 (vector paths): all ten curves over 40 Hz-1.4 kHz, Bb1's
+    admittance dips at its resonances (~58 Hz first), and the reed-to-room transfer rising with
+    frequency (the paper: the low harmonics strongly attenuated)."""
+    by = defaultdict(list)
+    for r in _rows("grothe_2019_fig3.csv"):
+        by[(r["note"], r["quantity"], r["room"])].append((float(r["f_hz"]), float(r["db"])))
+    want = {(n, q, rm) for n in ("Bb1", "F3") for q in ("hsr", "hr") for rm in ("anechoic", "room")}
+    want |= {("Bb1", "hs_inv", "both"), ("F3", "hs_inv", "both")}
+    assert set(by) == want
+    for k, v in by.items():
+        f, db = np.array(sorted(v)).T
+        assert f.min() < 45 and f.max() > 1300, k
+        lo, hi = (0, 60) if k[1] == "hs_inv" else (-100, -40)
+        assert lo <= db.min() and db.max() <= hi, k
+    f, db = np.array(sorted(by[("Bb1", "hs_inv", "both")])).T
+    first_dip = f[(f > 45) & (f < 90)][np.argmin(db[(f > 45) & (f < 90)])]
+    assert 50 < first_dip < 62
+    f, db = np.array(sorted(by[("Bb1", "hsr", "anechoic")])).T
+    assert np.mean(db[(f > 900) & (f < 1400)]) - np.mean(db[(f > 80) & (f < 120)]) > 15
+
+
+def test_grothe_2014_fig5_17_spectra():
+    """Grothe 2014 Fig. 5.17: 41 notes Bb1-D5 in both panels, levels within -24..0 dB re each note's
+    strongest; the text (p. 113): the reed pressure's first harmonic is usually the strongest,
+    exceptions only below G2."""
+    by = defaultdict(dict)
+    for r in _rows("grothe_2014_fig5_17_spectra.csv"):
+        by[(r["panel"], int(r["midi"]))][int(r["harmonic"])] = float(r["db"])
+    for panel in ("reed", "sound"):
+        notes = sorted(m for p, m in by if p == panel)
+        assert notes == list(range(34, 75))
+        for m in notes:
+            lv = by[(panel, m)]
+            assert set(lv) <= set(range(1, 11))
+            assert -24.01 <= min(lv.values()) and max(lv.values()) > -0.6, (panel, m)
+    first = [by[("reed", m)].get(1, -99) > -0.6 for m in range(43, 75)]
+    assert np.mean(first) > 0.9
