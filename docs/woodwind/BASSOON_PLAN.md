@@ -1,0 +1,206 @@
+# The bassoon (2026-12-06; B0-B1 begun: the passive tube)
+
+A modern German (Heckel-system) bassoon on the oboe's engine (`double_reed.py`, the Rust double-reed loop), built
+the way the oboe ended up being built, with the oboe's lessons applied from the start. The sources are in
+`cache/woodwind/sources/bassoon/` (README per folder; the index is its README.md). The recordings are in
+`real instrument samples/` (`Iowa MIS bassoon/`, `Philharmonia bassoon/`, `TinySOL bassoon/`, `URMP bassoon/`, `Bach10 bassoon/`,
+`PHENICX-Anechoic bassoon/`, `TU Berlin anechoic Beethoven 8 bassoon/`, `RWC bassoon/`).
+
+## Status
+
+- 2026-12-06: sources gathered, plan written. Nothing built. The open decisions at the end are the user's.
+- 2026-12-06, later: the user fetched Fuks & Sundberg 1999 and Bach10. Sharp et al. 2003 has no open full text.
+- 2026-12-06, B0-B1 started (decision 1 = (a), the plan's defaults for 2-3): Petersen 2021 digitized
+  (`scripts/woodwind/digitize_petersen_2021.py` -> Fig. 2's peaks for 20 fingerings, Fig. 7's 32 holes and their
+  states in Bb1 / Bb2 / F3, Table II). `tutti/woodwind/bore_impedance.py` (oboe_design's impedance made general,
+  equal to it to 1e-12). `tutti/woodwind/bassoon.py`: the provisional bore, the 32 holes, Grothe's reed channel,
+  the key map and the first-register chart. The key map from the measured peaks plus Fig. 7: low C# 2000 mm, Eb
+  1743, F 1321 (clear); the Bb thumb also vents 1416 / 1426 (inferred: the only key pressed in Bb2 and in neither
+  Bb1 nor F3); F# (1388 / 1392), G# (1252 / 1273) and the C# thumb hole not separable (provisional).
+  `bassoon_design.py`: the fit of the provisional holes, Table II's chimneys (+-30 %) and the bocal / wing-top /
+  long-joint / bell radii to the peaks under 480 Hz -> `config/woodwind/bassoon.json`: **72 c rms -> 46 c** over
+  95 peaks. Bb1-G#2, B2, C3: 13-38 c. **Stuck at 75-100 c: A2, A#2, D3, D#3, F3**, with the wrong inharmonicity
+  (e.g. D#3's 2nd peak at 1.91 x f1 measured, 2.14 x in the model): a second round with more freedom moved them
+  little, so it is the hole model or the map, not the sizes. Options in "Open decisions" 6.
+- 2026-12-06, B2 (the user chose 6(a): on with this tube). `tutti/woodwind/bassoon_reed.py`: Grothe's reed
+  with its stiffening blades (S = S0 (1 - dp/pM)^1.47, Fig. 4.13), plain Bernoulli (his Sec. 4.1: no recovery), the
+  engine's tube loop kept beside double_reed.py (equal to it at gamma 1, tested). `embouchure(F_lip)`: Tables
+  4.1-4.2 at the lip 10.75 mm, the resonance from Grothe 2012 Fig. 4 (1.8 kHz, Q 5.6 under a lip). Quasi-static:
+  Table 3.2's saturation (2.41 vs 2.4 kPa) and maximum flow (0.348 vs 0.35 l/s) from the opening alone. **The
+  closing is gradual** (half open -> shut ~0.25 ms; no recovery fold, so no snap). On Shimizu's cone the bare reed
+  and a light lip (1 N) give his order with hysteresis (B♭1 with 2-3 pulses a period, then B♭2 on a rise), the
+  closed share in Grothe's 0.1-0.45. Off: thresholds 3-4 kPa (2.1), B♭1 45-70 c sharp (+30), the octave falling
+  back at 2-3 kPa (7.2), no wolf, and tighter lips start the twelfth instead of B♭1 (the cone's upper peaks stand
+  5-8 dB taller). Details: reports/woodwind/bassoon/reed/README.md. Options in "Open decisions" 7.
+
+## What the oboe taught, and what it means here
+
+| The oboe's lesson | Where it came from | For the bassoon |
+|---|---|---|
+| A measured tube from incomplete data plays stretched and out of tune. The cure was a design fit on input impedance. | The Strasser was 42 c rms off and warbled. The designed oboe was 9.9 c rms with no warble (WOODWIND_PLAN.md, "The designed oboe"). | Same method (`oboe_design.design`'s least-squares fit on `input_impedance`). The bassoon is better placed: Petersen 2021 measured the **impedance of every first-register fingering**, so the fit can aim at measured peaks, not only at the notes. |
+| The reed's channel belongs to the bore. A volume lump at the staple stretched the resonances. | The oboe's second round: Almeida 2007 Fig. 14. | Grothe's measured reed channel (thesis p. 62, Fig. 4.4: 14.4 x 1.6 mm at the tip to 5.3 x 5.3 mm at 55 mm) goes in the bore from the start. The reed's remaining give is a lump, with a measured target: Veq 1.9 cm^3, about 2.3 x the reed's volume (thesis Secs. 2.4.2, 5.3.4). |
+| Inharmonic first resonances make the low notes warble. | Dalmont & Gilbert 2023; the Strasser's Bb3 / B3. | The bassoon's low notes lean on up to 7 near-harmonic peaks (Grothe 2015 Fig. 5). Petersen 2021 shows the stopband below ~500 Hz. Harmonicity is a fit target from the first round (Grothe thesis Sec. 2.4.3, the harmonicity map). |
+| The reed's closing was the unsolved fault: it slams shut, and the tone came out bright. This was found late, after 981 runs. | OBOE_REED_RESPONSE_PLAN.md, the hand of God. | **Check the closing first, before any tuning.** The bassoon has what the oboe never had: the reed's opening and pressure measured together during playing (Shimizu 1989, Bb1). It also has the closed share of each period (0.1-0.45 of it) and the closed episode's pressures (mean -12 to -2 kPa, min -24 to -5) across the range (Grothe 2015 Table 1). |
+| The dynamic is the reed's opening under the lips, not the breath (the lip law). | OBOE_DYNAMICS_PLAN.md; the user: "sounds like an oboe". | The lip law from day one. Here it is **measured**: slit 1.4 mm (no lip) down to 0.2 mm, fr 1.4 -> 1.8 kHz as the lip tightens, piano taking ~40 % more lip force than forte, lip force per note at p and f (Grothe 2012 Fig. 5, Grothe 2015 Fig. 3). |
+| Per-note embouchures found by a playability search are fragile. Holding them while tuning is what converged. | The designed oboe, first session. | Measured lip forces per note make a prior. `most_secure`'s search stays, but runs around the measured lips, and the embouchures are held while the tube is fitted. |
+| The tube was right, and the reed was the fault. Proved by forcing Iowa's reed opening into the model. | reports/woodwind/oboe/god/ | The same test, sooner, against Shimizu's measured opening and Grothe's measured reed pressure. |
+| Brightness is judged on whole notes, against Iowa's bands, loudness-matched. | describe.py / audit.py | Direct targets: formants F1 540 +- 110 Hz, F2 1.2 kHz, F3 1.9, F4 3.1 (Grothe 2015). Petersen 2021 and Grothe Sec. 5.4 put the 500 Hz formant at the open-hole lattice's cutoff (the tube), not the reed. Above ~2.2 kHz the closed long chimneys suppress radiation. **The tone's darkness is the tube's job here, and it can be checked passively.** |
+| Iowa recordings carry vibrato. | | The Iowa bassoon is played with vibrato. Use TinySOL / Philharmonia / RWC for steady-tone measures, and Iowa for levels. |
+
+## The parts and their sources
+
+| Part | Best source | What it gives | Gap and fallback |
+|---|---|---|---|
+| Bore | Petersen 2021 Table II (Heckel) | The bore radius under 10 holes, 6.1 mm at 544 mm to 12.6 mm at 1426 mm from the bocal input. Overall: 4 -> 40 mm over ~2.5 m. Diameter gradient ~1/70 (Grothe p. 1). | **No full profile is published.** Fallback: a provisional profile through those anchors, then the design fit against Petersen's measured impedances (decision 1). |
+| Bocal | Grothe Fig. 2.14 | Straight bocal, r 2.1 -> 4.4 mm over 328 mm. Heckel CD0 ~5 mm shorter than CC1 (Grothe 2015). Bend centreline ranges (Grundmann patent). | Taper shape; the whisper-key pip's place and size (Yamaha: a thin tube into the bocal's centre, near the cork). Provisional. |
+| Tone holes | Petersen Table II; Ernoult & Grothe 2023 Table I (named, French); Graz seminar (29 diameters, no places) | 10 Heckel holes with radii and chimneys (3-31 mm). 9 named French holes (chimneys up to 45.5 mm). Finger holes 4-9 mm wide, 14-37 mm long (Wolf patent). | ~20 holes' positions, the obliqueness, pads and lifts. Fallback: placed by the design fit within a hand's reach, as the oboe's. Petersen Figs. 6-7 can be digitized for more positions. |
+| Long chimneys | Ernoult & Grothe 2023; Grothe & Ernoult 2022; Petersen 2021 | A closed chimney's own resonance (1.8-3.7 kHz) and its suppression of radiation above ~2.2 kHz | The engine treats a closed hole as a volume, which can't resonate. A distributed chimney behind a switch (B1), if the passive check needs it. |
+| Keywork | WFG charts (`instrument/wfg/`, parseable); IDRS Heckel key picture; Ewell 2011 | Every note's fingering Bb1 upward. Whisper key held E2-G#3; half-hole for F#3-G#3; flick keys (A4 and Bb4 use the A key) | No key-to-hole table. Inferred and checked on input impedance, as the oboe's (first-open hole a semitone up). |
+| Reed, quasi-static | Grothe thesis Table 3.2, Grothe 2015 Table 1 | h0 1 mm, w 14 mm, pM 7.1-9.5 (7.4 +- 1.8) kPa, Ks 0.85-1.6e9 Pa/m^2, qA 0.6-0.9e-3 m^3/s | One synthetic reed (Selmer 270M); cane reeds are stiffer-resonant (Almeida's 2.4 / 2.7 kHz dry, quoted by Grothe 2012). |
+| Reed, dynamic | Grothe Table 3.2 (fr 1306 Hz, Qr 4.3); Grothe 2012 (fr 1.4-1.8 kHz with the lip); Shimizu 1989 (opening + pressure waveforms) | The resonance and damping with and without lips. The closing as measured. | Qr is a rough estimate (x/÷ 2, thesis p. 51). |
+| Player's breath | Fuks & Sundberg 1996 Table A7 = 1999 Table VIII (Bn1, Fox) | Mouth pressure per note, pp / mp / mf / ff, Bb1-Bb4: e.g. Bb1 1.3 / 1.5 / 1.8 / 2.5, F4 3.2 / 3.7 / 4.7 / 6.4 kPa. Sustained tones up to 8.8 kPa (1999 Figs. 7a-f, to digitize). | Bn2's mp row is a copy error, repeated in the 1999 print; use Bn1. Above Bb4: Grothe 2015 (4.5-9 kPa for A3-D5). |
+| Player's lips | Grothe 2012 Fig. 5, Grothe 2015 Fig. 3 | Lip force per note at p / f on five bassoons, 0-7 N | Lips from an artificial mouth, not players. Players use an overbite (Grothe 2012). |
+| Vibrato | Fuks & Sundberg 1996 Fig. 6; Fuks thesis | Pressure swing 1.5-3 cm H2O; intense 10-20 | Rate: none measured. Provisional (or from Iowa's vibrato, as a principle). |
+| Attack, tonguing, flicking | Fuks & Sundberg Figs. 7-8 (oboe / clarinet only) | The oboe's overshoot, provisional for the bassoon | Nothing measured on the bassoon. Flicking's acoustics are a probe (B4). |
+| Radiation | Grothe & Kob 2019 data (3D, F3, CC BY); Ackermann 2024; Patynen & Lokki 2010 | Directivity | The engine listens at 1 m abeam; enough until the room arrives. |
+| References | Iowa (vibrato), TinySOL, Philharmonia, RWC, URMP and Bach10 (phrases; Bach10's 10 chorales: 557 annotated notes, D2-D4), PHENICX / TU Berlin (anechoic orchestral parts) | Levels per dynamic, bands, transitions | |
+| Repertoire | Mozart K. 191 (Mutopia #686, public domain LilyPond, range Bb1-Bb4); Tchaikovsky 6 I bars 1-12 and 160 (the pppppp), IV 28-46; Beethoven 9 IV 117-140, 6 III 96-132 | Solo and orchestral tests | K. 191 is not MusicXML yet (decision 4). |
+
+## The ladder
+
+Each step is judged against its own reality, then carried forward. Probes and switches until the user's ear;
+nothing becomes a default unheard.
+
+- **B0. The data.**
+  - Digitize into `data/datasheets/` with provenance sidecars: Petersen Fig. 2 (impedance, 20 fingerings) and
+    Figs. 6-7 (hole positions), Grothe thesis Fig. 2.14 (B♭1 / F3 / F4 impedance) and Fig. 4.4 (the reed channel),
+    Grothe 2012 Fig. 5 and Grothe 2015 Fig. 3 (breath and lip force per note), Shimizu 1989 (the opening and
+    pressure waveforms).
+  - Parse the WFG charts into a chart table.
+  - Run the reference measures (`core.reference`'s tone measure: levels, bands, h1, the formant) on TinySOL /
+    Philharmonia / Iowa, Bb1-D5.
+  - Recalibrate `describe.py` / `audit.py` on the bassoon's references: their thresholds were set on the clarinet
+    and oboe, whose lowest notes are ~150 Hz against the bassoon's 58.
+- **B1. The tube, passive.**
+  - A provisional Heckel bore through Petersen's anchors and Grothe's bocal (each point sourced or tagged
+    `provisional`). Petersen's 10 holes measured; the rest placed provisionally.
+  - `input_impedance` (generalised from `oboe_design`) against Petersen's 20 fingerings and Grothe's three. This
+    first cut is expected to be off; the measure is the peaks' cents and the stopband / passband / rejection bands.
+  - Then the design fit, aimed at the measured peaks, the notes plus the reed's pull, and harmonicity. Limits keep a
+    bassoon: radii near the anchors, holes within reach, no hole wider than the bore.
+  - The long closed chimneys as distributed side tubes behind a switch, if the band above 2.2 kHz needs them.
+- **B2. The reed alone.**
+  - `double_reed.py` with Grothe's parameters (h0 1 mm, w 14 mm, pM 7.4 kPa, Ks from Table 3.2, fr 1306 Hz, Qr 4.3)
+    and his channel.
+  - Quasi-static: against Table 3.2's measured h(p) and q(p).
+  - Dynamic: on Shimizu's 2520 mm cone (4 -> 40 mm, measured thresholds 2.1 kPa, wolf 3.9-5.3 kPa, register jumps
+    at 7.6 / 7.2 kPa), the closed share, and the opening waveform.
+  - **The closing is judged here.** The oboe's closure options (the measured closure switch, the viscous slit) are
+    tried here if the model slams.
+- **B3. The reed on the tube.**
+  - Every note at pp / mf / ff with Bn1's breath and Grothe's lips as the embouchure prior (`most_secure` around
+    it, held while the tube refits).
+  - Checks: pitch (Grothe's musicians' intonation per note as the tendency), the closed share and reed-pressure
+    rms against Grothe 2015, the formants and bands against TinySOL / Philharmonia, whole notes by the describer.
+  - The hand of God with Shimizu's opening if the tone is off.
+- **B4. The keys.**
+  - The chart's fingerings, the key-to-hole map inferred and checked on impedance.
+  - The whisper key and the bocal's pip: the pip as a small vent on the bocal, with its size and place provisional
+    and swept for the low register's stability.
+  - The half-hole.
+  - The flick keys as momentary vents at the attack: a probe of what they do on A3-D4 slurs.
+- **B5. The player.**
+  - Bn1's breath (log-frequency interpolation, as Ob1's).
+  - The lip law (the dynamic as the opening, with the lip force's measured direction).
+  - The oboe's attack overshoot (provisional).
+  - Vibrato at Fuks's pressure swing.
+  - The whisper-key and flick rules from the chart.
+- **B6. Listening files.** Invented phrases that isolate symptoms:
+  - Bb1-F2 held at pp / mf / ff;
+  - swells;
+  - tenor-register slurs with and without flicks;
+  - the half-hole octaves.
+  - Screened by the describer, loudness-matched, then the ear.
+- **B7. Repertoire.** K. 191's first movement, and Tchaikovsky 6's opening and pppppp bars, then the user's ear.
+
+**Cost.** The grid is 96 kHz at 4 mm (`air.py`). A ~2.6 m bassoon is ~640 cells against the oboe's ~165, about 4x
+per sample. The Python reference is roughly 14x slower than real time, so render through the Rust loop from B2
+(`reed_rust`); measure the rate before estimating any sweep. The design fit's caches are keyed on `air.py` /
+`double_reed.py` bytes: a bassoon module beside them (`bassoon.py`, `bassoon_design.py`) keys its own and leaves
+the oboe's alone. Engine changes (the distributed chimney, the pip) go behind switches, batched.
+
+## Open decisions (the user's)
+
+1. **The bore.**
+   - (a) Recommended, can start now: a provisional profile through Petersen's 10 anchors and Grothe's bocal, then the
+     design fit to Petersen's measured impedances. This is replicate-then-relax with a better reference than the
+     oboe had.
+   - (b) Also ask for the measured geometry: Petersen / H.-Turcotte (the Montréal Heckel database), Grothe (the Wolf
+     S2000).
+   - (c) Fetch Sharp et al. 2003 (crook profiles).
+   - (b) and (c) can run beside (a).
+2. **The range.** Bb1-D5 first (Iowa's and Grothe's range; K. 191 needs Bb1-Bb4, Tchaikovsky 6 reaches C#5), the
+   top later.
+3. **The reed.** Grothe's measured synthetic reed (all the reed data is on it) as the first reed. A cane reed (fr
+   ~2.4-2.7 kHz dry) as a variant only if the ear asks.
+4. **K. 191 as MusicXML.** Convert Mutopia's public-domain LilyPond source (`python-ly` or LilyPond's
+   `musicxml` export: a tool install), or transcribe the solo part by hand into the score format. The Tchaikovsky /
+   Beethoven solos are usable now.
+5. **The whisper-key pip.** Its size and place are not published anywhere found. Sweep within a physical range
+   (a vent of ~1 mm, provisional), or have the user measure one.
+
+6. **The five stuck fingerings (B1, 2026-12-06).**
+   - (a) Recommended: go on to B2 (the reed alone) with this tube. The reed's pull and the player move the played
+     pitch more than 50 c anyway, and B3 will show whether these notes play badly.
+   - (b) Distributed oblique chimneys: each hole a side tube with its own resonance, in `bore_impedance` first (a
+     cheap check, no engine change), then behind a switch in the engine if it helps.
+   - (c) Ask Petersen / H.-Turcotte for the Heckel's measured geometry (decision 1b), which would settle the bore
+     and the holes at once.
+   - **Chosen: (a)** (the user, 2026-12-06).
+7. **After the reed alone (B2, 2026-12-06).**
+   - (a) Recommended: B3, the reed on the bassoon, every note at pp / mf / ff with Bn1's breath and Grothe's lip
+     forces. That needs his 2015 Fig. 3 (lip force per note) digitized. The bassoon's open-hole lattice shapes the
+     upper peaks unlike the cone, and Grothe 2015 gives direct targets there (the reed-pressure rms, the flow, the
+     closed share per note). The cone's faults are kept as watch items.
+   - (b) First chase the cone's faults: the sharp B♭1 and the late octave. Candidates: the reed's pumped volume
+     (Grothe's Veq 1.9 cm³ against our ~0.5 cm³ from Sr) and the residual leak (his Eq. 4.29). Each would be checked
+     against Shimizu again.
+   - (c) Port the reed loop to Rust now (the Python loop runs at ~5x real time with no holes and slower with them;
+     B3's note grid will want it). The reeds' Rust port was approved 2026-12-02, but this is a new reed law.
+
+## For the user to fetch
+
+Most useful first; each URL alone. Save into the folder named.
+
+Fetched by the user 2026-12-06: Fuks & Sundberg 1999 (it repeats Bn2's error, so Bn1 stays the player) and
+Bach10 (`real instrument samples/Bach10 bassoon/`). Sharp, Wright & Ring 2003 has no full text at Open Research
+Online (its record says "none"). Only the publisher has it, paywalled; fetch it only if the bocal's profile turns
+out to matter:
+
+```
+http://www.ingentaconnect.com/content/dav/aaua/2003/00000089/00000001/art00016
+```
+
+1. Dalmont, Curtit & Yahaya 2012, JASA, the bassoon crook's bore reconstructed -> `.../bassoon/instrument/`
+
+```
+https://doi.org/10.1121/1.3651793
+```
+
+2. A. E. Brown's Institute of Acoustics bassoon papers (impedance, intonation; may hold bore data). The archive has
+   moved to pub.ioa.org.uk; the old link is in `instrument/README.md`.
+3. Almeida's 2006 thesis (his bassoon-reed measurements), Grothe & Amengual 2019 (Acta Acustica 105, reed-to-room
+   transfer functions), Ollivier et al. 2004: links in `physics/README.md`.
+
+## Rules
+
+As the oboe's:
+- Every value sourced or tagged (`design: optimized (...)`, `provisional: model knowledge (...)`).
+- Replicate, then relax: the reference stays.
+- Judge whole notes against Iowa / TinySOL / Philharmonia, loudness-matched at -20 LUFS.
+- Probes and switches until the ear; new physics behind switches defaulting to today's, Rust checked against
+  Python.
+- Targeted tests only.
+- Listening files short and isolating.
+- Report progress and flag diminishing returns.
+- Commit only when the user says.

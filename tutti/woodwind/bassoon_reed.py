@@ -1,0 +1,332 @@
+"""The bassoon's double reed (docs/woodwind/BASSOON_PLAN.md B2): Grothe's measured synthetic reed
+(Selmer 270M) with its stiffening blades, on the double-reed engine's tube.
+
+Grothe, "Experimental investigation of bassoon acoustics" (TU Dresden thesis, 2014):
+
+- **The opening**, Fig. 4.13, model (c), the best of three fits to the reed's measured intake area
+  under steady pressure: S = S0 (1 - dp / pM)^gamma, S0 8.44 mm^2, pM 9.5 kPa, gamma 1.47. The
+  blades stiffen as they close ("the progressive characteristics of a reed-blade equivalent spring",
+  p. 75); this, not the flow's losses, shapes the reed's flow curve (Sec. 4.2.3).
+- **The flow**: Bernoulli through the intake, q = S sqrt(2 dp / rho). Grothe's global flow parameter
+  (the vena contracta and the duct's losses lumped) is ~1 (0.8-1.2, Sec. 4.2.3), and a pressure
+  recovery in the channel "does not significantly change" the curve (Sec. 4.1, finding 2), so the
+  oboe's staple recovery (``double_reed.C_P``) is off here. Table 3.2's flow readings follow from
+  the opening alone: the saturation at dp / pM = 1 / (1 + 2 gamma) = 0.253 (2.40 kPa; measured 2.4)
+  and qmax = S0 0.747^gamma sqrt(2 x 2400 / rho) = 0.346 l/s (measured 0.35).
+- **The dynamics**, Table 3.2: fr 1306 Hz, Qr 4.3 (the reed's admittance peak), and the blades'
+  surface Sr 26 mm^2 ("rough estimates, ... greater (Sr) or smaller (Qr) by factor 2", p. 50). The
+  blades' pumped flow is dV = 2 Sr dx with dS = -(4/3) w dx (S = 2/3 w h, h = h0 - 2x), a swept
+  length 3 Sr / (2 w) = 2.79 mm at w 14 mm.
+
+In the engine's terms the reed is ``double_reed``'s oscillator in area, its spring made nonlinear:
+S'' + g S' = -(w_r^2 / k) (dp_c - pM (1 - (S / S0)^(1 / gamma))), k = pM / (gamma S0) so that the
+small swing at rest resonates at fr; the static law is then Grothe's. The blades meeting are the
+engine's stiff contact. ``simulate`` is ``double_reed.simulate``'s tube update line for line (kept
+here, so the oboe's caches, keyed on double_reed.py's bytes, stay valid); with gamma 1 and the
+oboe's recovery it gives ``double_reed.simulate``'s output (tests/woodwind/test_bassoon_reed.py).
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import numpy as np
+
+from tutti.woodwind import double_reed as dr
+from tutti.woodwind.air import (
+    COURANT,
+    FS_SIM,
+    HOLE_INNER_CORR,
+    HOLE_LOSS,
+    HOLE_OUTER_CORR,
+    LISTENER_M,
+    LOSS_CORNERS_HZ,
+    LOSS_REF_RADIUS_M,
+    RHO,
+    Bore,
+    C,
+    Controls,
+    loss_terms,
+)
+
+GROTHE_S0_M2 = 8.44e-6  # Fig. 4.13 model (c)
+GROTHE_PM_PA = 9.5e3  # Fig. 4.13 model (c); Table 3.2's optical reading too
+GROTHE_GAMMA = 1.47  # Fig. 4.13 model (c)
+GROTHE_FR_HZ = 1306.0  # Table 3.2
+GROTHE_QR = 4.3  # Table 3.2
+GROTHE_SR_M2 = 26e-6  # Table 3.2 (rough, x 2)
+GROTHE_W_M = 14e-3  # Table 3.1 / 3.2: the channel's width at the tip
+
+
+@dataclass(frozen=True)
+class BassoonReed:
+    """The reed under the lips. Defaults: Grothe's reed as measured (no lips: Table 3.2 and
+    Fig. 4.13 were taken without a lip force; the lips' effect is B3's embouchure)."""
+
+    s0_m2: float = GROTHE_S0_M2
+    p_m_pa: float = GROTHE_PM_PA
+    gamma: float = GROTHE_GAMMA
+    f_hz: float = GROTHE_FR_HZ
+    q: float = GROTHE_QR
+    swept_length_m: float = 1.5 * GROTHE_SR_M2 / GROTHE_W_M
+    smooth_s: float = 0.0  # double_reed's closure smoothing (x S0); 0: Grothe's area as is
+    inv_sc2: float = 0.0  # double_reed's recovery C_P / S_c^2 (Grothe: none)
+    volume_m3: float = 0.0  # a lumped volume at the first node (the channel is in the bore)
+
+    @property
+    def k_pa_m2(self) -> float:
+        """The spring's scale: the small swing at rest resonates at f_hz."""
+        return self.p_m_pa / (self.gamma * self.s0_m2)
+
+    @property
+    def damping_s(self) -> float:
+        return 2 * math.pi * self.f_hz / self.q
+
+    def static_area(self, dp_pa: np.ndarray) -> np.ndarray:
+        """Grothe's S(dp): the intake's area under a steady pressure difference."""
+        x = np.clip(1 - np.asarray(dp_pa, float) / self.p_m_pa, 0.0, None)
+        return self.s0_m2 * x**self.gamma
+
+    def static_flow(self, dp_pa: np.ndarray) -> np.ndarray:
+        """Bernoulli through it (m^3/s)."""
+        dp = np.asarray(dp_pa, float)
+        return self.static_area(dp) * np.sqrt(2 * np.clip(dp, 0.0, None) / RHO)
+
+
+# Grothe 2014 Tables 4.1-4.2 (p. 90): the reed's flow parameters under a lip, regressed on the
+# pressure difference dp (kPa) and the lip force Fl (N) at five lip positions (mm from the tip):
+# qA = a0 + a1 dp + a2 Fl + a3 1e-3 dp^2 + a4 Fl^2 (l/s), pM likewise (kPa), for his Eq. 4.28,
+# q = qA (1 - dp / pM)^(3/2) (dp / pM)^(1/2): this reed's law at gamma 3/2,
+# S0 = qA / sqrt(2 pM / rho).
+LIP_POS_MM = (7.0, 8.25, 9.5, 10.75, 12.0)
+QA_COEF = ((1.633, -0.032, -0.734, -0.336, 0.081), (1.667, -0.026, -0.639, -0.583, 0.064),
+           (1.591, -0.022, -0.462, -0.316, 0.035), (1.588, -0.019, -0.383, -0.236, 0.025),
+           (1.558, -0.017, -0.301, 0.012, 0.017))  # fmt: skip
+PM_COEF = ((13.245, -0.197, -3.469, 0.923, 0.259), (12.696, -0.192, -2.402, 3.151, 0.073),
+           (12.325, -0.148, -1.801, 2.314, 0.045), (12.284, -0.131, -1.483, 2.561, 0.037),
+           (12.189, -0.097, -1.333, 1.115, 0.053))  # fmt: skip
+GROTHE_LIP_POS_MM = 10.75  # Grothe 2012 / 2015: "an intermediate value for the ... lower lip"
+# Grothe 2012 (Acoustics 2012 Nantes) Fig. 4: the lipped reed's resonance and quality factor against
+# its initial slit height h (mm; the lip at 10.75 mm), increasing-pressure markers, read by eye from
+# the 300-dpi page (Claude, 2026-12-06; +-0.02 kHz, +-0.3).
+FIG4_H_MM = (0.27, 0.35, 0.53, 0.65, 0.77, 0.92, 1.03, 1.17, 1.33)
+FIG4_FR_KHZ = (1.79, 1.80, 1.83, 1.84, 1.82, 1.79, 1.73, 1.61, 1.40)
+FIG4_QR = (5.45, 5.6, 5.6, 5.6, 5.55, 6.3, 6.9, 9.0, 10.1)
+
+
+def _regress(coef: tuple, fl_n: float, dp_kpa: float) -> float:
+    a0, a1, a2, a3, a4 = coef
+    return a0 + a1 * dp_kpa + a2 * fl_n + a3 * 1e-3 * dp_kpa**2 + a4 * fl_n**2
+
+
+def embouchure(
+    lip_force_n: float, lip_pos_mm: float = GROTHE_LIP_POS_MM, at_dp_pa: float = 0.0, **kw
+) -> BassoonReed:
+    """Grothe's reed under a lip (Tables 4.1-4.2, linear between his lip positions), its rest
+    opening and closing pressure read at ``at_dp_pa`` (0: the reed at rest under the lip, a
+    reduction of his pressure-dependent fit; the fit spans lip forces ~1-6 N, Fig. 4.22c). gamma
+    3/2 (his Eq. 4.28); the resonance and quality factor from Grothe 2012 Fig. 4 at the slit
+    height h = S0 / (2/3 w), unless given in ``kw``."""
+    xs = LIP_POS_MM
+    k = int(np.clip(np.searchsorted(xs, lip_pos_mm) - 1, 0, len(xs) - 2))
+    a = (lip_pos_mm - xs[k]) / (xs[k + 1] - xs[k])
+    dp = at_dp_pa / 1e3
+
+    def at(table):
+        return (1 - a) * _regress(table[k], lip_force_n, dp) + a * _regress(
+            table[k + 1], lip_force_n, dp
+        )
+
+    qa = at(QA_COEF) * 1e-3
+    pm = at(PM_COEF) * 1e3
+    if qa <= 0 or pm <= 0:
+        raise ValueError(f"lip force {lip_force_n} N is outside Grothe's fit")
+    s0 = qa / math.sqrt(2 * pm / RHO)
+    h_mm = 1.5 * s0 / GROTHE_W_M * 1e3
+    kw.setdefault("f_hz", float(np.interp(h_mm, FIG4_H_MM, FIG4_FR_KHZ)) * 1e3)
+    kw.setdefault("q", float(np.interp(h_mm, FIG4_H_MM, FIG4_QR)))
+    return BassoonReed(s0_m2=s0, p_m_pa=pm, gamma=1.5, **kw)
+
+
+def _elastic(s: float, s0: float, inv_gamma: float) -> float:
+    """1 - sgn(s) |s / s0|^(1 / gamma): the spring's pressure / pM (linear for gamma 1)."""
+    if inv_gamma == 1.0:
+        return 1.0 - s / s0
+    r = abs(s) / s0
+    return 1.0 - math.copysign(r**inv_gamma, s) if r > 0 else 1.0
+
+
+def simulate(bore: Bore, ctl: Controls, reed: BassoonReed) -> dict[str, np.ndarray]:
+    """Runs the instrument (``double_reed.simulate``'s tube; this reed). Returns 'radiated' (Pa at
+    1 m), 'mouthpiece' (Pa at the first node), 'reed' (the intake's area, m^2) and 'flow' (m^3/s),
+    at FS_SIM."""
+    dt = 1.0 / FS_SIM
+    dx = C * dt / COURANT
+    n_cells = int(bore.length_m / dx)
+    extra = bore.length_m - n_cells * dx
+    nn = n_cells + 1
+    x_node = np.arange(nn) * dx
+    r_node = bore.radius(x_node)
+    r_half = bore.radius(x_node[:-1] + dx / 2)
+    s_node = math.pi * r_node**2
+    s_half = math.pi * r_half**2
+    vol = s_node * dx
+    vol[0] /= 2
+    vol[-1] /= 2
+    vol[0] += reed.volume_m3
+    nh = len(bore.hole_x_m)
+    b = np.asarray(bore.hole_b_m, float)
+    t = np.asarray(bore.hole_t_m, float)
+    hole_s = math.pi * b * b
+    pos = np.asarray(bore.hole_x_m, float) / dx
+    j = np.floor(pos).astype(int)
+    a = pos - j
+    if np.any(j < 1) or np.any(j + 1 > n_cells - 1):
+        raise ValueError(f"holes must sit inside the bore: {bore.hole_x_m}")
+    w_hole = np.zeros((nn, nh))
+    w_hole[j, np.arange(nh)] += 1 - a
+    w_hole[j + 1, np.arange(nh)] += a
+    vol += w_hole @ (hole_s * t)
+    kp = dt * RHO * C * C / vol
+    kp_in = kp[1:-1]
+    w_inj = kp[:, None] * w_hole
+    w_t = np.ascontiguousarray(w_hole.T)
+    ah = np.maximum(
+        np.asarray(ctl.hole_area_m2, float).reshape(-1, nh) if nh else np.ones((1, 0)), 1e-14
+    )
+    l_in = RHO * (t + HOLE_INNER_CORR * b) / hole_s
+    l_out = RHO * HOLE_OUTER_CORR * b / ah
+    k_hole = HOLE_LOSS * RHO / (2 * ah * ah)
+    g_rad = 1.0 / (ah / (RHO * C) + dt / l_out)
+    visc = bool(dr.HOLE_VISCOUS) and nh > 0
+    if visc:
+        r0_h, rk_h = dr.hole_loss_terms(l_in, b)
+        r_visc = r0_h + rk_h.sum(axis=0)
+        km_h = np.array([[1 - math.exp(-2 * math.pi * fk * dt)] for fk in LOSS_CORNERS_HZ])
+        mh = np.zeros((len(LOSS_CORNERS_HZ), nh))
+    z_half = RHO * C / s_half
+    scale = LOSS_REF_RADIUS_M / r_half
+    alpha0, alpha_k = loss_terms()
+    a0 = COURANT * alpha0 * dx * scale
+    c0 = (1 - a0) / (1 + a0)
+    c1 = COURANT / (z_half * (1 + a0))
+    km = np.array([[1 - math.exp(-2 * math.pi * fk * dt)] for fk in LOSS_CORNERS_HZ])
+    c2 = 2 * COURANT * dx * alpha_k[:, None] * scale[None, :] / (1 + a0)[None, :]
+    r_end = float(r_node[-1])
+    s_end = math.pi * r_end**2
+    l_bell = RHO * (0.61 * r_end + extra) / s_end
+    r_bell = RHO * C / s_end
+    beta = dt / (2 * l_bell)
+    kpn = kp[-1]
+    den_n = 1 + kpn * beta / 2 + kpn / r_bell
+    # The reed.
+    w2 = (2 * math.pi * reed.f_hz) ** 2
+    k_r = reed.k_pa_m2
+    s0, pm_r = reed.s0_m2, reed.p_m_pa
+    inv_gamma = 1.0 / reed.gamma
+    g_reed = reed.damping_s
+    w2_c = dr.CONTACT_STIFFNESS * w2
+    g_c = 2 * math.sqrt(w2_c)
+    sm = reed.smooth_s
+    inv_sc2 = reed.inv_sc2
+    lb = reed.swept_length_m
+    kp0 = float(kp[0])
+
+    n = ctl.mouth_pa.size
+    p = np.zeros(nn)
+    q = np.zeros(nn - 1)
+    m = np.zeros((len(LOSS_CORNERS_HZ), nn - 1))
+    u = np.zeros(nh)
+    phi_o = np.zeros(nh)
+    u_hist = np.zeros((n, nh))
+    bell_hist = np.zeros(n)
+    u_bell = 0.0
+    s = s_prev = s0
+    dpc = 0.0
+    out_flow = np.zeros(n)
+    out_mp = np.zeros(n)
+    out_s = np.zeros(n)
+    out_q = np.zeros(n)
+    pm_arr, tongue_arr = ctl.mouth_pa, ctl.tongue
+    one_row = ah.shape[0] == 1
+    for i in range(n):
+        ih = 0 if one_row else i
+        dq = q - m
+        m += km * dq
+        q *= c0
+        q -= c1 * (p[1:] - p[:-1])
+        q -= (c2 * dq).sum(axis=0)
+        if nh:
+            ph = w_t @ p
+            lo = l_out[ih]
+            gr = g_rad[ih]
+            if visc:
+                u = (l_in * u / dt + ph + gr * phi_o / lo + (rk_h * mh).sum(axis=0)) / (
+                    l_in / dt + k_hole[ih] * np.abs(u) + gr + r_visc
+                )
+                mh += km_h * (u - mh)
+            else:
+                u = (l_in * u / dt + ph + gr * phi_o / lo) / (
+                    l_in / dt + k_hole[ih] * np.abs(u) + gr
+                )
+            phi_o += dt * gr * (u - phi_o / lo)
+        # The reed, from the constriction's pressure difference at step i.
+        pm = pm_arr[i]
+        tg = tongue_arr[i]
+        force = -(w2 / k_r) * (dpc - pm_r * _elastic(s, s0, inv_gamma))
+        g = g_reed
+        if s < 0:
+            force -= w2_c * s
+            g += g_c
+        if tg > 0:
+            force -= tg * w2_c * s
+            g += tg * g_c
+        hg = 0.5 * g * dt
+        s_new = (2 * s - (1 - hg) * s_prev + dt * dt * force) / (1 + hg)
+        u_swept = -lb * (max(s_new, 0.0) - max(s, 0.0)) / dt
+        s_prev, s = s, s_new
+        # Pressures to step i + 1.
+        p[1:-1] -= kp_in * (q[1:] - q[:-1])
+        if nh:
+            p -= w_inj @ u
+        pn0 = p[-1]
+        pn1 = (pn0 + kpn * (q[-1] - u_bell - beta * pn0 / 2)) / den_n
+        u_bell_new = u_bell + beta * (pn0 + pn1)
+        bell_out = 0.5 * (u_bell + u_bell_new) + pn1 / r_bell
+        u_bell = u_bell_new
+        p[-1] = pn1
+        # The first node with the reed's flow, implicit: p0' = base + kp0 q.
+        base = p[0] + kp0 * (u_swept - q[0])
+        d = pm - base
+        se = s * s / (s + sm * s0) if s > 0 else 0.0
+        if se > 1e-13 and d != 0:
+            inv_s2 = 1.0 / (se * se)
+            gq = max(inv_s2 - inv_sc2, dr.RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2
+            aa = 0.5 * RHO * gq
+            qr = math.copysign(2 * abs(d) / (kp0 + math.sqrt(kp0 * kp0 + 4 * aa * abs(d))), d)
+            dpc = 0.5 * RHO * qr * abs(qr) * inv_s2
+        else:
+            qr = 0.0
+            dpc = d
+        p[0] = base + kp0 * qr
+        out_flow[i] = bell_out + u.sum()
+        u_hist[i] = u
+        bell_hist[i] = bell_out
+        out_mp[i] = p[0]
+        out_s[i] = max(se, 0.0)
+        out_q[i] = qr
+    if LISTENER_M > 0:  # each source from its own distance and delay, abeam the middle
+        t_s = np.arange(n) * dt
+        mid = bore.length_m / 2
+        xs = list(bore.hole_x_m) + [bore.length_m]
+        flows = [u_hist[:, k] for k in range(nh)] + [bell_hist]
+        radiated = np.zeros(n)
+        for xk, fk in zip(xs, flows, strict=True):
+            r = math.hypot(LISTENER_M, xk - mid)
+            dk = np.gradient(fk, dt)
+            radiated += np.interp(t_s - r / C, t_s, dk, left=0.0) * (LISTENER_M / r)
+        radiated *= RHO / (4 * math.pi)
+    else:
+        radiated = RHO / (4 * math.pi) * np.gradient(out_flow, dt)
+    return {"radiated": radiated, "mouthpiece": out_mp, "reed": out_s, "flow": out_q}

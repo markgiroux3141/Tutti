@@ -1,0 +1,117 @@
+"""The input impedance of any bore with holes, on the double-reed engine's own grid (2026-12-06).
+
+``oboe_design.input_impedance`` made general: the same discretization as ``double_reed.simulate``
+(the nodes' volumes with the reed's lump and the closed chimneys, the cells' masses and wall losses,
+each open hole a mass into its radiation with the chimney's viscous loss, the bell's load), linear
+(the holes' jet loss left out), solved in the frequency domain for many fingerings at once by
+eliminating the tridiagonal system from the bell up. It takes the holes' open areas directly, so any
+instrument's keywork can feed it (the bassoon's first: docs/woodwind/BASSOON_PLAN.md B1).
+``tests/woodwind/test_bore_impedance.py`` checks that it gives the oboe's
+``oboe_design.input_impedance`` exactly; it lives in its own file so that the oboe's caches (keyed
+on ``air.py``, ``double_reed.py`` and ``oboe.py``) stay valid.
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from tutti.woodwind import double_reed as dr
+from tutti.woodwind.air import FS_SIM, LOSS_CORNERS_HZ, LOSS_REF_RADIUS_M, RHO, Bore, C, loss_terms
+
+
+def input_impedance(
+    bore: Bore,
+    hole_area_m2: np.ndarray,
+    freqs_hz: np.ndarray,
+    reed_volume_m3: float = 0.0,
+    hole_viscous: float | None = None,
+) -> np.ndarray:
+    """The input impedance at x = 0 (Pa s / m^3; fingerings x freqs). ``hole_area_m2``: each
+    fingering's open area per hole (fingerings x holes; 0 = shut, its chimney a volume on the bore).
+    ``hole_viscous``: the open holes' chimney loss factor (None: ``double_reed.HOLE_VISCOUS``)."""
+    area = np.atleast_2d(np.asarray(hole_area_m2, float))
+    dt = 1.0 / FS_SIM
+    dx = C * dt / dr.COURANT
+    n_cells = int(bore.length_m / dx)
+    extra = bore.length_m - n_cells * dx
+    nn = n_cells + 1
+    x_node = np.arange(nn) * dx
+    r_node = bore.radius(x_node)
+    r_half = bore.radius(x_node[:-1] + dx / 2)
+    s_node, s_half = math.pi * r_node**2, math.pi * r_half**2
+    vol = s_node * dx
+    vol[0] /= 2
+    vol[-1] /= 2
+    vol[0] += reed_volume_m3
+    b = np.asarray(bore.hole_b_m, float)
+    t = np.asarray(bore.hole_t_m, float)
+    hole_s = math.pi * b * b
+    pos = np.asarray(bore.hole_x_m, float) / dx
+    j = np.floor(pos).astype(int)
+    a = pos - j
+    np.add.at(vol, j, (1 - a) * hole_s * t)
+    np.add.at(vol, j + 1, a * hole_s * t)
+    w = 2 * math.pi * np.asarray(freqs_hz, float)[None, :]
+    mass = RHO * dx / s_half
+    scale = LOSS_REF_RADIUS_M / r_half
+    alpha0, alpha_k = loss_terms()
+    hp = sum(
+        ak * (1j * w) / (1j * w + 2 * math.pi * fk)
+        for ak, fk in zip(alpha_k, LOSS_CORNERS_HZ, strict=True)
+    )
+    z_cell = 1j * w * mass[:, None] + 2 * C * (scale * mass)[:, None] * (alpha0 + hp)
+    y_cell = 1 / z_cell
+    diag = 1j * w * (vol / (RHO * C * C))[:, None] + 0j
+    diag[:-1] += y_cell
+    diag[1:] += y_cell
+    r_end = float(r_node[-1])
+    s_end = math.pi * r_end**2
+    l_bell = RHO * (0.61 * r_end + extra) / s_end
+    diag[-1] += 1 / (RHO * C / s_end) + 1 / (1j * w[0] * l_bell)
+    off = -y_cell
+    nfing = area.shape[0]
+    d = np.broadcast_to(diag, (nfing,) + diag.shape).copy()
+    o = np.broadcast_to(off, (nfing,) + off.shape).copy()
+    l_in = RHO * (t + dr.HOLE_INNER_CORR * b) / hole_s
+    visc = dr.HOLE_VISCOUS if hole_viscous is None else hole_viscous
+    if visc:
+        r0_h, rk_h = dr.hole_loss_terms(l_in, b, visc)
+        jw = 1j * w
+        r_h = r0_h[:, None, None] + sum(
+            rk_h[k][:, None, None] * jw / (jw + 2 * math.pi * fk)
+            for k, fk in enumerate(dr.LOSS_CORNERS_HZ)
+        )
+    for h in range(b.size):
+        open_ = area[:, h] > 1e-12
+        if not open_.any():
+            continue
+        ah = area[open_, h][:, None]
+        l_out = RHO * dr.HOLE_OUTER_CORR * b[h] / ah
+        z_out = 1 / (ah / (RHO * C) + 1 / (1j * w * l_out))
+        z_in = 1j * w * l_in[h] + (r_h[h] if visc else 0.0)
+        y_h = 1 / (z_in + z_out)
+        jj, aa = j[h], a[h]
+        d[open_, jj] += (1 - aa) ** 2 * y_h
+        d[open_, jj + 1] += aa * aa * y_h
+        o[open_, jj] += (1 - aa) * aa * y_h
+    eff = d[:, -1]
+    for k in range(nn - 2, -1, -1):
+        eff = d[:, k] - o[:, k] ** 2 / eff
+    return 1 / eff
+
+
+def peaks(z: np.ndarray, freqs_hz: np.ndarray, floor: float = 0.0) -> list[tuple[float, float]]:
+    """One fingering's resonances: (Hz, |Z|) of each local maximum of |Z| (refined by a parabola in
+    log |Z| over log f) at least ``floor`` x the largest (``oboe_design.peaks``'s rule)."""
+    m = np.abs(z)
+    k = np.flatnonzero((m[1:-1] > m[:-2]) & (m[1:-1] >= m[2:])) + 1
+    k = k[m[k] >= floor * m.max()]
+    lm, lf = np.log(m), np.log(freqs_hz)
+    den = lm[k - 1] - 2 * lm[k] + lm[k + 1]
+    off = 0.5 * (lm[k - 1] - lm[k + 1]) / np.where(den != 0, den, 1.0)
+    off = np.clip(off, -1, 1)
+    f = np.exp(np.interp(k + off, np.arange(lf.size), lf))
+    height = np.exp(lm[k] - 0.25 * (lm[k - 1] - lm[k + 1]) * off)
+    return list(zip(f.tolist(), height.tolist(), strict=True))

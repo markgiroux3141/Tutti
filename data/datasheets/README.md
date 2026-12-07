@@ -14,6 +14,7 @@ CSV format: one row per point, SI units, a header row, one column per swept vari
 | `almeida_2016_fig7` | a machine-blown oboe's spectrum: `scripts/woodwind/oboe_darkness.py` |
 | `dalmont_2003_fig8` | the clarinet reed's static characteristic (the lay's roll): `tutti/woodwind/air.py`'s `REED_ROLL` |
 | `fletcher_tarnopolsky_1999_fig1` | trumpet players' threshold pressures: `tutti/brass/trumpet.py`'s lip fit |
+| `petersen_2021_fig2_peaks`, `_fig7_holes`, `_table2` | a Heckel bassoon's measured impedance peaks (20 fingerings), its holes' places and states, ten holes' sizes: `tutti/woodwind/bassoon.py`, `bassoon_design.py` (digitized here: `scripts/woodwind/digitize_petersen_2021.py`) |
 | `matteoli_2022_be994_impedance` | the Besson BE994 tuba's input impedance: `tutti/brass/tuba.py`'s bore fit |
 
 Digitized in VST Experiments (the scripts that did it came along: `scripts/*/digitize_*.py`).

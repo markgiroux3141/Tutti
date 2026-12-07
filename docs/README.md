@@ -35,6 +35,8 @@ are Fable's answers.
 - [TONE_HOLE_PLAN.md](woodwind/TONE_HOLE_PLAN.md): each tone hole's own end corrections and
   series mass, and the open holes heard by each other (TH0-TH5, nothing built).
 - [FLUTE_PLAN.md](woodwind/FLUTE_PLAN.md): the Pearl PF-661 and its jet, the measured player.
+- [BASSOON_PLAN.md](woodwind/BASSOON_PLAN.md): a Heckel-system bassoon on the oboe's engine, with the
+  oboe's lessons applied from the start (B0-B7; 2026-12-06: B1 the tube and B2 the reed built).
 
 ## Brass
 

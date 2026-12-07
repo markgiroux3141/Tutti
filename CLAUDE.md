@@ -65,8 +65,16 @@ built there and imported; the instruments are maintained only here.
   (`scripts/strings/harp_mozart_k299.py`). The player is parked by the user:
   docs/strings/HARP_PLAYER_PLAN.md (next: fingers and hands, hand damping, pedal changes);
   the tone's open calls in docs/strings/HARP_PLAN.md.
+- **Bassoon** (`tutti/woodwind/bassoon.py`, `bassoon_design.py`, `config/woodwind/bassoon.json`):
+  B1, the passive tube. A provisional Heckel bore through Petersen 2021's anchors, 32 holes at
+  Fig. 7's places, the key map from the measured impedances, fitted to Petersen's 20 fingerings
+  (46 c rms; A2, A#2, D3, D#3, F3 stuck at 75-100 c, the user chose to go on). B2, the reed
+  (`bassoon_reed.py`): Grothe's measured reed with stiffening blades and his lips, a gentle
+  closing; on Shimizu's cone the right regimes in order, thresholds high, B♭1 sharp. Next is
+  decision 7 in docs/woodwind/BASSOON_PLAN.md.
 - **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
-  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), a bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
+  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
+  scores, conducting (docs/orchestration/).
 
 ## Commands
 
