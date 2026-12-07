@@ -49,6 +49,7 @@ from tutti.woodwind.air import (
     Controls,
     loss_terms,
 )
+from tutti.woodwind.bore_impedance import WallLoss, node_shunts
 
 GROTHE_S0_M2 = 8.44e-6  # Fig. 4.13 model (c)
 GROTHE_PM_PA = 9.5e3  # Fig. 4.13 model (c); Table 3.2's optical reading too
@@ -78,6 +79,12 @@ CHIMNEY_MAX_HZ = FS_SIM / 8
 # Thesis Sec. 2.4.2: the reed's equivalent volume, 1.9 cm^3 (a cylinder r 3.6 mm, l 47 mm; ~2.3 x
 # the reed's geometric volume), from the played pitches against the tube's resonances.
 GROTHE_VEQ_M3 = 1.9e-6
+# The wall loss fitted to Grothe's measured input impedance (thesis Fig. 2.14 e, g: the heights and
+# Q of B♭1's first six peaks and F3's first; scripts/woodwind/bassoon_wall_fit.py, 1.1 dB rms):
+# the boundary layer's thermal share as a shunt, its loss x 1.17, plus a frequency-independent
+# shunt of 0.026 Np/m at the reference radius. The engine's own loss gave B♭1's first peak Q 32
+# against the measured 8.5 (design: fitted (reports/woodwind/bassoon/pp/wall_fit.json)).
+GROTHE_WALL = WallLoss(scale=1.175, thermal=True, shunt_np_m=0.0265)
 
 
 @dataclass(frozen=True)
@@ -195,11 +202,20 @@ def _elastic(s: float, s0: float, inv_gamma: float) -> float:
 
 
 def simulate(
-    bore: Bore, ctl: Controls, reed: BassoonReed, chimneys: bool = False
+    bore: Bore,
+    ctl: Controls,
+    reed: BassoonReed,
+    chimneys: bool = False,
+    wall: WallLoss | None = None,
+    forced_area_m2: np.ndarray | None = None,
 ) -> dict[str, np.ndarray]:
     """Runs the instrument (``double_reed.simulate``'s tube; this reed). Returns 'radiated' (Pa at
     1 m), 'mouthpiece' (Pa at the first node), 'reed' (the intake's area, m^2) and 'flow' (m^3/s),
-    at FS_SIM. ``chimneys``: the closed holes resonate (CHIMNEY_BRANCH; a fixed fingering only)."""
+    at FS_SIM. ``chimneys``: the closed holes resonate (CHIMNEY_BRANCH; a fixed fingering only).
+    ``wall``: the bore's wall loss (``bore_impedance.WallLoss``; None: the engine's).
+    ``forced_area_m2``: the intake's area per sample, imposed in place of the reed's motion (the
+    "hand of God" diagnostic, scripts/woodwind/bassoon_pp_god.py; the flow law, the blades' pumping
+    and the tube stay)."""
     dt = 1.0 / FS_SIM
     dx = C * dt / COURANT
     n_cells = int(bore.length_m / dx)
@@ -261,7 +277,10 @@ def simulate(
         mh = np.zeros((len(LOSS_CORNERS_HZ), nh))
     z_half = RHO * C / s_half
     scale = LOSS_REF_RADIUS_M / r_half
-    alpha0, alpha_k = loss_terms()
+    if wall is None:
+        alpha0, alpha_k = loss_terms()
+    else:
+        alpha0, alpha_k, _, _ = wall.terms()
     a0 = COURANT * alpha0 * dx * scale
     c0 = (1 - a0) / (1 + a0)
     c1 = COURANT / (z_half * (1 + a0))
@@ -274,6 +293,15 @@ def simulate(
     beta = dt / (2 * l_bell)
     kpn = kp[-1]
     den_n = 1 + kpn * beta / 2 + kpn / r_bell
+    # The wall's shunt loss at the nodes (bore_impedance.node_shunts): a flow g0 p plus, per
+    # corner, gk times the pressure's high-pass (p minus its low-pass pl), as the cells' series
+    # loss does with the flow. Explicit: kp g < 2 c dt alpha r_ref / r ~ 1e-2.
+    shunt = wall is not None and (wall.thermal or wall.shunt_np_m > 0)
+    if shunt:
+        g0_sh, gk_sh = node_shunts(wall, r_node, s_node, dx)
+        kg0 = kp * g0_sh
+        kgk = kp[None, :] * gk_sh
+        pl = np.zeros((len(LOSS_CORNERS_HZ), nn))
     # The reed.
     w2 = (2 * math.pi * reed.f_hz) ** 2
     k_r = reed.k_pa_m2
@@ -342,9 +370,15 @@ def simulate(
             g += tg * g_c
         hg = 0.5 * g * dt
         s_new = (2 * s - (1 - hg) * s_prev + dt * dt * force) / (1 + hg)
+        if forced_area_m2 is not None:
+            s_new = forced_area_m2[i]
         u_swept = -lb * (max(s_new, 0.0) - max(s, 0.0)) / dt
         s_prev, s = s, s_new
         # Pressures to step i + 1.
+        if shunt:
+            dpl = p - pl
+            pl += km * dpl
+            p -= kg0 * p + (kgk * dpl).sum(axis=0)
         p[1:-1] -= kp_in * (q[1:] - q[:-1])
         if nh:
             p -= w_inj @ u

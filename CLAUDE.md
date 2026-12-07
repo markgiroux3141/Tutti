@@ -74,8 +74,12 @@ built there and imported; the instruments are maintained only here.
   on the tube (`scripts/woodwind/bassoon_b3.py`, reports/woodwind/bassoon/b3/): Grothe 2015's lips
   and flows digitized. Defaults: his paired lips and the reed's volume made up to his 1.9 cm³
   (44 / 60 whole notes Bb1-F3, his formants). The resonant closed chimneys were heard worse (kept
-  off). Next: pp, which is too loud and bright (the reed has no soft regime):
-  docs/woodwind/BASSOON_PP_HANDOFF.md.
+  off). pp (2026-12-07, reports/woodwind/bassoon/pp/): too loud and bright (our pp is brighter
+  than a real ff). The tube's wall loss is fitted to Grothe Fig. 2.14 (`--wall grothe`, off: it
+  costs 10 whole notes); the hand of God says the real pp is a non-beating reed; the brightness is
+  made at the reed's shutting and reopening corners. Next (the user's order): the reed's corners
+  against Shimizu 1989's measured edges, physics first, the low-pass only as a reference; then a
+  phrase, then the range: docs/woodwind/BASSOON_REED_CORNERS_HANDOFF.md.
 - **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).

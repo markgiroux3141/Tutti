@@ -172,9 +172,10 @@ def play(
     sr_scale: float = 1.0,
     chimneys: bool = False,
     reed_kw: dict | None = None,
+    wall: str = "engine",
 ) -> dict:
     """One note. ``reed_kw``: probes, BassoonReed fields set after the embouchure (and 'q_scale',
-    the reed's Qr scaled)."""
+    the reed's Qr scaled). ``wall``: the bore's wall loss, a key of WALLS."""
     m = midi(note)
     body = main_bassoon()
     bore = body.bore(reed=True)
@@ -191,11 +192,12 @@ def play(
         reed = dataclasses.replace(reed, swept_length_m=reed.swept_length_m * sr_scale)
     if reed_kw:
         kw = dict(reed_kw)
-        reed = dataclasses.replace(reed, q=reed.q * kw.pop("q_scale", 1.0), **kw)
+        q = kw.pop("q", reed.q) * kw.pop("q_scale", 1.0)
+        reed = dataclasses.replace(reed, q=q, **kw)
     if veq:
         reed = br.with_grothe_veq(reed, body.reed_channel_m3())
     t0 = time.perf_counter()
-    out = br.simulate(bore, ctl, reed, chimneys=chimneys)
+    out = br.simulate(bore, ctl, reed, chimneys=chimneys, wall=WALLS[wall])
     el = time.perf_counter() - t0
     tr = signal.decimate(
         np.stack([out["mouthpiece"], out["reed"] / reed.s0_m2, out["flow"]]), DEC, ftype="fir"
@@ -219,6 +221,11 @@ def play(
             np.mean(out["reed"][int(BODY_S * FS_SIM) :] < CLOSED_REL * reed.s0_m2)
         ),
     }
+
+
+# The bore's wall loss: the engine's (air.loss_terms, series only) or fitted to Grothe's measured
+# impedance (bassoon_reed.GROTHE_WALL; docs/woodwind/BASSOON_PP_HANDOFF.md lead 1).
+WALLS = {"engine": None, "grothe": br.GROTHE_WALL}
 
 
 def _play(args):
@@ -289,9 +296,14 @@ def run(
     veq: bool = True,
     sr_scale: float = 1.0,
     chimneys: bool = False,
+    wall: str = "engine",
 ) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    tasks = [(n, d, None, DUR_S, kind, lips, veq, sr_scale, chimneys) for n in notes for d in dyns]
+    tasks = [
+        (n, d, None, DUR_S, kind, lips, veq, sr_scale, chimneys, None, wall)
+        for n in notes
+        for d in dyns
+    ]
     t0 = time.perf_counter()
     rows = []
     sig = {}
@@ -312,6 +324,7 @@ def run(
         "veq": veq,
         "sr_scale": sr_scale,
         "chimneys": chimneys,
+        "wall": wall,
         "rise_s": RISE_S,
         "dur_s": DUR_S,
         "body_s": BODY_S,
@@ -336,7 +349,7 @@ def line(a: dict) -> str:
     )
 
 
-def ramp_one(note: str, pmax: float, up_s: float, down_s: float) -> dict:
+def ramp_one(note: str, pmax: float, up_s: float, down_s: float, wall: str = "engine") -> dict:
     """The breath up 0 -> pmax and back (no tongue) at the note's lip force: the regime per 0.25 s
     window, so where the note starts on the rise and where it stops on the fall."""
     m = midi(note)
@@ -347,7 +360,9 @@ def ramp_one(note: str, pmax: float, up_s: float, down_s: float) -> dict:
     nu, nd = int(up_s * FS_SIM), int(down_s * FS_SIM)
     mouth = np.concatenate([np.linspace(0, pmax, nu), np.linspace(pmax, 0, nd)])
     reed = br.embouchure(lip_force_n(m))
-    out = br.simulate(body.bore(reed=True), Controls(mouth, np.zeros(mouth.size), area), reed)
+    out = br.simulate(
+        body.bore(reed=True), Controls(mouth, np.zeros(mouth.size), area), reed, wall=WALLS[wall]
+    )
     import bassoon_reed_check as chk
 
     fs = FS_SIM / DEC
@@ -383,11 +398,19 @@ def _ramp_one(args):
     return ramp_one(*args)
 
 
-def ramps(notes: list[str], pmax: float, up_s: float, down_s: float, jobs: int, name: str) -> None:
+def ramps(
+    notes: list[str],
+    pmax: float,
+    up_s: float,
+    down_s: float,
+    jobs: int,
+    name: str,
+    wall: str = "engine",
+) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     docs = []
     with ProcessPoolExecutor(jobs) as ex:
-        for d in ex.map(_ramp_one, [(n, pmax, up_s, down_s) for n in notes]):
+        for d in ex.map(_ramp_one, [(n, pmax, up_s, down_s, wall) for n in notes]):
             docs.append(d)
             print(ramp_line(d), flush=True)
     (OUT / f"{name}.json").write_text(
@@ -407,7 +430,7 @@ def ramp_line(d: dict) -> str:
     return f"{d['note']:4} lip {d['lip_n']:.2f} N  " + " ".join(parts)
 
 
-def passive(played: str) -> None:
+def passive(played: str, wall: str = "engine") -> None:
     """The tube's resonances beside the played notes (no engine change):
     - the first peak at the bocal's input (Petersen's x = 0) against Petersen's measured one;
     - with the reed's channel in front (the engine's bore), and the played pitch against it (the
@@ -435,12 +458,13 @@ def passive(played: str) -> None:
         for h in bn.open_holes(n):
             area[i, h] = math.pi * body.holes[h].b_m ** 2
     freqs = np.geomspace(40.0, 2500.0, 6000)
-    z_bocal = bi.input_impedance(body.bore(reed=False), area, freqs)
+    w = WALLS[wall]
+    z_bocal = bi.input_impedance(body.bore(reed=False), area, freqs, wall=w)
     bore_r = body.bore(reed=True)
     shift = bore_r.hole_x_m[0] - body.holes[0].x_m
     xs = np.linspace(0, shift, 400)
     v_channel = float(np.trapezoid(math.pi * bore_r.radius(xs) ** 2, xs))
-    z_reed = bi.input_impedance(bore_r, area, freqs)
+    z_reed = bi.input_impedance(bore_r, area, freqs, wall=w)
     print(f"the reed's channel in the bore: {v_channel * 1e6:.2f} cm^3 over {shift * 1e3:.0f} mm")
     print(
         "note  Petersen f1 | model f1 c re P. | +reed f1 Hz | played (dyn: c re +reed f1) | "
@@ -462,8 +486,10 @@ def passive(played: str) -> None:
         reed = br.embouchure(lip_force_n(midi(n)))
         pump = RHO * C * C * reed.swept_length_m * reed.gamma * reed.s0_m2 / reed.p_m_pa
         extra = max(GROTHE_VEQ_M3 - v_channel - pump, 0.0)
-        z_v = bi.input_impedance(bore_r, area[i : i + 1], freqs, reed_volume_m3=pump)[0]
-        z_g = bi.input_impedance(bore_r, area[i : i + 1], freqs, reed_volume_m3=pump + extra)[0]
+        z_v = bi.input_impedance(bore_r, area[i : i + 1], freqs, reed_volume_m3=pump, wall=w)[0]
+        z_g = bi.input_impedance(
+            bore_r, area[i : i + 1], freqs, reed_volume_m3=pump + extra, wall=w
+        )[0]
         pv, pg = bi.peaks(z_v, freqs, floor=0.02), bi.peaks(z_g, freqs, floor=0.02)
         dv = [1200 * math.log2(pg[k][0] / pv[k][0]) for k in range(3)]
         hts = [20 * math.log10(pk_b[k][1] / pk_b[0][1]) for k in range(1, 5)]
@@ -823,12 +849,13 @@ if __name__ == "__main__":
     ap.add_argument(
         "--chimneys", action="store_true", help="probe: the closed chimneys resonate (heard worse)"
     )
+    ap.add_argument("--wall", choices=tuple(WALLS), default="engine", help="the bore's wall loss")
     ap.add_argument("--pmax", type=float, default=7000.0)
     ap.add_argument("--up", type=float, default=4.0)
     ap.add_argument("--down", type=float, default=4.0)
     a = ap.parse_args()
     if a.what == "play":
-        run(a.notes, a.dyn, a.jobs, a.name, a.attack, a.lips, a.veq, a.sr_scale, a.chimneys)
+        run(a.notes, a.dyn, a.jobs, a.name, a.attack, a.lips, a.veq, a.sr_scale, a.chimneys, a.wall)
     elif a.what == "screen":
         screen(a.name)
     elif a.what == "tone":
@@ -838,8 +865,8 @@ if __name__ == "__main__":
     elif a.what == "compare":
         compare(a.runs)
     elif a.what == "passive":
-        passive(a.name)
+        passive(a.name, a.wall)
     elif a.what == "ramp":
-        ramps(a.notes, a.pmax, a.up, a.down, a.jobs, a.name)
+        ramps(a.notes, a.pmax, a.up, a.down, a.jobs, a.name, a.wall)
     else:
         report(a.name)

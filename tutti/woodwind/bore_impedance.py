@@ -14,11 +14,58 @@ on ``air.py``, ``double_reed.py`` and ``oboe.py``) stay valid.
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 
 import numpy as np
 
 from tutti.woodwind import double_reed as dr
 from tutti.woodwind.air import FS_SIM, LOSS_CORNERS_HZ, LOSS_REF_RADIUS_M, RHO, Bore, C, loss_terms
+
+# The boundary layer's thermal loss re its viscous loss, (gamma - 1) / sqrt(Pr) (Grothe thesis
+# Eq. 2.38, Kirchhoff's first-order loss; Benade's air at 300 K, his Eq. 2.39: gamma 1.4017,
+# Pr 0.8410): 0.438, so the thermal share of the wall loss is 0.305.
+THERMAL_RATIO = (1.4017 - 1) / math.sqrt(0.8410)
+THERMAL_SHARE = THERMAL_RATIO / (1 + THERMAL_RATIO)
+
+
+@dataclass(frozen=True)
+class WallLoss:
+    """The bore's wall loss. The engine's own (``air.loss_terms``, all of it in the cells' series
+    resistance) is ``WallLoss()``. ``thermal``: the boundary layer's thermal share (THERMAL_SHARE)
+    as a shunt conductance at the nodes, where it acts on the pressure. For a travelling wave
+    alpha = R' / (2 Zc) + G' Zc / 2, so a share alpha_t of the attenuation is G' = 2 alpha_t / Zc.
+    In a cone this damps the narrow, pressure-dominated input more than the series form does (a
+    2.6-20.2 mm x 2.56 m cone's first peak: Q 33 series-only, 27 split, 24.7 by a fine plane-wave
+    transmission line). ``scale`` multiplies the boundary-layer loss (rough walls: Grothe thesis
+    p. 34, "increased effective boundary layer thicknesses"). ``shunt_np_m`` adds a
+    frequency-independent shunt attenuation (Np/m at air.LOSS_REF_RADIUS_M, as 1 / r: per wall
+    area), the losses beyond the boundary layer that damp the low resonances most (leaks, porous
+    wood, joints: Grothe thesis Sec. 2.3)."""
+
+    scale: float = 1.0
+    thermal: bool = False
+    shunt_np_m: float = 0.0
+
+    def terms(self) -> tuple[float, np.ndarray, float, np.ndarray]:
+        """(series alpha_0, series alpha_k, shunt alpha_0, shunt alpha_k), Np/m at the reference
+        radius, in ``air.loss_terms``'s form (alpha_k on the corners' high-passes)."""
+        a0, ak = loss_terms()
+        sh = THERMAL_SHARE if self.thermal else 0.0
+        k = self.scale
+        return k * (1 - sh) * a0, k * (1 - sh) * ak, k * sh * a0 + self.shunt_np_m, k * sh * ak
+
+
+def node_shunts(
+    wall: WallLoss, r_node: np.ndarray, s_node: np.ndarray, dx: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """Each node's shunt conductance (m^3 / (s Pa)): the frequency-independent part (nodes) and
+    the corners' high-pass parts (corners x nodes), G' = 2 alpha / Zc over the node's own length
+    (half a cell at the ends)."""
+    _, _, s0, sk = wall.terms()
+    seg = np.full(r_node.size, dx)
+    seg[0] = seg[-1] = dx / 2
+    base = 2 * (LOSS_REF_RADIUS_M / r_node) * s_node * seg / (RHO * C)
+    return s0 * base, sk[:, None] * base[None, :]
 
 
 def input_impedance(
@@ -27,10 +74,12 @@ def input_impedance(
     freqs_hz: np.ndarray,
     reed_volume_m3: float = 0.0,
     hole_viscous: float | None = None,
+    wall: WallLoss | None = None,
 ) -> np.ndarray:
     """The input impedance at x = 0 (Pa s / m^3; fingerings x freqs). ``hole_area_m2``: each
     fingering's open area per hole (fingerings x holes; 0 = shut, its chimney a volume on the bore).
-    ``hole_viscous``: the open holes' chimney loss factor (None: ``double_reed.HOLE_VISCOUS``)."""
+    ``hole_viscous``: the open holes' chimney loss factor (None: ``double_reed.HOLE_VISCOUS``).
+    ``wall``: the wall loss (None: the engine's, ``WallLoss()``)."""
     area = np.atleast_2d(np.asarray(hole_area_m2, float))
     dt = 1.0 / FS_SIM
     dx = C * dt / dr.COURANT
@@ -56,7 +105,10 @@ def input_impedance(
     w = 2 * math.pi * np.asarray(freqs_hz, float)[None, :]
     mass = RHO * dx / s_half
     scale = LOSS_REF_RADIUS_M / r_half
-    alpha0, alpha_k = loss_terms()
+    if wall is None:
+        alpha0, alpha_k = loss_terms()
+    else:
+        alpha0, alpha_k, _, _ = wall.terms()
     hp = sum(
         ak * (1j * w) / (1j * w + 2 * math.pi * fk)
         for ak, fk in zip(alpha_k, LOSS_CORNERS_HZ, strict=True)
@@ -64,6 +116,12 @@ def input_impedance(
     z_cell = 1j * w * mass[:, None] + 2 * C * (scale * mass)[:, None] * (alpha0 + hp)
     y_cell = 1 / z_cell
     diag = 1j * w * (vol / (RHO * C * C))[:, None] + 0j
+    if wall is not None:
+        g0, gk = node_shunts(wall, r_node, s_node, dx)
+        diag += g0[:, None] + sum(
+            gk[k][:, None] * (1j * w) / (1j * w + 2 * math.pi * fk)
+            for k, fk in enumerate(LOSS_CORNERS_HZ)
+        )
     diag[:-1] += y_cell
     diag[1:] += y_cell
     r_end = float(r_node[-1])

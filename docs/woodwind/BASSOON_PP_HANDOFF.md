@@ -4,7 +4,28 @@
 breath, without losing the note's register. This is the user's next priority after B3 (decision 9
 in BASSOON_PLAN.md).
 
-## Where things stand
+## Status
+
+- 2026-12-06, leads 1-3 worked (reports/woodwind/bassoon/pp/README.md). None gives the pp.
+  - **The target restated.** Grothe's reed-pressure rms is 1.1-1.3 x the breath at both his
+    softest and his loudest, so "1.8 against 1.1" is a level fault at every dynamic. What separates
+    TinySOL's pp from its ff is the spectrum (pp minus ff: 1 kHz -5.6, 2 kHz -19.1 dB). The model's
+    source keeps one waveform at every dynamic (-1.9 / -4.6).
+  - **Lead 1, the wall loss** (`--wall grothe`, behind the switch). Fitted to Fig. 2.14 (B♭1's
+    first Q 8.5 measured, 32 engine, 10.6 fitted), with the thermal share moved to a shunt (a
+    physics fix). The reed pressure comes into Grothe's range (pp / mf / ff 1.26 / 1.44 / 1.60),
+    but pp re ff stays -6.0 dB, 2 kHz +17, and whole notes fall 44 -> 34 (G2-B2 octave, loose-lipped
+    low notes silent).
+  - **Lead 2, the embouchure at the playing dp:** ζ -3..-12 %, small.
+  - **Lead 3, the theory:** cones start inverse (DGK 2000). The one route given is a tight lip's
+    damping. Probed to Q 0.65 (the firmest human lip): 2 kHz +19 -> +18. Falsified here.
+  - **Lead 4** not run (no soft branch). Next: the user's call, with the options in the report.
+- 2026-12-06, the hand of God (the user chose decision 10 (a)). The real pp is a non-beating reed:
+  it never shuts and swings 0.1 -> 0.6 x S0. Forcing that opening into our loop gives pp -13.7 dB
+  re ff and 1-2 kHz +3 / +9 against TinySOL (main -6.3, +10 / +19). The fault is the reed's regime
+  at pp, not the tube or the flow law (reports/woodwind/bassoon/pp/README.md).
+
+## Where things stood (2026-12-06, before the leads)
 
 - **The instrument.** `main_bassoon()`, played by `scripts/woodwind/bassoon_b3.py`'s `play`:
   - Fuks & Sundberg's Bn1 breath, pp 1.4-2.2 kPa;

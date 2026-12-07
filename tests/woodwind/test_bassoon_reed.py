@@ -77,6 +77,54 @@ def test_chimney_resonance_is_petersens():
         assert abs(f0 / float(r["f_res_hz"]) - 1) < 0.03, r["hole"]
 
 
+def _measured_peak(wall) -> tuple[float, float]:
+    """The loop's own input impedance, P / Q at the first node under a noisy breath through a
+    stiff reed (its opening steady): the first peak's (Hz, Q)."""
+    from scipy import signal
+
+    from tutti.core.common import rng
+
+    bore = Bore(0.60, (0.0, 0.60), (0.002, 0.015), (), (), ())
+    n = 4 * FS_SIM
+    mouth = 3e3 + 1e3 * rng(0, "wall_loss_test").standard_normal(n)
+    ctl = Controls(mouth_pa=mouth, tongue=np.zeros(n), hole_area_m2=np.zeros((1, 0)))
+    reed = br.BassoonReed(p_m_pa=1e9, s0_m2=2e-6, swept_length_m=0.0)
+    out = br.simulate(bore, ctl, reed, wall=wall)
+    f, s_qp = signal.csd(out["flow"], out["mouthpiece"], FS_SIM, nperseg=1 << 16)
+    _, s_qq = signal.welch(out["flow"], FS_SIM, nperseg=1 << 16)
+    m = (f > 150) & (f < 450)
+    return _peak_q(f[m], np.abs(s_qp / s_qq)[m])
+
+
+def _peak_q(f: np.ndarray, z: np.ndarray) -> tuple[float, float]:
+    """The largest peak's (Hz, Q), its -3 dB points interpolated between samples."""
+    k = int(np.argmax(z))
+    h = z[k] / math.sqrt(2)
+    lo = k - int(np.argmax(z[k::-1] < h))
+    hi = k + int(np.argmax(z[k:] < h))
+    f_lo = np.interp(h, [z[lo], z[lo + 1]], [f[lo], f[lo + 1]])
+    f_hi = np.interp(h, [z[hi], z[hi - 1]], [f[hi], f[hi - 1]])
+    return float(f[k]), float(f[k] / (f_hi - f_lo))
+
+
+def test_wall_loss_loop_matches_impedance():
+    """The loop's wall loss (series cells, thermal and extra shunts at the nodes) gives
+    bore_impedance's first peak, the engine's and Grothe's fitted (GROTHE_WALL), on a cone."""
+    from tutti.woodwind import bore_impedance as bi
+
+    bore = Bore(0.60, (0.0, 0.60), (0.002, 0.015), (), (), ())
+    f = np.linspace(150, 450, 30001)
+    qs = []
+    for wall in (None, br.GROTHE_WALL):
+        z = bi.input_impedance(bore, np.zeros((1, 0)), f, wall=wall)[0]
+        f_ref, q_ref = _peak_q(f, np.abs(z))
+        f_got, q_got = _measured_peak(wall)
+        assert abs(f_got / f_ref - 1) < 0.01
+        assert abs(q_got / q_ref - 1) < 0.1, (q_got, q_ref)
+        qs.append(q_ref)
+    assert qs[1] < 0.8 * qs[0]
+
+
 def _chimney_case(closed: bool, chimneys: bool) -> dict[str, np.ndarray]:
     bore = Bore(0.40, (0.0, 0.40), (0.0015, 0.010), (0.15, 0.25), (0.003, 0.003), (0.025, 0.004))
     n = 12000

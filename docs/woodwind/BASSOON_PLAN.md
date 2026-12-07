@@ -66,6 +66,31 @@ the way the oboe ended up being built, with the oboe's lessons applied from the 
     Grothe's flow parameter at 0.8 helps a little; below his range it softens but loses the
     register (`scripts/woodwind/bassoon_pp_probe.py`). The pp work continues from
     docs/woodwind/BASSOON_PP_HANDOFF.md (decision 9).
+- 2026-12-06, pp leads 1-3 (reports/woodwind/bassoon/pp/README.md). None gives the pp.
+  - The real difference is pp's darker spectrum (TinySOL 2 kHz -19 dB re ff; ours -5), not the
+    reed's level: Grothe's prms / pm is 1.1-1.3 at both extremes.
+  - The tube's wall loss fitted to Grothe Fig. 2.14 (`bore_impedance.WallLoss`,
+    `bassoon_reed.GROTHE_WALL`, `--wall grothe`; off). It matches the measured Q's (B♭1 8.5-33).
+    It costs 10 whole notes (34 / 60) and leaves pp's spectrum as it was.
+  - The embouchure at the playing dp: small. The theory: cones start inverse; a tight lip's
+    damping is the one route given, falsified to Q 0.65.
+  - Options are the user's (decision 10).
+- 2026-12-06, decision 10 = (a), the hand of God (`scripts/woodwind/bassoon_pp_god.py`;
+  reports/woodwind/bassoon/pp/README.md).
+  - TinySOL's pp / ff per harmonic, applied to main's ff source, implies a **non-beating** reed at
+    pp. It never shuts, and swings 0.1 -> 0.6 x S0 where ours beats 0 -> 1.5.
+  - Forced into our loop, that opening gives pp 13.7 dB under ff (TinySOL 16.6) and 1-2 kHz within
+    +3 / +9 dB of TinySOL (main +10 / +19). The tube and the flow law can make the pp; the reed's
+    regime at pp is the fault.
+  - Next: a mechanism that keeps the pp reed's swing small and off the staple (the user's call).
+- 2026-12-07, the brightness's source (reports/woodwind/bassoon/pp/README.md).
+  - A real bassoon's pp keeps -26..-28 dB above 1 kHz; ours -13, brighter than a real ff. Its
+    brightness grows 11-13 dB from pp to ff; ours 2.5-5.
+  - The reed's shut / reopen instants (+-0.3 ms, 7-20 % of the time) make 44-78 % of the reed
+    pressure's energy above 1 kHz.
+  - **The user chose the reed's corners next, physics first**, a low-pass only as the reference:
+    docs/woodwind/BASSOON_REED_CORNERS_HANDOFF.md (Shimizu 1989's measured edges first). Then a
+    phrase for the ear, then the range.
 
 ## What the oboe taught, and what it means here
 
@@ -225,6 +250,18 @@ the oboe's alone. Engine changes (the distributed chimney, the pip) go behind sw
    (chimneys worse) and chose the pp regime next: docs/woodwind/BASSOON_PP_HANDOFF.md. Also open:
    G2 (flat mf / ff, the 4 Hz beat), the G#2-A#2 octaves, the stuck D#3 / E3, mf / ff +5 dB at
    1-2.5 kHz, the Rust port (8d), `describe.py` (8e).
+10. **pp after leads 1-3 (2026-12-06; reports/woodwind/bassoon/pp/README.md).**
+    - (a) **Hand of God first** (the oboe's test, ~30 min). Play TinySOL's pp spectrum into our
+      tube as a forced reed pressure, low-passed by degrees, and see what source darkening gives
+      its radiated pp. That says what the reed must do at pp before any mechanism is built.
+    - (b) **The source of the waveform's corners.** The flow through the intake is quasi-static
+      Bernoulli. The reed channel's air mass would round the flow's jumps (the double-reed duct
+      models of Almeida / Ollivier). Also the tube's loss above 700 Hz against Fig. 2.14 up to
+      2.5 kHz. Sourced, more work.
+    - (c) **Adopt the wall loss as the tube** (it matches the measurement and Grothe's reed
+      levels) and win the register back by a per-note embouchure search around his lip ranges on
+      the new tube. ~3 CPU-hours in Python, ~30 CPU-minutes after the Rust port (8d).
+    - (d) Park pp; G2, the octaves and D#3 / E3 instead.
 
 ## For the user to fetch
 
