@@ -44,6 +44,17 @@ pressure pM (x S0 / S)^n on the blades (capped at 8 pM; ``k1``: only while the r
 it closes (``d0``: both ways). Both act on today's reed (area form) and are off under the tongue.
 ``j<x>``: a floor under the flow's area, sqrt(S^2 + (x S0)^2): the reed may shut, the air still
 passes (off under the tongue).
+The hysteresis as friction (2026-12-07; sourced, behind the variant's name). Grothe 2014 p. 85,
+Fig. 4.20 (b): under rising pressure the lipped reed's closing pressure is higher than under
+falling by "approximately 1 kPa" for any embouchure, "possibly due to friction between the
+lateral contact areas of the reed blades". Our law is his falling branch (Fig. 4.22, reed_lab/
+README.md). ``x<kPa>``: Coulomb friction with sticking (Karnopp's form, implicit: it can at
+most stop the blades within a step) of D / 2 el(S) (el the law's 1 - (S / S0)^(1 / gamma), in
+[0, 1]: the contacts grow as the reed closes; none wide open), plus a spring of the same D / 2
+el(S), so that the quasi-static closing branch is (pM + D) el(S) and the opening branch is our
+law, both of his branches (``H0``: the spring off, the branches pM +- D / 2 about our law;
+``X1``: the friction D / 2 at every opening). ``L<x>``: Grothe's residual flow (Eq. 4.29) x x
+(``BassoonReed.leak_scale``).
 The attack: ``p<x>`` the breath's overshoot x x (``y<ms>``: falling over that long, 250 ms
 today), ``u<ms>`` the tongue's release over that long
 (4 ms today), ``r<ms>`` no tongue, the breath rising over that long. ``i1``: the reed starts
@@ -61,6 +72,7 @@ the reed pressure's rms / pm, the level re main's ff, the energy above 1 / 2 kHz
     uv run python scripts/woodwind/bassoon_reed_dyn.py strip     # the closing across the width
     uv run python scripts/woodwind/bassoon_reed_dyn.py lips      # the lip as a body, from sources
     uv run python scripts/woodwind/bassoon_reed_dyn.py params    # today's gamma_m and zeta
+    uv run python scripts/woodwind/bassoon_reed_dyn.py fric      # the friction's static branches
 
 Writes reports/woodwind/bassoon/reed_lab/dyn_{map,two,strip}.json.
 """
@@ -106,7 +118,7 @@ NOTES = ("C2", "E2", "G2", "A#2", "C#3", "F3")  # E2, G2, C#3: TinySOL has pp an
 ZN = {"a": 0.0, "tau_s": 1.0, "keep_fr": True, "hc": False, "lip_hz": 0.0, "lip_q": 1.0,
       "glide": None, "wall_f": 0.0, "wall_n": 3.0, "wall_c": False, "brake_g": 0.0,
       "brake_s": 0.15, "brake_n": 3.0, "brake_c": True, "floor": 0.0, "shut0": False,
-      "wall_ms": 0.0, "wall_t0": 0.0}  # fmt: skip
+      "wall_ms": 0.0, "wall_t0": 0.0, "fric_d": 0.0, "fric_h": True, "fric_c": False}  # fmt: skip
 _OVER_PA = b3.dr.ATTACK_OVER_PA  # the tongued attack's breath overshoot (the oboe's player)
 _MOVE_S, _RISE_S = b3.dr.TONGUE_MOVE_S, b3.RISE_S  # the tongue's release, the breath attack
 _FALL_S = b3.dr.ATTACK_FALL_S  # the overshoot's fall
@@ -133,6 +145,8 @@ def _patched():
             "    zn_bn, zn_bc = _ZN['brake_n'], _ZN['brake_c']\n"
             "    zn_jf = _ZN['floor']\n"
             "    zn_wm, zn_w0 = _ZN['wall_ms'] * 1e-3, _ZN['wall_t0']\n"
+            "    zn_xd, zn_xh, zn_xc = 0.5 * _ZN['fric_d'], _ZN['fric_h'], _ZN['fric_c']\n"
+            "    zn_xo = zn_xf = 0.0\n"
             "    if _ZN['shut0'] and ctl.tongue[0] > 0:\n"
             "        for _ in range(40):\n"
             "            s = (reed.gamma * s0 * _elastic(s, s0, inv_gamma)\n"
@@ -170,7 +184,13 @@ def _patched():
             "                zn_zx += dt * zn_vx\n"
             "            else:\n"
             "                zn_zx += zn_k * (zn_x - zn_zx)\n"
-            "            s_new = s0 * zn_x**reed.gamma if zn_x > 0 else s0 * zn_x\n",
+            "            s_new = s0 * zn_x**reed.gamma if zn_x > 0 else s0 * zn_x\n"
+            "        if zn_xf > 0:\n"
+            "            zn_dl = dt * dt * (w2 / (zn_m * k_r)) * zn_xf / (1 + hg)\n"
+            "            if s_new > s:\n"
+            "                s_new = max(s_new - zn_dl, s)\n"
+            "            elif s_new < s:\n"
+            "                s_new = min(s_new + zn_dl, s)\n",
         ),
         (
             "force = -(w2 / k_r) * (dpc - pm_r * _elastic(s, s0, inv_gamma))",
@@ -182,9 +202,13 @@ def _patched():
             "            zn_cush = (1 - tg) * pm_r * (\n"
             "                min((zn_wfe * s0 / s) ** zn_wn, 8.0) if s > 0 else 8.0\n"
             "            )\n"
+            "        if zn_xd > 0:\n"
+            "            zn_el = min(max(_elastic(s, s0, inv_gamma), 0.0), 1.0)\n"
+            "            zn_xf = zn_xd * (1.0 if zn_xc else zn_el)\n"
+            "            zn_xo = zn_xd * zn_el if zn_xh else 0.0\n"
             "        force = -(w2 / (zn_m * k_r)) * (\n"
             "            dpc - pm_r * _elastic(s, s0, inv_gamma) - zn_a * k_r * (zn_z - s)\n"
-            "            - zn_cush\n"
+            "            - zn_cush - zn_xo\n"
             "        )",
         ),
         (
@@ -264,7 +288,8 @@ def spec_of(name: str) -> dict:
             "p": "over", "w": "wall_f", "n": "wall_n", "k": "wall_c", "b": "brake_g",
             "f": "brake_s", "e": "brake_n", "d": "brake_c", "j": "floor",
             "u": "tongue_ms", "r": "rise_ms", "i": "shut0", "m": "wall_ms",
-            "y": "fall_ms"}  # fmt: skip
+            "y": "fall_ms", "x": "fric_kpa", "H": "fric_h", "X": "fric_c",
+            "L": "leak"}  # fmt: skip
     for part in name.split("_"):
         spec[keys[part[0]]] = float(part[1:])
     return spec
@@ -284,6 +309,8 @@ def reed_kw(spec: dict, note: str, dyn: str) -> tuple[dict, br.BassoonReed]:
     for k in ("f_hz", "q"):
         if k in spec:
             kw[k] = spec[k]
+    if "leak" in spec:  # Grothe 2014 Eq. 4.29's residual flow x leak
+        kw["leak_scale"] = spec["leak"]
     if "lump" in spec:  # the volume lump x lump (b3.play(veq=False) then keeps it)
         used = dataclasses.replace(today, **kw)
         channel = b3.main_bassoon().reed_channel_m3()
@@ -317,7 +344,9 @@ def prepare(variant: str, note: str, dyn: str) -> tuple[dict, br.BassoonReed]:
               brake_c=bool(spec.get("brake_c", 1)),
               floor=spec.get("floor", 0.0), shut0=bool(spec.get("shut0", 0)),
               wall_ms=spec.get("wall_ms", 0.0),
-              wall_t0=b3.dr.TONGUE_DELAY_S + b3.dr.TONGUE_MOVE_S)  # fmt: skip
+              wall_t0=b3.dr.TONGUE_DELAY_S + b3.dr.TONGUE_MOVE_S,
+              fric_d=spec.get("fric_kpa", 0.0) * 1e3, fric_h=bool(spec.get("fric_h", 1)),
+              fric_c=bool(spec.get("fric_c", 0)))  # fmt: skip
     kind = "breath" if "rise_ms" in spec else "tongued"
     return {"reed_kw": kw or None, "veq": "lump" not in spec, "kind": kind}, today
 
@@ -497,7 +526,7 @@ def check() -> None:
     """a = 0 through the patch against ``bassoon_reed.simulate`` (bit for bit), and a > 0 slow
     against the static law (the reed at rest under a steady breath)."""
     ZN.update(a=0.0, tau_s=1.0, keep_fr=True, glide=None, wall_f=0.0, brake_g=0.0, floor=0.0,
-              shut0=False, wall_ms=0.0)  # fmt: skip
+              shut0=False, wall_ms=0.0, fric_d=0.0)  # fmt: skip
     got = b3.play("G2", "pp", dur_s=0.3, full=True)
     br.simulate = _ORIGINAL
     ref = b3.play("G2", "pp", dur_s=0.3, full=True)
@@ -664,9 +693,77 @@ def params() -> None:
                   f"{float(reed.static_area(pm)) / s0:8.2f}")  # fmt: skip
 
 
+GROTHE_HYST_PA = 1000.0  # Grothe 2014 p. 85, Fig. 4.20 (b): pM rising - pM falling, ~1 kPa
+
+
+def fric_branches(d_pa: float = GROTHE_HYST_PA, pm_pa: float = 6000.0, steps: int = 20000) -> dict:
+    """The friction's quasi-static branches, the reed alone (the same update as the patch: the
+    spring's half and the implicit Coulomb step) under a drop that rises from 0 to 1.6 pM and falls
+    back, slowly (heavily damped). Returns the drop at which each branch closes (S < 1e-3 S0) or
+    reopens, and the opening against our law at half the drop on each branch."""
+    reed = br.embouchure(4.0)
+    s0, g_ = reed.s0_m2, 1.0 / reed.gamma
+    k_r = pm_pa / (reed.gamma * s0)
+    w2 = (2 * math.pi * 400.0) ** 2  # a slow reed: quasi-static at this ramp
+    gd = 2 * math.sqrt(w2)  # critically damped
+    dt = 1e-5
+    xd = 0.5 * d_pa
+    dps = np.concatenate([np.linspace(0, 1.6, steps), np.linspace(1.6, 0, steps)]) * pm_pa
+    s = s_prev = s0
+    out = []
+    for dp in dps:
+        el = min(max(br._elastic(s, s0, g_), 0.0), 1.0)
+        force = -(w2 / k_r) * (dp - pm_pa * br._elastic(s, s0, g_) - xd * el)
+        if s < 0:
+            force -= dr_contact(w2) * s
+        hg = 0.5 * gd * dt
+        s_new = (2 * s - (1 - hg) * s_prev + dt * dt * force) / (1 + hg)
+        dl = dt * dt * (w2 / k_r) * xd * el / (1 + hg)
+        if s_new > s:
+            s_new = max(s_new - dl, s)
+        elif s_new < s:
+            s_new = min(s_new + dl, s)
+        s_prev, s = s, s_new
+        out.append(s)
+    so = np.asarray(out) / s0
+    up, down = so[:steps], so[steps:]
+    dpu, dpd = dps[:steps], dps[steps:]
+    close_up = float(dpu[np.argmax(up < 1e-3)])
+    open_down = float(dpd[np.argmax(down > 1e-3)])
+    law = lambda dp: max(1 - dp / pm_pa, 0.0) ** reed.gamma  # noqa: E731
+    half = 0.5 * pm_pa
+    return {
+        "pM_pa": pm_pa,
+        "D_pa": d_pa,
+        "closes_rising_pa": close_up,
+        "reopens_falling_pa": open_down,
+        "difference_pa": close_up - open_down,
+        "rising_at_half_pM": float(np.interp(half, dpu, up)),
+        "falling_at_half_pM": float(np.interp(half, dpd[::-1], down[::-1])),
+        "law_at_half_pM": law(half),
+        "rising_law_at_half_pM": max(1 - half / (pm_pa + d_pa), 0.0) ** reed.gamma,
+    }
+
+
+def dr_contact(w2: float) -> float:
+    return b3.dr.CONTACT_STIFFNESS * w2
+
+
+def fric() -> None:
+    for pm in (3000.0, 6000.0, 10000.0):
+        r = fric_branches(pm_pa=pm)
+        print(
+            f"pM {pm:6.0f} Pa: closes rising at {r['closes_rising_pa']:6.0f} Pa, reopens at "
+            f"{r['reopens_falling_pa']:6.0f} (difference {r['difference_pa']:5.0f}; Grothe ~1000); "
+            f"S / S0 at pM / 2: rising {r['rising_at_half_pM']:.3f} (law at pM + D "
+            f"{r['rising_law_at_half_pM']:.3f}), falling {r['falling_at_half_pM']:.3f} (our law "
+            f"{r['law_at_half_pM']:.3f})"
+        )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=[*GRIDS, "summary", "check", "strip", "lips", "params"])
+    ap.add_argument("cmd", choices=[*GRIDS, "summary", "check", "strip", "lips", "params", "fric"])
     ap.add_argument("grid", nargs="?", default="map")
     ap.add_argument("--variants", nargs="+")
     ap.add_argument("--notes", nargs="+", default=list(NOTES))
@@ -685,6 +782,9 @@ def main() -> None:
         return
     if a.cmd == "params":
         params()
+        return
+    if a.cmd == "fric":
+        fric()
         return
     if a.cmd == "summary":
         rows = json.loads((OUT / f"dyn_{a.grid}.json").read_text(encoding="utf-8"))["rows"]

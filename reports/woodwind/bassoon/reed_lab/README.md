@@ -325,6 +325,144 @@ and mf. Awaiting the user's ear: the attack, the pitch, and whether the stiffeni
     uv run python scripts/woodwind/bassoon_reed_dyn.py two --dyns pp --notes ... --variants o0.45_w0.15_n3_i1_p0.75 ...
     uv run python scripts/woodwind/bassoon_reed_dyn_listen.py --set wall --walks pp mf --jobs 10   # ~4 min
 
+### The inverse: the force the real pp needs (2026-12-07; `bassoon_reed_inverse.py` -> `inverse.json`)
+
+The user heard `listen/wall/` as "in the ballpark if we can get it behaving a little better" and asked for
+the wall's force to be made plausible physics. The inverse puts the hand of God's real-pp motion (C#2, D2,
+E2, G2, C#3; `../pp/README.md` decision 10 (a)) into our reed's own equation under main pp's lips and solves
+for the missing pressure F (> 0 opens): F = dp - pM el(S) + (k / w^2)(S'' + g S').
+
+- **The inverse is sound.** On main pp's own signals at FS_SIM it leaves 0.005 pM rms (the engine's
+  equation); through the hand of God's chain (harmonics to 5 kHz) 0.01-0.02 pM where the reed never shuts
+  (E2) and 0.06-0.09 pM where it shuts (C#2). The real-pp estimates never shut, so the chain is exact there.
+  D2's estimates shut (it is left out); 'ratio_tphase' (TinySOL's phases) gives negative openings, unusable.
+- **The DC decides, and Grothe measured it.** TinySOL has no DC: the hand of God took main pp's mean flow and
+  breath. At those, the wide part of the cycle sits 0.19-0.23 pM more closed than our law and the turning
+  point lies on it. Grothe 2015's softest mean flows on these notes are 1.2-1.8 x main pp's (C#2 119-203 ml/s
+  against 96, E2 87-192 / 75, G2 65-91 / 51, C#3 35-146 / 57) at breaths like Bn1's; a reed that never
+  shuts passes more mean flow than one shut 13 % of the cycle. A scan of both (mean flow x 0.6-1.5, breath
+  x 0.8-2) puts the least F at x 1.3-1.5 and x 0.8-1.0, Grothe's.
+- **At Grothe's DC the real pp asks for the magic wall, at our own lips.** The embouchure's terms fit to ~0
+  (no other lip force needed); what is left is wall-shaped:
+
+| note | DC (flow x, breath x) | explained: lips only / + wall / + friction pM / + squeeze / + mass and damping | wall w | turning point S / S0, dp / pM | push there |
+|---|---|---|---|---|---|
+| C#2 | 1.5, 0.9 | 0.43 / **0.87** / 0.44 / 0.44 / 0.45 | 0.165 | 0.22, 0.76 | +915 Pa |
+| E2 | 1.5, 0.9 | 0.13 / **0.63** / 0.13 / 0.13 / 0.25 | 0.159 | 0.22, 0.75 | +790 Pa |
+| G2 | 1.5, 0.9 | 0.41 / **0.88** / 0.42 / 0.41 / 0.52 | 0.175 | 0.25, 0.67 | +430 Pa |
+| C#3 | 1.5, 0.9 | 0.61 / **0.78** / 0.65 / 0.65 / 0.69 | 0.132 | 0.21, 0.77 | +753 Pa |
+| (4 notes) | 1.3, 0.9 | wall adds 0.06-0.57 | 0.105-0.144 | 0.17-0.21, 0.67-0.77 | +163..+539 Pa |
+
+  The magic wall heard in `listen/wall/` is w 0.10-0.15 with n 3: the same form and strength.
+- **Not a loss.** The work F does per cycle is -0.01 to -0.03 pM S0. A friction-shaped term (a pM that differs
+  with the direction, Grothe 2014 p. 85) takes the right sign (+50..+250 Pa, opening while closing) but adds
+  <= 0.04; squeezed air, damping and mass add nothing. The squeeze film's Reynolds pressure at a 1 mm strip is
+  10-50 x weaker than its fit asks. Caveat: the estimates borrow main pp's phases, so terms in S' and S'' are
+  weakly constrained; the wall's form and size are not (they are set by where the cycle turns).
+- **The static data on the bare reed don't allow it.** At the turning point's drop (0.67-0.77 pM), Grothe's
+  bare reed (Fig. 4.16 against Fig. 4.15's law) holds 0.03-0.11 mm^2 over the law, a static push of 0-0.02
+  pM; the real pp needs 0.20-0.53 mm^2 and 0.08-0.13 pM (2-15 x the area, 4 x the push at least). What
+  differs in playing: the lips (his
+  lipped flow curves, Fig. 4.22 (a), show long tails toward closure, decreasing branch only, fitted by Eq.
+  4.28, which closes at pM by construction; not digitized), his lipped closing pressure's ~1 kPa hysteresis
+  between rising and falling pressure "possibly due to friction between the lateral contact areas" (p. 85),
+  and the lipped reed's residual flow once closed, q_res = 1.14e-9 dp + 2.89e-6 m^3/s (Eq. 4.29: 9-14 ml/s at
+  5-10 kPa, ~0.1 mm^2 equivalent; not in our model, BASSOON_PLAN.md line 389's option).
+
+    uv run python scripts/woodwind/bassoon_reed_inverse.py   # ~3 min the first time (rebuilds the
+                                                             # hand of God's harmonics), then seconds
+
+### The lipped reed's static curves and its hysteresis (2026-12-07, the user's step 1)
+
+Grothe 2014 Fig. 4.22 (a), (c) digitized (`digitize_grothe_2014.py` ->
+`data/datasheets/grothe_2014_fig4_22_lipped_flow.csv`): his reed under the artificial lip at 10.75 mm (our
+lip's place), 11 lip forces 1.0-5.9 N, the flow and the lip force along each curve, the falling pressure
+branch only. His complete model (Eq. 4.28, Tables 4.1-4.2 with the lip force along the curve, + Eq. 4.29)
+reproduces the points to 3-12 ml/s rms: the digitizing is sound and our law (his tables) is this branch.
+
+- **The falling branch does not supply the wall.** Against our law at each curve's resting lip force
+  (`embouchure(Fl)`), the measured opening agrees within +-0.04 mm^2 up to 0.67 pM; beyond, the lipped
+  reed is more open: +0.03..+0.10 mm^2 at 0.75 pM, +0.06..+0.15 at 0.8, +0.09..+0.23 at 0.9. The static
+  push that takes is 0.016-0.031 pM at 0.75 pM (0.03-0.05 at 0.8), against the 0.08-0.13 pM the real pp
+  needs where it turns (0.67-0.77 pM); most of it is Eq. 4.29's residual flow (taken out, the push at
+  0.75 pM is -0.03..+0.003 pM). On the pp lips (curves 7-10, 3.9-5.5 N) the same.
+- **The rising branch is the wall's size.** Grothe p. 85 (Fig. 4.20 (b)): under rising pressure the lipped
+  reed's closing pressure is higher than under falling by "approximately 1 kPa" for any embouchure,
+  "possibly due to friction between the lateral contact areas of the reed blades" (others: viscoelastic,
+  his footnote 15). A reed closing on the rising branch (our law's pM + 1 kPa, statically) is held open
+  at each note's turning point by dp (1 / pM - 1 / (pM + 1 kPa)):
+
+| note | turning point (Grothe's DC) | push the real pp needs: flow x 1.5 / x 1.3 | the rising branch gives |
+|---|---|---|---|
+| C#2 | 0.22 S0 at 0.76 pM (7.17 kPa) | 915 / 539 Pa | 670 Pa |
+| E2 | 0.22 S0 at 0.75 pM (6.66 kPa) | 790 / 470 Pa | 655 Pa |
+| G2 | 0.25 S0 at 0.67 pM (5.67 kPa) | 430 / 163 Pa | 574 Pa |
+| C#3 | 0.21 S0 at 0.77 pM (5.97 kPa) | 753 / 471 Pa | 663 Pa |
+
+  The measured hysteresis is the size the inverse asks for, where it asks for it. Open: whether it acts
+  at 70-140 Hz (friction: rate-independent, yes; viscoelasticity: his runs took minutes, perhaps not), and
+  its opening half (a friction holds the reed shut while it opens too, which the inverse's fits, on
+  borrowed phases, don't show: `+fric_pm` adds <= 0.04 and takes +50..+250 Pa).
+
+### Grothe's residual flow on the instrument (2026-12-07, the user's step 2; `bassoon_reed_lab.py leak`)
+
+`BassoonReed.leak_scale` (off at 0; 1: Eq. 4.29, q_res = 1.138e-9 dp + 2.89e-6 m^3/s, in parallel with the
+intake, solved implicitly with the first node; its constant ramps in over the first 100 Pa of drop,
+provisional numerics). Off it is bit for bit today's (G2 pp, C#2 mf against HEAD's `simulate`; the check
+script's patch too); `tests/woodwind/test_bassoon_reed.py::test_residual_flow_is_grothes`. All 60 notes
+(180 runs, 268 s on 10 workers):
+
+| variant | whole / 60 | pp closed | pp re ff (TinySOL) | pp > 1 / 2 kHz re TinySOL | pp reed prms / pm | mf > 1 / 2 kHz re TS |
+|---|---|---|---|---|---|---|
+| today | 44 | 0.13 | -6.9 (-16.9) | +15.0 / +20.2 | 1.55 | +6.0 / +12.5 |
+| leak x 0.5 | 44 | 0.13 | -7.1 | +15.1 / +19.7 | 1.49 | +6.1 / +12.4 |
+| **leak x 1 (Grothe)** | **45** | 0.13 | **-7.5** (-17.1) | +15.1 / **+18.9** | 1.43 | +5.8 / +12.4 |
+| leak x 2 | 43 | 0.12 | -7.7 | +14.5 / +18.1 | 1.34 | +6.6 / +12.9 |
+
+The leak is a small step the right way (pp 0.6 dB quieter, 1.3 dB less above 2 kHz, the reed's pressure
+swing 8 % smaller, one more whole note) and no lever: the reed still shuts 13 % of the cycle.
+
+    uv run python scripts/woodwind/bassoon_reed_lab.py leak --variants leak1 leak0.5 leak2   # ~5 min
+
+### The hysteresis as friction on the instrument (2026-12-07, the user's next step; `bassoon_reed_dyn.py`, variants `x`, `H`, `X`, `L`)
+
+Grothe's ~1 kPa built as he names it: friction at the blades' lateral contacts, in the check script's patch
+(`bassoon_reed.py` untouched; with it off the patch is bit for bit `simulate`, `check`). Coulomb friction
+with sticking (implicit: it opposes each step's own motion and can at most stop it), of size D / 2 el(S)
+(el in [0, 1]: the contacts grow as the reed closes, none wide open), plus a spring of the same D / 2 el(S),
+so the closing branch is (pM + D) el(S) and the opening branch is our law, both his branches. `fric` checks
+it statically (the reed alone, slow ramps up and down): it closes 993-1001 Pa later under rising pressure
+than it reopens under falling, at pM 3, 6 and 10 kPa, and lies on (pM + D) el and on our law to 0.005 S0.
+
+The 20 notes at pp (1.5 s, 240 runs, 340 s on 10 workers; the wall's attack, `i1_p0.75`):
+
+| variant | whole / 20 | shut | prms / pm | level re ff (TinySOL) | > 1 / 2 kHz re TinySOL |
+|---|---|---|---|---|---|
+| today (`i1_p0.75`) | 15 | 0.13 | 1.55 | -6.9 (-16.9) | +15.0 / +20.2 |
+| the wall as heard (`o0.45_w0.15_n3`, one setting) | 11 | **0** | 0.70 | -16.6 (-16.6) | +0.4 / +1.5 |
+| **D = 1 kPa (Grothe)** (`x1`) | 10 (9 silent) | 0.15 | 1.30 | -8.3 | +13.3 / +16.4 |
+| + his residual flow (`x1_L1`) | 10 | 0.15 | 1.21 | -8.9 | +12.9 / +16.2 |
+| the wall's embouchure (`o0.45_x1`) | 19 | 0.15 | 1.37 | -8.6 (-17.3) | +13.1 / +16.6 |
+| + his residual flow (`o0.45_x1_L1`) | 18 | 0.15 | 1.31 | -9.2 | +12.7 / +16.3 |
+| `o0.55_x1` / `o0.7_x1` | 16 / 9 | 0.14 / 0.13 | | -7.7 / -6.2 | +11.3 / +16.6, +12.0 / +14.4 |
+| D = 2 kPa (`x2`, `o0.45_x2`) | 1, 1 (18 silent) | | | | |
+| no spring, branches pM +- D / 2 (`x1_H0`) | 13 | 0.16 | 1.39 | -8.0 | +11.4 / +18.7 |
+| D / 2 at every opening (`x1_X1`) | 1 (18 silent) | | | | |
+
+**Friction is not the wall.** It does push the closing reed open by the right amount, but it holds the shut
+reed shut just as hard until the drop has fallen by D, so the shut share grows (0.13 -> 0.15) where the wall
+takes it to 0. It is a loss (its work per cycle is ~ -D <|dS|> el, against the inverse's -0.01..-0.03 pM S0),
+so it raises the threshold: at Grothe's 1 kPa half the notes at today's embouchure don't start, and at 2 kPa
+or with a constant friction nearly none do. What it gives is 1.5-2 dB less level and 3.5 dB less above 2 kHz,
+the leak about as much again: 10 dB short of TinySOL's darkness, where the wall reaches it. The inverse said
+so (the force is conservative and set by where the cycle turns; `+fric_pm` explains <= 0.04); this is that
+result on the instrument. If Grothe's hysteresis is real at 70-140 Hz it is friction-shaped and costs the pp;
+if it is viscoelastic it is the two-rate reed, heard as "struggling".
+
+    uv run python scripts/woodwind/bassoon_reed_dyn.py fric
+    uv run python scripts/woodwind/bassoon_reed_dyn.py two --dyns pp --notes A#1 B1 ... F3 \
+        --variants i1_p0.75 x1_i1_p0.75 o0.45_x1_i1_p0.75 o0.45_x1_L1_i1_p0.75 ...   # ~6 min, 10 workers
+
 ## What it says
 
 - The bassoon and the oboe agree: **put at the real reed's operating point, our reed loses the register**,

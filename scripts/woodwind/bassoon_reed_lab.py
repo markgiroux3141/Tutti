@@ -28,6 +28,7 @@ harmonics against Grothe 2014 Fig. 5.17 (> 1 kHz, mf).
 
     uv run python scripts/woodwind/bassoon_reed_lab.py slit [--variants ...] [--jobs 8]
     uv run python scripts/woodwind/bassoon_reed_lab.py lip
+    uv run python scripts/woodwind/bassoon_reed_lab.py leak --variants leak1 leak0.5 leak2
     uv run python scripts/woodwind/bassoon_reed_lab.py summary slit
     uv run python scripts/woodwind/bassoon_reed_lab.py flow
 
@@ -87,6 +88,9 @@ def _grid_a() -> dict[str, dict]:
 GRIDS = {
     "slit": _grid_a(),
     "lip": {"base": {}, "fr1.4": {"f_hz": 1400.0}, "fr1.1": {"f_hz": 1100.0}},
+    # Grothe's residual flow (Eq. 4.29, ``BassoonReed.leak_scale``) at his fit, and at half and
+    # twice it (Fig. 4.23's points scatter about that much around his line)
+    "leak": {"base": {}, "leak1": {"leak": 1.0}, "leak0.5": {"leak": 0.5}, "leak2": {"leak": 2.0}},
 }
 
 
@@ -122,6 +126,8 @@ def reed_kw(spec: dict, note: str, dyn: str) -> tuple[dict, br.BassoonReed]:
         kw["slit_share"] = spec["share"]
     if "f_hz" in spec:
         kw["f_hz"] = spec["f_hz"]
+    if "leak" in spec:
+        kw["leak_scale"] = spec["leak"]
     if "open" in spec:
         r = nearly_shut(replace(today, **kw), b3.breath_pa(m, dyn), spec["open"])
         kw.update(p_m_pa=r.p_m_pa, s0_m2=r.s0_m2)

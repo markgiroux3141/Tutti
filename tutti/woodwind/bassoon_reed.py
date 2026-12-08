@@ -59,6 +59,9 @@ GROTHE_FR_HZ = 1306.0  # Table 3.2
 GROTHE_QR = 4.3  # Table 3.2
 GROTHE_SR_M2 = 26e-6  # Table 3.2 (rough, x 2)
 GROTHE_W_M = 14e-3  # Table 3.1 / 3.2: the channel's width at the tip
+GROTHE_QRES_SLOPE = 1.138e-9  # Eq. 4.29: the residual flow's slope, m^3 / (s Pa)
+GROTHE_QRES_0 = 0.289e-5  # Eq. 4.29: its constant, m^3 / s
+LEAK_RAMP_PA = 100.0  # the residual flow's constant ramps in over this drop (provisional: numerics)
 # The closed chimneys (``simulate(chimneys=True)``): a closed hole is a side tube shut at its
 # far end, admittance j (S_h / rho c) tan(k t_e), t_e = t + HOLE_INNER_CORR b (with 0.7 b this
 # gives Petersen 2021 Table II's measured chimney resonances to ~2 %: 2909 / 2579 / 2681 Hz against
@@ -116,6 +119,13 @@ class BassoonReed:
     slit_l_m: float = 0.0
     slit_share: float = 0.5
     slit_w_m: float = GROTHE_W_M
+    # Grothe's residual flow (thesis Eq. 4.29, Fig. 4.23; off at 0, 1 = his fit): the lipped reed
+    # passes q_res = 1.138e-9 dp + 2.89e-6 m^3/s even shut, "independently of the embouchure"; he
+    # adds it to the flow for any dp > 0 (Eq. 4.30) and fitted Tables 4.1-4.2 with it ("the
+    # lateral contact area of the reed blade most probably is not air-tight"). Here a conductance
+    # in parallel with the intake, solved with the node. The constant term ramps in over the first
+    # LEAK_RAMP_PA of drop (provisional: numerics, so the flow is continuous at dp = 0).
+    leak_scale: float = 0.0
 
     @property
     def slit_k(self) -> float:
@@ -379,6 +389,10 @@ def simulate(
     kp0 = float(kp[0])
     slit_k = reed.slit_k if reed.slit_l_m > 0 else 0.0
     slit_share = reed.slit_share
+    leak_a = reed.leak_scale * GROTHE_QRES_SLOPE
+    leak_b = reed.leak_scale * GROTHE_QRES_0
+    if leak_a > 0 and slit_k > 0:
+        raise NotImplementedError("the residual flow and the slit together")
 
     n = ctl.mouth_pa.size
     p = np.zeros(nn)
@@ -475,12 +489,20 @@ def simulate(
         base = p[0] + kp0 * (u_swept - q[0])
         d = pm - base
         se = s * s / (s + sm * s0) if s > 0 else 0.0
+        # Grothe's residual flow in parallel (leak_a dp + ql, dp = d - kp0 q): the intake's solve
+        # with the node's gain kq and drop dq in place of kp0 and d, exactly.
+        kq, dq = kp0, d
+        leaky = leak_a > 0 and d > 0 and drive_flow_m3s is None
+        if leaky:
+            ql = leak_b * min(d / LEAK_RAMP_PA, 1.0)
+            kq = kp0 / (1 + kp0 * leak_a)
+            dq = (d - kp0 * ql) / (1 + kp0 * leak_a)
         if drive_flow_m3s is not None:
             qr = float(drive_flow_m3s[i])
             dpc = d
-        elif se > 1e-13 and d != 0:
+        elif se > 1e-13 and dq != 0:
             inv_s2 = 1.0 / (cf * cf * se * se)
-            gq = max(inv_s2 - inv_sc2, dr.RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2
+            gq = max(inv_s2 - inv_sc2, dr.RECOVERY_FLOOR * inv_s2) if dq > 0 else inv_s2
             aa = 0.5 * RHO * gq
             if slit_k > 0:  # Poiseuille's R in series, implicit with the node
                 rv = slit_k / (se * se * se)
@@ -488,11 +510,13 @@ def simulate(
                 qr = math.copysign(2 * abs(d) / (kk + math.sqrt(kk * kk + 4 * aa * abs(d))), d)
                 dpc = 0.5 * RHO * qr * abs(qr) * inv_s2 + slit_share * rv * qr
             else:
-                qr = math.copysign(2 * abs(d) / (kp0 + math.sqrt(kp0 * kp0 + 4 * aa * abs(d))), d)
+                qr = math.copysign(2 * abs(dq) / (kq + math.sqrt(kq * kq + 4 * aa * abs(dq))), dq)
                 dpc = 0.5 * RHO * qr * abs(qr) * inv_s2
         else:
             qr = 0.0
-            dpc = d
+            dpc = dq
+        if leaky:
+            qr += leak_a * dpc + ql
         p[0] = base + kp0 * qr
         out_flow[i] = bell_out + u.sum()
         u_hist[i] = u

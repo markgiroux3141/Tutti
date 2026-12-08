@@ -65,6 +65,31 @@ def test_slit_operating_point():
     assert np.isclose(s2, s, rtol=1e-9)
 
 
+def test_residual_flow_is_grothes():
+    """Grothe's residual flow (Eq. 4.29, off by default): the reed held shut passes 1.138e-9 dp +
+    2.89e-6 m^3/s at the drop it sees; held open it adds that to Bernoulli's flow; off, the flow
+    through the shut reed is zero."""
+    from dataclasses import replace
+
+    from tutti.woodwind.air import RHO
+
+    bore = Bore(0.30, (0.0, 0.30), (0.0015, 0.008), (), (), ())
+    n = 4000
+    mouth = np.full(n, 3e3)
+    mouth[:400] = np.linspace(0, 3e3, 400)
+    ctl = Controls(mouth_pa=mouth, tongue=np.zeros(n), hole_area_m2=np.zeros((1, 0)))
+    reed = br.BassoonReed(leak_scale=1.0)
+    for area in (0.0, 2e-6):
+        out = br.simulate(bore, ctl, reed, forced_area_m2=np.full(n, area))
+        dp = mouth - out["mouthpiece"]
+        k = np.arange(1000, n)
+        bern = area * np.sqrt(2 * np.clip(dp[k], 0, None) / RHO)
+        want = bern + br.GROTHE_QRES_SLOPE * dp[k] + br.GROTHE_QRES_0
+        assert np.allclose(out["flow"][k], want, rtol=1e-9, atol=1e-12), area
+    off = br.simulate(bore, ctl, replace(reed, leak_scale=0.0), forced_area_m2=np.zeros(n))
+    assert np.all(off["flow"] == 0.0)
+
+
 def test_embouchure_is_grothes_tables():
     """Tables 4.1-4.2 at the lip 10.75 mm, Fl 2 N, dp 0: qA 0.922 l/s, pM 9.47 kPa; Fig. 4's
     resonance for the slit that leaves."""

@@ -124,7 +124,20 @@ that is the tube's stuck fingerings.
 3. **The per-note embouchure.** It is a hand-picked table. The options are a fitted rule (as the oboe's
    per-note reed openings), or fixing the tube first, since part of the octave trouble from A#2 up is our
    second resonance sitting 40-90 cents flatter than the measured one.
-4. **What the force is.** Candidates, none tested: air squeezed out between the closing blades, friction
+4. **What the force is.** (Update, 2026-12-07 evening: the inverse is done, `reed_lab/README.md` "The
+   inverse". At the mean flow Grothe measured, the real pp's motion needs the wall itself on today's
+   lips: the same form and w 0.13-0.175, a 430-915 Pa push where the reed turns round at ~0.2 S0. It is
+   not a loss; the bare reed's static curve allows at most a quarter of it, so it comes from the lips or
+   the motion. Later the same evening: the lipped reed's falling branch (Grothe Fig. 4.22, digitized)
+   gives a quarter to an eighth of it; his ~1 kPa hysteresis between rising and falling pressure,
+   "possibly friction between the lateral contact areas" (p. 85), gives 574-670 Pa at the turning
+   points, the size needed. His residual leak (Eq. 4.29, `leak_scale`, off) on all 60 notes: pp 0.6 dB
+   quieter, 1.3 dB less above 2 kHz, the reed still shuts. Then that hysteresis built as friction at
+   the blades' sides (check script, variants `x`; it reproduces Grothe's two branches statically): it
+   holds the shut reed shut as hard as it holds the closing reed open, so the shut share grows (0.13 to
+   0.15), and as a loss it silences half the notes at today's embouchure (19 / 20 whole at the wall's,
+   only 3.5 dB darker above 2 kHz, 10 dB short of TinySOL). Friction is not the wall; the sourced static
+   candidates are spent. Next steps are the user's call.) Candidates, none tested: air squeezed out between the closing blades, friction
    where the blades meet at their edges (Grothe saw about 1 kPa of hysteresis, against a pp breath of 1.5-2
    kPa), and a flow that outlives the visible slit. Two tools are ready to plan: an inverse run that asks
    what force the hand-of-God motion needs at each opening and speed, and the design's small shell model of

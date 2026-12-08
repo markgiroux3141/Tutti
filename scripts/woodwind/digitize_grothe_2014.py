@@ -30,6 +30,11 @@ Dresden 2014) for docs/woodwind/BASSOON_PLAN.md B3:
   4.15). The model underpredicts the flow above saturation and the reed passes flow above pM, where
   it looks shut (p. 81: no vena contracta at h < 0.3 mm, Poiseuille or lateral leaks). ->
   ``data/datasheets/grothe_2014_fig4_16_flow.csv``: series, dp_kpa, q_m3s.
+- **Fig. 4.22 (a) and (c)** (p. 88): the lipped reed's quasi-static flow and the lip force along it,
+  11 initial slit heights, the artificial lip at x_l = 10.75 mm, the decreasing branch only (the
+  data behind Tables 4.1-4.2's regression at that lip position). ->
+  ``data/datasheets/grothe_2014_fig4_22_lipped_flow.csv``: curve (1: the largest peak flow), dp_kpa,
+  q_m3s, lip_n.
 
 The figures are vector drawings, read from the PDF's drawing stream (PyMuPDF, ``uv sync --extra
 digitize``): Fig. 5.28's x on the dotted gridlines at the natural notes named by their labels, y on
@@ -55,6 +60,7 @@ OUT = ROOT / "data/datasheets/grothe_2014_fig5_28_intonation.csv"
 OUT_Z = ROOT / "data/datasheets/grothe_2014_fig2_14_impedance.csv"
 OUT_S = ROOT / "data/datasheets/grothe_2014_fig5_17_spectra.csv"
 OUT_Q = ROOT / "data/datasheets/grothe_2014_fig4_16_flow.csv"
+OUT_L = ROOT / "data/datasheets/grothe_2014_fig4_22_lipped_flow.csv"
 NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
 
 
@@ -399,6 +405,100 @@ def fig4_16(doc) -> None:
     print(f"-> {OUT_Q}")
 
 
+def _axis(words, labels, pick, centre) -> tuple[float, float]:
+    """A linear map pt -> value from the labels' centres (``pick``: which words, ``centre``: the
+    word's coordinate used)."""
+    pts = [(centre(w), float(w[4])) for w in words if w[4] in labels and pick(w)]
+    if len(pts) < 3:
+        raise RuntimeError(f"axis: {len(pts)} labels")
+    a, b = np.polyfit([p for p, _ in pts], [v for _, v in pts], 1)
+    res = max(abs(a * p + b - v) for p, v in pts)
+    if res > 0.02 * (max(v for _, v in pts) - min(v for _, v in pts)):
+        raise RuntimeError(f"axis: labels off a line by {res}")
+    return float(a), float(b)
+
+
+def _polylines(page, clip) -> list[list[tuple[float, float]]]:
+    """The long stroked paths in clip, as vertex lists."""
+    out = []
+    for d in page.get_drawings():
+        if d["type"] != "s" or len(d["items"]) < 6 or not clip.contains(d["rect"]):
+            continue
+        if any(it[0] != "l" for it in d["items"]):
+            continue
+        out.append(
+            [(d["items"][0][1].x, d["items"][0][1].y)] + [(it[2].x, it[2].y) for it in d["items"]]
+        )
+    return out
+
+
+def _crosses(page, clip) -> set[tuple[float, float]]:
+    """The 3.3 pt crosses' centres (two lines each), rounded to 0.01 pt."""
+    out = set()
+    for d in page.get_drawings():
+        r = d["rect"]
+        if (
+            len(d["items"]) == 1
+            and 2.8 < r.width < 3.8
+            and 2.8 < r.height < 3.8
+            and clip.contains(r)
+        ):
+            out.add((round((r.x0 + r.x1) / 2, 2), round((r.y0 + r.y1) / 2, 2)))
+    return out
+
+
+def fig4_22(doc) -> None:
+    """Fig. 4.22 (a) and (c), p. 88 (pdf page 98): the lipped reed's quasi-static flow q(dp) and the
+    lip force Fl(dp) along it, for 11 initial slit heights, lip at x_l = 10.75 mm, the decreasing
+    branch only. Each curve is a polyline through its crosses: the measured points are the vertices
+    on a cross (the lines start at the origin, which is not a point). Panel (c)'s curves pair with
+    panel (a)'s by their identical dp extents; Fl at each point linear in dp along (c)'s curve."""
+    page = doc[97]
+    clip_a = pymupdf.Rect(100, 80, 290, 262)
+    clip_c = pymupdf.Rect(100, 290, 290, 470)
+    wa = page.get_text("words", clip=clip_a)
+    wc = page.get_text("words", clip=clip_c)
+    ticks_x = tuple(str(v) for v in range(0, 13, 2))
+    xa = _axis(wa, ticks_x, lambda w: w[1] > 236, lambda w: (w[0] + w[2]) / 2)
+    ya = _axis(wa, tuple("012345"), lambda w: w[2] < 130.5, lambda w: (w[1] + w[3]) / 2)
+    xc = _axis(wc, ticks_x, lambda w: w[1] > 436, lambda w: (w[0] + w[2]) / 2)
+    yc = _axis(wc, tuple("0123456"), lambda w: w[2] < 130.5, lambda w: (w[1] + w[3]) / 2)
+    pa, pc = _polylines(page, clip_a), _polylines(page, clip_c)
+    ca, cc = _crosses(page, clip_a), _crosses(page, clip_c)
+    if len(pa) != 11 or len(pc) != 11:
+        raise RuntimeError(f"Fig. 4.22: {len(pa)} / {len(pc)} curves")
+
+    def on_cross(poly, crosses):
+        return [(x, y) for x, y in poly if (round(x, 2), round(y, 2)) in crosses]
+
+    rows = []
+    # the curves by their peak flow, largest first (the largest initial slit height)
+    pa.sort(key=lambda p: min(y for _, y in p))
+    for k, poly in enumerate(pa, start=1):
+        xmax = max(x for x, _ in poly)
+        mate = min(pc, key=lambda p: abs(max(x for x, _ in p) - xmax))
+        if abs(max(x for x, _ in mate) - xmax) > 0.05:
+            raise RuntimeError(f"Fig. 4.22: curve {k} has no mate in (c)")
+        cpts = sorted(on_cross(mate, cc))
+        dpc = np.array([xc[0] * x + xc[1] for x, _ in cpts])
+        flc = np.array([yc[0] * y + yc[1] for _, y in cpts])
+        for x, y in sorted(on_cross(poly, ca)):
+            dp = xa[0] * x + xa[1]
+            q = (ya[0] * y + ya[1]) * 1e-4
+            rows.append((k, round(dp, 3), round(q, 8), round(float(np.interp(dp, dpc, flc)), 3)))
+    with open(OUT_L, "w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("curve", "dp_kpa", "q_m3s", "lip_n"))
+        w.writerows(rows)
+    for k in range(1, 12):
+        r = [x for x in rows if x[0] == k]
+        print(
+            f"Fig. 4.22 curve {k}: {len(r)} points, q max {max(x[2] for x in r) * 1e3:.3f} l/s, "
+            f"Fl {r[0][3]:.2f} -> {r[-1][3]:.2f} N over {r[0][1]:.2f}-{r[-1][1]:.2f} kPa"
+        )
+    print(f"-> {OUT_L}")
+
+
 def main() -> None:
     print("sha256", hashlib.sha256(PDF.read_bytes()).hexdigest())
     doc = pymupdf.open(PDF)
@@ -406,6 +506,7 @@ def main() -> None:
     fig2_14(doc)
     fig5_17(doc)
     fig4_16(doc)
+    fig4_22(doc)
 
 
 if __name__ == "__main__":
