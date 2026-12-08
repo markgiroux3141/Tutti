@@ -162,3 +162,60 @@ an integrator trims the mouth's mean onto it (2 Hz).
 **So the player's source doesn't make the pp.** The mouth is a few MPa s m^-3 behind the reed, the bore tens:
 the reed still sees an almost ideal pressure, and the onset stays the reed's own. The tract stays a switch
 (`--glottis-mm2`, 0 = the rig) for H5's phrases.
+
+## H4. Cane and a player's reed: negative
+
+`bassoon_human_loop.py tract --reed <name> --glottis-mm2 0 --pm-kpa 1.0 1.2 1.4 1.8` (A#1 E2 G2 D3 F3 at the
+note's pp lip; `h4_onset_*.txt`, `h3_tract.json` tags `onset_<reed>`) and `h4-rig` (the rig's V1 / V3 / V4,
+`h4_rig.txt`, `h4_rig.json`). The reeds (`REEDS`; switches in `bassoon_shell_play.build`: `eta`, `reeds`,
+`rho`, defaults today's):
+
+- **The loss (eta x 2, x 4).** Grand et al. 1997 and Dalmont, Gilbert & Kergomard 2000 / 2005: the onset's
+  direction depends on the losses and the flow law's curvature. Wet cane's own loss (Obataya 1999: tan delta_L
+  0.0084, air-dried 0.0148) is ~1/25 of the reed's measured 0.23 (Grothe's bare reed, Qr 4.3), and its
+  modulus rises ~1.5 % a decade of rate (Kramers-Kronig at that tan delta): ~6 % over the reed's four decades,
+  against the 3 x the two-rate reed needed (reed_lab). So the loss is swept far past cane's: at 2 x and 4 x
+  every note still goes from silent to the full cycle (the reed pressure's rms 1.0-1.6 x pm, the opening's
+  minimum 0.00-0.06 x S0); the thresholds rise by up to one step. **No loss turns the onset direct.**
+- **Cane** (`cane`: Obataya's wet E_L 5.82 GPa and density 1078 kg m^-3, the thickness scaled to keep the
+  fitted bending stiffness E t^3). Thinner and lighter, it is stiffer where the shell stretches (E t, x 2.3):
+  against Grothe's plastic reed it closes at 20-27 % higher pressures (V1 pM 4.9-13.0 kPa, his 4.1-10.4), its
+  lip forces 15-30 % higher (V3), the lipped resonance 30-40 % higher (V4 1.9-2.6 kHz, his 1.4-1.8; the bare
+  mode 1723 Hz, his 1306), and its lip-force fall dF/dp 64-78 mm^2, **inside** his Fig. 4.21's 60-100 where the
+  seam's is 43-59. All legitimate for cane, none tested against a cane rig (none found). On the tube the
+  thresholds rise (A#1, E2, F3 to ~1.8 kPa), the onset inverse. **Cane as measured** (`cane_true`: Ewell's
+  thicknesses unscaled at E_L 5.82) is 2.4 x the fitted reed's bending stiffness and needs 7.9-13 N of lip
+  for the seam's slit (Grothe's players: 3.2-5.2 N): a scraped blade's effective modulus is lower than the
+  strips Obataya measured. Not played.
+- **A player's reed** (`ewell35/43/44/46`: one of Ewell & Williams's eight measured reeds in place of their
+  mean, with Ewell's own pp verdicts). At the mean reed's lip forces they spread as their thicknesses say (the
+  rig's F(0.25 mm) 0.56-1.07 N, the seam 0.94): #44 (Sharrow, "wonderful pianissimo control", the softest) is
+  pressed to 0.15-0.20 x S0 and mostly silent or on the twelfth; #46 (Weisberg, "thin corners", tip 0.085 mm)
+  goes chaotic (the opening flapping to 3.5-4.6 x S0, broadband). With the embouchure set to each reed
+  (`<reed>/h`: the lip force giving the seam's rest slit, #44 1.9-3.3 N ... #43 3.6-6.1 N), **every reed is
+  inverse at every note**, within ~2 dB of the seam's level and as bright (> 1 kHz +12..+20 dB re TinySOL's pp
+  on the low notes); #46 stays register-unstable. Ewell's best pp reed plays like the mean.
+
+**So the pp isn't in the material or the scrape either.** Over H1-H4 the onset was inverse at every breath
+path, source, loss, stiffness, mass and profile tried; the quietest held state stays 2-8 dB too loud and ~10
+dB too bright, beating.
+
+## Where H1-H4 leave the pp (for the user's call)
+
+H5 ("whatever holds the pp: the whole range and the swell") has nothing to build on: no item held a pp, so
+nothing is rendered and no default is proposed. What the items rule out and what is left:
+
+- **Ruled out** (each against H0, on the seam): the hysteresis (H1), a human-paced loop on breath or lip
+  (H2: latency x growth 1-20 e-folds), the player's source (H3), the reed's loss, material, mass, stiffness and
+  scrape (H4).
+- **Untried, sourced: the slit's own flow at pp openings.** The shell's slit is Bernoulli's alone (with the
+  lateral gaps' area). Grothe 2014 pp. 72-81: below ~0.3 mm the vena contracta vanishes and Poiseuille fits his
+  measured flow; the deep-reed plan's D-items (a Reynolds film over the tip) were never built. The theory puts
+  the onset's direction in the flow law's curvature near closure, which is where a viscous gap changes it. On the
+  lumped reed the viscous slit (reed_lab `vs1`) played the best pp so far (never shut, > 2 kHz within 4 dB of
+  TinySOL) but by holding the blades open with a share of the drop that Grothe's static flow contradicts; on
+  the shell the gap's film would act through its pressure on the inner faces, resolved, with no share to set.
+- **Or the target itself:** every reed number we match is an artificial mouth's; the human pp may not be one
+  state of this reed at all (a different reed, adjusted for pp, as Ewell's notes imply players choose reeds
+  for it). That would need a measured human pp (a pressure in a player's reed at pp), which H0 found no
+  source for.

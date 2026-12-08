@@ -343,13 +343,43 @@ ETA = 1 / br.GROTHE_QR
 # ewell_2002_reeds.csv): #44 Sharrow "Wonderful pianissimo control", #46 Weisberg "Emphasizes
 # control in the softer dynamics ... thin corners", #35 Bettez "Full pianissimo sound with
 # resistance", #43 Estill "Little core to the sound at pianissimo".
-REEDS = {"seam": {}, "cane": CANE, "eta2": {"eta": 2 * ETA}, "eta4": {"eta": 4 * ETA},
+# A cane reed as measured: Ewell's thicknesses unscaled, wet cane's E_L and density (Obataya 1999).
+# Its bending stiffness E t^3 is 5.82 / (1.671 x 1.1392^3) = 2.4 x the fitted plastic reed's.
+CANE_TRUE = {"e_long_gpa": 5.82, "thick_scale": 1.0, "rho": 1078.0}
+REEDS = {"seam": {}, "cane": CANE, "cane_true": CANE_TRUE, "eta2": {"eta": 2 * ETA},
+         "eta4": {"eta": 4 * ETA},
          **{f"ewell{k}": {"reeds": [k]} for k in (35, 43, 44, 46)}}  # fmt: skip
+# "<reed>/h": the player sets the embouchure to the reed: the lip force that gives the seam's rest
+# slit (at the lip's place, no pressure) at the note's own force, in place of that force
+REEDS.update({f"{k}/h": dict(v, match_h=True) for k, v in list(REEDS.items()) if k != "seam"})
+
+
+def _var(reed: str) -> tuple[dict, float]:
+    var = dict(so.SEAM, **REEDS[reed])
+    var.pop("match_h", None)
+    return var, var.pop("k_lip")
+
+
+def player_lip_n(lip_n: float, reed: str) -> float:
+    """The lip force on ``reed`` for the note's force ``lip_n`` (Grothe's, fitted on the seam): the
+    same for every reed, or with "/h" the force giving the seam's rest slit."""
+    if not REEDS[reed].get("match_h"):
+        return lip_n
+    import bassoon_reed_seam as seam
+
+    base, k_lip = _var("seam")
+    var, _ = _var(reed)
+    lip = sp.Lip(sp.X_LIP_M, sp.rs.LIP_R_M, k_lip)
+    ps, _ = sp.rig_reed(seam.GRID, k_lip, base)
+    z = sp.set_force(ps, lip, lip_n)
+    h = ps.solve(np.zeros(ps.sym.ndof), [(lip, z)])["h_m"]
+    pv, _ = sp.rig_reed(seam.GRID, k_lip, var)
+    _, st = seam.set_h(pv, lip, h)
+    return float(st["lip_n"][0])
 
 
 def _setup(note: str, lip_n: float, reed: str = "seam"):
-    var = dict(so.SEAM, **REEDS[reed])
-    k_lip = var.pop("k_lip")
+    var, k_lip = _var(reed)
     sr = sp.build(lip_n, False, k_lip=k_lip, var=var)
     sr.reset()
     sp._DEEP["reed"] = sr
@@ -543,7 +573,7 @@ def tract_one(args: tuple) -> dict:
     lip_dyn = "pp" if pm_pa is not None else dyn
     if pm_pa is not None:
         b3.breath_pa = lambda _m, _d, _p=pm_pa: _p  # this worker's runs only
-    lip_n = b3.lip_force_n(m, lip_dyn, "paired")
+    lip_n = player_lip_n(b3.lip_force_n(m, lip_dyn, "paired"), reed)
     sr, kw = _setup(note, lip_n, reed)
     src = Tract(glottis_m2) if glottis_m2 else None
     _HOOK["source"] = src
@@ -617,9 +647,37 @@ def tract_report(tag: str) -> None:
               f"pp >1k re TS {np.median(b1):+.1f} (n {len(both)})")  # fmt: skip
 
 
+def _rig_one(name: str) -> dict:
+    """The rig's checks (bassoon_reed_seam.full: V1 the lip's slit and pressures, Fig. 4.12, V3 the
+    lip's closing force, V4 the lipped reed's resonance) on one H4 reed, as the playing reed builds
+    it (the seam, its stiff cushion)."""
+    import bassoon_reed_seam as seam
+
+    var, k_lip = _var(name)
+    pair, _ = sp.rig_reed(seam.GRID, k_lip, var)
+    return {"reed": name, **seam.full(pair.sym.blade, k_lip)}
+
+
+def h4_rig(names: list[str], jobs: int) -> None:
+    import bassoon_reed_seam as seam
+
+    t0 = time.perf_counter()
+    with ProcessPoolExecutor(max_workers=jobs) as ex:
+        rows = list(ex.map(_rig_one, names))
+    print(f"[{time.perf_counter() - t0:.0f} s]")
+    path = OUT / "h4_rig.json"
+    d = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    for r in rows:
+        d[r["reed"]] = r
+        seam.show_full(r["reed"], r)
+    path.write_text(json.dumps(d, indent=1, default=float), encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["player", "player-report", "growth", "tract", "tract-report"])
+    ap.add_argument(
+        "cmd", choices=["player", "player-report", "growth", "tract", "tract-report", "h4-rig"]
+    )
     ap.add_argument("--dyns", nargs="+", default=["pp", "mf", "ff"])
     ap.add_argument("--glottis-mm2", type=float, nargs="+", default=[5.0],
                     help="0: no tract (the rig's ideal mouth)")  # fmt: skip
@@ -627,6 +685,9 @@ def main() -> None:
         "--pm-kpa", type=float, nargs="+", help="tract: an onset sweep at these breaths"
     )
     ap.add_argument("--reed", choices=sorted(REEDS), default="seam", help="tract: the reed (H4)")
+    ap.add_argument("--reeds", nargs="+", choices=sorted(REEDS),
+                    default=["seam", "cane", "ewell35", "ewell43", "ewell44", "ewell46"],
+                    help="h4-rig: the reeds")  # fmt: skip
     ap.add_argument("--notes", nargs="+", default=["A#1", "E2", "G2", "C3"])
     ap.add_argument("--offsets", type=float, nargs="+", default=[-14.0],
                     help="the target re the note's sensed ff (dB); H0: pp -11..-17")  # fmt: skip
@@ -652,6 +713,8 @@ def main() -> None:
         growth(a.notes, a.pm_kpa, a.jobs)
     elif a.cmd == "tract":
         tract(a.notes, a.dyns, a.glottis_mm2, a.pm_kpa, a.jobs, a.tag, a.reed)
+    elif a.cmd == "h4-rig":
+        h4_rig(a.reeds, a.jobs)
     else:
         tract_report(a.tag)
 

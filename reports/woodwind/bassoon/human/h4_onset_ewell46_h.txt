@@ -1,0 +1,22 @@
+[502 s]
+note dyn glot | pm kPa lung | regime        c   | shut  min | prms/pm | level  re ff | >1k re TS  1-1.4k re TS
+A#1  pp     0 |  1.00  1.00 | note           +12 | 0.01  0.00 |  1.14   |  -25.5   +nan |  +23.3     +20.5
+A#1  pp     0 |  1.20  1.20 | note/none      +66 | 0.00  0.83 |  0.09   |  -31.0   +nan |   +nan      +nan
+A#1  pp     0 |  1.40  1.40 | note/none      +62 | 0.00  0.83 |  0.09   |  -29.9   +nan |   +nan      +nan
+A#1  pp     0 |  1.80  1.80 | note/+4535c  +4535 | 0.00  0.72 |  0.09   |  -27.8   +nan |   +nan      +nan
+E2   pp     0 |  1.00  1.00 | octave/+157c +2573 | 0.00  0.01 |  0.43   |  -25.9   +nan |   +nan      +nan
+E2   pp     0 |  1.20  1.20 | none/+3935c  +3935 | 0.00  0.66 |  0.15   |  -27.1   +nan |   +nan      +nan
+E2   pp     0 |  1.40  1.40 | note           +27 | 0.00  0.00 |  0.96   |  -21.7   +nan |  +23.0     +14.7
+E2   pp     0 |  1.80  1.80 | none/note/oc  +621 | 0.00  0.00 |  0.66   |  -20.1   +nan |   +nan      +nan
+G2   pp     0 |  1.00  1.00 | octave       +1184 | 0.00  0.00 |  0.90   |  -24.5   +nan |   +nan      +nan
+G2   pp     0 |  1.20  1.20 | octave       +1212 | 0.00  0.01 |  0.83   |  -24.1   +nan |   +nan      +nan
+G2   pp     0 |  1.40  1.40 | note/octave   +634 | 0.00  0.00 |  0.76   |  -23.0   +nan |   +nan      +nan
+G2   pp     0 |  1.80  1.80 | note            -1 | 0.00  0.00 |  0.59   |  -21.0   +nan |  +20.9      +9.2
+D3   pp     0 |  1.00  1.00 | none          +nan | 0.00  0.00 |  0.73   |  -25.8   +nan |   +nan      +nan
+D3   pp     0 |  1.20  1.20 | none          +nan | 0.00  0.00 |  0.69   |  -24.1   +nan |   +nan      +nan
+D3   pp     0 |  1.40  1.40 | note/none     -103 | 0.00  0.01 |  0.61   |  -23.5   +nan |   +nan      +nan
+D3   pp     0 |  1.80  1.80 | none          +nan | 0.00  0.00 |  0.48   |  -22.4   +nan |   +nan      +nan
+F3   pp     0 |  1.00  1.00 | note           +49 | 0.00  0.01 |  0.90   |  -26.4   +nan |  +14.8      +4.5
+F3   pp     0 |  1.20  1.20 | none/note      +66 | 0.00  0.00 |  0.83   |  -24.9   +nan |   +nan      +nan
+F3   pp     0 |  1.40  1.40 | octave       +1229 | 0.00  0.00 |  0.67   |  -23.7   +nan |   +nan      +nan
+F3   pp     0 |  1.80  1.80 | none/octave  +1258 | 0.00  0.00 |  0.56   |  -22.4   +nan |   +nan      +nan
