@@ -211,4 +211,21 @@ branch: the swing grown over tens of percent of breath, as the quasi-static reed
 branch is shallow because the octave's own threshold is near (margin -0.05..-0.12), the 2nd harmonic
 soaking up the growth. A response that starts the note first by only a few percent (margin 0 to +0.05) and keeps
 |D(2 f1)| ~ 1 may keep it shallow: the pure 0.3 ms lag on E2 (margin -0.04) is the nearest case
-measured, and it folds. Next: scan for margin +0.01..+0.05 with |D(2 f1)| ~ 1 (a short lag per note).
+measured, and it folds.
+
+**Short lags** (pure delays, |D| = 1; kind_short_lags.txt; pm(a) / pm_Hopf - 1 at a / pm 1.0 / 1.5):
+
+| note | 0.15 ms | 0.25 ms | 0.4 ms |
+|---|---|---|---|
+| C3 | -0.01, -15 deg: +22 / +51 % | **+0.02, -24 deg: +27 / +59 %** | +0.10, -39 deg: +5 / +21 % |
+| D3 | +0.01, -16 deg: +16 / +41 % | **+0.05, -27 deg: +19 / +45 %** | +0.15, -42 deg: +2 / +19 % |
+| G2 | -0.06 | -0.04 | +0.01, -28 deg: +9 / +15 % |
+| E2 | -0.07 | -0.05 | -0.02, -24 deg (dips at a 0.67) |
+
+(margin, the lag at 2 f1: the branch's rise.) On C3-D3 a lag of 24-27 deg at 2 f1 starts the note first by
+2-5 % and keeps the branch 2-3 x shallower than the tuned lips', all three conditions met in the lumped
+model (+45-59 % of breath over the swing, a player's +70 %). The lag that does it is the real reed's
+measured one (15-35 deg). The more the lag, the steeper the branch: the note just first is the shallow
+one. E2 and G2 need a longer lag to go first, and there the branch steepens or dips (their octave
+resonance is relatively taller). Open: which physical reed and lip give a small lag with a flat
+magnitude (the tuned lips give a lag with a 2 x dip; wet cane's loss angle is too small, H4).
