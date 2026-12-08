@@ -229,3 +229,69 @@ measured one (15-35 deg). The more the lag, the steeper the branch: the note jus
 one. E2 and G2 need a longer lag to go first, and there the branch steepens or dips (their octave
 resonance is relatively taller). Open: which physical reed and lip give a small lag with a flat
 magnitude (the tuned lips give a lag with a 2 x dip; wet cane's loss angle is too small, H4).
+
+## 9. The three conditions built in: a magic lag on the shell, and the practising player
+
+The user (evening): build the conditions into the model any way, hear whether it works and sounds
+natural; and a player that practises, walking its embouchure while the note sounds ("it's hard to
+start a note at pp").
+
+**The magic lag** (`bassoon_shell_play.Lagged`, `bassoon_shell_onset.py --lag-us`; not physics). The reed
+feels the pressure late. A lag on the whole band blew the reed up at every breath (C3 0.25 ms: swings of
+8-9 x the breath): at the reed's own resonance (~2 kHz) 0.25 ms is half a cycle, and the lag turns its
+damping into drive. HB never saw it (that loop isn't a tube mode). Limited to the band under 800 Hz
+(D(f) (1 + L(f) (e^-iwt - 1)), L a 2nd-order low-pass), on the player's pp lips (shell_onset_lag_*.txt,
+onset.json lag_*):
+
+| note, lag | onset |
+|---|---|
+| C3, 0.25 ms | **a quieter state first**: 1.2 kPa 0.29 pm at -41 dB, then 1.3 kPa 0.85 pm at -30 dB (the 1st hint of a graded start on the shell; it may still be growing at the end of the run) |
+| C3, 0.4 ms | squeals near +3400 c from 1.0 kPa (the lag destabilizes the reed's own resonance) |
+| D3, 0.25 ms | a jump at 1.5 kPa to 1.0 pm |
+| E2, 0.45 ms | no clear pitch ("none") from 1.3 kPa |
+
+The lumped model's margins for these were +0.01..+0.04: on the shell, whose dynamics differ, they
+don't carry. The magic lag doesn't fix the shell cleanly.
+
+**The practising player** (`bassoon_practice_live.py`; the user's idea: walk the embouchure *while the
+note sounds*, as a human practising, since a pp is hard to start). One long note on the deep shell
+reed: it starts at mf (Bn1's mf breath, Grothe's mf lip force, two relaxed lips at the rig's 10.75 mm,
+Gazengel's 'human small' bodies), then every 0.31 s tries a move (ramped 40 ms, settled 120 ms, heard
+150 ms) of the breath, each lip's press through its body (`ShellReed.set_lip_press`, new: the upper and
+lower separately) and the lips' tension and damping (`ShellReed.set_lip_body`, new), and keeps it if
+it sounds closer to a human pp. The live ear hears the mouthpiece pressure against the same note's ff
+heard the same way (the radiation is linear: a band's pp re ff is the same at the reed as in the room):
+the level -17..-11 dB re ff, the 1-1.4 kHz band -34..-21 re ff's (H0's level fall plus its band growth),
+the note (odd harmonics present), never shut, steady. 16 s of practice, then it holds the best it found
+for 3 s; the held end is judged offline on the radiated sound as every run is. Seeded; ~20 min a
+session, 12 in parallel.
+
+| note, seed | trials heard ok / not the note / silent | held end, radiated: re our ff | > 1 kHz re TinySOL pp | describer |
+|---|---|---|---|---|
+| **D3 s1** | 50 / 0 / 4 | **-16.8 dB** | **+3.3 dB** | note, 5 c flat, steady |
+| **G2 s2** | 33 / 18 / 3 | **-17.3 dB** | **-1.8 dB** | note, 20 c sharp, steady |
+| C3 s1 | 45 / 0 / 9 | silent (the best state lost on the way back) | | |
+| C3 s2 | 30 / 14 / 10 | -11.3 | +13.2 | octave |
+| D3 s2, E2 s2 | | silent | | |
+| E2 s1, G2 s1 | | -14.6 / -12.5 | +10.8 / +12.3 | octave |
+
+(The start, mf: -2.3 / -2.7 dB re ff live, the band -15 dB. The human target: -11..-17 dB, within ~5
+dB of TinySOL's darkness; today's onset tests: -5..-7 dB, +9 dB too bright.) **Two notes reach the
+human pp, level and darkness both, for the first time on the deep reed.** The embouchures found:
+
+| | breath | the lips' press: lower / upper | lips' spring, damping | Bn1 pp breath, Grothe pp lip force |
+|---|---|---|---|---|
+| D3 | 1.73 kPa | +430 / +186 um | 6.9 kN/m (145 um/N), 2.0 N s/m | 1.96 kPa, 5.4 N |
+| G2 | 1.27 kPa | **+703 / -182 um** | 5.3 kN/m (189 um/N), 29 N s/m | 1.76 kPa, 5.1 N |
+
+Below the measured pp breath, the lower lip pressed much more than the upper (G2: the upper eased off):
+the user's "the top and bottom lip can apply pressure differently". (The lips' damping went to the
+ends of its range, 2 (provisional) and 29 N s/m (Gazengel's top): not one rule yet.)
+
+**Not luck, not hysteresis** (`--replay`, replay_run1.txt): each found embouchure played again, eased into
+from mf over 1 s or 0.3 s, or **started cold** with no mf before, lands on the same state (D3 -16.8 dB /
++3.3, G2 -17.3 / -1.8, all six). The cold starts speak with a short blip (D3: a 60 ms twelfth; G2: 0.5 s
+in-between) then the note. C3's found state replays at -9.4 dB, +8 dB (plays, too loud and bright);
+E2's is the octave. Listening (-20 LUFS; TinySOL's pp first, then ours cold, eased in from mf, and the
+end of the practice session): practice/listen/D3_*.wav, G2_*.wav; the whole sessions (the search
+heard): practice/live_<note>_s<seed>.wav.

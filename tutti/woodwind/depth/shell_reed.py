@@ -78,6 +78,9 @@ class ShellReed:
     film_h_floor_m: float = 1e-6  # the gap where the blades touch: the surfaces' roughness
     # (provisional: model knowledge, a few um; the contact's penalty sits behind it)
     film_squeeze: bool = True
+    # the player's moves while playing (set_lip_press, set_lip_body): off until set (a class
+    # default, so reeds pickled before these existed step as they did)
+    _press_on = False
 
     def __post_init__(self) -> None:
         self._build()
@@ -249,7 +252,40 @@ class ShellReed:
             self._h = (self._bh / self.k_eff[None, :]).T  # nr x nb
             self._s_inv = np.linalg.inv(np.diag(self._ku_eff) - self._bh @ self._h)
             ph = self.p_c @ self._h
+            self._g_del0 = self.g_del
+            self._kb = float(k_b)
             self.g_del = self.g_del + ph @ self._s_inv @ ph.T
+
+    def set_lip_press(self, press_m) -> None:
+        """Each lip's body pressed toward its blade by press_m (m; < 0 eased off) from where the
+        reed was built: the jaw and lips moving while the note sounds (the bassoon's practising
+        player, scripts/woodwind/bassoon_practice_live.py). The body's spring then pulls with
+        k_b press more: the lip's force on the blade follows through the body and the cushion.
+        Needs the lips' bodies."""
+        if not self.n_body:
+            raise ValueError("set_lip_press needs lip_body")
+        press = np.broadcast_to(np.asarray(press_m, float), (self.n_body,))
+        self._press_f = 0.5 * self._kb * press  # halved as the body's energy (see _build)
+        self._press_on = bool(np.any(press != 0))
+
+    def set_lip_body(self, k_b: float | None = None, c_b: float | None = None) -> None:
+        """The lips' bodies' spring and damping changed while playing (their tension); the
+        mass stays. The press keeps its displacement (its force scales with k_b)."""
+        if not self.n_body or not hasattr(self, "_g_del0"):
+            raise ValueError("set_lip_body needs lip_body (built with this version)")
+        dt = self.dt
+        if k_b is not None:
+            self._ku = self._ku - 0.5 * self._kb + 0.5 * k_b
+            if self._press_on:
+                self._press_f = self._press_f * (k_b / self._kb)
+            self._kb = float(k_b)
+        if c_b is not None:
+            self._cu = 0.5 * c_b
+        self._ku_eff = self._ku + 2 * self._cu / dt + 4 * self._mu / dt**2
+        self._s_inv = np.linalg.inv(np.diag(self._ku_eff) - self._bh @ self._h)
+        ph = self.p_c @ self._h
+        self.g_del = self._g_del0 + ph @ self._s_inv @ ph.T
+        self._lu_key, self._lu = None, None
 
     def _build_film(self, s, ds0: np.ndarray) -> None:
         """The film's geometry over rows 0..film_rows (row film_rows at the reed's pressure): the
@@ -398,6 +434,8 @@ class ShellReed:
         if self.n_body:
             u, vu, au = self.u, self.vu, self.au
             r_u = self._mu * ((4 / dt**2) * u + (4 / dt) * vu + au) + self._cu * ((2 / dt) * u + vu)
+            if self._press_on:
+                r_u = r_u - self._press_f
             un = self._s_inv @ (r_u + self._bh @ qn)
             qn = qn + self._h @ un
         y = self._out @ qn

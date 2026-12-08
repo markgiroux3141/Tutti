@@ -64,6 +64,7 @@ OUT = rs.OUT
 CACHE = ROOT / "cache/woodwind/shell_reed"
 X_LIP_M = br.GROTHE_LIP_POS_MM * 1e-3
 _DEEP: dict = {"reed": None}
+CACHE_BUILDS = True
 
 
 def _patched():
@@ -207,6 +208,47 @@ def overbite_at_h(pair, h_m: float, f_guess: float, share: float, x_lo: float, x
     return lips
 
 
+class Lagged:
+    """A magic lag (reports/woodwind/bassoon/hb/README.md sections 8-9: not physics, a check of the
+    onset's three conditions): the reed feels the pressure difference's band under ``fc_hz``
+    ``lag_s`` late, D(f) (1 + L(f) (exp(-i w lag_s) - 1)), L a 2nd-order Butterworth low-pass. A
+    lag on the whole band blew the reed up at its own resonance (~2 kHz: 0.25 ms is half a cycle
+    there). A linearly interpolated delay line. Everything else is the reed's."""
+
+    def __init__(self, reed: ShellReed, lag_s: float, fc_hz: float = 800.0):
+        from scipy import signal
+
+        self.reed = reed
+        self.n = lag_s / reed.dt
+        self.buf = np.zeros(int(np.ceil(self.n)) + 2)
+        self.i = 0
+        b, a = signal.butter(2, fc_hz * 2 * reed.dt)
+        self.bq = (b / a[0], a / a[0])
+        self.z = np.zeros(2)
+
+    def __getattr__(self, name):
+        return getattr(self.reed, name)
+
+    def reset(self) -> None:
+        self.reed.reset()
+        self.buf[:] = 0.0
+        self.z[:] = 0.0
+
+    def step(self, dp_pa: float, tongue: float = 0.0):
+        (b0, b1, b2), (_, a1, a2) = self.bq
+        z = self.z
+        low = b0 * dp_pa + z[0]  # transposed direct form II
+        z[0] = b1 * dp_pa - a1 * low + z[1]
+        z[1] = b2 * dp_pa - a2 * low
+        nb = self.buf.size
+        self.i = (self.i + 1) % nb
+        self.buf[self.i] = low
+        k = int(self.n)
+        fr = self.n - k
+        late = (1 - fr) * self.buf[(self.i - k) % nb] + fr * self.buf[(self.i - k - 1) % nb]
+        return self.reed.step(dp_pa - low + late, tongue)
+
+
 def build(
     force_n: float, seal: bool, grid=(27, 15), k_lip: float = 1e8, var: dict | None = None
 ) -> ShellReed:
@@ -252,9 +294,10 @@ def build(
                    film_mu_pa_s=1.8e-5 * var.get("film_mu_x", 1.0),
                    film_h_floor_m=var.get("film_floor_m", 1e-6),
                    film_squeeze=bool(var.get("film_squeeze", True)))  # fmt: skip
-    CACHE.mkdir(parents=True, exist_ok=True)
-    with path.open("wb") as fh:
-        pickle.dump(sr, fh)
+    if CACHE_BUILDS:  # off in searches (bassoon_practice.py): ~10 MB a reed, each used once
+        CACHE.mkdir(parents=True, exist_ok=True)
+        with path.open("wb") as fh:
+            pickle.dump(sr, fh)
     return sr
 
 
@@ -282,10 +325,11 @@ def one(args: tuple) -> dict:
         var["body"] = {"pp": "human high", "ff": "human small"}.get(dyn, "human medium")
     today = br.embouchure(lip_n)
     t0 = time.perf_counter()
+    lag_us = var.pop("lag_us", None)
     sr = build(lip_n, seal, k_lip=k_lip, var=var)
     t_build = time.perf_counter() - t0
     sr.reset()
-    _DEEP["reed"] = sr
+    _DEEP["reed"] = Lagged(sr, lag_us * 1e-6) if lag_us else sr
     channel = b3.main_bassoon().reed_channel_m3()
     pump = RHO * C * C * abs(sr.vol_compliance_m3_pa)
     lump = max(br.GROTHE_VEQ_M3 - channel - pump, 0.0)

@@ -49,6 +49,8 @@ def one(args: tuple) -> dict:
         var["body_mkc"] = tuple(body_mkc)
     if len(args) > 7 and args[7]:
         var["x_lip_mm"] = float(args[7])
+    if len(args) > 8 and args[8]:
+        var["lag_us"] = float(args[8])
     if leak:
         var["leak"] = (leak[0] * 1e-6, leak[1] * 1e-6)
     row = sp.one((note, lip_dyn, bool(player), tuple(var.items())))
@@ -78,10 +80,12 @@ def main() -> None:
                     help="the lips' body by numbers, in place of --body")  # fmt: skip
     ap.add_argument("--x-lip-mm", type=float, default=None,
                     help="the lips' place from the tip (default the rig's 10.75 mm)")  # fmt: skip
+    ap.add_argument("--lag-us", type=float, default=None,
+                    help="a magic lag on the reed's pressure (shell_play.Lagged)")  # fmt: skip
     ap.add_argument("--jobs", type=int, default=12)
     a = ap.parse_args()
     leak = tuple(a.leak) if a.leak else None
-    tasks = [(n, p * 1e3, a.player, a.lip, leak, a.body, a.body_mkc, a.x_lip_mm)
+    tasks = [(n, p * 1e3, a.player, a.lip, leak, a.body, a.body_mkc, a.x_lip_mm, a.lag_us)
              for n in a.notes for p in a.pm_kpa]  # fmt: skip
     t0 = time.perf_counter()
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:

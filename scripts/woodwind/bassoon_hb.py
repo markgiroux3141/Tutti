@@ -164,6 +164,9 @@ def response(spec: str):
     """The reed's area response D(f) (complex, D(0) = 1) and its discrete form for the twin."""
     if spec == "qs":
         return lambda f: np.ones_like(np.asarray(f, float), complex)
+    if "*" in spec:  # a product of responses (e.g. the shell's and a lag: file:x.npz*d250)
+        parts = [response(p) for p in spec.split("*")]
+        return lambda f: np.prod([p(f) for p in parts], axis=0)
     if spec.startswith("file:"):  # a tabulated response (e.g. the shell's), npz: freqs_hz, d
         tab = np.load(spec[5:])
         fq, dv = tab["freqs_hz"], tab["d"]

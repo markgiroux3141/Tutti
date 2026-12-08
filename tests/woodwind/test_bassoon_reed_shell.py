@@ -334,6 +334,41 @@ def test_lip_body_static_is_the_lip_on_its_spring(pair):
     assert a0 * dp == pytest.approx(sr.area_rest - area, rel=1e-2)
 
 
+def test_lip_press_moves_the_body_on_its_spring(pair):
+    """The player's press while playing (ShellReed.set_lip_press): the body's base pushed toward
+    the blade by p settles where k_b (u + p) carries the lip's force change, the slit Pair.solve's
+    with the rigid lip at z + u. A spring changed while playing (set_lip_body) the same with its
+    new k_b. A zero press steps bit for bit as no press."""
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    k_b = 2e4
+    mk = lambda: ShellReed(pair, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12,  # noqa: E731
+                           lip_body=(2e-3, k_b, 13.0))  # fmt: skip
+    a = mk()
+    free = [a.step(150.0) for _ in range(300)]
+    a.reset()
+    a.set_lip_press(0.0)
+    assert [a.step(150.0) for _ in range(300)] == free
+    f0 = a.rest["lip_n"][0]
+    for k_now, press in ((k_b, 20e-6), (3 * k_b, 10e-6)):
+        sr = mk()
+        sr.set_lip_press(press)
+        if k_now != k_b:
+            sr.set_lip_body(k_b=k_now)
+        u, st = 0.0, sr.rest
+        for _ in range(80):
+            st = pair.solve(np.zeros(pair.sym.ndof), [(lip, z + u)], st)
+            u = (st["lip_n"][0] - f0) / k_now - press
+        for _ in range(8000):
+            area, _ = sr.step(0.0)
+        assert sr.u[0] == pytest.approx(u, rel=2e-2)
+        assert area == pytest.approx(st["slit_area_m2"], rel=2e-3)
+        assert area < a.area_rest  # pressed: the slit narrower
+
+
 def test_lip_body_rigid_limit(pair):
     """A body too heavy and stiff to move is the rig's rigid lip."""
     from tutti.woodwind.depth.reed_shell import Lip
