@@ -37,12 +37,14 @@ PLAYER = {"two_lips": True, "body": "human auto"}
 
 
 def one(args: tuple) -> dict:
-    note, pm_pa, player, lip_dyn = args
+    note, pm_pa, player, lip_dyn, leak = args
     import bassoon_b3 as b3
     import bassoon_shell_play as sp
 
     b3.breath_pa = lambda _m, _d, _p=pm_pa: _p  # this worker's runs only
     var = dict(SEAM, tag="onset", **(PLAYER if player else {}))
+    if leak:
+        var["leak"] = (leak[0] * 1e-6, leak[1] * 1e-6)
     row = sp.one((note, lip_dyn, bool(player), tuple(var.items())))
     keep = (
         "note", "sounds", "whole", "regimes", "cents", "closed", "open_min", "open_mean",
@@ -61,9 +63,12 @@ def main() -> None:
     ap.add_argument("--lip", default="pp", choices=["pp", "mf", "ff"],
                     help="this dynamic's lip force (b3 'paired': pp the tightest)")  # fmt: skip
     ap.add_argument("--tag", default="", help="the key in onset.json (default rig / player)")
+    ap.add_argument("--leak", type=float, nargs=2, metavar=("A_MM2", "C_MM2"),
+                    help="the lateral gaps' flow area (V2 fit: 0.453 0.128)")  # fmt: skip
     ap.add_argument("--jobs", type=int, default=12)
     a = ap.parse_args()
-    tasks = [(n, p * 1e3, a.player, a.lip) for n in a.notes for p in a.pm_kpa]
+    leak = tuple(a.leak) if a.leak else None
+    tasks = [(n, p * 1e3, a.player, a.lip, leak) for n in a.notes for p in a.pm_kpa]
     t0 = time.perf_counter()
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:
         rows = list(ex.map(one, tasks))

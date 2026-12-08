@@ -164,7 +164,8 @@ def build(
     sr = ShellReed(pair, lips, 1.0 / FS_SIM, eta=1 / br.GROTHE_QR, seal=seal,
                    band_contact=bool(var.get("band", False)), lip_body=body,
                    k_contact_n_m=var.get("k_contact", 1e5),
-                   quasi_static_hz=var.get("qs_hz"))  # fmt: skip
+                   quasi_static_hz=var.get("qs_hz"),
+                   side_leak=tuple(var["leak"]) if var.get("leak") else None)  # fmt: skip
     CACHE.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as fh:
         pickle.dump(sr, fh)
@@ -202,13 +203,13 @@ def one(args: tuple) -> dict:
     channel = b3.main_bassoon().reed_channel_m3()
     pump = RHO * C * C * abs(sr.vol_compliance_m3_pa)
     lump = max(br.GROTHE_VEQ_M3 - channel - pump, 0.0)
-    kw = {"s0_m2": sr.area_rest, "volume_m3": lump}
+    kw = {"s0_m2": sr.flow_area_rest, "volume_m3": lump}
     t0 = time.perf_counter()
     r = b3.play(note, dyn, lip_n=lip_n, full=True, reed_kw=kw, veq=False)
     a = b3.analyse(r)
     pm = b3.breath_pa(m, dyn)
     i0 = int(b3.BODY_S * FS_SIM)
-    s = np.asarray(r["reed_s0_full"][i0:], float) * sr.area_rest / today.s0_m2
+    s = np.asarray(r["reed_s0_full"][i0:], float) * sr.flow_area_rest / today.s0_m2
     rad = np.asarray(r["radiated"][int(b3.BODY_S * lab.FS_RAD) :], float)
     row = {
         "note": note,
@@ -312,6 +313,8 @@ def variant(a) -> dict:
         var["qs_hz"] = a.qs_hz
     if a.x_lip:
         var["x_lip_mm"] = a.x_lip
+    if a.leak:
+        var["leak"] = (a.leak[0] * 1e-6, a.leak[1] * 1e-6)
     return var
 
 
@@ -335,6 +338,8 @@ def main() -> None:
     ap.add_argument("--k-contact", type=float, help="the contact penalty per vertex (default 1e5)")
     ap.add_argument("--qs-hz", type=float, help="reduced modes above this held quasi-static")
     ap.add_argument("--x-lip", type=float, help="the lip's place from the tip, mm (rest slit kept)")
+    ap.add_argument("--leak", type=float, nargs=2, metavar=("A_MM2", "C_MM2"),
+                    help="the lateral gaps' flow area (V2 fit: 0.453 0.128)")  # fmt: skip
     a = ap.parse_args()
     var = variant(a)
     if a.cmd == "one":

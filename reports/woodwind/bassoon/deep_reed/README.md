@@ -309,6 +309,27 @@ from the tip against his, 30 mm) and V6's edges on G2.
   1.82 / 1.4 kPa, G2 1.56 / 1.3, C3 1.54 / 1.5). **The rig can't play a non-beating pp either, and our
   reed replicates the rig.** The human pp is outside what was replicated.
 
+### V2: the lipped flow, and the lateral gaps (`bassoon_reed_seam.py v2`, seam.json; `ShellReed.side_leak`)
+
+Fig. 4.22 (11 embouchures at 10.75 mm, the lip held in place, the decreasing branch) against Bernoulli
+through the shell's tip area (the tube's flow law, Grothe's residual leak off as on the tube):
+
+| | peak flow l/s, meas / model (curves 1 / 6 / 11) | rms ml/s, all (dp > 4 kPa) |
+|---|---|---|
+| today's shell (k_f 1e8) | 0.408 / 0.415, 0.182 / 0.141, 0.059 / 0.014 | 39-75 (12-97) |
+| the seam | 0.408 / 0.415, 0.182 / 0.160, 0.059 / 0.052 | 12-31 (3-40) |
+| Grothe's own model (Eq. 4.28 + Tables 4.1-4.2 + Eq. 4.29) | | 3-12 |
+
+The seam's error is near closure: from ~0.6 pM the measured flow is 2-5 x ours (curve 1 at 8.9 kPa: 90
+against 32 ml/s; curve 8 at 4.4 kPa: 59 against 18), what his own law misses too ("up to -80 %", p. 89)
+and puts on the lateral contacts not being air-tight. As a flow area added to the tip's, the excess is
+~0.4-0.5 mm^2 over model areas 0.3-4 mm^2, 0.1-0.27 below 0.3, 0.08 shut (the lab design's V2: 0.1-0.3 near
+pM). Fitted as a S / (S + c): **a 0.453 mm^2, c 0.128 mm^2** (provisional: fitted to Fig. 4.22), the rms
+27.7 -> 12.6 ml/s over the 140 points under 4 mm^2 (his own model's range). On the tube
+(`--leak 0.453 0.128`, onset.json "rig_leak"): **the onset stays inverse** (A#1 / E2 / G2 / C3 jump to
+pr_rms / pm 1.1-1.5 at threshold); G2 / C3 keep 0.1-0.2 of their rest opening at the swing's bottom.
+The flow near closure is not what makes a quiet pp.
+
 ## Where this leaves the deep reed (2026-12-08, morning)
 
 **Best candidate**: the refitted seam (`Blade.seam_m` 0.45 mm, `seam_slope` 0.09, E along 1.671 GPa,
@@ -334,14 +355,16 @@ thickness x 1.139, cushion 1e9, band contact, on the tube with the penalty 1e6 a
 What worked: the seam (the stiffening under the lip), the stiffer cushion with it, the integrator's fix.
 What didn't: large deflection, tied seams, held or clamped rails, a rocking seam; lips with mass (V8:
 under 1.5 x for every sourced lip); a player's two lips, the seal, the lip's place (7 / 10.75 / 12 mm);
-none moves the pp range. Not tried: a thickness profile (idea 1), the gap's air (idea 2: the stiffening is
-mechanical; V2's flow is the open part), a rate-dependent modulus (idea 4).
+none moves the pp range; the lateral gaps' flow (V2's excess, fitted) halves the flow error but leaves the
+onset inverse. Not tried: a thickness profile (idea 1), the gap's air as a resolved film (idea 2: the
+stiffening is mechanical, and its flow part is the lateral leak above), a rate-dependent modulus (idea 4).
 
 **The stopping rule's case, read**: the shell is validated against the rig (V1, V3, V9, V4 nearly) and on
 the tube it no longer slams; it still can't play a quiet pp, because its onset is inverse at every
 embouchure, as the rig's own softest setting suggests. Per the plan the next is the player, and the player
-as a body on the lips (V8) fails. Candidates left, each the user's call: (a) the flow law near closure (V2:
-Grothe Figs. 4.16 / 4.22 measured flows, the channel's head loss; it sets the onset's curvature), (b) the
+as a body on the lips (V8) fails. Candidates left, each the user's call: (a) the flow law beyond the
+lateral leak (the reed channel's head loss and pressure recovery: the tip's Bernoulli jet is all the
+tube sees; the leak alone left the onset inverse), (b) the
 vocal tract (Grothe's mouth is a rigid cavity), (c) cane against plastic (every reed number we match is the
 Selmer 270M plastic reed; TinySOL's bassoonist plays cane: unsourced difference in damping and stiffening),
 (d) the passive path's dynamic-independent part (the chimneys, the wall above 400 Hz, the radiation: the

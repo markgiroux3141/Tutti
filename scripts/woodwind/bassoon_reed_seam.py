@@ -283,6 +283,61 @@ def v4(pair: Pair, k_lip: float = K_LIP) -> list[dict]:
     return out
 
 
+def v2(bl: Blade, k_lip: float = K_LIP) -> list[dict]:
+    """Fig. 4.22: the lipped reed's quasi-static flow, 11 embouchures at 10.75 mm, the lip held in
+    place (its rest force from the curve's lip_n at dp = 0). Ours: Bernoulli through the shell's
+    slit area (the tube's flow law; Grothe's residual leak, Eq. 4.29, off as on the tube)."""
+    import csv
+
+    from tutti.woodwind.air import RHO as rho  # the tube's air
+
+    pts: dict[int, list] = {}
+    with open(ROOT / "data/datasheets/grothe_2014_fig4_22_lipped_flow.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            pts.setdefault(int(r["curve"]), []).append(
+                (float(r["dp_kpa"]) * 1e3, float(r["q_m3s"]), float(r["lip_n"]))
+            )
+    pair = make_pair(bl)
+    lip = Lip(X_FIT, rs.LIP_R_M, k_lip)
+    fp = pair.sym.pressure_load()
+    out = []
+    for c, p in sorted(pts.items()):
+        a = np.array(sorted(p))
+        f0 = float(np.polyval(np.polyfit(a[:, 0], a[:, 2], 1), 0.0))
+        z = _z_at_force(pair, lip, f0)
+        h_rest = pair.solve(np.zeros(pair.sym.ndof), [(lip, z)])["h_m"]
+        st, qm = None, []
+        for dp in a[:, 0]:
+            st = pair.solve(dp * fp, [(lip, z)], st)
+            qm.append(st["slit_area_m2"] * math.sqrt(2 * max(dp, 0.0) / rho))
+        qm = np.array(qm)
+        hi = a[:, 0] > 4e3
+        out.append({"curve": c, "lip_n": f0, "h_mm": h_rest * 1e3,
+                    "q_peak_meas_ls": float(a[:, 1].max() * 1e3),
+                    "q_peak_model_ls": float(qm.max() * 1e3),
+                    "rms_ml_s": float(np.sqrt(np.mean((qm - a[:, 1]) ** 2)) * 1e6),
+                    "rms_above_4k_ml_s": float(np.sqrt(np.mean((qm[hi] - a[hi, 1]) ** 2)) * 1e6)
+                    if hi.any() else None,
+                    "dp_kpa": (a[:, 0] / 1e3).tolist(), "q_meas_m3s": a[:, 1].tolist(),
+                    "q_model_m3s": qm.tolist()})  # fmt: skip
+    return out
+
+
+def _z_at_force(pair: Pair, lip: Lip, force_n: float) -> float:
+    """The lip's height whose rest force is force_n (bisection)."""
+    f0 = np.zeros(pair.sym.ndof)
+    hi = pair.sym.lip_touch(lip)
+    lo = hi - 2.5e-3
+    st = None
+    for _ in range(60):
+        z = 0.5 * (lo + hi)
+        st = pair.solve(f0, [(lip, z)], st)
+        if abs(st["lip_n"][0] - force_n) < 1e-3 * max(force_n, 0.05):
+            break
+        lo, hi = (lo, z) if st["lip_n"][0] < force_n else (z, hi)
+    return z
+
+
 def full(bl: Blade, k_lip: float = K_LIP) -> dict:
     pair = make_pair(bl)
     v1r = v1(pair, k_lip)
@@ -329,8 +384,8 @@ def _screen_case(args: tuple) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["screen", "full", "base"])
-    ap.add_argument("seam", type=float, nargs="*", help="full: width mm, slope [, power]")
+    ap.add_argument("cmd", choices=["screen", "full", "base", "v2"])
+    ap.add_argument("seam", type=float, nargs="*", help="full / v2: width mm, slope [, power]")
     ap.add_argument("--widths", type=float, nargs="+", default=[0.25, 0.35, 0.45, 0.6])
     ap.add_argument("--slopes", type=float, nargs="+", default=[0.04, 0.05, 0.07, 0.09, 0.12])
     ap.add_argument("--power", type=float, default=1.0)
@@ -354,6 +409,24 @@ def main() -> None:
         r = full(rig2_blade(), 1e8)
         show_full("today's shell (rig2, cushion 1e8)", r)
         _save("base", r)
+    elif a.cmd == "v2":
+        if a.seam:
+            bl = dataclasses.replace(rig2_blade(), seam_m=a.seam[0] * 1e-3, seam_slope=a.seam[1],
+                                     seam_power=a.seam[2] if len(a.seam) > 2 else 1.0)  # fmt: skip
+            bl, k, tag = (refit(bl) if a.refit else bl), K_LIP, f"v2 seam {a.seam}"
+        else:
+            bl, k, tag = rig2_blade(), 1e8, "v2 base"
+        rows = v2(bl, k)
+        print(f"{tag}: Fig. 4.22 curve | lip N | h mm | peak flow l/s meas / model | rms ml/s "
+              "(all, dp > 4 kPa)")  # fmt: skip
+        for r in rows:
+            r4 = r["rms_above_4k_ml_s"]
+            print(
+                f"  {r['curve']:2d} | {r['lip_n']:4.2f} | {r['h_mm']:4.2f} | "
+                f"{r['q_peak_meas_ls']:.3f} / {r['q_peak_model_ls']:.3f} | {r['rms_ml_s']:5.1f} "
+                f"{'' if r4 is None else f'{r4:5.1f}'}"
+            )
+        _save(tag, {"rows": rows})
     else:
         e_mm, slope = a.seam[0], a.seam[1]
         power = a.seam[2] if len(a.seam) > 2 else 1.0

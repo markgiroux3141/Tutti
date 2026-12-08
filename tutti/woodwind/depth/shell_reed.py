@@ -61,6 +61,11 @@ class ShellReed:
     lip_body: tuple[float, float, float] | None = None
     # The reduced modes above this (Hz) quasi-static (massless): None = all stepped by Newmark
     quasi_static_hz: float | None = None
+    # The lateral gaps' flow area (m^2) added to the tip's: a S / (S + c), (a, c). Grothe 2014
+    # p. 87: "the lateral contact area of the reed blade most probably is not air-tight and a gap
+    # flow from the sides may also play a role"; (a, c) fitted to Fig. 4.22's flow in excess of
+    # Bernoulli through the seam reed's tip (README "V2"). None: the tip's area only.
+    side_leak: tuple[float, float] | None = None
 
     def __post_init__(self) -> None:
         self._build()
@@ -192,6 +197,10 @@ class ShellReed:
         wts[1:] += 0.5 * np.diff(y)
         self.tip_w = wts
         self.area_rest = float(2 * np.sum(wts * np.maximum(self.tip_rest, 0.0)))
+        self.flow_area_rest = self.area_rest  # what step returns at rest (the lateral gaps' too)
+        if self.side_leak is not None:
+            a, c = self.side_leak
+            self.flow_area_rest += a * self.area_rest / (self.area_rest + c)
         # small-signal: d area / d q and the pumped volume's compliance (m^3 / Pa)
         self.area_r = 2 * (wts * (self.tip_rest > 0)) @ self.p_tip
         self.vol_compliance_m3_pa = float(np.sum(self.vol_r * self.fp_r / np.maximum(w2, 1e-30)))
@@ -318,7 +327,10 @@ class ShellReed:
             self.lip_lost = max(self.lip_lost, self.lip_margin())
         gap = self.tip_rest + y[:nt]
         self.tip_w_now = gap
-        return float(2 * np.dot(self.tip_w, np.maximum(gap, 0.0))), u_swept
+        area = float(2 * np.dot(self.tip_w, np.maximum(gap, 0.0)))
+        if self.side_leak is not None:
+            area += self.side_leak[0] * area / (area + self.side_leak[1])
+        return area, u_swept
 
     def lip_margin(self) -> float:
         """The share of the lips' rest contact force whose patch has let go (the compression
