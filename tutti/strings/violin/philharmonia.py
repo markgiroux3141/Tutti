@@ -14,6 +14,11 @@ arco-normal. The recording's distance and room are unknown (close, dry-ish): com
 rates, not absolute levels.
 
 The measures take any mono pressure signal, so the model's takes go through the same functions.
+
+The same zip holds the orchestra's cellist (``Strings/cello/``, extracted beside the violinist's to
+``.../Philharmonia strings/cello/``; docs/strings/CELLO_ARTICULATIONS_HANDOFF.md): ``samples`` and
+``available`` take the ``instrument``, and the measures an ``instrument`` whose analysis settings
+(``ANALYSIS``) suit its range. The violin's are the ones every violin figure was measured with.
 """
 
 from __future__ import annotations
@@ -27,8 +32,44 @@ from scipy import signal
 
 from tutti.core import reference as wr
 
-DIR = wr.SAMPLES / "Philharmonia strings" / "violin"
-_RE = re.compile(r"violin_([A-G]s?\d)_([^_]+)_([^_]+)_(.+)\.mp3$")
+SAMPLES = wr.SAMPLES
+if not (SAMPLES / "Philharmonia strings").exists():  # a worktree reaches the main checkout's samples
+    SAMPLES = SAMPLES.parents[1] / "Tutti Physics Based Instruments" / "real instrument samples"
+INSTRUMENTS = ("violin", "viola", "cello", "double-bass")
+
+
+def folder(instrument: str = "violin") -> Path:
+    return SAMPLES / "Philharmonia strings" / instrument
+
+
+DIR = folder("violin")
+_RE = re.compile(r"([a-z-]+)_([A-G]s?\d)_([^_]+)_([^_]+)_(.+)\.mp3$")
+
+
+@dataclass(frozen=True)
+class Analysis:
+    """An instrument's analysis settings. ``pad``: the spectra's zero padding (a factor on the
+    window's length), so a harmonic's +-3 % band holds bins at the instrument's lowest note (the
+    violin's 0.1 s window has 10 Hz bins: G3's band is 11.8 Hz wide, the cello's C2's 3.9 Hz, none);
+    ``env_s``: ``tremolo``'s level window; ``art_s``: ``articulated``'s and ``stroke_envelope``'s
+    (each at least a period of the lowest note, so the level doesn't ripple at f0: the violin's 5 /
+    10 ms over G3's 5.1 ms, the cello's C2 has 15.3 ms); ``harm_cycles``: ``harmonicity``'s window at
+    least this many periods of f0 (0: ``win_s`` alone), so the Hann window's main lobe (+-2 / T) fits
+    inside the +-3 % bands: the 0.1 s window smears +-20 Hz, wider than a C3's band (+-3.9 Hz), and
+    read the cello's clean octave harmonics on C and G as not speaking (CELLO_PLAN.md "Harmonics")."""
+
+    pad: int = 1
+    env_s: float = 0.005
+    art_s: float = 0.01
+    harm_cycles: float = 0.0
+
+
+ANALYSIS = {
+    "violin": Analysis(),
+    # design: the bands hold >= 3 bins at C2 (1.25 Hz), the windows a period and a half of C2
+    # harm_cycles 100: the main lobe +-2 % of f0 (C3 0.76 s, C4 0.38 s, A5 0.11 s)
+    "cello": Analysis(pad=8, env_s=0.02, art_s=0.02, harm_cycles=100.0),
+}
 
 
 @dataclass(frozen=True)
@@ -39,22 +80,25 @@ class Sample:
     length: str
     dynamic: str
     technique: str
+    instrument: str = "violin"
 
 
-def available() -> bool:
-    return DIR.exists()
+def available(instrument: str = "violin") -> bool:
+    return folder(instrument).exists()
 
 
-def samples(technique: str | None = None, dynamic: str | None = None) -> list[Sample]:
+def samples(
+    technique: str | None = None, dynamic: str | None = None, instrument: str = "violin"
+) -> list[Sample]:
     out = []
-    for p in sorted(DIR.glob("violin_*.mp3")):
+    for p in sorted(folder(instrument).glob(f"{instrument}_*.mp3")):
         m = _RE.match(p.name)
-        if not m:
+        if not m or m.group(1) != instrument:
             continue
-        note, length, dyn, tech = m.groups()
+        _inst, note, length, dyn, tech = m.groups()
         name = note.replace("s", "#")
         if (technique is None or tech == technique) and (dynamic is None or dyn == dynamic):
-            out.append(Sample(p, name, _midi(name), length, dyn, tech))
+            out.append(Sample(p, name, _midi(name), length, dyn, tech, instrument))
     return out
 
 
@@ -90,7 +134,16 @@ def active(t: np.ndarray, db: np.ndarray, below_db: float = 20.0, trim_s: float 
     return slice(int(np.searchsorted(t, a)), int(np.searchsorted(t, b)))
 
 
-def spectrum(x: np.ndarray, fs: float, f0: float, n_harm: int = 10) -> dict:
+def _welch(y: np.ndarray, fs: float, nper: int, pad: int):
+    """Welch with the instrument's zero padding (``pad`` 1: scipy's default nfft, the violin's)."""
+    if pad == 1:
+        return signal.welch(y, fs=fs, nperseg=nper, window="hann")
+    return signal.welch(y, fs=fs, nperseg=nper, window="hann", nfft=nper * pad)
+
+
+def spectrum(
+    x: np.ndarray, fs: float, f0: float, n_harm: int = 10, instrument: str = "violin"
+) -> dict:
     """A held (or tremolo) note's long-term spectrum over its active span (Welch, 0.1 s Hann
     segments, so vibrato stays within each harmonic's band): ``harm_db`` each harmonic's power
     (+-3 % of n f0) in dB re the first ``n_harm``'s sum; ``floor_db`` the power between harmonics
@@ -103,7 +156,7 @@ def spectrum(x: np.ndarray, fs: float, f0: float, n_harm: int = 10) -> dict:
     nper = min(int(0.1 * fs), y.size)
     if nper < int(0.05 * fs):
         return {}
-    f, p = signal.welch(y, fs=fs, nperseg=nper, window="hann")
+    f, p = _welch(y, fs, nper, ANALYSIS[instrument].pad)
 
     def band(fc: float) -> float:
         m = (f > fc * 0.97) & (f < fc * 1.03)
@@ -123,7 +176,14 @@ def spectrum(x: np.ndarray, fs: float, f0: float, n_harm: int = 10) -> dict:
 OCTAVES_HZ = (250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0)
 
 
-def interharmonic(x: np.ndarray, fs: float, f0: float, max_k: int = 25, mid: float = 0.2) -> dict:
+def interharmonic(
+    x: np.ndarray,
+    fs: float,
+    f0: float,
+    max_k: int = 25,
+    mid: float = 0.2,
+    instrument: str = "violin",
+) -> dict:
     """Where a held note's noise lies (docs/strings/VIOLIN_PLAN.md "The bow's noise"): over the active
     span (Welch, 0.1 s Hann segments, as ``spectrum``), per octave from each of ``OCTAVES_HZ``, the
     median power density in the middle of the gaps between harmonics (|f / f0 - k - 1/2| <
@@ -137,7 +197,7 @@ def interharmonic(x: np.ndarray, fs: float, f0: float, max_k: int = 25, mid: flo
     nper = min(int(0.1 * fs), y.size)
     if nper < int(0.05 * fs):
         return {}
-    f, p = signal.welch(y, fs=fs, nperseg=nper, window="hann")
+    f, p = _welch(y, fs, nper, ANALYSIS[instrument].pad)
     kk = np.arange(1, int(min(fs / 2, 20000.0) / f0) + 1)
     hp = np.array([float(p[(f > k * f0 * 0.97) & (f < k * f0 * 1.03)].sum()) for k in kk])
     total = float(hp.sum())
@@ -173,11 +233,12 @@ def interharmonic(x: np.ndarray, fs: float, f0: float, max_k: int = 25, mid: flo
     return {"noise_db": noise, "snr_db": snr, "background_db": bg}
 
 
-def tremolo(x: np.ndarray, fs: float, band_hz=(4.0, 30.0)) -> dict:
+def tremolo(x: np.ndarray, fs: float, band_hz=(4.0, 30.0), instrument: str = "violin") -> dict:
     """A bowed tremolo's stroke rate (strokes a second: the level dips at each reversal, so the
     envelope's modulation peak) and its dips: per stroke, the level's swing (max - min, dB) on a
-    5 ms envelope, the median and quartiles; ``mod_db`` the envelope's rms deviation (dB)."""
-    t, db = envelope_db(x, fs)
+    5 ms envelope (the instrument's ``env_s``), the median and quartiles; ``mod_db`` the envelope's
+    rms deviation (dB)."""
+    t, db = envelope_db(x, fs, win_s=ANALYSIS[instrument].env_s)
     sl = active(t, db)
     e = db[sl]
     if e.size < 400:
@@ -253,13 +314,156 @@ def trill(x: np.ndarray, fs: float, f_main: float, f_aux: float, hop_s: float = 
     }
 
 
-def articulated(x: np.ndarray, fs: float, rise_db: float = 10.0, min_gap_s: float = 0.12) -> dict:
-    """Repeated articulated notes (staccato, martelé, détaché): onsets where the 10 ms level rises
-    ``rise_db`` within 40 ms from a local minimum; per note but the last (to the next onset):
-    ``ioi_s``, ``attack_s`` (onset to 3 dB under the note's peak), ``fall10_s`` (the peak to 10 dB
-    under it), ``end_db`` (the level just before the next onset re the peak). Medians over the
-    notes and the count."""
-    t, db = envelope_db(x, fs, win_s=0.01, hop_s=0.002)
+def _yin(x: np.ndarray, fs: float, starts: np.ndarray, w: int, lo_s: float, hi_s: float):
+    """YIN (de Cheveigné & Kawahara, JASA 111, 2002) on frames of ``w`` samples from ``starts``:
+    per frame the period (s) where the cumulative mean normalized difference is least within
+    [``lo_s``, ``hi_s``] (parabolic), and that minimum (0 periodic .. 1 not)."""
+    tmax = int(np.ceil(hi_s * fs)) + 1
+    tmin = max(int(np.floor(lo_s * fs)), 1)
+    n = 1 << int(np.ceil(np.log2(w + tmax + w)))
+    per, aper = np.full(starts.size, np.nan), np.full(starts.size, 1.0)
+    for i, c in enumerate(starts):
+        seg = x[c : c + w + tmax]
+        if seg.size < w + tmax:
+            break
+        a = seg[:w]
+        r = np.fft.irfft(np.conj(np.fft.rfft(a, n)) * np.fft.rfft(seg, n), n)[: tmax + 1]
+        cs = np.concatenate([[0.0], np.cumsum(seg * seg)])
+        lag = np.arange(tmax + 1)
+        d = np.maximum(cs[w] + (cs[w + lag] - cs[lag]) - 2 * r, 0.0)
+        d[0] = 0.0
+        cm = np.cumsum(d)
+        dn = np.ones_like(d)
+        dn[1:] = d[1:] * lag[1:] / np.maximum(cm[1:], 1e-30)
+        k = tmin + int(np.argmin(dn[tmin:tmax]))
+        aper[i] = float(dn[k])
+        if 0 < k < tmax:
+            y0, y1, y2 = dn[k - 1], dn[k], dn[k + 1]
+            den = y0 - 2 * y1 + y2
+            k = k + (0.5 * (y0 - y2) / den if den > 0 else 0.0)
+        per[i] = k / fs
+    return per, aper
+
+
+def trill_track(
+    x: np.ndarray,
+    fs: float,
+    f_main: float,
+    span_st: float = 5.0,
+    hop_s: float = 0.002,
+    aperiodic: float = 0.35,
+) -> dict:
+    """``trill`` by the period instead of the fundamentals' bands, for trills whose bands overlap
+    (the violin's G3-F#4, every low cello trill: C2-D2 are 8 Hz apart, a 30 ms window's bins
+    33 Hz). YIN within ``span_st`` semitones of ``f_main`` on frames of 2.5 periods of the lowest
+    pitch searched (a frame blurs a change by its length: compare ``transition_s`` only between
+    takes measured alike), frames whose YIN minimum is over ``aperiodic`` left out. The two notes
+    are found in the track (two means of its cents), not taken from a file's name (the cellist's
+    "F3" major trill sounds G#3-A#3); ``pos`` is each frame's place between them (0 the lower, 1
+    the upper), a note change where it crosses 1/2. ``rate_hz`` notes a second, ``transition_s``
+    the median 20-80 % time at a change, ``notes_c`` the two notes in cents re ``f_main`` (a
+    short trill's frames between them pull the two together), ``frames_ok`` the share of periodic
+    frames, ``changes``, ``seconds`` the span read. On the Philharmonia violinist's 21 major trills
+    the rate's median 12.3 (the bands' on his clean 13: 12.9)."""
+    lo_f, hi_f = f_main * 2 ** (-span_st / 12), f_main * 2 ** (span_st / 12)
+    w = int(2.5 * fs / lo_f)
+    hop = max(int(hop_s * fs), 1)
+    t, db = envelope_db(x, fs)
+    sl = active(t, db)
+    if sl.stop <= sl.start:
+        return {"rate_hz": float("nan")}
+    i0, i1 = int(t[sl.start] * fs), int(t[sl.stop - 1] * fs)
+    starts = np.arange(i0, max(i1 - w, i0), hop)
+    per, aper = _yin(x, fs, starts, w, 1 / hi_f, 1 / lo_f)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        c = 1200 * np.log2(1 / per / f_main)
+    ok = np.isfinite(c) & (aper < aperiodic)
+    if ok.sum() < 30:
+        return {"rate_hz": float("nan"), "frames_ok": round(float(ok.mean()), 3)}
+    v = c[ok]
+    a, b = np.percentile(v, 15), np.percentile(v, 85)
+    for _ in range(20):
+        m = np.abs(v - a) < np.abs(v - b)
+        if m.all() or (~m).all():
+            break
+        a, b = float(v[m].mean()), float(v[~m].mean())
+    lo_c, hi_c = min(a, b), max(a, b)
+    tt = np.arange(c.size) * hop_s
+    pos = np.interp(tt, tt[ok], (v - lo_c) / max(hi_c - lo_c, 1e-9))
+    pos = signal.savgol_filter(pos, 5, 2)
+    out = {
+        "notes_c": [round(lo_c, 1), round(hi_c, 1)],
+        "frames_ok": round(float(ok.mean()), 3),
+        "seconds": round(float(pos.size) * hop_s, 2),
+    }
+    s = np.sign(pos - 0.5)
+    zc = np.flatnonzero(s[1:] * s[:-1] < 0)
+    out["changes"] = int(zc.size)
+    if zc.size < 4:  # three changes: two notes' lengths, too few for a rate
+        return {"rate_hz": float("nan"), **out}
+    rate = float((zc.size - 1) / ((zc[-1] - zc[0]) * hop_s))
+    trans = []
+    for i in zc:
+        up = pos[i + 1] > pos[i]
+        j0, j1 = i, i + 1
+        while j0 > 0 and ((pos[j0] > 0.2) if up else (pos[j0] < 0.8)):
+            j0 -= 1
+        while j1 < pos.size - 1 and ((pos[j1] < 0.8) if up else (pos[j1] > 0.2)):
+            j1 += 1
+        trans.append((j1 - j0) * hop_s)
+    return {"rate_hz": round(rate, 2), "transition_s": round(float(np.median(trans)), 4), **out}
+
+
+def phrase_notes(
+    x: np.ndarray,
+    fs: float,
+    lo_hz: float,
+    hi_hz: float,
+    hop_s: float = 0.01,
+    min_s: float = 0.15,
+    gap_s: float = 0.08,
+    aperiodic: float = 0.3,
+    below_db: float = 30.0,
+) -> list[tuple[float, float, int]]:
+    """A phrase's notes by their pitch (the Philharmonia cellist's phrase files are melodies, each
+    pitch held 0.2-0.8 s): YIN between ``lo_hz`` and ``hi_hz`` every ``hop_s``, frames periodic
+    (minimum under ``aperiodic``) and within ``below_db`` of the loudest, rounded to the semitone;
+    a run of one semitone, bridging gaps under ``gap_s`` (a tremolo's reversals, a staccato's
+    stop), at least ``min_s`` long, is a note: (t0, t1, midi)."""
+    w = int(2.2 * fs / lo_hz)
+    hop = int(hop_s * fs)
+    starts = np.arange(0, max(x.size - w - int(fs / lo_hz) - 2, 0), hop)
+    if starts.size == 0:
+        return []
+    per, aper = _yin(x, fs, starts, w, 1 / hi_hz, 1 / lo_hz)
+    t, db = envelope_db(x, fs, win_s=0.02, hop_s=hop_s)
+    lv = np.interp(starts / fs + 0.5 * w / fs, t, db)
+    ok = (aper < aperiodic) & np.isfinite(per) & (lv > np.percentile(db, 99) - below_db)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        mid = np.where(ok, np.round(69 + 12 * np.log2(1 / per / 440.0)), -1).astype(int)
+    tt = starts / fs + 0.5 * w / fs
+    notes: list[list] = []
+    for i in np.flatnonzero(ok):
+        if notes and notes[-1][2] == mid[i] and tt[i] - notes[-1][1] <= gap_s + hop_s:
+            notes[-1][1] = tt[i]
+        else:
+            notes.append([tt[i], tt[i], int(mid[i])])
+    return [(round(a, 3), round(b + hop_s, 3), m) for a, b, m in notes if b + hop_s - a >= min_s]
+
+
+def articulated(
+    x: np.ndarray,
+    fs: float,
+    rise_db: float = 10.0,
+    min_gap_s: float = 0.12,
+    instrument: str = "violin",
+) -> dict:
+    """Repeated articulated notes (staccato, martelé, détaché): onsets where the 10 ms level (the
+    instrument's ``art_s``) rises ``rise_db`` within 40 ms from a local minimum; per note but the
+    last (to the next onset): ``ioi_s``, ``attack_s`` (onset to 3 dB under the note's peak),
+    ``fall10_s`` (the peak to 10 dB under it), ``end_db`` (the level just before the next onset re
+    the peak). Medians over the notes and the count."""
+    t, db = envelope_db(x, fs, win_s=ANALYSIS[instrument].art_s, hop_s=0.002)
     hop = t[1] - t[0]
     w = int(0.04 / hop)
     ons = []
@@ -347,7 +551,9 @@ def pitch_hz(x: np.ndarray, fs: float, guess_hz: float) -> float:
     return float(f[m][np.argmax(p[m])])
 
 
-def harmonicity(x: np.ndarray, fs: float, f0: float, win_s: float = 0.1) -> dict:
+def harmonicity(
+    x: np.ndarray, fs: float, f0: float, win_s: float = 0.1, instrument: str = "violin"
+) -> dict:
     """Does a note speak at ``f0``: per ``win_s`` window over the active span, the share of the
     power within +-3 % of k f0 (k = 1..20, below fs / 2.2); ``share`` the median window's,
     ``speaks`` the share of windows above 0.8 whose strongest component is a harmonic of f0. A
@@ -358,12 +564,15 @@ def harmonicity(x: np.ndarray, fs: float, f0: float, win_s: float = 0.1) -> dict
     if sl.stop <= sl.start:
         return {"share": float("nan"), "speaks": 0.0}
     i0, i1 = int(t[sl.start] * fs), int(t[sl.stop - 1] * fs)
-    w = int(win_s * fs)
+    w = int(max(win_s, ANALYSIS[instrument].harm_cycles / f0) * fs)
+    if ANALYSIS[instrument].harm_cycles:  # one window over a note shorter than that
+        w = min(w, max(i1 - i0, 1))
+    n = w * ANALYSIS[instrument].pad
     shares, oks = [], []
     for a in range(i0, i1 - w + 1, w):
         y = x[a : a + w]
-        sp = np.abs(np.fft.rfft((y - y.mean()) * np.hanning(w))) ** 2
-        f = np.fft.rfftfreq(w, 1 / fs)
+        sp = np.abs(np.fft.rfft((y - y.mean()) * np.hanning(w), n)) ** 2
+        f = np.fft.rfftfreq(n, 1 / fs)
         m = (f > 0.5 * f0) & (f < fs / 2.2)
         hm = np.zeros_like(m)
         for k in range(1, 21):
@@ -381,12 +590,17 @@ def harmonicity(x: np.ndarray, fs: float, f0: float, win_s: float = 0.1) -> dict
 
 
 def stroke_envelope(
-    x: np.ndarray, fs: float, span_s: float = 0.26, rise_db: float = 10.0, min_gap_s: float = 0.12
+    x: np.ndarray,
+    fs: float,
+    span_s: float = 0.26,
+    rise_db: float = 10.0,
+    min_gap_s: float = 0.12,
+    instrument: str = "violin",
 ) -> list[float]:
     """Repeated articulated notes' shape: each note's 10 ms level from its onset (``articulated``'s
     onsets) re its peak, over ``span_s``; the median over the notes on a 10 ms grid (NaN where
     no note reaches). The shoulder and fall a ``fall10_s`` alone can't tell apart."""
-    t, db = envelope_db(x, fs, win_s=0.01, hop_s=0.002)
+    t, db = envelope_db(x, fs, win_s=ANALYSIS[instrument].art_s, hop_s=0.002)
     hop = t[1] - t[0]
     w = int(0.04 / hop)
     ons = []

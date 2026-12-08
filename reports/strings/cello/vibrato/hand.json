@@ -1,0 +1,72 @@
+{
+ "source": "URMP (Li et al. 2019), the cello parts' Notes_* and F0s_*; scripts/strings/cello_vibrato_rules.py",
+ "long_notes": 81,
+ "grow_t_s": [
+  0.09,
+  0.14,
+  0.19,
+  0.24,
+  0.29,
+  0.34,
+  0.39,
+  0.44
+ ],
+ "grow_re_middle": [
+  0.533,
+  0.496,
+  0.536,
+  0.692,
+  0.96,
+  1.116,
+  1.155,
+  1.175
+ ],
+ "end_before_s": [
+  0.09,
+  0.14,
+  0.19,
+  0.24,
+  0.29,
+  0.34
+ ],
+ "end_re_middle": [
+  0.636,
+  0.506,
+  0.49,
+  0.655,
+  0.798,
+  0.911
+ ],
+ "period_sd": 0.049,
+ "swing_sd": 0.184,
+ "swing_rho": 0.43,
+ "cycle_notes": 28,
+ "floor_open_c": 4.38,
+ "by_length": {
+  "0.15-0.3": {
+   "notes": 287,
+   "swing_c": 6.6,
+   "vibrated": 0.46
+  },
+  "0.3-0.5": {
+   "notes": 491,
+   "swing_c": 7.1,
+   "vibrated": 0.48
+  },
+  "0.5-0.8": {
+   "notes": 283,
+   "swing_c": 9.5,
+   "vibrated": 0.6
+  },
+  "0.8-1.5": {
+   "notes": 129,
+   "swing_c": 13.6,
+   "vibrated": 0.86
+  },
+  "1.5-99": {
+   "notes": 22,
+   "swing_c": 10.1,
+   "vibrated": 0.86
+  }
+ }
+}

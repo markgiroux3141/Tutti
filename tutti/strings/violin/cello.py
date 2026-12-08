@@ -584,6 +584,15 @@ def bowing_speed(ctl: en.Controls) -> float:
 # the reference.
 ENGINE = "rust"
 
+# The mute (docs/strings/CELLO_PLAN.md "The mute"): the violin's model (a mass on a compliant clip,
+# ``body.with_mute``), fitted through this body to the Philharmonia cellist's con sordino notes re his
+# ordinary ones (third-octave bands, 42 pairs; scripts/strings/cello_mute.py,
+# reports/strings/cello/articulations/mute/fit.json). design: fitted (rms 1.78 dB over 630 Hz - 8 kHz;
+# none 2.72, a rigid mass >= 2.92); the optimum is shallow (1.5-2 g, 2.5-2.8 kHz, Q 6-9 within 0.05 dB).
+MUTE_KG = 0.002
+MUTE_F_HZ = 2800.0
+MUTE_Q = 6.0
+
 
 def simulate(
     ctl: en.Controls,
@@ -592,11 +601,14 @@ def simulate(
     bow: str | None = None,
     law: bd.Radiation | None = None,
     engine: str | None = None,
+    mute_kg: float = 0.0,
 ) -> dict:
+    """``mute_kg``: a mute on the bridge's top (``body.with_mute`` on MUTE_F_HZ / MUTE_Q; 0 none,
+    ``MUTE_KG`` the fitted one)."""
     tor = TORSION_ON if torsion is None else torsion
     return en.simulate(
         grids(),
-        body(unit, law),
+        bd.with_mute(body(unit, law), mute_kg, MUTE_F_HZ, MUTE_Q),
         FRICTION,
         (FINGER,) * 4,
         0.0,
@@ -806,6 +818,7 @@ PIZZ_FORCE = tuple(
 
 PROFILE = {
     "OPEN_MIDI": OPEN_MIDI,
+    "STRING_NAMES": "CGDA",
     "finger_of": finger_of,
     "TETRA": TETRA,
     "BOW_LENGTH_M": BOW_HAIR_M,
@@ -857,6 +870,81 @@ PROFILE = {
     # the finger's damping map's top: the cello's finger (``player.touch_press``)
     "FINGER_FULL_R": FINGER.r_n_s_m,
     "FINGER_CLAMP_FROM": FINGER.clamp_from,
+    # -- articulations (CELLO_PLAN.md "Tremolo", "Trills", "Staccato"; fitted with
+    # scripts/strings/cello_articulations.py notes against the Philharmonia cellist, ``reference``).
+    # The tremolo's strokes a second: the cellist's phrases, mp 11.75 (one phrase, thin), ff
+    # 12.56 (12.32-12.92, 4 phrases); the violin's falls with the dynamic, his rises.
+    "TREMOLO_RATE": ((0.4, 11.75), (0.9, 12.56)),
+    # the tremolo's force x 0.6 the note's (the violin's x 3): against his ordinary notes at the
+    # same pitches (66 pairs) his tremolo's floor +20.0 dB, h1 -2.97, centroid x 1.29, swing 6.82
+    # dB; x 3 +33.6 / x 1.10 / 8.3, x 1 +23.0 / -1.38 / x 1.10 / 6.83, x 0.7 +22.1 / -3.07 /
+    # x 1.14 / 6.51, **x 0.6 +21.2 / -3.05 / x 1.19 / 6.87**, x 0.5 +21.3 / -3.62 / x 1.24 / 6.29
+    "TREMOLO_FORCE": 0.6,
+    # the trill's notes a second: his 18 readable trills at mp, 13.98 (13.44-15.24;
+    # ``philharmonia.trill_track``); 14.0 reads 13.72 on 13 of them
+    "TRILL_RATE": 14.0,
+    # the staccato's stop: the bow's deceleration over 0.15 s (the violin's 0.1), at the
+    # violin's share 0.4: the envelope's error against his staccato (0.44 s apart, peak to the
+    # next note) 3.35 -> 3.01 dB (0.35-0.5 x 0.06-0.2 swept). Its open strings still ring after
+    # the stop (-15 to -20 dB at the next note, his -24 to -34): the resting bow damps too little
+    "STACCATO_STOP_S": 0.15,
+    # a stroke whose bow already stopped on the string (a staccato's, a martelé's) starts as an
+    # attack from rest at the cello's acceleration (``player.REST_TURN_ATTACK``, the violin's study,
+    # off there), not through the legato change's force dip at the violinists' 7.6 m/s^2: the
+    # staccato's strokes in Helmholtz (8 notes x 6 strokes, mf) median 0.17 -> 1.0, its envelope's
+    # error 3.01 -> 3.14 dB. Martelé's stay multiple at any bite (1-2.5) with or without it: a known
+    # miss (no martelé of his to fit; au talon, the nearest, is heard beside it)
+    "REST_TURN_ATTACK": True,
+    # -- the vibrato's hand under a per-note vibrato (``player.perform(vibrato_notes=)``; the
+    # violin's is Elman's): URMP's cellists (scripts/strings/cello_vibrato_rules.py; 81 long vibrated
+    # notes, reports/strings/cello/vibrato/hand.json): their swing ~0.5 of the middle's for the
+    # first ~0.2 s, full by ~0.35 s, narrowing over the last ~0.3 s; fitted through the same
+    # windows on a note of their long notes' median 1.25 s (``hand``, rms 0.064): 0.45 held 0.25 s,
+    # then grown in over 0.03 s; narrowed to 0.3 over the last 0.6 s
+    "VIBRATO_ARRIVE": 0.45,
+    "VIBRATO_HOLD_S": 0.25,
+    "VIBRATO_GROW_S": 0.03,
+    "VIBRATO_END": 0.3,
+    "VIBRATO_END_S": 0.6,
+    # each cycle (28 notes' middles, the 3-10 Hz band's zero crossings): period sd 4.9 % of the
+    # mean, swing sd 18.4 %, the swings' lag-1 correlation 0.43 (Elman's 8 %, 17 %, 0.33)
+    "VIBRATO_PERIOD_SD": 0.049,
+    "VIBRATO_SWING_SD": 0.184,
+    "VIBRATO_SWING_RHO": 0.43,
+    # -- colour (CELLO_PLAN.md "Sul tasto, sul ponticello, flautando"; ``cello_articulations.py
+    # notes`` at the Philharmonia cellist's pitches and dynamics against his, ``colour.json``).
+    # Sul tasto at the fingerboard's end (a 580 mm board on the 690 mm string, ~0.11 m from the
+    # bridge: provisional, model knowledge): vs ordinary notes centroid x 0.98, h1 +0.19 dB, floor
+    # +5.2 dB, each within his two phrases' quartiles (x 1.05, 0.92-1.18; -0.58 dB; +2.5, -0.2-5.9);
+    # the violin's 62 mm was nearer than the cello's ordinary 72 mm (x 1.00, floor -2.6); 0.09 m x 0.95
+    # / +2.6, 0.13 x 0.95 / +9.4, 0.15 x 0.93 / +14.6. Flautando plays there too (the violin's
+    # FLAUT_FORCE / _SPEED; no file of his): x 0.93, h1 +0.48, floor -3.3 dB, smooth.
+    "TASTO_X_M": 0.11,
+    # Sul ponticello 6 mm from the bridge at the note's force (the violin's 8 mm x 2): x 1.51, h1
+    # -18.2 dB, floor +0.3 dB, each within his one ff phrase's quartiles (x 1.79, 1.40-2.34; -12.6,
+    # -26.7 to -5.5; +2.5, -0.2-7.6); the violin's x 1.31 / -20.1 / +2.5; 7 mm x 0.7 x 1.73 / -20.1 /
+    # -2.4 (the floor under his); 8-16 mm at x 1.5-2 x 1.17-1.31; the ribbon's 10 mm keeps >= 6 mm
+    "PONT_X_M": 0.006,
+    "PONT_FORCE": 1.0,
+    # Off the string (docs/strings/CELLO_PLAN.md "Spiccato, sautille, ricochet"): the cello's bow in
+    # Askenfelt & Guettler's bounce (``player.bounce_contact``). Its mass ~80 g (web:
+    # https://reverb.com/news/an-explanation-of-violin-viola-and-cello-bow-weights; web:
+    # https://www.soundhouse.co.jp/en/contents/staff-blog/index?post=4566: ~80 g, ~70-73 cm). Its
+    # balance, inertia and hair tension have no source (Guettler's CISM lecture gives the violin
+    # bow's only): provisional, the violin bow's geometry (balance 190 mm, J 0.0053 kg m^2 at 60 g:
+    # radius of gyration 0.297 m) scaled by the length 0.72 / 0.745 at 80 g, and the violin's 60 N
+    # per hair times W18's 190 / 160 hairs. The bounce ~11 % under the violin bow's at each point.
+    "BOW_MASS_KG": 0.080,
+    "BOW_BALANCE_M": 0.184,
+    "BOW_J_KG_M2": 0.0066,
+    "HAIR_TENSION_N": 71.0,
+    # The place on the hair: the violin's rule (the bounce 2.5 Hz over the note rate, A & G's players
+    # at 11 Hz, extended to slower notes) clamps at the frog for the cellist's 2.4 strokes a second,
+    # contacts of ~120 ms and the attack 75 ms (his 57). Its floor at 0.26 m (swept 0.18-0.36 on 8 of
+    # his pitches, reports/strings/cello/articulations/notes/spicc_hair*.json): attack 52 ms,
+    # contacts 59 ms (A & G's mechanical 40-60), the envelope 6.7 dB rms (the rule's 7.4); near A &
+    # G's typical point, the hair's middle (0.30 m here). design: fitted.
+    "SPICC_HAIR_RANGE_M": (0.26, 0.45),
 }
 # the violin's functions the player reads (``player.perform`` imports ``violin`` for them)
 VIOLIN_PROFILE = {

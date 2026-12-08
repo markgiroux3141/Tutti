@@ -215,6 +215,10 @@ VIBRATO_DEPTH = 1.0  # a recording's vibrato's swing x this (``--vibrato-depth``
 # the old sine (``player``'s VIBRATO_HZ / VIBRATO_CENTS, grown in over 0.3 s, through shifts).
 VIBRATO_RULES = "elman_1919"
 RULES_DEPTH: float | None = None
+# the cellist's rules (``instrument="cello"``): URMP's cellists fitted as Elman was
+# (scripts/strings/cello_vibrato_rules.py, docs/strings/CELLO_PLAN.md "Vibrato"); "" plays the
+# cello's old sine (URMP's mean rate and swing, grown in over 0.3 s)
+CELLO_VIBRATO_RULES = "urmp_cellists"
 # VN5c: the fingering planned over each phrase in this style (``tutti.strings.violin.fingering``,
 # ``config/strings/violin/fingering.json``: "cnsm_soloist" the soloist's strings, "elman_1919" the same
 # with Elman's expressive slides at its shifts); None: the player's note-by-note choice
@@ -409,7 +413,7 @@ def _motion(dv, vb, m, a, sch, ctl, fs, vl, dv_all) -> str:
     for t0, t1, _r in sch.tremolo:
         if abs(t0 - a) < 1e-6:
             v = ctl.bow_v_m_s
-            c = va.stroke_classes(dv_all, v, f0, int(t0 * fs), int(t1 * fs), fs)
+            c = va.stroke_classes(dv_all, v, f0, int(t0 * fs), int(t1 * fs), fs, vl.classify)
             return "helmholtz" if c and c.count("helmholtz") > len(c) / 2 else "tremolo"
     for t0, t1, aux, rate, *how in sch.trills:
         if abs(t0 - a) < 1e-6:
@@ -439,13 +443,18 @@ def play(
     flat: bool = False,
     extra: dict | None = None,
     mute_kg: float = 0.0,
+    instrument: str = "violin",
 ) -> dict:
     """A take of ``pc`` (a ``score.Piece``), bars ``bars``, with its analysis: ->
     ``out_dir/name{,_plate}.wav``, ``.png``, ``.json`` (each note's motion, the transients' shares,
     the bow-change dips, the sections' levels) and ``name_signals.npz`` (the radiated pressure at
     the engine's rate, the bow's speed). The score's tremolo and trills go to the player
-    (``player.perform(tremolo=, trills=)``); ``mute_kg``: con sordino (``violin.simulate``)."""
+    (``player.perform(tremolo=, trills=)``); ``mute_kg``: con sordino (``violin.simulate``).
+    ``instrument`` "cello": the cellist (``cello.perform_plan``, ``cello.simulate``, its strings and
+    its classifier ``cello.classify_motion``) with the cellists' vibrato rules
+    (``CELLO_VIBRATO_RULES``) in place of the violinist's (``VIBRATO_RULES``)."""
     import sys
+    from types import SimpleNamespace
 
     sys.path.insert(0, str(ROOT / "scripts" / "strings"))
     import violin_listen as vl
@@ -456,6 +465,29 @@ def play(
     from tutti.strings.violin import fingering as fg
     from tutti.strings.violin import playback, player, score
     from tutti.strings.violin import violin as vn
+
+    if instrument == "cello":
+        from tutti.strings.violin import cello as ce
+
+        def _perform(ev, d, **kw):
+            return ce.perform_plan(ev, d, **kw)
+
+        def _simulate(c):
+            return ce.simulate(c, mute_kg=mute_kg)
+
+        names, open_midi, finger_k, to_wav = "CGDA", ce.OPEN_MIDI, ce.FINGER.k_n_m, ce.to_wav
+        vl = SimpleNamespace(classify=ce.classify_motion)
+        rules_name, rules_lower = CELLO_VIBRATO_RULES, None
+    else:
+
+        def _perform(ev, d, **kw):
+            return player.perform(ev, d, (vn.LENGTH_M,) * 4, **kw)
+
+        def _simulate(c):
+            return vn.simulate(c, mute_kg=mute_kg)
+
+        names, open_midi, finger_k, to_wav = "GDAE", player.OPEN_MIDI, vn.FINGER.k_n_m, vn.to_wav
+        rules_name, rules_lower = VIBRATO_RULES, None
 
     if SLIDE_MARKS:
         pc = score.with_marks(pc, SLIDE_MARKS)
@@ -485,10 +517,12 @@ def play(
         ornaments["vibrato_notes"] = [
             (t0, r, c * VIBRATO_DEPTH, *rest) for t0, r, c, *rest in sch.vibrato
         ]
-    elif VIBRATO_RULES:
+    elif rules_name:
         from tutti.strings.violin import vibrato_rules as vr
 
-        style = vr.style(VIBRATO_RULES, RULES_DEPTH)
+        if instrument == "cello":
+            rules_lower = vr.CELLO_OPEN_MIDI_LOWER
+        style = vr.style(rules_name, RULES_DEPTH)
         starts = []
         for b0, _b1 in pc.phrases:
             k = next((j for j, nn in enumerate(notes) if nn[3] >= b0), None)
@@ -496,11 +530,11 @@ def play(
                 starts.append(notes[k][0])
         feats = vr.schedule_features(sch, starts or None)
         ornaments["vibrato_notes"] = vr.plan(feats, style)
-        stops = vr.stopped_open_notes(notes, marked=sch.articulations)
+        stops = vr.stopped_open_notes(notes, marked=sch.articulations, lower=rules_lower)
         if stops:
             ornaments["articulations"] = list(sch.articulations) + stops
         rules = {
-            "style": VIBRATO_RULES,
+            "style": rules_name,
             "depth": style.depth,
             "level_c": style.level_c,
             "stopped_open": [(round(a, 3), k) for a, _b, k in stops],
@@ -539,7 +573,7 @@ def play(
 
         def run(fixed: list) -> list:
             kw = dict(ornaments, **({"fingering": fixed} if fixed else {}))
-            return places_of(player.perform(events, dur, (vn.LENGTH_M,) * 4, **perform_kw, **kw)[1])
+            return places_of(_perform(events, dur, **perform_kw, **kw)[1])
 
         fixed, slides, places, repaired = fg.greedy(sch, run, SLIDES)
         if fixed:
@@ -552,9 +586,9 @@ def play(
         fing_info["places"] = [
             None if q is None else [q.string, q.finger, q.offset, q.position] for q in places
         ]
-    ctl, plan = player.perform(events, dur, (vn.LENGTH_M,) * 4, **perform_kw, **ornaments)
+    ctl, plan = _perform(events, dur, **perform_kw, **ornaments)
     slide_rows = fg.slide_table(sch, ornaments.get("slides", []), plan.slides)
-    out = vn.simulate(ctl, mute_kg=mute_kg)
+    out = _simulate(ctl)
     fs = en.FS_SIM
     motions = []
     placed = {round(t, 6): ps for t, ps in plan.chords}
@@ -589,7 +623,7 @@ def play(
                 "bar": bar,
                 "beat": round(beat, 2),
                 "midi": m,
-                "string": "GDAE"[p.string],
+                "string": names[p.string],
                 "finger": p.finger,
                 "stroke": st,
                 "motion": _motion(
@@ -626,7 +660,7 @@ def play(
                 vs.append(
                     vm.settle_time(
                         out["slip"][i_on:hi, q.string] * np.sign(ctl.bow_v_m_s[i_on:hi] + 1e-12),
-                        440 * 2 ** ((player.OPEN_MIDI[q.string] + q.offset - 69) / 12),
+                        440 * 2 ** ((open_midi[q.string] + q.offset - 69) / 12),
                         ctl.bow_v_m_s[i_on:hi],
                         fs,
                     )
@@ -634,7 +668,7 @@ def play(
             motions[-1]["voice_settle_s"] = vs
             motions[-1]["settle_s"] = float(np.max(vs)) if vs else motions[-1]["settle_s"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    x = vn.to_wav(out["radiated"], common.FS)
+    x = to_wav(out["radiated"], common.FS)
     # at the fixed playback level (soft passages play back soft: tutti.strings.violin.playback)
     s = playback.finish(name, "take", x, root=out_dir)
     d = out_dir / name
@@ -656,7 +690,8 @@ def play(
         # of attacks within the acceptance limits (here: settled within 90 ms), 20-50 % perfect
         "settled_90ms_share": float(np.mean([n["settle_s"] <= 0.09 for n in timed])),
         "settled_10ms_share": float(np.mean([n["settle_s"] <= 0.01 for n in timed])),
-        "finger_k_n_m": vn.FINGER.k_n_m,
+        "finger_k_n_m": finger_k,
+        "instrument": instrument,
         "rubato": pc.rubato,
         "swell_vel": None if flat else pc.swell_vel,
         # legato: the radiated level's dip at each bow change between slurs (the quietest 20 ms
@@ -676,7 +711,7 @@ def play(
         "notes": motions,
         # each note's time and place, for scripts/strings/violin_soft.py's comparison with Iowa
         "note_times": [
-            {"t": a, "end": b, "midi": m, "bar": bar, "string": "GDAE"[p.string]}
+            {"t": a, "end": b, "midi": m, "bar": bar, "string": names[p.string]}
             for (a, b, m, bar, _beat, _st, _f), (_t, _m, p, _l) in zip(
                 notes, plan.notes, strict=False
             )

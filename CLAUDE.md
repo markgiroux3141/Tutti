@@ -93,6 +93,36 @@ built there and imported; the instruments are maintained only here.
   (`BODY_UNIT`). The user on draw 10 (2026-12-08): "I think that's it. sounds amazing", a
   stopping point. Next when resumed: the pizzicato (reports/strings/cello/pizz/listen/, unheard;
   the plucks dark above 2.5 kHz), pp's open C, merging (the user's call).
+  **Articulations (session 8, 2026-12-08; docs/strings/CELLO_ARTICULATIONS_HANDOFF.md, CELLO_PLAN.md
+  "Articulations ..." to "Vibrato").** Done:
+  - `philharmonia` takes the instrument (the violin's numbers bit for bit);
+  - the baseline;
+  - the Philharmonia cellist's references;
+  - step 2 fitted in `cello.PROFILE`: tremolo rate and force, `TRILL_RATE` 14, the staccato's stop
+    0.15 s with `REST_TURN_ATTACK` (2 -> 14 of 14 notes);
+  - martelé is still the violin's (it multiple-slips: known);
+  - the open strings ring after a staccato stop (the hair damps nothing: the user's call).
+
+  The tremolo: heard as scratchy, then on a second listen "totally fine": the fitted default
+  stays (the turn's force dip `TREMOLO_TURN_DIP` kept as an option, off).
+
+  Vibrato: URMP's cellists' rules (`scripts/strings/cello_vibrato_rules.py`, style "urmp_cellists"),
+  the hand held 0.25 s then blooming (`player.VIBRATO_HOLD_S`), on by default, A / B in
+  .../vibrato/ab/.
+
+  Steps 3-6 (CELLO_PLAN.md "Double stops ..." to "Pizzicato's refit"):
+  - double stops, voices pure to the open string;
+  - sul tasto 0.11 m, sul ponticello 6 mm;
+  - harmonics speak (the measure's window was the fault);
+  - the mute: 2 g at 2.8 kHz, Q 6, fitted through the body by R / (1 + Y Z);
+  - the cello's bow at 80 g, spiccato landing at 0.26 m or more (the landing force A / B for the ear);
+  - left-hand pizzicato works; the pluck's colour is kept (its 6-8 kHz top needs a fingertip click).
+
+  **Open, the user's call:** the free string rings about twice as long as real ones (Philharmonia and
+  Iowa plucks; the spiccato and staccato tails share it). Fixing it, through the finger's damping or the
+  string's / bridge's loss, moves the bowed tone. Col legno (step 7) waits on it.
+  Next: docs/strings/CELLO_ARTICULATIONS_HANDOFF_2.md (the ring, the fingertip click, ricochet,
+  col legno; the user left the ring's route to the session).
   docs/strings/CELLO_PLAN.md "The body and its radiation".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).

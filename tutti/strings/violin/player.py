@@ -46,6 +46,7 @@ from tutti.strings.violin.engine import FS_SIM, Controls
 from tutti.woodwind.air import Event
 
 OPEN_MIDI = (55, 62, 69, 76)  # G3 D4 A4 E5
+STRING_NAMES = "GDAE"  # the score's string indications (``sul:G``), low to high
 N_FINGERS = 4
 
 # -- the left hand: provisional, model knowledge (the woodwind fingers' order of magnitude,
@@ -245,6 +246,11 @@ TREMOLO_ACCEL_REF_VEL = 0.5
 # A tremolo pressed harder for its speed, as Guettler's attack asks of a fast-reversing bow; the
 # stroke near the tip isn't modelled (the bow's contact sits at the stick's middle).
 TREMOLO_FORCE = 3.0
+# Each tremolo reversal as a legato bow change's force dip (``CHANGE_FORCE`` at the turn, the
+# full force at the stroke's peak speed, as |sin|): off on the violin (its fit is without it); the
+# cello's study (docs/strings/CELLO_PLAN.md "Tremolo"), the force held through the slow turns
+# being the scratch's suspect
+TREMOLO_TURN_DIP = False
 # The tremolo's beta over the map's (docs/strings/VIOLIN_PLAN.md "The tremolo's darker tone")
 TREMOLO_BETA = 1.0
 # A trill's rate (notes a second, two per cycle): the Philharmonia violinist's major trills
@@ -1066,18 +1072,29 @@ def perform(
                         break
         guiding = {j for k, j in guides.items() if j != k}
         strings = {p.string for p in places}
+        open_ref = next((p for p in places if not p.finger), None)  # an open string in the chord
         for k in range(n_slots):
             if k not in used:
                 if k not in guiding:
                     lift(t, k, gentle=finger_at[k][0] not in strings)
                 continue
             p = used[k]
-            # the lowest's placement error carried by the others (tuned to it); over an open
-            # string there is none to follow
-            x = x_of(p, lo.finger > 0)
-            if p is not lo:
-                iv = (OPEN_MIDI[p.string] + p.offset - m_lo) % 12
-                x *= 2.0 ** (-JUST_CENTS[iv] / 1200)
+            if lo.finger > 0 and open_ref is not None:
+                # a stopped note under (or beside) an open string: tuned pure to it by ear, no
+                # placement error (an open string can't follow; the cello's F3 / A3 was 24 c wide
+                # with the upper notes tuned to the lowest: docs/strings/CELLO_PLAN.md "Double
+                # stops and chords")
+                x = x_of(p, False)
+                d = OPEN_MIDI[open_ref.string] - (OPEN_MIDI[p.string] + p.offset)
+                iv = abs(d) % 12
+                x *= 2.0 ** ((JUST_CENTS[iv] if d > 0 else -JUST_CENTS[iv]) / 1200)
+            else:
+                # the lowest's placement error carried by the others (tuned to it); over an open
+                # string there is none to follow
+                x = x_of(p, lo.finger > 0)
+                if p is not lo:
+                    iv = (OPEN_MIDI[p.string] + p.offset - m_lo) % 12
+                    x *= 2.0 ** (-JUST_CENTS[iv] / 1200)
             g = guides.get(k)
             if g == k:
                 put(t, k, p.string, x, abs(finger_at[k][1] - x) >= 2e-3)
@@ -1171,7 +1188,7 @@ def perform(
         i0 = min(max(int(round(t_still * FS_SIM)), 0), a.size)
         ia = min(max(int(round(t_arrive * FS_SIM)), 0), a.size)
         a[i0:ia] = 0.0
-        tau = np.arange(a.size - ia) / FS_SIM
+        tau = np.maximum(np.arange(a.size - ia) / FS_SIM - VIBRATO_HOLD_S, 0.0)
         a[ia:] = 1.0 - (1.0 - VIBRATO_ARRIVE) * np.exp(-tau / VIBRATO_GROW_S)
         if t_end is not None and t_end - t_arrive > 2 * VIBRATO_END_S:
             j0 = int(round((t_end - VIBRATO_END_S) * FS_SIM))
@@ -1266,7 +1283,11 @@ def perform(
         cross = 1e-3 if ideal else CROSS_S
         acc = attack_accel(vel)
         if ATTACK_STRING is not None:
-            acc *= ATTACK_STRING[string]
+            # a bow between two strings (a double stop's tilt, ``s_lo + 0.5``): the more
+            # demanding string's (the smaller) factor
+            lo_s = int(math.floor(string))
+            hi_s = min(int(math.ceil(string)), len(ATTACK_STRING) - 1)
+            acc *= min(ATTACK_STRING[lo_s], ATTACK_STRING[hi_s])
         kinds, t_end = articulation_at(t)
         if kinds & {"harmonic", "artificial"}:
             fo, sp = fo * HARMONIC_FORCE, sp * HARMONIC_SPEED
@@ -1450,7 +1471,7 @@ def perform(
             only = only_string
             for k in articulation_at(e.t_s)[0]:  # the score's string indication (``sul_G``)
                 if k.startswith("sul_"):
-                    only = "GDAE".index(k[4])
+                    only = STRING_NAMES.index(k[4])
             p = planned.get((round(e.t_s, 6), e.midi))
             if p is not None:
                 pass  # the planned fingering's place (``fingering``)
@@ -1714,6 +1735,9 @@ def bowed_tremolo(
     speed[j0:i1] = sign * peak * np.sin(math.pi * r * tau)
     if TREMOLO_FORCE != 1.0:
         force[j0:i1] *= TREMOLO_FORCE
+    if TREMOLO_TURN_DIP:  # each reversal a bow change: the force down to CHANGE_FORCE at the turn
+        s = np.abs(np.sin(math.pi * r * tau))
+        force[j0:i1] *= CHANGE_FORCE + (1.0 - CHANGE_FORCE) * s
     rest = speed[i1 : i1 + int(0.1 * FS_SIM)]
     z = np.flatnonzero(np.abs(rest) <= 1e-12)
     if z.size:
@@ -2169,6 +2193,9 @@ VIBRATO_ONSET_S = 0.3
 # them): provisional.
 VIBRATO_ARRIVE = 0.55
 VIBRATO_GROW_S = 0.12
+# the depth held at VIBRATO_ARRIVE this long from the arrival before it grows (0: Elman's; the
+# cellists hold, docs/strings/CELLO_PLAN.md "Vibrato")
+VIBRATO_HOLD_S = 0.0
 VIBRATO_END = 0.65
 VIBRATO_END_S = 0.2
 VIBRATO_PERIOD_SD = 0.08

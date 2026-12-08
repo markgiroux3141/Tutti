@@ -1,0 +1,90 @@
+[
+ {
+  "kind": "mute",
+  "name": "model_open_f",
+  "what": "the phrase at f, no mute",
+  "helmholtz_share": 0.786,
+  "motions": [
+   "48G:helmholtz",
+   "52D:multiple",
+   "55D:helmholtz",
+   "60A:helmholtz",
+   "64A:helmholtz",
+   "62A:helmholtz",
+   "60A:helmholtz",
+   "59A:helmholtz",
+   "57A:helmholtz",
+   "55D:multiple",
+   "53D:helmholtz",
+   "52D:helmholtz",
+   "50D:helmholtz",
+   "48G:multiple"
+  ]
+ },
+ {
+  "kind": "mute",
+  "name": "model_muted_f",
+  "what": "the same con sordino (MUTE_KG 2 g)",
+  "helmholtz_share": 0.857,
+  "motions": [
+   "48G:helmholtz",
+   "52D:multiple",
+   "55D:helmholtz",
+   "60A:helmholtz",
+   "64A:helmholtz",
+   "62A:helmholtz",
+   "60A:helmholtz",
+   "59A:helmholtz",
+   "57A:helmholtz",
+   "55D:helmholtz",
+   "53D:helmholtz",
+   "52D:helmholtz",
+   "50D:helmholtz",
+   "48G:multiple"
+  ]
+ },
+ {
+  "kind": "mute",
+  "name": "model_open_p",
+  "what": "the phrase at p, no mute",
+  "helmholtz_share": 0.643,
+  "motions": [
+   "48G:helmholtz",
+   "52D:multiple",
+   "55D:helmholtz",
+   "60A:multiple",
+   "64A:helmholtz",
+   "62A:helmholtz",
+   "60A:helmholtz",
+   "59A:helmholtz",
+   "57A:helmholtz",
+   "55D:multiple",
+   "53D:helmholtz",
+   "52D:helmholtz",
+   "50D:multiple",
+   "48G:multiple"
+  ]
+ },
+ {
+  "kind": "mute",
+  "name": "model_muted_p",
+  "what": "the same con sordino",
+  "helmholtz_share": 0.643,
+  "motions": [
+   "48G:helmholtz",
+   "52D:multiple",
+   "55D:helmholtz",
+   "60A:multiple",
+   "64A:multiple",
+   "62A:helmholtz",
+   "60A:helmholtz",
+   "59A:helmholtz",
+   "57A:helmholtz",
+   "55D:multiple",
+   "53D:helmholtz",
+   "52D:helmholtz",
+   "50D:helmholtz",
+   "48G:raucous"
+  ]
+ }
+]

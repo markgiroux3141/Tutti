@@ -468,6 +468,44 @@ with the dynamic in the default, the soloist's phrase-end bloom, his Bach factor
 
 Parked (the user's, session 18): spiccato's landing two-slip phase. Reopen only with a new lead.
 
+## Articulations not built (inventory, 2026-12-08)
+
+Listed against the Philharmonia violinist's techniques
+(`real instrument samples/Philharmonia strings/violin/`; the file count is the reference available for
+each). Written on the `cello` branch when the cello's articulations were planned
+(docs/strings/CELLO_ARTICULATIONS_HANDOFF.md). The cello shares the player, so anything built here
+serves both instruments.
+
+**Not built at all:**
+
+| Technique | Reference files | What it needs |
+|---|---|---|
+| col legno battuto | 44 | The stick's wood striking the string. A contact like the pluck's or the bounce's, but hard and brief, with the hair partly touching. No measured stick-string contact yet. |
+| col legno tratto | 29 | The stick drawn along the string. A low-friction, low-grip contact; the friction law of wood on string is unsourced. |
+| snap (Bartók) pizzicato | 12 | The string pulled up and released to strike the fingerboard. A string-fingerboard collision, so a new contact in the engine. |
+| pizzicato glissando | 8 | The finger sliding after the pluck. Pluck plus slide: the slide exists for the bowed note, but not on a ringing plucked string. |
+| harmonic glissando | 4 | The touching finger sliding along the string, sounding the harmonic series. The harmonic touch exists, at fixed nodes only. |
+| pizzicato tremolo | 1 | Repeated plucks by alternating fingers. The repeated pluck at a tremolo rate is not in the player. |
+| quasi-guitar pizzicato | 1 | The violin held like a guitar and strummed. A strum across strings, with the pluck's direction (open in "Gaps"). |
+| arco glissando (notated) | 28 | A notated slide over a whole note's length to a target. The expressive slide `port` is short and placed by the fingering; a `gliss` mark over a note's span is not in the score. |
+| au talon / punta d'arco | 24 / 9 | Playing at the frog or the tip. The bow's place along the stick is fixed at its middle. Session 24 measured that a good player's sound hardly changes with it ("The bow's place along the stick"), but at the frog the bow's weight and the hair's stiffness change the attack. |
+| molto vibrato / non vibrato as marks | 45 / 25 | Per-note marks ("senza vib.", "molto vib.") in the score. The vibrato rules and a recording's per-note vibrato exist, but the score has no such mark. |
+| con sordino mid-piece | 44 | The mute put on and taken off within a take. The mute exists for a whole take only (`mute=True`). |
+| sautillé apart from spiccato | none separate | Spiccato at its own rate covers it (Demoucron's forces were sautillé's). Build it separately only if the ear asks. |
+
+**Built, with known misses (already in "The last pass" and "Gaps"):**
+- the tremolo is brighter than the violinist's;
+- harmonics and ponticello are 10-20 dB too clean between the harmonics (the weak-tone noise);
+- spiccato's landing two-slip phase (parked by the user);
+- pure tuning of stopped double stops (deferred);
+- Bach's chords from a score;
+- tenuto is only +0.05 velocity at full length (provisional, not measured against the violinist's
+  13 tenuto files).
+
+Order suggested when this is picked up: the per-note marks (vibrato, mute, gliss: notation only,
+cheap), then col legno and snap pizzicato (new contacts in the engine: a plan and sources first),
+then pizzicato's glissando and tremolo, then au talon / punta d'arco if the ear asks.
+
 ## At the end of every session
 
 - Update `docs/strings/VIOLIN_PLAN.md`: a section per item, with numbers, what was ruled out, and the

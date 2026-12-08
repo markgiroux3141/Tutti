@@ -1,0 +1,296 @@
+{
+ "summary": {
+  "set": [
+   "TRILL_RATE=14.0"
+  ],
+  "seeds": [
+   1
+  ],
+  "trill": {
+   "rate_hz": [
+    13.65,
+    13.72,
+    13.94
+   ],
+   "real_rate_hz": [
+    13.44,
+    13.98,
+    15.24
+   ],
+   "transition_s": [
+    0.006,
+    0.008,
+    0.018
+   ],
+   "real_transition_s": [
+    0.0103,
+    0.014,
+    0.016
+   ],
+   "read": "13",
+   "of": 13
+  }
+ },
+ "rows": [
+  {
+   "kind": "trill2",
+   "note": "C#2",
+   "midi": 37,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "C",
+   "rate_hz": 9.24,
+   "transition_s": 0.022,
+   "notes_c": [
+    -1.1,
+    199.4
+   ],
+   "frames_ok": 0.664,
+   "seconds": 1.07,
+   "changes": 10
+  },
+  {
+   "kind": "trill2",
+   "note": "D#3",
+   "midi": 51,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "D",
+   "rate_hz": 14.04,
+   "transition_s": 0.008,
+   "notes_c": [
+    4.9,
+    198.9
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.77,
+   "changes": 9
+  },
+  {
+   "kind": "trill2",
+   "note": "D#4",
+   "midi": 63,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "A",
+   "rate_hz": 13.72,
+   "transition_s": 0.006,
+   "notes_c": [
+    -2.2,
+    206.5
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.69,
+   "changes": 10
+  },
+  {
+   "kind": "trill2",
+   "note": "F#2",
+   "midi": 42,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "C",
+   "rate_hz": 9.72,
+   "transition_s": 0.018,
+   "notes_c": [
+    20.3,
+    159.1
+   ],
+   "frames_ok": 1.0,
+   "seconds": 1.08,
+   "changes": 10
+  },
+  {
+   "kind": "trill2",
+   "note": "F#4",
+   "midi": 66,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "A",
+   "rate_hz": 13.72,
+   "transition_s": 0.006,
+   "notes_c": [
+    -2.8,
+    203.3
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.74,
+   "changes": 10
+  },
+  {
+   "kind": "trill2",
+   "note": "G2",
+   "midi": 43,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "G",
+   "rate_hz": 13.65,
+   "transition_s": 0.018,
+   "notes_c": [
+    2.2,
+    185.2
+   ],
+   "frames_ok": 0.809,
+   "seconds": 1.1,
+   "changes": 9
+  },
+  {
+   "kind": "trill2",
+   "note": "G4",
+   "midi": 67,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "A",
+   "rate_hz": 11.63,
+   "transition_s": 0.006,
+   "notes_c": [
+    8.1,
+    189.4
+   ],
+   "frames_ok": 0.994,
+   "seconds": 1.08,
+   "changes": 13
+  },
+  {
+   "kind": "trill2",
+   "note": "C2",
+   "midi": 36,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "C",
+   "rate_hz": 18.52,
+   "transition_s": 0.01,
+   "notes_c": [
+    -507.9,
+    83.0
+   ],
+   "frames_ok": 0.691,
+   "seconds": 1.05,
+   "changes": 5
+  },
+  {
+   "kind": "trill1",
+   "note": "A3",
+   "midi": 57,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "A",
+   "rate_hz": 13.94,
+   "transition_s": 0.006,
+   "notes_c": [
+    5.7,
+    109.8
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.82,
+   "changes": 9
+  },
+  {
+   "kind": "trill1",
+   "note": "A4",
+   "midi": 69,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "A",
+   "rate_hz": 13.72,
+   "transition_s": 0.006,
+   "notes_c": [
+    1.0,
+    107.3
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.69,
+   "changes": 10
+  },
+  {
+   "kind": "trill1",
+   "note": "A#2",
+   "midi": 46,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "G",
+   "rate_hz": 13.75,
+   "transition_s": 0.476,
+   "notes_c": [
+    -65.2,
+    95.0
+   ],
+   "frames_ok": 0.93,
+   "seconds": 1.11,
+   "changes": 9
+  },
+  {
+   "kind": "trill1",
+   "note": "D5",
+   "midi": 74,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "A",
+   "rate_hz": 13.68,
+   "transition_s": 0.006,
+   "notes_c": [
+    -0.7,
+    114.2
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.69,
+   "changes": 10
+  },
+  {
+   "kind": "trill1",
+   "note": "E3",
+   "midi": 52,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=14.0"
+   ],
+   "string": "D",
+   "rate_hz": 14.08,
+   "transition_s": 0.01,
+   "notes_c": [
+    1.7,
+    104.2
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.77,
+   "changes": 9
+  }
+ ]
+}

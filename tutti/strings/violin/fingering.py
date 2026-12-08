@@ -33,6 +33,7 @@ from pathlib import Path
 
 import numpy as np
 
+from tutti.strings.violin import player
 from tutti.strings.violin.player import OPEN_MIDI, Place, finger_of, trill_finger
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -301,7 +302,7 @@ def schedule_notes(sch) -> list[Note]:
                 t0=a,
                 t1=b,
                 stroke=st,
-                only="GDAE".index(sul[0]) if sul else None,
+                only=player.STRING_NAMES.index(sul[0]) if sul else None,
                 aux=trill_at.get(round(a, 6)),
                 free=round(a, 6) in chord_at or harm,
                 slide=sl,

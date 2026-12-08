@@ -648,9 +648,389 @@ dB +- 1), `test_mobility_within_woffords_cellos` (< 4 dB rms off their mean).
 **For the ear:** reports/strings/cello/body/listen/ (README there): raw before (session 7's bowing
 commit) / raw after (this), and the approved curve take as the reference.
 
+## Articulations: setup and baseline (session 8, 2026-12-08)
+
+[CELLO_ARTICULATIONS_HANDOFF.md](CELLO_ARTICULATIONS_HANDOFF.md) step 1. The cellist's
+articulation files are extracted beside his ordinary notes (untracked).
+
+**`philharmonia` takes the instrument.**
+- What changed:
+  - `samples(..., instrument=)`;
+  - `ANALYSIS`: the cello's zero padding x 8, so a harmonic's ±3 % band holds bins at C2, and
+    envelope windows of at least C2's period;
+  - `trill_track`: YIN, since the band method fails where C2 and D2 are 8 Hz apart;
+  - `phrase_notes`.
+- The violin's 1467 measured numbers are bit for bit.
+- `player.STRING_NAMES` carries the score's `sul:` marks: a cello `sul:G` was playing on the C.
+- A bow tilted between two strings takes the smaller `ATTACK_STRING` factor of the two. Before,
+  double stops and chords crashed on the cello.
+
+**The baseline** (`scripts/strings/cello_articulations.py baseline`;
+reports/strings/cello/articulations/baseline/README.md has the table):
+- Trills, accents, slides, `sul:` and ponticello worked as they stood.
+- Broken or wrong:
+  - the tremolo multiple-slipped on every stroke;
+  - the staccato played 2 of 14 notes in Helmholtz;
+  - tasto and flautando sat nearer the bridge than the cello's ordinary place (the violin's 62 mm);
+  - the natural harmonics on C3 and G3 didn't speak;
+  - spiccato and ricochet used the violin's bow;
+  - the mute isn't built for the cello.
+
+**The cellist's references** (`reference`; reports/strings/cello/articulations/reference.json):
+
+| what | his figure |
+|---|---|
+| tremolo, phrases | mp 11.75 strokes a second (one phrase); ff 12.32-12.92 |
+| tremolo vs his ordinary notes (66 pairs) | floor +20.0 dB, h1 -2.97, centroid x 1.29, swing 6.82 dB |
+| trills (18 of 23 readable) | 13.98 notes a second (13.44-15.24); changes 14 ms |
+| staccato | 0.442 s apart; rise 81 ms, fall 128 ms, end -28.5 dB |
+| spiccato | 0.409 s apart; 57 / 108 ms, -26 dB |
+| détaché | 0.54 s apart; 88 / 185 ms, -28.2 dB |
+| au talon | 0.533 s apart; 82 / 126 ms, -30.7 dB |
+
+His colour marks against his ordinary notes:
+- sul tasto x 1.05;
+- sul ponticello x 1.79 (h1 -12.6 dB);
+- con sordino: a 5.4 dB dip at 2-2.5 kHz;
+- harmonics x 0.86, speaking 77 %;
+- col legno tratto: -3 to -6 dB over 0.6-4 kHz.
+
+## Tremolo, trills, staccato, martelé, accents, portato (session 8, 2026-12-08)
+
+Step 2. Fitted with `cello_articulations.py notes`, which plays single notes at his pitches and
+spacing. The values are in `cello.PROFILE` with their sources.
+
+**Tremolo**
+- **`TREMOLO_FORCE` x 0.6** (the violin's x 3). Against his ordinary notes:
+
+  | force | floor | h1 | centroid | swing |
+  |---|---|---|---|---|
+  | his | +20.0 dB | -2.97 | x 1.29 | 6.82 |
+  | x 3 | +33.6 | | x 1.10 | 8.3 |
+  | x 1 | +23.0 | -1.38 | x 1.10 | 6.83 |
+  | x 0.7 | +22.1 | -3.07 | x 1.14 | 6.51 |
+  | **x 0.6** | **+21.2** | **-3.05** | **x 1.19** | **6.87** |
+  | x 0.5 | +21.3 | -3.62 | x 1.24 | 6.29 |
+
+  The violin's "darker tremolo" miss doesn't arise here: his tremolo is brighter than his ordinary
+  note, and ours follows.
+- **`TREMOLO_RATE`** is his phrases' rates, mp 11.75 and ff 12.56. The mp figure rests on one phrase.
+  - The violin's rate falls with the dynamic; his rises.
+  - A 1.5 s test note reads 12.67 or 11.33, whatever the map: a tremolo plays a whole odd number of
+    strokes (19 or 17), so the map can't be checked finer on such notes.
+
+**Trills: `TRILL_RATE` 14.0** (his 13.98).
+- Ours reads 13.72 on 13 notes.
+- Our changes take 8 ms, his 14 ms. The time is set by `FINGER_CLOSE_S` / `FINGER_OPEN_S`, which
+  every note change shares, so a refit is the user's call.
+
+**Staccato**
+- **`STACCATO_STOP_S` 0.15** (the violin's 0.1) at the violin's share 0.4. The envelope's error (peak
+  to the next note):
+  - 3.35 -> 3.01 dB;
+  - swept over 0.25-0.5 x 0.06-0.2: the best was 3.01, the worst 7.92.
+- **`REST_TURN_ATTACK` on** (the violin's study, off there). A stroke whose bow already stopped on the
+  string starts as an attack from rest at the cello's acceleration. Before, it went through the
+  legato change's force dip at the violinists' 7.6 m/s^2.
+  - Strokes in Helmholtz (8 notes x 6 strokes): median 0.17 -> 1.0.
+  - The phrase: 2 -> 14 of 14 notes.
+  - The envelope's error: 3.01 -> 3.14 dB.
+  - It touches only strokes that start from a stopped bow, so the ordinary tone doesn't move.
+- **Known miss: the open strings ring after the stop.**
+  - Ours is -15 to -20 dB at the next note; his is -24 to -34. Our stopped notes fit (F2 -29, E4 -26).
+  - In the model the resting bow is a lossless spring (`HAIR_K_N_M`), so it damps too little.
+  - A hair damping would act on every note: an option for the user, unsourced as yet.
+  - It is also why the texture is rougher: 0.49 rough frames against his 0.17-0.34.
+
+**Martelé: still the violin's** (bite x 2.5, 6 m/s^2, provisional). He has no martelé; it is fitted
+against his au talon (ff, at the frog).
+- The envelope's error is 2.1 dB: rise 50 ms against 82, fall 197 against 126 ms.
+- **Known miss: the strokes slip more than once a period.** Bites 1-2.5, 3 or 10 m/s^2, with or without
+  the restart from rest: none fixes it.
+- Its texture, 0.28 rough frames, is inside his au talon's 0.13-0.35. The ear decides.
+
+**Accents and portato / louré: the violin's**, with no reference of his.
+- Accents: 14 of 14 notes in Helmholtz.
+- Louré: 12 of 14 notes in Helmholtz.
+
+**For the ear:** reports/strings/cello/articulations/{tremolo,trill,staccato,martele,accent,portato}/listen/
+(READMEs there), each invented phrase beside his files where he has them.
+
+## Double stops and chords (session 8, 2026-12-08)
+
+Step 3. There's no reference recording, so the check is physics and practice, as the violin's was.
+Run with `scripts/strings/cello_doublestops.py held`: 12 pairs on every string pair, each held and each
+note alone.
+
+**Motion and force**
+- 24 of 24 voices are in Helmholtz (the notes alone 95.8 %), the wolf's F3 too (A2/F3, F3/A3, F3/D4,
+  Bb2/F3).
+- Each voice's force follows its own string's impedance: C 2.21, G 1.77, D 1.39, A 1.25 N.
+
+**Fixes**
+- A bow tilted between two strings crashed on `ATTACK_STRING[string]`; it now takes the smaller factor
+  of the two.
+- `chord_hand` now tunes a stopped note pure to an open string in the same double stop. F3/A3 was 410 c;
+  now 386.5 (pure 386.3). The violin's chord tests pass.
+- Two stopped notes keep the old rule: C3/E3 392 c, G3/B3 390 c.
+
+**Levels**
+- Each string's own fundamental is within 0.1 dB of its level alone. The exception is the open C,
+  +1.8 dB: alone it starts multiple.
+- The radiated G3 in B2/G3 is 8 dB under its level alone, and C3 in E2/C3 3.4 dB under. Alone, the open
+  string below rings in sympathy: G2's second harmonic is G3, C2's is C3. In the pair that string is
+  stopped, so the ring is gone. This is physics, not a fault.
+
+**For the ear:** reports/strings/cello/articulations/doublestops/
+- held pairs;
+- an invented phrase in sixths and thirds (11 of 12 top voices in Helmholtz);
+- rolled three- and four-note chords at f (4 of 4).
+
+`play` classifies only the top voice. The periodicity texture measure doesn't apply to two pitches.
+
+## The tremolo's scratch (session 8, 2026-12-08)
+
+The user, on tremolo/listen/: the weakest; "very scratchy like there's either too much force or
+the bow is moving too slow".
+
+**What the stroke is:**
+- A sine at the dynamic's mean speed: ~1.6 cm a stroke at mp, ~3.2 cm at ff.
+- The bow passes through zero 24 times a second, and a force held through those slow turns is above
+  what the string can take at that speed.
+- No stroke settles into Helmholtz at any setting: a stroke's middle (~55 ms) is 4-5 periods of a
+  low note. So the slip count can't steer this.
+
+**Swept** (`cello_articulations.py notes`): the stroke's speed x 1-3 against the force x 0.4-1.5. On
+his spectral measures every setting lands within a few dB of him.
+
+**New option: `player.TREMOLO_TURN_DIP`** (off on the violin). Each reversal is treated as a legato bow
+change: the force falls to `CHANGE_FORCE` at the turn, back to full at the stroke's peak, as |sin|.
+
+**Five variants for the ear** (tremolo/ab/, since deleted): A (the default: speed x 1, force x 0.6,
+no dip), B / C (the dip at force x 1 / x 0.6), D / E (speed x 2, without / with the dip). **The
+user (2026-12-08): the first listen was premature, the default "is totally fine now, we can go
+with that".** A stays; the dip is kept as an option, off.
+
+## Vibrato (session 8, 2026-12-08)
+
+The user: "build in vibrato". The violin's expressive rules (VN5a, Elman) were off for the cello, which
+played URMP's mean (5.57 Hz, ±13.5 c) on every stopped note.
+
+**Now the cellists' own rules, measured as Elman's were** (`scripts/strings/cello_vibrato_rules.py`
+on URMP's 11 cello parts, the dataset's pitch tracks):
+- **The hand** (81 long vibrated notes, reports/strings/cello/vibrato/hand.json). Their swing is ~0.5 of
+  the middle's for the first 0.2 s, full by 0.35 s, and narrows over the end. Fitted through the same
+  windows (`hand`, rms 0.064):
+  - `VIBRATO_ARRIVE` 0.45;
+  - `VIBRATO_HOLD_S` 0.25: new in `player`, 0 for Elman, so the violin is unchanged;
+  - `VIBRATO_GROW_S` 0.03;
+  - `VIBRATO_END` 0.3 over the last `VIBRATO_END_S` 0.6.
+- **The cycles** (28 notes): period sd 4.9 %, swing sd 18.4 %, lag-1 correlation 0.43 (Elman's 8 %,
+  17 %, 0.33).
+- **Which notes:** notes under 0.5 s are vibrated about half the time (swing median 7 c); 0.8 s and
+  more, 86 % (13.6 c).
+- **The style** "urmp_cellists" (config/strings/cello/vibrato_rules.json; 884 notes, 5.8 dB rms):
+  - level 14.1 c at 5.5 Hz;
+  - no phrase-end effect, no taper in faster notes;
+  - `dyn` 0: URMP marks no dynamics.
+- **Open pitches:** G2, D3 and A3, when long or slurred from below, are stopped on the string below
+  (`vibrato_rules.CELLO_OPEN_MIDI_LOWER`, the violin's habit).
+- **On:** `violin_meditation.CELLO_VIBRATO_RULES` (the user asked for it; heard next).
+- **Checked on the render** (YIN on the notes' middles): the D4 at 14.9 c, the stopped A3 and D3 at
+  10.9 and 11.3 c (open before: 0.7-0.8). URMP's long notes: 13.6.
+  - `vibrato_rules.pitch_curve` (the violin's harmonic-sum tracker) over-reads the cello's model
+    takes ~1.7x (the sine take's D4 23.6 c for its 13.5): use YIN on the cello.
+- **For the ear:** reports/strings/cello/articulations/vibrato/ab/, the rules against the old sine, beside
+  two URMP cellists.
+- **Not built:** per-note vibrato marks (non vib., molto vib.: the Philharmonia cellist's x 1.05 / x 0.97
+  centroids, step 7) and a dynamic's effect on the swing.
+
+## Sul tasto, sul ponticello, flautando, harmonics, the mute (session 8, 2026-12-08)
+
+Step 4. The reference is `cello_articulations.py colour`: the Philharmonia cellist's colour files against
+his own ordinary notes at the same pitches (centroid ratio, h1, the floor between the harmonics, third
+octaves; reports/strings/cello/articulations/colour.json). The fits are `notes` at his pitches and
+dynamics.
+
+**Sul tasto and sul ponticello** (`cello.PROFILE`):
+- `TASTO_X_M` 0.11 m, the fingerboard's end (the cello's ordinary place is 72 mm). Centroid x 0.98, h1
+  +0.19 dB, floor +5.2 dB. His (2 phrases, p): x 1.05 (0.92-1.18), -0.58, +2.5 (-0.2 to 5.9). The
+  violin's 62 mm gave x 1.00 with the floor -2.6 dB: no veil.
+- `PONT_X_M` 6 mm with `PONT_FORCE` 1.0 (the note's own force). Centroid x 1.51, h1 -18.2 dB, floor
+  +0.3 dB. His (1 phrase, ff): x 1.79 (1.40-2.34), -12.6 (-26.7 to -5.5), +2.5. The violin's 8 mm at
+  force x 2 gave x 1.31, darker than his.
+- Every figure sits inside his quartiles. Ponticello's notes slip more than once a period, as near the
+  bridge they should.
+
+**Flautando:** the violin's (tasto distance, force x 0.5, speed x 1.5). Centroid x 0.93, h1 +0.48, floor
+-3.3 dB; 6 of 14 notes in Helmholtz. He has no flautando file, so only the ear judges it.
+
+**Natural harmonics:** they all speak. The baseline's "C3 and G3 don't speak" was the measure: 0.1 s
+windows smear a partial over ±20 Hz, wider than the ±3 % band at C3. `philharmonia.ANALYSIS["cello"]`
+now reads at least 100 periods (`harm_cycles`; the violin unchanged). Every harmonic is 100 % of
+windows (E5 88 %), his own re-measured 89.6 % (77.1 % before). In the spectra the open string's
+fundamental is 74-84 dB down. Artificial harmonics need the thumb (step 8).
+
+**The mute** (`cello.MUTE_KG` 2 g, `MUTE_F_HZ` 2.8 kHz, `MUTE_Q` 6; `simulate(mute_kg=)`): the violin's
+model, a mass on a compliant clip on the bridge's top (`body.with_mute`).
+- Fitted by `scripts/strings/cello_mute.py`. The target is his con sordino phrases (C2, f and p; 42
+  notes cut from them) re his ordinary notes in third octaves, both re 400-1250 Hz.
+- The model is the body's pressure per bridge force on a sawtooth's lines at those notes, muted re open.
+  The muted radiativity is exactly R / (1 + Y Z), R and Y the open body's radiativity and admittance and
+  Z the mute's impedance (k + c s) m s / (m s^2 + c s + k). So the grid needs one eigen-decomposition,
+  1 min where the state-space way took hours; `--check` agrees with `with_mute` to 4e-9.
+- Rms 1.78 dB over 630 Hz - 8 kHz (no mute 2.72, a rigid mass 2.92-4.79). The optimum is shallow:
+  1.5-2 g at 2.5-2.8 kHz, Q 6-9, all within 0.05 dB.
+- His dip, -4.5 dB at 2 and 2.5 kHz, is ours -3.0 and -5.4. His 5-8 kHz rise (+2.6 to +4.3 dB re the
+  mids) is ours +0.8 to +1.4; no clip gives it. It is likely how he bows muted (closer to the bridge, to
+  get the sound back), not the mute: not fitted.
+- The violin's mute is 1.3 g, 1.1 kHz, Q 2.5. The cello's 2 g is a fit, not a maker's weight
+  (design: fitted).
+- The bowed phrase muted re open at f and p reproduces the fit's bands within 0.2 dB (README's
+  table): the sawtooth's estimate holds for the played notes.
+- For the ear: reports/strings/cello/articulations/mute/listen/.
+- `listen` re-rendered every listening folder on today's defaults (it takes `--only`, not `--kinds`),
+  so step 2's folders now carry the cellists' vibrato rules. Same seed, nothing else changed.
+
+## Spiccato, sautillé, ricochet (session 8, 2026-12-08)
+
+Step 5. **His spiccato** (`reference`; 10 phrases, all mf, repeated notes, a bow each): 0.41 s apart (2.4 a
+second, a slow spiccato), attack 57 ms, peak to -10 dB 108 ms, -26 dB at the next note. Against his staccato
+(-28.5 dB at the next note) spiccato is +2.5 dB: the string rings on (the violinist's +4.8).
+
+**The cello's bow** (`cello.PROFILE`; the violin's bounce model, `player.bounce_contact`):
+- `BOW_MASS_KG` 80 g (web: maker and retailer figures, ~80 g; the violin bow's 60).
+- `BOW_BALANCE_M` 0.184, `BOW_J_KG_M2` 0.0066, `HAIR_TENSION_N` 71: no source gives a cello bow's
+  (Guettler's CISM lecture, read whole, gives only the violin bow's; its one cello remark is the little
+  finger nearer the frog). Provisional: the violin bow's geometry scaled by length (0.72 / 0.745) at 80
+  g, the violin's tension per hair times W18's 190 / 160 hairs.
+- The bounce is ~11 % under the violin bow's at each point (4.5 / 9.0 / 14.6 Hz at 0.10 / 0.25 / 0.40 m
+  on the G).
+
+**The place on the hair** (`SPICC_HAIR_RANGE_M` (0.26, 0.45)): the violin's rule (the bounce 2.5 Hz over
+the note rate) clamps at the frog for his 2.4 a second, where a contact lasts ~120 ms. Swept on 8 of his
+pitches (`notes --kinds spiccato`, `--set SPICC_HAIR_M=`):
+
+| | attack (his 57 ms) | contact | peak to -10 dB (his 108) | envelope rms |
+|---|---|---|---|---|
+| violin's bow, the rule | 91 ms | 119 ms | 202 ms | 7.93 dB |
+| cello's bow, the rule | 75 | 122 | 168 | 7.37 |
+| 0.18 / 0.22 m | 50 / 55 | 81 / 70 | 315 / 314 | 8.2 / 8.18 |
+| **0.26 m (adopted, the rule's floor)** | **52** | **59** | 288 | **6.74** |
+| 0.30 / 0.36 m | 44 / 40 | 50 / 40 | 284 / 213 | 6.79 / 6.3 |
+
+0.26 m gives his attack and A & G's mechanical contacts (40-60 ms), near their typical point (the hair's
+middle, 0.30 m here). Faster notes still move toward the tip by the rule.
+
+**The fall is the open item:** no place shortens it. After the bow leaves, our strings ring at ~30 dB/s
+where his fall ~65 dB/s: -12 to -19 dB at the next note against his -22 to -31 (open strings -17 to -20).
+Our staccato has the same excess (-20 dB at the next note, his -28.5; "Tremolo, trills, ..." put it on the
+resting bow). Spiccato over our own staccato is +3.5 dB (his +2.5): the stroke is right, the free string's
+tail is shared. Our free decay was fitted to Iowa's pizzicato (T20 x 1.08) on the old body; step 6's
+refit measures it against his pizzicato. A change there moves the tone: the user's call.
+
+**His phrases are not repeated notes:** each is a chromatic wedge out from the named note, 0.41 s apart
+(`phrase_notes`), so the onset figures hold and the colour is per note. `colour` now reads
+`arco-spiccato` too: against his ordinary notes, centroid x 0.925 (0.73-1.05), h1 +0.2 dB.
+
+**The colour and the roughness** (`notes` now compares the strokes' spectrum with our ordinary note):
+centroid x 0.93 (his x 0.925), h1 +1.1 dB. The floor between harmonics is compared absolute, re the
+harmonics: his ordinary notes carry the room's floor, ours are cleaner.
+
+| | floor (his -39.6, -47 to -28) | centroid | attack | envelope | H / M / R |
+|---|---|---|---|---|---|
+| adopted (`SPICC_PEAK` 2, his speeds) | -25.7 dB | x 0.93 | 52 ms | 6.74 dB | 21 / 35 / 44 % |
+| `SPICC_PEAK` 1 | -33.9 | x 0.885 | 65 | 8.48 | 10 / 58 / 31 |
+| `SPICC_PEAK` 1.5 | -30.7 | x 0.875 | 61 | 8.30 | 25 / 44 / 31 |
+| `SPICC_SPEED` x 1.5 | -29.1 | x 0.893 | 72 | 8.15 | 19 / 52 / 29 |
+| both x 1.5 | -31.7 | x 0.938 | 55 | 7.90 | 4 / 69 / 27 |
+
+The cello's strokes are rough where the violin's were 3-6 dB too clean. No setting reaches his floor,
+and the cleanest costs the attack. The landing force stays Demoucron's (sourced); A / B for the ear:
+reports/strings/cello/articulations/spiccato/ab/ (`AB["spiccato"]`).
+
+**Open:** ricochet (every bounce raucous, 3 of 16 notes without a contact; `RICOCHET_*` the violin's),
+sautillé at 6.4 a second (mostly raucous or multiple).
+
+## Pizzicato's refit (session 8, 2026-12-08)
+
+Step 6. **On today's body** (`cello_pizz.py`, Iowa's single notes at mf): T20 x 1.35 open, x 1.68
+stopped (session 7's x 1.21 / x 2.08 on the intermediate body; single takes scatter x 0.9-6.8); the
+early harmonics 16.7 dB rms off Iowa's (Iowa the bright outlier).
+
+**Against the Philharmonia cellist** (`scripts/strings/cello_pizz_phil.py`, new: his two phrases' own
+pitches, 0.7 s apart, at p and ff; per note the first 100 ms in third octaves re 250-1000 Hz, and the
+level 0.3 / 0.6 s after the peak; reports/strings/cello/pizz/phil/):
+- shape rms (630 Hz - 8 kHz) 4.7 dB at ff, 6.9 at p; 6.3 / 8 kHz -9 / -9 (ff), -12 / -17 dB (p);
+- the decay: +11.2 / +20.6 dB over his at 0.3 / 0.6 s (ff; his -22.7 / -37.5), +6.8 / +8.9 (p).
+
+**The pluck's colour** swept (`sweep1.sh`): the place 0.09 / 0.11 / 0.16 m (0.13 adopted) and the slip
+0.8 / 1.2 ms (1.6): shape rms 3.6-8.7 dB, every one 7-16 dB dark at 6.3-8 kHz; each moves 1.6-3 kHz first
+(at p to +10 dB over his). The top is likely the real fingertip's click as it leaves the string, which
+the smooth pad doesn't make: new physics, not a refit. Kept as fitted at CE6.
+
+**The ring is the finding.** His plucks fall ~60 dB/s, as his spiccato's tails do; ours about half
+that, on Iowa too. The same free decay makes our staccato and spiccato tails 8-13 dB long. Candidates,
+both moving the bowed tone (the user's call):
+1. the finger's damping (stopped notes only): `FINGER` is the violin's r 30 kg/s with k x 2.39
+   (CE6's fit to Iowa's stopped decays, on the old body);
+2. the string's own loss (every note; Valette's, CE1), or the bridge's (the body refit, session 7,
+   changed what the string loses into the body).
+
+**Left-hand pizzicato** (`lh_pizz`, "+"): works on the cello as on the violin (`LH_PIZZ_FORCE` 0.6,
+provisional; no reference records one). **Snap pizzicato** is step 7's new contact.
+
+For the ear: reports/strings/cello/articulations/pizz/listen/ (a walking line, a melody at p, left-hand
+pizzicato, his two phrases).
+
 ## Status
 
-**2026-12-08, session 7's second half (read this first).** The physics instead of the curve ("The
+**Next: [CELLO_ARTICULATIONS_HANDOFF_2.md](CELLO_ARTICULATIONS_HANDOFF_2.md)** (the ring, the fingertip
+click, ricochet, col legno, then the rest; a paste-ready prompt).
+
+**2026-12-08, session 8, later: steps 4-6 (read this first).**
+- **Step 4 is done:** sul tasto 0.11 m, sul ponticello 6 mm, flautando, the natural harmonics (the measure's
+  window fixed), the mute (2 g, 2.8 kHz, Q 6) ("Sul tasto, ...").
+- **Step 5 is done:** spiccato and sautillé on the cello's bow (80 g, sourced; the rest provisional),
+  landing at 0.26 m or more. The landing force goes to the ear (A / B). Ricochet is open ("Spiccato, ...").
+- **Step 6** ("Pizzicato's refit"): the pluck's colour is kept, since nothing reaches the 6-8 kHz top. Left-hand
+  pizzicato works.
+- **The finding: the free string rings about twice his.** That holds for plucks (Philharmonia and Iowa) and for
+  the spiccato and staccato tails. Fixing it moves the bowed tone: **the user's call** (the finger's damping
+  or the string's / bridge's loss). Col legno battuto (step 7) is mostly that ring, so it waits on this.
+- **For the ear:** articulations/{colour,harmonics,mute,spiccato (+ ab/),pizz}/. `listen` re-rendered every
+  folder on today's defaults, so step 2's now carry the cellists' vibrato.
+
+**Earlier in session 8.** Steps 1-2 of
+[CELLO_ARTICULATIONS_HANDOFF.md](CELLO_ARTICULATIONS_HANDOFF.md) are done: the setup and baseline,
+then tremolo, trills, staccato, martelé, accents and portato (the two sections above). The listening
+folders for step 2 await the ear.
+
+Step 3 is started with `scripts/strings/cello_doublestops.py held`: 12 pairs, each held and each note
+alone.
+- 24 of 24 voices are in Helmholtz (alone 95.8 %), the wolf's F3 too.
+- Each voice's force follows its string's impedance (C 2.21, G 1.77, D 1.39, A 1.25 N).
+- A stopped double stop beside an open string is now tuned pure to the open string (`chord_hand`).
+  F3/A3 was 410 c (pure 386).
+- Open: B2/G3's upper voice sits 8 dB under its level alone.
+
+The user's ear on step 2: the tremolo was heard as scratchy, then on a second listen "totally
+fine": the default stays ("The tremolo's scratch"). Then the user asked for vibrato: the
+cellists' rules are built and on ("Vibrato"; vibrato/ab/ awaits the ear).
+
+**The user's order from here:**
+1. the tremolo's pick (done: the default);
+2. vibrato;
+3. the articulations that need new things (col legno, snap pizzicato: step 7's contacts, a sourced
+   plan first);
+4. anything else missing.
+
+Step 3's open items (re-run `held`, rolled chords, a phrase in sixths and thirds) and steps 4-6
+follow.
+
+77 of 77 tests pass (the violin's five, cello 27, Rust 9), and the violin's vibrato rules 6 of 6.
+
+**2026-12-08, session 7's second half.** The physics instead of the curve ("The
 body and its radiation"): the body fitted to Wofford 2018's two measured cellos (mobility 2.8 dB rms,
 the wolf at ZW14's -25 dB); the bowed bridge force checked against Wofford's measured piezos (right,
 a little rich); Iowa found bright at 1.5-3 kHz against two more recordings (Philharmonia, URMP); the
@@ -662,7 +1042,9 @@ reports/strings/cello/body/listen/ `_4_draw10_raw`: "I think that's it. sounds a
 natural stopping point: the tone is the default, the superseded raws deleted. **Next, when the cello
 is picked up again:** the pizzicato (reports/strings/cello/pizz/listen/, unheard; by measurement
 the plucks are 10-16 dB dark above 2.5 kHz against Philharmonia's, so the pluck refit on the new
-body), pp's open C from rest, then merging (the user's call). What follows is session 7's first half.
+body), pp's open C from rest, then merging (the user's call). **The user's next pick: the
+articulations**, as the violin's: [CELLO_ARTICULATIONS_HANDOFF.md](CELLO_ARTICULATIONS_HANDOFF.md)
+(the pizzicato refit is its step 6). What follows is session 7's first half.
 
 **2026-12-07, session 7.** The outside opinion
 ([HANDOFF_CELLO_BOWING_ADOPT.md](../fable/HANDOFF_CELLO_BOWING_ADOPT.md), evidence in

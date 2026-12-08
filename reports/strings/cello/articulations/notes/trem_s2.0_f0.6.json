@@ -1,0 +1,774 @@
+{
+ "summary": {
+  "set": [
+   "TREMOLO_SPEED=2.0",
+   "TREMOLO_FORCE=0.6"
+  ],
+  "seeds": [
+   1
+  ],
+  "tremolo": {
+   "rate_hz": {
+    "mezzo-piano": [
+     8.23,
+     11.32,
+     11.32
+    ],
+    "fortissimo": [
+     12.61,
+     12.68,
+     12.69
+    ]
+   },
+   "real_phrase_rate_hz": {
+    "fortissimo": [
+     12.32,
+     12.56,
+     12.92
+    ],
+    "mezzo-piano": [
+     11.75,
+     11.75,
+     11.75
+    ]
+   },
+   "swing_db": [
+    5.9,
+    6.12,
+    6.86
+   ],
+   "real_swing_db": [
+    6.54,
+    6.82,
+    7.05
+   ],
+   "centroid_ratio": [
+    1.359,
+    1.465,
+    1.613
+   ],
+   "real_centroid_ratio": [
+    1.046,
+    1.293,
+    1.66
+   ],
+   "h1_diff_db": [
+    -8.25,
+    -6.68,
+    -4.99
+   ],
+   "real_h1_diff_db": [
+    -14.59,
+    -2.97,
+    -0.3
+   ],
+   "floor_diff_db": [
+    18.05,
+    20.26,
+    22.01
+   ],
+   "real_floor_diff_db": [
+    13.49,
+    19.95,
+    24.4
+   ],
+   "stroke_helmholtz_share": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rough_frames": [
+    0.548,
+    0.676,
+    0.723
+   ],
+   "normal_rough_frames": [
+    0.007,
+    0.041,
+    0.056
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "tremolo",
+   "note": 43,
+   "midi": 43,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -15.17,
+     -7.61,
+     -6.39,
+     -11.57,
+     -4.31,
+     -18.33,
+     -14.63,
+     -13.88,
+     -16.67,
+     -18.47
+    ],
+    "floor_db": -19.67,
+    "centroid_hz": 410.8
+   },
+   "rough_frames": 0.973,
+   "rate_hz": 12.55,
+   "swing_db": [
+    4.39,
+    5.12,
+    5.76
+   ],
+   "mod_db": 1.65,
+   "seconds": 1.7,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 17
+  },
+  {
+   "kind": "normal",
+   "note": 43,
+   "midi": 43,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -7.57,
+     -5.46,
+     -5.57,
+     -9.11,
+     -10.97,
+     -21.92,
+     -18.39,
+     -16.14,
+     -21.41,
+     -20.74
+    ],
+    "floor_db": -43.27,
+    "centroid_hz": 289.0
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "tremolo",
+   "note": 50,
+   "midi": 50,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -11.35,
+     -3.48,
+     -5.89,
+     -17.58,
+     -12.73,
+     -11.47,
+     -18.02,
+     -13.19,
+     -27.17,
+     -19.15
+    ],
+    "floor_db": -23.26,
+    "centroid_hz": 461.4
+   },
+   "rough_frames": 0.73,
+   "rate_hz": 12.61,
+   "swing_db": [
+    4.43,
+    6.15,
+    7.77
+   ],
+   "mod_db": 2.24,
+   "seconds": 1.7,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 17
+  },
+  {
+   "kind": "normal",
+   "note": 50,
+   "midi": 50,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -6.2,
+     -3.65,
+     -5.79,
+     -20.35,
+     -15.92,
+     -18.95,
+     -24.34,
+     -19.83,
+     -33.6,
+     -25.74
+    ],
+    "floor_db": -43.08,
+    "centroid_hz": 334.1
+   },
+   "rough_frames": 0.083
+  },
+  {
+   "kind": "tremolo",
+   "note": 57,
+   "midi": 57,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -11.9,
+     -5.5,
+     -8.75,
+     -9.58,
+     -6.37,
+     -24.24,
+     -11.97,
+     -12.89,
+     -12.18,
+     -33.22
+    ],
+    "floor_db": -26.14,
+    "centroid_hz": 890.8
+   },
+   "rough_frames": 0.703,
+   "rate_hz": 12.69,
+   "swing_db": [
+    5.99,
+    6.92,
+    7.69
+   ],
+   "mod_db": 2.24,
+   "seconds": 1.68,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 17
+  },
+  {
+   "kind": "normal",
+   "note": 57,
+   "midi": 57,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -6.96,
+     -2.22,
+     -14.25,
+     -14.1,
+     -12.13,
+     -28.3,
+     -19.25,
+     -17.94,
+     -15.1,
+     -39.14
+    ],
+    "floor_db": -45.27,
+    "centroid_hz": 544.9
+   },
+   "rough_frames": 0.056
+  },
+  {
+   "kind": "tremolo",
+   "note": 60,
+   "midi": 60,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -15.01,
+     -8.9,
+     -5.27,
+     -7.7,
+     -13.85,
+     -10.46,
+     -7.18,
+     -14.45,
+     -21.06,
+     -21.75
+    ],
+    "floor_db": -24.05,
+    "centroid_hz": 1142.8
+   },
+   "rough_frames": 0.757,
+   "rate_hz": 12.68,
+   "swing_db": [
+    4.74,
+    5.6,
+    6.3
+   ],
+   "mod_db": 1.92,
+   "seconds": 1.68,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 17
+  },
+  {
+   "kind": "normal",
+   "note": 60,
+   "midi": 60,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -5.82,
+     -10.35,
+     -4.2,
+     -12.12,
+     -17.35,
+     -12.65,
+     -10.44,
+     -15.35,
+     -23.43,
+     -21.24
+    ],
+    "floor_db": -40.06,
+    "centroid_hz": 845.6
+   },
+   "rough_frames": 0.135
+  },
+  {
+   "kind": "tremolo",
+   "note": 63,
+   "midi": 63,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -5.1,
+     -4.77,
+     -7.94,
+     -13.12,
+     -10.86,
+     -13.45,
+     -26.62,
+     -17.7,
+     -34.17,
+     -26.88
+    ],
+    "floor_db": -28.36,
+    "centroid_hz": 780.2
+   },
+   "rough_frames": 0.378,
+   "rate_hz": 12.74,
+   "swing_db": [
+    7.12,
+    7.61,
+    9.45
+   ],
+   "mod_db": 2.59,
+   "seconds": 1.36,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 17
+  },
+  {
+   "kind": "normal",
+   "note": 63,
+   "midi": 63,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -0.94,
+     -10.73,
+     -14.11,
+     -19.16,
+     -16.87,
+     -15.78,
+     -30.47,
+     -20.37,
+     -32.36,
+     -28.29
+    ],
+    "floor_db": -46.05,
+    "centroid_hz": 466.9
+   },
+   "rough_frames": 0.054
+  },
+  {
+   "kind": "tremolo",
+   "note": 42,
+   "midi": 42,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -17.26,
+     -5.43,
+     -3.04,
+     -9.44,
+     -11.42,
+     -30.72,
+     -23.59,
+     -23.58,
+     -35.04,
+     -25.55
+    ],
+    "floor_db": -20.6,
+    "centroid_hz": 277.2
+   },
+   "rough_frames": 0.676,
+   "rate_hz": 5.83,
+   "swing_db": [
+    7.51,
+    8.1,
+    8.3
+   ],
+   "mod_db": 2.13,
+   "seconds": 1.46,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 15
+  },
+  {
+   "kind": "normal",
+   "note": 42,
+   "midi": 42,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -8.79,
+     -3.66,
+     -5.1,
+     -12.75,
+     -12.3,
+     -28.72,
+     -20.47,
+     -22.77,
+     -41.05,
+     -31.84
+    ],
+    "floor_db": -42.64,
+    "centroid_hz": 235.7
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "tremolo",
+   "note": 51,
+   "midi": 51,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -9.98,
+     -3.91,
+     -5.38,
+     -10.71,
+     -11.83,
+     -17.01,
+     -15.9,
+     -29.13,
+     -26.81,
+     -23.33
+    ],
+    "floor_db": -27.11,
+    "centroid_hz": 439.1
+   },
+   "rough_frames": 0.541,
+   "rate_hz": 11.32,
+   "swing_db": [
+    4.77,
+    6.66,
+    7.65
+   ],
+   "mod_db": 2.1,
+   "seconds": 1.69,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 15
+  },
+  {
+   "kind": "normal",
+   "note": 51,
+   "midi": 51,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -2.39,
+     -6.76,
+     -8.54,
+     -17.05,
+     -15.61,
+     -21.16,
+     -19.52,
+     -28.57,
+     -26.31,
+     -24.89
+    ],
+    "floor_db": -49.02,
+    "centroid_hz": 283.5
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "tremolo",
+   "note": 55,
+   "midi": 55,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -6.99,
+     -3.37,
+     -11.79,
+     -7.86,
+     -13.39,
+     -18.38,
+     -24.57,
+     -22.25,
+     -19.29,
+     -15.44
+    ],
+    "floor_db": -20.48,
+    "centroid_hz": 539.6
+   },
+   "rough_frames": 0.514,
+   "rate_hz": 8.23,
+   "swing_db": [
+    5.09,
+    6.08,
+    6.66
+   ],
+   "mod_db": 1.82,
+   "seconds": 1.35,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 15
+  },
+  {
+   "kind": "normal",
+   "note": 55,
+   "midi": 55,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -1.22,
+     -7.5,
+     -20.81,
+     -15.68,
+     -18.61,
+     -20.85,
+     -30.92,
+     -28.9,
+     -25.66,
+     -22.52
+    ],
+    "floor_db": -50.6,
+    "centroid_hz": 285.8
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "tremolo",
+   "note": 57,
+   "midi": 57,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -11.21,
+     -4.93,
+     -9.11,
+     -6.82,
+     -7.16,
+     -25.97,
+     -16.3,
+     -14.6,
+     -17.12,
+     -35.9
+    ],
+    "floor_db": -27.29,
+    "centroid_hz": 772.8
+   },
+   "rough_frames": 0.568,
+   "rate_hz": 11.32,
+   "swing_db": [
+    4.85,
+    5.85,
+    6.92
+   ],
+   "mod_db": 1.83,
+   "seconds": 1.7,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 15
+  },
+  {
+   "kind": "normal",
+   "note": 57,
+   "midi": 57,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -6.82,
+     -2.1,
+     -13.99,
+     -14.4,
+     -12.29,
+     -29.0,
+     -19.48,
+     -19.7,
+     -17.57,
+     -41.72
+    ],
+    "floor_db": -47.98,
+    "centroid_hz": 512.6
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "tremolo",
+   "note": 60,
+   "midi": 60,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -15.02,
+     -9.98,
+     -2.5,
+     -8.6,
+     -18.04,
+     -12.79,
+     -10.76,
+     -21.62,
+     -24.96,
+     -22.78
+    ],
+    "floor_db": -24.34,
+    "centroid_hz": 939.3
+   },
+   "rough_frames": 0.676,
+   "rate_hz": 11.4,
+   "swing_db": [
+    5.07,
+    6.04,
+    7.21
+   ],
+   "mod_db": 2.0,
+   "seconds": 1.7,
+   "stroke_helmholtz_share": 0.0,
+   "strokes": 15
+  },
+  {
+   "kind": "normal",
+   "note": 60,
+   "midi": 60,
+   "dynamic": "mezzo-piano",
+   "seed": 1,
+   "set": [
+    "TREMOLO_SPEED=2.0",
+    "TREMOLO_FORCE=0.6"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -5.38,
+     -10.06,
+     -4.04,
+     -11.94,
+     -17.46,
+     -13.07,
+     -12.0,
+     -18.03,
+     -26.46,
+     -22.85
+    ],
+    "floor_db": -41.88,
+    "centroid_hz": 772.0
+   },
+   "rough_frames": 0.054
+  }
+ ]
+}

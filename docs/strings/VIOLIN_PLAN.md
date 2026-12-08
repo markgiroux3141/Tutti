@@ -3039,6 +3039,10 @@ rule.
 
 ## Gaps (2026-11-30)
 
+**The articulations not built**, against the Philharmonia violinist's techniques (col legno,
+snap pizzicato, the glissandi, au talon / punta d'arco, per-note vibrato and mute marks, ...): the
+inventory in [VIOLIN_HANDOFF.md](VIOLIN_HANDOFF.md) "Articulations not built" (2026-12-08).
+
 **Playing techniques not modelled:**
 - **Pizzicato:** built (right and left hand, "Pizzicato" above), the score's "pizz." / "arco" and "+" flags, the
   pull-off since session 12; open: stopped notes high on the E string ring x 1.5-2.3 the medians of Iowa's takes (one take

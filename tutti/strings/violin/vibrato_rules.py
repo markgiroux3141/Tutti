@@ -309,7 +309,7 @@ def hand_envelope(t: np.ndarray, length_s: float, arrive_s: float) -> np.ndarray
     note's last VIBRATO_END_S (notes longer than twice that from the arrival)."""
     from tutti.strings.violin import player
 
-    tau = np.maximum(t - arrive_s, 0.0)
+    tau = np.maximum(t - arrive_s - player.VIBRATO_HOLD_S, 0.0)  # held first (0 on the violin)
     a = np.where(
         t >= arrive_s, 1.0 - (1.0 - player.VIBRATO_ARRIVE) * np.exp(-tau / player.VIBRATO_GROW_S), 0
     )
@@ -418,18 +418,26 @@ def plan(features: list[dict], style: VibratoStyle) -> list[tuple]:
 # the rule leaves open.
 OPEN_STOP_S = 0.8
 OPEN_MIDI_LOWER = {62: ("G", 55), 69: ("D", 62), 76: ("A", 69)}  # D4, A4, E5: the string below
+# the cello's: G2, D3, A3 stopped on the C, G, D strings (the same habit; provisional, model
+# knowledge)
+CELLO_OPEN_MIDI_LOWER = {43: ("C", 36), 50: ("G", 43), 57: ("D", 50)}
 
 
-def stopped_open_notes(notes, min_s: float = OPEN_STOP_S, marked=()) -> list[tuple]:
+def stopped_open_notes(
+    notes, min_s: float = OPEN_STOP_S, marked=(), lower: dict | None = None
+) -> list[tuple]:
     """String marks (t0, t1, "sul_X") for a schedule's notes at an open string's pitch that a
     violinist stops (``notes``: (t0, t1, midi[, bar, beat, stroke, flags]); see ``OPEN_STOP_S``),
-    unless the score marks a string there (``marked``: the schedule's articulations)."""
+    unless the score marks a string there (``marked``: the schedule's articulations).
+    ``lower``: the instrument's open pitches -> the string below (``OPEN_MIDI_LOWER``, the
+    violin's, if None; ``CELLO_OPEN_MIDI_LOWER``)."""
+    lower = OPEN_MIDI_LOWER if lower is None else lower
     have = {round(a, 6) for a, _b, k in marked if k.startswith("sul_")}
     out = []
     for i, (a, b, m, *rest) in enumerate(notes):
-        if m not in OPEN_MIDI_LOWER or round(a, 6) in have:
+        if m not in lower or round(a, 6) in have:
             continue
-        name, low = OPEN_MIDI_LOWER[m]
+        name, low = lower[m]
         slurred = False
         if i > 0 and len(rest) >= 3 and len(notes[i - 1]) >= 6:
             pm, pst = notes[i - 1][2], notes[i - 1][5]
@@ -440,6 +448,8 @@ def stopped_open_notes(notes, min_s: float = OPEN_STOP_S, marked=()) -> list[tup
 
 
 RULES_FILE = "config/strings/violin/vibrato_rules.json"
+# the cellists' styles (scripts/strings/cello_vibrato_rules.py fit: "urmp_cellists")
+CELLO_RULES_FILE = "config/strings/cello/vibrato_rules.json"
 
 
 def style(name: str = "elman_1919", depth: float | None = None) -> VibratoStyle:
@@ -448,7 +458,10 @@ def style(name: str = "elman_1919", depth: float | None = None) -> VibratoStyle:
     import json
     from pathlib import Path
 
-    d = json.loads((Path(__file__).resolve().parents[3] / RULES_FILE).read_bytes())
+    root = Path(__file__).resolve().parents[3]
+    d = json.loads((root / RULES_FILE).read_bytes())
+    if name not in d["styles"]:  # a cellist's style
+        d = json.loads((root / CELLO_RULES_FILE).read_bytes())
     st = d["styles"][name]
     keys = VibratoStyle.__dataclass_fields__
     out = VibratoStyle(**{k: v for k, v in st.items() if k in keys})
