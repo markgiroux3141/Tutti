@@ -149,7 +149,8 @@ class Player:
         if i < self.i_on or self.listen_only:
             return mouth
         if self.p_act is None:  # the handover
-            self.p_act = self.p_base = mouth
+            self.p_act = mouth
+            self.p_base = max(mouth, self.p_lo)  # a breath start: from the floor of the range
         return self.p_act
 
     def after(self, i: int, p0: float, q: float, flow: float) -> None:
@@ -171,7 +172,8 @@ class Player:
             return
         e = min(max(self.target_db - heard, -E_CLIP_DB), E_CLIP_DB)
         p_cmd = self.p_base + self.kp * e + self.integ
-        if self.p_lo < p_cmd < self.p_hi:  # anti-windup: integrate only inside the range
+        # anti-windup: no integration that pushes further out of the range
+        if not ((p_cmd >= self.p_hi and e > 0) or (p_cmd <= self.p_lo and e < 0)):
             self.integ += self.ki * e * self.dtc
         p_cmd = min(max(p_cmd, self.p_lo), self.p_hi)
         self.p_act += self.a_bw * (p_cmd - self.p_act)
@@ -197,7 +199,11 @@ class Player:
 TRACT_LEN_M = 0.170  # Wolfe et al. (SMAC) Sec. 3.5
 TRACT_VOL_M3 = 100e-6  # Wolfe et al. (SMAC) Sec. 3.5
 WALL_MAX_HZ = 200.0  # the walls' maximum (tissue mass x air spring), Wolfe et al. Fig. 4
-WALL_MIN_HZ = 20.0  # the walls' minimum (tissue mass x tissue spring), Wolfe et al. Fig. 4
+WALL_MIN_HZ = 80.0  # the walls' minimum (tissue mass x tissue spring): Wolfe et al. Fig. 4 has it
+# near 20 Hz, the tissue 100 x the air's compliance: 140 ml at 2 kPa, more than the tract holds,
+# and a ~0.5 s pole with the glottis that the breath can't settle in a note. A player's tensed
+# walls (provisional: model knowledge): 80 Hz, 6 x the air's, ~9 ml at 2 kPa; the 200 Hz maximum
+# kept
 WALL_PEAK_PA_S_M3 = 4e6  # the ~200 Hz peak's height: design, inside Chen 2011's 2.5-8 MPa s m^-3
 DUCT_LOSS = 6.0  # the duct's boundary-layer loss x a smooth tube's (design: its ~1 kHz peak inside
 # Chen 2011's 1-10 MPa s m^-3 for a nearly closed glottis; a real tract's walls are soft and rough)
@@ -207,6 +213,7 @@ GLOTTIS_M2 = 5e-6  # provisional: "almost closed" (Mukai 1992 via Chen 2011); 5 
 LUNG_TRACK_HZ = 2.0  # the player holds the mouth pressure's mean on the breath's target through the
 # lungs (provisional: model knowledge, the expiratory muscles' slow regulation; Fuks 1998 Paper V:
 # players sense the blowing pressure itself)
+LUNG_TRIM = 1.0  # the integrator's rate re LUNG_TRACK_HZ (0.5: slower to settle, -2 % overshoot)
 
 
 class Tract:
@@ -251,6 +258,9 @@ class Tract:
         self.mouth_lp = 0.0
         self.q_out = 0.0
         self.ug = 0.0
+        self.p_held = 0.0
+        self.q_lp = 0.0
+        self.trim = 0.0
 
     def step(self, p_lung: float, q_out: float) -> float:
         """One step: the lungs' pressure, the flow out of the mouth into the reed; returns the
@@ -258,8 +268,12 @@ class Tract:
         dt, p = self.dt, self.p
         # (rho dx / S) U' = dp - r_cell U, implicit in the loss
         self.u = (self.u + self.ku * (p[1:] - p[:-1])) / (1 + self.ku * self.r_cell)
-        # the walls (semi-implicit): p = L u' + R u + x / Ct
-        self.uw += dt * (p - self.r_w * self.uw - self.xw / self.ct_w) / self.l_w
+        # the walls (semi-implicit): p - p_held = L u' + R u + x / Ct. The muscles hold the walls
+        # against the breath's intended pressure (p_held, the target): a player doesn't puff the
+        # cheeks, and the passive 20 Hz spring alone would take ~140 ml at 2 kPa (more than the
+        # tract) through the glottis, an RC of ~1.7 s. The tissue's passive mechanics see the
+        # rest (provisional: model knowledge; the measured impedances are small-signal)
+        self.uw += dt * (p - self.p_held - self.r_w * self.uw - self.xw / self.ct_w) / self.l_w
         self.xw += dt * self.uw
         div = np.zeros_like(p)
         div[:-1] += self.u  # into node k from k + 1
@@ -279,8 +293,13 @@ class Tract:
     def pm(self, i: int, target: float) -> float:
         a = 1.0 - math.exp(-2 * math.pi * LUNG_TRACK_HZ * self.dt)
         self.mouth_lp += a * (self.p[0] - self.mouth_lp)
-        # the lungs: the target plus the glottis's mean drop (an integrator on the mouth's mean)
-        self.p_lung += a * (target - self.mouth_lp)
+        b = 1.0 - math.exp(-2 * math.pi * BREATH_BW_HZ * self.dt)  # the breath's own bandwidth
+        self.q_lp += b * (self.q_out - self.q_lp)
+        # the lungs: the target plus the glottis's drop for the reed's mean flow (the effort the
+        # flow needs), trimmed by an integrator on the mouth's error
+        self.trim += a * LUNG_TRIM * (target - self.p[0])
+        self.p_lung = self.a_g * self.q_lp * abs(self.q_lp) + self.trim
+        self.p_held = target
         return self.step(max(target + self.p_lung, 0.0), self.q_out)
 
     def after(self, i: int, p0: float, q: float, flow: float) -> None:
@@ -315,7 +334,17 @@ class Tract:
 # (1.671 / 5.82)^(1/3). The loss stays the measured reed's (eta = 1 / Qr = 0.23: cane's own 0.008 is
 # ~1/25 of it).
 CANE = {"e_long_gpa": 5.82, "thick_scale": 1.1392 * (1.671 / 5.82) ** (1 / 3), "rho": 1078.0}
-REEDS = {"seam": {}, "cane": CANE}
+# The theory (Grand et al. 1997; Dalmont, Gilbert & Kergomard 2000 / 2005): the onset's direction
+# depends on the losses. Cane's own adds ~0.01 to the reed's 0.23, so the loss is swept far past it
+# (x 2, x 4: design, a bound): if no loss turns the onset direct, cane's can't.
+ETA = 1 / br.GROTHE_QR
+# A player's reed: one of Ewell & Williams 2002's eight measured reeds (their thickness fields) in
+# place of the mean, the material kept. Ewell's own verdicts at pp (data/datasheets/
+# ewell_2002_reeds.csv): #44 Sharrow "Wonderful pianissimo control", #46 Weisberg "Emphasizes
+# control in the softer dynamics ... thin corners", #35 Bettez "Full pianissimo sound with
+# resistance", #43 Estill "Little core to the sound at pianissimo".
+REEDS = {"seam": {}, "cane": CANE, "eta2": {"eta": 2 * ETA}, "eta4": {"eta": 4 * ETA},
+         **{f"ewell{k}": {"reeds": [k]} for k in (35, 43, 44, 46)}}  # fmt: skip
 
 
 def _setup(note: str, lip_n: float, reed: str = "seam"):
@@ -418,6 +447,54 @@ def player_one(args: tuple) -> dict:
     res["held"]["sensed_db"] = float(np.median(tail[:, 1]))
     res["trace"] = tr[::10].round(4).tolist()  # every 5 ms
     return res
+
+
+def growth_one(args: tuple) -> dict:
+    """The onset's growth at a fixed breath (H2's question: can a player's loop catch it?): a
+    breath start (b3's 30 ms rise, no tongue) to pm_pa at the note's pp lip, the radiated level
+    heard with no latency; the growth in dB/s while it rises from 50 to 10 dB under where it
+    settles, and where it settles (re the seam's own ff: ``sensed_ff_db``)."""
+    note, pm_pa, sensed_ff = args
+    m = b3.midi(note)
+    b3.breath_pa = lambda _m, _d, _p=pm_pa: _p  # this worker's runs only
+    lip_n = b3.lip_force_n(m, "pp", "paired")
+    sr, kw = _setup(note, lip_n)
+    ear = Player(0.0, 0.0, 1e9, 0.0, "radiated", 0.0, 0.0, listen_only=True)
+    ear.delay = deque([-200.0])
+    _HOOK["source"] = ear
+    r = b3.play(note, "pp", lip_n=lip_n, dur_s=2.0, kind="breath", full=True, reed_kw=kw, veq=False)
+    _HOOK["source"] = None
+    tr = np.array(ear.trace)
+    t, lv = tr[:, 0], tr[:, 1]
+    final = float(np.median(lv[t > 1.5]))
+    out = {"note": note, "pm_pa": pm_pa, "final_re_ff_db": final - sensed_ff}
+    lo, hi = np.flatnonzero(lv > final - 50), np.flatnonzero(lv > final - 10)
+    sounds = final > -100 and lo.size and hi.size and hi[0] > lo[0]
+    out["growth_db_s"] = float(40.0 / (t[hi[0]] - t[lo[0]])) if sounds else None
+    out["onset_s"] = float(t[hi[0]]) if sounds else None
+    out["judge"] = judge(r, note, sr, lip_n, 1.5)
+    return out
+
+
+def growth(notes: list[str], pm_kpa: list[float], jobs: int) -> None:
+    """``growth_one`` over notes x breaths; each note's sensed ff from ``player``'s runs
+    (below_ear)."""
+    d = json.loads((OUT / "h2_player.json").read_text(encoding="utf-8"))
+    ff = {r["note"]: r["sensed_ff_db"] for r in d["below_ear"]}  # the ear's units
+    tasks = [(n, p * 1e3, ff[n]) for n in notes for p in pm_kpa]
+    with ProcessPoolExecutor(max_workers=jobs) as ex:
+        rows = list(ex.map(growth_one, tasks))
+    d["growth"] = rows
+    (OUT / "h2_player.json").write_text(json.dumps(d, indent=1, default=float), encoding="utf-8",
+                                        newline="\n")  # fmt: skip
+    print("note pm kPa | growth dB/s  e-fold ms | onset s | settles re ff | regime  shut  min")
+    for r in rows:
+        j, g = r["judge"], r["growth_db_s"]
+        reg = "note" if j["whole"] else "/".join(dict.fromkeys(j["regimes"]))
+        ef = 8.686 / g * 1e3 if g else float("nan")
+        print(f"{r['note']:4} {r['pm_pa'] / 1e3:5.2f} | {g or float('nan'):8.0f}  {ef:8.1f}  | "
+              f"{r['onset_s'] or float('nan'):6.2f}  | {r['final_re_ff_db']:+7.1f}       | "
+              f"{reg[:8]:8} {j['closed']:.2f} {j['open_min']:.2f}")  # fmt: skip
 
 
 def player(notes: list[str], offsets: list[float], sense: str, kp: float, ki: float,
@@ -542,7 +619,7 @@ def tract_report(tag: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["player", "player-report", "tract", "tract-report"])
+    ap.add_argument("cmd", choices=["player", "player-report", "growth", "tract", "tract-report"])
     ap.add_argument("--dyns", nargs="+", default=["pp", "mf", "ff"])
     ap.add_argument("--glottis-mm2", type=float, nargs="+", default=[5.0],
                     help="0: no tract (the rig's ideal mouth)")  # fmt: skip
@@ -571,6 +648,8 @@ def main() -> None:
                a.t_on_s, a.jobs, a.tag)  # fmt: skip
     elif a.cmd == "player-report":
         player_report(a.tag)
+    elif a.cmd == "growth":
+        growth(a.notes, a.pm_kpa, a.jobs)
     elif a.cmd == "tract":
         tract(a.notes, a.dyns, a.glottis_mm2, a.pm_kpa, a.jobs, a.tag, a.reed)
     else:

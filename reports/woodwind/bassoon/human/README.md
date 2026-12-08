@@ -94,3 +94,71 @@ force (Grothe's in-tune mean / max). Per 0.25 s window: regime, level, shut shar
 
 **So on the seam the pp is not a player's technique on the hysteresis**: the quietest held state is 2-8 dB too
 loud and 10-14 dB too bright, and it still beats. (Today's reed, b3/README.md: the same, -8.4 dB.)
+
+## H2. The player as a closed loop: negative
+
+`scripts/woodwind/bassoon_human_loop.py player` (`h2_player.json`, `h2_*.txt`). The player (`Player`) hears the
+level (the radiated pressure, latency 0.12 s) or feels it (the reed's vibration in the lips: the mouthpiece
+pressure's AC, latency 0.04 s), integrated over 0.05 s, and moves only the breath, through a 5 Hz muscle
+bandwidth, within 0.7 x Bn1's pp to Bn1's ff. A PI law (30 Pa/dB, 150 Pa/dB/s, the error clipped at +-6 dB).
+Its numbers are tagged in the module (latencies: provisional, the voice's compensating responses to shifted
+feedback, Burnett et al. 1998, Bauer et al. 2006; perioral reflexes; the breath's bandwidth from Fuks 1998's
+vibrato). Target: -14 dB re the note's own ff, as sensed. Notes A#1, D2, E2, F#2, D3, F3.
+
+- **From above** (b3's tongued attack at the mf breath, the player from 0.3 s): the beating branch doesn't
+  answer the breath. E2: the breath 2.5 -> 1.13 kPa (the floor), the level down 2 dB, the target never reached
+  (as H1: the fold lies under the human breath).
+- **From below** (a breath start, the player from the first sample): every low note grows from silence straight
+  into the beating state; the player then drives the breath to the floor and the note stays there (the
+  hysteresis), at -8 to -11 dB re ff, beating. Ear and lip alike.
+- **Why** (`growth`, `h2_growth.txt`: a breath start to a fixed breath, no player): the breath-start threshold
+  is 1.4-1.7 kPa (E2 1.4-1.7, F#2 1.2-1.4, D3 1.2-1.4) where the tongued one is ~1.0: a wide hysteresis
+  window, the unstable small cycle inside it. The growth from 50 to 10 dB under the final level runs **214-1481
+  dB/s (e-folding 6-41 ms)** and ends in the beating state every time (-5.5..-10.7 dB re ff, the opening's
+  minimum 0.01-0.03). A loop late by 40 ms (the lips) to 120 ms (the ear) sees 1-20 e-folds before it acts;
+  holding an unstable state needs latency x growth well under 1. Not a matter of gains, nor of the actuator: a
+  lip loop has the same latency against the same growth (so the lip loop was not built).
+
+**So no human-paced loop holds the seam's small cycle.** Kept, unexplained: D3 and F3 breath-started near 0.7
+x Bn1's pp sit at -10.8 / -7.2 dB re ff, **as dark as TinySOL's pp** (> 1 kHz +2.5 / +0.6 dB), the opening
+nearly shutting (0.03-0.04 x S0) but not shut, wobble 0.04-0.06 dB: the upper first register has a gentler
+regime at a low breath that the tongued pp (at Bn1's pp breath) skips.
+
+## H3. The breath as a real source: negative
+
+`scripts/woodwind/bassoon_human_loop.py tract` (`h3_tract.json`, `h3_g5.txt`, `h3_onset.txt`). The mouth is no
+longer the rig's ideal pressure but a player's: lungs, a glottis (a Bernoulli orifice, solved implicitly) and a
+170 mm, 100 ml vocal tract (Wolfe et al., SMAC; a staggered duct with yielding walls, a mass-spring-damper per
+node). Its input impedance at a 5 mm^2 glottis: **2.1 MPa s m^-3 at 219 Hz, 3.6 at 1028 Hz** (Chen, Smith &
+Wolfe 2011, saxophonists playing: 2.5 at 240 Hz, 6.0 at 1020 Hz; "expert wind players ... glottis almost
+closed"). No bassoonist's or oboist's tract was found measured. The lungs supply the target (b3's breath for
+the note and dynamic) plus the glottis's drop for the reed's mean flow (at the breath's 5 Hz bandwidth), and
+an integrator trims the mouth's mean onto it (2 Hz).
+
+- **The walls' DC compliance had to go (provisional).** Wolfe's 20 Hz minimum makes the tissue 100 x the
+  air's compliance: 140 ml at 2 kPa, more than the tract holds, a ~0.5 s pole with the glottis, and the first
+  run's lungs wound up (negative pressures: that run was discarded). The walls are now a player's tensed ones
+  (the minimum at 80 Hz, ~9 ml at 2 kPa), held by the muscles against the breath's target; the 200 Hz maximum
+  is kept. The mouth's mean settles within ~0.35 s (`test_tract_holds_the_breath_target`); in the notes it sits
+  within 1 % of the target and the lungs at 1.6-4.2 kPa (Fuks's players: up to 8.8).
+- **The onset is still inverse at every glottis.** The breath swept 0.9-1.8 kPa on A#1 E2 G2 C3 D3 F3 at the
+  note's pp lip, glottis 0 (the rig) / 5 / 15 / 50 mm^2: every run is either silent (the reed open, 0.66-0.81 x
+  S0) or a full cycle (the reed pressure's rms 0.7-1.6 x pm, the opening's minimum 0.00-0.08 x S0). No small
+  cycle anywhere. The threshold moves by at most one step (A#1 1.1 -> 1.2-1.4 kPa); the levels and brightness on
+  the beating branch are the rig's within ~1 dB.
+- **The 20 notes at 5 mm^2 (pp / mf / ff), against the rig's seam:**
+
+| | whole pp / mf / ff | pp re ff | 1-1.4 kHz growth | pp > 1 kHz re TinySOL | target (H0) |
+|---|---|---|---|---|---|
+| the seam, the rig's mouth (`rig_qs`) | (pp and ff: 6) | -7.2 dB | +0.7 | +9.3 | |
+| the seam with the tract (glottis 5 mm^2) | 10 / 11 / 12 (pp and ff: 7) | **-5.8 dB** | **-3.3** | **+12.5** | -11..-17, +10..+17, ~0 |
+
+  The tract shuffles which notes hold (its ~2 MPa wall peak at ~220 Hz is as strong as the bore's low peaks)
+  and moves nothing H0 measures. Three tongued attacks (A#1 mf, C2 mf and ff, D#2 mf) stay silent: the mouth
+  pressure now rises over ~50 ms instead of the rig's step, and the reed stays on its static branch, stable
+  inside the hysteresis window (H2's breath-start thresholds). C2 ff then drives the lungs to 9.1 kPa (the
+  glottis passing the open reed's steady flow), past a human's.
+
+**So the player's source doesn't make the pp.** The mouth is a few MPa s m^-3 behind the reed, the bore tens:
+the reed still sees an almost ideal pressure, and the onset stays the reed's own. The tract stays a switch
+(`--glottis-mm2`, 0 = the rig) for H5's phrases.

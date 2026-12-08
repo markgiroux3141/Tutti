@@ -56,6 +56,22 @@ def test_tract_resonances_as_measured(hl) -> None:
     assert 900 < f_duct < 1150 and 1e6 < z_duct < 1e7
 
 
+def test_tract_holds_the_breath_target(hl) -> None:
+    """A steady reed flow from a breath start: the mouth's mean settles on the target, the glottis
+    passes the reed's flow, the lungs sit at the target plus the glottis's drop (the walls held by
+    the muscles take no flow at rest)."""
+    t = hl.Tract(5e-6)
+    fs = hl.FS_SIM
+    q, target = 1.5e-4, 2000.0
+    t.q_out = q
+    n = int(0.6 * fs)
+    out = np.array([t.pm(i, target * min(i / (0.03 * fs), 1.0)) for i in range(n)])
+    tail = out[int(0.5 * fs) :]
+    assert tail.mean() == pytest.approx(target, rel=0.02)
+    assert t.ug == pytest.approx(q, rel=0.05)
+    assert target + t.p_lung == pytest.approx(target + t.a_g * q * q, rel=0.05)
+
+
 def test_player_stays_in_range_and_clips(hl) -> None:
     pl = hl.Player(-60.0, 1000.0, 2500.0, 0.0, "radiated", 30.0, 150.0)
     assert pl.pm(0, 2000.0) == 2000.0  # the handover

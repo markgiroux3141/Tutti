@@ -110,6 +110,8 @@ def rig_reed(grid: tuple[int, int] = (27, 15), k_lip: float = 1e8, var: dict | N
         bl = dataclasses.replace(bl, **seam)
     if "rho" in var:  # another material's density (H4: wet cane)
         bl = dataclasses.replace(bl, rho=var["rho"])
+    if "reeds" in var:  # one of Ewell's measured reeds in place of their mean (H4: a player's reed)
+        bl = dataclasses.replace(bl, reeds=tuple(var["reeds"]))
     return rs.rig_pair(bl, grid), r
 
 
@@ -163,7 +165,7 @@ def build(
         h = pair.solve(np.zeros(pair.sym.ndof), lips)["h_m"]
         lips = pl.lips_at_h(pair, h, bool(var.get("two_lips")), k_lip, x_l)
     body = pl.body(var["body"]) if var.get("body") else None
-    sr = ShellReed(pair, lips, 1.0 / FS_SIM, eta=1 / br.GROTHE_QR, seal=seal,
+    sr = ShellReed(pair, lips, 1.0 / FS_SIM, eta=var.get("eta", 1 / br.GROTHE_QR), seal=seal,
                    band_contact=bool(var.get("band", False)), lip_body=body,
                    k_contact_n_m=var.get("k_contact", 1e5),
                    quasi_static_hz=var.get("qs_hz"),
