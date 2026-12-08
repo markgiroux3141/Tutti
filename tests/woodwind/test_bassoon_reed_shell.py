@@ -211,6 +211,39 @@ def test_shell_reed_band_contact_static_limit():
     assert area == pytest.approx(ref["slit_area_m2"], rel=2e-2)
 
 
+def test_quasi_static_modes_keep_the_statics_and_stop_the_chatter():
+    """The reduced modes above 20 kHz held quasi-static: the same static limit with the band in
+    contact, the response below 5 kHz unchanged, and a sudden pressure no longer sets the band's
+    contacts flipping every step (Newmark's undamped ringing at Nyquist)."""
+    from tutti.woodwind.depth.reed_shell import Lip, Pair
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    bl = _selmer(seam_m=0.6e-3, seam_slope=0.02)
+    p = Pair(Shell(bl, 11, 11, seam_rows=2), Shell(bl, 11, 11, anti=True, rails_tie=False))
+    lip = Lip(10.75e-3, 6.5e-3, 1e9)
+    z = p.sym.lip_touch(lip) - 0.4e-3
+    kw = {"eta": 1 / 4.3, "n_modes": 12, "band_contact": True, "k_contact_n_m": 1e7}
+    full = ShellReed(p, [(lip, z)], 1 / 96000, **kw)
+    qs = ShellReed(p, [(lip, z)], 1 / 96000, quasi_static_hz=2e4, **kw)
+    assert qs._qs.any()
+    f = np.array([0.0, 1000.0, 3000.0])
+    np.testing.assert_allclose(qs.area_response(f), full.area_response(f), rtol=1e-2)
+    dp = 1500.0
+    ref = p.solve(dp * p.sym.pressure_load(), [(lip, z)], qs.rest)
+    nt = qs.n_tip_c
+    churn = {}
+    for name, sr in (("full", full), ("qs", qs)):
+        n = 0
+        for _ in range(4000):
+            before = sr.active[nt:].copy()
+            area, _ = sr.step(dp)
+            n += int(np.sum(before != sr.active[nt:]))
+        churn[name] = n / 4000
+        if name == "qs":
+            assert area == pytest.approx(ref["slit_area_m2"], rel=2e-2)
+    assert churn["qs"] < 0.1 * max(churn["full"], 1e-9) or churn["qs"] < 0.01
+
+
 def test_lip_force_balances_the_blades(pair):
     """A lip pressed on one blade, no pressure: its force is what the blades push back (the sym
     part's reactions at the wire and the rails, summed over w at the vertices = the lip's force

@@ -68,14 +68,16 @@ def seam_pair():
     return sm.make_pair(bl)
 
 
-def lips_at_h(pair, h_inf: float, two: bool, k_lip: float = sm.K_LIP) -> list[tuple[Lip, float]]:
-    """One lip (Grothe's rig, lower blade) or two (a player's, one on each blade, symmetric)
-    pressed to the slit h_inf at rest."""
+def lips_at_h(
+    pair, h_inf: float, two: bool, k_lip: float = sm.K_LIP, x_l: float = sm.X_FIT
+) -> list[tuple[Lip, float]]:
+    """One lip (Grothe's rig, lower blade) or two (a player's, one on each blade, symmetric) at
+    x_l from the tip, pressed to the slit h_inf at rest."""
     if not two:
-        lip = Lip(sm.X_FIT, rs.LIP_R_M, k_lip)
+        lip = Lip(x_l, rs.LIP_R_M, k_lip)
         z, _ = sm.set_h(pair, lip, h_inf)
         return [(lip, z)]
-    lo, up = Lip(sm.X_FIT, rs.LIP_R_M, k_lip, 1), Lip(sm.X_FIT, rs.LIP_R_M, k_lip, -1)
+    lo, up = Lip(x_l, rs.LIP_R_M, k_lip, 1), Lip(x_l, rs.LIP_R_M, k_lip, -1)
     f0 = np.zeros(pair.sym.ndof)
     z0 = pair.sym.lip_touch(lo)
     a, b = z0, z0 - 1.5e-3  # bisection on the common height

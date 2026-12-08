@@ -59,6 +59,8 @@ class ShellReed:
     # cushion (the contact layer, Lip.k_pa_m) between it and the blade. None: the rig's lip, rigid
     # behind its cushion (Grothe's micrometer).
     lip_body: tuple[float, float, float] | None = None
+    # The reduced modes above this (Hz) quasi-static (massless): None = all stepped by Newmark
+    quasi_static_hz: float | None = None
 
     def __post_init__(self) -> None:
         self._build()
@@ -171,6 +173,14 @@ class ShellReed:
         dt = self.dt
         self.c = self.eta * self.omega
         self.k_eff = self.omega**2 + 2 * self.c / dt + 4 / dt**2
+        # the reduced modes far above the audio band (the static shapes' stiff directions) held
+        # quasi-static: Newmark's average acceleration leaves them ringing at Nyquist undamped,
+        # and the contacts chatter on that ringing (reports/woodwind/bassoon/deep_reed/README.md)
+        qs = np.zeros(self.nr, bool)
+        if self.quasi_static_hz:
+            qs = self.omega > 2 * math.pi * self.quasi_static_hz
+            self.k_eff[qs] = self.omega[qs] ** 2
+        self._qs = qs
         self.g_del = (self.p_c / self.k_eff) @ self.p_c.T
         m_eff = 1.0 / np.einsum("ir,ir->i", self.p_c, self.p_c)
         self.c_contact = 2 * np.sqrt(self.k_contact_n_m * m_eff)
@@ -187,9 +197,9 @@ class ShellReed:
         self.vol_compliance_m3_pa = float(np.sum(self.vol_r * self.fp_r / np.maximum(w2, 1e-30)))
         # the step's coefficients: q' = dp fp_k + al q + be v + ga a (+ tongue tg_k), and one
         # product for the tip row's w and the swept volume
-        self._al = (4 / dt**2 + 2 * self.c / dt) / self.k_eff
-        self._be = (4 / dt + self.c) / self.k_eff
-        self._ga = 1.0 / self.k_eff
+        self._al = np.where(qs, 0.0, (4 / dt**2 + 2 * self.c / dt) / self.k_eff)
+        self._be = np.where(qs, 0.0, (4 / dt + self.c) / self.k_eff)
+        self._ga = np.where(qs, 0.0, 1.0 / self.k_eff)
         self._fp_k = self.fp_r / self.k_eff
         self._tg_k = self.tongue_r / self.k_eff
         self._out = np.vstack([self.p_tip, self.vol_r[None, :], self.p_c])
@@ -291,6 +301,9 @@ class ShellReed:
         dq = qn - q
         self.v = (2 / dt) * dq - v
         self.acc = (4 / dt**2) * dq - (4 / dt) * v - a
+        if self._qs.any():
+            self.v[self._qs] = 0.0
+            self.acc[self._qs] = 0.0
         self.q = qn
         if self.n_body:
             du = un - u

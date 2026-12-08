@@ -154,15 +154,17 @@ def build(
     lip = Lip(X_LIP_M, rs.LIP_R_M, k_lip)
     z = set_force(pair, lip, force_n)
     lips = [(lip, z)]
-    if var.get("two_lips"):
-        # a player's two lips, one on each blade, symmetric, pressed to the rig's rest slit at
-        # this force (the embouchure's kind changed, not its opening)
+    x_l = var.get("x_lip_mm", X_LIP_M * 1e3) * 1e-3
+    if var.get("two_lips") or x_l != X_LIP_M:
+        # a player's two lips (one on each blade, symmetric) and / or the lip elsewhere, pressed
+        # to the rig's rest slit at this force (the embouchure's kind changed, not its opening)
         h = pair.solve(np.zeros(pair.sym.ndof), lips)["h_m"]
-        lips = pl.lips_at_h(pair, h, True, k_lip)
+        lips = pl.lips_at_h(pair, h, bool(var.get("two_lips")), k_lip, x_l)
     body = pl.body(var["body"]) if var.get("body") else None
     sr = ShellReed(pair, lips, 1.0 / FS_SIM, eta=1 / br.GROTHE_QR, seal=seal,
                    band_contact=bool(var.get("band", False)), lip_body=body,
-                   k_contact_n_m=var.get("k_contact", 1e5))  # fmt: skip
+                   k_contact_n_m=var.get("k_contact", 1e5),
+                   quasi_static_hz=var.get("qs_hz"))  # fmt: skip
     CACHE.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as fh:
         pickle.dump(sr, fh)
@@ -302,6 +304,10 @@ def variant(a) -> dict:
         var["body"] = a.body
     if a.k_contact:
         var["k_contact"] = a.k_contact
+    if a.qs_hz:
+        var["qs_hz"] = a.qs_hz
+    if a.x_lip:
+        var["x_lip_mm"] = a.x_lip
     return var
 
 
@@ -323,6 +329,8 @@ def main() -> None:
     ap.add_argument("--body", choices=[*sorted(pl.GAZENGEL), "human auto"],
                     help="Gazengel lip behind each cushion (auto: by dynamic)")  # fmt: skip
     ap.add_argument("--k-contact", type=float, help="the contact penalty per vertex (default 1e5)")
+    ap.add_argument("--qs-hz", type=float, help="reduced modes above this held quasi-static")
+    ap.add_argument("--x-lip", type=float, help="the lip's place from the tip, mm (rest slit kept)")
     a = ap.parse_args()
     var = variant(a)
     if a.cmd == "one":
