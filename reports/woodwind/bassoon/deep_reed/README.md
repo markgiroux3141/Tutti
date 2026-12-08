@@ -371,6 +371,11 @@ Selmer 270M plastic reed; TinySOL's bassoonist plays cane: unsourced difference 
 corners report). The tuning (+30-40 c / -70..-130 c on some notes) needs the volume lump and channel
 refitted to this reed before anything is heard.
 
+**The user's call (2026-12-08)**: the rig is replicated and can't play a human pp, so go beyond it:
+replicate what a human does (the hysteresis, the player as a closed loop, the breath as a real source,
+cane) and fix the dynamic range against several human references. Next:
+docs/woodwind/BASSOON_HUMAN_PP_HANDOFF.md.
+
 ### Decisions that are the user's
 
 - Adopting the seam (unsourced geometry: provisional, fitted by sweep against V1 / V3 / Fig. 4.12) and the

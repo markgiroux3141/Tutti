@@ -85,6 +85,8 @@ soft-tissue lip), the vocal tract upstream.
   (no quiet state above threshold, as the rig's own softest), so the human pp lies outside the replicated
   rig. Next is the user's call: the flow law (V2), the vocal tract, cane against plastic, the passive path;
   the tuning needs a refit to this reed before renders.
+- **2026-12-08, the user's call:** go beyond the rig and replicate a human's pp and dynamic range, every
+  item: docs/woodwind/BASSOON_HUMAN_PP_HANDOFF.md (H0-H5).
 
 ## Tier 2: the 3D flow bench on the GPU (RTX 3080, 10 GB)
 

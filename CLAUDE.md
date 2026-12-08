@@ -109,7 +109,10 @@ built there and imported; the instruments are maintained only here.
   fixes the contacts' chatter) it matches Grothe's artificial mouth (V9) and no longer slams, but pp is
   still ~10 dB too near ff and too bright: its onset is inverse at every embouchure, like the rig's own
   softest. Lips with mass fail V8 (`bassoon_reed_player.py`); two lips, the seal, the lip's place don't
-  help (`bassoon_shell_onset.py`). Next: the user's call (README "Where this leaves the deep reed").
+  help (`bassoon_shell_onset.py`). The user (2026-12-08): go beyond the artificial mouth, replicate
+  what a human does, and fix the dynamic range (ours pp - ff 5-7 dB, TinySOL 17.3). Next:
+  docs/woodwind/BASSOON_HUMAN_PP_HANDOFF.md (H0 the human target, H1 the hysteresis, H2 the player as
+  a closed loop, H3 the breath as a real source, H4 cane, H5 the whole range).
 - **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
