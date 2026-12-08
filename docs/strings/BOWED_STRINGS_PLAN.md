@@ -183,7 +183,7 @@ measured bowing. The most "relax".
   Real time isn't required, so a section of 4-8 basses at ~5.4x the violin's cost a player
   ("Cost") is not a blocker.
 
-**Recommended, awaiting the user's confirmation (2026-12-08):**
+**Recommended and confirmed by the user (2026-12-08):**
 - **Arco first, then orchestral pizz; no slap.** Orchestral bass parts are mostly bowed, and
   orchestral pizz is a round, ringing pluck. DB4 shrinks to the violin's pluck plus tension
   modulation (a loud low pizz audibly falls in pitch as it decays); the fingerboard barrier only
@@ -270,15 +270,15 @@ long renders. Pin BLAS to 1-2 threads (`OPENBLAS_NUM_THREADS`) as the violin doe
 
 ## Open decisions (the user's)
 
-1. Merge the violin into main first (only its files), or build these in its worktree.
+1. Merge the violin into main first (only its files), or build these in its worktree. Done: the
+   violin is on main (`tutti/strings/violin/`).
 2. The order: proposed viola (BS0's check), cello, bass; or the cello first (best documented).
    Decided: the cello (being built), then the bass, then the viola (2026-12-08).
 3. How far relaxing goes: the oboe's "anything may change", or bounded (e.g. +-15 % around the
    replica) unless a test can't pass otherwise.
 4. The bass: arco or jazz pizz first; gut or steel strings (the character); four strings or the
-   C extension / five strings; French or German bow. 2026-12-08: orchestral only; recommended
-   arco then orchestral pizz, steel, the C extension, German bow ("The double bass", awaiting the
-   user's confirmation).
-5. The test pieces per instrument. The bass: recommended in "The double bass" (2026-12-08).
+   C extension / five strings; French or German bow. Decided 2026-12-08: orchestral only; arco
+   then orchestral pizz (no slap), steel, the C extension, German bow ("The double bass").
+5. The test pieces per instrument. The bass: decided in "The double bass" (2026-12-08).
 6. Downloading TU Berlin's single notes (4.69 GB for the viola alone): only if the listener in
-   a room (VIOLIN_PLAN.md "The listener") is built for these.
+   a room (VIOLIN_PLAN.md "The listener") is built for these. The bass: skipped (2026-12-08).
