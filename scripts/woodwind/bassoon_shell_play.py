@@ -240,6 +240,10 @@ def one(args: tuple) -> dict:
     probe = np.asarray(r["probe_full"][i0:], float)
     row.update(pr_rms_probe_pa=float(np.std(probe)), flow_m3s=a["flow_m3s"],
                grothe=grothe_ref)  # fmt: skip
+    if row["whole"]:  # Ishibashi's Fig. 12 measure: harmonics re the strongest, per band
+        f0p = refine_f0(probe[: int(FS_SIM)] - probe.mean(), FS_SIM, b3.hz(m), span_c=100.0)
+        row["opening_bands"] = corners.harmonic_bands(s, FS_SIM, f0p)
+        row["pressure_bands"] = corners.harmonic_bands(probe, FS_SIM, f0p)
     if row["whole"]:
         f0 = r2r.f0_of(rad, lab.FS_RAD, b3.hz(m))
         row.update(ppp.hf_measures(rad, lab.FS_RAD, refine_f0(rad, lab.FS_RAD, f0, span_c=20.0)))

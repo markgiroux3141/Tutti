@@ -72,6 +72,19 @@ soft-tissue lip), the vocal tract upstream.
   the 20 pp notes are 5 whole / 6 other regimes / 9 blown shut: V1's shortfall, heard. Not the stopping
   rule's case (the shell isn't validated under pressure). Open: the gap's air (the next item, and a
   candidate for the offset), V2, V6, V8; tier 2 (ask before adding warp-lang).
+- **Overnight 2026-12-08 (README "Overnight" and "Where this leaves the deep reed")**: the missing
+  ~2 kPa was the reed's stiffening as the lip closes it (Grothe's c0 = kappa S_inf / pM halves from h 1.2
+  to 0.3 mm; the shell's was flat). **The seam band** (the blades meeting the rail over a 0.45 mm band at
+  slope 0.09: unsourced geometry, provisional) gives it: **V1 passes** (pM 4.32 / 6.34 / 8.49 / 10.18 kPa,
+  within 5 % of the decreasing branch), V3 passes at cushion 1e9, Fig. 4.12 too, V4 within -9..+12 %.
+  A numerical fault fixed: the contacts chattered on Newmark's undamped Nyquist ringing
+  (`ShellReed.quasi_static_hz`). On the tube: **V9 passes** (the reed pressure at Grothe 2015's softest /
+  loudest settings +1.6 / +0.1 dB of his artificial mouth's), the reed no longer slams (shut 0-3 %), a
+  player's two lips give V6's edges at G2. **V8 fails** (Gazengel's lips as bodies: under 1.5 x fast over
+  slow). pp stays ~10 dB too near ff and ~13 dB too bright: **the onset is inverse at every embouchure**
+  (no quiet state above threshold, as the rig's own softest), so the human pp lies outside the replicated
+  rig. Next is the user's call: the flow law (V2), the vocal tract, cane against plastic, the passive path;
+  the tuning needs a refit to this reed before renders.
 
 ## Tier 2: the 3D flow bench on the GPU (RTX 3080, 10 GB)
 

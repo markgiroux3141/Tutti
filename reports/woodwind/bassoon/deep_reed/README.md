@@ -127,9 +127,241 @@ to -20) and bright (A#1, D#2: > 1 / > 2 kHz +13-16 / +17 dB re TinySOL). The sil
 rest opening where today's reed (his measured law) sits at 0.42-0.74. That is V1's pM shortfall,
 heard. The cushion never lets go (lip_lost 0.00).
 
+(These runs lacked the static shapes: the reduction's orthonormalisation dropped them, fixed in
+9062681. Rerun (rig2_fixred in play.json): 5 / 20 whole, 8 silent, the sounding ones shut 10-47 %
+of the time, > 1 / 2 kHz +13.0 / +16.6 dB re TinySOL.)
+
 **Not the stopping rule's case**: the shell isn't validated under pressure (V1, V4), so "a validated
 shell still slams, the player is missing" can't be read from this. Next is the user's call.
 
     uv run python scripts/woodwind/bassoon_reed_shell.py rig2 --ratios 0.2533 --k-lip 1e8   # ~2 min a case
     uv run python scripts/woodwind/bassoon_reed_shell.py lipped --k-lip 1e9 --places 10.75  # ~2 min
     uv run python scripts/woodwind/bassoon_shell_play.py run --dyns pp --jobs 4              # ~3 min
+
+## Overnight 2026-12-08: what the shell was missing under pressure (`bassoon_reed_seam.py`, seam.json)
+
+The target, read again. Grothe's law at each embouchure (Fig. 4.20) gives the reed's initial area
+compliance c0 = kappa S_inf / pM: **0.79 / 1.16 / 1.35 / 1.47 mm^2/kPa at h_inf 0.3 / 0.6 / 0.9 / 1.2 mm**
+(the lines through his points; his per-run points at every lip place say the same, e.g. 10.75 mm decreasing:
+0.89 / 1.21 / 1.40 / 1.70). His reed stiffens ~2 x as the lip closes the slit. So does its lipped
+resonance (Grothe 2012 Fig. 4: 1.40 -> 1.8 kHz, measured acoustically, no flow) and the lip rig's own
+curve (Fig. 4.19 (b): dF/dh 3.84 -> 7.90 N/mm at 10.75 mm between h 1.2 and 0.3). The shell's c0 was
+flat at ~1.7: it stiffens by nothing. The missing pM offset (~2 kPa) is that stiffening, not an
+offset: the stiffening is mechanical (Grothe 2012 has no flow), so the gap's air (idea 2) is not it.
+
+### Ideas tried (pM at 10.75 mm, h_inf 0.3 / 0.6 / 0.9 / 1.2; Grothe decreasing 4.11 / 6.20 / 8.28 / 10.37, increasing 5.08 / 7.11 / 9.14 / 11.18)
+
+| idea | c0 mm^2/kPa at 0.3 / 0.6 / 0.9 / 1.2 (Grothe 0.79 / 1.16 / 1.35 / 1.47) | verdict |
+|---|---|---|
+| today's shell (rig2, cushion 1e8) | ~1.7 flat; pM 2.15 / 3.79 / 5.63 / 7.23, kappa 1.50 / 1.23 / 1.21 / 1.16 | the reference |
+| large deflection (`Pair.solve(large=True)`, von Karman with the arch) | 1.76-1.83 (linear 1.66-1.71) | softens: falsified |
+| the decomposition (which blade, where, at x_l 7 / 10.75 / 12) | 1.55-1.71; the upper (unlipped) blade 2/3 of it; no tip contact at h 0.3; the gap self-similar | the lip's stiffening doesn't reach the free blade |
+| the antisymmetric seams tied | 1.58 / 1.69 | no help |
+| the rails held in plane | the bare mode 3922 Hz, F(0.25 mm) 501 N | absurd |
+| the rails clamped (full length / x < 8 mm / x < 4 mm) | 0.79-0.80 / 0.96 / 1.27, flat; bare mode 1944 / 1684 / 1424 Hz; F(0.25) 2.83 / 1.60 / 1.07 N (meas 0.94) | the right size when tight, but at every h: the clamp must engage with the lip |
+| a rocking seam (the rails' contact moving in with the moment) | needs a seam 2.5-4 mm wide (M / N 1.3-2 mm at any lip force) | falsified (the blades' bevel is < 1 mm) |
+| Tables 4.1-4.2 vs Fig. 4.20 (idea 5) | Table 4.2's pM(dp, F_l) at Fig. 4.19's lip forces: 4.67 / 7.01 / 9.18 / 11.16 kPa at 10.75 mm (dp 0), the other places within 0.5 kPa of Fig. 4.20's lines | the same reed state; the target stands |
+| **the seam band** (below) | **0.81 / 1.10 / 1.48 / 1.52** (0.45 mm, slope 0.09) | **passes V1, V3; V4 within 12 %** |
+
+Not tried: the plastic's thickness profile (idea 1: c0's shape is set by the contact, not the blade's
+thickness; a thicker tip moved kappa, not the trend, D3's table); the gap's air (idea 2: the stiffening
+is mechanical, Grothe 2012); a rate-dependent modulus (idea 4: it scales every h alike and can't bend
+c0's trend; it may matter for V4's level, below).
+
+### The seam band (`reed_shell.Blade.seam_m / seam_slope / seam_power`; `Shell.seam_rows`)
+
+The inner face, across: a parabola to the rail made the two blades meet at the seam in a V (slope 2 a / b,
+~0.13), so the rails touch only along a line and stay pinned. A real double reed's blades are scraped and
+bevelled to meet over a narrow band (the seam that the wire squeezes shut). Modelled: the inner face rises
+from the rail at a small slope s over a band of width e, then the parabola. The band's contact (rest
+reactions included) is an active set in both `Pair.solve` and `ShellReed` (`band_contact`). As the lip
+flattens the arch, the contact spreads in from the rails: pinned rails at a loose embouchure, clamped
+ones at a tight one. e and s are **unsourced geometry** (provisional: fitted by sweep against several of
+Grothe's checks; no measurement of a bassoon reed's seam is known to us).
+
+Screen (k_f 1e9, unrefitted; `bassoon_reed_seam.py screen`): e sets the tight floor, s where the contact
+engages. 0.45 / 0.09: c0 0.81 / 1.10 / 1.48 / 1.52, the lip's dF/dp 59 / 81 / 88 / 73 mm^2 (Fig. 4.21
+60-100); 0.35 / 0.09: 0.87 / 1.15 / 1.51 / 1.54; 0.70 / 0.15, p 2: 0.79 / 0.97 / 1.42 / 1.49 (a
+smoother band is no better).
+
+Refitted (E along 1.671 GPa from 1306 Hz, thickness x 1.139 from the rig's F(0.25 mm) 0.937 N; cushion
+k_f 1e9: Fig. 4.21's lip-force fall wants it, and V3 passes there now), `full 0.45 0.09 --refit`:
+
+| h_inf mm | S_inf mm^2 (Grothe) | pM kPa (Grothe decr / incr) | kappa (1.5) | lip dF/dp mm^2 (60-100) |
+|---|---|---|---|---|
+| 0.3 | 2.81 (2.41) | 4.32 (4.11 / 5.08) | 1.39 | 43 |
+| 0.6 | 5.21 (5.11) | 6.34 (6.20 / 7.11) | 1.30 | 55 |
+| 0.9 | 7.93 (7.82) | 8.49 (8.28 / 9.14) | 1.46 | 59 |
+| 1.2 | 10.94 (10.52) | 10.18 (10.37 / 11.18) | 1.48 | 52 |
+
+- **V1 passes** on the decreasing branch (within 5 %; Grothe's two branches are 1 kPa apart, ours lies
+  between at 0.3). Fig. 4.12's width 1.5 S / h: 11.9 / 12.6 / 12.1 / 12.5 / 12.7 / 13.1 / 13.5 mm (Grothe
+  11.4 / 12.1 / 12.6 / 12.9 / 13.1 / 13.3 / 13.5; today's shell collapsed to 8.3 near closure).
+  Off: kappa at 0.6 (1.30), the lip's dF/dp (43-59, low edge of 60-100).
+- **V3 passes at k_f 1e9** (today's shell needs 1e8 and fails at 1e9: rms h 0.09-0.18): rms h 0.033 /
+  0.048 / 0.063 / 0.094 / 0.074 mm, s 0.031 / 0.022 / 0.032 / 0.048 / 0.084 at 7 / 8.25 / 9.5 / 10.75 / 12
+  mm; force to close 4.19 / 5.18 / 8.34 N (meas 4.11 / 5.07 / 7.37). The rig's stiffening: dF/dh at h 1.2
+  / 0.6 / 0.3 at 10.75 mm 3.80 / 4.80 / 8.30 N/mm (meas 3.84 / 6.47 / 7.90): the right ends, the middle
+  25 % soft (the seam engages later than his reed's).
+- **V4 nearly** (at Grothe 2012's nine heights 0.27-1.33 mm): 2008 / 1966 / 1810 / 1710 / 1650 / 1626 /
+  1594 / 1546 / 1434 Hz against 1790 / 1800 / 1830 / 1840 / 1820 / 1790 / 1730 / 1610 / 1400: +12 / +9 /
+  -1 / -7 / -9 / -9 / -8 / -4 / +2 %. The band engages only from h 0.65 mm down (contact vertices 0 above)
+  where his reed has already reached its plateau at 0.9 mm, and keeps rising where his plateaus. His
+  static compliance still halves between 0.6 and 0.3 mm (0.79 against 1.16) while his resonance stays
+  flat: something there adds mass or a different measure (his is an impedance dip from the reed's
+  outflow end, the channel's and slit's air included; ours the blades' area response). Open. Q 4.3-4.5
+  against 5.5-10 (the loss is one number, Table 3.2's bare reed).
+
+### The contact on the tube: a numerical fault found and fixed (`ShellReed.quasi_static_hz`)
+
+The band's contact in the time stepper chattered: at the penalty 1e6 N/m 7-20 band vertices changed state
+every step (1e5: 0.4), and the penalty's damping then ate the note (the rig's pp: 12 / 20 whole at 1e5, 0
+/ 20 sounding at 1e6). The small signal is the same at 1e5 / 1e6 / 1e7 (peak, Q 4.4-4.8): the fault is the
+stepping. The reduced basis (138 coordinates: 14 modes under 5 kHz, 76 above 100 kHz, from the static
+shapes) is stepped by Newmark's average acceleration, which leaves modes far above Nyquist ringing at
+Nyquist undamped (its spectral radius tends to 1), and the contacts flip on that ringing. Holding the
+modes above 20 kHz quasi-static (massless; their response is static at audio frequencies) stops it
+(churn 0.1-0.4 a step at any penalty) and the results converge in the penalty (E2 / G2 / C3 pp level
+-17.2 / -20.6 / -21.05 dB at 1e6, -17.4 / -20.7 / -21.07 at 1e7). The penalty 1e5 was also 14 % soft on
+the seam's static clamp at h 0.3 (stepped c0 0.92 against Pair.solve's 0.80; 1e6: 1 %). **Every band
+contact run before this (the rf45_09 grid below, the seam45_09 grid) chattered**; the converged runs are
+rig_qs and player_qs. (The tip row's contact rides the same stepping: today's shell's D3 grid may carry
+it too; not rerun.)
+
+### V8: the player's lips as bodies (`ShellReed.lip_body`, `bassoon_reed_player.py v8`, player.json)
+
+Gazengel et al. 2007 Table 1's lips (human: 6.3 / 2.0 / 2.0 g, 5.8 / 13 / 29 N s/m, 300 / 55 / 11 um/N at
+a small / medium / high force; glycerin balloon: 1.8 / 2.8 / 2.6 g, 0.7 / 1.15 / 2.7 N s/m, 1400 / 434 /
+163 um/N) as a body behind each lip's cushion (the cushion: the contact layer, 1.0-2.4e4 N/m in all at
+these forces), on its spring to the teeth, solved with the blades. Grothe's rig lip is Gazengel's
+glycerin balloon over cellular rubber (Grothe 2012 p. 2); a player has two human lips. Slow (0 Hz) over
+fast compliance |dS/dp|, the seam refitted, h_inf 0.3 / 0.6 / 0.9 mm:
+
+| lips | slow / fast at 300 Hz | at 500 Hz | at 1 kHz | 0 Hz mm^2/kPa (h 0.3 / 0.6 / 0.9) |
+|---|---|---|---|---|
+| one, rigid (the rig's model) | 0.95-0.97 | 0.85-0.90 | 0.51-0.58 | 0.86 / 1.15 / 1.50 |
+| one, glycerin small / medium / high | 0.98-1.21 | 0.91-0.98 | 0.50-0.59 | 0.88-0.91 / 1.21-1.27 / 1.58-1.67 |
+| two, rigid | 0.97-0.98 | 0.91-0.94 | 0.66-0.77 | 0.70 / 0.88 / 1.18 |
+| two, human small (ff's) | 1.33-1.42 | 1.19-1.25 | 0.83-0.96 | 0.86 / 1.13 / 1.48 |
+| two, human medium / high (mf's / pp's) | 0.97-1.04 | 0.92-1.02 | 0.67-0.86 | 0.72-0.77 / 0.90-0.97 / 1.21-1.29 |
+
+**V8 fails**: no sourced lip makes the reed 1.5 x stiffer for fast motion than for slow (its pass: 2-3 x
+over 300-1000 Hz, more at pp's force). A body behind the cushion only softens the slow response (its
+spring in series); above its resonance (~280 Hz for the softest lip) it stands still, as the rig's rigid
+lip does. The two-rate reed has no physical source in the shell (the design: "it stands or falls as a
+behavioural device by the ear alone"). Two lips make the reed ~20 % stiffer than one at the same slit and
+raise its resonance ~60-80 Hz.
+
+### The seam on the tube (`bassoon_shell_play.py`, play.json; ~60-90 s a note)
+
+The refitted seam reed (cushion 1e9, band contact, penalty 1e6, quasi-static above 20 kHz) in place of
+today's reed, the tube and the rest of b3 unchanged; the embouchure Grothe's one lip at 10.75 mm pressed
+to the note's lip force (b3's 'paired': pp at his largest in-tune force, ff at his smallest), Bn1's
+breath. New measures: **V9** (Grothe 2015 Figs. 3-4: his artificial mouth's softest and loudest in-tune
+settings per note, the five bassoons averaged: his pm and lip force played, our reed pressure's rms 35 mm
+from the tip against his, 30 mm) and V6's edges on G2.
+
+| variant (play.json) | pp whole | mf | ff | pp - ff level, median (TinySOL -17.3) | pp > 1 / 2 kHz re TinySOL | shut share |
+|---|---|---|---|---|---|---|
+| today's shell, the reduction fixed (rig2_fixred, k_f 1e8) | 5 (8 silent) | | | | +13.0 / +16.6 | 0.10-0.47 |
+| seam, rig lip (rig_qs) | 12 / 20 | 10 | 7 | -5.4 | +12.8 / +17.6 | 0.00-0.02 |
+| seam, player: two lips, sealed, Gazengel's human lips by dynamic (player_qs) | 10 | 12 | 14 | -7.4 | +15.0 / +19.3 | 0.00-0.03 |
+| the player's lips at 7 mm (player_qs_x7) | 9 | | 8 | -5.5 | +11.9 / +12.5 | 0.00 |
+| at 12 mm (player_qs_x12) | 10 | | 15 | -7.2 | +15.6 / +19.9 | 0.00-0.03 |
+
+- **V9 passes.** At Grothe's softest settings our reed pressure is +1.6 dB (median; -2.6..+3.5) of his
+  artificial mouth's, at his loudest +0.1 dB (-2.3..+2.8), every note; the mean flow 0.65 of his. His
+  softest-to-loudest span is 8.8 dB radiated in ours (gsoft / gloud): the reed plays his rig's
+  dynamic range.
+- **The seam no longer slams**: the shut share is 0.00-0.03 at pp (today's shell 0.10-0.47); the reed
+  lives nearly shut (its minimum 0.01-0.07 of today's S0), as the real one does.
+- **V6** (G2): the rig's lip closes in 0.30 / 0.33 / 0.26 ms at pp / mf / ff (Ishibashi soft 0.42-0.45,
+  loud 0.24-0.26) and reopens in 0.28 / 0.20 / 0.16 (0.26 / 0.14-0.60); the player's 0.44 / 0.42 /
+  0.19 and 0.25 / 0.18 / 0.18: **the player's edges are Ishibashi's at both ends**. Both stay near shut
+  longer than his (w50 1.7-2.2 ms against 1.3-1.5; w90 1.0-1.7 against 0.6-1.1).
+- **pp is still 10 dB too near ff and ~15 dB too bright above 1 kHz** against TinySOL, under every
+  embouchure tried. Bn1's breath at pp (1.4-2.2 kPa) is Grothe's softest (1.3-1.8) and the paired lip
+  force is his softest's: the human pp is played at the artificial mouth's softest settings, which our
+  reed reproduces. The tuning is off (C2 / E2 +30-40 c, E3 -70..-130 c, F3 +50-80 c at pp): the volume
+  lump and channel were fitted to today's reed.
+- (The rf45_09 grid, before the chatter fix: 12 / 20 pp whole, V9 +1.1 / +0.3 dB; the same picture.)
+
+### Where the pp gap is (not) made
+
+- **The reed's motion is not too bright.** The opening's and the probe pressure's spectra at C2 / E2
+  against Ishibashi & Idogawa's player (Fig. 12; harmonics re the strongest, ours minus his, 0.5-1 / 1-2 /
+  2-3 / 3-4 kHz): the seam's opening at C2 +4.5 / +7.9 / +9.6 dB at 1-2 kHz pp / mf / ff (today's reed
+  +10 / +16 / +19), E2 within -9..+7 dB everywhere; the probe pressure darker than his at every band and
+  dynamic (as today's). The radiated excess above 1 kHz is the same for today's reed, the old shell and the
+  seam (+13 dB at pp).
+- **But the excess depends on the dynamic**: +12.8 dB at pp, +4.5 at ff (rig_qs), so a linear path from
+  the reed to the room can't hold all of it; ~8 dB of it is the real pp being darker against its own ff
+  than ours.
+- **The range is set inside**: pp - ff of the reed pressure's rms -5.6..-5.8 dB (median), the radiated
+  level -5.4..-7.4 dB; TinySOL -17.3. Bn1's breath spans pp 1.4-2.2 to ff 2.4-3.6 kPa.
+- **The onset is inverse** (`bassoon_shell_onset.py`, onset.json): each breath a run from rest, the note's
+  lip force. At A#1 / E2 / G2 / C3 every note jumps from silence to pr_rms / pm 1.0-1.7 with the opening
+  falling to 0.00-0.09 of its rest each cycle, within one 0.2 kPa step; in 0.02 kPa steps at E2 (0.82-0.98
+  kPa) and A#1 (1.22-1.38) there is no small-amplitude state, and silence and sound alternate from rest
+  (E2 sounds at 0.94 and not at 0.98: the bistable band of an inverse Hopf). The same at the loosest lip
+  (ff's force: G2, A#1 jump to 1.7-1.85; E2 silent to 2 kPa) and under the player's two lips. Grothe's
+  artificial mouth at its softest in-tune settings sits at the same place: his pr_rms / pm 1.0-1.3 (A#1
+  1.82 / 1.4 kPa, G2 1.56 / 1.3, C3 1.54 / 1.5). **The rig can't play a non-beating pp either, and our
+  reed replicates the rig.** The human pp is outside what was replicated.
+
+## Where this leaves the deep reed (2026-12-08, morning)
+
+**Best candidate**: the refitted seam (`Blade.seam_m` 0.45 mm, `seam_slope` 0.09, E along 1.671 GPa,
+thickness x 1.139, cushion 1e9, band contact, on the tube with the penalty 1e6 and `quasi_static_hz`
+2e4). Against the targets:
+
+| check | target | the seam | today's shell |
+|---|---|---|---|
+| V1 pM at h 0.3 / 0.6 / 0.9 / 1.2 mm | 4.11 / 6.20 / 8.28 / 10.37 (decr.), 5.08 / 7.11 / 9.14 / 11.18 (incr.) | 4.32 / 6.34 / 8.49 / 10.18 | 2.15 / 3.79 / 5.63 / 7.23 |
+| kappa | 1.5 | 1.39 / 1.30 / 1.46 / 1.48 | 1.50 / 1.23 / 1.21 / 1.16 |
+| c0 mm^2/kPa | 0.79 / 1.16 / 1.35 / 1.47 | 0.81 / 1.10 / 1.48 / 1.52 | ~1.7 flat |
+| Fig. 4.12 width at h < 0.2 mm | 11.4 mm | 11.9 | 8.3 |
+| V3 lip rig rms h / s | | 0.033-0.094 / 0.022-0.084 mm (k_f 1e9) | 0.04-0.11 / 0.08-0.13 (k_f 1e8 only) |
+| V4 lipped resonance | 1.79-1.84 kHz, 1.40 at 1.33 mm, 8 % | -9..+12 % (rising where his plateaus) | 1.38-1.48 kHz flat |
+| Fig. 4.21 lip dF/dp | 60-100 mm^2 | 43-59 | 34-47 (1e8) |
+| V9 reed pressure at Grothe's softest / loudest | his | +1.6 / +0.1 dB median | |
+| V6 G2 closing / reopening | 0.42-0.45 / 0.26 soft, 0.24 / 0.14-0.60 loud | player 0.44 / 0.25, 0.19 / 0.18 | |
+| shut share at pp | (the real reed lives nearly shut) | 0.00-0.03 | 0.10-0.47 |
+| pp whole notes | 20 | 10-12 (tuning off) | 5 |
+| pp - ff level | -17.3 dB (TinySOL) | -5.4..-7.4 | |
+| pp > 1 kHz re TinySOL | 0 | +12..+16 | +13 |
+
+What worked: the seam (the stiffening under the lip), the stiffer cushion with it, the integrator's fix.
+What didn't: large deflection, tied seams, held or clamped rails, a rocking seam; lips with mass (V8:
+under 1.5 x for every sourced lip); a player's two lips, the seal, the lip's place (7 / 10.75 / 12 mm);
+none moves the pp range. Not tried: a thickness profile (idea 1), the gap's air (idea 2: the stiffening is
+mechanical; V2's flow is the open part), a rate-dependent modulus (idea 4).
+
+**The stopping rule's case, read**: the shell is validated against the rig (V1, V3, V9, V4 nearly) and on
+the tube it no longer slams; it still can't play a quiet pp, because its onset is inverse at every
+embouchure, as the rig's own softest setting suggests. Per the plan the next is the player, and the player
+as a body on the lips (V8) fails. Candidates left, each the user's call: (a) the flow law near closure (V2:
+Grothe Figs. 4.16 / 4.22 measured flows, the channel's head loss; it sets the onset's curvature), (b) the
+vocal tract (Grothe's mouth is a rigid cavity), (c) cane against plastic (every reed number we match is the
+Selmer 270M plastic reed; TinySOL's bassoonist plays cane: unsourced difference in damping and stiffening),
+(d) the passive path's dynamic-independent part (the chimneys, the wall above 400 Hz, the radiation: the
+corners report). The tuning (+30-40 c / -70..-130 c on some notes) needs the volume lump and channel
+refitted to this reed before anything is heard.
+
+### Decisions that are the user's
+
+- Adopting the seam (unsourced geometry: provisional, fitted by sweep against V1 / V3 / Fig. 4.12) and the
+  cushion 1e9 as the deep reed's defaults (in the deep scripts only; bassoon_reed.py's reed is unchanged).
+- The integrator's `quasi_static_hz` (20 kHz) as the default of `ShellReed` (it changes every band-contact
+  run; the tip-only D3 runs may change too: today's shell's D3 grid was not rerun with it).
+- The D3 reduction fix (9062681) changed D3's earlier numbers: today's shell now slams 10-47 % at pp.
+- Which of (a)-(d) next; renders for the ear need the retune first.
+- No new dependencies (warp-lang still waits on the user; no GPU work was needed tonight).
+
+    uv run python scripts/woodwind/bassoon_reed_seam.py full 0.45 0.09 --refit           # ~3 min
+    uv run python scripts/woodwind/bassoon_reed_seam.py base                             # ~3 min
+    uv run python scripts/woodwind/bassoon_reed_player.py v8                             # ~1.5 min
+    uv run python scripts/woodwind/bassoon_shell_play.py run --dyns pp mf ff gsoft gloud --jobs 14 \
+        --tag rig_qs --k-lip 1e9 --seam 0.45 0.09 1 --refit 1.671 1.1392 --k-contact 1e6 --qs-hz 2e4  # ~15 min
+    (player: add --two-lips --body "human auto" --seal; the lip's place: --x-lip 7)
+    uv run python scripts/woodwind/bassoon_shell_onset.py --jobs 14                     # ~6 min

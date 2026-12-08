@@ -102,10 +102,14 @@ built there and imported; the instruments are maintained only here.
   docs/woodwind/BASSOON_DEEP_REED_PLAN.md): the blade as a shell (`tutti/woodwind/depth/reed_shell.py`,
   reports/woodwind/bassoon/deep_reed/) fitted to Grothe's reed closes from the corners inward unprompted,
   gamma 1.43 (his 1.47). Both blades under his lip (`reed_shell.Pair`) reproduce his lip rig (Fig. 4.19,
-  V3 passes) but close under pressure at 0.5-0.75 x his pM and resonate at 1.45 not 1.8 kHz (V1, V4);
-  no lever inside the shell fixes the ratio. On the tube (`depth/shell_reed.py`,
-  `scripts/woodwind/bassoon_shell_play.py`, ~18 s a note) the pp notes are 5 / 20 whole, 9 blown shut:
-  that shortfall, heard. Next: the user's call (the gap's air is the plan's next item).
+  V3 passes). Overnight 2026-12-08: the missing stiffening under the lip is **the seam band** (the blades
+  meeting the rail over a band, `Blade.seam_*`, unsourced geometry, provisional;
+  `scripts/woodwind/bassoon_reed_seam.py`): V1, V3 pass, V4 within 12 %. On the tube
+  (`depth/shell_reed.py`, `scripts/woodwind/bassoon_shell_play.py`, ~60-90 s a note; `quasi_static_hz`
+  fixes the contacts' chatter) it matches Grothe's artificial mouth (V9) and no longer slams, but pp is
+  still ~10 dB too near ff and too bright: its onset is inverse at every embouchure, like the rig's own
+  softest. Lips with mass fail V8 (`bassoon_reed_player.py`); two lips, the seal, the lip's place don't
+  help (`bassoon_shell_onset.py`). Next: the user's call (README "Where this leaves the deep reed").
 - **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
