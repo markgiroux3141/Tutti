@@ -35,13 +35,20 @@ Dresden 2014) for docs/woodwind/BASSOON_PLAN.md B3:
   data behind Tables 4.1-4.2's regression at that lip position). ->
   ``data/datasheets/grothe_2014_fig4_22_lipped_flow.csv``: curve (1: the largest peak flow), dp_kpa,
   q_m3s, lip_n.
+- **Figs. 4.12, 4.19, 4.20, 4.21** (pp. 74-86; the deep reed's ladder, docs/woodwind/
+  BASSOON_DEEP_REED_PLAN.md): the slit's equivalent width against its height as it closes; the slit
+  height and the assembly's shift under a static lip force at five lip places (h0 = 1.4 mm, the bare
+  reed); the lipped area law (S_inf, pM, kappa) and alpha against the initial slit height; the lip
+  force's fall as the pressure rises. -> ``grothe_2014_fig4_12_width.csv``,
+  ``grothe_2014_fig4_19_lip_force.csv``, ``grothe_2014_fig4_20_lipped_params.csv``,
+  ``grothe_2014_fig4_21_lip_force_change.csv`` (the provenance file says how each is read).
 
 The figures are vector drawings, read from the PDF's drawing stream (PyMuPDF, ``uv sync --extra
 digitize``): Fig. 5.28's x on the dotted gridlines at the natural notes named by their labels, y on
 the left axis' five ticks named by their labels; Fig. 2.14's x on its tick labels' centres (500-2500
 Hz), y (log10) on its 10^6 / 10^8 labels' centres.
 
-    uv run --extra digitize python scripts/woodwind/digitize_grothe_2014.py
+    uv run --extra digitize python scripts/woodwind/digitize_grothe_2014.py [4.19 4.20 ...]
 """
 
 from __future__ import annotations
@@ -499,14 +506,211 @@ def fig4_22(doc) -> None:
     print(f"-> {OUT_L}")
 
 
+OUT_W = ROOT / "data/datasheets/grothe_2014_fig4_12_width.csv"
+OUT_F = ROOT / "data/datasheets/grothe_2014_fig4_19_lip_force.csv"
+OUT_P = ROOT / "data/datasheets/grothe_2014_fig4_20_lipped_params.csv"
+OUT_D = ROOT / "data/datasheets/grothe_2014_fig4_21_lip_force_change.csv"
+# The lip positions' markers (Figs. 4.19-4.21's legends: x, +, o, triangle up, triangle down)
+MARK_XL_MM = {"x": 7.0, "plus": 8.25, "circle": 9.5, "tri_up": 10.75, "tri_down": 12.0}
+
+
+def _marker(d) -> str | None:
+    """A MATLAB marker's kind from its path: 'tri_up' / 'tri_down' (three lines, one vertex
+    alone on top or at the bottom), 'circle' (four curves), 'x' (a 3.3 pt diagonal; two per
+    marker), 'plus' (its 4.7 pt horizontal stroke; the vertical one is skipped)."""
+    r = d["rect"]
+    k = "".join(it[0] for it in d["items"])
+    if k == "lll" and r.width < 7:
+        top = min(it[1].y for it in d["items"])
+        return "tri_up" if sum(abs(it[1].y - top) < 0.2 for it in d["items"]) == 1 else "tri_down"
+    if k == "cccc" and r.width < 7:
+        return "circle"
+    if k == "l" and 3 < r.width < 3.6 and 3 < r.height < 3.6:
+        return "x"
+    if k == "l" and 4.5 < r.width < 5 and r.height < 0.1:
+        return "plus"
+    return None
+
+
+def _markers(page, clip, skip=None) -> list[tuple[str, tuple, float, float]]:
+    """(kind, stroke colour, x, y) of each marker in clip, one per centre (rounded 0.01 pt)."""
+    seen, out = set(), []
+    for d in page.get_drawings():
+        r = d["rect"]
+        if not clip.contains(r) or (skip is not None and skip.intersects(r)):
+            continue
+        k = _marker(d)
+        if k is None:
+            continue
+        col = tuple(round(v, 3) for v in (d.get("color") or (0, 0, 0)))
+        cx, cy = round((r.x0 + r.x1) / 2, 2), round((r.y0 + r.y1) / 2, 2)
+        if (k, col, cx, cy) in seen:
+            continue
+        seen.add((k, col, cx, cy))
+        out.append((k, col, cx, cy))
+    return out
+
+
+def _num(s: str) -> float:
+    return float(s.replace("−", "-"))
+
+
+def _isnum(s: str) -> bool:
+    try:
+        _num(s)
+    except ValueError:
+        return False
+    return True
+
+
+def _axes(page, clip, x_below: float, y_left: float) -> tuple[tuple, tuple]:
+    """The x labels (under ``x_below``) and y labels (right edge left of ``y_left``) in clip."""
+    words = page.get_text("words", clip=clip)
+    xs = [w for w in words if _isnum(w[4]) and w[1] > x_below]
+    ys = [w for w in words if _isnum(w[4]) and w[2] < y_left and w[1] < x_below]
+    out = []
+    for ws, cen in ((xs, lambda w: (w[0] + w[2]) / 2), (ys, lambda w: (w[1] + w[3]) / 2)):
+        p = [(cen(w), _num(w[4])) for w in ws]
+        if len(p) < 3:
+            raise RuntimeError(f"axis: {len(p)} labels in {clip}")
+        a, b = np.polyfit([u for u, _ in p], [v for _, v in p], 1)
+        span = max(v for _, v in p) - min(v for _, v in p)
+        if max(abs(a * u + b - v) for u, v in p) > 0.02 * span:
+            raise RuntimeError(f"axis labels off a line in {clip}")
+        out.append((float(a), float(b)))
+    return out[0], out[1]
+
+
+def fig4_12(doc) -> None:
+    """Fig. 4.12, p. 74 (pdf page 84): the hypothetical reed width w = (3/2) S_in / h against the
+    measured slit height h, 12 runs (the reed closing under pressure; the runs aren't told apart:
+    one marker, one colour)."""
+    page = doc[83]
+    clip = pymupdf.Rect(140, 140, 480, 275)
+    ax, ay = _axes(page, clip, 253, 161)
+    rows = sorted(
+        (round(ax[0] * x + ax[1], 4), round(ay[0] * y + ay[1], 3))
+        for k, _c, x, y in _markers(page, pymupdf.Rect(161, 150, 475, 255))
+        if k == "circle"
+    )
+    with open(OUT_W, "w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("h_mm", "wbar_mm"))
+        w.writerows(rows)
+    print(f"Fig. 4.12: {len(rows)} points -> {OUT_W}")
+
+
+def fig4_19(doc) -> None:
+    """Fig. 4.19 (a), (b), p. 83 (pdf page 93): the reed's centre-line shift s and initial slit
+    height h_inf against a static lip force at five lip positions (the markers), and in (a) the
+    five straight lines drawn through s (series 'line': their two ends). The legend in (a)
+    excluded."""
+    page = doc[92]
+    rows = []
+    for panel, clip, y_left in (
+        ("s", pymupdf.Rect(90, 285, 250, 440), 115),
+        ("h", pymupdf.Rect(300, 285, 460, 440), 323),
+    ):
+        ax, ay = _axes(page, clip, 427, y_left)
+        plot = pymupdf.Rect(y_left, clip.y0, clip.x1, 428)
+        for k, _c, x, y in _markers(page, plot, pymupdf.Rect(169, 300, 243, 352)):
+            rows.append(
+                (panel, "meas", MARK_XL_MM[k], round(ax[0] * x + ax[1], 3),
+                 round(ay[0] * y + ay[1], 4))
+            )  # fmt: skip
+        if panel == "s":
+            lines = [
+                d for d in page.get_drawings()
+                if d["type"] == "s" and len(d["items"]) >= 6 and plot.contains(d["rect"])
+            ]  # fmt: skip
+            # the lines run to the panel's foot (s = 2 mm): the softest (7 mm) is the narrowest
+            lines.sort(key=lambda d: d["rect"].width)
+            for xl, d in zip(sorted(MARK_XL_MM.values()), lines, strict=True):
+                for p in (d["items"][0][1], d["items"][-1][2]):
+                    rows.append(
+                        (panel, "line", xl, round(ax[0] * p.x + ax[1], 3),
+                         round(ay[0] * p.y + ay[1], 4))
+                    )  # fmt: skip
+    rows.sort()
+    with open(OUT_F, "w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("panel", "series", "x_l_mm", "f_n", "value_mm"))
+        w.writerows(rows)
+    for panel in ("s", "h"):
+        for xl in MARK_XL_MM.values():
+            r = [x for x in rows if x[0] == panel and x[1] == "meas" and x[2] == xl]
+            f_max = max(x[3] for x in r)
+            print(f"Fig. 4.19 {panel} x_l {xl:5.2f}: {len(r)} points, F to {f_max:.2f} N")
+    print(f"-> {OUT_F}")
+
+
+def fig4_20(doc) -> None:
+    """Fig. 4.20 (a)-(d), p. 84 (pdf page 94): Fig. 4.15's law (S_inf, pM, kappa) and the flow
+    parameter alpha fitted to each quasi-static run against its initial slit height h_inf, five
+    lip positions (markers), the rising (red) and falling (green) pressure branches. The legend's
+    markers are black and skipped."""
+    page = doc[93]
+    rows = []
+    for name, clip, y_left in (
+        ("s_inf_mm2", pymupdf.Rect(110, 215, 290, 370), 141),
+        ("pm_kpa", pymupdf.Rect(318, 215, 495, 370), 349),
+        ("kappa", pymupdf.Rect(110, 415, 290, 570), 141),
+        ("alpha", pymupdf.Rect(318, 415, 495, 570), 349),
+    ):
+        ax, ay = _axes(page, clip, clip.y1 - 16, y_left)
+        plot = pymupdf.Rect(y_left, clip.y0, clip.x1, clip.y1 - 14)
+        for k, c, x, y in _markers(page, plot):
+            branch = {(1.0, 0.0, 0.0): "incr", (0.0, 1.0, 0.0): "decr"}.get(c)
+            if branch is None:
+                continue
+            rows.append(
+                (name, MARK_XL_MM[k], branch, round(ax[0] * x + ax[1], 4),
+                 round(ay[0] * y + ay[1], 4))
+            )  # fmt: skip
+    rows.sort()
+    with open(OUT_P, "w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("param", "x_l_mm", "branch", "h_inf_mm", "value"))
+        w.writerows(rows)
+    for name in ("s_inf_mm2", "pm_kpa", "kappa", "alpha"):
+        print(f"Fig. 4.20 {name}: {sum(r[0] == name for r in rows)} points")
+    print(f"-> {OUT_P}")
+
+
+def fig4_21(doc) -> None:
+    """Fig. 4.21, p. 86 (pdf page 96): the lip force's change as the pressure rises with the lip
+    held in place, five lip positions (markers), the initial slit height as the marker's colour
+    (a colour bar 0.2-1.4 mm: copper-like, h_inf_est read from the green channel as 0.2 + 1.2 g /
+    0.8, provisional: the map's end colours read from the markers, not from the bar). The
+    legend (black markers at x ~255 pt) skipped."""
+    page = doc[95]
+    clip = pymupdf.Rect(220, 240, 385, 400)
+    ax, ay = _axes(page, clip, 384, 245)
+    rows = []
+    legend = pymupdf.Rect(252, 320, 270, 382)
+    for k, c, x, y in _markers(page, pymupdf.Rect(245, 245, 385, 384), legend):
+        h_est = 0.2 + 1.2 * min(c[1] / 0.8, 1.0)
+        rgb = " ".join(f"{v:.3f}" for v in c)
+        rows.append(
+            (MARK_XL_MM[k], rgb, round(h_est, 2), round(ax[0] * x + ax[1], 3),
+             round(ay[0] * y + ay[1], 4))
+        )  # fmt: skip
+    rows.sort()
+    with open(OUT_D, "w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("x_l_mm", "rgb", "h_inf_est_mm", "dp_kpa", "dfl_n"))
+        w.writerows(rows)
+    print(f"Fig. 4.21: {len(rows)} points -> {OUT_D}")
+
+
 def main() -> None:
     print("sha256", hashlib.sha256(PDF.read_bytes()).hexdigest())
     doc = pymupdf.open(PDF)
-    fig5_28(doc)
-    fig2_14(doc)
-    fig5_17(doc)
-    fig4_16(doc)
-    fig4_22(doc)
+    figs = sys.argv[1:] or ["5.28", "2.14", "5.17", "4.16", "4.22", "4.12", "4.19", "4.20", "4.21"]
+    run = {"5.28": fig5_28, "2.14": fig2_14, "5.17": fig5_17, "4.16": fig4_16, "4.22": fig4_22,
+           "4.12": fig4_12, "4.19": fig4_19, "4.20": fig4_20, "4.21": fig4_21}  # fmt: skip
+    for k in figs:
+        run[k](doc)
 
 
 if __name__ == "__main__":

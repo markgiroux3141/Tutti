@@ -52,8 +52,84 @@ here is fitted to the closing: d1 fitted the slope at rest only.
   V1's pass (pM within 5 %) is missed by 15 % at best.
 - The rails' in-plane hold matters more than the grain's ratio, here as in d1.
 
-Next (BASSOON_DEEP_REED_PLAN.md): the lips (V3, Grothe's Tables 4.1-4.2 and Fig. 4.19), the flows (V2),
-then the shell on the tube (D3): the question is the motion, not the static law.
-
     uv run python scripts/woodwind/bassoon_reed_shell.py d1      # ~8 min
     uv run python scripts/woodwind/bassoon_reed_shell.py d2      # ~1 min (after d1)
+
+## A correction: D1-D2's targets were the lipped reed (2026-12-08)
+
+Grothe's Fig. 4.13-4.16 law and Table 3.2's compliance are the reed under his artificial lip; the bare
+reed (Fig. 4.19 (b) at F = 0) opens h0 1.37-1.41 mm (S ~12.5 mm^2), and Table 3.2's 1306 Hz / Qr 4.3 are
+the free blades on the impedance head. Fig. 4.12 (the width), 4.19 (the lip rig), 4.20 (the lipped law
+against h_inf, five lip places), 4.21 (the lip force under pressure) are digitized
+(`digitize_grothe_2014.py fig4_12 fig4_19 fig4_20 fig4_21`, data/datasheets/grothe_2014_fig4_*.csv).
+The reed is a Selmer Premium Plastic 270M (p. 62: tip 14.4 x 1.6 mm, first wire 7.2 x 4.4 mm at
+26.5 mm), its thickness profile unknown (Ewell's cane profile x a scale stands in).
+
+## V3: the lips (2026-12-08; `bassoon_reed_shell.py rig2`, `lipped`; rig2.json, lipped.json)
+
+The two blades as a symmetric part (the slit, contact on the mid-plane) and an antisymmetric one (the
+assembly's bending, Fig. 4.19 (a)'s shift), `reed_shell.Pair`; a lip on one blade is F / 2 in each. The
+lip: a cylinder across the blade (radius 6.5 mm, Fig. 3.7) over a Winkler cushion k_f (unilateral),
+displacement-controlled as his micrometer. Fitted (per case): E from 1306 Hz, the thickness scale from the
+force at a 0.25 mm narrowing at 10.75 mm; the other four places predicted.
+
+| case | assembly N/mm at 7-12 mm (meas 2.56-4.40) | initial slit N/mm (meas 1.8 / 2.5 / 3.0 / 3.8 / 4.7) | rms h / s mm | F to close (meas 4.1 / 5.1 / 7.4) |
+|---|---|---|---|---|
+| uniform patch, Ewell outline, seams tied | 14-25 | within 16 % | | ~70 % of measured |
+| uniform patch, seams slipping | 2.87-5.17 | within 16 % | | ~70 % |
+| **cushion k_f 1e8 Pa/m, Selmer outline, ratio 0.25 (E 1.94 GPa, scale 1.07)** | (slip) | **2.0 / 2.5 / 3.0 / 3.8 / 4.6** | **0.04-0.11 / 0.08-0.13** | **3.6 / 5.1 / 7.3** |
+| same, isotropic | | | shift 2 x off | |
+| k_f 3e7 / 3e8 / 1e9 | | | worse overall | |
+
+- **V3 (a) passes**: the shell under Grothe's lip reproduces Fig. 4.19 at five places from one fit; the
+  seams must slip (tied seams are 5 x too stiff). Large deflection changes the curves ~1 %.
+- **V1 under the lip fails on pM** (Fig. 4.20, decreasing branch, 10.75 mm; nothing fitted):
+
+| h_inf mm | S_inf mm^2 (Grothe) | pM kPa (Grothe) | kappa (Grothe 1.5) | lip dF/dp mm^2 (Fig. 4.21: 60-100) |
+|---|---|---|---|---|
+| 0.3 | 2.71 (2.66) | 2.28 (4.62) | 1.44 | 43 |
+| 0.6 | 5.68 (5.28) | 4.20 (6.87) | 1.27 | 51 |
+| 0.9 | 8.63 (8.21) | 6.16 (8.82) | 1.21 | 65 |
+| 1.2 | 11.59 (10.65) | 7.93 (10.87) | 1.17 | 58 |
+
+  (k_f 1e9; at 1e8 pM is the same, the lip slope 24-39.) pM's slope on h_inf is right (6.3 against his
+  6.95 kPa/mm); **his ~2 kPa offset is missing**. The slit's width collapses faster than Fig. 4.12 near
+  closure (1.5 S / h: 6-10 mm against 10.8 at h < 0.15 mm).
+- **The ratio pM(0.9 mm) / the lip's initial slit stiffness is 1.2-1.55 for every lever tried, Grothe
+  2.36** (no refit needed to rank: a refit rescales both): the cross-wise modulus (ratio 1: worse), G
+  (0.19 -> 0.385 E: 1.54), the cushion (k_f 1e8-1e9), a thicker tip (x 2 over the first 8 mm,
+  refitted: pM 3.10 / 4.51 / 6.38 / 8.14, kappa 2.0 at 0.3 mm), the pressure only ahead of the lip (a
+  seal: 2.42 / 6.37), the seams partly held across by friction (a rail spring: 1.22-1.31; held fully:
+  the lip can't reach the embouchure).
+- **V4 fails the same way**: the lipped resonance (the reduced shell's area response, below) is 1.43-1.46
+  kHz at h_inf 0.27-0.65 mm, Grothe 2012 Fig. 4 1.79-1.84 kHz (Q 4.3 against 5.5).
+
+Read: the fitted shell is ~1.5-2 x too compliant under pressure, and its lipped resonance too low,
+while it matches the lip rig. Both failing checks concern the blade ahead of the lip under a load
+spread over it. No lever inside the shell found so far separates that from the lip's stiffness.
+
+## D3, first pass: the shell on the tube (2026-12-08; `bassoon_shell_play.py`, play.json)
+
+`tutti/woodwind/depth/shell_reed.py`: the Pair linearised under the lip at rest, reduced (24 coupled
+modes + the static shapes under the pressure and a unit load per tip vertex: 38 dofs), each mode damped
+at eta omega (eta = 1 / 4.3), the slit's contact a stiff damped penalty on the tip row (implicit,
+active set), Newmark's average acceleration at the tube's 96 kHz. Its static limit is Pair.solve's
+(2.72 against 2.73 mm^2 at 2 kPa); `bassoon_shell_play.py` patches it into a copy of
+`bassoon_reed.simulate` in place of the one-number reed (a note ~18 s, as today's). The embouchure: his
+single lip at 10.75 mm pressed to the note's pp lip force (b3, paired). The lip force gives a rest opening
+close to today's from his tables (E2: 3.74 against 3.93 mm^2; 0.5-0.7 x at the top's 6 N). The shell's
+own pumping is 1.55 cm^3 (Grothe's whole Veq 1.9 with the channel): no lump left.
+
+**20 pp notes: 5 whole (A#1, B1, C2, D#2, F2; D#2 54 c flat), 6 in other regimes (octave / twelfth:
+C#2, D2, E2, F#2, G2, C#3), 9 silent (G#2-F3 but C#3).** The sounding ones never shut (the area's
+minimum 0.02-0.05 x today's S0) but are loud (re main's ff -4 to -11 dB on the low ones, TinySOL -12
+to -20) and bright (A#1, D#2: > 1 / > 2 kHz +13-16 / +17 dB re TinySOL). The silent ones are blown shut statically: at their pp breath the shell sits at 0.07-0.2 of its
+rest opening where today's reed (his measured law) sits at 0.42-0.74. That is V1's pM shortfall,
+heard. The cushion never lets go (lip_lost 0.00).
+
+**Not the stopping rule's case**: the shell isn't validated under pressure (V1, V4), so "a validated
+shell still slams, the player is missing" can't be read from this. Next is the user's call.
+
+    uv run python scripts/woodwind/bassoon_reed_shell.py rig2 --ratios 0.2533 --k-lip 1e8   # ~2 min a case
+    uv run python scripts/woodwind/bassoon_reed_shell.py lipped --k-lip 1e9 --places 10.75  # ~2 min
+    uv run python scripts/woodwind/bassoon_shell_play.py run --dyns pp --jobs 4              # ~3 min

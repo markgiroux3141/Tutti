@@ -101,7 +101,11 @@ built there and imported; the instruments are maintained only here.
   wall). **The deep reed** (the user, 2026-12-07: build the real reed, not another lumped variant;
   docs/woodwind/BASSOON_DEEP_REED_PLAN.md): the blade as a shell (`tutti/woodwind/depth/reed_shell.py`,
   reports/woodwind/bassoon/deep_reed/) fitted to Grothe's reed closes from the corners inward unprompted,
-  gamma 1.43 (his 1.47). Next: lips, the shell on the tube, the 3D GPU flow bench.
+  gamma 1.43 (his 1.47). Both blades under his lip (`reed_shell.Pair`) reproduce his lip rig (Fig. 4.19,
+  V3 passes) but close under pressure at 0.5-0.75 x his pM and resonate at 1.45 not 1.8 kHz (V1, V4);
+  no lever inside the shell fixes the ratio. On the tube (`depth/shell_reed.py`,
+  `scripts/woodwind/bassoon_shell_play.py`, ~18 s a note) the pp notes are 5 / 20 whole, 9 blown shut:
+  that shortfall, heard. Next: the user's call (the gap's air is the plan's next item).
 - **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).

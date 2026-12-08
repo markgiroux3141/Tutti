@@ -58,6 +58,21 @@ Stopping rule: if a reed that passes V1-V5 still slams on the tube (shut share o
 level and darkness off), the missing piece is not in the reed. Next would be the player: live lips (a 3D
 soft-tissue lip), the vocal tract upstream.
 
+### Status (2026-12-08; reports/woodwind/bassoon/deep_reed/README.md)
+
+- D1-D2 done (their targets turn out to be the lipped reed: corrected, the bare reed is h0 1.39 mm).
+- **V3 (a) passes**: both blades (`reed_shell.Pair`, sym + anti, slipping seams) under Grothe's cushion
+  lip reproduce Fig. 4.19 at five lip places from one fit (Selmer outline, ratio 0.25, k_f 1e8 Pa/m).
+- **V1 under the lip (Fig. 4.20) and V4 (Grothe 2012 Fig. 4) fail together**: pM 0.5-0.75 x (his ~2 kPa
+  offset missing; the slope on h_inf right), the lipped resonance 1.45 against 1.8 kHz. No lever inside
+  the shell moves pM / lip stiffness from ~1.5 to his 2.36 (ratio, G, cushion, tip thickness, a seal, a
+  rail spring).
+- **D3's machinery works**: `tutti/woodwind/depth/shell_reed.py` (reduced, implicit, contact) in a
+  patched `simulate` (`scripts/woodwind/bassoon_shell_play.py`), ~18 s a note. On the rig-fitted shell
+  the 20 pp notes are 5 whole / 6 other regimes / 9 blown shut: V1's shortfall, heard. Not the stopping
+  rule's case (the shell isn't validated under pressure). Open: the gap's air (the next item, and a
+  candidate for the offset), V2, V6, V8; tier 2 (ask before adding warp-lang).
+
 ## Tier 2: the 3D flow bench on the GPU (RTX 3080, 10 GB)
 
 A 3D lattice Boltzmann solver (D3Q19 or D3Q27; a regularized or cumulant collision for the slit's

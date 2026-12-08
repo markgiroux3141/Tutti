@@ -89,3 +89,94 @@ def test_curved_shell_rigid_rotations_cost_nothing():
         d[nv:n1] = 1e-3 * nrm @ normal
         d[(k + 1) * n1 : (k + 2) * n1] = -1e-3 * z0
         assert d @ (sh.K @ d) < 1e-9 * scale
+
+
+def _selmer(**kw) -> Blade:
+    """A Selmer-outline plastic blade (Grothe 2014 p. 62), the rig2 reed's order of magnitude."""
+    return Blade(
+        length_m=26.5e-3,
+        tip_w_m=14.4e-3,
+        wire_w_m=7.2e-3,
+        a_tip_m=0.69e-3,
+        e_long_pa=1.9e9,
+        e_ratio=0.25,
+        rho=950.0,
+        thick_scale=1.07,
+        rise_slope=(4.4e-3 - 1.6e-3) / 2 / 26.5e-3,
+        **kw,
+    )
+
+
+@pytest.fixture(scope="module")
+def pair():
+    from tutti.woodwind.depth.reed_shell import Pair
+
+    bl = _selmer()
+    return Pair(Shell(bl, 11, 7), Shell(bl, 11, 7, anti=True, rails_tie=False))
+
+
+def test_large_deflection_tangent_is_its_gradient(pair):
+    """internal() is energy()'s gradient and its tangent internal()'s Jacobian (finite
+    differences), and the tangent at rest is K."""
+    sh = pair.sym
+    rng = np.random.default_rng(0)
+    d = np.zeros(sh.ndof)
+    d[sh.free] = 2e-5 * rng.standard_normal(sh.free.size)
+    f, kt = sh.internal(d)
+    _, k0 = sh.internal(np.zeros(sh.ndof))
+    assert abs(k0 - sh.K).max() < 1e-9 * abs(sh.K).max()
+    dv = np.zeros(sh.ndof)
+    dv[sh.free] = rng.standard_normal(sh.free.size) * 1e-6
+    eps = 1e-3
+    de = (sh.energy(d + eps * dv) - sh.energy(d - eps * dv)) / (2 * eps)
+    assert de == pytest.approx(f @ dv, rel=1e-6)
+    df = (sh.internal(d + eps * dv, False)[0] - sh.internal(d - eps * dv, False)[0]) / (2 * eps)
+    assert np.allclose(df, kt @ dv, rtol=1e-5, atol=1e-8 * np.abs(df).max())
+
+
+def test_lip_force_balances_the_blades(pair):
+    """A lip pressed on one blade, no pressure: its force is what the blades push back (the sym
+    part's reactions at the wire and the rails, summed over w at the vertices = the lip's force
+    / 2, the same in the anti part), and it narrows the slit."""
+    from tutti.woodwind.depth.reed_shell import Lip
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.3e-3
+    st = pair.solve(np.zeros(pair.sym.ndof), [(lip, z)])
+    s, a = pair.sym, pair.anti
+    f_lip = st["lip_n"][0]
+    assert f_lip > 0
+    # the reactions on w at the held vertices: K d at the fixed dofs (vertex w rows)
+    held_s = np.setdiff1d(np.arange(s.nv), s.free)
+    held_a = np.setdiff1d(np.arange(a.nv), a.free)
+    r_s = -(s.K @ st["ds"])[held_s].sum()
+    r_a = -(a.K @ st["da"])[held_a].sum()
+    assert r_s == pytest.approx(-0.5 * f_lip, rel=1e-6)
+    assert r_a == pytest.approx(-0.5 * f_lip, rel=1e-6)
+    assert st["h_m"] < 2 * 0.69e-3
+
+
+def test_shell_reed_static_limit_and_pumping(pair):
+    """ShellReed under a held dp settles on the linearised static state (Pair.solve's within the
+    linearisation, small dp, no contact); its pumped volume's compliance is the static volume
+    change per pascal; at rest its area is Pair's."""
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    sr = ShellReed(pair, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12)
+    assert sr.area_rest == pytest.approx(sr.rest["slit_area_m2"], rel=1e-9)
+    dp = 200.0
+    fp = pair.sym.pressure_load()
+    ref = pair.solve(dp * fp, [(lip, z)], sr.rest)
+    vol = 0.0
+    for _ in range(3000):
+        area, u = sr.step(dp)
+        vol -= u * sr.dt
+    assert area == pytest.approx(ref["slit_area_m2"], rel=2e-3)
+    v_static = float(pair.sym.volume_functional @ (ref["ds"] - sr.rest["ds"]))
+    # the volume feels the cushion's patch, linearised here (Pair.solve's is unilateral): ~1 %
+    assert vol == pytest.approx(v_static, rel=2e-2)
+    assert sr.vol_compliance_m3_pa * dp == pytest.approx(vol, rel=1e-3)
+    assert sr.lip_margin() == 0.0

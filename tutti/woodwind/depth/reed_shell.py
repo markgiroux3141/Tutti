@@ -18,6 +18,13 @@ outline (x = xi, y = eta b(xi)), each quad split in two with alternating diagona
 blades' edges bear on each other on the mid-plane; rotation and in-plane slip free; ``rails_hold``:
 v = 0 there too); the tip free.
 
+The two blades' motion splits into the symmetric part (the blades mirror each other: the slit
+opens and closes; the rails stay on the mid-plane) and the antisymmetric part (``anti``: both
+blades move the same way, the assembly bends; Grothe 2014 Fig. 4.19 (a)'s shift). In the latter
+the rails' w is free; ``rails_tie``: the blades' edges don't slip on each other (u = v = 0 at the
+rails, an odd in-plane field on a tied seam), else they slip freely. The contact acts on the
+symmetric part alone (the gap is twice its rest half plus the symmetric w).
+
 Outputs are linear functionals of the dof vector: the tip's slit area (both blades), the volume the
 blades sweep, w at the tip's centre. SI throughout."""
 
@@ -123,6 +130,9 @@ class Blade:
     thick_scale: float = 1.0
     reeds: tuple[int, ...] | None = None
     thick_const_m: float = 0.0  # > 0: a uniform thickness in place of Ewell's (tests)
+    # > 0: the rise linear from a_tip_m at this slope (Grothe 2014 p. 62's reed: the channel's
+    # height linear from the tip to the first wire) in place of Ewell's aperture profile
+    rise_slope: float = 0.0
 
     @cached_property
     def ewell(self) -> dict:
@@ -133,6 +143,8 @@ class Blade:
 
     def rise(self, x: np.ndarray) -> np.ndarray:
         """a(x), the inner face's height above the mid-plane on the centre line."""
+        if self.rise_slope > 0:
+            return self.a_tip_m + self.rise_slope * np.asarray(x, float)
         e = self.ewell
         half = 0.5 * e["ap_m"]
         # the tip: extrapolated linearly from the first two stations
@@ -174,6 +186,18 @@ class Blade:
         return 8 * float(self.rise(0.0)) * float(self.half_width(0.0)) / 3
 
 
+@dataclasses.dataclass(frozen=True)
+class Lip:
+    """A lip on one blade: a cylinder across the blade (its axis along y at ``x_l_m`` from the
+    tip, radius ``radius_m``) over a Winkler cushion of modulus ``k_pa_m`` (pressure per
+    compression). ``side`` +1: the lower blade (w_L = w_sym + w_anti), -1: the upper one."""
+
+    x_l_m: float
+    radius_m: float
+    k_pa_m: float
+    side: int = 1
+
+
 @dataclasses.dataclass
 class Shell:
     """The blade meshed and assembled. ``nx`` x ``ny`` vertices (ny odd: a centre line)."""
@@ -184,6 +208,8 @@ class Shell:
     rails_hold: bool = False
     flat: bool = False  # the rest shape flat (a plate; tests)
     fixed_edges: tuple[str, ...] = ("wire", "rails")
+    anti: bool = False  # the antisymmetric part (both blades moving together)
+    rails_tie: bool = True  # anti: the seams don't slip
 
     def __post_init__(self):
         self._mesh()
@@ -292,8 +318,9 @@ class Shell:
     def _assemble(self):
         bl = self.blade
         Q = bl.q_matrix()
-        rows, cols, kv, mv = [], [], [], []
+        rows, cols, kv, mv, kb = [], [], [], [], []
         self._elem = []
+        gp_dof, gp_b, gp_g, gp_c = [], [], [], []  # the membrane's Gauss points (nonlinear)
         for t, tri in enumerate(self.tris):
             te = self.tri_e[t]
             C, c0, h, area = self._morley(tri, te)
@@ -318,6 +345,9 @@ class Shell:
             K = np.zeros((18, 18))
             M = np.zeros((18, 18))
             K[:6, :6] = area * Bk.T @ (tc**3 / 12 * Q) @ Bk
+            kb.append(K.ravel().copy())
+            loc = np.concatenate([tri, self.nv + te])
+            dof = np.concatenate([loc, self.n1 + loc, 2 * self.n1 + loc])
             for Lg, wg in zip(*_G3, strict=True):
                 x, y = Lg @ p
                 tg = float(bl.thickness(x, y)[0])
@@ -332,6 +362,12 @@ class Shell:
                 B[1, 12:18] = dN[:, 1]
                 B[2, 12:18] = dN[:, 0]
                 K += wg * area * B.T @ (tg * Q) @ B
+                gp_dof.append(dof)
+                gp_b.append(B)
+                Gf = np.zeros((2, 18))
+                Gf[:, :6] = G
+                gp_g.append(Gf)
+                gp_c.append(wg * area * tg)
             for Lg, wg in zip(*_G6, strict=True):
                 x, y = Lg @ p
                 tg = float(bl.thickness(x, y)[0])
@@ -341,8 +377,6 @@ class Shell:
                 M[:6, :6] += m * np.outer(Nw, Nw)
                 M[6:12, 6:12] += m * np.outer(N6, N6)
                 M[12:18, 12:18] += m * np.outer(N6, N6)
-            loc = np.concatenate([tri, self.nv + te])
-            dof = np.concatenate([loc, self.n1 + loc, 2 * self.n1 + loc])
             rr, cc = np.meshgrid(dof, dof, indexing="ij")
             rows.append(rr.ravel())
             cols.append(cc.ravel())
@@ -352,6 +386,16 @@ class Shell:
         r, c = np.concatenate(rows), np.concatenate(cols)
         self.K = sp.csr_matrix((np.concatenate(kv), (r, c)), shape=(self.ndof, self.ndof))
         self.M = sp.csr_matrix((np.concatenate(mv), (r, c)), shape=(self.ndof, self.ndof))
+        self.K_bend = sp.csr_matrix((np.concatenate(kb), (r, c)), shape=(self.ndof, self.ndof))
+        self._gp_dof = np.array(gp_dof)
+        self._gp_b = np.array(gp_b)
+        self._gp_g = np.array(gp_g)
+        self._gp_c = np.array(gp_c)
+        self._q = Q
+        self._gp_rc = (
+            np.repeat(self._gp_dof, 18, axis=1).ravel(),
+            np.tile(self._gp_dof, (1, 18)).ravel(),
+        )
         self._constraints()
 
     # -------------------------------------------------------- boundaries
@@ -370,7 +414,12 @@ class Shell:
             for off in (n1, 2 * n1):
                 fixed[off + np.flatnonzero(on_wire_v)] = True
                 fixed[off + nv + np.flatnonzero(on_wire_e)] = True
-        if "rails" in self.fixed_edges:
+        if "rails" in self.fixed_edges and self.anti:
+            if self.rails_tie:
+                for off in (n1, 2 * n1):
+                    fixed[off + np.flatnonzero(on_rail_v)] = True
+                    fixed[off + nv + np.flatnonzero(on_rail_e)] = True
+        elif "rails" in self.fixed_edges:
             fixed[np.flatnonzero(on_rail_v)] = True
             if self.rails_hold:
                 fixed[2 * n1 + np.flatnonzero(on_rail_v)] = True
@@ -400,6 +449,11 @@ class Shell:
                 Nw, _ = wbasis(x, y)
                 f[loc] -= wg * area * s * Nw
         return f
+
+    def load_area(self, f: np.ndarray) -> float:
+        """The area a pressure load built by ``pressure_load`` acts over (its weight's integral):
+        Morley's vertex functions sum to one, so the vertex entries of a unit load sum to -area."""
+        return -float(f[: self.nv].sum())
 
     @cached_property
     def area_functional(self) -> np.ndarray:
@@ -450,6 +504,21 @@ class Shell:
             else np.zeros(self.nv)
         )
 
+    @cached_property
+    def tip_row(self) -> np.ndarray:
+        """The tip's vertices, rail to rail."""
+        tip = np.flatnonzero(self.vx_i == 0)
+        return tip[np.argsort(self.pts[tip, 1])]
+
+    def tip_gap(self, d: np.ndarray) -> np.ndarray:
+        """The slit's height across the tip (both blades), at ``tip_row``."""
+        t = self.tip_row
+        return 2 * np.maximum(self.rest_gap_half[t] + d[t], 0.0)
+
+    def slit_area(self, d: np.ndarray) -> float:
+        """The slit's area at the tip (the gaps across it, trapezoid)."""
+        return float(np.trapezoid(self.tip_gap(d), self.pts[self.tip_row, 1]))
+
     def static_contact(
         self, f: np.ndarray, active: np.ndarray | None = None, max_iter: int = 60
     ) -> tuple[np.ndarray, np.ndarray]:
@@ -469,6 +538,138 @@ class Shell:
             rhs = f[keep] - self.K[keep][:, fixed_dofs] @ d[fixed_dofs]
             d[keep] = spla.spsolve(self.K[keep][:, keep].tocsc(), rhs)
             react = (self.K @ d - f)[: self.nv]  # > 0: the mid-plane pushes the blade outward
+            new = act.copy()
+            new[act & (react < 0)] = False
+            new[freev & ~act & (d[: self.nv] < floor - 1e-12)] = True
+            if np.array_equal(new, act):
+                return d, act
+            act = new
+        raise RuntimeError("the contact did not settle")
+
+    # ---------------------------------------------------------- the lip
+    @cached_property
+    def _w_gp(self) -> dict:
+        """The 6-point Gauss data of w over the blade: shape values, their w dofs, weights, places
+        and the outer face's rest height there."""
+        idx, nv, wt, xs, ys = [], [], [], [], []
+        for loc, wbasis, area, p in self._elem:
+            for Lg, wg in zip(*_G6, strict=True):
+                x, y = Lg @ p
+                nw, _ = wbasis(x, y)
+                idx.append(loc)
+                nv.append(nw)
+                wt.append(wg * area)
+                xs.append(x)
+                ys.append(y)
+        x, y = np.array(xs), np.array(ys)
+        bl = self.blade
+        z_out = (
+            np.zeros(x.size) if self.flat else bl.z_inner(x, y) + bl.thickness(x, y)
+        )  # the outer face (+ away from the mid-plane)
+        return {"idx": np.array(idx), "n": np.array(nv), "wt": np.array(wt), "x": x, "y": y,
+                "z_out": z_out}  # fmt: skip
+
+    def lip_terms(self, lip: Lip, z_lip: float, d: np.ndarray):
+        """A lip pressed on the blade's outer face: (load vector, its tangent, force N, contact
+        area m^2). The lip's surface is a cylinder across the blade (axis along y at x_l), its
+        lowest line at height ``z_lip`` (the blade's outward frame); its pressure is k_f times
+        its compression where it touches (a Winkler cushion), pushing the blade toward the
+        mid-plane. d: the blade's w (dofs; the motion it feels)."""
+        g = self._w_gp
+        w = np.einsum("gi,gi->g", g["n"], d[g["idx"]])
+        surf = z_lip + (g["x"] - lip.x_l_m) ** 2 / (2 * lip.radius_m)
+        c = g["z_out"] + w - surf
+        on = c > 0
+        p = lip.k_pa_m * np.where(on, c, 0.0)
+        f = np.zeros(self.ndof)
+        np.add.at(f, g["idx"], -(g["wt"] * p)[:, None] * g["n"])
+        kw = (lip.k_pa_m * g["wt"] * on)[:, None, None] * g["n"][:, :, None] * g["n"][:, None, :]
+        rr = np.repeat(g["idx"], 6, axis=1).ravel()
+        cc = np.tile(g["idx"], (1, 6)).ravel()
+        kt = sp.csr_matrix((kw.ravel(), (rr, cc)), shape=(self.ndof, self.ndof))
+        return f, kt, float(np.sum(g["wt"] * p)), float(np.sum(g["wt"] * on))
+
+    def lip_touch(self, lip: Lip) -> float:
+        """The lip's height where it first touches the blade at rest."""
+        g = self._w_gp
+        return float(np.max(g["z_out"] - (g["x"] - lip.x_l_m) ** 2 / (2 * lip.radius_m)))
+
+    # ------------------------------------------------- large deflection
+    # The shallow shell's von Karman (Marguerre) strains: eps = B_L d + 1/2 A(th) th, th = grad w,
+    # A(th) = [[w_x, 0], [0, w_y], [w_y, w_x]] (eps_x = u_x + z0_x w_x + w_x^2 / 2, ...), at the
+    # linear membrane's Gauss points; the bending stays linear (curvatures w_xx, w_yy, 2 w_xy).
+    # At d = 0 the tangent is K.
+    def _membrane(self, d: np.ndarray):
+        dl = d[self._gp_dof]  # (g, 18)
+        th = np.einsum("gij,gj->gi", self._gp_g, dl)  # (g, 2)
+        A = np.zeros((th.shape[0], 3, 2))
+        A[:, 0, 0] = th[:, 0]
+        A[:, 1, 1] = th[:, 1]
+        A[:, 2, 0] = th[:, 1]
+        A[:, 2, 1] = th[:, 0]
+        eps = np.einsum("gij,gj->gi", self._gp_b, dl) + 0.5 * np.einsum("gij,gj->gi", A, th)
+        nres = self._gp_c[:, None] * (eps @ self._q)  # (g, 3): t Q eps (Q symmetric)
+        return A, eps, nres
+
+    def energy(self, d: np.ndarray) -> float:
+        """The strain energy (J) at d, large deflection."""
+        _, eps, nres = self._membrane(d)
+        return 0.5 * float(np.sum(eps * nres)) + 0.5 * float(d @ (self.K_bend @ d))
+
+    def internal(self, d: np.ndarray, tangent: bool = True):
+        """The internal force (the energy's gradient) and its tangent stiffness at d."""
+        A, _, nres = self._membrane(d)
+        bd = self._gp_b + np.einsum("gik,gkj->gij", A, self._gp_g)  # (g, 3, 18)
+        fe = np.einsum("gij,gi->gj", bd, nres)
+        f = np.zeros(self.ndof)
+        np.add.at(f, self._gp_dof, fe)
+        f += self.K_bend @ d
+        if not tangent:
+            return f, None
+        qb = np.einsum("ij,gjk->gik", self._q, bd)
+        ke = self._gp_c[:, None, None] * np.einsum("gij,gik->gjk", bd, qb)
+        nm = np.empty((nres.shape[0], 2, 2))
+        nm[:, 0, 0], nm[:, 1, 1] = nres[:, 0], nres[:, 1]
+        nm[:, 0, 1] = nm[:, 1, 0] = nres[:, 2]
+        ke += np.einsum("gij,gik,gkl->gjl", self._gp_g, nm, self._gp_g)
+        kt = sp.csr_matrix((ke.ravel(), self._gp_rc), shape=(self.ndof, self.ndof))
+        return f, kt + self.K_bend
+
+    def static_nl(
+        self,
+        f: np.ndarray,
+        d0: np.ndarray | None = None,
+        active: np.ndarray | None = None,
+        contact: bool = True,
+        tol: float = 1e-9,
+        max_newton: int = 40,
+        max_sets: int = 60,
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """internal(d) = f with large deflection, the blades kept off the mid-plane (the active set
+        of ``static_contact``) when ``contact``; Newton from d0 (step the load from the last
+        solution). Returns d and the active set."""
+        floor = -self.rest_gap_half
+        freev = np.zeros(self.nv, bool)
+        freev[self.free[self.free < self.nv]] = True
+        act = np.zeros(self.nv, bool) if active is None else active.copy()
+        act &= freev
+        d = np.zeros(self.ndof) if d0 is None else d0.copy()
+        scale = max(float(np.linalg.norm(f)), 1e-30)
+        for _ in range(max_sets):
+            held = np.flatnonzero(act)
+            keep = np.setdiff1d(self.free, held)
+            d[held] = floor[held]
+            for _ in range(max_newton):
+                fi, kt = self.internal(d)
+                r = (fi - f)[keep]
+                if np.linalg.norm(r) < tol * scale:
+                    break
+                d[keep] -= spla.spsolve(kt[keep][:, keep].tocsc(), r)
+            else:
+                raise RuntimeError("Newton did not converge")
+            if not contact:
+                return d, act
+            react = (self.internal(d, tangent=False)[0] - f)[: self.nv]
             new = act.copy()
             new[act & (react < 0)] = False
             new[freev & ~act & (d[: self.nv] < floor - 1e-12)] = True
@@ -500,3 +701,99 @@ class Shell:
         om2 = (2 * math.pi * np.asarray(freqs_hz)) ** 2
         h = np.array([np.sum(a * b / (w2 * (1 + 1j * eta) - o)) for o in om2])
         return h + (static_all - static_modal)
+
+
+@dataclasses.dataclass
+class Pair:
+    """Both blades: the symmetric part (``sym``: the slit; contact on the mid-plane) and the
+    antisymmetric part (``anti``: the assembly's bending; linear), the same mesh. Coupled by the
+    lips, each on one blade: a lip's load f on the lower blade is f / 2 in each part (on the upper
+    blade, -f / 2 in the antisymmetric one), and it feels w_sym + side w_anti. Both parts linear
+    (the large-deflection terms change the lip's curves by ~1 %, reports/woodwind/bassoon/
+    deep_reed/README.md)."""
+
+    sym: Shell
+    anti: Shell
+
+    def solve(
+        self,
+        f_sym: np.ndarray,
+        lips: list[tuple[Lip, float]],
+        state: dict | None = None,
+        tol: float = 1e-10,
+        max_newton: int = 80,
+        max_sets: int = 60,
+    ) -> dict:
+        """The static state under a pressure load on both blades (``f_sym``, from
+        ``pressure_load``) and lips held at heights z (``(lip, z)``: the lip's lowest line in its
+        blade's outward frame). Semi-smooth Newton (the lips' contact) inside the active set of
+        the blades' contact. ``state``: a previous result to start from (step the load)."""
+        s, a = self.sym, self.anti
+        n = s.ndof
+        ds = np.zeros(n) if state is None else state["ds"].copy()
+        da = np.zeros(n) if state is None else state["da"].copy()
+        floor = -s.rest_gap_half
+        freev = np.zeros(s.nv, bool)
+        freev[s.free[s.free < s.nv]] = True
+        act = np.zeros(s.nv, bool) if state is None else state["act"].copy()
+        act &= freev
+
+        def terms(ds, da):
+            rs = s.K @ ds - f_sym
+            ra = a.K @ da
+            kss, kaa, ksa = s.K, a.K, sp.csr_matrix((n, n))
+            forces, areas = [], []
+            for lip, z in lips:
+                fl, kl, force, area = s.lip_terms(lip, z, ds + lip.side * da)
+                rs = rs - 0.5 * fl
+                ra = ra - 0.5 * lip.side * fl
+                kss = kss + 0.5 * kl
+                kaa = kaa + 0.5 * kl
+                ksa = ksa + 0.5 * lip.side * kl
+                forces.append(force)
+                areas.append(area)
+            return rs, ra, (kss, kaa, ksa), forces, areas
+
+        for _ in range(max_sets):
+            held = np.flatnonzero(act)
+            keep = np.concatenate([np.setdiff1d(s.free, held), n + a.free])
+            ds[held] = floor[held]
+            for _ in range(max_newton):
+                rs, ra, (kss, kaa, ksa), forces, _ = terms(ds, da)
+                r = np.concatenate([rs, ra])[keep]
+                scale = float(np.linalg.norm(f_sym)) + sum(forces) + 1e-3
+                rn = float(np.linalg.norm(r))
+                if rn < tol * scale:
+                    break
+                jac = sp.bmat([[kss, ksa], [ksa, kaa]]).tocsr()[keep][:, keep].tocsc()
+                step = spla.spsolve(jac, -r)
+                x = np.concatenate([ds, da])
+                for _ in range(12):  # backtracking on the residual (the lips' kinks)
+                    xt = x.copy()
+                    xt[keep] += step
+                    rs_t, ra_t = terms(xt[:n], xt[n:])[:2]
+                    if np.linalg.norm(np.concatenate([rs_t, ra_t])[keep]) < rn or step.max() == 0:
+                        break
+                    step = 0.5 * step
+                ds, da = xt[:n], xt[n:]
+            else:
+                raise RuntimeError("the lips' Newton did not converge")
+            rs, _, _, forces, areas = terms(ds, da)
+            react = rs[: s.nv]
+            new = act.copy()
+            new[act & (react < 0)] = False
+            new[freev & ~act & (ds[: s.nv] < floor - 1e-12)] = True
+            if np.array_equal(new, act):
+                tc = s.tip_centre
+                return {
+                    "ds": ds,
+                    "da": da,
+                    "act": act,
+                    "lip_n": forces,
+                    "lip_area_m2": areas,
+                    "h_m": 2 * (float(s.rest_gap_half[tc]) + float(ds[tc])),
+                    "shift_m": float(da[tc]),
+                    "slit_area_m2": s.slit_area(ds),
+                }
+            act = new
+        raise RuntimeError("the contact did not settle")
