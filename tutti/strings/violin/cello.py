@@ -353,7 +353,15 @@ def _spec_with(wolf: bd.Mode | tuple[bd.Mode, ...]) -> bd.BodySpec:
     )
 
 
-BODY_UNIT = 1
+# The statistical modes' draw (``body.unit_modes``: Rayleigh spacings, exponential mode shapes,
+# signed Gaussian areas; one cello among many). Draw 1 left a 13-14 dB hole in the radiativity at
+# 1.9-2 kHz and at 2.5 kHz (neighbours cancelling), heard as muffled (the user, 2026-12-08: "a
+# little muffled like we're missing some top end"); all three recordings found the model 4-8 dB
+# short there. Twelve draws, each with the radiation refitted to Philharmonia (Iowa and URMP held
+# out): draw 10 best on every check (Philharmonia 2.6 / 2.3 / 1.6 dB rms at pp / mf / ff, draw 1
+# 3.6 / 3.3 / 2.7; URMP 3.0, draw 1 3.8; 1.6-3.2 kHz within 2.2 dB of Philharmonia). design: chosen
+# among draws (CELLO_PLAN.md "The body and its radiation").
+BODY_UNIT = 10
 
 
 def _wolf_peak_hz(spec: bd.BodySpec) -> float:

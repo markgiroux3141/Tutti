@@ -88,9 +88,10 @@ built there and imported; the instruments are maintained only here.
   body fitted to Wofford 2018's two measured cellos, the bowed bridge force checked against his
   measured piezos (right); Iowa is bright at 1.5-3 kHz against the Philharmonia cello and URMP
   (which agree), so the radiation's top is fitted to Philharmonia, Iowa and URMP held out; the open
-  C's slow start fixed by Guettler's Z0 / f0 (`cello.ATTACK_STRING`). Next: the user's ear on
-  reports/strings/cello/body/listen/ (raw before / after), then the bridge's second mode (the
-  2-2.5 kHz dip). docs/strings/CELLO_PLAN.md "The body and its radiation", "Status".
+  C's slow start fixed by Guettler's Z0 / f0 (`cello.ATTACK_STRING`). The user: "a lot better",
+  a little muffled: a hole in the body's random high-mode draw at 2 kHz, now draw 10
+  (`BODY_UNIT`). Next: the user's ear on reports/strings/cello/body/listen/ (`_4_draw10_raw`) and
+  reports/strings/cello/pizz/listen/. docs/strings/CELLO_PLAN.md "The body and its radiation".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 

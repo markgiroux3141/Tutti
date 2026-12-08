@@ -2,21 +2,21 @@
  "source": "design: tuned by the bow (scripts/strings/cello_tuning.py): each open string bowed at mf (vel 0.5, seed 1, no wander or vibrato) until its Helmholtz period is at pitch, as a cellist tunes",
  "tension_factor": [
   1.00069,
-  1.00162,
+  1.00367,
   1.00425,
   1.01507
  ],
  "bowed_cents": [
   -0.3,
-  -0.7,
-  2.14,
+  1.07,
+  -0.51,
   1.44
  ],
  "free_cents": [
   0.67,
-  1.65,
+  3.49,
   3.72,
-  12.68
+  12.69
  ],
  "rounds": [
   {
@@ -36,8 +36,8 @@
    "free_cents": [
     0.08,
     0.18,
-    0.11,
-    0.07
+    0.1,
+    0.08
    ]
   },
   {
@@ -50,36 +50,36 @@
    ],
    "bowed_cents": [
     -0.3,
-    1.07,
+    -0.7,
     -0.51,
     -2.52
    ],
    "free_cents": [
     0.38,
     2.76,
-    3.22,
-    10.22
+    3.21,
+    10.23
    ]
   },
   {
    "round": 2,
    "factors": [
     1.00069,
-    1.00162,
+    1.00367,
     1.00425,
     1.01507
    ],
    "bowed_cents": [
     -0.3,
-    -0.7,
-    2.14,
+    1.07,
+    -0.51,
     1.44
    ],
    "free_cents": [
     0.67,
-    1.65,
+    3.49,
     3.72,
-    12.68
+    12.69
    ]
   }
  ]

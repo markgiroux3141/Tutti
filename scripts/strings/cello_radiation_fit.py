@@ -60,6 +60,12 @@ def phil_per_midi(dyn: str, midis: set[int]) -> dict[int, np.ndarray]:
     return out
 
 
+def bd_admittance(ce, f: np.ndarray) -> np.ndarray:
+    from tutti.strings.violin import body as bd
+
+    return bd.admittance(ce.body(), f)
+
+
 def main() -> None:
     import cello_reference_check as rc
     import cello_tone as ct
@@ -71,7 +77,13 @@ def main() -> None:
     ap.add_argument("--free", nargs="+", default=["air", "stat", "knee", "slope"])
     ap.add_argument("--fmin", type=float, default=150.0, help="the fit's lowest band (Hz)")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--bridge", nargs=2, type=float, metavar=("HZ", "Q"),
+                    help="a screen: the bridge's resonance set (the bowed forces kept), not written")  # fmt: skip
     a = ap.parse_args()
+    if a.bridge:
+        ce.BRIDGE_HZ, ce.BRIDGE_Q = a.bridge
+        ce.BODY = ce._spec(ce.WOLF_TRIM, ce.ELIMINATOR)
+        a.write = False
 
     have = ct.render(12, keyed=False)
     f = np.fft.rfftfreq(ct.NPER, 1 / en.FS_SIM)
@@ -145,9 +157,31 @@ def main() -> None:
            "bands_hz": ct.BANDS_HZ.round(1).tolist(), "urmp_db": urmp.round(2).tolist()}  # fmt: skip
     OUT.mkdir(parents=True, exist_ok=True)
     tag = "_".join(a.free) + f"_{a.fmin:.0f}"
+    if a.bridge:
+        tag += f"_bridge{a.bridge[0]:.0f}_q{a.bridge[1]:g}"
     (OUT / f"radiation_fit_{tag}.json").write_text(json.dumps(rec, indent=1) + "\n",
                                                    encoding="utf-8", newline="\n")  # fmt: skip
-    print("free", a.free)
+    print("free", a.free, "bridge", ce.BRIDGE_HZ, ce.BRIDGE_Q)
+    import cello_body_check as bc
+
+    w = bc.wofford()
+    fw = w["mob_a"][0]
+    fc = ct.BANDS_HZ
+    sel = (fc >= 78) & (fc <= 4000)
+    mob = bc.bands(fw, np.abs(bd_admittance(ce, fw)), fc)
+    wa, wb = bc.bands(*w["mob_a"], fc), bc.bands(*w["mob_b"], fc)
+    wm = 10 * np.log10(0.5 * (10 ** (wa / 10) + 10 ** (wb / 10)))
+    print(
+        "mobility rms off Wofford's mean",
+        round(float(np.sqrt(np.nanmean((mob - wm)[sel] ** 2))), 2),
+    )
+    hi_b = (fc > 1500) & (fc < 3500)
+    for d in ct.VEL:
+        v = rec["judge_after"][d]
+        dd = np.array(v["model_phil_db"]) - np.array(v["philharmonia_db"])
+        dd = dd - dd[band].mean()
+        print(d, "model - Philharmonia", dict(zip(fc[hi_b].round().astype(int).tolist(),
+                                                     dd[hi_b].round(1).tolist(), strict=True)))  # fmt: skip
     print("before", rec["before"])
     print("after ", rec["after"])
     for k in ("judge_before", "judge_after"):

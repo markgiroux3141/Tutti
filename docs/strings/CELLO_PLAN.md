@@ -608,8 +608,24 @@ is fitted too, from 90 Hz (`--free air stat knee slope --fmin 90 --write`): `air
 config/strings/cello/radiation.json; whole-range rms off Philharmonia 3.4 / 5.5 / 5.7 dB, off Iowa
 11.0 / 9.5 / 9.0 (Iowa off Philharmonia: 8.4 / 7.3 / 6.9).
 
-All three recordings still find the model 4-8 dB short at 2-2.5 kHz: the cello bridge's second
-in-plane mode (Zhang 2016, in the sources) isn't modelled: next.
+**The muffle (2026-12-08).** The user on the raw after takes: "a lot better, but ... a little
+muffled like we're missing some top end". All three recordings found the model 4-8 dB short at
+2-2.5 kHz. Not the bridge: its resonance swept over Zhang 2016's in-situ range (1200-1500 Hz, three
+cellos; ours fitted at 1093 Hz) moves the 2 kHz residual -8 -> -6 dB at best and worsens the
+mobility (`cello_radiation_fit.py --bridge HZ Q`). It was the body's radiativity: holes of 13-14 dB
+at 1.9-2 kHz and 2.5 kHz, neighbouring statistical modes (signed random areas) cancelling. Averaging
+over directions (the modes summed in power) fills ~2 dB of it; the rest is the draw. Twelve draws
+(`body.unit_modes`), each with the radiation refitted: draw 10 best on every check (Philharmonia 2.6 /
+2.3 / 1.6 dB rms, draw 1 3.6 / 3.3 / 2.7; URMP held out 3.0, draw 1 3.8). `BODY_UNIT` 10, retuned
+(bowed within 1.5 c), the tone set re-rendered (100 % Helmholtz), the radiation refitted (air 0.14,
+stat 19.1, knee 8.3 kHz, slope -1.04): 1.6-3.2 kHz within 2.5 dB of Philharmonia at each dynamic,
+whole-range 2.6 / 4.9 / 5.1 dB rms, mobility 3.6 dB off Wofford's cellos. Against the approved take
+the 2-2.5 kHz bands went -8..-10 -> -2..-5 dB; 150-400 Hz still ~10 dB heavier (Philharmonia's
+balance, not Iowa's): the next lever if the ear still hears it dull.
+
+**Pizzicato for the ear** (`cello_pizz_listen.py`, reports/strings/cello/pizz/listen/): invented
+phrases beside the Philharmonia cellist's pizzicato phrases and Iowa's; the model's plucks measure
+dark at the top (open strings 10-16 dB under above 2.5 kHz).
 
 **The open C's start** (the user: "a bit slow to speak"; `cello_open_c_probe.py`): it started in
 multiple slipping for 0.35-0.41 s (the others settle in 0.05-0.08 s). Guettler's attack asks a force
@@ -641,8 +657,8 @@ a little rich); Iowa found bright at 1.5-3 kHz against two more recordings (Phil
 radiation's top and A0's level fitted to Philharmonia with Iowa and URMP held out; the open C's start fixed by a
 gentler attack on the C (Guettler's Z0 / f0). The tone set 100 % Helmholtz at pp / mf / ff; 36 of 36
 tests (cello 27, Rust 9). **Next:** the user's ear on reports/strings/cello/body/listen/ (raw before / after, the
-approved take as reference); then the bridge's second mode (Zhang 2016: the 2-2.5 kHz dip all three
-recordings find), pizzicato against Philharmonia's, pp's open C. What follows is session 7's first
+approved take as reference); the draw-10 body (`_4_draw10_raw`, the muffle) and the pizzicato
+(reports/strings/cello/pizz/listen/); then the low mids if still dull, the pluck refit, pp's open C. What follows is session 7's first
 half.
 
 **2026-12-07, session 7.** The outside opinion

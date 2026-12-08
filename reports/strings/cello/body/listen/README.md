@@ -1,27 +1,22 @@
 # The body and its radiation, raw (session 7, second half, 2026-12-08)
 
 The physics instead of the approved take's EQ curve (docs/strings/CELLO_PLAN.md "The body and its
-radiation"). No curve on 1 or 2. Each phrase three times, -20 LUFS, seed 7, dry:
+radiation"). No curve on 1, 2 or 4. -20 LUFS, seed 7, dry:
 
-- `_1_before_raw`: session 7's bowing commit (2cc3f03): the body from the sources' peaks, the radiation
-  fitted to Iowa. This is the "considerably rougher" raw version.
-- `_2_after_raw`: now. The body fitted to two measured cellos (Wofford 2018), the radiation's top and
-  A0's level fitted to the Philharmonia cello (Iowa and URMP held out, Iowa found bright at 1.5-3 kHz),
-  the C string's gentler attack (the open C was slow to speak).
-- `_3_approved`: the reference you approved: the before take through the fixed curve.
+- `_1_before_raw`: session 7's bowing commit (2cc3f03), the radiation fitted to Iowa: the
+  "considerably rougher" version.
+- `_2_after_raw`: 84716fc: the body fitted to two measured cellos, the radiation fitted to the
+  Philharmonia cello, the C's gentler attack. Heard: "a lot better ... a little muffled like we're
+  missing some top end".
+- `_3_approved`: the reference you approved (the before take through the fixed curve).
+- `_4_draw10_raw`: now. The muffle traced to a hole in the body's radiation at 1.9-2.5 kHz (13-14 dB,
+  neighbouring high modes cancelling in the random draw of the body's fine detail): another draw
+  (10 of 12 screened, the best match to Philharmonia and to URMP, held out), retuned, the radiation
+  refitted. Against 3: 2-2.5 kHz -2 to -5 dB (2 was -8 to -10).
 
-| file | what to listen for |
-|---|---|
-| `bach_*` | the balance: does 2 sound like a cello without a curve; is it closer to 3 than 1 is |
-| `scale_c_*` | the C string's notes at the bottom: boom or thin |
-| `legato_tenor_*` | the D and A: the upper register's air (2 has more above 3 kHz than 3, less at 2-2.5 kHz) |
-| `open_strings_*` | the first note, the open C: it settled in 0.4 s before, 0.12 s now |
-| `swell_g2_*` | the open G pp -> ff -> pp |
-
-Known, measured, not yet fixed: 2 is 4-8 dB short at 2-2.5 kHz against all three recordings (the
-bridge's second mode, next); pp's open C from rest is still slow.
-
-The questions: is 2 better than 1; how far from 3 is it, and where (dull, boomy, nasal, harsh).
+The question: is 4 less muffled than 2? If it still sounds dull, the next lever is the low mids:
+4 carries ~10 dB more at 150-400 Hz than 3. That matches Philharmonia (the fit's target) but not
+Iowa (whose balance the approved curve carried).
 
 Regenerate: `fable_cello_onsets.py v0 --take <take> --conds defaults --wav defaults --seeds 7 --redo`
-for each take, then `scripts/strings/cello_body_listen.py`.
+for each take, then `scripts/strings/cello_body_listen.py` (2 is kept as written when current).
