@@ -72,6 +72,7 @@ are Fable's answers.
   instrument is played; [mockups](orchestration/mockups/index.html).
 - [VIOLIN_COMPOSER.md](orchestration/VIOLIN_COMPOSER.md): the violin composer (places, double
   stops, slides, crossings, techniques per note); [mockups](orchestration/mockups/violin/index.html).
+- [COMPOSER_SCOPE.md](orchestration/COMPOSER_SCOPE.md): the same composer for every family (scope only).
 - [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
 - [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
 

@@ -105,6 +105,7 @@ for strings.
 - **Measured limits.** Shift and crossing times, stroke speed windows, stretch tolerances and the
   double stops' difficulty come from the model's renders and players (the technique chart, OR5),
   not hand-set numbers.
+- **The other families:** scoped in [COMPOSER_SCOPE.md](COMPOSER_SCOPE.md).
 - **Every bowed string from the same model.** Viola, cello and bass change the open strings and
   the hand's frame (the cello's first position spans a minor third, extensions and the thumb
   position: BOWED_STRINGS_PLAN.md); the four views carry over.
