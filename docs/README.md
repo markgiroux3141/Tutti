@@ -70,6 +70,8 @@ are Fable's answers.
 
 - [ORCHESTRATION_PLAN.md](orchestration/ORCHESTRATION_PLAN.md): scores that say how an
   instrument is played; [mockups](orchestration/mockups/index.html).
+- [VIOLIN_COMPOSER.md](orchestration/VIOLIN_COMPOSER.md): the violin composer (places, double
+  stops, slides, crossings, techniques per note); [mockups](orchestration/mockups/violin/index.html).
 - [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
 - [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
 

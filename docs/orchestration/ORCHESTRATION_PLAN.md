@@ -162,6 +162,10 @@ renderer; mock data, nothing measured). Each tests one choice:
    every note (dynamic range per note; works / rough / doesn't speak / not built). It doubles as
    the instrument's regression test, and the player's checks read the same table.
 
+**Second round (2026-12-08), the violin in depth:** [VIOLIN_COMPOSER.md](VIOLIN_COMPOSER.md), four live
+mockups (the fingerboard explorer, string lanes, the note card, the playable grid) computed from the
+violin's finger table and a planner like `fingering.plan`.
+
 ## Milestones
 
 ### OR0. The model and the vocabulary

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violin composer 3: everything this note can do</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="violin.css">
+<style>
+.main { flex: 1; overflow: auto; background: var(--deep); padding: 12px 16px 24px; }
+.cards { columns: 3 400px; column-gap: 12px; margin-top: 12px; }
+.card { break-inside: avoid; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+.card h3 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 6px 6px; border-radius: 4px; cursor: pointer; align-items: center; }
+.item:hover { background: #1b1f24; }
+.item.on { background: #221d14; box-shadow: inset 2px 0 0 var(--accent); }
+.item.dis { opacity: .45; cursor: default; }
+.item .t { font-size: 13px; }
+.item .d { grid-column: 1 / -1; font-size: 11px; color: var(--mute); }
+.ivgrid { display: grid; grid-template-columns: 52px repeat(9, 1fr); gap: 3px; font-size: 11px; }
+.ivgrid .hd { color: var(--mute); text-align: center; padding: 3px 0; }
+.ivgrid .rh { color: var(--mute); padding-top: 4px; }
+.ivgrid .cell { min-height: 30px; background: #121519; border-radius: 3px; display: flex; flex-direction: column; gap: 2px; padding: 3px; align-items: stretch; }
+.pn { font-size: 11px; border-radius: 3px; padding: 1px 3px; text-align: center; cursor: pointer; border: 1px solid transparent; }
+.pn.easy { background: rgba(95,192,134,.14); color: var(--easy); }
+.pn.moderate { background: rgba(224,184,79,.14); color: var(--moderate); }
+.pn.hard { background: rgba(224,100,90,.12); color: var(--hard); }
+.pn.on { border-color: var(--accent); }
+.strrow { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; padding: 5px 0; border-bottom: 1px solid #1f2328; }
+.strrow:last-child { border-bottom: 0; }
+.sn { font-family: var(--mono); font-weight: 700; font-size: 12px; text-align: center; border-radius: 3px; color: #0f1114; padding: 1px 0; }
+.chordrow { display: grid; grid-template-columns: 1fr auto; padding: 6px 6px; border-radius: 4px; cursor: pointer; }
+.chordrow:hover { background: #1b1f24; }
+.chordrow .pill { align-self: center; }
+.chordrow.on { background: #221d14; box-shadow: inset 2px 0 0 var(--accent); }
+.voicing { display: flex; gap: 4px; margin-top: 3px; }
+.vn { font-family: var(--mono); font-size: 11px; padding: 0 5px; border-radius: 3px; color: #0f1114; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <span class="brand">tutti</span>
+    <button class="tab">Play</button><button class="tab">Room</button><button class="tab on">Score</button>
+    <span class="spacer"></span><a class="lbl" href="index.html">← all violin mockups</a>
+  </div>
+  <div class="toolbar">
+    <div class="title"><b>Violin I · the note card</b><span>Mockup 3 of 4: select a note, see everything a violinist can do with it here</span></div>
+    <span class="lbl">Key</span><button class="btn">D major ▾</button>
+    <span class="lbl">♩ = 84</span>
+    <span class="lbl">Show</span>
+    <div class="seg" id="show"><button data-v="all" class="on">Everything</button><button data-v="built">Only what Tutti plays today</button></div>
+    <span class="spacer"></span>
+    <span class="mockbadge">mockup · computed from the model's finger table; status from score.py's marks</span>
+    <button class="btn">Audition</button><button class="btn primary">Render</button>
+  </div>
+  <div class="main">
+    <div class="panel" style="padding:8px 12px 0">
+      <div style="display:flex;justify-content:space-between"><h3>The part</h3><span class="hint">click a note · marks you add appear above it</span></div>
+      <svg id="staff" width="100%" height="178"></svg>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script src="violin_core.js"></script>
+<script>
+const KEY = [2, 4, 6, 7, 9, 11, 1]; // D major
+const TEMPO = 84;
+const SRC = [['A4', 'q'], ['D5', '8', 0], ['E5', '8', 0], ['F#5', 'q'], ['A5', 'q'], ['G5', '8', 1], ['F#5', '8', 1], ['E5', '8', 1], ['D5', '8', 1], ['E5', 'h']];
+const BEATS = { q: 1, '8': 0.5, h: 2, '16': 0.25 };
+const N = SRC.map(([n, dur, beam]) => ({ n, m: VN.midi(n), dur, beam, marks: new Set(), dyad: null, chord: null, pin: null }));
+let sel = 3, showMode = 'all', chordN = 3, inKey = true;
+let PLAN = [];
+const $ = (id) => document.getElementById(id);
+const tip = $('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+const pill = (st) => `<span class="pill ${st === 'built' ? 'built' : st === 'partial' ? 'partial' : 'notbuilt'}">${st === 'built' ? 'Tutti plays it' : st === 'partial' ? 'partly' : 'not built'}</span>`;
+
+const MARK_ABBR = { tr1: 'tr♮', tr2: 'tr', spicc: 'spicc.', mart: 'mart.', '.': '·', trem: '≡', tr: 'tr', ftrem: 'ftr', harm: '○', aharm: '◇', pont: 'pont.', tasto: 'tasto', flaut: 'flaut.', z: 'pizz.', '+': '+', ric: 'ric.', sord: 'sord.', legno: 'c.l.', snap: 'snap', vib0: 'n.v.', vibw: 'vib+', port: 'port.', sulG: 'sul G', sulD: 'sul D', sulA: 'sul A', sulE: 'sul E', '>': '>', t: '–', colle: 'collé', saut: 'saut.', gliss: 'gliss.', bridge: 'bridge', sordP: 'pract.' };
+
+function drawStaff() {
+  PLAN = VN.plan(N.map((x) => ({ m: x.m, pin: x.pin })));
+  const svg = $('staff'); const W = svg.clientWidth || 1400;
+  let x = 120; const xs = []; let beat = 0; const bars = [];
+  N.forEach((nt) => { xs.push(x); x += BEATS[nt.dur] * 120; beat += BEATS[nt.dur]; if (beat % 4 === 0) { bars.push(x - 40); x += 10; } });
+  const notes = N.map((nt, i) => {
+    let names = [nt.n];
+    if (nt.dyad) names = [nt.n, VN.name(nt.dyad)];
+    if (nt.chord) names = nt.chord.map((m) => VN.name(m));
+    names = [...new Set(names)].sort((a, b) => VN.midi(a) - VN.midi(b));
+    const above = [...nt.marks].map((k) => MARK_ABBR[k] || k).join(' ');
+    return { x: xs[i], names, dur: nt.dur, beam: nt.beam, id: i, cls: i === sel ? 'sel' : '', above: above || '', below: PLAN[i].f === 0 ? '0' : PLAN[i].f + VN.SNAME[PLAN[i].s] };
+  });
+  svg.innerHTML = VN.staff(notes, { width: W, ls: 10, top: 70, bars: [...bars.slice(0, -1), W - 2], time: '4/4' });
+  svg.querySelectorAll('.st-note').forEach((g) => g.addEventListener('click', () => { sel = +g.dataset.id; render(); }));
+  svg.querySelectorAll('.st-above').forEach((t) => (t.style.fill = 'var(--accent)'));
+}
+
+function card(title, right, body) { return `<div class="card"><h3>${title}<span>${right || ''}</span></h3>${body}</div>`; }
+function item(key, title, desc, status, opts = {}) {
+  if (showMode === 'built' && status === 'not built') return '';
+  const on = N[sel].marks.has(key);
+  return `<div class="item ${on ? 'on' : ''} ${opts.dis ? 'dis' : ''}" ${opts.dis ? '' : `data-mark="${key}"`}><span class="t">${title}</span>${pill(status)}<span class="d">${desc}</span></div>`;
+}
+
+function render() {
+  drawStaff();
+  const nt = N[sel], p = PLAN[sel];
+  const sec = 60 / TEMPO * BEATS[nt.dur];
+  const rate = 1 / sec;
+  const prev = sel ? PLAN[sel - 1] : null, next = sel + 1 < N.length ? PLAN[sel + 1] : null;
+  let out = '';
+
+  // where it lives
+  {
+    const chips = VN.chips(nt.m);
+    const COLOUR = ['dark and rich (sul G)', 'warm, a little veiled', 'clear, singing', 'brilliant, carrying'];
+    let b = `<div class="hint" style="margin-bottom:6px">Played now on the <b style="color:${VN.SCOL[p.s]}">${VN.SNAME[p.s]}</b> string, ${p.f ? `finger ${p.f} in ${VN.posName(p.hand)}` : 'open'} (the player's plan). Choose another place, or mark the string for a passage.</div>`;
+    for (let s = 3; s >= 0; s--) {
+      const cs = chips.filter((c) => c.s === s);
+      b += `<div class="strrow"><span class="sn" style="background:${VN.SCOL[s]}">${VN.SNAME[s]}</span><div><div style="display:flex;gap:5px;flex-wrap:wrap">`;
+      if (!cs.length) b += `<span class="chip off">${nt.m < VN.OPEN[s] ? 'below this string' : nt.m - VN.OPEN[s] <= VN.MAX_OFF ? `above position ${VN.posName(VN.MAX_BASE)}` : 'off the fingerboard'}</span>`;
+      for (const c of cs) b += `<button class="chip ${c.s === p.s && c.f === p.f ? 'on' : ''}" data-pin="${c.s},${c.f}">${c.f ? `${c.f} · ${VN.posName(c.b)}` : 'open'}</button>`;
+      b += `</div>${cs.length ? `<div class="hint" style="margin-top:3px">${COLOUR[s]}${cs.length && s !== p.s ? '' : ''}</div>` : ''}</div></div>`;
+    }
+    b += item(`sul${VN.SNAME[p.s]}`, `Mark "sul ${VN.SNAME[p.s]}"`, 'keep the passage on this string: the player shifts rather than crosses (score.py sul:G)', 'built');
+    out += card('Where it lives', `<span class="lbl">${chips.length} places</span>`, b);
+  }
+
+  // double stops: the interval matrix
+  {
+    const ds = VN.doubleStops({ s: p.s, d: p.d, f: null });
+    const cols = [[2, '2nd'], [3, '3rd'], [4, '4th'], [5, '5th'], [6, '6th'], [7, '7th'], [8, '8ve'], [9, '9th'], [10, '10th']];
+    const GEN = [1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 11, 12];
+    let b = `<div class="hint" style="margin-bottom:6px">Every note that can sound with ${VN.pretty(nt.n)} while it stays on the ${VN.SNAME[p.s]} string (a neighbouring string, one hand). Colour: how hard. Click to write it.</div><div class="ivgrid"><span></span>`;
+    for (const [, h] of cols) b += `<span class="hd">${h}</span>`;
+    for (const above of [true, false]) {
+      b += `<span class="rh">${above ? 'above ↑' : 'below ↓'}</span>`;
+      for (const [g] of cols) {
+        const here = ds.filter((r) => r.above === above && GEN[r.iv] === g);
+        b += `<div class="cell">${here.map((r) => `<span class="pn ${r.grade} ${nt.dyad === r.m ? 'on' : ''}" data-dyad="${r.m}" data-tip="${VN.pretty(nt.n)} + <b>${VN.pretty(VN.name(r.m))}</b>: ${r.ivName}<br>${VN.SNAME[r.t]} string, fingers ${r.fSel}/${r.fPart}${r.fSel && r.fPart ? ' in ' + VN.posName(r.b) : ''}<br>${r.grade}${r.fifth ? ' · one finger across two strings' : ''}${r.ext ? ' · a stretch' : ''}${r.open ? ' · an open string' : ''}">${VN.pretty(VN.name(r.m))}</span>`).join('')}</div>`;
+      }
+    }
+    b += `</div>`;
+    out += card('Double stops', pill('built'), b);
+  }
+
+  // chords
+  {
+    let cs = VN.chordsWith(nt.m, chordN);
+    if (inKey) cs = cs.filter((c) => c.ms.every((m) => KEY.includes(m % 12)));
+    cs = cs.slice(0, 9);
+    let b = `<div style="display:flex;gap:8px;margin-bottom:6px"><div class="seg" id="cn"><button data-v="3" class="${chordN === 3 ? 'on' : ''}">3 notes</button><button data-v="4" class="${chordN === 4 ? 'on' : ''}">4 notes</button></div>
+      <div class="seg" id="ck"><button data-v="1" class="${inKey ? 'on' : ''}">In D major</button><button data-v="0" class="${!inKey ? 'on' : ''}">Any</button></div></div>`;
+    b += `<div class="hint" style="margin-bottom:4px">${chordN === 3 ? 'Three strings: sounded together for a moment at forte with weight, or broken 2 + 1.' : 'Four strings: always broken, 2 + 2 or rolled from the bottom (player.ROLL_S).'}</div>`;
+    for (const c of cs) {
+      const on = nt.chord && nt.chord.join() === c.ms.join();
+      b += `<div class="chordrow ${on ? 'on' : ''}" data-chord="${c.ms.join(',')}"><div><b>${c.root.replace('#', '♯')} ${c.type}</b>${c.bassIsRoot ? '' : ' <span class="muted">(inversion)</span>'}<div class="voicing">${c.ms.map((m, k) => `<span class="vn" style="background:${VN.SCOL[c.strs[k]]}">${VN.pretty(VN.name(m))} ${c.fingers[k]}</span>`).join('')}${c.b != null ? `<span class="muted" style="font-size:11px;margin-left:4px">${VN.posName(c.b)}</span>` : ''}</div></div><span class="pill ${c.grade}">${c.grade}</span></div>`;
+    }
+    if (!cs.length) b += `<div class="hint">No ${chordN}-note chord${inKey ? ' in the key' : ''} holds this note.</div>`;
+    out += card('Chords with this note', pill('built'), b);
+  }
+
+  // harmonics
+  {
+    const h = VN.harmonics(nt.m);
+    let b = `<div class="hint" style="margin-bottom:4px">${VN.pretty(nt.n)} as a harmonic: glassy, no vibrato.</div>`;
+    for (const x of h.nat) for (const nd of x.nodes) b += item('harm', `Natural, ${VN.SNAME[x.s]} string: touch ${VN.pretty(nd.touchName)}`, `partial ${x.n}, the node at ${nd.k}/${x.n} of the string${x.centsOff ? ` · sounds ${x.centsOff > 0 ? '+' : ''}${x.centsOff} cents from equal temperament` : ''}${x.built ? '' : ' · the model speaks partials up to 6 (player.HARMONIC_MAX_N)'}`, x.built ? 'built' : 'not built');
+    for (const a of h.art) b += item(a.n === 4 ? 'aharm' : 'aharmX', `Artificial: stop ${VN.pretty(a.stopName)}, ${a.label} (${VN.pretty(a.touchName)})`, `${VN.SNAME[a.s]} string, finger ${a.f} down, ${a.n === 4 ? '4th' : a.n === 3 ? '3rd or 4th' : '4th'} finger touching${a.hard ? ' · a stretch' : ''}`, a.built ? 'built' : 'not built');
+    if (!h.nat.length && !h.art.length) b += `<div class="hint">No harmonic sounds ${VN.pretty(nt.n)} on this violin.</div>`;
+    out += card('Harmonics', '', b);
+  }
+
+  // ornaments and the left hand
+  {
+    let b = '';
+    for (const t of VN.trills({ ...p })) {
+      const inK = KEY.includes(t.aux % 12);
+      b += item(`tr${t.step}`, `Trill to ${VN.pretty(VN.name(t.aux))} (${t.step === 1 ? 'half' : 'whole'} step)${inK ? '' : ' <span class="muted">· chromatic</span>'}`, t.finger ? `fingers ${t.note} at ${Math.round(12.7)} a second (player.TRILL_RATE); the ending is a field: turn, none, anticipated` : t.note, t.finger ? 'built' : 'partial', { dis: !t.finger });
+    }
+    const ft = [3, 4, 5, 7, 8, 9, 12].map((k) => nt.m + k).filter((m) => m - VN.OPEN[p.s] <= VN.MAX_OFF);
+    b += item('ftrem', `Fingered tremolo with ${ft.slice(0, 3).map((m) => VN.pretty(VN.name(m))).join(', ')} …`, 'two notes a third or more apart, alternated by the left hand on one bow (score.py ftrem)', 'built');
+    if (p.f === 0) b += item('vib0', 'No vibrato: this is an open string', `to vibrate, take it on the ${VN.SNAME[p.s - 1] || '—'} string with the 4th finger`, 'built', { dis: true });
+    else {
+      b += item('vibw', 'Vibrato: width, speed, when it starts', 'the player\'s habit by default (vibrato_rules.py); override per note or as a span', 'built');
+      b += item('vib0', 'Senza vibrato', 'a pure, still tone', 'built');
+    }
+    b += item('port', `Slide into it from ${prev ? VN.pretty(N[sel - 1].n) : '—'}`, prev ? (VN.connection(prev, p).canSlide ? 'a shift on one string is already planned here: the slide is heard' : 'the player re-fingers so it arrives by a shift on one string (fingering.py FORCE_SLIDE)') : 'the first note', 'built', { dis: !prev });
+    b += item('gliss', 'Glissando (the whole interval, timed)', 'a written slide over a set time, through every pitch', 'partial');
+    b += item('+', 'Left-hand pizzicato', p.f === 0 || (prev && prev.s === p.s) ? 'a finger plucks the string (player.LH_PIZZ_FINGER)' : 'needs an open string or a finger behind on the same string', 'built');
+    b += item('qt', 'Quarter tones, inflections', 'a pitch off the tempered grid', 'not built');
+    out += card('The left hand', '', b);
+  }
+
+  // the bow
+  {
+    let b = `<div class="hint" style="margin-bottom:4px">This note lasts ${sec.toFixed(2)} s at ♩ = ${TEMPO} (${rate.toFixed(1)} notes a second if repeated). Strokes outside their speed are greyed.</div>`;
+    for (const s of VN.STROKES) {
+      const ok = rate >= s.min && rate <= s.max;
+      const why = ok ? (s.flag ? `score mark: ${s.flag}` : s.id === 'detache' ? 'the default stroke' : 'no score mark yet') : rate < s.min ? `needs ${s.min}+ notes a second` : `at most ${s.max} a second`;
+      const key = { spiccato: 'spicc', martele: 'mart', staccato: '.', tremolo: 'trem', ricochet: 'ric', colLegnoB: 'legno', colLegnoT: 'legno', sautille: 'saut', colle: 'colle' }[s.id] || s.id;
+      b += item(key, s.name, why, s.built, { dis: !ok });
+    }
+    b += `<div style="height:6px"></div>`;
+    b += item('pont', 'Sul ponticello', 'near the bridge: glassy, the upper partials', 'built');
+    b += item('tasto', 'Sul tasto', 'over the fingerboard: soft, flute-like', 'built');
+    b += item('flaut', 'Flautando', 'fast and light, over the fingerboard', 'built');
+    b += item('bridge', 'On / behind the bridge', 'noise, a scratch', 'not built');
+    out += card('The bow', '', b);
+  }
+
+  // pizzicato, mutes, the rest
+  {
+    let b = '';
+    b += item('z', 'Pizzicato', 'plucked by the right hand (score.py z); a chord can be strummed', 'built');
+    b += item('snap', 'Snap (Bartók) pizzicato', 'the string snapped back onto the fingerboard', 'not built');
+    b += item('sord', 'Con sordino', 'the mute on the bridge (violin.py mute_kg: in the instrument, not yet a score mark)', 'partial');
+    b += item('sordP', 'Practice mute', 'the heavy mute, almost silent', 'not built');
+    b += item('legno', 'Col legno', 'the wood of the bow: struck (battuto) or drawn (tratto)', 'not built');
+    b += item('scord', 'Scordatura', 'the strings retuned (the open strings move; every place above moves with them)', 'not built');
+    out += card('Pizzicato, mutes and effects', '', b);
+  }
+
+  // getting here, leaving
+  {
+    let b = '';
+    for (const [lab, a, z, ia, iz] of [['From', prev, p, sel - 1, sel], ['To', p, next, sel, sel + 1]]) {
+      if (!a || !z) { b += `<div class="hint">${lab === 'From' ? 'The first note.' : 'The last note.'}</div>`; continue; }
+      const c = VN.connection(a, z);
+      const what = c.kind === 'stay' ? 'the hand stays; the next finger drops' : c.kind === 'cross' ? `the bow crosses ${VN.SNAME[a.s]} → ${VN.SNAME[z.s]}${N[ia].beam != null && N[ia].beam === N[iz].beam ? ' inside the slur (a roll of the arm)' : ''}` : `a shift ${VN.posName(a.hand)} → ${VN.posName(z.hand)}${c.cross ? ' and a crossing' : ''}${c.canSlide ? ': can be a heard slide' : ''}`;
+      b += `<div class="item" style="cursor:default"><span class="t">${lab} ${VN.pretty(N[iz === sel ? ia : iz].n)}: ${c.iv > 0 ? 'up' : c.iv < 0 ? 'down' : 'same'} ${VN.IV[Math.abs(c.iv)] || Math.abs(c.iv) + ' semitones'}</span><span></span><span class="d">${what}</span></div>`;
+    }
+    out += card('Getting here and leaving', '', b);
+  }
+
+  $('cards').innerHTML = out;
+  const cards = $('cards');
+  cards.querySelectorAll('[data-mark]').forEach((el) => el.addEventListener('click', () => {
+    const k = el.dataset.mark; if (N[sel].marks.has(k)) N[sel].marks.delete(k); else N[sel].marks.add(k); render();
+  }));
+  cards.querySelectorAll('[data-pin]').forEach((el) => el.addEventListener('click', () => { const [s, f] = el.dataset.pin.split(',').map(Number); N[sel].pin = { s, f }; render(); }));
+  cards.querySelectorAll('[data-dyad]').forEach((el) => el.addEventListener('click', () => { const m = +el.dataset.dyad; N[sel].chord = null; N[sel].dyad = N[sel].dyad === m ? null : m; render(); }));
+  cards.querySelectorAll('[data-chord]').forEach((el) => el.addEventListener('click', () => { const ms = el.dataset.chord.split(',').map(Number); N[sel].dyad = null; N[sel].chord = N[sel].chord && N[sel].chord.join() === ms.join() ? null : ms; render(); }));
+  const cn = $('cn'); if (cn) cn.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { chordN = +b.dataset.v; render(); }));
+  const ck = $('ck'); if (ck) ck.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { inKey = b.dataset.v === '1'; render(); }));
+  document.querySelectorAll('[data-tip]').forEach((el) => { el.addEventListener('mousemove', (e) => showTip(e, el.dataset.tip)); el.addEventListener('mouseleave', hideTip); });
+}
+$('show').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { showMode = b.dataset.v; $('show').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); }));
+window.addEventListener('resize', render);
+render();
+</script>
+</body>
+</html>

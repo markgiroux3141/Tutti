@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violin composer 1: the fingerboard explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="violin.css">
+<style>
+.body { flex: 1; display: grid; grid-template-columns: 1fr 420px; min-height: 0; }
+.main { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; min-width: 0; background: var(--deep); overflow: auto; }
+.side { border-left: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
+.side .head { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+.bignote { font-size: 30px; font-weight: 600; letter-spacing: .5px; }
+.placegrid { display: grid; grid-template-columns: 28px 1fr; gap: 6px 8px; align-items: center; margin-top: 10px; }
+.placegrid .sn { font-family: var(--mono); font-weight: 700; font-size: 12px; text-align: center; border-radius: 3px; color: #0f1114; padding: 2px 0; }
+.placegrid .row { display: flex; gap: 5px; flex-wrap: wrap; }
+.ds { flex: 1; overflow: auto; padding: 8px 0 16px; }
+.dsgroup { padding: 8px 16px 2px; font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .4px; display: flex; justify-content: space-between; }
+.dsrow { display: grid; grid-template-columns: 54px 52px 1fr auto; gap: 8px; align-items: center; padding: 5px 16px; cursor: pointer; border-left: 2px solid transparent; }
+.dsrow:hover { background: #1b1f24; }
+.dsrow.on { border-left-color: var(--accent); background: #201c15; }
+.dsrow .nm { font-weight: 600; font-size: 14px; }
+.dsrow .iv { font-family: var(--mono); font-size: 11px; color: var(--mute); }
+.dsrow .fg { font-size: 11px; color: var(--mute); }
+.tags { display: flex; gap: 4px; }
+.tag { font-size: 10px; color: var(--mute); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; }
+svg text { user-select: none; }
+.fb-dot { cursor: pointer; }
+.fb-dot:hover circle { stroke-width: 2.5; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--mute); align-items: center; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <span class="brand">tutti</span>
+    <button class="tab">Play</button><button class="tab">Room</button><button class="tab on">Score</button>
+    <span class="spacer"></span>
+    <a class="lbl" href="index.html">← all violin mockups</a>
+  </div>
+  <div class="toolbar">
+    <div class="title"><b>Violin I · the fingerboard</b><span>Mockup 1 of 4: select a note, see every place and partner the hand has</span></div>
+    <span class="lbl">Show</span>
+    <button class="chip on" data-layer="frame">Hand's reach</button>
+    <button class="chip on" data-layer="ds">Double stops</button>
+    <button class="chip on" data-layer="next">Path to the next note</button>
+    <button class="chip" data-layer="phrase">The whole phrase</button>
+    <button class="chip" data-layer="harm">Harmonic nodes</button>
+    <span class="spacer"></span>
+    <span class="mockbadge">mockup · playability from the model's finger table, weights provisional</span>
+    <button class="btn">Audition</button>
+    <button class="btn primary">Render</button>
+  </div>
+  <div class="body">
+    <div class="main">
+      <div class="panel" style="padding:10px 12px 4px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3>The part</h3>
+          <span class="hint">above: the finger · below: the string · <span style="color:var(--accent)">orange</span>: your choice, white: the player's plan</span></div>
+        <svg id="staff" width="100%" height="150"></svg>
+      </div>
+      <div class="panel" style="padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><h3>The fingerboard</h3>
+          <div class="legend">
+            <span><span class="dot" style="background:var(--accent)"></span> the note, where it is played</span>
+            <span><span class="dot" style="border:2px solid var(--mute);width:11px;height:11px"></span> its other places (click to move it)</span>
+            <span><span class="dot" style="background:var(--easy)"></span><span class="dot" style="background:var(--moderate)"></span><span class="dot" style="background:var(--hard)"></span> double-stop partners</span>
+          </div></div>
+        <svg id="board" width="100%" height="330"></svg>
+        <div class="hint" id="boardhint" style="margin-top:2px"></div>
+      </div>
+      <div class="hint">The places and partners are computed: the model's open strings and finger table
+        (tutti/strings/violin/player.py <span class="mono">finger_of</span>), stretches of a 4th finger up and a 1st back, two fingers on
+        neighbouring strings at once. A partner's colour is its difficulty (open strings easiest; one finger
+        across two strings and stretches hardest; provisional). The plan is a shortest path like
+        <span class="mono">fingering.plan</span>'s, with its default weights.</div>
+    </div>
+    <aside class="side">
+      <div class="head" id="selhead"></div>
+      <div style="padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="lbl">Double stops</span>
+        <div class="seg" id="dir"><button data-v="all" class="on">All</button><button data-v="above">Above</button><button data-v="below">Below</button></div>
+        <div class="seg" id="keep"><button data-v="finger" class="on">This finger</button><button data-v="string">Any finger</button></div>
+        <div class="seg" id="grade"><button data-v="all" class="on">All</button><button data-v="ok">Hide hard</button></div>
+      </div>
+      <div class="ds scroll" id="dslist"></div>
+    </aside>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script src="violin_core.js"></script>
+<script>
+// an invented phrase (D major), a mock part
+const N = [
+  ['D4', '8', 0], ['A4', '8', 0], ['F#5', '8', 0], ['E5', '8', 0], ['D5', '8', 1], ['C#5', '8', 1], ['B4', '8', 1], ['A4', '8', 1],
+  ['G4', 'q'], ['B4', '8', 2], ['E5', '8', 2], ['A5', 'q'], ['F#5', 'q'],
+].map(([n, dur, beam]) => ({ n, m: VN.midi(n), dur, beam, pin: null, dyad: null }));
+let sel = 2;
+const layers = { frame: true, ds: true, next: true, phrase: false, harm: false };
+const opt = { dir: 'all', keep: 'finger', grade: 'all' };
+const $ = (id) => document.getElementById(id);
+const tip = $('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+
+let PLAN = [];
+function replan() { PLAN = VN.plan(N.map((x, i) => ({ m: x.m, pin: x.pin, afterRest: false }))); }
+
+const FING = ['0', '1', '2', '3', '4'];
+function drawStaff() {
+  const svg = $('staff'); const W = svg.clientWidth || 900;
+  let x = 110; const xs = [];
+  const bars = [];
+  let beat = 0;
+  N.forEach((nt) => {
+    xs.push(x);
+    const b = nt.dur === 'q' ? 1 : 0.5;
+    x += nt.dur === 'q' ? 78 : 50;
+    beat += b;
+    if (Math.abs(beat % 4) < 1e-6) { bars.push(x - 22); x += 16; }
+  });
+  const scale = Math.min(1.4, (W - 30) / x);
+  const notes = N.map((nt, i) => {
+    const p = PLAN[i];
+    const names = nt.dyad ? [nt.n, VN.name(nt.dyad.m)].sort((a, b) => VN.midi(a) - VN.midi(b)) : [nt.n];
+    return { x: xs[i] * scale, names, dur: nt.dur, beam: nt.beam, id: i,
+      cls: (i === sel ? 'sel ' : '') + (nt.pin ? 'pinned' : ''),
+      above: nt.dyad ? `${FING[nt.dyad.fA]}/${FING[nt.dyad.fB]}` : FING[p.f], below: nt.dyad ? `${VN.SNAME[Math.min(p.s, nt.dyad.t)]}${VN.SNAME[Math.max(p.s, nt.dyad.t)]}` : VN.SNAME[p.s] };
+  });
+  svg.innerHTML = VN.staff(notes, { width: W, ls: 10, top: 48, bars: [...bars.slice(0, -1).map((b) => b * scale), W - 2], time: '4/4' });
+  svg.querySelectorAll('.st-note').forEach((g) => g.addEventListener('click', () => { sel = +g.dataset.id; render(); }));
+  svg.querySelectorAll('.st-note.pinned .st-above').forEach((t) => (t.style.fill = 'var(--accent)'));
+}
+
+// fingerboard geometry
+const FB = { x0: 70, ys: [262, 196, 130, 64] };
+function bx(d, W) { const L = (W - FB.x0 - 40) / VN.frac(VN.MAX_OFF + 0.6); return FB.x0 + L * VN.frac(d); }
+function drawBoard() {
+  const svg = $('board'); const W = svg.clientWidth || 1000;
+  const x = (d) => bx(d, W);
+  let g = '';
+  // the board, the nut, the end
+  g += `<path d="M${x(0)} 34 L${x(VN.MAX_OFF + 0.6)} 26 L${x(VN.MAX_OFF + 0.6)} 300 L${x(0)} 292 Z" fill="#191c20" stroke="#2a2f36"/>`;
+  g += `<rect x="${x(0) - 6}" y="30" width="6" height="266" fill="#3a414b"/>`;
+  for (let d = 1; d <= VN.MAX_OFF; d++) g += `<line x1="${x(d)}" x2="${x(d)}" y1="40" y2="288" stroke="${d % 12 === 0 ? '#323840' : '#20242a'}" stroke-width="1"/>`;
+  // position labels (the 1st finger's place)
+  for (let b = 1; b <= VN.MAX_BASE; b++) {
+    if (VN.posName(b) === VN.posName(b - 1)) continue;
+    g += `<text x="${x(b + 1)}" y="318" text-anchor="middle" class="lbl" style="font-size:11px">${VN.posName(b)}</text>`;
+  }
+  g += `<text x="${x(0) - 34}" y="318" class="lbl" style="font-size:10px">pos.</text>`;
+  const p = PLAN[sel];
+  const nt = N[sel];
+  // the hand's reach: the frame from the 1st finger stretched back to the 4th stretched up
+  if (layers.frame && p.f !== 0) {
+    g += `<rect x="${x(p.hand - 1 + 0.5)}" y="40" width="${x(p.hand + 7 + 0.5) - x(p.hand - 1 + 0.5)}" height="248" rx="8" fill="rgba(240,162,56,.06)" stroke="rgba(240,162,56,.35)" stroke-dasharray="4 4"/>`;
+    g += `<rect x="${x(p.hand + 0.5)}" y="40" width="${x(p.hand + 6 + 0.5) - x(p.hand + 0.5)}" height="248" rx="6" fill="rgba(240,162,56,.07)"/>`;
+    g += `<text x="${x(p.hand + 0.5) + 6}" y="282" fill="var(--accent)" style="font-size:11px">hand in ${VN.posName(p.hand)} · no shift inside</text>`;
+  }
+  // strings
+  for (let s = 0; s < 4; s++) {
+    g += `<line x1="${x(0)}" x2="${W - 10}" y1="${FB.ys[s]}" y2="${FB.ys[s]}" stroke="${VN.SCOL[s]}" stroke-width="${3.2 - s * 0.6}" opacity=".75"/>`;
+    g += `<text x="${x(0) - 30}" y="${FB.ys[s] + 5}" fill="${VN.SCOL[s]}" style="font-weight:700;font-family:var(--mono)">${VN.SNAME[s]}</text>`;
+  }
+  // harmonic nodes (n = 2..6 speak in the model)
+  if (layers.harm) {
+    for (let s = 0; s < 4; s++) for (let n = 2; n <= 6; n++) for (let k = 1; k < n; k++) {
+      if (gcdj(k, n) !== 1) continue;
+      const d = -12 * Math.log2(1 - k / n); if (d > VN.MAX_OFF) continue;
+      const sound = VN.name(VN.OPEN[s] + Math.round(12 * Math.log2(n)));
+      const hit = VN.OPEN[s] + Math.round(12 * Math.log2(n)) === nt.m;
+      g += `<path d="M${x(d)} ${FB.ys[s] - 7} l7 7 l-7 7 l-7 -7 Z" fill="${hit ? 'var(--accent)' : '#0f1114'}" stroke="${hit ? 'var(--accent)' : '#8b95a1'}" stroke-width="1.2" class="harm" data-tip="natural harmonic: touch the ${VN.SNAME[s]} string at ${k}/${n} of its length · sounds <b>${VN.pretty(sound)}</b> (partial ${n})${n === 2 ? '' : ''}"/>`;
+    }
+  }
+  // the whole phrase's path
+  if (layers.phrase) {
+    let path = '';
+    PLAN.forEach((q, i) => { path += `${i ? 'L' : 'M'}${x(q.d)} ${FB.ys[q.s]} `; });
+    g += `<path d="${path}" fill="none" stroke="#5b6470" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+    PLAN.forEach((q, i) => { if (i !== sel) g += `<circle cx="${x(q.d)}" cy="${FB.ys[q.s]}" r="8" fill="#0f1114" stroke="#5b6470"/><text x="${x(q.d)}" y="${FB.ys[q.s] + 3.5}" text-anchor="middle" fill="#8b95a1" style="font-size:9px;font-family:var(--mono)">${i + 1}</text>`; });
+  }
+  // the path to the next note
+  if (layers.next && sel + 1 < N.length) {
+    const q = PLAN[sel + 1];
+    const c = VN.connection({ ...p }, { ...q });
+    const x1 = x(p.d), y1 = FB.ys[p.s], x2 = x(q.d), y2 = FB.ys[q.s];
+    const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 34 - Math.abs(x2 - x1) * 0.05;
+    g += `<path d="M${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}" fill="none" stroke="#c9d1da" stroke-width="1.4" ${c.shift ? '' : 'stroke-dasharray="4 3"'} marker-end="url(#arr)"/>`;
+    g += `<circle cx="${x2}" cy="${y2}" r="9" fill="none" stroke="#c9d1da" stroke-width="1.2" stroke-dasharray="2 2"/>`;
+    const lab = c.kind === 'stay' ? 'same hand' : c.kind === 'cross' ? `cross ${VN.SNAME[p.s]} → ${VN.SNAME[q.s]}` : c.kind === 'shift' ? `shift ${VN.posName(p.hand)} → ${VN.posName(q.hand)}${c.canSlide ? ' · a slide can go here' : ''}` : `shift ${VN.posName(p.hand)} → ${VN.posName(q.hand)} + cross`;
+    g += `<text x="${mx}" y="${my + 8}" text-anchor="middle" fill="#c9d1da" style="font-size:11px">next: ${VN.pretty(N[sel + 1].n)} · ${lab}</text>`;
+  }
+  // double-stop partners
+  const dsl = currentDS();
+  if (layers.ds) for (const r of dsl) {
+    const on = nt.dyad && nt.dyad.m === r.m;
+    const col = `var(--${r.grade})`;
+    g += `<g class="fb-dot" data-ds="${r.m}" data-tip="${dsTip(r)}"><circle cx="${x(r.e)}" cy="${FB.ys[r.t]}" r="${on ? 10 : 7}" fill="${on ? col : '#0f1114'}" stroke="${col}" stroke-width="1.6"/>`;
+    g += `<text x="${x(r.e)}" y="${FB.ys[r.t] + (r.t > p.s ? -13 : 21)}" text-anchor="middle" fill="${col}" style="font-size:9.5px;font-family:var(--mono)">${r.ivShort}</text></g>`;
+  }
+  // the note's places: one dot per spot (two fingers can reach one spot from two hand positions)
+  const spots = new Map();
+  for (const c of VN.chips(nt.m)) { const k = c.s * 100 + c.d; if (!spots.has(k)) spots.set(k, []); spots.get(k).push(c); }
+  for (const cs of spots.values()) {
+    const mine = cs.find((c) => c.s === p.s && c.f === p.f);
+    const c = mine || cs.slice().sort((a, b) => Math.abs((a.b ?? p.hand) - p.hand) - Math.abs((b.b ?? p.hand) - p.hand))[0];
+    const here = !!mine;
+    const alts = cs.map((o) => (o.f ? `finger ${o.f} in ${VN.posName(o.b)}` : 'open')).join(' or ');
+    g += `<g class="fb-dot" data-place="${c.s},${c.f}" data-tip="${VN.pretty(nt.n)} on the ${VN.SNAME[c.s]} string: ${alts}${here ? '' : '<br><span class=muted>click: play it here</span>'}">`;
+    g += `<circle cx="${x(c.d)}" cy="${FB.ys[c.s]}" r="${here ? 13 : 11}" fill="${here ? 'var(--accent)' : '#0f1114'}" stroke="${here ? 'var(--accent)' : VN.SCOL[c.s]}" stroke-width="2"/>`;
+    g += `<text x="${x(c.d)}" y="${FB.ys[c.s] + 4.5}" text-anchor="middle" style="font-size:12px;font-weight:700;font-family:var(--mono)" fill="${here ? '#15120c' : '#e3e7ec'}">${c.f}</text></g>`;
+  }
+  g = `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c9d1da"/></marker></defs>` + g;
+  svg.innerHTML = g;
+  svg.querySelectorAll('[data-place]').forEach((el) => el.addEventListener('click', () => {
+    const [s, f] = el.dataset.place.split(',').map(Number);
+    N[sel].pin = { s, f }; N[sel].dyad = null; render();
+  }));
+  svg.querySelectorAll('[data-ds]').forEach((el) => el.addEventListener('click', () => toggleDyad(+el.dataset.ds)));
+  svg.querySelectorAll('[data-tip]').forEach((el) => { el.addEventListener('mousemove', (e) => showTip(e, el.dataset.tip)); el.addEventListener('mouseleave', hideTip); });
+  $('boardhint').innerHTML = p.f === 0
+    ? `${VN.pretty(nt.n)} is an open string: the hand is free, so every note on the neighbouring strings within one hand's frame is a partner.`
+    : `Inside the solid frame the hand plays without shifting; the dashed frame adds the stretches (the 4th finger up, the 1st back).`;
+}
+function gcdj(a, b) { return b ? gcdj(b, a % b) : a; }
+
+function currentDS() {
+  const p = PLAN[N.indexOf(N[sel])];
+  let l = VN.doubleStops({ s: p.s, d: p.d, f: opt.keep === 'finger' ? p.f : null });
+  if (opt.dir !== 'all') l = l.filter((r) => (opt.dir === 'above') === r.above);
+  if (opt.grade === 'ok') l = l.filter((r) => r.grade !== 'hard');
+  return l;
+}
+function dsTip(r) {
+  const p = PLAN[sel];
+  const tags = [r.open && 'one note open', r.fifth && 'one finger across both strings (a fifth: tune it with the finger\'s tilt)', r.ext && 'a stretch'].filter(Boolean);
+  return `<b>${VN.pretty(N[sel].n)} + ${VN.pretty(VN.name(r.m))}</b> · ${r.ivName} ${r.above ? 'above' : 'below'}<br>${VN.SNAME[p.s]} string finger ${r.fSel || 'open'}, ${VN.SNAME[r.t]} string finger ${r.fPart || 'open'}${r.fSel && r.fPart ? `, position ${VN.posName(r.b)}` : ''}<br>${r.grade}${tags.length ? ' · ' + tags.join(' · ') : ''}`;
+}
+function toggleDyad(m) {
+  const nt = N[sel];
+  if (nt.dyad && nt.dyad.m === m) { nt.dyad = null; render(); return; }
+  const r = VN.doubleStops({ s: PLAN[sel].s, d: PLAN[sel].d, f: opt.keep === 'finger' ? PLAN[sel].f : null }).find((x) => x.m === m);
+  if (!r) return;
+  nt.pin = { s: PLAN[sel].s, f: r.fSel };
+  const lowIsSel = PLAN[sel].s < r.t;
+  nt.dyad = { m, t: r.t, fA: lowIsSel ? r.fSel : r.fPart, fB: lowIsSel ? r.fPart : r.fSel };
+  render();
+}
+
+function drawSide() {
+  const nt = N[sel], p = PLAN[sel];
+  const chips = VN.chips(nt.m);
+  let h = `<div style="display:flex;align-items:baseline;gap:12px"><span class="bignote">${VN.pretty(nt.n)}</span>`;
+  h += `<span class="muted">${nt.pin ? 'your choice' : "the player's plan"}: ${VN.SNAME[p.s]} string, ${p.f ? `finger ${p.f}, ${VN.posName(p.hand)}` : 'open'}</span></div>`;
+  h += `<div class="placegrid">`;
+  for (let s = 3; s >= 0; s--) {
+    const cs = chips.filter((c) => c.s === s);
+    h += `<span class="sn" style="background:${VN.SCOL[s]}">${VN.SNAME[s]}</span><div class="row">`;
+    if (!cs.length) h += `<span class="chip off">${nt.m < VN.OPEN[s] ? 'below the open string' : nt.m - VN.OPEN[s] <= VN.MAX_OFF ? `above position ${VN.posName(VN.MAX_BASE)} (the model's highest)` : 'off the fingerboard'}</span>`;
+    for (const c of cs) {
+      const on = c.s === p.s && c.f === p.f;
+      h += `<button class="chip ${on ? 'on' : ''}" data-place="${c.s},${c.f}">${c.f ? `${c.f} · ${VN.posName(c.b)}` : 'open'}</button>`;
+    }
+    h += `</div>`;
+  }
+  h += `</div>`;
+  if (nt.pin) h += `<div style="margin-top:10px"><button class="btn" id="unpin">Back to the player's plan</button></div>`;
+  $('selhead').innerHTML = h;
+  $('selhead').querySelectorAll('[data-place]').forEach((el) => el.addEventListener('click', () => {
+    const [s, f] = el.dataset.place.split(',').map(Number); nt.pin = { s, f }; nt.dyad = null; render();
+  }));
+  const un = $('unpin'); if (un) un.addEventListener('click', () => { nt.pin = null; nt.dyad = null; render(); });
+
+  // the list, grouped by interval
+  const l = currentDS();
+  const GEN = ['', 'unisons', '2nds', '3rds', '4ths', '5ths', '6ths', '7ths', 'octaves', '9ths', '10ths', '11ths', '12ths'];
+  const GENI = [1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7, 7, 8, 9, 9, 10, 10, 11, 11, 12];
+  let out = '';
+  let cur = -1;
+  for (const r of l) {
+    const gi = GENI[r.iv];
+    if (gi !== cur) { cur = gi; const cnt = l.filter((x) => GENI[x.iv] === gi).length; out += `<div class="dsgroup"><span>${GEN[gi]}</span><span>${cnt}</span></div>`; }
+    const on = nt.dyad && nt.dyad.m === r.m;
+    const tags = [r.open && 'open', r.fifth && 'one finger', r.ext && 'stretch'].filter(Boolean).map((t) => `<span class="tag">${t}</span>`).join('');
+    out += `<div class="dsrow ${on ? 'on' : ''}" data-ds="${r.m}">
+      <span class="nm">${VN.pretty(VN.name(r.m))}</span>
+      <span class="iv">${r.ivShort} ${r.above ? '↑' : '↓'}</span>
+      <span class="fg"><span class="dot" style="background:${VN.SCOL[r.t]};width:7px;height:7px"></span> ${VN.SNAME[r.t]} · fingers ${r.fSel || 0}/${r.fPart || 0}${r.fSel && r.fPart ? ' · ' + VN.posName(r.b) : ''} <span class="tags">${tags}</span></span>
+      <span class="pill ${r.grade}">${r.grade}</span></div>`;
+  }
+  if (!l.length) out = `<div class="hint" style="padding:16px">No partners with these filters.</div>`;
+  out = `<div class="hint" style="padding:4px 16px 6px">${l.length} notes can sound with ${VN.pretty(nt.n)} on the ${VN.SNAME[p.s]} string${opt.keep === 'finger' && p.f ? ` (finger ${p.f})` : ''}. Click one to write the double stop; a chord of three or four notes is rolled across neighbouring strings (mockup 3).</div>` + out;
+  $('dslist').innerHTML = out;
+  $('dslist').querySelectorAll('[data-ds]').forEach((el) => {
+    el.addEventListener('click', () => toggleDyad(+el.dataset.ds));
+  });
+}
+
+function render() { replan(); drawStaff(); drawBoard(); drawSide(); }
+document.querySelectorAll('[data-layer]').forEach((b) => b.addEventListener('click', () => { layers[b.dataset.layer] = !layers[b.dataset.layer]; b.classList.toggle('on'); render(); }));
+for (const k of ['dir', 'keep', 'grade']) $(k).querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+  opt[k] = b.dataset.v; $(k).querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render();
+}));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') { sel = Math.min(N.length - 1, sel + 1); render(); }
+  if (e.key === 'ArrowLeft') { sel = Math.max(0, sel - 1); render(); }
+});
+window.addEventListener('resize', render);
+render();
+</script>
+</body>
+</html>

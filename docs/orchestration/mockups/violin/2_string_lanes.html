@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violin composer 2: string lanes</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Music&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="violin.css">
+<style>
+.body { flex: 1; display: grid; grid-template-columns: 1fr 360px; min-height: 0; }
+.main { background: var(--deep); padding: 12px 14px; overflow: auto; min-width: 0; }
+.side { border-left: 1px solid var(--line); background: var(--panel); overflow: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+.lane-lbl { font-size: 11px; fill: var(--mute); }
+.lane-name { font-size: 12px; font-weight: 600; fill: var(--text); }
+.nb { cursor: pointer; }
+.nb:hover rect { stroke-width: 2.2; }
+.conn { cursor: pointer; }
+.conn:hover path { stroke-width: 4; }
+table.why { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.why td { padding: 4px 4px; border-bottom: 1px solid #20242a; }
+table.why td:last-child { text-align: right; font-family: var(--mono); }
+table.why tr.best td { color: var(--accent); }
+table.why tr { cursor: pointer; } table.why tr:hover td { background: #1b1f24; }
+.legend-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--mute); margin: 5px 0; }
+.legend-row svg { flex: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <span class="brand">tutti</span>
+    <button class="tab">Play</button><button class="tab">Room</button><button class="tab on">Score</button>
+    <span class="spacer"></span><a class="lbl" href="index.html">← all violin mockups</a>
+  </div>
+  <div class="toolbar">
+    <div class="title"><b>Violin I · string lanes</b><span>Mockup 2 of 4: which string each note is on, the shifts, slides and crossings, the bow</span></div>
+    <span class="lbl">Fingering</span>
+    <div class="seg" id="who"><button data-v="plan" class="on">The player's</button><button data-v="mine">Show my changes</button></div>
+    <span class="lbl">Slides</span>
+    <div class="seg" id="slides"><button data-v="style" class="on">Marked</button><button data-v="all">At every shift</button><button data-v="none">None</button></div>
+    <span class="lbl">♩ = 72</span>
+    <span class="spacer"></span>
+    <span class="mockbadge">mockup · fingering.Style's default weights</span>
+    <button class="btn">Audition</button><button class="btn primary">Render</button>
+  </div>
+  <div class="body">
+    <div class="main"><svg id="lanes" width="1180" height="820"></svg></div>
+    <aside class="side">
+      <div id="selinfo"></div>
+      <div class="panel" style="padding:10px 12px">
+        <h3 style="margin-bottom:6px">Reading the lanes</h3>
+        <div class="legend-row"><svg width="40" height="14"><rect x="2" y="2" width="36" height="10" rx="3" fill="rgba(79,157,216,.35)" stroke="#4f9dd8"/></svg>a note on its string: higher in the lane is further up the fingerboard</div>
+        <div class="legend-row"><svg width="40" height="14"><rect x="2" y="2" width="36" height="10" fill="rgba(240,162,56,.09)"/></svg>the hand's frame (no shift inside it)</div>
+        <div class="legend-row"><svg width="40" height="14"><path d="M2 12 L38 2" stroke="#8b95a1" stroke-dasharray="3 3" stroke-width="1.5"/></svg>a shift, silent</div>
+        <div class="legend-row"><svg width="40" height="14"><path d="M2 12 L38 2" stroke="#f0a238" stroke-width="2.5"/></svg>a slide you hear (B: the old finger slides, L: the new one)</div>
+        <div class="legend-row"><svg width="40" height="14"><path d="M20 1 L20 13" stroke="#5b6470" stroke-dasharray="2 2"/></svg>a string crossing</div>
+        <div class="legend-row"><svg width="40" height="14"><text x="2" y="12" fill="#f0a238" style="font-size:11px">◆</text></svg>a note you placed (the player plans around it)</div>
+        <div class="hint" style="margin-top:6px">Click a note to put it on another string or finger. Click a shift to make it a slide (or silent). The player re-plans the rest of the phrase around your choices.</div>
+      </div>
+      <div class="hint">The bow lane is the bow's tilt: one level per string, between two for a double stop; a crossing inside a slur is a smooth roll, between strokes a step. The bow's place (frog to tip) is a simple budget: each stroke spends bow in proportion to its length (provisional; the model's player plans this itself, player.BOW_PLAN).</div>
+    </aside>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<div class="popover" id="pop" style="display:none"></div>
+<script src="violin_core.js"></script>
+<script>
+// an invented phrase: a leap of a sixth marked port (a slide), a descent, crossings, and a bariolage (E stopped on A / open E)
+// [name, beats, stroke (slur group), marks]
+const SRC = [
+  ['A4', 1, 0], ['D5', 0.5, 1], ['F#5', 0.5, 1], ['D6', 2, 2, 'port'],
+  ['C#6', 0.5, 3], ['B5', 0.5, 3], ['A5', 0.5, 3], ['G5', 0.5, 3], ['F#5', 1, 4], ['A4', 1, 5],
+  ['E5', 0.25, 6, 'sulA'], ['E5', 0.25, 6], ['D5', 0.25, 6], ['E5', 0.25, 6], ['C#5', 0.25, 7], ['E5', 0.25, 7], ['D5', 0.25, 7], ['E5', 0.25, 7],
+  ['D5', 2, 8],
+];
+const N = SRC.map(([n, beats, stroke, mark]) => ({ n, m: VN.midi(n), beats, stroke, port: mark === 'port', pin: mark === 'sulA' ? { s: 2, f: 4 } : null, conn: null }));
+let t = 0; N.forEach((x) => { x.t = t; t += x.beats; });
+// the bariolage's open Es: the hand stays, the open string sounds
+N.forEach((x, i) => { if (i >= 11 && i <= 17 && x.n === 'E5') x.pin = { s: 3, f: 0 }; });
+const TOTAL = t;
+let sel = 3;
+let mode = 'plan', slideMode = 'style';
+let PLAN = [];
+const $ = (id) => document.getElementById(id);
+const tip = $('tip'), pop = $('pop');
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+
+const asNotes = () => N.map((x) => ({ m: x.m, pin: x.pin, port: slideMode !== 'none' && x.port }));
+function replan() { PLAN = VN.plan(asNotes()); }
+// the connection into note i and how it is played
+function connInto(i) {
+  if (!i) return null;
+  const c = VN.connection(PLAN[i - 1], PLAN[i]);
+  if (c.kind === 'stay' || c.kind === 'cross') return { ...c, how: null };
+  let how = 'silent';
+  if (c.canSlide) {
+    if (N[i].conn) how = N[i].conn;
+    else if (slideMode === 'all' || (slideMode === 'style' && N[i].port)) how = 'L';
+  }
+  if (slideMode === 'none' && !N[i].conn) how = 'silent';
+  return { ...c, how };
+}
+
+// layout
+const X0 = 120, PX = 82, W = X0 + TOTAL * PX + 30;
+const xb = (beat) => X0 + beat * PX;
+const STAFF_TOP = 70, LANE_TOP = 200, LANE_H = 74, LANE_GAP = 10, MAXD = 16;
+const laneY = (s) => LANE_TOP + (3 - s) * (LANE_H + LANE_GAP); // E on top
+const dy = (s, d) => laneY(s) + LANE_H - 8 - (Math.min(d, MAXD) / MAXD) * (LANE_H - 18);
+const BOW_TOP = LANE_TOP + 4 * (LANE_H + LANE_GAP) + 18, BOW_H = 84;
+const BPOS_TOP = BOW_TOP + BOW_H + 26, BPOS_H = 70;
+const POS_TOP = BPOS_TOP + BPOS_H + 26;
+
+function draw() {
+  replan();
+  const svg = $('lanes');
+  svg.setAttribute('width', W); svg.setAttribute('height', POS_TOP + 70);
+  let g = '';
+  // grid: beats and bars
+  for (let b = 0; b <= TOTAL; b++) {
+    const bar = b % 4 === 0;
+    g += `<line x1="${xb(b)}" x2="${xb(b)}" y1="${LANE_TOP - 6}" y2="${POS_TOP + 44}" stroke="${bar ? '#2f353d' : '#1c2025'}"/>`;
+    if (bar && b < TOTAL) g += `<text x="${xb(b) + 4}" y="${LANE_TOP - 10}" class="lane-lbl">bar ${b / 4 + 1}</text>`;
+  }
+  // the staff, aligned: a note's head at its onset
+  const sn = N.map((x, i) => ({ x: xb(x.t) + 12, names: [x.n], dur: x.beats >= 2 ? 'h' : x.beats >= 1 ? 'q' : x.beats >= 0.5 ? '8' : '16',
+    beam: x.beats < 1 ? `${Math.floor(x.t)}` : null, id: i, cls: (i === sel ? 'sel ' : '') + (x.pin ? 'pinned' : ''),
+    above: PLAN[i].f === 0 ? '0' : String(PLAN[i].f) }));
+  g += `<g transform="translate(0,${STAFF_TOP - 40})">${VN.staff(sn, { width: W - 10, ls: 10, top: 40, bars: [xb(4), xb(8), W - 12], time: '4/4' })}</g>`;
+  // slurs and bow marks over the staff
+  const strokes = [...new Set(N.map((x) => x.stroke))];
+  strokes.forEach((sid, k) => {
+    const idx = N.map((x, i) => (x.stroke === sid ? i : -1)).filter((i) => i >= 0);
+    const a = idx[0], z = idx[idx.length - 1];
+    g += `<text x="${xb(N[a].t) + 12}" y="${STAFF_TOP - 44}" text-anchor="middle" fill="#c9d1da" style="font-size:13px">${k % 2 === 0 ? '⊓' : 'V'}</text>`;
+    if (idx.length > 1) {
+      const x1 = xb(N[a].t) + 12, x2 = xb(N[z].t) + 12, yb = STAFF_TOP + 62;
+      g += `<path d="M${x1} ${yb} Q ${(x1 + x2) / 2} ${yb + 16} ${x2} ${yb}" fill="none" stroke="#d5dbe2" stroke-width="1.2"/>`;
+    }
+  });
+
+  // the lanes
+  for (let s = 3; s >= 0; s--) {
+    const y = laneY(s);
+    g += `<rect x="${X0 - 6}" y="${y}" width="${W - X0 - 14}" height="${LANE_H}" rx="4" fill="#14171b" stroke="#1f2328"/>`;
+    g += `<line x1="${X0 - 6}" x2="${W - 20}" y1="${y + LANE_H - 8}" y2="${y + LANE_H - 8}" stroke="${VN.SCOL[s]}" stroke-width="1.6" opacity=".55"/>`;
+    g += `<text x="12" y="${y + 30}" class="lane-name" fill="${VN.SCOL[s]}" style="fill:${VN.SCOL[s]}">${VN.SNAME[s]} string</text>`;
+    g += `<text x="12" y="${y + 45}" class="lane-lbl">${VN.SROMAN[s]} · open ${VN.name(VN.OPEN[s])}</text>`;
+    g += `<text x="${X0 - 10}" y="${y + LANE_H - 5}" text-anchor="end" class="lane-lbl" style="font-size:9px">nut</text>`;
+    g += `<text x="${X0 - 10}" y="${y + 12}" text-anchor="end" class="lane-lbl" style="font-size:9px">↑ up</text>`;
+  }
+  // the hand's frame per note (the same offsets in every lane)
+  PLAN.forEach((p, i) => {
+    if (p.f === 0 && (i === 0 || PLAN[i - 1].hand === p.hand)) { /* the hand stays */ }
+    const x1 = xb(N[i].t), x2 = xb(N[i].t + N[i].beats);
+    for (let s = 0; s < 4; s++) {
+      const ya = dy(s, p.hand + 6.5), yz = dy(s, p.hand + 0.5);
+      g += `<rect x="${x1}" y="${ya}" width="${x2 - x1}" height="${yz - ya}" fill="rgba(240,162,56,.055)"/>`;
+    }
+    if (i === 0 || PLAN[i - 1].hand !== p.hand) g += `<text x="${x1 + 3}" y="${POS_TOP + 30}" fill="var(--accent)" style="font-size:12px;font-weight:600">${VN.posName(p.hand)}</text>`;
+  });
+  // the position lane's line
+  g += `<text x="12" y="${POS_TOP + 26}" class="lane-name">Hand position</text><text x="12" y="${POS_TOP + 41}" class="lane-lbl">changes at shifts</text>`;
+  let pl = '';
+  PLAN.forEach((p, i) => { const yy = POS_TOP + 40 - Math.min(p.hand, 12) * 2; pl += `${i ? 'L' : 'M'}${xb(N[i].t)} ${yy} L${xb(N[i].t + N[i].beats)} ${yy} `; });
+  g += `<path d="${pl}" fill="none" stroke="var(--accent)" stroke-width="1.6" opacity=".7"/>`;
+
+  // crossings: a dotted line between lanes
+  PLAN.forEach((p, i) => {
+    if (!i || PLAN[i - 1].s === p.s) return;
+    const q = PLAN[i - 1], x = xb(N[i].t);
+    g += `<line x1="${x}" x2="${x}" y1="${dy(q.s, q.d)}" y2="${dy(p.s, p.d)}" stroke="#5b6470" stroke-dasharray="2 3"/>`;
+  });
+  // shifts and slides
+  PLAN.forEach((p, i) => {
+    const c = connInto(i);
+    if (!c || !c.how) return;
+    const q = PLAN[i - 1];
+    const xa = xb(N[i - 1].t + N[i - 1].beats) - 4, xz = xb(N[i].t) + 4;
+    const ya = dy(q.s, q.d), yz = dy(p.s, p.d);
+    const slide = c.how !== 'silent';
+    // a slide's travel: B, the old finger slides to the new note's place under the old finger, then the new finger lands; L, the new finger slides in
+    const xs = Math.max(xa - 26, xb(N[i - 1].t) + 6);
+    const d = slide ? `M${xs} ${ya} C ${xs + 18} ${ya} ${xz - 12} ${yz} ${xz} ${yz}` : `M${xa} ${ya} L ${xz} ${yz}`;
+    g += `<g class="conn" data-conn="${i}" data-tip="${connTip(i, c)}"><path d="${d}" fill="none" stroke="transparent" stroke-width="12"/><path d="${d}" fill="none" stroke="${slide ? 'var(--accent)' : '#8b95a1'}" stroke-width="${slide ? 2.6 : 1.5}" ${slide ? '' : 'stroke-dasharray="3 3"'}/>`;
+    if (slide) g += `<text x="${(xs + xz) / 2 + 4}" y="${Math.min(ya, yz) - 4}" fill="var(--accent)" style="font-size:11px;font-weight:700">${c.how === 'gliss' ? 'gliss.' : c.how}</text>`;
+    g += `</g>`;
+  });
+  // the notes
+  N.forEach((x, i) => {
+    const p = PLAN[i];
+    const x1 = xb(x.t) + 2, x2 = xb(x.t + x.beats) - 2, y = dy(p.s, p.d);
+    const on = i === sel;
+    g += `<g class="nb" data-i="${i}" data-tip="<b>${VN.pretty(x.n)}</b> · ${VN.SNAME[p.s]} string, ${p.f ? `finger ${p.f}, position ${VN.posName(p.hand)}` : 'open'}${x.pin ? '<br><span style=color:var(--accent)>your choice</span>' : ''}">`;
+    g += `<rect x="${x1}" y="${y - 8}" width="${Math.max(10, x2 - x1)}" height="16" rx="4" fill="${p.f === 0 ? '#14171b' : VN.SCOL[p.s] + '55'}" stroke="${on ? 'var(--accent)' : VN.SCOL[p.s]}" stroke-width="${on ? 2.4 : 1.3}"/>`;
+    g += `<text x="${x1 + 5}" y="${y + 4}" style="font-size:10.5px;font-family:var(--mono);font-weight:700" fill="#e3e7ec">${p.f}${x2 - x1 > 40 ? ' ' + VN.pretty(x.n) : ''}</text>`;
+    if (x.pin && mode === 'mine') g += `<text x="${x2 - 11}" y="${y - 11}" fill="var(--accent)" style="font-size:11px">◆</text>`;
+    g += `</g>`;
+  });
+
+  // the bow's tilt
+  g += `<text x="12" y="${BOW_TOP + 30}" class="lane-name">Bow: string</text><text x="12" y="${BOW_TOP + 45}" class="lane-lbl">the tilt, crossings</text>`;
+  const by = (lvl) => BOW_TOP + BOW_H - 10 - lvl * ((BOW_H - 20) / 3);
+  for (let s = 0; s < 4; s++) {
+    g += `<line x1="${X0 - 6}" x2="${W - 20}" y1="${by(s)}" y2="${by(s)}" stroke="${VN.SCOL[s]}" opacity=".25"/>`;
+    g += `<text x="${X0 - 12}" y="${by(s) + 4}" text-anchor="end" style="font-size:10px;font-family:var(--mono);font-weight:700" fill="${VN.SCOL[s]}">${VN.SNAME[s]}</text>`;
+  }
+  let bp = '';
+  PLAN.forEach((p, i) => {
+    const xa = xb(N[i].t), xz = xb(N[i].t + N[i].beats);
+    if (!i) bp += `M${xa} ${by(p.s)} `;
+    else {
+      const slurred = N[i].stroke === N[i - 1].stroke;
+      const ramp = slurred ? Math.min(20, (xz - xa) * 0.5) : 3;
+      bp += `L${xa - ramp} ${by(PLAN[i - 1].s)} ${slurred ? `C ${xa - ramp / 2} ${by(PLAN[i - 1].s)} ${xa - ramp / 2} ${by(p.s)} ${xa} ${by(p.s)}` : `L${xa} ${by(p.s)}`} `;
+    }
+    bp += `L${xz} ${by(p.s)} `;
+  });
+  g += `<path d="${bp}" fill="none" stroke="#e3e7ec" stroke-width="1.8"/>`;
+
+  // the bow's place, frog (0) to tip (1)
+  g += `<text x="12" y="${BPOS_TOP + 30}" class="lane-name">Bow: where</text><text x="12" y="${BPOS_TOP + 45}" class="lane-lbl">frog ↔ tip</text>`;
+  const yp = (u) => BPOS_TOP + BPOS_H - 6 - u * (BPOS_H - 12);
+  g += `<line x1="${X0 - 6}" x2="${W - 20}" y1="${yp(0)}" y2="${yp(0)}" stroke="#2a2f36"/><line x1="${X0 - 6}" x2="${W - 20}" y1="${yp(1)}" y2="${yp(1)}" stroke="#2a2f36"/>`;
+  g += `<text x="${X0 - 12}" y="${yp(0) + 4}" text-anchor="end" class="lane-lbl" style="font-size:9px">frog</text><text x="${X0 - 12}" y="${yp(1) + 4}" text-anchor="end" class="lane-lbl" style="font-size:9px">tip</text>`;
+  let u = 0.15, path = `M${xb(0)} ${yp(u)} `, k = 0;
+  for (const sid of strokes) {
+    const idx = N.map((x, i) => (x.stroke === sid ? i : -1)).filter((i) => i >= 0);
+    const beats = idx.reduce((a, i) => a + N[i].beats, 0);
+    const down = k % 2 === 0;
+    const use = Math.min(0.85, 0.12 + beats * 0.3);
+    const xa = xb(N[idx[0]].t), xz = xb(N[idx[idx.length - 1]].t + N[idx[idx.length - 1]].beats);
+    const u2 = Math.max(0.03, Math.min(0.97, u + (down ? use : -use)));
+    const clipped = Math.abs(u2 - u) < use - 0.02;
+    path += `L${xz} ${yp(u2)} `;
+    g += `<text x="${xa + 3}" y="${yp(down ? 0 : 1) + (down ? -4 : 12)}" fill="#8b95a1" style="font-size:11px">${down ? '⊓' : 'V'}</text>`;
+    if (clipped) g += `<text x="${xz - 4}" y="${yp(u2) + (down ? 14 : -6)}" text-anchor="end" fill="var(--moderate)" style="font-size:10px">saves bow</text>`;
+    u = u2; k++;
+  }
+  g += `<path d="${path}" fill="none" stroke="#b07cd8" stroke-width="1.8"/>`;
+  svg.innerHTML = g;
+
+  svg.querySelectorAll('.st-note').forEach((el) => el.addEventListener('click', (e) => { sel = +el.dataset.id; openNotePop(e); draw(); }));
+  svg.querySelectorAll('.st-note.pinned .st-above').forEach((t) => (t.style.fill = 'var(--accent)'));
+  svg.querySelectorAll('.nb').forEach((el) => el.addEventListener('click', (e) => { sel = +el.dataset.i; draw(); openNotePop(e); e.stopPropagation(); }));
+  svg.querySelectorAll('.conn').forEach((el) => el.addEventListener('click', (e) => { openConnPop(e, +el.dataset.conn); e.stopPropagation(); }));
+  svg.querySelectorAll('[data-tip]').forEach((el) => { el.addEventListener('mousemove', (e) => showTip(e, el.dataset.tip)); el.addEventListener('mouseleave', hideTip); });
+  side();
+}
+function connTip(i, c) {
+  const q = PLAN[i - 1], p = PLAN[i];
+  const names = { silent: 'a silent shift', B: 'a slide on the old finger (Flesch\'s B-portamento)', L: 'a slide into the new finger (L-portamento)', gliss: 'a glissando: the whole interval, timed' };
+  return `<b>${VN.pretty(N[i - 1].n)} → ${VN.pretty(N[i].n)}</b>: ${names[c.how]}<br>${VN.SNAME[p.s]} string, ${VN.posName(q.hand)} → ${VN.posName(p.hand)} (${Math.abs(p.hand - q.hand)} semitones)<br><span class=muted>click to change</span>`;
+}
+
+function openNotePop(e) {
+  const x = N[sel], p = PLAN[sel];
+  let h = `<h4>${VN.pretty(x.n)}: play it on</h4><div class="row">`;
+  for (let s = 3; s >= 0; s--) {
+    const ok = VN.chips(x.m).some((c) => c.s === s);
+    h += `<button class="chip ${p.s === s ? 'on' : ''} ${ok ? '' : 'off'}" data-s="${s}" ${ok ? '' : 'disabled'}><span class="dot" style="background:${VN.SCOL[s]}"></span>${VN.SNAME[s]}</button>`;
+  }
+  h += `</div><h4>finger</h4><div class="row">`;
+  for (const c of VN.chips(x.m).filter((c) => c.s === p.s)) h += `<button class="chip ${c.f === p.f ? 'on' : ''}" data-f="${c.f}">${c.f ? `${c.f} · ${VN.posName(c.b)}` : 'open'}</button>`;
+  h += `</div>`;
+  if (x.pin) h += `<button class="btn" data-clear="1">Back to the player's choice</button>`;
+  pop.innerHTML = h; place(pop, e);
+  pop.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => { x.pin = { s: +b.dataset.s }; draw(); openNotePop(e); }));
+  pop.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => { x.pin = { s: p.s, f: +b.dataset.f }; draw(); openNotePop(e); }));
+  const cl = pop.querySelector('[data-clear]'); if (cl) cl.addEventListener('click', () => { x.pin = null; pop.style.display = 'none'; draw(); });
+}
+function openConnPop(e, i) {
+  const c = connInto(i);
+  let h = `<h4>${VN.pretty(N[i - 1].n)} → ${VN.pretty(N[i].n)}: the shift</h4><div class="row">`;
+  for (const [v, lab] of [['silent', 'Silent'], ['B', 'Slide B (old finger)'], ['L', 'Slide L (new finger)'], ['gliss', 'Glissando']]) {
+    const ok = v === 'silent' || c.canSlide;
+    h += `<button class="chip ${c.how === v ? 'on' : ''} ${ok ? '' : 'off'}" data-v="${v}" ${ok ? '' : 'disabled'}>${lab}</button>`;
+  }
+  h += `</div><div class="hint">Or avoid the shift: <button class="chip" data-cross="1">take ${VN.pretty(N[i].n)} on another string</button></div>`;
+  pop.innerHTML = h; place(pop, e);
+  pop.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => { N[i].conn = b.dataset.v; draw(); openConnPop(e, i); }));
+  pop.querySelector('[data-cross]').addEventListener('click', () => {
+    const others = VN.chips(N[i].m).filter((c) => c.s !== PLAN[i].s);
+    if (others.length) {
+      // the string nearest the hand
+      others.sort((a, b) => Math.abs((a.b ?? PLAN[i - 1].hand) - PLAN[i - 1].hand) - Math.abs((b.b ?? PLAN[i - 1].hand) - PLAN[i - 1].hand));
+      N[i].pin = { s: others[0].s }; N[i].conn = null;
+    }
+    pop.style.display = 'none'; draw();
+  });
+}
+function place(el, e) { el.style.display = 'block'; el.style.left = Math.min(e.clientX + 10, innerWidth - 320) + 'px'; el.style.top = Math.min(e.clientY + 10, innerHeight - 220) + 'px'; }
+document.addEventListener('click', (e) => { if (!pop.contains(e.target) && !e.target.closest('.nb,.conn,.st-note')) pop.style.display = 'none'; });
+
+function side() {
+  const x = N[sel], p = PLAN[sel];
+  const notes = asNotes();
+  const base = VN.pathCost(PLAN, notes).total;
+  // each other place, and what the whole phrase costs if this note goes there
+  const rows = VN.chips(x.m).map((c) => {
+    const alt = notes.map((y, i) => (i === sel ? { ...y, pin: { s: c.s, f: c.f } } : y));
+    const path = VN.plan(alt);
+    const pc = VN.pathCost(path, alt);
+    return { c, delta: pc.total - base, pc };
+  }).sort((a, b) => a.delta - b.delta);
+  const pc = VN.pathCost(PLAN, notes);
+  let h = `<div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:26px;font-weight:600">${VN.pretty(x.n)}</span><span class="muted">${VN.SNAME[p.s]} string · ${p.f ? `finger ${p.f} · ${VN.posName(p.hand)}` : 'open'}${x.pin ? ' · <span style="color:var(--accent)">your choice</span>' : ''}</span></div>`;
+  h += `<div class="panel" style="padding:10px 12px;margin-top:10px"><h3 style="margin-bottom:6px">Why the player put it here</h3>`;
+  h += `<div class="hint" style="margin-bottom:6px">The phrase's whole cost with ${VN.pretty(x.n)} at each place (the rest re-planned). Lowest wins; click a row to choose it.</div><table class="why">`;
+  for (const r of rows) {
+    const here = r.c.s === p.s && r.c.f === p.f;
+    h += `<tr class="${here ? 'best' : ''}" data-s="${r.c.s}" data-f="${r.c.f}"><td><span class="dot" style="background:${VN.SCOL[r.c.s]}"></span> ${VN.SNAME[r.c.s]}</td><td>${r.c.f ? `finger ${r.c.f} · ${VN.posName(r.c.b)}` : 'open'}</td><td>${here ? 'chosen' : (r.delta >= 0 ? '+' : '') + r.delta.toFixed(2)}</td></tr>`;
+  }
+  h += `</table><div class="hint" style="margin-top:8px">This phrase: shifts ${pc.shift.toFixed(2)} · crossings ${pc.cross.toFixed(2)} · open strings ${pc.open.toFixed(2)} · height ${pc.position.toFixed(2)}</div></div>`;
+  $('selinfo').innerHTML = h;
+  $('selinfo').querySelectorAll('tr[data-s]').forEach((tr) => tr.addEventListener('click', () => { x.pin = { s: +tr.dataset.s, f: +tr.dataset.f }; draw(); }));
+}
+for (const [id, set] of [['who', (v) => (mode = v)], ['slides', (v) => (slideMode = v)]]) {
+  $(id).querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { set(b.dataset.v); $(id).querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); draw(); }));
+}
+draw();
+</script>
+</body>
+</html>
