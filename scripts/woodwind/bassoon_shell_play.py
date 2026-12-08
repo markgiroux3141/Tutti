@@ -108,6 +108,8 @@ def rig_reed(grid: tuple[int, int] = (27, 15), k_lip: float = 1e8, var: dict | N
     seam = {k: var[k] for k in ("seam_m", "seam_slope", "seam_power") if k in var}
     if seam:
         bl = dataclasses.replace(bl, **seam)
+    if "rho" in var:  # another material's density (H4: wet cane)
+        bl = dataclasses.replace(bl, rho=var["rho"])
     return rs.rig_pair(bl, grid), r
 
 
@@ -247,7 +249,10 @@ def one(args: tuple) -> dict:
         row["pressure_bands"] = corners.harmonic_bands(probe, FS_SIM, f0p)
     if row["whole"]:
         f0 = r2r.f0_of(rad, lab.FS_RAD, b3.hz(m))
-        row.update(ppp.hf_measures(rad, lab.FS_RAD, refine_f0(rad, lab.FS_RAD, f0, span_c=20.0)))
+        f0r = refine_f0(rad, lab.FS_RAD, f0, span_c=20.0)
+        row.update(ppp.hf_measures(rad, lab.FS_RAD, f0r))
+        # the human target's tilt (reports/woodwind/bassoon/human/): harmonics per band re < 500 Hz
+        row["tilt"] = r2r.band_tilt(rad, lab.FS_RAD, f0r)
     return row
 
 
