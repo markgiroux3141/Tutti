@@ -656,10 +656,13 @@ the wolf at ZW14's -25 dB); the bowed bridge force checked against Wofford's mea
 a little rich); Iowa found bright at 1.5-3 kHz against two more recordings (Philharmonia, URMP); the
 radiation's top and A0's level fitted to Philharmonia with Iowa and URMP held out; the open C's start fixed by a
 gentler attack on the C (Guettler's Z0 / f0). The tone set 100 % Helmholtz at pp / mf / ff; 36 of 36
-tests (cello 27, Rust 9). **Next:** the user's ear on reports/strings/cello/body/listen/ (raw before / after, the
-approved take as reference); the draw-10 body (`_4_draw10_raw`, the muffle) and the pizzicato
-(reports/strings/cello/pizz/listen/); then the low mids if still dull, the pluck refit, pp's open C. What follows is session 7's first
-half.
+tests (cello 27, Rust 9). Draw 1's muffle (a 13-14 dB hole at 1.9-2.5 kHz in the high modes'
+random draw) fixed by draw 10 (`BODY_UNIT`). **The user's ear, 2026-12-08, on
+reports/strings/cello/body/listen/ `_4_draw10_raw`: "I think that's it. sounds amazing."** A
+natural stopping point: the tone is the default, the superseded raws deleted. **Next, when the cello
+is picked up again:** the pizzicato (reports/strings/cello/pizz/listen/, unheard; by measurement
+the plucks are 10-16 dB dark above 2.5 kHz against Philharmonia's, so the pluck refit on the new
+body), pp's open C from rest, then merging (the user's call). What follows is session 7's first half.
 
 **2026-12-07, session 7.** The outside opinion
 ([HANDOFF_CELLO_BOWING_ADOPT.md](../fable/HANDOFF_CELLO_BOWING_ADOPT.md), evidence in

@@ -90,8 +90,10 @@ built there and imported; the instruments are maintained only here.
   (which agree), so the radiation's top is fitted to Philharmonia, Iowa and URMP held out; the open
   C's slow start fixed by Guettler's Z0 / f0 (`cello.ATTACK_STRING`). The user: "a lot better",
   a little muffled: a hole in the body's random high-mode draw at 2 kHz, now draw 10
-  (`BODY_UNIT`). Next: the user's ear on reports/strings/cello/body/listen/ (`_4_draw10_raw`) and
-  reports/strings/cello/pizz/listen/. docs/strings/CELLO_PLAN.md "The body and its radiation".
+  (`BODY_UNIT`). The user on draw 10 (2026-12-08): "I think that's it. sounds amazing", a
+  stopping point. Next when resumed: the pizzicato (reports/strings/cello/pizz/listen/, unheard;
+  the plucks dark above 2.5 kHz), pp's open C, merging (the user's call).
+  docs/strings/CELLO_PLAN.md "The body and its radiation".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 
