@@ -68,6 +68,12 @@ pitch, pp's closed share and level re ff, > 1 / 2 kHz against TinySOL pp / mf / 
 
 ## Step 2: the reed lab (a few sessions; design first)
 
+**The design is written (2026-12-07): docs/fable/REED_LAB_DESIGN.md.** Its cheap checks found a lumped lever
+(a reed stiffer for fast motion than for slow, its static law kept: 20 / 20 whole notes at pp on TinySOL's
+level and darkness; unheard, unsourced, the upper notes flat), so the lab starts as a static and
+frequency-domain shell that says whether real lips give it, not as a time-domain plate. The milestones and
+the user's open decisions are there; what follows is the plan as first chosen.
+
 A slower, richer double reed to find the lever from first principles, then distil it into today's fast reed
 (both instruments). First a `docs/fable/` handoff with a paste-ready prompt (the project's way for hard
 problems) to design it from the literature: distributed reeds (Avanzini & van Walstijn 2004, the clarinet
@@ -102,8 +108,24 @@ behind a switch; then the oboe.
   image, 250 px wide, its ruler ~57 px/cm, ~0.2 mm/px): a finished bassoon reed's side and face views. Read by
   eye (Claude, provisional; digitize properly): tip ~14 mm wide, blade ~28-30 mm from the tip to the first
   wire, narrowing to ~5-6 mm there; the side view gives the closed reed's thickness envelope.
-- Still wanted (ask the user): the tip's aperture head-on (the lens's shape), and the scrape's thickness profile
-  (a backlit photo of a blade shows the thin tip and heart; a micrometer, better).
+- `cache/woodwind/sources/bassoon/images/reed diagram.jpg` (the user, 2026-12-07; its origin to be tagged): the
+  reed's zones named (tip ~1 mm, corners / arrowhead, crescent, heart, channels, spine, rails, three wires, tube).
+- **Ewell & Williams 2002**, "Measurements of North American Bassoon Reeds", The Double Reed 23(3), 97-104
+  (`cache/woodwind/sources/bassoon/NorthAmericanBssnReedsDR25_3.pdf`, the user, 2026-12-07), digitized by
+  `scripts/woodwind/digitize_ewell_2002.py` -> `data/datasheets/ewell_2002_{reeds,tables}.csv`: eight finished
+  cane reeds by named makers, **both blades' thickness at 15 stations x 5 points across the width** (1-26 mm from
+  the tip; units inferred as 0.01 mm), the opening's height along the blade, the tube's bore by drill bits, the
+  tip / collar widths and wires, each reed's crow and a player's timbre ratings. Read (Claude, 2026-12-07):
+  centre 0.23 mm at 1 mm from the tip, 0.53-0.59 at the heart (6-8 mm), ~0.7 from 10 mm; **the edges 0.43-0.68
+  of the centre over the first 4 mm (bending stiffness ~ t^3: 0.08-0.31, the corners 3-12x softer)**, equal to it
+  from ~22 mm; spine / channels 0.92-1.13 at 14-20 mm (little contrast); the two blades within +-8 %; tip width
+  14.5-16.8 mm, blade 24.9-28.5 mm; the opening 1.5-2.5 mm at 1 mm from the tip. The two darkest-rated reeds
+  (#35, #45) have the thinnest corners re the centre and the most open tips; the brightest, "the same timbre
+  ... even pianissimo" (#31), the thickest corners and the most closed tip (n = 8, one player: suggestive).
+  Still to fetch: the method article (Ewell & Goranson, The Double Reed 23/4, 2000: the units, the aperture's
+  definition, the drill bits' depth) and the reeds' crow recordings (IDRS reed pages), a per-reed validation set
+  for the lab (geometry -> crow).
+- Still wanted (ask the user): the tip's aperture head-on (the lens's shape).
 - Grothe's reed (Selmer 270M; `bassoon_reed.py` docstrings): S0, pM, the width `GROTHE_W_M`.
 
 ## Kept in the back pocket: the player's waver

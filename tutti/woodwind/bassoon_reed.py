@@ -35,6 +35,7 @@ import numpy as np
 
 from tutti.woodwind import double_reed as dr
 from tutti.woodwind.air import (
+    AIR_VISCOSITY,
     COURANT,
     FS_SIM,
     HOLE_INNER_CORR,
@@ -104,6 +105,22 @@ class BassoonReed:
     # Grothe's global flow parameter (thesis Sec. 4.2.3: the vena contracta and the duct's losses
     # lumped, 0.8-1.2 measured, ~1): q = flow_coef S sqrt(2 dp / rho)
     flow_coef: float = 1.0
+    # The slit's viscous flow (docs/woodwind/REED_LAB_HANDOFF.md Step 1 (a); off at 0): Poiseuille's
+    # drop 12 mu l w^2 q / S^3 (a rectangular slit of width w, height S / w, length l) in series
+    # with Bernoulli. Grothe 2014 pp. 72-81: below ~0.3 mm the vena contracta vanishes and
+    # Poiseuille fits the measured flow past 0.5 pM. l is the length over which the blades stand
+    # nearly parallel at the tip (provisional: model knowledge, 0.5-4 mm, the oboe's hook ``vs``);
+    # w is the tip's width (Grothe Table 3.1; a lens of the same area gives pi^2 / 12 = 0.82 x the
+    # drop). ``slit_share``: the share of the viscous drop the blades feel (0.5: its mean along the
+    # slit, the oboe's VISC_SHARE; provisional: model knowledge).
+    slit_l_m: float = 0.0
+    slit_share: float = 0.5
+    slit_w_m: float = GROTHE_W_M
+
+    @property
+    def slit_k(self) -> float:
+        """Poiseuille's R S^3 (Pa s m^3): R = slit_k / S^3."""
+        return 12 * AIR_VISCOSITY * self.slit_l_m * self.slit_w_m**2
 
     @property
     def k_pa_m2(self) -> float:
@@ -123,6 +140,38 @@ class BassoonReed:
         """Bernoulli through it (m^3/s)."""
         dp = np.asarray(dp_pa, float)
         return self.static_area(dp) * np.sqrt(2 * np.clip(dp, 0.0, None) / RHO)
+
+    def operating_point(self, dp_pa: float) -> tuple[float, float]:
+        """The reed at rest under a steady drop dp across it (the tube's DC drop neglected), with
+        the slit's viscous flow: (area m^2, flow m^3/s). The blades feel the Bernoulli drop plus
+        ``slit_share`` of the viscous one, so the opening lies between static_area(dp) and that at
+        (1 - slit_share) of it. Without the slit: (static_area(dp), static_flow(dp))."""
+        if self.slit_l_m <= 0 or dp_pa <= 0:
+            return float(self.static_area(dp_pa)), float(self.static_flow(dp_pa))
+
+        def flow(s: float) -> float:  # dp = rho q^2 / (2 (cf s)^2) + R(s) q
+            if s <= 0:
+                return 0.0
+            a = 0.5 * RHO / (self.flow_coef * s) ** 2
+            rv = self.slit_k / s**3
+            return 2 * dp_pa / (rv + math.sqrt(rv * rv + 4 * a * dp_pa))
+
+        def resid(s: float) -> float:
+            q = flow(s)
+            felt = dp_pa - (1 - self.slit_share) * self.slit_k / s**3 * q if s > 0 else dp_pa
+            return s - float(self.static_area(felt))
+
+        lo, hi = float(self.static_area(dp_pa)), self.s0_m2  # resid(lo) <= 0 <= resid(hi)
+        if resid(lo) >= 0:
+            return lo, flow(lo)
+        for _ in range(80):
+            mid = 0.5 * (lo + hi)
+            if resid(mid) < 0:
+                lo = mid
+            else:
+                hi = mid
+        s = 0.5 * (lo + hi)
+        return s, flow(s)
 
 
 # Grothe 2014 Tables 4.1-4.2 (p. 90): the reed's flow parameters under a lip, regressed on the
@@ -328,6 +377,8 @@ def simulate(
     cf = reed.flow_coef
     lb = reed.swept_length_m
     kp0 = float(kp[0])
+    slit_k = reed.slit_k if reed.slit_l_m > 0 else 0.0
+    slit_share = reed.slit_share
 
     n = ctl.mouth_pa.size
     p = np.zeros(nn)
@@ -431,8 +482,14 @@ def simulate(
             inv_s2 = 1.0 / (cf * cf * se * se)
             gq = max(inv_s2 - inv_sc2, dr.RECOVERY_FLOOR * inv_s2) if d > 0 else inv_s2
             aa = 0.5 * RHO * gq
-            qr = math.copysign(2 * abs(d) / (kp0 + math.sqrt(kp0 * kp0 + 4 * aa * abs(d))), d)
-            dpc = 0.5 * RHO * qr * abs(qr) * inv_s2
+            if slit_k > 0:  # Poiseuille's R in series, implicit with the node
+                rv = slit_k / (se * se * se)
+                kk = kp0 + rv
+                qr = math.copysign(2 * abs(d) / (kk + math.sqrt(kk * kk + 4 * aa * abs(d))), d)
+                dpc = 0.5 * RHO * qr * abs(qr) * inv_s2 + slit_share * rv * qr
+            else:
+                qr = math.copysign(2 * abs(d) / (kp0 + math.sqrt(kp0 * kp0 + 4 * aa * abs(d))), d)
+                dpc = 0.5 * RHO * qr * abs(qr) * inv_s2
         else:
             qr = 0.0
             dpc = d

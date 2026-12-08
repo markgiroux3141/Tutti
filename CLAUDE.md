@@ -80,8 +80,22 @@ built there and imported; the instruments are maintained only here.
   made at the reed's shutting and reopening corners, which match the measured reed. Our onset is
   inverse (no quiet non-beating state); every reference we match is an artificial mouth. The pp and
   the darkness are one problem on both double reeds (ours slams shut, a real reed lives nearly
-  shut): the user's "white whale". Next: docs/woodwind/REED_LAB_HANDOFF.md (cheap checks, then a
-  distributed reed-and-lips "reed lab", distilled into the fast reed). A player's waver
+  shut): the user's "white whale". The reed lab's design (docs/fable/REED_LAB_DESIGN.md, 2026-12-07):
+  a two-rate reed (Grothe's static law kept, 3 x stiffer for fast motion, ~0.5 ms; checks only, in
+  `scripts/woodwind/bassoon_reed_dyn.py`) holds 20 / 20 pp notes at TinySOL's level and darkness;
+  unsourced. Its candidate physics is the lip's mass holding the blade (Avanzini & van Walstijn's reed
+  replicated with Gazengel's lips, `scripts/woodwind/reed_lip_bar.py`); as a damped mass on the tube the pp
+  reed stops shutting but loses the mids (the user: "a bassoon that's missing the nasally mids"). Heard
+  (`bassoon_reed_dyn_listen.py`, reed_lab/listen/): tuning and attacks first. Retuned by taking the volume
+  lump off: 59 / 60 whole notes (today 44), pp to ff 14.8 dB (TinySOL 17.3); the attack is still 2 x
+  today's. Heard again: today's reed is "full and gritty and real" but too bright, the two-rate reeds
+  "struggling" (pinched, near threshold): not adopted. The real pp is today's reed with a cushion under it;
+  the user's call: invent that force as magic first. A wall on today's reed with a tighter embouchure
+  gives TinySOL's pp level and brightness on 11 / 20 notes; heard as "pretty close in tone" if its attack
+  and pitch behave. Made to behave (still magic, check script only; reed_lab/README.md "The wall,
+  behaving"): the click was the simulation's start (the reed starts open; a fault on today's reed too), the
+  octaves need an embouchure and wall per note: pp 20 / 20 whole notes (today 15), mf 20 / 20; renders in
+  reed_lab/listen/wall/ await the ear. A player's waver
   (`bassoon_reed.simulate(reed_track=)`) sounds more natural; kept for later.
 - **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,

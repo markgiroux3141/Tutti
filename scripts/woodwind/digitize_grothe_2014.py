@@ -23,6 +23,14 @@ Dresden 2014) for docs/woodwind/BASSOON_PLAN.md B3:
   map flipped, as the bar looks). Rows by the note labels (one per semitone, 4.26 pt), columns by
   the harmonic labels.
 
+- **Fig. 4.16 (a)** (p. 79): the bare reed's quasi-static flow under a rising steady pressure
+  difference (no lip; the reed of Fig. 4.13, an artificial mouth's chamber): the measured flow
+  ('meas', the diamonds) and Bernoulli's through the optically measured intake area ('model_s',
+  the crosses, alpha 1.016), 0-10.6 kPa. His fit: S_inf 6.90 mm^2, pM 8.66 kPa, kappa 1.48 (Fig.
+  4.15). The model underpredicts the flow above saturation and the reed passes flow above pM, where
+  it looks shut (p. 81: no vena contracta at h < 0.3 mm, Poiseuille or lateral leaks). ->
+  ``data/datasheets/grothe_2014_fig4_16_flow.csv``: series, dp_kpa, q_m3s.
+
 The figures are vector drawings, read from the PDF's drawing stream (PyMuPDF, ``uv sync --extra
 digitize``): Fig. 5.28's x on the dotted gridlines at the natural notes named by their labels, y on
 the left axis' five ticks named by their labels; Fig. 2.14's x on its tick labels' centres (500-2500
@@ -46,6 +54,7 @@ PDF = ROOT / "cache/woodwind/sources/oboe/experimental investigation of bassoon 
 OUT = ROOT / "data/datasheets/grothe_2014_fig5_28_intonation.csv"
 OUT_Z = ROOT / "data/datasheets/grothe_2014_fig2_14_impedance.csv"
 OUT_S = ROOT / "data/datasheets/grothe_2014_fig5_17_spectra.csv"
+OUT_Q = ROOT / "data/datasheets/grothe_2014_fig4_16_flow.csv"
 NAMES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
 
 
@@ -345,12 +354,58 @@ def fig5_17(doc) -> None:
     print(f"-> {OUT_S}")
 
 
+def fig4_16(doc) -> None:
+    """Fig. 4.16 (a), p. 79 (pdf page 89): the diamonds ('qu' paths ~7.5 x 9.8 pt, the legend's
+    excluded) and the crosses (pairs of 3.9 pt lines) at their centres; x from the 0-12 kPa labels'
+    centres, y from the 0 / 1 / 2 (x 1e-4 m^3/s) labels' centres, both fitted linearly."""
+    page = doc[88]
+    clip = pymupdf.Rect(95, 390, 270, 560)
+    words = page.get_text("words", clip=clip)
+    xl = [((w[0] + w[2]) / 2, float(w[4])) for w in words
+          if w[4] in ("0", "2", "4", "6", "8", "10", "12") and w[1] > 535]  # fmt: skip
+    yl = [((w[1] + w[3]) / 2, float(w[4])) for w in words if w[4] in ("0", "1", "2") and w[0] < 106]
+    ax, bx = np.polyfit([a for a, _ in xl], [v for _, v in xl], 1)
+    ay, by = np.polyfit([a for a, _ in yl], [v for _, v in yl], 1)
+    legend = pymupdf.Rect(165, 398, 262, 450)
+    rows = []
+    for d in page.get_drawings():
+        r = d["rect"]
+        if not r.intersects(clip) or legend.contains(r.tl):
+            continue
+        kind = "".join(it[0] for it in d["items"])
+        cx, cy = (r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2
+        if kind == "qu" and 7 < r.width < 8 and 9 < r.height < 10.5:
+            rows.append(("meas", cx, cy))
+        elif kind == "l" and 3.5 < r.width < 4.3 and 3.5 < r.height < 4.3:
+            rows.append(("model_s", cx, cy))
+    # each cross is two lines with one centre: keep one per centre
+    seen, out = set(), []
+    for s, cx, cy in rows:
+        key = (s, round(cx, 1), round(cy, 1))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append((s, ax * cx + bx, (ay * cy + by) * 1e-4))
+    # y's zero: the "0" label's centre sits ~0.3 pt off its tick. Above 9.9 kPa the intake was
+    # undetectable and taken as S = 0 (p. 80, footnote 10), so the model's crosses there are q = 0.
+    zero = float(np.median([q for s, x, q in out if s == "model_s" and x > 9.9]))
+    out = sorted((s, round(x, 3), round(q - zero, 8)) for s, x, q in out)
+    with open(OUT_Q, "w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(("series", "dp_kpa", "q_m3s"))
+        w.writerows(out)
+    for s in ("meas", "model_s"):
+        print(f"Fig. 4.16 (a) {s}: {sum(r[0] == s for r in out)} points")
+    print(f"-> {OUT_Q}")
+
+
 def main() -> None:
     print("sha256", hashlib.sha256(PDF.read_bytes()).hexdigest())
     doc = pymupdf.open(PDF)
     fig5_28(doc)
     fig2_14(doc)
     fig5_17(doc)
+    fig4_16(doc)
 
 
 if __name__ == "__main__":

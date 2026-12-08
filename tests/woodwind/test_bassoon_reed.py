@@ -45,6 +45,26 @@ def test_static_law_is_grothes():
     assert np.isclose(reed.static_area(np.array([0.0]))[0], 8.44e-6)
 
 
+def test_slit_operating_point():
+    """The viscous slit (off by default): without it the operating point is Grothe's static law;
+    with it the flow satisfies dp = rho q^2 / (2 S^2) + R(S) q, and the blades feeling the whole
+    drop (share 1) leave the law's area, feeling half of it hold the reed more open."""
+    from dataclasses import replace
+
+    from tutti.woodwind.air import RHO
+
+    reed = br.BassoonReed()
+    dp = 7.0e3
+    s, q = reed.operating_point(dp)
+    assert np.isclose(s, reed.static_area(dp)) and np.isclose(q, reed.static_flow(dp))
+    slit = replace(reed, slit_l_m=1e-3)
+    s1, q1 = slit.operating_point(dp)
+    assert np.isclose(0.5 * RHO * q1**2 / s1**2 + slit.slit_k / s1**3 * q1, dp, rtol=1e-6)
+    assert s1 > s
+    s2, _ = replace(slit, slit_share=1.0).operating_point(dp)
+    assert np.isclose(s2, s, rtol=1e-9)
+
+
 def test_embouchure_is_grothes_tables():
     """Tables 4.1-4.2 at the lip 10.75 mm, Fl 2 N, dp 0: qA 0.922 l/s, pM 9.47 kPa; Fig. 4's
     resonance for the slit that leaves."""

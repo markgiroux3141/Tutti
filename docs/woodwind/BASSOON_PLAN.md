@@ -168,6 +168,93 @@ the way the oboe ended up being built, with the oboe's lessons applied from the 
   side probe (the oboe's listening player there), then a reed lab: distributed orthotropic blades, lips as
   bodies, progressive closure, the slit's viscous and inertial flow; validated on Grothe's tables, then
   distilled into the fast reed.
+- 2026-12-07, the reed lab's Step 1 (reports/woodwind/bassoon/reed_lab/README.md; `bassoon_reed_lab.py`,
+  `oboe_shut_player.py`). **No cheap lever.**
+  - (a) A nearly-shut operating point (0.2-0.45 S0) keeps beating and loses the register (21-37 / 60). With the
+    viscous slit (`BassoonReed.slit_l_m`, off) it reaches a real pp (never shut, -14..-18 dB re ff, > 1 / 2 kHz
+    on TinySOL's) but loses the register (19-42 / 60). The bassoon can't hold the state, as the oboe couldn't.
+  - The slit at today's point (1 mm, the blades feeling half its drop) played the best pp so far (never shut,
+    -10 dB, > 2 kHz +4 over TinySOL against +20, 50 / 60 whole), **but Grothe's measured static flow and area of
+    our own reed (Fig. 4.16, digitized) falsify it**: it holds the reed 4.2 x more open near closure than his
+    measured area, and every slit fits his flow worse than Bernoulli. Off, not a candidate.
+  - His data show instead a flow that outlives the visible slit (~0.2 mm^2 near pM, side gaps, his p. 81).
+  - (b) The lipped resonance at 1.1 / 1.4 kHz: nothing moves (<= 1.3 dB), 1.1 kHz costs 4 whole notes.
+  - Side probe: the oboe's listening player at the nearly-shut point rescues 3 times a note, never hears E4,
+    A4, C5, E5 (2-4 / 12 play, only G4 and A5).
+  - Ewell & Williams 2002 (the user's PDF; `digitize_ewell_2002.py`): eight cane reeds' thickness maps; the
+    corners 0.43-0.68 of the centre's thickness near the tip (3-12 x softer). Next: the reed lab's design
+    (docs/fable/HANDOFF_REED_LAB.md), the user's call before building.
+- 2026-12-07, the reed lab's design (**docs/fable/REED_LAB_DESIGN.md**; checks in
+  `scripts/woodwind/bassoon_reed_dyn.py`, reed_lab/README.md "The design's checks"). Nothing adopted; the
+  reed in `bassoon_reed.py` is untouched (the checks patch a copy of `simulate`).
+  - **A lumped lever exists: the two-rate reed.** Grothe's static law kept; a relaxing branch makes the reed
+    3 x stiffer for fast motion than for slow, changing over at ~0.5 ms; the mass on the slit's height (his
+    Fig. 4.12: the slit closes from its corners, S ~ h^1.5). At a static opening of 0.2 x today's rest opening:
+    **20 / 20 whole notes at pp, -16.2 dB re main's ff (TinySOL -17.3), > 1 / > 2 kHz -0.3 / +0.2 dB re
+    TinySOL** (today 15 / 20, -6.9, +15 / +20). With the embouchure opening toward ff (0.25 at mf; a 1 at 0.45
+    at ff): 52 / 60 whole, pp to ff 13.4 dB (TinySOL 17.3, today 6.9).
+  - Not done: it still shuts 14 % of the period (seven pp notes never shut at opening 0.3, too dark, the
+    bottom silent); A2 and C#3-E3 76-150 c flat ("whole" accepts 150 c; within 50 c: 15 / 13 / 8 against
+    today's 12 / 11 / 12), the volume lump not retuned; ff keeps 12-16 / 20; a narrow ridge (a slower or
+    stiffer branch is silent, a faster or weaker one goes to the octave); a and tau swept, not sourced;
+    unheard. On the oboe (`ve:1,2,0.1`): 3-4 / 6 notes held at the nearly-shut point (today 0-1) but the
+    fundamental's excess worse: inconclusive.
+  - The physical candidate (hypothesis): the lips as bodies. Gazengel 2007's human lips with Grothe's slit
+    stiffness change over at 0.3-1.0 ms; Grothe's rig holds one blade with one under-damped lip, a player
+    both. The stiffness ratio has no source: the lab's first model (a static and frequency-domain shell of
+    one blade with lips, seconds a case) computes it (the design's V8, which can sink the hypothesis).
+  - One test passed (the user's copies of Avanzini & van Walstijn 2004 and van Walstijn & Avanzini 2007,
+    read; `scripts/woodwind/reed_lip_bar.py`, ~70 s). Their finding: a one-mass reed with the distributed
+    reed's static stiffness law reproduces the distributed reed, so distribution alone is not the lever (our
+    reed is that kind already). Their clarinet reed replicated (statics within 4 % of their Fig. 3, the
+    resonance 1850 against 1890-1910 Hz, its width 30 % low), then given Gazengel's lips: their massless
+    lip holds nothing; a relaxed human lip makes the reed 1.4-3.4 x stiffer over 400-1000 Hz, **by its
+    mass, not its damping**; a firm lip props it at every rate; a glycerin lip rings.
+  - On the tube, the slow branch as a damped mass (`l500_q0.5`, human-like): 17 / 18 / 16 whole (51 / 60),
+    **the pp reed shut 2 % of the period** (eight notes never), -18.8 dB re main's ff, but 19-21 dB darker
+    than TinySOL above 1 and 2 kHz. An under-damped lip (Q 4, the rig's kind): 18 / 60. The real reed lies between
+    this form and the first-order one; M1 sweeps the lip's resonance and Q inside Gazengel's range.
+  - A plain reed has a quiet dark pp at zeta 0.3-0.6 x today's and gamma_m ~0.35, a narrow window static
+    lips can't reach. A flat strip across the tip closes centre-first with kappa 1.00, against Grothe's 1.48
+    and converging contact points: the lab's blade is a shallow shell. His "side gaps" fit a slit under his
+    0.03 mm detection limit with viscous flow.
+  - The user chose to hear it (`scripts/woodwind/bassoon_reed_dyn_listen.py`, reed_lab/listen/first_take/):
+    the tuning and the attacks are heard first; the dark reed "sounds like a bassoon that's missing the
+    nasally mids". Then, still in the check script (reed_lab/README.md "The retune and the attack"):
+    - **The retune = the volume lump off** (worth 16 c at E2, 82 c at E3; hypothesis: the two-rate reed's lag
+      is the equivalent volume the lump stood in for). With it the first-order reed (opening 0.2 / 0.25 at pp
+      / mf, a 1 at 0.45 at ff) holds **59 / 60 whole notes** (today 44), 48 within 50 c (today 35), -15.9 /
+      -9.5 / -1.1 dB re main's ff (TinySOL -17.3 / -9.1 / 0), within 4 dB of TinySOL's brightness at pp and
+      mf. The dark reed: 60 / 60, never shut on 15 pp notes, but nearly a pure tone at pp. What stays off
+      pitch (A2, D3-E3, B2, F3) is the tube's or today's too.
+    - Between the two the brightness is a cliff (the reed beats or doesn't); a non-beating pp with the mids
+      is still not reached.
+    - **The attack is open**: onsets at pp 0.18 s (first-order) and 0.37 s (dark) against today's 0.07 and
+      TinySOL's 0.035; an embouchure starting open and closing in 50 ms (provisional) gives 0.14-0.15 s.
+  - The user heard the second take (reed_lab/listen/): today's reed is "full and gritty and real" but too
+    bright; the two-rate reeds "sound like they're struggling", a bandaid if adopted. **Not adopted.** They
+    are pinched reeds near threshold; the hand of God's real pp is today's reed with a cushion under it (it
+    travels 0.11-0.14 -> 0.5-0.75 S0 and turns round before touching). What the retune found stays true: a
+    lagging reed makes the volume lump unnecessary.
+  - **The magic cushion** (the user's call: invent the force, physics aside, hear it, find what it is after;
+    reed_lab/README.md "The magic cushion", `listen/magic/`). A wall, a brake and a flow floor on today's
+    reed all stop the shutting and trade alike. The wall with a tighter embouchure (`o0.45_w0.15_n3`) at pp:
+    11 / 20 whole, on those TinySOL's level (-16.7 against -16.6 dB) and brightness (-3.2 / -0.4 dB), today's
+    fast onsets; F#2-D3 go to the octave. Heard: **"wall" is pretty close in tone**, "if we can get it to
+    behave with its attack and pitch".
+  - **The wall, behaving** (reed_lab/README.md "The wall, behaving", `listen/wall/`; still magic, in the check
+    script). The click before the note was the simulation's start (the reed starts open and the tongue shuts
+    it at time 0; `i1` starts it shut: -16 -> -48 dB; a fault on today's reed too, masked by its brightness).
+    The bright hump follows the breath's 250 ms overshoot (x 0.75 at pp, x 0.5 at mf; the low notes need it
+    to start). The octaves are the tube's choice for a reed that never beats (the second peak taller and on
+    the octave at F#2-A2); an embouchure and wall per note holds every fundamental (a more open embouchure
+    from F#2 up; B2, C3, C#3, D3 with a mild fast-rate stiffening). **pp: 20 / 20 whole (today 15), 18 within
+    50 c, never shut, -15.6 dB re ff (TinySOL -17.3), +5.5 / +4.7 dB re TinySOL above 1 / 2 kHz (today +15.0
+    / +20.2), onsets 0.05 s; mf: 20 / 20 (today 15), -7.8 dB (TinySOL -9.1).** Left in: an uneven scale in
+    level where the embouchure changes, the plain wall 10-30 c sharp on the low notes (the stiffening takes
+    ~15 c off), the tube's stuck fingerings. **Next: the user's ear on `listen/wall/`**, then a rule for the
+    per-note embouchure, then what the force is (candidates: the air squeezed between the closing blades,
+    friction where they meet, a flow that outlives the slit).
 
 ## What the oboe taught, and what it means here
 
