@@ -488,6 +488,14 @@ reference.
 
 ## Status
 
+**2026-12-07, after the outside opinion (read this first):
+[docs/fable/HANDOFF_CELLO_BOWING_ADOPT.md](../fable/HANDOFF_CELLO_BOWING_ADOPT.md).** The body
+search of "Open" (1) is not recommended. The Bach's scratch was the bowing (the bow slowed at
+crossings, too much force, too near the bridge); bowed as W18's cellist bows, the user: "a
+million times better", "sounds good to me". Not yet a default: that handoff's step 1. The
+onsets of (1b) were steered by the time to Helmholtz, which the ear overruled. Evidence:
+[CELLO_TONE_FABLE.md](../fable/CELLO_TONE_FABLE.md). What follows is the status before it.
+
 2026-12-07 (branch `cello`, not merged; sessions 1-5 committed 1dca72f, 9f28ec4, 353086a, 03801cc,
 2ef17fd; session 6: the attacks 3bd8463, then the stopped notes' force, the rosin, the bow's place
 bb724c8, the engine in Rust; the reports below are 3bd8463's, the routine not yet run on the last
