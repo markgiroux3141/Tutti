@@ -36,6 +36,30 @@ any notation program open it.
   some winds share a staff (`oboe12`, `horn34`). Read a player's line from the right staff and
   voice.
 
+## Tchaikovsky: The Nutcracker, Op. 71: Danse arabe (a future target piece)
+
+`tchaikovsky/nutcracker/Nutcracker_Op.71_No.12_Divertissement_Jurgenson1892.pdf`
+
+- A PDF scan, not MusicXML: no open-licence MusicXML of the Nutcracker was found (searched
+  2026-12-08: OpenScore, IMSLP, the datasets above). It is the reference for typing in or
+  checking the Danse arabe, until a clean digital source turns up.
+- Source: IMSLP, The Nutcracker (ballet), Op. 71, the complete score split by number; file
+  #03570, "Act 2, No.12. Divertissement" (63 pp, the score's pp. ~322-384), web:
+  https://imslp.org/wiki/The_Nutcracker_(ballet),_Op.71_(Tchaikovsky,_Pyotr). Edition: Moscow,
+  P. Jurgenson, n.d. [1892], plate 17668 (the first edition; reprinted by Broude Brothers, 1951).
+- Licence: public domain (the 1892 edition; IMSLP's page lists it as public domain).
+- The Danse arabe is No. 12b, "Le café: Danse arabe", Commodo (eighth = 144), 3/8, 102 bars,
+  G minor, PDF pages 10-15 (printed pp. 331-336). Its scoring, read off the pages: 3 flutes,
+  2 oboes, cor anglais (in F), 2 clarinets in Bb, bass clarinet in Bb, 2 bassoons, tambourine,
+  strings (con sordini). No brass, timpani, celesta or harps.
+- **Transcribed** (2026-12-08): `tchaikovsky/nutcracker/danse_arabe.ly`, all 102 bars, 17 parts,
+  in the LilyPond subset `tutti.performance.score` reads; written pitch with `\transposition`
+  for the transposing parts, a bar check at every barline. Made with the tools in
+  `scripts/scores/` (docs/orchestration/SCORE_DIGITIZING.md); uncertain readings are marked
+  `% ?` in the file. Placeholder-tone renders for checking by ear: `scripts/scores/ly_audio.py`
+  (reports/scores/danse_arabe/, WAVs not tracked). Checked by the user's ear 2026-12-08 (the
+  whole piece and the doubtful passages' excerpts): "sounds good".
+
 Every file was opened and counted after download (parts, bars, notes, slurs, articulations,
 dynamics). These are crowd transcriptions: much cleaner than OCR, but spot-check a passage
 against a PDF of the edition before treating it as ground truth.
