@@ -1,0 +1,196 @@
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in multiply
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:311: RuntimeWarning: overflow encountered in square
+  rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:318: RuntimeWarning: overflow encountered in square
+  a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:326: RuntimeWarning: divide by zero encountered in divide
+  qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+D:\Claude Code Projects\Tutti Physics Based Instruments\tutti\woodwind\depth\shell_reed.py:328: RuntimeWarning: invalid value encountered in multiply
+  step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_human_loop.py:438: RuntimeWarning: All-NaN slice encountered
+  "cents": float(np.nanmedian(cents)) if regimes else None,
+D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:232: RuntimeWarning: overflow encountered in cast
+  "mouthpiece": tr[0].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:233: RuntimeWarning: overflow encountered in cast
+  "reed_s0": tr[1].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:234: RuntimeWarning: overflow encountered in cast
+  "flow": tr[2].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:235: RuntimeWarning: overflow encountered in cast
+  "radiated": rad.astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_human_loop.py:438: RuntimeWarning: All-NaN slice encountered
+  "cents": float(np.nanmedian(cents)) if regimes else None,
+D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:232: RuntimeWarning: overflow encountered in cast
+  "mouthpiece": tr[0].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:233: RuntimeWarning: overflow encountered in cast
+  "reed_s0": tr[1].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:234: RuntimeWarning: overflow encountered in cast
+  "flow": tr[2].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:235: RuntimeWarning: overflow encountered in cast
+  "radiated": rad.astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_human_loop.py:438: RuntimeWarning: All-NaN slice encountered
+  "cents": float(np.nanmedian(cents)) if regimes else None,
+D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:232: RuntimeWarning: overflow encountered in cast
+  "mouthpiece": tr[0].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:233: RuntimeWarning: overflow encountered in cast
+  "reed_s0": tr[1].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:234: RuntimeWarning: overflow encountered in cast
+  "flow": tr[2].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:235: RuntimeWarning: overflow encountered in cast
+  "radiated": rad.astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_human_loop.py:438: RuntimeWarning: All-NaN slice encountered
+  "cents": float(np.nanmedian(cents)) if regimes else None,
+D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:232: RuntimeWarning: overflow encountered in cast
+  "mouthpiece": tr[0].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:233: RuntimeWarning: overflow encountered in cast
+  "reed_s0": tr[1].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:234: RuntimeWarning: overflow encountered in cast
+  "flow": tr[2].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:235: RuntimeWarning: overflow encountered in cast
+  "radiated": rad.astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_human_loop.py:438: RuntimeWarning: All-NaN slice encountered
+  "cents": float(np.nanmedian(cents)) if regimes else None,
+D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:232: RuntimeWarning: overflow encountered in cast
+  "mouthpiece": tr[0].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:233: RuntimeWarning: overflow encountered in cast
+  "reed_s0": tr[1].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:234: RuntimeWarning: overflow encountered in cast
+  "flow": tr[2].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:235: RuntimeWarning: overflow encountered in cast
+  "radiated": rad.astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_human_loop.py:438: RuntimeWarning: All-NaN slice encountered
+  "cents": float(np.nanmedian(cents)) if regimes else None,
+D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:232: RuntimeWarning: overflow encountered in cast
+  "mouthpiece": tr[0].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:233: RuntimeWarning: overflow encountered in cast
+  "reed_s0": tr[1].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:234: RuntimeWarning: overflow encountered in cast
+  "flow": tr[2].astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_b3.py:235: RuntimeWarning: overflow encountered in cast
+  "radiated": rad.astype(np.float32),
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_human_loop.py:438: RuntimeWarning: All-NaN slice encountered
+  "cents": float(np.nanmedian(cents)) if regimes else None,
+D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,

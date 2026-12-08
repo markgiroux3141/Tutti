@@ -1,0 +1,214 @@
+# Why our pp jumps to beating, and what a human adds (2026-12-08)
+
+The human-pp work (docs/woodwind/BASSOON_HUMAN_PP_HANDOFF.md) after H1-H4 were all negative. The user:
+relax the constraints to find the principle, then bring them back. Tools: `scripts/woodwind/bassoon_hb.py`
+(`hb`: harmonic balance with all harmonics to 6 kHz, the branch followed in the fundamental's amplitude;
+`twin`: the same model in time, McIntyre-Schumacher-Woodhouse's reflection function, the breath held with
+turbulence from rest; `modes`: each resonance's own threshold). The model is lumped on purpose: Grothe's
+static law (main's pp reed), its area following the static law through a response D(f), main's tube with
+the reed channel and Grothe's Veq. Seconds a point; the shell is ~60-90 s a note.
+
+## 1. The quiet branch exists and is unstable
+
+`hb` on E2, the reed quasi-static (`hb_e2_reeds.json`): the note's branch is **direct** from 1.97 kPa and
+stays non-beating to 3.83 kPa (a / pm 0.75); its 1-1.4 kHz band rises with the swing, and at a / pm
+0.3-0.5 it sits 9-15 dB under the beating state's (H0: TinySOL's band rises 10-17 dB pp -> ff; the
+radiation's transfer cancels in a difference on one note). So the model has a real pp's state.
+
+`twin` at 2.0 kPa (`twin_t1.json`): it doesn't stay there; it goes to the octave, beating, in 0.25 s.
+
+## 2. Why: the higher resonances start first
+
+`modes` (`modes_engine.json`): on every note but F3 the fundamental's impedance peak at the reed is the
+lowest (E2 113 MOhm against 202 / 242 / 195 for the 2nd-4th), so the 2nd-4th resonances reach their
+thresholds first (E2 1.80-1.83 kPa against the note's 1.97; C2 1.88 against 2.18; A#2 1.31 against
+1.39). When the note's small branch is born the rest state is already unstable; the instrument escapes to
+the large beating branch where the harmonics cooperate.
+
+**With a quasi-static reed the first resonance to go unstable is the tallest peak, whatever the static
+law** (the reed's negative conductance is the same at every frequency). That is why every static lever
+failed: H1-H4's hysteresis, cane, gamma, single reeds; this session's film, side squeeze and the
+overbite's statics (../overbite/, ../human/README.md). It is also why Grothe's artificial mouth beats at
+its softest (pp_regime/README.md): its lip is a rigid rib under rubber. Grothe's measured wall loss
+(`--wall grothe`) lowers the first peak most (E2 113 -> 44 MOhm): worse.
+
+Only something frequency-dependent can reorder the thresholds: the reed's response D(f).
+
+## 3. The reed lab's cliff, explained
+
+| E2, D(f) | thresholds 84 / 169 / 245 / 333 Hz, kPa | first |
+|---|---|---|
+| quasi-static | 1.974 / 1.829 / **1.801** / 1.835 | 3rd |
+| the lab's damped-mass lip, 500 Hz Q 0.5 | **2.117** / 2.369 / 3.010 / 4.603 | the note |
+| 1000 Hz Q 0.5 | 2.009 / **1.956** / 2.068 / 2.364 | 2nd |
+| a pure delay, 100 / 200 us | the 3rd / the 2nd first | |
+
+That matches the reed lab (reed_lab/README.md): its 500 Hz Q 0.5 lip "all but stops shutting", its 1000 Hz
+Q 0.5 lip shut 21 % and was bright. Its darkness ("a bassoon that's missing the nasally mids") is the
+low-pass: by 1 kHz that reed doesn't move, and on a non-beating branch each harmonic is made from the ones
+below it, so the loss compounds (at a / pm 0.6 the 1-1.4 kHz band is 32 dB under the quasi-static reed's
+for a response only 6 dB down there).
+
+## 4. A two-rate reed holds a pp with mids
+
+A lip with mass holds the blade for fast motion (only the free tip moves) and yields slowly: a shelf, D =
+rho + (1 - rho) L(f), L a damped mass's low-pass (`s<rho>m<f>q<Q>`; the reed lab measured a relaxed human
+lip at 1.4-3.4 x fast over slow from 400 to 1000 Hz, rho 0.3-0.7). The thresholds (`bassoon_hb_shelf.py`, 8 notes):
+rho 0.5, 150 Hz, Q 0.5 puts the note first on 8 / 8 by 8-20 %, |D(1.2 kHz)| 0.49.
+
+The twin on E2 (`tw_E2_*.txt`), held breaths 2.2-3.2 kPa, re the quasi-static reed's beating state at
+3.0 kPa (same reed, same tube):
+
+| two-rate lip | state | band 1-1.4 kHz | f^2-weighted level |
+|---|---|---|---|
+| rho 0.5, 250 Hz, Q 0.5 | the note, never shuts (from 2.5 kPa) | -11..-14 dB | -5..-7 |
+| rho 0.6, 150 Hz, Q 0.5 | the note, never shuts | **-15..-16** | -7..-8.5 |
+| rho 0.7, 150 Hz, Q 0.5 | the note, never shuts (3.2 kPa: the octave) | -9..-14 | -6..-7 |
+| rho 0.8, 150 Hz, Q 0.5 | the note, never shuts to 2.5 kPa | -6..-7 | -5 |
+| Q 1 | the note, touching from 2.8 kPa | -7..-11 | -4..-8 |
+
+H0: band -10..-17, level -11..-17. The brightness is a real pp's; the level reference is unfair (the pp
+reed at a pp breath, not an ff embouchure). The lumped law's ff reed doesn't sound at Bn1's ff breath
+(its operating points aren't calibrated to the player), so the dynamic range is for the shell.
+
+`hb` says why these states start with a jump: the shelf makes the note's branch inverse (E2, rho 0.5: the
+fold at 2.31 kPa, stable from a / pm ~0.65), the stable part non-beating up to closure. A real pp also
+starts from a tongued attack, not from rest; whether the jump matters is for the ear.
+
+## 5. The shell's own response under lips with bodies
+
+`bassoon_hb_lips.py` (6 min): the seam shell's small-signal area response (`ShellReed.area_response`,
+phase included) at E2's pp rest slit, D(f) = its ratio to the static, fed to the thresholds of 8 notes.
+Lips: the rig's one; a player's two at 10.75 mm; the overbite with the upper lip at half the lower's force
+0 or 4 mm further back. Bodies behind each lip's cushion: Gazengel 2007 Table 1's human lips (small /
+medium / high force: 6.3 / 2.0 / 2.0 g, 5.8 / 13 / 29 N s/m, 300 / 55 / 11 um/N), then relaxed (6.3 and
+20 g, 30 and 100 N s/m, 100-1000 um/N).
+
+| lips | body | note first on | |D| at 100 / 250 / 500 / 1200 Hz |
+|---|---|---|---|
+| one (the rig) | any | 0-1 / 8 | ~1.0 / 1.0 / 1.1 / 0.8-0.9 |
+| two | none | 0 / 8 | 1.00 / 1.02 / 1.09 / 1.81 |
+| **two** | **human, small force** | **6 / 8** (A#1 -0.11, C2 -0.07) | 1.02 / **0.66** / 0.76 / 1.33 |
+| two | human, medium / high | 1 / 0 | 0.99 / 0.97 / 0.97 / 1.54 |
+| two | heavier, damped (30-100 N s/m) | 0-1 / 8 | 0.7-0.9 flat to 500 Hz |
+| overbite 0 mm, upper half force | human, small | 6 / 8 | as two |
+| overbite 4 mm | human, small | 5 / 8 | 1.02 / 0.79 / 0.90 / 1.49 |
+
+- **Undamped, the shell's response rises with frequency** (the reed's own resonance near 2 kHz): it favours
+  the higher resonances more than a quasi-static reed would. That is the rig's reed: it can't hold a pp.
+- **A player's two relaxed lips make the two-rate shape**: a dip at 250 Hz (0.66), the mids back by 1.2 kHz.
+  One lip doesn't, whatever its body (the user, 2026-12-08: the top and bottom lips each press, differently).
+- The stiff lips (Gazengel's medium and high force) don't; heavily damped ones lower the response evenly
+  (their transition under the note). `bassoon_shell_play`'s "human auto" puts pp on the *high*-force lip
+  (Grothe: pp takes ~40 % more lip force), which is why the earlier two-lip onsets stayed inverse
+  (deep_reed/README.md): the relaxed lips at pp were never run on the tube.
+- A#1 and C2 still fail: their 2nd-3rd resonances (115-200 Hz) sit under the lip's dip.
+
+## 6. On the tube with two relaxed lips, and the onset's kind
+
+The shell with a player's two lips, Gazengel's relaxed body (`bassoon_shell_onset.py --player --body
+"human small"`, deep_reed/onset.json "player_small"; 11 min), against the same with "human auto" (pp's
+stiff lip): 1-4 dB darker above 1 kHz and quieter (C3 -27 against -23.5 dB), D3 and F3 whole from 1.0 /
+1.4 to 2.5 kPa, never shut; but every note still jumps from silence to a swing of 1.0-1.6 pm. The shell's
+response under these lips dips to 0.66 at 250 Hz but rises to 1.33 at 1.2 kHz (the reed's own resonance
+near 2 kHz, lightly damped); a measured real reed (the oboe's, OBOE_REED_RESPONSE_PLAN R0) is flat to 1.7
+kHz.
+
+The lumped model says why it still jumps: the two-rate reed at Q 0.5 makes the note first but its branch
+inverse. Near the Hopf point (`hb`, E2, pm(a) - pm_Hopf at a / pm 0.09):
+
+| D(f) | margin (note first if > 0) | branch |
+|---|---|---|
+| quasi-static | -0.09 | direct, +26 Pa |
+| two-rate rho 0.5-0.7, 150 Hz, Q 0.5 | +0.05..+0.20 | inverse, -6..-25 Pa |
+| rho 0.6, 150 Hz, Q 1 | +0.44 | -2 Pa |
+| rho 0.6, 150 Hz, **Q 2** | +0.67 | **direct**, +1 Pa |
+
+The twin on E2 with the less damped lip: **a graded branch, played by the breath, no jump**:
+
+| two-rate lip | 2.00 kPa | 2.15 | 2.30 | 2.50 |
+|---|---|---|---|---|
+| rho 0.6, Q 1.5 | prms 0.26 pm, level -27 dB, band -48 | 1.08, -8, -10 | 1.14, -7.5, -8 | shuts 3 % |
+| rho 0.6, Q 2 | 0.70, -14, -40 | 0.97, -9, -17 | 1.06, -8, -11 | shuts 3 % |
+| rho 0.5, Q 2 | 0.57, -18, -44 | 0.87, -11.5, -26 | 0.99, -9.5, -16 | +789 c (the lip's resonance) |
+
+(level f^2-weighted, both re the quasi-static reed's beating state at 3.0 kPa.) The quiet end is ~10 dB too
+dark for its level (H0: the band falls about as much as the level; here 2-3 x as much), and above 2.5 kPa
+some lock to the lip's own resonance (the reed lab's Q 4 failure). Gazengel's relaxed lip is itself a
+resonance at ~116 Hz, Q ~0.8 (6.3 g, 300 um/N, 5.8 N s/m); the window here is that lip with about half its
+damping (~3 N s/m, under his human range 5.8-29: provisional). On the shell: `--body-mkc 6.3 3 300`.
+
+The lips' place (the shell, two relaxed lips at E2's rest slit; scratch `lip_bodies2.py`):
+
+| lips from the tip | |D| 250 Hz | |D| 1.2 kHz (eta x1 / x4) | note first on |
+|---|---|---|---|
+| **7 mm** | **0.52** | **0.87** / 0.72 | 6-7 / 8 (A#1 a near tie, -0.01..-0.05) |
+| 10.75 mm (Grothe's rig) | 0.66 | 1.33 / 0.89 | 6 / 8 |
+| 14 mm | 0.82 | 1.99 / 1.02 | 4 / 8 |
+
+Nearer the tip, two relaxed lips give the shell the two-rate shape the lumped model asks for: half by
+250 Hz, near flat to 1.2 kHz, no rise on the reed's own resonance. Twice the lip's radius helps slightly;
+the reed's damping x4 removes the 2 kHz rise.
+
+## 7. What it says
+
+- **The principle: a quiet pp needs the reed's response to fall ~1.5-2 x between the note and its 2nd-4th
+  harmonics, and to keep about half of itself at 1-1.4 kHz.** The first holds the note against the taller
+  higher resonances, the second keeps the mids. A lip with mass, damped (Q ~0.5-1), yielding slowly and
+  holding fast, gives both; an artificial mouth's rigid lip gives neither, and the shell's rig lips make the
+  response *rise* with frequency (the reed's own resonance near 2 kHz; deep_reed/player.json V8).
+- On the shell, a player's two relaxed lips (Gazengel's softest) give that response on 6 of 8 notes;
+  the rig's one lip never does. Next: the shell on the tube with them (`bassoon_shell_onset.py --player
+  --body "human small"`), then H5. (Superseded by section 8: three conditions, not two.)
+
+## 8. The lag, the lips tuned per note, and what the shell still does (evening)
+
+**The onset's kind is set by the response at 2 f1.** The branch near its Hopf point to a / pm 1.2
+(`bassoon_hb_kind.py`; pm(a) / pm_Hopf - 1 at the largest swing, > 0 graded):
+
+| response | note | margin | D(2 f1) | pm(a 1.2) |
+|---|---|---|---|---|
+| quasi-static (the rig's shell) | E2 / C3 | -0.12 / -0.05 | 1.02 / 1.05, 0 deg | +56 % (a 0.8) / +117 % |
+| shelf rho 0.5, 150 Hz, Q 0.5 | E2 | +0.20 | 0.53, -25 deg | fold to -7.5 %, inverse |
+| shelf rho 0.6, 150 Hz, Q 2 | E2 | +0.68 | 0.71, -61 deg | +14 % |
+| **a pure lag, 0.6 ms** (\|D\| = 1) | C3 | +0.33 | 1.00, -58 deg | **+16 %** |
+| a pure lag, 1.0 ms | E2 | +0.39 | 1.00, -60 deg | +18 % |
+| the shell, two relaxed lips at 7 mm (6.3 g, 300 um/N, c 3) | E2 | +0.58 | 0.86, -56 deg | +20 % |
+| same lips | C3 | +0.68 | 0.47, -10 deg | -1.4 %, inverse |
+
+A lag alone (the magnitude flat) both starts the note first and makes its branch graded: the measured
+real reed's response (the oboe's, OBOE_REED_RESPONSE_PLAN R0) is flat with a 15-35 deg lag. Over 20
+responses the branch is graded when |D(2 f1)| >~ 0.7 with a lag >~ 35 deg; a small |D(2 f1)| (<~ 0.55)
+gives a flat or inverse branch whatever its lag.
+
+**The lips tuned per note** (`bassoon_hb_liptune.py 7`, lip_tune_x7.txt / .json: 90 bodies, 3 masses x
+5 compliances x 6 dampings within and below Gazengel's ranges, 8 notes): the lag at 2 f1 is largest
+with the lips' resonance between f1 and 2 f1, lightly damped (c 2-5.8 N s/m). Gazengel's softest
+(6.3 g, 300 um/N, 116 Hz) suits E2-A2 (margins +0.4..+0.7, lag 40-56 deg); C3-D3 want a stiffer lip
+(~180-230 Hz: 4 g, 120 um/N, margin +0.16 / +0.38, lag 39 deg, graded +12 / +24 %); A#1 wants a lip
+softer than his softest (no body in range starts it first; best +0.04). |D| at 1.2 kHz 0.84-0.88
+under the soft lips (the mids kept). The rule a player would follow: **soften the lips as the note
+falls, keep them lightly damped.**
+
+**The two lips pressing differently** (`bassoon_hb_unequal.py`; the upper lip's force a share of the
+lower's, the upper 2 mm behind to 2 mm ahead): the share shapes the reed's high end. Equal forces damp
+the reed's own resonance near 2 kHz (|D| 2.2 -> 1.2 at 2 kHz, 1.04 -> 0.76 at 1.3 kHz, 250 Hz dip
+0.48 -> 0.37); the lower lip doing the work (share 0.25) brings the bright rise back. Grothe 2012: "the
+usage of an upper lip will provide additional damping". The offset changes little (+-2 mm).
+
+**On the tube** (the shell, each note's tuned lips, breaths 0.88-1.26 x its Hopf point;
+shell_onset_tuned_*.txt, onset.json tuned_*): **still a jump.** C3 and D3 show a small state at
+threshold (0.04-0.05 pm, "note/none"), then at +4 % breath the full swing (0.9-1.0 pm, -27 / -21 dB);
+E2 silent to 1.78 kPa then 1.45 pm; G2 full from 1.41 kPa (below the lumped Hopf point). The
+harmonic balance agrees in kind: even graded, these branches cover the whole swing in +5-24 % of
+breath, while a player's pp to ff spans +70 % (Bn1 1.6 -> 2.7 kPa) and 17 dB. The quasi-static reed's
+branch is 5-10 x less steep (+56..+117 %) but starts the octave first.
+
+**What it says.** Three conditions, not two: (1) the note's resonance first (the response falling from f1
+to 2-3 f1, or lagging), (2) a graded branch (|D(2 f1)| >~ 0.7 lagging >~ 35 deg), (3) a *shallow*
+branch: the swing grown over tens of percent of breath, as the quasi-static reed's is. Tuned lips give
+(1) and (2) on 7 / 8 notes; nothing found yet gives (3) with (1). A guess, untested: the quasi-static
+branch is shallow because the octave's own threshold is near (margin -0.05..-0.12), the 2nd harmonic
+soaking up the growth. A response that starts the note first by only a few percent (margin 0 to +0.05) and keeps
+|D(2 f1)| ~ 1 may keep it shallow: the pure 0.3 ms lag on E2 (margin -0.04) is the nearest case
+measured, and it folds. Next: scan for margin +0.01..+0.05 with |D(2 f1)| ~ 1 (a short lag per note).

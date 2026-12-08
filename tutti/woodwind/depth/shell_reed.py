@@ -35,7 +35,7 @@ import scipy.linalg as sla
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
 
-from tutti.woodwind.depth.reed_shell import Lip, Pair
+from tutti.woodwind.depth.reed_shell import _G6, Lip, Pair
 
 
 @dataclasses.dataclass
@@ -66,6 +66,18 @@ class ShellReed:
     # flow from the sides may also play a role"; (a, c) fitted to Fig. 4.22's flow in excess of
     # Bernoulli through the seam reed's tip (README "V2"). None: the tip's area only.
     side_leak: tuple[float, float] | None = None
+    # The air in the gap (docs/fable/REED_LAB_DESIGN.md 1.4, 2.5; the user's option A, 2026-12-08):
+    # over the first ``film_rows`` element rows from the tip, per strip across the width, the
+    # entry's Bernoulli loss in series with the viscous drop of a thin channel (Reynolds: dp/dx =
+    # -12 mu q / (w h^3), the gap linear in each element), the blades' squeeze feeding the strip's
+    # flow, the film's pressure above the reed's on the blades' inner faces. Beyond the last row
+    # the reed's pressure. 0: off (Bernoulli at the tip, in the caller: today's reed).
+    film_rows: int = 0
+    film_mu_pa_s: float = 1.8e-5  # air at ~20 C (x a factor in the experiments)
+    film_rho: float = 1.2
+    film_h_floor_m: float = 1e-6  # the gap where the blades touch: the surfaces' roughness
+    # (provisional: model knowledge, a few um; the contact's penalty sits behind it)
+    film_squeeze: bool = True
 
     def __post_init__(self) -> None:
         self._build()
@@ -204,6 +216,10 @@ class ShellReed:
         # small-signal: d area / d q and the pumped volume's compliance (m^3 / Pa)
         self.area_r = 2 * (wts * (self.tip_rest > 0)) @ self.p_tip
         self.vol_compliance_m3_pa = float(np.sum(self.vol_r * self.fp_r / np.maximum(w2, 1e-30)))
+        if self.film_rows:
+            if self.lip_body is not None:
+                raise ValueError("the film with the lips' bodies: not built")
+            self._build_film(s, ds0)
         # the step's coefficients: q' = dp fp_k + al q + be v + ga a (+ tongue tg_k), and one
         # product for the tip row's w and the swept volume
         self._al = np.where(qs, 0.0, (4 / dt**2 + 2 * self.c / dt) / self.k_eff)
@@ -235,6 +251,113 @@ class ShellReed:
             ph = self.p_c @ self._h
             self.g_del = self.g_del + ph @ self._s_inv @ ph.T
 
+    def _build_film(self, s, ds0: np.ndarray) -> None:
+        """The film's geometry over rows 0..film_rows (row film_rows at the reed's pressure): the
+        nodes' widths and plan areas, their rest half gaps and reduced shapes, and the inner
+        faces' reduced loads, a unit pressure under each node's tent (rows 0..film_rows - 1)."""
+        nr_, ny = self.film_rows, s.ny
+        if nr_ >= s.nx:
+            raise ValueError("film_rows must be under the grid's rows")
+        vid = np.arange(s.nx * ny).reshape(s.nx, ny)[: nr_ + 1]
+        xs = s.pts[vid[:, 0], 0]
+        ys = s.pts[vid, 1]
+        wv = np.zeros_like(ys)
+        wv[:, :-1] += 0.5 * np.diff(ys, axis=1)
+        wv[:, 1:] += 0.5 * np.diff(ys, axis=1)
+        dx = np.diff(xs)
+        trib = np.zeros(nr_ + 1)
+        trib[:-1] += 0.5 * dx
+        trib[1:] += 0.5 * dx
+        self.f_dx = dx[:, None]
+        self.f_wseg = 0.5 * (wv[:-1] + wv[1:])
+        self.f_vol = (wv * trib[:, None])[:nr_]  # each node's plan area
+        self.f_w0 = wv[0]
+        v = vid.ravel()
+        self.f_g0 = (s.rest_gap_half[v] + ds0[v]).reshape(nr_ + 1, ny)
+        self.f_P = self.phi_s[v]
+        x_end = xs[nr_]
+        f = np.zeros((s.ndof, nr_ * ny))
+        for loc, wbasis, area, p in s._elem:
+            if p[:, 0].min() >= x_end:
+                continue
+            for lg, wg in zip(*_G6, strict=True):
+                x, y = lg @ p
+                if x >= x_end:
+                    continue
+                i0 = min(int(np.searchsorted(xs, x, side="right")) - 1, nr_ - 1)
+                t = (x - xs[i0]) / dx[i0]
+                ycol = ys[i0] + t * (ys[i0 + 1] - ys[i0])  # the columns at this x
+                k = int(np.clip(np.searchsorted(ycol, y) - 1, 0, ny - 2))
+                u = float(np.clip((y - ycol[k]) / (ycol[k + 1] - ycol[k]), 0.0, 1.0))
+                wts = np.zeros((nr_, ny))
+                for ii, tx in ((i0, 1.0 - t), (i0 + 1, t)):
+                    if ii < nr_ and tx > 0:
+                        wts[ii, k] += tx * (1 - u)
+                        wts[ii, k + 1] += tx * u
+                nw, _ = wbasis(x, y)
+                f[loc] -= wg * area * np.outer(nw, wts.ravel())
+        # a unit inner pressure pushes the blade outward: minus the outer face's load
+        self.f_F_r = -(self.phi_s.T @ f)
+
+    def film_flow(self, pm: float, base: float, kp0: float) -> tuple[float, float]:
+        """The flow through the tip (into the tube's first node, whose pressure is base + kp0 q)
+        and the pressure difference on the outer faces (the mouth less the reed's), the film
+        solved per strip: pm - a_e q^2 - sum_r R_r (q - c_r) = p_reed, c_r the squeeze's
+        accumulated flow. Stores the film's load for the next step."""
+        sh = self.f_g0.shape
+        h = 2.0 * (self.f_g0 + (self.f_P @ self.q).reshape(sh))
+        hf = np.maximum(h, self.film_h_floor_m)
+        ha, hb = hf[:-1], hf[1:]
+        rseg = (12 * self.film_mu_pa_s / self.f_wseg) * self.f_dx * (ha + hb) / (2 * ha**2 * hb**2)
+        if self.film_squeeze:
+            hd = 2.0 * (self.f_P @ self.v).reshape(sh)[:-1]
+            hd = np.where(h[:-1] > self.film_h_floor_m, hd, 0.0)
+            c = np.cumsum(self.f_vol * hd, axis=0)
+        else:
+            c = np.zeros_like(rseg)
+        a_e = 0.5 * self.film_rho / (self.f_w0 * hf[0]) ** 2
+        rtot = rseg.sum(axis=0)
+        rc = (rseg * c).sum(axis=0)
+        p = self._f_p_reed
+        qi = np.zeros_like(rtot)
+        for _ in range(40):
+            d = pm - p + rc
+            ad = np.abs(d)
+            qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+            g = p - base - kp0 * qi.sum()
+            step = g / (1 + kp0 * np.sum(1.0 / (rtot + 2 * a_e * np.abs(qi))))
+            p -= step
+            if abs(step) < 1e-5:
+                break
+        d = pm - p + rc
+        ad = np.abs(d)
+        qi = np.sign(d) * 2 * ad / (rtot + np.sqrt(rtot * rtot + 4 * a_e * ad))
+        e = np.cumsum((rseg * (qi[None, :] - c))[::-1], axis=0)[::-1]
+        self.film_e = e
+        self._f_p_reed = p
+        if self.film_squeeze:
+            # the squeeze's part, linear in the nodes' closing speeds hd (per strip): de_r / dhd_m
+            # = A_m (gamma S_r S_m - S_max(r, m)), S_r = sum_{k >= r} R_k, gamma = dq_in / dD. Taken
+            # out of e here and put back implicitly in the next step (``step``: with v_new)
+            nr_, ny = rseg.shape
+            s_r = np.cumsum(rseg[::-1], axis=0)[::-1]
+            gam = 1.0 / (rtot + 2 * a_e * np.abs(qi))
+            a_m = self.f_vol * (h[:-1] > self.film_h_floor_m)
+            idx = np.arange(nr_)
+            s_max = s_r[np.maximum(idx[:, None], idx[None, :])]  # (R, R, ny)
+            g = a_m[None, :, :] * (gam[None, None, :] * s_r[:, None, :] * s_r[None, :, :] - s_max)
+            gfull = np.zeros((nr_, ny, nr_, ny))
+            jj = np.arange(ny)
+            gfull[:, jj, :, jj] = np.moveaxis(g, 2, 0)
+            gfull = gfull.reshape(nr_ * ny, nr_ * ny)
+            p2 = 2.0 * self.f_P[: nr_ * ny]
+            self._film_B = (self.f_F_r @ gfull) @ p2
+            self._film_B[:, self._qs] = 0.0
+            hd = 2.0 * (self.f_P[: nr_ * ny] @ self.v)
+            e = e - (gfull @ hd).reshape(e.shape)
+        self._film_f_k = (self.f_F_r @ e.ravel()) / self.k_eff
+        return float(qi.sum()), pm - p
+
     # ------------------------------------------------------------------ time
     def reset(self) -> None:
         self.q = np.zeros(self.nr)
@@ -251,6 +374,9 @@ class ShellReed:
         self.tip_w_now = self.tip_rest.copy()
         self.lip_lost = 0.0  # the largest lip_margin seen (every 16 steps)
         self.steps = 0
+        self._film_f_k = np.zeros(self.nr)
+        self._film_B = None
+        self._f_p_reed = 0.0
 
     def step(self, dp_pa: float, tongue: float = 0.0) -> tuple[float, float]:
         """One step under the pressure difference dp (mouth minus the slit's): (the slit's area
@@ -262,6 +388,13 @@ class ShellReed:
             qn += tongue * self._tg_k
         if self._has_lam0:
             qn += self._lam0_k
+        if self.film_rows:
+            qn += self._film_f_k
+            if self._film_B is not None:  # the squeeze, implicit: q' = qp + K^-1 B v'
+                kinv = 1.0 / self.k_eff
+                b = self._film_B
+                a_mat = np.eye(self.nr) - (2.0 / dt) * kinv[:, None] * b
+                qn = np.linalg.solve(a_mat, qn - kinv * (b @ ((2.0 / dt) * q + v)))
         if self.n_body:
             u, vu, au = self.u, self.vu, self.au
             r_u = self._mu * ((4 / dt**2) * u + (4 / dt) * vu + au) + self._cu * ((2 / dt) * u + vu)

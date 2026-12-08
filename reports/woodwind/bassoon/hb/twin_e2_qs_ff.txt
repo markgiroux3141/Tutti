@@ -1,0 +1,2 @@
+E2/grothe/qs           pm  3.00 | {"pm_pa": 3000.0, "prms_re_pm": 1.723, "f_hz": 84.0, "cents_re_f1": 6.559, "shut": 0.174, "s_min": 0.0, "band_db": -35.474, "band_abs_db": 41.851, "wtot_db": 83.007, "rms_env_db": [0.4, 3.3, 4.2, 4.8, 4.6, 4.6, 4.7, 5.0]}
+E2/grothe/qs           pm  4.00 | {"pm_pa": 4000.0, "prms_re_pm": 1.433, "f_hz": 166.0, "cents_re_f1": 1185.825, "shut": 0.268, "s_min": 0.0, "band_db": -29.064, "band_abs_db": 49.086, "wtot_db": 86.504, "rms_env_db": [-1.0, -0.7, 2.7, 3.1, 3.2, 3.0, 3.2, 3.2]}

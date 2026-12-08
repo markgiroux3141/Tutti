@@ -140,6 +140,73 @@ def set_force(pair, lip: Lip, force_n: float) -> float:
     raise RuntimeError("lip force not reached")
 
 
+def overbite_lips(pair, f_lo: float, f_up: float, x_lo: float, x_up: float, k_lip: float):
+    """A player's two lips with an overbite (Grothe 2012 Sec. 4: "Bassoonists usually have an
+    overbite on the reed. The upper teeth and lip are used as a support against the action of jaw
+    and lip ... a parallel offset which provides a finer control on the reed slit at the tip"):
+    the lower lip on the lower blade at x_lo pressed to f_lo, the upper on the upper blade at x_up
+    to f_up. Alternating bracketed secants on the two heights (each lip's force falls as its
+    height rises; the two couple through the assembly's bending)."""
+    lips = [[Lip(x_lo, rs.LIP_R_M, k_lip, 1), 0.0], [Lip(x_up, rs.LIP_R_M, k_lip, -1), 0.0]]
+    targets = (f_lo, f_up)
+    f0 = np.zeros(pair.sym.ndof)
+    for lp in lips:
+        lp[1] = pair.sym.lip_touch(lp[0]) - 0.1e-3
+
+    def one(k: int, st):
+        """lips[k]'s height for its force, the other held: bracketed secant as set_force."""
+        z0 = pair.sym.lip_touch(lips[k][0]) + 1e-3  # surely clear of the blade
+        hi, f_hi, lo, f_lo_ = z0, 0.0, None, None
+        z = lips[k][1]
+        for _ in range(60):
+            lips[k][1] = z
+            st = pair.solve(f0, [tuple(lp) for lp in lips], st)
+            f = st["lip_n"][k]
+            if abs(f - targets[k]) < 1e-3 * targets[k]:
+                return st
+            if f < targets[k]:
+                hi, f_hi = z, f
+            else:
+                lo, f_lo_ = z, f
+            if lo is None:
+                z = z - 0.2e-3
+                continue
+            z = hi + (targets[k] - f_hi) * (lo - hi) / (f_lo_ - f_hi)
+            if not (min(lo, hi) < z < max(lo, hi)):
+                z = 0.5 * (lo + hi)
+        raise RuntimeError("overbite: a lip's force not reached")
+
+    st = None
+    for _ in range(40):
+        st = one(0, st)
+        st = one(1, st)
+        if all(abs(st["lip_n"][k] - targets[k]) < 3e-3 * targets[k] for k in (0, 1)):
+            return [tuple(lp) for lp in lips]
+    raise RuntimeError("overbite: the two lips did not settle")
+
+
+def overbite_at_h(pair, h_m: float, f_guess: float, share: float, x_lo: float, x_up: float,
+                  k_lip: float):  # fmt: skip
+    """overbite_lips with the lower lip's force (the upper ``share`` of it) giving the rest slit
+    h_m: a secant on the force (the slit falls as the lips press)."""
+    f0 = np.zeros(pair.sym.ndof)
+
+    def h_of(f):
+        lips = overbite_lips(pair, f, share * f, x_lo, x_up, k_lip)
+        return pair.solve(f0, lips)["h_m"], lips
+
+    fa, fb = 0.6 * f_guess, f_guess
+    ha, _ = h_of(fa)
+    hb, lips = h_of(fb)
+    for _ in range(20):
+        if abs(hb - h_m) < 2e-6 or hb == ha:
+            break
+        fc = min(max(fb + (h_m - hb) * (fb - fa) / (hb - ha), 0.1 * f_guess), 6 * f_guess)
+        fa, ha, fb = fb, hb, fc
+        hb, lips = h_of(fb)
+    return lips
+
+
 def build(
     force_n: float, seal: bool, grid=(27, 15), k_lip: float = 1e8, var: dict | None = None
 ) -> ShellReed:
@@ -159,17 +226,32 @@ def build(
     z = set_force(pair, lip, force_n)
     lips = [(lip, z)]
     x_l = var.get("x_lip_mm", X_LIP_M * 1e3) * 1e-3
-    if var.get("two_lips") or x_l != X_LIP_M:
+    if var.get("overbite_mm") is not None:
+        # the lower lip at the note's force, the upper ``upper_share`` of it, overbite_mm further
+        # from the tip (the user's embouchure video, 2026-12-08: "the bottom lip ... the primary
+        # support for the reed and the top lip is just simply covering the reed"; Grothe 2012),
+        # both scaled to the rig's rest slit at this force (the embouchure's kind, not its opening)
+        h = pair.solve(np.zeros(pair.sym.ndof), lips)["h_m"]
+        lips = overbite_at_h(pair, h, force_n, var.get("upper_share", 0.5), x_l,
+                             x_l + var["overbite_mm"] * 1e-3, k_lip)  # fmt: skip
+    elif var.get("two_lips") or x_l != X_LIP_M:
         # a player's two lips (one on each blade, symmetric) and / or the lip elsewhere, pressed
         # to the rig's rest slit at this force (the embouchure's kind changed, not its opening)
         h = pair.solve(np.zeros(pair.sym.ndof), lips)["h_m"]
         lips = pl.lips_at_h(pair, h, bool(var.get("two_lips")), k_lip, x_l)
     body = pl.body(var["body"]) if var.get("body") else None
+    if var.get("body_mkc"):  # a lip body by numbers: mass g, damping N s/m, compliance um/N
+        m_g, c_ns, comp = var["body_mkc"]
+        body = (m_g * 1e-3, 1e6 / comp, c_ns)
     sr = ShellReed(pair, lips, 1.0 / FS_SIM, eta=var.get("eta", 1 / br.GROTHE_QR), seal=seal,
                    band_contact=bool(var.get("band", False)), lip_body=body,
                    k_contact_n_m=var.get("k_contact", 1e5),
                    quasi_static_hz=var.get("qs_hz"),
-                   side_leak=tuple(var["leak"]) if var.get("leak") else None)  # fmt: skip
+                   side_leak=tuple(var["leak"]) if var.get("leak") else None,
+                   film_rows=int(var.get("film_rows", 0)),
+                   film_mu_pa_s=1.8e-5 * var.get("film_mu_x", 1.0),
+                   film_h_floor_m=var.get("film_floor_m", 1e-6),
+                   film_squeeze=bool(var.get("film_squeeze", True)))  # fmt: skip
     CACHE.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as fh:
         pickle.dump(sr, fh)

@@ -78,7 +78,8 @@ def _patched():
     end = "        s_prev, s = s, s_new\n"
     pm_line = "        pm = pm_arr[i]\n"
     p0_line = "        p[0] = base + kp0 * qr\n"
-    for a in (start, end, pm_line, p0_line):
+    flow_line = "        elif se > 1e-13 and dq != 0:\n"
+    for a in (start, end, pm_line, p0_line, flow_line):
         if src.count(a) != 1:
             raise RuntimeError(f"bassoon_reed.simulate changed: {a.strip()!r} not found once")
     i, j = src.index(start), src.index(end) + len(end)
@@ -97,6 +98,12 @@ def _patched():
         p0_line,
         p0_line + "        if _src is not None:\n"
         "            _src.after(i, p[0], qr, bell_out + u.sum())\n",
+    )
+    # the gap's film (ShellReed.film_rows > 0): its own flow law in place of Bernoulli's at the tip
+    src = src.replace(
+        flow_line,
+        "        elif getattr(_DEEP['reed'], 'film_rows', 0):\n"
+        "            qr, dpc = _DEEP['reed'].film_flow(pm, base, kp0)\n" + flow_line,
     )
     ns = dict(vars(br))
     ns["_DEEP"] = sp._DEEP
@@ -349,6 +356,18 @@ CANE_TRUE = {"e_long_gpa": 5.82, "thick_scale": 1.0, "rho": 1078.0}
 REEDS = {"seam": {}, "cane": CANE, "cane_true": CANE_TRUE, "eta2": {"eta": 2 * ETA},
          "eta4": {"eta": 4 * ETA},
          **{f"ewell{k}": {"reeds": [k]} for k in (35, 43, 44, 46)}}  # fmt: skip
+# The gap's film (ShellReed.film_rows; option A, 2026-12-08): the first 4 rows (~4 mm from the tip),
+# the air's viscosity x 1 (real) to x 1000 (the principle, exaggerated), the squeeze on or off
+REEDS.update({f"film_mu{x}": {"film_rows": 4, "film_mu_x": float(x)} for x in (1, 10, 100, 1000)})
+REEDS.update({f"film_mu{x}_nosq": {"film_rows": 4, "film_mu_x": float(x), "film_squeeze": False}
+              for x in (1, 100)})  # fmt: skip
+# The overbite (the user's embouchure video, 2026-12-08; Grothe 2012): the lower lip at 10.75 mm,
+# the upper on the upper blade ob mm further from the tip at a share of the lower's force, both
+# pressed to the rig's rest slit (sp.build). ob -4..12 mm, share 0.25-1: provisional (the video:
+# "the top lip slightly in front of your bottom lip", the lower "the primary support"; no measured
+# offset)
+REEDS.update({f"ob{ob}s{round(sh * 100)}": {"overbite_mm": float(ob), "upper_share": sh}
+              for ob in (-4, 0, 4, 8, 12) for sh in (0.25, 0.5, 1.0)})  # fmt: skip
 # "<reed>/h": the player sets the embouchure to the reed: the lip force that gives the seam's rest
 # slit (at the lip's place, no pressure) at the note's own force, in place of that force
 REEDS.update({f"{k}/h": dict(v, match_h=True) for k, v in list(REEDS.items()) if k != "seam"})
@@ -592,6 +611,16 @@ def tract_one(args: tuple) -> dict:
     return out
 
 
+def _tract_safe(args: tuple) -> dict:
+    """``tract_one``, a failure reported with its task instead of ending the batch."""
+    import traceback
+
+    try:
+        return tract_one(args)
+    except Exception as exc:  # noqa: BLE001 (reported per task)
+        return {"task": list(args), "error": f"{exc!r} | {traceback.format_exc(limit=-2)}"}
+
+
 def tract(notes: list[str], dyns: list[str], glottis_mm2: list[float], pm_kpa: list[float] | None,
           jobs: int, tag: str, reed: str = "seam") -> None:  # fmt: skip
     if pm_kpa:
@@ -601,8 +630,12 @@ def tract(notes: list[str], dyns: list[str], glottis_mm2: list[float], pm_kpa: l
         tasks = [(n, d, g * 1e-6, None, reed) for g in glottis_mm2 for n in notes for d in dyns]
     t0 = time.perf_counter()
     with ProcessPoolExecutor(max_workers=jobs) as ex:
-        rows = list(ex.map(tract_one, tasks))
+        rows = list(ex.map(_tract_safe, tasks))
     print(f"[{time.perf_counter() - t0:.0f} s]")
+    for r in rows:
+        if "error" in r:
+            print(f"FAILED {r['task']}: {r['error']}")
+    rows = [r for r in rows if "error" not in r]
     path = OUT / "h3_tract.json"
     d = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     d[tag] = rows

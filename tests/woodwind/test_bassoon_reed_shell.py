@@ -266,6 +266,22 @@ def test_lip_force_balances_the_blades(pair):
     assert st["h_m"] < 2 * 0.69e-3
 
 
+def test_overbite_lips_reach_their_forces(pair):
+    """The overbite (scripts/woodwind/bassoon_shell_play.overbite_lips): the lower lip at 10.75 mm
+    and the upper one 4 mm further back on the other blade, each pressed to its own force."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "woodwind"))
+    import bassoon_shell_play as sp
+
+    lips = sp.overbite_lips(pair, 2.0, 0.8, 10.75e-3, 14.75e-3, 1e8)
+    assert [lp.side for lp, _ in lips] == [1, -1]
+    st = pair.solve(np.zeros(pair.sym.ndof), lips)
+    assert st["lip_n"][0] == pytest.approx(2.0, rel=4e-3)
+    assert st["lip_n"][1] == pytest.approx(0.8, rel=4e-3)
+
+
 def test_shell_reed_static_limit_and_pumping(pair):
     """ShellReed under a held dp settles on the linearised static state (Pair.solve's within the
     linearisation, small dp, no contact); its pumped volume's compliance is the static volume
@@ -334,3 +350,66 @@ def test_lip_body_rigid_limit(pair):
         a_r, _ = rigid.step(300.0)
         a_h, _ = heavy.step(300.0)
     assert a_h == pytest.approx(a_r, rel=1e-3)
+
+
+def _film_reed(pair, **kw):
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    return ShellReed(pair, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12, film_rows=3, **kw)
+
+
+def test_film_inviscid_limit_is_bernoulli_at_the_tip(pair):
+    """With no viscosity the film's flow is Bernoulli's through the tip's area and its pressure
+    on the blades is nil."""
+    sr = _film_reed(pair, film_mu_pa_s=1e-12, film_squeeze=False)
+    dp = 1000.0
+    q, d = sr.film_flow(dp, 0.0, 0.0)
+    # (the rails' strips touch: the film keeps them at the roughness gap, +0.02 % of the area)
+    assert q == pytest.approx(sr.area_rest * np.sqrt(2 * dp / sr.film_rho), rel=1e-3)
+    assert d == pytest.approx(dp, abs=1e-6)
+    assert np.abs(sr.film_e[:, 1:-1]).max() < 1e-6 * dp  # the open strips (the rails touch)
+
+
+def test_film_viscous_limit_is_reynolds(pair):
+    """Very viscous: each strip's flow is dp over the channel's resistance, 12 mu / w int dx / h^3
+    (here integrated numerically on the gap interpolated linearly between rows), and the film's
+    pressure at the tip is the whole drop."""
+    mu = 10.0
+    sr = _film_reed(pair, film_mu_pa_s=mu, film_squeeze=False)
+    dp = 500.0
+    q, _ = sr.film_flow(dp, 0.0, 0.0)
+    h = 2 * sr.f_g0
+    ref = 0.0
+    for j in range(h.shape[1]):
+        r = 0.0
+        for k in range(h.shape[0] - 1):
+            t = np.linspace(0, 1, 4001)
+            hx = h[k, j] + t * (h[k + 1, j] - h[k, j])
+            hx = np.maximum(hx, sr.film_h_floor_m)  # (where the blades touch: the roughness)
+            r += 12 * mu / sr.f_wseg[k, j] * np.trapezoid(1 / hx**3, t * sr.f_dx[k, 0])
+        ref += dp / r
+    assert q == pytest.approx(ref, rel=1e-3)
+    assert sr.film_e[0].max() == pytest.approx(dp, rel=1e-2)
+
+
+def test_film_holds_the_blades_open_and_its_squeeze_is_stable(pair):
+    """Under a held drop the viscous film's pressure on the inner faces leaves the slit wider than
+    the bare reed's; with the squeeze on, a viscosity x 1e5 steps stably to the same rest (the
+    squeeze acts only while the blades move)."""
+    dp = 400.0
+    bare = _film_reed(pair, film_mu_pa_s=1e-12, film_squeeze=False)
+    held = _film_reed(pair, film_mu_pa_s=1.8, film_squeeze=False)
+    sq = _film_reed(pair, film_mu_pa_s=1.8, film_squeeze=True)
+    out = {}
+    for name, sr in (("bare", bare), ("held", held), ("sq", sq)):
+        d = 0.0
+        for _ in range(8000):
+            area, _ = sr.step(d)
+            _, d = sr.film_flow(dp, 0.0, 0.0)
+        assert np.isfinite(area)
+        out[name] = area
+    assert out["held"] > out["bare"] * 1.02
+    assert out["sq"] == pytest.approx(out["held"], rel=1e-3)

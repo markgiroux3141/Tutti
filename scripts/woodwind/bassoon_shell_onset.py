@@ -37,12 +37,18 @@ PLAYER = {"two_lips": True, "body": "human auto"}
 
 
 def one(args: tuple) -> dict:
-    note, pm_pa, player, lip_dyn, leak = args
+    note, pm_pa, player, lip_dyn, leak = args[:5]
+    body = args[5] if len(args) > 5 else PLAYER["body"]
+    body_mkc = args[6] if len(args) > 6 else None
     import bassoon_b3 as b3
     import bassoon_shell_play as sp
 
     b3.breath_pa = lambda _m, _d, _p=pm_pa: _p  # this worker's runs only
-    var = dict(SEAM, tag="onset", **(PLAYER if player else {}))
+    var = dict(SEAM, tag="onset", **(dict(PLAYER, body=body) if player else {}))
+    if player and body_mkc:
+        var["body_mkc"] = tuple(body_mkc)
+    if len(args) > 7 and args[7]:
+        var["x_lip_mm"] = float(args[7])
     if leak:
         var["leak"] = (leak[0] * 1e-6, leak[1] * 1e-6)
     row = sp.one((note, lip_dyn, bool(player), tuple(var.items())))
@@ -65,10 +71,18 @@ def main() -> None:
     ap.add_argument("--tag", default="", help="the key in onset.json (default rig / player)")
     ap.add_argument("--leak", type=float, nargs=2, metavar=("A_MM2", "C_MM2"),
                     help="the lateral gaps' flow area (V2 fit: 0.453 0.128)")  # fmt: skip
+    ap.add_argument("--body", default=PLAYER["body"],
+                    help="the player's lips' body (Gazengel's, or 'human auto': pp's the stiff "
+                    "one); reports/woodwind/bassoon/hb/: 'human small' at pp")  # fmt: skip
+    ap.add_argument("--body-mkc", type=float, nargs=3, metavar=("M_G", "C_NS_M", "COMP_UM_N"),
+                    help="the lips' body by numbers, in place of --body")  # fmt: skip
+    ap.add_argument("--x-lip-mm", type=float, default=None,
+                    help="the lips' place from the tip (default the rig's 10.75 mm)")  # fmt: skip
     ap.add_argument("--jobs", type=int, default=12)
     a = ap.parse_args()
     leak = tuple(a.leak) if a.leak else None
-    tasks = [(n, p * 1e3, a.player, a.lip, leak) for n in a.notes for p in a.pm_kpa]
+    tasks = [(n, p * 1e3, a.player, a.lip, leak, a.body, a.body_mkc, a.x_lip_mm)
+             for n in a.notes for p in a.pm_kpa]  # fmt: skip
     t0 = time.perf_counter()
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:
         rows = list(ex.map(one, tasks))
