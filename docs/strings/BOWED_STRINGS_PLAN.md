@@ -275,7 +275,11 @@ long renders. Pin BLAS to 1-2 threads (`OPENBLAS_NUM_THREADS`) as the violin doe
 2. The order: proposed viola (BS0's check), cello, bass; or the cello first (best documented).
    Decided: the cello (being built), then the bass, then the viola (2026-12-08).
 3. How far relaxing goes: the oboe's "anything may change", or bounded (e.g. +-15 % around the
-   replica) unless a test can't pass otherwise.
+   replica) unless a test can't pass otherwise. Decided for the bass (the user, 2026-12-08):
+   where the data has gaps, any value may move, without bounds, as long as there is a tight
+   feedback loop: short renders for the user to listen to beside a reference double bass (Iowa's
+   notes, loudness-matched), judged by whether it sounds like one. Sourced values stay the replica
+   (the reference); moved values carry `design: ...` sources.
 4. The bass: arco or jazz pizz first; gut or steel strings (the character); four strings or the
    C extension / five strings; French or German bow. Decided 2026-12-08: orchestral only; arco
    then orchestral pizz (no slap), steel, the C extension, German bow ("The double bass").
