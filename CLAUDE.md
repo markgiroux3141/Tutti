@@ -96,7 +96,12 @@ built there and imported; the instruments are maintained only here.
   behaving"): the click was the simulation's start (the reed starts open; a fault on today's reed too), the
   octaves need an embouchure and wall per note: pp 20 / 20 whole notes (today 15), mf 20 / 20; renders in
   reed_lab/listen/wall/ await the ear. A player's waver
-  (`bassoon_reed.simulate(reed_track=)`) sounds more natural; kept for later.
+  (`bassoon_reed.simulate(reed_track=)`) sounds more natural; kept for later. Sourced candidates for
+  the wall spent (the inverse, Grothe's lipped curves, his leak, his hysteresis as friction: not the
+  wall). **The deep reed** (the user, 2026-12-07: build the real reed, not another lumped variant;
+  docs/woodwind/BASSOON_DEEP_REED_PLAN.md): the blade as a shell (`tutti/woodwind/depth/reed_shell.py`,
+  reports/woodwind/bassoon/deep_reed/) fitted to Grothe's reed closes from the corners inward unprompted,
+  gamma 1.43 (his 1.47). Next: lips, the shell on the tube, the 3D GPU flow bench.
 - **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
