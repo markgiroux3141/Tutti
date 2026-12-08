@@ -133,6 +133,15 @@ class Blade:
     # > 0: the rise linear from a_tip_m at this slope (Grothe 2014 p. 62's reed: the channel's
     # height linear from the tip to the first wire) in place of Ewell's aperture profile
     rise_slope: float = 0.0
+    # The seam (> 0): how the side edges meet. Over a band of width seam_m inside each rail the
+    # inner face rises from the rail at the small slope seam_slope (the blades' edges meeting
+    # nearly flat, a V that a small rotation closes), the parabola inside it reaching the centre's
+    # rise; 0: the parabola to the rail (its V of slope 2 a / b).
+    seam_m: float = 0.0
+    seam_slope: float = 0.0
+    # the band's profile: z = seam_slope seam_m (d / seam_m)^seam_power at d from the rail (1: a
+    # straight V; 2: tangent to the mid-plane at the rail, the contact spreading continuously)
+    seam_power: float = 1.0
 
     @cached_property
     def ewell(self) -> dict:
@@ -166,7 +175,15 @@ class Blade:
 
     def z_inner(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
         b = self.half_width(x)
-        return self.rise(x) * (1 - (np.asarray(y) / b) ** 2)
+        if self.seam_m <= 0:
+            return self.rise(x) * (1 - (np.asarray(y) / b) ** 2)
+        a = self.rise(x)
+        e = self.seam_m
+        ay = np.abs(np.asarray(y, float))
+        z_e = self.seam_slope * e  # the band's inner edge
+        inner = z_e + (a - z_e) * (1 - (ay / (b - e)) ** 2)
+        band = z_e * (np.maximum(b - ay, 0.0) / e) ** self.seam_power
+        return np.where(ay <= b - e, inner, band)
 
     def z_mid(self, x: np.ndarray, y: np.ndarray) -> np.ndarray:
         return self.z_inner(x, y) + 0.5 * self.thickness(x, y)
@@ -210,6 +227,7 @@ class Shell:
     fixed_edges: tuple[str, ...] = ("wire", "rails")
     anti: bool = False  # the antisymmetric part (both blades moving together)
     rails_tie: bool = True  # anti: the seams don't slip
+    seam_rows: int = 2  # with a seam: the grid's intervals across each seam band
 
     def __post_init__(self):
         self._mesh()
@@ -222,6 +240,17 @@ class Shell:
         eta = np.linspace(-1, 1, self.ny)
         X, E = np.meshgrid(xi, eta, indexing="ij")
         Y = E * bl.half_width(X)
+        if bl.seam_m > 0:
+            # rows at fixed distances from each rail across the band, the rest even inside it
+            nb = self.seam_rows
+            ni = self.ny - 1 - 2 * nb
+            if ni < 2 or ni % 2:
+                raise ValueError("ny - 1 - 2 seam_rows must be even and >= 2")
+            b = bl.half_width(X[:, 0])[:, None]
+            e = bl.seam_m
+            inner = np.linspace(-1, 1, ni + 1)[None, :] * (b - e)
+            d = np.linspace(e, 0, nb + 1)[None, 1:]  # distances from the rail, toward it
+            Y = np.hstack([-(b - d[:, ::-1]), inner, b - d])
         self.pts = np.column_stack([X.ravel(), Y.ravel()])
         self.vx_i = np.repeat(np.arange(self.nx), self.ny)  # the vertex's grid indices
         self.vx_j = np.tile(np.arange(self.ny), self.nx)
@@ -723,11 +752,17 @@ class Pair:
         tol: float = 1e-10,
         max_newton: int = 80,
         max_sets: int = 60,
+        large: bool = False,
     ) -> dict:
         """The static state under a pressure load on both blades (``f_sym``, from
         ``pressure_load``) and lips held at heights z (``(lip, z)``: the lip's lowest line in its
         blade's outward frame). Semi-smooth Newton (the lips' contact) inside the active set of
-        the blades' contact. ``state``: a previous result to start from (step the load)."""
+        the blades' contact. ``state``: a previous result to start from (step the load).
+
+        ``large``: each blade's own large-deflection (von Karman) energy, ``Shell.internal`` at
+        its own dofs (the lower blade d_s + d_a, the upper d_s - d_a; the same mesh, so the sym
+        shell's Gauss data serve both): the sym residual is the blades' mean internal force, the
+        anti residual half their difference. Linear (default) it is K d in each part."""
         s, a = self.sym, self.anti
         n = s.ndof
         ds = np.zeros(n) if state is None else state["ds"].copy()
@@ -739,9 +774,17 @@ class Pair:
         act &= freev
 
         def terms(ds, da):
-            rs = s.K @ ds - f_sym
-            ra = a.K @ da
-            kss, kaa, ksa = s.K, a.K, sp.csr_matrix((n, n))
+            if large:
+                g_l, t_l = s.internal(ds + da)
+                g_u, t_u = s.internal(ds - da)
+                rs = 0.5 * (g_l + g_u) - f_sym
+                ra = 0.5 * (g_l - g_u)
+                kss = kaa = 0.5 * (t_l + t_u)
+                ksa = 0.5 * (t_l - t_u)
+            else:
+                rs = s.K @ ds - f_sym
+                ra = a.K @ da
+                kss, kaa, ksa = s.K, a.K, sp.csr_matrix((n, n))
             forces, areas = [], []
             for lip, z in lips:
                 fl, kl, force, area = s.lip_terms(lip, z, ds + lip.side * da)

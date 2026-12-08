@@ -134,6 +134,83 @@ def test_large_deflection_tangent_is_its_gradient(pair):
     assert np.allclose(df, kt @ dv, rtol=1e-5, atol=1e-8 * np.abs(df).max())
 
 
+def test_large_pair_at_small_load_is_linear(pair):
+    """Pair.solve(large=True) under a small lip agrees with the linear solve, and its anti residual
+    balances: the blades' own von Karman energies reduce to K d at small strain."""
+    from tutti.woodwind.depth.reed_shell import Lip
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.01e-3
+    lin = pair.solve(np.zeros(pair.sym.ndof), [(lip, z)])
+    big = pair.solve(np.zeros(pair.sym.ndof), [(lip, z)], large=True)
+    assert big["lip_n"][0] == pytest.approx(lin["lip_n"][0], rel=1e-3)
+    assert big["h_m"] == pytest.approx(lin["h_m"], rel=1e-5)
+
+
+def test_seam_band_geometry():
+    """The seam: the default blade is unchanged; with a band the grid has rows at the band's
+    distances from each rail, the inner face is continuous at the band's edge and rises from the
+    rail at the band's slope, and the centre keeps the rise."""
+    plain = _selmer()
+    seam = _selmer(seam_m=0.5e-3, seam_slope=0.05)
+    y = np.linspace(-7.2e-3, 7.2e-3, 9)
+    assert np.allclose(plain.z_inner(0.0, y), 0.69e-3 * (1 - (y / 7.2e-3) ** 2))
+    b = 7.2e-3
+    e = 0.5e-3
+    lo = seam.z_inner(0.0, np.array([b - e - 1e-9]))[0]
+    hi = seam.z_inner(0.0, np.array([b - e + 1e-9]))[0]
+    assert lo == pytest.approx(hi, rel=1e-5)
+    assert lo == pytest.approx(0.05 * e, rel=1e-5)
+    assert seam.z_inner(0.0, np.array([b - 1e-6]))[0] == pytest.approx(0.05 * 1e-6, rel=1e-3)
+    assert seam.z_inner(0.0, np.array([0.0]))[0] == pytest.approx(0.69e-3)
+    sh = Shell(seam, 9, 11, seam_rows=2)
+    row0 = np.sort(sh.pts[sh.vx_i == 0, 1])
+    assert np.allclose(row0[-3:], [b - e, b - e / 2, b])
+    assert np.allclose(row0[:3], [-b, -b + e / 2, -b + e])
+    assert sh.tip_centre == int(np.flatnonzero((sh.vx_i == 0) & (np.abs(sh.pts[:, 1]) < 1e-12))[0])
+
+
+def test_seam_band_clamps_under_a_closing_load():
+    """A shallow seam band (contact on the mid-plane) makes the slit stiffer to a closing pressure
+    than the parabola to the rail; at rest (no contact) the two blades' modes barely differ."""
+    from tutti.woodwind.depth.reed_shell import Pair
+
+    def c0(bl):
+        p = Pair(Shell(bl, 13, 11, seam_rows=2), Shell(bl, 13, 11, anti=True, rails_tie=False))
+        f = p.sym.pressure_load()
+        st = p.solve(200.0 * f, [])
+        return (p.sym.slit_area(np.zeros(p.sym.ndof)) - st["slit_area_m2"]) / 200.0, p.sym
+
+    c_plain, s_plain = c0(_selmer())
+    # the band's slope under the edge's rotation at 200 Pa (~0.004): it engages
+    c_seam, s_seam = c0(_selmer(seam_m=0.6e-3, seam_slope=0.001))
+    assert c_seam < 0.8 * c_plain
+    assert s_seam.modes(1)[0][0] == pytest.approx(s_plain.modes(1)[0][0], rel=0.1)
+
+
+def test_shell_reed_band_contact_static_limit():
+    """With a seam and band_contact, the lipped rest (its band in contact) stays put at dp = 0, and
+    a held dp settles on Pair.solve's state with the band's contact."""
+    from tutti.woodwind.depth.reed_shell import Lip, Pair
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    bl = _selmer(seam_m=0.6e-3, seam_slope=0.02)
+    p = Pair(Shell(bl, 11, 11, seam_rows=2), Shell(bl, 11, 11, anti=True, rails_tie=False))
+    lip = Lip(10.75e-3, 6.5e-3, 1e9)
+    z = p.sym.lip_touch(lip) - 0.4e-3
+    sr = ShellReed(p, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12, band_contact=True,
+                   k_contact_n_m=1e7)  # fmt: skip
+    assert sr.rest["act"].sum() > 0  # the band touches at rest
+    for _ in range(2000):
+        area, _ = sr.step(0.0)
+    assert area == pytest.approx(sr.area_rest, rel=5e-3)
+    dp = 1500.0
+    ref = p.solve(dp * p.sym.pressure_load(), [(lip, z)], sr.rest)
+    for _ in range(6000):
+        area, _ = sr.step(dp)
+    assert area == pytest.approx(ref["slit_area_m2"], rel=2e-2)
+
+
 def test_lip_force_balances_the_blades(pair):
     """A lip pressed on one blade, no pressure: its force is what the blades push back (the sym
     part's reactions at the wire and the rails, summed over w at the vertices = the lip's force

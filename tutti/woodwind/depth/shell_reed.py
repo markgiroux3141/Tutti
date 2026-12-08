@@ -50,6 +50,10 @@ class ShellReed:
     tongue_n: float = 4.0  # the tongue's force on the tip row at tg = 1 (provisional: model
     # knowledge, holds the slit shut against the attack's breath: dp 8 kPa x ~0.3 cm^2 ahead of
     # the lip ~ 2.4 N)
+    # The seam's bands (Blade.seam_m > 0) in contact too, along the whole blade: their vertices
+    # join the tip row's in the contact set, and those touching at the lipped rest carry their
+    # rest reaction (a constant load against the penalty's, so q = 0 stays the rest).
+    band_contact: bool = False
 
     def __post_init__(self) -> None:
         self._build()
@@ -101,13 +105,32 @@ class ShellReed:
         self.tip_rest = s.rest_gap_half[tip] + ds0[tip]
         cv = tip[pos[tip] >= 0]  # the free tip vertices (the rails are held in the sym part)
         self.c_idx = np.flatnonzero(pos[tip] >= 0)
+        self.n_tip_c = cv.size
+        lam0 = np.zeros(cv.size)
+        if self.band_contact and s.blade.seam_m > 0:
+            bl = s.blade
+            zb = bl.z_inner(s.pts[:, 0], s.pts[:, 1])
+            in_band = zb <= bl.seam_slope * bl.seam_m * (1 + 1e-9)
+            band = np.flatnonzero(in_band & (s.vx_i > 0) & (pos[: s.nv] >= 0))
+            cv = np.concatenate([cv, band])
+            # the rest's contact reactions (> 0: the mid-plane pushes the blade outward)
+            fl_rest = np.zeros(n)
+            for lip, z in self.lips:
+                fl_rest += 0.5 * s.lip_terms(lip, z, ds0 + lip.side * da0)[0]
+            react = (s.K @ ds0 - fl_rest)[: s.nv]
+            act0 = self.rest["act"]
+            lam0 = np.where(act0[cv], np.maximum(react[cv], 0.0), 0.0)
+        self.c_vert = cv
         units = np.zeros((nk, cv.size))
         units[pos[cv], np.arange(cv.size)] = 1.0
         vals, vecs = spla.eigsh(kc, k=self.n_modes, M=mc, sigma=0.0, which="LM")
         lu = spla.splu(kc)
         statics = lu.solve(np.column_stack([fp, units]))
         x = np.column_stack([vecs, statics])
-        # M-orthonormal, K-diagonal (drop the near-dependent directions first)
+        # each column M-normalised first (the static shapes are ~1e-5 of the modes' scale: a
+        # relative cut on the unscaled Gram matrix dropped them all, 2026-12-08), then
+        # M-orthonormal, K-diagonal (the near-dependent directions dropped)
+        x = x / np.sqrt(np.einsum("ij,ij->j", x, mc @ x))[None, :]
         mr = x.T @ (mc @ x)
         ev, evec = sla.eigh(mr)
         ok = ev > ev.max() * 1e-12
@@ -123,9 +146,10 @@ class ShellReed:
         self.phi_s, self.phi_a = full[:n], full[n:]
         self.fp_r = phi.T @ fp
         self.p_tip = self.phi_s[tip]  # w at the tip row (rails: zero rows)
-        self.p_c = self.p_tip[self.c_idx]
+        self.p_c = self.phi_s[cv]  # w at the contact vertices (the tip row's first)
         self.vol_r = s.volume_functional @ self.phi_s
-        self.tongue_r = -(self.tongue_n / cv.size) * self.p_c.sum(axis=0)
+        nt = self.n_tip_c
+        self.tongue_r = -(self.tongue_n / nt) * self.p_c[:nt].sum(axis=0)
         # the lips' compression at their contact Gauss points, per reduced coordinate
         self.lip_b = []
         for (on, side), c0, kw in zip(lip_rows, lip_c0, lip_k, strict=True):
@@ -157,17 +181,24 @@ class ShellReed:
         self._ga = 1.0 / self.k_eff
         self._fp_k = self.fp_r / self.k_eff
         self._tg_k = self.tongue_r / self.k_eff
-        self._out = np.vstack([self.p_tip, self.vol_r[None, :]])
-        self._rest_c = self.tip_rest[self.c_idx].copy()
-        self._near = 0.25 * float(self._rest_c.min())  # contact is checked from here down
+        self._out = np.vstack([self.p_tip, self.vol_r[None, :], self.p_c])
+        self._nt = tip.size
+        self._rest_c = s.rest_gap_half[cv] + ds0[cv]
+        # the rest's contact reactions as a constant load (zero without band contact)
+        self._lam0_k = -(self.p_c.T @ lam0) / self.k_eff
+        self._has_lam0 = bool(np.any(lam0 > 0))
+        self._near = 0.25 * float(self._rest_c[:nt].min())  # contact is checked from here down
+        self._lu_key, self._lu = None, None
 
     # ------------------------------------------------------------------ time
     def reset(self) -> None:
         self.q = np.zeros(self.nr)
         self.v = np.zeros(self.nr)
         self.acc = np.zeros(self.nr)
-        nc = self.c_idx.size
+        nc = self.c_vert.size
         self.active = np.zeros(nc, bool)
+        if self._has_lam0:
+            self.active = self.rest["act"][self.c_vert].copy()
         self.vol = 0.0
         self.tip_w_now = self.tip_rest.copy()
         self.lip_lost = 0.0  # the largest lip_margin seen (every 16 steps)
@@ -181,8 +212,11 @@ class ShellReed:
         qn = dp_pa * self._fp_k + self._al * q + self._be * v + self._ga * a
         if tongue > 0:
             qn += tongue * self._tg_k
+        if self._has_lam0:
+            qn += self._lam0_k
         y = self._out @ qn
-        g_free = self._rest_c + y[self.c_idx]
+        nt = self._nt
+        g_free = self._rest_c + y[nt + 1 :]
         act = self.active
         if act.any() or g_free.min() < self._near:
             act = act | (g_free < 0)
@@ -196,8 +230,11 @@ class ShellReed:
                     lam = np.zeros(0)
                     break
                 ka = self.kappa[ia]
-                mat = np.eye(ia.size) + ka[:, None] * self.g_del[np.ix_(ia, ia)]
-                lam = np.linalg.solve(mat, -ka * g_free[ia] + b_damp[ia])
+                key = ia.tobytes()
+                if key != self._lu_key:  # the active set rarely changes: keep its factors
+                    mat = np.eye(ia.size) + ka[:, None] * self.g_del[np.ix_(ia, ia)]
+                    self._lu_key, self._lu = key, sla.lu_factor(mat)
+                lam = sla.lu_solve(self._lu, -ka * g_free[ia] + b_damp[ia])
                 g = g_free + self.g_del[:, ia] @ lam
                 new = act.copy()
                 new[ia[lam < 0]] = False
@@ -216,13 +253,13 @@ class ShellReed:
         self.v = (2 / dt) * dq - v
         self.acc = (4 / dt**2) * dq - (4 / dt) * v - a
         self.q = qn
-        vol = float(y[-1])
+        vol = float(y[nt])
         u_swept = -(vol - self.vol) / dt
         self.vol = vol
         self.steps += 1
         if self.steps % 16 == 0:
             self.lip_lost = max(self.lip_lost, self.lip_margin())
-        gap = self.tip_rest + y[:-1]
+        gap = self.tip_rest + y[:nt]
         self.tip_w_now = gap
         return float(2 * np.dot(self.tip_w, np.maximum(gap, 0.0))), u_swept
 
