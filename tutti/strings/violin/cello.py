@@ -479,24 +479,40 @@ def impedances() -> tuple[float, ...]:
 # 4 0.85 from f's: the thermal bow's clean window at ff (a force sweep per string, CELLO_PLAN.md
 # "Smoothness") is narrower on the C than Z0 gives (C 2.5-5 N, G 3.4-6, D 1.4-4, A 1-3.3), and
 # Wofford 2018's cellist leans little on the low strings (mean C 1.8, G 1.9, D 1.7, A 1.6 N).
-FORCE_Z_POWER = (1.25, 0.85)  # at mf's force, at f's (the A-referred map, ``DYNAMICS_POINTS``)
+# Session 7 (docs/fable/CELLO_TONE_FABLE.md, "The notes' starts"): 1.25 / 0.85 were fitted to the
+# time from rest to Helmholtz, a measure the user's ear overruled three times (it ranks by the
+# pitch held after the start). With them the Bach's open G took 3.2 N at 15 cm/s (21 N s/m; W18's
+# cellist 5.0). Now W18's small lean at mf, 0.25 (C 1.6, G 1.4, D 1.2, A 1.1 N with
+# ``FORCE_SCALE``): the user heard the Bach so bowed "a million times better". Kept at pp and ff,
+# it starved the low strings (the tone set: pp C / G at 0.2 N, 13 of 18 notes out of Helmholtz;
+# ff C at 2.0 N, 5 of 10), Schelleng's minimum (~ Z0 ** 2) again. So a power per dynamic: pp 1,
+# mf 0.25, f 0.6 (pp 4 of 42 out, from 16; ff 2 of 66, from 5; pp 11.2 dB under mf, Iowa's 12.1;
+# 1.25 / 0.85 at the ends: the same counts with more force; scripts/strings/
+# cello_force_power_probe.py, CELLO_PLAN.md "The cellist's bowing"). Design: inside Schelleng's
+# 1-2 soft, 0.25 heard.
+FORCE_Z_POWER = (1.0, 0.25, 0.6)  # at the map's pp, mf and f forces (A-referred, DYNAMICS_POINTS)
 
 
 def force_scale() -> tuple[float, ...]:
     """The player's force per string relative to the A's, Z0 / Z0_A (``_force_by_dynamic``
-    raises it toward ``FORCE_Z_POWER``'s first power when soft)."""
+    raises it toward ``FORCE_Z_POWER``'s pp power when soft)."""
     z = impedances()
     return tuple(zi / z[3] for zi in z)
 
 
 def _force_by_dynamic(ctl: en.Controls) -> None:
     """Each string's force times (Z0 / Z0_A) ** (p - 1), p from ``FORCE_Z_POWER`` by the bow's
-    force referred to the A (the strings' shares summed: a crossing doesn't read as softer)."""
+    force referred to the A (the strings' shares summed: a crossing doesn't read as softer),
+    log-interpolated between the map's pp, mf and f forces and held beyond. mf's power holds down
+    to mf's force times the stop's lowest factor (``_stop_force`` at ``BOW_KNEE_M``): a stopped
+    mf note reads as softer than an open one, and would otherwise lean as a softer note."""
     zr = np.asarray(force_scale())
     f_a = (ctl.bow_force_n / zr[None, :]).sum(axis=1)
-    lo, hi = DYNAMICS_POINTS[1][2], DYNAMICS_POINTS[2][2]
-    w = np.clip(np.log(np.maximum(f_a, 1e-9) / lo) / math.log(hi / lo), 0.0, 1.0)
-    pw = FORCE_Z_POWER[0] + (FORCE_Z_POWER[1] - FORCE_Z_POWER[0]) * w
+    pp, mf, f = (DYNAMICS_POINTS[i][2] for i in range(3))
+    mf_lo = mf * (BOW_KNEE_M / LENGTH_M) ** STOP_FORCE_POWER
+    nodes = np.log([pp, mf_lo, mf, f])
+    p_pp, p_mf, p_f = FORCE_Z_POWER
+    pw = np.interp(np.log(np.maximum(f_a, 1e-9)), nodes, [p_pp, p_mf, p_mf, p_f])
     ctl.bow_force_n = ctl.bow_force_n * zr[None, :] ** (pw[:, None] - 1.0)
 
 
@@ -700,8 +716,19 @@ LOUD_FORCE = 0.65
 # pitch steadied (A2 on the C 5.6 -> 2.3 c sd); x 1.25 (90 mm) the worst (B3 on the D 0.53 %).
 # The user by ear (bowplace_ab/): "90 is definitely the worst, 43 sounds pretty good". W18's
 # cellist's per-note means were 66-74 mm, the notes 18.8-102 mm: inside a cellist's range,
-# nearer than that one's habit (design: by ear and the floor).
-BOW_PLACE = 0.6
+# nearer than that one's habit (design: by ear and the floor). Session 7 (CELLO_TONE_FABLE.md):
+# back to W18's 72 mm at mf (1.0). 43 mm was heard on held notes; in phrases, with the force x
+# 1 / 0.6, it put the Bach's notes at 21 N s/m, "like a beginner struggling to get a sound out".
+# At 72 mm, with ``FORCE_Z_POWER``'s lean and ``FORCE_SCALE``, the user approved the Bach
+# (reports/strings/cello/fable/bach_fullspeed_6); the floor at 0.5-2 kHz the rosin's x 0.25 keeps.
+BOW_PLACE = 1.0
+
+# The map's force (after the impedance ratio, ``LOUD_FORCE``, ``PP_FORCE`` and ``BOW_PLACE``) x 1.3:
+# G 1.4, D 1.2, A 1.1 N at mf, 28 cm/s (4-5 N s/m). Design: by ear, the middle of the 1.0-1.7 N the
+# user picked on one string at 15-45 cm/s, 72 mm ("too slow gets scratchy, too much force gets
+# scratchy", reports/strings/cello/fable/one_string/); W18's cellist's mean 1.7 +- 0.7 N
+# (sec. 7.1.2). Heard at mf only; pp and ff take the same factor (session 7).
+FORCE_SCALE = 1.3
 
 
 def _dynamics_points() -> tuple:
@@ -711,7 +738,7 @@ def _dynamics_points() -> tuple:
     out = [(v, s, f * r, x) for (v, s, f, _), x in zip(pts, BOW_X_M, strict=True)]
     out[2:] = [(v, s, f * LOUD_FORCE, x) for v, s, f, x in out[2:]]
     out[0] = (out[0][0], PP_SPEED_M_S, out[0][2] * PP_FORCE, out[0][3])
-    out = [(v, s, f / BOW_PLACE, x * BOW_PLACE) for v, s, f, x in out]
+    out = [(v, s, f / BOW_PLACE * FORCE_SCALE, x * BOW_PLACE) for v, s, f, x in out]
     return tuple(out), r
 
 
@@ -746,8 +773,11 @@ PROFILE = {
     # crossings, three seeds) the second note took a median 0.26 s to Helmholtz, 3 never; at 0.5
     # 0.06 s, none (0.6: 0.11 s, 2 never; a landing force x 2: 0.20 s, 2 never). In a passage of
     # crossings it slows the whole stroke (the Bach's 16ths 0.28 -> 0.15 m/s, -1.8 dB).
-    # Design: fitted to the attack's time, CELLO_PLAN.md CE5.
-    "CROSS_SPEED": 0.5,
+    # 0.5 was fitted to the attack's time (CELLO_PLAN.md CE5), a measure the ear overruled: every
+    # note of the Bach is a crossing, so it was bowed at 15 cm/s with a force meant for 28. Session
+    # 7: 1, the violinist's (the bow not slowed): the user, "fullspeed immediately sounds a million
+    # times better" (CELLO_TONE_FABLE.md, "Third update").
+    "CROSS_SPEED": 1.0,
     # The attack's acceleration (``player.ATTACK_ACCEL``, Schoonderwaldt's violinists' soft /
     # neutral / strong attacks at pp / mf / f) times the force's own factor at that dynamic
     # (``PP_FORCE``, ``LOUD_FORCE``): Guettler's attack diagram asks a force for an acceleration,

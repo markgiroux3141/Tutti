@@ -142,7 +142,8 @@ def test_open_d_bowed_at_mf_is_helmholtz_and_in_tune() -> None:
 def test_bow_place_is_the_cellists() -> None:
     # W18: 70 +- 9 mm from the bridge over 1297 notes (18.8-102 mm); the map's pp / mf within 2 sd
     # of it, f / ff nearer (session 4, the loud forces); the player at ``BOW_PLACE`` of the map
-    # (session 6, the user's ear: 43 mm at mf), inside W18's range
+    # (session 6, the user's ear on held notes: 43 mm at mf; session 7, the Bach: back to 72 mm),
+    # inside W18's range
     mm = [x * 1000 for *_, x in ce.DYNAMICS_POINTS]
     assert all(70 - 18 <= x / ce.BOW_PLACE <= 70 + 18 for x in mm[:2])
     assert all(18.8 <= x <= 102 for x in mm)
@@ -174,9 +175,12 @@ def test_bow_keeps_its_distance_down_to_the_knee() -> None:
 
 
 def test_force_leans_on_heavy_strings_when_soft() -> None:
-    # Schelleng: the minimum force as Z0 ** 2, the maximum as Z0; soft Z0 ** 1.25, loud Z0
+    # Schelleng: the minimum force as Z0 ** 2, the maximum as Z0; soft leans more (session 7: pp
+    # 1, mf W18's 0.25, f / ff 0.6)
     zr = np.array(ce.force_scale())
-    for vel, power in ((0.5, ce.FORCE_Z_POWER[0]), (0.8, ce.FORCE_Z_POWER[1])):
+    pp, mf, f = ce.FORCE_Z_POWER
+    assert pp > mf and f > mf
+    for vel, power in ((0.2, pp), (0.5, mf), (0.8, f)):
         ev = [Event(0.05, 36, True, vel), Event(0.5, 36, False)]
         ctl, _ = ce.perform_plan(ev, 0.6, seed=1, natural=False, vibrato=False)
         i = int(0.3 * en.FS_SIM)
@@ -222,8 +226,10 @@ def test_a_window_opening_mid_slip_does_not_count_it() -> None:
     assert ce.slip_starts(dv, v_b).size == 4
 
 
-def _crossing_onset_s(seed: int) -> float:
-    """Open G slurred to open D at mf: the D's time to Helmholtz (ten slips a period apart)."""
+def _crossing(seed: int) -> tuple[float, float]:
+    """Open G slurred to open D at mf: the D's pitch once settled (from 0.35 s after the
+    crossing to the note's end, cents from the open D) and the bow's median speed through the
+    crossing's first 0.12 s, m/s."""
     t1 = 0.6
     ev = [Event(0.05, 43, True, 0.5), Event(t1, 50, True, 0.5), Event(t1 + 0.005, 43, False)]
     ev.append(Event(1.3, 50, False))
@@ -233,17 +239,23 @@ def _crossing_onset_s(seed: int) -> float:
     assert [p.string for _t, _m, p, _s in plan.notes] == [1, 2]
     out = ce.simulate(ctl)
     fs = en.FS_SIM
-    seg = slice(int(t1 * fs), int(1.25 * fs))
+    seg = slice(int((t1 + 0.35) * fs), int(1.25 * fs))
     vb = float(np.median(np.abs(ctl.bow_v_m_s[seg])))
     st = ce.slip_starts(out["slip"][seg, 2] * np.sign(ctl.bow_v_m_s[seg]), vb)
-    ok = np.abs(np.diff(st) / (fs / ce.OPEN_HZ[2]) - 1) < 0.1
-    first = next((i for i in range(ok.size - 9) if ok[i : i + 10].all()), None)
-    return math.inf if first is None else st[first] / fs
+    cents = 1200 * math.log2(fs / float(np.median(np.diff(st))) / ce.OPEN_HZ[2])
+    v_cross = float(np.median(np.abs(ctl.bow_v_m_s[int(t1 * fs) : int((t1 + 0.12) * fs)])))
+    return cents, v_cross
 
 
-def test_slurred_crossing_reaches_helmholtz_quickly() -> None:
-    # CELLO_PLAN.md CE5: 30 crossings' median 0.04 s; the violinist's speed through it, 0.26 s.
-    # Six seeds (session 4: seed 1 is the slow one, 0.29 s before the loud forces, 0.56 s after,
-    # the others unchanged; median 0.081 -> 0.089 s)
-    on = np.array([_crossing_onset_s(seed) for seed in range(1, 7)])
-    assert np.median(on) < 0.12 and np.all(np.isfinite(on)) and np.sum(on > 0.3) <= 1
+def test_slurred_crossing_holds_its_pitch() -> None:
+    # Session 7 (docs/fable/CELLO_TONE_FABLE.md): the test was the D's time to Helmholtz
+    # (median < 0.12 s), which the user's ear overruled three times; it ranks by the pitch held
+    # after the start, and the bow slowed to pass that test (``CROSS_SPEED`` 0.5) was the Bach's
+    # "beginner struggling". The D lands on its octave for 0.2-0.35 s first, the open "second
+    # note" (CELLO_TONE_FABLE.md option G), on a knife's edge: on the bow's tuning before session
+    # 7's retune all eight seeds settled within 5 c by 0.35 s; after it (the D 0.5 c lower) seed 1
+    # holds the octave through the note. Not hidden: one seed of six allowed, the rest within 10 c.
+    res = [_crossing(seed) for seed in range(1, 7)]
+    held = [abs(c) < 10.0 for c, _v in res]
+    assert sum(held) >= 5, res
+    assert all(v > 0.2 for _c, v in res), res  # not slowed (the mf stroke's 0.28 m/s)

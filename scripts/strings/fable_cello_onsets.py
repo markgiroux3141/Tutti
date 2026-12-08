@@ -96,13 +96,16 @@ def one(cond: str, seed: int, keep: Path | None = None, take: str = "bach_1007")
     from tutti.strings.violin import cello as ce
     from tutti.strings.violin import engine as en
 
-    base = cond if cond in CONDS else "now" if cond.startswith("now_") else "both"
-    if cond.startswith("p1_"):  # 72 mm with the rosin's grain kept at x 0.25
-        base = "place1"
-    rosin, place, zp = CONDS[base]
-    ab.configure(ce.STOP_FORCE_POWER, rosin, place)
-    ce.FORCE_Z_POWER = BASE_Z if zp is None else zp
-    what, k, *cross = EXTRA.get(cond, ("", 1.0))
+    if cond == "defaults":  # the module's defaults as they are: nothing set
+        what, k, cross = "", 1.0, []
+    else:
+        base = cond if cond in CONDS else "now" if cond.startswith("now_") else "both"
+        if cond.startswith("p1_"):  # 72 mm with the rosin's grain kept at x 0.25
+            base = "place1"
+        rosin, place, zp = CONDS[base]
+        ab.configure(ce.STOP_FORCE_POWER, rosin, place)
+        ce.FORCE_Z_POWER = BASE_Z if zp is None else zp
+        what, k, *cross = EXTRA.get(cond, ("", 1.0))
     if cross:
         ce.PROFILE["CROSS_SPEED"] = cross[0]
     if len(cross) > 1:  # ``cello.playing`` sets every key of the profile on the player
@@ -226,7 +229,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("variant", choices=("v0", "v1", "v2"))
     ap.add_argument("--seeds", nargs="+", type=int, default=[7, 8])
-    ap.add_argument("--conds", nargs="+", default=list(CONDS), help=f"also {list(EXTRA)}")
+    ap.add_argument(
+        "--conds", nargs="+", default=list(CONDS), help=f"also {list(EXTRA)}, 'defaults'"
+    )
     ap.add_argument("--wav", nargs="*", default=[])
     ap.add_argument("--redo", action="store_true", help="render again the conditions named")
     ap.add_argument("--law", default="", help="the thermal friction law (cello.THERMAL_LAW)")

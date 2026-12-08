@@ -486,15 +486,75 @@ reference.
   fail, kept as they are: the user's call (accept the slower catch, or look for what a cellist
   does at the crossing that the player doesn't).
 
+## The cellist's bowing (session 7, 2026-12-07)
+
+The outside opinion ([CELLO_TONE_FABLE.md](../fable/CELLO_TONE_FABLE.md),
+[HANDOFF_CELLO_BOWING_ADOPT.md](../fable/HANDOFF_CELLO_BOWING_ADOPT.md)) found the Bach's
+"beginner struggling to get a sound out" in the bowing: every note of the Bach is a slurred
+crossing, `CROSS_SPEED` 0.5 bowed the whole piece at 15 cm/s, with the open G at 3.2 N, 43 mm from
+the bridge (21 N s/m; W18's cellist 5.0 N s/m at 70 mm). Three of those values had been fitted to
+the time from rest to Helmholtz, which ranked the user's verdicts backwards three times; the pitch
+held after the start ranks them all. Adopted (the user approved `bach_fullspeed_6`: "a million
+times better", "sounds good to me"):
+
+| | now | was | source |
+|---|---|---|---|
+| `PROFILE["CROSS_SPEED"]` | 1 (the bow not slowed) | 0.5 | the violinist's; the user's ear |
+| `BOW_PLACE` | 1.0 (72 mm at mf) | 0.6 (43 mm) | W18 Table 6.2, 70 +- 8.8 mm |
+| `FORCE_SCALE` (new) | 1.3 (G 1.4, D 1.2, A 1.1 N at mf) | - | by ear inside the user's 1.0-1.7 N on one string; W18 1.7 +- 0.7 N |
+| `FORCE_Z_POWER` | pp 1, mf 0.25, f 0.6 | mf 1.25, f 0.85 | mf: W18's small lean (heard); pp / f below |
+| `ROSIN_NOISE` | x 0.25 | x 0.25 | kept (the user: "didn't change too much", free to change) |
+
+**The lean by dynamic.** The approved take was heard at mf. W18's lean (Z0 ** 0.25) kept at pp and
+ff starved the low strings on the tone set: pp C / G at 0.2 N, 13 of 18 notes out of Helmholtz
+(pp 16 of 42 in all, 4 before), ff's C at 2.0 N, 5 of 10 out. Schelleng's minimum goes as Z0 ** 2,
+his maximum as Z0, so soft playing wants the lean. `scripts/strings/cello_force_power_probe.py`
+(161 notes x 5 schedules, mf at 0.25 in each): pp 1 or 1.25 -> 4 of 42 out; f 0.6 or 0.85 -> ff 2
+of 66 out; the lesser powers chosen (less force for the same counts). The power is interpolated
+on the A-referred force between the map's pp, mf and f points, and held at mf's down to mf's force
+times the stop's lowest factor (0.58), so stopped mf notes keep the heard lean (before, below mf's
+point they read as softer).
+
+**Checks (bars 1-4 of the Bach, seeds 7 and 8, `fable_cello_onsets.py v0 --conds defaults`).** On
+the new defaults the take reproduces the approved one: the same force per string (1.38 / 1.17 /
+1.08 N), speed (0.28 m/s), every rate equal, the median start 0.084 against 0.086 s (rounding).
+After the retune and the lean by dynamic: forces 1.39 / 1.17 / 1.08 N, pitch after the start
++10.8 c median (+9.2 before the retune), within 50 ms 33 % (31).
+
+**Re-fits.** The tuning by the bow, again (`cello_tuning.py`: at the new forces the open C bowed
++6.8 c, the A -2.5 c; now -0.3 / +1.1 / -0.5 / +1.4 c). The tone set (161 notes): Helmholtz pp
+90.5 %, mf 96 % (C's D3 and C#4), ff 97 % (2 on the C); LTAS rms off Iowa 5.1 / 4.9 / 4.5 dB (5.1
+/ 5.0 / 4.5 before); pp 11.2 dB under mf (Iowa 12.1). The radiation is not refitted: the approved
+take's curve was computed against today's `radiation.json`, and the refit is option B's (next).
+
+**Tests.** `test_slurred_crossing_reaches_helmholtz_quickly` (the D's time to Helmholtz) became
+`test_slurred_crossing_holds_its_pitch`: the D within 10 c from 0.35 s, the bow not slowed. The D
+lands on its octave for 0.2-0.35 s first (the "second note", CELLO_TONE_FABLE.md option G), on a
+knife's edge: before the retune all eight seeds settled, after it (the D 0.5 c lower) seed 1 holds
+the octave through the note; one seed of six is allowed and the comment says why.
+`test_force_leans_on_heavy_strings_when_soft` checks the three powers. 25 of 25 pass (the open
+D's tuning and F3's onset, failing on session 6's defaults, pass again).
+
+**The swell** (`dynamics_g2`, the open G vel 0.15 -> 0.9 -> 0.2): the pitch held on 6 of 7 notes;
+the first (vel 0.15, under pp) lands on the octave in every bowing, session 6's too; ff (4.8 N)
+Helmholtz, where the approved bowing's was raucous.
+
+**For the ear:** reports/strings/cello/bowing/ (README there): the Bach, the scale, the legato
+phrase, the open strings and the swell, raw and through the approved take's curve.
+
 ## Status
 
-**2026-12-07, after the outside opinion (read this first):
-[docs/fable/HANDOFF_CELLO_BOWING_ADOPT.md](../fable/HANDOFF_CELLO_BOWING_ADOPT.md).** The body
-search of "Open" (1) is not recommended. The Bach's scratch was the bowing (the bow slowed at
-crossings, too much force, too near the bridge); bowed as W18's cellist bows, the user: "a
-million times better", "sounds good to me". Not yet a default: that handoff's step 1. The
-onsets of (1b) were steered by the time to Helmholtz, which the ear overruled. Evidence:
-[CELLO_TONE_FABLE.md](../fable/CELLO_TONE_FABLE.md). What follows is the status before it.
+**2026-12-07, session 7 (read this first).** The outside opinion
+([HANDOFF_CELLO_BOWING_ADOPT.md](../fable/HANDOFF_CELLO_BOWING_ADOPT.md), evidence in
+[CELLO_TONE_FABLE.md](../fable/CELLO_TONE_FABLE.md)): the body search is dropped; the Bach's
+scratch was the bowing. Its step 1 is done: the cellist's bowing is the default ("The cellist's
+bowing", with a lean by dynamic so pp and ff keep the low strings in Helmholtz), the tuning and
+the tone set re-run, 25 of 25 tests pass. Steer by the pitch held after the start, not the time
+to Helmholtz. **Next:** the user's ear on reports/strings/cello/bowing/ (and, still unheard, the
+open C's start, the bow change `bach_fullspeed_2`); then options A + B in one batch (the body's
+wolf and bridge to their sources, the radiation refitted per note: CELLO_TONE_FABLE.md "Pick up
+here" 2-3). Parked: the friction's window (E), the second note (G). What follows is the status
+before session 7; its "Open" (1) and (1b) are superseded.
 
 2026-12-07 (branch `cello`, not merged; sessions 1-5 committed 1dca72f, 9f28ec4, 353086a, 03801cc,
 2ef17fd; session 6: the attacks 3bd8463, then the stopped notes' force, the rosin, the bow's place

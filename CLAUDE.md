@@ -76,13 +76,17 @@ built there and imported; the instruments are maintained only here.
   72 mm x 0.7 force, W18's place wander: pp 1.27 -> 0.47 %, Helmholtz ff 79 -> 97 %. Session 6:
   the eliminator on (the user's ear; the wolf 0 of 36), the attack's acceleration matched to the
   force (the attacks' octave in Iowa's range); the force following the stop (stopped notes sat at
-  the window's top: flattened, flipping), the rosin x 0.25, the bow at 43 mm (all by ear): held
-  notes' floor at Iowa's but the C's notes 9-11 dB bright. The engine in Rust
+  the window's top: flattened, flipping), the rosin x 0.25 (all by ear). The engine in Rust
   (`crates/tutti-strings`, `cello.ENGINE = "rust"`, 13x; the violin keeps the reference; the
-  worktree has its own `.venv`). Session 6 slowed the onsets (the crossing 0.088 -> 0.19 s, two
-  tests fail; the user's call). Next, when the user frees the machine: a body search (the
-  statistical draw / mass, the bridge's mass), then the routine (not yet run on these).
-  docs/strings/CELLO_PLAN.md "The engine in Rust", "Status".
+  worktree has its own `.venv`). An outside opinion (docs/fable/CELLO_TONE_FABLE.md): the body
+  search dropped; the wolf 13 dB and the bridge top 3-4 x off their sources; held notes'
+  roughness is the balance (the user confirmed); the Bach's scratch was the bowing. Session 7:
+  the cellist's bowing is the default (the bow not slowed at crossings, 72 mm, W18's lean at mf,
+  x 1.3 force; the user: "a million times better"), more lean at pp / ff (the tone set's
+  Helmholtz 90 / 96 / 97 %). Steer by the pitch held after the start, not the time to Helmholtz
+  (it ranked the ear backwards three times). Next: the user's ear on
+  reports/strings/cello/bowing/, then the body to its sources + the radiation refit per note
+  (options A + B). docs/strings/CELLO_PLAN.md "The cellist's bowing", "Status".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 
