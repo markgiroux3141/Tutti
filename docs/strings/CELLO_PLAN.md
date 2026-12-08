@@ -542,9 +542,110 @@ Helmholtz, where the approved bowing's was raucous.
 **For the ear:** reports/strings/cello/bowing/ (README there): the Bach, the scale, the legato
 phrase, the open strings and the swell, raw and through the approved take's curve.
 
+## The body and its radiation (session 7, second half, 2026-12-07/08)
+
+The user asked whether the approved take's curve (a fixed third-octave EQ) was hiding mistakes, and
+chose to fix the physics instead, the smooth leftover to be the microphone's, not tuned away.
+
+**The split** (`scripts/strings/cello_split.py`, reports/strings/cello/split/): the curve each
+dynamic asks of the model against Iowa is the same (pp / ff within 1.7 / 1.1 dB rms of mf's), so the
+gap is linear (body, radiation, microphone), not the bowing; per note the free curve takes the
+LTAS from ~10 to ~5 dB. Pizzicato asks another (5.6 dB off mf's).
+
+**Measured cellos.** Wofford 2018 (thesis) measured two cellos' bridge mobility (2 x 2) and
+radiativity (Pa/N, 160 cm in front, a room): Figs 2.8-2.10 digitized from the PDF's vector paths
+(`scripts/strings/digitize_wofford_2018.py`, data/datasheets/wofford_2018_*.csv with provenance).
+`cello_body_check.py` compares; `cello_body_fit.py mobility` fits the body to the horizontal
+mobility with ZW14's wolf peak (-25 dB) as a constraint: `WOLF_KG` 0.319 (M16's measured cello
+0.31), `A0_KG` 5.08, the bridge 8.86 g at 1093 Hz, Q 2.11, `mass_stat_kg` 1.10; mobility 7.8 ->
+2.8 dB rms off the two cellos' mean (they differ by 2.4). `cello_body_fit.py radiation` fits the
+signature modes' areas with their signs (all 32 sign starts; `SIG_AREA_M2`): 3.0 dB rms. Bare, the
+wolf now breaks only F3 on the C; with the eliminator all 36 wolf notes are Helmholtz.
+
+**The string's source is right.** With the body and Wofford's radiation the model was 15-17 dB
+off Iowa's LTAS (dark above 2 kHz): the old Iowa-fitted radiation (statistical areas rising, the
+signature modes at 17-38 %) had made up for it. Iowa over Wofford's radiativity implied a sawtooth
+bridge force; the model's is 11-23 dB under one at 2-8 kHz, and no single knob in the string
+changes that (`cello_corner_probe.py`: string loss, hair stiffness, a rigid end, the ribbon). But
+Wofford's bridge piezos measured a professional's played bridge force (Sec. 8.5, Table 8.11, the
+harmonic centroid and tristimulus over 20 harmonics), and the model's is at or above it
+(`cello_richness.py`, reports/strings/cello/body/richness.json):
+
+| | mu | T_high (h6-20) |
+|---|---|---|
+| a sawtooth | 5.56 | 0.37 |
+| Wofford E-flat2 on the C (measured, 4 takes) | 2.83-3.40 | 0.11-0.18 |
+| model E-flat2 pp / mf / f | 3.44 / 3.74 / 4.18 | 0.18 / 0.22 / 0.26 |
+| Wofford E-flat4 on the A | 2.37-3.05 | 0.08-0.14 |
+| model A64 pp / mf / f | 2.45 / 3.72 / 4.32 | 0.07 / 0.20 / 0.26 |
+
+**Iowa is the outlier.** Two more recordings of real cellos (`cello_reference_check.py`,
+reports/strings/cello/body/references.json, .png): the Philharmonia's cello (held notes, extracted
+from the "Strings" zip to `real instrument samples/Philharmonia strings/cello/`) and URMP's 11 cello
+stems agree with each other and not with Iowa: Iowa sits 8-10 dB over both at 1.5-3 kHz (its
+microphone). They and Iowa agree that the model, on Wofford's law, was ~18 dB dark above 5 kHz
+(Wofford's curves end at 5.1 kHz; the law's slope there was an extrapolation). Below ~100 Hz the
+references disagree (Philharmonia and Iowa fall 25-30 dB from the 99 Hz band to 78 Hz, a studio low
+cut or the cancellation below A0; URMP, in a room, doesn't), so nothing is fitted there.
+
+**The radiation's top, fitted where Wofford can't pin it** (`cello_radiation_fit.py --free stat knee
+slope --write`): the statistical modes' level, knee and slope fitted to Philharmonia (pp / mf / ff,
+150 Hz-11 kHz), A0 and the signature modes kept at Wofford's fit (A0: see below), Iowa and URMP held out. The knee
+went to its bound (12 kHz): the statistical areas rise as f^0.8 through the band.
+
+| dB rms, 150 Hz-11 kHz | Wofford's law | fitted |
+|---|---|---|
+| Philharmonia pp / mf / ff (fitted) | 10.2 / 8.6 / 9.5 | 3.0 / 3.3 / 2.6 |
+| URMP mf (held out) | 9.0 | 3.6 |
+| Iowa pp / mf / ff (held out) | 15.9 / 11.8 / 11.6 | 10.1 / 7.2 / 6.9 (Iowa vs Philharmonia: 8.4 / 7.3 / 6.9) |
+
+**A0's level.** The listening takes, screened before the ear, boomed: the 99 Hz band 27-30 dB over
+the midrange (the open G's 98 Hz on A0's 97, the Bach's pedal), the approved take +8.5. Philharmonia
+and URMP agree on that band (the model 16 / 19 dB over them; they part only below it), so A0's area
+is fitted too, from 90 Hz (`--free air stat knee slope --fmin 90 --write`): `air` 0.13 (A0's area at
+13 % of the fit to Wofford, whose room at one position can lift a ~95 Hz peak), the 99 Hz band now
+-0.6 / +0.2 dB off Philharmonia / URMP; above 150 Hz unchanged (3.3 / 3.9 dB rms). The law in
+config/strings/cello/radiation.json; whole-range rms off Philharmonia 3.4 / 5.5 / 5.7 dB, off Iowa
+11.0 / 9.5 / 9.0 (Iowa off Philharmonia: 8.4 / 7.3 / 6.9).
+
+All three recordings still find the model 4-8 dB short at 2-2.5 kHz: the cello bridge's second
+in-plane mode (Zhang 2016, in the sources) isn't modelled: next.
+
+**The open C's start** (the user: "a bit slow to speak"; `cello_open_c_probe.py`): it started in
+multiple slipping for 0.35-0.41 s (the others settle in 0.05-0.08 s). Guettler's attack asks a force
+for an acceleration in proportion to Z0 / f0 (C 22.3, G 10.2, D 4.6, A 2.6 x 1e-3 kg), and the map's
+lean gives the C only x 1.3 the A's force: the margin ran out on the C alone. The cellist keeps the
+G's margin on the C (`cello.ATTACK_STRING`, the C's acceleration x 0.46; `player.ATTACK_STRING`, a
+hook, None for the violin): mf 0.48 -> 0.12 s to Helmholtz, f 0.47 -> 0.07 s, 6 of 6 seeds, the
+pitch at -0.3 c. W18's force on the C (x 1.15) adds nothing at mf / f. pp's open C from rest stays
+slow (0.58 s; x 1.3 force fixes it but holds it 6 c flat): open.
+
+**Pizzicato** on the new body (`cello_pizz.py`): the early harmonics 18.2 dB rms off Iowa (14.4
+before), 9 notes matched (13): its pluck was fitted to Iowa's (bright) recording on the old body;
+the low C's plucks don't fall 20 dB in the window. Open: check against Philharmonia's pizz.
+
+**Tests.** `test_eliminator_splits_and_lowers_the_wolf` asked the band's max to fall to 45 %; on
+the new body the band's max is B1+ near 200 Hz, so it now checks the split (peaks either side of
+175 Hz) and the wolf's band (49 % of bare). New: `test_wolf_peak_at_its_measured_level` (ZW14's -25
+dB +- 1), `test_mobility_within_woffords_cellos` (< 4 dB rms off their mean).
+
+**For the ear:** reports/strings/cello/body/listen/ (README there): raw before (session 7's bowing
+commit) / raw after (this), and the approved curve take as the reference.
+
 ## Status
 
-**2026-12-07, session 7 (read this first).** The outside opinion
+**2026-12-08, session 7's second half (read this first).** The physics instead of the curve ("The
+body and its radiation"): the body fitted to Wofford 2018's two measured cellos (mobility 2.8 dB rms,
+the wolf at ZW14's -25 dB); the bowed bridge force checked against Wofford's measured piezos (right,
+a little rich); Iowa found bright at 1.5-3 kHz against two more recordings (Philharmonia, URMP); the
+radiation's top and A0's level fitted to Philharmonia with Iowa and URMP held out; the open C's start fixed by a
+gentler attack on the C (Guettler's Z0 / f0). The tone set 100 % Helmholtz at pp / mf / ff; 36 of 36
+tests (cello 27, Rust 9). **Next:** the user's ear on reports/strings/cello/body/listen/ (raw before / after, the
+approved take as reference); then the bridge's second mode (Zhang 2016: the 2-2.5 kHz dip all three
+recordings find), pizzicato against Philharmonia's, pp's open C. What follows is session 7's first
+half.
+
+**2026-12-07, session 7.** The outside opinion
 ([HANDOFF_CELLO_BOWING_ADOPT.md](../fable/HANDOFF_CELLO_BOWING_ADOPT.md), evidence in
 [CELLO_TONE_FABLE.md](../fable/CELLO_TONE_FABLE.md)): the body search is dropped; the Bach's
 scratch was the bowing. Its step 1 is done: the cellist's bowing is the default ("The cellist's

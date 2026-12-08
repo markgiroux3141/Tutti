@@ -84,9 +84,13 @@ built there and imported; the instruments are maintained only here.
   the cellist's bowing is the default (the bow not slowed at crossings, 72 mm, W18's lean at mf,
   x 1.3 force; the user: "a million times better"), more lean at pp / ff (the tone set's
   Helmholtz 90 / 96 / 97 %). Steer by the pitch held after the start, not the time to Helmholtz
-  (it ranked the ear backwards three times). Next: the user's ear on
-  reports/strings/cello/bowing/, then the body to its sources + the radiation refit per note
-  (options A + B). docs/strings/CELLO_PLAN.md "The cellist's bowing", "Status".
+  (it ranked the ear backwards three times). Then physics instead of the approved EQ curve: the
+  body fitted to Wofford 2018's two measured cellos, the bowed bridge force checked against his
+  measured piezos (right); Iowa is bright at 1.5-3 kHz against the Philharmonia cello and URMP
+  (which agree), so the radiation's top is fitted to Philharmonia, Iowa and URMP held out; the open
+  C's slow start fixed by Guettler's Z0 / f0 (`cello.ATTACK_STRING`). Next: the user's ear on
+  reports/strings/cello/body/listen/ (raw before / after), then the bridge's second mode (the
+  2-2.5 kHz dip). docs/strings/CELLO_PLAN.md "The body and its radiation", "Status".
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), a
   bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
 

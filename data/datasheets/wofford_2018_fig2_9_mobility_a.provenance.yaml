@@ -1,0 +1,20 @@
+device: "cello A of the thesis' pair, at the bridge (an accelerometer on the bridge's side for the
+  horizontal motion, one between the legs for the vertical)"
+curve: "Fig. 2.9: the bridge mobility (m/s/N) of cello A, 2 x 2: horizontal force, horizontal motion
+  (blue: column hh); horizontal force, vertical motion (yellow: hv); vertical force, horizontal motion
+  (green: vh); vertical force, vertical motion (red: vv)"
+document: "R. Wofford, 'Musician-instrument interaction and the playability of the cello', PhD thesis,
+  Sorbonne Universite (2018)"
+date: 2018
+figure: "Fig. 2.9, p. 26 (Sec. 2.2, set-up in Fig. 2.7: an impact hammer, accelerations integrated)"
+scan_source: "../Tutti Physics Based Instruments/cache/sources/bowed_strings/cello/wofford_2018_musician_instrument_playability_cello_thesis.pdf"
+digitized_with: "scripts/strings/digitize_wofford_2018.py (as wofford_2018_fig2_8_radiativity.provenance.yaml):
+  vector paths, axes from the first panel's semitone labels and decade ticks, a 1/48-octave grid
+  63-5100 Hz"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-07
+estimated_error: "as Fig. 2.8's: ~0.1 semitone in frequency, well under 0.1 dB in amplitude; the grid's
+  averaging smooths narrow features"
+files: [wofford_2018_fig2_9_mobility_a.csv, wofford_2018_fig2_9_mobility_a.png]
+notes: "The hh column (the bowing direction) is the one the cello model's body is fitted to, with the
+  wolf's coupled peak (Zhang & Woodhouse 2014) as a constraint (scripts/strings/cello_body_fit.py)"

@@ -16,13 +16,15 @@ the beating's spread per 50 ms window against the pitch, for the plot.
 
     OPENBLAS_NUM_THREADS=1 uv run python scripts/strings/cello_wolf.py notes|glide [--workers 12]
 
--> reports/strings/cello/wolf/{notes,glide}.json, .png, and the notes' WAVs (-20 LUFS) for the ear
+-> reports/strings/cello/wolf/{notes,glide}.json, .png, and the notes' WAVs (-20 LUFS) for the ear;
+with ``CELLO_ELIMINATOR=off`` in the environment the bare body (no eliminator), in wolf/bare/
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -30,7 +32,8 @@ import numpy as np
 from scipy import signal
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "reports" / "strings" / "cello" / "wolf"
+BARE = os.environ.get("CELLO_ELIMINATOR", "") == "off"
+OUT = ROOT / "reports" / "strings" / "cello" / "wolf" / ("bare" if BARE else "")
 MIDIS = range(51, 57)  # D#3 .. G#3
 STRINGS = (0, 1, 2)
 VELS = {"mf": 0.5, "f": 0.7}
@@ -76,12 +79,19 @@ def marks(
     }
 
 
+def _bare(ce) -> None:
+    if BARE and ce.ELIMINATOR is not None:
+        ce.ELIMINATOR = None
+        ce.BODY = ce._spec(ce.WOLF_TRIM, None)
+
+
 def _note(args: tuple[int, int, str]) -> dict:
     s, midi, dyn = args
     from tutti.strings.violin import cello as ce
     from tutti.strings.violin import engine as en
     from tutti.woodwind.air import Event
 
+    _bare(ce)
     fs = en.FS_SIM
     ev = [Event(0.05, midi, True, VELS[dyn]), Event(2.1, midi, False)]
     ctl, plan = ce.perform_plan(ev, 2.3, seed=5, natural=False, vibrato=False, only_string=s)
@@ -102,7 +112,7 @@ def _note(args: tuple[int, int, str]) -> dict:
         from tutti.core import common
 
         common.finish(
-            "wolf",
+            OUT.name,
             f"held_{'CGDA'[s]}_{midi}_{dyn}",
             ce.to_wav(out["radiated"], common.FS),
             root=OUT.parent,
@@ -164,6 +174,7 @@ def glide(_workers: int) -> None:
     from tutti.strings.violin import engine as en
     from tutti.woodwind.air import Event
 
+    _bare(ce)
     fs = en.FS_SIM
     ev = [Event(0.05, 52, True, 0.5), Event(5.0, 52, False)]
     ctl, _ = ce.perform_plan(ev, 5.2, seed=5, natural=False, vibrato=False, only_string=1)
@@ -176,7 +187,9 @@ def glide(_workers: int) -> None:
     out = ce.simulate(ctl)
     from tutti.core import common
 
-    common.finish("wolf", "glide_G_E3_Gs3", ce.to_wav(out["radiated"], common.FS), root=OUT.parent)
+    common.finish(
+        OUT.name, "glide_G_E3_Gs3", ce.to_wav(out["radiated"], common.FS), root=OUT.parent
+    )
     hop = int(0.01 * fs)
     p = out["radiated"]
     e = np.sqrt(np.convolve(p * p, np.ones(hop) / hop, "same"))[::hop]

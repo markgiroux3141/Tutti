@@ -1,9 +1,9 @@
 {
- "air": 0.37847656736183594,
- "plate": 0.16965795974879588,
- "stat": 5.552318290275473,
- "knee_hz": 1143.1481213398822,
- "slope": -1.5327109312503249,
+ "air": 0.13235474526006724,
+ "plate": 1.0,
+ "stat": 14.980138985922851,
+ "knee_hz": 11999.99999972384,
+ "slope": -0.7850258248298951,
  "unit": 1,
- "source": "fitted to the Iowa MIS cello (pp / mf / ff held notes, anechoic) by scripts/strings/cello_tone.py fit: 161 notes' bridge forces through the body's radiativity, the third-octave LTAS' shape 70 Hz-11 kHz, mf weighted x 2"
+ "source": "air, stat, knee, slope fitted to the Philharmonia cello's held notes (pp / mf / ff, shape, third octaves 90 Hz-11 kHz) by scripts/strings/cello_radiation_fit.py; the rest (A0's and the signature modes' areas and signs, the body) fitted to Wofford 2018 Figs 2.8-2.10 (scripts/strings/cello_body_fit.py); held out: Iowa MIS, URMP"
 }

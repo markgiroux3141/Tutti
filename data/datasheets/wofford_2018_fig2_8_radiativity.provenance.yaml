@@ -1,0 +1,24 @@
+device: "two cellos, A and B (the thesis' pair, compared by professional cellists), measured where the
+  playing experiments were done (a room, not anechoic)"
+curve: "Fig. 2.8: the radiativity (Pa/N): the pressure at a microphone 160 cm in front of the cello per
+  unit force of an impact hammer at the bridge's corner, horizontal (in the bowing direction) and
+  vertical; cello A horizontal (yellow), vertical (red); cello B horizontal (blue), vertical (green)"
+document: "R. Wofford, 'Musician-instrument interaction and the playability of the cello', PhD thesis,
+  Sorbonne Universite (2018)"
+date: 2018
+figure: "Fig. 2.8, p. 25 (Sec. 2.2, Fig. 2.7 shows the set-up); three panels share one path per curve;
+  the first panel's frequency axis is labelled in semitone frequencies (65 Hz upward)"
+scan_source: "../Tutti Physics Based Instruments/cache/sources/bowed_strings/cello/wofford_2018_musician_instrument_playability_cello_thesis.pdf"
+digitized_with: "scripts/strings/digitize_wofford_2018.py: the figure's vector paths read with pymupdf
+  (one path per curve, ~31 000 segments), mapped by least-squares lines through the semitone labels
+  (x, log2 f; 12.44 pt / semitone) and the decade ticks (y, log10); points averaged in log amplitude on
+  a 1/48-octave grid, 63-5100 Hz (the drawn panels' span). No reading by eye"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-07
+estimated_error: "the labels' centres sit up to 1.1 pt off the fitted line (~0.1 semitone, ~0.6 %);
+  amplitudes exact to the path's coordinates (well under 0.1 dB); the 1/48-octave averaging smooths
+  narrow peaks and notches (the curves are dense: a few points per cell above 1 kHz)"
+files: [wofford_2018_fig2_8_radiativity.csv, wofford_2018_fig2_8_radiativity.png]
+notes: "A room measurement at one position: the low frequencies carry the room's modes, and the curves
+  stop at 5.1 kHz (anything above is an extrapolation). The cello model's body and signature-mode areas
+  are fitted to these curves and Figs. 2.9 / 2.10 (scripts/strings/cello_body_fit.py)"

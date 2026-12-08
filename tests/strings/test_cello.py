@@ -5,6 +5,7 @@ string bowed at mf in Helmholtz motion and in tune."""
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -62,9 +63,47 @@ def test_eliminator_splits_and_lowers_the_wolf() -> None:
         return np.abs(bd.admittance(bd.state_space(spec, bd.unit_modes(spec, ce.BODY_UNIT)), f))
 
     bare, fitted = adm(ce._spec(ce.WOLF_TRIM)), adm(ce._spec(ce.WOLF_TRIM, ce.ELIMINATOR_FITTED))
-    assert fitted.max() < 0.45 * bare.max()
+    # the bare peak is the wolf's (F3); fitted, it splits to either side (the body fitted to
+    # Wofford 2018 keeps B1+ near 200 Hz, as high as the split peaks: the band's max isn't the test)
+    assert abs(f[bare.argmax()] - ce.WOLF_HZ) < 2.0
+    pk = f[signal.find_peaks(fitted)[0]]
+    assert np.any((pk > 155) & (pk < ce.WOLF_HZ - 5)) and np.any((pk > ce.WOLF_HZ + 5) & (pk < 230))
     near = (f > 165) & (f < 185)
     assert fitted[near].max() < 0.5 * bare[near].max()  # the wolf's own notes freed
+
+
+def test_wolf_peak_at_its_measured_level() -> None:
+    # ZW14: the wolf's coupled peak ~-25 dB re 1 m/s/N in the bowing direction, the player holding
+    # the cello; the body's fit (scripts/strings/cello_body_fit.py) holds it as a constraint
+    f = np.linspace(150, 200, 1001)
+    spec = ce._spec(ce.WOLF_TRIM)
+    y = np.abs(bd.admittance(bd.state_space(spec, bd.unit_modes(spec, ce.BODY_UNIT)), f))
+    assert 20 * math.log10(y.max()) == pytest.approx(-25.0, abs=1.0)
+
+
+def test_mobility_within_woffords_cellos() -> None:
+    # the bridge's mobility (horizontal) in third octaves 80 Hz-4 kHz against the power mean of
+    # Wofford 2018's two measured cellos (Figs 2.9 / 2.10, digitized): their own difference is
+    # 2.4 dB rms, the model's from their mean 2.9 (2026-12-07)
+    data = Path(__file__).resolve().parents[2] / "data" / "datasheets"
+
+    def col(name: str) -> tuple[np.ndarray, np.ndarray]:
+        lines = (data / f"wofford_2018_{name}.csv").read_text(encoding="utf-8").split()
+        rows = np.array([[float(v) for v in ln.split(",")] for ln in lines[1:]])
+        return rows[:, 0], rows[:, lines[0].split(",").index("hh_m_per_s_per_N")]
+
+    (f, a), (_f, b) = col("fig2_9_mobility_a"), col("fig2_10_mobility_b")
+    y = np.abs(bd.admittance(ce.body(), f))
+    fc = 1000 * 2.0 ** (np.arange(-11, 7) / 3)  # 79 Hz .. 4 kHz
+
+    def bands(v: np.ndarray) -> np.ndarray:
+        return np.array([10 * np.log10(np.mean(v[(f >= c / 2 ** (1 / 6)) & (f < c * 2 ** (1 / 6))] ** 2))
+                         for c in fc])  # fmt: skip
+
+    real = 10 * np.log10(0.5 * (10 ** (bands(a) / 10) + 10 ** (bands(b) / 10)))
+    d = bands(y) - real
+    assert math.sqrt(np.mean(d**2)) < 4.0
+    assert np.abs(d).max() < 9.0
 
 
 def test_f3_on_the_d_is_helmholtz_with_the_eliminator(monkeypatch: pytest.MonkeyPatch) -> None:

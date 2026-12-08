@@ -304,6 +304,9 @@ BOW_X_GLIDE_S = 0.05
 # of (the speaking length (n,), the force (n,)) giving a factor (n,): the cellist's, who keeps a
 # distance from the bridge (``cello._stop_force``).
 STOP_FORCE = None
+# The attack's acceleration per string: None, ``attack_accel``'s on every string (the violin's); or
+# a factor per string index (the cellist's, ``cello.ATTACK_STRING``).
+ATTACK_STRING = None
 # The score's dynamic held through a rest while the bow is still on the string
 # (``_dynamic_ratios``).
 # False: the ratios fell to pp's at a note's end (sessions 9-17).
@@ -1262,6 +1265,8 @@ def perform(
         be = max(be * factor**BETA_PER_SPEED, BETA_RANGE[0])
         cross = 1e-3 if ideal else CROSS_S
         acc = attack_accel(vel)
+        if ATTACK_STRING is not None:
+            acc *= ATTACK_STRING[string]
         kinds, t_end = articulation_at(t)
         if kinds & {"harmonic", "artificial"}:
             fo, sp = fo * HARMONIC_FORCE, sp * HARMONIC_SPEED

@@ -173,11 +173,20 @@ PLUCK = en.Pluck(k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.012, 
 
 
 # The body seen from the bridge (``body.state_space``: modes driven through the bridge's rocking).
-# No open cello admittance exists (cache/sources/bowed_strings/cello/README.md, topic 1): the
-# signature modes from the measured peaks, masses where a source gives a peak, the rest provisional.
+# The signature modes' frequencies and Qs from the measured peaks (ZW14, ZWS16, I08); since session
+# 7 the masses fitted to two measured cellos' horizontal bridge mobility (Wofford 2018 Figs. 2.9 /
+# 2.10, digitized from the thesis' vector paths: data/datasheets/wofford_2018_fig2_9_mobility_a.csv,
+# ..._fig2_10_mobility_b.csv) by scripts/strings/cello_body_fit.py mobility: the third octaves
+# 63 Hz-5 kHz 7.8 -> 2.8 dB rms from their power mean (the two cellos 3.2 dB apart in shape),
+# CELLO_PLAN.md "The body and its radiation". Before: M16's illustrative wolf and a bridge from the
+# violin's, which the outside opinion found 13 dB and 3-4 x off their sources.
 WOLF_HZ = 175.1  # ZW14, held by a player
 WOLF_Q = 13.4  # ZW14, held by a player
-WOLF_KG = 0.12  # M16 / Mansour et al. 2017's one-mode wolf (172 Hz, Q 40, 120 g)
+# the wolf mode's mass at the bridge's top: fitted with its coupled peak held at ZW14 Table II's
+# -25.0 dB re 1 m/(s N) (held by a player; -25.3 reached). M16's measured cello: 0.31 kg; the 0.12
+# kg used until session 7 was M16 / Mansour et al. 2017's one-mode wolf, assumed "to show the
+# effect in a rather extreme form" (the peak then -11.9 dB)
+WOLF_KG = 0.319
 
 
 def _peak_mass(f_hz: float, q: float, peak_ratio: float) -> float:
@@ -186,10 +195,13 @@ def _peak_mass(f_hz: float, q: float, peak_ratio: float) -> float:
     return q / (2 * math.pi * f_hz * peak_ratio * y_wolf)
 
 
-# the bridge: its rocking resonance ZWS16's 1.2 kHz; the mass at its top the violin's 1.5 g times
-# May26's 23.6 g bridge over a violin's ~2.2 g (provisional); Q the violin's 3
-BRIDGE_KG = 1.5e-3 * 23.6 / 2.2
-BRIDGE_HZ = 1200.0
+# the bridge: the mass at its top, its rocking resonance on a rigid foot and Q, fitted to Wofford's
+# mobilities (above): 8.9 g, 1.09 kHz, Q 2.1 (ZWS16's three cellos' first bridge resonance 1.2-1.5
+# kHz in place; until session 7 16 g, the violin's 1.5 g times May26's 23.6 g bridge over a
+# violin's 2.2 g, 1.2 kHz, Q 3: the mobility 6-7 dB under Wofford's at 1-2.5 kHz)
+BRIDGE_KG = 8.86e-3
+BRIDGE_HZ = 1093.0
+BRIDGE_Q = 2.11
 
 
 def _at_foot(name: str, f_hz: float, q: float, mass_kg: float, area_m2: float) -> bd.Mode:
@@ -202,10 +214,20 @@ def _at_foot(name: str, f_hz: float, q: float, mass_kg: float, area_m2: float) -
     return bd.Mode(name, f_hz * r, q / r, m, area_m2)
 
 
-# Areas: the violin's (``violin.BODY``) times the cello's plate area over the violin's, (750 / 355
-# mm body lengths)^2 = 4.46 (provisional: model knowledge of the bodies' lengths); refit to Iowa's
-# cello by ``radiation`` (CE4).
+# Areas: the statistical modes' rms the violin's (``violin.BODY``) times the cello's plate area over
+# the violin's, (750 / 355 mm body lengths)^2 = 4.46 (provisional: model knowledge of the bodies'
+# lengths), scaled by ``RADIATION``'s law. Since session 7 the signature modes' areas (``SIG_AREA_M2``)
+# and the law are fitted to two measured cellos' radiativity (Wofford 2018 Fig. 2.8, the microphone
+# 160 cm in front, horizontal force: data/datasheets/wofford_2018_fig2_8_radiativity.csv) by
+# scripts/strings/cello_body_fit.py radiation: third octaves 63 Hz-5 kHz 3.0 dB rms from their power
+# mean at 1 m (the law fitted to Iowa's player before: 20 dB, its high modes radiating more with
+# frequency; now less above 1.2 kHz, slope 1.27). The signs are the fit's (the modes' shapes are
+# not in the sources; every sign pattern was tried; starts trade the areas a little at the same
+# 3.0 dB). A0's area is large because its mass at the bridge is (5.1 kg): what radiates is area /
+# mass, and Wofford's A0 peak sets the mass. Left over: 99 Hz 7.5 dB over, 250 Hz 4.7 over,
+# 630-800 Hz 3-6 under. Effective, bridge-referred areas at 1 m; the measurement's room is in them.
 AREA_SCALE = (0.750 / 0.355) ** 2
+SIG_AREA_M2 = {"A0": 2.3594, "B1-": 0.1716, "P200": 0.0735, "P209": -0.0965, "B1+": 0.126}
 # The wolf mode's frequency at the foot over ``_at_foot``'s, so the coupled admittance peaks at
 # WOLF_HZ (its neighbours P200 / P209 and A0 pull it ~3 % down): ``WOLF_TRIM``, found by
 # ``_wolf_trim`` below.
@@ -285,7 +307,7 @@ ELIMINATOR: Eliminator | None = ELIMINATOR_FITTED
 def _spec(wolf_trim: float, eliminator: Eliminator | None = None) -> bd.BodySpec:
     # the eliminator hangs on the bridge's top, where the sources measured the mode: the pair is
     # solved there, each of its modes then taken to the foot and trimmed as the bare mode
-    top = bd.Mode("B1-", WOLF_HZ, WOLF_Q, WOLF_KG, 1.2e-2 * AREA_SCALE)
+    top = bd.Mode("B1-", WOLF_HZ, WOLF_Q, WOLF_KG, SIG_AREA_M2["B1-"])
     pair = (top,) if eliminator is None else with_eliminator(top, eliminator)
     wolves = []
     for m in pair:
@@ -294,42 +316,40 @@ def _spec(wolf_trim: float, eliminator: Eliminator | None = None) -> bd.BodySpec
     return _spec_with(tuple(wolves))
 
 
-# A0's peak in the bridge admittance over the wolf mode's. No cello measurement at hand; the
-# violin's third (provisional) put A0 within 1 Hz of the open G (98 Hz) so strongly that the open G
-# slipped twice per period at pp, mf and ff, where Iowa's open G is steady at all three: a ninth
-# (-19 dB) lets it speak (as with A0 off), a bound from the bowing, not a measurement
-# (CELLO_PLAN.md CE2).
-A0_PEAK = 1 / 9
+# A0's mass at the bridge's top. Until session 7 its peak a ninth of the wolf mode's (the violin's
+# third put A0 within 1 Hz of the open G so strongly that the open G slipped twice per period; a
+# bound from the bowing, CELLO_PLAN.md CE2). Since session 7 its peak at Wofford 2018's two cellos'
+# own, -39.0 / -40.5 dB at 90-93 Hz (Figs. 2.9 / 2.10), their mean -39.75 dB (-39.9 reached; the
+# old peak -32.3 dB), fitted with the rest by cello_body_fit.py mobility
+A0_KG = 5.08
 
 
 def _spec_with(wolf: bd.Mode | tuple[bd.Mode, ...]) -> bd.BodySpec:
     wolves = (wolf,) if isinstance(wolf, bd.Mode) else tuple(wolf)
     return bd.BodySpec(
         signature=(
-            # A0, the air mode (ZWS16 ~97 Hz): Q the violin's (McLennan's 18), its bridge peak
-            # ``A0_PEAK`` of the wolf mode's; the f-holes' area scaled
-            _at_foot("A0", 97.0, 18.0, _peak_mass(97.0, 18.0, A0_PEAK), 1.2e-2 * AREA_SCALE),
+            # A0, the air mode (ZWS16 ~97 Hz): Q the violin's (McLennan's 18), its mass ``A0_KG``
+            _at_foot("A0", 97.0, 18.0, A0_KG, SIG_AREA_M2["A0"]),
             *wolves,
-            # ZWS16's small peaks, I08's 2 % damping (Q 25), each a half of the wolf's peak and the
-            # violin's CBR / B1+ areas (provisional)
-            _at_foot("P200", 200.0, 25.0, _peak_mass(200.0, 25.0, 0.5), 2e-3 * AREA_SCALE),
-            _at_foot("P209", 209.0, 25.0, _peak_mass(209.0, 25.0, 0.5), 4e-3 * AREA_SCALE),
-            _at_foot("B1+", 281.0, 25.0, _peak_mass(281.0, 25.0, 0.5), -1.0e-2 * AREA_SCALE),
+            # ZWS16's small peaks, I08's 2 % damping (Q 25), each a half of the wolf's peak
+            # (provisional; the wolf's mass fitted with them), their areas fitted (``SIG_AREA_M2``)
+            _at_foot("P200", 200.0, 25.0, _peak_mass(200.0, 25.0, 0.5), SIG_AREA_M2["P200"]),
+            _at_foot("P209", 209.0, 25.0, _peak_mass(209.0, 25.0, 0.5), SIG_AREA_M2["P209"]),
+            _at_foot("B1+", 281.0, 25.0, _peak_mass(281.0, 25.0, 0.5), SIG_AREA_M2["B1+"]),
         ),
         # the statistical modes: M16 fitted 67 modes over 90 Hz-2 kHz and 166 over 2-7 kHz (spacing
-        # ~29-30 Hz); I08's ~2 % damping; a mode's mean effective mass at the bridge the violin's
-        # provisional 0.08 kg times the plates' mass ratio (a top ~300 g against ~70 g: x 4.5,
-        # provisional, model knowledge), so the mean admittance 1 / (4 m spacing) falls x 2.5
+        # ~29-30 Hz); I08's ~2 % damping; a mode's mean effective mass at the bridge fitted to
+        # Wofford's mobilities, 1.10 kg (until session 7 the violin's provisional 0.08 kg x 4.5)
         # (M16's fit stops at 7 kHz with its measurement; above, the violin's 12 kHz, provisional)
         stat_from_hz=320.0,
         stat_to_hz=12_000.0,
         spacing_hz=30.0,
         q_stat=25.0,
-        mass_stat_kg=0.08 * 4.5,
+        mass_stat_kg=1.10,
         area_stat_m2=2.5e-3 * AREA_SCALE,
         bridge_mass_kg=BRIDGE_KG,
         bridge_f_hz=BRIDGE_HZ,
-        bridge_q=3.0,
+        bridge_q=BRIDGE_Q,
     )
 
 
@@ -349,7 +369,7 @@ def _wolf_trim() -> float:
     return round(trim, 4)
 
 
-WOLF_TRIM = 1.0456  # _wolf_trim() (test_cello.py checks it still lands the peak at WOLF_HZ)
+WOLF_TRIM = 1.0081  # _wolf_trim() (test_cello.py checks it still lands the peak at WOLF_HZ)
 BODY = _spec(WOLF_TRIM, ELIMINATOR)
 
 # The radiation law over the provisional areas (``body.Radiation``): fitted to the Iowa MIS cello
@@ -683,6 +703,25 @@ def _stop_force(speaking: np.ndarray, force: np.ndarray) -> np.ndarray:
     return (s / LENGTH_M) ** STOP_FORCE_POWER
 
 
+# The attack's acceleration per string (``player.ATTACK_STRING``). Guettler's attack diagram asks a
+# force for an acceleration in proportion to Z0 / f0 (the force at the bridge's first period; Guettler
+# 2002, provisional: model knowledge of its scaling): C 22.3, G 10.2, D 4.6, A 2.6 (x 1e-3 kg). The
+# map's lean gives the C only x 1.3 the A's force, so the margin shrinks string by string and ran out
+# on the C alone: on the body fitted to Wofford the open C started in multiple slipping (1.4-1.6 slips
+# a period) for 0.35-0.41 s, the others settled in 0.05-0.08 s (the user: the open C "a bit slow to
+# speak"). The cellist keeps the G's margin on the C: its acceleration x (Z0/f0)_G / (Z0/f0)_C =
+# 0.46, the others 1. The open C from rest, 6 seeds (cello_open_c_probe.py; x 0.5): mf 0.48 -> 0.13 s
+# to Helmholtz, f 0.47 -> 0.06 s, pitch held within 1 c; pp unchanged (0.53 -> 0.58 s, 0.71 N).
+def _attack_string() -> tuple[float, ...]:
+    r = [
+        math.sqrt(t * s.rho_l) / f0 for s, f0, t in zip(STRINGS, OPEN_HZ, tensions_n(), strict=True)
+    ]
+    return tuple(min(1.0, r[1] / x) for x in r)
+
+
+ATTACK_STRING = _attack_string()
+
+
 # pp's bow speed: the violinists' 0.18 m/s left the cello's pp only 6 dB under its mf, where the
 # Iowa cello's pp is 12.1 dB under (median over 27 notes held at both, IQR 6.9-15.1): 0.09 m/s gives
 # 11.9 dB on ten notes over the four strings, all Helmholtz (design: fitted to Iowa's level step;
@@ -766,6 +805,7 @@ PROFILE = {
     "DYNAMICS_POINTS": DYNAMICS_POINTS,
     "_bow_length": _bow_length,
     "STOP_FORCE": _stop_force,
+    "ATTACK_STRING": ATTACK_STRING,
     # a slurred crossing: the bow slowed to half the note's speed over the tilt, back over 60 ms
     # (``player.crossing``; the violinist's 1, no measurement). The new string is caught by a bow
     # already at speed while the tilt's force still rises: an attack at full speed and low
