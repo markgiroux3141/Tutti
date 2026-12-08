@@ -49,6 +49,7 @@ import bassoon_b3 as b3  # noqa: E402
 import bassoon_pp_probe as ppp  # noqa: E402
 import bassoon_reed_dyn as rd  # noqa: E402  (patches br.simulate; replaced below)
 import bassoon_reed_lab as lab  # noqa: E402
+import bassoon_reed_player as pl  # noqa: E402
 import bassoon_reed_shell as rs  # noqa: E402
 import bassoon_reed_to_room as r2r  # noqa: E402
 from bassoon_pp_god import refine_f0  # noqa: E402
@@ -88,14 +89,25 @@ def _patched():
 br.simulate = _patched()  # every process: b3.play calls br.simulate
 
 
-def rig_reed(grid: tuple[int, int] = (27, 15), k_lip: float = 1e8):
+def rig_reed(grid: tuple[int, int] = (27, 15), k_lip: float = 1e8, var: dict | None = None):
+    """rig2's reed (fitted with the 1e8 cushion); ``var``: a seam (seam_m, seam_slope,
+    seam_power) and / or a refitted e_long_gpa, thick_scale (scripts/woodwind/
+    bassoon_reed_shell.py seam)."""
+    import dataclasses
+
+    var = var or {}
     rows = json.loads((OUT / "rig2.json").read_text(encoding="utf-8"))["rows"]
     r = next(
         x for x in rows
         if x["geom"] == "selmer" and abs(x["ratio"] - rs.RATIO_PRIOR) < 1e-3
-        and x["k_lip_pa_m"] == k_lip and x["grid"] == list(grid)
+        and x["k_lip_pa_m"] == 1e8 and x["grid"] == list(grid)
     )  # fmt: skip
-    bl = rs.rig_blade(r["e_long_gpa"] * 1e9, r["thick_scale"], r["ratio"], "selmer")
+    e = var.get("e_long_gpa", r["e_long_gpa"])
+    sc = var.get("thick_scale", r["thick_scale"])
+    bl = rs.rig_blade(e * 1e9, sc, r["ratio"], "selmer")
+    seam = {k: var[k] for k in ("seam_m", "seam_slope", "seam_power") if k in var}
+    if seam:
+        bl = dataclasses.replace(bl, **seam)
     return rs.rig_pair(bl, grid), r
 
 
@@ -124,9 +136,12 @@ def set_force(pair, lip: Lip, force_n: float) -> float:
     raise RuntimeError("lip force not reached")
 
 
-def build(force_n: float, seal: bool, grid=(27, 15), k_lip: float = 1e8) -> ShellReed:
+def build(
+    force_n: float, seal: bool, grid=(27, 15), k_lip: float = 1e8, var: dict | None = None
+) -> ShellReed:
+    var = var or {}
     key = hashlib.sha256(
-        json.dumps([round(force_n, 4), seal, list(grid), k_lip]).encode()
+        json.dumps([round(force_n, 4), seal, list(grid), k_lip, sorted(var.items())]).encode()
         + (ROOT / "tutti/woodwind/depth/shell_reed.py").read_bytes()
         + (ROOT / "tutti/woodwind/depth/reed_shell.py").read_bytes()
         + (OUT / "rig2.json").read_bytes()
@@ -135,23 +150,50 @@ def build(force_n: float, seal: bool, grid=(27, 15), k_lip: float = 1e8) -> Shel
     if path.exists():
         with path.open("rb") as fh:
             return pickle.load(fh)  # noqa: S301 (our own cache)
-    pair, _ = rig_reed(grid, k_lip)
+    pair, _ = rig_reed(grid, k_lip, var)
     lip = Lip(X_LIP_M, rs.LIP_R_M, k_lip)
     z = set_force(pair, lip, force_n)
-    sr = ShellReed(pair, [(lip, z)], 1.0 / FS_SIM, eta=1 / br.GROTHE_QR, seal=seal)
+    lips = [(lip, z)]
+    if var.get("two_lips"):
+        # a player's two lips, one on each blade, symmetric, pressed to the rig's rest slit at
+        # this force (the embouchure's kind changed, not its opening)
+        h = pair.solve(np.zeros(pair.sym.ndof), lips)["h_m"]
+        lips = pl.lips_at_h(pair, h, True, k_lip)
+    body = pl.body(var["body"]) if var.get("body") else None
+    sr = ShellReed(pair, lips, 1.0 / FS_SIM, eta=1 / br.GROTHE_QR, seal=seal,
+                   band_contact=bool(var.get("band", False)), lip_body=body,
+                   k_contact_n_m=var.get("k_contact", 1e5))  # fmt: skip
     CACHE.mkdir(parents=True, exist_ok=True)
     with path.open("wb") as fh:
         pickle.dump(sr, fh)
     return sr
 
 
-def one(args: tuple[str, str, bool]) -> dict:
-    note, dyn, seal = args
+def one(args: tuple) -> dict:
+    note, dyn, seal = args[:3]
+    var = dict(args[3]) if len(args) > 3 else {}
+    tag = var.pop("tag", "rig2")
+    k_lip = var.pop("k_lip", 1e8)
     m = b3.midi(note)
-    lip_n = b3.lip_force_n(m, dyn, "paired")
+    lip_n = b3.lip_force_n(m, dyn, "paired") if dyn in b3.LIP_STAT else None
+    grothe_ref = {}
+    if dyn in ("gsoft", "gloud"):
+        # Grothe 2015 Figs. 3-4: his artificial mouth's softest (pm min at F_l max, the thesis'
+        # Fig. 5.27) or loudest in-tune setting on this note, the five bassoons averaged; his
+        # reed pressure's rms (30 mm from the tip) and mean flow at that end of the range
+        soft = dyn == "gsoft"
+        pm_g = b3.grothe("pm_pa")[m]["min" if soft else "max"]
+        lip_n = b3.grothe("lip_n")[m]["max" if soft else "min"]
+        b3.breath_pa = lambda _m, _d, _p=pm_g: _p  # this worker's notes only
+        grothe_ref = {
+            "pr_rms_pa": b3.grothe("pr_rms_pa")[m]["min" if soft else "max"],
+            "flow_m3s": b3.grothe("flow_m3s")[m]["min" if soft else "max"],
+        }
+    if var.get("body") == "human auto":  # the lip's stiffness rises with its force (Gazengel)
+        var["body"] = {"pp": "human high", "ff": "human small"}.get(dyn, "human medium")
     today = br.embouchure(lip_n)
     t0 = time.perf_counter()
-    sr = build(lip_n, seal)
+    sr = build(lip_n, seal, k_lip=k_lip, var=var)
     t_build = time.perf_counter() - t0
     sr.reset()
     _DEEP["reed"] = sr
@@ -160,7 +202,7 @@ def one(args: tuple[str, str, bool]) -> dict:
     lump = max(br.GROTHE_VEQ_M3 - channel - pump, 0.0)
     kw = {"s0_m2": sr.area_rest, "volume_m3": lump}
     t0 = time.perf_counter()
-    r = b3.play(note, dyn, full=True, reed_kw=kw, veq=False)
+    r = b3.play(note, dyn, lip_n=lip_n, full=True, reed_kw=kw, veq=False)
     a = b3.analyse(r)
     pm = b3.breath_pa(m, dyn)
     i0 = int(b3.BODY_S * FS_SIM)
@@ -170,6 +212,7 @@ def one(args: tuple[str, str, bool]) -> dict:
         "note": note,
         "dyn": dyn,
         "seal": seal,
+        "variant": tag,
         "lip_n": lip_n,
         "pm_kpa": pm / 1e3,
         "rest_area_mm2": sr.area_rest * 1e6,
@@ -189,6 +232,12 @@ def one(args: tuple[str, str, bool]) -> dict:
         "build_s": t_build,
         "elapsed_s": time.perf_counter() - t0,
     }
+    import bassoon_corners as corners  # V6: Ishibashi & Idogawa's pulse edges on S / S0
+
+    row["edges"] = corners.edges(s, FS_SIM)
+    probe = np.asarray(r["probe_full"][i0:], float)
+    row.update(pr_rms_probe_pa=float(np.std(probe)), flow_m3s=a["flow_m3s"],
+               grothe=grothe_ref)  # fmt: skip
     if row["whole"]:
         f0 = r2r.f0_of(rad, lab.FS_RAD, b3.hz(m))
         row.update(ppp.hf_measures(rad, lab.FS_RAD, refine_f0(rad, lab.FS_RAD, f0, span_c=20.0)))
@@ -221,8 +270,13 @@ def show(rows: list[dict]) -> None:
         print(line + f" | {r['lip_lost']:.2f}")
 
 
-def run(notes: list[str], dyns: list[str], seal: bool, jobs: int) -> None:
-    tasks = [(n, d, seal) for n in notes for d in dyns]
+def _key(r: dict) -> tuple:
+    return (r["note"], r["dyn"], r["seal"], r.get("variant", "rig2"))
+
+
+def run(notes: list[str], dyns: list[str], seal: bool, jobs: int, var: dict | None = None) -> None:
+    var = var or {}
+    tasks = [(n, d, seal, tuple(var.items())) for n in notes for d in dyns]
     t0 = time.perf_counter()
     with ProcessPoolExecutor(max_workers=jobs) as ex:
         rows = list(ex.map(one, tasks))
@@ -230,9 +284,25 @@ def run(notes: list[str], dyns: list[str], seal: bool, jobs: int) -> None:
     show(rows)
     path = OUT / "play.json"
     old = json.loads(path.read_text(encoding="utf-8"))["rows"] if path.exists() else []
-    done = {(r["note"], r["dyn"], r["seal"]) for r in rows}
-    old = [r for r in old if (r["note"], r["dyn"], r["seal"]) not in done]
+    done = {_key(r) for r in rows}
+    old = [r for r in old if _key(r) not in done]
     path.write_text(json.dumps({"rows": old + rows}, indent=1), encoding="utf-8", newline="\n")
+
+
+def variant(a) -> dict:
+    var: dict = {"tag": a.tag, "k_lip": a.k_lip}
+    if a.seam:
+        var.update(seam_m=a.seam[0] * 1e-3, seam_slope=a.seam[1], seam_power=a.seam[2],
+                   band=True)  # fmt: skip
+    if a.refit:
+        var.update(e_long_gpa=a.refit[0], thick_scale=a.refit[1])
+    if a.two_lips:
+        var["two_lips"] = True
+    if a.body:
+        var["body"] = a.body
+    if a.k_contact:
+        var["k_contact"] = a.k_contact
+    return var
 
 
 def main() -> None:
@@ -244,13 +314,23 @@ def main() -> None:
     ap.add_argument("--dyns", nargs="+", default=["pp"])
     ap.add_argument("--seal", action="store_true")
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--tag", default="rig2", help="the variant's name in play.json")
+    ap.add_argument("--k-lip", type=float, default=1e8)
+    ap.add_argument("--seam", type=float, nargs=3, metavar=("E_MM", "SLOPE", "POWER"),
+                    help="the seam band (and its contact on the tube)")  # fmt: skip
+    ap.add_argument("--refit", type=float, nargs=2, metavar=("E_GPA", "SCALE"))
+    ap.add_argument("--two-lips", action="store_true", help="a player's two lips (same rest slit)")
+    ap.add_argument("--body", choices=[*sorted(pl.GAZENGEL), "human auto"],
+                    help="Gazengel lip behind each cushion (auto: by dynamic)")  # fmt: skip
+    ap.add_argument("--k-contact", type=float, help="the contact penalty per vertex (default 1e5)")
     a = ap.parse_args()
+    var = variant(a)
     if a.cmd == "one":
-        row = one((a.note, a.dyn, a.seal))
+        row = one((a.note, a.dyn, a.seal, tuple(var.items())))
         show([row])
         print(json.dumps({k: v for k, v in row.items() if not isinstance(v, list)}, indent=1))
         return
-    run(a.notes, a.dyns, a.seal, a.jobs)
+    run(a.notes, a.dyns, a.seal, a.jobs, var)
 
 
 if __name__ == "__main__":

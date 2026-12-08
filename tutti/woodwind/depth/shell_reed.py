@@ -54,6 +54,11 @@ class ShellReed:
     # join the tip row's in the contact set, and those touching at the lipped rest carry their
     # rest reaction (a constant load against the penalty's, so q = 0 stays the rest).
     band_contact: bool = False
+    # A player's lip: a body behind each cushion (mass kg, its own spring N/m, damping N s/m;
+    # Gazengel et al. 2007 Table 1's lips). The body rests on the teeth through the spring; the
+    # cushion (the contact layer, Lip.k_pa_m) between it and the blade. None: the rig's lip, rigid
+    # behind its cushion (Grothe's micrometer).
+    lip_body: tuple[float, float, float] | None = None
 
     def __post_init__(self) -> None:
         self._build()
@@ -123,9 +128,15 @@ class ShellReed:
         self.c_vert = cv
         units = np.zeros((nk, cv.size))
         units[pos[cv], np.arange(cv.size)] = 1.0
+        loads = [fp, units]
+        if self.lip_body is not None:  # the blades' static shape under each body's unit lift
+            for (on, side), _, kw in zip(lip_rows, lip_c0, lip_k, strict=True):
+                f_s = np.zeros(n)
+                np.add.at(f_s, g["idx"][on], 0.5 * kw[:, None] * g["n"][on])
+                loads.append(np.concatenate([f_s, side * f_s])[keep][:, None])
         vals, vecs = spla.eigsh(kc, k=self.n_modes, M=mc, sigma=0.0, which="LM")
         lu = spla.splu(kc)
-        statics = lu.solve(np.column_stack([fp, units]))
+        statics = lu.solve(np.column_stack(loads))
         x = np.column_stack([vecs, statics])
         # each column M-normalised first (the static shapes are ~1e-5 of the modes' scale: a
         # relative cut on the unscaled Gram matrix dropped them all, 2026-12-08), then
@@ -189,6 +200,21 @@ class ShellReed:
         self._has_lam0 = bool(np.any(lam0 > 0))
         self._near = 0.25 * float(self._rest_c[:nt].min())  # contact is checked from here down
         self._lu_key, self._lu = None, None
+        # the lips' bodies (u: each body's outward lift). In these coordinates (Pair's: the half
+        # energy of both blades) the cushion's energy is (1/4) sum kw (c0 + b q - u)^2 and the
+        # body's (1/4)(m u'^2 + k u^2): everything of the body's halved, so the coupling stays
+        # symmetric. The step solves q and u together (Schur's complement on u).
+        self.n_body = len(self.lip_b) if self.lip_body is not None else 0
+        if self.n_body:
+            m_b, k_b, c_b = self.lip_body
+            self._bh = np.array([0.5 * (kw[:, None] * b).sum(axis=0) for b, _, kw in self.lip_b])
+            k_u = np.array([0.5 * (kw.sum() + k_b) for _, _, kw in self.lip_b])
+            self._mu, self._cu, self._ku = 0.5 * m_b, 0.5 * c_b, k_u
+            self._ku_eff = k_u + 2 * self._cu / dt + 4 * self._mu / dt**2
+            self._h = (self._bh / self.k_eff[None, :]).T  # nr x nb
+            self._s_inv = np.linalg.inv(np.diag(self._ku_eff) - self._bh @ self._h)
+            ph = self.p_c @ self._h
+            self.g_del = self.g_del + ph @ self._s_inv @ ph.T
 
     # ------------------------------------------------------------------ time
     def reset(self) -> None:
@@ -199,6 +225,9 @@ class ShellReed:
         self.active = np.zeros(nc, bool)
         if self._has_lam0:
             self.active = self.rest["act"][self.c_vert].copy()
+        self.u = np.zeros(self.n_body)
+        self.vu = np.zeros(self.n_body)
+        self.au = np.zeros(self.n_body)
         self.vol = 0.0
         self.tip_w_now = self.tip_rest.copy()
         self.lip_lost = 0.0  # the largest lip_margin seen (every 16 steps)
@@ -214,6 +243,11 @@ class ShellReed:
             qn += tongue * self._tg_k
         if self._has_lam0:
             qn += self._lam0_k
+        if self.n_body:
+            u, vu, au = self.u, self.vu, self.au
+            r_u = self._mu * ((4 / dt**2) * u + (4 / dt) * vu + au) + self._cu * ((2 / dt) * u + vu)
+            un = self._s_inv @ (r_u + self._bh @ qn)
+            qn = qn + self._h @ un
         y = self._out @ qn
         nt = self._nt
         g_free = self._rest_c + y[nt + 1 :]
@@ -244,7 +278,12 @@ class ShellReed:
                 act = new
             if ia.size:  # (ia, lam) are one solve's: the set it was solved on
                 lam = np.maximum(lam, 0.0)
-                qn = qn + (self.p_c[ia].T @ lam) / self.k_eff
+                imp = self.p_c[ia].T @ lam
+                qn = qn + imp / self.k_eff
+                if self.n_body:
+                    du = self._s_inv @ (self._h.T @ imp)
+                    qn = qn + self._h @ du
+                    un = un + du
                 y = self._out @ qn
             act = np.zeros_like(act)
             act[ia] = lam > 0
@@ -253,6 +292,11 @@ class ShellReed:
         self.v = (2 / dt) * dq - v
         self.acc = (4 / dt**2) * dq - (4 / dt) * v - a
         self.q = qn
+        if self.n_body:
+            du = un - u
+            self.vu = (2 / dt) * du - vu
+            self.au = (4 / dt**2) * du - (4 / dt) * vu - au
+            self.u = un
         vol = float(y[nt])
         u_swept = -(vol - self.vol) / dt
         self.vol = vol
@@ -268,19 +312,38 @@ class ShellReed:
         fallen below zero; there the linearised cushion pulls, which a cushion can't: 0 = the
         linearisation holds)."""
         out = 0.0
-        for b, c0, kw in self.lip_b:
+        for i, (b, c0, kw) in enumerate(self.lip_b):
             if c0.size:
-                c = c0 + b @ self.q
+                c = c0 + b @ self.q - (self.u[i] if self.n_body else 0.0)
                 out = max(out, float(np.sum(kw * np.maximum(-c, 0.0)) / np.sum(kw * c0)))
         return out
 
     def lip_force_n(self) -> list[float]:
         """Each lip's force now (linear in the state)."""
-        return [float(np.sum(kw * (c0 + b @ self.q))) for b, c0, kw in self.lip_b]
+        return [
+            float(np.sum(kw * (c0 + b @ self.q - (self.u[i] if self.n_body else 0.0))))
+            for i, (b, c0, kw) in enumerate(self.lip_b)
+        ]
 
     # ------------------------------------------------------------- checks
     def area_response(self, freqs_hz: np.ndarray) -> np.ndarray:
-        """The slit's area per pascal of dp against frequency (small signal about rest)."""
+        """The slit's area per pascal of dp against frequency (small signal about rest: the
+        contacts active at rest held by their penalty, the lips' bodies free)."""
         om = 2 * math.pi * np.asarray(freqs_hz, float)
-        ab = self.area_r * self.fp_r
-        return np.array([np.sum(ab / (self.omega**2 - o * o + 1j * o * self.c)) for o in om])
+        held = np.flatnonzero(self.rest["act"][self.c_vert]) if self._has_lam0 else []
+        pa = self.p_c[held]
+        nr, nb = self.nr, self.n_body
+        rhs = np.concatenate([self.fp_r, np.zeros(nb)])
+        out = []
+        for o in om:
+            a = np.zeros((nr + nb, nr + nb), complex)
+            a[:nr, :nr] = np.diag(self.omega**2 - o * o + 1j * o * self.c)
+            if len(held):
+                kc = self.k_contact_n_m + 1j * o * self.c_contact[held]
+                a[:nr, :nr] += pa.T @ (kc[:, None] * pa)
+            if nb:
+                a[:nr, nr:] = -self._bh.T
+                a[nr:, :nr] = -self._bh
+                a[nr:, nr:] = np.diag(self._ku - self._mu * o * o + 1j * o * self._cu)
+            out.append(self.area_r @ np.linalg.solve(a, rhs)[:nr])
+        return np.array(out)

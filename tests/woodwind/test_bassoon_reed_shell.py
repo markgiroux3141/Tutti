@@ -257,3 +257,47 @@ def test_shell_reed_static_limit_and_pumping(pair):
     assert vol == pytest.approx(v_static, rel=2e-2)
     assert sr.vol_compliance_m3_pa * dp == pytest.approx(vol, rel=1e-3)
     assert sr.lip_margin() == 0.0
+
+
+def test_lip_body_static_is_the_lip_on_its_spring(pair):
+    """A lip with a body (ShellReed.lip_body): under a held dp the body settles where its spring
+    carries the lip's force change, so the slit is Pair.solve's with the rigid lip moved by
+    u = (F - F_rest) / k (a fixed point); the frequency response at 0 Hz says the same."""
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    k_b = 2e4
+    sr = ShellReed(pair, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12, lip_body=(2e-3, k_b, 13.0))
+    dp = 200.0
+    fp = pair.sym.pressure_load()
+    f0 = sr.rest["lip_n"][0]
+    u, st = 0.0, sr.rest
+    for _ in range(60):
+        st = pair.solve(dp * fp, [(lip, z + u)], st)
+        u = (st["lip_n"][0] - f0) / k_b
+    for _ in range(6000):
+        area, _ = sr.step(dp)
+    assert sr.u[0] == pytest.approx(u, rel=2e-2)
+    assert area == pytest.approx(st["slit_area_m2"], rel=2e-3)
+    a0 = abs(sr.area_response(np.array([0.0]))[0])
+    assert a0 * dp == pytest.approx(sr.area_rest - area, rel=1e-2)
+
+
+def test_lip_body_rigid_limit(pair):
+    """A body too heavy and stiff to move is the rig's rigid lip."""
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    rigid = ShellReed(pair, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12)
+    heavy = ShellReed(pair, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12,
+                      lip_body=(10.0, 1e12, 0.0))  # fmt: skip
+    f = np.array([0.0, 500.0, 1500.0])
+    np.testing.assert_allclose(heavy.area_response(f), rigid.area_response(f), rtol=1e-3)
+    for _ in range(500):
+        a_r, _ = rigid.step(300.0)
+        a_h, _ = heavy.step(300.0)
+    assert a_h == pytest.approx(a_r, rel=1e-3)
