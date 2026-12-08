@@ -173,6 +173,35 @@ The best documented of the three. A new hand, torsion data for once, and the wol
 The thinnest literature and the most new physics: the slap, a stiffer and heavier string, no
 measured bowing. The most "relax".
 
+**Decided (the user, 2026-12-08):**
+- The bass is the next bowed string after the cello (the user builds the harder one first; the
+  viola after it). Nothing starts until the cello (branch `cello`, `../Tutti-cello`) is done and
+  merged into main.
+- Orchestral music only: no jazz, no walking bass.
+- Its real implementation is Rust (the user's call, the exception to "ports are the user's call,
+  one instrument at a time"), with the Python reference and an agreement test as every engine.
+  Real time isn't required, so a section of 4-8 basses at ~5.4x the violin's cost a player
+  ("Cost") is not a blocker.
+
+**Recommended, awaiting the user's confirmation (2026-12-08):**
+- **Arco first, then orchestral pizz; no slap.** Orchestral bass parts are mostly bowed, and
+  orchestral pizz is a round, ringing pluck. DB4 shrinks to the violin's pluck plus tension
+  modulation (a loud low pizz audibly falls in pitch as it decays); the fingerboard barrier only
+  if Iowa's ff pizz can't be matched without it.
+- **Steel strings.** What modern orchestras use and, very likely, what Iowa recorded; Thomastik's
+  Spirocore tensions (DB1) are the start. Gut would be a period sound with no reference.
+- **Four strings and a C extension.** Beethoven, Brahms, Mahler and Strauss write to C1, which a
+  professional section plays. The extension is the E string made longer (its own stopped length
+  down to C1, a stop at E when unused): cheap. Iowa 2012 recorded its notes. A five-string bass
+  (the German / Austrian habit) adds a whole string for the same range.
+- **German bow.** The bows' mass and hair barely differ; the difference is how the player puts
+  weight into the string, i.e. the player model, and no bass bowing is measured either way.
+  German is the more common in European orchestras and common in US ones.
+- **Test pieces:** Beethoven 9's recitative (exposed arco, a section), Mahler 1 iii's bass solo
+  (muted, high, soft: a hard check), and a plain orchestral line of held notes and pizz.
+- **TU Berlin's recordings:** skip them (only for a listener in a room, and the bass's cut off at
+  63 Hz).
+
 - **DB1 strings.** Lengths, densities, tensions: Guettler's table (orchestral, solo and five-
   string tunings; densities G 6.0-7.3, D 11.0-13.1, A 20.5-23.9, E 37.3-44.1 g/m, tensions
   258-337 N; 106 cm), Desvages' (from Guettler, a solid steel core assumed: E 200 GPa, so its
@@ -243,10 +272,13 @@ long renders. Pin BLAS to 1-2 threads (`OPENBLAS_NUM_THREADS`) as the violin doe
 
 1. Merge the violin into main first (only its files), or build these in its worktree.
 2. The order: proposed viola (BS0's check), cello, bass; or the cello first (best documented).
+   Decided: the cello (being built), then the bass, then the viola (2026-12-08).
 3. How far relaxing goes: the oboe's "anything may change", or bounded (e.g. +-15 % around the
    replica) unless a test can't pass otherwise.
 4. The bass: arco or jazz pizz first; gut or steel strings (the character); four strings or the
-   C extension / five strings; French or German bow.
-5. The test pieces per instrument.
+   C extension / five strings; French or German bow. 2026-12-08: orchestral only; recommended
+   arco then orchestral pizz, steel, the C extension, German bow ("The double bass", awaiting the
+   user's confirmation).
+5. The test pieces per instrument. The bass: recommended in "The double bass" (2026-12-08).
 6. Downloading TU Berlin's single notes (4.69 GB for the viola alone): only if the listener in
    a room (VIOLIN_PLAN.md "The listener") is built for these.
