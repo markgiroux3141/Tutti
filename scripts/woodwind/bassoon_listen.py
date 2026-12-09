@@ -51,8 +51,8 @@ def _setup(tube: str):
     return None, None, targets
 
 
-def _chunks(notes: list[str]) -> list[list[str]]:
-    return [notes[i : i + SCALE_CHUNK] for i in range(0, len(notes), SCALE_CHUNK)]
+def _chunks(notes: list[str], size: int = SCALE_CHUNK) -> list[list[str]]:
+    return [notes[i : i + size] for i in range(0, len(notes), size)]
 
 
 def _phrase(args: tuple) -> dict:
@@ -81,15 +81,18 @@ def _screen(y: np.ndarray, fs: float, notes: list[str], starts: list[float], end
     return out
 
 
-def scale(tube: str, n_jobs: int) -> None:
+def scale(tube: str, n_jobs: int, chunk: int = SCALE_CHUNK) -> None:
+    """``chunk`` 1: each note alone on its own reed with its own embouchure, as T5's bar measured
+    it (a phrase's one reed can't give each note its lips' force: the lips' force is built in)."""
     import bassoon_perform as bp
 
     from tutti.core.common import finish
     from tutti.woodwind import bassoon as bn
 
     spec, embs, targets = _setup(tube)
-    chunks = _chunks(list(bn.FULL_RANGE))
-    cal = bp.calibrate_many(chunks, spec, embs, n_jobs, LISTEN / f"press_cal_{tube}.json",
+    chunks = _chunks(list(bn.FULL_RANGE), chunk)
+    name = f"scale_{tube}" if chunk == SCALE_CHUNK else f"scale_{tube}_chunk{chunk}"
+    cal = bp.calibrate_many(chunks, spec, embs, n_jobs, LISTEN / f"press_cal_{name[6:]}.json",
                             targets, plays=3)  # fmt: skip
     with ProcessPoolExecutor(n_jobs) as ex:
         takes = list(ex.map(_phrase, [(c, spec, embs, cal, True, NOTE_S, True) for c in chunks]))
@@ -109,8 +112,8 @@ def scale(tube: str, n_jobs: int) -> None:
         t += y.size / fs + GAP_S
     x = np.concatenate(parts)
     lines = _screen(x, fs, notes, starts, ends)
-    finish("listen", f"scale_{tube}", _to48k(x, fs), root=TUNING)
-    (LISTEN / f"scale_{tube}_screen.txt").write_text("\n".join(lines) + "\n", encoding="utf-8",
+    finish("listen", name, _to48k(x, fs), root=TUNING)
+    (LISTEN / f"{name}_screen.txt").write_text("\n".join(lines) + "\n", encoding="utf-8",
                                                     newline="\n")  # fmt: skip
     print("\n".join(lines))
 
@@ -184,9 +187,11 @@ def main() -> None:
     ap.add_argument("cmd", choices=["scale", "arpeggio", "slurs", "tinysol"])
     ap.add_argument("--tube", choices=["tuned", "replica"], default="tuned")
     ap.add_argument("--jobs", type=int, default=12)
+    ap.add_argument("--chunk", type=int, default=SCALE_CHUNK,
+                    help="notes per reed (1: each note on its own reed, as T5's bar)")  # fmt: skip
     a = ap.parse_args()
     if a.cmd == "scale":
-        scale(a.tube, a.jobs)
+        scale(a.tube, a.jobs, a.chunk)
     elif a.cmd == "arpeggio":
         arpeggio(a.jobs)
     elif a.cmd == "slurs":

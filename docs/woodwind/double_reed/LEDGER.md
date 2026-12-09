@@ -3842,6 +3842,123 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [reports/woodwind/bassoon/passive/README.md](../../../reports/woodwind/bassoon/passive/README.md) "For the ear"; [BASSOON_TUNING_HANDOFF.md](../BASSOON_TUNING_HANDOFF.md)
 
+### B-163 The tuned instrument pinned, and the deep reed's pull on the Petersen tube (tuning T0-T1)
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: the user's detour (BASSOON_TUNING_HANDOFF.md): tune B♭1-D5 at ff on the deep reed with the closed chimneys (B-162). First: pin the instrument, measure how far each played note sits from its passive peak (the pull), and the embouchure's trim range.
+- family: tuning (the tube and the embouchure; the reed's build frozen)
+- depth: shell reed (ff, chimneys on)
+- method: `scripts/woodwind/bassoon_tuning.py pin | pumps | baseline`: `play_tuned(note, body, emb)` against B-155's chim runs; 41 notes, four windows, ±5 % breath; the trim's press -400 / +500 / +1500 um and breath x0.85 / x1.15.
+- result (`reports/woodwind/bassoon/tuning/t0_pin.txt`, `t1_baseline_summary.txt`):
+  - B-155 reproduced sample for sample (A#1, D3, G3).
+  - Today's tube: 7 / 41 pass (±20 c), 6 close, 9 off, **19 no note** (C#4-D5 all, F#2 / A2 octave, A#2, D#3 -173 c, G#3 upper register).
+  - **The pull** (played - the passive peak with the chimneys and the reed's volume in front) runs -155..+35 c, and grows with the tube's inharmonicity: from B2 up the second peak lies 86-197 c under twice the first.
+  - The trim's range is narrow: -400 um of press kills most notes, +500 um raises a note 20-60 c or flips it, the breath x0.85-1.15 moves it 10-50 c.
+- verdict: verified (a baseline).
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) T0-T1
+
+### B-164 The tube fitted to played pitch, and the channel volume's lever (tuning T2-T3; OPEN A6)
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: the maker's loop (fit the tube so each peak sits at its nominal less the pull, replay, refit) tunes the first register; the whisper key, flick holes and half-hole covers tune the upper; the channel volume (OPEN A6's lever) retunes the shell.
+- family: tuning
+- depth: shell reed (ff, chimneys on), the tube's impedance fit (`bassoon_tune.py`)
+- method: `bassoon_tuning.py fit1 | fit2`: tiers global (bocal ±15 mm, Veq), holes (provisional radius / chimney 0.6-1.6x), upper (whisper pip, flick holes 1-4, covers), the key map's alternatives; residuals the played targets / 5 c + Petersen's 95 peaks x 0.3 + priors; the register held by a 3 dB margin.
+- result (`t2_*.json`, `t3_*.json`):
+  - **First register: 7 -> 12 / 20 pass in three rounds** (bocal -13.9 mm, Veq 1.74 cm³, holes); the loop then oscillates because **the pull moves ±40 c from tube to tube** (B2 -50, -21, -71 c): a note's pitch follows its upper peaks too, and a harmonic sum of |Z| predicts it no better than the nearest peak (std 40 vs 47 c over 57 plays).
+  - **The channel volume acts only above ~1.65 cm³**: the channel (0.86 cm³) plus the deep reed's own pumping (0.77-0.87 cm³) already make it, so the lump is zero below. OPEN A6's "refit the channel" has no lever under that.
+  - **D#3 and F3 don't follow the tube** (D#3 -104..-125 c on three fingerings whose peaks lie 77 c apart).
+  - **F#3-C#4**: all eight whole within 40 c (from -72..-132 c and two upper registers); the pip +20 mm (its bound) and 1.24x.
+  - **From D#4 up no allowed lever stands the register**: every WFG alternate, with any flick key, leaves the target peak ≤ -0.5 dB re a lower one; vent sizes go to their bounds and the heights fall. C#4 / D4's mode 2 sits 85-130 c flat with the reed's volume in front: the provisional bore's inharmonicity.
+  - The tube moved little: Petersen's 95 peaks 46.5 c rms (the replica 45.8).
+- verdict: verified to C#4; falsified above (no lever inside the handoff's bounds).
+- why: the upper register needs the bore's inharmonicity (the provisional Heckel bore between Petersen's anchors), not the holes.
+- retry only if: a measured bore (or Petersen's upper-register impedances) is in hand.
+- invalidated later?: no
+- links: [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) T2-T3
+
+### B-165 The embouchure's trim, and the deep reed's stuck notes freed by the lips' force (tuning T4-T5)
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: per note, the player trims the pitch with the lips' press and the breath; notes the tube can't move (D#3, F3, A2, A3) are freed by the lips' force (Grothe's paired ff / mf).
+- family: tuning; the embouchure
+- depth: shell reed (ff, chimneys on)
+- method: `bassoon_tuning.py trim` (a secant on both lips' press -400..+500 um, then breath x0.85-1.15, rescues), a second pass on the other lips' force and WFG's alternates; `check`: the best play per note replayed at x0.95 / x1.05 breath, mf, and on the replica tube; `config`.
+- result (`t4_*.json`, `t5_bar.txt`):
+  - **The lips' force is the stuck notes' lever**: D#3 -121 -> -38 c on the mf lips (then passing on ff at +500 um), F3 +86 -> +33 c, A2 -36 -> -17, A3 -38 -> -19. A built-in lip force and a press don't trade one for one.
+  - **The bar: 30 pass, 2 close (C3 +27, F4 -33 alt), 6 off (D4 -45, E4 -54, F#4 -77, A#4 -80, B4 -127, C5 +42), 3 no note (G4, A4, D5) of 41.** B♭1-C#4: 27 / 28 pass, C3 close. rms over the 38 whole notes 32.0 c (the bar's 12 c fails, from the top); over the 30 passing 7.9 c. Robust 23 / 41 (D2, A2, A#2, F3, G#3, A3-C#4 move past 10 c at ±5 % breath).
+  - The same embouchure on the replica tube passes 9.
+  - Written as `config/woodwind/bassoon_tuned.json` (`design: optimized`), `main_bassoon(tuned=True)`, off by default.
+- verdict: verified B♭1-C#4 (27 / 28 pass); the top open (B-164).
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no
+- links: [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) T4-T5
+
+### B-166 The moving chimneys: fingerings that change while the note sounds (tuning T6)
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: a closed hole's chimney can be a T-network (inner mass, the side tube's compliance, outer mass) ended by the orifice under the cover, blended into the open hole once uncovered, so the fingers move while the reed plays.
+- family: tuning; the passive path (the chimneys)
+- depth: shell reed and `bassoon_reed.simulate(chimneys=True)`
+- method: `bassoon_reed.py` (`MOVING_OPEN_SHARE` 0.25); `bassoon_perform.py` (air.py's finger kinetics, Almeida et al. 2009, the soft landing, the half holes roll, the reed built for the phrase's firmest lips, each note's press calibrated by playing); `tests/woodwind/test_bassoon_moving.py`.
+- result: the shut limit against Petersen's measured chimney resonances (544 / 552 / 1426 Hz); the open limit's inertance; moved shut / open equal to the fixed fingering by impulse; fixed fingerings take today's paths bit for bit; a held note's areas equal the static fingering's on all 41 notes. Building the phrase's reed for its first note pressed E3 to +591 um and killed it: the phrase's reed is built for its firmest lips.
+- verdict: verified (tests; the slurs B-167).
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no
+- links: [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) T6
+
+### B-167 Slurs on the tuned tube against Philharmonia's legato (tuning T7)
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: with moving chimneys the tuned instrument slurs like a player: whole notes, glides near Philharmonia's, no worse clicks.
+- family: tuning; the passive path (the chimneys); measure
+- depth: shell reed (ff), chimneys on / off
+- method: `bassoon_slurs.py run` (six invented phrases, 15 transitions each way); `bassoon_legato_ref.py` (141 legato transitions in Philharmonia's bassoon phrases, the same blind glide and click).
+- result (`slurs/t7_slurs.json`): **30 / 30 transitions whole**, within 20 c but D3 -> D2 (+29) and C#2 -> D2 (-20); **glide median 50 ms both ways** (Philharmonia 55, p10-p90 30-95), the outlier F3 -> G3 (215 / 180 ms, a 0.3 s warble); **clicks median +16.2 dB with chimneys, +14.9 without** (Philharmonia +6.6, p90 +17). The chimneys don't change the glides and add ~1 dB of click (C2 -> C#2 +31 against +20).
+- verdict: verified (the slurs work); the click ~9 dB over the players is open (ours dry and brighter above 1.4 kHz).
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no
+- links: [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) T7
+
+### B-168 The fizz as crackle: irregular from cycle to cycle, made at the reed
+- date: 2026-12-09 (late)   instrument: bassoon
+- hypothesis: the user, on the tuned instrument's files: the fizz is "almost like pop rocks crackling in someone's mouth ... it isn't a constant white noise ... it's very irregular". If so, it is energy that doesn't repeat from one cycle to the next, which no band-level measure (B-132 to B-161) separates from a bright steady tone.
+- family: measure; the reed (source); the passive path
+- depth: shell reed (ff, chimneys on: B-155's held runs and T7's slur takes)
+- method: `scripts/woodwind/bassoon_crackle.py measure | mouth | listen`: each held note folded into its cycles (marked by the low band's minimum per period), the 1.4 kHz+ band's local mean of 11 cycles = the repeating part, the rest = the crackle; its level re the repeating part, its kurtosis, its busiest quarter of the cycle. Ours against TinySOL's ff; the mouthpiece pressure against the radiated (both 1.4-5.5 kHz).
+- result (`reports/woodwind/bassoon/tuning/crackle.json`):
+  - **17 notes, medians: the crackle -8.1 dB re the repeating part (TinySOL -21.1), kurtosis 14.4 (TinySOL 6.1)**; the whole 1.4 kHz+ band only +3.3 dB over TinySOL's (re each note's rms). Spikiest on the low notes (C2 182, E2 112, D2 75, A#1 46; TinySOL 7-26). Its place in the cycle as the players' (busiest quarter 0.58 / 0.56).
+  - **It is already in the mouthpiece:** the slurs' held notes (12 takes) -4..-18 dB re the repeating part in the mouthpiece, kurtosis 15-64, as much as radiated (kurtosis 5-45). The chimneys change it little.
+  - As heard (`tuning/listen/crackle/`: as played | the repeating part only | the crackle alone at its real level): the crackle re the whole note -14 / -23 / -32 / -20 dB on C2 / E2 / B2 / G3, TinySOL's -30 / -41 / -39 / -41.
+  - TinySOL is in a room, which makes a sound less repeating, not more: the gap would only grow dry.
+  - **The user's ear on the split (2026-12-09):** "the middle version gets rid of it completely so we're isolating it correctly"; "like a geiger counter with maybe 10 random clicks per second, definitely not a dense fizz"; "pretty consistent throughout the note, but random"; G3 "about as bad as B2"; "a slight pitch quality ... hard to tell".
+  - **As events** (`clicks`: the crackle below 8 kHz, its 1 ms envelope over 4 x its median): B♭1-E2 click once a cycle in ours and in TinySOL alike (rate = f0, evenly spaced: a low reed's ordinary cycle-to-cycle variation). **From F2 up TinySOL has ~0 a second and ours 5-18** (B2 9.5, C3 17.9, D3 7.4, F3 9.5, G3 12.6): **random in time** (the intervals' CV 0.6-1.2; Poisson 1) **but at one moment of the cycle** (phase locking 0.9-1.0 on most notes), **broadband** (+10 dB over the rest of the crackle at 1.7-12 kHz, a little more at 1.7-2.3 kHz). So: on about one cycle in 10-20, at the same point of the vibration, a sudden event. A discrete event in the reed (a contact catching or letting go), not a resonance and not a noise.
+  - Side finding: on C2-E2 ours carries a 15-17 kHz hash (the crackle's energy above 12 kHz -1..-2 dB re all of it, TinySOL -18..-21).
+- verdict: verified (a measure, and the ear agrees that it isolates what it hears). ~~Most of the fizz's excess above 1.4 kHz may be crackle~~: **corrected by B-169**: removing the crackle lowers the 1.4-8 kHz bands only 1-3 dB, so the crackle the ear hears and the band excess the record calls the fizz (B-132 to B-161) are two faults; the crackle is loud to the ear for its little energy because it is impulsive.
+- why: B-169: the contact's numerics.
+- retry only if: n/a.
+- invalidated later?: partly (B-169): the band-excess reading.
+- links: [OPEN.md](OPEN.md) A1; [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md)
+
+### B-169 The crackle is the contact unresolved at the tube's step (the deep reed's numerics)
+- date: 2026-12-09 (late)   instrument: bassoon
+- hypothesis: B-168's clicks are the blades' contact: numerical (B-068 left churn after `quasi_static_hz`) or physical (bouncing). A converged method gives the same sound at a finer step; a numerical artefact moves with the step and the penalty.
+- family: measure/tool (numerics); the reed (contact)
+- depth: shell reed (ff, chimneys on, the Petersen tube, B-155's runs: B2, D3, G3)
+- method: `scripts/woodwind/bassoon_contact_log.py`: the reed wrapped (the engine untouched) to log each step's contact set, area and pumped flow (`run`); the crackle and the churn per cycle (`judge`); the penalty `k_contact` 1e5 / 1e6 (the instrument's) / 1e7 (`run --k`); the reed alone at dt / 2 and dt / 4 (built at 2-4 x FS_SIM, stepped 2-4 times per tube step with the pressure held, `run --sub`); `penalty` the table; `listen` the A / B.
+- result (`tuning/crackle/contact.json`):
+  - **The contact set changes 130-240 times a cycle** (B2's cycle is ~780 steps), 80-125 distinct sets a cycle. Cycle by cycle the radiated crackle follows the mouthpiece's (Spearman 0.57 / 0.72 / 0.49, 1-3 cycles later), the mouthpiece's the area's (0.60 / 0.76 / 0.48) and, on B2 / D3, the churn (0.65 / 0.67; G3 0.19).
+  - **The crackle (the 1.4 kHz+ band's non-repeating part re the repeating, B2 / D3 / G3): dt -11 / -8 / -2 dB; dt / 2 -25 / -22 / -19; dt / 4 -26 / -29 / -22; k 1e5 -26 / -27 / -23; k 1e7 -1 / -2 / +3. TinySOL ff -22 (B2), -22 (G3).** Clicks a second 9 / 7 / 13 at dt, 0-4 at dt / 4.
+  - Pitch and level hold: D3, G3 identical at every step, B2 +17 -> +26 -> +30 c (dt, dt / 2, dt / 4); levels within 0.2 dB.
+  - The bands re < 500 Hz: dt / 2 and dt / 4 within ~0.5 dB of each other; against dt -1..-3 dB above 4 kHz, B2 +6 dB at 2-4 kHz. The band excess (B-132 to B-161) is not the crackle.
+  - Cost: dt / 2 ~220 s, dt / 4 ~310 s a 1.5 s note (dt 110-125 s).
+- verdict: verified (three notes): **the crackle is numerical: the deep reed's contact unresolved at the tube's 96 kHz step.** It converges away by dt / 2 to about TinySOL's level, and a stiffer penalty makes it worse (the method diverges toward rigid contact). Every shell-reed run so far carries it.
+- why: the contact is a penalty solved within Newmark's step; at the tube's step the active set flips on ~1 step in 5, and each flip moves the blades within one step (the area and the pumped flow jump).
+- retry only if: n/a. **The fix (the user's call):** step the reed 2 (or 4) times per tube step (`Sub`), 2-2.5 x the cost; it changes the default engine and every deep-reed render. Then re-check the tuning (B2 moved 13 c) and the pp.
+- invalidated later?: no
+- links: [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) "Aside"; `tuning/listen/crackle/ab/`; B-068
+
 ---
 
 

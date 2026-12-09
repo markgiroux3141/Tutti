@@ -811,8 +811,11 @@ def bar_table(rows: list[dict], doc: dict, name: str) -> dict:
 
         rb = "-" if robust is None else ("yes" if robust else "NO " + "/".join(
             fc(c) for c in row["robust_c"]))  # fmt: skip
-        emb_s = (f"lips {e.get('lips')} press {e.get('press_lo_um', 0):+.0f} um"
-                 + (f" breath {e['pm_pa'] / 1e3:.2f} kPa" if e.get("pm_pa") else "")) if e else "-"
+        emb_s = "-"
+        if e:
+            emb_s = f"lips {e.get('lips')} press {e.get('press_lo_um', 0):+.0f} um"
+            if e.get("pm_pa"):
+                emb_s += f" breath {e['pm_pa'] / 1e3:.2f} kPa"
         lines.append(f"{n:4s} | {fc(row['played_c'])} | {row['bar']:8s} | {rb:14s} | "
                      f"{fc(row['mf_c'])} | {fc(row['replica_c'])} ({row['replica_bar'] or '-'}) | "
                      f"{fc(row['grothe_c'])} | {row['fingering']:20s} | "

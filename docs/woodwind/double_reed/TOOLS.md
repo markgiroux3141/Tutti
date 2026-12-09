@@ -286,6 +286,9 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
     (ebe9708). **Every band-contact run before it is invalid**, including rf45_09's "12 / 20, V9 +1.1 / +0.3",
     which is still quoted. The tip-row D3 grid (the "today's shell slams 10-47 %" row) was never re-run.
   - `quasi_static_hz` is None by default in `ShellReed` (the user's call).
+  - (3) **Still open, 2026-12-09 (B-169): the contact is unresolved at the tube's 96 kHz step even with
+    `quasi_static_hz`.** Its set flips 130-240 times a cycle and makes the audible crackle (~10 clicks a second,
+    B-168); the reed at dt / 2 converges it (`bassoon_contact_log.py`'s `Sub`). Every shell-reed run carries it.
 - Fault: the film at x10-1000 viscosity is numerically unstable (NaN).
 
 ### Onset and regime scans

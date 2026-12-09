@@ -7,7 +7,8 @@ The reasoning is laid out so a later session can disagree with it.
 **The user's detour, 2026-12-09:** the reed work pauses while the bassoon is tuned at ff (tone out of scope) on
 the deep reed with the closed chimneys, the version the user heard and chose (B-162): [BASSOON_TUNING_HANDOFF.md](../BASSOON_TUNING_HANDOFF.md). The
 reed work resumes on the tuned instrument from [BASSOON_SOURCE_EDGE_HANDOFF.md](../BASSOON_SOURCE_EDGE_HANDOFF.md)
-once the user has found papers.
+once the user has found papers. **The tuning is done to C#4 (B-163 to B-167):** B♭1-C#4 27 / 28 pass at ff, D4-D5 open,
+behind `main_bassoon(tuned=True)` until the user's ear; the reed work's next step is that handoff.
 
 ## The read: two problems, scored as one
 

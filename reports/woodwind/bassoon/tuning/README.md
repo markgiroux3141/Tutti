@@ -87,7 +87,29 @@ force, and WFG's alternates (`t4_pass2_spec.json`).
 
 ## T5. The check (`t5_bar.txt`, `t5_bar.json`, `t5_tuned.json`)
 
-(pending)
+Each note's best whole play from T4's passes (`merge`), replayed: at the base breath, at x0.95 and
+x1.05 (robust: both within 10 c of the base), on the mf reference, and on the replica tube with the same
+embouchure. The tuned tube and its embouchure are written to `config/woodwind/bassoon_tuned.json`
+(`design: optimized (T2-T4 ...)`), behind `main_bassoon(tuned=True)`, off by default.
+
+| | pass (±20 c) | close (±35 c) | off | no note | robust |
+|---|---|---|---|---|---|
+| B♭1-C#4 (28) | 27 | 1 (C3 +27) | 0 | 0 | 18 |
+| D4-D5 (13) | 3 (D#4, G#4, C#5 alt) | 1 (F4 alt -33) | 6 | 3 (G4, A4, D5) | 5 |
+| **all 41** | **30** | **2** | **6** | **3** | **23** |
+| replica, same embouchure | 9 | 2 | 16 | 14 | |
+
+- rms over the 38 whole notes 32.0 c (the bar's 12 c fails, from the top); over the 30 passing 7.9 c.
+- Not robust (the state moves past 10 c at ±5 % breath): D2, A2, A#2, F3, G#3, A3, A#3-C#4 in the
+  low range; the breath is the lever the trim leaned on, so these sit near an edge.
+- The off notes: D4 -45, E4 -54, F#4 -77 (alt), A#4 -80, B4 -127 (alt), C5 +42. The register's
+  peak isn't the strongest (T3); the lips pull them toward a lower mode.
+- The tube moved little: Petersen's 95 measured peaks at 46.5 c rms (the replica 45.8 c). The bocal
+  is 13.9 mm shorter, the provisional holes 0.6-1.6x, the whisper pip +20 mm.
+- Grothe Fig. 5.28's musicians sit beside each note in `t5_bar.txt`: they play -22..+33 c re 440 on
+  their own bassoons; our passing notes are tighter than theirs, the upper notes are not.
+- The trimmed embouchure on the replica tube passes 9: the tube fit carries most of the gain, the
+  trim the rest (T1 7 pass with the untrimmed embouchure).
 
 ## T6. The fingers move while the note sounds
 
@@ -108,10 +130,69 @@ breath and the lips (30 ms ramps). A held note's areas equal the static fingerin
 - Each note's press is then calibrated on that reed by playing it (`calibrate`): a built-in lip force
   and a press don't trade one for one (D3 on E3's build at the estimate sat 42 c flat).
 
-## T7. Slurs (`slurs/t7_slurs.json`)
+## T7. Slurs (`slurs/t7_slurs.json`, `slurs/t7_legato_ref.json`, `slurs/press_cal.json`)
 
-(pending)
+Six invented phrases on the tuned tube, each slurred (one breath, the fingers moving), chimneys on and
+off (`bassoon_slurs.py run`): a one-finger step (D3 E3 D3), a cross-fingering (B2 C#3 B2), a fifth
+(G2 D3 G2), the octave (D2 D3 D2), across the register (F3 G3 A#3 G3), chromatic (C2-E2). Each
+phrase's reed is built for its firmest lips and each note's press calibrated on it by playing
+(`press_cal.json`). The reference: 141 legato transitions in Philharmonia's bassoon phrases, measured
+blind the same way (`bassoon_legato_ref.py`): the glide median 55 ms (p10 30, p90 95), the click
+(6-16 kHz around the change, re the new note's held median) median +6.6 dB, p90 +17, max +28.
+
+| | whole | glide median (p10-p90) | click median (p90, max) | arrival median | |c| > 20 |
+|---|---|---|---|---|---|
+| chimneys on | 15 / 15 | 50 ms (40-83) | +16.2 dB (+23.7, +31.0) | 35 ms | 2 |
+| chimneys off | 15 / 15 | 50 ms (42-60) | +14.9 dB (+19.7, +20.5) | 30 ms | 1 |
+| Philharmonia | | 55 ms (30-95) | +6.6 dB (+17, +28) | | |
+
+- **Every transition is whole** and lands on its note: within 20 c except D3 -> D2 (+29 c, its
+  calibration's +28 on D3's reed) and C#2 -> D2 (-20 / -18 c, D2 not robust in T5).
+- **The glides are a player's**, except F3 -> G3 (215 / 180 ms, a 0.3 s warble: G3 opens the whisper
+  key and the half hole together). G3 -> A#3 has a short squeak (0.07 s) with the chimneys.
+- **The changes click ~9 dB more than Philharmonia's**, near their p90. Two caveats: our radiated is
+  dry and theirs is in a room, and ours is brighter above 1.4 kHz throughout (the fizz, out of scope).
+  The chimneys add ~1 dB, mostly on the low chromatic (C2 -> C#2 +31 against +20 dB).
+- describe.py reads every note below G2 as "below" (its known fault, TOOLS.md, TinySOL's notes too), and
+  the arrival tracker misses there; arrival is measured on 9 of 15.
+
+## Aside: the fizz is crackle (`crackle.json`, `listen/crackle/`; LEDGER B-168)
+
+Out of the tuning's scope, from the user's description of these files ("pop rocks ... very irregular").
+`bassoon_crackle.py` splits each held note's 1.4 kHz+ band into what repeats every cycle and what doesn't.
+Ours: the non-repeating part -8 dB re the repeating (TinySOL's ff -21), spiky (kurtosis 14 against 6),
+already in the mouthpiece. `listen/crackle/<note>_{ours,tinysol}.wav` play the note, its repeating part
+only, then the crackle alone at its real level. The user: the middle version "gets rid of it completely";
+"like a geiger counter with maybe 10 random clicks per second". Counted: 5-18 a second from F2 up (TinySOL
+~0), random in time, at one moment of the cycle, broadband.
+
+**The cause is numerical** (`bassoon_contact_log.py`, `crackle/contact.json`, LEDGER B-169): the reed's contact
+set flips 130-240 times a cycle, and the cycles that churn most crackle most. Stepped at dt / 2 the reed
+converges and the crackle falls to TinySOL's level (B2 / D3 / G3 -11 / -8 / -2 -> -25 / -22 / -19 dB re the
+repeating part; dt / 4 -26 / -29 / -22), pitch and level held; a stiffer contact makes it worse.
+`listen/crackle/ab/<note>_{dt,dt2,dt4,k1e5}.wav`: as heard, the reed at dt / 2, dt / 4, a soft contact.
+The fix (the reed's substeps, 2-2.5 x the cost) is the user's call.
 
 ## T8. For the ear (`listen/`)
 
-(pending)
+All at -20 LUFS (`common.finish`, each with a `_plate` version), screened by describe.py (`*_screen.txt`;
+it reads every note below G2 as "below", TinySOL's too: TOOLS.md).
+
+| file | what |
+|---|---|
+| `scale_tuned_chunk1.wav` | **the tuned instrument as the bar measured it**: B♭1-D5, each note on its own reed with its T5 embouchure, 0.8 s |
+| `scale_replica_chunk1.wav` | the same on the Petersen tube with T1's embouchure (today's instrument) |
+| `scale_tinysol.wav` | TinySOL's ff notes, 0.6 s |
+| `scale_tuned.wav`, `scale_replica.wav` | the scale tongued in phrases of six on one reed each, with moving fingers |
+| `arpeggio_{chim,nochim}.wav` | C2-C4-C2 slurred on the tuned tube |
+| `slur_*_{chim,nochim}.wav` | T7's phrases |
+| `crackle/` | the fizz split (see the aside above) |
+
+- **A phrase's one reed loses the lips' force notes.** In the six-note phrases each reed is built for the
+  firmest lips and each note's press calibrated on it (`press_cal_tuned.json`): on C3's reed D#3 reaches only
+  -134 c, B2 -74; on E3's F3 -88, G#3 -72; on D4's B3 -149. The lips' force is built into the deep reed, so it
+  can't change from note to note in a phrase as a player's does, and T4 tuned D#3, F3, A2, A3 with it. A
+  runtime lip force (not only a press) is what phrases need.
+- `scale_tuned_chunk1`'s screen: G2-C#4 mostly "note"; F3 in-between (non-robust in T5), A3 / D4 an onset
+  squeak, A#3 a warble; D#4-D5 warble or unpitched, as the bar.
+- The arpeggios: whole but for a warble on G3 (0.28 s) and a slow G2 (0.16 s); chimneys on and off alike.

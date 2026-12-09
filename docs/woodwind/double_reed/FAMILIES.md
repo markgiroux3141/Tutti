@@ -155,6 +155,7 @@ Three to five guises over both reeds.
 | depth | rows |
 |---|---|
 | lumped | O-001 the first oboe's 0.264 cm³ lump at the staple (bands 7.3 dB vs Iowa mf: the best tone on the old measure) ↷; O-002 the channel ★; O-028 the lump is "today's darkener" ✘ for physical additions; O-063 the channel duct, reed volume ✘; **B-008 the Veq lump to Grothe's 1.9 cm³ ★ (default)**; B-009 Sr x2 ○; B-052 the retune: lump off, 59 / 60 whole |
+| shell | B-164 the channel volume as the shell's tuning lever: none below ~1.65 cm³ (the shell's own pumping) ✘; the tube fit kept 1.74 cm³ |
 
 - **A standing inconsistency:**
   - The Veq lump is the bassoon's default, and the crow supports it.
@@ -162,8 +163,8 @@ Three to five guises over both reeds.
   - The seam's tuning is off because the lump and channel were fitted to today's reed. Every candidate is compared
     with a baseline carrying a lump the candidate does without.
 - **Left untried:**
-  - Refitting the channel and lump to the shell. That is required before the shell is heard (+30-40 c /
-    -70..-130 c).
+  - ~~Refitting the channel and lump to the shell.~~ Tried 2026-12-09 (B-164): the lump acts only above
+    ~1.65 cm³ (the shell pumps 0.77-0.87 cm³ itself); the shell was tuned by the tube and the lips instead.
   - What the oboe's 0.264 cm³ lump stood for physically.
 
 ## 8. Breath, vocal tract, player loops
@@ -311,7 +312,7 @@ Three to five guises over both reeds.
 | instrument | rows |
 |---|---|
 | oboe | O-001-O-003 the designed oboe ★; O-019 / O-021 / O-040 / O-065 harmonicity; O-024 / O-025 Option 1 ★; O-148 the ff cell above mf ★; O-150 the half-hole ★ |
-| bassoon | B-001 / B-002 the key map and bore fitted to Petersen ★ (46 c rms; A2, A#2, D3, D#3, F3 stuck); B-011 G2's flat pitch and 4 Hz beat ~; B-139 the full range (A3-E4 a semitone or more flat on the lumped reed); B-143 the shell's ff up the range |
+| bassoon | B-001 / B-002 the key map and bore fitted to Petersen ★ (46 c rms; A2, A#2, D3, D#3, F3 stuck); B-011 G2's flat pitch and 4 Hz beat ~; B-139 the full range (A3-E4 a semitone or more flat on the lumped reed); B-143 the shell's ff up the range; **B-163 to B-165 the tuning on the shell with chimneys (B♭1-C#4 27 / 28 pass, D4-D5 open) ★ (a switch, awaiting the ear)**; B-166 the moving chimneys ★; B-167 the slurs (whole, glides a player's, clicks +9 dB) ○ |
 
 - **A tuning thread that touches the reed:** B1's stuck fingerings (A2, D3, D#3, F3) reappear as problem notes on
   every reed. Their second peak is 40-90 c flatter than Petersen's from A#2 up, which is blamed for the wall's

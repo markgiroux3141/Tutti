@@ -108,6 +108,16 @@ Row IDs point into the [LEDGER](LEDGER.md).
 3. Only then, with the user: hear the closed chimneys again **on the deep reed at ff**. The 2026-12-06 rejection
    ("no chim is better for sure") was on the lumped reed at mf, before the fizz was found.
 
+**New, 2026-12-09 late (B-168): the fizz is irregular, and it is made at the reed.** The user described it as
+"pop rocks crackling in someone's mouth ... very irregular", not a steady noise. Folded into its periods, our
+1.4 kHz+ band has a non-repeating part -8 dB re the repeating one (TinySOL ff -21, 17 notes), spiky (kurtosis 14
+against 6), and it is already in the mouthpiece pressure. Every fizz measure before this one averaged band
+levels, so it couldn't tell a brighter steady tone from crackle. **Answered (B-169): numerical.** The contact
+is unresolved at the tube's 96 kHz step; the reed stepped at dt / 2 converges it to TinySOL's level (B2 / D3 / G3
+-11 / -8 / -2 -> -25 / -22 / -19 dB), pitch and level held. The crackle is the user's "pop rocks", not the band
+excess: the bands move 1-3 dB. The fix (the reed's substeps) is the user's call; the A / B is in
+`tuning/listen/crackle/ab/`. The band excess above 1.4 kHz stays open as above.
+
 ### A2. Is the human pp a state of *this* reed at all?
 
 - Every reed reference matched is an artificial mouth, and Grothe's rig beats at its softest too (ESTABLISHED C5).
@@ -149,9 +159,12 @@ Row IDs point into the [LEDGER](LEDGER.md).
 ### A6. The seam's geometry and the shell's tuning
 
 - The seam band (0.45 mm, slope 0.09) is unsourced and fitted to the checks it passes.
-- The shell's tuning (+30-40 c / -70..-130 c) needs the channel and lump refitted "before anything is heard".
-- **Cheapest test:** refit the channel's volume on the shell against Petersen's peaks (the deep-reed plan's
-  item). A source for the seam: Ewell's thickness maps, or a photograph of a cut reed.
+- The shell's tuning (+30-40 c / -70..-130 c) needed the channel and lump refitted "before anything is heard".
+  **Done another way (2026-12-09, B-163 to B-165):** the channel volume acts only above ~1.65 cm³ (the channel
+  plus the deep reed's own pumping already make that), so the tube was fitted to played pitch instead and the
+  embouchure trimmed: B♭1-C#4 27 / 28 pass at ff (`main_bassoon(tuned=True)`, off, awaiting the ear). D4-D5
+  stay open: no hole lever stands the register; the bore's inharmonicity is the limit (B-164).
+- **Cheapest test:** a source for the seam: Ewell's thickness maps, or a photograph of a cut reed.
 
 ### A7. The oboe's open calls (the user's)
 

@@ -106,7 +106,17 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   1.4 kHz.
   **The deep reed wasn't reproducible** (B-157, ARPACK's random start, fixed): ~0.5 dB per band, a state flip on
   ~1 note in 10, in every earlier single run. A9's holes' jet loss exists already and isn't the lever (B-159).
-  The chimneys on the deep reed await the ear (`passive/listen/`).
+  The chimneys on the deep reed were heard and chosen for the tuned instrument (B-162).
+- **The tuning detour, 2026-12-09 (B-163 to B-167, branch `bassoon-tuning`;
+  [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md)):** the deep reed with chimneys at
+  ff, the tube fitted to played pitch and the embouchure trimmed per note: **30 / 41 pass, B♭1-C#4 27 / 28**;
+  D4-D5 open (the bore's inharmonicity). Fingers move while the reed plays (moving chimneys); 30 / 30 slurred
+  transitions whole, glides as Philharmonia's, clicks ~9 dB over. A switch, off; the listening files await the
+  ear. The reed work resumes from [BASSOON_SOURCE_EDGE_HANDOFF.md](../BASSOON_SOURCE_EDGE_HANDOFF.md).
+- **The crackle is numerical (2026-12-09 late, B-168, B-169):** the user's "pop rocks" (~10 random clicks a
+  second) is the deep reed's contact unresolved at the tube's step; the reed at dt / 2 converges it to TinySOL's
+  level. **Every deep-reed run so far carries it.** The fix (the reed's substeps) is the user's call. It is not
+  the band excess above 1.4 kHz, which stays open.
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg

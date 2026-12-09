@@ -255,6 +255,14 @@ the way the oboe ended up being built, with the oboe's lessons applied from the 
     ~15 c off), the tube's stuck fingerings. **Next: the user's ear on `listen/wall/`**, then a rule for the
     per-note embouchure, then what the force is (candidates: the air squeezed between the closing blades,
     friction where they meet, a flow that outlives the slit).
+- 2026-12-09, **the tuning** (the user's detour, docs/woodwind/BASSOON_TUNING_HANDOFF.md; branch `bassoon-tuning`,
+  reports/woodwind/bassoon/tuning/README.md; LEDGER B-163 to B-167). The deep reed with the closed chimneys at ff.
+  The tube fitted to played pitch (bocal -13.9 mm, the provisional holes, the whisper pip; Petersen's 95 peaks
+  46.5 c rms, the replica 45.8), the lips' force, press and breath trimmed per note. **30 / 41 pass (±20 c), 2 close,
+  6 off, 3 no note; B♭1-C#4 27 / 28 (C3 +27 c)**; robust 23. D4-D5 open: no hole lever stands the register, the
+  provisional bore's inharmonicity is the limit. Behind `main_bassoon(tuned=True)` (config/woodwind/bassoon_tuned.json,
+  `design: optimized`), off. The fingers move while the reed plays (moving chimneys, `bassoon_perform.py`); slurs
+  30 / 30 whole, glides as Philharmonia's, clicks ~9 dB over. Listening files in tuning/listen/ await the ear.
 
 ## What the oboe taught, and what it means here
 
