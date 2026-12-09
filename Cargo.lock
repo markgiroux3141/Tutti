@@ -303,7 +303,15 @@ dependencies = [
  "serde_json",
  "tutti-brass",
  "tutti-deep",
+ "tutti-strings",
  "tutti-woodwind",
+]
+
+[[package]]
+name = "tutti-strings"
+version = "0.1.0"
+dependencies = [
+ "serde",
 ]
 
 [[package]]

@@ -60,7 +60,9 @@ stopping finger is but toward the fingertip instead of the fingerboard (the stic
 when the pad's force reaches the grip's limit (the skin's friction times the finger's push,
 ``pluck_release_n``) the string slips off the skin, the contact fading over ``slip_s`` (the
 slipping phase), and the finger stays off the string until it is lifted (press 0) and touches
-again.
+again. With ``Pluck.snap`` < 1 the string leaves the pad's edge part-way through the fade, the
+grip still left falling at once (Chadefaux's force falls over the slip, then the release is a
+step; docs/strings/CELLO_PLAN.md "The fingertip's snap").
 
 **The second polarization** (optional, ``vertical``: the coupling c, docs/strings/VIOLIN_PLAN.md
 "Pizzicato"): each string's motion normal to the top plate on a twin grid, its end on the
@@ -130,6 +132,66 @@ class Pluck:
     width_m: float
     slip_s: float
     angle_rad: float = 0.0  # the pull's direction from the bowing plane (the second polarization)
+    # the share of the slipping phase after which the string leaves the pad (the grip left then
+    # falls at once); 1: the contact fades to nothing
+    snap: float = 1.0
+
+
+@dataclass(frozen=True)
+class Strike:
+    """A struck stick (col legno battuto, docs/strings/CELLO_PLAN.md "Col legno"): the stick's
+    mass taking part at the contact, arriving at the string with its speed along the bowing
+    direction (``Controls.strikes``) on a contact that only pushes (the wood's Hertz contact,
+    linearized: ``k_n_m``, with ``r_n_s_m``), spread over ``width_m``; it leaves when it has
+    turned away and the contact has opened."""
+
+    mass_kg: float
+    k_n_m: float
+    r_n_s_m: float
+    width_m: float
+
+
+@dataclass(frozen=True, eq=False)
+class StruckBow:
+    """The bow striking with its stick (col legno battuto, ``struck_bow``): the bow's modes as a
+    state space stepped exactly over a sample with the contact's force held (x+ = phi x + gam f,
+    f along the strike toward the bow's own side, the contact point's travel c . x), a swing
+    about the hand at unit speed at the contact (``x_unit``); a Hertz contact of the wood on each
+    string (``hertz_k``, N / m^1.5, per string) with Hunt and Crossley's damping for a
+    ``restitution``; the strike's direction ``angle_rad`` from the bowing plane (pi / 2 normal to
+    the top: the vertical polarization, ``simulate(vertical=)``); the bow starting ``gap_s`` of its
+    speed short of the string; its contact spread over ``width_m``."""
+
+    phi: np.ndarray
+    gam: np.ndarray
+    c: np.ndarray
+    x_unit: np.ndarray
+    hertz_k: tuple[float, ...]
+    restitution: float
+    angle_rad: float
+    gap_s: float
+    width_m: float
+    # the stick sliding while it is down (normal to the top only): across the string at
+    # ``lateral_ratio`` x the strike's speed with the wood's ``friction`` on the horizontal
+    # polarization; skewed ``skew_rad`` from square, so along the string too, over the winding's
+    # turns (``ridge_pitch_m`` per string, round wires of ``ridge_wire_r_m``) under the stick's
+    # ``stick_r_m``: the contact rides up and down their crowns (x ``ridge_depth``; 0 smooth)
+    friction: Friction | None = None
+    lateral_ratio: float = 0.0
+    skew_rad: float = 0.0
+    ridge_pitch_m: tuple[float, ...] = ()
+    ridge_wire_r_m: tuple[float, ...] = ()
+    stick_r_m: float = 0.0
+    ridge_depth: float = 0.0
+
+
+def ridge_height(u_m: float, pitch_m: float, wire_r_m: float, stick_r_m: float) -> float:
+    """The stick's height over a wound string's surface (<= 0, 0 on a crown) at u along the
+    string: a cylinder of ``stick_r_m`` resting on round wires of ``wire_r_m`` every
+    ``pitch_m``."""
+    d = abs(u_m - pitch_m * round(u_m / pitch_m))
+    rr = stick_r_m + wire_r_m
+    return math.sqrt(max(rr * rr - d * d, 0.0)) - rr
 
 
 @dataclass(frozen=True)
@@ -180,13 +242,21 @@ class Body:
     """A linear system driven by the horizontal force F at the bridge's top:
     x' = A x + b F, the top's displacement w = cw . x, the sound p = cp . x + dp F (Pa at
     1 m; ``dp`` the force's direct part: modes driven at the bridge accelerate by F / m at
-    once)."""
+    once).
+
+    ``bv`` / ``cv`` (optional): the body's own answer to a vertical force (normal to the top) at
+    the bridge's top, x' = A x + b F + bv F_v, the top's vertical displacement cv . x (the
+    bridge's vertical bounce in them: the force reaches the modes only through its spring, so the
+    sound has no direct part in it). Without them a vertical polarization drives the body as
+    ``simulate(vertical=c)``'s c times the horizontal (the same modes, c^2 the admittance)."""
 
     a: np.ndarray
     b: np.ndarray
     cw: np.ndarray
     cp: np.ndarray
     dp: float = 0.0
+    bv: np.ndarray | None = None
+    cv: np.ndarray | None = None
 
 
 @dataclass
@@ -222,6 +292,9 @@ class Controls:
     # (spiccato's landing on a stronger or quieter old corner, docs/strings/VIOLIN_PLAN.md "Spiccato's
     # landing, the old corner")
     state_scale: list | None = None
+    # struck sticks (col legno battuto, ``Strike``): (sample, string, distance from the bridge m,
+    # the stick's speed m/s along the bowing direction at the string) entries
+    strikes: list | None = None
 
 
 @dataclass
@@ -314,12 +387,32 @@ def simulate(
     pluck: Pluck | None = None,
     vertical: float | None = None,
     stick: Stick | None = None,
+    engine: str = "python",
+    strike: Strike | StruckBow | None = None,
 ) -> dict[str, np.ndarray]:
     """The sound (``radiated``, Pa at 1 m), the bridge's horizontal force (``bridge_n``), the
     bow's relative slip per string (``slip``, n x strings; with a ``bow_model`` its points'
     mean) and the bow's friction force (``bow_n``); with a thermal bow, each string's mean
     contact temperature above ambient (``temperature_k``); with plucking fingers, each one's
-    force on the string (``pluck_n``, n x P) and the samples it let go at (``pluck_release``)."""
+    force on the string (``pluck_n``, n x P) and the samples it let go at (``pluck_release``);
+    with struck sticks (``strike``, ``Controls.strikes``) their force on the strings
+    (``strike_n``, n); with a struck bow (``StruckBow``) also its contact point's travel
+    (``strike_bow_m``, n, along the strike, re its start).
+    ``engine``: "python" (this loop, the reference) or "rust" (``engine_rust``, the same to
+    rounding)."""
+    if engine == "rust":
+        from tutti.strings.violin import engine_rust
+
+        if ctl.strikes:
+            raise NotImplementedError("struck sticks are in the Python reference only")
+        if vertical is not None and body.bv is not None:
+            raise NotImplementedError("the body's vertical drive is in the Python reference only")
+        return engine_rust.simulate(
+            grids, body, friction, finger, bow_width_m, ctl, probes, torsion, bow_model, pluck,
+            vertical, stick,
+        )  # fmt: skip
+    if engine != "python":
+        raise ValueError(f"engine {engine!r}: 'python' or 'rust'")
     k = 1.0 / FS_SIM
     n = ctl.bow_v_m_s.size
     nh = len(grids)  # the strings (their horizontal polarization)
@@ -341,6 +434,14 @@ def simulate(
     z1 = zoff[:-1] + 1  # each string's node 1
     z, zp, zn = np.zeros(nz), np.zeros(nz), np.zeros(nz)
     lam, beta, cw, cp = _discretize(body, k)
+    vmodes = vertical is not None and body.bv is not None
+    if vmodes:  # the body's own vertical drive (``Body.bv``): c unused
+        ev_, vec_ = np.linalg.eig(body.a)
+        beta_v = (lam - 1) / ev_ * np.linalg.solve(vec_, body.bv)
+        cwv = body.cv @ vec_
+        # the bridge's two displacements per the two forces held over a step
+        y_hh, y_hv = float(np.real(cw @ beta)), float(np.real(cw @ beta_v))
+        y_vh, y_vv = float(np.real(cwv @ beta)), float(np.real(cwv @ beta_v))
     # one stop per string (``finger`` a Finger for all, or a sequence of four)
     fingers = list(finger) if isinstance(finger, (list, tuple)) else [finger] * nh
     dp = body.dp
@@ -426,6 +527,7 @@ def simulate(
         pk_state = [0] * npk  # 0 off, 1 gripping, 2 slipping, 3 let go (until lifted)
         pk_slip = [0] * npk  # samples into the slipping phase
         slip_n = max(int(round(pluck.slip_s * FS_SIM)), 1)
+        snap_n = max(int(round(pluck.snap * slip_n)), 1)
         pk_y = np.zeros(npk)
         out_pk = np.zeros((n, npk))
         cos_a, sin_a = math.cos(pluck.angle_rad), math.sin(pluck.angle_rad)
@@ -433,6 +535,25 @@ def simulate(
         releases: list[tuple[int, int]] = []
         p_s, p_x, p_y = ctl.pluck_string, ctl.pluck_x_m, ctl.pluck_y_m
         p_p, p_r = ctl.pluck_press, ctl.pluck_release_n
+    striking = bool(ctl.strikes)
+    if striking and strike is None:
+        raise ValueError("struck sticks need a Strike")
+    st_start: dict[int, list[tuple[int, float, float]]] = {}
+    for i_, s_, x_, v_ in ctl.strikes or ():
+        st_start.setdefault(int(i_), []).append((int(s_), float(x_), float(v_)))
+    # [string, contact, the stick's y (m), its speed, touched, start, direction]
+    st_active: list[list] = []
+    out_st = np.zeros(n)
+    sbow = isinstance(strike, StruckBow)
+    if sbow:
+        sb_ca, sb_sa = math.cos(strike.angle_rad), math.sin(strike.angle_rad)
+        if abs(sb_sa) > 1e-12 and not vert:
+            raise ValueError("a struck bow off the bowing plane needs the vertical polarization")
+        sb_pols = ((0, sb_ca), (nh, sb_sa)) if vert else ((0, 1.0),)
+        sb_cg = float(strike.c @ strike.gam)  # the bow's travel per newton over a step
+        out_sb = np.zeros(n)
+        sb_slide = strike.friction is not None and abs(sb_sa) > 0.999
+        sb_ridges = strike.ridge_depth > 0.0 and abs(strike.skew_rad) > 0.0
     scales: dict[int, list[tuple[int, float]]] = {}
     for i_, s_, f_ in ctl.state_scale or ():
         scales.setdefault(int(i_), []).append((int(s_), float(f_)))
@@ -704,14 +825,145 @@ def simulate(
                     releases.append((i, m))
                 elif pk_state[m] == 2:
                     pk_slip[m] += 1
-                    if pk_slip[m] >= slip_n:
+                    if pk_slip[m] >= snap_n:
                         pk_state[m] = 3
+        # the struck sticks (after the fingers): the stick's place y and speed v (its own
+        # leapfrog: y at this step, v half a step behind) on a contact that only pushes
+        if striking and sbow:
+            for s_, x_, v_ in st_start.get(i, ()):
+                c_ = _place(_Contact(), grids[s_], x_, strike.width_m, 0.0)
+                sl = [slice(zoff[s_ + o] + 1 + c_.i0, zoff[s_ + o] + 1 + c_.i1) for o, _ in sb_pols]
+                side = 1.0 if v_ >= 0.0 else -1.0
+                u0 = side * sum(
+                    sh * hk[s_] * float(c_.j @ z[z_])
+                    for (_, sh), z_ in zip(sb_pols, sl, strict=True)
+                )
+                va = abs(v_)
+                # [string, contact, slices, side, bow state, the travel's origin, speed, the
+                # overlap a step and two steps back, touched, start]
+                y0_ = u0 - va * strike.gap_s
+                # the slide's state: the place along the string, stuck, the last slip
+                st_active.append(
+                    [s_, c_, sl, side, va * strike.x_unit, y0_, va, -1.0, -1.0, False, i, 0.0,
+                     False, 0.0]
+                )  # fmt: skip
+            keep = []
+            for st in st_active:
+                s_, c_, sl, side, xb, y0_, va, d_prev, d_pp, touched, i_on, u_ax, s_stuck, s_dv = st
+                gg = bk[s_] * c_.jj
+                phis = [hk[s_] * float(c_.j @ zn[z_]) for z_ in sl]
+                u_free = side * sum(sh * ph for (_, sh), ph in zip(sb_pols, phis, strict=True))
+                xf = strike.phi @ xb
+                y_free = y0_ + float(strike.c @ xf)
+                d_free = y_free - u_free  # the overlap with no force
+                if sb_ridges:  # the stick over the winding's turns, sliding along the string
+                    u_ax += strike.lateral_ratio * va * math.sin(strike.skew_rad) * k
+                    d_free += strike.ridge_depth * ridge_height(
+                        u_ax, strike.ridge_pitch_m[s_], strike.ridge_wire_r_m[s_], strike.stick_r_m
+                    )
+                pf = 0.0
+                d_new = d_free
+                if d_free > 0.0:
+                    kh = strike.hertz_k[s_]
+                    hc_lam = 1.5 * (1.0 - strike.restitution) / max(va, 1e-3)
+                    cc = gg + sb_cg
+                    d_back = max(d_pp, 0.0)
+
+                    # Hunt and Crossley's damping on the overlap's rate, centred (d+ - d-) / 2k
+                    # as the strings' scheme asks (a one-sided rate drove them unstable)
+                    def hertz(d, kh=kh, hc=hc_lam, d0=d_back):
+                        return max(kh * d**1.5 * (1.0 + hc * (d - d0) * FS_SIM / 2), 0.0)
+
+                    lo, hi = 0.0, d_free  # (d_free - d) / cc = hertz(d): one root, bisected
+                    for _ in range(60):
+                        mid = 0.5 * (lo + hi)
+                        if (d_free - mid) / cc > hertz(mid):
+                            lo = mid
+                        else:
+                            hi = mid
+                    d_new = 0.5 * (lo + hi)
+                    pf = (d_free - d_new) / cc
+                if pf > 0.0:
+                    touched = True
+                    for (_, sh), z_ in zip(sb_pols, sl, strict=True):
+                        zn[z_] += ((gg * side * sh * pf) / c_.jj) * c_.j
+                    xb = xf - strike.gam * pf
+                else:
+                    xb = xf
+                if sb_slide and pf > 0.0:  # the wood's friction across the string
+                    zh = slice(zoff[s_] + 1 + c_.i0, zoff[s_] + 1 + c_.i1)
+                    v_h = hk[s_] * float(c_.j @ (zn[zh] - zp[zh])) / k2
+                    comp_h = bk[s_] * c_.jj / k2
+                    vb_ = strike.lateral_ratio * va
+                    f_t, s_dv, s_stuck = friction_force(
+                        v_h - vb_, comp_h, pf, strike.friction, s_dv, s_stuck
+                    )
+                    zn[zh] += (bk[s_] * f_t) * c_.j
+                elif sb_slide:
+                    s_stuck, s_dv = False, 0.0
+                out_st[i] += pf
+                out_sb[i] = float(strike.c @ xb)
+                # the bow gone: having touched, off the string and moving away, or a second
+                away = touched and pf == 0.0 and d_new < d_prev and d_new < -2e-4
+                if not away and i - i_on < FS_SIM:
+                    keep.append(
+                        [s_, c_, sl, side, xb, y0_, va, d_new, d_prev, touched, i_on, u_ax,
+                         s_stuck, s_dv]
+                    )  # fmt: skip
+            st_active = keep
+        elif striking:
+            for s_, x_, v_ in st_start.get(i, ()):
+                c_ = _place(_Contact(), grids[s_], x_, strike.width_m, 0.0)
+                zs = slice(zoff[s_] + 1 + c_.i0, zoff[s_] + 1 + c_.i1)
+                side = 1.0 if v_ >= 0.0 else -1.0
+                st_active.append([s_, c_, hk[s_] * float(c_.j @ z[zs]), v_, False, i, side])
+            keep = []
+            for s_, c_, y_s, v_s, touched, i_on, side in st_active:
+                zs = slice(zoff[s_] + 1 + c_.i0, zoff[s_] + 1 + c_.i1)
+                gg = bk[s_] * c_.jj
+                phi_free = hk[s_] * float(c_.j @ zn[zs])
+                phi_m = hk[s_] * float(c_.j @ zp[zs])
+                kk, r = strike.k_n_m, strike.r_n_s_m
+                num = phi_free + gg * kk * (y_s - phi_m / 2) + gg * r * (v_s + phi_m / k2)
+                phi_n = num / (1 + gg * kk / 2 + gg * r / k2)
+                f = (phi_n - phi_free) / gg if gg > 0 else 0.0
+                if f * side > 0.0:
+                    zn[zs] += ((phi_n - phi_free) / c_.jj) * c_.j
+                    touched = True
+                else:
+                    f = 0.0
+                out_st[i] += f
+                v_s -= f / strike.mass_kg * k
+                y_s += v_s * k
+                if not (touched and f == 0.0 and v_s * side < 0.0) and i - i_on < FS_SIM:
+                    keep.append([s_, c_, y_s, v_s, touched, i_on, side])
+            st_active = keep
         # the strings' pull on the bridge and the bridge's step together: w+ = w_free +
         # y0 F, F = sum T (u_1+ - w+) / h (the end springs implicit)
         q *= lam
         w_free = float(np.real(cw @ q))
         u1 = zn[z1]
-        if vert:
+        if vmodes:
+            # the two polarizations' pulls, the bridge's horizontal and vertical steps together:
+            # w+ = w_free + Y F, F = P - K w+  ->  (I + Y K) w+ = w_free + Y P
+            p_h = float(t_h[:nh] @ u1[:nh])
+            p_v = float(t_h[nh:] @ u1[nh:])
+            k_h = float(t_h[:nh].sum())
+            k_v = float(t_h[nh:].sum())
+            wv_free = float(np.real(cwv @ q))
+            m11, m12 = 1.0 + y_hh * k_h, y_hv * k_v
+            m21, m22 = y_vh * k_h, 1.0 + y_vv * k_v
+            r1 = w_free + y_hh * p_h + y_hv * p_v
+            r2 = wv_free + y_vh * p_h + y_vv * p_v
+            det = m11 * m22 - m12 * m21
+            w_next = (r1 * m22 - m12 * r2) / det
+            wv_next = (m11 * r2 - m21 * r1) / det
+            f_br = p_h - k_h * w_next
+            f_v = p_v - k_v * wv_next
+            q += beta * f_br + beta_v * f_v
+            zn[zw[:nh]] = w_next
+            zn[zw[nh:]] = wv_next
+        elif vert:
             # the vertical twins' ends at c w; the body driven by F_h + c F_v
             pull = float(ct_h @ u1)
             w_next = (w_free + y0 * pull) / (1 + y0 * k_end_c)
@@ -745,6 +997,10 @@ def simulate(
         out["hair_v_m_s"] = out_hair
     if st_on:
         out["stick"] = out_stick
+    if striking:
+        out["strike_n"] = out_st
+        if sbow:
+            out["strike_bow_m"] = out_sb
     if plucking:
         out["pluck_n"] = out_pk
         out["pluck_release"] = np.array(releases, dtype=int).reshape(-1, 2)

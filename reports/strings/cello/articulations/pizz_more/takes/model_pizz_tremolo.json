@@ -1,0 +1,181 @@
+{
+ "take": "take",
+ "seconds": 9.533333333333333,
+ "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+ "spl_db_rms": 84.14530010025817,
+ "spl_db_peak": 96.12276387002672,
+ "spl_db_0p4s_max": 85.58730375003167,
+ "spl_db_0p4s_median": 84.82399172072284,
+ "peak_dbfs_dry": -3.87723612997328,
+ "peak_dbfs_plate": -3.8860983228810966,
+ "bars": [
+  1,
+  99
+ ],
+ "tempo_bpm": 72,
+ "seed": 7,
+ "helmholtz_share": 0.0,
+ "settled_90ms_share": 0.0,
+ "settled_10ms_share": 0.0,
+ "finger_k_n_m": 50000.0,
+ "instrument": "cello",
+ "rubato": 0.0,
+ "swell_vel": 0.0,
+ "bow_change_dip_db": [
+  -10.37,
+  -10.78,
+  -12.45,
+  -6.89
+ ],
+ "tremolo": [
+  [
+   0.4,
+   2.066666666666667,
+   null
+  ],
+  [
+   2.066666666666667,
+   3.7333333333333334,
+   null
+  ],
+  [
+   3.7333333333333334,
+   5.4,
+   null
+  ],
+  [
+   5.4,
+   7.066666666666667,
+   null
+  ],
+  [
+   7.066666666666667,
+   8.733333333333334,
+   null
+  ]
+ ],
+ "trills": [],
+ "vibrato_rules": {
+  "style": "urmp_cellists",
+  "depth": 1.0,
+  "level_c": 14.137372402503916,
+  "stopped_open": [
+   [
+    0.4,
+    "sul_C"
+   ],
+   [
+    2.067,
+    "sul_G"
+   ],
+   [
+    3.733,
+    "sul_D"
+   ],
+   [
+    5.4,
+    "sul_G"
+   ],
+   [
+    7.067,
+    "sul_C"
+   ]
+  ]
+ },
+ "fingering": null,
+ "bow_dirs": null,
+ "divided_slurs": [],
+ "slides_started": {},
+ "slides": [],
+ "slide_marks": {},
+ "notes": [
+  {
+   "bar": 1,
+   "beat": 0.0,
+   "midi": 43,
+   "string": "C",
+   "finger": 4,
+   "stroke": 0,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 1,
+   "beat": 2.0,
+   "midi": 50,
+   "string": "G",
+   "finger": 4,
+   "stroke": 1,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 2,
+   "beat": 0.0,
+   "midi": 57,
+   "string": "D",
+   "finger": 4,
+   "stroke": 2,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 2,
+   "beat": 2.0,
+   "midi": 50,
+   "string": "G",
+   "finger": 4,
+   "stroke": 3,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 3,
+   "beat": 0.0,
+   "midi": 43,
+   "string": "C",
+   "finger": 4,
+   "stroke": 4,
+   "motion": "tremolo",
+   "settle_s": NaN
+  }
+ ],
+ "note_times": [
+  {
+   "t": 0.4,
+   "end": 2.066666666666667,
+   "midi": 43,
+   "bar": 1,
+   "string": "C"
+  },
+  {
+   "t": 2.066666666666667,
+   "end": 3.7333333333333334,
+   "midi": 50,
+   "bar": 1,
+   "string": "G"
+  },
+  {
+   "t": 3.7333333333333334,
+   "end": 5.4,
+   "midi": 57,
+   "bar": 2,
+   "string": "D"
+  },
+  {
+   "t": 5.4,
+   "end": 7.066666666666667,
+   "midi": 50,
+   "bar": 2,
+   "string": "G"
+  },
+  {
+   "t": 7.066666666666667,
+   "end": 8.733333333333334,
+   "midi": 43,
+   "bar": 3,
+   "string": "C"
+  }
+ ],
+ "section_spl_db": {}
+}

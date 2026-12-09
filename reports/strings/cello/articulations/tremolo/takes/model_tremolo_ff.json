@@ -1,0 +1,254 @@
+{
+ "take": "take",
+ "seconds": 14.533333333333333,
+ "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+ "spl_db_rms": 74.97134601911037,
+ "spl_db_peak": 89.45644896659219,
+ "spl_db_0p4s_max": 78.51170400723989,
+ "spl_db_0p4s_median": 74.66580918792857,
+ "peak_dbfs_dry": -10.543551033407805,
+ "peak_dbfs_plate": -10.776657801372698,
+ "bars": [
+  1,
+  99
+ ],
+ "tempo_bpm": 72,
+ "seed": 7,
+ "helmholtz_share": 0.0,
+ "settled_90ms_share": 0.0,
+ "settled_10ms_share": 0.0,
+ "finger_k_n_m": 50000.0,
+ "instrument": "cello",
+ "rubato": 0.0,
+ "swell_vel": 0.0,
+ "bow_change_dip_db": [
+  -6.39,
+  -4.49,
+  -6.9,
+  -5.3,
+  -6.57,
+  -7.14,
+  -9.51
+ ],
+ "tremolo": [
+  [
+   0.4,
+   2.066666666666667,
+   null
+  ],
+  [
+   2.066666666666667,
+   3.7333333333333334,
+   null
+  ],
+  [
+   3.7333333333333334,
+   5.4,
+   null
+  ],
+  [
+   5.4,
+   7.066666666666667,
+   null
+  ],
+  [
+   7.066666666666667,
+   8.733333333333334,
+   null
+  ],
+  [
+   8.733333333333334,
+   10.4,
+   null
+  ],
+  [
+   10.4,
+   12.066666666666666,
+   null
+  ],
+  [
+   12.066666666666666,
+   13.733333333333333,
+   null
+  ]
+ ],
+ "trills": [],
+ "vibrato_rules": {
+  "style": "urmp_cellists",
+  "depth": 1.0,
+  "level_c": 14.137372402503916,
+  "stopped_open": [
+   [
+    0.4,
+    "sul_C"
+   ],
+   [
+    2.067,
+    "sul_G"
+   ],
+   [
+    3.733,
+    "sul_D"
+   ],
+   [
+    8.733,
+    "sul_D"
+   ],
+   [
+    10.4,
+    "sul_G"
+   ],
+   [
+    12.067,
+    "sul_C"
+   ]
+  ]
+ },
+ "fingering": null,
+ "bow_dirs": null,
+ "divided_slurs": [],
+ "slides_started": {},
+ "slides": [],
+ "slide_marks": {},
+ "notes": [
+  {
+   "bar": 1,
+   "beat": 0.0,
+   "midi": 43,
+   "string": "C",
+   "finger": 4,
+   "stroke": 0,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 1,
+   "beat": 2.0,
+   "midi": 50,
+   "string": "G",
+   "finger": 4,
+   "stroke": 1,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 2,
+   "beat": 0.0,
+   "midi": 57,
+   "string": "D",
+   "finger": 4,
+   "stroke": 2,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 2,
+   "beat": 2.0,
+   "midi": 64,
+   "string": "A",
+   "finger": 4,
+   "stroke": 3,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 3,
+   "beat": 0.0,
+   "midi": 62,
+   "string": "A",
+   "finger": 2,
+   "stroke": 4,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 3,
+   "beat": 2.0,
+   "midi": 57,
+   "string": "D",
+   "finger": 4,
+   "stroke": 5,
+   "motion": "tremolo",
+   "settle_s": 1.64
+  },
+  {
+   "bar": 4,
+   "beat": 0.0,
+   "midi": 50,
+   "string": "G",
+   "finger": 4,
+   "stroke": 6,
+   "motion": "tremolo",
+   "settle_s": NaN
+  },
+  {
+   "bar": 4,
+   "beat": 2.0,
+   "midi": 43,
+   "string": "C",
+   "finger": 4,
+   "stroke": 7,
+   "motion": "tremolo",
+   "settle_s": NaN
+  }
+ ],
+ "note_times": [
+  {
+   "t": 0.4,
+   "end": 2.066666666666667,
+   "midi": 43,
+   "bar": 1,
+   "string": "C"
+  },
+  {
+   "t": 2.066666666666667,
+   "end": 3.7333333333333334,
+   "midi": 50,
+   "bar": 1,
+   "string": "G"
+  },
+  {
+   "t": 3.7333333333333334,
+   "end": 5.4,
+   "midi": 57,
+   "bar": 2,
+   "string": "D"
+  },
+  {
+   "t": 5.4,
+   "end": 7.066666666666667,
+   "midi": 64,
+   "bar": 2,
+   "string": "A"
+  },
+  {
+   "t": 7.066666666666667,
+   "end": 8.733333333333334,
+   "midi": 62,
+   "bar": 3,
+   "string": "A"
+  },
+  {
+   "t": 8.733333333333334,
+   "end": 10.4,
+   "midi": 57,
+   "bar": 3,
+   "string": "D"
+  },
+  {
+   "t": 10.4,
+   "end": 12.066666666666666,
+   "midi": 50,
+   "bar": 4,
+   "string": "G"
+  },
+  {
+   "t": 12.066666666666666,
+   "end": 13.733333333333333,
+   "midi": 43,
+   "bar": 4,
+   "string": "C"
+  }
+ ],
+ "section_spl_db": {}
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "kind": "gliss",
+  "name": "model_gliss",
+  "what": "each bow's two notes joined by a glissando",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "50G:helmholtz",
+   "57G:helmholtz",
+   "53D:helmholtz",
+   "62D:helmholtz",
+   "60D:helmholtz",
+   "55D:helmholtz",
+   "52G:helmholtz",
+   "48G:helmholtz",
+   "45G:helmholtz",
+   "52G:helmholtz"
+  ]
+ },
+ {
+  "kind": "gliss",
+  "name": "model_plain",
+  "what": "the same, no glissando",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "50G:helmholtz",
+   "57D:helmholtz",
+   "53D:helmholtz",
+   "62A:helmholtz",
+   "60A:helmholtz",
+   "55D:helmholtz",
+   "52D:helmholtz",
+   "48G:helmholtz",
+   "45G:helmholtz",
+   "52D:helmholtz"
+  ]
+ }
+]

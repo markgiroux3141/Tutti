@@ -46,6 +46,7 @@ from tutti.strings.violin.engine import FS_SIM, Controls
 from tutti.woodwind.air import Event
 
 OPEN_MIDI = (55, 62, 69, 76)  # G3 D4 A4 E5
+STRING_NAMES = "GDAE"  # the score's string indications (``sul:G``), low to high
 N_FINGERS = 4
 
 # -- the left hand: provisional, model knowledge (the woodwind fingers' order of magnitude,
@@ -175,8 +176,27 @@ PIZZ_DAMP_TOUCH_S = 0.01
 # the right hand (sessions 8-11).
 LH_PIZZ_FINGER = 4
 LH_PIZZ_FORCE = 0.6
+# A pizzicato glissando (``gliss`` in a pizzicato span: the next note reached by the expressive
+# slide, ``SLIDE_*``) is plucked once: the finger slides on along the ringing string, pressed
+# down (PIZZ_GLISS_PRESS; the bowed slide's eased SLIDE_PRESS damps a string no bow sustains: the
+# plucked note died in the slide, leaving the open string's sympathetic ring).
+PIZZ_GLISS_PRESS = 1.0
+# Pizzicato tremolo (a pizzicato note marked ``trem``: CELLO_PLAN.md "Pizzicato tremolo and
+# glissando"): the note plucked again and again by two fingers in turn (the second in the left
+# hand's slot, free in a right-hand span), an unmeasured one at PIZZ_TREMOLO_RATE plucks a second:
+# Moelants 2004's medium rate for string players' tremolos and trills (ICMPC8; 6.4 / 9.3 / 12.1
+# slow / medium / fast); no recording of a plucked one at the cello (provisional).
+PIZZ_TREMOLO_RATE = 9.3
 LH_PULL_OFF = True
 LH_PULL_MIN_SEMITONES = 2
+# Col legno battuto (``battuto``: the score's "col legno battuto" spans; docs/strings/CELLO_PLAN.md
+# "Col legno"): the bow leaves the string and its stick strikes each note at BATTUTO_X_M from the
+# bridge (provisional: the bow's ordinary place), at BATTUTO_SPEED by the note's velocity
+# ((velocity, m/s) pairs, linear between: the stick's speed along the bowing direction, which
+# carries its sideways share of a mostly downward strike; fitted to the level), the left hand as
+# in pizzicato, the note left to ring (``engine.Strike``).
+BATTUTO_X_M = 0.03
+BATTUTO_SPEED = ((0.2, 0.1), (0.5, 0.3), (0.8, 0.6))
 
 # -- double stops and chords (``chords``; docs/strings/VIOLIN_PLAN.md "Double stops and chords"). A chord's
 # notes on adjacent strings in one hand position (``chord_places``: an open string at any position;
@@ -245,6 +265,11 @@ TREMOLO_ACCEL_REF_VEL = 0.5
 # A tremolo pressed harder for its speed, as Guettler's attack asks of a fast-reversing bow; the
 # stroke near the tip isn't modelled (the bow's contact sits at the stick's middle).
 TREMOLO_FORCE = 3.0
+# Each tremolo reversal as a legato bow change's force dip (``CHANGE_FORCE`` at the turn, the
+# full force at the stroke's peak speed, as |sin|): off on the violin (its fit is without it); the
+# cello's study (docs/strings/CELLO_PLAN.md "Tremolo"), the force held through the slow turns
+# being the scratch's suspect
+TREMOLO_TURN_DIP = False
 # The tremolo's beta over the map's (docs/strings/VIOLIN_PLAN.md "The tremolo's darker tone")
 TREMOLO_BETA = 1.0
 # A trill's rate (notes a second, two per cycle): the Philharmonia violinist's major trills
@@ -299,6 +324,14 @@ REST_TURN_ATTACK = False
 # (``_bow_length``; provisional: the player's beta change, ``beta.ramp``'s 0.05 s). 0: the bow's
 # place stepped with the speaking length (sessions 1-17).
 BOW_X_GLIDE_S = 0.05
+# The bow's force on a stopped string: None, the map's force on every stop (the violinists' map
+# keeps beta, a share of the speaking length, so their window's share stays put); or a function
+# of (the speaking length (n,), the force (n,)) giving a factor (n,): the cellist's, who keeps a
+# distance from the bridge (``cello._stop_force``).
+STOP_FORCE = None
+# The attack's acceleration per string: None, ``attack_accel``'s on every string (the violin's); or
+# a factor per string index (the cellist's, ``cello.ATTACK_STRING``).
+ATTACK_STRING = None
 # The score's dynamic held through a rest while the bow is still on the string
 # (``_dynamic_ratios``).
 # False: the ratios fell to pp's at a note's end (sessions 9-17).
@@ -726,6 +759,7 @@ def perform(
     position: int = 1,
     pizz: list[tuple[float, float]] | None = None,
     lh_pizz: list[tuple[float, float]] | None = None,
+    battuto: list[tuple[float, float]] | None = None,
     tensions_n: tuple[float, ...] | None = None,
     pad_k_n_m: float = 1.5e3,
     dynamic: np.ndarray | None = None,
@@ -758,7 +792,7 @@ def perform(
     plucked (the module's docstring), by the left hand where ``lh_pizz`` spans it (an open
     string, or a stopped one as a pull-off; ``LH_PIZZ_*``, ``LH_PULL_*``); ``tensions_n`` (each
     string's) and ``pad_k_n_m`` (the fingertip pad's stiffness) time the pull so the string lets
-    go at the note's time.
+    go at the note's time. ``battuto``: the score's col legno battuto spans (``BATTUTO_*``).
     ``dynamic``: a velocity per sample (the score's hairpins through each note, a swell): while
     a note sounds, its bow speed, force and beta follow it through ``dynamics`` relative to the
     velocity the note started with (a crescendo within a note; without it each note holds the
@@ -808,6 +842,7 @@ def perform(
     plan = Plan([])
     spicc: list[tuple[float, float, float, int]] = []  # the spiccato notes (``bounced_bow``)
     ric: list[tuple[float, float, float, int]] = []  # the ricochet notes (``ricochet_bow``)
+    strikes: list[tuple[int, int, float, float]] = []  # col legno battuto (``Controls.strikes``)
     # plucking fingers: 0 the right hand's plucking finger, 1 its damping touch, 2 the left
     # hand's plucking finger
     pk_string = [_Track(n, -1) for _ in range(3)]
@@ -821,18 +856,19 @@ def perform(
         return bool(spans) and any(a - 1e-6 <= t < b - 1e-6 for a, b in spans)
 
     def is_pizz(t: float) -> bool:
-        return within(t, pizz) or within(t, lh_pizz)
+        return within(t, pizz) or within(t, lh_pizz) or within(t, battuto)
 
-    def pluck(t: float, p: Place, vel: float) -> None:
+    def pluck(t: float, p: Place, vel: float, second: bool = False) -> None:
         """A finger plucks ``p``'s string so it lets go at ``t``: the right hand's over the
         fingerboard's end, or in a left-hand span the left hand's fourth finger at its place in
-        the hand's frame (an open string, or a stopped one as a pull-off)."""
+        the hand's frame (an open string, or a stopped one as a pull-off). ``second``: the right
+        hand's second finger (a pizzicato tremolo's every other pluck, in slot 2)."""
         off = p.position + TETRA[LH_PIZZ_FINGER]
         if p.finger:  # a pull-off: the fourth finger above the stopping one
             off = max(off, p.offset + LH_PULL_MIN_SEMITONES)
         pull_off = LH_PULL_OFF and 0 < p.finger < LH_PIZZ_FINGER
         left = within(t, lh_pizz) and (p.finger == 0 or pull_off)
-        slot = 2 if left else 0
+        slot = 2 if left or second else 0
         f_rel = pizz_force(vel) * (LH_PIZZ_FORCE if left else 1.0)
         length = x_of(p) if p.finger else lengths_m[p.string]
         if left:
@@ -882,7 +918,8 @@ def perform(
         else:
             x = stop_m(lengths_m[p.string], p.offset)
             if p.offset:  # the stop's compliance: placed nearer the bridge by ear
-                x -= stop_corr[p.string]
+                # per string, or per (string, offset) where the shift depends on the pitch
+                x -= stop_corr(p.string, p.offset) if callable(stop_corr) else stop_corr[p.string]
         return x * 2.0 ** (-note_cents["c"] / 1200) if playing else x
 
     finger_at: list[tuple[int, float, bool]] = [(-1, 0.0, False)] * n_slots  # string, x, down
@@ -913,6 +950,7 @@ def perform(
         return t + d + dur
 
     touching: set[int] = set()  # fingers resting lightly (a harmonic's touch), not stopping
+    slide_press = [SLIDE_PRESS]  # an expressive slide's press (a pizzicato glissando's: full)
 
     def put(
         t: float,
@@ -932,7 +970,7 @@ def perform(
         d, dur = timing(k, True)
         if shift and down and s0 == s and slide_s is not None:
             # an expressive slide: eased, the whole way as a raised cosine, pressed at the end
-            f_press[k].ramp(t, 0.15 * slide_s, SLIDE_PRESS)
+            f_press[k].ramp(t, 0.15 * slide_s, slide_press[0])
             f_x[k].ramp(t, slide_s, x)
             f_press[k].ramp(t + 0.9 * slide_s, 0.1 * slide_s, 1.0, "press")
         elif shift and down and s0 == s:
@@ -1058,18 +1096,29 @@ def perform(
                         break
         guiding = {j for k, j in guides.items() if j != k}
         strings = {p.string for p in places}
+        open_ref = next((p for p in places if not p.finger), None)  # an open string in the chord
         for k in range(n_slots):
             if k not in used:
                 if k not in guiding:
                     lift(t, k, gentle=finger_at[k][0] not in strings)
                 continue
             p = used[k]
-            # the lowest's placement error carried by the others (tuned to it); over an open
-            # string there is none to follow
-            x = x_of(p, lo.finger > 0)
-            if p is not lo:
-                iv = (OPEN_MIDI[p.string] + p.offset - m_lo) % 12
-                x *= 2.0 ** (-JUST_CENTS[iv] / 1200)
+            if lo.finger > 0 and open_ref is not None:
+                # a stopped note under (or beside) an open string: tuned pure to it by ear, no
+                # placement error (an open string can't follow; the cello's F3 / A3 was 24 c wide
+                # with the upper notes tuned to the lowest: docs/strings/CELLO_PLAN.md "Double
+                # stops and chords")
+                x = x_of(p, False)
+                d = OPEN_MIDI[open_ref.string] - (OPEN_MIDI[p.string] + p.offset)
+                iv = abs(d) % 12
+                x *= 2.0 ** ((JUST_CENTS[iv] if d > 0 else -JUST_CENTS[iv]) / 1200)
+            else:
+                # the lowest's placement error carried by the others (tuned to it); over an open
+                # string there is none to follow
+                x = x_of(p, lo.finger > 0)
+                if p is not lo:
+                    iv = (OPEN_MIDI[p.string] + p.offset - m_lo) % 12
+                    x *= 2.0 ** (-JUST_CENTS[iv] / 1200)
             g = guides.get(k)
             if g == k:
                 put(t, k, p.string, x, abs(finger_at[k][1] - x) >= 2e-3)
@@ -1163,7 +1212,7 @@ def perform(
         i0 = min(max(int(round(t_still * FS_SIM)), 0), a.size)
         ia = min(max(int(round(t_arrive * FS_SIM)), 0), a.size)
         a[i0:ia] = 0.0
-        tau = np.arange(a.size - ia) / FS_SIM
+        tau = np.maximum(np.arange(a.size - ia) / FS_SIM - VIBRATO_HOLD_S, 0.0)
         a[ia:] = 1.0 - (1.0 - VIBRATO_ARRIVE) * np.exp(-tau / VIBRATO_GROW_S)
         if t_end is not None and t_end - t_arrive > 2 * VIBRATO_END_S:
             j0 = int(round((t_end - VIBRATO_END_S) * FS_SIM))
@@ -1257,6 +1306,12 @@ def perform(
         be = max(be * factor**BETA_PER_SPEED, BETA_RANGE[0])
         cross = 1e-3 if ideal else CROSS_S
         acc = attack_accel(vel)
+        if ATTACK_STRING is not None:
+            # a bow between two strings (a double stop's tilt, ``s_lo + 0.5``): the more
+            # demanding string's (the smaller) factor
+            lo_s = int(math.floor(string))
+            hi_s = min(int(math.ceil(string)), len(ATTACK_STRING) - 1)
+            acc *= min(ATTACK_STRING[lo_s], ATTACK_STRING[hi_s])
         kinds, t_end = articulation_at(t)
         if kinds & {"harmonic", "artificial"}:
             fo, sp = fo * HARMONIC_FORCE, sp * HARMONIC_SPEED
@@ -1440,7 +1495,7 @@ def perform(
             only = only_string
             for k in articulation_at(e.t_s)[0]:  # the score's string indication (``sul_G``)
                 if k.startswith("sul_"):
-                    only = "GDAE".index(k[4])
+                    only = STRING_NAMES.index(k[4])
             p = planned.get((round(e.t_s, 6), e.midi))
             if p is not None:
                 pass  # the planned fingering's place (``fingering``)
@@ -1453,16 +1508,52 @@ def perform(
             state["base"] = p.position
             new_note(e.t_s, p)
             if is_pizz(e.t_s):
+                # a pizzicato glissando (a slide into a plucked note from the plucked note before
+                # it on its string: the score's ``gliss``): the finger slides on, no new pluck
+                gliss_in = (
+                    state.get("pizz")
+                    and not state.get("battuto")
+                    and round(e.t_s, 6) in slide_at
+                    and prev is not None
+                    and prev.string == p.string
+                )
                 # the left hand lands ahead of the pluck; the bow (if on the string) lifts
                 t_pre = max(e.t_s - PIZZ_STICK_S, 0.0)
-                left_hand(t_pre, p, prev)
+                if gliss_in:
+                    held_on = last_on["t"]
+                    last_on["t"] = state["pizz_t"]  # the slide's lead within the plucked note
+                    slide_press[0] = PIZZ_GLISS_PRESS
+                    left_hand(e.t_s, p, prev)
+                    slide_press[0] = SLIDE_PRESS
+                    last_on["t"] = held_on
+                else:
+                    left_hand(t_pre, p, prev)
                 i_pre = min(int(round(t_pre * FS_SIM)), n - 1)
                 if sounding or np.any(force.a[i_pre:] > 0.0):  # still on (or lifting): off
                     speed.ramp(t_pre, STOP_S / 2, 0.0)
                     force.ramp(t_pre, LIFT_S, 0.0)
                 sounding = False
-                pluck(e.t_s, p, e.vel)
+                if within(e.t_s, battuto):  # the stick strikes; the note rings on
+                    xs, vs = zip(*BATTUTO_SPEED, strict=True)
+                    v_st = float(np.interp(e.vel, xs, vs))
+                    length = x_of(p) if p.finger else lengths_m[p.string]
+                    x_st = min(BATTUTO_X_M, 0.6 * length)
+                    strikes.append((int(round(e.t_s * FS_SIM)), p.string, x_st, v_st))
+                    state["battuto"] = True
+                elif gliss_in:
+                    pass  # the string rings on under the sliding finger
+                else:
+                    pluck(e.t_s, p, e.vel)
+                    state["battuto"] = False
+                    for a, b, rate in tremolo or ():  # a pizzicato tremolo: plucked again
+                        if abs(a - e.t_s) < 1e-6 and not within(e.t_s, lh_pizz):
+                            dt = 1.0 / (PIZZ_TREMOLO_RATE if rate is None else rate)
+                            k = 1
+                            while a + k * dt < b - 0.5 * dt:
+                                pluck(a + k * dt, p, e.vel, second=k % 2 == 1)
+                                k += 1
                 state["pizz"] = True
+                state["pizz_t"] = e.t_s
                 plan.notes.append((e.t_s, e.midi, p, False))
                 state["place"] = p
                 continue
@@ -1517,6 +1608,8 @@ def perform(
                 bow_to(e.t_s, vel_of[held[-1]], p.string, legato=True)
                 speaking.set_from(e.t_s, x_of(p) if p.finger else lengths_m[p.string])
                 state["place"] = p
+            elif state.get("pizz") and state.get("battuto"):
+                state["place"] = None  # a struck note rings until the hand moves on
             elif state.get("pizz") and state["place"] is not None:
                 damp(e.t_s, state["place"])
                 for k in range(N_FINGERS):
@@ -1530,6 +1623,8 @@ def perform(
                 sounding = False
                 state["place"] = None
     for t0, t1, rate in tremolo or ():
+        if is_pizz(t0):  # plucked (above)
+            continue
         bowed_tremolo(speed.a, force.a, vel_track.a, t0, t1, rate)
         if TREMOLO_BETA != 1.0:  # the tremolo's place, farther from the bridge (or nearer)
             i0, i1 = int(round(t0 * FS_SIM)), min(int(round(t1 * FS_SIM)), n)
@@ -1548,6 +1643,8 @@ def perform(
     share = share * share * (3 - 2 * share)
     bow_speed = speed.a
     bow_f = force.a
+    if STOP_FORCE is not None:
+        bow_f = bow_f * STOP_FORCE(speaking.a, force.a)
     x_bow = beta.a * _bow_length(speaking.a, force.a)
     if dynamic is not None:
         rs, rf, rb = _dynamic_ratios(np.asarray(dynamic, dtype=float)[:n], vel_track.a)
@@ -1656,6 +1753,8 @@ def perform(
         ctl.pluck_y_m = np.stack([tr.a for tr in pk_y], axis=1)
         ctl.pluck_press = np.stack([tr.a for tr in pk_press], axis=1)
         ctl.pluck_release_n = np.stack([tr.a for tr in pk_release], axis=1)
+    if strikes:
+        ctl.strikes = strikes
     plan.slides = dict(slid)
     return ctl, plan
 
@@ -1702,6 +1801,9 @@ def bowed_tremolo(
     speed[j0:i1] = sign * peak * np.sin(math.pi * r * tau)
     if TREMOLO_FORCE != 1.0:
         force[j0:i1] *= TREMOLO_FORCE
+    if TREMOLO_TURN_DIP:  # each reversal a bow change: the force down to CHANGE_FORCE at the turn
+        s = np.abs(np.sin(math.pi * r * tau))
+        force[j0:i1] *= CHANGE_FORCE + (1.0 - CHANGE_FORCE) * s
     rest = speed[i1 : i1 + int(0.1 * FS_SIM)]
     z = np.flatnonzero(np.abs(rest) <= 1e-12)
     if z.size:
@@ -2157,6 +2259,9 @@ VIBRATO_ONSET_S = 0.3
 # them): provisional.
 VIBRATO_ARRIVE = 0.55
 VIBRATO_GROW_S = 0.12
+# the depth held at VIBRATO_ARRIVE this long from the arrival before it grows (0: Elman's; the
+# cellists hold, docs/strings/CELLO_PLAN.md "Vibrato")
+VIBRATO_HOLD_S = 0.0
 VIBRATO_END = 0.65
 VIBRATO_END_S = 0.2
 VIBRATO_PERIOD_SD = 0.08

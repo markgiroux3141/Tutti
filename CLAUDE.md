@@ -65,8 +65,94 @@ built there and imported; the instruments are maintained only here.
   (`scripts/strings/harp_mozart_k299.py`). The player is parked by the user:
   docs/strings/HARP_PLAYER_PLAN.md (next: fingers and hands, hand damping, pedal changes);
   the tone's open calls in docs/strings/HARP_PLAN.md.
-- **Planned, nothing built:** viola / cello / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
-  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), a bassoon, the orchestration suite, scores, conducting (docs/orchestration/).
+- **Cello** (`tutti/strings/violin/cello.py`, `config/strings/cello/`; merged
+  2026-12-09, the `cello` worktree removed): the violin's engine and player through `cello.playing()` (no
+  refactor); Mansour's strings, a body from the sources' peaks (the wolf at 175.1 Hz, F3), tuned
+  by the bow, radiation fitted to Iowa (5.4 dB rms), W18's bow kept at a distance from the bridge,
+  URMP's vibrato, pizzicato fitted to Iowa. The user: the cello "scratchy and bright"; the slip
+  counter was blind to it, so the texture is screened against Iowa (`scripts/strings/cello_texture.py`:
+  energy between the harmonics, Iowa's under ~1 %). The loud forces were past the thermal bow's
+  window (x 0.65 now, the loud bow nearer the bridge: ff 9 -> 0.65 %). Session 5: W03's friction
+  law overheated (Galluzzo 2004); its slope carried to 0.1 ("g04", the cello's only), pp's bow at
+  72 mm x 0.7 force, W18's place wander: pp 1.27 -> 0.47 %, Helmholtz ff 79 -> 97 %. Session 6:
+  the eliminator on (the user's ear; the wolf 0 of 36), the attack's acceleration matched to the
+  force (the attacks' octave in Iowa's range); the force following the stop (stopped notes sat at
+  the window's top: flattened, flipping), the rosin x 0.25 (all by ear). The engine in Rust
+  (`crates/tutti-strings`, `cello.ENGINE = "rust"`, 13x; the violin keeps the reference; the
+  worktree has its own `.venv`). An outside opinion (docs/fable/CELLO_TONE_FABLE.md): the body
+  search dropped; the wolf 13 dB and the bridge top 3-4 x off their sources; held notes'
+  roughness is the balance (the user confirmed); the Bach's scratch was the bowing. Session 7:
+  the cellist's bowing is the default (the bow not slowed at crossings, 72 mm, W18's lean at mf,
+  x 1.3 force; the user: "a million times better"), more lean at pp / ff (the tone set's
+  Helmholtz 90 / 96 / 97 %). Steer by the pitch held after the start, not the time to Helmholtz
+  (it ranked the ear backwards three times). Then physics instead of the approved EQ curve: the
+  body fitted to Wofford 2018's two measured cellos, the bowed bridge force checked against his
+  measured piezos (right); Iowa is bright at 1.5-3 kHz against the Philharmonia cello and URMP
+  (which agree), so the radiation's top is fitted to Philharmonia, Iowa and URMP held out; the open
+  C's slow start fixed by Guettler's Z0 / f0 (`cello.ATTACK_STRING`). The user: "a lot better",
+  a little muffled: a hole in the body's random high-mode draw at 2 kHz, now draw 10
+  (`BODY_UNIT`). The user on draw 10 (2026-12-08): "I think that's it. sounds amazing", a
+  stopping point. Next when resumed: the pizzicato (reports/strings/cello/pizz/listen/, unheard;
+  the plucks dark above 2.5 kHz), pp's open C, merging (the user's call).
+  **Articulations (session 8, 2026-12-08; docs/strings/CELLO_ARTICULATIONS_HANDOFF.md, CELLO_PLAN.md
+  "Articulations ..." to "Vibrato").** Done:
+  - `philharmonia` takes the instrument (the violin's numbers bit for bit);
+  - the baseline;
+  - the Philharmonia cellist's references;
+  - step 2 fitted in `cello.PROFILE`: tremolo rate and force, `TRILL_RATE` 14, the staccato's stop
+    0.15 s with `REST_TURN_ATTACK` (2 -> 14 of 14 notes);
+  - martelé is still the violin's (it multiple-slips: known);
+  - the open strings ring after a staccato stop (the hair damps nothing: the user's call).
+
+  The tremolo: heard as scratchy, then on a second listen "totally fine": the fitted default
+  stays (the turn's force dip `TREMOLO_TURN_DIP` kept as an option, off).
+
+  Vibrato: URMP's cellists' rules (`scripts/strings/cello_vibrato_rules.py`, style "urmp_cellists"),
+  the hand held 0.25 s then blooming (`player.VIBRATO_HOLD_S`), on by default, A / B in
+  .../vibrato/ab/.
+
+  Steps 3-6 (CELLO_PLAN.md "Double stops ..." to "Pizzicato's refit"):
+  - double stops, voices pure to the open string;
+  - sul tasto 0.11 m, sul ponticello 6 mm;
+  - harmonics speak (the measure's window was the fault);
+  - the mute: 2 g at 2.8 kHz, Q 6, fitted through the body by R / (1 + Y Z);
+  - the cello's bow at 80 g, spiccato landing at 0.26 m or more (the landing force A / B for the ear);
+  - left-hand pizzicato works; the pluck's colour is kept (its 6-8 kHz top needs a fingertip click).
+
+  **Session 9 (2026-12-08; docs/strings/CELLO_ARTICULATIONS_HANDOFF_2.md, CELLO_PLAN.md "The ring"):**
+  the free string's long ring was the stop: its absorption fell as omega^2 below ~1.4 kHz, so stopped
+  notes' low partials rang 3-7 x too long (`scripts/strings/cello_ring.py`, per partial). The new stop
+  (`cello.FINGER` k 5e4 N/m, r 100 kg/s; its pitch shift per note, `stop_correction_m`) puts stopped
+  plucks on Iowa's decay; the user: "stop9 sounds proper" (default). Open strings untouched (Iowa
+  agrees with them); staccato's tail is the resting bow's. Its costs (C#4 sul C at pp, the scale's
+  G-string octaves) are paid by a lean on stopped notes (`cello.STOP_LEAN_*`): x 1.3 everywhere was
+  "a bit scratchy" on the scale, so a ramp, x 1.15 low to 1.3 from 5 to 12 semitones up (heard and
+  adopted, ring/lean/); the stop's loss ratio as the lean was tried and failed (CELLO_PLAN.md). Iowa's C#4
+  sounds unlike ours: no systematic gap (vs Philharmonia within 2-4 dB on h2-h6 over 12 pp notes; Iowa
+  +13-21 dB at h5-h6 vs Philharmonia), single notes differ by body. Lesson: a study that switches a module setting in a
+  process pool must set it on every job (the first A / B played B on A's stop).
+  Then (CELLO_PLAN.md "The fingertip's snap" to "Part 1's remaining marks"):
+  - B, the snap: `Pluck.snap` in Python and Rust; 0.93 puts the pizz's 6-8 kHz top on the
+    Philharmonia cellist's; A / B in articulations/pizz/ab/, the default 1 until heard.
+  - D, col legno: tratto wood mixed with 0.8 of the rosin (`cello.tratto_friction`), fitted to his
+    files. Battuto (2026-12-08/09, CELLO_PLAN.md "The bow strikes" to "The body's boom") is the real
+    bow striking: the 80 g FE beam (G12 replicated, `struck_bow.py`, `engine.StruckBow`, Python only)
+    on the string's vertical polarization. The body answers a push down per mode (`Body.bv` / `cv`:
+    A0's breathing x 3, the rest solved to Paupy 2025's measured top, the bridge's bounce 2.5 kHz),
+    the boom and touch heard and chosen (`CONTACT_SOFTNESS` 0.07). Mars's opening ostinato
+    (`cello_holst_mars.py`, from memory) heard "pretty good". Open: the wound strings' rasp (the
+    windings ruled out; the wood's grain fits, scratch only), the touch's click.
+  - C, ricochet: the 4 a second take was unplayable for a free bounce (now 8); the hair's middle
+    0.30 m against the violin's 0.45 m in ricochet/ab/. Sautillé is the spiccato's landing.
+  - E: vibrato marks `mvib` / `nvib` (URMP's 90th percentile; his marked files contradict their
+    labels), the mute mid-piece (`sord`, rests `"r"`, rendered both ways and spliced), `gliss` (the
+    fingering repair now plans the cello's strings), pizz tremolo and glissando, bariolage.
+  The user's calls: snap 0.93, the ricochet's hair, the strike's Rust port, a thermal wood term for
+  tratto, a press past 1 for a sliding stop (the pizz glissando dies in the slide), snap pizz.
+  docs/strings/CELLO_PLAN.md "The body and its radiation".
+- **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
+  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), a bassoon, the orchestration
+  suite, scores, conducting (docs/orchestration/).
 
 ## Commands
 

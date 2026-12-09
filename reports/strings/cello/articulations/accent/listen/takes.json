@@ -1,0 +1,46 @@
+[
+ {
+  "kind": "accent",
+  "name": "model_accent",
+  "what": "accented quarters, each its own bow",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "48G:helmholtz",
+   "52D:helmholtz",
+   "55D:helmholtz",
+   "60A:helmholtz",
+   "64A:helmholtz",
+   "62A:helmholtz",
+   "60A:helmholtz",
+   "59A:helmholtz",
+   "57A:helmholtz",
+   "55D:helmholtz",
+   "53D:helmholtz",
+   "52D:helmholtz",
+   "50D:helmholtz",
+   "48G:helmholtz"
+  ]
+ },
+ {
+  "kind": "accent",
+  "name": "model_plain",
+  "what": "the same unmarked",
+  "helmholtz_share": 0.857,
+  "motions": [
+   "48G:helmholtz",
+   "52D:helmholtz",
+   "55D:helmholtz",
+   "60A:helmholtz",
+   "64A:helmholtz",
+   "62A:helmholtz",
+   "60A:helmholtz",
+   "59A:helmholtz",
+   "57A:multiple",
+   "55D:helmholtz",
+   "53D:helmholtz",
+   "52D:multiple",
+   "50D:helmholtz",
+   "48G:helmholtz"
+  ]
+ }
+]

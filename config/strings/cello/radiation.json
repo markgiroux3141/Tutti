@@ -1,0 +1,9 @@
+{
+ "air": 0.13805529627235558,
+ "plate": 1.0,
+ "stat": 19.063049180108006,
+ "knee_hz": 8312.257008844428,
+ "slope": -1.0372969483057242,
+ "unit": 10,
+ "source": "air, stat, knee, slope fitted to the Philharmonia cello's held notes (pp / mf / ff, shape, third octaves 90 Hz-11 kHz) by scripts/strings/cello_radiation_fit.py; the rest (A0's and the signature modes' areas and signs, the body) fitted to Wofford 2018 Figs 2.8-2.10 (scripts/strings/cello_body_fit.py); held out: Iowa MIS, URMP"
+}

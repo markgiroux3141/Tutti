@@ -33,7 +33,8 @@ from pathlib import Path
 
 import numpy as np
 
-from tutti.strings.violin.player import OPEN_MIDI, Place, finger_of, trill_finger
+from tutti.strings.violin import player
+from tutti.strings.violin.player import Place, finger_of, trill_finger
 
 ROOT = Path(__file__).resolve().parents[3]
 STYLES_PATH = ROOT / "config" / "strings" / "violin" / "fingering.json"
@@ -122,7 +123,8 @@ def candidates(n: Note) -> list[Place]:
     be anywhere while an open string sounds)."""
     out = []
     for s in range(4) if n.only is None else (n.only,):
-        d = n.midi - OPEN_MIDI[s]
+        # read at the call: the cellist's strings under ``cello.playing``
+        d = n.midi - player.OPEN_MIDI[s]
         if d < 0:
             continue
         for b in range(1, MAX_BASE + 1):
@@ -301,7 +303,7 @@ def schedule_notes(sch) -> list[Note]:
                 t0=a,
                 t1=b,
                 stroke=st,
-                only="GDAE".index(sul[0]) if sul else None,
+                only=player.STRING_NAMES.index(sul[0]) if sul else None,
                 aux=trill_at.get(round(a, 6)),
                 free=round(a, 6) in chord_at or harm,
                 slide=sl,

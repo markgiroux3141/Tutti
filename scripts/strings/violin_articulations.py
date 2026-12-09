@@ -460,12 +460,17 @@ def _apply(settings: list[str]) -> None:
             setattr(player, k, float(v))
 
 
-def stroke_classes(dv: np.ndarray, v: np.ndarray, f0: float, i0: int, i1: int, fs: float):
+def stroke_classes(
+    dv: np.ndarray, v: np.ndarray, f0: float, i0: int, i1: int, fs: float, classify=None
+):
     """S08's class of each tremolo stroke between reversals of the bow's speed ``v`` in [i0, i1)
-    (its middle, where the bow is above half its peak speed)."""
-    sys.path.insert(0, str(ROOT / "scripts" / "strings"))
-    import violin_listen as vl
+    (its middle, where the bow is above half its peak speed). ``classify``: the instrument's
+    classifier (default ``violin_listen.classify``; the cello's ``cello.classify_motion``)."""
+    if classify is None:
+        sys.path.insert(0, str(ROOT / "scripts" / "strings"))
+        import violin_listen as vl
 
+        classify = vl.classify
     sg = np.sign(v[i0:i1])
     rev = i0 + np.flatnonzero(sg[1:] * sg[:-1] < 0)
     classes = []
@@ -475,7 +480,7 @@ def stroke_classes(dv: np.ndarray, v: np.ndarray, f0: float, i0: int, i1: int, f
         if mid.size < int(0.01 * fs):
             continue
         lo, hi = mid[0], mid[-1]
-        classes.append(vl.classify(dv[lo:hi], f0, float(np.median(np.abs(v[lo:hi]))), fs))
+        classes.append(classify(dv[lo:hi], f0, float(np.median(np.abs(v[lo:hi]))), fs))
     return classes
 
 

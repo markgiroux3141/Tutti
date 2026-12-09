@@ -1,0 +1,24 @@
+{
+ "source": "scripts/strings/cello_vibrato_rules.py fit: URMP's 11 cello parts (Li et al. 2019), each note's swing by vibrato_rules.note_swing on the dataset's pitch track, through the cello's hand (reading_gain under cello.playing()), the open-pitch notes' median swing out in quadrature; dyn not fitted (URMP has no dynamics marked): 0",
+ "styles": {
+  "urmp_cellists": {
+   "level_c": 14.137372402503916,
+   "rate_hz": 5.5,
+   "dyn": 0.0,
+   "phrase_end_db": 0.0,
+   "fast_half_hz": 99.0,
+   "depth": 1.0,
+   "name": "urmp_cellists",
+   "fast_none_hz": 6.0,
+   "fast_none_s": 0.2
+  }
+ },
+ "default_depth": {
+  "urmp_cellists": 1.0
+ },
+ "fit": {
+  "notes": 884,
+  "err_db": 5.81,
+  "floor_c": 4.38
+ }
+}

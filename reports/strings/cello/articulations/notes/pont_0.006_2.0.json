@@ -1,0 +1,458 @@
+{
+ "summary": {
+  "set": [
+   "PONT_X_M=0.006",
+   "PONT_FORCE=2.0"
+  ],
+  "seeds": [
+   1
+  ],
+  "ponticello": {
+   "centroid_ratio": [
+    1.127,
+    1.233,
+    1.292
+   ],
+   "h1_diff_db": [
+    -12.61,
+    -9.98,
+    -8.785
+   ],
+   "floor_diff_db": [
+    0.765,
+    2.21,
+    10.63
+   ],
+   "real": {
+    "centroid_ratio": [
+     1.396,
+     1.785,
+     2.337
+    ],
+    "h1_diff_db": [
+     -26.715,
+     -12.58,
+     -5.485
+    ],
+    "floor_diff_db": [
+     -0.23,
+     2.49,
+     7.605
+    ]
+   },
+   "rough_frames": [
+    0.081,
+    0.108,
+    0.125
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "ponticello",
+   "note": 36,
+   "midi": 36,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -30.05,
+     -7.08,
+     -9.88,
+     -13.0,
+     -5.97,
+     -13.37,
+     -4.75,
+     -22.81,
+     -21.6,
+     -24.24
+    ],
+    "floor_db": -17.67,
+    "centroid_hz": 322.6
+   },
+   "rough_frames": 0.306
+  },
+  {
+   "kind": "ponticello",
+   "note": 42,
+   "midi": 42,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -23.43,
+     -5.95,
+     -2.63,
+     -9.16,
+     -14.69,
+     -38.42,
+     -14.33,
+     -27.66,
+     -36.84,
+     -28.99
+    ],
+    "floor_db": -39.95,
+    "centroid_hz": 286.1
+   },
+   "rough_frames": 0.111
+  },
+  {
+   "kind": "ponticello",
+   "note": 43,
+   "midi": 43,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -16.19,
+     -11.28,
+     -2.3,
+     -7.43,
+     -15.27,
+     -20.72,
+     -13.27,
+     -21.41,
+     -24.26,
+     -14.54
+    ],
+    "floor_db": -32.25,
+    "centroid_hz": 356.3
+   },
+   "rough_frames": 0.139
+  },
+  {
+   "kind": "ponticello",
+   "note": 47,
+   "midi": 47,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -19.14,
+     -7.56,
+     -5.72,
+     -5.95,
+     -10.43,
+     -18.89,
+     -11.27,
+     -22.14,
+     -10.0,
+     -22.14
+    ],
+    "floor_db": -39.19,
+    "centroid_hz": 524.3
+   },
+   "rough_frames": 0.056
+  },
+  {
+   "kind": "ponticello",
+   "note": 48,
+   "midi": 48,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -19.05,
+     -11.3,
+     -1.87,
+     -20.36,
+     -8.3,
+     -15.38,
+     -15.08,
+     -16.58,
+     -16.98,
+     -23.58
+    ],
+    "floor_db": -38.27,
+    "centroid_hz": 481.1
+   },
+   "rough_frames": 0.081
+  },
+  {
+   "kind": "ponticello",
+   "note": 52,
+   "midi": 52,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -1.57,
+     -8.99,
+     -9.23,
+     -18.48,
+     -32.2,
+     -20.83,
+     -16.99,
+     -31.37,
+     -20.52,
+     -22.88
+    ],
+    "floor_db": -38.5,
+    "centroid_hz": 279.1
+   },
+   "rough_frames": 0.108
+  },
+  {
+   "kind": "ponticello",
+   "note": 55,
+   "midi": 55,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -13.03,
+     -1.68,
+     -15.03,
+     -14.68,
+     -10.91,
+     -27.78,
+     -16.43,
+     -19.47,
+     -17.71,
+     -11.43
+    ],
+    "floor_db": -45.77,
+    "centroid_hz": 622.3
+   },
+   "rough_frames": 0.081
+  },
+  {
+   "kind": "normal",
+   "note": 36,
+   "midi": 36,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -20.07,
+     -11.11,
+     -4.41,
+     -16.74,
+     -7.74,
+     -6.7,
+     -9.34,
+     -21.64,
+     -21.82,
+     -17.7
+    ],
+    "floor_db": -28.79,
+    "centroid_hz": 298.3
+   },
+   "rough_frames": 0.143
+  },
+  {
+   "kind": "normal",
+   "note": 42,
+   "midi": 42,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -9.59,
+     -4.29,
+     -4.52,
+     -12.25,
+     -11.0,
+     -26.74,
+     -18.48,
+     -21.83,
+     -37.61,
+     -27.12
+    ],
+    "floor_db": -40.17,
+    "centroid_hz": 253.1
+   },
+   "rough_frames": 0.111
+  },
+  {
+   "kind": "normal",
+   "note": 43,
+   "midi": 43,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -7.57,
+     -5.46,
+     -5.57,
+     -9.11,
+     -10.97,
+     -21.92,
+     -18.39,
+     -16.14,
+     -21.41,
+     -20.74
+    ],
+    "floor_db": -43.27,
+    "centroid_hz": 289.0
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "normal",
+   "note": 47,
+   "midi": 47,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -10.19,
+     -9.28,
+     -5.14,
+     -5.61,
+     -12.19,
+     -15.04,
+     -15.09,
+     -15.47,
+     -13.28,
+     -21.29
+    ],
+    "floor_db": -40.5,
+    "centroid_hz": 466.7
+   },
+   "rough_frames": 0.083
+  },
+  {
+   "kind": "normal",
+   "note": 48,
+   "midi": 48,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -4.02,
+     -12.62,
+     -4.88,
+     -17.7,
+     -11.33,
+     -10.68,
+     -17.29,
+     -20.27,
+     -17.6,
+     -27.53
+    ],
+    "floor_db": -40.48,
+    "centroid_hz": 367.8
+   },
+   "rough_frames": 0.056
+  },
+  {
+   "kind": "normal",
+   "note": 52,
+   "midi": 52,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -0.65,
+     -12.39,
+     -13.28,
+     -19.02,
+     -33.51,
+     -22.54,
+     -19.87,
+     -32.9,
+     -25.13,
+     -27.14
+    ],
+    "floor_db": -48.74,
+    "centroid_hz": 218.6
+   },
+   "rough_frames": 0.056
+  },
+  {
+   "kind": "normal",
+   "note": 55,
+   "midi": 55,
+   "dynamic": "fortissimo",
+   "seed": 1,
+   "set": [
+    "PONT_X_M=0.006",
+    "PONT_FORCE=2.0"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -1.65,
+     -6.56,
+     -20.31,
+     -14.62,
+     -17.7,
+     -18.98,
+     -25.16,
+     -23.01,
+     -23.59,
+     -20.52
+    ],
+    "floor_db": -43.05,
+    "centroid_hz": 321.8
+   },
+   "rough_frames": 0.056
+  }
+ ]
+}

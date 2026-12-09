@@ -1,0 +1,5 @@
+ricochet_probe Helmholtz 0.0 of 16 notes
+settled within 90 ms 0.0 within 10 ms 0.0
+1:R 1:M 1:R 1:R 1:M 1:M 1:M 1:M 1:R 1:R 1:M 1:M 1:M 1:R 1:M 1:M
+notes: 50D:raucous 52D:multiple 53D:raucous 55D:raucous 57A:multiple 55D:multiple 53D:multiple 52D:multiple 50D:raucous 52D:raucous 53D:multiple 55D:multiple 57A:multiple 55D:raucous 53D:multiple 52D:multiple
+sound: rough frames 0.585, floor median -21.0 dB (quartiles -25.7 / -18.4, 16 notes)

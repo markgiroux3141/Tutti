@@ -1,0 +1,17 @@
+[
+ {
+  "kind": "harmonics",
+  "name": "model_natural",
+  "what": "natural harmonics: the octaves on C, G, D, A, then G4 (the G's 4th partial), E5, A5",
+  "helmholtz_share": 0.0,
+  "motions": [
+   "48C:harmonic",
+   "55G:harmonic",
+   "62D:harmonic",
+   "69A:harmonic",
+   "67G:harmonic",
+   "76A:harmonic",
+   "81A:harmonic"
+  ]
+ }
+]

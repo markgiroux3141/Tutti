@@ -180,7 +180,8 @@ def with_top_mass(body: Body, mass_kg: float) -> Body:
     d = 1.0 + mass_kg * alpha
     a2 = a - np.outer(b, mass_kg * g / d)
     cp2 = body.cp - body.dp * mass_kg * g / d
-    return Body(a2, b / d, body.cw.copy(), cp2, body.dp / d)
+    # a vertical force doesn't rock the mass on the bridge's top: its drive is kept
+    return Body(a2, b / d, body.cw.copy(), cp2, body.dp / d, body.bv, body.cv)
 
 
 def with_mute(body: Body, mass_kg: float, f_hz: float | None = None, q: float = 2.0) -> Body:
@@ -215,13 +216,31 @@ def with_mute(body: Body, mass_kg: float, f_hz: float | None = None, q: float = 
     b2 = np.concatenate([b, [0.0, 0.0]])
     cw2 = np.concatenate([cw, [0.0, 0.0]])
     cp2 = np.concatenate([body.cp - body.dp * gx, [body.dp * k, body.dp * c]])
-    return Body(a2, b2, cw2, cp2, body.dp)
+    bv2 = None if body.bv is None else np.concatenate([body.bv, [0.0, 0.0]])
+    cv2 = None if body.cv is None else np.concatenate([body.cv, [0.0, 0.0]])
+    return Body(a2, b2, cw2, cp2, body.dp, bv2, cv2)
 
 
-def state_space(spec: BodySpec, modes: list[Mode], distance_m: float = 1.0) -> Body:
-    """State [x_1, v_1, ..., x_n, v_n, w_t, v_t]."""
+@dataclass(frozen=True)
+class Vertical:
+    """The body's answer to a vertical force at the bridge's top (``state_space``): each mode's
+    drive by it over the horizontal one's (g: the feet push the mode with g F, the feet's
+    vertical displacement sum g x), and the bridge's own bounce between the strings and the
+    feet (its top's mass on the legs' spring, resonating at ``bounce_hz`` on rigid feet)."""
+
+    gains: tuple[float, ...]
+    bounce_kg: float
+    bounce_hz: float
+    bounce_q: float
+
+
+def state_space(
+    spec: BodySpec, modes: list[Mode], distance_m: float = 1.0, vertical: Vertical | None = None
+) -> Body:
+    """State [x_1, v_1, ..., x_n, v_n, w_t, v_t] (with ``vertical`` also w_v, v_v: the bridge
+    top's vertical displacement and velocity; ``Body.bv`` / ``cv`` set)."""
     n = len(modes)
-    dim = 2 * n + 2
+    dim = 2 * n + 2 + (2 if vertical is not None else 0)
     a = np.zeros((dim, dim))
     b = np.zeros(dim)
     cw = np.zeros(dim)
@@ -236,18 +255,41 @@ def state_space(spec: BodySpec, modes: list[Mode], distance_m: float = 1.0) -> B
     for i in range(n):
         fb[2 * i] -= k_r
         fb[2 * i + 1] -= c_r
+    # the bounce's force on the feet: k_v (w_v - sum g x) + c_v (v_v - sum g v)
+    fv = np.zeros(dim)
+    if vertical is not None:
+        iwv, ivv = 2 * n + 2, 2 * n + 3
+        wv = 2 * math.pi * vertical.bounce_hz
+        k_v = vertical.bounce_kg * wv * wv
+        c_v = vertical.bounce_kg * wv / vertical.bounce_q
+        fv[iwv], fv[ivv] = k_v, c_v
+        for i, g in enumerate(vertical.gains):
+            fv[2 * i] -= k_v * g
+            fv[2 * i + 1] -= c_v * g
     for i, m in enumerate(modes):
         w = 2 * math.pi * m.f_hz
         a[2 * i, 2 * i + 1] = 1.0
         a[2 * i + 1, 2 * i] = -w * w
         a[2 * i + 1, 2 * i + 1] = -w / m.q
         a[2 * i + 1] += fb / m.mass_kg
+        if vertical is not None:
+            a[2 * i + 1] += vertical.gains[i] * fv / m.mass_kg
         cp += RHO_AIR * m.area_m2 / (4 * math.pi * distance_m) * a[2 * i + 1]
     a[it, ivt] = 1.0
     a[ivt] -= fb / spec.bridge_mass_kg
     b[ivt] = 1.0 / spec.bridge_mass_kg
     cw[it] = 1.0
-    return Body(a, b, cw, cp)
+    if vertical is None:
+        return Body(a, b, cw, cp)
+    if len(vertical.gains) != n:
+        raise ValueError("state_space: one vertical gain per mode")
+    a[iwv, ivv] = 1.0
+    a[ivv] -= fv / vertical.bounce_kg
+    bv = np.zeros(dim)
+    cv = np.zeros(dim)
+    bv[ivv] = 1.0 / vertical.bounce_kg
+    cv[iwv] = 1.0
+    return Body(a, b, cw, cp, 0.0, bv, cv)
 
 
 def _response(

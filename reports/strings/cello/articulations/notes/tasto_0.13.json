@@ -1,0 +1,499 @@
+{
+ "summary": {
+  "set": [
+   "TASTO_X_M=0.13"
+  ],
+  "seeds": [
+   1
+  ],
+  "tasto": {
+   "centroid_ratio": [
+    0.929,
+    0.952,
+    0.973
+   ],
+   "h1_diff_db": [
+    0.083,
+    0.2,
+    0.318
+   ],
+   "floor_diff_db": [
+    6.695,
+    9.36,
+    12.762
+   ],
+   "real": {
+    "centroid_ratio": [
+     0.92,
+     1.047,
+     1.178
+    ],
+    "h1_diff_db": [
+     -4.327,
+     -0.58,
+     0.598
+    ],
+    "floor_diff_db": [
+     -0.223,
+     2.5,
+     5.94
+    ]
+   },
+   "rough_frames": [
+    0.021,
+    0.057,
+    0.128
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "tasto",
+   "note": 36,
+   "midi": 36,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -21.55,
+     -13.3,
+     -1.62,
+     -21.33,
+     -18.58,
+     -7.9,
+     -11.98,
+     -26.15,
+     -26.59,
+     -21.73
+    ],
+    "floor_db": -29.4,
+    "centroid_hz": 247.7
+   },
+   "rough_frames": 0.114
+  },
+  {
+   "kind": "tasto",
+   "note": 39,
+   "midi": 39,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -16.22,
+     -3.27,
+     -12.0,
+     -6.69,
+     -9.72,
+     -11.01,
+     -21.15,
+     -19.95,
+     -16.93,
+     -23.94
+    ],
+    "floor_db": -23.16,
+    "centroid_hz": 262.7
+   },
+   "rough_frames": 0.171
+  },
+  {
+   "kind": "tasto",
+   "note": 42,
+   "midi": 42,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -8.41,
+     -2.11,
+     -7.98,
+     -14.01,
+     -16.78,
+     -28.43,
+     -30.38,
+     -17.67,
+     -38.72,
+     -34.34
+    ],
+    "floor_db": -25.02,
+    "centroid_hz": 210.4
+   },
+   "rough_frames": 0.086
+  },
+  {
+   "kind": "tasto",
+   "note": 46,
+   "midi": 46,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -13.6,
+     -6.07,
+     -4.77,
+     -5.74,
+     -17.36,
+     -13.57,
+     -17.83,
+     -17.96,
+     -21.49,
+     -21.57
+    ],
+    "floor_db": -17.33,
+    "centroid_hz": 389.1
+   },
+   "rough_frames": 0.5
+  },
+  {
+   "kind": "tasto",
+   "note": 51,
+   "midi": 51,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -2.54,
+     -6.22,
+     -7.86,
+     -17.82,
+     -21.33,
+     -23.85,
+     -25.87,
+     -32.01,
+     -31.94,
+     -21.09
+    ],
+    "floor_db": -40.56,
+    "centroid_hz": 274.0
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "tasto",
+   "note": 53,
+   "midi": 53,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -0.51,
+     -11.14,
+     -23.85,
+     -18.58,
+     -20.78,
+     -27.65,
+     -26.69,
+     -27.65,
+     -27.68,
+     -30.98
+    ],
+    "floor_db": -39.15,
+    "centroid_hz": 212.0
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "tasto",
+   "note": 57,
+   "midi": 57,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -6.09,
+     -2.11,
+     -13.1,
+     -14.69,
+     -20.94,
+     -22.16,
+     -17.39,
+     -19.97,
+     -18.87,
+     -42.88
+    ],
+    "floor_db": -41.46,
+    "centroid_hz": 475.8
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "tasto",
+   "note": 63,
+   "midi": 63,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -0.63,
+     -11.24,
+     -14.62,
+     -24.92,
+     -21.85,
+     -21.3,
+     -32.93,
+     -21.16,
+     -39.15,
+     -36.21
+    ],
+    "floor_db": -41.14,
+    "centroid_hz": 397.2
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "normal",
+   "note": 36,
+   "midi": 36,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -21.16,
+     -10.49,
+     -3.14,
+     -16.73,
+     -8.78,
+     -7.87,
+     -10.74,
+     -22.17,
+     -26.4,
+     -21.13
+    ],
+    "floor_db": -33.56,
+    "centroid_hz": 268.6
+   },
+   "rough_frames": 0.029
+  },
+  {
+   "kind": "normal",
+   "note": 39,
+   "midi": 39,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -16.44,
+     -3.0,
+     -11.86,
+     -7.33,
+     -10.7,
+     -9.57,
+     -22.14,
+     -20.11,
+     -22.04,
+     -20.93
+    ],
+    "floor_db": -35.23,
+    "centroid_hz": 257.2
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "normal",
+   "note": 42,
+   "midi": 42,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -8.7,
+     -3.47,
+     -5.4,
+     -12.71,
+     -12.61,
+     -28.97,
+     -20.11,
+     -21.85,
+     -40.83,
+     -32.0
+    ],
+    "floor_db": -39.86,
+    "centroid_hz": 233.4
+   },
+   "rough_frames": 0.057
+  },
+  {
+   "kind": "normal",
+   "note": 46,
+   "midi": 46,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -14.0,
+     -6.73,
+     -5.25,
+     -4.65,
+     -17.96,
+     -12.38,
+     -22.59,
+     -20.14,
+     -23.44,
+     -18.92
+    ],
+    "floor_db": -37.54,
+    "centroid_hz": 401.3
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "normal",
+   "note": 51,
+   "midi": 51,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -2.36,
+     -6.74,
+     -8.54,
+     -17.15,
+     -15.81,
+     -21.46,
+     -20.05,
+     -29.01,
+     -27.46,
+     -26.0
+    ],
+    "floor_db": -49.82,
+    "centroid_hz": 279.2
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "normal",
+   "note": 53,
+   "midi": 53,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -0.69,
+     -9.83,
+     -22.51,
+     -17.34,
+     -20.46,
+     -24.84,
+     -26.56,
+     -27.69,
+     -27.89,
+     -28.03
+    ],
+    "floor_db": -48.61,
+    "centroid_hz": 222.7
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "normal",
+   "note": 57,
+   "midi": 57,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -6.82,
+     -2.03,
+     -13.94,
+     -14.59,
+     -12.43,
+     -29.36,
+     -19.68,
+     -19.84,
+     -19.73,
+     -42.07
+    ],
+    "floor_db": -46.25,
+    "centroid_hz": 499.2
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "normal",
+   "note": 63,
+   "midi": 63,
+   "dynamic": "piano",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.13"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -0.8,
+     -10.78,
+     -14.41,
+     -19.92,
+     -18.02,
+     -18.1,
+     -33.98,
+     -22.87,
+     -37.22,
+     -33.39
+    ],
+    "floor_db": -48.47,
+    "centroid_hz": 426.7
+   },
+   "rough_frames": 0.0
+  }
+ ]
+}

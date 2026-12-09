@@ -1,0 +1,131 @@
+{
+ "finger": {},
+ "const": false,
+ "summary": {
+  "median_cents": 2.84,
+  "rms_cents": 3.06,
+  "helmholtz_mean": 1.0
+ },
+ "rows": [
+  {
+   "string": 0,
+   "offset": 2,
+   "cents": 3.9,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 0,
+   "offset": 5,
+   "cents": 3.06,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 0,
+   "offset": 7,
+   "cents": 3.64,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 0,
+   "offset": 12,
+   "cents": -2.69,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 0,
+   "offset": 16,
+   "cents": 0.29,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 1,
+   "offset": 2,
+   "cents": 3.06,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 1,
+   "offset": 5,
+   "cents": 1.12,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 1,
+   "offset": 7,
+   "cents": -2.06,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 1,
+   "offset": 12,
+   "cents": 1.69,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 1,
+   "offset": 16,
+   "cents": 4.03,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 2,
+   "offset": 2,
+   "cents": 2.66,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 2,
+   "offset": 5,
+   "cents": 4.36,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 2,
+   "offset": 7,
+   "cents": 0.41,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 2,
+   "offset": 12,
+   "cents": 3.03,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 2,
+   "offset": 16,
+   "cents": 1.65,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 3,
+   "offset": 2,
+   "cents": 4.39,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 3,
+   "offset": 5,
+   "cents": 5.03,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 3,
+   "offset": 7,
+   "cents": -0.46,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 3,
+   "offset": 12,
+   "cents": 1.93,
+   "helmholtz": 1.0
+  },
+  {
+   "string": 3,
+   "offset": 16,
+   "cents": 4.6,
+   "helmholtz": 1.0
+  }
+ ]
+}

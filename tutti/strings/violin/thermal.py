@@ -14,9 +14,10 @@ whose strength falls with temperature, so
   ``LAW`` "w03" is that law; "w03_s08" the same shape between S08's levels for the friction
   curve (mu_s 0.8 at ambient, mu_d 0.4 flat: ``engine.Friction``): a contact that never cools
   to ambient never reaches 0.8, so its Helmholtz region sat 1.3-2.5x above S08's measured
-  forces (VN4); "steady", the first attempt, calibrated mu(T) on the bowing contact itself so
-  that steady sliding gives S08's curve: 6x too shallow (0.0035 / K against W03's 0.021), it
-  never let a string stick and slip in Helmholtz motion;
+  forces (VN4); "g04" W03's slope carried on below 0.35 to ``G04_FLOOR`` (Galluzzo 2004 6.4.3,
+  the cello's: W03's flat top let the contact overheat); "steady", the first attempt, calibrated
+  mu(T) on the bowing contact itself so that steady sliding gives S08's curve: 6x too shallow
+  (0.0035 / K against W03's 0.021), it never let a string stick and slip in Helmholtz motion;
 - **the heat** generated is the friction force times the sliding speed, over a contact whose
   area scales with the normal force (W03's simplification: Amontons' law, a coefficient of
   friction), so the heat flux q = mu |dv| / A1, A1 the area per newton;
@@ -200,31 +201,59 @@ LAW = "w03"
 W03_MU = (1.2, 0.35)  # W03 eq. 2 (Smith & Woodhouse's rosin): at rest 0.4 + 0.45 + 0.35; at speed
 W03_FALL_K = 40.0  # W03 Fig. 3: the friction's fall from ambient, then flat
 W03_KNEE = 0.1  # the knee's rounding, of the fall (provisional: the figure's "flattens out")
+# "g04": Galluzzo 2004 (PhD thesis, Cambridge, "On the playability of stringed instruments", 6.4.3)
+# found W03's law (his Fig. 6.6) overheating the contact on his bowing machine's cello: past ~45 K
+# the friction stops falling at 0.35, so a hot contact still makes heat while slipping, the slip
+# fails to end when the Helmholtz corner comes back ("rounded" motion, never seen in his
+# measurements), and at low forces the slip lengthens instead of slipping twice (6.4.4). His remedy:
+# "extend the sloping portion of the ky vs. theta curve down to zero, or close to zero". Here W03's
+# slope (0.85 / 40 K) carried on to 0.1 (51.8 K): on the cello's held notes the steady player's
+# share between the harmonics fell 1.48 -> 0.59 % (median of 15; floors 0.2 / 0.05: 0.70 / 0.58 %),
+# the sympathetic D3 on the C 8.4 -> 1.1 %, the open C's ff double slip gone (design: Galluzzo's
+# remedy, the floor within his "close to zero"; docs/strings/CELLO_PLAN.md "The friction law").
+G04_FLOOR = 0.1
+
+
+def law_params(kind: str, mu_s: float, mu_d: float, v0_m_s: float) -> dict:
+    """``law``'s numbers (the Rust engine's too, crates/tutti-strings): "softplus" (W03's family)
+    with mu_d, d_mu, fall_k, knee, norm; or "steady" with mu_d, d_mu, scale."""
+    fall_k = W03_FALL_K
+    if kind == "w03":
+        mu_s, mu_d = W03_MU
+    if kind == "g04":
+        mu_s, mu_d = W03_MU[0], G04_FLOOR
+        fall_k = W03_FALL_K * (mu_s - mu_d) / (W03_MU[0] - W03_MU[1])
+    d_mu = mu_s - mu_d
+    if kind in ("w03", "w03_s08", "g04"):
+        d = W03_KNEE
+        norm = d * math.log1p(math.exp(1 / d))
+        return {"kind": "softplus", "mu_d": mu_d, "d_mu": d_mu, "fall_k": fall_k, "knee": d,
+                "norm": norm}  # fmt: skip
+    if kind == "steady":
+        return {"kind": "steady", "mu_d": mu_d, "d_mu": d_mu,
+                "scale": temperature_scale_k(v0_m_s=v0_m_s)}  # fmt: skip
+    raise ValueError(kind)
 
 
 def law(kind: str, mu_s: float, mu_d: float, v0_m_s: float):
     """mu(T) for T above ambient in kelvin (the module's docstring)."""
-    if kind == "w03":
-        mu_s, mu_d = W03_MU
-    d_mu = mu_s - mu_d
-    if kind in ("w03", "w03_s08"):
-        d = W03_KNEE
-        norm = d * math.log1p(math.exp(1 / d))
+    p = law_params(kind, mu_s, mu_d, v0_m_s)
+    mu_d, d_mu = p["mu_d"], p["d_mu"]
+    if p["kind"] == "softplus":
+        fall_k, d, norm = p["fall_k"], p["knee"], p["norm"]
 
         def mu_w03(t_k: float) -> float:
-            x = (1.0 - t_k / W03_FALL_K) / d
+            x = (1.0 - t_k / fall_k) / d
             sp = x + math.log1p(math.exp(-x)) if x > 0 else math.log1p(math.exp(x))
             return mu_d + d_mu * d * sp / norm
 
         return mu_w03
-    if kind == "steady":
-        scale = temperature_scale_k(v0_m_s=v0_m_s)
+    scale = p["scale"]
 
-        def mu_steady(t_k: float) -> float:
-            return mu_of_theta(t_k / scale, mu_d, d_mu)
+    def mu_steady(t_k: float) -> float:
+        return mu_of_theta(t_k / scale, mu_d, d_mu)
 
-        return mu_steady
-    raise ValueError(kind)
+    return mu_steady
 
 
 def mu_of_theta(theta: float, mu_d: float, d_mu: float) -> float:

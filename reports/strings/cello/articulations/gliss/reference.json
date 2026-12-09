@@ -1,0 +1,229 @@
+{
+ "file": "cello_C2_phrase_mezzo-forte_arco-glissando.mp3",
+ "summary": {
+  "moves": 24,
+  "glides": 6,
+  "glide_time_s": 0.215,
+  "glide_time_per_semitone_s": 0.0669,
+  "jump_time_s": 0.12,
+  "held_s": 0.7
+ },
+ "moves": [
+  {
+   "t": 1.06,
+   "from": 35.86,
+   "interval": 1.29,
+   "time_s": 0.1,
+   "glide": true,
+   "voiced_share": 1.0,
+   "held_before_s": 0.78
+  },
+  {
+   "t": 1.86,
+   "from": 37.15,
+   "interval": 1.8,
+   "time_s": 0.12,
+   "glide": false,
+   "voiced_share": 0.0,
+   "held_before_s": 0.7
+  },
+  {
+   "t": 2.79,
+   "from": 38.95,
+   "interval": 2.96,
+   "time_s": 0.16,
+   "glide": false,
+   "voiced_share": 1.0,
+   "held_before_s": 0.81
+  },
+  {
+   "t": 3.67,
+   "from": 41.91,
+   "interval": 4.17,
+   "time_s": 0.14,
+   "glide": false,
+   "voiced_share": 0.23,
+   "held_before_s": 0.71
+  },
+  {
+   "t": 4.38,
+   "from": 46.08,
+   "interval": 4.63,
+   "time_s": 0.32,
+   "glide": false,
+   "voiced_share": 0.1,
+   "held_before_s": 0.58
+  },
+  {
+   "t": 5.43,
+   "from": 50.71,
+   "interval": 6.29,
+   "time_s": 0.06,
+   "glide": false,
+   "voiced_share": 0.0,
+   "held_before_s": 0.73
+  },
+  {
+   "t": 6.2,
+   "from": 57.0,
+   "interval": 7.06,
+   "time_s": 0.16,
+   "glide": false,
+   "voiced_share": 0.47,
+   "held_before_s": 0.7
+  },
+  {
+   "t": 7.12,
+   "from": 64.06,
+   "interval": 7.88,
+   "time_s": 0.07,
+   "glide": false,
+   "voiced_share": 0.17,
+   "held_before_s": 0.77
+  },
+  {
+   "t": 7.86,
+   "from": 71.94,
+   "interval": -9.03,
+   "time_s": 0.27,
+   "glide": false,
+   "voiced_share": 0.38,
+   "held_before_s": 0.66
+  },
+  {
+   "t": 8.82,
+   "from": 62.91,
+   "interval": -2.95,
+   "time_s": 0.09,
+   "glide": false,
+   "voiced_share": 0.0,
+   "held_before_s": 0.7
+  },
+  {
+   "t": 9.62,
+   "from": 59.96,
+   "interval": -17.74,
+   "time_s": 0.07,
+   "glide": true,
+   "voiced_share": 0.17,
+   "held_before_s": 0.71
+  },
+  {
+   "t": 10.51,
+   "from": 42.22,
+   "interval": -6.29,
+   "time_s": 0.06,
+   "glide": false,
+   "voiced_share": 0.0,
+   "held_before_s": 0.81
+  },
+  {
+   "t": 11.36,
+   "from": 35.93,
+   "interval": 10.01,
+   "time_s": 0.23,
+   "glide": false,
+   "voiced_share": 0.0,
+   "held_before_s": 0.79
+  },
+  {
+   "t": 12.1,
+   "from": 45.94,
+   "interval": 10.96,
+   "time_s": 0.24,
+   "glide": false,
+   "voiced_share": 0.3,
+   "held_before_s": 0.51
+  },
+  {
+   "t": 12.96,
+   "from": 56.9,
+   "interval": 8.97,
+   "time_s": 0.09,
+   "glide": false,
+   "voiced_share": 0.25,
+   "held_before_s": 0.62
+  },
+  {
+   "t": 13.66,
+   "from": 65.87,
+   "interval": 8.5,
+   "time_s": 0.15,
+   "glide": false,
+   "voiced_share": 0.29,
+   "held_before_s": 0.62
+  },
+  {
+   "t": 14.48,
+   "from": 74.37,
+   "interval": -7.35,
+   "time_s": 0.15,
+   "glide": true,
+   "voiced_share": 0.29,
+   "held_before_s": 0.67
+  },
+  {
+   "t": 15.38,
+   "from": 67.02,
+   "interval": -6.11,
+   "time_s": 0.07,
+   "glide": false,
+   "voiced_share": 0.5,
+   "held_before_s": 0.74
+  },
+  {
+   "t": 16.0,
+   "from": 60.91,
+   "interval": -4.97,
+   "time_s": 0.28,
+   "glide": true,
+   "voiced_share": 0.85,
+   "held_before_s": 0.56
+  },
+  {
+   "t": 17.04,
+   "from": 55.93,
+   "interval": -3.9,
+   "time_s": 0.05,
+   "glide": false,
+   "voiced_share": 0.0,
+   "held_before_s": 0.75
+  },
+  {
+   "t": 17.45,
+   "from": 52.03,
+   "interval": -4.07,
+   "time_s": 0.46,
+   "glide": true,
+   "voiced_share": 0.91,
+   "held_before_s": 0.36
+  },
+  {
+   "t": 18.55,
+   "from": 47.96,
+   "interval": -3.06,
+   "time_s": 0.12,
+   "glide": false,
+   "voiced_share": 0.0,
+   "held_before_s": 0.64
+  },
+  {
+   "t": 19.11,
+   "from": 44.91,
+   "interval": -2.02,
+   "time_s": 0.38,
+   "glide": true,
+   "voiced_share": 0.95,
+   "held_before_s": 0.44
+  },
+  {
+   "t": 20.32,
+   "from": 42.89,
+   "interval": -0.94,
+   "time_s": 0.01,
+   "glide": false,
+   "voiced_share": 0.0,
+   "held_before_s": 0.83
+  }
+ ]
+}

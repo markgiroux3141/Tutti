@@ -1,0 +1,17 @@
+[
+ {
+  "kind": "trill",
+  "name": "model_trills",
+  "what": "mp, whole and half tones",
+  "helmholtz_share": 0.714,
+  "motions": [
+   "42C:trill-unsettled",
+   "50G:trill-unsettled",
+   "52G:helmholtz",
+   "55D:helmholtz",
+   "57D:helmholtz",
+   "67A:helmholtz",
+   "48C:helmholtz"
+  ]
+ }
+]

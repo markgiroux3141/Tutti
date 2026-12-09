@@ -1,0 +1,46 @@
+[
+ {
+  "kind": "portato",
+  "name": "model_portato",
+  "what": "dots under slurs of four",
+  "helmholtz_share": 0.857,
+  "motions": [
+   "48G:helmholtz",
+   "52D:helmholtz",
+   "55D:helmholtz",
+   "60A:multiple",
+   "64A:helmholtz",
+   "62A:helmholtz",
+   "60A:helmholtz",
+   "59A:helmholtz",
+   "57A:helmholtz",
+   "55D:helmholtz",
+   "53D:helmholtz",
+   "52D:helmholtz",
+   "50D:helmholtz",
+   "48G:multiple"
+  ]
+ },
+ {
+  "kind": "portato",
+  "name": "model_legato",
+  "what": "the same, no dots",
+  "helmholtz_share": 0.857,
+  "motions": [
+   "48G:helmholtz",
+   "52D:helmholtz",
+   "55D:helmholtz",
+   "60A:helmholtz",
+   "64A:helmholtz",
+   "62A:helmholtz",
+   "60A:helmholtz",
+   "59A:helmholtz",
+   "57A:helmholtz",
+   "55D:helmholtz",
+   "53D:helmholtz",
+   "52D:helmholtz",
+   "50D:multiple",
+   "48G:multiple"
+  ]
+ }
+]

@@ -1,0 +1,55 @@
+[
+ {
+  "kind": "pizz",
+  "name": "model_walking_mf",
+  "what": "pizzicato, a walking line at mf",
+  "helmholtz_share": 0.0,
+  "motions": [
+   "36C:decaying",
+   "40C:decaying",
+   "43G:decaying",
+   "45G:decaying",
+   "41C:decaying",
+   "45G:decaying",
+   "48G:decaying",
+   "50D:decaying",
+   "43G:decaying",
+   "47G:decaying",
+   "50D:decaying",
+   "53D:decaying",
+   "48G:decaying"
+  ]
+ },
+ {
+  "kind": "pizz",
+  "name": "model_melody_p",
+  "what": "pizzicato, a slower melody at p",
+  "helmholtz_share": 0.0,
+  "motions": [
+   "43G:decaying",
+   "47G:decaying",
+   "50D:decaying",
+   "55D:decaying",
+   "54D:decaying",
+   "52D:decaying",
+   "50G:decaying",
+   "45G:decaying",
+   "38C:decaying"
+  ]
+ },
+ {
+  "kind": "pizz",
+  "name": "model_left_hand",
+  "what": "left-hand pizzicato (+) on open strings between bowed notes",
+  "helmholtz_share": 0.571,
+  "motions": [
+   "57A:helmholtz",
+   "50D:decaying",
+   "57A:helmholtz",
+   "43G:decaying",
+   "50D:helmholtz",
+   "36C:decaying",
+   "43C:helmholtz"
+  ]
+ }
+]
