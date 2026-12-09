@@ -392,3 +392,31 @@ one of these misses the bands above 1.4 kHz by 9-13 dB: the fizz, as at ff.
 For run 4: the walk ends only on a state just heard and kept (within 1 of the best, up to 5 s over),
 held without a move; the steps shrink to a third over the walk's last third; the ear charges the pitch
 re the note's ff beyond 15 c (0.1 a cent).
+
+### Run 4: the held end on a verified state, the pitch charged, the steps annealed (`_ear3`, live_run4.txt)
+
+All 20 notes x 2 seeds (F#2, A2, D#3: no ff, not walked), walk 20 s. `bassoon_practice_summary.py --glob
+'live_*_ear3.json'`: **0 / 34** by the strict pass, and none by run 1's either:
+
+- **The level is reachable on the middle notes**: C3 s1 (-11.0 dB), C#3 s1 (-16.3), D3 s1 (-12.7) hold a
+  whole note in H0's band; B1 s1, C#2 s1 reach it on the twelfth. G2 s1 / s2 overshoot (-19).
+- **The tone misses everywhere**: on those notes the bands above 1.4 kHz sit 8-14 dB over the players'
+  (C3 s1: 0, 1, 1, 14; D3 s1: 8, 0, 10, 11; C#3 s1: 0, 0, 10, 6). The fizz, as at ff.
+- **Five held ends died after the walk stopped moving** (D3 s2, E2 s2, F3 s2, G#2 s2, C#2 s2: unpitched),
+  though each was a state just heard and kept: the pp states found are marginal (they last the 0.15 s
+  listen, not 3 s of hold).
+- **The low register ends in the wrong regime** (A#1-F2: octave, twelfth, 'below'), as in run 3.
+
+So the player's fixes didn't make a pp: what's left is the tone (no embouchure removes the fizz) and the
+pp states' fragility. Run 5 (the lips at 7 mm with lip_loss 2) was stopped for the reed walk, which has
+both among its dimensions.
+
+### The reed walk (the user's idea; `bassoon_reed_walk.py`, reports/woodwind/bassoon/reed_walk/)
+
+The random walk taken to the reed itself: an outer (1 + 4) ES over how the reed is made (its stiffness,
+the grain's anisotropy, the scrape, the tip opening, the seam band, its own loss, the lips' tissue loss and
+their place; sourced or provisional ranges in `STRUCT`), the practising player walking the embouchure live
+on each reed (each reed needs its own embouchure). A reed's score on C2, D3, G3: the pp held at the walk's
+end (the live ear's score) + 0.5 x each dB of its ff's bands beyond 3 dB of the players' ff (the fizz) +
+60 for a note with no ff. Today's reed on D3 (the smoke run, a 1 s walk): 44.7 (pp 29.2, its ff +18.6 dB
+over the players above 1.4 kHz).

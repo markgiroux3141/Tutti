@@ -369,6 +369,23 @@ def test_lip_press_moves_the_body_on_its_spring(pair):
         assert area < a.area_rest  # pressed: the slit narrower
 
 
+def test_rig_reed_takes_the_reed_walks_knobs():
+    """The reed walk's structure (scripts/woodwind/bassoon_reed_walk.py): the grain's anisotropy and
+    the tip opening reach the blade; without them the rig's reed is today's."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "woodwind"))
+    import bassoon_shell_play as sp
+
+    base, r = sp.rig_reed()
+    assert base.sym.blade.e_ratio == r["ratio"]
+    pair, _ = sp.rig_reed(var={"e_ratio": 0.03, "a_tip_mm": 0.6})
+    assert pair.sym.blade.e_ratio == 0.03 and pair.anti.blade.e_ratio == 0.03
+    assert pair.sym.blade.a_tip_m == pytest.approx(0.6e-3)
+    assert pair.sym.blade.a_tip_m != base.sym.blade.a_tip_m
+
+
 def test_lip_loss_damps_the_lipped_modes(pair):
     """The lips' tissue loss (ShellReed.lip_loss): 0 is today's reed; a loss adds damping to each
     mode in proportion to the cushion's share of its stiffness (never more than lip_loss x omega,

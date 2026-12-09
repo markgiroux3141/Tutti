@@ -105,10 +105,14 @@ def rig_reed(grid: tuple[int, int] = (27, 15), k_lip: float = 1e8, var: dict | N
     )  # fmt: skip
     e = var.get("e_long_gpa", r["e_long_gpa"])
     sc = var.get("thick_scale", r["thick_scale"])
-    bl = rs.rig_blade(e * 1e9, sc, r["ratio"], "selmer")
+    # e_ratio: E across / along (the rig's fit is the synthetic prior; wet cane ~0.03, Ukshini &
+    # Dirckx 2020 Table 2); a_tip_mm: the tip's half opening (the rig's bare slit / 2, 0.70 mm)
+    bl = rs.rig_blade(e * 1e9, sc, var.get("e_ratio", r["ratio"]), "selmer")
     seam = {k: var[k] for k in ("seam_m", "seam_slope", "seam_power") if k in var}
     if seam:
         bl = dataclasses.replace(bl, **seam)
+    if "a_tip_mm" in var:
+        bl = dataclasses.replace(bl, a_tip_m=var["a_tip_mm"] * 1e-3)
     if "rho" in var:  # another material's density (H4: wet cane)
         bl = dataclasses.replace(bl, rho=var["rho"])
     if "reeds" in var:  # one of Ewell's measured reeds in place of their mean (H4: a player's reed)
