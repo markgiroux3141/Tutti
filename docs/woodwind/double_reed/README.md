@@ -86,7 +86,18 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   gen 2, and a third of the children played no ff at all. Its lesson is a check, not a reed: **the ff fizz is
   note-specific and no reed build removes it.** Over 13 reeds D3's 1.4-2 kHz stays +11..+21 dB over the players,
   while C2 sits at +1..+6 and G3 at -2..+6 with the same reeds. That points at D3's passive path ([OPEN](OPEN.md) A1).
-  Next: [BASSOON_PASSIVE_PATH_HANDOFF.md](../BASSOON_PASSIVE_PATH_HANDOFF.md).
+- **The passive path, 2026-12-09 (B-150 to B-154, branch `bassoon-passive`;
+  [passive/README.md](../../../reports/woodwind/bassoon/passive/README.md)):**
+  - **The decision rule says no:** no passive variant brings our ff within ~3 dB of the players at 1.4-4 kHz.
+    D3's best is +10.3 / +7.2 dB; nothing we have acts at 1.4-2 kHz.
+  - **D3's excess is made in the path, not its mouthpiece.**
+  - **"D3 alone" was partly our listener:** one point abeam an unfolded line, ±10 dB per band on multi-opening
+    notes. In sound power the fizz is on every note (+4..+16 dB at 1.4-2 kHz).
+  - **Every player set falls 4-30 dB above ~1.4 kHz; ours doesn't, even at the mouthpiece.** That common part
+    looks like the source, unproven.
+  - **No measured path or human spectrum above ~1.5 kHz exists in our sources.** Grothe's simultaneous
+    mouthpiece + room recordings of a bassoonist would settle it.
+  - The user's calls are in [NEXT_STEPS](NEXT_STEPS.md) step 1.
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg

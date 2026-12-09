@@ -23,6 +23,10 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
 5. **Above 2 kHz, TinySOL's pp is about half breath noise.** A "> 2 kHz re TinySOL" band compares our harmonics
    with their noise. Use harmonic shares or band tilts.
 6. **Band-matching is not the ear.** The closed chimneys matched the bands and were heard worse.
+7. **Our radiated is one point** (1 m abeam the middle of an unfolded line of openings; `air.LISTENER_M`).
+   On fingerings with many open holes the openings interfere there by up to ±10 dB per band. G3's 1.4-2 kHz
+   sat in a null, D3's 1-1.4 kHz in another (B-153). Compare bands with the sound power
+   (`bassoon_passive_path.py openings`) before blaming a note.
 
 ---
 
@@ -115,6 +119,25 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
 - **Fault: it does not split the reed from the passive path.** The mouthpiece and radiated rows are there
   (D2 ff: -30.0 / -34.1 -> -14.9 / -16.8 at 1.4-2 / 2-4 kHz), but there is no measured reference above 1.4 kHz,
   and its conclusions never discuss the mouthpiece-to-room gain.
+- **Since 2026-12-09:** a third argument sets the mode (`ff`, `ff_mf`), and it also writes
+  `hb/fizz_<note>_<mode>_<tag>_harm.npz`, the mouthpiece's and radiated's harmonics to 10 kHz, for
+  `bassoon_reed_to_room.py apply`. Read between notes, it splits mouthpiece from path (B-150). A re-run of D2
+  on main is within 0.7 dB of the first.
+
+### The passive path on played spectra, `scripts/woodwind/bassoon_reed_to_room.py run --notes ... | apply --notes ...`, `scripts/woodwind/bassoon_passive_path.py holes | openings`
+- **`run --notes D3 C2 G3`:** our transfers for notes Grothe didn't measure. The default stays Bb1 / F3, bit
+  for bit. The fingering is now as played (`hole_fractions`).
+- **`apply`** (~1.5 min, mostly reading the players' sets): each variant's h_s,r on the fizz split's mouthpiece
+  harmonics, to 5 kHz, against TinySOL / Iowa / Philharmonia ff and DAGA's bassoonist on Bb1.
+  - Open loop: a variant's change to the reed isn't in it.
+  - 'base' reproduces the played radiated within 1.5 dB above 1 kHz.
+- **`openings`** (~20 s): the radiated split by opening, the sound power over all directions of the unfolded
+  line, and the incoherent sum.
+  - The openings' sum matches `simulate`'s radiated within 1 dB a band (test).
+  - `--hole-scale` is a probe, not run.
+- Tests: `tests/woodwind/test_bassoon_passive.py`.
+- Trust it for: our model's split between mouthpiece and room, and the listener's effect. Not for the real
+  path above 1.4 kHz: nothing measured checks it (B-152).
 
 ## C. Inversions and magic
 

@@ -1,5 +1,12 @@
 # Handoff: the bassoon's fizz, reed or path? (2026-12-09)
 
+**Status (2026-12-09, branch `bassoon-passive`): steps 1-4 done, step 5 waits for the user.** Results:
+[reports/woodwind/bassoon/passive/README.md](../../reports/woodwind/bassoon/passive/README.md), LEDGER B-150 to B-154.
+- **The decision rule: no passive variant brings the ff within 3 dB.**
+- **D3's excess is made in the path,** but "D3 alone" was partly our one abeam listener. In sound power the
+  fizz is on every note.
+- **The players' steep fall above ~1.4 kHz is missing in ours, even at the mouthpiece.**
+
 Start from `main`: the `bassoon` branch was merged into it on 2026-12-09 (f21b0a9) and the work continues there,
 fresh. This is NEXT_STEPS step 1, sharpened by the reed walk's last result. It is written for a fresh session;
 the paste-ready prompt is at the end.

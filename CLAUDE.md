@@ -205,8 +205,13 @@ built there and imported; the instruments are maintained only here.
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch). The full range Bb1-D5 is built (A3 up flat).
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above
-  1.4 kHz is note-specific: D3 is +11..+21 dB over the players with every reed build. Next:
-  docs/woodwind/BASSOON_PASSIVE_PATH_HANDOFF.md (is the fizz the reed's or the passive path's?).
+  1.4 kHz is note-specific: D3 is +11..+21 dB over the players with every reed build. The passive
+  path (2026-12-09, branch `bassoon-passive`, reports/woodwind/bassoon/passive/): no passive variant
+  (chimneys, wall) brings the ff within 3 dB. D3's excess is made in the path, but "note-specific" was
+  partly our one abeam listener on an unfolded line (±10 dB per band; in sound power every note has the
+  fizz). The players fall 4-30 dB above ~1.4 kHz and ours doesn't, even at the mouthpiece. No path or
+  human spectrum above ~1.5 kHz is measured: Grothe's bassoonist mouthpiece recordings would settle it
+  (the user's call).
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).

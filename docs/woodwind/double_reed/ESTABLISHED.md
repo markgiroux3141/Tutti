@@ -341,6 +341,22 @@ when "too tight" (840-990 vs 830-906 Hz).**
 - Limits: two seeds per note (runs 3-4 reuse seeds 1, 2); states last a 0.15 s listen, not 3 s.
 - Date: 2026-12-08.
 
+**D10. Bassoon: the players' ff falls steeply above ~1.4 kHz on every note; ours doesn't, radiated or at the
+mouthpiece.**
+- Evidence: the fall from the 1-1.4 kHz band to the 1.4-2 kHz band (each re 50-500 Hz) on D3, C2, G3, Bb1,
+  F3, D2.
+  - TinySOL / Iowa / Philharmonia: +4.2..+29.5 dB, median ~12, all positive.
+  - Our sound power: -3.8..+4.8.
+  - Our mouthpiece: +3.0..+7.3.
+  - Source: [passive/README.md](../../../reports/woodwind/bassoon/passive/README.md) "What every note
+    shares", B-154.
+- Limits:
+  - Six notes at ff, the deep reed only.
+  - Whether the edge is the source's or the path's is not shown: no path or human spectrum above ~1.5 kHz is
+    measured (B-152).
+  - The players' single microphones move bands about ±3 dB (A4).
+- Date: 2026-12-09.
+
 ## E. The ear (verified only on the files heard)
 
 The verdicts are quoted in [DECISIONS.md](DECISIONS.md). The ones that act as facts:

@@ -59,6 +59,25 @@ This is the test that splits "the reed makes the fizz" from "the tube / radiatio
 - **(d) Only with the user:** hear the closed chimneys again, **on the deep reed at ff**. The 2026-12-06
   rejection ("no chim is better for sure") was on the lumped reed at mf, before the fizz was found.
 
+**Done 2026-12-09 (a)-(c), on branch `bassoon-passive` (B-150 to B-154,
+[passive/README.md](../../../reports/woodwind/bassoon/passive/README.md)); (d) waits for the user.**
+- **The decision rule's answer: no.** No variant brings any note within ~3 dB at 1.4-4 kHz (D3 chim_wall
+  +10.3 / +7.2). Runs 3-4 were not re-scored.
+- **By (a)'s split, D3's excess appears between the mouthpiece and the room.** None of the four variants acts
+  at 1.4-2 kHz.
+- **(c) found the listener:** our one abeam point on an unfolded line swings multi-opening notes by up to
+  ±10 dB per band. In sound power the fizz is on every note.
+- **(b): no reference past ~1.5 kHz exists in our sources.** The players fall 4-30 dB above ~1.4 kHz on every
+  note, and our mouthpiece doesn't: a common part that looks like the source.
+- **The user's calls:**
+  1. Ask Grothe for a bassoonist's mouthpiece spectrum above 1.4 kHz: he recorded one with the room sound
+     (2019, DAGA 2021). It splits source from path directly.
+  2. Score bands by the sound power, not one abeam point. This changes every spectral score: the practising
+     player's ear and the walk's.
+  3. (d) the closed chimneys heard on the deep reed at ff. Optionally first measured closed loop: B-151 was
+     open loop.
+  4. The cheap checks after step 1 (A9 nonlinear losses, step 3's `lip_loss` 3 lag), not run.
+
 **Decision rule:** if the passive corrections bring our ff within ~3 dB of the players at 1.4-4 kHz, re-score
 runs 3-4's held pp states with the corrected transfer. The C3-D3 states already reach H0's level and fail only
 on the bands, **so "0 / 34" may partly flip without touching the reed.** If they don't, the fizz is the source's,

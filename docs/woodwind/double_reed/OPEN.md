@@ -48,7 +48,31 @@ Row IDs point into the [LEDGER](LEDGER.md).
     `bassoon_reed_to_room.py` needs D3 / C2 / G3 added to its `NOTES` (ours only; Grothe measured just Bb1 and
     F3).
 
-**Cheapest decisive tests (no new simulation for the first two):**
+- **Done, 2026-12-09 (B-150 to B-154, [passive/README.md](../../../reports/woodwind/bassoon/passive/README.md);
+  BASSOON_PASSIVE_PATH_HANDOFF steps 1-4):**
+  - **The decision rule: no.** No variant (chim, wall, chim_wall) brings any note within ~3 dB at 1.4-4 kHz.
+    D3's best is +10.3 / +7.2. The chimneys act only from 2 kHz (-1..-7 dB at 2-4 kHz), nothing at 1.4-2
+    (B-151).
+  - **But D3's excess is not in its mouthpiece** (B-150): D3's mouthpiece is darker at 1.4-2 kHz than C2's and
+    G3's. The path adds +20.4 dB there on D3, against +12.4 on C2 and +7.7 on G3.
+  - **The note-specificity was partly the listener** (B-153): one point abeam an unfolded line. In sound power
+    the fizz is on every note, +4..+16 dB at 1.4-2 kHz and +8..+16 at 2-4. G3's "near the players" was a null
+    at the listener.
+  - **The common part looks like the source** (B-154): every player set falls 4-30 dB (median ~12) from the
+    1-1.4 to the 1.4-2 kHz band on every note. Our mouthpiece falls 3-7, our sound power -4..+5. Bb1's
+    measured path follows ours up to that edge.
+  - **No measured path or human spectrum above ~1.5 kHz exists** in our sources (B-152). Grothe recorded a
+    bassoonist's mouthpiece and room pressure together (2019, DAGA 2021): that pair would settle A1.
+  - **So A1 now reads:** a common missing edge above ~1.4 kHz (source-like, unproven), plus a note-dependent
+    part made in the path on D3 (unmeasured, its holes mostly provisional), seen through a listener that
+    swings multi-opening notes by up to ±10 dB per band.
+
+**Cheapest decisive tests now:**
+- Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).
+- The chimneys closed loop on the deep reed at ff (their effect on the reed itself; B-151 was open loop).
+- Score bands by the sound power, not the abeam point (the user's call).
+
+**The earlier tests (1-2 done 2026-12-09, above; 3 still open):**
 1. **Offline arithmetic:** take the fizz split's D2 ff mouthpiece spectrum. Apply the base / chim / wall /
    chim_wall transfers from the npz (`hsr`), and compare the radiated 1.4-4 kHz bands with the players' ff. If
    the chimneys bring 2-4 kHz into the players' band, a measurable share of the fizz is passive. That takes
@@ -232,7 +256,10 @@ Each gives both sources. Where CLAUDE.md or a plan's Status is stale, the report
 
 - **No human-played reference for any reed's motion or internal pp pressure** (A2).
 - **Nothing above 1.4 kHz on the bassoon's passive path is checked against a measurement**, though our own
-  transfer to 5 kHz sits in the untracked npz (A1).
+  transfer to 5 kHz sits in the untracked npz (A1). Confirmed 2026-12-09 (B-152): none of the cached sources
+  reaches past ~1.5 kHz; Grothe's simultaneous human mouthpiece + room recordings would.
+- **Every spectral score of ours uses one listener** (1 m abeam an unfolded line), which swings multi-opening
+  notes by up to ±10 dB per band (B-153).
 - **The oboe has never had a deep (shell) reed.** Every oboe reed idea was lumped, two-mode or magic.
 - **No ear verdict on the bassoon since 2026-12-07.** Every 2026-12-08 result is by measure.
 - **Unreproducible pieces:**

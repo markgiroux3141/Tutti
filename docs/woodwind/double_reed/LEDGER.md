@@ -3577,7 +3577,7 @@ marked *(proposed)* are the reader's, not the record's.
 - verdict: ✘ as a route to the pp (plateau, no pp passes the tone test); ✔ as a check: the reed's build doesn't set D3's ff fizz. Not heard: walk2's best takes (`walk2_best_{C2,D3,G3}.wav`, gen 2's reed) await the ear.
 - why: the walk recombines dimensions that each failed alone (FAMILIES 12) and its score mixes the source with a passive error it can't fix (NEXT_STEPS' overfitting point, now with numbers).
 - retry only if: the passive path above 1.4 kHz is settled (NEXT_STEPS 1) and the bench matches reality (NEXT_STEPS 2); then re-score with the corrected transfer before walking again. Resume is possible from walk2.json (`--name walk2`).
-- invalidated later?: no
+- invalidated later?: qualified (B-150, B-153, 2026-12-09). D3's excess is made in the path, not the mouthpiece. But "note-specific" is partly the listener's place: the score's one abeam point puts G3 in a null at 1.4-2 kHz (10 dB under its sound power) and D3's 1-1.4 kHz in another (9 dB). In sound power the fizz is on every note.
 - links: [reports/woodwind/bassoon/reed_walk/walk2.txt](../../../reports/woodwind/bassoon/reed_walk/walk2.txt), [walk2.json](../../../reports/woodwind/bassoon/reed_walk/walk2.json), [walk1.json](../../../reports/woodwind/bassoon/reed_walk/walk1.json), [scripts/woodwind/bassoon_reed_walk.py](../../../scripts/woodwind/bassoon_reed_walk.py) (committed e826a4e); outputs committed 2026-12-09
 
 ### B-146 The offline practising player (`bassoon_practice.py`, untracked, never run)
@@ -3631,6 +3631,101 @@ marked *(proposed)* are the reader's, not the record's.
 - retry only if: n/a (not tried). Cheapest test: add the loss at the first open holes in the harmonic-balance model and read conditions 1-3 (OPEN A9).
 - invalidated later?: n/a
 - links: the paper above; [cache/woodwind/sources/bassoon/physics/README.md](../../../cache/woodwind/sources/bassoon/physics/README.md) (git-ignored)
+
+### B-150 The fizz split on D3, C2, G3 (and Bb1, F3, D2): mouthpiece or path?
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: (BASSOON_PASSIVE_PATH_HANDOFF step 1) D3's ff excess at 1.4-2 kHz (B-145) is either already in the mouthpiece pressure (the source, or the reed's coupling to D3's impedance) or appears only between mouthpiece and room (the passive path).
+- family: the passive path; measure/tool
+- depth: shell (deep) reed, today's build (tag 0); each note as its practising-player ff reference (D3, F3 `ff_mf`, the others `ff`, per `practice/live_ff.json`)
+- method: `bassoon_fizz_split.py <note> 0 <mode>` (~1.5 min a note; five in parallel ~2 min); the split now also writes the mouthpiece's and radiated's harmonics (`hb/fizz_*_harm.npz`, to 10 kHz). Read as a difference of differences between notes (the players have only radiated sound).
+- result (bands re < 500 Hz, 0.5-1 / 1-1.4 / 1.4-2 / 2-4 kHz; [passive/README.md](../../../reports/woodwind/bassoon/passive/README.md) section 1):
+  - **D3:** mouthpiece -15.4 / -31.1 / **-35.4** / -39.3, radiated -4.5 / -24.3 / **-14.9** / -22.2, the players -1.7..+2.3 / -15.9..-6.3 / -28.8..-25.8 / -37.4..-31.8.
+  - **C2:** mouthpiece -9.3 / -23.4 / -27.5 / -32.3, radiated -0.5 / -7.6 / -13.8 / -17.5.
+  - **G3:** mouthpiece -9.3 / -23.4 / -30.7 / -32.9, radiated -5.1 / -12.6 / -21.9 / -15.0.
+  - **At 1.4-2 kHz, D3 against C2:** D3's excess is 6.5 dB larger. It splits into the mouthpiece, -7.9 dB (D3 darker, about as the players' D3 is under their C2, -7.6), and the path, **+6.8 dB**. Against G3: mouthpiece -4.7, path +11.7, players -1.7.
+  - **The mouthpiece-to-radiated gain at 1.4-2 kHz:** D3 +20.4, C2 +12.4, G3 +7.7, Bb1 +18.2, F3 +25.6, D2 +15.0.
+  - **D2 re-run on today's main:** within 0.7 dB of B-135 (mouthpiece -30.6 / -34.7 against -30.0 / -34.1). The old file is kept; the new one is `passive/fizz_D2_ff_0_main.json`.
+  - **Through the flow q as the split point instead:** D3's flow is also darker than C2's at 1.4-2 kHz (-17.6 against -14.3), and its flow-to-room transfer is +2.2 dB brighter.
+- verdict: verified (as step 1's answer, within the model): D3's 1.4-2 kHz excess appears between the mouthpiece and the room, not in the mouthpiece.
+- why: D3's fingering (LH 1-2, 11 open holes) radiates 1.4-2 kHz far more, per pascal at the mouthpiece, than C2's (2 open) or G3's; see B-153 for how much of that is the listener's place.
+- retry only if: n/a.
+- invalidated later?: partly qualified by B-153 (the abeam listener) and B-154 (a common part that looks like the source).
+- links: [reports/woodwind/bassoon/passive/README.md](../../../reports/woodwind/bassoon/passive/README.md), `reports/woodwind/bassoon/hb/fizz_{D3,F3}_ff_mf_0.json`, `fizz_{C2,G3,A#1}_ff_0.json`, [scripts/woodwind/bassoon_fizz_split.py](../../../scripts/woodwind/bassoon_fizz_split.py); branch bassoon-passive
+
+### B-151 The passive variants on the played ff spectra (base / chim / wall / chim_wall), the decision rule
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: (step 2; NEXT_STEPS 1 (a)) the closed chimneys and / or Grothe's wall loss bring our ff within ~3 dB of the players at 1.4-4 kHz, D3 above all.
+- family: the passive path (chimneys, wall loss)
+- depth: passive (pulse-driven transfers), open loop on the deep reed's ff mouthpiece harmonics
+- method: `bassoon_reed_to_room.py run --notes D3 C2 G3 D2` (new argument; the default stays Bb1 / F3, whose eight npz regenerate bit for bit; the fingering now as played, `hole_fractions`: G3's half-hole); `apply --notes Bb1 F3 D3 C2 G3 D2` (new): each variant's h_s,r on B-150's mouthpiece harmonics, bands re 50-500 Hz to 5 kHz, against TinySOL / Iowa / Philharmonia ff (the human target's sustains, widened to 5 kHz). Check: 'base' reproduces the played radiated within 0-1.5 dB above 1 kHz (2.5 dB at 0.5-1 kHz). Open loop: a variant's change to the input impedance (and so to the reed) is not in it.
+- result (ours minus the mean of TinySOL and Iowa, 0.5-1 / 1-1.4 / 1.4-2 / 2-4 / 4-5 kHz; `passive/apply.txt`):
+  - **D3:** base -4.1 / -13.5 / +12.3 / +12.2 / +17.4; chim_wall -5.7 / -13.8 / **+10.3 / +7.2** / +11.8.
+  - **C2:** chim_wall +3.2 / +4.5 / +4.5 / +1.0 / +14.5.
+  - **G3:** chim_wall -6.5 / -3.9 / +0.6 / +7.5 / +3.5.
+  - **Bb1:** chim_wall -2.4 / +1.1 / +8.4 / +5.8 / +14.5.
+  - **F3:** chim_wall -7.6 / -6.6 / +4.0 / +5.4 / -0.2.
+  - **D2:** chim_wall +9.9 / +8.3 / +12.7 / +7.8 / +20.1.
+  - **The chimneys:** -1..-7 dB at 2-4 kHz (D2 -7.1, C2 -6.2, Bb1 -4.5, G3 -3.9, D3 -2.8, F3 -1.2), -4..-7 at 4-5 kHz, nothing at 1.4-2 kHz (-1.2..+0.4).
+  - **The wall:** +0.2..-1.7 dB on the tilts.
+- verdict: falsified (the decision rule: no variant on any note is within ~3 dB at 1.4-4 kHz; runs 3-4's pp states were not re-scored)
+- why: none of the four variants acts at 1.4-2 kHz; the chimneys' resonances lie above 2 kHz (Petersen 2021, Ernoult & Grothe 2023).
+- retry only if: a passive change that acts at 1.4-2 kHz is sourced (hole sizes measured, the holes' external interaction, a radiation model checked above 1.5 kHz), or closed loop (the chimneys' effect on the reed itself, untested here).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/passive/README.md](../../../reports/woodwind/bassoon/passive/README.md) section 2, [reports/woodwind/bassoon/reed_to_room/apply_A#1_F3_D3_C2_G3_D2.json](../../../reports/woodwind/bassoon/reed_to_room/apply_A%231_F3_D3_C2_G3_D2.json), [scripts/woodwind/bassoon_reed_to_room.py](../../../scripts/woodwind/bassoon_reed_to_room.py); branch bassoon-passive
+
+### B-152 A reference above 1.4 kHz: Grothe 2019 past 1404 Hz, DAGA 2021's bassoonist, the cache's other sources
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: (step 3) a measured path or a human spectrum above 1.4 kHz exists to split source from path.
+- family: literature; the passive path
+- depth: reading + arithmetic
+- method: the PDFs' text (pymupdf): Grothe & Amengual Garí 2019, Grothe, Amengual Garí & Baskind (DAGA 2021), Grothe & Kob 2019, Grothe, Ioannou & Amengual 2019, Hyronimus & Grothe 2019 (the cache's `bassoon/physics/`); `apply` adds DAGA's bassoonist (B-031's digitized Fig. 3) to Bb1.
+- result:
+  - **Grothe 2019 has no h_s,r past 1.4 kHz.** Fig. 3's axis is 0.04-1.4 kHz. The excitation "has a flat frequency response below 500 Hz". Fig. 2 is at "fs = 8 kHz". The synthesis showed "a subtle decrease in perceived brightness ... possibly due to the limited bandwidth of the excitation signal". It records a musician's mouthpiece pressure (ys,mus) with the room's (Fig. 2: waveforms only).
+  - **DAGA 2021** adds a swept horn driver. Still, "single partials deviate by up to 20 dB from 2 kHz onwards" between the synthesis (the musician's mouthpiece pressure through the measured transfer) and the measured room (Fig. 4). No mouthpiece spectrum is printed.
+  - **Grothe & Kob 2019's excitation** reaches "about 1.5 kHz".
+  - **Ours (Bb1, one opening) minus DAGA's bassoonist**, 0.5-1 / 1-1.4 / 1.4-2 / 2-4 / 4-5 kHz: base -4.0 / +5.8 / +12.3 / +13.6 / +25.8; chim_wall -3.9 / +5.8 / +12.3 / +8.3 / +18.4.
+- verdict: inconclusive (no reference above ~1.5 kHz for the path; DAGA leaves Bb1 +12 dB at 1.4-2 kHz through every variant)
+- why: every transfer measurement used a valve whose output falls above ~0.5-1.5 kHz.
+- retry only if: Grothe's simultaneous mouthpiece + room recordings of a bassoonist (2019 Fig. 2; DAGA 2021) are obtained: a human mouthpiece spectrum above 1.4 kHz splits source from path directly (ours minus his at the mouthpiece). Proposed for the drafted email to Grothe.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/passive/README.md](../../../reports/woodwind/bassoon/passive/README.md) section 3; the PDFs in `cache/woodwind/sources/bassoon/physics/` (git-ignored)
+
+### B-153 The listener's place: one abeam point on an unfolded line vs the sound power
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: (step 4, the radiation model) the radiated is one point, 1 m abeam the middle of the unfolded line of openings; on fingerings with many open holes the openings interfere there, and the bands carry it.
+- family: the passive path (radiation, directivity); measure/tool
+- depth: passive (pulse-driven, per opening), weighted by B-150's mouthpiece harmonics
+- method: `bassoon_passive_path.py openings` (new; ~20 s): each opening's flow radiated alone as `simulate` does (their sum reproduces `simulate`'s radiated within 1 dB a band: test); the sound power over all directions of the unfolded line (sum_ij s_i s_j* sinc(k d_ij)) and the incoherent sum; `holes` lists each fingering's open holes.
+- result (ours minus the players' ff, 0.5-1 / 1-1.4 / 1.4-2 / 2-4 kHz; `passive/openings.txt`):
+  - **D3** (11 open holes): abeam -4.1 / -13.5 / +12.3 / +12.3; **sound power -0.6 / -4.3 / +15.6 / +16.3**. At 1-1.4 kHz each opening alone is within 1-4 dB of the total: they cancel at the listener.
+  - **G3** (8): abeam -4.5 / -2.1 / +2.6 / +12.5; **sound power +3.6 / +3.0 / +12.8 / +15.3**.
+  - **F3** (13): sound power -2.8 / +0.0 / +6.8 / +10.4.
+  - **D2** (3): sound power +10.9 / +7.0 / +14.7 / +16.0.
+  - **C2** (2): sound power +5.5 / +1.2 / +4.4 / +8.2.
+  - **Bb1** (the bell alone): -2.5 / +1.1 / +8.4 / +11.1, whatever the listener.
+  - **G3 sat near the players in the reed walk** because the listener stands in a null: its 1.4-2 kHz is 10 dB under its own sound power. D3's 1-1.4 kHz "too dark" is the same effect.
+- verdict: verified (within the model; the measured F3 directivity, ±3 dB across the axis, can't check D3 / G3 or above 1.5 kHz): the reed walk's "the fizz is D3's" (B-145) was partly where the listener stands. In sound power the fizz is on every note, +4..+16 dB at 1.4-2 kHz and +8..+16 at 2-4, beyond a microphone's ±3-4 dB (ESTABLISHED A4).
+- why: the unfolded line spreads D3's 11 openings over ~1.6 m, so at 1-2 kHz (wavelengths 0.17-0.34 m) their paths to one point differ by fractions of a wavelength that change from band to band. A folded bassoon's openings sit differently; the sound power doesn't depend on the listener.
+- retry only if: n/a. **Every spectral score so far** (the practising player's ear, the walk's `ff_miss`, ours in H0) used the abeam point; scoring by the sound power is the user's call.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/passive/README.md](../../../reports/woodwind/bassoon/passive/README.md) section 4, [scripts/woodwind/bassoon_passive_path.py](../../../scripts/woodwind/bassoon_passive_path.py), [tests/woodwind/test_bassoon_passive.py](../../../tests/woodwind/test_bassoon_passive.py); branch bassoon-passive
+
+### B-154 The players' edge above 1.4 kHz, missing in ours (the common part of the fizz)
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: the part of the fizz shared by every note is a spectral edge the players have above the ~1.1-1.2 kHz formant and we lack.
+- family: the passive path; the reed (source); measure
+- depth: measure (bands of B-151 / B-153)
+- method: the fall from the 1-1.4 kHz band to the 1.4-2 kHz band (each re 50-500 Hz) in TinySOL, Iowa, Philharmonia ff, our abeam radiated, our sound power, our mouthpiece, on D3, C2, G3, Bb1, F3, D2.
+- result (dB, positive = falls):
+  - **The players:** D3 +19.4 / +12.9 / +29.5; C2 +4.2 / +7.8 / +9.9; G3 +14.3 / +15.0 / +15.7; Bb1 +5.1 / +11.6 / +6.1; F3 +12.2 / +5.9 / +19.9; D2 +11.7 / +9.7 / +4.8. Median ~12.
+  - **Our sound power:** -3.8 / +2.8 / +4.8 / +1.1 / +2.3 / +3.0.
+  - **Our mouthpiece:** +4.3 / +4.1 / +7.3 / +4.9 / +6.0 / +3.0.
+  - **For the path alone to make the players' edge,** it would have to fall 4-24 dB more than ours between adjacent bands on every note. That includes Bb1, whose closed-tube path matches Grothe up to 1.4 kHz (B-026), and where no variant acts below 2 kHz.
+- verdict: verified (against three player sets): the players fall steeply above ~1.4 kHz on every note, ours doesn't, at the mouthpiece or radiated. Read as the source (a reed with lips falling off above ~1.2-1.4 kHz, where the shell rises to its own ~2 kHz resonance, B-133); **not shown** (lip_loss 3, which damps that resonance, moved D3's ff 1.4-2 kHz by -0.7 dB, `live_ff.json`).
+- why: open; source most plausible, the path above 1.4 kHz unmeasured (B-152).
+- retry only if: a human mouthpiece spectrum above 1.4 kHz (B-152) or a reed / lip response measured above 1.4 kHz with human lips.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/passive/README.md](../../../reports/woodwind/bassoon/passive/README.md) "What every note shares"; branch bassoon-passive
 
 ---
 

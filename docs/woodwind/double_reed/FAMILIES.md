@@ -229,7 +229,7 @@ Three to five guises over both reeds.
 | depth | rows |
 |---|---|
 | oboe | O-011 / X-002 the holes' viscous loss ★; O-029-O-031 radiation: the path is linear and right as physics (self-consistent); Iowa through it asks for a source 5-15 dB darker > 2.5 kHz ✘ (radiation not the darkener); O-038 directivity, losses ✘; O-049 the room explains ~3-5 dB; O-055 Fig. 7 the tube vs YOB-441 (peaks 1.5-2.6 kHz 5-9 dB over) ~; O-074 the EQ (the gap is the source) ✔; O-075-O-078 low body: **Bb3 right to 1.9 kHz ✔**, Plitnik & Strong ~, loss is not the darkener ✘; **O-133 open holes +7 dB at 2-3 kHz ✔ (measured, never fixed)**; O-134 the upper peaks lowered in the loop ✘; O-140 the radiation transfer ~ (no reference); O-150 the half-hole 0.5 mm ★; O-154 Almeida 2004 has no spectra |
-| bassoon | B-010 the resonant closed chimneys ✋ ("no chim is better for sure"); B-012 the mf / ff excess: source or tube? ~; B-016 the wall loss fitted to Grothe ✔ (off: costs 10 whole notes); B-025 "the brightness is made between the reed and the microphone" ↷; **B-026 the reed-to-room transfer ✔ Bb1 0.1-1.4 kHz, nothing above**; B-027 the impedance to 2.5 kHz ✔; B-028 / B-029 vs Fig. 5.17 and TinySOL; B-030 directivity ✔ (±3 dB); B-031 DAGA ✔ (one note); B-038 DGK's criterion ~; B-115 the higher resonances first (HB); B-132 the deep reed's ff vs the players; **B-135 the fizz split** ~; B-139 the full range's passive peaks |
+| bassoon | B-010 the resonant closed chimneys ✋ ("no chim is better for sure"); B-012 the mf / ff excess: source or tube? ~; B-016 the wall loss fitted to Grothe ✔ (off: costs 10 whole notes); B-025 "the brightness is made between the reed and the microphone" ↷; **B-026 the reed-to-room transfer ✔ Bb1 0.1-1.4 kHz, nothing above**; B-027 the impedance to 2.5 kHz ✔; B-028 / B-029 vs Fig. 5.17 and TinySOL; B-030 directivity ✔ (±3 dB); B-031 DAGA ✔ (one note); B-038 DGK's criterion ~; B-115 the higher resonances first (HB); B-132 the deep reed's ff vs the players; **B-135 the fizz split** ~; B-139 the full range's passive peaks; **B-150 the split on D3 / C2 / G3 ✔ (D3's excess in the path); B-151 the variants on the played spectra ✘; B-152 no reference above 1.5 kHz ~; B-153 the listener's place ✔; B-154 the players' edge above 1.4 kHz ✔** |
 
 - **Repeats on the oboe:**
   - Extra wall loss x1.5 / x2, three times: 2026-11-29 ("they silence the low notes"), 12-04, and low_body
@@ -239,7 +239,8 @@ Three to five guises over both reeds.
   path -> reed_to_room the source / artificial mouth -> deep_reed "~8 dB dynamic-dependent" with the path as
   candidate (d)). The earlier conclusions were never amended.
 - **The biggest gap in the record: nothing above 1.4 kHz on the bassoon's passive path has been split from the
-  source**, yet the fizz lives at 1.4-4 kHz:
+  source**, yet the fizz lives at 1.4-4 kHz (worked 2026-12-09, B-150 to B-154: split inside the model, still
+  unmeasured):
   - The ff's +16 dB at 4 kHz is "the known chimney region".
   - The closed chimneys cut our own Bb1 transfer by 9.2 dB at 2-4 kHz in the untracked
     `reed_to_room/*.npz`. That was read for this record, and is in no report.
@@ -248,16 +249,32 @@ Three to five guises over both reeds.
   - See [OPEN.md](OPEN.md) A1.
 - **Added 2026-12-08, late:** B-147 the lattice cutoff by Wolfe's formula, 330-530 Hz (not too high ✘);
   B-149 localized nonlinear losses (Szwarcberg et al. 2024), absent from our tube.
+- **Added 2026-12-09 (the passive-path handoff):**
+  - **B-150 the fizz split on D3 / C2 / G3 ✔:** D3's excess appears between the mouthpiece and the room.
+  - **B-151 the four variants on the played spectra ✘** (the decision rule: none within 3 dB; nothing acts at
+    1.4-2 kHz).
+  - **B-152 no reference above ~1.5 kHz** ~.
+  - **B-153 the listener ✔:** one abeam point on the unfolded line swings multi-opening notes by up to ±10 dB
+    per band. In sound power the fizz is on every note.
+  - **B-154 the players' edge ✔:** they fall 4-30 dB from 1-1.4 to 1.4-2 kHz; ours doesn't, at the mouthpiece
+    either.
+  - So the fizz has a common part (source-like, unproven) and a note-dependent part made in the path (D3).
 - **Left untried:**
   - **Localized nonlinear losses at the holes and the bell** (vortex shedding, p = rho C_nl v|v|; B-149, OPEN A9):
     sourced for the shallow branch at the threshold; in no family before.
   - The holes' external interaction (Lefebvre, Scavone & Kergomard 2013): "the next probe if the user wants the
     upper peaks pursued".
   - Distributed oblique chimneys (bassoon decision 6(b), "cheap, never run").
+  - The chimneys closed loop on the deep reed at ff (B-151 was open loop).
+  - The bands scored by the sound power instead of the one abeam point (B-153); a folded bassoon's opening
+    positions.
+  - `bassoon_passive_path.py openings --hole-scale` on D3's provisional holes (8, 14, 17, 20, 25-31): a probe,
+    built and not run.
   - Refitting the oboe's tube into the harmonicity window. It was proposed four times (Fable R1, Options 1 / 1b,
     t7, edge option 2) and never done; the windows' bounds disagree (2.007-2.03, ≥ 2.009, < 2.02, 2.013), and the
     measured Strasser (2.05-2.10) lies outside all of them.
-  - A reference for the oboe's radiation transfer (simultaneous mouthpiece + external spectra).
+  - A reference for the oboe's radiation transfer (simultaneous mouthpiece + external spectra). The bassoon's
+    equivalent exists in Grothe's hands (a bassoonist's mouthpiece + room pressure, 2019 / DAGA 2021; B-152).
 
 ## 12. Players and searches
 
@@ -267,7 +284,7 @@ Three to five guises over both reeds.
 | oboe searches | O-072 / O-073 settle; O-139 the 981-run census ✘ (no reed-side lever moves E4-A5's h1 while holding the register); O-155 = X-201 the listening player at the nearly-shut point ✘ |
 | behavioural | O-122 the B0 spec; O-125 smooth rules ✋; O-126 the PLL reed; **O-127 K. 314 on the behavioural reed ✋ ("incredibly fake and synthesized")** |
 | bassoon practising player | B-128 run 1 (2 / 8 sessions; D3 -16.8, G2 -17.3 dB re ff; passed on > 1 kHz only); B-129 the replay; B-130 run 2 and the ear's faults (6.7 Hz peak-bin f0 -> `comb_f0`); B-131 the ff refs re-measured; B-136 run 3 ✘; **B-137 run 4: 0 / 34**; B-138 run 5 stopped; B-144 the upper notes (running; 0 / 2 so far); B-146 the offline player (never run) |
-| reed walk | B-141 smoke; B-142 walk1 (gen 1 only, biased: no ff ladder); B-145 walk2 ✘ (stopped at gen 4, plateau 28.2 vs today's 32.6; the check it gave: D3's ff fizz +11..+21 dB at 1.4-2 kHz over 13 reeds, C2 / G3 near the players: the fizz is note-specific, not the reed's build) |
+| reed walk | B-141 smoke; B-142 walk1 (gen 1 only, biased: no ff ladder); B-145 walk2 ✘ (stopped at gen 4, plateau 28.2 vs today's 32.6; the check it gave: D3's ff fizz +11..+21 dB at 1.4-2 kHz over 13 reeds, C2 / G3 near the players: the fizz is note-specific, not the reed's build; **qualified by B-153:** partly the abeam listener's place, and in sound power the fizz is on every note) |
 
 - **The main session's own assessment:** runs 3-4 and the reed walk are searches, not hypothesis tests, a sign
   the hypotheses ran out. The walk recombines dimensions that each failed alone (the loss, cane, lip damping, the
