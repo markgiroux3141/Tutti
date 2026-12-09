@@ -3562,18 +3562,23 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [reports/woodwind/bassoon/range/README.md](../../../reports/woodwind/bassoon/range/README.md), [reports/woodwind/bassoon/practice/live_run_upper.txt](../../../reports/woodwind/bassoon/practice/live_run_upper.txt), [reports/woodwind/bassoon/practice/live_G3_s1_ear3.json](../../../reports/woodwind/bassoon/practice/live_G3_s1_ear3.json); commit e826a4e
 
-### B-145 The reed walk, walk2 (running; FF_LADDER uncommitted)
+### B-145 The reed walk, walk2 (stopped after gen 4, 2026-12-09; plateaued)
 - date: 2026-12-08   instrument: bassoon
 - hypothesis: walk1 without the bias: each new reed gets the ff bite it needs.
 - family: players and searches (reed walk) (+ the families of B-142)
 - depth: search (shell (deep) reed)
 - method: uncommitted diff of `bassoon_reed_walk.py`: `FF_LADDER = (("ff", 1.0), ("ff_mf", 1.0), ("ff", 0.6), ("ff", 1.6))` (session mode, the lip force x b3's paired forces; provisional), and `lip_x` in `bassoon_practice_live.session` ("the player's bite for this reed"); the walk to pp starts from that bite's mf. The record handoff: "(1+4) ES ... scored on C2 D3 G3".
 - result (gen 1, walk2.json): one child beat today's reed, 28.8 against 32.6 (today's isn't logged in walk2: same seed and code path as walk1; logging fixed after, `st["today"]`): `e_long_gpa` 1.956, `e_ratio` 0.161, `thick_scale` 1.116, `a_tip_mm` 0.703, `seam_m` 0.504 mm, `eta_x` 1.749, `lip_loss` 0, `x_lip_mm` 10.6. Per note: C2 pp 18.7 (-19.0 dB re ff, shut 0.51), D3 25.8 (-17.4 dB), G3 15.8 (-14.8 dB, shut 0.74); its ff bands minus the players' D3 [+0.6, -2.4, **+17.4, +16.9**]. The other children 37.9 and 32.4 (one needed the 1.6 x bite). **Across all 7 reeds of walk1 + walk2 gen 1, D3's ff stays +13..+19 dB over the players above 1.4 kHz** whatever the build: the ff fizz barely moves with the reed (consistent with OPEN A1, not proof).
-- verdict: inconclusive (running; the user, 2026-12-08: "Once our current runs are done, I'll take your lead"; read as a check, not as the answer: NEXT_STEPS' overfitting point stands)
-- why: n/a
-- retry only if: n/a
-- invalidated later?: n/a
-- links: [reports/woodwind/bassoon/reed_walk/walk2.txt](../../../reports/woodwind/bassoon/reed_walk/walk2.txt), [scripts/woodwind/bassoon_reed_walk.py](../../../scripts/woodwind/bassoon_reed_walk.py) (working copy); uncommitted
+- result (final, gens 1-4, 15 children, stopped by the user 2026-12-09 ~00:50 on the main session's advice):
+  - **The score plateaued:** best 28.8 (gen 1), **28.2** (gen 2), then nothing better in gens 3-4 (children 60.0 / 49.4 / 33.8 / 28.6, then 60.0 / 60.0 / 60.0 / 48.8; sigma 0.25 -> 0.18). 5 of 15 children (and 1 of walk1's 3) played no ff on any of the three notes (score 60): the region that plays is narrow and the walk kept stepping out of it.
+  - **The best reed (gen 2):** `e_long_gpa` 1.873, `e_ratio` 0.166, `thick_scale` 1.084, `a_tip_mm` 0.752, `seam_m` 0.55 mm, `eta_x` 2.81, `lip_loss` 0, `x_lip_mm` 12.0 (today: 1.671, 0.2533, 1.1392, 0.693, 0.45 mm, 1, 0, 10.75). Per note: C2 pp -14.7 dB re ff (ff bands [-0.1, +1.6, +3.9, +6.0]); D3 pp -18.0 dB (ff [+0.5, -2.7, **+18.2, +16.6**]); G3 pp -16.6 dB (ff [-6.3, -2.2, +4.5, +5.0]). The bands are 0.5-1 / 1-1.4 / 1.4-2 / 2-4 kHz, each re 50-500 Hz, ours minus the mean of TinySOL's and Iowa's ff (`ff_miss`). All three held pp states are in or near H0's level window (-11..-17 dB); the pp's own score (the spectral ear) stayed 15-27, i.e. no pp passes the tone test.
+  - **The fizz is note-specific and reed-independent.** Over every reed that played ff (walk1 + walk2, n = 13 on D3, 12 on C2, 8 on G3), ours minus the players at 1.4-2 / 2-4 kHz: **D3 +11.0..+21.1 / +2.8..+19.4** (one outlier at 2-4 kHz; 1.4-2 kHz never below +11), **C2 +1.4..+6.3 / +3.6..+8.5**, **G3 -2.3..+5.9 / -1.2..+14.3**. Eight reed-build dimensions across their sourced ranges move D3's 1.4-2 kHz excess by +-5 dB around +16 and never remove it, while C2 sits near the players with the same reeds. A note-specific excess that no reed removes points to the note's passive path (its fingering's open holes, the chimneys, the radiation), sharpening OPEN A1: D3 is the note to test, not only Bb1 / F3.
+  - Summary script: the per-child table was read from walk1.json / walk2.json (`tried`, `per[note].ff_d`).
+- verdict: ✘ as a route to the pp (plateau, no pp passes the tone test); ✔ as a check: the reed's build doesn't set D3's ff fizz. Not heard: walk2's best takes (`walk2_best_{C2,D3,G3}.wav`, gen 2's reed) await the ear.
+- why: the walk recombines dimensions that each failed alone (FAMILIES 12) and its score mixes the source with a passive error it can't fix (NEXT_STEPS' overfitting point, now with numbers).
+- retry only if: the passive path above 1.4 kHz is settled (NEXT_STEPS 1) and the bench matches reality (NEXT_STEPS 2); then re-score with the corrected transfer before walking again. Resume is possible from walk2.json (`--name walk2`).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/reed_walk/walk2.txt](../../../reports/woodwind/bassoon/reed_walk/walk2.txt), [walk2.json](../../../reports/woodwind/bassoon/reed_walk/walk2.json), [walk1.json](../../../reports/woodwind/bassoon/reed_walk/walk1.json), [scripts/woodwind/bassoon_reed_walk.py](../../../scripts/woodwind/bassoon_reed_walk.py) (committed e826a4e); outputs committed 2026-12-09
 
 ### B-146 The offline practising player (`bassoon_practice.py`, untracked, never run)
 - date: 2026-12-08 (file 16:14)   instrument: bassoon

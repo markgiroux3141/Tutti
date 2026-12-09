@@ -267,7 +267,7 @@ Three to five guises over both reeds.
 | oboe searches | O-072 / O-073 settle; O-139 the 981-run census ✘ (no reed-side lever moves E4-A5's h1 while holding the register); O-155 = X-201 the listening player at the nearly-shut point ✘ |
 | behavioural | O-122 the B0 spec; O-125 smooth rules ✋; O-126 the PLL reed; **O-127 K. 314 on the behavioural reed ✋ ("incredibly fake and synthesized")** |
 | bassoon practising player | B-128 run 1 (2 / 8 sessions; D3 -16.8, G2 -17.3 dB re ff; passed on > 1 kHz only); B-129 the replay; B-130 run 2 and the ear's faults (6.7 Hz peak-bin f0 -> `comb_f0`); B-131 the ff refs re-measured; B-136 run 3 ✘; **B-137 run 4: 0 / 34**; B-138 run 5 stopped; B-144 the upper notes (running; 0 / 2 so far); B-146 the offline player (never run) |
-| reed walk | B-141 smoke; B-142 walk1 (gen 1 only, biased: no ff ladder); B-145 walk2 (running) |
+| reed walk | B-141 smoke; B-142 walk1 (gen 1 only, biased: no ff ladder); B-145 walk2 ✘ (stopped at gen 4, plateau 28.2 vs today's 32.6; the check it gave: D3's ff fizz +11..+21 dB at 1.4-2 kHz over 13 reeds, C2 / G3 near the players: the fizz is note-specific, not the reed's build) |
 
 - **The main session's own assessment:** runs 3-4 and the reed walk are searches, not hypothesis tests, a sign
   the hypotheses ran out. The walk recombines dimensions that each failed alone (the loss, cane, lip damping, the

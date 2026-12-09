@@ -39,6 +39,14 @@ Row IDs point into the [LEDGER](LEDGER.md).
     1.4 kHz.
   - The reed-to-room match stops at 1.4 kHz.
   - The fizz is at ff too, where real players' reeds beat as ours do.
+- **New, 2026-12-09 (B-145, the reed walk as a check):**
+  - Across 13 reed builds that played ff, D3's ff stays +11..+21 dB over the players at 1.4-2 kHz.
+  - With the same reeds, C2 sits at +1.4..+6.3 dB and G3 at -2.3..+5.9 dB.
+  - So the excess depends on the note, not on the reed. That favours the passive path, though it is still not
+    proof: the reed's coupling to D3's impedance could also be note-specific.
+  - It makes **D3 the test note**, with C2 and G3 as controls. The npz cover only Bb1 and F3, so
+    `bassoon_reed_to_room.py` needs D3 / C2 / G3 added to its `NOTES` (ours only; Grothe measured just Bb1 and
+    F3).
 
 **Cheapest decisive tests (no new simulation for the first two):**
 1. **Offline arithmetic:** take the fizz split's D2 ff mouthpiece spectrum. Apply the base / chim / wall /

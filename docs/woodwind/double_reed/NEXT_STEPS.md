@@ -30,7 +30,9 @@ tube or radiation error: overfitting the reed to a wrong pipe.
 - **Get the ear on the waiting files:** run 1's `practice/listen/D3_*.wav`, `G2_*.wav` and walk1's best takes.
   No bassoon result has been heard since 2026-12-07, and the ear has overruled the scores three times
   ([TOOLS](TOOLS.md), lesson 1).
-- **Pause walk2 until step 1 is settled** (the overfitting risk above). It is the user's / main session's call.
+- ~~Pause walk2 until step 1 is settled~~ **Done 2026-12-09:** walk2 was stopped at gen 4, plateaued (B-145).
+  It gave step 1 its test note: D3's ff fizz (+11..+21 dB at 1.4-2 kHz) survives every reed tried, while C2 / G3 sit
+  near the players. Walk2's best takes join the ear's queue.
 
 ### 1. Settle the passive path above 1.4 kHz (hours; mostly no simulation)
 
@@ -45,6 +47,9 @@ This is the test that splits "the reed makes the fizz" from "the tube / radiatio
   - Compare the radiated 1.4-2 / 2-4 / 4-5 kHz bands with the players' ff.
   - What the files already say: closing the chimneys cuts Bb1 by 9.2 dB at 2-4 kHz and F3 by 2.5 dB; the wall loss
     is ~-1.5 dB flat.
+  - **Add D3 (the test note), C2 and G3 (controls)** to the transfers (B-145: the fizz is D3's, not every
+    note's). Their transfers are ours only (no measurement), so they test the variants against each other and
+    against the players' ff bands, not against Grothe.
 - **(b) A reference above 1.4 kHz.**
   - Check whether Grothe & Amengual Garí 2019 has data past 1404 Hz. Our digitized curve stops there.
   - Compare our radiated Bb1 tilt above 1.4 kHz with DAGA 2021's human Bb1, which reaches 10 kHz (B-031).
@@ -133,6 +138,9 @@ and that is worth knowing plainly before more reed search.
 ---
 
 ## Paste-ready prompt
+
+**Superseded 2026-12-09** by [BASSOON_PASSIVE_PATH_HANDOFF.md](../BASSOON_PASSIVE_PATH_HANDOFF.md), the same step
+with D3 as the test note (B-145). Kept for the record.
 
 ```
 Read docs/woodwind/double_reed/NEXT_STEPS.md (and README.md beside it), then carry out step 1: settle the

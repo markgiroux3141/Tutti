@@ -3,7 +3,8 @@
 Written 2026-12-08, late, on branch `bassoon`, from the repo's docs, reports, git history and memory notes,
 as [DOUBLE_REED_RECORD_HANDOFF.md](../DOUBLE_REED_RECORD_HANDOFF.md) asked. Documentation only: nothing in
 this folder was measured anew. The record stops at commit 1cec0af plus the working tree of that night, with
-walk2 and the upper-notes practice still running.
+walk2 and the upper-notes practice still running. Both have since ended and are written in (B-144, B-145;
+"where things stand" below is kept current).
 
 ## The problem, in plain words
 
@@ -80,15 +81,18 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
 - **The pp count:** the practising player reaches H0's level on C3, C#3, D3, but **no held pp passes the tone
   test (run 4: 0 / 34)**. Every one is 8-14 dB over the players above 1.4 kHz: the "fizz". The deep reed's ff
   carries the same fizz (+7.2 / +10.9 dB at 1.4-2 / 2-4 kHz).
-- **Running:** walk2, an outer (1+4) ES over the reed's build
-  ([reed_walk/](../../../reports/woodwind/bassoon/reed_walk/), B-145; gen 1: one reed 28.8 vs today's 32.6,
-  the ff fizz unmoved by the build).
+- **walk2 stopped after 4 generations (2026-12-09; B-145):** an outer (1+4) ES over the reed's build
+  ([reed_walk/](../../../reports/woodwind/bassoon/reed_walk/)). It plateaued at 28.2 against today's 32.6 from
+  gen 2, and a third of the children played no ff at all. Its lesson is a check, not a reed: **the ff fizz is
+  note-specific and no reed build removes it.** Over 13 reeds D3's 1.4-2 kHz stays +11..+21 dB over the players,
+  while C2 sits at +1..+6 and G3 at -2..+6 with the same reeds. That points at D3's passive path ([OPEN](OPEN.md) A1).
+  Next: [BASSOON_PASSIVE_PATH_HANDOFF.md](../BASSOON_PASSIVE_PATH_HANDOFF.md).
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg
   et al. 2024's **localized nonlinear losses** (absent from our tube: [OPEN](OPEN.md) A9) and **writing to the
   experts** ([expert_emails/](../expert_emails/README.md), drafts for the user to send).
-- **Awaiting the ear:** run 1's D3 / G2 files, walk1's best files. **No ear verdict has been recorded on the
+- **Awaiting the ear:** run 1's D3 / G2 files, walk1's and walk2's best files. **No ear verdict has been recorded on the
   bassoon since 2026-12-07.**
 
 ## How to use this folder
