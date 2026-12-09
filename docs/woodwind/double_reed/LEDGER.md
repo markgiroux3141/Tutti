@@ -1,0 +1,3713 @@
+# The double reeds' ledger: every experiment, oboe and bassoon
+
+One entry per experiment, probe, fit, search or listening test on the oboe and the bassoon, from the
+first oboe reed work (2026-11-29, in the old VST Experiments repo) to the reed walk (2026-12-08 night).
+[README.md](README.md) explains the problem; [FAMILIES.md](FAMILIES.md) groups these rows by idea, so
+repeats show; [TOOLS.md](TOOLS.md) says which measures to trust.
+
+**How the rows were made.** Four readers each covered one slice of the record (oboe to 2026-12-05; oboe
+from the shallow reed on; bassoon B1 to the deep reed's V2; bassoon from the human-pp handoff on). They
+quoted the numbers from the reports with the file and section; the merger checked a sample against the
+reports (the claims checked are listed in [OPEN.md](OPEN.md), "How this record was checked"). Quotes in
+"result" are the reports' words. Text outside quotation marks is the reader's summary. Where a reader
+saw a problem the report itself doesn't state, the row says so.
+
+**IDs.** `O-0nn` oboe up to the oboe-top work (2026-12-05); `O-1nn` oboe from the shallow reed on.
+`B-0nn` bassoon from B1 to commit accc25d; `B-1nn` bassoon from the human-pp handoff (540b66a) on.
+`X-nnn` shared or cross-instrument work. The blocks were numbered separately, so the numbers have gaps.
+Within a block the rows are chronological. B-074 and B-075 (the shell's film, the overbite) fall inside
+the B-1nn period. They are kept where they are, with a note.
+
+**The same experiment told twice** (the slices overlapped; the two rows differ in detail, both kept):
+B-074 = B-113 (the shell's viscous film); B-075 = B-111 + B-112 (the overbite, the lips' corners);
+O-155 = X-201 (the oboe's listening player at the nearly-shut point); O-156 = X-202 (the two-rate reed
+on the oboe).
+
+**Fields.** date · instrument · hypothesis (one sentence) · family ([FAMILIES.md](FAMILIES.md)) ·
+depth (magic / behavioural / lumped reed / two-mode / shell (deep) reed / harmonic balance / search /
+passive / measure-tool) · method (script, switch, notes, sample size; screened, measured against
+references, or heard) · result (quoted) · verdict · why · retry only if · invalidated later? · links.
+
+**Verdicts.** **verified** (checked against reality) · **falsified** · **inconclusive** ·
+**adopted (heard)** (the user heard it and it became the default) · **rejected by ear** · **not adopted**
+(it worked on the measures but the user chose otherwise) · **superseded**. "Retry only if" entries
+marked *(proposed)* are the reader's, not the record's.
+
+**Invalidated work to know before quoting a number** (the rows say which):
+- The oboe's s3 probe "source 10-40 dB darker / path 31-38 dB brighter" was mostly a period-rounding bug
+  (fixed `refined_period`, 2026-12-04).
+- The fixed-f0 top measure underread the real players: the oboe's darkness gap "20-40 dB" became 2-24 dB
+  (2026-12-04). The contact sweep's band check used the old measure and was never re-run.
+- The oboe's R0 "real reed nearly shut" was Bernoulli's artifact (re-inversion, 2026-12-06): every target
+  aimed at it (C1, C4, R1's p_M x0.6, R2b, the 2026-12-07 oboe two-rate and shut-player probes) aimed at
+  the wrong operating point.
+- The bassoon's band-contact shell runs before `ShellReed.quasi_static_hz` chattered numerically
+  (2026-12-08 overnight): those numbers are invalid.
+- Every bassoon render and attack measure before the shut start (`i1`) carries a start click (the reed
+  starts open); the fix was never applied to `bassoon_reed.simulate`.
+- The live ear's f0 was a 0.15 s window's peak bin (6.7 Hz) until EAR 2 (2026-12-08): run 1-2 passes and
+  the EAR 1 ff references are affected.
+
+## The oboe (O-0xx: through the oboe-top work, 2026-12-05; O-1xx: from the shallow reed on)
+
+### O-001 The first oboe: the Strasser with a lumped reed at the staple
+- date: 2026-11-29   instrument: oboe
+- hypothesis: The Almeida, Vergez & Caussé 2007 double reed on the Strasser's measured bore (Plitnik & Strong) gives a playable oboe.
+- family: tuning / design; reed volume and channel
+- depth: lumped reed
+- method:
+  - `tutti/woodwind/double_reed.py` plus the instrument (`tutti/woodwind/oboe.py`).
+  - The reed is a 0.264 cm³ lump at the staple's top, with one beating pressure and the resonance alone per note.
+  - "Speaking" means within 150 c.
+  - Measured against Iowa MIS. The user heard it.
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "The oboe (2026-11-29...)" > "What it showed", "First round"):
+  - "every note spoke at Ob1's pp and mf, 26 at ff"; "pitch rms 48 c".
+  - "the tone was close to Iowa without any fit (bands rms 7.3 dB vs mf, 6.1 vs ff; Bb3 h1 −11 / h4 0 dB, real −8 / 0)".
+  - "Bb3 and B3 warbled (heard by the user) ... these fingerings' f2 / f1 is ~2.1".
+- verdict: superseded (by O-002 and O-003)
+- why: The warble is the "pseudo-periodic" regime of inharmonic first two resonances (Dalmont & Gilbert 2023, cited there).
+- retry only if: Record gives none. (proposed) Retry if a reed model needs a large compliant volume at the staple, not at the tip, to darken. This is the one configuration ever recorded that matched Iowa's bands without a fit.
+- invalidated later?: No. The band measure was the old bands rms, not the framewise top.
+- links: [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md); VST Experiments 44a7c0ec
+
+### O-002 The reed's channel added (the warble fix); the tone brightens
+- date: 2026-11-29   instrument: oboe
+- hypothesis: A measured reed channel (plus a periodic criterion and a 2D embouchure) removes the low notes' warble.
+- family: reed volume and channel; tuning / design
+- depth: lumped reed
+- method: Second round on the Strasser. Also tried in the same round: the blades' swept flow, and extra wall losses x1.5 / x2.
+- result (`docs/woodwind/WOODWIND_PLAN.md`, same section, "What fixed the warble" / "Now"):
+  - "No warble. Every note is periodic at mf (−37 to −48 dB off the harmonics)"; "rms 42 c at mf (was 48)".
+  - "The tone got brighter: bands rms 15.7 dB vs Iowa mf (was 7.3) and 9.0 vs ff. Every note is +15-30 dB over 4 kHz ... so it is the channel: the reed's flow pulses no longer pass through the first round's large volume."
+  - "Tried without success: the blades' swept flow (`SWEPT_LENGTH_M`, kept off: 8 mm silences Bb3-C4); extra losses (wall losses ×1.5 / ×2, for Plitnik & Strong's leaky pads and joints: they silence the low notes)".
+- verdict: adopted (the channel). The swept flow and extra wall loss: falsified (they silence notes).
+- why: The large lump had acted as the slit's high-frequency shunt. Behind the channel it no longer does.
+- retry only if: Record gives none.
+- invalidated later?: No. The same swept flow and wall loss were retried later (O-028, O-078); see section 6.
+- links: [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md)
+
+### O-003 The designed oboe (the tube fitted to the reed)
+- date: 2026-11-30   instrument: oboe
+- hypothesis: A tube designed and fitted around the reed (`oboe_design.py`) tunes all 27 chart notes.
+- family: tuning / design
+- depth: search
+- method: `tutti/woodwind/oboe_design.py`, `scripts/woodwind/oboe_design_study.py`; rounds in `reports/woodwind/oboe/design/rounds.json` (keys `v0p0756`, `v0p1500`, `v0p2640`, ..., `_held`, `_lips`, `_pp` variants).
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "The designed oboe (2026-11-30...)"):
+  - "27 of 27 notes speak at mf and ff ... pitch rms 9.9 c at mf".
+  - "The reed's volume can't darken this reed. 0.264 cm³ (the first round's, which matched Iowa's bands) sits at the reed's tip now, in front of the measured channel ... 8-19 of 27 notes speak, 60-130 c flat."
+  - "The tube fit is stuck on the converged tube: cost ~1850 ... handed to a stronger model: `docs/fable/HANDOFF_WOODWINDS_STRINGS.md`, F1."
+- verdict: adopted (heard). The user: "make this oboe the main oboe instrument" (section heading "The main oboe (2026-11-30...)").
+- why: The design fit aims each note's second harmonic exactly at a resonance (the cure for the warble). This leaves the low notes at f2/f1 2.000 (see O-021 and O-040).
+- retry only if: Record gives none. (proposed) Refit with the low notes' f2/f1 aimed at ~2.01 (`harm2_c`). This was proposed repeatedly and never done.
+- invalidated later?: Partly. Its exact harmonicity is later named the cap on the first register (O-021).
+- links: [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md); [reports/woodwind/oboe/design/](../../../reports/woodwind/oboe/design/); VST Experiments 6ffdb512
+
+### O-004 The dark reed (lip damping + closure smoothing per note)
+- date: 2026-11-30   instrument: oboe
+- hypothesis: Damped lips with a rounded closure darken the tone toward Iowa.
+- family: lip damping / lip tissue; reed closing / contact / seam / slit geometry
+- depth: lumped reed
+- method: Per note, the darkest `LIP_OPTIONS` (6000/s with smoothing 0.5 or 1.0) that keep a secure, periodic cell within 40 c (`v0p0756_lips2_held`, then pp cells).
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "The designed oboe", item 3):
+  - "bands 9.2 dB vs Iowa mf (12.9; the top bands +10 / +10 dB, were +15 / +18), 4.3 dB vs ff, the best tone of any oboe here".
+  - "at ff 11 notes go silent: the damped lips close the reed under ff's pressure".
+  - Also: "damping 6000/s with closure smoothing 1.0 gives bands 10.0 dB ... Damping 9000 alone made it brighter".
+- verdict: adopted (heard). The user: "go with the dark one".
+- why: Rounded closure and damped lips. Later (O-027) these per-note smoothing cells are called "patches darkening the instrument".
+- retry only if: Record gives none.
+- invalidated later?: Reinterpreted. O-027 / O-028 show the smoothing cells and the lump are patches.
+- links: [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md) ("The dark reed chosen, and vibrato")
+
+### O-005 The ff embouchure
+- date: 2026-11-30   instrument: oboe
+- hypothesis: Per-note ff lip cells restore the ff notes that the dark reed silenced.
+- family: embouchure (force, place, overbite, two lips, opening); players and searches
+- depth: search
+- method: `scripts/woodwind/oboe_design_study.py --ff`; `reports/woodwind/oboe/design/ff.json` (keys: candidate, slots, lips, fails_before, unplaced [A#3], verdict, tone_ff).
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "The ff embouchure (2026-11-30...)"): "at ff 26 of 27 speak periodically within +-25 c (was 11), 12.9 c rms ... Tone vs Iowa's ff 3.86 dB".
+- verdict: adopted
+- why: Per-note cells.
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe/design/ff.json](../../../reports/woodwind/oboe/design/ff.json); VST Experiments 69de6824
+
+### O-006 Vibrato and the first K. 314 renders
+- date: 2026-11-30   instrument: oboe
+- hypothesis: Breath plus lips pulsed at Remley's measured oboist vibrato gives a musical line.
+- family: breath, vocal tract, player loops; players and searches
+- depth: behavioural
+- method: `scripts/woodwind/oboe_mozart_k314.py`; vibrato at 5.4 Hz, "27-38 c and 2-3 dB peak to trough" (Remley, UNT 1996).
+- result (`reports/woodwind/mozart_k314/README.md`, "Checked"): b32-47 "75 of 78" in tune; b39-47 take 2 "63 of 63".
+- verdict: adopted
+- why: n/a
+- retry only if: n/a
+- invalidated later?: Re-rendered later on the lip law (reader B).
+- links: [reports/woodwind/mozart_k314/README.md](../../../reports/woodwind/mozart_k314/README.md)
+
+### O-007 Dynamics within a note
+- date: 2026-12-01   instrument: oboe
+- hypothesis: Following the breath and embouchure through a note gives the oboe a dynamic range.
+- family: breath, vocal tract, player loops; embouchure
+- depth: behavioural
+- method: `tutti/woodwind/dynamics.py`; measured against the Iowa pp / ff level difference.
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "Dynamics within a note (2026-12-01...)"): level pp -> ff "median 2.5 dB on the oboe and 5.0 dB on the clarinet; the Iowa MIS pp and ff files differ by 13". Breath x0.9 loses 0.4-1.5 dB, then the note is silent at x0.8 (from the summary of the same section).
+- verdict: superseded (by O-008)
+- why: The oboe's onset is inverse (subcritical). The breath has almost no room.
+- retry only if: n/a
+- invalidated later?: No.
+- links: [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md); VST Experiments 84e5de7b
+
+### O-008 Loudness: the soft embouchure
+- date: 2026-12-01   instrument: oboe
+- hypothesis: A soft embouchure (heavy lip damping, round closure, lower breath) gives the real pp.
+- family: lip damping / lip tissue; breath; embouchure
+- depth: lumped reed
+- method: Soft cells (damping 12000-20000/s, smoothing 1.0, breath 0.7-0.9x at pp).
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "Loudness (2026-12-01...)"):
+  - Iowa "10.8 / 2.5 dB" (mf - pp / ff - mf).
+  - The oboe: "mf - pp median 6.4 dB (was ~2), ff - mf 1.5, so ~8 dB pp -> ff against the real" 13.
+  - A#3-C#4 got none.
+- verdict: adopted (partly; later replaced by the lip law, reader B)
+- why: Heavier damping closes and quietens the reed. The inverse bifurcation limits breath-made dynamics.
+- retry only if: n/a
+- invalidated later?: No.
+- links: [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md)
+
+### O-009 The low register's warble fixed: one embouchure per note
+- date: 2026-12-01   instrument: oboe
+- hypothesis: A single embouchure per note through the dynamic removes the swells' warble.
+- family: embouchure
+- depth: search
+- method: As in WOODWIND_PLAN "The low register's warble".
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "The low register's warble (2026-12-01...)"):
+  - "the oboe's median mf - pp 7.9 dB (was 6.4)".
+  - "The cost: the mf tone is brighter above 4 kHz, bands 10.4 dB rms vs the Iowa mf" (was 9.2).
+- verdict: adopted
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md)
+
+### O-010 The phrase bench (attacks)
+- date: 2026-12-02   instrument: oboe
+- hypothesis: Invented phrases that each expose one way of struggling (low tongued, low held, octave slurs, mid scale) measure the attack faults.
+- family: players and searches
+- depth: measure/tool
+- method:
+  - `scripts/woodwind/reed_phrases.py --inst oboe`.
+  - Per note: settle, wrong regime, ok within 50 ms (YIN at a 1 ms hop).
+  - Reference: Iowa's low notes rise "from -20 to -3 dB in 20-60 ms".
+- result (`reports/woodwind/phrases/README.md`): Defines the bench used through O-073. For the oboe table see `reports/woodwind/fable/r1/README.md` (below).
+- verdict: verified as a tool (with a known fault, below)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: Yes. "The bench's ok overstated it" (Fable's correction, X-001): it is blind to warble. It was later combined with the audit and the describer (O-024).
+- links: [reports/woodwind/phrases/README.md](../../../reports/woodwind/phrases/README.md); VST Experiments 53d37def
+
+### O-011 The holes' viscous loss adopted
+- date: 2026-12-03   instrument: oboe
+- hypothesis: As X-002.
+- family: the passive path
+- depth: passive
+- method: `scripts/woodwind/oboe_hole_loss_check.py`; `reports/woodwind/oboe/hole_loss/survey.json`.
+  - Keys: summary.today / summary.hole_loss, per pp / mf / ff: speak, rms_c, worst_off_db, silent, not_periodic.
+  - Headline: mf rms 10.8 -> 10.4 c; worst off-harmonic -16.4 -> -10.9 dB.
+  - ff A#3 silent in both.
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "Step 2: the oboe's holes' viscous loss"): mid pp 13 -> 19; low_tongued mp 36 -> 31; F4 mp lands ~1620 c up; B5 periodicity -18 -> -11 (from the step's table).
+- verdict: adopted (heard). The user: "holevisc sounds good, let's go with it" (WOODWIND_PLAN).
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [docs/fable/HANDOFF_REEDS_ADOPT.md](../../../docs/fable/HANDOFF_REEDS_ADOPT.md); [reports/woodwind/oboe/hole_loss/survey.json](../../../reports/woodwind/oboe/hole_loss/survey.json); VST Experiments 9100c301
+
+### O-012 Step 3: the low register's overshoot / tube-stretch grid (research)
+- date: 2026-12-03   instrument: oboe
+- hypothesis: An attack overshoot plus an upper-joint stretch makes the low held notes land.
+- family: tuning / design; breath (attack)
+- depth: search
+- method: The `t8_held` grid (`docs/fable/HANDOFF_REEDS_ADOPT.md`, step 3).
+- result (`docs/fable/HANDOFF_REEDS_ADOPT.md`, step 3 table): ok / wrong / held-fail "0 -> 23/24/15; +0.3 -> 43/10/5; +0.45 -> 49/5/4; +0.6 -> 44/2/3; +0.8 -> 49/3/6; main oboe 8/24/5". WOODWIND_PLAN "Step 3": "+0.55 at 490 Pa 55 / 0 / 1; pitch A#3 +23, C4 +30-45".
+- verdict: not adopted ("research; nothing proposed for adoption")
+- why: The stretch moves the low notes into the harmonicity window but detunes them.
+- retry only if: The tube is refitted with `harm2_c` aimed at ~2.01 and tuning held.
+- invalidated later?: No.
+- links: [docs/fable/HANDOFF_REEDS_ADOPT.md](../../../docs/fable/HANDOFF_REEDS_ADOPT.md); [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md)
+
+### O-013 The reed law (law1-law6) for the low register
+- date: 2026-12-03   instrument: oboe
+- hypothesis: A stiffer, damped reed law (law6: 2800 Hz, damping 12566/s, p_M 11500 Pa, smoothing 0.1, opening over 2 ms) fixes the low attacks.
+- family: stiffness; the reed's own loss; lip damping
+- depth: lumped reed / search
+- method:
+  - `scripts/woodwind/oboe_reed_law_study.py`; `reports/woodwind/oboe/reed_law/*.json` (law1-6 configs and surveys; pm grids).
+  - law6_survey summary: attacks_ok 1052 / 1152, wrong 36, held_ok 369 / 384, rms_c_mf 16.2.
+  - own_survey: 890 / 68 / 368, rms 11.4.
+  - Per note in law6_survey: A#3 attacks_ok 4/36 (own 0/36), F6 12/36.
+  - The user heard it.
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "The reed law (2026-12-03...)"): law1-law6 table "main 890 / 68 / 368 / 11.4 c; law3 1072 / 32 / 367; law6 1052 / 36 / 369"; bench 486 / 38 vs 600 / 30.
+- verdict: rejected by ear. "The user's verdict (2026-12-03): 'way worse, the notes break and squeak like crazy'" (on `low_held_f_reedlaw`).
+- why: The bench was blind to warble and breaks. The scratch audit's "22 flips" was mostly YIN's.
+- retry only if: Record gives none.
+- invalidated later?: The numbers stand, but the bench that favoured it was shown blind (O-016, O-018). Recalibrated audit: law6 187 faulted vs main 123 of 816 (`docs/woodwind/OBOE_DEPTH_PLAN.md`, O0 "Step 0").
+- links: [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md); [reports/woodwind/oboe/reed_law/](../../../reports/woodwind/oboe/reed_law/); VST Experiments 9100c301
+
+### O-014 Sweeps and the workbench (listening tools)
+- date: 2026-12-03   instrument: oboe
+- hypothesis: Slow parameter sweeps heard by the user locate playable regions.
+- family: players and searches
+- depth: measure/tool
+- method: `scripts/woodwind/oboe_sweep_listen.py`; `reports/woodwind/oboe/sweeps/manifest.json` (sweeps D4_lips 7000 -> 17000 Pa over 12 s, As3_breath, As3_lips, C4_lips, D4_breath, D4_reed), `sweep_ear_test.html`.
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "Listening tools: sweeps and the workbench"): the user's marks were empty.
+- verdict: inconclusive
+- why: n/a
+- retry only if: n/a
+- invalidated later?: n/a
+- links: [reports/woodwind/oboe/sweeps/](../../../reports/woodwind/oboe/sweeps/)
+
+### O-015 A player who listens (LipListener)
+- date: 2026-12-03   instrument: oboe
+- hypothesis: Lips that react to the heard regime keep D4 on its note.
+- family: players and searches; breath, vocal tract, player loops
+- depth: behavioural
+- method:
+  - `tutti/woodwind/feedback.py`, `scripts/woodwind/oboe_feedback_study.py`.
+  - `reports/woodwind/oboe/feedback/results.json`, four cases:
+    - law6_D4_swell_mf: off_pct 74.2 -> 70.8 listening;
+    - main_D4_lips_sweep: off_pct 37.6 -> 22.5, wobble 14.7 -> 16.9 c.
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "A player who listens"): "D4 off-note 38 -> 23 %"; the lips bend pitch only "-2 c/kPa".
+- verdict: inconclusive (research)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe/feedback/results.json](../../../reports/woodwind/oboe/feedback/results.json)
+
+### O-016 The whole-note audit, the players and the rescue (second pass)
+- date: 2026-12-03   instrument: oboe
+- hypothesis: The muscles' motion (fluct) and a rescue (feel the octave, open the bite ~20 % for 300 ms) make the breaks human.
+- family: players and searches
+- depth: behavioural; measure/tool
+- method: `tutti/woodwind/audit.py`, `feedback.Player`, `feedback.humanize`; `scripts/woodwind/oboe_player_study.py`; seven phrases x pp-f x 2 seeds; the audit checked on Iowa / URMP. The user heard it.
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "The second pass"):
+  - Audit: Iowa 6 / 77, URMP 11 / 604, main 59 / 284, law6 35 / 284. "audit does not reproduce the user's verdict".
+  - Players (faulted / broken / time off): open 99 / 13 / 3.9 %; fluct 112 / 24 / 8.7 %; pitch 117 / 26 / 9.1 %; rescue 112 / 24 / 1.1 %; both 117 / 26 / 1.2 %.
+  - `reports/woodwind/oboe/player/listen/README.md`: the rescue gives "a 0.13 s crack, then C4" (0.14 and 0.15 s on the other phrases).
+- verdict: adopted? No. "Not a default" (memory `oboe-listening-player.md`); the user liked it.
+- why: Real players catch bistable notes; an open-loop player can't.
+- retry only if: n/a
+- invalidated later?: The audit was recalibrated (O-018). The table was reproduced on the recalibrated audit (OBOE_DEPTH_PLAN O0 "Step 0").
+- links: [docs/woodwind/LISTENING_PLAYER_HANDOFF.md](../../../docs/woodwind/LISTENING_PLAYER_HANDOFF.md); [docs/woodwind/LISTENING_PLAYER_HANDOFF_2.md](../../../docs/woodwind/LISTENING_PLAYER_HANDOFF_2.md); [reports/woodwind/oboe/player/listen/README.md](../../../reports/woodwind/oboe/player/listen/README.md); VST Experiments 63103ea5
+
+### O-017 Turbulence at the slit, a stand-in
+- date: 2026-12-03   instrument: oboe
+- hypothesis: Slit turbulence noise (3 %) gives a real floor and life.
+- family: the flow law, film, leak, Bernoulli
+- depth: lumped reed
+- method: As WOODWIND_PLAN "The second pass".
+- result (same section): "turbulence 3 %: floor -27.5 but C4 octaves 6 -> 14 / 24".
+- verdict: not adopted
+- why: It tips the bistable C4 to its octave.
+- retry only if: Record gives none. (proposed) Retry after the low register stops being bistable.
+- invalidated later?: No.
+- links: [docs/woodwind/WOODWIND_PLAN.md](../../../docs/woodwind/WOODWIND_PLAN.md)
+
+### O-018 The audit recalibrated on the user's labels
+- date: 2026-12-03   instrument: oboe
+- hypothesis: The audit's thresholds (`ABSENT_DB`, wrong_start, upper_margin) can match the user's ear.
+- family: players and searches
+- depth: measure/tool
+- method:
+  - Labels on `low_held_f_reedlaw`. Changes: ABSENT_DB -25 -> -15 up to A4; wrong_start added; upper_margin 0.02 -> 0.06.
+  - `scripts/woodwind/oboe_audit_check.py` -> `reports/woodwind/oboe/audit/check.json` (53 rows: Iowa, URMP, main vs law6 per phrase), `check_iowa_urmp.json`, `describe_real.json`.
+- result (`docs/woodwind/WOODWIND_PLAN.md`, "The second pass"): after recalibration "Iowa 6 / 77, URMP 17 / 604, main 61 / 284, law6 36".
+- verdict: verified as a tool (Iowa / URMP read almost clean)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: In check.json, law6 still scores fewer faulted notes than main on low_tongued (pp 2 vs 15, f 1 vs 9), the reverse of the ear. OBOE_DEPTH_PLAN O0 "Step 0" says the audit "now sees what the user heard" (law6 187 vs 123 of 816). See section 6.
+- links: [reports/woodwind/oboe/audit/](../../../reports/woodwind/oboe/audit/); VST Experiments 1d1077b5
+
+### O-019 O0: the baseline in depth
+- date: 2026-12-03   instrument: oboe
+- hypothesis: Where the main oboe's low notes sit on their bifurcation diagram.
+- family: the flow law; tuning / design (harmonicity)
+- depth: lumped reed (LSA, staircase)
+- method: `tutti/woodwind/depth/double.py`, `scripts/woodwind/oboe_depth.py o0`; A#3-G4 x pp-ff, 3 seeds.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "O0, the baseline"):
+  - "16 of 150 faulted".
+  - "mf - pp 0.0-0.1 dB on A#3-C#4 (Iowa 7.4 / 9.0 / 7.7 on A#3 / B3 / C4 ...), 3.8-5.7 dB on D4-G4; ff - mf 0.1-1.4 dB (Iowa 3-5)".
+  - Table: A#3 breath gamma 0.294, LSA threshold 0.393, f2/f1 1.992, Z1/Z2 -4.2 dB; C4 0.300 / 0.375 / 2.000; E4 0.318 / 0.333 / 2.007.
+  - "Every low note is blown under its own first-register threshold (by 0.03-0.10 in gamma) and lives on a subcritical branch."
+- verdict: verified (as analysis; self-consistent model analysis, not against reality)
+- why: Lightly damped reed (1397 Hz, Q 2.9). The low notes are born on a 3.7-5x resonance.
+- retry only if: n/a
+- invalidated later?: No.
+- links: [docs/woodwind/OBOE_DEPTH_PLAN.md](../../../docs/woodwind/OBOE_DEPTH_PLAN.md); [reports/woodwind/oboe_depth/README.md](../../../reports/woodwind/oboe_depth/README.md); VST Experiments 8ed49479
+
+### O-020 O1: the reed alone against Almeida 2007 Fig. 13; the lip laws
+- date: 2026-12-03   instrument: oboe
+- hypothesis: The engine's static law matches the measured reed; which lip law is right.
+- family: the flow law, film, leak, Bernoulli; embouchure (opening)
+- depth: lumped reed
+- method: Fig. 13 digitized (`data/datasheets/almeida_2007_fig13.csv`); `double.lipped` laws shrink / open2 / free / scaled_sc.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "O1, the reed alone"):
+  - "without the closure's smoothing it reproduces their Fig. 15 curves to 0.004 l/s rms".
+  - "it closes gradually, not linearly (normalized flow at 3x the maximum's pressure ~0.6 against the engine's law's 0.44 without lips, 0.15 with today's), and never seals (a residual ~0.025 l/s, 8-9 % of the maximum, from 35 kPa up)".
+  - Lip laws: shrink flow max at p_M / 3.35; open2 p_M / 3.51; free p_M / 4.10.
+- verdict: verified (the engine law against the measured reed without lips)
+- why: Lips reduce the recovery as (S/S_c)².
+- retry only if: n/a
+- invalidated later?: Contradicted by O-026 ("close linearly to ~0.4 mm²") and O-070 (fall "in a straight line", r -0.9999). See section 6.
+- links: [docs/woodwind/OBOE_DEPTH_PLAN.md](../../../docs/woodwind/OBOE_DEPTH_PLAN.md); [data/datasheets/almeida_2007_fig13.csv](../../../data/datasheets/almeida_2007_fig13.csv)
+
+### O-021 O3: the reed on a plain cone; harmonicity
+- date: 2026-12-03   instrument: oboe
+- hypothesis: Separate the reed / lips from the tube's harmonicity as causes of the low register's trouble.
+- family: tuning / design (harmonicity); embouchure (opening)
+- depth: lumped reed (cone)
+- method: `scripts/woodwind/oboe_depth.py o3 | harm`. The frustum (0.653 m) is "the main oboe's bore ... one cone within 0.07 mm rms".
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "O3, the reed on a plain cone"):
+  - today's threshold "0.408 / 0.402"; free "0.276 / 0.274", strong first register "0.15-0.55", range "12.8" dB.
+  - "with the measured opening (`free`) the first register runs ... while f2/f1 >= 2.009 ... at f2/f1 <= 2.004 it is capped at gamma 0.29-0.32".
+  - "With today's reed no harmonicity helps."
+  - Plain frustum: "the first peak 4.1 dB under the second, as Benade measured on the Strasser (4-5 dB)".
+- verdict: verified (theory reproduced: the LSA threshold equals the quasi-static one "0.450 / 0.444"; onset kind follows Dalmont 2000 / Colinot 2021). Not against a played oboe.
+- why: Two causes. The reed and lips put the notes under threshold; an exactly harmonic tube caps the first register.
+- retry only if: n/a
+- invalidated later?: No.
+- links: [docs/woodwind/OBOE_DEPTH_PLAN.md](../../../docs/woodwind/OBOE_DEPTH_PLAN.md); [reports/woodwind/oboe_depth/README.md](../../../reports/woodwind/oboe_depth/README.md)
+
+### O-022 The lip laws on the instrument, and the user's labels
+- date: 2026-12-03   instrument: oboe
+- hypothesis: open2 or free clears the low register on the instrument.
+- family: embouchure (opening)
+- depth: lumped reed
+- method: `oboe_depth.py probe | tone`; A#3-D4 x pp-ff x 3 seeds; the user labelled the listening set (`reports/woodwind/oboe_depth/listen/user_labels.json`).
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, O3 probe table):
+  - today 15 of 75 faulted, tone "11.7 dB / +16 dB";
+  - open2 6, "14.1 / +19";
+  - free 6, "16.3 / +22", "-30 to -68 c".
+  - Ear: `cone_plain_swell_free` "plays the note consistently"; the harmonic cone "a short squeak, then warbles throughout"; open2 "heard clean on all three notes".
+- verdict: verified by ear (the harmonicity result). open2 later failed on the full range (O-024).
+- why: n/a
+- retry only if: n/a
+- invalidated later?: n/a
+- links: [docs/woodwind/OBOE_DEPTH_PLAN.md](../../../docs/woodwind/OBOE_DEPTH_PLAN.md); [reports/woodwind/oboe_depth/listen/user_labels.json](../../../reports/woodwind/oboe_depth/listen/user_labels.json)
+
+### O-023 The describer built
+- date: 2026-12-03   instrument: oboe
+- hypothesis: General detectors (squeak, warble, in-between, octave, onset) read a note as the ear does.
+- family: players and searches
+- depth: measure/tool
+- method: `tutti/woodwind/describe.py`, `scripts/woodwind/sound_describe.py`; Hermes 1988 subharmonic summation.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "Reading the ear from the audio"):
+  - "Agreement: 28 of 36 labelled stretches".
+  - "Iowa's A#3-A4 read clean on 27 of 35 notes ... C5-B5 on 34 of 42".
+  - "URMP (room recordings) can't referee the in-between and warble readings".
+- verdict: verified as a tool (body words). Onset words are hints.
+- why: n/a
+- retry only if: n/a
+- invalidated later?: Extended with "off-pitch" (O-025). Known misreads in `reports/woodwind/oboe/audit/describe_real.json`: URMP notes read "warble" / "in_between"; Iowa ff C5 "squeak [onset]".
+- links: [tutti/woodwind/describe.py](../../../tutti/woodwind/describe.py)
+
+### O-024 Option 1: per-note reed openings (adopted)
+- date: 2026-12-03   instrument: oboe
+- hypothesis: Opening the reed per note (a player opening for low notes, pinching for high) makes every note speak cleanly.
+- family: embouchure (opening); tuning / design
+- depth: search
+- method:
+  - `scripts/woodwind/oboe_option1.py screen | opening | converge | lips | phrases`.
+  - Summaries in `reports/woodwind/oboe/option1/{main,open2,opens,opens_lips}.json`:
+    - main low 11/120 faulted, high 8/200;
+    - open2 low 12, high 62;
+    - opens low 0/180, high 3/300;
+    - opens_lips the same, mf-pp low 4.6 dB.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "Option 1, worked"):
+  - "open2 on every note is worse ... high 62 of 200 (today 8), the high notes 40-90 c flat".
+  - Per-note factors: "A#3, C4, F4, G#4 x1.4; C#4, C#5 x1.8; A4, D#5, F5 x1.2; D5, D#6 x0.8": "low 0 of 180 faulted ... high 3 of 300".
+  - "The tube re-fit doesn't take it".
+  - "The phrase bench ... today 151 bad, the candidate 83"; mf - pp 4.6 dB (Iowa 10.8).
+- verdict: adopted (heard). The user: "if candidate is a better design that will get us further let's go with it".
+- why: The opened low notes clear their threshold (O1 / O3).
+- retry only if: n/a
+- invalidated later?: The opened notes are the ones that later "resist" darkening (O-038). See section 6.
+- links: [config/woodwind/oboe.json](../../../config/woodwind/oboe.json); [reports/woodwind/oboe/option1/](../../../reports/woodwind/oboe/option1/); [reports/woodwind/oboe_depth/option1_listen](../../../reports/woodwind/oboe_depth/option1_listen)
+
+### O-025 A#3 opened again (the off-pitch re-attack)
+- date: 2026-12-03   instrument: oboe
+- hypothesis: A#3 re-attacked 45 ms after a note lands ~110 c flat; more opening fixes it.
+- family: embouchure (opening)
+- depth: search
+- method: `retongue` (`reports/woodwind/oboe/option1/retongue_As3_*.json`).
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "Option 1, worked"):
+  - "A#3 opened again x1.4 (2.45 mm^2): 1 of 36 re-attacks bad ... it plays ~20 c flat".
+  - "The whole bench: 70 bad of 688".
+  - "A#3 has no dynamics ... its pp is its mf to the sample."
+- verdict: adopted
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No. 2.45 mm² is the deepest fold later (O-060).
+- links: [docs/woodwind/OBOE_DEPTH_PLAN.md](../../../docs/woodwind/OBOE_DEPTH_PLAN.md)
+
+### O-026 Reed physics step 0: where the brightness comes from
+- date: 2026-12-03/04   instrument: oboe
+- hypothesis: Find which existing reed value moves the top.
+- family: reed closing; lip damping; the flow law (recovery, leak); breath
+- depth: lumped reed
+- method: `scripts/woodwind/oboe_reed_physics.py s0`; eight notes A#3-E5 at mf and ff, one value at a time; `reports/woodwind/oboe_reed/s0.json`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The reed physics, step 0"):
+  - "its smoothing x3: -7 dB at 4-8 kHz, -13 at 8-16 kHz, but 10 of 16 takes faulted".
+  - "the staple's recovery (C_P 0), the lips' damping (x2, x4) and breath noise move nothing".
+  - "a leak of the measured size (5 % of S0) 0.3 dB, 20 % 0.6-3 dB".
+  - "The model's mf is an ff. Iowa's oboe is 5-16 dB brighter over 4 kHz at ff than at mf; the model's mouthpiece spectrum is the same at both".
+  - Fig. 13 inverted: "close linearly to ~0.4 mm^2 (12 % of S0), then hold a floor of 0.09-0.10 mm^2".
+- verdict: verified (mf = ff, against Iowa). The closure lever is not adoptable (faults).
+- why: The reed beats from its first breath; the spectrum is set.
+- retry only if: n/a
+- invalidated later?: The player tops are fixed-f0 (O-048).
+- links: [reports/woodwind/oboe_reed/README.md](../../../reports/woodwind/oboe_reed/README.md); [docs/woodwind/OBOE_REED_PHYSICS_HANDOFF.md](../../../docs/woodwind/OBOE_REED_PHYSICS_HANDOFF.md); VST Experiments bb7036f4
+
+### O-027 Step 1: the measured closure (SIDE_SHARE)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: A gradual, never-sealing closure fitted to Fig. 13 (tip slit plus side slits) darkens and steadies.
+- family: reed closing / contact / seam / slit geometry; the flow law (leak)
+- depth: lumped reed
+- method:
+  - `double_reed.SIDE_SHARE` / `SIDE_STIFFNESS` (off = bit for bit; Rust within 1e-9), `$VARIMU_OBOE_CLOSURE=measured`.
+  - Fit: sides 29.7 x k_s, share 0.078, smoothing 0.0655.
+  - Screen: 3 seeds; bench. The user heard it.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "step 1"):
+  - "the leak past p_M 0.033 / 0.023 l/s against the measured 0.028 / 0.024".
+  - "with today's embouchure cells 48 of 480 takes faulted (today 3) ... 1-3 dB darker over 4 kHz"; "with every smoothing cell at the fitted 0.0655 ... 95 faulted and 2-5 dB brighter".
+  - "The phrase bench: 96 of 688 notes bad (today 70)".
+  - "the real reed's closure is no rounder than 0.07 x S0".
+- verdict: rejected by ear. "not much difference except that I hear some bad notes with closure" (`reports/woodwind/oboe_reed/README.md`).
+- why: The per-note smoothing cells (0.3-1.0 S0) are patches; the measured closure is sharper.
+- retry only if: Record gives none.
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_reed/README.md](../../../reports/woodwind/oboe_reed/README.md); [reports/woodwind/oboe/option1/s1_closure_cells.json](../../../reports/woodwind/oboe/option1/s1_closure_cells.json)
+
+### O-028 Step 2: the channel, the staple, the lump, the swept flow, the slit's inertia
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The channel's losses, or a physical form of the lumped volume, gives the darkness.
+- family: reed volume and channel; the flow law (unsteady Bernoulli)
+- depth: lumped reed
+- method: `oboe_reed_physics.py s2_probe | s2_channel | s2_slit`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "step 2"):
+  - "The channel's flat walls (up to 2.5x a round duct's losses): <= 0.9 dB."
+  - "The reed's lumped volume (0.0756 cm^3, tuned on pitch) is today's darkener: without it +11 / +13 dB over 4 / 8 kHz at mf; the blades' swept flow at the same compliance (its physical form) +12 / +26 dB; the slit's air inertia (unsteady Bernoulli, l 1-4 mm) +5-11 dB".
+- verdict: falsified (every physical addition brightens)
+- why: The lump is the slit's high-frequency shunt (as in O-001 / O-002).
+- retry only if: Record gives none.
+- invalidated later?: No. Swept flow was already tried 2026-11-29 (O-002).
+- links: [reports/woodwind/oboe_reed/README.md](../../../reports/woodwind/oboe_reed/README.md)
+
+### O-029 Step 3's reference: a played reed (Almeida 2002 Fig. 10, Vergez 2003 Fig. 12)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Compare the model's reed motion and staple pressure with a measured played reed.
+- family: reed closing; the passive path (radiation)
+- depth: lumped reed; measure/tool
+- method: `scripts/woodwind/digitize_double_reed_motion.py` -> `data/datasheets/almeida_2002_fig10.csv`, `data/datasheets/vergez_2003_fig12.csv`; `oboe_reed_physics.py s3-ref | s3-probe | s3-transfer`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "step 3's reference"):
+  - "The reed's motion is close: shut 0.10-0.15 of the period (measured 0.12-0.13), overshoot 1.6-1.8 (1.69 free, 1.28 bitten), fall 0.12-0.16 ms (0.10-0.14)".
+  - "the source is darker than the measurement ... 10-40 dB under Fig. 12's from h8 up"; "path ... h10-h15 +31 to +38 dB".
+- verdict: superseded
+- why: n/a
+- retry only if: n/a
+- invalidated later?: YES. "Step 3's headline was mostly a measurement bug" (period rounded to samples; fixed by `refined_period`), in `docs/woodwind/OBOE_DEPTH_PLAN.md`, "The radiation". After the fix: "the source is ~5 / ~12 dB darker than Fig. 12 at h5-h9 / h10-h15". The motion comparison stands.
+- links: [reports/woodwind/oboe_reed/README.md](../../../reports/woodwind/oboe_reed/README.md); [data/datasheets/almeida_2002_fig10.csv](../../../data/datasheets/almeida_2002_fig10.csv)
+
+### O-030 Radiation r1-r2: the path is linear, passive and right as physics
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The bore-to-listener path (monopoles abeam) is too bright.
+- family: the passive path (radiation, directivity)
+- depth: passive
+- method: `scripts/woodwind/oboe_radiation.py r1 | r1-compare | r2`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The radiation"):
+  - "equals the time-domain transfer within ~1-3 dB per harmonic".
+  - "Above ~3 kHz the radiation loads take half the power ... 3-4 dB under a passive bore's ceiling".
+  - "Among point monopoles the listener's place moves bands <= 5 dB".
+- verdict: verified as self-consistency (FD = TD). Checked against Benade / Patynen & Lokki only qualitatively (the path keeps rising above f_c by "~2.5-5 dB").
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_radiation/README.md](../../../reports/woodwind/oboe_radiation/README.md); [docs/woodwind/OBOE_RADIATION_HANDOFF.md](../../../docs/woodwind/OBOE_RADIATION_HANDOFF.md); VST Experiments 01438a92
+
+### O-031 Radiation r3-r5: Iowa through the path asks for a darker source; the bell's directivity
+- date: 2026-12-04   instrument: oboe
+- hypothesis: How much darker the source must be; whether the bell's directivity explains it.
+- family: the passive path (directivity)
+- depth: passive
+- method: `oboe_radiation.py r3 | r4-directivity | r5`; `tutti/acoustics/bor.py` by reciprocity (outside provisional).
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The radiation"):
+  - "+5 / +11 / +15 / +12 dB too bright over 2.5-4 / 4-6 / 6-9 / 9-16 kHz at mf, +4-8 at ff".
+  - Directivity: "4-8 kHz -2 dB abeam, +3 dB at a frontal Iowa-like place; 8-16 kHz -11 dB abeam".
+  - "Model - Iowa at 4-8 kHz stays +11-15 dB at mf whatever the radiation."
+- verdict: falsified (radiation is not the darkener). The user chose R-C (back to the source).
+- why: n/a
+- retry only if: The bell mouth is modelled as something other than a uniform piston (R-A).
+- invalidated later?: The Iowa numbers are fixed-f0 (O-048).
+- links: [reports/woodwind/oboe_radiation/README.md](../../../reports/woodwind/oboe_radiation/README.md)
+
+### O-032 "Smoother": a first check
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Why the real oboe sounds smoother.
+- family: players and searches; the passive path
+- depth: measure/tool
+- method: `scripts/woodwind/oboe_smoothness.py` on `r5_listen/`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, end of "The radiation"):
+  - "the top's slope (h8 up 10-25 dB too strong)";
+  - "noise between the harmonics on the low notes (C4 +14 dB over Iowa ...)";
+  - "a frozen sound (the model's harmonic levels move 0.01-0.04 dB frame to frame and its pitch 0 cents, Iowa's 0.1-0.2 dB and 0.7-1 c)";
+  - the monopole comb.
+- verdict: superseded (the C4 noise was a measure bug, O-033)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: Yes. C4's +14 dB was the measure (h21-h30 counted), fixed 2026-12-04 (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The source", step 1).
+- links: [reports/woodwind/oboe_radiation/README.md](../../../reports/woodwind/oboe_radiation/README.md)
+
+### O-033 Source t1: the low notes' noise
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Excess noise between the harmonics.
+- family: players and searches
+- depth: measure/tool
+- method: `scripts/woodwind/oboe_source.py t1`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The source", step 1):
+  - "there is none in excess ... the model's A#3-E4 are cleaner than Iowa's (-41 to -47 dB vs -37.6 to -40.2 at mf)".
+  - "Iowa's extra energy is sidebands ~8-10 Hz off each harmonic (20 dB more aperiodic): the player's motion."
+- verdict: falsified (no excess noise)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: n/a
+- links: [reports/woodwind/oboe_source/README.md](../../../reports/woodwind/oboe_source/README.md); [docs/woodwind/OBOE_SOURCE_HANDOFF.md](../../../docs/woodwind/OBOE_SOURCE_HANDOFF.md); VST Experiments 626e5cc6
+
+### O-034 Source t2: the cell held, the breath swept
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The breath changes the beating reed's colour.
+- family: breath, vocal tract, player loops
+- depth: lumped reed
+- method: `oboe_source.py t2`. The user heard it.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The source", step 2):
+  - "0.2-0.6 dB of top (4-16 kHz share) per dB of breath (E5 -1) ... <= 3 dB over a note's whole speaking range ... Iowa's top rises +10-14 dB mf -> ff".
+  - "C4's and G4's cells are the same at mf and ff; mf = ff because the measured breath barely rises, not because cells hold gamma."
+- verdict: falsified (the breath doesn't recolour). The user: "the breath's sweep sounds the same".
+- why: The reed beats from its first speaking breath (shut 10-15 %).
+- retry only if: n/a
+- invalidated later?: It corrects the radiation handoff's premise (R-C: "cells hold gamma").
+- links: [reports/woodwind/oboe_source/README.md](../../../reports/woodwind/oboe_source/README.md)
+
+### O-035 Source t3: the bitten cushion, damping, slit viscosity, the opening
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Which reed / lip lever has the size to darken.
+- family: lip damping; embouchure (opening); the flow law (slit viscosity); reed closing
+- depth: lumped reed
+- method: `oboe_source.py t3` (Python reference patched in a namespace).
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The source", step 3):
+  - "Fig. 10's bitten opening is itself only ~2 dB darker than the free one".
+  - The cushion: "-1.4 / +2.3 / -1.7 dB on C4 / G4 / E5".
+  - "damping alone or the slit's viscosity ... darken a few dB but silence notes".
+  - "The reed's opening at the same gamma ... is the one lever of the right size ... C4's radiated top -18.1 to -31.4 dB over x0.6-3.0, level -8 dB, +35 c".
+  - "Today's mf is Iowa's ff in the middle register (G4 -20.6 vs -20.1, A4 -24.1 vs -24.0)".
+- verdict: verified (the opening lever, against Iowa). Ear: pinched C4 x3.0 "a bit more nasal" than Iowa mf, "encouraging"; the lip cushion not darker.
+- why: n/a
+- retry only if: n/a
+- invalidated later?: The player tops are fixed-f0 (O-048).
+- links: [reports/woodwind/oboe_source/README.md](../../../reports/woodwind/oboe_source/README.md)
+
+### O-036 Source t4: S-A's feasibility (the dynamic as the reed's opening)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: A pinch on today's cells gives a darker mf.
+- family: embouchure (opening); lip damping; stiffness
+- depth: search
+- method: `oboe_source.py t4` (Rust), 15 embouchures. The user heard it.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The source"):
+  - "the low register stops speaking when pinched (C4 6 / 2 / 1 of 15 at x1.6 / 2.2 / 3.0 ...)".
+  - "E5 ... x1.6 with resonance x0.85 and damping x2 reaches Iowa mf's top (-39.1 vs -40.1 dB, +7 c)".
+  - "The nasal band is today's: C4 at mf +13 dB at 2-3 kHz over Iowa mf ... only the reed's resonance at x0.7 removes it (48 c flat)".
+  - Ear: E5 pinched "much closer to the real thing, the harsh buzz is gone".
+- verdict: verified on E5 (against Iowa and by ear). Falsified on the low register as tested (attacks from silence).
+- why: n/a
+- retry only if: Done later. Fable showed that the "stops speaking" results were attacks from silence (O-052).
+- invalidated later?: Yes, its "stops speaking" reading (`docs/fable/OBOE_DARKNESS_FINDINGS.md`).
+- links: [reports/woodwind/oboe_source/README.md](../../../reports/woodwind/oboe_source/README.md)
+
+### O-037 Source t5: A#3-G4 pinched with a lower resonance
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Pinch plus a lower resonance (pitch restored by the reed volume) darkens the low notes.
+- family: embouchure; stiffness; reed volume
+- depth: search
+- method: `oboe_source.py t5`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The source"): "per note D4, D#4, E4 reach Iowa mf's top and 2-3 kHz band, C4 / B3 / C#4 / G4 halfway, A#3 and F4 resist; no single setting beats today's on all nine."
+- verdict: inconclusive (per note)
+- why: The darker mf is an embouchure per note.
+- retry only if: n/a
+- invalidated later?: Same attack-from-silence caveat (O-052).
+- links: [reports/woodwind/oboe_source/README.md](../../../reports/woodwind/oboe_source/README.md)
+
+### O-038 Why the low end stays bright: directivity, losses, the opened notes
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Something linear darkens the real oboe more on longer air columns.
+- family: the passive path (wall loss, directivity); embouchure (opening)
+- depth: passive / lumped reed
+- method: `oboe_source.py` (the README has the numbers).
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The source", "Why the low end stays bright"):
+  - "a lossier bore darkens E5 more than A#3, goes 20-50 c flat and silences G4 (not it)".
+  - "the notes that resist are the ones Option 1 opened to make them speak (A#3 2.45 mm^2, F4 2.15, C#4 2.77, against ~1.25 on D4-E4)".
+- verdict: falsified (losses / directivity)
+- why: The low register's brightness and its speaking trouble look like one problem: the reed-tube coupling there.
+- retry only if: n/a
+- invalidated later?: No. Wall loss was tried again 2026-12-05 (O-078).
+- links: [reports/woodwind/oboe_source/README.md](../../../reports/woodwind/oboe_source/README.md)
+
+### O-039 The player's airway coupled
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The vocal tract in series darkens the tone.
+- family: breath, vocal tract, player loops
+- depth: lumped reed
+- method: The clarinet's `tutti/woodwind/tract.py` in series (`oboe_source.probe_simulate`, `tract=`); three tract shapes.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The player's airway, tried"): "the tract's impedance 20-50 dB under the bore's at the staple ... the tone moves <= 1 dB on A#3-E5 with three tract shapes, pitch <= 6 c; it tips A#3 ... to its octave."
+- verdict: falsified
+- why: The oboe's narrow bore outweighs the tract.
+- retry only if: Record gives none.
+- invalidated later?: No. The bassoon's H-series retried a tract (reader on the bassoon).
+- links: [reports/woodwind/oboe_source/README.md](../../../reports/woodwind/oboe_source/README.md)
+
+### O-040 Source t7: harmonicity is the playability gate; Philharmonia extracted
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The low register's coupling and colour on the A#3 cone.
+- family: tuning / design (harmonicity); embouchure
+- depth: lumped reed (cone)
+- method: `oboe_source.py t7`, `scripts/woodwind/oboe_source_probes.py`; Philharmonia samples as a second real player.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The low register's coupling and colour"):
+  - "a pinched reed (or the measured reed's ~3 kHz resonance) plays plain notes in f2/f1 ~2.007-2.03 and warbles exactly harmonic, squeaks / jumps from 2.05".
+  - "The designed oboe's resisting low notes sit at exactly 2.000 (A#3 1.992, B3-C#4 2.000), the measured Strasser's at 2.05-2.10".
+  - "inside it the source stays near -30 dB top at A#3 ... the reed has no non-beating register".
+  - "the Philharmonia oboe ... is 20-40 dB darker on top than the model".
+- verdict: verified (gate, by ear on the cone, O-022). The darkness claim: superseded.
+- why: n/a
+- retry only if: The tube is refitted into the window (never done).
+- invalidated later?: Yes. "20-40 dB" was corrected to 2-24 dB (median ~15) by the framewise fix (O-048).
+- links: [reports/woodwind/oboe_source/README.md](../../../reports/woodwind/oboe_source/README.md)
+
+### O-041 E0: the reed under an imposed staple pressure
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The reed's dynamics make the flow's top.
+- family: reed closing; lag, two-rate, viscoelastic response
+- depth: lumped reed
+- method: `scripts/woodwind/oboe_lips.py e0 | e0-amplitude`. The played pressure is imposed exactly (back to 1e-11).
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The reed alone and the lips", E0):
+  - "a massless reed fed the same pressure is as bright (A#3 -14, E4 -20, G4 -19 dB against the dynamic -23 / -19 / -23)".
+  - "damping x16 slows A#3's reopening 0.15 -> 0.57 ms and moves its top 2.5 dB".
+  - "-47 to -77 dB never shutting ..., -32 to -40 grazing closure, -15 to -25 beating hard".
+  - "The real oboe's mf sits where the reed barely shuts, the model's far past it."
+- verdict: verified (as a model analysis; the "real mf barely shuts" premise was later contradicted by Grothe, O-045)
+- why: The top is made where the pressure across the reed sweeps through closure.
+- retry only if: n/a
+- invalidated later?: Its interpretation, yes: "So a lipped double reed beats hard at mf ... (E0's map stays true physics, not the mechanism)" (O-045). That reading was itself later corrected by Fable (O-051).
+- links: [reports/woodwind/oboe_lips/README.md](../../../reports/woodwind/oboe_lips/README.md); [docs/woodwind/OBOE_LIPS_HANDOFF.md](../../../docs/woodwind/OBOE_LIPS_HANDOFF.md); VST Experiments dbbe81de
+
+### O-042 E0 + lips: a 1-DOF damping sweep and a 2-DOF blade + lip
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The lip tissue (sourced modulus) darkens the flow.
+- family: lip damping / lip tissue
+- depth: two-mode
+- method: `oboe_lips.py e0-lips`; lip modulus 33.7-303 kPa, thickness 8 mm, Q 0.46-1.8 (arXiv:2404.05056); blade 3-30 mg unsourced.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, E0 + lips): "at most -16 dB, mostly with the fundamental moving. None passes E0 as stated."
+- verdict: falsified
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_lips/README.md](../../../reports/woodwind/oboe_lips/README.md)
+
+### O-043 E1: the 2-DOF lip in the loop on the A#3 cone
+- date: 2026-12-04   instrument: oboe
+- hypothesis: In the loop (harmonicity window 2.013) the lip darkens.
+- family: lip damping / lip tissue
+- depth: two-mode (cone)
+- method: `oboe_lips.py e1 | e1-sweep`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, E1): "the contracted lip on a 2-3 mg blade is 11-14 dB darker than today at the same fundamental, starts the first register at gamma 0.10-0.12 (today 0.23) with no hysteresis (a direct onset), and at 3 mg its top brightens with the breath (-42 -> -34) as Iowa's does."
+- verdict: superseded by E2 (the instrument)
+- why: The rounding compounds every round trip.
+- retry only if: A lip mechanism that rounds without a ~270 Hz resonance (record: L-B).
+- invalidated later?: E2 shows the darkening is a heavy reed resonating near f0.
+- links: [reports/woodwind/oboe_lips/README.md](../../../reports/woodwind/oboe_lips/README.md)
+
+### O-044 E2: the 2-DOF lip on the instrument
+- date: 2026-12-04   instrument: oboe
+- hypothesis: E1's darkening holds on the instrument.
+- family: lip damping / lip tissue
+- depth: two-mode
+- method: `oboe_lips.py e2`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, E2):
+  - "one heavy reed resonating at ~265-280 Hz ... it captures the pitch (D4 plays 275 Hz, G4 280; C4 and A#3 speak, 9-12 dB darker, A#3 67 c sharper)".
+  - The ear: "the D4 capture a semitone low; the ear agrees with the top measure".
+- verdict: falsified ("ruled out as built")
+- why: The tissue's loss locks the 3 mg blade to the 0.1 g lip mass.
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_lips/README.md](../../../reports/woodwind/oboe_lips/README.md)
+
+### O-045 The walled sources read (Grothe, Gazengel, MDPI cane): L-A not built
+- date: 2026-12-04   instrument: oboe (bassoon source)
+- hypothesis: L-A (the regime directly, by harmonic balance) is grounded in reality.
+- family: embouchure; lip damping; stiffness, material
+- depth: measure/tool (literature)
+- method: Sources fetched by the user to `cache/woodwind/sources/oboe/`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The walled sources read"):
+  - Grothe: "in the normal playing regimes on the bassoon, the reed closes once per period" ... "So a lipped double reed beats hard at mf; the darkness is in the two-step's corners, not in avoiding closure".
+  - Gazengel: "moving mass 2-6.3 g, damping 5.8-29 N s/m ... Q ~1.5, resonance 56-323 Hz".
+  - MDPI: cane "670-1060 kg/m^3".
+- verdict: not adopted (L-A dropped)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: YES, partly. Fable (`docs/fable/OBOE_DARKNESS_FINDINGS.md`): Grothe calls his machine's dynamic range "very small"; his Sec. 4.3 says "tight embouchures, with small slit heights, are required to play softly". So L-A was dropped on a partial reading. Harmonic balance (RT1-RT2) was never built.
+- links: [docs/woodwind/OBOE_DEPTH_PLAN.md](../../../docs/woodwind/OBOE_DEPTH_PLAN.md); [docs/woodwind/DIFFERENTIABLE_TUNING_PLAN.md](../../../docs/woodwind/DIFFERENTIABLE_TUNING_PLAN.md)
+
+### O-046 L-D: Gazengel's lip as a heavy lossy clamp on a tapered cane blade
+- date: 2026-12-04   instrument: oboe
+- hypothesis: A two-mode blade under a measured human lip gives darker corners with pitch held.
+- family: lip damping / lip tissue; stiffness, material, cane, scrape
+- depth: two-mode (beam)
+- method: `scripts/woodwind/oboe_blade.py d0 | d2-check | d2-cone`; cane 870 kg/m³, 20 GPa, scrape provisional; k_s factor x20.8.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "L-D run"):
+  - "free mode at 4.4 kHz against the played reed's ~3 kHz (46 % high); tip modal mass 10 mg".
+  - "on the A#3 cone the lipped blade speaks only at gamma 0.45, 44-52 c flat and never darker than today; the free beam is brighter (-13.7 dB)".
+- verdict: falsified ("ruled out as built")
+- why: A measured human lip lumped on a 10 mg blade freezes it.
+- retry only if: The contact's local compliance is measured (L-C).
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_lips/README.md](../../../reports/woodwind/oboe_lips/README.md)
+
+### O-047 The lip's contact swept (1050 contacts)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: A spring-damper contact between cane and lip mass, inside physical ranges, passes the checks against real players.
+- family: lip damping / lip tissue; reed closing / contact
+- depth: two-mode (beam) / search
+- method: `oboe_blade.py c0 | c1 | c2 | c4 | c-listen`; k_c 50-30000 N/m, r_c 0.02-2 N s/m, 2-10 mm, 3 tensions; `tests/woodwind/test_oboe_blade.py`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The lip's contact swept"):
+  - "The funnel: 1050 -> 544 (mechanical screen) -> 15 (the A#3 cone) -> 0 (the instrument at mf) -> 0 (the band) ... every survivor's mf top is 10-33 dB brighter than the Iowa-Philharmonia band".
+  - "the lip's bulk on any physical k_c resonates at <= 620 Hz, so at the reed's kHz ... the layer is just a spring and damper".
+  - "No contact gives Gazengel's ~1.2 kHz lipped mode (0 of 1050)".
+- verdict: falsified
+- why: Three outcomes only: free blade (bright), locked (stops), lip mode near f0 (pitch captured).
+- retry only if: Record gives none. (proposed) A distributed (shell) blade with a spread lip. The bassoon's deep reed later took that path.
+- invalidated later?: The band numbers are fixed-f0 (the measure fix came the same day, after the sweep).
+- links: [reports/woodwind/oboe_lips/README.md](../../../reports/woodwind/oboe_lips/README.md); [reports/woodwind/oboe_lips/listen_contact](../../../reports/woodwind/oboe_lips/listen_contact); [docs/woodwind/OBOE_CONTACT_SWEEP_HANDOFF.md](../../../docs/woodwind/OBOE_CONTACT_SWEEP_HANDOFF.md); VST Experiments 8d8230fc
+
+### O-048 The top measure fixed (framewise f0)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The fixed-f0 top reading underreads real players whose pitch wanders.
+- family: players and searches
+- depth: measure/tool
+- method: `oboe_source.framewise_top` (64 ms frames, f0 per frame); `reports/woodwind/oboe_lips/c_band.json` `_fw` fields.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The same day, after the sweep"):
+  - "Philharmonia's A#3 -71.0 fixed, -55.9 frame-wise ... -52.6 by its PSD; Iowa 1-3 dB; models unchanged".
+  - The band (mf, Iowa / Philharmonia): A#3 -45.7 / -55.7, C4 -37.3 / -44.7, D4 -32.5 / -46.7, E4 -39.1 / -45.9, G4 -33.3 / -45.2, A4 -37.3 / -48.1, C5 -26.4 / -46.7, E5 -38.6 / -55.2.
+  - "The gap to the model is 2-24 dB (median ~15), not 20-40, and the players differ 7-20 dB, not 15-25."
+- verdict: verified (bug fix)
+- why: Harmonic k wanders k times as far as f0.
+- retry only if: n/a
+- invalidated later?: It invalidates the earlier player-top numbers (O-026, O-031, O-035, O-040, O-047 and the Lips handoff's 20-40 dB).
+- links: [reports/woodwind/oboe_lips/c_band.json](../../../reports/woodwind/oboe_lips/c_band.json); [reports/woodwind/oboe_lips/README.md](../../../reports/woodwind/oboe_lips/README.md)
+
+### O-049 The room / mic test
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The real recordings' darkness is partly the recording (mic, bell aim, room).
+- family: the passive path (radiation, directivity, room)
+- depth: passive
+- method: `scripts/oboe_room.py` (not in this repo: left behind in VST Experiments, `docs/port/PORT_MANIFEST.md` "Left behind"). A KM 84 at 1.52 m anechoic (Iowa's setup); a tracking room; an extreme bound. The user heard it.
+- result (`reports/woodwind/oboe_room/README.md`):
+  - Iowa's setup: A#3 -26.1, C4 -23.4, D4 -30.5, E4 -21.8 vs dry -22.3 / -20.3 / -26.8 / -18.6.
+  - "The recording explains ~3-5 dB, at most ~10 dB ... Against Iowa, recorded in the same setup, the gap stays 20 / 14 / 2 / 17 dB (A#3 / C4 / D4 / E4)".
+  - The user: "the room takes didn't sound any darker; the oboe's low notes 'still sound like a kazoo'".
+- verdict: falsified (as the main cause)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_room/README.md](../../../reports/woodwind/oboe_room/README.md); [docs/port/PORT_MANIFEST.md](../../../docs/port/PORT_MANIFEST.md)
+
+### O-050 "Machine-blown oboes are bright" (Almeida ISMRA 2016 Fig. 3)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Artificial mouths give bright oboes, so the darkness is a human's.
+- family: embouchure (artificial vs human); players and searches (a literature reading)
+- depth: measure/tool (literature)
+- method: Reading Almeida 2016 Fig. 3 and Vergez 2003.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The same day, after the sweep"): "a YOB-441 with a Légère reed and artificial lips, C#5, near the bell: h3-h9 to 4.8 kHz as strong as or stronger than h1".
+- verdict: superseded (overturned by Fable)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: YES. `docs/fable/OBOE_DARKNESS_FINDINGS.md`: Fig. 3 "is recorded near the bell, stops at 4.8 kHz and is a pressure sweep ... a machine-blown oboe changes colour steeply with its operating point". "So 'what a human does that a machine doesn't' isn't supported."
+- links: [docs/fable/HANDOFF_OBOE_DARKNESS.md](../../../docs/fable/HANDOFF_OBOE_DARKNESS.md); [docs/fable/OBOE_DARKNESS_FINDINGS.md](../../../docs/fable/OBOE_DARKNESS_FINDINGS.md)
+
+### O-051 Fable darkness: bands (the model's mf is the players' ff)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Audit the darkness frame afresh.
+- family: players and searches; embouchure
+- depth: measure/tool
+- method: `scripts/woodwind/oboe_darkness.py bands`.
+- result (`docs/fable/OBOE_DARKNESS_FINDINGS.md`; `docs/woodwind/OBOE_DEPTH_PLAN.md`, "The darkness, audited"):
+  - "The model's mf is the players' ff, band by band to 9 kHz on D4, G4, A4, C5".
+  - "A#3 and C4 are brighter than Iowa's ff (4-10 dB at 2.5-6 kHz, 9-18 above 6 kHz: the kazoo)".
+  - "Iowa's mf is 0-5 dB under its ff in level and 4-16 dB darker."
+- verdict: verified (against Iowa / Philharmonia, framewise)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No. Iowa's level steps were "trusted, not verified".
+- links: [reports/woodwind/oboe_darkness/README.md](../../../reports/woodwind/oboe_darkness/README.md); VST Experiments 8d8230fc
+
+### O-052 Fable: morph and frontier (the players' mf reached by continuation)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: A dark mf regime exists in today's engine.
+- family: embouchure (opening); lip damping
+- depth: search (continuation)
+- method: `oboe_darkness.py morph | frontier`; slit, p_M, damping and reed resonance moved together while the note sounds; `scripts/woodwind/fable_oboe_morph.py`.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The darkness, audited"):
+  - "The dark states have the slit at 2/3 of the cell's, the damping x2-4 and the swing at 1.0-1.2 p_M (the cells: 1.4-2.4)".
+  - "Every earlier 'stops speaking' (t4 / t5, the contact sweep's check 2) was an attack from silence".
+  - "One lever alone goes partway and then the note dies (morph; the slit / 1.5 alone: E4 -28.6, E5 -31.9 dB)."
+- verdict: verified (the regime exists; checked against Iowa's mf top)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_darkness/README.md](../../../reports/woodwind/oboe_darkness/README.md)
+
+### O-053 Fable: settled (embouchure moved 0.15-0.40 s after the key)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: From a tongued attack, moving the embouchure lands the dark mf.
+- family: embouchure; players and searches
+- depth: search
+- method: `oboe_darkness.py settled`, three seeds, the describer.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The darkness, audited"):
+  - "E4 -39.0 dB at -3.8 dB (Iowa mf -38.5), A4 -35.8 at -3.9 (-37.5), C5 -30.8 at -4.8 (-26.5), E5 -38.2 at -2.9 (-38.4); G4 -30.7 at -5.8 (-33.1)".
+  - "The low register stays unexplained. At Iowa's level step A#3, C4 and D4 settle 5-17 dB short of Iowa's mf (A#3 -39.8 only at -10.9 dB ...)".
+  - The user's ear (`docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md`): the late move "janky"; with the tongue "quite good actually".
+- verdict: adopted? Approved by ear for a build, then built behind a switch and not adopted (O-073).
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_darkness/README.md](../../../reports/woodwind/oboe_darkness/README.md); [docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md](../../../docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md)
+
+### O-054 Fable: census, cone negatives, closing shares
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Some physical reed on a cone is dark at A#3.
+- family: stiffness; the reed's own loss; reed closing
+- depth: search (cone)
+- method: `oboe_darkness.py census | cone | closing`; 240 random physical reeds per note.
+- result (`docs/woodwind/OBOE_DEPTH_PLAN.md`, "The darkness, audited"):
+  - "a reed at 3 kHz, Q 1 with the measured free reed's 27-35 kPa holds the first register down to 3.9-5.0 kPa ... but is no darker; p_M 13-35 kPa, Q 3 to 0.12 and the closure's smoothing 0.07-10 ... leave the top between -10 and -20 dB".
+  - "Over 4 kHz half to three quarters of the energy sits within 0.12 ms of the closing instant."
+  - Census: "the median reed is as bright as today's ... the few that are dark while loud have a small slit (0.8-1.9 mm^2) and a heavily damped or rounded closure".
+- verdict: falsified (no cone reed darkens A#3)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_darkness/README.md](../../../reports/woodwind/oboe_darkness/README.md)
+
+### O-055 Fable: Fig. 7 (the tube against Almeida 2016's YOB-441)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The tube's upper impedance peaks are too tall.
+- family: the passive path (bore, holes)
+- depth: passive
+- method: `oboe_darkness.py fig7`; `data/datasheets/almeida_2016_fig7.csv`.
+- result (`docs/fable/OBOE_DARKNESS_FINDINGS.md`; `reports/woodwind/oboe_darkness/README.md`): measured peaks "612 +16.6 / 1312 +8.5 / 1576 +5.1 / 2136 +3.2 / 2516 -0.3 / 2812 +6.2" vs main "609 +15.7 / 1267 +10.0 / 1539 +10.2 / 2077 +9.9 / 2534 +8.6 / 3045 +7.3". OBOE_DEPTH_PLAN: "peaks at 1.5-2.6 kHz stand 5-9 dB taller (another maker's oboe, one fingering)".
+- verdict: inconclusive (a lead). One fingering, every key released, another maker.
+- why: n/a
+- retry only if: A measured input impedance for Bb3-D4 to 6 kHz (the findings' list).
+- invalidated later?: Partly answered by O-076 (Bb3 within 3 dB to 1.9 kHz). The open-hole excess was confirmed later in `docs/woodwind/TONE_HOLE_PLAN.md` (2026-12-06, outside the slice).
+- links: [reports/woodwind/oboe_darkness/README.md](../../../reports/woodwind/oboe_darkness/README.md)
+
+### O-056 Emitter: do real players start bright and settle?
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Real players are bright for ~0.5 s like Fable's settled files.
+- family: players and searches
+- depth: measure/tool
+- method: `scripts/woodwind/oboe_emitter.py onsets`.
+- result (`reports/woodwind/oboe_emitter/README.md`, section 1): Iowa A#3 mf "-36.6 | -41.2 | -43.3 ..." over 0-50 / 50-100 / 100-200 ms; settled late "-23.8 | -22.2 | -22.6 | -27.3 | -38.5". "Real players are a little brighter only in the first ~50 ms and dark from 50-100 ms on".
+- verdict: verified (against Iowa / Philharmonia)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_emitter/README.md](../../../reports/woodwind/oboe_emitter/README.md); Tutti 235b88f
+
+### O-057 Emitter: the move with the tongue (over 50 ms)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Moving the settled embouchure with the tongue lands every note dark.
+- family: embouchure; players and searches
+- depth: search
+- method: `oboe_emitter.py early`; 0-60 ms after the tongue, over 20-100 ms; 3 seeds.
+- result (`reports/woodwind/oboe_emitter/README.md`, section 2):
+  - "Moved at 0 ms over 50 ms, every note (A#3, C4, D4, E4, G4, A4, C5, E5) lands on the same settled body, on three seeds".
+  - "Over 20 ms is too abrupt (A#3: a double and a squeak)."
+  - Ear (`docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md`): "quite good actually".
+- verdict: adopted (heard) for a build (O-072 / O-073)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_emitter/listen_early](../../../reports/woodwind/oboe_emitter/listen_early)
+
+### O-058 Emitter: the body inverted (the flow a real reed needs)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Dividing the players' radiated harmonics by the body's linear H gives the real reed's flow.
+- family: reed closing; the passive path
+- depth: measure/tool
+- method: `oboe_emitter.py emitter`; H from `oboe_radiation.tube_solution`; check on the model's own flow.
+- result (`reports/woodwind/oboe_emitter/README.md`, section 3):
+  - "the model's own flow through H gives its radiated sound within 0.1-1.3 dB to 9 kHz (-2.8 dB at 9-16 kHz...)".
+  - A#3 4000-6000 Hz band: model -24.8, Iowa mf -44.7, Phil mf -58.9.
+  - "the model's closing edge is vertical where the players' slope over ~0.3 ms, and the model sits on a flat plateau while shut".
+- verdict: verified as self-consistency. The real-flow result depends on the body being right.
+- why: n/a
+- retry only if: n/a
+- invalidated later?: Its caveat: "The players' flows assume our body is right" (same README, "Caveats"). See section 6 (open-hole excess).
+- links: [reports/woodwind/oboe_emitter/README.md](../../../reports/woodwind/oboe_emitter/README.md)
+
+### O-059 Emitter: the parametric pulse and the swapped edge
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The closing edge's duration alone takes the model to the player.
+- family: reed closing; magic forces (an imposed pulse)
+- depth: magic
+- method: `oboe_emitter.py pulses`; a raised-cosine rise, quarter-cosine fall, first-order low-pass ta. The user heard it.
+- result (`reports/woodwind/oboe_emitter/README.md`, section 4):
+  - Fall (ms) model / Iowa mf: A#3 0.08 / 0.39, C4 0.05 / 0.21, D4 0.10 / 0.17, E4 0.13 / 0.20, G4 0.17 / 0.14 (misfit 8.5 dB).
+  - Edge swapped: A#3 -21.2 -> -37.1 (Iowa pulse -42.4), C4 -20.0 -> -37.7, D4 -23.9 -> -34.5, E4 -23.1 -> -37.6, G4 -19.8 -> -26.2.
+  - "On A#3-E4 the closing edge alone takes the model to the player."
+  - Ear: `As3_6_body_model_pulse_iowa_fall` "sounds much better, not kazoo like at all any more".
+- verdict: verified (magic, by ear and against Iowa)
+- why: The kazoo is the closing edge in time.
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_emitter/README.md](../../../reports/woodwind/oboe_emitter/README.md); [docs/woodwind/OBOE_EMITTER_HANDOFF.md](../../../docs/woodwind/OBOE_EMITTER_HANDOFF.md)
+
+### O-060 Edge: the fold (zeta_eff)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Why the model's edge is vertical.
+- family: the flow law, film, leak, Bernoulli
+- depth: lumped reed (analysis)
+- method: `scripts/woodwind/oboe_reed_edge.py` (hooks; off = bit for bit).
+- result (`reports/woodwind/oboe_edge/README.md`, "The answer: the edge is the fold"):
+  - "the flow holds ~140 ml/s, even rising, until S is almost 0, then drops in a few samples".
+  - zeta_eff: A#3 3.2 (fall 0.08), C4 2.3 (0.05), D4 1.2 (0.10), E4 1.0 (0.13), G4 1.1 (0.17).
+  - "Past 1 the closure is a fold ... the kazoo notes are the deepest folds."
+- verdict: verified (as analysis)
+- why: Bernoulli holds the flow while the staple pressure dives (dp to 2.4 p_M).
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_edge/README.md](../../../reports/woodwind/oboe_edge/README.md); Tutti 0c12a37
+
+### O-061 Edge candidates: the reed's dynamics, soft contact, squeeze film (A#3)
+- date: 2026-12-04   instrument: oboe
+- hypothesis: A reed that can't follow, a soft progressive contact or a squeeze film softens A#3's edge.
+- family: lag, two-rate, viscoelastic response; reed closing / contact; lip damping; the flow law (film)
+- depth: lumped reed
+- method: Hooks dp 0.05-0.16 ms, fr x0.5-0.9, dm x2-16; squeeze film g_ref 3e3-3e5; contact k 1-10 x w_r² from 0.1-0.3 S0.
+- result (`reports/woodwind/oboe_edge/README.md`, candidates table):
+  - Reed lag / damping: "edge unchanged (fall 0.05-0.17, steepest 40-50, top -20 to -22); dp >= 0.13, dm >= 5 silent".
+  - Squeeze film: "the smooth minimum ... but the flow still drops in a few samples; top -23".
+  - Soft contact: "edge unchanged (steepest 35-50, top -21.6 to -23.3)".
+- verdict: falsified
+- why: They reshape S near 0, not the flow.
+- retry only if: n/a
+- invalidated later?: s1_As3.json rows at "cents -50" were analysed at the wrong f0 (rerun in s2). "Its squeeze-film, contact and volume rows ... stand."
+- links: [reports/woodwind/oboe_edge/README.md](../../../reports/woodwind/oboe_edge/README.md)
+
+### O-062 Edge candidates on the flow side: area low-pass (magic), slit viscosity, jet inertia
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Something on the flow side tapers the fall.
+- family: the flow law, film, leak, Bernoulli; magic forces (low-pass)
+- depth: lumped reed / magic
+- method: Hooks lp 0.05-0.3 ms; Poiseuille l 1-64 mm; jet inertia l 0.5-32 mm.
+- result (`reports/woodwind/oboe_edge/README.md`):
+  - "0.1 ms: fall 0.29, steepest 22, top -31.2, flow h1 unchanged, -54 c"; ">= 0.13 silent".
+  - Slit viscosity: "l 8 mm: fall 0.22, top -25.7, -1 dB h1; ... >= 16 silent or squeak".
+  - Jet inertia: "fall to 0.15 but brighter (top -18 to -21)".
+  - "The flow-side hooks don't carry across notes: lp 0.1 silences C4 and D4, viscosity 8 mm D4 and E4."
+- verdict: falsified (the physical ones). Magic low-pass: inconclusive (it works on A#3 only).
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_edge/README.md](../../../reports/woodwind/oboe_edge/README.md)
+
+### O-063 Edge candidates: channel duct, reed volume, staple wall loss, stiffer reed
+- date: 2026-12-04   instrument: oboe
+- hypothesis: The volume, channel or staple losses soften the edge.
+- family: reed volume and channel; the passive path (wall loss); stiffness
+- depth: lumped reed
+- method: Hooks as tabled.
+- result (`reports/woodwind/oboe_edge/README.md`):
+  - Channel as a duct: "brighter (top -13.8 to -21.7): the volume is the slit's high-frequency shunt".
+  - Volume: "smaller: brighter (-12 to -17); larger: -25 at x2, -45 c".
+  - Staple wall loss: "edge unchanged; x4 near the reed or x3 whole: silent".
+  - Stiffer reed: "silent (gamma too low)".
+- verdict: falsified
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_edge/README.md](../../../reports/woodwind/oboe_edge/README.md)
+
+### O-064 Edge: the settled (pinched, damped) regime has the edge
+- date: 2026-12-04   instrument: oboe
+- hypothesis: Fable's settled states close like the players.
+- family: embouchure (opening); lip damping
+- depth: search
+- method: `oboe_reed_edge.py` on `oboe_darkness.SETTLED`, 3 seeds. The user heard it.
+- result (`reports/woodwind/oboe_edge/README.md`, "The regime has the edge"):
+  - E4 "-39.0 | 0.24 | 17" at LUFS -4.4.
+  - A#3 "-39.8 | 0.23 | 13 | -13.5 dB" flow h1.
+  - "A#3 gets the edge only 12 dB down: the pinch lowers zeta (~ S0 / sqrt(p_M)) and the flow (~ S0 sqrt(p_M)) together."
+  - Ear: "darken audibly, 'although there is some jankiness due to the notes needing to settle'".
+- verdict: verified on E4 (against Iowa). A#3 fails on level.
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_edge/README.md](../../../reports/woodwind/oboe_edge/README.md)
+
+### O-065 Edge: A#3's cone, the harmonicity window accepts a slow edge
+- date: 2026-12-04   instrument: oboe
+- hypothesis: A slow edge plays on A#3 only inside the harmonicity window.
+- family: tuning / design (harmonicity); magic (low-pass)
+- depth: lumped reed (cone)
+- method: `scripts/woodwind/oboe_reed_edge_cone.py`.
+- result (`reports/woodwind/oboe_edge/README.md`, "A#3's cone"):
+  - "in the window (2.013) it plays with the players' edge: gamma 0.37, lp 0.2 / 0.3 ms: fall 0.29 / 0.39 ms ... top -40 / -45 dB (the reed no longer shuts; 50-70 c flat)".
+  - "On the instrument A#3 is 1.992, C4 2.000, D4 2.001, E4 2.007".
+- verdict: inconclusive (the instrument's harmonicity was not moved)
+- why: n/a
+- retry only if: The tube is refitted into the window (edge option 2). Never done.
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_edge/README.md](../../../reports/woodwind/oboe_edge/README.md)
+
+### O-066 Reed-deep D0: the 2D Navier-Stokes validation, and the laws against Almeida 2007
+- date: 2026-12-04/05   instrument: oboe
+- hypothesis: The solver is trustworthy; a resolved flow law fits the measured reed.
+- family: the flow law, film, leak, Bernoulli
+- depth: measure/tool (2D CFD)
+- method: `tutti/woodwind/depth/flow2d.py`, `crates/tutti-deep`, `tests/woodwind/test_reed_deep.py`, `scripts/woodwind/reed_deep_flow.py poiseuille | slot`.
+- result (`reports/woodwind/reed_deep/README.md`, "D0: validation"):
+  - Poiseuille "0.99888 ... 0.99984".
+  - Slot "The solver's 0.69-0.73 is ~6-10 % high on contraction-limited flow".
+  - Almeida 2007 fit rms rising: Bernoulli 15.6, + recovery 11.2, engine 10.7, resolved beam 19.4, lip1 21.0, lip3 24.0 ml/s.
+  - "No law reaches the measured peak with a linear reed".
+- verdict: verified (solver). The resolved laws fit worse.
+- why: "The early peak is the reed's, not the flow's: a reed that stiffens as it closes".
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/reed_deep/README.md](../../../reports/woodwind/reed_deep/README.md); [docs/woodwind/REED_MOUTH_DEEP_PLAN.md](../../../docs/woodwind/REED_MOUTH_DEEP_PLAN.md); Tutti a43488f
+
+### O-067 The water film (wf hook)
+- date: 2026-12-04/05   instrument: oboe
+- hypothesis: A capillary water film between the blades softens the closing.
+- family: the flow law, film, leak, Bernoulli
+- depth: lumped reed
+- method: The `wf` hook in `scripts/woodwind/oboe_reed_edge.py`; films 5-20 um, Laplace 2 gamma / h, Reynolds squeeze.
+- result (`reports/woodwind/reed_deep/README.md`, "The water film"):
+  - "It doesn't give the edge: A#3's fall stays 0.044-0.077 ms (today 0.077), the top -19 to -22 dB".
+  - "E4 either stops speaking (the bridge holds it shut: 9 of 14 variants) or sharpens".
+- verdict: falsified
+- why: Capillary adhesion "acts after the flow has already fallen".
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/reed_deep/README.md](../../../reports/woodwind/reed_deep/README.md)
+
+### O-068 Reed-deep D1: the discharge map and the fold
+- date: 2026-12-04/05   instrument: oboe
+- hypothesis: A resolved flow through the closing gap tapers where Bernoulli snaps.
+- family: the flow law; reed closing / slit geometry (lip-flattened tip)
+- depth: measure/tool (2D CFD) to lumped law
+- method: `reed_deep_flow.py map`; shapes beam, lip1, lip3; strip theory onto A#3.
+- result (`reports/woodwind/reed_deep/README.md`, "The flow law on A#3 and its fold"):
+  - zeta_eff: Bernoulli 4.4, engine 3.25, beam 5.1, lip1 3.8, lip3 3.0.
+  - One-way fall: 0.096 / 0.083 / 0.103 / 0.068 / 0.066 ms vs players 0.39 / 0.28.
+  - "A throttle that switches on over a narrow range of gaps moves the fold; it doesn't remove it."
+- verdict: falsified ("The answer: no")
+- why: n/a
+- retry only if: 3D side-edge flow, or a lip-flattened length that varies with the opening (both untested; "What D1 leaves").
+- invalidated later?: No.
+- links: [reports/woodwind/reed_deep/README.md](../../../reports/woodwind/reed_deep/README.md)
+
+### O-069 Reed-deep D1: the unsteady closing (beam)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: Flow inertia and unsteady boundary layers taper the fall.
+- family: the flow law
+- depth: measure/tool (2D CFD)
+- method: `reed_deep_flow.py closing --note A#3 --shape beam` (2.1 h).
+- result (`reports/woodwind/reed_deep/README.md`, "The unsteady closing"): "The flow's 80-20 % fall is 47 us against 51 us for Bernoulli ... the flow's inertia and the unsteady boundary layers add nothing that tapers."
+- verdict: falsified
+- why: n/a
+- retry only if: The lip shapes' closings (not run, ~2 h each).
+- invalidated later?: No.
+- links: [reports/woodwind/reed_deep/README.md](../../../reports/woodwind/reed_deep/README.md)
+
+### O-070 After D1: the real reed's slit speed and the static floor
+- date: 2026-12-05   instrument: oboe
+- hypothesis: The real slit shuts slower than ours.
+- family: reed closing; the flow law (leak)
+- depth: measure/tool
+- method: `scripts/woodwind/reed_deep_real.py` -> `reports/woodwind/reed_deep/real_reed.json`.
+- result (`reports/woodwind/reed_deep/README.md`, "After D1"):
+  - From 55 %: real free 155-186 us, bitten 92 us, engine E4 125-135, A#3 500.
+  - "The slit's motion isn't the difference: ours shuts at the real reed's pace."
+  - Fig. 13: "The flow falls in a straight line from its peak ... and levels off at ~9 % of its peak once the blades touch"; leak "~0.10 mm^2".
+- verdict: verified (against Almeida 2002 / 2007)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/reed_deep/README.md](../../../reports/woodwind/reed_deep/README.md)
+
+### O-071 The leak (lk hook)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: The measured reed's leak (~0.03 S0) softens the edge.
+- family: the flow law, film, leak, Bernoulli
+- depth: lumped reed
+- method: `oboe_reed_edge.py` `lk:share` (0.01 / 0.03 / 0.05); 96 runs, 3 seeds; on today's and settled cells. The user decided.
+- result (`reports/woodwind/oboe_leak/README.md`, "What it says"):
+  - "The leak doesn't touch the edge on today's cell. The fall stays 0.04-0.14 ms (A#3 even shortens, 0.076 -> 0.049)".
+  - "near_min lands in the players' band on all three (0.062 / 0.037 / 0.055)" at lk 0.05.
+  - "On the settled cell the leak is a cost ... with lk 0.05 all four stop".
+  - settled + lk 0.01 A#3 top "-44.7".
+- verdict: rejected by the user ("no leak", `docs/woodwind/OBOE_DEPTH_PLAN.md`)
+- why: A positive conductance in parallel lowers the loop's gain.
+- retry only if: Record gives none. (proposed) Retry on a reed whose cells have gain margin (not threshold-hugging settled cells).
+- invalidated later?: No.
+- links: [reports/woodwind/oboe_leak/README.md](../../../reports/woodwind/oboe_leak/README.md); [docs/woodwind/OBOE_LEAK_HANDOFF.md](../../../docs/woodwind/OBOE_LEAK_HANDOFF.md); Tutti 4d86273
+
+### O-072 Settle: the recipe in phrases (the gate)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: The darkness study's settled states survive phrases.
+- family: embouchure; players and searches
+- depth: search
+- method: `scripts/woodwind/oboe_settle.py`; gate of 426 notes.
+- result (`reports/woodwind/oboe/settle/README.md`, "What decided it" 1):
+  - "main 15, recipe 63 (slurred straight), recipe 'attack' ... 33".
+  - "the mp breath x 0.95 silences 7 of 8 recipe notes".
+- verdict: falsified (the recipe sits on its threshold)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe/settle/README.md](../../../reports/woodwind/oboe/settle/README.md)
+
+### O-073 Settle: the robust-state search and the mix3 candidate
+- date: 2026-12-05   instrument: oboe
+- hypothesis: Robust settled states exist per note.
+- family: embouchure; players and searches
+- depth: search
+- method: 720 points per note (k_s 1.2-3.0, p_M 0.8-1.3, damping 1-6, reed Hz 0.85-1.3); robust across breath 0.88-1.05, seeds, neighbours; `oboe_design.Oboe.settle` (off). The user heard it.
+- result (`reports/woodwind/oboe/settle/README.md`):
+  - "11 of 32 notes have one ... none for B3, C4, D4, D#4".
+  - Candidate: bench "70 / 70"; gate "15 / 16"; K. 314 "163 / 162"; "tops in the Iowa-Philharmonia mf band 4 of 32 / 5 of 32"; "mf -> ff rise of the top, median (Iowa 10.0 dB) 0.6 dB / 1.2 dB".
+  - "No source says real oboists move the embouchure after the attack."
+- verdict: not adopted. The user: "not a bad oboe", the Mozart takes "pretty good" (`docs/woodwind/OBOE_DEPTH_PLAN.md`).
+- why: n/a
+- retry only if: Record gives none. (proposed) Retry if the low notes get gain margin (harmonicity refit).
+- invalidated later?: No.
+- links: [reports/woodwind/oboe/settle/README.md](../../../reports/woodwind/oboe/settle/README.md); [docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md](../../../docs/fable/HANDOFF_OBOE_SETTLE_ADOPT.md); Tutti 4d86273 / 1f68f2f
+
+### O-074 The EQ from our oboe to the players' (step E)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: How uniform the gap is; body or source (mf vs ff).
+- family: the passive path (body); players and searches
+- depth: measure/tool
+- method: `scripts/woodwind/oboe_eq.py curves | analyse | listen`; 32 notes A#3-F6 x pp / mf / ff; Iowa plus Philharmonia; per-harmonic, framewise f0, to 16 kHz. The user heard it.
+- result (`reports/woodwind/oboe/eq/README.md`):
+  - Global curve at 4-8 kHz: pp -9.7, mf -16.3, ff -6.2; Iowa -> Phil mf -10.8, ff -8.2.
+  - Median residual, global (Hz): mf 6.8, ff 6.6 vs floor 7.1 / 6.8.
+  - "ff curve - mf curve ... model -> players ... 4-8 kHz +10.1" vs the floor +2.6.
+  - "Most of the mf gap is the source."
+  - "A part is the same at every dynamic. About -6 dB at 4-8 kHz at ff, -9 dB in the low register."
+  - "The players have 2-5 dB more at 1-2 kHz than we do".
+  - "The Hz test can't tell the body from the reed here."
+- verdict: verified (as intuition, against two references). The user: "a good test" (memory `oboe-top.md`; no report quotes it).
+- why: The body is linear; the source isn't.
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe/eq/README.md](../../../reports/woodwind/oboe/eq/README.md); [docs/woodwind/OBOE_TOP_HANDOFF.md](../../../docs/woodwind/OBOE_TOP_HANDOFF.md); Tutti 310a249
+
+### O-075 Low body: the engine against its own frequency domain
+- date: 2026-12-05   instrument: oboe
+- hypothesis: The time stepping loses nothing.
+- family: the passive path
+- depth: passive
+- method: `scripts/woodwind/oboe_low_body.py td`; volume-velocity impulse, 1 s at 96 kHz, A#3-F4 plus G4, C5.
+- result (`reports/woodwind/oboe/low_body/README.md`, section 1): rms TD - FD "0.14-0.17" (0.1-1.5 kHz), "0.27-0.35" (1.5-3), "0.58-0.70" (3-5), "0.57-0.84" (5-8 kHz).
+- verdict: verified (self-consistency)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/oboe/low_body/README.md](../../../reports/woodwind/oboe/low_body/README.md)
+
+### O-076 Low body: Bb3 against five Howarth S10s (Mamou-Mani 2012 Fig. 10)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: The lowest note's tube is right in absolute units.
+- family: the passive path (bore)
+- depth: passive
+- method: `oboe_low_body.py bias`; peaks read by eye (`data/datasheets/mamou_mani_2012_fig10_peaks.csv`, about ±0.5 dB); the model cut at the staple's top with 253 mm³ in front.
+- result (`reports/woodwind/oboe/low_body/README.md`, 2a):
+  - Main today re measured at 233 ... 2390 Hz: "+2.7 | +2.8 | +1.3 | +1.5 | +1.2 | +0.1 | +0.4 | -0.8 | -4.1 | -2.4".
+  - "within -0.8 to +2.8 dB of their ten peaks up to 1.9 kHz, and 2-4 dB under them at 2.1-2.4 kHz".
+  - Measured range 0-2.5 kHz.
+- verdict: verified. Limits: Bb3 only (every hole shut), 0-2.4 kHz, peaks only, against Howarths (Iowa's maker).
+- why: n/a
+- retry only if: n/a
+- invalidated later?: No. Its scope is wider in CLAUDE.md and memory ("the tube is right"); see section 6.
+- links: [reports/woodwind/oboe/low_body/README.md](../../../reports/woodwind/oboe/low_body/README.md); [data/datasheets/mamou_mani_2012_fig10_peaks.csv](../../../data/datasheets/mamou_mani_2012_fig10_peaks.csv)
+
+### O-077 Low body: Plitnik & Strong 1979 (the Strasser, B3-G4)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: The model matches Benade's 1970 measured Strasser in shape.
+- family: the passive path (bore, wall loss)
+- depth: passive
+- method: `oboe_low_body.py ps`; digitized to `data/datasheets/plitnik_strong_1979_measured.csv` (±1 dB); relative dB, shape only.
+- result (`reports/woodwind/oboe/low_body/README.md`, 2b):
+  - Peak-to-dip measured "26.2 / 13.0 / 8.1" vs Strasser model "36.0 / 19.0 / 12.6" (<1.2 / 1.2-2 / 2-3 kHz); wall x2 "25.4 / 13.1 / 8.2".
+  - 2-3 kHz re top: measured "-15.0", model "-7.6", wall x2 "-4.7".
+  - "The slope is what losses don't fix."
+- verdict: inconclusive (its weight was reduced by 2a: "2b's sharpness is probably partly the old measurement's")
+- why: n/a
+- retry only if: n/a
+- invalidated later?: Discounted, not invalidated.
+- links: [reports/woodwind/oboe/low_body/README.md](../../../reports/woodwind/oboe/low_body/README.md); [data/datasheets/plitnik_strong_1979_measured.csv](../../../data/datasheets/plitnik_strong_1979_measured.csv)
+
+### O-078 Low body: Fig. 7 variants, the loss audit, the wall loss in the engine
+- date: 2026-12-05   instrument: oboe
+- hypothesis: More wall or chimney loss darkens the low register's ff top.
+- family: the passive path (wall loss, chimneys, end correction)
+- depth: passive
+- method: `oboe_low_body.py fig7 | audit | engine`.
+- result (`reports/woodwind/oboe/low_body/README.md`, 2c and 3):
+  - Fig. 7: "Here the first peak agrees and the upper ones don't" (measured 1576 +5.1, 2134 +3.2, 2516 -0.3 vs model 1539 +10.2, 2076 +9.9, 2534 +8.6).
+  - Engine wall x2: "-2.4 to -3.4 on C4, C#4, F4, G4 ... -29 to -50 c ... A#3, B3 and D4 drop to a near-sine at mf and ff ... G4 at mf stops".
+  - "The target was to close +8 dB on A#3-F4 at ff."
+- verdict: falsified (loss is not the darkener). The user: "leave the tube; work on the reed".
+- why: Every loss term lowers the first peaks as much as the upper ones.
+- retry only if: The holes' external interaction in 1D (Lefebvre 2013) for the open fingerings.
+- invalidated later?: No. A repeat of 2026-11-29 (O-002) and O-038's lossier bore.
+- links: [reports/woodwind/oboe/low_body/README.md](../../../reports/woodwind/oboe/low_body/README.md)
+
+---
+
+### O-101 R1(a): the shallow reed by more lip damping (`dm:x`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: more damping on the reed (the lips' real knob) makes the low notes' reed vibrate less deeply and darker.
+- family: lip damping / lip tissue
+- depth: lumped reed
+- method: `scripts/woodwind/oboe_shallow.py` driving hooks in `scripts/woodwind/oboe_reed_edge.py`; `dm:` x2/x3/x4/x6 of each note's cell, ramped in `@0.2-0.45`; held 2.1 s at mf, Python reference; notes A#3 B3 C4 D4 E4 F4 + controls G4 C5; 350 runs at mf over all R1 variants (seeds 1-3 on the shortlist), 64 at ff; measured top (4-16 kHz share, `top_of_recording`), fall_ms / steepest fall (`oboe_emitter` pulse fit), shut share, describer; targets = Iowa / Philharmonia + the body inversion (`targets.json`). Heard (O-104).
+- result: "Damping mostly lowers the pitch. Only A#3 darkens much: 17-22 dB at x4-x6, but 50 c flat. Elsewhere it gives 1-8 dB at 20-50 c flat. It stops B3 at x4 and G4 at x4." "The reed keeps beating: its shut share falls only from 0.10-0.15 to 0.08-0.12." At ff "Damping x4 is 22-52 c flat" (reports/woodwind/oboe/shallow/README.md, "Results at mf", "At ff").
+- verdict: falsified (and rejected by ear with the rest of R1)
+- why: damping alone doesn't set the top (same as darkness experiment 7); it detunes first.
+- retry only if: record gives none. (proposed) only as frequency-independent (viscoelastic) loss, not viscous damping - and that was R2 (O-130..O-132).
+- invalidated later?: no
+- links: [reports/woodwind/oboe/shallow/README.md](../../../reports/woodwind/oboe/shallow/README.md); [reports/woodwind/oboe/shallow/table_mf.md](../../../reports/woodwind/oboe/shallow/table_mf.md); [scripts/woodwind/oboe_shallow.py](../../../scripts/woodwind/oboe_shallow.py); commit 51d658d
+
+### O-102 R1(b): a depth limiter on what the air sees (`xl:depth[,knee]`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: if the air sees a softly limited opening (never below ~(1-depth) S0, closing rounded), the low notes get the players' closing edge.
+- family: reed closing / contact / seam / slit geometry; magic forces (non-physical by construction)
+- depth: magic (air-path only; reed force and contact lines untouched)
+- method: as O-101; `xl:` depths 2 / 1.5 / 1.25 / 1 / 0.8 / 0.6, knee 4; `S0_tip - L tanh((S0_tip - s)/L)`; check: `xl:1e6` agrees with today to 1e-12; everything off bit for bit (`oboe_reed_edge.py check`, A#3 max |diff| 0).
+- result: "The limiter is the only way that gives the players' closing edge in tune." E4 -18.6 -> **-32.4** dB (Iowa -39.3), fall 0.13 -> 0.19 ms; A#3 -22.2 -> -29.2, fall 0.26 ms, -7 dB level; B3 depth 1 knee 4 -33.1. "The window is narrow and differs per note: depth 1 on A#3 and E4, depth 1 with knee 4 on B3, depth 1.5 on C4 and D4." "At depth 0.8 or less ... every low note breaks: double, squeak, warble." "The working states never let the air shut fully: its minimum is 0.08-0.16 S0." C5 at every depth brighter (-17 to -19) and less periodic. At ff nothing goes darker than the players' ff (E4 -18.2 -> -26.9 vs players -34.5 / -40.8); B3 C4 D4 lose their regime at depth <= 1.25 (shallow/README.md "Results at mf", "At ff").
+- verdict: rejected by ear (O-104); its numbers became R2's target ("fall about 0.2-0.27 ms, steepest fall about 15-20, a minimum about 0.1 S0")
+- why: the shape of the air's closing (soft to a small floor) matters, not the depth of motion; a physical source of the floor/knee unknown ("the blades' tip curling, the sides, and the lips"; the measured leak too small, 0.01-0.05 S0).
+- retry only if: a physical mechanism produces a floor ~0.1 S0 and a soft knee (record: R2's "soft knee in the displacement-to-area map"). Note the later reinversion (O-136) put the real reed never shut, so "a floor" may be the viscous slit, not geometry.
+- invalidated later?: the target's "players' closing edge" came from `oboe_emitter`'s inversion with DC set so the minimum flow is 0 ("the inversion can't say whether the real reed shuts fully", shallow/README.md "Open caveat").
+- links: [reports/woodwind/oboe/shallow/README.md](../../../reports/woodwind/oboe/shallow/README.md); [reports/woodwind/oboe/shallow/screen.json](../../../reports/woodwind/oboe/shallow/screen.json); [scripts/woodwind/oboe_reed_edge.py](../../../scripts/woodwind/oboe_reed_edge.py)
+
+### O-103 R1(c): the reed's motion scaled for the air (`xs:alpha`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: shrinking every swing the air sees (opening and closing alike) gives a shallower, darker reed.
+- family: magic forces; breath (the `br:` revive)
+- depth: magic
+- method: as O-101; alpha 0.8 / 0.7 / 0.6 / 0.4 with `br:` x1.2 / 1.4 / 2 where the note stops.
+- result: "At 0.8 it plays everywhere but B3. At 0.7 it is silent on six of eight notes"; breath x1.2 revives 0.7 everywhere but B3; at 0.6 needs x1.4 and C4 / D4 go unstable (coherence 0.02); 0.4 needs x2 and breaks. "Where it plays it darkens 2-10 dB, and the extra breath gives some of that back." (shallow/README.md "Results at mf")
+- verdict: falsified
+- why: it lowers the loop gain; the note stops before it darkens.
+- retry only if: record gives none (proposed: never; it is a gain cut).
+- invalidated later?: no
+- links: [reports/woodwind/oboe/shallow/README.md](../../../reports/woodwind/oboe/shallow/README.md)
+
+### O-104 R1 heard: the shallow-reed listening set
+- date: 2026-12-05   instrument: oboe
+- hypothesis: one of R1's shallow variants sounds like the players; its numbers become R2/R3's target.
+- family: players and searches (listening test)
+- depth: magic
+- method: `listen/` (gitignored), -20 LUFS dry, per note `a_today`, `b/c_damp`, `d_limit1.5`, `e_limit1_knee4`, `f_limit1`, `g_scale0.8`, `h_scale0.7_breath1.2`, `z_iowa`, `z_philharmonia`; phrases `scale_tongued_mf_*`, `phrase_slurred_mf_*`; describer words in phrases.json (depth 1: D4 squeaks; damping x4: squeak, in-between, unpitched; scale: squeaks, unpitched F4/G4).
+- result: the user: "it sounds a little darker with the f limit, but most of the notes squeaked and warbled" (docs/woodwind/OBOE_REED_HANDOFF.md, R1 "Status").
+- verdict: rejected by ear ("heard and not usable" is the handoff's paraphrase)
+- why: the windows that darken are at the edge of breaking.
+- retry only if: record gives none.
+- invalidated later?: no. Note: reports/woodwind/oboe/shallow/README.md still says "Status: waiting for the user's ear" (never updated).
+- links: [docs/woodwind/OBOE_REED_HANDOFF.md](../../../docs/woodwind/OBOE_REED_HANDOFF.md); [reports/woodwind/oboe/shallow/phrases.json](../../../reports/woodwind/oboe/shallow/phrases.json)
+
+### O-105 Hand of God L1: Iowa's flow forced into our oboe (no reed, no flow law)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: if the players' flow, played into our time-domain tube, gives the players' tone, the tube and radiation are not the fault.
+- family: magic forces (the hand of God); the passive path
+- depth: magic
+- method: `scripts/woodwind/oboe_god.py`, hook `GOD_Q` in oboe_reed_edge.py; Iowa's (and Philharmonia's) radiated note inverted through **our** body frame by frame to a flow, played back into our time-domain oboe; held notes at mf 2.1 s, A#3 B3 C4 D4 E4 F4; scored on the 4-16 kHz top; the flow's DC set so its minimum touches 0; amplitude swept x1 / 0.7 / 0.5.
+- result: L1 top A#3 **-46.4** (Iowa -45.8), B3 -42.1 (-42.5), C4 -38.1 (-37.7), D4 -33.5 (-32.7), E4 -39.0 (-39.3), F4 -40.7 (-41.3): "Iowa's top within 1 dB on every note. Philharmonia's does the same within 1-3 dB." (reports/woodwind/oboe/god/README.md, table and "The tube, the radiation and the Bernoulli flow law are not the problem")
+- verdict: verified as a consistency check only (see section 6: inverting through our body and replaying through our body is close to an identity; it checks the time-domain engine against its own inversion, not the tube against a real oboe)
+- why: -
+- retry only if: (proposed) invert through a measured oboe impedance/transfer (not ours) to make it an independent check.
+- invalidated later?: not invalidated, but its interpretation "the tube and the radiation are right" is carried by low_body (Bb3 vs five Howarths), not by L1. The overnight `imp` (O-133) found our open-hole fingerings +7.0 / +7.3 dB high at 2-3 kHz vs the Strasser / YOB-441.
+- links: [reports/woodwind/oboe/god/README.md](../../../reports/woodwind/oboe/god/README.md); [reports/woodwind/oboe/god/god.json](../../../reports/woodwind/oboe/god/god.json); [scripts/woodwind/oboe_god.py](../../../scripts/woodwind/oboe_god.py); commit 51d658d
+
+### O-106 Hand of God L2: the opening our flow law needs to pass Iowa's flow
+- date: 2026-12-05   instrument: oboe
+- hypothesis: (measurement) what does the real reed's opening look like, read through our flow law?
+- family: the flow law, film, leak, Bernoulli; reed closing
+- depth: measure/tool
+- method: `oboe_god.py`; invert L1's flow through the engine's Bernoulli law to an opening S(t); plots `periods_*.png`.
+- result: "Iowa's reed lives nearly closed. Its opening averages 0.1-0.25 of our rest opening S0 (B3 0.45), and is shut 3-11 % of the cycle. It closes and reopens gently, with brief peaks (0.3-2 S0, the 99th percentile)." "Today's averages 0.46-0.72 S0 and slams shut for 10-15 % of the cycle. The pressure across it spikes to 18-32 kPa where Iowa's swings 7-15 kPa." (god/README.md "What the real opening looks like")
+- verdict: superseded (the "nearly closed" part)
+- why: -
+- retry only if: n/a - redone with a viscous slit in O-136.
+- invalidated later?: **yes**: O-136 (reinvert, `e20a414`) shows "nearly shut" is the Bernoulli law's artifact; with a Poiseuille slit in series the real reed is "never shut (0.00-0.01), works at 0.16-0.46 S0" (docs/woodwind/OBOE_REED_RESPONSE_PLAN.md "R0's 'nearly shut' is the flow law's").
+- links: [reports/woodwind/oboe/god/README.md](../../../reports/woodwind/oboe/god/README.md); [reports/woodwind/oboe/god/periods_E4.png](../../../reports/woodwind/oboe/god/periods_E4.png)
+
+### O-107 Hand of God L3: Iowa's opening, closed loop (the puppet); the size vs shape split
+- date: 2026-12-05   instrument: oboe
+- hypothesis: if our loop with the real opening (clocked by our own bore, flow law live) sounds like Iowa, the reed's motion is the whole fault.
+- family: magic forces (the hand of God)
+- depth: magic
+- method: hooks `GOD_S` / `GOD_PUPPET` + a player pass-through; the opening's period played each cycle, clocked by `Clock`, "a causal band-pass at the note's fundamental on the staple's pressure" (Q 2, period clamped 0.8-1.25 of nominal; "God knows the note"); puppet ramped in 0.2-0.45 s; flow gains x0.7 (A#3), x1 (B3, E4), x0.5 (C4, D4, F4). Controls: today's opening through the same machinery; today's shape shrunk to Iowa's mean (size only); Iowa's shape at today's mean (shape only). Heard by the user (the listening set `listen/`).
+- result: L3 top A#3 **-49.1** (Iowa -45.8), B3 **-32.5** (-42.5), C4 -37.9 (-37.7), D4 -34.0 (-32.7), E4 -37.8 (-39.3), F4 **-34.4** (-41.3); "in tune (-10 to +12 c) and steady". Control within 0.5 dB of today. Size only -21.4 / -26.4 / -23.5 / -32.9 / -22.6 / -21.9; shape only -32.4 / -36.3 / -31.3 (-51 c) / -23.4 squeak / -27.9 / -30.3 warble. "Shape matters more than size. Today's shape shrunk to Iowa's size gains only 0-9 dB. Iowa's shape at today's size gains 9-16 dB" (god/README.md table and bullets). Residue on the 4-16 kHz top: B3 +10.0 dB, F4 +6.9 dB brighter than Iowa; A#3 3.3 dB darker. Later (closing README "The user's ear", profile table) the god reference matches Iowa's 1-2 kHz share and centroid "within ~1 dB" on A#3-E4 (A#3 1-2 kHz -3.4 vs Iowa -3.3; centroid 992 vs 1004 Hz).
+- verdict: verified (within the model, and heard as sounding like Iowa) - with the caveat that the clock chose the register and L2's opening came from the same flow law (section 6)
+- why: "the missing physics is in the closing itself ... Ours is pulled shut: the flow law's fold near closure, with nothing in the reed that resists more as the slit narrows."
+- retry only if: n/a (it is the reference). (proposed) re-run with the viscous-slit opening (O-136) to see whether that opening also sounds like Iowa in the loop.
+- invalidated later?: partly: "This is what the hand of God hid. Its clock is a band-pass at the note's fundamental: the puppet hears only the pressure's fundamental, so it also picks the register" (closing/README.md C3 screen 1). The bright first half-second was the puppet's ramp (OBOE_CLOSING_HANDOFF.md question 4) - fixed in C0 (O-111).
+- links: [reports/woodwind/oboe/god/README.md](../../../reports/woodwind/oboe/god/README.md); [scripts/woodwind/oboe_god.py](../../../scripts/woodwind/oboe_god.py); [scripts/woodwind/oboe_reed_edge.py](../../../scripts/woodwind/oboe_reed_edge.py)
+
+### O-108 Working backwards 1: a linear reed fitted to Iowa's opening (`oboe_god.py fit`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: a lumped linear reed fitted to the real opening tells us the played reed's parameters.
+- family: embouchure (operating point); stiffness
+- depth: lumped reed
+- method: `oboe_god.py fit` (30 s); self-check on today's reed.
+- result: "it recovers stiffness, rest opening and closing pressure within ~20 %, and resonance within 10 % (misfit 1-5 %)". Fitted to Iowa (misfit 7-15 %): "closing pressure p_M at 4-7 kPa instead of 13 (F4: 11 instead of 16). So the mouth pressure is 60-95 % of p_M, against ~30 % today." "It is mostly quasi-static: overdamped, or with its resonance at 4-10 kHz." (god/README.md "Working backwards (first pass)"; reed_fit.json)
+- verdict: inconclusive (a fit, used as the target for O-109 / the closing's lips)
+- why: -
+- retry only if: (proposed) refit on the viscous-slit reinversion (O-136), whose operating point is far more open.
+- invalidated later?: its input (the Bernoulli L2 opening) is the artifact of O-136; the p_M 4-7 kPa "nearly shut" operating point fed C1, C4, R0 point 3, R1, R2.
+- links: [reports/woodwind/oboe/god/reed_fit.json](../../../reports/woodwind/oboe/god/reed_fit.json)
+
+### O-109 Working backwards 2: the fitted reed in the real engine (`physical`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: the fitted reed, self-oscillating, reproduces the gentle opening.
+- family: embouchure; reed closing
+- depth: lumped reed
+- method: `oboe_god.py physical` (24 runs).
+- result: top A#3 -23.9, B3 -23.1, C4 -15.0, D4 octave, E4 -16.6 warble, F4 -26.2. "It still slams, now for 18-38 % of the cycle, and the top stays where today's is. A self-oscillating reed blown near its closing pressure keeps growing until it hits the stop." (god/README.md table and "Put back into the real engine")
+- verdict: falsified
+- why: a reed near its closing pressure grows to the stop.
+- retry only if: record gives none.
+- invalidated later?: target operating point invalid per O-136.
+- links: [reports/woodwind/oboe/god/physical.json](../../../reports/woodwind/oboe/god/physical.json)
+
+### O-110 Working backwards 3: a breath governor holding Iowa's swing (`governed`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: a player steering the breath every 5 ms to hold Iowa's pressure swing keeps the reed from slamming.
+- family: breath, vocal tract, player loops
+- depth: lumped reed + player loop
+- method: `oboe_god.py governed` (18 runs), today's reed and the fitted reed.
+- result: physics + player top A#3 -25.1, B3 -21.8, C4 -15.3, D4 -28.1 warble, E4 -13.8, F4 -27.4 squeak. "Today's reed has no stable small-swing state: it warbles and breaks first. The fitted reed holds Iowa's swing but still slams, and the top doesn't move." (god/README.md)
+- verdict: falsified
+- why: the slam is in the closing, not the amplitude.
+- retry only if: record gives none.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/god/governed.json](../../../reports/woodwind/oboe/god/governed.json)
+
+### O-111 C0: the god reference ramped in over 0-50 ms (+ tongue)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: real players are bright only ~50 ms; the reference must be dark from the attack.
+- family: magic forces (tool fix)
+- depth: magic
+- method: `oboe_god.py run --ramp 0 0.05`; `oboe_closing.py target / refs`.
+- result: god ref held A#3 -49.2, B3 -37.5, C4 -37.9, D4 -34.0, E4 -39.4, F4 -34.4; 30-130 ms -48.8 / -37.9 / -36.9 / -32.5 / -39.8 / -40.2; gains 0.7 / 0.7 / 0.5 / 0.5 / 0.5 / 0.5. "B3 and E4 changed gain. At the old gains (1.0) the early ramp squeaked on B3 and jumped two octaves on E4 (refs: E4 at 1.0 plays +1450 c whatever the ramp)." "D4's reference carries the describer's 'squeak'". "G4 and C5 don't hold under the early puppet (G4 -180 c and bright, C5 +43 c)." Reference is 3-10 dB quieter than today (E4 -9.5 dB). (reports/woodwind/oboe/closing/README.md C0; target.json `god_ref`)
+- verdict: verified (as a reference)
+- why: the bright half second was the puppet's ramp.
+- retry only if: n/a
+- invalidated later?: G4/C5 failures explained in B1 (O-123: G4 infeasible gain; C5 clock Q 2 passed the 2nd harmonic).
+- links: [reports/woodwind/oboe/closing/README.md](../../../reports/woodwind/oboe/closing/README.md); [reports/woodwind/oboe/closing/target.json](../../../reports/woodwind/oboe/closing/target.json)
+
+### O-112 C1: the target opening per note, and static laws fitted to its loop (`loopfit`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: the opening vs the drop across the reed (dpc) is the reed law a physical reed must produce.
+- family: reed closing / contact; stiffness; lag
+- depth: measure/tool
+- method: `oboe_closing.py target`, `loopfit`; L2 at the reference's gain; S(t), dpc(t) = p_m - p_c, q(t); linear vs two-slit vs roll laws fitted in the flow's domain.
+- result: opening mean target / today A#3 0.21 / 0.71 ... E4 0.08 / 0.45; shut 0.03-0.11 / 0.11-0.15; closing 80->10 % target 0.20-0.78 ms / today 2.0-3.5; reopening target 0.89-3.3 ms / today 0.09-0.21; dpc swing target 5.1-14.9 / today 17.8-31.6 kPa. "It is the reopening that differs most." "The loop ... is convex." Static laws "leave 27-78 % of the flow's variance"; hysteresis 0.06 (E4) to 0.39 (D4); two-slit fit: main slit closes at "2.0-3.1 kPa (E4 4.8)", stiff remainder "0.15-0.31 S0 (0.2-0.6 mm^2)" closing at "7.5-15 kPa" (closing/README.md C1; loopfit.json)
+- verdict: superseded (as a target)
+- why: -
+- retry only if: n/a; redo on the viscous reinversion.
+- invalidated later?: **yes**, by O-136 (the shut share / nearly-shut mean were the Bernoulli artifact). The "two-slit remainder" story is built on it.
+- links: [reports/woodwind/oboe/closing/target.json](../../../reports/woodwind/oboe/closing/target.json); [reports/woodwind/oboe/closing/loopfit.json](../../../reports/woodwind/oboe/closing/loopfit.json); [reports/woodwind/oboe/closing/target.png](../../../reports/woodwind/oboe/closing/target.png)
+
+### O-113 C2: our reed against a real carved reed (sourced inventory)
+- date: 2026-12-05   instrument: oboe (bassoon sources)
+- hypothesis: (literature) what in a real reed resists closure that ours lacks?
+- family: reed closing / contact / seam / slit geometry; the flow law, film; stiffness, cane, scrape; lip damping
+- depth: measure/tool (literature)
+- method: read V03, A07, A02, G14, Gz07, K25, A16, PS79 (local cache) and digitized CSVs.
+- result: Grothe's closing law S = S0 (1 - dp/p_M)^kappa, "kappa = 1.5 +- 0.05" across embouchures (G14 Eq. 4.20c, Fig. 4.20c); oboe kappa derived from A07 Fig. 13: "1.36 rising, 2.11 falling" (0.77 / 1.29 with recovery credited upstream) "so the oboe's kappa is 0.8-2.1 and not pinned"; slit closes from its corners (G14 Fig. 4.12, width flat to h ~0.4 mm); area linear in h (A02 Fig. 11: "the handoff's 'area ~ h^1.5-2' has no source"); below h ~0.3 mm the vena contracta vanishes, Poiseuille past 0.5 p_M (G14 p. 72-81); lipless artificial-mouth reeds slam too (A02 Fig. 10 mean 0.49-0.57, shut 15-20 %; V03 Fig. 12 mean 0.84 S0); staple recovery ~300 Pa vs 10-30 kPa drop, so `fa` can't matter. Not in any local source: the oboe's scrape, tip thickness, edge radius, an oboe reed measured with lips (reports/woodwind/oboe/closing/C2_inventory.md "The short of it", inventory; closing/README.md C2).
+- verdict: verified (as a literature summary)
+- why: -
+- retry only if: the two missing papers arrive (Almeida et al. ISMA 2004 - later found in cache, see O-154; Acta Acustica 93 (2007) 645-658 image analysis - still missing).
+- invalidated later?: no
+- links: [reports/woodwind/oboe/closing/C2_inventory.md](../../../reports/woodwind/oboe/closing/C2_inventory.md)
+
+### O-114 C3 screen 1 (a): where the closing force acts (`fa:share`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: if most of the blade sees the recovered channel pressure, the suction that snaps it shut weakens.
+- family: the flow law, film, leak, Bernoulli
+- depth: lumped reed
+- method: `oboe_closing.py screen`, hook `fa:1`, in screen 1 (`s1.json`, 588 notes: 14 mechanisms x 7 operating points, A#3-F4 mf, seed 1, ramp 0.2-0.45 s).
+- result: "(a) is dead, as C2 predicted: `fa:1` is within 1 dB of today on every note that plays." (closing/README.md C3 screen 1)
+- verdict: falsified
+- why: the recovery is ~300 Pa at our flows.
+- retry only if: record gives none.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/closing/s1.json](../../../reports/woodwind/oboe/closing/s1.json)
+
+### O-115 C3 screen 1 (b, c, c', d, e): the lens, kappa, the roll, the sides, the viscous tip, the operating point - each alone at today's lips
+- date: 2026-12-05   instrument: oboe
+- hypothesis: one mechanism that resists closure (`an:1.5/2`, `kp:1.5/2.11`, `sc:1.46,0.415 / 5,0.4 / 15,0.4`, `sdr:0.078,2.31`, `sd:0.26,80 / 0.26,15`, `vs:4/8,0.5`), at operating points `pm` 0.6/0.4/0.25 (S0 shrinks) or the same with `ks` (S0 kept), darkens the playing oboe.
+- family: reed closing / contact / slit geometry; the flow law (viscous tip); embouchure (operating point)
+- depth: lumped reed
+- method: `s1.json`, 588 notes, A#3-F4, mf, seed 1, describer + "dist" (opening's period vs target, today 2.2).
+- result: "No mechanism darkens the playing oboe much. The variants that play all six notes are 1-2 dB darker than today: `sc:1.46,0.415` ... +17.9 dB over Iowa, `kp:1.5` +18.1, `an:1.5` +18.5, today +19.4." "Of the 267 runs whose opening came within distance 1.3 of the target, 162 jumped to the octave or the twelfth (or doubled), 35 warbled or sat in between, and 70 played cleanly." A few clean darker states: E4 `vs:4,0.5+pm:0.6+ks:0.6` -32.7, E4 `sd:0.26,80+pm:0.6` -30.7, C4 `sc:5,0.4` -29.4; "None of these holds on the other notes." (closing/README.md C3 screen 1)
+- verdict: falsified (each alone)
+- why: "The dark state exists in our oboe, but the upper registers own it."
+- retry only if: record gives none; the register problem (162/267) is the recurring obstacle (later R1, R2, R3).
+- invalidated later?: "distance to the target" is to the Bernoulli target (O-112), superseded by O-136.
+- links: [reports/woodwind/oboe/closing/s1.json](../../../reports/woodwind/oboe/closing/s1.json); [scripts/woodwind/oboe_closing.py](../../../scripts/woodwind/oboe_closing.py)
+
+### O-116 C3 screen 2: the lips' dynamics added (resonance down `fr`, damping up `dm`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: the register needs a reed that answers the fundamental more than its harmonics: lips add mass and damping (Gazengel 2007).
+- family: lip damping / lip tissue; reed closing
+- depth: lumped reed
+- method: `s2.json`, 312 notes: `fr` 0.5 / 0.3, `dm` 3 on `kp:1.5`, `sc:5,0.4`, `sd:0.26,80`, `vs:4,0.5` at `pm` 0.6 / 0.4 / 0.6+`ks`.
+- result: "With the damping up, clean, in-tune dark states appear on the physical reed": A#3 `sc:5,0.4+pm:0.6+fr:0.5+dm:3` -62.0 (Iowa -45.8), shut 0, -9.7 dB; C4 `vs:4,0.5+pm:0.6+dm:3` -43.1 (-37.7); E4 `vs:4,0.5+pm:0.6+ks:0.6+dm:3` -41.5 (-39.3); E4 `sd:0.26,80+pm:0.6+dm:3` -39.7. "No one variant holds across the notes (the best plays 4 of 6)." B3 / D4 "squeak" only in the attack and ramp -> the held note judged on `held_words` past 0.8 s from here on. (closing/README.md screen 2)
+- verdict: inconclusive (led to the grids)
+- why: -
+- retry only if: n/a
+- invalidated later?: superseded by O-117-O-121 and the profile (O-121): darkness by low-passing.
+- links: [reports/woodwind/oboe/closing/s2.json](../../../reports/woodwind/oboe/closing/s2.json)
+
+### O-117 C3 grids g1 / g2: the lips with the closing law, unramped
+- date: 2026-12-05   instrument: oboe
+- hypothesis: Grothe's kappa with the lips' operating point plays dark notes that speak by themselves from the attack.
+- family: reed closing (kappa); lip damping; embouchure
+- depth: lumped reed
+- method: `g1.json` 870 notes (`kp:1.5`, `sc:5,0.4`, `vs:4,0.5` x p_M 0.5-0.8 x damping 2-4 x resonance 1/0.5 x S0 kept or shrunk); `g2.json` 432 (kappa 1.5 and 2.11 x p_M 0.5/0.6/0.7 x damping 3/4/5 x resonance 0.4/0.5/0.7/1); every hook on from the first sample.
+- result: "`kp:1.5` (Grothe's kappa) with p_M x 0.5-0.7, damping x 4-5 and resonance x 0.4-0.7 gives, on A#3-E4, clean held notes in tune whose top is within a few dB of Iowa's, dark from the first window (30-130 ms: -48 to -63 dB)". "shut 13-23 % of the period (the target 3-11 %; today 10-15 % slammed), the drop's swing 6-11 kPa". "The landscape is patchy." "the S0-kept variants (ks) mostly jump: a smaller opening, not a softer reed, is what holds." "F4 has no dark state with kappa alone (the best clean one is +23 dB...)". kappa 2.11 reaches A#3 at -1.3 dB. Under the lips: resonance 640 / 980 / 750 / 1160 / 1610 Hz (A#3-E4), damping 12,000-24,000 1/s, Q ~0.3-0.5; p_M 6.5-9 kPa; "these notes are 10-16 dB quieter than today". (closing/README.md "The grids")
+- verdict: inconclusive (fed C4)
+- why: -
+- retry only if: n/a
+- invalidated later?: the shut-share target (3-11 %) is Bernoulli's (O-136).
+- links: [reports/woodwind/oboe/closing/g1.json](../../../reports/woodwind/oboe/closing/g1.json); [reports/woodwind/oboe/closing/g2.json](../../../reports/woodwind/oboe/closing/g2.json)
+
+### O-118 C3 robustness g3 / g3f
+- date: 2026-12-05   instrument: oboe
+- hypothesis: the per-note picks are robust (seeds) and carry across notes.
+- family: reed closing; lip damping
+- depth: lumped reed
+- method: every pick on every note x 3 seeds (`g3.json`); F4 54 more tries (`g3f.json`).
+- result: "The seeds agree: every per-note pick plays the same note, clean, on all three seeds (top within 0.1 dB)." "No single set carries across the notes: each pick plays only 1-3 of the six." With `vs:4,0.5` added "almost every note stops or jumps". "F4 has no clean state in 54 more tries ... twelfths, in-betweens or 40-100 c flat." (closing/README.md "Robustness")
+- verdict: falsified (as one reed)
+- why: -
+- retry only if: record gives none.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/closing/g3.json](../../../reports/woodwind/oboe/closing/g3.json); [reports/woodwind/oboe/closing/g3f.json](../../../reports/woodwind/oboe/closing/g3f.json)
+
+### O-119 C4: replicate (kappa 1.5 + per-note lips) and relax
+- date: 2026-12-05   instrument: oboe
+- hypothesis: one reed law with per-note lips replicates the hand-of-God target; then relax to one smooth set.
+- family: reed closing (kappa); lip damping / lip tissue; embouchure
+- depth: lumped reed
+- method: per-note variants A#3 `kp:1.5+pm:0.5+dm:4+fr:0.4`, B3 `+pm:0.5+dm:5+fr:0.7`, C4 `+pm:0.5+dm:4+fr:0.5`, D4 `+pm:0.7+dm:4+fr:0.7`, E4 `+pm:0.6+dm:4+fr:0.5`; F4 none; tagged `design: fitted to the hand-of-God target (oboe_god / oboe_closing)`.
+- result: top A#3 **-37.8** (Iowa -45.8), B3 -42.1 (-42.5), C4 -35.6 (-37.7), D4 -33.8 (-32.7), E4 -39.3 (-39.3); pitch 0 / -2 / -1 / -4 / -12 c; first 30-130 ms -54.9 / -52.3 / -57.0 / -48.8 / -62.9; shut 0.15-0.23 (target 0.03-0.11); level vs today -10.0 to -15.6 dB; describer "note" x5. "Within 2 dB of Iowa on B3, C4, D4 and E4; A#3 8 dB brighter". Relax: "no single set"; common: damping x4-5 and p_M x0.5-0.7; a monotone resonance path costs C4 9-11 dB. (closing/README.md C4)
+- verdict: not adopted (rejected by ear, O-121)
+- why: see O-121 (low-passed near threshold).
+- retry only if: record: "don't revive the kappa candidate" (memory oboe-closing.md). (proposed) only if a reed holds its register at a beating mf with the formant (kappa as a contact detail, not with heavy lips).
+- invalidated later?: target invalid (O-136); the score (4-16 kHz top, words, period distance) shown blind to fundamental-heavy tone (O-121).
+- links: [reports/woodwind/oboe/closing/README.md](../../../reports/woodwind/oboe/closing/README.md); [reports/woodwind/oboe/closing/g3.json](../../../reports/woodwind/oboe/closing/g3.json)
+
+### O-120 C5: judged (control without the law, breath window, ff, phrases)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: the candidate survives whole-note and phrase checks.
+- family: reed closing; lip damping; breath
+- depth: lumped reed
+- method: `control.json` (same lips, kappa 1); `breath.json` (x0.88 / 0.95 / 1.05); `ff.json` (vel 1.0, mf lips); `phrases.json` (`oboe_shallow.low_phrases`, lips from key-down gliding 20 ms; F4/G4 kappa 1.5 on today's lips). Slur gate and bench "Not run".
+- result: control "nearly as dark (A#3 -40.7, B3 -40.8, C4 -35.4, E4 -36.7) but flat (A#3 -34 c, C4 -18, E4 -15, B3 -10), and D4 never shuts (-61.5, too dark). So the lips make the darkness; kappa 1.5 puts it in tune and plays D4." Breath: B3, D4, E4 "1.05 octave"; lips alone silent at 0.88. ff: "B3, D4 and E4 jump to the octave. A#3 and C4 hold but barely brighten (A#3 -37.8 -> -36.9), where Iowa brightens 14 dB". Phrases: candidate notes 14-31 dB darker than today, F4 (-15) and G4 (-20) today's bright. (closing/README.md C5)
+- verdict: falsified at ff and the louder breath; inconclusive elsewhere
+- why: "The register is the hard part. The dark state's neighbour is the octave".
+- retry only if: record gives none.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/closing/control.json](../../../reports/woodwind/oboe/closing/control.json); [reports/woodwind/oboe/closing/breath.json](../../../reports/woodwind/oboe/closing/breath.json); [reports/woodwind/oboe/closing/ff.json](../../../reports/woodwind/oboe/closing/ff.json); [reports/woodwind/oboe/closing/phrases.json](../../../reports/woodwind/oboe/closing/phrases.json)
+
+### O-121 The closing candidate heard; the profile (`oboe_profile.py`)
+- date: 2026-12-05   instrument: oboe
+- hypothesis: the C4 candidate sounds like the players.
+- family: players and searches (listening); measure
+- depth: lumped reed
+- method: `listen/` per note `a_today`, `b_candidate`, `c_god_ref`, `mf_z_iowa`, `mf_z_philharmonia`; phrases; then `scripts/woodwind/oboe_profile.py` -> `profile.json` (harmonics, 1-2 kHz share, centroid, h1; phrase levels).
+- result: heard: "single notes darker, but not Iowa's harmonic structure (Iowa has more upper mids); the phrases chaotic, quiet and very loud notes, 'on the brink of falling apart'". Profile: 1-2 kHz share cand / Iowa A#3 -8.5 / -3.3 ... E4 -11.7 / -0.5; centroid cand 570-805 Hz vs Iowa 1004-1303; h1 cand -2.7 to -5.6 vs Iowa -13.7 to -18.1. "Iowa's (and the god reference's: the same within ~1 dB) tone is a formant: the harmonic nearest 1.1-1.5 kHz the strongest (h4-h6 at -0.8 to -5.5 dB), the fundamental weak (-14 to -18), a cliff above ~1.6 kHz." "dark for the wrong reason". Phrases: F4 +13.2 / +13.6 dB, G4 +8.6 over neighbours. (closing/README.md "The user's ear (2026-12-05) and the profile")
+- verdict: rejected by ear
+- why: "a reed held just over its oscillation threshold (heavy, overdamped, nearly shut) is quiet and nearly sinusoidal ... A real oboe at mf beats ... far over its threshold". "C3-C4's score ... could not see it: one check where the rules ask for several."
+- retry only if: record gives none.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/closing/profile.json](../../../reports/woodwind/oboe/closing/profile.json); [scripts/woodwind/oboe_profile.py](../../../scripts/woodwind/oboe_profile.py)
+
+### O-122 B0: the behaviour spec, also the score
+- date: 2026-12-06   instrument: oboe
+- hypothesis: (tool) a multi-measure score from Iowa / Philharmonia over Bb3-D6 x pp/mf/ff replaces the 4-16 kHz top.
+- family: measure/tool
+- depth: measure/tool
+- method: `scripts/woodwind/oboe_behaviour.py spec`, `baseline`; band shares 0-1/1-2/2-4/4-8/8-16 kHz, centroid, formant, h1, top, pitch, attack windows, level steps, phrase evenness; floors (`FLOORS`: centroid 0.1 oct, formant 0.15 oct, h1 2 dB, bands 1.5-2 dB, top 2 dB) `design: chosen`; Iowa cut by pitch ("an order-based cut misassigned pp C4-B4").
+- result: "Today's oboe passes 421 of 767 checks." (reports/woodwind/oboe/behaviour/README.md B0)
+- verdict: verified (as a tool) - but see O-127: it favoured the behavioural reed against the ear
+- why: -
+- retry only if: n/a
+- invalidated later?: its verdict on realism overruled by ear (O-127).
+- links: [reports/woodwind/oboe/behaviour/spec.json](../../../reports/woodwind/oboe/behaviour/spec.json); [reports/woodwind/oboe/behaviour/baseline_today.json](../../../reports/woodwind/oboe/behaviour/baseline_today.json)
+
+### O-123 B1: why G4 and C5 failed under the puppet
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the clock or the inversion, not the register, failed G4 / C5.
+- family: magic forces (tool fix)
+- depth: magic
+- method: `oboe_behaviour.py why` -> `why.json`.
+- result: "G4's gain was infeasible (the opening needed flow against the pressure); C5's clock (a band-pass at Q 2) passed the staple's second harmonic, so it went unpitched. Q 4 holds the range (`CLOCK_Q`)." (behaviour/README.md B1)
+- verdict: verified
+- why: tool bug (clock Q).
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/oboe/behaviour/why.json](../../../reports/woodwind/oboe/behaviour/why.json)
+
+### O-124 B1: the inversion over the range; each note on its own opening ("own")
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the hand of God generalizes to every note and dynamic K. 314 needs.
+- family: magic forces (the hand of God)
+- depth: magic
+- method: `oboe_behaviour.py invert` -> `inversion.json`; 86 cells (C#4 pp missing), L1 -> L2 at 0.7 of the largest feasible gain -> L3 closed loop; scored on B0.
+- result: "Each note on its own opening ('own') passes 708 of 774 checks, Iowa's top within ~1 dB, in tune. Failures that remain: G5 mf (the twelfth), F#5 mf/ff (unpitched), F5 mf (-26 c), D4 mf (squeak), G#4 mf (in between); warbles on C#4 mf, G#4 ff, A4 mf/ff, B4 ff, B5 mf/ff, C#6 ff." By register (op gain): mf Bb3-E4 mean / peak 0.13 / 0.30 S0, shut 0.06, closing 0.69 ms, reopening 1.80 ms, mean drop 3.9 kPa; pp 0.06-0.14 / 0.15-0.33, shut 0.09-0.20; ff 0.11-0.22 / 0.26-0.46, shut 0.06-0.10 (behaviour/README.md B1, B4 "The inverted openings by register")
+- verdict: verified (as a within-model reference over the range; "own" usable by ear for held notes per memory oboe-behaviour.md)
+- why: -
+- retry only if: n/a
+- invalidated later?: the operating-point numbers (mean, shut) are Bernoulli's (O-136).
+- links: [reports/woodwind/oboe/behaviour/inversion.json](../../../reports/woodwind/oboe/behaviour/inversion.json)
+
+### O-125 B1: smooth rules over notes (rule / hybrid / pulse-and-ring)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the openings reduce to smooth params(f0, dynamic), with times constant in ms.
+- family: players and searches (behavioural fit)
+- depth: behavioural
+- method: `oboe_behaviour.py rules`, `pfit`, `decide`, `listen_b1` -> `rules_op.json`, `rules_spectral.json`, `decide_envelope.json`, `decide_pulse.json`; heard (`listen/B1`).
+- result: "Smooth rules over notes don't hold. The opening carries the formant itself (1.2-1.6 kHz at mf / ff), but a spectral envelope fitted across notes ('rule') passes 501, the rule with each note's own phase ('hybrid') 537, a pulse-and-ring basis 473 / 518: bright low notes and pitch off by 10-30 c. By ear (the user): only 'own' was usable; the others had 'weird frequency issues'." (behaviour/README.md B1)
+- verdict: rejected by ear
+- why: -
+- retry only if: record gives none.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/behaviour/rules_op.json](../../../reports/woodwind/oboe/behaviour/rules_op.json); [reports/woodwind/oboe/behaviour/decide_pulse.json](../../../reports/woodwind/oboe/behaviour/decide_pulse.json)
+
+### O-126 B2: the PLL behavioural reed; the lock strength
+- date: 2026-12-06   instrument: oboe
+- hypothesis: a phase oscillator softly locked to the staple pressure keeps the register while the tube sets the pitch.
+- family: players and searches (behavioural)
+- depth: behavioural
+- method: `BehaviouralReed` (`oboe_behaviour.py lock` -> `lock.json`, 27 rows): first-order PLL `K_LOCK` x free frequency, own openings interpolated over pp/mf/ff (failed cells `OWN_DROP` filled from neighbours, provisional), tongue, `ONSET_S` 30 ms, slur glide 20 ms; detune test.
+- result: "The pitch is mostly the oscillator's. Detuning the free frequency 25 c moves the played pitch 14-25 c at K 0.04-0.08; at K 0.16 the tube pulls harder (E4 -25 -> -8 c) but drags A5 26 c sharp. K 0.08 kept: E4 +6, C5 +4, A5 +16 c, 9 / 9 checks each." (behaviour/README.md B2)
+- verdict: inconclusive (the handoff's check "the pitch is the tube's" failed; went ahead)
+- why: -
+- retry only if: never as an instrument (memory: "never retry a prescribed-opening instrument").
+- invalidated later?: superseded by O-127.
+- links: [reports/woodwind/oboe/behaviour/lock.json](../../../reports/woodwind/oboe/behaviour/lock.json)
+
+### O-127 B3: K. 314 on the behavioural reed vs today - heard
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the behavioural reed renders K. 314 realistically.
+- family: players and searches; magic / behavioural
+- depth: behavioural
+- method: `oboe_behaviour.py k314` -> `k314.json`, `listen/B3/`; same player, seed 1; in tune = within 20 c, every note over 80 ms (harmonic-sum pitch).
+- result: in tune today / behavioural: bars 39-47 55 / 63 vs 56 / 63; 32-47 67 / 78 vs 68 / 78; 82-90 41 / 52 vs 46 / 52. "The behavioural reed never cracks". Heard: the behavioural reed playing K. 314 sounds "incredibly fake and synthesized"; today's physical oboe, though too bright, with broken notes and closer to an English horn, "sounds like a much more realistic instrument". "The screen's numbers favoured the behavioural reed; the ear overruled them." (behaviour/README.md verdict, B3)
+- verdict: rejected by ear (approach falsified)
+- why: "the behavioural reed repeats one opening shape every cycle, its pitch comes from an oscillator, and it doesn't answer the pressure within the cycle ... That coupling is the realism".
+- retry only if: never as an instrument (memory oboe-behaviour.md: "never retry a prescribed-opening instrument").
+- invalidated later?: no
+- links: [reports/woodwind/oboe/behaviour/README.md](../../../reports/woodwind/oboe/behaviour/README.md); [reports/woodwind/oboe/behaviour/k314.json](../../../reports/woodwind/oboe/behaviour/k314.json); commit c2ae8d9
+
+### O-128 B4 = R0: the real reed's apparent response (opening per unit drop)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: (measurement) the real reed's linear response, from the inversion, is the physical reed's target.
+- family: lag, two-rate, viscoelastic response; stiffness; embouchure (operating point)
+- depth: measure/tool
+- method: `oboe_behaviour.py response` -> `response.json`, `reed_response.png`; per inverted cell, S and dp = mouth - staple folded on the clock; H = S_k / dp_k per harmonic, pooled in absolute-frequency bands (median, dB re 1 mm^2/kPa; 180 deg = shuts as the drop rises); today folded the same way (14 notes A#3-D6, mf).
+- result: real all cells |H| 200-400 Hz -24.9 (IQR 3.1) / 146 deg; 400-700 -28.3 / 153; 700-1000 -27.7 / 146; 1000-1300 -26.0 / 166; 1300-1700 -23.6 / 163, S_k re S_1 **+5.8**; above 1.7 kHz phase incoherent. Today 1300-1700 -20.3 / **108**, S_k re S_1 **-6.2**. "Below ~1.7 kHz the real reed is one flat compliance, about -26 dB re 1 mm^2/kPa (0.05 mm^2/kPa), the same on every note and dynamic within 3-5 dB, lagging the drop by ~15-35 deg". "Today's reed has the same compliance within ~4 dB but no lag, and a resonance's phase turn at 1.3-2.2 kHz". "The formant is missing in today's opening, by 12 dB at mf". "Today's opening is weaker than the real one above 1.7 kHz, so today's 2-8 kHz excess in the sound (+8-15 dB over the players) isn't in the opening's harmonics; it comes with the larger drop swing and the slam". Operating point "mean opening 0.06-0.22 of today's S0 ... it would shut at ~7-8 kPa". (behaviour/README.md B4)
+- verdict: verified in part (compliance and lag survive the viscous reinversion: "The compliance and the lag (24-31 deg) survive"); the operating point invalidated
+- why: lag read as viscoelastic (lips, wet cane), not viscous.
+- retry only if: n/a
+- invalidated later?: **point 3 (nearly shut, ~7-8 kPa) invalidated by O-136**. Also "inherits any error" in our body (behaviour/README.md Caveats; OBOE_REED_RESPONSE_PLAN.md option 1).
+- links: [reports/woodwind/oboe/behaviour/response.json](../../../reports/woodwind/oboe/behaviour/response.json); [reports/woodwind/oboe/behaviour/reed_response.png](../../../reports/woodwind/oboe/behaviour/reed_response.png); [docs/woodwind/OBOE_REED_RESPONSE_PLAN.md](../../../docs/woodwind/OBOE_REED_RESPONSE_PLAN.md) R0
+
+### O-129 R1 (reed-response plan): today's knobs - resonance out of band, damping, nearly-shut p_M
+- date: 2026-12-06   instrument: oboe
+- hypothesis: moving the resonance out of the band and damping it lets the nearly-shut operating point hold its register.
+- family: stiffness; lip damping; embouchure (operating point)
+- depth: lumped reed
+- method: `scripts/woodwind/oboe_reed_response.py r1` -> `r1.json` (162 held notes): per note from the first sample, p_M x 1 / 0.6, resonance x 1 / 1.5 / 2, damping today's or Q 1 / 0.5; 9 notes A#3-C6 mf; B0 + register + opening formant + response. ~5 min on 14 workers.
+- result: today 8/9 clean, 39/81 B0, top - Iowa +13.0, h1 - Iowa +8.8, opening 1.3-1.7 kHz re h1 -5.6; resonance x1.5 Q1 8/9, +12.3, +9.2, -11.4; x2 Q1 5/9; p_M x0.6 Q0.5 4/9, top +4.5, h1 +14.5, -17.0; p_M x0.6 any resonance x1.5-2 0-1/9. "Every variant is fundamental-heavy: h1 9-15 dB over Iowa. That is the English horn the user hears." "the real reed sits nearly shut and pulses, and keeps its fundamental there; ours, put there, leaves the register." (docs/woodwind/OBOE_REED_RESPONSE_PLAN.md R1)
+- verdict: falsified
+- why: more damping low-passes the opening's formant; the nearly-shut point loses the register.
+- retry only if: record gives none.
+- invalidated later?: the nearly-shut target is O-136's artifact; the h1 excess finding stands.
+- links: [reports/woodwind/oboe/reed_response/r1.json](../../../reports/woodwind/oboe/reed_response/r1.json); [scripts/woodwind/oboe_reed_response.py](../../../scripts/woodwind/oboe_reed_response.py); commit c2ae8d9
+
+### O-130 R2 design: sizing the viscoelastic (Zener) reed to R0's lag
+- date: 2026-12-06   instrument: oboe
+- hypothesis: relaxation branches (tau 0.1-1 ms) give a lag nearly flat over 200-1700 Hz at R0's 15-35 deg.
+- family: lag, two-rate, viscoelastic response
+- depth: lumped reed
+- method: hook `ve:k0[,a1,tau1_ms,...]` in oboe_reed_edge.py (off: max |diff| 0 on A#3, E4); `oboe_reed_response.py design` -> `r2_design.json`. Loss source: wet cane small (Obataya & Norimoto 1999, web: https://link.springer.com/doi/10.1007/BF01177909), vocal-fold tan delta ~0.38 (~21 deg) at 36-200 Hz (web: https://pmc.ncbi.nlm.nih.gov/articles/PMC3463281), `provisional: soft-tissue proxy`; sizes `design: fitted to R0`.
+- result: "Left free, k0 goes to its floor (0.05)". "In a relaxing solid the lag and the DC's softness are one quantity: at today's DC (k0 1) the fit reaches only 11-15 deg; the full 25-30 deg needs k0 0.33-0.45 (the DC 2-3x softer than the band)." Ladder: `ve:1,0.424,0.4`, `ve:0.8,0.406,0.4,0.21,0.8`, `ve:0.6,0.186,0.4,0.611,0.8`, `ve:0.45,0.916,0.8`, `ve:0.33,1.05,0.8`. (OBOE_REED_RESPONSE_PLAN.md R2 "Sizing")
+- verdict: verified (as a fit)
+- why: -
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/oboe/reed_response/r2_design.json](../../../reports/woodwind/oboe/reed_response/r2_design.json)
+
+### O-131 R2 closed loop, first grid
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the lag lets the reed hold its register with the real reed's h1.
+- family: lag, viscoelastic response
+- depth: lumped reed
+- method: `oboe_reed_response.py r2` -> `r2.json`, 126 held notes, mf, seed 1: the ladder + over-lagged control `ve:1,2,0.8` x p_M x1 / 0.6.
+- result: "The measured lags land on target (19-30 deg below 1 kHz)." "The medians looked good (k0 0.45: h1 +1.1 over Iowa, today +8.8), but note by note that is a selection effect ... on every note that holds its register h1 is today's (E4 +9 / +9, A4 +12 / +12, E5 +14 / +14-16)." Two silences: DC creep shut, band stiffened ~1.4x puts A#3-G4 under threshold (-57 to -65 dB). (OBOE_REED_RESPONSE_PLAN.md R2 "first grid")
+- verdict: falsified
+- why: -
+- retry only if: record gives none.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/reed_response/r2.json](../../../reports/woodwind/oboe/reed_response/r2.json)
+
+### O-132 R2b: the clean test (band kept, lag via k0, nearly-shut opening per note)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: with R0's three features met at once, the register holds.
+- family: lag, viscoelastic response; embouchure (operating point)
+- depth: lumped reed
+- method: `r2b.json`, 72 held notes: k0 + a = 1, k0 0.65 / 0.5 / 0.4, p_M per note for a static opening 0.15 or 0.3 S0 (`--mean`); control without lag.
+- result: today 8/9, lag <1 kHz / 1-1.7 kHz 9 / 29 deg, mean 0.34; today at static opening 0.15 / 0.3: 1/9, 3/9, E4 G4 A4 C5 E5 twelfth / octave; ve k0 0.65-0.4: 2/9 each, lag 28-33 deg, mean 0.11-0.18, "the same, note for note". "R0's three features met at once ... E4-E5 leave the register on every variant, exactly as the control without the lag." "the register at the nearly-shut point is not decided by the reed's response." (OBOE_REED_RESPONSE_PLAN.md R2 "the clean test")
+- verdict: falsified
+- why: -
+- retry only if: record gives none.
+- invalidated later?: the nearly-shut target is O-136's artifact (so R2b tested an unreal operating point; the lag-at-today's-point test is O-138).
+- links: [reports/woodwind/oboe/reed_response/r2b.json](../../../reports/woodwind/oboe/reed_response/r2b.json)
+
+### O-133 Overnight option 1a: the impedance check against measured oboes (`imp`)
+- date: 2026-12-06 (doc label "2026-12-06 to 07"; committed e20a414 2026-12-06 16:38)   instrument: oboe
+- hypothesis: our bore's upper peaks stand too high, and that chooses the register at E4-E5.
+- family: the passive path (bore, holes, radiation, wall loss)
+- depth: passive
+- method: `scripts/woodwind/oboe_register.py imp` -> `imp.json`: the hooked engine's tube from a flow impulse at the staple's top; bands 150-1200 / 1200-2000 / 2000-3000 Hz; hooks `hr` (open holes' radiation x), `hf` (walls' loss per corner x).
+- result: today, model - measured: "Bb3 vs five Howarths (absolute) +1.7 / -0.6 / -3.7 dB; E4 vs the Strasser (re the strongest peak) +2.1 / +2.0 / +7.0; every key open vs the YOB-441 (re Z_c) - / +2.9 / +7.3. The excess is in the open-hole fingerings, 2-3 kHz, and E4's third peak (the twelfth's) stands at -1.8 dB re the strongest against the measured -6.1." "The holes' radiation (hr down to 0.1) moves the upper peaks under 2 dB". "The walls' 3 kHz term x 8 (hf:8, a diagnostic: it takes Bb3 6 dB under its measurement) brings the open fingerings to the measured heights (E4 +0.8 / +0.3 / +1.1)". (OBOE_REED_RESPONSE_PLAN.md "Option 1")
+- verdict: verified (a measured passive excess of ~7 dB at 2-3 kHz in open-hole fingerings, against two different oboes) - never fixed
+- why: radiation doesn't set the upper peaks; the wall loss can, but not physically (hf:8 breaks Bb3).
+- retry only if: (proposed) a physical source of open-hole-fingering loss at 2-3 kHz (TONE_HOLE_PLAN's hole physics / Lefebvre-Scavone-Kergomard external interaction) that leaves Bb3's closed fingering on the Howarths.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/reed_response/imp.json](../../../reports/woodwind/oboe/reed_response/imp.json); [scripts/woodwind/oboe_register.py](../../../scripts/woodwind/oboe_register.py)
+
+### O-134 Overnight option 1b: lowered upper peaks in the closed loop (`o1`)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: with the upper peaks at the measured heights, the nearly-shut point keeps its register, or the English horn goes.
+- family: the passive path
+- depth: passive + lumped reed
+- method: `oboe_reed_response.py r2` with `hf` / `hr` specs -> `o1.json`, 81 held notes (9 notes; `pm` 1.0 / `m0.15` ...).
+- result: "at today's p_M every note holds its register (tuning not refitted: 25-60 c flat) but h1 stays +11 to +16 over Iowa on E4-E5 while the top falls 25-33 dB under it. At the nearly-shut points C4, E4, G4, A4 and C5 still jump, with and without the lag. The bore's upper peaks neither choose the register nor make the English horn." (OBOE_REED_RESPONSE_PLAN.md "Option 1")
+- verdict: falsified
+- why: -
+- retry only if: record gives none for the register. Note the top fell 25-33 dB under Iowa: the passive path controls the top strongly.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/reed_response/o1.json](../../../reports/woodwind/oboe/reed_response/o1.json)
+
+### O-135 Overnight option 2: the player's airway (`tr`)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: a tract resonance favours or suppresses a register.
+- family: breath, vocal tract, player loops
+- depth: lumped reed + airway
+- method: `tr:1` (/ɔ/), `tr:1,i` (the clarinet's `tutti/woodwind/tract.py`: Fritz & Wolfe 2005, Story's adult male tract) in series -> `o2.json`, 81 held notes.
+- result: "Its impedance peaks are 0.8-17 MOhm against the bore's 200-335 MOhm (Mamou-Mani 2012); the mouth ripples 57 Pa where the staple swings 5200 Pa. Every measure within 0.1-0.5 dB of no airway (o2.json), and the nearly-shut E4-E5 jump identically." (OBOE_REED_RESPONSE_PLAN.md "Option 2")
+- verdict: falsified
+- why: the tract is ~1 % of the bore's load (memory says "tract ~1% load").
+- retry only if: record gives none (proposed: only with a measured oboist tract at the reed; the clarinet tract's magnitudes made it negligible). Later the bassoon's H3 tried Chen 2011's tract (out of slice).
+- invalidated later?: no
+- links: [reports/woodwind/oboe/reed_response/o2.json](../../../reports/woodwind/oboe/reed_response/o2.json); [tutti/woodwind/tract.py](../../../tutti/woodwind/tract.py)
+
+### O-136 Overnight: R0's "nearly shut" re-inverted with a viscous slit (`reinvert`)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: at R0's 25-35 um gaps the jet is viscous, so Bernoulli's inversion misreads the opening.
+- family: the flow law, film, leak, Bernoulli
+- depth: measure/tool
+- method: `oboe_register.py reinvert` -> `reinvert.json`; all 86 cells re-solved with the slit's Poiseuille drop in series (the `vs` hook's law, 12 mu l w^2 q / S^3), l = 0 / 0.5 / 1 / 2 / 4 mm (`provisional: model knowledge`, the closing report's C2 range).
+- result: E4 mf "0.16 mm^2 over 5.5 mm, 98 m/s, Re ~190"; "Poiseuille over 3 mm would cost ~75 kPa to pass that flow against a ~4 kPa drop". mf Bb3-E4 mean / peak, shut, gap, |H| 200-400 / 700-1000, phase: l 0: 0.13 / 0.29, 0.06, 29 um, -24.9 / -27.7, 146 / 146; l 0.5 mm: 0.19 / 0.32, 0.00, 47 um, -24.0 / -26.4, 150 / 149; l 1 mm: 0.22 / 0.38, 0.00, 56; l 2 mm: 0.24 / 0.45, 0.00, 68; l 4 mm: 0.30 / 0.55, 0.00, 83 um, -21.2 / -23.0, 154 / 149. "the real reed is never shut (0.00-0.01), works at 0.16-0.46 S0 with peak / mean ~1.7-2, and the viscous gap, not contact, shapes the flow's pulse. The compliance and the lag (24-31 deg) survive. So R0's point 3, which the closing report, R1 and R2 chased, is an artifact; today's reed already sits at a mean of 0.23-0.72 S0. Its difference from the real one is that it slams shut 10-15 % of the period with a wide swing." (OBOE_REED_RESPONSE_PLAN.md "R0's 'nearly shut' is the flow law's"; JSON `reinvert.json` `l=*mm.operating` per register/dynamic: [mean, peak, shut, gap_um], e.g. "mf Bb3-E4" l=0 [0.129, 0.294, 0.062, 29.234])
+- verdict: verified (as a re-analysis; the slit length is provisional and the result is robust over 0.5-4 mm in "never shut")
+- why: below ~0.3 mm the vena contracta vanishes (Grothe 2014 p. 72-81).
+- retry only if: n/a. (proposed) pin the slit length l from a measured oboe-reed geometry; repeat the hand of God (L3) with this opening.
+- invalidated later?: no; it invalidates O-106, O-108..O-110's target, O-112, O-117..O-120's shut target, O-128 point 3, O-129, O-132.
+- links: [reports/woodwind/oboe/reed_response/reinvert.json](../../../reports/woodwind/oboe/reed_response/reinvert.json); [scripts/woodwind/oboe_register.py](../../../scripts/woodwind/oboe_register.py); commit e20a414
+
+### O-137 Overnight: R3 on the corrected target (viscous slit in the engine, per-note search)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the engine with the same viscous slit, at the corrected operating point, holds the register with the real reed's tone.
+- family: the flow law (viscous slit); stiffness; lip damping; lag; embouchure
+- depth: lumped reed
+- method: `o3.json` (108: `vs:1`, `vs:2` with lag variants at `m0.3`) and `r3v.json` (324: `vs:1` x resonance x0.5/0.7/1 x damping x1/2/4 x lag on/off x static opening 0.3 / 0.45 S0).
+- result: "reaches the corrected operating point (shut 0.00, mean 0.2-0.4 S0) but E4, A4, C5 and E5 jump or fall silent." "E4 and A4 hold in 0 of 36; C5 and E5 hold only as a near-sine (h1 +17 to +19 over Iowa, the top 22-34 dB under); A#3, C4 and C6 are fine, as they are today. (The jumping notes are those whose embouchure cell has the high resonances, 2.3-3.2 kHz; lowering them per note didn't help.)" (OBOE_REED_RESPONSE_PLAN.md "R3 on the corrected target")
+- verdict: falsified
+- why: -
+- retry only if: record gives none.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/reed_response/o3.json](../../../reports/woodwind/oboe/reed_response/o3.json); [reports/woodwind/oboe/reed_response/r3v.json](../../../reports/woodwind/oboe/reed_response/r3v.json)
+
+### O-138 Overnight option 3: the lag at today's operating point, held and in K. 314
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the gentlest lag that keeps today's in-band compliance improves the tone without breaking phrases.
+- family: lag, viscoelastic response
+- depth: lumped reed
+- method: `o4.json` (27: `ve:0.5,0.5,0.8`, `ve:0.65,0.35,0.8`, `ve:0.8,0.2,0.8` at today's p_M, 9 notes); `listen_k314.json` (K. 314 three passages; in tune within 20 c; harmonic-sum pitch). Files for the ear in `reed_response/listen/`. **Screened only; no ear verdict recorded.**
+- result: `ve:0.65,0.35,0.8` (DC closing 8.4 kPa, lag 18-32 deg) "holds 8 of 9 held notes at today's p_M (o4.json; E5 jumps): h1 A4 +5 (today +12), C5 +9 (+12), the rest as today. In K. 314 it breaks": bars 39-47 32 / 63 (today 55), 32-47 37 / 78 (67), 82-90 22 / 52 (41); "E5 and F5 jump the octave nearly every time, G4 sits 25-35 c flat." (OBOE_REED_RESPONSE_PLAN.md "Option 3"; listen_k314.json keys `<bars> today|lag` -> in_tune, of, off, levels_db)
+- verdict: falsified (by the screen; the plan says "the screen says it breaks phrases")
+- why: -
+- retry only if: (proposed) heard by the user on the held notes (A4, C5 h1 moved 3-7 dB) if the register can be secured another way.
+- invalidated later?: no
+- links: [reports/woodwind/oboe/reed_response/o4.json](../../../reports/woodwind/oboe/reed_response/o4.json); [reports/woodwind/oboe/reed_response/listen_k314.json](../../../reports/woodwind/oboe/reed_response/listen_k314.json)
+
+### O-139 Overnight: the 981-run census (best h1 per note while holding the register)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: (synthesis) does any reed-side change move E4-A5's h1 excess while the register holds?
+- family: players and searches (census over the reed-side families)
+- depth: lumped reed (aggregate)
+- method: r1 + r2 + r2b + o1 + o2 + o3 + o4 + r3v = 981 held notes (9 notes x 109 variants), "the describer's 'note', within 35 c".
+- result: best h1 vs Iowa mf per note: "A#3 -0.1, C4 +0.2, G4 +2.6, C6 +0.4 (each within 4 dB in many variants, today's included); E4 +4.5, A4 +5.1, A5 +4.8, C5 +8.9, E5 +13.1, and none of these five within 4 dB in any of the 109 variants." "The English horn is E4-A5, and no change to the reed (stiffness, resonance, damping, lag, operating point, closing), its flow law (Bernoulli or viscous), its loads (the airway) or the bore's upper peaks has moved it while the register held." (OBOE_REED_RESPONSE_PLAN.md "What the 981 runs say together")
+- verdict: falsified (every reed-side lever for E4-A5 h1, at lumped depth)
+- why: unknown; the radiation transfer is the open lead (O-140).
+- retry only if: a new mechanism class (not lumped one-number), or the radiation transfer is checked.
+- invalidated later?: no
+- links: [docs/woodwind/OBOE_REED_RESPONSE_PLAN.md](../../../docs/woodwind/OBOE_REED_RESPONSE_PLAN.md)
+
+### O-140 Overnight: the radiation transfer (radiated over staple pressure harmonics)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the radiation transfer above the cutoff keeps rising where a classical one flattens, explaining the bright top.
+- family: the passive path (radiation)
+- depth: passive / measure
+- method: `oboe_register.py transfer` -> `transfer.json` (9 notes, today, mf: T_db per harmonic, slope_below, slope_above).
+- result: "It rises 3.9-6.6 dB / octave below ~1.3 kHz (the classical monopole-lattice shape, Benade's spectrum transformation: provisional: model knowledge, ~6 dB / octave), E4 and G4 the shallowest (4.2-4.4); above the cutoff it keeps rising (E4 +7.4, C5 +12.6, E5 +11.2 dB / octave) where the classical transformation flattens". "Without a measured oboe transfer ... this can't be settled". JSON slopes below / above: A#3 6.6 / 6.5, C4 5.0 / 2.4, E4 4.4 / 7.4, G4 4.2 / 0.4, A4 3.9 / 3.8, C5 5.5 / 12.6, E5 nan / 11.2, A5 nan / -10.1, C6 nan / 20.0. (OBOE_REED_RESPONSE_PLAN.md "One link not yet checked against reality")
+- verdict: inconclusive (no reference)
+- why: -
+- retry only if: a measured internal + external oboe spectrum is found (Almeida et al. ISMA 2004 was then found to have none: O-154 / OBOE_DYNAMICS_PLAN.md Sources).
+- invalidated later?: no, but see section 6 (the quoted slopes are selective).
+- links: [reports/woodwind/oboe/reed_response/transfer.json](../../../reports/woodwind/oboe/reed_response/transfer.json)
+
+### O-141 D0: the player's swell measured (Rust)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: (measure) how far today's swell moves level and top vs Iowa.
+- family: players and searches; embouchure
+- depth: lumped reed
+- method: `scripts/woodwind/oboe_dynamics.py all` (~1 min, Rust); 9 notes A#3 C4 E4 G4 A4 C5 E5 A5 C6; pp -> ff -> pp over 4 s; per 0.1 s: speaks, level, top (power over 4 kHz re total), shut share; Iowa `oboe_dynamics.py iowa` -> `iowa.json`.
+- result: level pp -> ff ours +0.3 / +0.2 / +5.7 / +6.4 / +6.9 / +7.7 / +7.2 / +10.9 / +9.8 vs Iowa +12.3 / +13.0 / +18.4 / +14.1 / +15.7 / +13.8 / +15.3 / +10.5 / -0.7; shut 0.09-0.44. "the level moves half as much as Iowa's (median 7 dB against 14), the low notes not at all, and the reed slams shut 9-25 % of every period at every dynamic." (docs/woodwind/OBOE_DYNAMICS_PLAN.md D0)
+- verdict: verified (measured against Iowa)
+- why: -
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/oboe/dynamics/iowa.json](../../../reports/woodwind/oboe/dynamics/iowa.json); [scripts/woodwind/oboe_dynamics.py](../../../scripts/woodwind/oboe_dynamics.py)
+
+### O-142 D0: the breath alone (mf embouchure, 0 -> 1.6 x Ob1's mf -> 0)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the breath is a dynamic lever.
+- family: breath, vocal tract, player loops
+- depth: lumped reed
+- method: `oboe_dynamics.py` breath ramp, untongued -> `breath.json`; Almeida 2016 Fig. 3 (YOB-441 machine-blown C#5: rms ~11 dB over the first 1.3 kPa, read by eye) as reference.
+- result: start / stop Pa e.g. A#3 3901 / 3519, E4 4797 / 2564; level rise over first 1.3 kPa +1.5 / - / 0.0 / +1.1 / +1.9 / +2.0 / +1.8 / +5.0 / +5.9 (Almeida ~11); shut at start 0.10-0.18 (A5, C6 0.00); C4 never starts. "The breath is a dead lever below A5. Each note starts already slamming (a hard onset) ... It exists only in its loud state: the subcritical onset of a reed on a cone (Dalmont, Gilbert & Kergomard 2000)." (OBOE_DYNAMICS_PLAN.md D0)
+- verdict: verified (the breath is not the lever, consistent with Fuks & Sundberg 1996's barely-moving mouth pressure)
+- why: inverse (subcritical) onset.
+- retry only if: n/a
+- invalidated later?: no. (The bassoon's "inverse onset" finding repeats this on 2026-12-07/08.)
+- links: [reports/woodwind/oboe/dynamics/breath.json](../../../reports/woodwind/oboe/dynamics/breath.json); [reports/woodwind/oboe/dynamics/breath.wav](../../../reports/woodwind/oboe/dynamics/breath.wav)
+
+### O-143 D0: the lips - rest opening pinched at constant breath (`ks`, `pm`)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the dynamic is the reed's opening under the lips (Grothe 2014 Sec. 4.3; Broy's lesson).
+- family: embouchure (opening)
+- depth: lumped reed
+- method: Ob1's mf breath; S0 x 1 -> 0.3 -> 1 -> 2 -> 1, 2 s per leg; `ks` (k_s / f, p_M held) or `pm` (p_M x f, k_s held, "Grothe's law") -> `lips.json`, `lips_ks.wav`, `lips_pm.wav`.
+- result: along `ks`: A#3 18 dB level, 22 dB top, shut 0.09 -> 0.01, stops at 0.31, restarts 0.64; G4 11 / 17; E5 18 / 34, shut 0.24 -> 0.00; A4 4 / 9, "jumps register at 0.60". "pinching the reed gives a level range of Iowa's size on most notes (ks 10-24 dB over the range that speaks, pm 2-17 dB), darkens as it softens, and as it softens the reed stops slamming (shut -> 0, the regime the re-inversion finds the real reed in)". Faults: abrupt cut-out, late restart, A4 / C5 jump. "pm (Grothe's) holds fewer windows than ks on every note." (OBOE_DYNAMICS_PLAN.md D0 "The lips")
+- verdict: verified (the lever); heard by the user: "super promising" (D1 opening line)
+- why: Grothe 2014 Sec. 4.3; Fuks & Sundberg.
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/oboe/dynamics/lips.json](../../../reports/woodwind/oboe/dynamics/lips.json)
+
+### O-144 D1.1: the pinch alone in the swell
+- date: 2026-12-06   instrument: oboe
+- hypothesis: S0 log-linear in velocity (f_pp at pp, 1 at mf, f_ff at ff) gives Iowa's steps.
+- family: embouchure (opening)
+- depth: lumped reed
+- method: `oboe_dynamics.py pinch` -> `pinch.json`.
+- result: "Pinching to 0.4 reaches Iowa's steps (G4 +12-15, E4 +18-21, E5 +21-22 dB), but most of it comes just before the note cuts out, the tongued pp attack there fails (the hysteresis ...), A4 / C5 jump the register, and the pitch moves (opening for ff -17 to -45 c, pinching +10 to +37 c)." (OBOE_DYNAMICS_PLAN.md D1.1)
+- verdict: inconclusive (needed D1.2-D1.4)
+- why: -
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/oboe/dynamics/pinch.json](../../../reports/woodwind/oboe/dynamics/pinch.json)
+
+### O-145 D1.2: the soft edge - reed hooks (the user's cushion, kappa, the 2004 paper's stiffness and Psi, lag, viscous slit)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: a reed mechanism widens the soft edge (gentle onset, no abrupt cut-out).
+- family: magic forces (the user's cushion / outward force); reed closing (kappa); the flow law (Psi, viscous slit); lag
+- depth: lumped reed
+- method: `oboe_dynamics.py soft` (Python reference) -> `soft.json`; each variant on the pinch sweep 1 -> 0.3 -> 1, tongued attacks at 0.5 / 0.4, the breath ramp. New hooks `pw:beta` (Almeida et al. 2004's stiffness, dp = 2.85e5 |z - H|^0.4), `cp:x` (Psi); bit for bit off. Variants: `sc:5,0.4`, `sc:20,0.3`, `sc:60,0.2`; `kp:1.5`, `kp:2`; `pw:0.4`; the lag; `vs:2`; `cp:2`.
+- result: "None widens the soft edge; today's reed already fades 11-22 dB before it stops on A#3, E4, G4, E5, C6". The cushion: "the reed no longer shuts at the onset (0.0 against 0.10-0.18), but the onset stays hard (+1-3 dB over 1.3 kPa), G4's cliff stays (9-12 dB), and C4, A4, C5, E5 stop speaking at mf on today's cells"; kp, pw, lag, vs: "more notes silent than helped"; cp:2 "changes nothing measurable". "the 2004 paper's Eq. 8 is the opposite shape to its authors' later measurement (Almeida 2007 Fig. 13 ...): it holds the reed open and then collapses it." (OBOE_DYNAMICS_PLAN.md D1.2)
+- verdict: falsified
+- why: -
+- retry only if: record gives none. Note: the bassoon's "magic cushion / wall" (2026-12-07) is the same outward-force idea, re-tried without citing this row (section 6).
+- invalidated later?: no
+- links: [reports/woodwind/oboe/dynamics/soft.json](../../../reports/woodwind/oboe/dynamics/soft.json)
+
+### O-146 D1.3: the lips' place and damping rising with the pinch
+- date: 2026-12-06   instrument: oboe
+- hypothesis: (the user's idea, lips anywhere along the blade pressing) lip loading rising with the pinch rescues the notes that jumped.
+- family: lip damping / lip tissue; embouchure (place)
+- depth: lumped reed
+- method: `oboe_dynamics.py place` -> `place.json`; resonance x fr^u and damping x dm^u, u = log(S0 x) / log(0.3); grid fr 0.7-1.4 x dm 0.5-4; `design: swept`.
+- result: "Damping that rises with the pinch rescues the notes that jumped: A4 fades 24.7 dB before it stops (fr 0.7, dm 4; today 1.5 dB then the jump), C5 19-21 (today 0.2), C4 12-20; E4 / E5 keep ~20 dB with half the pitch drift (E4 20 -> 8 c). A lower resonance (fr 0.7-0.85), not a higher one" (OBOE_DYNAMICS_PLAN.md D1.3)
+- verdict: verified (as a playability fix; adopted inside the lip law)
+- why: the lips' tissue loading the blade with mass and damping (2004 paper's footnote).
+- retry only if: n/a
+- invalidated later?: no; but see section 6 (Grothe 2012, bassoon, measured fr rising 1.4 -> 1.8 kHz as the lip tightens).
+- links: [reports/woodwind/oboe/dynamics/place.json](../../../reports/woodwind/oboe/dynamics/place.json)
+
+### O-147 D1.4: the lip law candidate in the player's swell - heard, adopted
+- date: 2026-12-06   instrument: oboe
+- hypothesis: one rule for every note (dynamic = opening; lip loading with the pinch; Ob1's breath; tongued on the mf opening then closing in) gives real swells.
+- family: embouchure (opening); lip damping; breath
+- depth: lumped reed (rule over the player)
+- method: `oboe_dynamics.py law`, `candidate` -> `law.json`, `law_candidate.json` (candidate [0.85, 4.0, 1.1, 1.2, "settle1.0"]); S0 x1.2 at ff, x1 at mf, pp 1.1 x the note's stop at its pp breath; resonance x0.85, damping x4 at the deepest pinch; attack on the mf opening held 0.12 s, closed over 0.15 s (provisional). Files `swell9_today.wav`, `swell9_law.wav`.
+- result: level pp -> ff lip law +7.2 / +8.3 / +9.0 / +7.6 / +13.5 / +9.9 / +15.2 / +10.3 / +11.5, median +9.9 (today +6.9, Iowa +13.8); top lip law +6.4 ... +29.9 (E4) vs Iowa +9.4 ... -1.2 (E4); pitch span 9-32 c (A#3 32). "At pp the reed stops slamming (E5: shut 0.00, -25 to -30 dB, a dark top)". "The pp is darker than Iowa's on most notes (the top moves 20-30 dB where Iowa's moves 4-16)." Heard: "I think we cracked it" (OBOE_DYNAMICS_PLAN.md D1.4, D2).
+- verdict: adopted (heard)
+- why: Fuks & Sundberg (breath barely moves); Grothe 2014 Sec. 4.3 (tight embouchures to play softly).
+- retry only if: n/a (default)
+- invalidated later?: amended in D2 (O-148).
+- links: [reports/woodwind/oboe/dynamics/law_candidate.json](../../../reports/woodwind/oboe/dynamics/law_candidate.json); [reports/woodwind/oboe/dynamics/swell9_law.wav](../../../reports/woodwind/oboe/dynamics/swell9_law.wav); commit e20a414
+
+### O-148 D2: the lip law as the default; the ff cell above mf
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the law works as the instrument's default, including ff.
+- family: embouchure; tuning / design (the ff cell)
+- depth: lumped reed
+- method: `Oboe.lip_law`, `lip_stop` (config/woodwind/oboe.json "lip_law": fr 0.85, dm 4.0, ff_open 1.0, margin 1.1, start_s 0.095, dur_s 0.15, per-note stops); `settle_embouchure`, `dynamics.oboe_embouchure`; tests `test_the_lip_law_makes_the_dynamic_the_reeds_opening` (tests/woodwind/test_oboe_design.py), `test_an_oboe_pp_sounds_several_db_under_its_mf` (tests/woodwind/test_woodwind_loudness.py); `swell.json`.
+- result: "E5 tongued at ff ... overblew to its octave on the mf cell at any opening (x 1.0-1.2)"; ff cell blends above mf, ff_open 1.0; "At 1.2 on the ff cell A4 went 81 c flat and A#3 died at ff; at 1.1 A#3 still died." Level pp -> ff D2: +5.4 / +6.6 / +7.2 / +6.3 / +12.2 / +9.6 / +13.9 / +9.5 / +10.2. "All nine speak through (73-75 of 75 windows)." "Where the dB lie: most below vel 0.3 (A4 +8.4 of +12.2, E5 +10.3 of +13.9), ~1 dB from 0.6 to ff, as Iowa's oboe (A5: pp -37.8, mf -27.9, ff -27.4 dB). A5's pp plays 29 c flat (the lips' loading pulls the reed's resonance down; pitch span 41 c, the widest)". (OBOE_DYNAMICS_PLAN.md D2)
+- verdict: adopted (heard)
+- why: -
+- retry only if: n/a
+- invalidated later?: no
+- links: [config/woodwind/oboe.json](../../../config/woodwind/oboe.json); [tutti/woodwind/oboe_design.py](../../../tutti/woodwind/oboe_design.py); [reports/woodwind/oboe/dynamics/swell.json](../../../reports/woodwind/oboe/dynamics/swell.json)
+
+### O-149 D2: K. 314's dynamics moved onto the law's range
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the old arcs (vel 0.25-0.80) sat where the law is flat; remapping them gives audible phrasing.
+- family: players and searches (phrasing rules)
+- depth: lumped reed + player
+- method: `scripts/woodwind/oboe_mozart_k314.py`; arcs 0.25-0.80 -> 0.03-0.68; entrance C6 0.12 -> 0.80; sighs, messa di voce +0.15 from 0.20 under, phrase ends to 0.05, fp 0.88 (provisional: model knowledge of Classical phrasing); screened by `audit` per note, `describe` on faulted.
+- result: first render with old arcs "measured the same (level 5-95 % 10-13 dB either way; the entrance C6's crescendo +4 against +3 dB)". After: held-note level span lip law / law off C6 b33 +5.3 / +3.0, G5 b37 3.8 / 1.3, C6 b42 1.9 / 0.4, C5 b82 3.8 / 0.7, D6 b83 1.7 / 1.3, E5 b88 3.3 / 0.9. "no breaks in any of the six takes; bar 83's F#5 ... now speaks". Tongued pp note "first ~0.4 s is a few dB over the dynamic" (entrance C6 ~3 dB). (OBOE_DYNAMICS_PLAN.md D2 "K. 314"; reports/woodwind/mozart_k314/README.md "Re-rendered 2026-12-06 with the lip law")
+- verdict: adopted (heard, O-152)
+- why: -
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/mozart_k314/README.md](../../../reports/woodwind/mozart_k314/README.md); [reports/woodwind/mozart_k314/performance.json](../../../reports/woodwind/mozart_k314/performance.json)
+
+### O-150 D3: the half-hole's perforation back to Table IV's 0.5 mm
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the design's 0.34 mm half-hole vent (fit at its bound) makes short tongued D5s start in the D4 regime.
+- family: tuning / design (hole)
+- depth: passive
+- method: bar 32's pipeline: 0.5 / 0.7-0.9 mm / octave key; side effects over every note Bb3-F6 (held pp/p/mf/ff, short tongued p/mf, 55 slurs at p/mf); lip-law stops re-measured.
+- result: "0.5 mm settles in 10 ms, held D5 -1 / -0 c (p / mf); 0.7-0.9 mm ... at once but +5 to +12 c; the octave key added at once but +70 to +83 c." Slurs "50 -> 36 of 220 read unpitched / squeak"; stops C#5 0.4103 -> 0.4203, D5 0.6179 -> 0.6032; K. 314 half-hole flags "25 -> 5 times over the six takes". (OBOE_DYNAMICS_PLAN.md D3)
+- verdict: adopted (heard; "Adopted by the user: 0.5 mm")
+- why: the measured plate (Table IV).
+- retry only if: n/a
+- invalidated later?: no
+- links: [config/woodwind/oboe.json](../../../config/woodwind/oboe.json); [docs/woodwind/OBOE_DYNAMICS_PLAN.md](../../../docs/woodwind/OBOE_DYNAMICS_PLAN.md)
+
+### O-151 D3 side finding: the lip law's pp dies on held, tongued vel-0 notes
+- date: 2026-12-06   instrument: oboe
+- hypothesis: (found on the way) the pp margin is enough everywhere.
+- family: embouchure (opening)
+- depth: lumped reed
+- method: the D3 side-effect sweep.
+- result: "the lip law's pp (1.1 x the stop) dies on a held, tongued vel-0 note for B3, D4, D#4, E4, F#4, A4, B4 (and now C#5, D5): the stop is measured pinching a sounding note, which holds further than a tongued one starts. Swells and phrases (which never sit at vel 0) are unaffected". "14 notes miss the mf pitch criterion (+-10 c) at both sizes (A#3 -29 c the worst)." (OBOE_DYNAMICS_PLAN.md D3 "Found on the way")
+- verdict: inconclusive (open; "a wider margin for those notes is the fix if pp is wanted")
+- why: hysteresis of the subcritical onset.
+- retry only if: pp held notes are wanted.
+- invalidated later?: no
+- links: [docs/woodwind/OBOE_DYNAMICS_PLAN.md](../../../docs/woodwind/OBOE_DYNAMICS_PLAN.md)
+
+### O-152 K. 314 on the lip law + 0.5 mm half-hole - heard
+- date: 2026-12-06   instrument: oboe
+- hypothesis: the lip law + half-hole make K. 314 sound like a real oboe.
+- family: players and searches (repertoire)
+- depth: lumped reed
+- method: `reports/woodwind/mozart_k314/` takes (-20 LUFS, `_plate`).
+- result: the user: "This sounds like an oboe, aside from maybe being a bit brighter ... if someone played this for me, I might think it was a recording." (docs/woodwind/OBOE_BRIGHTNESS_PLAN.md "Where it stands"); memory adds "especially in room reverb" (oboe-dynamics.md).
+- verdict: adopted (heard)
+- why: -
+- retry only if: n/a
+- invalidated later?: no
+- links: [docs/woodwind/OBOE_BRIGHTNESS_PLAN.md](../../../docs/woodwind/OBOE_BRIGHTNESS_PLAN.md); [reports/woodwind/mozart_k314/README.md](../../../reports/woodwind/mozart_k314/README.md)
+
+### O-153 The brightness plan (parked; nothing run)
+- date: 2026-12-06   instrument: oboe
+- hypothesis: (plan) put the score's mf on a partly pinched opening (x0.7-0.85 with lip loading); lip loading at mf; check the radiation transfer.
+- family: embouchure; lip damping; the passive path
+- depth: lumped reed (planned)
+- method: none run.
+- result: "Status: parked by the user ('I want to get some more instruments done first'). Nothing built." (docs/woodwind/OBOE_BRIGHTNESS_PLAN.md)
+- verdict: inconclusive (untested)
+- why: -
+- retry only if: the user resumes the oboe.
+- invalidated later?: n/a
+- links: [docs/woodwind/OBOE_BRIGHTNESS_PLAN.md](../../../docs/woodwind/OBOE_BRIGHTNESS_PLAN.md)
+
+### O-154 Almeida, Vergez, Causse & Rodet 2004 read (the "missing paper")
+- date: 2026-12-06/07   instrument: oboe
+- hypothesis: the ISMA 2004 paper holds measured internal + external oboe spectra (to settle the radiation transfer) and the oboe's power-law closing.
+- family: the passive path (radiation); reed closing (stiffness law)
+- depth: measure/tool (literature)
+- method: `cache/woodwind/sources/oboe/Physical model of an oboe.pdf` (HAL hal-01161130; gitignored cache, not verified to exist by this reader).
+- result: "a 4-page proceedings paper. It gives the reed's static stiffness with the flow blocked, dp = 2.85e5 |z - H|^0.4 (SI; it closes at ~13 kPa), a hysteresis on unloading (viscoelastic), and Psi = -2 fitted ... (heard as 'brilliance'). By ear, the power-law stiffness 'seems to soften the attacks and decays'. No spectra: it doesn't settle the radiation transfer" (docs/woodwind/OBOE_DYNAMICS_PLAN.md "Sources"). The reed-response plan says it "is in the cache already" (2026-12-07 shut-player section).
+- verdict: falsified (as the source for the transfer check)
+- why: -
+- retry only if: another measured internal + external oboe spectrum is found.
+- invalidated later?: n/a
+- links: [docs/woodwind/OBOE_DYNAMICS_PLAN.md](../../../docs/woodwind/OBOE_DYNAMICS_PLAN.md); [docs/woodwind/OBOE_REED_RESPONSE_PLAN.md](../../../docs/woodwind/OBOE_REED_RESPONSE_PLAN.md)
+
+### O-155 The listening player at the nearly-shut point (reed lab side probe)
+- date: 2026-12-07   instrument: oboe (run from the bassoon's reed lab; on branch bassoon only)
+- hypothesis: a player's correction (`feedback.Player`) holds the register where open loop loses it.
+- family: players and searches (listening player); embouchure (operating point)
+- depth: lumped reed + player loop
+- method: `scripts/woodwind/oboe_shut_player.py` -> `reports/woodwind/oboe/reed_response/shut_player.json` (108 rows): E4 G4 A4 C5 E5 A5 mf, 2 seeds, points today / `m0.15` / `m0.3`+`vs:1`, strategies open / human (`feedback.humanize`) / player.
+- result: today 12/12 all strategies (h1 +10.8 over Iowa); m0.15 (mean 0.11 S0, shut 46 %) 0 / 0 / 2 (A5 only); m0.3vs1 (mean 0.22, shut 0 %) 0 / 0 / 4 (G4, A5). "The player rescues three times a note and never hears its note: E4, A4, C5, E5 stay in the twelfth or the octave at every seed. Its rescue opens the reed ~10 %, which isn't enough". (reports/woodwind/bassoon/reed_lab/README.md "Side probe: the oboe's listening player"; OBOE_REED_RESPONSE_PLAN.md 2026-12-07 section)
+- verdict: falsified
+- why: "the open loop's loss of the register is not a lack of feedback."
+- retry only if: record gives none.
+- invalidated later?: the m0.15 point is the Bernoulli artifact (O-136); the m0.3+vs:1 point is the corrected one.
+- links: [reports/woodwind/oboe/reed_response/shut_player.json](../../../reports/woodwind/oboe/reed_response/shut_player.json); [scripts/woodwind/oboe_shut_player.py](../../../scripts/woodwind/oboe_shut_player.py); commit b30ad00
+
+### O-156 The two-rate reed on the oboe (reed lab design check 0.6)
+- date: 2026-12-07   instrument: oboe (bassoon branch only)
+- hypothesis: a reed stiffer for fast motion than slow (static law kept) holds the oboe's register nearly shut, as it did the bassoon's.
+- family: lag, two-rate, viscoelastic response
+- depth: lumped reed
+- method: `oboe_reed_response.py` with `ve:k0,a,tau_ms`, k0 = 1 (static stiffness kept; mass not rescaled so the resonance rises by sqrt(1+a)), E4 G4 A4 C5 E5 A5 at mf, at today's point and R2's nearly-shut points 0.15 / 0.25 S0 -> `two_rate.json` (108); `summary2 --src two_rate.json --pernote`.
+- result: today at today's point plays 6, top +13.0, h1 +10.8, opening formant -5.0; today at 0.15 / 0.25: 0 / 1; a 2 tau 0.1 ms: **3 / 4**, top -8.0 / -5.7, h1 +17.1 / +15.7, formant -19.0 / -18.0; a 4 tau 0.1: 1 / 1; a 4 at tau 0.2 / 0.5, a 8: silent; every two-rate reed at today's point silent. "The register-holding carries over in part (3-4 of 6 where today's reed holds 0-1). The tone does not ... Eighteen cells, the tau a lip does not have (0.1 ms), nothing swept jointly: inconclusive, leaning negative for the oboe's E4-A5 problem." (docs/fable/REED_LAB_DESIGN.md 0.6; reports/woodwind/bassoon/reed_lab/README.md "The oboe")
+- verdict: inconclusive (leaning negative)
+- why: -
+- retry only if: (record) the oboe is "not this design's first target"; (proposed) a two-rate reed at the corrected operating point (never shut, 0.2-0.4 S0), not R2's Bernoulli nearly-shut points.
+- invalidated later?: tested at the artifact operating points (0.15 / 0.25 S0).
+- links: [reports/woodwind/oboe/reed_response/two_rate.json](../../../reports/woodwind/oboe/reed_response/two_rate.json); [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md); commit b30ad00
+
+
+## The bassoon (B-0xx: B1 to the deep reed's V2, accc25d; B-1xx: from the human-pp handoff, 540b66a, on)
+
+### B-001 B1: the key-to-hole map inferred from Petersen's measured impedances
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: Petersen 2021's measured impedance peaks for 20 fingerings plus his Fig. 7 hole states identify which keys vent which holes (no key-to-hole table is published).
+- family: tuning / design (bore, hole, fingering fits)
+- depth: passive
+- method: `scripts/woodwind/digitize_petersen_2021.py` (Fig. 2 peaks for 20 fingerings, Fig. 7's 32 holes and states in Bb1 / Bb2 / F3, Table II; provenance sidecar); map in `tutti/woodwind/bassoon.py`.
+- result: "low C# 2000 mm, Eb 1743, F 1321 (clear); the Bb thumb also vents 1416 / 1426 (inferred: the only key pressed in Bb2 and in neither Bb1 nor F3); F# (1388 / 1392), G# (1252 / 1273) and the C# thumb hole not separable (provisional)" (BASSOON_PLAN.md Status, 2026-12-06 B0-B1).
+- verdict: adopted (default; partly provisional)
+- why: measured peaks shift where a hole opens.
+- retry only if: Petersen / H.-Turcotte's measured Heckel geometry arrives (decision 1(b), 6(c)).
+- invalidated later?: no.
+- links: [docs/woodwind/BASSOON_PLAN.md](../../../docs/woodwind/BASSOON_PLAN.md) (Status); [scripts/woodwind/digitize_petersen_2021.py](../../../scripts/woodwind/digitize_petersen_2021.py); [tutti/woodwind/bassoon.py](../../../tutti/woodwind/bassoon.py); commit 6717426
+
+### B-002 B1: the provisional Heckel bore fitted to Petersen's peaks
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: a provisional bore through Petersen's 10 anchors and Grothe's bocal, fitted (holes, Table II chimneys +-30 %, bocal / wing-top / long-joint / bell radii) to the measured peaks under 480 Hz, plays in tune.
+- family: tuning / design
+- depth: passive
+- method: `tutti/woodwind/bassoon_design.py` least squares on `bore_impedance.input_impedance` (oboe_design's impedance made general, equal to it to 1e-12) -> `config/woodwind/bassoon.json`; 95 peaks; a second round with more freedom.
+- result: "**72 c rms -> 46 c** over 95 peaks. Bb1-G#2, B2, C3: 13-38 c. **Stuck at 75-100 c: A2, A#2, D3, D#3, F3**, with the wrong inharmonicity (e.g. D#3's 2nd peak at 1.91 x f1 measured, 2.14 x in the model): a second round with more freedom moved them little, so it is the hole model or the map, not the sizes" (BASSOON_PLAN.md Status 2026-12-06). B3: "Petersen's upper first-register peaks sit 100-180 c above their notes at the bocal (B2 +119 ... F3 +184). Grothe's measured F3 peaks at ~172 Hz against Petersen's 194 Hz (another German bassoon, 212 c apart). That questions the targets of the top rows" (b3/README.md "What the checks say").
+- verdict: adopted (default; the user chose 6(a), go on with this tube)
+- why: the hole model or the map (B1's own reading); later the stuck notes reappear on every reed (reed_lab/README.md "The retune": "A2, D3, D#3 and F3 are among B1's stuck fingerings").
+- retry only if: distributed oblique chimneys in `bore_impedance` (decision 6(b), never run) or measured geometry (6(c)); or the top rows' targets are re-examined (Grothe's F3 vs Petersen's F3, 212 c apart).
+- invalidated later?: no; its residual (second peak 40-90 c flatter than Petersen's from A#2 up) is blamed for the wall's octaves (reed_lab/README.md "The wall, behaving").
+- links: [tutti/woodwind/bassoon_design.py](../../../tutti/woodwind/bassoon_design.py); [config/woodwind/bassoon.json](../../../config/woodwind/bassoon.json); [tutti/woodwind/bore_impedance.py](../../../tutti/woodwind/bore_impedance.py); [docs/woodwind/BASSOON_PLAN.md](../../../docs/woodwind/BASSOON_PLAN.md) decision 6; commit 6717426
+
+### B-003 B2: Grothe's reed, quasi-static
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: Grothe's opening law S = S0 (1 - dp/pM)^1.47 with plain Bernoulli (no recovery) reproduces his Table 3.2.
+- family: the flow law, film, leak, Bernoulli; reed closing / contact
+- depth: lumped reed
+- method: `tutti/woodwind/bassoon_reed.py` (S0 8.44 mm^2, pM 9.5 kPa, gamma 1.47, Fig. 4.13 (c); lips from Tables 4.1-4.2 at 10.75 mm, resonance from Grothe 2012 Fig. 4 by eye 1.76-1.84 kHz, Q ~5.6); `scripts/woodwind/bassoon_reed_check.py static`; equal to `double_reed.simulate` at gamma 1 to 1e-9 (test).
+- result: "Saturation pressure 2.41 kPa / 2.4 kPa; Maximum flow 0.348 l/s / 0.35 l/s. Both follow from the opening law alone" (reed/README.md "Quasi-static").
+- verdict: verified (but largely self-consistent: the law is fitted to the same reed's data)
+- why: the law is Grothe's.
+- retry only if: n/a.
+- invalidated later?: partly re-read: the Fig. 4.13-4.16 law and Table 3.2's compliance are the reed **under his artificial lip** (deep_reed/README.md "A correction: D1-D2's targets were the lipped reed").
+- links: [reports/woodwind/bassoon/reed/README.md](../../../reports/woodwind/bassoon/reed/README.md); [tutti/woodwind/bassoon_reed.py](../../../tutti/woodwind/bassoon_reed.py); [scripts/woodwind/bassoon_reed_check.py](../../../scripts/woodwind/bassoon_reed_check.py)
+
+### B-004 B2: the closing is gradual
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: with no recovery fold the bassoon reed doesn't snap (the oboe's fault).
+- family: reed closing / contact / seam / slit geometry
+- depth: lumped reed
+- method: the cone runs at 4 and 7 kPa (`bassoon_reed_check.py cone`).
+- result: "the bare reed closes from half open to shut in about 0.25 ms and reopens in 0.25-0.32 ms. That is gradual, not the oboe's snap, because there is no recovery fold in the flow law" (reed/README.md "The closing").
+- verdict: verified later against Ishibashi 1985 (B-023)
+- why: no recovery fold.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed/README.md](../../../reports/woodwind/bassoon/reed/README.md)
+
+### B-005 B2: the reed on Shimizu's cone
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: the reed on Shimizu 1989's 2520 mm cone gives his regimes (Bb1 from 2.1 kPa, wolf 3.9-5.3, Bb2 at 7.6 / back at 7.2 kPa).
+- family: reed closing; embouchure
+- depth: lumped reed
+- method: `bassoon_reed_check.py cone`, `cone --lip N` (bare, 1-4 N), P ramped 0 -> 9.5 kPa over 8 s and back; harmonic-grid f0 with pulse count.
+- result: "**Right:** the regimes come in Shimizu's order with hysteresis (bare reed and 1 N). The closed share sits in Grothe's measured 0.1-0.45 ... **Off:** The threshold is 3-4 kPa against 2.1 kPa. Bb1 is 45-70 c sharp against +30 c. The octave falls back too late (2-3 kPa against 7.2 kPa). There is no wolf region. Tighter lips start the third mode (the twelfth) instead of Bb1" (reed/README.md "Shimizu's cone"). "His reed and lips aren't Grothe's, so this is a check of order and size, not a fit."
+- verdict: inconclusive (order right, sizes off)
+- why: "the cone's impedance peaks rise 5-8 dB above the first (passive check), so Bb1 needs the modes' cooperation".
+- retry only if: record gives none; (proposed) after a reed change that moves the onset (e.g. a lagging response), re-run the cone as a cheap onset check against Shimizu's 2.1 kPa threshold.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed/README.md](../../../reports/woodwind/bassoon/reed/README.md); `reports/woodwind/bassoon/reed/cone*.json`
+
+### B-006 B3 first pass: Grothe's mean lips on the tube
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: Grothe 2015's lip forces at his means, Bn1's breath, play the 60 notes (Bb1-F3 x pp/mf/ff).
+- family: embouchure; players and searches
+- depth: lumped reed
+- method: `scripts/woodwind/bassoon_b3.py play`; Grothe 2015 Figs. 3-4 and thesis Figs. 5.28 / 2.14 digitized from vectors (`digitize_grothe_2015.py`, `digitize_grothe_2014.py`); judged whole-note (four windows from 0.5 s); counts in Grothe's ranges (closed share, prms, flow).
+- result: `first` "31" whole, "65" rms c re A440, "61" re musicians' tendency, "23 / 27 / 21" in range (b3/README.md "Runs").
+- verdict: superseded (by paired lips, B-007)
+- why: lips at the means don't follow the player's pairing.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/b3/README.md](../../../reports/woodwind/bassoon/b3/README.md) "Runs"; [reports/woodwind/bassoon/b3/first.json](../../../reports/woodwind/bassoon/b3/first.json); commit b95e77c
+
+### B-007 B3: the paired lips (pp at the largest in-tune force)
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: Grothe's own pairing (thesis Fig. 5.27: pp at F_l,max, ff at F_l,min) is the lip law's measured direction.
+- family: embouchure
+- depth: lumped reed
+- method: `bassoon_b3.py --lips paired`.
+- result: `paired` "40" whole, "60" rms c re A440; "B1-F#2 at every dynamic, ff flow 2.0-2.7e-4 (his 2.2e-4). Still sharp low: B1-F#2 +9..+69 c re A440" (BASSOON_PLAN.md Status; b3/README.md "Runs").
+- verdict: adopted (user's decision 8(a); default)
+- why: the lip loosens as the breath rises to hold the pitch.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/b3/README.md](../../../reports/woodwind/bassoon/b3/README.md); [reports/woodwind/bassoon/b3/paired.json](../../../reports/woodwind/bassoon/b3/paired.json)
+
+### B-008 B3: the reed's missing volume (the Veq lump to 1.9 cm^3)
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: our reed's equivalent volume (~1.2 cm^3: channel 0.85 + pumping 0.32-0.45) is short of Grothe's 1.9 cm^3; a lump makes it up and fixes pitch and formants.
+- family: reed volume and channel
+- depth: lumped reed
+- method: `paired_veq` probe; `bassoon_reed.with_grothe_veq`.
+- result: "44" whole, "49" rms c; low register "-31 to +25" c; formants "550 / 1304 / 2133 / 3100 Hz" (Grothe 540 / 1200 / 1900 / 3100; without 670 / 1427 / 2385 / 3446), centroid "855 Hz" (TinySOL 614, unlumped 1279); "G#2 / F#2 ff go to the octave" (b3/README.md "Runs", "Tone"; BASSOON_PLAN.md Status).
+- verdict: adopted (user's decision 8(b1); default)
+- why: "the lump's darkening is the lump itself, a compliance at the input damping the resonances above ~500 Hz, as Grothe notes" (b3/README.md "Tone").
+- retry only if: the reed changes its own effective volume (a lagging reed: B-052; the shell: B-070).
+- invalidated later?: not invalidated, but the two-rate retune (B-052) and the shell (B-065, B-070) both go without it.
+- links: [reports/woodwind/bassoon/b3/README.md](../../../reports/woodwind/bassoon/b3/README.md); [tutti/woodwind/bassoon_reed.py](../../../tutti/woodwind/bassoon_reed.py) (`with_grothe_veq`)
+
+### B-009 B3: the blades' Sr x 2
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: Grothe's stated factor-2 uncertainty on the pumping area Sr supplies the missing volume.
+- family: reed volume and channel
+- depth: lumped reed
+- method: `paired_sr2` probe.
+- result: "45" whole, "52" rms c, "the best tendency (50 c rms), A2 and D#3 play, but bright as before"; F1-F4 "680 / 1494 / 2518 / 3540", centroid "1309 Hz" (BASSOON_PLAN.md Status; b3/README.md). As a pp variant: "Sr x 2 | 7/7 | 1.77 | -5.7 | +9.1 / +20.6 / +25.8" (b3/README.md "pp").
+- verdict: not adopted (user chose (b1))
+- why: "The blades' pumping is frequency-dependent and doesn't do it" (b3/README.md "Tone").
+- retry only if: record gives none.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/b3/paired_sr2.json](../../../reports/woodwind/bassoon/b3/paired_sr2.json); b3/README.md
+
+### B-010 B3: the resonant closed chimneys (Petersen's region of rejection)
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: closed holes' first quarter-wave modes suppress radiation above ~2.2 kHz (Petersen 2021 Secs. V-VI), removing the 4 kHz excess.
+- family: the passive path
+- depth: passive (on the playing lumped reed)
+- method: `simulate(chimneys=True)`, `bassoon_b3.py --chimneys`; Petersen Table II's ten chimney resonances within 3 %; heard by the user beside main.
+- result: "The 4 kHz excess went +16.4 -> +1.2 dB, the formants to 527 / 1225 / 1922 / 2860 Hz, the centroid 855 -> 719 Hz." The user: "no chim is better for sure". Negative probes: "Petersen's measured chimney lengths, with chimneys on: worse at 2.5-3.2 kHz"; "Qr halved: no change" (b3/README.md "Second pass").
+- verdict: rejected by ear
+- why: "Matching the bands didn't make it sound more like a bassoon."
+- retry only if: the handoff's "don't revisit them for pp" (BASSOON_PP_HANDOFF.md "Tried"); record gives no condition; (proposed) only as part of a passive-path split above 1.4 kHz, measured not heard, since the reed-to-room check (B-026) shows chimneys act only above 1.4 kHz.
+- invalidated later?: no. Note the ear test was at mf, before any pp fix.
+- links: [reports/woodwind/bassoon/b3/README.md](../../../reports/woodwind/bassoon/b3/README.md) "Second pass"; [tutti/woodwind/bassoon_reed.py](../../../tutti/woodwind/bassoon_reed.py) (chimneys)
+
+### B-011 B3: G2's flat pitch and its 4 Hz beat
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: (diagnosis) the user's "mf beats, pp a semitone too high".
+- family: tuning / design
+- depth: lumped reed
+- method: per-note pitch and spectrum (b3).
+- result: "pp plays -17 c, mf -80 c and ff -78 c, against TinySOL's +7 ... The lips go 5.1 / 4.2 / 3.3 N"; "G2 mf has a component at 472 Hz that isn't locked to the note: 5 dB under the strongest harmonic and 4 Hz off the 5th, so the level wobbles 5 dB at 4 Hz ... near the hole lattice's ~500 Hz cutoff" (b3/README.md "G2").
+- verdict: inconclusive (open; decision 9 lists it)
+- why: two oscillations at once near the lattice cutoff.
+- retry only if: the tube is refitted (B1's map / chimneys).
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/b3/README.md](../../../reports/woodwind/bassoon/b3/README.md) "G2"
+
+### B-012 B3: the mf / ff excess (+5 dB at 1-2.5 kHz): source or tube?
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: the mf / ff brightness is the reed's waveform or the tube's low damping.
+- family: the passive path; reed closing
+- depth: lumped reed
+- method: reed-pressure waveform measures against Grothe 2015 Table 1; impedance peaks against Fig. 2.14.
+- result: "τc 1.6-3.1 ms (his 0.75-2.8); τc/τ 0.11-0.35; pc -3.4..-12.6 kPa; |pc/po| 1.9-6.7; the reed pressure's centroid 330-525 Hz, at the dark end of his 380-1000 Hz"; "above 600 Hz our impedance peaks stand as high as, or lower than, his measured Bb1 / F3 ... Our radiated centroid is 2.06 x the reed pressure's; Grothe's ranges give ~1.5 x" (b3/README.md "The mf / ff excess").
+- verdict: inconclusive ("It is not the source ... It is not the tube's damping either")
+- why: not found here; points at the reed-to-room path (later B-026).
+- retry only if: superseded by B-026.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/b3/README.md](../../../reports/woodwind/bassoon/b3/README.md)
+
+### B-013 B3: pp variants (flow parameter, Qr, Sr)
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: Grothe's global flow parameter (zeta), the reed's damping or Sr make a soft pp.
+- family: the flow law; the reed's own loss; reed volume
+- depth: lumped reed
+- method: `scripts/woodwind/bassoon_pp_probe.py base flow0.8 ...`, the 7 playable pp notes TinySOL has.
+- result: "base | 7/7 | 1.81 | -6.3 dB | +9.9 / +19.1 / +17.6"; "flow 0.8 ... | 7/7 | 1.61 | -7.5 | +9.0 / +14.7 / +14.3"; "Qr x 0.5 | 7/7 | 1.80 | -6.3 | +9.6 / +19.0 / +17.3"; "flow 0.6 (sensitivity, outside his range) | 2/7 | 0.97 | -13.9 | -1.4 / -7.7 / -12.5"; "flow 0.5 | 2/7 | 0.83 | -15.2 | -9.8 / -13.1 / -16.2" (b3/README.md "pp"; columns whole, prms/pm, pp re ff, 1k/2k/4k vs TinySOL pp).
+- verdict: falsified (inside Grothe's range); outside it soft but loses the register
+- why: "The soft regime and the register's stability are tied, like the G#2-A#2 octaves."
+- retry only if: a lead restores the register (BASSOON_PP_HANDOFF.md lead 5: then flow_coef within 0.8-1.2).
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/b3/README.md](../../../reports/woodwind/bassoon/b3/README.md) "pp"; [scripts/woodwind/bassoon_pp_probe.py](../../../scripts/woodwind/bassoon_pp_probe.py)
+
+### B-014 B3: the breath ramps (where notes start and stop)
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: (diagnosis) Bn1's pp lies where the reed can sustain.
+- family: breath, vocal tract, player loops
+- depth: lumped reed
+- method: `bassoon_b3.py ramp` -> `ramps.json` (mean lips, no lump).
+- result: "With no tongue, the ramps start every note at 2.4-3.2 kPa. Once sounding, every note holds down to 0.6-0.9 kPa. Bn1's pp is 1.4-1.6 kPa"; "Bb1 at pp / mf stays silent even tongued"; "On a falling ramp it beats at 1.5-2 x pm until it stops at ~1.3 kPa" (b3/README.md "What the checks say", "pp").
+- verdict: verified (as a diagnosis: the inverse onset first seen)
+- why: "With gamma 1.5 the static instability begins only at dp/pM = 1/(1+2 gamma) = 0.25".
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/b3/ramps.json](../../../reports/woodwind/bassoon/b3/ramps.json); b3/README.md
+
+### B-015 pp: the target restated (Grothe's reed level, TinySOL's tilt)
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: the handoff's "prms / pm 1.8 against 1.1" is the pp fault.
+- family: measure/tool
+- depth: measure/tool
+- method: `grothe_2015_fig3_fig4.csv` Fig. 4a vs 3a; `bassoon_pp_probe.py --tilt main`.
+- result: "the reed-pressure rms is **1.1-1.3 x the mouth pressure at both his softest and his loudest** (B1 0.87 / 1.19, D2 1.17 / 1.20, F3 1.12 / 1.23)"; pp minus ff "TinySOL radiated | +0.1 | -5.6 | -19.1 | -10.9 | -7.6", "main radiated | -0.6 | -1.4 | -3.2 | -6.4 | -7.5" (500 / 1k / 2k / 4k / 8k); "the reed pressure's centroid is 215 Hz at pp, 232 at ff" (pp/README.md "The target, restated").
+- verdict: verified (the real pp / ff difference is the spectrum, not the reed's level re breath)
+- why: the artificial mouth's reed follows the breath.
+- retry only if: n/a.
+- invalidated later?: no. Note: "at both extremes" is Grothe's artificial mouth, not a player (deep_reed/README.md "The onset is inverse").
+- links: [reports/woodwind/bassoon/pp/README.md](../../../reports/woodwind/bassoon/pp/README.md)
+
+### B-016 pp lead 1: the tube's wall loss fitted to Grothe Fig. 2.14
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: the engine's impedance peaks are too sharp; real loss (wood, joints) raises the threshold and shrinks the swing.
+- family: the passive path (wall loss)
+- depth: passive + lumped reed
+- method: `scripts/woodwind/bassoon_wall_fit.py` -> `wall_fit.json` (Bb1's first six peaks + F3's first; boundary layer x 1.17 + a shunt 0.026 Np/m; thermal share (0.438) moved to a node shunt); `bore_impedance.WallLoss`, `bassoon_reed.GROTHE_WALL`, `--wall grothe`; 60-note grid `wall.json`.
+- result: Q's "Grothe measured | 8.5 | 12.8 | 18.6 | 24.0 | 29.5 | 32.9 | 11.9"; "engine | 31.7 | 33.2 | 36.6 | 37.4 | 44.5 | 48.0 | 21.7"; "GROTHE_WALL | 10.6 | 14.9 | 19.0 | 21.5 | 27.8 | 31.1 | 10.8"; fit "1.1 dB rms". Played: "whole notes | 44 / 60 | **34 / 60**"; prms/pm "1.55 / 1.58 / 1.82 | **1.26 / 1.44 / 1.60** (Grothe 1.1-1.3)"; "pp re ff (TinySOL -16.6 dB) | -6.3 | -6.0"; "pp 1k / 2k / 4k vs TinySOL | +9.9 / +19.1 / +17.6 | +7.8 / +17.2 / +15.0"; ramps "start at 2.8-3.3 kPa ... stop at ~1.1 kPa ... The onset is still inverse" (pp/README.md "Lead 1").
+- verdict: verified (the tube's loss matches the measurement) / not adopted on the instrument (costs 10 whole notes)
+- why: on Grothe's lips "the first peak is now damped more than the second" (octaves); pp's spectrum unchanged.
+- retry only if: decision 10(c): adopt it and win the register back by a per-note embouchure search around Grothe's lips (~3 CPU-h Python); later hb/README.md (reader D) says the wall "lowers the first peak most ... worse" for the onset order.
+- invalidated later?: no. Limit: fitted to peaks under ~400 Hz (corners/README.md "Where the brightness is made").
+- links: [reports/woodwind/bassoon/pp/README.md](../../../reports/woodwind/bassoon/pp/README.md) "Lead 1"; [reports/woodwind/bassoon/pp/wall_fit.json](../../../reports/woodwind/bassoon/pp/wall_fit.json); [reports/woodwind/bassoon/b3/wall.json](../../../reports/woodwind/bassoon/b3/wall.json); [scripts/woodwind/bassoon_wall_fit.py](../../../scripts/woodwind/bassoon_wall_fit.py); commit 2a00a9b
+
+### B-017 pp lead 2: the embouchure read at the playing dp
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: Tables 4.1-4.2 read at the playing dp (not dp 0) lower zeta enough to soften pp.
+- family: embouchure
+- depth: lumped reed
+- method: `embouchure(at_dp_pa=pm - mean p_reed)`.
+- result: "ζ falls 3-12 % (B1 pp 1.51 -> 1.44, G2 pp 1.34 -> 1.23, F3 pp 1.30 -> 1.15). That is `flow_coef` 0.9-0.95; softness needed ~0.6. Small. Sourced, so a candidate to combine; not probed alone" (pp/README.md "Lead 2").
+- verdict: falsified (too small); never played alone
+- why: n/a.
+- retry only if: combined with another lever (the report's own note).
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/pp/README.md](../../../reports/woodwind/bassoon/pp/README.md) "Lead 2"
+
+### B-018 pp lead 3: the theory, and the lip's damping at pp (Q to 0.65)
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: DGK 2000's one route to a direct (soft) onset, "a very tight embouchure", is the lip's damping on the reed.
+- family: lip damping / lip tissue; the reed's own loss
+- depth: lumped reed
+- method: read DGK 2000, Kergomard 2016/2019, Guillemain 2004; reed Q at pp only, 7 notes, 5.5 -> 2 / 1 / 0.65 (Gazengel's firmest human lip, q_r 1.54 via Karkar, Vergez & Cochelin 2012), with and without the wall loss.
+- result: "base (Q 5.5) | 7/7 | 1.81 | -6.3 | +9.9 / +19.1 / +17.6"; "Q 0.65 | 7/7 | 1.70 | -6.9 | +7.4 / +18.0 / +16.8"; "wall, Q 0.65 | 4/7 | 1.20 | -7.2 | +6.4 / +15.1 / +12.4". "Falsified: even a heavily damped reed leaves pp's 2 kHz where it was" (pp/README.md "Lead 3").
+- verdict: falsified
+- why: "In this model the 2 kHz energy is not the reed's resonance. It comes from the corners of the cone's Helmholtz-motion waveform, which the flow law makes and the tube shapes."
+- retry only if: record gives none; (proposed) not as damping; the later record moves to the lip's mass (B-050, B-069) and a frequency-dependent response (reader D's hb).
+- invalidated later?: no. Repeated on all 60 notes in B-032 (knew).
+- links: [reports/woodwind/bassoon/pp/README.md](../../../reports/woodwind/bassoon/pp/README.md) "Lead 3"; [docs/woodwind/BASSOON_PP_HANDOFF.md](../../../docs/woodwind/BASSOON_PP_HANDOFF.md)
+
+### B-019 Decision 10 (a): the bassoon's hand of God
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: forcing the opening implied by TinySOL's pp into our loop tells what the reed must do at pp, and whether the tube and flow law can make a real pp.
+- family: magic forces (the hand of God)
+- depth: magic
+- method: `scripts/woodwind/bassoon_pp_god.py`; five notes with TinySOL pp and ff whole in main (C#2, D2, E2, G2, C#3). 'ratio': TinySOL's pp/ff per harmonic applied to main's ff reed flow with main pp's phases; opening by Bernoulli inverted at Bn1's pp breath; 'abs' (through our flow -> radiated inverse); 'own' (control); 'ratio_tphase'. Then `simulate(forced_area_m2=...)`. Screened with describe.py (G2 up).
+- result: implied reed: "closed share | 0.10-0.17 | **0 on every note**"; "opening S / S0 | 0 -> 1.1-1.5 | **0.11-0.14 -> 0.5-0.75** (D2 0.01 -> 1.5)"; prms/pm "0.50-1.31 (median 0.68)". Forced, medians: "main pp (played) | -6.3 | 1.81 | 0.10 | +9.9 / +19.1 / +17.6"; "'own' (control) | -6.5 | 1.82 | 0.14 | +10.2 / +21.3 / +31.3"; "**'ratio'** | **-13.7** | 0.70 | 0 | **+2.7 / +9.1** / +19.7"; "'abs' | -9.6 | 0.96 | 0 | +2.3 / +9.1 / +19.9"; "'ratio_tphase' ... | -13.6 | 0.54 | 0 | +7.3 / +20.5 / +29.9" (columns: pp re main ff (TinySOL -16.6), prms/pm, closed, 1k/2k/4k vs TinySOL pp). Caveats in the same section: "**The control holds below ~3 kHz** ... Above that, the inverted opening's corners ... add +14 dB at 4 kHz. The forced runs' 4-8 kHz bands are not evidence"; "**'ratio' inherits main ff's 4 kHz excess** (+16 dB re TinySOL's ff, the known chimney region). Its 4 kHz says nothing about pp" (pp/README.md "Decision 10 (a)").
+- verdict: verified (as a bound: the tube and flow law can make a pp 10-14 dB under ff; the reed's regime is the fault) / adopted as the target motion for later work
+- why: "The pp fault is the reed's regime: ours beats at pp, and the real one shouldn't."
+- retry only if: n/a; but its 2 kHz +9 and 4 kHz +20 must not be read as pp evidence without the caveats (see section 6, item 3).
+- invalidated later?: partly qualified by B-020 (the ratio's spikes, the raised floor) and by the inverse (B-056: "TinySOL has no DC"; at Grothe's mean flow the motion's wide part is 0.19-0.23 pM more closed).
+- links: [reports/woodwind/bassoon/pp/README.md](../../../reports/woodwind/bassoon/pp/README.md) "Decision 10 (a)"; [reports/woodwind/bassoon/pp/god.json](../../../reports/woodwind/bassoon/pp/god.json); [scripts/woodwind/bassoon_pp_god.py](../../../scripts/woodwind/bassoon_pp_god.py); commit 2a00a9b
+
+### B-020 The hand of God's harmonics, by ear and by measure
+- date: 2026-12-06   instrument: bassoon
+- hypothesis: (check) what the user heard as "synthetic" in the forced variants.
+- family: magic forces; measure/tool
+- depth: magic
+- method: `bassoon_pp_god.py --harmonics` -> `harmonics.png`; heard by the user.
+- result: the user heard "obvious differences between TinySOL's pp and every forced variant, and in some a 'synthetic quality that no real reed could make'". "TinySOL pp: harmonics above ~1 kHz fall steeply: ~-30 dB at 1 kHz, ~-50 by 2 kHz, gone by 2.5 kHz" vs ours "a plateau at -20..-40 dB out to 5 kHz"; off-harmonic above 2 kHz "**-2..-4 dB** (above 2 kHz pp is mostly breath noise)" vs ours "-21..-49 dB"; wander "1.1-2.7 dB" vs "0.02-0.15 dB"; f0 wander "3-6 c" vs "0.01-0.15 c". "**The synthetic quality is mine, in 'ratio'.** Its target divides by TinySOL ff's harmonics"; "**The band comparisons need a caveat.** Above 2 kHz they compared our harmonics with TinySOL's breath noise. The real pp's harmonic gap is larger than the bands said" (pp/README.md "The harmonics, by ear and by measure").
+- verdict: verified (the measure's fault found); the forced variants rejected by ear as sound
+- why: dividing by weak ff harmonics spikes the target.
+- retry only if: n/a.
+- invalidated later?: this caveat applies to every "> 2 kHz re TinySOL" number in the slice (see section 6).
+- links: [reports/woodwind/bassoon/pp/README.md](../../../reports/woodwind/bassoon/pp/README.md) "The harmonics"; [reports/woodwind/bassoon/pp/harmonics.png](../../../reports/woodwind/bassoon/pp/harmonics.png)
+
+### B-021 How much high frequency a real bassoon has (`--hf`)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: (measure) the real pp / mf / ff energy above 1 / 2 / 4 kHz, against ours.
+- family: measure/tool
+- depth: measure/tool
+- method: `bassoon_pp_probe.py --hf` (~18 min), Bb1-F3, 1 s of sustain, TinySOL and Philharmonia (MP3, to ~5 kHz).
+- result: "TinySOL | pp | -26.2 | -43.3 | -52.1 | 0.51"; "| ff | -15.3 | -28.5 | -42.1 | 0.93"; "Philharmonia ... pp | -28.1 | -42.1 | -55.3 | 0.60"; "main (model) | pp | -13.0 | -24.0 | -42.9 | 1.00"; "| ff | -10.5 | -18.6 | -33.7 | 1.00". "From pp to ff the real bassoon gains ~11 dB above 1 kHz, ~13 above 2 kHz and ~11 above 4 kHz. The model gains 2.5 / 5.4 / 9.2"; "The model's pp is brighter than the real ff" (pp/README.md "How much high frequency a real bassoon has").
+- verdict: verified (TinySOL and Philharmonia agree within ~2-3 dB)
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/pp/README.md](../../../reports/woodwind/bassoon/pp/README.md); [scripts/woodwind/bassoon_pp_probe.py](../../../scripts/woodwind/bassoon_pp_probe.py)
+
+### B-022 Where the brightness is made in time (`--corners`)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the reed's shut / reopen instants make the brightness.
+- family: reed closing / contact; measure/tool
+- depth: lumped reed
+- method: `bassoon_pp_probe.py --corners` (reads main).
+- result: "the windows of +-0.3 ms around the reed's shutting and reopening instants cover 7-20 % of the time, and hold 44-78 % of the reed pressure's energy above 1 kHz (25-51 % of the flow's)" (BASSOON_REED_CORNERS_HANDOFF.md "Why the corners"; commit 2a00a9b).
+- verdict: verified (as a measure on our reed); its implication ("the corners are the fault") superseded by B-023
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no, but B-023 shows the measured reed has the same corners.
+- links: [docs/woodwind/BASSOON_REED_CORNERS_HANDOFF.md](../../../docs/woodwind/BASSOON_REED_CORNERS_HANDOFF.md); [scripts/woodwind/bassoon_pp_probe.py](../../../scripts/woodwind/bassoon_pp_probe.py)
+
+### B-023 The corners against the measured reed (Ishibashi & Idogawa 1985)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: a real reed's closing and reopening are rounder than ours (the handoff's premise).
+- family: reed closing / contact / seam / slit geometry
+- depth: lumped reed
+- method: Shimizu 1989 checked (no opening shown); Ishibashi & Idogawa 1985 Figs. 8, 12 digitized (`digitize_ishibashi_1985.py` -> `data/datasheets/ishibashi_1985_fig8_fig12.csv`); `scripts/woodwind/bassoon_corners.py`; G2 edges, C2 / E2 opening spectra; `simulate(probe_x_m=0.035)`. Ishibashi's bassoon is **artificially blown, silicone-rubber lips** (data/datasheets/ishibashi_1985.provenance.yaml).
+- result: G2 closing "Ishibashi loud | 0.24-0.26", "soft | 0.42-0.45", "ours pp | 0.37", "mf | 0.33", "ff | 0.26"; reopening "0.14 / 0.60", "0.26" vs "0.24 / 0.18 / 0.16"; "Ours is shut longer: w90 1.1-1.7 ms against 0.6-1.1". Opening spectrum (ours minus Fig. 12, 0.5-1 / 1-2 / 2-3 / 3-4 kHz): "C2 pp / mf / ff | +1 / +2 / +2 | +10 / +16 / +19 | 0 / +7 / +5 | -3 / -1 / +1"; "E2 ... | 0 / 0 / 0 | -2 / +3 / +6 | +2 / +4 / +5 | +5 / +6 / +7". Probe pressure "-4..-13 dB at 0.5-2 kHz, -10..-28 dB at 2-4 kHz. **Our internal pressure is darker than the measured one**" (caveat: their probe tube loses above ~2 kHz). Ishibashi's text: "From soft to loud the waveform's character does not change; the amplitude grows." Their soft is only 3-5 dB under loud (corners/README.md).
+- verdict: verified (G2 edges, E2 spectrum match; C2 +10..+19 at 1-2 kHz does not)
+- why: "The reed's motion is not where 13-17 dB of excess brightness can hide."
+- retry only if: n/a for the lumped reed. (The seam shell repeated it: B-071.)
+- invalidated later?: no. Limits: one bassoon, artificial lips, G2 for the edges, C2 / E2 for spectra.
+- links: [reports/woodwind/bassoon/corners/README.md](../../../reports/woodwind/bassoon/corners/README.md); [scripts/woodwind/bassoon_corners.py](../../../scripts/woodwind/bassoon_corners.py); [scripts/woodwind/digitize_ishibashi_1985.py](../../../scripts/woodwind/digitize_ishibashi_1985.py); [reports/woodwind/bassoon/corners/run_2026-12-07.txt](../../../reports/woodwind/bassoon/corners/run_2026-12-07.txt); commit 8f33af7
+
+### B-024 Corners probe (a): `smooth_s`, the area's rounding near closure
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: rounding the area near closure darkens the sound.
+- family: reed closing / contact
+- depth: lumped reed
+- method: `BassoonReed.smooth_s` 0 / 0.1 / 0.4 (the engine's se = s^2 / (s + smooth_s S0)), G2 / C2 / E2.
+- result: "| 0 (main) | -13.7 / -13.9 | 3/3 | +10 / -3"; "| 0.1 | -14.7 / -13.6 | 1/3 | +9 / -4"; "| 0.4 | -16.3 / -14.7 | 0/3 | +4 / -10" (radiated > 1 kHz C2 / E2 pp; G2 whole; C2 opening 1-2 / 3-4 kHz vs Ishibashi). "darkens the radiated sound by 0.4-2.6 dB, against the 12-17 dB wanted ... Not adopted" (corners/README.md "Probe (a)").
+- verdict: falsified / not adopted
+- why: the opening already matches the measured; rounding pushes it under at 3-4 kHz and loses G2.
+- retry only if: record gives none.
+- invalidated later?: no. Probes (b)-(d) (soft contact, Kergomard's regularized flow, the channel's air mass) were stopped: "They can only move the opening away from the measured one" (BASSOON_PLAN.md decision 11 (c)).
+- links: [reports/woodwind/bassoon/corners/README.md](../../../reports/woodwind/bassoon/corners/README.md); [reports/woodwind/bassoon/corners/smooth0.1.json](../../../reports/woodwind/bassoon/corners/smooth0.1.json), smooth0.4.json
+
+### B-025 Corners: "the brightness is made between the reed and the microphone"
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the excess brightness is in the passive path from the reed to the room.
+- family: the passive path
+- depth: lumped reed (comparison)
+- method: ours, internal pressure (35 mm) to radiated, against TinySOL radiated vs Ishibashi's internal pressure ("different instruments, a rough bar").
+- result: "the radiated spectrum's shape sits **+2..+16 dB above** the internal pressure's from 1 to 4 kHz ... The real radiated sound against the real internal pressure ... sits **-7..-34 dB below** it. At 1-2 kHz, where the probe is still trustworthy, the gap is ~15-25 dB. The excess is in the passive path" (corners/README.md "Where the brightness is made").
+- verdict: superseded (by B-026: "where it has been measured, our pipe is right")
+- why: the bar compared two instruments and an artificially blown internal pressure with a player's radiated sound.
+- retry only if: a measured reed-to-room transfer above 1.4 kHz (none in hand).
+- invalidated later?: yes in its conclusion, by reed_to_room/README.md (B-026, B-029); the corners README and BASSOON_PLAN.md decision 11 were not amended.
+- links: [reports/woodwind/bassoon/corners/README.md](../../../reports/woodwind/bassoon/corners/README.md) "Where the brightness is made"
+
+### B-026 The reed-to-room transfer against Grothe & Amengual Garí 2019
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: our pipe's reed-to-room transfer is too bright.
+- family: the passive path (radiation, room)
+- depth: passive
+- method: Grothe & Amengual Garí 2019 Fig. 3 read from vector paths (`digitize_grothe_2019.py` -> `data/datasheets/grothe_2019_fig3.csv`; the digitized curve spans 40.02-1404.17 Hz); ours by a Gaussian flow pulse in place of the reed (`bassoon_reed.simulate(drive_flow_m3s=...)`, `scripts/woodwind/bassoon_reed_to_room.py run`, 16 s); third-octave band shapes (offset removed: receiver distance unknown); variants chim, wall.
+- result: Bb1 base (62 ... 1000 Hz bands) "0 | -1 | +1 | -3 | -5 | +1 | 0 | -1 | +1 | +1 | +1 | 0 | +2"; F3 base "-27 | -19 | -16 | -6 | -6 | -3 | +2 | +15 | +6 | +1 | 0 | +3 | 0". "**Bb1 follows the measured peaks one by one** from 100 Hz to 1.4 kHz, including the ~25 dB rise"; "F3's +15 at 315 Hz is our second resonance at 322 Hz against their 357, B1's known F3 fault"; chim and wall "change nothing here" ("their resonances lie above 1.4 kHz"; wall "within 2 dB") (reed_to_room/README.md "The measured transfer").
+- verdict: verified, Bb1 from 100 Hz to 1.4 kHz (the band table is quantified to the 1 kHz third-octave band; 1.1-1.4 kHz rests on the peak-for-peak plot `reed_to_room.png`, not committed); F3 only from ~400 Hz up (below 200 Hz the measured curve "likely the chamber's limit"; +15 dB at 315 Hz). **Above 1.4 kHz the path is unmeasured.**
+- why: n/a.
+- retry only if: a measured transfer above 1.4 kHz is found (none in the cache).
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_to_room/README.md](../../../reports/woodwind/bassoon/reed_to_room/README.md); [reports/woodwind/bassoon/reed_to_room/summary.json](../../../reports/woodwind/bassoon/reed_to_room/summary.json); [scripts/woodwind/bassoon_reed_to_room.py](../../../scripts/woodwind/bassoon_reed_to_room.py); [scripts/woodwind/digitize_grothe_2019.py](../../../scripts/woodwind/digitize_grothe_2019.py); commit 8f33af7
+
+### B-027 The input impedance to 2.5 kHz (Grothe 2014 Fig. 2.14)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the bore over-rings above 1 kHz (too little wall loss up there).
+- family: the passive path (wall loss)
+- depth: passive
+- method: engine impedance (pulse-driven, no reed) vs TMM (agree within 0.3 dB per band) vs Grothe's measured, re the first peak.
+- result: "Bb1: ours / measured | +3.4 / +4.9 | +0.7 / +5.7"; "F3: ours / measured | -10.9 / -8.2 | -12.3 / -8.3" (1-1.5 / 1.5-2.5 kHz). "The wall loss above the fitted range is not too small: the bore doesn't over-ring up there" (reed_to_room/README.md "The input impedance to 2.5 kHz").
+- verdict: verified (ours rings less than measured above 1 kHz, Bb1 and F3 only)
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_to_room/README.md](../../../reports/woodwind/bassoon/reed_to_room/README.md)
+
+### B-028 The reed pressure and sound against Grothe 2014 Fig. 5.17
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: our reed pressure is brighter than an artificially blown bassoon's.
+- family: the passive path; reed closing
+- depth: lumped reed
+- method: Fig. 5.17 digitized (`digitize_grothe_2014.py` -> `grothe_2014_fig5_17_spectra.csv`; grey levels read as linear, provisional: the colorbar is not in the drawing stream); `bassoon_reed_to_room.py g517` on 20 notes x pp/mf/ff; harmonics 1-10.
+- result: ours minus his, medians: "pp | -1.0 | -6.0 | -11.2 | +4.6 | -2.9 | -5.4"; "mf | -1.0 | -5.4 | -11.8 | +4.4 | -1.4 | -6.6"; "ff | -1.0 | -2.8 | -5.4 | +3.1 | -1.8 | -2.9" (reed < 0.5 / 0.5-1 / > 1 kHz, sound same). "**Our reed pressure is as dark as or darker than the measured one** through harmonic 10 (0.6 kHz on Bb1 to 1.75 kHz on F3)"; "Our radiated sound is no brighter than his artificially blown bassoons'" (reed_to_room/README.md "The reed pressure and the sound").
+- verdict: verified (to harmonic 10 only; a moderate dynamic; grey-level scale provisional)
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_to_room/README.md](../../../reports/woodwind/bassoon/reed_to_room/README.md); [reports/woodwind/bassoon/reed_to_room/g517.json](../../../reports/woodwind/bassoon/reed_to_room/g517.json)
+
+### B-029 Ours against the players (TinySOL), per band
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: (measure) where and how much ours exceeds the players, and whether it follows the dynamic.
+- family: measure/tool; the passive path
+- depth: lumped reed
+- method: `bassoon_reed_to_room.py split` -> `split.json`, harmonics' power per band re 50-500 Hz.
+- result: "Bb1 ff | -3.7 | +1.5 | +9.1 | +13.1"; "C2 mf / ff | -0.2 / -0.3 | +21.3 / +5.8 | +10.9 / +4.7 | +15.3 / +4.2"; "E2 pp / ff | -1.2 / -6.3 | +13.4 / +7.8 | +29.1 / +9.1 | +28.1 / +10.3"; "F3 mf | -1.1 | +8.4 | +7.1 | +20.1" (0.5-1 / 1-1.4 / 1.4-2 / 2-4 kHz). "From pp to ff, TinySOL gains 8-16 dB at 1-1.4 kHz; ours gains 1-6"; "**The real players' bassoons are darker than Grothe's artificially blown ones, and ours is an artificially blown one**" (reed_to_room/README.md "Against the players").
+- verdict: verified (as a measure); the conclusion "the pipe is linear ... brightness that follows the dynamic must come from the source" is an inference
+- why: the path is linear and dynamic-independent.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_to_room/README.md](../../../reports/woodwind/bassoon/reed_to_room/README.md); [reports/woodwind/bassoon/reed_to_room/split.json](../../../reports/woodwind/bassoon/reed_to_room/split.json)
+
+### B-030 Decision 12 (a): the recordings' microphone (directivity)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: TinySOL's single microphone is a loose bar; direction could explain the tilt.
+- family: the passive path (directivity)
+- depth: passive
+- method: Grothe & Kob 2019 `bassoon_53.mat` (F3, valve-driven, 2 m, 5 deg sphere, harmonics 176-2096 Hz); `scripts/woodwind/bassoon_directivity.py measured` / `model` (ours: monopoles on the unfolded bore via `simulate(sources=True)`).
+- result: "a microphone's direction moves a bassoon's 1-2 kHz bands, re its 50-500 Hz, by about +-3 dB in the directions a recording would use (5-95 %: an 8 dB span). It can't explain the dynamic's tilt"; ours: "Our abeam listener sits on the dark side at 1-2 kHz (-4 to -6 dB re the sphere's mean)"; caveats: "the valve's output is ~10 dB down by 1.5 kHz and ~25 dB by 2 kHz", "one fingering (F3...)", "no player" (directivity/README.md).
+- verdict: verified (bounded: F3, to 2.1 kHz)
+- why: a fixed microphone adds the same offset at pp and ff.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/directivity/README.md](../../../reports/woodwind/bassoon/directivity/README.md); [reports/woodwind/bassoon/directivity/measured.json](../../../reports/woodwind/bassoon/directivity/measured.json), model.json; [scripts/woodwind/bassoon_directivity.py](../../../scripts/woodwind/bassoon_directivity.py); commit 54e6b05
+
+### B-031 Decision 12 (b): a bassoonist on Grothe's bassoon (DAGA 2021 Fig. 3)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the same bassoon our pipe and reed match, played by a person, is darker.
+- family: the passive path; measure/tool
+- depth: measure/tool
+- method: `digitize_grothe_2021.py` -> `data/datasheets/grothe_2021_fig3.csv` (380 partials on k x 58.01 Hz within 0.3 c); `bassoon_reed_to_room.py daga` -> `daga.json`.
+- result: "DAGA 2021 bassoonist (room) | -1.0 | -20.0 | -27.5 | -31.9 | -49.2 | -54.3"; "**ours ff** | -4.5 | -14.0 | **-11.4** | **-14.6** | -31.0 | -38.1"; "ours ff - DAGA | -3.5 | +6.0 | +16.1 | +17.3 | +18.2 | +16.2" (0.5-1k / 1-1.4k / 1.4-2k / 2-4k / 4-6k / 6-10k). "**Grothe's own bassoon, played by a person, is as dark as the recordings.** The DAGA bassoonist lies on Iowa's mf within 2.2 dB in every band but 1-1.4 kHz (6.8 dB darker)"; "Every reference we match is an artificial mouth ... Every human-played reference is darker" (reed_to_room/README.md "A bassoonist on Grothe's bassoon").
+- verdict: verified (one note, Bb1; dynamic not stated; in a room, the room's tilt small)
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_to_room/README.md](../../../reports/woodwind/bassoon/reed_to_room/README.md); [reports/woodwind/bassoon/reed_to_room/daga.json](../../../reports/woodwind/bassoon/reed_to_room/daga.json); [scripts/woodwind/digitize_grothe_2021.py](../../../scripts/woodwind/digitize_grothe_2021.py)
+
+### B-032 Decision 12 (c): the human lip's damping on all 60 notes
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: Grothe's glycerin lip has 5-11 x less damping than a human lip (Gazengel 2007 Table 1); a human lip's damping darkens the tone and makes brightness follow the dynamic.
+- family: lip damping / lip tissue
+- depth: lumped reed
+- method: `scripts/woodwind/bassoon_lip_probe.py` -> `probe.json`, `probe_run.txt` (533 s); 60 notes; reed Q replaced: q1.5, q0.65, g_x5, g_x11.
+- result: "base | 44/60 | 13 | ... | +2.4 | +6.0 / +16.2 / +17.3"; "q1.5 | 44/60 | 16 | ... | +2.1 | +4.7 / +14.9 / +15.6"; "q0.65 | 41/60 | 24 | ... | +2.3 | +4.9 / +11.4 / +14.1"; "g_x11 | 42/60 | 15 | ... | +2.3 | +4.1 / +14.3 / +15.1" (whole, low-note median abs c, ..., pp->ff 1-1.4k (TinySOL +13.3), Bb1 ff - DAGA). "The most a human lip's damping does: 1-5 dB darker at 1-4 kHz, at the cost of whole notes (44 -> 41) and the low notes' pitch (median |c| 13 -> 24) at Q 0.65. The pp -> ff growth stays at ~2 dB" (lip/README.md).
+- verdict: falsified ("It is not the missing mechanism")
+- why: "The damping is linear in the reed's motion, and our reed beats at every dynamic, so its corners don't change with the breath."
+- retry only if: the reed stops beating at pp (then damping might shape a non-beating pp); the report's open items are the lips' places, the crow, the lip's stiffness pinching the blade.
+- invalidated later?: no. Near-repeat of B-018 (it cites lead 3).
+- links: [reports/woodwind/bassoon/lip/README.md](../../../reports/woodwind/bassoon/lip/README.md); [reports/woodwind/bassoon/lip/probe.json](../../../reports/woodwind/bassoon/lip/probe.json); [scripts/woodwind/bassoon_lip_probe.py](../../../scripts/woodwind/bassoon_lip_probe.py); commit 54e6b05
+
+### B-033 Decision 13 (b): the crow (our reed alone against a player's cane reed)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the reed alone under a human lip on cane (in vivo) shows a darker source than ours.
+- family: stiffness, material, cane; lip damping; reed volume
+- depth: lumped reed (reed alone, channel, no bocal / tube)
+- method: the user's capture of "Beginning Bassoon Basics: Embouchure" (YouTube WCgUjBlSzFU); `scripts/woodwind/bassoon_crow.py video` / `ours` / `sweep`; Grothe's lip 1-6 N, breaths 1.5-8 kPa, with / without the lump; lipped resonance lowered (700-1800 Hz) and Q 1.5.
+- result: hers: "too tight | 906 / 828 | 861 / 1608 | 2520 / 2188 | -3.2 / -1.8 | -4.6 / -6.0"; "good crow (five takes) | 190-417 | 770-782 (one 1468) | 1667-1848 | -1.6..-3.2 | -7.0..-7.9". Ours: "**With the lump (main): a single tone at 840-990 Hz** ... That is the video's 'too tight' tone (830-906 Hz)"; "**Without the lump: 1.0-1.3 kHz** ... The real reed's pitch supports Grothe's volume (B3, decision 8 (b1))"; "**The crow's pitch is set mostly by the reed's volume and channel**, not by the lip"; the crow regime "appears with the resonance at 1.1-1.4 kHz, a loose lip (2 N) and low breath (2.5 kPa)" (crow/README.md).
+- verdict: verified (as far as one phone recording allows): no darker source; supports the lump
+- why: "Cane and the human lip don't visibly darken the reed's own buzz."
+- retry only if: better recordings (the IDRS crows of Ewell's reeds, unfetched).
+- invalidated later?: no. Caveats: "One player and one reed ... the shares are within several dB".
+- links: [reports/woodwind/bassoon/crow/README.md](../../../reports/woodwind/bassoon/crow/README.md); [reports/woodwind/bassoon/crow/video.json](../../../reports/woodwind/bassoon/crow/video.json), ours.json, sweep.json; [scripts/woodwind/bassoon_crow.py](../../../scripts/woodwind/bassoon_crow.py)
+
+### B-034 The player's waver on the crow (`reed_track`)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the oboe player's muscle fluctuation, scaled, gives the crow's human irregularity.
+- family: breath, vocal tract, player loops
+- depth: lumped reed (reed alone)
+- method: `bassoon_reed.simulate(reed_track=)` (new, default off); `bassoon_crow.py waver` / `human`; heard by the user.
+- result: "Her slow waver is 3 x their wander, her tremor 10 x their tremor ... The fast flicker stays 3-6 x short at any muscle scale, and ten times the breath turbulence (0.003 -> 0.03) barely moves it." The user: hers "fluctuate enormously", ours "sounds like a waveform from a synthesizer"; the human takes "sound much more natural"; most crow-like `ours_human_b_grothe_3N_2.5kPa_w3_tr10_turb10` and `ours_human_d_fr1100_2N_2.5kPa_w3_tr10_turb10` (crow/README.md "The player's waver").
+- verdict: adopted (heard) as an option for later; not a default
+- why: the fast flicker is "the crow's own, a reed less periodic than ours".
+- retry only if: n/a (kept in the back pocket for the bassoon and oboe).
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/crow/README.md](../../../reports/woodwind/bassoon/crow/README.md); [reports/woodwind/bassoon/crow/waver.json](../../../reports/woodwind/bassoon/crow/waver.json), human_seed1.json
+
+### B-035 The pp regime: ramp
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: a falling breath reveals a quiet non-beating state.
+- family: breath; reed closing
+- depth: lumped reed
+- method: `scripts/woodwind/bassoon_pp_regime.py ramp` -> `ramp_pp.json` (20 notes, ~4 min; tongued at mf, breath falls to 0 over 6 s).
+- result: "At Bn1's pp breath (1.4-2.2 kPa) every note beats: closed 7-24 % of the cycle, -5 to -13 dB re ff"; "On 13 notes, the last window before silence (0.87-1.47 kPa) doesn't shut ... The hold test shows it is the note dying, not a state" (pp_regime/README.md "ramp").
+- verdict: falsified (no state)
+- why: inverse onset.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/pp_regime/README.md](../../../reports/woodwind/bassoon/pp_regime/README.md); [reports/woodwind/bassoon/pp_regime/ramp_pp.json](../../../reports/woodwind/bassoon/pp_regime/ramp_pp.json); commit 54e6b05
+
+### B-036 The pp regime: hold (228 runs)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: held at 1.0-1.5 x the ramp's lowest breath ('fall' or 'attack'), a quiet state exists.
+- family: breath; reed closing
+- depth: lumped reed
+- method: `bassoon_pp_regime.py hold` -> `hold_pp.json` (~20 min).
+- result: "reed shut | 3-20 % of the cycle (median 5 %); 18 of 19 notes"; "level re ff | -6.4 to -15.5 dB, median -8.4 | -12.5 to -20.5"; "> 1 kHz | -8.9 to -20.0 dB, median -15.1 | -17 to -32"; "Hysteresis: a tongued attack needs a median 1.32 kPa, a fall holds to 1.13"; "F3 alone holds a non-beating state (S/S0 >= 0.1): -12.0 dB re ff" (pp_regime/README.md "hold").
+- verdict: falsified (no quiet non-beating state except F3)
+- why: "The swing at the lowest held breath is already 1.3-1.9 x the mouth pressure; a step lower is silence."
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/pp_regime/hold_pp.json](../../../reports/woodwind/bassoon/pp_regime/hold_pp.json)
+
+### B-037 The pp regime: onset with eight reed / flow variants
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the opening law, damping, lump, recovery or flow parameter change the onset's kind.
+- family: the flow law; the reed's own loss; reed volume; reed closing
+- depth: lumped reed
+- method: `bassoon_pp_regime.py onset` -> `onset.json` (C2, F2, A#2, D3).
+- result: "base (Grothe's gamma 3/2) | 1.46 / 1.78 / 1.00 / 1.31"; "gamma 1 | 1.53 / 1.42 / 1.09 / 1.29"; "gamma 2.5 | 1.75 / 1.89 / 1.27 / 1.41"; "damping x 2 (Q / 2) | 1.21 / 1.52 / 0.96 / 1.32"; "no lump | 1.64 / 1.65 / - / 1.51"; "recovery (C_P 0.8 past the 15.4 mm^2 tip) | 1.70 / 1.72 / 1.04 / 1.33"; "flow parameter 0.8 | 1.45 / 1.59 / 1.06 / 1.24"; "1.2 | 1.74 / 1.77 / 1.36 / 1.46" (swing / pm near the fold). "The opening law, the damping, the lump, the recovery and the flow parameter move where the note dies, not how it is born" (pp_regime/README.md "onset").
+- verdict: falsified
+- why: "It is the cone with the flow law (Dalmont, Gilbert & Kergomard 2000)".
+- retry only if: n/a (later explained by reader D's hb: any quasi-static reed starts the tallest peak first).
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/pp_regime/onset.json](../../../reports/woodwind/bassoon/pp_regime/onset.json)
+
+### B-038 Decision 14 (a): the tube's half (DGK's criterion, rise, seeded holds, near-massless reed)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: if the real tube's Y2/Y1 says direct where ours says inverse, the fault is B1's tube.
+- family: the passive path; tuning / design
+- depth: harmonic balance (second order) + lumped reed
+- method: `scripts/woodwind/bassoon_onset_dgk.py` -> `dgk.json` (13 s); second peak moved to Petersen's inharmonicity; `bassoon_pp_regime.py rise` / `seed` (held from rest at 1.0-1.3 x the criterion's threshold, 4 s; `seed.json`, `seed_quasistatic.json`); a near-massless reed (f 4 kHz, Q 1, no pumping, its volume as a lump).
+- result: "kappa < 0 (direct) on 18 of 20 notes (-0.6 to -10.7); F3 0.06"; with Petersen's inharmonicity "keeps kappa negative but on E3 (0.43)"; rise: "born at 1.76-2.37 kPa, 10-30 % over the criterion's threshold, jumping to a swing of 0.6-1.6 pm and beating within ~35 Pa"; seed: A#2 near-massless "1.00 x: **a small non-beating state** (swing 0.20 pm, S/S0 0.50-0.72); 1.05 x beating"; "No note holds a small oscillation over more than a sliver (< 5 % of the breath)" (pp_regime/README.md "The tube's half").
+- verdict: inconclusive ("the second-order criterion can't judge the tube")
+- why: "The criterion's second-order truncation misses it (the bassoon's higher harmonics)."
+- retry only if: "the full harmonic balance or a modal time-domain model with his peaks (2-3 h); its prior is low" (later done as reader D's hb).
+- invalidated later?: superseded by reader D's harmonic balance (hb/README.md), outside this slice.
+- links: [reports/woodwind/bassoon/pp_regime/README.md](../../../reports/woodwind/bassoon/pp_regime/README.md); [reports/woodwind/bassoon/pp_regime/dgk.json](../../../reports/woodwind/bassoon/pp_regime/dgk.json), rise.json, seed.json; [scripts/woodwind/bassoon_onset_dgk.py](../../../scripts/woodwind/bassoon_onset_dgk.py)
+
+### B-039 The player's waver on the instrument (the user's question)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: "Does the instability of a real human have anything to do with this?" A moving player holds an inverse branch's quiet end.
+- family: breath, vocal tract, player loops
+- depth: lumped reed
+- method: `bassoon_pp_regime.py human` -> `human.json` (80 runs); the crow's most crow-like waver; heard (`listen/{G2,C3,F3}_{pp,mf}_{steady,human}.wav`).
+- result: "**The waver doesn't make a quiet pp.** The reed shuts as often (closed 7-24 % ...), the level moves <= 1.1 dB (one note 2.7) and the energy above 1 / 2 kHz <= 1.5 / 2.7 dB"; "Whole notes held at pp: steady 15 of 20, with the waver 17. At mf: 15 -> 14" (pp_regime/README.md "The player's waver"). The user: "much more natural, although it's pretty out of control" (BASSOON_PLAN.md Status); fuller: "much more natural, although it's pretty out of control at the moment ... probably integrate it down the line, and perhaps put it in the oboe as well" (REED_LAB_HANDOFF.md "Kept in the back pocket").
+- verdict: falsified (for pp) / kept for later by ear
+- why: "Where two regimes compete, the player's motion picks one."
+- retry only if: as a naturalness layer once a pp exists.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/pp_regime/human.json](../../../reports/woodwind/bassoon/pp_regime/human.json); [reports/woodwind/bassoon/pp_regime/README.md](../../../reports/woodwind/bassoon/pp_regime/README.md)
+
+### B-040 Reed lab Step 1 (a): a nearly-shut operating point
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: put at a real reed's operating point (static opening 0.2-0.45 S0 via pM per note), the bassoon holds its register (unlike the oboe's E4-A5).
+- family: embouchure (opening); reed closing
+- depth: lumped reed
+- method: `scripts/woodwind/bassoon_reed_lab.py slit` -> `slit.json`; `BassoonReed.operating_point()`; 60 notes.
+- result: "ns 0.2 / 0.3 / 0.45 | 21 / 32 / 37 | 0.24 / 0.20 / 0.17 | -9.7 / -8.0 / -7.4 | +14.2..+16.0 / +16.2..+17.4" (whole / pp shut / pp re ff / > 1, > 2 kHz re TinySOL); "the reed still beats (shut 17-24 %), no darker, and the register goes" (reed_lab/README.md "Step 1 (a)").
+- verdict: falsified ("it **can't hold** the state, as the oboe couldn't")
+- why: static lips move along a line that leaves the dark window (later REED_LAB_DESIGN.md 0.1).
+- retry only if: a reed whose fast stiffness differs from its slow (the design's finding).
+- invalidated later?: no. Near-repeat of the oboe's R2 nearly-shut points (known).
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md); [reports/woodwind/bassoon/reed_lab/slit.json](../../../reports/woodwind/bassoon/reed_lab/slit.json); [scripts/woodwind/bassoon_reed_lab.py](../../../scripts/woodwind/bassoon_reed_lab.py); commit b30ad00
+
+### B-041 Reed lab Step 1 (a): the viscous slit (Poiseuille in series with Bernoulli)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: a viscous drop 12 mu l w^2 q / S^3 (the oboe's `vs`) changes the flow law's curvature near closure and gives a never-shut pp.
+- family: the flow law, film, leak, Bernoulli
+- depth: lumped reed
+- method: `BassoonReed.slit_l_m` (off: bit for bit), `slit_share` (blades feel 0.5 of the drop), `slit_w_m` 14 mm; l 0.5-4 mm; share 0 / 0.5 / 1; with ns 0.2-0.45.
+- result: "**slit 1 mm (`vs1`)** | **50** | **0.00** | **-10.1** | **+8.2 / +3.8** | **0.00** | **12.0**"; "slit 4 mm | 35 | 0.00 | -27 (2 whole at pp)"; "slit 1 mm, share 0 / 1 | 26 / 42 | - / 0.11 | - / -6.9"; "ns 0.2 + slit 1 mm | 19 | 0.00 | -18.2 | -6.8 / -8.8". `vs1`: "never shut at pp and mf, 3 dB quieter, the energy above 2 kHz within 4 dB of TinySOL (today +20), 1-1.4 kHz growing 9 dB from pp to ff (today 2.5, TinySOL ~13)"; "**Its mechanism is the share** ... The slit works by holding the blades open as they near closure, a force growing as 1 / S^3" (reed_lab/README.md "Step 1 (a)").
+- verdict: falsified by Grothe's static data (B-042); not adopted, left off
+- why: the force on the blades holds them 4.2 x more open than his measured area.
+- retry only if: a distributed slit where the viscous pressure acts through the gap field (no share to set): later tried as the shell's film (B-074).
+- invalidated later?: yes, by B-042.
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md) "Step 1 (a)"; [tutti/woodwind/bassoon_reed.py](../../../tutti/woodwind/bassoon_reed.py) (`slit_l_m`)
+
+### B-042 The static check against Grothe's own reed (Fig. 4.16 flow)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: (check) do the slit variants respect the measured static flow and area of the same reed?
+- family: the flow law, film, leak, Bernoulli
+- depth: lumped reed (static)
+- method: Grothe 2014 Fig. 4.16 (a) digitized (`digitize_grothe_2014.py` -> `data/datasheets/grothe_2014_fig4_16_flow.csv`, 26 points) against his Fig. 4.15 fit (S_inf 6.90 mm^2, pM 8.66 kPa, kappa 1.48); `bassoon_reed_lab.py flow` -> `flow.json`.
+- result: "Bernoulli (today) | 15.5 | 0.86 / 0.53 / 0 / 0 | 1.00"; "+ a linear leak (his p. 81), fitted above pM | 9.0"; "slit 1 mm, share 0.5 (`vs1`) | 24.2 | 1.38 / 1.75 / 0 / 0 | **4.22**"; "every slit ... | 18.5-77.7 | | 1.00-8.52". "**Every slit fits the measured flow worse than Bernoulli** ... (1.10 against 0.26 mm^2 ...)". The data show "the flow doesn't stop where the visible slit shuts ... near closure it exceeds it by an area of up to ~0.2 mm^2 (0.03 S_inf, at 7.7-8.8 kPa), and ~0.06 mm^2 still passes at 1.2 pM ... The fall from saturation to closure is ~15 % gentler than Bernoulli's (-50 against -58 ml/s per kPa ...)" (reed_lab/README.md "The static check").
+- verdict: verified (falsifies `vs1`; finds the side-gap flow)
+- why: his p. 81: "lateral gaps at the sides of the reed blades, which are not detectable in the front view".
+- retry only if: n/a.
+- invalidated later?: no. Note: Fig. 4.16 is the reed under his artificial lip (deep_reed/README.md correction).
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md); [reports/woodwind/bassoon/reed_lab/flow.json](../../../reports/woodwind/bassoon/reed_lab/flow.json); [data/datasheets/grothe_2014_fig4_16_flow.csv](../../../data/datasheets/grothe_2014_fig4_16_flow.csv)
+
+### B-043 Reed lab Step 1 (b): the lipped resonance lowered on the instrument
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the crow's placement of a human lipped reed's resonance (1.1-1.4 kHz, Gazengel's added mass) moves the pp on the tube.
+- family: lip damping / lip tissue (mass)
+- depth: lumped reed
+- method: `bassoon_reed_lab.py lip` -> `lip.json`, 60 notes, Q kept.
+- result: "today (Fig. 4: ~1.8 kHz) | 44 | 12.9 | 0.13 | -6.9 | +15.0 / +20.2 | 2.5"; "1.4 kHz, Q kept | 45 | 14.7 | 0.13 | -7.0 | +14.6 / +19.8 | 2.3"; "1.1 kHz, Q kept | 40 | 15.1 | 0.13 | -7.0 | +13.8 / +19.2 | 2.2". "**Nothing moves** (<= 1.3 dB anywhere); 1.1 kHz costs 4 whole notes" (reed_lab/README.md "Step 1 (b)").
+- verdict: falsified
+- why: n/a.
+- retry only if: record gives none.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_lab/lip.json](../../../reports/woodwind/bassoon/reed_lab/lip.json)
+
+### B-044 Ewell & Williams 2002 digitized (cane reeds' thickness maps)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: (data) the blade's real geometry, for the lab.
+- family: stiffness, material, cane, scrape; measure/tool
+- depth: measure/tool
+- method: `scripts/woodwind/digitize_ewell_2002.py` -> `data/datasheets/ewell_2002_{reeds,tables}.csv` (the user's PDF).
+- result: "centre 0.23 mm at 1 mm from the tip, 0.53-0.59 at the heart (6-8 mm), ~0.7 from 10 mm; **the edges 0.43-0.68 of the centre over the first 4 mm (bending stiffness ~ t^3: 0.08-0.31, the corners 3-12x softer)**"; "The two darkest-rated reeds (#35, #45) have the thinnest corners re the centre and the most open tips ... (n = 8, one player: suggestive)" (REED_LAB_HANDOFF.md "Materials"). Units inferred as 0.01 mm; the method article unfetched.
+- verdict: verified (as data; units and column places provisional)
+- why: n/a.
+- retry only if: Ewell & Goranson 2000 fetched (the columns' places).
+- invalidated later?: no.
+- links: [docs/woodwind/REED_LAB_HANDOFF.md](../../../docs/woodwind/REED_LAB_HANDOFF.md) "Materials"; [data/datasheets/ewell_2002_tables.csv](../../../data/datasheets/ewell_2002_tables.csv); [scripts/woodwind/digitize_ewell_2002.py](../../../scripts/woodwind/digitize_ewell_2002.py)
+
+### B-045 Design 0.1: the plain reed's map (gamma_m x zeta)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: a memoryless reed has a real pp somewhere in (gamma_m, zeta); static lips can or can't reach it.
+- family: embouchure; the flow law
+- depth: lumped reed
+- method: `bassoon_reed_dyn.py map` (156 notes, 7 min), six notes at pp; `params`.
+- result: "**A real pp's level and darkness exist in a plain reed**, at gamma_m near 0.35 and zeta 0.3-0.6 x today's. E2 at zeta x 0.4: +9 c, shut 7 %, -16.2 dB (TinySOL -14.2), above 1 kHz -0.6 dB and above 2 kHz +5.0 dB re TinySOL"; "**The window is narrow.** No cell holds more than 4 of 6"; "**Static lips can't get there.** Closing the lips lowers S0 and pM together ... zeta falls only as the root of the height while gamma_m rises" (REED_LAB_DESIGN.md 0.1).
+- verdict: verified (in model); not a usable setting
+- why: S0 and pM both go with the slit height.
+- retry only if: a route to small zeta at moderate gamma_m (the corners' pressure, design 1.3, never run).
+- invalidated later?: no.
+- links: [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md) 0.1; [reports/woodwind/bassoon/reed_lab/dyn_map.json](../../../reports/woodwind/bassoon/reed_lab/dyn_map.json); [scripts/woodwind/bassoon_reed_dyn.py](../../../scripts/woodwind/bassoon_reed_dyn.py)
+
+### B-046 Design 0.2: the two-rate reed
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: Grothe's static law kept, a relaxing (Zener) branch making the reed (1+a) x stiffer for motion faster than tau holds the register nearly shut.
+- family: lag, two-rate, viscoelastic response
+- depth: lumped reed (two-rate)
+- method: `bassoon_reed_dyn.py two` (patched copy of `simulate`, `check` max |diff| 0); a, tau, opening swept; 6 notes then 20 x pp/mf/ff.
+- result: six notes: "**a 4, tau 0.5 ms, opening 0.2 / 0.15 / 0.12** | **5 / 6 / 5** | 0.13 / 0.16 / 0.20 | -17.3 / -18.5 / -19.2"; "a 6 / 8 at opening 0.15 | 0 / 0 (silent)"; "tau 1 / 2 / 50 ms | 1 / 0 / 0 (silent)". 20 notes: "**opening 0.15** | **19 / 17 / 13** | 17 / 26 / 34 | 0.15 / 0.16 / 0.18 | **-17.8** / -12.3 / -7.2 | **+2.1** / -3.8 / -4.0 | +7.1 / +0.9 / -0.3". "**The relaxation has to sit in the band.** At tau 0.5 ms the corner is 320 Hz"; "**It is a ridge**: a 3-5, tau 0.3-0.7 ms, opening 0.12-0.2"; "**It still shuts**, 10-21 %"; "**Its own ff is 7 dB under main's**"; "a and tau are `design: swept`" (REED_LAB_DESIGN.md 0.2).
+- verdict: not adopted (later rejected by ear as "struggling", B-053)
+- why: soft for the fundamental, stiff for the harmonics.
+- retry only if: a physical source gives the ratio (V8 failed on the shell, B-069).
+- invalidated later?: no.
+- links: [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md) 0.2; [reports/woodwind/bassoon/reed_lab/dyn_two.json](../../../reports/woodwind/bassoon/reed_lab/dyn_two.json); reed_lab/README.md "The design's checks"
+
+### B-047 Design 0.3 / 0.3b: the mass on the slit's height (`h1`), alone and with the two-rate reed
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: Grothe's corner-inward closing (S ~ h^1.5) makes the height the moving thing; the area lands with no slope.
+- family: reed closing / contact / seam / slit geometry; lag, two-rate
+- depth: lumped reed (two-rate)
+- method: `bassoon_reed_dyn.py two --variants h1 ...` (6 notes, then 20 x 3).
+- result: "h1 (today's lips) | 5 / 5 / 5 | 0.15 | -7.2 | +11.9 / +22.0" ("**Alone it changes nothing**"); 20 notes: "**a 2, opening 0.2** | **20 (15)** | 17 (13) | 12 (8) | 0.14 | **-16.2** / -10.6 / -6.2 | **-0.3 / +0.2**"; "a 2, opening 0.3 | 13 (8) | ... | **0.00** | -16.2 / -9.3 / -5.2 | -10.4 / -28.9"; "With pp at opening 0.2, mf at 0.25 and ff at a 1 and 0.45: 52 of 60 whole notes (today 44) and 13.4 dB from pp to ff"; "Within 50 c: 15 / 13 / 8 at opening 0.2 against today's 12 / 11 / 12" (REED_LAB_DESIGN.md 0.3, 0.3b).
+- verdict: not adopted (the basis of the heard first-order reed)
+- why: with it the two-rate reed needs half the ratio (a 2).
+- retry only if: as part of a sourced two-rate reed.
+- invalidated later?: no.
+- links: [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md) 0.3-0.3b; [reports/woodwind/bassoon/reed_lab/dyn_two.json](../../../reports/woodwind/bassoon/reed_lab/dyn_two.json)
+
+### B-048 Design 0.4: a strip across the tip
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: a strip of blade across the tip (Ewell's thin edges) closes from the corners and leaves Grothe's residual.
+- family: reed closing / contact / seam / slit geometry
+- depth: lumped reed (static strip)
+- method: `bassoon_reed_dyn.py strip` (instant); Ewell's profiles.
+- result: "uniform (1, 1) | 0.00 (centre) | 0.040 | 0.034 | 1.00"; "Ewell mean (0.73, 0.59) | 0.58 | 0.019 | 0.016 | 1.00"; "**But it is the wrong reduced model.** It gives kappa 1.00 where he measured 1.48 ... A flat strip is also about 50 x too soft ... **The smallest honest model is a shallow shell, not a strip of beams.**" (REED_LAB_DESIGN.md 0.4).
+- verdict: falsified (as a model)
+- why: the arch carries the load.
+- retry only if: n/a (the shell followed).
+- invalidated later?: no.
+- links: [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md) 0.4
+
+### B-049 Design 0.5: the lips' numbers (Gazengel with Grothe's slit stiffness)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: sourced lips give the two-rate reed's changeover time.
+- family: lip damping / lip tissue; lag, two-rate
+- depth: measure/tool (lumped arithmetic)
+- method: `bassoon_reed_dyn.py lips`.
+- result: "human, small tension | 0.59-0.99 ms | 153-199 Hz | 1.1-1.4 | 0.43-0.66"; "human, medium | 0.53-0.63 ms | 512-559 Hz | 0.5 | 0.12-0.26"; "human, high | 0.30-0.31 ms | 1088-1111 Hz | 0.5 | 0.03-0.07"; "glycerin ... | 0.10-0.31 ms | 208-351 Hz | 1.8-5.2 | 0.29-0.90"; "These are one plate on one lip ... an order of magnitude, not a fit" (REED_LAB_DESIGN.md 0.5).
+- verdict: inconclusive (order of magnitude consistent with 0.3-0.7 ms)
+- why: n/a.
+- retry only if: superseded by V8 on the shell (B-069).
+- invalidated later?: superseded by B-069 (V8 fails).
+- links: [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md) 0.5
+
+### B-050 Design 0.8 / 0.8b: the lip as a damped mass on the bassoon's tube
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the two-rate reed's slow branch as a damped mass with Gazengel's numbers holds the register with a barely-shutting pp.
+- family: lip damping / lip tissue (mass); lag, two-rate
+- depth: lumped reed (two-rate)
+- method: `bassoon_reed_dyn.py two --variants h1_a2_l<Hz>_q<Q>_o0.2 ...` (6 notes, then 20 x 3, 12 min).
+- result: 20 notes: "**damped mass, 500 Hz, Q 0.5** | 17 (13) | 18 (12) | 16 (10) | **0.02** | -18.8 / -12.1 / -7.4 | -18.7 / -20.9"; "damped mass, 300 Hz, Q 1 | 17 (12) | 15 (9) | 13 (8) | 0.06 | -20.4 / -12.9 / -8.2 | -11.4 / -11.5"; "**damped mass, 300 Hz, Q 4** | **7 (3)** | **6 (3)** | **5 (2)** | 0.27"; "eight of the 17 whole pp notes never shut ... 51 of 60 whole notes"; "**It overshoots the darkness**: 11-21 dB under TinySOL above 1 and 2 kHz at pp" (REED_LAB_DESIGN.md 0.8b).
+- verdict: not adopted (later heard: "missing the nasally mids", B-051)
+- why: a non-beating reed loses the mids; an under-damped lip loses the range.
+- retry only if: a reed between the first-order and damped-mass forms (design: "where between them it falls is the lab's to say").
+- invalidated later?: no.
+- links: [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md) 0.8-0.8b; [reports/woodwind/bassoon/reed_lab/dyn_two.json](../../../reports/woodwind/bassoon/reed_lab/dyn_two.json)
+
+### B-051 First take heard (`listen/first_take/`)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the two-rate reeds sound like a bassoon.
+- family: lag, two-rate; lip tissue
+- depth: lumped reed (two-rate)
+- method: four reeds beside TinySOL at -20 LUFS: today's, first-order two-rate, lip as damped mass 300 Hz Q 1 and 500 Hz Q 0.5, lump on.
+- result: "**The user: the tuning and the attacks are what one hears first; the dark reed 'sounds like a bassoon that's missing the nasally mids that the real bassoon has'.**" Screen: "C#3 -76..-149 c on the two-rate reeds, B2 and C3 -51..-196 c at ff" (reed_lab/README.md "For the ear, the first take").
+- verdict: rejected by ear (the dark reed); tuning to fix first
+- why: non-beating = no mids.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md); [reports/woodwind/bassoon/reed_lab/listen/first_take/](../../../reports/woodwind/bassoon/reed_lab/listen/first_take/)
+
+### B-052 The retune (volume lump off) and the attack
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the two-rate reed's lag is the equivalent volume the lump stood in for; taking the lump off retunes it.
+- family: reed volume and channel; lag, two-rate; breath (attack)
+- depth: lumped reed (two-rate)
+- method: `bassoon_reed_dyn.py two`, variants `_v<x>`, `_s<x>_c<ms>`, `_p<x>`; onset `rise_s`.
+- result: lump worth "+16 c at E2 and G2, +48 c at B2, +63 c at C#3 and +82 c at E3"; "**first-order** (pp 0.2, mf 0.25, ff a 1 at 0.45) | **20 (16) / 20 (16) / 19 (16)** | 0.10 | **-15.9 / -9.5 / -1.1** | **-2.6 / -3.7** | -1.0 / +1.2 | +2.9 / +6.8"; "dark (500 Hz, Q 0.5, opening 0.2) | 20 (17) / 20 (15) / 20 (15) | 0.00 (15 notes never) | -20.6 / -11.9 / -7.2 | -23.6 / -34.7"; "The first-order reed: 59 of 60 whole notes (today 44), 48 within 50 c (today 35), pp to ff 14.8 dB"; "Between them the brightness is a cliff"; attack: "today's 0.07 / 0.06 / 0.06 s ... the first-order reed 0.18 s at pp ... the dark reed 0.37 s"; `s0.45_c50` "0.14 s"; "**The attack is 2 x today's, 4 x TinySOL's, and not fixed.**" Measure fault: "the first onset measure took the first passing of -3 dB and read 0.01 s on notes that build for a second ... `rise_s` was corrected" (reed_lab/README.md "The retune and the attack").
+- verdict: verified in model (tuning); the attack open; not adopted
+- why: hypothesis only: lag = equivalent volume ("its order, not a fit").
+- retry only if: n/a.
+- invalidated later?: the uncorrected onset numbers (0.01 s) were superseded within the session.
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md) "The retune and the attack"
+
+### B-053 Second take heard (`listen/`): not adopted
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the retuned two-rate reeds are the bassoon's pp.
+- family: lag, two-rate
+- depth: lumped reed (two-rate)
+- method: `scripts/woodwind/bassoon_reed_dyn_listen.py` -> `listen/`, `listen.json`: tone_*, dynamics_*, walk_pp_* beside TinySOL at -20 LUFS; describe.py "below" on most low notes.
+- result: "today's reed is 'full and gritty and real' but too bright; the two-rate reeds 'sound like they're struggling', and putting one in the bassoon would be a bandaid" (reed_lab/README.md "The magic cushion"). REED_LAB_SUMMARY.md 4: "adopting one would be a bandaid".
+- verdict: rejected by ear (not adopted)
+- why: "They are pinched reeds near their threshold (static opening 0.2, slow onsets, a narrow ridge)."
+- retry only if: n/a; the real target re-read as "today's reed with a cushion under it".
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md); [reports/woodwind/bassoon/reed_lab/listen.json](../../../reports/woodwind/bassoon/reed_lab/listen.json); [docs/woodwind/REED_LAB_SUMMARY.md](../../../docs/woodwind/REED_LAB_SUMMARY.md)
+
+### B-054 The magic cushion: wall, brake, flow floor
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: (the user's call, physics aside) a force that stops the reed touching on today's reed gives the right sound.
+- family: magic forces (wall, cushion)
+- depth: magic
+- method: `bassoon_reed_dyn.py two` variants `w<x>_n<n>` (pressure pM (x S0/S)^n), `b<g>` (damping (0.15 S0/S)^3 on closing), `j<x>` (flow area floor); tighter embouchure `o0.45`; `listen/magic/`, `listen_magic.json`.
+- result: "All three stop the shutting on every note and all three trade the same way (6 notes, pp)"; "**The wall with the tighter embouchure (`o0.45_w0.15_n3`) on the 20 notes at pp: 11 whole, never shut, and on those -16.7 dB re main's ff (TinySOL -16.6), -3.2 / -0.4 dB re TinySOL above 1 / 2 kHz, 10 within 50 c, the reed's pressure 0.64 of the breath (the hand of God's 0.68), onsets as today's (0.03-0.07 s; D2 0.47 s).**"; "**F#2-D3 go to the octave**"; flow floor `j0.2` "7 of 20 at pp". Heard: "**'wall' is pretty close in tone**, 'if we can get it to behave with its attack and pitch'" (reed_lab/README.md "The magic cushion").
+- verdict: adopted (heard) as a target sound only; magic, not in the bassoon
+- why: none claimed ("no source and no mechanism claimed").
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md) "The magic cushion"; [reports/woodwind/bassoon/reed_lab/listen_magic.json](../../../reports/woodwind/bassoon/reed_lab/listen_magic.json); [reports/woodwind/bassoon/reed_lab/listen/magic/](../../../reports/woodwind/bassoon/reed_lab/listen/magic/)
+
+### B-055 The wall, behaving (start fix, overshoot, per-note table)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the wall's faults (click, bright hump, octaves, pitch) are fixable in the check script.
+- family: magic forces; breath (attack); embouchure
+- depth: magic
+- method: variants `i1` (reed starts shut under the tongue), `p<x>` overshoot, `y`, `u`, `r`, `m`, `k1`; per-note tables `WALL_PP`, `WALL_PP_STIFF`, `WALL_MF` in `bassoon_reed_dyn_listen.py`; `listen/wall/`, `listen_wall.json`.
+- result: click: "`bassoon_reed.simulate` starts the reed open and the tongue shuts it at time 0: 25 ms before the release a click at -16 dB re the held note ... `i1` ... falls to -48 dB (G2 pp) ... a fault of the start on every reed, today's included"; "**The octaves are the tube's choice for a reed that never beats.** On F#2-A2 the second peak is ~1.75 x the first and sits on its octave"; table: "today's (`i1`) | pp | 15 (12) | 0.13 | -6.9 (-16.9) | +15.0 / +20.2 | 0.04 (0.08) s"; "`2_wall` | pp | 20 (18) | 0 | -15.6 (-17.3) | +5.5 / +4.7 | 0.05 (0.09) s"; "`3_wall_stiffened` | pp | 20 (17) | 0 | -14.3 (-17.3) | +3.5 / +5.7 | 0.06 (0.18) s"; "the wall | mf | 20 (16) | 0 | -7.8 (-9.1) | +3.2 / +8.5 | 0.04 (0.10) s" (reed_lab/README.md "The wall, behaving"). Heard: "The user heard `listen/wall/` as 'in the ballpark if we can get it behaving a little better'" (reed_lab/README.md "The inverse").
+- verdict: adopted (heard) as a target only ("in the ballpark"); nothing in defaults; start fix not applied to `simulate`
+- why: n/a (magic).
+- retry only if: a physical force of the wall's form (w 0.10-0.15, n 3) is found.
+- invalidated later?: the start-click fault affects every earlier render and attack measure on every reed (not re-done).
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md); [reports/woodwind/bassoon/reed_lab/listen_wall.json](../../../reports/woodwind/bassoon/reed_lab/listen_wall.json); [scripts/woodwind/bassoon_reed_dyn_listen.py](../../../scripts/woodwind/bassoon_reed_dyn_listen.py)
+
+### B-056 The inverse: the force the real pp needs
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the hand of God's motion put into our reed's own equation gives the missing force's form.
+- family: magic forces; the flow law; reed closing
+- depth: magic (inverse on the lumped reed)
+- method: `scripts/woodwind/bassoon_reed_inverse.py` -> `inverse.json`, `inverse_implied.json`, `inverse.png`; F = dp - pM el(S) + (k / w^2)(S'' + g S'); C#2, D2, E2, G2, C#3; DC scan (mean flow x 0.6-1.5, breath x 0.8-2).
+- result: "**The inverse is sound.** On main pp's own signals at FS_SIM it leaves 0.005 pM rms"; "**The DC decides, and Grothe measured it.** TinySOL has no DC ... the wide part of the cycle sits 0.19-0.23 pM more closed than our law"; Grothe 2015's softest mean flows "1.2-1.8 x main pp's"; at flow x 1.5, breath x 0.9: "C#2 | ... | 0.43 / **0.87** / ... | 0.165 | 0.22, 0.76 | +915 Pa"; "E2 | ... | 0.13 / **0.63** ... | 0.159 | 0.22, 0.75 | +790 Pa"; "G2 | ... 0.41 / **0.88** ... | 0.175 | 0.25, 0.67 | +430 Pa"; "C#3 | ... 0.61 / **0.78** ... | 0.132 | 0.21, 0.77 | +753 Pa"; "**Not a loss.** The work F does per cycle is -0.01 to -0.03 pM S0"; "The squeeze film's Reynolds pressure at a 1 mm strip is 10-50 x weaker than its fit asks"; "**The static data on the bare reed don't allow it** ... the real pp needs 0.20-0.53 mm^2 and 0.08-0.13 pM (2-15 x the area, 4 x the push at least)" (reed_lab/README.md "The inverse").
+- verdict: verified (in model: the needed force is wall-shaped, conservative, the magic wall's size)
+- why: set by where the cycle turns (~0.2 S0 at 0.67-0.77 pM).
+- retry only if: n/a.
+- invalidated later?: no. Caveat: "the estimates borrow main pp's phases, so terms in S' and S'' are weakly constrained".
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md) "The inverse"; [reports/woodwind/bassoon/reed_lab/inverse.json](../../../reports/woodwind/bassoon/reed_lab/inverse.json); [scripts/woodwind/bassoon_reed_inverse.py](../../../scripts/woodwind/bassoon_reed_inverse.py); commit bd9ef6f
+
+### B-057 Grothe's lipped static curves (Fig. 4.22) and his ~1 kPa hysteresis
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the lipped reed's measured curves supply the wall.
+- family: embouchure; reed closing / contact
+- depth: lumped reed (static)
+- method: Fig. 4.22 (a), (c) digitized (`digitize_grothe_2014.py` -> `data/datasheets/grothe_2014_fig4_22_lipped_flow.csv`; 11 lip forces 1.0-5.9 N, falling branch only); his full model reproduces it "to 3-12 ml/s rms".
+- result: "**The falling branch does not supply the wall.** ... the static push that takes is 0.016-0.031 pM at 0.75 pM (0.03-0.05 at 0.8), against the 0.08-0.13 pM the real pp needs"; "**The rising branch is the wall's size.** Grothe p. 85 ... 'approximately 1 kPa' ... 'possibly due to friction between the lateral contact areas of the reed blades'": rising branch gives "670 / 655 / 574 / 663 Pa" at C#2 / E2 / G2 / C#3 against needed "915 / 539", "790 / 470", "430 / 163", "753 / 471" Pa (flow x 1.5 / x 1.3) (reed_lab/README.md "The lipped reed's static curves and its hysteresis").
+- verdict: verified (falling branch: no; the hysteresis is the right size)
+- why: n/a.
+- retry only if: whether the hysteresis acts at 70-140 Hz (friction: yes; viscoelastic: perhaps not) and its opening half (the report's open question).
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md); [data/datasheets/grothe_2014_fig4_22_lipped_flow.csv](../../../data/datasheets/grothe_2014_fig4_22_lipped_flow.csv)
+
+### B-058 Grothe's residual flow (Eq. 4.29) on the instrument
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: the lipped reed's residual flow once closed (q_res = 1.138e-9 dp + 2.89e-6 m^3/s) softens the pp.
+- family: the flow law, film, leak
+- depth: lumped reed
+- method: `BassoonReed.leak_scale` (off; test `test_residual_flow_is_grothes`); `bassoon_reed_lab.py leak --variants leak1 leak0.5 leak2` (180 runs, 268 s).
+- result: "today | 44 | 0.13 | -6.9 (-16.9) | +15.0 / +20.2 | 1.55"; "**leak x 1 (Grothe)** | **45** | 0.13 | **-7.5** (-17.1) | +15.1 / **+18.9** | 1.43"; "leak x 2 | 43 | 0.12 | -7.7 | +14.5 / +18.1 | 1.34". "a small step the right way ... and no lever: the reed still shuts 13 % of the cycle" (reed_lab/README.md "Grothe's residual flow on the instrument").
+- verdict: falsified (as a lever)
+- why: n/a.
+- retry only if: record gives none.
+- invalidated later?: no. The shell version is B-073 (lateral gaps, fitted).
+- links: [reports/woodwind/bassoon/reed_lab/leak.json](../../../reports/woodwind/bassoon/reed_lab/leak.json); [tutti/woodwind/bassoon_reed.py](../../../tutti/woodwind/bassoon_reed.py) (`leak_scale`)
+
+### B-059 Grothe's hysteresis built as friction (variants x, H, X, L)
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: Coulomb friction at the blades' lateral contacts (size D / 2 el(S) + a spring), D = 1 kPa, is the wall.
+- family: reed closing / contact / seam (friction); magic forces
+- depth: lumped reed
+- method: `bassoon_reed_dyn.py fric` (static: closes "993-1001 Pa later" rising than falling at pM 3, 6, 10 kPa); `two --dyns pp` 20 notes, 240 runs, 340 s.
+- result: "the wall as heard (`o0.45_w0.15_n3`, one setting) | 11 | **0** | 0.70 | -16.6 (-16.6) | +0.4 / +1.5"; "**D = 1 kPa (Grothe)** (`x1`) | 10 (9 silent) | 0.15 | 1.30 | -8.3 | +13.3 / +16.4"; "the wall's embouchure (`o0.45_x1`) | 19 | 0.15 | 1.37 | -8.6 (-17.3) | +13.1 / +16.6"; "D = 2 kPa ... | 1, 1 (18 silent)". "**Friction is not the wall.** It does push the closing reed open by the right amount, but it holds the shut reed shut just as hard ... It is a loss ... so it raises the threshold" (reed_lab/README.md "The hysteresis as friction").
+- verdict: falsified
+- why: friction is dissipative; the inverse's force is conservative.
+- retry only if: "if it is viscoelastic it is the two-rate reed, heard as 'struggling'" (same section).
+- invalidated later?: no. The design had predicted it (REED_LAB_DESIGN.md 1.5: "it would raise the threshold and make the onset more abrupt"). Reader D's H1 (hysteresis on the seam) repeats the idea at shell depth.
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md); [scripts/woodwind/bassoon_reed_dyn.py](../../../scripts/woodwind/bassoon_reed_dyn.py); commit bd9ef6f
+
+### B-060 D1: the blade as a shell, fitted to Grothe's reed
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: one blade as an orthotropic shallow (Marguerre) shell with Ewell's thickness field, fitted to two of Grothe's numbers, is a usable reed model.
+- family: stiffness, material, cane, scrape; reed closing
+- depth: shell (deep) reed
+- method: `tutti/woodwind/depth/reed_shell.py` (Morley bending, six-node membrane, arch coupling); tests vs Leissa, Timoshenko, rigid rotations (`tests/woodwind/test_bassoon_reed_shell.py`); `scripts/woodwind/bassoon_reed_shell.py d1` (~8 min) -> `d1.json`; E along and thickness scale fitted to 1306 Hz and gamma S0 / pM = 1.31 mm^2/kPa; loss factor to Qr 4.3.
+- result: "rails free in plane ... | 1.07 / 0.27 GPa | 1.52 (0.33 / 0.64 / 0.90 / 1.05 mm) | 0.23 | 68.5 mm^2"; "rails held in plane | 0.14 / 0.04 GPa | 1.92 | 0.23 | 50.2"; "**Sr is 2.6 x Grothe's (outside his x 2).** ... Open"; "Holding the rails in plane changes the modulus 8 x" (deep_reed/README.md "D1").
+- verdict: inconclusive (fit converged; Sr fails V5; targets later found mixed)
+- why: n/a.
+- retry only if: the clamp and outline of Grothe's reed are known (not printed).
+- invalidated later?: yes in part: "D1-D2's targets were the lipped reed" (deep_reed/README.md "A correction", 2026-12-08): 1306 Hz / Qr 4.3 are the free blades, the 1.31 mm^2/kPa compliance the lipped reed.
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "D1"; [tutti/woodwind/depth/reed_shell.py](../../../tutti/woodwind/depth/reed_shell.py); [scripts/woodwind/bassoon_reed_shell.py](../../../scripts/woodwind/bassoon_reed_shell.py); [reports/woodwind/bassoon/deep_reed/d1.json](../../../reports/woodwind/bassoon/deep_reed/d1.json); commit 1c12be9
+
+### B-061 D2: the shell's closing with contact
+- date: 2026-12-07   instrument: bassoon
+- hypothesis: with contact (active set on the mid-plane) the shell closes from the corners inward and bends the law toward Grothe's gamma 1.47.
+- family: reed closing / contact / seam / slit geometry
+- depth: shell (deep) reed (static)
+- method: `bassoon_reed_shell.py d2` (~1 min) -> `d2.json`; uniform pressure.
+- result: "Grothe (Fig. 4.13 model (c)) | 8.44 mm^2 / 9.5 kPa / 1.47 | 3.78 / 1.94 / 0.56 mm^2"; "rails free (any ratio 0.05-1) | 8.52 / 7.06-7.16 / 1.18-1.20 | 3.21 / 0.83-0.89 / 0.03-0.06"; "rails held | 8.57 / 8.12 / **1.43** | 3.22 / 1.17 / 0.18". "**The slit closes from the corners inward**, as Grothe saw (Fig. 4.12), and nothing imposes it"; "V1's pass (pM within 5 %) is missed by 15 % at best" (deep_reed/README.md "D2").
+- verdict: verified (corner-inward closing emerges); V1 failed
+- why: the arch's geometry.
+- retry only if: n/a.
+- invalidated later?: compared a bare (unlipped) shell with the lipped law (correction 2026-12-08); "rails held in plane" later judged "absurd" (overnight table: bare mode 3922 Hz, F(0.25 mm) 501 N), so gamma 1.43 rests on a boundary later rejected.
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "D2"; [reports/woodwind/bassoon/deep_reed/d2.json](../../../reports/woodwind/bassoon/deep_reed/d2.json)
+
+### B-062 The correction: D1-D2's targets were the lipped reed (and new digitizations)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (check) which of Grothe's numbers are the bare reed and which the lipped.
+- family: measure/tool
+- depth: measure/tool
+- method: thesis re-read; Figs. 4.12, 4.19, 4.20, 4.21 digitized (`digitize_grothe_2014.py fig4_12 fig4_19 fig4_20 fig4_21`).
+- result: "Grothe's Fig. 4.13-4.16 law and Table 3.2's compliance are the reed under his artificial lip; the bare reed (Fig. 4.19 (b) at F = 0) opens h0 1.37-1.41 mm (S ~12.5 mm^2), and Table 3.2's 1306 Hz / Qr 4.3 are the free blades on the impedance head"; "The reed is a Selmer Premium Plastic 270M ... its thickness profile unknown" (deep_reed/README.md "A correction").
+- verdict: verified (a correction of the targets)
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: it qualifies B-003 (the lumped reed's "Grothe reed" is the lipped law) and B-060/B-061.
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "A correction"; commit 16c7e85
+
+### B-063 V3: both blades under Grothe's lip (`reed_shell.Pair`)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the two blades (sym + anti) under a cushion lip reproduce his lip rig (Fig. 4.19) at five lip places from one fit.
+- family: embouchure (force, place); reed closing
+- depth: shell (deep) reed (static)
+- method: `bassoon_reed_shell.py rig2` / `lipped` -> `rig2.json`, `lipped.json`; lip a cylinder (6.5 mm) over a Winkler cushion k_f, displacement-controlled.
+- result: "**cushion k_f 1e8 Pa/m, Selmer outline, ratio 0.25 (E 1.94 GPa, scale 1.07)** | (slip) | **2.0 / 2.5 / 3.0 / 3.8 / 4.6** | **0.04-0.11 / 0.08-0.13** | **3.6 / 5.1 / 7.3**" against measured "1.8 / 2.5 / 3.0 / 3.8 / 4.7" and "4.1 / 5.1 / 7.4"; "the seams must slip (tied seams are 5 x too stiff)" (deep_reed/README.md "V3").
+- verdict: verified (V3 (a) passes)
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no; later re-passed at k_f 1e9 with the seam (B-067).
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "V3"; [reports/woodwind/bassoon/deep_reed/rig2.json](../../../reports/woodwind/bassoon/deep_reed/rig2.json), lipped.json; commit 16c7e85
+
+### B-064 V1 under the lip and V4 fail; the levers inside the shell
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the lip-fitted shell reproduces Grothe's lipped law (Fig. 4.20) and lipped resonance (Grothe 2012 Fig. 4).
+- family: stiffness, material; reed closing; embouchure
+- depth: shell (deep) reed
+- method: `bassoon_reed_shell.py lipped`; levers: cross-wise modulus, G, cushion k_f 1e8-1e9, thicker tip, a seal, a rail spring.
+- result: pM "2.28 (4.62)", "4.20 (6.87)", "6.16 (8.82)", "7.93 (10.87)" at h_inf 0.3 / 0.6 / 0.9 / 1.2 mm (ours (Grothe)); "pM's slope on h_inf is right (6.3 against his 6.95 kPa/mm); **his ~2 kPa offset is missing**"; "**The ratio pM(0.9 mm) / the lip's initial slit stiffness is 1.2-1.55 for every lever tried, Grothe 2.36**"; "**V4 fails the same way**: the lipped resonance ... is 1.43-1.46 kHz ... Grothe 2012 Fig. 4 1.79-1.84 kHz" (deep_reed/README.md "V3", the V1 table).
+- verdict: falsified (V1, V4 fail)
+- why: "the fitted shell is ~1.5-2 x too compliant under pressure".
+- retry only if: superseded by the seam band (B-067).
+- invalidated later?: superseded by B-066/B-067.
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md)
+
+### B-065 D3 first pass: the shell on the tube
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the rig-fitted shell plays the tube without slamming.
+- family: reed closing; stiffness
+- depth: shell (deep) reed
+- method: `tutti/woodwind/depth/shell_reed.py` (Pair linearised under the lip, 24 modes + static shapes, 38 dofs, contact penalty on the tip row, Newmark average acceleration at 96 kHz) patched into `simulate` by `scripts/woodwind/bassoon_shell_play.py` (~18 s a note); shell pumping 1.55 cm^3, no lump.
+- result: "**20 pp notes: 5 whole (A#1, B1, C2, D#2, F2; D#2 54 c flat), 6 in other regimes ... 9 silent (G#2-F3 but C#3).** The sounding ones never shut ... but are loud (re main's ff -4 to -11 dB ...) and bright (A#1, D#2: > 1 / > 2 kHz +13-16 / +17 dB re TinySOL)"; "The silent ones are blown shut statically ... That is V1's pM shortfall, heard" (deep_reed/README.md "D3, first pass").
+- verdict: superseded (invalidated by the reduction bug; rerun)
+- why: V1's pM shortfall.
+- retry only if: n/a.
+- invalidated later?: **yes**: "These runs lacked the static shapes: the reduction's orthonormalisation dropped them, fixed in 9062681. Rerun (rig2_fixred in play.json): 5 / 20 whole, 8 silent, the sounding ones shut 10-47 % of the time, > 1 / 2 kHz +13.0 / +16.6 dB re TinySOL" (same section). The rerun itself is a tip-row contact grid that was not rerun with `quasi_static_hz` ("today's shell's D3 grid may carry it too; not rerun").
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "D3, first pass"; [reports/woodwind/bassoon/deep_reed/play.json](../../../reports/woodwind/bassoon/deep_reed/play.json); [tutti/woodwind/depth/shell_reed.py](../../../tutti/woodwind/depth/shell_reed.py); [scripts/woodwind/bassoon_shell_play.py](../../../scripts/woodwind/bassoon_shell_play.py); commit 16c7e85, fix 9062681
+
+### B-066 Overnight: what the shell was missing under pressure (the levers that failed)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the missing ~2 kPa is the reed's stiffening as the lip closes the slit (Grothe's c0 = kappa S_inf / pM halves from h 1.2 to 0.3 mm), and some shell change gives it.
+- family: reed closing / contact / seam; stiffness
+- depth: shell (deep) reed (static)
+- method: `scripts/woodwind/bassoon_reed_seam.py` -> `seam.json`; ideas: large deflection (`Pair.solve(large=True)`), the decomposition, tied antisymmetric seams, rails held / clamped, a rocking seam, Tables 4.1-4.2 vs Fig. 4.20 (idea 5).
+- result: target c0 "**0.79 / 1.16 / 1.35 / 1.47 mm^2/kPa at h_inf 0.3 / 0.6 / 0.9 / 1.2 mm**"; "today's shell ... | ~1.7 flat"; "large deflection ... | 1.76-1.83 (linear 1.66-1.71) | softens: falsified"; "the antisymmetric seams tied | 1.58 / 1.69 | no help"; "the rails held in plane | the bare mode 3922 Hz, F(0.25 mm) 501 N | absurd"; "the rails clamped ... | 0.79-0.80 / 0.96 / 1.27, flat ... | the right size when tight, but at every h"; "a rocking seam ... | needs a seam 2.5-4 mm wide | falsified"; "Tables 4.1-4.2 vs Fig. 4.20 ... | the same reed state; the target stands". "the stiffening is mechanical (Grothe 2012 has no flow), so the gap's air (idea 2) is not it" (deep_reed/README.md "Overnight", "Ideas tried").
+- verdict: falsified (each lever) / verified (target re-read)
+- why: the stiffening must engage with the lip.
+- retry only if: not tried: thickness profile (idea 1), gap's air (idea 2), rate-dependent modulus (idea 4).
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "Overnight"; [scripts/woodwind/bassoon_reed_seam.py](../../../scripts/woodwind/bassoon_reed_seam.py); [reports/woodwind/bassoon/deep_reed/seam.json](../../../reports/woodwind/bassoon/deep_reed/seam.json); commits 9062681, c2825c4
+
+### B-067 The seam band (V1, V3, Fig. 4.12, V4 nearly)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the blades meeting the rail over a narrow band (inner face rising at slope s over width e) gives the stiffening as the contact spreads in.
+- family: reed closing / contact / seam / slit geometry
+- depth: shell (deep) reed (static, then dynamic)
+- method: `reed_shell.Blade.seam_m / seam_slope / seam_power`, `Shell.seam_rows`, `band_contact`; `bassoon_reed_seam.py screen` / `full 0.45 0.09 --refit` (E along 1.671 GPa, thickness x 1.139, k_f 1e9).
+- result: screen "0.45 / 0.09: c0 0.81 / 1.10 / 1.48 / 1.52"; refitted pM "4.32 (4.11 / 5.08)", "6.34 (6.20 / 7.11)", "8.49 (8.28 / 9.14)", "10.18 (10.37 / 11.18)"; "**V1 passes** on the decreasing branch (within 5 %)"; Fig. 4.12 width "11.9 / 12.6 / ... / 13.5 mm (Grothe 11.4 / 12.1 / ... / 13.5)"; "**V3 passes at k_f 1e9**"; "Off: kappa at 0.6 (1.30), the lip's dF/dp (43-59, low edge of 60-100)"; "**V4 nearly** ... +12 / +9 / -1 / -7 / -9 / -9 / -8 / -4 / +2 %"; "e and s are **unsourced geometry** (provisional: fitted by sweep against several of Grothe's checks; no measurement of a bassoon reed's seam is known to us)" (deep_reed/README.md "The seam band").
+- verdict: verified against the rig (V1, V3, Fig. 4.12; V4 within 12 %); geometry unsourced; not a default (deep scripts only)
+- why: pinned rails at a loose embouchure, clamped at a tight one.
+- retry only if: a measured seam geometry (none known).
+- invalidated later?: no. Open: V4's resonance keeps rising where Grothe's plateaus ("something there adds mass or a different measure ... Open").
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "The seam band"; [tutti/woodwind/depth/reed_shell.py](../../../tutti/woodwind/depth/reed_shell.py); [reports/woodwind/bassoon/deep_reed/seam.json](../../../reports/woodwind/bassoon/deep_reed/seam.json); commit 9062681
+
+### B-068 The contact chatter fault and `ShellReed.quasi_static_hz`
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (bug) the band contacts flip on Newmark's undamped ringing of modes far above Nyquist.
+- family: measure/tool (numerics)
+- depth: shell (deep) reed
+- method: penalty 1e5 / 1e6 / 1e7; modes above 20 kHz held quasi-static (`--qs-hz 2e4`).
+- result: "at the penalty 1e6 N/m 7-20 band vertices changed state every step (1e5: 0.4), and the penalty's damping then ate the note (the rig's pp: 12 / 20 whole at 1e5, 0 / 20 sounding at 1e6)"; with qs "churn 0.1-0.4 a step at any penalty ... E2 / G2 / C3 pp level -17.2 / -20.6 / -21.05 dB at 1e6, -17.4 / -20.7 / -21.07 at 1e7"; "The penalty 1e5 was also 14 % soft on the seam's static clamp"; "**Every band contact run before this (the rf45_09 grid below, the seam45_09 grid) chattered**; the converged runs are rig_qs and player_qs. (The tip row's contact rides the same stepping: today's shell's D3 grid may carry it too; not rerun.)" (deep_reed/README.md "The contact on the tube").
+- verdict: verified (a numerical fix); `quasi_static_hz` is not `ShellReed`'s default (None in `shell_reed.py`), passed by `--qs-hz`
+- why: Newmark's average acceleration has spectral radius 1 at Nyquist.
+- retry only if: n/a.
+- invalidated later?: it **invalidates** the rf45_09 and seam45_09 grids; the rf45_09 numbers are still quoted ("12 / 20 pp whole, V9 +1.1 / +0.3 dB; the same picture").
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md); [tutti/woodwind/depth/shell_reed.py](../../../tutti/woodwind/depth/shell_reed.py); commit ebe9708
+
+### B-069 V8: the player's lips as bodies on the shell
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (the design's rank-1 hypothesis, its sinking rung) a player's two human lips (Gazengel) make the bassoon reed 2-3 x stiffer fast than slow over 300-1000 Hz; the rig's glycerin lip doesn't.
+- family: lip damping / lip tissue (mass); lag, two-rate
+- depth: shell (deep) reed (frequency domain)
+- method: `ShellReed.lip_body`; `scripts/woodwind/bassoon_reed_player.py v8` (~1.5 min) -> `player.json`.
+- result: "one, rigid (the rig's model) | 0.95-0.97 | 0.85-0.90 | 0.51-0.58"; "two, human small (ff's) | 1.33-1.42 | 1.19-1.25 | 0.83-0.96"; "two, human medium / high (mf's / pp's) | 0.97-1.04 | 0.92-1.02 | 0.67-0.86" (slow / fast at 300 Hz / 500 Hz / 1 kHz). "**V8 fails**: no sourced lip makes the reed 1.5 x stiffer for fast motion than for slow ... A body behind the cushion only softens the slow response (its spring in series) ... The two-rate reed has no physical source in the shell"; "Two lips make the reed ~20 % stiffer than one at the same slit and raise its resonance ~60-80 Hz" (deep_reed/README.md "V8").
+- verdict: falsified
+- why: the lip body's spring sits in series behind the cushion.
+- retry only if: a lip model other than a lumped body behind a cushion (e.g. the plan's 3D soft-tissue lip, tier 1 "ideas"); record gives none for the lumped body.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "V8"; [scripts/woodwind/bassoon_reed_player.py](../../../scripts/woodwind/bassoon_reed_player.py); [reports/woodwind/bassoon/deep_reed/player.json](../../../reports/woodwind/bassoon/deep_reed/player.json); commit c2825c4
+
+### B-070 The seam on the tube (rig lip, player, lip place 7 / 12 mm); V9, V6
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the rig-validated seam shell plays a real pp on the tube.
+- family: reed closing / seam; embouchure (two lips, seal, place)
+- depth: shell (deep) reed
+- method: `bassoon_shell_play.py run --dyns pp mf ff gsoft gloud --tag rig_qs --k-lip 1e9 --seam 0.45 0.09 1 --refit 1.671 1.1392 --k-contact 1e6 --qs-hz 2e4` (~15 min); player: `--two-lips --body "human auto" --seal`; `--x-lip 7` / 12. V9 = Grothe 2015's softest / loudest settings; V6 = G2 edges vs Ishibashi.
+- result: "seam, rig lip (rig_qs) | 12 / 20 | 10 | 7 | -5.4 | +12.8 / +17.6 | 0.00-0.02"; "seam, player ... (player_qs) | 10 | 12 | 14 | -7.4 | +15.0 / +19.3 | 0.00-0.03"; "at 7 mm (player_qs_x7) | 9 | | 8 | -5.5 | +11.9 / +12.5 | 0.00"; "at 12 mm | 10 | | 15 | -7.2 | +15.6 / +19.9"; "**V9 passes.** At Grothe's softest settings our reed pressure is +1.6 dB (median; -2.6..+3.5) of his artificial mouth's, at his loudest +0.1 dB (-2.3..+2.8), every note; the mean flow 0.65 of his"; "**The seam no longer slams**: the shut share is 0.00-0.03 at pp ... (its minimum 0.01-0.07 of today's S0), as the real one does"; V6: "the player's 0.44 / 0.42 / 0.19 and 0.25 / 0.18 / 0.18: **the player's edges are Ishibashi's at both ends**"; "**pp is still 10 dB too near ff and ~15 dB too bright above 1 kHz**"; "The tuning is off (C2 / E2 +30-40 c, E3 -70..-130 c, F3 +50-80 c at pp)" (deep_reed/README.md "The seam on the tube").
+- verdict: verified (V9 vs Grothe's artificial mouth; V6) / falsified for the pp
+- why: the human pp is played at the artificial mouth's softest settings, which the reed reproduces.
+- retry only if: a mechanism outside the replicated rig (the user's call: B-072, then reader D's H-items).
+- invalidated later?: no (these are the converged qs runs).
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "The seam on the tube"; [reports/woodwind/bassoon/deep_reed/play.json](../../../reports/woodwind/bassoon/deep_reed/play.json); [scripts/woodwind/bassoon_shell_play.py](../../../scripts/woodwind/bassoon_shell_play.py); commit ebe9708
+
+### B-071 Where the pp gap is (not) made (seam opening vs Ishibashi; the range set inside)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (diagnosis) the seam's remaining pp excess is the reed's motion, the path, or the dynamic range inside the reed.
+- family: reed closing; the passive path; measure/tool
+- depth: shell (deep) reed
+- method: seam opening / probe pressure vs Ishibashi Fig. 12 at C2 / E2; level and reed-pressure ranges.
+- result: "the seam's opening at C2 +4.5 / +7.9 / +9.6 dB at 1-2 kHz pp / mf / ff (today's reed +10 / +16 / +19), E2 within -9..+7 dB everywhere; the probe pressure darker than his at every band and dynamic"; "The radiated excess above 1 kHz is the same for today's reed, the old shell and the seam (+13 dB at pp)"; "**But the excess depends on the dynamic**: +12.8 dB at pp, +4.5 at ff (rig_qs), so a linear path from the reed to the room can't hold all of it; ~8 dB of it is the real pp being darker against its own ff than ours"; "**The range is set inside**: pp - ff of the reed pressure's rms -5.6..-5.8 dB (median), the radiated level -5.4..-7.4 dB; TinySOL -17.3" (deep_reed/README.md "Where the pp gap is (not) made"). The README calls Ishibashi's reference "Ishibashi & Idogawa's player"; it is artificially blown (silicone-rubber lips; ishibashi_1985.provenance.yaml).
+- verdict: verified (in model; against an artificial-mouth reference, see section 6)
+- why: n/a.
+- retry only if: n/a.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md); commit 1ba12c6
+
+### B-072 The shell's onset sweeps: inverse at every embouchure
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: some embouchure (pp's lip, ff's loosest lip, the player's two lips) gives the seam shell a direct onset.
+- family: embouchure; reed closing
+- depth: shell (deep) reed
+- method: `scripts/woodwind/bassoon_shell_onset.py --jobs 14` (~6 min) -> `onset.json`; each breath a run from rest; 0.2 kPa then 0.02 kPa steps at E2 / A#1.
+- result: "At A#1 / E2 / G2 / C3 every note jumps from silence to pr_rms / pm 1.0-1.7 with the opening falling to 0.00-0.09 of its rest each cycle, within one 0.2 kPa step; in 0.02 kPa steps at E2 (0.82-0.98 kPa) and A#1 (1.22-1.38) there is no small-amplitude state ... (E2 sounds at 0.94 and not at 0.98: the bistable band of an inverse Hopf)"; "The same at the loosest lip ... and under the player's two lips"; "Grothe's artificial mouth at its softest in-tune settings sits at the same place: his pr_rms / pm 1.0-1.3 ... **The rig can't play a non-beating pp either, and our reed replicates the rig.** The human pp is outside what was replicated" (deep_reed/README.md "The onset is inverse").
+- verdict: falsified (no direct onset)
+- why: (later, reader D's hb: the higher resonances reach threshold first for any quasi-static reed).
+- retry only if: the reed's response becomes frequency-dependent (reader D).
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md); [reports/woodwind/bassoon/deep_reed/onset.json](../../../reports/woodwind/bassoon/deep_reed/onset.json); [scripts/woodwind/bassoon_shell_onset.py](../../../scripts/woodwind/bassoon_shell_onset.py); commit 1ba12c6
+
+### B-073 V2: the lipped flows (Fig. 4.22) and the lateral gaps' flow (`side_leak`)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the shell with Bernoulli through the tip reproduces Grothe's lipped flows; the excess near closure (lateral gaps) as a fitted flow area changes the onset.
+- family: the flow law, film, leak, Bernoulli
+- depth: shell (deep) reed
+- method: `bassoon_reed_seam.py v2` -> `seam.json`; `ShellReed.side_leak` (a S / (S + c), off by default); on the tube `--leak 0.453 0.128` (onset.json "rig_leak").
+- result: "today's shell (k_f 1e8) | ... | 39-75 (12-97)"; "the seam | 0.408 / 0.415, 0.182 / 0.160, 0.059 / 0.052 | 12-31 (3-40)"; "Grothe's own model ... | | 3-12"; "from ~0.6 pM the measured flow is 2-5 x ours (curve 1 at 8.9 kPa: 90 against 32 ml/s ...)"; "Fitted as a S / (S + c): **a 0.453 mm^2, c 0.128 mm^2** (provisional: fitted to Fig. 4.22), the rms 27.7 -> 12.6 ml/s"; on the tube "**the onset stays inverse** (A#1 / E2 / G2 / C3 jump to pr_rms / pm 1.1-1.5 at threshold)" (deep_reed/README.md "V2").
+- verdict: falsified (as a pp lever); V2 improved but not passed (the design's pass: rms under 9 ml/s)
+- why: "The flow near closure is not what makes a quiet pp."
+- retry only if: record gives the deep-reed candidates (a) the flow law beyond the lateral leak (head loss, recovery), (b) vocal tract, (c) cane, (d) the passive path's dynamic-independent part.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "V2"; [reports/woodwind/bassoon/deep_reed/seam.json](../../../reports/woodwind/bassoon/deep_reed/seam.json), onset.json; commit accc25d
+
+### B-074 The gap's viscous film on the shell (`ShellReed.film_rows`) (overlap with reader D)
+- date: 2026-12-08 (afternoon, committed in e762b42, after this slice's end)   instrument: bassoon
+- hypothesis: the slit's viscous film at pp openings (Grothe 2014 pp. 72-81: Poiseuille below ~0.3 mm), resolved over the tip rows with its pressure on the inner faces, changes the onset (the human README's "untried, sourced" lever).
+- family: the flow law, film, leak, Bernoulli
+- depth: shell (deep) reed
+- method: `bassoon_human_loop.py` reeds `film_mu{1,10,100,1000}` and `_nosq` (`film_rows` 4, `film_mu_x`); onset tables `reports/woodwind/bassoon/film/onset_film_mu*.txt`, logs `log_film_mu*.txt` (A#1, E2, G2, D3, F3 at pm 1.0-1.8 kPa).
+- result: "The real viscosity (`film_mu1`): the reed stops shutting (open_min 0.04-0.11) but the onset still jumps and the low notes stay +11..+18 dB too bright. Exaggerated (x10-1000) the shell's film is numerically unstable (NaN, swings of 38-4947 pm: `film/onset_film_mu*.txt`); the sweep was stopped. Not pursued: a static change (../hb/README.md section 2)" (overbite/README.md "The gap's viscous film"). onset_film_mu1.txt: e.g. "E2 pp ... 1.20 ... note +22 | 0.00 0.08 | 1.12 | -20.6 ... +11.2 +14.1"; "A#1 ... 1.40 ... note +2 | 0.00 0.06 | 0.99 | -25.2 ... +14.2 +17.1". `log_film_mu100_nosq.txt` and `onset_film_mu100_nosq.txt` are empty files (0 bytes).
+- verdict: falsified at real viscosity (onset still jumps); inconclusive for exaggerated viscosity (numerical failure, not physics)
+- why: hb/README.md section 2: "With a quasi-static reed the first resonance to go unstable is the tallest peak, whatever the static law" (reader D).
+- retry only if: the film's numerics are stabilised and a reed with a frequency-dependent response is in place (reader D's conditions); (proposed) the x10-1000 sweep was never a valid test.
+- invalidated later?: n/a. It contradicts CLAUDE.md's "the untried sourced lever is the slit's viscous film" (section 6).
+- links: [reports/woodwind/bassoon/overbite/README.md](../../../reports/woodwind/bassoon/overbite/README.md); [reports/woodwind/bassoon/film/onset_film_mu1.txt](../../../reports/woodwind/bassoon/film/onset_film_mu1.txt); [scripts/woodwind/bassoon_human_loop.py](../../../scripts/woodwind/bassoon_human_loop.py); [tutti/woodwind/depth/shell_reed.py](../../../tutti/woodwind/depth/shell_reed.py); commit e762b42
+
+### B-075 The overbite and the lips' corners squeezing the sides (overlap with reader D)
+- date: 2026-12-08 (afternoon, e762b42)   instrument: bassoon
+- hypothesis: the user's questions: an upper lip offset (overbite) or the mouth's corners squeezing the rails give the pp.
+- family: embouchure (overbite, two lips, corners' pressure)
+- depth: shell (deep) reed
+- method: `bassoon_shell_play.overbite_lips` / `overbite_at_h`; `scripts/woodwind/bassoon_overbite_statics.py E2 <ob> 0.25,0.5,1.0` -> `statics_E2_ob*.txt`; tube E2 via `bassoon_human_loop.py tract --reed ob0s50`; `scripts/woodwind/bassoon_side_squeeze.py E2 match large`.
+- result: overbite: "rig (one lip) | 3.87 | 4.25 | 1.22"; "0 | 2.6+0.3 / 2.0+0.8 / 1.4+1.4 | 5.00-5.25 | 1.20-1.28"; "8, 12 | as the rig | 4.25-4.50 | 1.24-1.34"; on the tube "a note at 1.2 / 1.8 kPa, swing 1.54-1.57 pm, +14-16 dB over TinySOL's brightness above 1 kHz: as the rig". Side squeeze: "0-8 N a side moves the slit's 10 % closing from 4.0 to 4.5-5.0 kPa, and the lip must press 4.1 -> 15.3 N to keep the slit ... No pp lever" (overbite/README.md). Offsets and shares provisional.
+- verdict: falsified
+- why: static-law changes (hb/README.md section 2).
+- retry only if: record gives none.
+- invalidated later?: n/a.
+- links: [reports/woodwind/bassoon/overbite/README.md](../../../reports/woodwind/bassoon/overbite/README.md); [scripts/woodwind/bassoon_overbite_statics.py](../../../scripts/woodwind/bassoon_overbite_statics.py); [scripts/woodwind/bassoon_side_squeeze.py](../../../scripts/woodwind/bassoon_side_squeeze.py)
+
+---
+
+### B-101 H0: the human target (four sets, per note, pp / mf / ff)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: a per-note target from several human sets, with their levels checked as playable ranges, says what a human pp is (level, darkness, growth) so every later item can be judged on it.
+- family: measure/tool (target); the passive path (radiation cancels in a difference on one note)
+- depth: measure/tool
+- method: `scripts/woodwind/bassoon_human.py target` (~1 min; `reports/woodwind/bassoon/human/target.json`, `h0_target.txt`). TinySOL, Iowa (M. Wharton, Fox 601, anechoic), RWC (Heckel), Philharmonia; first register Bb1-F3 (20 notes). Sustain rms level re the same set's ff of the same note; band tilt (`bassoon_reed_to_room.band_tilt`, harmonics at 1-1.4 / 2-4 kHz re < 500 Hz) and its growth pp -> ff; energy above 1 / 2 kHz (`bassoon_pp_probe.hf_measures`) re TinySOL's same note and dynamic. Every segment's pitch checked. Levels validity checked by noise floors per dynamic. Ours: today's default reed and the seam (`rig_qs`).
+- result (human/README.md "H0. The human target", h0_target.txt): pp re ff TinySOL -17.3 [-18.9, -16.6], Iowa -12.9, RWC -11.1, Philharmonia -6.5; humans' median **-12.0 (-6.5..-17.3)**; ours default -5.8 [-7.0, -5.2], seam -7.2 [-8.0, -6.1]. 1-1.4 kHz growth pp -> ff: TinySOL +12.2 [+7.6, +15.4], Iowa +13.9, RWC +17.3, Philharmonia +10.3; humans **+13.1 (+10.3..+17.3)**; ours +2.4 / +0.7. 2-4 kHz growth humans +16.3 (+11.4..+19.1); ours +4.8 / -1.1. pp > 1 kHz re TinySOL's pp: humans -0.3 (-7.3..0); ours +9.5 / +9.3. pp > 2 kHz: humans +0.7; ours +17.1 / +19.5. ff > 1 kHz re TinySOL's ff: humans -2.3 (-4.6..+2.3); ours +2.4 / +2.4. Notes whole at pp and ff: TinySOL 18, Iowa 19, RWC 20, Philharmonia 18; default 9, seam 6. The reed pressure's own pp re ff: default -5.4, seam -5.7 (35 mm); humans "unknown (no source)". **The target stated**: "pp -11 to -17 dB re ff ... the 1-1.4 kHz band growing +10 to +17 dB ... the pp as dark as TinySOL's within ~5 dB above 1 and 2 kHz"; "Our ff is already in the humans' band ... The fault is the pp alone: ours is a quieter ff, as bright as ff."
+- verdict: verified (as a target: four independent recordings; TinySOL / Iowa levels shown not normalized)
+- why: noise floors equal across dynamics (TinySOL pp -69 / mf -67 / ff -64 dBFS; Iowa -70.5 / -68.6 / -71.0) so the levels are as played; Philharmonia "yes, probably" (floors -52.9 / -52.7 / -51.4, MP3 64 kbit/s); RWC "uncertain by ~5 dB" (digital-silence gate; a fixed gate with F raised ~5 dB would make pp re ff ~-6).
+- retry only if: a new set (e.g. a measured in-reed pp) or the upper register is needed; record gives none otherwise. (proposed) re-run when a set is added, or with the band tilt on the 1.4-2 / 2-4 kHz bands the later live ear uses.
+- invalidated later?: no. Extended to B4 in db2330c (B-140), "the summary (H0's table) is over the first register as before and unchanged".
+- links: [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) (H0), [reports/woodwind/bassoon/human/h0_target.txt](../../../reports/woodwind/bassoon/human/h0_target.txt), [reports/woodwind/bassoon/human/target.json](../../../reports/woodwind/bassoon/human/target.json), [scripts/woodwind/bassoon_human.py](../../../scripts/woodwind/bassoon_human.py); commit 9e4b85b
+
+### B-102 H0: the human's internal pp - ff (literature search)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: a source gives a human's in-reed (mouthpiece) pp - ff, to set against our reed pressure's 5.4-5.7 dB.
+- family: measure/tool (target); breath, vocal tract, player loops
+- depth: measure/tool
+- method: read Fuks & Sundberg 1996 / 1999, Fuks 1998 (thesis), Ishibashi & Idogawa 1985 (page images).
+- result (human/README.md "The human's internal range"): "**No source gives it.**" Fuks & Sundberg tabulate only mouth pressures; "Bn1's breath pp -> ff is x 1.9 at Bb1 (1.3 -> 2.5 kPa) and x 1.7 at F3 (2.2 -> 3.7 kPa): **the human makes 11-17 dB radiated from the same x 1.7-1.9 in breath on which our reed makes 6-7.**" Fuks 1998: "at a constant embouchure, more pressure gives a softer tone" (qualitative). Ishibashi & Idogawa: artificial mouth loud / soft changed the bocal-entrance pressure "by only 3-5 dB"; rest openings 1.1-1.2 mm loud, 0.8 mm soft. "every internal number we have is a rig's ... and every human number is radiated."
+- verdict: inconclusive (no source)
+- why: no measured human in-reed pressure at pp exists in the sources gathered.
+- retry only if: a measured pressure inside a player's reed at pp and ff is found (record: "That would need a measured human pp (a pressure in a player's reed at pp), which H0 found no source for").
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) ("The human's internal range"); commit 9e4b85b
+
+### B-103 H1: playing on the hysteresis (diminuendo on the seam)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: an inverse onset is bistable, so a note started louder and tapered survives below its start threshold; the quietest held state before the fold may be a human pp (a player's technique, not new physics).
+- family: breath, vocal tract, player loops; embouchure (force)
+- depth: shell (deep) reed
+- method: `uv run python scripts/woodwind/bassoon_human.py ramp --lips mf pp --fall-s 4 --end-frac 0.25` (24 min on 14 cores; `h1_ramps.json`, `h1_report.txt`, `h1_run.txt`). Seam (`bassoon_shell_onset.SEAM`), b3's tongued attack at Bn1's mf breath, held 0.6 s, breath falling linearly to 0.25 x over 4 s; lip held at the note's mf or pp force; 20 notes x 2 lips; per 0.25 s window.
+- result (human/README.md "H1"): "The fold is abrupt. Every note that holds dies inside one window". Table: mf lip 13 / 20 held, quietest **-5.3 dB** re the seam's ff, > 1 kHz +10.5 re TinySOL's pp, 1-1.4 kHz +13.4, opening's min 0.00-0.02 x S0, fold at 0.62 x the mf breath (1.1-2.2 kPa); pp lip 9 / 20, **-9.3 dB**, +10.1, +14.1, 0.01-0.06, fold 0.48 x (0.9-2.2 kPa). "G2-C3 (and B1, C2, D2 at the pp lip) never hold the note". "the quietest held state is 2-8 dB too loud and 10-14 dB too bright, and it still beats."
+- verdict: falsified
+- why: the held branch is the beating one to the end; the fold sits at or under Fuks's pp breath (Bn1 1.3-2.2 kPa). The quiet non-beating windows first counted were "the note dying, not a state" (the report drops the last window before the break).
+- retry only if: record gives none. (proposed) a reed whose onset is direct or graded (hb section 8's three conditions) exists; then the diminuendo is the natural test of its quiet end.
+- invalidated later?: no. Near-repeat: today's lumped reed showed the same in pp_regime / b3 (-8.4 dB; human/README.md H1 last line cites it: knew).
+- links: [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) (H1), [reports/woodwind/bassoon/human/h1_report.txt](../../../reports/woodwind/bassoon/human/h1_report.txt), [reports/woodwind/bassoon/human/h1_ramps.json](../../../reports/woodwind/bassoon/human/h1_ramps.json), [scripts/woodwind/bassoon_human.py](../../../scripts/woodwind/bassoon_human.py); commit 9e4b85b
+
+### B-104 H2: the player as a closed loop (breath only, ear or lip-feel)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: just below the jump the inverse onset has an unstable small cycle; a human listening and moving the breath could hold it where a fixed rig can't.
+- family: breath, vocal tract, player loops; players and searches
+- depth: shell (deep) reed
+- method: `scripts/woodwind/bassoon_human_loop.py player` (`h2_player.json`, `h2_below_ear.txt`, `h2_below_lip.txt`). Player hears the radiated level (latency 0.12 s) or feels the mouthpiece AC (0.04 s), 0.05 s integration, moves only the breath through a 5 Hz muscle bandwidth within 0.7 x Bn1's pp .. Bn1's ff; PI law (30 Pa/dB, 150 Pa/dB/s, error clipped +-6 dB); target -14 dB re the note's ff. Notes A#1, D2, E2, F#2, D3, F3. Latencies provisional (Burnett et al. 1998, Bauer et al. 2006; breath bandwidth from Fuks 1998's vibrato). The lip loop was not built (same latency against the same growth).
+- result (human/README.md "H2"): from above, E2 "the breath 2.5 -> 1.13 kPa (the floor), the level down 2 dB, the target never reached"; from below, "every low note grows from silence straight into the beating state; the player then drives the breath to the floor and the note stays there ... at -8 to -11 dB re ff, beating. Ear and lip alike." h2_below_ear.txt: held re ff A#1 -8.6 (octave/note), D2 -8.6, E2 -9.9, F#2 -8.2, D3 -10.7, F3 -7.2.
+- verdict: falsified
+- why: see B-105 (latency x growth 1-20 e-folds); "Not a matter of gains, nor of the actuator".
+- retry only if: record gives none. (proposed) a reed whose small cycle grows slowly (e-folding >> 0.12 s) or a direct/graded onset exists.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) (H2), [reports/woodwind/bassoon/human/h2_below_ear.txt](../../../reports/woodwind/bassoon/human/h2_below_ear.txt), [reports/woodwind/bassoon/human/h2_below_lip.txt](../../../reports/woodwind/bassoon/human/h2_below_lip.txt), [reports/woodwind/bassoon/human/h2_player.json](../../../reports/woodwind/bassoon/human/h2_player.json), [scripts/woodwind/bassoon_human_loop.py](../../../scripts/woodwind/bassoon_human_loop.py); commit de87dd7
+
+### B-105 H2: the onset's growth rate and breath-start thresholds (no player)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: measure how fast the unstable cycle grows, to say whether any human-paced loop could catch it.
+- family: breath, vocal tract, player loops; measure/tool
+- depth: shell (deep) reed
+- method: `bassoon_human_loop.py growth` (`h2_growth.txt`): a breath start to a fixed breath, A#1 E2 F#2 D3 at 0.9-1.7 kPa.
+- result (human/README.md "H2", "Why"): breath-start threshold 1.4-1.7 kPa (E2 1.4-1.7, F#2 1.2-1.4, D3 1.2-1.4) where the tongued one is ~1.0; growth from 50 to 10 dB under the final level "**214-1481 dB/s (e-folding 6-41 ms)**", ends beating every time "(-5.5..-10.7 dB re ff, the opening's minimum 0.01-0.03)". "A loop late by 40 ms (the lips) to 120 ms (the ear) sees 1-20 e-folds before it acts; holding an unstable state needs latency x growth well under 1."
+- verdict: verified (as a measurement of our model; self-consistent, not checked against a real reed's onset rate)
+- why: wide hysteresis window with the unstable cycle inside it.
+- retry only if: the reed changes (a new reed's growth is the cheap gate before building any loop).
+- invalidated later?: no, but see section 6: h2_growth.txt's "settles re ff" column reads -87.3 / -90.7 / -90.5 / -93.9 dB, not the README's -5.5..-10.7 (a reference-level fault in that column; the growth rates are unaffected).
+- links: [reports/woodwind/bassoon/human/h2_growth.txt](../../../reports/woodwind/bassoon/human/h2_growth.txt), [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) (H2); commit de87dd7
+
+### B-106 H2 side finding: a gentler regime at low breath on D3 and F3 (kept, unexplained)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (observation) the upper first register has a quiet dark state at a breath below Bn1's pp.
+- family: breath, vocal tract, player loops; embouchure
+- depth: shell (deep) reed
+- method: H2's breath-started runs near 0.7 x Bn1's pp (h2_below_lip.txt / h2_below_ear.txt).
+- result (human/README.md "H2", last paragraph): "D3 and F3 breath-started near 0.7 x Bn1's pp sit at -10.8 / -7.2 dB re ff, **as dark as TinySOL's pp** (> 1 kHz +2.5 / +0.6 dB), the opening nearly shutting (0.03-0.04 x S0) but not shut, wobble 0.04-0.06 dB: the upper first register has a gentler regime at a low breath that the tongued pp (at Bn1's pp breath) skips." (h2_below_ear.txt has D3 at +7.0 > 1 kHz; h2_below_lip.txt +2.5.)
+- verdict: inconclusive (kept, unexplained)
+- why: none given.
+- retry only if: record gives none. (proposed) judge these states on the strict band measure (B-136's bars above 1.4 kHz); they were judged only on > 1 kHz energy.
+- invalidated later?: not tested again directly. **Foreshadows** B-128: the practising player's D3 state (run 1) sits at 1.73 kPa, under Bn1's pp 1.96 kPa. hb section 9 does not cite this H2 finding (no sign the later run knew).
+- links: [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) (H2), [reports/woodwind/bassoon/human/h2_below_lip.txt](../../../reports/woodwind/bassoon/human/h2_below_lip.txt); commit de87dd7
+
+### B-107 H3: the breath as a real source (lungs, glottis, vocal tract)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: a human's mouth is a source with an impedance (lungs, glottis, 170 mm yielding tract), unlike the rig's ideal pressure; it may reshape the onset.
+- family: breath, vocal tract, player loops
+- depth: shell (deep) reed
+- method: `scripts/woodwind/bassoon_human_loop.py tract` (`h3_tract.json`, `h3_g5.txt`, `h3_onset.txt`); Wolfe et al. SMAC tract, staggered duct with yielding walls; glottis a Bernoulli orifice; checked against Chen, Smith & Wolfe 2011 (saxophonists). Walls' 20 Hz DC compliance replaced by tensed walls (80 Hz minimum, provisional) after the first run's lungs wound up (negative pressures; "that run was discarded"). Onset sweep 0.9-1.8 kPa on A#1 E2 G2 C3 D3 F3 at the pp lip, glottis 0 / 5 / 15 / 50 mm^2; 20 notes x pp/mf/ff at 5 mm^2.
+- result (human/README.md "H3"): tract input impedance at 5 mm^2 "2.1 MPa s m^-3 at 219 Hz, 3.6 at 1028 Hz" (Chen: 2.5 at 240 Hz, 6.0 at 1020 Hz). "**The onset is still inverse at every glottis** ... every run is either silent (the reed open, 0.66-0.81 x S0) or a full cycle (the reed pressure's rms 0.7-1.6 x pm, the opening's minimum 0.00-0.08 x S0). No small cycle anywhere." 20 notes at 5 mm^2: whole pp / mf / ff 10 / 11 / 12; pp re ff **-5.8 dB**; 1-1.4 kHz growth **-3.3**; pp > 1 kHz re TinySOL **+12.5** (seam on the rig: -7.2, +0.7, +9.3). Three tongued attacks stay silent; C2 ff drives the lungs to 9.1 kPa.
+- verdict: falsified
+- why: "The mouth is a few MPa s m^-3 behind the reed, the bore tens: the reed still sees an almost ideal pressure, and the onset stays the reed's own."
+- retry only if: record gives none. (proposed) a measured bassoonist's / oboist's tract impedance shows peaks comparable to the bore's near f1-2 f1 ("No bassoonist's or oboist's tract was found measured").
+- invalidated later?: no. Kept as a switch (`--glottis-mm2`, 0 = the rig). The fizz split (B-135) re-cites it: "The vocal tract (H3, Chen's magnitudes) moved the tone by ~1 dB."
+- links: [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) (H3), [reports/woodwind/bassoon/human/h3_onset.txt](../../../reports/woodwind/bassoon/human/h3_onset.txt), [reports/woodwind/bassoon/human/h3_g5.txt](../../../reports/woodwind/bassoon/human/h3_g5.txt), [scripts/woodwind/bassoon_human_loop.py](../../../scripts/woodwind/bassoon_human_loop.py); commit de87dd7
+
+### B-108 H4a: the reed's loss x2, x4 (on the shell)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the onset's direction depends on the losses (Grand et al. 1997; Dalmont, Gilbert & Kergomard 2000 / 2005); more reed loss may turn it direct.
+- family: the reed's own loss
+- depth: shell (deep) reed
+- method: `bassoon_human_loop.py tract --reed eta2 / eta4 --glottis-mm2 0 --pm-kpa 1.0 1.2 1.4 1.8`, A#1 E2 G2 D3 F3 at the pp lip (`h4_onset_eta2.txt`, `h4_onset_eta4.txt`).
+- result (human/README.md "H4"): wet cane's own loss (Obataya 1999: tan delta_L 0.0084, air-dried 0.0148) "is ~1/25 of the reed's measured 0.23 (Grothe's bare reed, Qr 4.3)"; modulus rise ~1.5 % a decade, ~6 % over four decades "against the 3 x the two-rate reed needed (reed_lab)". "at 2 x and 4 x every note still goes from silent to the full cycle (the reed pressure's rms 1.0-1.6 x pm, the opening's minimum 0.00-0.06 x S0); the thresholds rise by up to one step. **No loss turns the onset direct.**"
+- verdict: falsified (for the onset)
+- why: hb section 2 later: with a quasi-static reed the tallest impedance peak starts first whatever the static law; loss alone can't reorder the thresholds.
+- retry only if: record gives none. (proposed) only as a tone lever above 1.4 kHz (hb section 6: "the reed's damping x4 removes the 2 kHz rise"), not the onset.
+- invalidated later?: no. **Near-repeat**: the reed walk (B-142, B-145) re-searches `eta_x` 0.5-4.0; its source string says "the reed's loss x Grothe's Qr 4.3 (H4 swept 2-4 x)" (it knew).
+- links: [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) (H4), [reports/woodwind/bassoon/human/h4_onset_eta2.txt](../../../reports/woodwind/bassoon/human/h4_onset_eta2.txt), [reports/woodwind/bassoon/human/h4_onset_eta4.txt](../../../reports/woodwind/bassoon/human/h4_onset_eta4.txt); commit 092da87
+
+### B-109 H4b: cane (Obataya's wet modulus and density) and the rig's checks
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: TinySOL's player plays cane, not Grothe's plastic Selmer 270M; cane's material may change the onset or the tone.
+- family: stiffness, material, cane, scrape
+- depth: shell (deep) reed
+- method: `REEDS['cane']` (Obataya's wet E_L 5.82 GPa, density 1078 kg m^-3, thickness scaled to keep the fitted bending stiffness E t^3); `cane_true` (Ewell's thicknesses unscaled at 5.82 GPa); `h4-rig` (V1 / V3 / V4, `h4_rig.txt`, `h4_rig.json`); on the tube `h4_onset_cane.txt`, `_cane_h.txt`.
+- result (human/README.md "H4"): cane "closes at 20-27 % higher pressures (V1 pM 4.9-13.0 kPa, his 4.1-10.4), its lip forces 15-30 % higher (V3), the lipped resonance 30-40 % higher (V4 1.9-2.6 kHz, his 1.4-1.8; the bare mode 1723 Hz, his 1306), and its lip-force fall dF/dp 64-78 mm^2, **inside** his Fig. 4.21's 60-100 where the seam's is 43-59 ... none tested against a cane rig (none found). On the tube the thresholds rise (A#1, E2, F3 to ~1.8 kPa), the onset inverse." `cane_true`: 2.4 x the fitted bending stiffness, needs 7.9-13 N of lip (Grothe's players 3.2-5.2 N): "Not played."
+- verdict: falsified (onset); cane's rig numbers inconclusive (no cane rig to compare)
+- why: as B-108 (static change).
+- retry only if: a cane reed's measured rig curves (V1/V3/V4 on cane) appear; record gives none for the onset.
+- invalidated later?: no. **Near-repeat**: the reed walk's `e_long_gpa` 1.0-5.0 and `e_ratio` 0.03-0.30 (B-142). **Contradiction**: H4 takes wet cane E_L = 5.82 GPa (Obataya 1999); the reed walk's STRUCT cites "Ukshini & Dirckx 2020: wet cane 3.1 +- 0.4, dry 5.0 GPa" (section 6).
+- links: [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) (H4), [reports/woodwind/bassoon/human/h4_rig.txt](../../../reports/woodwind/bassoon/human/h4_rig.txt), [reports/woodwind/bassoon/human/h4_onset_cane.txt](../../../reports/woodwind/bassoon/human/h4_onset_cane.txt), [scripts/woodwind/bassoon_human_loop.py](../../../scripts/woodwind/bassoon_human_loop.py); commit 092da87
+
+### B-110 H4c: a player's reed (four of Ewell & Williams's measured reeds)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: a real player's reed (Ewell's measured thicknesses, with his pp verdicts) plays the pp the mean reed can't.
+- family: stiffness, material, cane, scrape; embouchure (force)
+- depth: shell (deep) reed
+- method: `ewell35/43/44/46` at the mean reed's lip forces, then `<reed>/h` (lip force giving the seam's rest slit) (`h4_onset_ewell*.txt`, `*_h.txt`).
+- result (human/README.md "H4"): at the mean's forces "#44 (Sharrow, 'wonderful pianissimo control', the softest) is pressed to 0.15-0.20 x S0 and mostly silent or on the twelfth; #46 (Weisberg, 'thin corners', tip 0.085 mm) goes chaotic (the opening flapping to 3.5-4.6 x S0, broadband)". With the embouchure set to each reed (#44 1.9-3.3 N ... #43 3.6-6.1 N), "**every reed is inverse at every note**, within ~2 dB of the seam's level and as bright (> 1 kHz +12..+20 dB re TinySOL's pp on the low notes)". "Ewell's best pp reed plays like the mean."
+- verdict: falsified
+- why: as B-108.
+- retry only if: record gives none.
+- invalidated later?: no. Near-repeat: `thick_scale` 0.8-1.5 in the reed walk (the scrape) (B-142).
+- links: [reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) (H4), [reports/woodwind/bassoon/human/h4_onset_ewell44_h.txt](../../../reports/woodwind/bassoon/human/h4_onset_ewell44_h.txt); commit 092da87
+
+### B-111 The overbite (statics, then E2 on the tube)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the user's embouchure video (lower lip "the primary support", upper "just simply covering", "slightly in front") and Grothe 2012 ("the overbite results in a parallel offset which provides a finer control on the reed slit") suggest the upper lip's offset and share shape the slit's control.
+- family: embouchure (force, place, overbite, two lips)
+- depth: shell (deep) reed
+- method: `bassoon_overbite_statics.py E2 <ob> 0.25,0.5,1.0` (`reports/woodwind/bassoon/overbite/statics_E2_ob*.txt`), ob -4 / 0 / 4 / 8 / 12 mm, share 0.25 / 0.5 / 1; offsets and shares provisional. On the tube: `bassoon_human_loop.py tract --reed ob0s50`.
+- result (overbite/README.md "The overbite"): rig one lip 3.87 N, 10 % of the slit at 4.25 kPa, gamma 1.22; ob 0: 5.00-5.25 kPa, gamma 1.20-1.28; ob -4: 5.50-5.75; ob 8, 12 "as the rig". "The upper lip near the lower one stiffens the reed against the pressure ... at the same opening with less total force". On the tube E2 ob 0 share 0.5: "a note at 1.2 / 1.8 kPa, swing 1.54-1.57 pm, +14-16 dB over TinySOL's brightness above 1 kHz: as the rig."
+- verdict: falsified (for the pp)
+- why: a static-law change (hb section 2).
+- retry only if: record gives none.
+- invalidated later?: no; unequal lip forces later re-examined dynamically (B-124).
+- links: [reports/woodwind/bassoon/overbite/README.md](../../../reports/woodwind/bassoon/overbite/README.md), [scripts/woodwind/bassoon_overbite_statics.py](../../../scripts/woodwind/bassoon_overbite_statics.py), [scripts/woodwind/bassoon_shell_play.py](../../../scripts/woodwind/bassoon_shell_play.py) (`overbite_lips`); commit e762b42
+
+### B-112 The lips' corners squeezing the sides
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (the user's question) the lips' corners pressing the rails inward may change the closing.
+- family: embouchure; reed closing / contact / seam / slit geometry
+- depth: shell (deep) reed
+- method: `bassoon_side_squeeze.py E2 match large`: inward in-plane load on both rails under the lips (7.5-14 mm), E2 at the pp lip force, rest slit held, large deflection on.
+- result (overbite/README.md "The lips' corners squeezing the sides"): "0-8 N a side moves the slit's 10 % closing from 4.0 to 4.5-5.0 kPa, and the lip must press 4.1 -> 15.3 N to keep the slit. Without re-setting the lip, 1 N a side opens the slit 60 %. No pp lever."
+- verdict: falsified
+- why: static change.
+- retry only if: record gives none.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/overbite/README.md](../../../reports/woodwind/bassoon/overbite/README.md), [scripts/woodwind/bassoon_side_squeeze.py](../../../scripts/woodwind/bassoon_side_squeeze.py); commit e762b42
+
+### B-113 The gap's viscous film on the shell (`ShellReed.film_rows`)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: H4's "untried, sourced" lever: below ~0.3 mm Poiseuille fits Grothe's flow; the theory puts the onset's direction in the flow law's curvature near closure, where a viscous gap changes it.
+- family: the flow law, film, leak, Bernoulli
+- depth: shell (deep) reed
+- method: `bassoon_human_loop.py tract --reed film_mu1 / film_mu10 / film_mu100 / film_mu1000 / film_mu1_nosq` (film over the first 4 element rows; `film_squeeze` False in `_nosq`); A#1 E2 G2 D3 F3, 1.0-1.8 kPa (`reports/woodwind/bassoon/film/onset_film_mu*.txt`, `log_film_*.txt`). Also the lumped viscous slit in harmonic balance (`bassoon_hb.py` 'film<x>').
+- result (overbite/README.md "The gap's viscous film"): "The real viscosity (`film_mu1`): the reed stops shutting (open_min 0.04-0.11) but the onset still jumps and the low notes stay +11..+18 dB too bright. Exaggerated (x10-1000) the shell's film is numerically unstable (NaN, swings of 38-4947 pm: `film/onset_film_mu*.txt`); the sweep was stopped. Not pursued: a static change". onset_film_mu1.txt: E2 1.2 kPa note prms/pm 1.12, > 1 kHz re TS +11.2; F3 1.4 kPa +8.4. `_nosq` (not in the README): D3 1.0-1.2 kPa > 1 kHz +1.1 / +2.3, F3 -2.2..+0.2, A#1 / E2 +12..+20.
+- verdict: falsified at real viscosity (onset); exaggerated runs inconclusive (numerically unstable)
+- why: hb section 2: a static-law change can't reorder the thresholds.
+- retry only if: (proposed) a stable film solver for exaggerated viscosity, or the film combined with a frequency-dependent (lagging) response; record gives "Not pursued".
+- invalidated later?: the x10-1000 runs are numerically broken (NaN). **Contradiction**: CLAUDE.md (89448ba, written before e762b42) and the memory note still call the film "the untried sourced lever ... the user's call"; human/README.md's last section too ("Untried, sourced: the slit's own flow at pp openings"), never updated.
+- links: [reports/woodwind/bassoon/overbite/README.md](../../../reports/woodwind/bassoon/overbite/README.md) ("The gap's viscous film"), [reports/woodwind/bassoon/film/onset_film_mu1.txt](../../../reports/woodwind/bassoon/film/onset_film_mu1.txt), [reports/woodwind/bassoon/film/onset_film_mu1_nosq.txt](../../../reports/woodwind/bassoon/film/onset_film_mu1_nosq.txt), [tutti/woodwind/depth/shell_reed.py](../../../tutti/woodwind/depth/shell_reed.py) (`film_rows`); commit e762b42
+
+### B-114 HB 1: the quiet branch exists and is unstable (E2, quasi-static lumped reed)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: relax the constraints to find the principle (the user): does our model have a quiet non-beating periodic state at all?
+- family: measure/tool (harmonic balance); reed closing
+- depth: harmonic balance (lumped: Grothe's static law, main's tube with reed channel and Veq)
+- method: `scripts/woodwind/bassoon_hb.py hb` (all harmonics to 6 kHz; branch followed in the fundamental's amplitude) and `twin` (same model in time, McIntyre-Schumacher-Woodhouse reflection function, breath held with turbulence from rest); `hb_e2_reeds.json`, `twin_t1.json`.
+- result (hb/README.md section 1): "the note's branch is **direct** from 1.97 kPa and stays non-beating to 3.83 kPa (a / pm 0.75) ... at a / pm 0.3-0.5 it sits 9-15 dB under the beating state's ... So the model has a real pp's state." `twin` at 2.0 kPa: "it goes to the octave, beating, in 0.25 s."
+- verdict: verified (in the model; self-consistent between hb and twin, not against a measurement)
+- why: section 2.
+- retry only if: n/a (a finding)
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (1), [reports/woodwind/bassoon/hb/hb_e2_reeds.json](../../../reports/woodwind/bassoon/hb/hb_e2_reeds.json), [reports/woodwind/bassoon/hb/twin_t1.json](../../../reports/woodwind/bassoon/hb/twin_t1.json), [scripts/woodwind/bassoon_hb.py](../../../scripts/woodwind/bassoon_hb.py), [tests/woodwind/test_bassoon_hb.py](../../../tests/woodwind/test_bassoon_hb.py); commit e762b42
+
+### B-115 HB 2: the higher resonances start first (`modes`)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the instrument escapes the quiet branch because another resonance goes unstable first.
+- family: the passive path (bore impedance peaks); measure/tool
+- depth: harmonic balance
+- method: `bassoon_hb.py modes` (`modes_modes_engine.json`, `modes_modes_grothe.json`): each resonance's own Hopf threshold.
+- result (hb/README.md section 2): "on every note but F3 the fundamental's impedance peak at the reed is the lowest (E2 113 MOhm against 202 / 242 / 195 for the 2nd-4th), so the 2nd-4th resonances reach their thresholds first (E2 1.80-1.83 kPa against the note's 1.97; C2 1.88 against 2.18; A#2 1.31 against 1.39)." "**With a quasi-static reed the first resonance to go unstable is the tallest peak, whatever the static law** ... That is why every static lever failed: H1-H4's hysteresis, cane, gamma, single reeds; this session's film, side squeeze and the overbite's statics". Grothe's wall loss (`--wall grothe`) "lowers the first peak most (E2 113 -> 44 MOhm): worse." "Only something frequency-dependent can reorder the thresholds: the reed's response D(f)."
+- verdict: verified (in the model; the tube's peak heights are B1's fit to Petersen's peak frequencies; the heights themselves are checked against Grothe's Fig. 2.14 only in reed_to_room, where ours ring less above 1 kHz)
+- why: the reed's negative conductance is the same at every frequency for a quasi-static reed.
+- retry only if: the tube's relative peak heights change (a refit) or are measured differently.
+- invalidated later?: no. Note: hb section 2 also explains Grothe's artificial mouth beating at its softest ("its lip is a rigid rib under rubber").
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (2), [reports/woodwind/bassoon/hb/modes_modes_engine.json](../../../reports/woodwind/bassoon/hb/modes_modes_engine.json); commit e762b42
+
+### B-116 HB 3: the reed lab's cliff explained by D(f)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the reed lab's damped-mass lips (500 / 1000 Hz, Q 0.5) worked or failed because of how they reorder the thresholds.
+- family: lag, two-rate, viscoelastic response
+- depth: harmonic balance
+- method: thresholds on E2 under D(f): quasi-static, damped mass 500 Hz Q 0.5, 1000 Hz Q 0.5, pure delay 100 / 200 us.
+- result (hb/README.md section 3): quasi-static 1.974 / 1.829 / **1.801** / 1.835 kPa (3rd first); 500 Hz Q 0.5 **2.117** / 2.369 / 3.010 / 4.603 (the note first); 1000 Hz Q 0.5 2.009 / **1.956** / 2.068 / 2.364 (2nd first); pure delay 100 / 200 us "the 3rd / the 2nd first". Matches reed_lab (500 Hz lip "all but stops shutting", 1000 Hz lip shut 21 % and bright). The dark reed's lost mids: "at a / pm 0.6 the 1-1.4 kHz band is 32 dB under the quasi-static reed's for a response only 6 dB down there."
+- verdict: verified (explains an earlier ear verdict, "a bassoon that's missing the nasally mids", in the model)
+- why: on a non-beating branch each harmonic is made from the ones below, so a low-pass compounds.
+- retry only if: n/a
+- invalidated later?: no. Near-repeat of the reed lab's two-rate / damped-mass reed (knew: it cites reed_lab/README.md).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (3), [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md); commit e762b42
+
+### B-117 HB 4: a two-rate shelf holds a pp with mids (lumped)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: a shelf response D = rho + (1 - rho) L(f) (a lip with mass holds fast motion, yields slowly) puts the note first and keeps the mids.
+- family: lag, two-rate, viscoelastic response; lip damping / lip tissue
+- depth: harmonic balance + twin (lumped)
+- method: `bassoon_hb_shelf.py` (8 notes, rho 0.2-0.7, corner 100-400 Hz), twin on E2 (`tw_E2_*.txt`, `twin_tw_*.json`), held 2.2-3.2 kPa; relaxed human lip 1.4-3.4 x fast over slow (reed lab).
+- result (hb/README.md section 4): "rho 0.5, 150 Hz, Q 0.5 puts the note first on 8 / 8 by 8-20 %, |D(1.2 kHz)| 0.49." Twin E2: rho 0.6, 150 Hz, Q 0.5 "the note, never shuts", band 1-1.4 kHz **-15..-16** dB, level -7..-8.5 (re the quasi-static reed's beating state at 3.0 kPa); rho 0.5 250 Hz -11..-14; Q 1 touching from 2.8 kPa. "The brightness is a real pp's; the level reference is unfair". `hb`: "the shelf makes the note's branch inverse (E2, rho 0.5: the fold at 2.31 kPa ...)".
+- verdict: inconclusive (meets condition 1 and the mids, but the branch is inverse; lumped only)
+- why: section 6 / 8.
+- retry only if: superseded by B-122's three conditions.
+- invalidated later?: superseded by section 8 (three conditions).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (4), [scripts/woodwind/bassoon_hb_shelf.py](../../../scripts/woodwind/bassoon_hb_shelf.py), [reports/woodwind/bassoon/hb/tw_E2_s0.6m150q0.5.txt](../../../reports/woodwind/bassoon/hb/tw_E2_s0.6m150q0.5.txt); commit e762b42
+
+### B-118 HB 5: the shell's own response under lips with bodies
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the shell reed's small-signal response D(f) under human lips (Gazengel 2007's bodies) has the two-rate shape.
+- family: lip damping / lip tissue; embouchure (two lips, overbite)
+- depth: shell (deep) reed, small signal, fed to lumped thresholds
+- method: `bassoon_hb_lips.py` (6 min; `ShellReed.area_response` at E2's pp rest slit), 8 notes; lips: rig's one; two at 10.75 mm; overbite variants; bodies Gazengel Table 1 (small / medium / high force: 6.3 / 2.0 / 2.0 g, 5.8 / 13 / 29 N s/m, 300 / 55 / 11 um/N), then relaxed (6.3 and 20 g, 30 and 100 N s/m, 100-1000 um/N).
+- result (hb/README.md section 5): rig one lip: note first 0-1 / 8, |D| ~1.0 / 1.0 / 1.1 / 0.8-0.9 at 100 / 250 / 500 / 1200 Hz; two, no body 0 / 8, 1.81 at 1.2 kHz; **two, human small force: 6 / 8** (A#1 -0.11, C2 -0.07), 1.02 / **0.66** / 0.76 / 1.33; medium / high 1 / 0; heavier damped 0-1 / 8 (0.7-0.9 flat to 500 Hz); overbite 4 mm 5 / 8. "Undamped, the shell's response rises with frequency (the reed's own resonance near 2 kHz) ... That is the rig's reed: it can't hold a pp." "`bassoon_shell_play`'s 'human auto' puts pp on the *high*-force lip ... which is why the earlier two-lip onsets stayed inverse (deep_reed/README.md): the relaxed lips at pp were never run on the tube."
+- verdict: inconclusive (condition 1 on 6 / 8 in small signal; tube test B-119)
+- why: a player's two relaxed lips make the dip at 250 Hz; one lip doesn't.
+- retry only if: superseded by B-121/B-123.
+- invalidated later?: no. It **explains a fault in the earlier deep-reed runs** (reader C): "human auto" put pp on the stiff lip.
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (5), [scripts/woodwind/bassoon_hb_lips.py](../../../scripts/woodwind/bassoon_hb_lips.py); commit e762b42
+
+### B-119 HB 6a: the shell on the tube with two relaxed lips ("human small")
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: with the response of B-118 the shell's onset on the tube starts the note quietly.
+- family: lip damping / lip tissue; embouchure (two lips)
+- depth: shell (deep) reed
+- method: `bassoon_shell_onset.py --player --body "human small"` (11 min; `deep_reed/onset.json` "player_small") against "human auto".
+- result (hb/README.md section 6): "1-4 dB darker above 1 kHz and quieter (C3 -27 against -23.5 dB), D3 and F3 whole from 1.0 / 1.4 to 2.5 kPa, never shut; but every note still jumps from silence to a swing of 1.0-1.6 pm." Shell response "dips to 0.66 at 250 Hz but rises to 1.33 at 1.2 kHz"; "a measured real reed (the oboe's, OBOE_REED_RESPONSE_PLAN R0) is flat to 1.7 kHz."
+- verdict: falsified (still a jump)
+- why: the two-rate reed at Q 0.5 starts the note first but makes its branch inverse (B-120).
+- retry only if: superseded.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (6), [reports/woodwind/bassoon/deep_reed/onset.json](../../../reports/woodwind/bassoon/deep_reed/onset.json), [scripts/woodwind/bassoon_shell_onset.py](../../../scripts/woodwind/bassoon_shell_onset.py); commit e762b42
+
+### B-120 HB 6b: the branch's kind near the Hopf point vs the lip's Q; graded twin branches
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: a less damped lip (higher Q) makes the note's branch direct / graded, played by the breath.
+- family: lag, two-rate, viscoelastic response; lip damping
+- depth: harmonic balance + twin (lumped)
+- method: `hb` E2 margins at a / pm 0.09; twin E2 (`twin_tw2_*.json`, `tw_E2_s0.6m150q1.5.txt`, `q2`).
+- result (hb/README.md section 6): quasi-static margin -0.09, direct +26 Pa; rho 0.5-0.7, 150 Hz, Q 0.5 +0.05..+0.20, inverse -6..-25 Pa; Q 1 +0.44, -2 Pa; **Q 2 +0.67, direct +1 Pa**. Twin: "**a graded branch, played by the breath, no jump**": rho 0.6 Q 1.5 at 2.00 kPa prms 0.26 pm, level -27 dB, band -48; at 2.15 kPa 1.08, -8, -10. "The quiet end is ~10 dB too dark for its level (H0: the band falls about as much as the level; here 2-3 x as much), and above 2.5 kPa some lock to the lip's own resonance (the reed lab's Q 4 failure)." The window "is that lip with about half its damping (~3 N s/m, under his human range 5.8-29: provisional)".
+- verdict: inconclusive (graded but too steep and too dark; lumped)
+- why: section 8.
+- retry only if: superseded by B-122.
+- invalidated later?: superseded
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (6), [reports/woodwind/bassoon/hb/twin_tw2_s0.6m150q2.json](../../../reports/woodwind/bassoon/hb/twin_tw2_s0.6m150q2.json); commit e762b42
+
+### B-121 HB 6c: the lips' place for the shell's response (7 / 10.75 / 14 mm)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: lips nearer the tip give the shell the two-rate shape without the 2 kHz rise.
+- family: embouchure (place); lip damping
+- depth: shell (deep) reed, small signal
+- method: scratch `lip_bodies2.py` (not in the repo), two relaxed lips at E2's rest slit.
+- result (hb/README.md section 6): 7 mm |D| 250 Hz **0.52**, 1.2 kHz **0.87** / 0.72 (eta x1 / x4), note first 6-7 / 8; 10.75 mm 0.66, 1.33 / 0.89, 6 / 8; 14 mm 0.82, 1.99 / 1.02, 4 / 8. "the reed's damping x4 removes the 2 kHz rise."
+- verdict: verified in small signal (model only)
+- why: nearer the tip the lip holds the blade's fast motion.
+- retry only if: n/a; tested on the tube in B-125 (tuned lips at 7 mm).
+- invalidated later?: no. **Near-repeat** of the deep reed's lip place 7 / 10.75 / 12 mm (reader C; the human handoff lists it under "Already spent") and of plan decision 13(a) (BASSOON_PLAN.md says "(a) not run"); later in run 5 (7 mm, stopped) and the reed walk's `x_lip_mm` 6-13 (B-142). The script `lip_bodies2.py` was scratch: not reproducible from the repo.
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (6); commit e762b42
+
+### B-122 HB 8a: the onset's kind is set by the response at 2 f1 (pure lag)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the branch's kind depends on D at 2 f1; a pure lag (|D| = 1) may both start the note first and make its branch graded.
+- family: lag, two-rate, viscoelastic response
+- depth: harmonic balance
+- method: `bassoon_hb_kind.py` (margin, D(2 f1), pm(a) / pm_Hopf - 1 to a / pm 1.2), 20 responses.
+- result (hb/README.md section 8): quasi-static E2 / C3 margin -0.12 / -0.05, pm(a 1.2) +56 % (a 0.8) / +117 %; shelf rho 0.5 Q 0.5 +0.20, "fold to -7.5 %, inverse"; rho 0.6 Q 2 +0.68, +14 %; **a pure lag 0.6 ms on C3: +0.33, D(2f1) 1.00 -58 deg, +16 %**; 1.0 ms on E2 +0.39, +18 %; the shell with two relaxed lips at 7 mm E2 +0.58, 0.86 -56 deg, +20 %; C3 +0.68, 0.47 -10 deg, -1.4 % inverse. "Over 20 responses the branch is graded when |D(2 f1)| >~ 0.7 with a lag >~ 35 deg; a small |D(2 f1)| (<~ 0.55) gives a flat or inverse branch whatever its lag."
+- verdict: verified (in the lumped model)
+- why: "A lag alone (the magnitude flat) both starts the note first and makes its branch graded: the measured real reed's response (the oboe's, OBOE_REED_RESPONSE_PLAN R0) is flat with a 15-35 deg lag."
+- retry only if: n/a
+- invalidated later?: refined by B-126 (short lags) and the "three conditions".
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (8), [scripts/woodwind/bassoon_hb_kind.py](../../../scripts/woodwind/bassoon_hb_kind.py); commit e762b42
+
+### B-123 HB 8b: the lips tuned per note (90 bodies)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: a lip body per note (Gazengel's ranges) gives conditions 1 and 2 on every note.
+- family: lip damping / lip tissue; embouchure
+- depth: shell (deep) reed small signal + harmonic balance
+- method: `bassoon_hb_liptune.py 7` (`lip_tune_x7.txt` / `.json`): 3 masses x 5 compliances x 6 dampings within and below Gazengel's ranges, 8 notes, two relaxed lips at 7 mm.
+- result (hb/README.md section 8): lag at 2 f1 largest with the lips' resonance between f1 and 2 f1, lightly damped (c 2-5.8 N s/m). Gazengel's softest (6.3 g, 300 um/N, 116 Hz) suits E2-A2 (margins +0.4..+0.7, lag 40-56 deg); C3-D3 want ~180-230 Hz (4 g, 120 um/N, margin +0.16 / +0.38, lag 39 deg, graded +12 / +24 %); A#1 wants a lip softer than his softest (best +0.04). |D| at 1.2 kHz 0.84-0.88. "The rule a player would follow: **soften the lips as the note falls, keep them lightly damped.**"
+- verdict: verified in the model (conditions 1-2 on 7 / 8 notes, per commit e762b42)
+- why: as above.
+- retry only if: n/a
+- invalidated later?: on the tube still a jump (B-125).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (8), [reports/woodwind/bassoon/hb/lip_tune_x7.txt](../../../reports/woodwind/bassoon/hb/lip_tune_x7.txt), [scripts/woodwind/bassoon_hb_liptune.py](../../../scripts/woodwind/bassoon_hb_liptune.py); commit e762b42
+
+### B-124 HB 8c: the two lips pressing differently
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (the user: "the top and bottom lips each press, differently") the upper lip's share and offset shape the response.
+- family: embouchure (two lips, overbite); lip damping
+- depth: shell (deep) reed, small signal
+- method: `bassoon_hb_unequal.py` (upper share of the lower's force, upper 2 mm behind to 2 mm ahead, lower at 7 mm, relaxed bodies, damping 3 N s/m); `unequal_lips.txt`.
+- result (hb/README.md section 8): "Equal forces damp the reed's own resonance near 2 kHz (|D| 2.2 -> 1.2 at 2 kHz, 1.04 -> 0.76 at 1.3 kHz, 250 Hz dip 0.48 -> 0.37); the lower lip doing the work (share 0.25) brings the bright rise back." Grothe 2012 quoted: "the usage of an upper lip will provide additional damping". "The offset changes little (+-2 mm)."
+- verdict: verified in small signal (a tone lever, not the onset; memory: "damp the reed's 2 kHz resonance (brightness), not the onset")
+- why: the upper lip damps the reed's own resonance.
+- retry only if: (proposed) on the tube as a fizz lever at ff; not run.
+- invalidated later?: no. The practising player later found the lower lip pressed far more than the upper (B-128), i.e. the share this row says brings the 2 kHz rise back.
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (8), [reports/woodwind/bassoon/hb/unequal_lips.txt](../../../reports/woodwind/bassoon/hb/unequal_lips.txt), [scripts/woodwind/bassoon_hb_unequal.py](../../../scripts/woodwind/bassoon_hb_unequal.py); commit f389971 (file), e762b42 (script)
+
+### B-125 HB 8d: the shell on the tube with each note's tuned lips
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: with conditions 1 and 2 met by tuned lips, the shell on the tube starts graded.
+- family: lip damping / lip tissue; embouchure
+- depth: shell (deep) reed
+- method: breaths 0.88-1.26 x each note's Hopf point (`shell_onset_tuned_C3/D3/E2/G2.txt`, onset.json tuned_*).
+- result (hb/README.md section 8): "**still a jump.** C3 and D3 show a small state at threshold (0.04-0.05 pm, 'note/none'), then at +4 % breath the full swing (0.9-1.0 pm, -27 / -21 dB); E2 silent to 1.78 kPa then 1.45 pm; G2 full from 1.41 kPa". "even graded, these branches cover the whole swing in +5-24 % of breath, while a player's pp to ff spans +70 % (Bn1 1.6 -> 2.7 kPa) and 17 dB. The quasi-static reed's branch is 5-10 x less steep (+56..+117 %) but starts the octave first." Three conditions: (1) note first, (2) graded (|D(2 f1)| >~ 0.7 lagging >~ 35 deg), (3) shallow. "nothing found yet gives (3) with (1)."
+- verdict: falsified (condition 3 missing)
+- why: the branch is too steep.
+- retry only if: a response that meets condition 3 is found (B-126).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (8), [reports/woodwind/bassoon/hb/shell_onset_tuned_C3.txt](../../../reports/woodwind/bassoon/hb/shell_onset_tuned_C3.txt); commit e762b42
+
+### B-126 HB 8e: short lags meet all three onset conditions on C3-D3 (lumped)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (the section's "guess, untested") a response that starts the note first by only a few percent and keeps |D(2 f1)| ~ 1 keeps the branch shallow.
+- family: lag, two-rate, viscoelastic response
+- depth: harmonic balance
+- method: pure delays 0.15 / 0.25 / 0.4 ms on C3 D3 G2 E2 (`kind_short_lags.txt`).
+- result (hb/README.md section 8 "Short lags"): C3 0.25 ms "**+0.02, -24 deg: +27 / +59 %**"; D3 0.25 ms "**+0.05, -27 deg: +19 / +45 %**"; C3 0.4 ms +0.10, -39 deg: +5 / +21 %; G2 0.4 ms +0.01; E2 0.4 ms -0.02 (dips at a 0.67). "On C3-D3 a lag of 24-27 deg at 2 f1 starts the note first by 2-5 % and keeps the branch 2-3 x shallower than the tuned lips', all three conditions met in the lumped model (+45-59 % of breath over the swing, a player's +70 %). The lag that does it is the real reed's measured one (15-35 deg). The more the lag, the steeper the branch". "E2 and G2 need a longer lag to go first, and there the branch steepens or dips".
+- verdict: verified in the lumped model only (C3, D3); not on E2 / G2
+- why: the note just first keeps the octave's soaking-up of growth.
+- retry only if: "Open: which physical reed and lip give a small lag with a flat magnitude (the tuned lips give a lag with a 2 x dip; wet cane's loss angle is too small, H4)."
+- invalidated later?: did not carry to the shell (B-127).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (8), [reports/woodwind/bassoon/hb/kind_short_lags.txt](../../../reports/woodwind/bassoon/hb/kind_short_lags.txt); commit d0a09ee
+
+### B-127 HB 9a: the magic lag on the shell (`Lagged`)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (the user: build the conditions in "any way") a magic lag (the reed feels the pressure late; not physics) on the shell gives the graded onset the lumped model predicts.
+- family: magic forces; lag, two-rate, viscoelastic response
+- depth: shell (deep) reed (magic)
+- method: `bassoon_shell_play.Lagged`, `bassoon_shell_onset.py --lag-us`; first whole-band, then limited under 800 Hz (D(f) (1 + L(f) (e^-iwt - 1)), L 2nd-order low-pass), on the player's pp lips (`shell_onset_lag_*.txt`); lumped margins of those shell responses in `kind_shell_lags.txt` (partly crashed: IndexError tracebacks in the file).
+- result (hb/README.md section 9): whole band "blew the reed up at every breath (C3 0.25 ms: swings of 8-9 x the breath): at the reed's own resonance (~2 kHz) 0.25 ms is half a cycle, and the lag turns its damping into drive. HB never saw it". Band-limited: C3 0.25 ms "**a quieter state first**: 1.2 kPa 0.29 pm at -41 dB, then 1.3 kPa 0.85 pm at -30 dB (the 1st hint of a graded start on the shell; it may still be growing at the end of the run)"; C3 0.4 ms "squeals near +3400 c from 1.0 kPa"; D3 0.25 ms "a jump at 1.5 kPa to 1.0 pm"; E2 0.45 ms "no clear pitch". "The lumped model's margins for these were +0.01..+0.04: on the shell, whose dynamics differ, they don't carry. The magic lag doesn't fix the shell cleanly."
+- verdict: falsified (not a clean fix); one inconclusive hint (C3 0.25 ms)
+- why: the shell's own 2 kHz resonance; the lumped model doesn't contain that loop.
+- retry only if: (proposed) the C3 0.25 ms run lengthened (the record says "it may still be growing at the end of the run"), and a lag on a shell whose 2 kHz resonance is damped (lip_loss 3, B-133).
+- invalidated later?: no. **Near-repeat** of the lag family: reed lab two-rate reed (2026-12-07, reader C), the oboe's R2 lag and the lag in K. 314 (oboe readers), this session's B-116/B-117/B-122/B-126, and again at ff in B-135. Each later instance cites the earlier (knew).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (9), [reports/woodwind/bassoon/hb/shell_onset_lag_C3_250.txt](../../../reports/woodwind/bassoon/hb/shell_onset_lag_C3_250.txt), [reports/woodwind/bassoon/hb/kind_shell_lags.txt](../../../reports/woodwind/bassoon/hb/kind_shell_lags.txt), [scripts/woodwind/bassoon_shell_play.py](../../../scripts/woodwind/bassoon_shell_play.py) (`Lagged`); commit f389971
+
+### B-128 The practising player, run 1 (C3, D3, G2, E2 x 2 seeds; EAR 1)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (the user: "the random walk would work as the continuous note is playing, because some of the issues might be that it's hard to start a note at pp") walk the embouchure while the note sounds and keep what sounds closer to a human pp.
+- family: players and searches (practising player); embouchure; breath
+- depth: search (on the shell (deep) reed)
+- method: `scripts/woodwind/bassoon_practice_live.py` (new `ShellReed.set_lip_press`, `set_lip_body`). Starts at mf (Bn1's mf breath, Grothe's mf lip force, two relaxed lips at 10.75 mm, Gazengel's 'human small' bodies); every 0.31 s a move (ramp 40 ms, settle 120 ms, listen 150 ms) of the breath (0.8-3.0 kPa), each lip's press (-400..1500 um, provisional), lip spring (Gazengel 300-11 um/N) and damping (2-29 N s/m; below 5.8 provisional); (1 + 1) walk, 1/5 rule. First ear: the mouthpiece pressure re the note's ff heard the same way: level -17..-11 dB re ff, 1-1.4 kHz band -34..-21 re ff's, odd harmonics present, never shut, steady. 16 s walk, 3 s hold, held end judged offline on the radiated sound. ~20 min a session, 12 in parallel. 8 sessions (`live_run1.txt`, `live_<note>_s<seed>.json`).
+- result (hb/README.md section 9 table): **D3 s1** 50 / 0 / 4 trials ok / not note / silent, held **-16.8 dB** re our ff, **+3.3 dB** > 1 kHz re TinySOL pp, "note, 5 c flat, steady"; **G2 s2** 33 / 18 / 3, **-17.3 dB**, **-1.8 dB**, "note, 20 c sharp, steady"; C3 s1 silent ("the best state lost on the way back"); C3 s2 -11.3, +13.2, octave; D3 s2, E2 s2 silent; E2 s1 / G2 s1 -14.6 / -12.5, +10.8 / +12.3, octave. "**Two notes reach the human pp, level and darkness both, for the first time on the deep reed.**" Embouchures: D3 1.73 kPa, press lower / upper +430 / +186 um, 6.9 kN/m (145 um/N), 2.0 N s/m (Bn1 pp breath 1.96 kPa, Grothe pp lip 5.4 N); G2 1.27 kPa, **+703 / -182 um**, 5.3 kN/m (189 um/N), 29 N s/m (Bn1 1.76 kPa, 5.1 N). "The lips' damping went to the ends of its range, 2 (provisional) and 29 N s/m (Gazengel's top): not one rule yet."
+- verdict: inconclusive (2 / 8 sessions met the then-ear's pass; later stricter tone bands fail them, B-136)
+- why: the walk reaches states a start from rest skips; the lower lip pressed more than the upper, the breath under Bn1's pp.
+- retry only if: superseded by runs 3-4 (fixed ear).
+- invalidated later?: **partly**: the pass used the energy above 1 kHz only; with the spectral bands (run 3) "Every one of these misses the bands above 1.4 kHz by 9-13 dB". Run 1 was walked with EAR 1 references (`live_run1.txt`: G2's ff reference `harm_share` 0.062, i.e. the peak-bin f0 fault) but its held-end numbers are judged offline on the radiated sound (level re our ff, > 1 kHz re TinySOL), independent of the live ear's f0. G2 s2's state was not found again in runs 3-4 (run 3 G2 s2 held silent; run 4 G2 s2 -18.7 dB, -3.2).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (9), [reports/woodwind/bassoon/practice/live_run1.txt](../../../reports/woodwind/bassoon/practice/live_run1.txt), [reports/woodwind/bassoon/practice/live_D3_s1.json](../../../reports/woodwind/bassoon/practice/live_D3_s1.json), [reports/woodwind/bassoon/practice/live_G2_s2.json](../../../reports/woodwind/bassoon/practice/live_G2_s2.json), [scripts/woodwind/bassoon_practice_live.py](../../../scripts/woodwind/bassoon_practice_live.py), [tutti/woodwind/depth/shell_reed.py](../../../tutti/woodwind/depth/shell_reed.py); commit f389971
+
+### B-129 Replay: not luck, not hysteresis
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the found embouchures are states of the reed, not path accidents.
+- family: players and searches
+- depth: shell (deep) reed
+- method: `bassoon_practice_live.py --replay`: each found embouchure eased in from mf over 1 s or 0.3 s, or started cold (`replay_run1.txt`, `live_*_replay_r*.json`); listening files `practice/listen/D3_tinysol_then_s1_replay_r0_s1_replay_r1_s1.wav`, `G2_tinysol_then_s2_replay_r0_s2_replay_r1_s2.wav` (made by `bassoon_practice_listen.py`).
+- result (hb/README.md section 9): "lands on the same state (D3 -16.8 dB / +3.3, G2 -17.3 / -1.8, all six). The cold starts speak with a short blip (D3: a 60 ms twelfth; G2: 0.5 s in-between) then the note. C3's found state replays at -9.4 dB, +8 dB (plays, too loud and bright); E2's is the octave." replay_run1.txt: D3 r1 / r0.3 / r0 -16.76 / -16.75 / -16.76, +3.33; G2 -17.26 / -17.25 / -17.29, -1.78.
+- verdict: verified (reproducible in the model; not heard: the listening files await the ear)
+- why: the embouchure, not the path, sets the state.
+- retry only if: n/a
+- invalidated later?: as B-128 (tone bands).
+- links: [reports/woodwind/bassoon/practice/replay_run1.txt](../../../reports/woodwind/bassoon/practice/replay_run1.txt), [reports/woodwind/bassoon/practice/listen/](../../../reports/woodwind/bassoon/practice/listen/), [scripts/woodwind/bassoon_practice_listen.py](../../../scripts/woodwind/bassoon_practice_listen.py); commit f389971
+
+### B-130 Run 2 (16 other notes) and the ear's faults found (EAR 1 -> comb_f0, EAR 2)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: extend the practice to the other 16 first-register notes.
+- family: players and searches; measure/tool
+- depth: search
+- method: `live_run2.txt`: ff references for 16 notes (EAR 1), then sessions; crashed on C2 (`KeyError: 'C2 pp'`, TinySOL has no C2 pp).
+- result (hb/README.md section 10 "The ear, fixed"): showed "A#1 s1 held a doubled period that the ear called the note (`sub_share` ... now counts), B1 started in the octave and never left (a flat penalty: now graded), bests were lost on the way back (a rejected move now ramps back and re-listens)". "**A bug that hid a third of the notes:** the ear's f0 was the peak bin of a 0.15 s window (6.7 Hz coarse) and the harmonics were read at multiples of it ... On F#2, G2, A2, A#2, D#3, E3, F3 the ff references read 'not the note' (harm_share ~0) and their bands came out -20..-45 dB. `comb_f0` ... fixes it (synthetic notes 58-175 Hz, +-40 c: harm_share 0.99, octave odd 0.00)." live_run2.txt: F#2 ff harm_share 0.0003, A2 0.0002, A#2 0.0006, D#3 0.0005, E3 0.00002, F3 0.0001. Sessions finished before the crash: A#1 s1 -18.8 dB, +6.2; A#1 s2 silent; B1 s1 / s2 -0.7 / -0.3 dB, +10.8 / +11.6.
+- verdict: superseded (a tool fault found and fixed)
+- why: a 0.15 s window's bin is 6.7 Hz; harmonic n's error grows with n.
+- retry only if: n/a
+- invalidated later?: **yes**: run 2's ff references (EAR 1) and the A#1 / B1 sessions walked on them; `EAR = 2` in `bassoon_practice_live.py` marks re-measured references in `live_ff.json` (`ear` key).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [reports/woodwind/bassoon/practice/live_run2.txt](../../../reports/woodwind/bassoon/practice/live_run2.txt), [scripts/woodwind/bassoon_practice_live.py](../../../scripts/woodwind/bassoon_practice_live.py) (`comb_f0`, `EAR`); commit 21ad914
+
+### B-131 The ff references re-measured (EAR 2), and with lip_loss 1 / 3
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: each note's ff on the practice's reed is the live ear's reference.
+- family: measure/tool; players and searches
+- depth: shell (deep) reed
+- method: `bassoon_practice_live.py --ff-only` (`ff_refs_ear2.txt`; `live_ff.json` keys "<note> x10.75", "x10.75 ll1", "x10.75 ll3": 78 entries); ff lips, else the ff breath on the mf lips (`ff_mf`).
+- result (hb/README.md section 10; ff_refs_ear2.txt): "**No ff on either lips: F#2, A2, D#3** (today's reed); those notes have no reference and aren't practised." ff_mf used for D#2 (lip_loss 0; listed after its failed ff), G#2, A#2, C3, D3, E3, F3. With lip_loss 3: B1, F#2, G#2, A2, E3 no ff; with lip_loss 1: F#2, G#2, A2 no ff.
+- verdict: verified (as references in the model)
+- why: n/a
+- retry only if: the reed changes (each reed needs its own references; FF_LADDER in B-145).
+- invalidated later?: no. Oddity: ff_refs_ear2.txt lists F#2 ff (lip_loss 0) with harm_share 0.98 yet "F#2 ff: no ff on either lips" (is_note also needs odd_share > 0.1 and level; not explained in the README).
+- links: [reports/woodwind/bassoon/practice/ff_refs_ear2.txt](../../../reports/woodwind/bassoon/practice/ff_refs_ear2.txt), [reports/woodwind/bassoon/practice/live_ff.json](../../../reports/woodwind/bassoon/practice/live_ff.json); commit 21ad914
+
+### B-132 The tone at ff, the deep reed against the players
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: is the excess brightness at ff too, or only at pp?
+- family: the passive path; measure/tool
+- depth: shell (deep) reed
+- method: `bassoon_practice_summary.py --ff`: radiated ff bands re < 500 Hz minus the players' ff (mean of TinySOL and Iowa), median over the notes that sound.
+- result (hb/README.md section 10 "The tone at ff"): today's (two relaxed lips, 'human small') 17 notes: 0.5-1 kHz +0.6, 1-1.4 +3.5, **1.4-2 +7.2**, **2-4 +10.9**; lip_loss 1 (17): +0.2, +5.1, +7.5, +10.1; lip_loss 3 (15): -1.0, +3.7, +5.9, +8.3. "The mids at ff are right; the fizz is above 1.4 kHz (the earlier finding, reed_to_room/README.md)."
+- verdict: verified (against TinySOL / Iowa)
+- why: open (B-135).
+- retry only if: n/a
+- invalidated later?: no. Agrees with reed_to_room (reader C): "+9..+16 at 1.4-4 kHz against the players' ff" on Bb1.
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [scripts/woodwind/bassoon_practice_summary.py](../../../scripts/woodwind/bassoon_practice_summary.py); commit 21ad914
+
+### B-133 The lips' tissue loss (`ShellReed.lip_loss`), small signal
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: a lossy lip (Gazengel's near-critical lips, zeta 0.64-1.08, loss factor ~1.3-2.2) takes down the reed's ~2 kHz rise (the fizz) and leaves the response flat below 1 kHz.
+- family: lip damping / lip tissue
+- depth: shell (deep) reed, small signal
+- method: `bassoon_lip_loss.py D3` (`lip_loss_D3_x10.75.json`), `LIP_X_MM=7 bassoon_lip_loss.py D3` (`lip_loss_D3_x7.json`); hysteretic lip_loss x cushion stiffness / omega per mode.
+- result (hb/README.md section 10): slit response re 100 Hz, lip_loss 0: 500 Hz -1.6 dB / +3 deg, 1 kHz +0.7 / -2, 1.4 kHz +4.3 / -12, **2 kHz +9.3 / -110**, 3 kHz -7.0 / -157; lip_loss 1: 2 kHz +3.5 / -94; lip_loss 3: 1.4 kHz -0.6 / -46, 2 kHz -2.4 / -84. "At 3 the reed's own ~2 kHz resonance is gone and the response is flat with a growing lag: the measured real reed's shape (the oboe's: flat to 1.7 kHz, 15-35 deg)." At 7 mm: "lip_loss 1: +1.0 dB at 2 kHz against +6.9 without; 3: a roll-off from 1 kHz, -5 dB at 2 kHz".
+- verdict: verified in small signal (model; sourced loss range)
+- why: the cushion's loss damps the reed's own resonance.
+- retry only if: n/a
+- invalidated later?: on the tube small (B-134).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [reports/woodwind/bassoon/hb/lip_loss_D3_x10.75.json](../../../reports/woodwind/bassoon/hb/lip_loss_D3_x10.75.json), [reports/woodwind/bassoon/hb/lip_loss_D3_x7.json](../../../reports/woodwind/bassoon/hb/lip_loss_D3_x7.json), [scripts/woodwind/bassoon_lip_loss.py](../../../scripts/woodwind/bassoon_lip_loss.py), [tutti/woodwind/depth/shell_reed.py](../../../tutti/woodwind/depth/shell_reed.py) (`lip_loss`); commit 21ad914
+
+### B-134 lip_loss on the tube (the fizz at ff)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: B-133's flattening removes the fizz on the instrument.
+- family: lip damping / lip tissue
+- depth: shell (deep) reed
+- method: ff references with lip_loss 1 and 3 (B-131, B-132).
+- result (hb/README.md section 10): "**On the tube it buys 1-2.5 dB** of the fizz (table above), and three more notes lose their ff." (lip_loss 3: 1.4-2 kHz +5.9, 2-4 kHz +8.3 against today's +7.2 / +10.9.)
+- verdict: falsified (as the fizz's fix)
+- why: B-135: the fizz is "not mainly the reed's resonance".
+- retry only if: record gives none.
+- invalidated later?: no. **Near-repeat (third time for lip damping)**: the pp lead 3's tight-lip damping to Q 0.65 (2026-12-06/07, pp/README.md: "leaves 2 kHz unchanged") and decision 12(c)'s human lip damping, falsified (2026-12-07, lip/README.md). hb section 10 does not cite either; it is aimed at the tone, the earlier ones at 2 kHz and the onset. Then a fourth time as a reed-walk dimension (`lip_loss` 0-3, B-142) and in run 5 (B-138).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [reports/woodwind/bassoon/pp/README.md](../../../reports/woodwind/bassoon/pp/README.md), [reports/woodwind/bassoon/lip/README.md](../../../reports/woodwind/bassoon/lip/README.md); commit 21ad914
+
+### B-135 Where the fizz is made (`bassoon_fizz_split.py`, D2 ff)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: split the radiated fizz into the slit's area S, its speed v, the flow q = S v, the mouthpiece pressure and the radiated sound, to say whether the reed's motion, the pressure across the slit, or the slit's corners make it.
+- family: measure/tool; the flow law; reed closing; the passive path
+- depth: shell (deep) reed
+- method: `bassoon_fizz_split.py D2 [LIP_LOSS]` (~2 min; `fizz_D2_ff_0.json`, `_mf_0`, `_mf_3`, `_lag_us250`, `_lag_us250_lip_loss3_lag_fc_hz20000`); open-loop corner rounding S -> sqrt(S^2 + e^2) - e.
+- result (hb/README.md section 10 "Where the fizz is made"): bands re < 500 Hz (0.5-1 / 1-1.4 / 1.4-2 / 2-4 kHz): S -15.3 / -17.0 / -20.4 / -36.5; v -15.1 / -24.7 / -32.9 / -36.2; q -8.1 / -12.5 / -14.7 / -22.4; **mouthpiece -10.9 / -27.4 / -30.0 / -34.1; radiated +1.5 / -9.3 / -14.9 / -16.8**; players' ff -11.5..-5.5 / -23.8..-16.3 / -33.4..-28.0 / -41.0..-29.0. "**Not the slit's shutting corner.** S rounded where it shuts ... takes 0.2-3 dB off every band alike". "**Not mainly the reed's resonance.** lip_loss 3 ... darkens S by 4-6 dB at 1-2 kHz and the radiated by 2." "The flow is brighter than both its factors because its low harmonics cancel". "The vocal tract (H3 ...) moved the tone by ~1 dB." Magic lag at ff: "band-limited (0.25 ms under 800 Hz) D2 ff is silent; whole-band with lip_loss 3 ... it blows up. Not a route to the tone."
+- verdict: inconclusive (rules out the corner and mainly the resonance; does not split reed vs passive path)
+- why: S and v in opposition at f1 cancel the flow's fundamental.
+- retry only if: (proposed, from this table) compare the mouthpiece pressure's bands with a measured reed pressure above 1.4 kHz, or the mouthpiece-to-room gain (here mouthpiece -30.0 / -34.1 -> radiated -14.9 / -16.8 at 1.4-2 / 2-4 kHz) with a measured transfer above 1.4 kHz. This is the main session's hypothesis 2 (the fizz partly passive); the split did not test it.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [reports/woodwind/bassoon/hb/fizz_D2_ff_0.json](../../../reports/woodwind/bassoon/hb/fizz_D2_ff_0.json), [scripts/woodwind/bassoon_fizz_split.py](../../../scripts/woodwind/bassoon_fizz_split.py); commit 21ad914
+
+### B-136 Run 3: 17 notes x 2 seeds with the fixed ear (`_ear2`)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: with comb_f0, EAR 2 references and the spectral ear (radiated bands re < 500 Hz against TinySOL..Iowa +-3 dB, through the note's own mouthpiece-to-room transfer measured on our ff), the walk finds human pp states on the other notes.
+- family: players and searches
+- depth: search (shell (deep) reed)
+- method: `bassoon_practice_live.py --suffix _ear2` (`live_run3.txt`, `live_*_ear2.json`); `bassoon_practice_summary.py --glob 'live_*_ear2.json'`. Strict pass: the note, level in -17..-11 re ff, > 1 kHz within 5 dB of TinySOL, and no band more than 3 dB outside the players'.
+- result (hb/README.md section 10 "Run 3"): "**0 / 34**" strict. By run 1's pass: "**D3 s1** (-13.4 dB, +2.2), **F3 s1 / s2** (-14.4 / +0.1, -13.9 / -3.7): 2 notes; C#3 s1 just under the band (-18.7, -1.9), s2 just over in brightness (-13.2, +5.9). Every one of these misses the bands above 1.4 kHz by 9-13 dB: the fizz, as at ff." "The low register (A#1-E2) finds nothing." "**13 of 34 held ends lost what the walk had found** (held score 60-70 ... including G2 and D3 s2, which run 1 held)". "**The pitch drifts**: the kept states sit +30..+60 c re the nominal on 15 sessions."
+- verdict: falsified (no pp passes the tone)
+- why: the fizz above 1.4 kHz; the hold-end procedure lost states.
+- retry only if: superseded by run 4.
+- invalidated later?: 13 held ends invalid by a procedure fault (fixed for run 4).
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [reports/woodwind/bassoon/practice/live_run3.txt](../../../reports/woodwind/bassoon/practice/live_run3.txt), [scripts/woodwind/bassoon_practice_summary.py](../../../scripts/woodwind/bassoon_practice_summary.py); commit 21ad914
+
+### B-137 Run 4: the held end on a verified state, pitch charged, steps annealed (`_ear3`)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: with run 3's procedure faults fixed, the level and tone can both be reached.
+- family: players and searches
+- depth: search (shell (deep) reed)
+- method: all 20 notes x 2 seeds (F#2, A2, D#3 not walked), walk 20 s; the walk ends only on a state just heard and kept (within 1 of the best, up to 5 s over); steps shrink to a third over the last third; pitch charged re the note's ff beyond 15 c (0.1 a cent; provisional). `live_run4.txt`, `live_*_ear3.json`.
+- result (hb/README.md section 10 "Run 4"): "**0 / 34** by the strict pass, and none by run 1's either". "The level is reachable on the middle notes: C3 s1 (-11.0 dB), C#3 s1 (-16.3), D3 s1 (-12.7) hold a whole note in H0's band; B1 s1, C#2 s1 reach it on the twelfth. G2 s1 / s2 overshoot (-19)." "The tone misses everywhere: ... the bands above 1.4 kHz sit 8-14 dB over the players' (C3 s1: 0, 1, 1, 14; D3 s1: 8, 0, 10, 11; C#3 s1: 0, 0, 10, 6)." "**Five held ends died after the walk stopped moving** (D3 s2, E2 s2, F3 s2, G#2 s2, C#2 s2: unpitched) ... the pp states found are marginal (they last the 0.15 s listen, not 3 s of hold)." "The low register ends in the wrong regime (A#1-F2: octave, twelfth, 'below')." "So the player's fixes didn't make a pp: what's left is the tone (no embouchure removes the fizz) and the pp states' fragility."
+- verdict: falsified
+- why: the fizz; fragile states.
+- retry only if: a reed / path change that removes the fizz at ff first (the main session's assessment).
+- invalidated later?: no. Note: runs 3 and 4 use the same seeds (1, 2); some walks repeat run 3's kept embouchure exactly (D3 s1 and C2 s1: identical params in live_run3.txt and live_run4.txt), so the two runs are not independent samples.
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [reports/woodwind/bassoon/practice/live_run4.txt](../../../reports/woodwind/bassoon/practice/live_run4.txt); commit e659669
+
+### B-138 Run 5: lips at 7 mm with lip_loss 2 (stopped)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the lips nearer the tip with the sourced tissue loss flatten the response and take the fizz.
+- family: lip damping / lip tissue; embouchure (place); players and searches
+- depth: search
+- method: `bassoon_practice_live.py` structure switches; output `practice/live_run5.txt` (untracked).
+- result: "Run 5 (the lips at 7 mm with lip_loss 2) was stopped for the reed walk, which has both among its dimensions." (hb/README.md section 10). `live_run5.txt` is empty (0 bytes).
+- verdict: inconclusive (not run to completion)
+- why: n/a
+- retry only if: (proposed) if walk2's best moves toward x_lip ~7 mm / lip_loss ~2, run it as a fixed structure.
+- invalidated later?: n/a
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [reports/woodwind/bassoon/practice/live_run5.txt](../../../reports/woodwind/bassoon/practice/live_run5.txt); commit e659669
+
+### B-139 The full range Bb1-D5 (WFG's fingerings) on the passive tube and today's lumped reed
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (the user: "extend the instrument to its full range so we can test those notes"; the human pp might come easier in the middle of the instrument)
+- family: tuning / design (fingering); the passive path
+- depth: passive + lumped reed
+- method: `bassoon.CHART_UPPER` F#3-D5 from WFG's Heckel chart (`scripts/woodwind/parse_wfg_bassoon.py` -> `data/datasheets/wfg_bassoon_chart.csv`, `wfg_bassoon.provenance.yaml`; `test_upper_chart_is_wfgs`); half holes via `bassoon.hole_fractions` (1/4 / 1/2 / 3/4 covered -> 0.75 / 0.5 / 0.25 open); whisper key released from A3; flick keys at 448.8, 391.9, 354.1 mm (provisional: `bassoon_range.py flicks` can't tell the five candidates apart). `bassoon_range.py passive` (`range/passive.json`); `bassoon_b3.py play --name upper` (`b3/upper.json`), pp / mf / ff, the default reed.
+- result (range/README.md): "**F#3-G#3 play**: whole notes at every dynamic, within 50 c" (F#3 -3 / -10 / -19 c; G3 -17 / -34 / -48; G#3 -17 / -22 / -27). "**A3-E4 sound, a semitone or more flat** ... the reed pulls them 200-300 c below their passive peaks, where it pulls the first register 0-160 c ... The ff falls lower still (-214..-255 c)." (e.g. A#3 -75 / -126 / -138 c; C#4 -137 / -178c / -255c). "**F4 up mostly don't play**: from the third mode up the target peak is weaker than a lower one (F#4-D5 -0.2..-8.7 dB)". "The first register is unchanged (checked against HEAD)". Upper fingerings unfitted.
+- verdict: verified (passive peaks per fingering) / not adopted as tuned (A3 up flat, upper unfitted)
+- why: "the reed's volume and compliance are a length correction that the cone's higher modes don't share".
+- retry only if: "Tuning them is its own job (a played-pitch fit of the register vents, which the first register doesn't use)."
+- invalidated later?: no. **Contradiction with memory**: bassoon-plan.md says "A3-E4 sound 75-150 c flat"; the README and commit db2330c say "a semitone or more flat" (the pp column alone spans -75..-137 c, mf -124..-205 c).
+- links: [reports/woodwind/bassoon/range/README.md](../../../reports/woodwind/bassoon/range/README.md), [reports/woodwind/bassoon/range/passive.json](../../../reports/woodwind/bassoon/range/passive.json), [reports/woodwind/bassoon/b3/upper.json](../../../reports/woodwind/bassoon/b3/upper.json), [scripts/woodwind/bassoon_range.py](../../../scripts/woodwind/bassoon_range.py), [scripts/woodwind/parse_wfg_bassoon.py](../../../scripts/woodwind/parse_wfg_bassoon.py), [data/datasheets/wfg_bassoon_chart.csv](../../../data/datasheets/wfg_bassoon_chart.csv); commit db2330c
+
+### B-140 The human target extended to B4
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the practising player needs per-note targets up the range.
+- family: measure/tool (target)
+- depth: measure/tool
+- method: `bassoon_human.py target` keeps every set's per-note values Bb1-B4 (TinySOL, Iowa's C4B4 / C5D5 runs, RWC, Philharmonia).
+- result (range/README.md "The human target up the range"): "the summary (H0's table) is over the first register as before and unchanged. C5-D5 are left out: the band tilt is re the harmonics under 500 Hz, which those notes don't have."
+- verdict: verified (data extension)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/range/README.md](../../../reports/woodwind/bassoon/range/README.md), [reports/woodwind/bassoon/human/target.json](../../../reports/woodwind/bassoon/human/target.json); commit db2330c
+
+### B-141 The reed walk's smoke run (today's reed, D3, 1 s walk)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: check the reed walk's scoring on today's reed.
+- family: players and searches (reed walk)
+- depth: search
+- method: `bassoon_reed_walk.py` smoke, D3, walk 1 s.
+- result (hb/README.md section 10 "The reed walk"): "Today's reed on D3 (the smoke run, a 1 s walk): 44.7 (pp 29.2, its ff +18.6 dB over the players above 1.4 kHz)."
+- verdict: verified (tool check)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [scripts/woodwind/bassoon_reed_walk.py](../../../scripts/woodwind/bassoon_reed_walk.py); commit e659669
+
+### B-142 The reed walk, walk1 (gen 1; biased: no ff ladder)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: (the user's idea) the random walk taken to the reed itself: an outer ES over how the reed is made, the practising player walking the embouchure live on each reed.
+- family: players and searches (reed walk); stiffness, material, cane, scrape; the reed's own loss; lip damping / lip tissue; embouchure (place); reed closing / seam
+- depth: search (shell (deep) reed)
+- method: `scripts/woodwind/bassoon_reed_walk.py` (committed e659669): STRUCT `e_long_gpa` 1.0-5.0 (Ukshini & Dirckx 2020; below 1.5 provisional), `e_ratio` 0.03-0.30, `thick_scale` 0.8-1.5 (provisional), `a_tip_mm` 0.5-0.9 (provisional), `seam_m` 0.2-0.8 mm (provisional), `eta_x` 0.5-4.0, `lip_loss` 0-3 (Gazengel), `x_lip_mm` 6-13 (provisional). Score per note = the held pp's live-ear score + 0.5 x each dB of the ff's bands beyond 3 dB of the players' ff + 60 for no ff (NO_FF 60, NO_PP 50). Notes C2, D3, G3; walk_s 12; seed 1. ff: ff lips, else `ff_mf` only.
+- result (reed_walk/walk1.txt, walk1.json): gen 1 only on disk ("gen 1: best 32.6 ... tried [60.0, 50.2, 58.1] sigma 0.128 [1558 s]"). The parent = today's reed (score 32.57): C2 held -12.8 dB re ff, cents +32, shut-cost 1.46, ff_d [+1.9, +6.7, +6.1, +9.3]; D3 -24.2 dB (below the band), +58 c, ff_d [+1.5, -1.9, **+18.3, +18.7**]; G3 -16.8 dB, +42.5 c, ff_d [-7.1, -1.6, +3.6, +13.6]. Children: score 60.0 (no ff on all three), 50.2 (no ff on C2 and G3; D3 -21.0 dB on ff_mf), 58.1 (no ff on G3; D3 walk broke, pp 70). Best wavs `walk1_best_C2/D3/G3.wav` (today's reed).
+- verdict: superseded (biased)
+- why: the record handoff: "walk1 had a bias (no ff ladder: every new reed lost on 'no ff')".
+- retry only if: done as walk2 with FF_LADDER (B-145).
+- invalidated later?: yes (the bias). **Near-repeat**: every STRUCT dimension failed alone earlier for the onset or the tone: the reed's loss (H4, B-108), cane's modulus (H4, B-109; with a different wet-cane source), the scrape (Ewell's reeds, B-110), lip loss (B-133/B-134; earlier lip damping twice), lip place (deep reed, B-121). STRUCT's source strings show it knew of H4 (eta_x) but the score changed from the onset to the fizz, so the dimensions are retried against a new measure.
+- links: [reports/woodwind/bassoon/reed_walk/walk1.txt](../../../reports/woodwind/bassoon/reed_walk/walk1.txt), [reports/woodwind/bassoon/reed_walk/walk1.json](../../../reports/woodwind/bassoon/reed_walk/walk1.json), [scripts/woodwind/bassoon_reed_walk.py](../../../scripts/woodwind/bassoon_reed_walk.py); commit e659669 (script; walk1 outputs untracked)
+
+### B-143 The deep shell reed's ff up the range (uncommitted)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: which upper notes give the practising player an ff reference on the seam reed.
+- family: measure/tool; tuning / design
+- depth: shell (deep) reed
+- method: `bassoon_practice_live.py --ff-only` (`practice/ff_refs_upper.txt`); seam reed, Gazengel's lips, Bn1's ff breath; ff lips, else mf lips at the ff breath.
+- result (working copy of range/README.md, section "The deep shell reed's ff up the range", not in HEAD): "**F#3, G3, G#3** play on the ff lips (-61, -52, -24 c); **A#3, B3, C4, F#4** only on the mf lips (-7, -60, -59, -61 c); **A3, C#4-F4, G4-B4** give no ff (not periodic at the note). Seven upper notes can be practised; walked: F#3, G3, G#3, A#3, B3, C4 (`live_run_upper.txt`)."
+- verdict: verified (references in the model)
+- why: n/a
+- retry only if: after the upper fingerings are fitted.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/range/README.md](../../../reports/woodwind/bassoon/range/README.md) (working copy), [reports/woodwind/bassoon/practice/ff_refs_upper.txt](../../../reports/woodwind/bassoon/practice/ff_refs_upper.txt); uncommitted
+
+### B-144 The upper-notes practice (running)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: the human pp comes easier in the middle of the instrument.
+- family: players and searches
+- depth: search (shell (deep) reed)
+- method: run 4's player (`_ear3`) on F#3 G3 G#3 A#3 B3 C4 (`practice/live_run_upper.txt`); still running.
+- result (on disk now: live_run_upper.txt, live_F#3_s1_ear3.json, live_G3_s1_ear3.json): F#3 s1 held -2.7 dB re ff, +16.4 dB > 1 kHz re TinySOL pp, tilt_miss [0.0, 12.7, 22.9, 24.7]; G3 s1 -14.5 dB, +8.6, tilt_miss [3.4, 7.2, 0.0, 3.4]. Both fail the strict pass (and run 1's: G3's +8.6 > 5). G#3, A#3, B3, C4 not yet on disk.
+- verdict: inconclusive (running; 0 / 2 so far)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: n/a
+- links: [reports/woodwind/bassoon/practice/live_run_upper.txt](../../../reports/woodwind/bassoon/practice/live_run_upper.txt), [reports/woodwind/bassoon/practice/live_G3_s1_ear3.json](../../../reports/woodwind/bassoon/practice/live_G3_s1_ear3.json); uncommitted
+
+### B-145 The reed walk, walk2 (running; FF_LADDER uncommitted)
+- date: 2026-12-08   instrument: bassoon
+- hypothesis: walk1 without the bias: each new reed gets the ff bite it needs.
+- family: players and searches (reed walk) (+ the families of B-142)
+- depth: search (shell (deep) reed)
+- method: uncommitted diff of `bassoon_reed_walk.py`: `FF_LADDER = (("ff", 1.0), ("ff_mf", 1.0), ("ff", 0.6), ("ff", 1.6))` (session mode, the lip force x b3's paired forces; provisional), and `lip_x` in `bassoon_practice_live.session` ("the player's bite for this reed"); the walk to pp starts from that bite's mf. The record handoff: "(1+4) ES ... scored on C2 D3 G3".
+- result: **nothing on disk**: `reed_walk/walk2.txt` is 0 bytes (created 22:29); no walk2.json yet.
+- verdict: inconclusive (running)
+- why: n/a
+- retry only if: n/a
+- invalidated later?: n/a
+- links: [reports/woodwind/bassoon/reed_walk/walk2.txt](../../../reports/woodwind/bassoon/reed_walk/walk2.txt), [scripts/woodwind/bassoon_reed_walk.py](../../../scripts/woodwind/bassoon_reed_walk.py) (working copy); uncommitted
+
+### B-146 The offline practising player (`bassoon_practice.py`, untracked, never run)
+- date: 2026-12-08 (file 16:14)   instrument: bassoon
+- hypothesis: a (1 + lambda) ES over a human's degrees of freedom, each try a full run (`bassoon_shell_play.one`), lips' place and overbite included, the magic lag optional.
+- family: players and searches
+- depth: search
+- method: `scripts/woodwind/bassoon_practice.py` (untracked): DOF pm 1.0-2.8 kPa, lip_n 0.4-8 N, upper_share, x_lip 5-14 mm, overbite -2..4 mm, Gazengel's mass / compliance / damping; outputs would be `practice/<note>_s<seed>.json`, `ff_ref.json`.
+- result: no outputs on disk (no `practice/*_s?.json` without the `live_` prefix, no `ff_ref.json`).
+- verdict: superseded (by the live player, B-128, before any run on record)
+- why: the user's point that pp is hard to start (walk while the note sounds).
+- retry only if: (proposed) to test lip place / overbite as walked dimensions offline; record gives none.
+- invalidated later?: n/a
+- links: [scripts/woodwind/bassoon_practice.py](../../../scripts/woodwind/bassoon_practice.py) (untracked)
+
+---
+
+
+## Shared (X-0xx: the reeds' Fable work; X-1xx: oboe ideas run in the bassoon's period; X-2xx: the reed lab's oboe and clarinet probes)
+
+### X-001 Fable R1: the oboe's low attacks (with clarinet R3 in the same handoff)
+- date: 2026-12-02/03   instrument: shared (oboe part)
+- hypothesis: Why A#3 / B3 / C4 settle in 65-150 ms and re-attacks flip an octave.
+- family: the reed's own loss; stiffness; embouchure; the passive path (hole loss); reed volume; tuning / design (harmonicity)
+- depth: lumped reed (plus linear stability analysis)
+- method:
+  - `tutti/woodwind/fable/reeds.py` (LSA), `scripts/woodwind/fable_oboe_lowgrid.py`, `scripts/woodwind/fable_reed_demo.py`.
+  - Grids in `reports/woodwind/fable/r1/*.json`.
+  - Bench measure, two finger seeds. The user heard the demo.
+- result (`docs/fable/REEDS_FINDINGS.md`, R1; `reports/woodwind/fable/r1/README.md`, "Measured"):
+  - LSA on A#3 at 3825 Pa: resonances 1 and 2 decay (-216 / -289 dB/s); the 4th grows (+874 dB/s at 895 Hz, -76 c).
+  - Hypotheses, one at a time:
+    - (1) hole viscous loss: no effect (8 vs 9 of 60);
+    - (2) a stiff damped reed: settles 4-8 ms after the tongue but lands in at most 15-20 of 36;
+    - (3) p_M 5-8 kPa: "0/36 at <=7 kPa, 35/36 at 9-13";
+    - (4) tongue release 0.5-2 ms best;
+    - (5) f2/f1 ratio 1.94 / 1.98 / 2.01-2.02 / 2.03-2.04 gives ok 0-7 / 15-20 / 21-29 / 11-22 of 36;
+    - (6) reed volume: no effect.
+  - The demo variant (2.8 kHz, Q 1.4, 11.5 kPa, opening over 2 ms, upper joint +0.8): "A#3, B3 and C4 alone: 0 of 72 ok on the main oboe, 66 of 72 on the variant"; `low_held` "9 of 40 / 2" vs "38 of 40 / 0".
+- verdict: inconclusive (a demonstration, not an instrument). Later corrected by Fable itself.
+- why: A lightly damped 1397 Hz, Q 2.9 reed destabilizes a high resonance first. The low notes are blown at the static flow maximum. The tube's exact harmonicity matters.
+- retry only if: The tube is refitted into the harmonicity window (never done).
+- invalidated later?: Yes, partly (`docs/fable/REEDS_FINDINGS.md` corrections after the listening):
+  - the variant's C4 reads "+7 to +8 dB off-harmonic (main -34)";
+  - D#4 sounds its octave;
+  - "the bench's ok overstated it";
+  - +0.6 best on held notes (44/60, 2 wrong, 3/20 held failing);
+  - pp-f only +0.2-0.3 dB on A#3-C#4.
+- links: [docs/fable/HANDOFF_REEDS.md](../../../docs/fable/HANDOFF_REEDS.md); [docs/fable/REEDS_FINDINGS.md](../../../docs/fable/REEDS_FINDINGS.md); [reports/woodwind/fable/r1/README.md](../../../reports/woodwind/fable/r1/README.md); VST Experiments 18e7120f
+
+### X-002 Fable R2: the second register and the holes' viscous loss
+- date: 2026-12-03   instrument: shared (oboe part)
+- hypothesis: The open holes' boundary-layer loss weakens the under-resonance that C#5-G#5 visit.
+- family: the passive path (holes, chimneys)
+- depth: passive
+- method: `scripts/woodwind/fable_oboe_holevisc_demo.py`, `scripts/woodwind/fable_oboe_register_lsa.py`; bench measure. The user heard it.
+- result (`reports/woodwind/fable/r2/README.md`, "Measured"):
+  - `mid_tongued_scale` ok, main vs holevisc: pp 13 vs 19, mp 24 vs 23, mf 25 vs 25, f 24 vs 26.
+  - "It weakens the first register's resonance ... by 6-10 dB".
+  - REEDS_FINDINGS: "a third of R2".
+- verdict: adopted (heard) as O-011
+- why: The loss cuts the under-resonance.
+- retry only if: n/a
+- invalidated later?: No.
+- links: [reports/woodwind/fable/r2/README.md](../../../reports/woodwind/fable/r2/README.md); [docs/fable/REEDS_FINDINGS.md](../../../docs/fable/REEDS_FINDINGS.md)
+
+### X-003 Fable's parameter audit (R4 and the lipped recovery)
+- date: 2026-12-02/03   instrument: shared
+- hypothesis: Which reed parameters are sourced, and why pp ~ f.
+- family: the flow law, film, leak, Bernoulli; embouchure (opening)
+- depth: lumped reed (analysis)
+- method: Reading the engine against the papers.
+- result (`docs/fable/REEDS_FINDINGS.md`, parameter audit):
+  - "lipped rest opening 0.87-1.54 mm²" is a guess.
+  - Flow max at p_M/3.36 with lips vs p_M/4.1 without: the staple's recovery is lost ((S/S_c)² 0.6 -> 0.08).
+  - The low notes' breath gamma 0.29-0.31 sits exactly at the static flow max (3.87 kPa).
+  - The reed's 1397 Hz, Q 2.9 is unsourced.
+  - The tube's first peak sits under the second by 4.1-4.3 dB (Benade: 4-5 dB), "right".
+  - R4 not worked.
+- verdict: inconclusive (an audit)
+- why: The lips modelled as a shrunk slit lose the recovery.
+- retry only if: Record gives none. (proposed) Test the lost recovery on its own (e.g. `scaled_sc` on the instrument, not only the cone).
+- invalidated later?: No.
+- links: [docs/fable/REEDS_FINDINGS.md](../../../docs/fable/REEDS_FINDINGS.md)
+
+### X-101 Both double reeds lose the register at "the real reed's operating point"
+- date: 2026-12-07   instrument: shared
+- hypothesis: (synthesis) the oboe's and bassoon's reeds, put where the real reed works, both leave the register.
+- family: embouchure (operating point); players and searches
+- depth: lumped reed (aggregate)
+- method: synthesis in reports/woodwind/bassoon/reed_lab/README.md "What it says".
+- result: "The bassoon and the oboe agree: put at the real reed's operating point, our reed loses the register, whether it gets there by the lips (pM), by the slit's flow, or with a listening player. A real reed holds it. Every one-number change to the reed (resonance, damping, opening law, flow law, operating point) has now been tried on both instruments."
+- verdict: verified (as a within-model finding; the "real operating point" itself is model-inferred)
+- why: unknown; led to the two-rate reed and then the deep reed.
+- retry only if: a distributed (shell) reed is coupled (BASSOON_DEEP_REED_PLAN).
+- invalidated later?: partly: the oboe's "nearly shut" operating point was the Bernoulli artifact; on the corrected (viscous, never-shut) point the oboe still jumps (O-137, O-155), so the conclusion survives for the oboe.
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md)
+
+---
+
+### X-201 Reed lab side probe: the oboe's listening player at the nearly-shut point
+- date: 2026-12-07   instrument: shared (run on the oboe, for the bassoon's plan)
+- hypothesis: a player's correction (feedback.Player) holds the register the open loop loses at the nearly-shut point.
+- family: players and searches (listening player)
+- depth: lumped reed (the oboe's reed)
+- method: `scripts/woodwind/oboe_shut_player.py` -> `reports/woodwind/oboe/reed_response/shut_player.json`; E4, G4, A4, C5, E5, A5 at mf, 2 seeds; m0.15 (R2's point), m0.3vs1.
+- result: "today | 12 / 12 ..."; "m0.15 (mean 0.11 S0, shut 46 %) | 0 / 12 | 0 / 12 | 2 / 12 (A5 only) | 3 / -0.11 / 0 %"; "m0.3vs1 (mean 0.22, shut 0 %) | 0 / 12 | 0 / 12 | 4 / 12 (G4, A5)". "The player rescues three times a note and never hears its note ... A player's correction doesn't hold the state" (reed_lab/README.md "Side probe").
+- verdict: falsified
+- why: "Its rescue opens the reed ~10 %, which isn't enough, and opening it far enough is leaving the nearly-shut point."
+- retry only if: record gives none.
+- invalidated later?: no.
+- links: [reports/woodwind/bassoon/reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md) "Side probe"; [reports/woodwind/oboe/reed_response/shut_player.json](../../../reports/woodwind/oboe/reed_response/shut_player.json)
+
+### X-202 Design 0.6: the two-rate reed on the oboe
+- date: 2026-12-07   instrument: shared (oboe run, bassoon design)
+- hypothesis: the two-rate reed holds the oboe's E4-A5 at its nearly-shut points.
+- family: lag, two-rate, viscoelastic response
+- depth: lumped reed (two-rate; the oboe's `ve` hook)
+- method: `oboe_reed_response.py summary2 --src two_rate.json --pernote` (108 held notes) -> `reports/woodwind/oboe/reed_response/two_rate.json`.
+- result: "a 2, tau 0.1 ms | 0.15 / 0.25 | **3 / 4** | -8.0 / -5.7 | +17.1 / +15.7 | -19.0 / -18.0"; "every two-rate reed | today's | 0 (silent)"; "**inconclusive, leaning negative for the oboe's E4-A5 problem.**" (REED_LAB_DESIGN.md 0.6).
+- verdict: inconclusive (leaning negative)
+- why: "the oboe's fault is a fundamental too strong and a missing 1-2 kHz formant, and both get worse".
+- retry only if: the bassoon's ear verdict is positive (design 6: "The oboe comes after the bassoon's ear verdict").
+- invalidated later?: no.
+- links: [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md) 0.6; [reports/woodwind/oboe/reed_response/two_rate.json](../../../reports/woodwind/oboe/reed_response/two_rate.json)
+
+### X-203 Design 0.7: Avanzini & van Walstijn's reed replicated, then given human lips
+- date: 2026-12-07   instrument: shared (a clarinet reed as method)
+- hypothesis: a lip with mass makes a reed two-rate; their massless lip doesn't.
+- family: lip damping / lip tissue (mass); lag, two-rate
+- depth: lumped reed (1D distributed bar, frequency domain)
+- method: `scripts/woodwind/reed_lip_bar.py` (~70 s) -> `reed_lip_bar` results `reports/woodwind/bassoon/reed_lab/lip_bar.json`; the user's copies of Avanzini & van Walstijn 2004 / van Walstijn & Avanzini 2007.
+- result: replica: "bare reed's first resonance | 1411 Hz | 1405-1408 Hz"; stiffness per area "0.74 / 0.78 / 1.00 / 1.29 / 2.02 | 0.75 / 0.75 / ~1.0 / ~1.3 / ~2.1"; "small-signal resonance at 1000 Pa | 1850 Hz | 1890-1910 Hz"; "its half-power width | 2073 rad/s | 2750-3100 rad/s" (V0: damping 30 % low, fail). Lips: "**human, small tension** ... | 122 | +1.9 | +2.4 | **-10.7** | -5.7 | -3.0 | +1.5"; "the same without its mass | ... -0.9 ..."; "**It is the lip's mass that holds the blade, not its damping**"; "The limit is the reed's. Pinning the blade at the lip stiffens this reed 3.6 x" (REED_LAB_DESIGN.md 0.7). Their papers' finding: "a one-mass reed with the distributed reed's static stiffness law reproduces the distributed reed" (reed_lab/README.md "The lip as a body").
+- verdict: verified (on a clarinet reed: statics within 4 %, damping 30 % low)
+- why: the lip's mass, not damping, holds the blade at 400-1000 Hz.
+- retry only if: n/a; the bassoon's blade version is V8 (B-069, failed).
+- invalidated later?: its transfer to the bassoon failed at V8 (B-069).
+- links: [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md) 0.7; [scripts/woodwind/reed_lip_bar.py](../../../scripts/woodwind/reed_lip_bar.py); [reports/woodwind/bassoon/reed_lab/lip_bar.json](../../../reports/woodwind/bassoon/reed_lab/lip_bar.json)

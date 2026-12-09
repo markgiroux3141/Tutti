@@ -1,0 +1,127 @@
+# The double reeds' record (oboe + bassoon): start here
+
+Written 2026-12-08, late, on branch `bassoon`, from the repo's docs, reports, git history and memory notes,
+as [DOUBLE_REED_RECORD_HANDOFF.md](../DOUBLE_REED_RECORD_HANDOFF.md) asked. Documentation only: nothing in
+this folder was measured anew. The record stops at commit 1cec0af plus the working tree of that night, with
+walk2 and the upper-notes practice still running.
+
+## The problem, in plain words
+
+A double reed is two thin blades of cane tied face to face. The player's breath pushes air through the slit
+between them. The air's speed sucks the blades together, they spring back, and they do this hundreds of
+times a second, chopping the airflow into pulses that the tube turns into a note.
+
+Our simulated reeds, on both the oboe and the bassoon, **slam shut** once per cycle at every dynamic. The
+slam's sharp corner makes strong high harmonics, so:
+
+- **the soft notes are too loud and too bright.** A real player's pp is 11-17 dB under their ff, and
+  noticeably darker. Our bassoon's pp is 5-7 dB under its ff and about as bright, brighter than a real ff
+  above 1.4 kHz.
+- **the tone is buzzy where real players are dark:** the oboe's "kazoo" low notes, its English-horn-like
+  fundamental, and the bassoon's "fizz" above 1.4 kHz.
+
+Real players get a quiet, dark pp. Nobody has measured how: every measured reed we can match was blown by
+an **artificial mouth** (rubber or glycerine lips on a rig), and those rigs beat hard at their softest too.
+The user calls this problem "the white whale". It is one problem on both instruments.
+
+Since 2026-11-29 about 260 experiments have gone at it (the [LEDGER](LEDGER.md)). They range from magic
+(forcing the real players' motion into our loop) to a deep reed, a finite-element shell with lips, contact
+and a seam. Some ideas came back two to five times without the later try knowing of the earlier one
+([FAMILIES](FAMILIES.md)).
+
+## The target (H0)
+
+Real players, per note, first register, radiated sound
+([reports/woodwind/bassoon/human/README.md](../../../reports/woodwind/bassoon/human/README.md) "H0"):
+
+| | TinySOL | Iowa | RWC | Philharmonia | humans (median) | ours (seam shell / today) |
+|---|---|---|---|---|---|---|
+| pp re ff, dB | -17.3 | -12.9 | -11.1 | -6.5 | **-12.0** (-6.5..-17.3) | -5.8 / -7.2 |
+| 1-1.4 kHz growth pp -> ff, dB | +12.2 | +13.9 | +17.3 | +10.3 | **+13.1** (+10.3..+17.3) | +2.4 / +0.7 |
+
+The handoffs quote the growth as "+8..+16 dB". That figure is TinySOL's range from before H0
+(reed_to_room). H0's per-set medians are above. Both are real; quote H0's.
+
+For the oboe the targets are Iowa and Philharmonia: the two differ 7-20 dB in their tops, so the target is
+a band. Iowa's pp -> ff is +10.5..+18.4 dB on eight notes, but -0.7 on C6, whose pp file is louder than its
+ff ([OBOE_DYNAMICS_PLAN.md](../OBOE_DYNAMICS_PLAN.md) D2 table). The oboe's mf tone is a 1.1-1.5 kHz formant
+with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/closing/README.md), the profile).
+
+## Where each instrument stands (2026-12-08 night)
+
+**Oboe** (main; parked by the user for other instruments since 2026-12-06):
+
+- **Defaults:**
+  - The designed oboe with per-note reed openings (Option 1).
+  - The dark reed's lip damping.
+  - The holes' viscous loss.
+  - **The lip law** (`Oboe.lip_law`: under mf the dynamic is the reed's opening under the lips, with their
+    loading; from mf the ff cell).
+  - The half-hole at Table IV's 0.5 mm.
+- **The ear:** "This sounds like an oboe, aside from maybe being a bit brighter"
+  ([OBOE_BRIGHTNESS_PLAN.md](../OBOE_BRIGHTNESS_PLAN.md)).
+- **Off, behind switches:** `SIDE_SHARE` (the measured closure), `Oboe.settle`.
+- **Open:**
+  - The brightness (parked; first try: the score's mf on a pinched opening).
+  - The reed-response plan's "What is left", the user's call: stop the reed line, the radiation transfer, or
+    per-note picks ([OBOE_REED_RESPONSE_PLAN.md](../OBOE_REED_RESPONSE_PLAN.md)).
+  - A5's pp 29 c flat; the tongued pp attack's mf blip; the low notes' depth; held vel-0 pp dying on 9 notes.
+
+**Bassoon** (branch `bassoon`, unmerged):
+
+- **Defaults:**
+  - B1's provisional Heckel bore fitted to Petersen 2021 (46 c rms).
+  - Grothe's lumped reed with his paired lips.
+  - The Veq volume lump (44 / 60 whole notes Bb1-F3).
+  - The full range Bb1-D5 (WFG's fingerings; A3-E4 a semitone or more flat on the lumped reed).
+- **Not defaults:** the deep shell reed with the seam band (`depth/shell_reed.py`) is the reed of every
+  2026-12-08 experiment, but it plays only through scripts. Every mechanism since B3 is a switch: wall loss,
+  chimneys, two-rate, the magic wall, `lip_loss`, `film_rows`, `Lagged`, the tract.
+- **The pp count:** the practising player reaches H0's level on C3, C#3, D3, but **no held pp passes the tone
+  test (run 4: 0 / 34)**. Every one is 8-14 dB over the players above 1.4 kHz: the "fizz". The deep reed's ff
+  carries the same fizz (+7.2 / +10.9 dB at 1.4-2 / 2-4 kHz).
+- **Running at the time of writing:**
+  - walk2, an outer (1+4) ES over the reed's build ([reed_walk/](../../../reports/woodwind/bassoon/reed_walk/));
+    `walk2.txt` was empty.
+  - The upper-notes practice: F#3 and G3 seed 1 on disk, both failing.
+- **Awaiting the ear:** run 1's D3 / G2 files, walk1's best files. **No ear verdict has been recorded on the
+  bassoon since 2026-12-07.**
+
+## How to use this folder
+
+| file | read it for |
+|---|---|
+| [ESTABLISHED.md](ESTABLISHED.md) | what is known against reality, with its limits (notes, frequencies, dynamics). The limits are where the next hypotheses live. A separate list says what is only self-consistent. |
+| [LEDGER.md](LEDGER.md) | every experiment, one row each, with quoted numbers, verdict, "retry only if" and links. Search it by ID, script or hook name. |
+| [FAMILIES.md](FAMILIES.md) | the rows grouped by idea: what was tried at which depth, and what is left inside each family. Read the family before proposing anything in it. |
+| [TOOLS.md](TOOLS.md) | each probe and measure: what it measures, how to run it, its known faults and fixed bugs, what to trust it for. |
+| [DECISIONS.md](DECISIONS.md) | the user's calls and ear verdicts, dated and quoted. They constrain what is worth trying. |
+| [OPEN.md](OPEN.md) | the open questions ranked, each with its cheapest decisive test; the contradictions and stale claims found while reading; how this record was checked. |
+
+**Before proposing an experiment:** find its family in FAMILIES.md, read the rows' "retry only if", and check
+OPEN.md's contradictions. Several claims in CLAUDE.md and the plans' Status sections are stale or wider than
+their reports (OPEN.md, section C).
+
+## House rules that matter here
+
+From [CLAUDE.md](../../../CLAUDE.md) and the user's standing instructions:
+
+- **Never present invented values as data.** Every value carries a source: the paper, `web: <url>`,
+  `design: optimized (...)` or `provisional: model knowledge (...)`.
+- **Replicate, then relax.** Real sources where they exist; gaps filled by sweeps inside physical ranges,
+  judged on several checks against real players.
+- **Check against reality before calling a mechanism done.** Self-agreement is not validation. Many "verified"
+  results in this record are self-consistency only: ESTABLISHED.md lists them separately.
+- **Judge whole notes, not attacks.** Screen with `describe.py` / `audit.py` before the user listens.
+- **Loudness lies:** listening files at -20 LUFS. A darker note also reads quieter in rms / LUFS at the same
+  fundamental, so compare levels by the flow's h1 or the mouthpiece.
+- **The user's ear decides.** Held-note scores passed the wrong candidate at least three times (law6, the
+  closing's kappa 1.5, the behavioural reed). Defaults change only with the user, and a fix heard as better
+  becomes the default.
+- **The user wants the deep reed, not another lumped variant** (2026-12-07, [DECISIONS.md](DECISIONS.md)).
+- **Estimate run times first** from measured rates. Shell runs are ~60-90 s a note; a practice session is
+  ~20 min; a reed-walk generation ~25 min. Pin BLAS to one thread when another job runs.
+- **Patch with Write / Edit only**: no heredocs, no `sed -i`, no `python -c` with backticks. Write files as
+  UTF-8 with LF.
+- **Caches are keyed on code.** Editing `double_reed.py`, `oboe.py`, `bassoon_reed.py` etc. re-fits on next
+  use, so batch such edits.

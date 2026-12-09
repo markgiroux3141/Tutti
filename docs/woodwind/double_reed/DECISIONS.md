@@ -1,0 +1,135 @@
+# The user's calls and ear verdicts
+
+Dated, both instruments, oldest first. Quotes are verbatim from the file named. Where the record has only a
+paraphrase, it says so. These constrain what is worth trying: a direction the user has heard and rejected
+shouldn't come back without a reason that answers the verdict.
+
+## Standing directions (they apply to everything below)
+
+- **"Build the real reed, not another lumped variant"** (2026-12-07). The user was frustrated that after many
+  iterations we were "still at the reed is a single number"
+  ([BASSOON_DEEP_REED_PLAN.md](../BASSOON_DEEP_REED_PLAN.md);
+  memory `deep-reed-not-lumped.md`).
+  - Both CLAUDE.md and the record handoff quote the first phrase.
+  - The plan gives it unquoted, as "build the deep reed, not another lumped variant": a paraphrase.
+  - The user's own words in the plan: "how does a real freaking bassoon reed work? ... There has to be a way of
+    finding it. How far into simulation can we go?", and on renting GPUs, "8 x H100 for a night ... would be worth
+    it".
+- **"Go beyond the artificial mouth and replicate what a human does, and fix the dynamic range"** (2026-12-08,
+  [BASSOON_HUMAN_PP_HANDOFF.md](../BASSOON_HUMAN_PP_HANDOFF.md), the paste-ready prompt). Rules:
+  - physics only;
+  - no force onto the reed by hand;
+  - the player moves only what a human moves;
+  - switches default to today;
+  - the playing reed is the deep shell.
+- **"Relax the constraints to find the principle, then bring them back"** (2026-12-08, after H1-H4;
+  [hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) top).
+- **"Ideally we always want to get the physics to work"** (2026-12-07,
+  [BASSOON_REED_CORNERS_HANDOFF.md](../BASSOON_REED_CORNERS_HANDOFF.md)). Magic is allowed as a target ("break
+  physics ... just to see if we can get a good sound"); physical plausibility comes after.
+- **The white whale** (2026-12-07, [REED_LAB_HANDOFF.md](../REED_LAB_HANDOFF.md)): "This is our white whale at
+  the moment, and affects the oboe as well. Obviously physics allows for it to be possible because real players
+  can accomplish it with a real reed, we just need to find the lever." On cane: "a reed is also non homogenous
+  and probably has grain".
+- **Never retry a prescribed-opening instrument** (after the behavioural reed; memory `oboe-behaviour.md`).
+- **Instrument before player** (the oboe's rule, memory `oboe-depth.md`). On the bassoon (2026-12-08) the user
+  asked for a practising player alongside the physics.
+
+## Oboe
+
+| date | call or verdict | where |
+|---|---|---|
+| 2026-11-29 | Bb3 / B3 warble heard; "let's try to fix these issues" | [WOODWIND_PLAN.md](../WOODWIND_PLAN.md) |
+| 2026-11-30 | "make this oboe the main oboe instrument" (the designed oboe) **default** | WOODWIND_PLAN.md |
+| 2026-11-30 | the dark reed: "go with the dark one" **default** | WOODWIND_PLAN.md |
+| 2026-12-03 | Fable's hole loss: "seem to sound a bit better than main, although there's still some issues ... warble, etc."; the variant "does sound better in its attack", "still warbles and breaks up and squeaks a lot", "pp still sounds almost as loud as f" | [HANDOFF_REEDS_ADOPT.md](../../fable/HANDOFF_REEDS_ADOPT.md) |
+| 2026-12-03 | "holevisc sounds good, let's go with it" **default** | WOODWIND_PLAN.md |
+| 2026-12-03 | law6: "way worse, the notes break and squeak like crazy" (rejected; the audit had scored it better) | WOODWIND_PLAN.md "The reed law" |
+| 2026-12-03 | the rescue: "... the rescue notices the flip and corrects the note. Very cool." (not a default) | [LISTENING_PLAYER_HANDOFF_2.md](../LISTENING_PLAYER_HANDOFF_2.md) |
+| 2026-12-03 | depth listening labels: the stretched cone "plays the note consistently"; the harmonic cone "a short squeak, then warbles throughout" | [user_labels.json](../../../reports/woodwind/oboe_depth/listen/user_labels.json) |
+| 2026-12-03 | Option 1: "if candidate is a better design that will get us further let's go with it" **default** | [OBOE_DEPTH_PLAN.md](../OBOE_DEPTH_PLAN.md) |
+| 2026-12-03 | the pivot: the reed and mouth "at least as deeply as the clarinet's"; "a real oboe has a much softer, subdued sound" | OBOE_DEPTH_PLAN.md; [OBOE_REED_PHYSICS_HANDOFF.md](../OBOE_REED_PHYSICS_HANDOFF.md) |
+| 2026-12-04 | the measured closure: "not much difference except that I hear some bad notes with closure" (stays off) | [oboe_reed/README.md](../../../reports/woodwind/oboe_reed/README.md) |
+| 2026-12-04 | radiation: chose R-C (the source); declined the paywalled Meyer / Benade & Kouzoupis | OBOE_DEPTH_PLAN.md |
+| 2026-12-04 | the source: breath sweep "the same"; pinched C4 "a bit more nasal" than Iowa mf, "encouraging"; E5 pinched "darkened nicely"; E5 t4 "much closer to the real thing, the harsh buzz is gone"; the call: "the lips, the mouth or the reed, in depth, with the most isolated experiment" | OBOE_DEPTH_PLAN.md "The source" |
+| 2026-12-04 | the lips: the ear agrees with the top measure; D4 captured "a semitone low". The rule amended: sources where they exist, sweeps where gaps ("Replicate, then relax") | OBOE_DEPTH_PLAN.md; [CLAUDE.md](../../../CLAUDE.md) |
+| 2026-12-04 | the room: the low notes "still sound like a kazoo" | [oboe_room/README.md](../../../reports/woodwind/oboe_room/README.md) |
+| 2026-12-04 | Fable called "the last-ditch try" | [HANDOFF_OBOE_DARKNESS.md](../../fable/HANDOFF_OBOE_DARKNESS.md) |
+| 2026-12-04 | the emitter: `As3_6_body_model_pulse_iowa_fall` "sounds much better, not kazoo like at all any more" | [oboe_emitter/README.md](../../../reports/woodwind/oboe_emitter/README.md) |
+| 2026-12-04 | the edge: pinched files darker "although there is some jankiness due to the notes needing to settle"; with the tongue "quite good actually". Settle approved, but on hold behind the reed spike | [oboe_edge/README.md](../../../reports/woodwind/oboe_edge/README.md); [HANDOFF_OBOE_SETTLE_ADOPT.md](../../fable/HANDOFF_OBOE_SETTLE_ADOPT.md) |
+| 2026-12-05 | the spike stopped at D1 ("the kazoo is the player's"); D2-D5 shelved | [reed_deep/README.md](../../../reports/woodwind/reed_deep/README.md) |
+| 2026-12-05 | the leak: "no leak" | OBOE_DEPTH_PLAN.md |
+| 2026-12-05 | settle: "not a bad oboe", Mozart "pretty good"; **not adopted** | OBOE_DEPTH_PLAN.md; [settle/README.md](../../../reports/woodwind/oboe/settle/README.md) |
+| 2026-12-05 | the EQ: "a good test" (memory `oboe-top.md` only) | memory |
+| 2026-12-05 | **"leave the tube, work on the reed"**; the real oboe "sounds like it has the top completely rolled off" | [OBOE_REED_HANDOFF.md](../OBOE_REED_HANDOFF.md); [low_body/README.md](../../../reports/woodwind/oboe/low_body/README.md) |
+| 2026-12-05 | R1, the shallow reed: "it sounds a little darker with the f limit, but most of the notes squeaked and warbled". CLAUDE.md's "not usable" is a paraphrase; the shallow README still says "waiting for the user's ear" | OBOE_REED_HANDOFF.md R1 Status |
+| 2026-12-05 | break physics: replicate the real tone by any means, then work backwards (paraphrase) | [god/README.md](../../../reports/woodwind/oboe/god/README.md) |
+| 2026-12-05 | **"option A. Push for real physics that makes what the hand of God showed"**; the user's questions: is our tipless lumped reed different from a carved one (the scrape, the tip's thickness and rounding)? | [OBOE_CLOSING_HANDOFF.md](../OBOE_CLOSING_HANDOFF.md) |
+| 2026-12-05 | the closing candidate: "single notes darker, but not Iowa's harmonic structure (Iowa has more upper mids); the phrases chaotic, quiet and very loud notes, 'on the brink of falling apart'"; **not adopted** | [closing/README.md](../../../reports/woodwind/oboe/closing/README.md) |
+| 2026-12-05 | the pivot: "the oboe hasn't fallen together from the physics the way the other instruments did. Before the physical reed, build the reed's behaviour directly" | [OBOE_BEHAVIOUR_HANDOFF.md](../OBOE_BEHAVIOUR_HANDOFF.md) |
+| 2026-12-06 | B1's rules: only "own" usable; the others "weird frequency issues" | [behaviour/README.md](../../../reports/woodwind/oboe/behaviour/README.md) |
+| 2026-12-06 | **K. 314 on the behavioural reed: "incredibly fake and synthesized"; today's "sounds like a much more realistic instrument"**; "we falsified this approach" (memory) | behaviour/README.md |
+| 2026-12-06 | move straight on to the physical reed with the measured response as target (memory) | memory `oboe-behaviour.md` |
+| 2026-12-06 | the overnight: "verify something works or falsify everything on the list, deciding alone". Its "What is left" (stop the reed line / the radiation transfer / per-note picks) **has no recorded choice**; the user moved to dynamics | [OBOE_REED_RESPONSE_PLAN.md](../OBOE_REED_RESPONSE_PLAN.md) |
+| 2026-12-06 | dynamics first: today's oboe is "pretty flat"; "I could live with the tone if the dynamics were fixed" | [OBOE_DYNAMICS_PLAN.md](../OBOE_DYNAMICS_PLAN.md) |
+| 2026-12-06 | D0: "super promising", squeaks and stops aside | OBOE_DYNAMICS_PLAN.md D1 |
+| 2026-12-06 | the user's own ideas ("not an oboist, grain of salt"): the lips anywhere along the blade pressing it; an outward force so the reed can't slam -> D1.3 and D1.2's `sc` cushion | memory `oboe-dynamics.md` |
+| 2026-12-06 | **D1.4: "I think we cracked it" -> the lip law default** (`Oboe.lip_law`) | OBOE_DYNAMICS_PLAN.md D2 |
+| 2026-12-06 | D3: "Adopted by the user: 0.5 mm" half-hole **default**; a per-note hole-size hack acceptable only as a last resort | OBOE_DYNAMICS_PLAN.md D3; memory |
+| 2026-12-06 | **K. 314: "This sounds like an oboe, aside from maybe being a bit brighter ... if someone played this for me, I might think it was a recording."** | [OBOE_BRIGHTNESS_PLAN.md](../OBOE_BRIGHTNESS_PLAN.md) |
+| 2026-12-06 | brightness parked: "I want to get some more instruments done first" | OBOE_BRIGHTNESS_PLAN.md |
+
+**Oboe defaults today:**
+- The designed tube, the channel, the dark reed's lip damping, the ff embouchure, one embouchure per note.
+- The holes' viscous loss; Option 1's per-note openings (A#3 2.45 mm²).
+- The lip law (with its ff cell above mf); the half-hole at 0.5 mm.
+- Off: `SIDE_SHARE`, `Oboe.settle`.
+
+## Bassoon
+
+| date | call or verdict | where |
+|---|---|---|
+| 2026-12-06 | started ("the oboe's leg work should help"); decision 1 = (a): a provisional bore fitted to Petersen; range Bb1-D5; Grothe's Selmer 270M reed first | [BASSOON_PLAN.md](../BASSOON_PLAN.md); memory |
+| 2026-12-06 | decision 6 = (a): go on with the five stuck fingerings | BASSOON_PLAN.md |
+| 2026-12-06 | decision 7 = (a): B3 next | commit 7633969 |
+| 2026-12-06 | **decision 8 = (a) paired lips + (b1) the Veq lump (defaults)**, then "keep trying to improve the tone" | BASSOON_PLAN.md; [b3/README.md](../../../reports/woodwind/bassoon/b3/README.md) |
+| 2026-12-06 | the closed chimneys: **"no chim is better for sure"** (off) | b3/README.md "Second pass" |
+| 2026-12-06 | G2: "mf beats, pp a semitone too high" | b3/README.md "G2" |
+| 2026-12-06 | decision 10 = (a) the hand of God first, then (b) the corners | BASSOON_PLAN.md |
+| 2026-12-06 | the hand of God's forced variants: a "synthetic quality that no real reed could make" | [pp/README.md](../../../reports/woodwind/bassoon/pp/README.md) "The harmonics" |
+| 2026-12-07 | the corners, physics first: "ideally we always want to get the physics to work" | [BASSOON_REED_CORNERS_HANDOFF.md](../BASSOON_REED_CORNERS_HANDOFF.md) |
+| 2026-12-07 | decision 11: all options in order; "until we figure it out" (memory only); the user fetched Grothe & Amengual 2019 | BASSOON_PLAN.md; memory |
+| 2026-12-07 | decision 12: all of (a)-(d) in order | BASSOON_PLAN.md |
+| 2026-12-07 | the crow: hers "fluctuate enormously", ours "sounds like a waveform from a synthesizer"; the human takes "sound much more natural" | [crow/README.md](../../../reports/woodwind/bassoon/crow/README.md) |
+| 2026-12-07 | "Does the instability of a real human have anything to do with this?"; the waver on the instrument: "much more natural, although it's pretty out of control at the moment ... probably integrate it down the line, and perhaps put it in the oboe as well" (back pocket) | [pp_regime/README.md](../../../reports/woodwind/bassoon/pp_regime/README.md); [REED_LAB_HANDOFF.md](../REED_LAB_HANDOFF.md) |
+| 2026-12-07 | decision 13: (b) the crow and (c) the pp regime done; (a) the lips' places "not run" (later run on the shell) | BASSOON_PLAN.md |
+| 2026-12-07 | decision 14 = (a): the tube's half (inconclusive) | BASSOON_PLAN.md |
+| 2026-12-07 | decision 15: the white whale (quoted above) -> the reed lab | REED_LAB_HANDOFF.md |
+| 2026-12-07 | the design's decision 1: M1, hear the two-rate reed first | [REED_LAB_DESIGN.md](../../fable/REED_LAB_DESIGN.md) |
+| 2026-12-07 | **first take: the dark reed "sounds like a bassoon that's missing the nasally mids that the real bassoon has"**; then "move on to the next step" | [reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md) "For the ear, the first take" |
+| 2026-12-07 | **second take: today's reed "full and gritty and real" but too bright; the two-rate reeds "sound like they're struggling"; adopting one = "a bandaid"; not adopted.** Memory adds "wants the 'aha'" | reed_lab/README.md "The magic cushion" |
+| 2026-12-07 | the magic call: "invent this force and treat it like magic ... break physics ... just to see if we can get a good sound" (memory's wording; the README paraphrases) | memory `bassoon-plan.md` |
+| 2026-12-07 | **magic heard: "'wall' is pretty close in tone", "if we can get it to behave with its attack and pitch"** | reed_lab/README.md "The magic cushion" |
+| 2026-12-07 | **the wall take: "in the ballpark if we can get it behaving a little better"**; asked for the wall's force to be made plausible physics. (CLAUDE.md and BASSOON_PLAN still say these renders "await the ear": stale) | reed_lab/README.md "The inverse" |
+| 2026-12-07 | REED_LAB_SUMMARY's open calls: the start fix (not applied), a per-note embouchure rule, what the force is, the oboe (not tried). The user paused to think | [REED_LAB_SUMMARY.md](../REED_LAB_SUMMARY.md) |
+| 2026-12-07 | **the deep reed** (quoted under "Standing directions"); warp-lang as a 'gpu' extra asked, not given | [BASSOON_DEEP_REED_PLAN.md](../BASSOON_DEEP_REED_PLAN.md) |
+| 2026-12-08 | the deep reed's decisions listed as the user's, unanswered: adopt the seam and cushion 1e9 (scripts only); `quasi_static_hz` 20 kHz as ShellReed's default; the D3 reduction fix; which of (a) flow law beyond the leak, (b) vocal tract, (c) cane vs plastic, (d) the passive path's dynamic-independent part | [deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "Decisions that are the user's" |
+| 2026-12-08 | **go beyond the artificial mouth** (quoted above) -> H0-H5 | BASSOON_HUMAN_PP_HANDOFF.md |
+| 2026-12-08 | the user's questions as switches: the overbite (from the user's embouchure video), the lips' corners squeezing the sides, the gap's film | [overbite/README.md](../../../reports/woodwind/bassoon/overbite/README.md) |
+| 2026-12-08 | "the top and bottom lip can apply pressure differently" | [hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) sections 5, 9 |
+| 2026-12-08 | build the three conditions in any way, and a player that practises: "the random walk would work as the continuous note is playing, because some of the issues might be that it's hard to start a note at pp" | hb/README.md section 9; `bassoon_practice_live.py` docstring |
+| 2026-12-08 | "keep experimenting, all notes + the tone"; mid-run "how many notes hit pp" (memory only) | memory |
+| 2026-12-08 | "extend the instrument to its full range so we can test those notes" | [range/README.md](../../../reports/woodwind/bassoon/range/README.md) |
+| 2026-12-08 | the reed walk: "the user's idea" | hb/README.md section 10; `bassoon_reed_walk.py` |
+
+**Bassoon defaults today:**
+- B1's bore and key map; Grothe's lumped reed; paired lips; the Veq lump; the full range's fingerings.
+- **Nothing since 2026-12-06 has changed a default.** Off: chimneys, wall loss, `smooth_s`, the slit, the leak,
+  `reed_track`, two-rate, the wall, the seam, the shell, `lip_loss`, `film_rows`, `Lagged`, the tract.
+
+**Bassoon listening files awaiting the ear** (no bassoon verdict since 2026-12-07):
+- `practice/listen/D3_*.wav` and `G2_*.wav`;
+- the whole sessions, `practice/live_<note>_s<seed>.wav`;
+- `reed_walk/walk1_best_*.wav`.
+
+**Oboe listening files never judged:** the lag in K. 314 (`reports/woodwind/oboe/reed_response/listen/`).

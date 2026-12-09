@@ -1,0 +1,333 @@
+# The instruments of investigation
+
+Each probe and measure used on the double reeds: what it measures, how to run it, its known faults and
+fixed bugs, and **what to trust it for**. Script paths are relative to the repo root. Run times are as
+measured in the record; estimate before you run, and pin BLAS to one thread when another job is running.
+
+**The lessons that cost the most:**
+
+1. **Held-note scores have passed the wrong candidate three times:**
+   - law6 (the oboe audit, 2026-12-03);
+   - the closing's kappa 1.5 (the 4-16 kHz top, 2026-12-05);
+   - the behavioural reed (the B0 score, 2026-12-06).
+
+   Each time the ear overruled. Use scores to screen, and the ear to decide.
+2. **A darker note reads quieter in rms and LUFS at the same fundamental.** Compare levels by the flow's h1 or
+   the mouthpiece level ([oboe_edge/README.md](../../../reports/woodwind/oboe_edge/README.md)).
+3. **Measure pitch unconstrained (YIN or comb) before harmonics.** Three bugs came from the f0:
+   - a ±3 % search faked darkness;
+   - a sample-rounded period read h10-h15 10-29 dB low;
+   - a 6.7 Hz peak bin lost harmonics on seven bassoon notes.
+4. **Test a regime by continuation from a sounding note, not only by attacks from silence.** "Stops speaking
+   when pinched" was a method artefact (Fable, [OBOE_DARKNESS_FINDINGS.md](../../fable/OBOE_DARKNESS_FINDINGS.md)).
+5. **Above 2 kHz, TinySOL's pp is about half breath noise.** A "> 2 kHz re TinySOL" band compares our harmonics
+   with their noise. Use harmonic shares or band tilts.
+6. **Band-matching is not the ear.** The closed chimneys matched the bands and were heard worse.
+
+---
+
+## A. Screening whole notes
+
+### `tutti/woodwind/describe.py` (the describer), `scripts/woodwind/sound_describe.py [DIR] --real`
+- Measures: words per note (squeak, octave, twelfth, warble, in-between, off-pitch, onset words) and
+  `held_words` (segments past 0.8 s).
+- Agreement: 28 / 36 of the user's labels; Iowa A#3-A4 clean 27 / 35, C5-B5 34 / 42.
+- Faults:
+  - URMP's rooms can't referee warble or in-between.
+  - It calls vibrato "warble" and its 5.4 Hz pulses "transient".
+  - It judges no level across a phrase (F4 +13 dB passed as "note").
+  - **On the bassoon it reads every note below G2 as "below", TinySOL's real ones included** (its tracker
+    doesn't reach the low register; [b3/README.md](../../../reports/woodwind/bassoon/b3/README.md)
+    "Screening"). B0's recalibration was never done.
+- Trust it for: body words from G2 up. Onset words are hints.
+
+### `tutti/woodwind/audit.py`, `scripts/woodwind/oboe_audit_check.py`
+- Measures: faults across a whole note (breaks, octave flips).
+- Fixes: recalibrated 2026-12-03 on the user's labels (ABSENT_DB -25 -> -15 up to A4, wrong_start,
+  upper_margin 0.06). Checked near-clean on Iowa (6 / 77) and URMP (17 / 604).
+- Faults:
+  - Before the recalibration it "does not reproduce the user's verdict".
+  - `range` flags short tongued notes' scoops.
+  - `reports/woodwind/oboe/audit/check.json` still scores law6 better on low_tongued, and which audit version
+    wrote it is not stated.
+- Trust it for: breaks and flips on whole notes.
+
+### The phrase bench, `scripts/woodwind/reed_phrases.py --inst oboe` (with the audit and describer: `oboe_option1.py phrases`, 688 notes, 2 seeds)
+- Faults: blind to warble; "the bench's ok overstated it"; it favoured law6.
+- Trust it for: attack timing, and regression counts only together with the audit.
+
+### `scripts/woodwind/bassoon_b3.py` (`play`, `compare`, `bands`, `ramp`, `passive`, `tone`)
+- Measures: the 60-note grid (Bb1-F3 x pp / mf / ff), whole notes (four windows from 0.5 s), cents, closed
+  share, prms, flow against Grothe 2015, LPC formants, octave bands vs TinySOL / Philharmonia.
+- Flags: `--lips paired`, `--no-veq`, `--chimneys`, `--wall grothe`. 90-170 s on 8-10 workers.
+- Checked: its regime check reads all 37 of TinySOL's notes as whole within ±10 c.
+- **Fault: the reed lab's "whole" accepts up to 150 c** ([REED_LAB_DESIGN.md](../../fable/REED_LAB_DESIGN.md)
+  0.3b). The headline "20 / 20 pp" is 15 within 50 c, "59 / 60" is 48, and the wall's "20 / 20" is 18. Always
+  read "within 50 c" too.
+
+## B. Spectral measures
+
+### The top measure (4-16 kHz share): `oboe_source.framewise_top`, `oboe_settle.top_of_recording`
+- **Fixed bug (2026-12-04):** the fixed-f0 version underread the players by up to 15 dB. The darkness gap
+  "20-40 dB" became 2-24 dB (median ~15). The contact sweep's band check used the old measure and was never
+  re-run.
+- Faults:
+  - It reads only frames within 100 c of the written pitch, so it is unreliable on notes that jumped register.
+  - **It is blind to a fundamental-heavy tone:** the closing's candidate reached Iowa's top "by removing 1-4 kHz
+    too".
+- Trust it for: never alone. Pair it with `oboe_profile.py`.
+
+### `scripts/woodwind/oboe_profile.py`
+- Measures: harmonics, the 1-2 kHz share, centroid, h1, phrase levels per note.
+- Built 2026-12-05 after the closing's failure.
+- Trust it for: formant vs fundamental-heavy, which is the oboe's real target (ESTABLISHED A5).
+
+### `refined_period` and `oboe_smoothness.py`
+- `refined_period` fixed the s3 probe (2026-12-04): it read harmonics at a sample-rounded period, 10-29 dB low
+  at h10-h15. **The "source 10-40 dB darker / path 31-38 dB brighter" claim was mostly this bug.**
+- `oboe_smoothness.py` masked h1-h20 while summing to 8 kHz, so C4's "+14 dB noise" was false (fixed
+  2026-12-04).
+
+### The B0 spec / score, `scripts/woodwind/oboe_behaviour.py spec | baseline`
+- Measures: bands, centroid, formant, h1, top, pitch, attack, level steps, evenness. Iowa + Philharmonia bracket
+  it with floors (`design: chosen`).
+- Fix: Iowa cut by pitch.
+- **Fault: it preferred the behavioural reed the ear called fake.** "A score of held-note measures can't see
+  realism."
+- Trust it for: screening held notes, not realism.
+
+### `scripts/woodwind/bassoon_pp_probe.py` (`--hf` ~18 min, `--corners` seconds, `--tilt main`)
+- Measures: TinySOL's 7 playable pp notes, energy above 1 / 2 / 4 kHz with the harmonic share, and the ±0.3 ms
+  windows around shut and reopen ("44-78 % of the reed pressure's HF").
+- Fault: see lesson 5 (breath noise above 2 kHz).
+
+### The human target, `scripts/woodwind/bassoon_human.py target` (`human/target.json`, `h0_target.txt`; ~1 min)
+- Measures: per note and set, the level re the same set's ff, the band tilt and growth, > 1 / 2 kHz re TinySOL,
+  and the noise floors. Extended to B4 in db2330c. Tests: `tests/woodwind/test_bassoon_human.py`.
+- Trust it for: levels from TinySOL and Iowa; band growth from all four sets (gain-independent).
+- Fault: RWC's level is ±5 dB.
+- **Quote its +13.1 (+10.3..+17.3) growth, not the older "+8..+16".**
+
+### The fizz split, `scripts/woodwind/bassoon_fizz_split.py NOTE [LIP_LOSS | struct json]` (~2 min)
+- Measures: bands of the opening S, the blade speed v, the flow q, the mouthpiece and the radiated sound, plus
+  the corner's rounding.
+- It rules out the shutting corner and (mostly) the reed's 2 kHz resonance.
+- **Fault: it does not split the reed from the passive path.** The mouthpiece and radiated rows are there
+  (D2 ff: -30.0 / -34.1 -> -14.9 / -16.8 at 1.4-2 / 2-4 kHz), but there is no measured reference above 1.4 kHz,
+  and its conclusions never discuss the mouthpiece-to-room gain.
+
+## C. Inversions and magic
+
+### The emitter, `scripts/woodwind/oboe_emitter.py emitter | pulses | onsets | early`
+- Measures: the players' reed flow, by inverting our linear body against Iowa / Philharmonia. It returns the
+  model's own flow within 0.1-1.3 dB to 9 kHz.
+- Faults:
+  - **It assumes the body is right.** True for A#3-C4 to ~2 kHz; on the open-hole notes the body is ~7 dB high at
+    2-3 kHz (ESTABLISHED B2), and the "real flow" absorbs that.
+  - The players' scale comes from Iowa's median mf step (2.9 dB, provisional). The polarity is assumed.
+  - "Set the players' DC so that their minimum flow is 0. So the inversion can't say whether the real reed shuts
+    fully."
+- Trust it for: the closing edge's timing on closed-hole notes.
+
+### The oboe's hand of God, `scripts/woodwind/oboe_god.py run [--ramp] | fit | physical | governed`
+- Modes: L1 forces the flow, L2 finds the opening the flow law needs, L3 is the puppet (an opening, closed loop).
+- Faults and fixes:
+  - The `Clock` (band-pass at f0, Q 2, period clamp 0.8-1.25) **picks the register** ("This is what the hand of
+    God hid", closing C3). Q 2 passed C5's 2nd harmonic: fixed to Q 4 (`CLOCK_Q`, 2026-12-06).
+  - The 0.2-0.45 s ramp made a bright first half second: replaced by a 0-50 ms ramp + tongue (C0).
+  - Gains per note (x0.5-1); Iowa only (Philharmonia needs flow against pressure).
+  - **It inherits Bernoulli's "nearly shut" artifact** (O-136).
+- Trust it for: what our loop does with a given opening shape. Not for the tube's or the flow law's correctness
+  (self-consistent), and not for the real reed's operating point.
+
+### The apparent response, `oboe_behaviour.response`, `apparent_response` (in `scripts/woodwind/oboe_reed_response.py`)
+- Measures: S_k / dp_k per harmonic on the clock's phase.
+- Faults:
+  - It inherits the inversion's flow law: **Bernoulli made R0's "nearly shut"**, and the re-inversion with a
+    viscous slit (`oboe_register.py reinvert`) puts the real reed at 0.16-0.46 S0, never shut.
+  - It inherits our body. Folding smooths corners. The mean opening is "roughly an upper bound".
+- Trust it for: the lag (24-31° survives the correction) and the compliance (~0.05 mm²/kPa). Not the operating
+  point.
+
+### The bassoon's hand of God, `scripts/woodwind/bassoon_pp_god.py [--harmonics]` (~3 min), `simulate(forced_area_m2=...)`
+- Variants: 'ratio', 'abs', 'own' (the control), 'ratio_tphase'.
+- Faults:
+  - 'ratio' divides by TinySOL ff's weak harmonics (spikes: the user's "synthetic").
+  - **"The forced runs' 4-8 kHz bands are not evidence"** (the control adds +14 dB at 4 kHz).
+  - **"'ratio' inherits main ff's 4 kHz excess ... Its 4 kHz says nothing about pp"**
+    ([pp/README.md](../../../reports/woodwind/bassoon/pp/README.md)).
+  - 'ratio_tphase' clips.
+  - It borrows main pp's DC, which the inverse later found too low (Grothe's mean flows are 1.2-1.8 x).
+- Trust it for: below ~2-3 kHz, as a bound on what a right motion can give.
+
+### The inverse, `scripts/woodwind/bassoon_reed_inverse.py` (~3 min first, then seconds)
+- Measures: the force F that the hand of God's motion needs in our reed's equation. It leaves 0.005 pM rms on
+  main's own signals.
+- Fault: borrowed phases; "TinySOL has no DC".
+
+## D. The passive path
+
+| tool | measures | run | trust / faults |
+|---|---|---|---|
+| `scripts/woodwind/oboe_low_body.py td \| fig7 \| ps \| bias \| audit \| engine` | the oboe's impedance vs Mamou-Mani 2012 (Bb3), Plitnik & Strong 1979 (Strasser), Almeida 2016 Fig. 7; the engine vs its own frequency domain (0.1-0.8 dB rms to 8 kHz) | seconds-minutes | Bb3 absolute to 2.4 kHz; peaks only |
+| `scripts/woodwind/oboe_register.py imp \| reinvert \| best \| listen \| transfer` | impedance per band vs Howarths / Strasser / YOB-441; the viscous-slit re-inversion; radiated over staple harmonics | | `transfer` has **no reference**; its "keeps rising above the cutoff" holds on 4 of 9 notes |
+| `scripts/woodwind/oboe_radiation.py`, `oboe_radiation.tube_solution` | the path from bore to listener (FD = TD within ~1-3 dB) | | self-consistent; bell directivity moves 4-8 kHz ±2-3 dB |
+| `scripts/woodwind/oboe_eq.py` | the EQ from ours to the players' per note | | STFT smears attacks ~20 ms |
+| `oboe_room.py` (VST Experiments only) | Iowa's room / mic (anechoic KM84 at 1.52 m) | needs the room engine | not reproducible here |
+| `scripts/woodwind/bassoon_reed_to_room.py run \| show \| split \| g517 \| daga`, `simulate(drive_flow_m3s=...)` | a Gaussian flow pulse in place of the reed: third-octave shapes vs Grothe & Amengual Garí 2019; harmonics vs TinySOL / DAGA; Fig. 5.17 | `run` 16 s | **matches to 1.4 kHz (Bb1); nothing above is checked.** The untracked `reed_to_room/{base,chim,wall,chim_wall}_{Bb1,F3}.npz` hold `f` (20 Hz-5 kHz), `hsr` (room / mouthpiece), `hs`, `hr`, `tail_rel` |
+| `scripts/woodwind/bassoon_directivity.py measured \| model` (25 s), `simulate(sources=True)` | band spread over a sphere | | our end-fire lobes (unfolded line) are not a real bassoon's |
+| `scripts/woodwind/bassoon_wall_fit.py`, `bore_impedance.WallLoss(thermal=True)` | Grothe Fig. 2.14's Q's | | the loop's impedance matches `bore_impedance` to 1 % in f, 10 % in Q |
+| `scripts/woodwind/bassoon_range.py passive \| flicks`, `parse_wfg_bassoon.py` | the full range's passive peaks per WFG fingering | | checked against the chart, not played pitch |
+
+## E. Reed probes
+
+### `scripts/woodwind/oboe_reed_edge.py` (the hooked reference) and `oboe_reed_edge_cone.py`
+- What it is: `double_reed.simulate`'s source patched by string replacement, hooks off by default. `check [--notes
+  A#3 E4]` must give max |diff| 0.
+- Hooks:
+  - `dm` `fr` `pm` `ks` `br` `sm`
+  - `xl` `xs` (R1)
+  - `GOD_Q` `GOD_S` `GOD_PUPPET`
+  - `fa` `an` `kp` `sd` `sdr` (the closing)
+  - `sc` `vs` `lk` (leak) `wf` (water film)
+  - `ve` (Zener lag)
+  - `hr` `hf` `tr`
+  - `pw` `cp`
+  - `@t0-t1` ramps
+- Rates: Python ~8.5-9 s per 2.1 s note; Rust ~0.5 s.
+- Gotchas: export OPENBLAS / OMP / MKL threads = 1 before multi-worker runs (3x slower otherwise); parallel
+  `uv run` calls collide on Windows.
+- Trust it for: bit-exact probes of the lumped oboe reed.
+
+### E0, `scripts/woodwind/oboe_lips.py e0`
+- What it is: the reed driven by the played staple pressure, exact to 1e-11.
+- Fault: a single pass misses the loop's compounding (E1 found it).
+
+### The 2D Navier-Stokes solver, `tutti/woodwind/depth/flow2d.py`, `crates/tutti-deep`, `scripts/woodwind/reed_deep_flow.py`
+- Checked: Rust agrees within 1e-11. Slot Cd 0.69-0.73 vs measured ~0.62-0.65 (~6-10 % high).
+- Fault: "too coarse to tune a law on".
+- Trust it for: the fold's qualitative behaviour.
+
+### `scripts/woodwind/bassoon_corners.py`, `simulate(probe_x_m=0.035)`
+- Measures: the closing and reopening edges (w50, w90), and the opening harmonics vs Ishibashi Fig. 12.
+- Faults: Ishibashi's probe tube loses above ~2 kHz, and **Ishibashi is an artificial mouth**.
+- Trust it for: edge timing at G2.
+
+### The reed lab, `scripts/woodwind/bassoon_reed_lab.py` and `scripts/woodwind/bassoon_reed_dyn.py`
+- Modes: `bassoon_reed_lab.py` has `slit`, `lip`, `flow`, `leak`, `summary`; `bassoon_reed_dyn.py` has `check`
+  (max |diff| 0), `params`, `map`, `two`, `strip`, `lips`, `fric`, `summary`.
+- Variants: two-rate `a<a>_t<ms>_o<x>`, `h1`, damped-mass lip `l<Hz>_q<Q>`, wall / brake / floor `w b j`, the
+  `i1` shut start, overshoot `p`, friction `x H X L`, lump `v`, ramps `s<x>_c<ms>`.
+- **Fixed bug (2026-12-07):** "the first onset measure took the first passing of -3 dB and read 0.01 s on notes
+  that build for a second (the tongue's blip reaches the held level at once)". `rise_s` was corrected and checked
+  against the envelopes. **Check onset measures against envelopes.**
+- **Known fault in every render before `i1`:** `simulate` starts the reed open and the tongue shuts it at t = 0,
+  giving a -16 dB click 25 ms before every note. The fix was never applied to `bassoon_reed.simulate`.
+- `scripts/woodwind/bassoon_reed_dyn_listen.py --set retuned | magic | wall` (~4 min) renders the takes.
+
+### `scripts/woodwind/reed_lip_bar.py` (~70 s)
+- What it is: Avanzini & van Walstijn's clarinet reed, in the frequency domain, with lips as bodies.
+- Fault: V0's damping is 30 % low.
+
+### The shell (the deep reed)
+- Code: `tutti/woodwind/depth/reed_shell.py` (Blade, Shell, Pair; tested against Leissa, Timoshenko and rigid
+  rotations) and `tutti/woodwind/depth/shell_reed.py` (`band_contact`, `lip_body`, `quasi_static_hz`,
+  `side_leak`, `film_rows`, `lip_loss`, `set_lip_press`, `set_lip_body`, `area_response`).
+- Scripts:
+  - `scripts/woodwind/bassoon_reed_shell.py d1 | d2 | rig2 | lipped`;
+  - `bassoon_reed_seam.py screen | full | base | v2`;
+  - `bassoon_reed_player.py v8`;
+  - `bassoon_shell_play.py run` (V9 `gsoft` / `gloud`, V6; `--qs-hz --x-lip --two-lips --body --seal --leak`;
+    ~60-90 s a note);
+  - `bassoon_shell_onset.py` (~6 min).
+- **Fixed bugs:**
+  - (1) The reduction dropped the static shapes (9062681): D3's first-pass numbers are invalid.
+  - (2) **The band contacts chattered on Newmark's undamped Nyquist ringing.** Fixed by `quasi_static_hz` 2e4
+    (ebe9708). **Every band-contact run before it is invalid**, including rf45_09's "12 / 20, V9 +1.1 / +0.3",
+    which is still quoted. The tip-row D3 grid (the "today's shell slams 10-47 %" row) was never re-run.
+  - `quasi_static_hz` is None by default in `ShellReed` (the user's call).
+- Fault: the film at x10-1000 viscosity is numerically unstable (NaN).
+
+### Onset and regime scans
+- `scripts/woodwind/bassoon_pp_regime.py ramp | hold | onset | rise | seed | human`: the onset's kind and the
+  quietest held state (~4-20 min).
+- `scripts/woodwind/bassoon_onset_dgk.py` (13 s): DGK 2000's second-order criterion. It "can't judge the tube"
+  (truncation).
+- `scripts/woodwind/bassoon_shell_onset.py --player --body ... --lag-us ...`.
+- Faults:
+  - **A first H1 count mistook the dying note's last window for a quiet state** (the report drops it).
+  - `hb/kind_shell_lags.txt` mixes crashed jobs (IndexError) with results.
+
+### Harmonic balance, `scripts/woodwind/bassoon_hb.py hb | twin | modes` (+ `_kind`, `_shelf`, `_lips`, `_liptune`, `_unequal`, `_lipdump`, `_thresholds`)
+- Reed specs: `qs`, `m<f>q<Q>`, `s<rho>m<f>q<Q>`, `d<us>`, `film<x>`, `file:<npz>`. Seconds a point. Tests:
+  `tests/woodwind/test_bassoon_hb.py`.
+- Built on the lumped model: Grothe's static law, main's tube with channel and Veq.
+- Faults:
+  - It misses the shell's own 2 kHz resonance loop (the whole-band magic lag blew up on the shell: "HB never saw
+    it").
+  - **Its margins "don't carry" to the shell.**
+  - hb section 6's lip-place table came from a scratch `lip_bodies2.py` that is not in the repo, so it can't be
+    reproduced.
+- Trust it for: the onset's order and kind in the lumped model.
+
+### `scripts/woodwind/bassoon_human_loop.py player | growth | tract --reed <name> | h4-rig`, `--glottis-mm2`
+- H2-H4: the player as a closed loop, the onset's growth, the tract (`Tract`), and the reeds `seam`, `cane`,
+  `cane_true`, `eta2`, `eta4`, `ewell35/43/44/46`, `film_mu*`, `ob<ob>s<share>`.
+- Fixes and faults:
+  - Wolfe's 20 Hz wall compliance wound the lungs up: walls tensed at 80 Hz (provisional).
+  - **`h2_growth.txt`'s "settles re ff" column reads -87..-94 dB**, against the README's -5.5..-10.7. A
+    reference fault, undocumented.
+
+### `scripts/woodwind/bassoon_lip_loss.py [NOTE]` (`LIP_X_MM=7`; ~30 s)
+- The lip tissue's loss in small signal. `lip_loss` 3 gives "flat with a growing lag", which has never been fed to
+  the onset tools.
+
+## F. Players and searches
+
+### The listening player, `tutti/woodwind/feedback.py` (`Player`, `humanize`, `LipListener`)
+- Its ear agrees with the audit 99.8 % on real notes. The rescue ("Very cool") is not a default.
+- Reused at the nearly-shut point (O-155 / X-201).
+
+### Settle, `scripts/woodwind/oboe_settle.py gate | search | held_run`, switch `oboe_design.Oboe.settle` (off)
+- No source says real oboists move the embouchure after the attack.
+
+### `scripts/woodwind/oboe_dynamics.py all | iowa | swell | pinch | soft | place | law | candidate | stops` (~1 min on Rust)
+- Measures per 0.1 s window: speaks, level, top over 4 kHz, shut share.
+
+### The practising player, `scripts/woodwind/bassoon_practice_live.py`
+- Speed: ~35-45 x real time, ~20 min a session, 12 in parallel. Flags: `--replay`, `--ff-only`, `--suffix`.
+- It random-walks the embouchure (lip press per lip, lip bodies, breath) while the note plays, listening on the
+  mouthpiece re the note's ff.
+- **Faults fixed in 21ad914 (EAR 2):**
+  - **The f0 was a 0.15 s window's peak bin (6.7 Hz).** It lost harmonics on F#2, G2, A2, A#2, D#3, E3, F3 and
+    garbled their ff references. Replaced by `comb_f0`; the references were re-measured (F#2, A2, D#3 have no
+    ff).
+  - Doubled periods were called the note: fixed by `sub_share`.
+  - The flat wrong-regime penalty was made graded.
+  - Bests were lost on the way back: a rejected move now ramps back and re-listens.
+- **Run 4 (EAR 3)** holds only a state just heard and kept, anneals its steps, and charges pitch beyond 15 c.
+- Spectral ear: the radiated bands are estimated through the note's own mouthpiece-to-room transfer, measured
+  on our ff, against TinySOL..Iowa ±3 dB (±5 dB where Iowa lacks the note).
+- **Invalidated:** run 1 / run 2 passes and the EAR 1 references.
+- Known limits:
+  - States last a 0.15 s listen, not 3 s.
+  - Run 1's pass used > 1 kHz energy only.
+  - Runs 3-4 reuse seeds 1, 2.
+  - The lip damping DOF goes down to 2 N s/m, below Gazengel's human 5.8.
+- Files: `live_<note>_s<seed>[_ear2|_ear3].json`, `live_ff.json` (key `ear`).
+
+### `scripts/woodwind/bassoon_practice_summary.py --glob ... | --ff [STRUCT]`
+- The strict pass: the note by the describer, level -17..-11 ±0.5, > 1 kHz within 5 dB, bands within 3 dB.
+  Run 1's pass is the same without the bands.
+- `bassoon_practice_listen.py` writes TinySOL's pp first, then ours, at -20 LUFS.
+
+### The reed walk, `scripts/woodwind/bassoon_reed_walk.py --notes ... --gens --lam`
+- ~25 min a generation at 12 jobs; it resumes from `<name>.json`.
+- Search space: an outer ES over the reed's build (E, grain ratio, scrape, tip, seam, eta, `lip_loss`, lip
+  place), with the practising player inside.
+- Score: held pp + 0.5 x the ff bands beyond 3 dB of the players' ff.
+- **Fault: walk1 had no ff ladder,** so every new reed lost on "no ff". `FF_LADDER` was added for walk2
+  (uncommitted). Only walk1's gen 1 is on disk (3 children).
+
+### `scripts/woodwind/bassoon_practice.py` (untracked)
+- An offline ES with the lip place and overbite as DOFs. Never run; the live player dropped those two DOFs.
