@@ -327,7 +327,12 @@ readable:** the low bands move as much (D3 1-1.4 kHz -12.5 at x 0.8), because th
 a mouthpiece played on the old one. Only a refit of B1 (the design's tuning) with other hole sizes, then
 played, would say. Not done.
 
-### For the ear (`listen/`, unheard)
+### For the ear (`listen/`, heard 2026-12-09)
+
+**The user (B-162):** the chim version "doesn't sound too bad, it does have a bit of the bassoon's nasal tone";
+"some crackle and fizz", "other than that it's not too bad". Chosen for the first version of the tuned
+instrument (docs/woodwind/BASSOON_TUNING_HANDOFF.md).
+
 
 The variants played, -20 LUFS, the whole take (attack and ~1.4 s): `<note>_ff_base.wav` against
 `<note>_ff_chim.wav`, TinySOL's ff beside them (`<note>_ff_tinysol.wav`), on A#1 C2 E2 C#3 D3 F3 G3 B3.

@@ -3829,6 +3829,19 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [reports/woodwind/bassoon/passive/README.md](../../../reports/woodwind/bassoon/passive/README.md) "The source against a measured one"; `passive/ishibashi/`
 
+### B-162 The closed chimneys on the deep reed, heard (the user's ear)
+- date: 2026-12-09   instrument: bassoon
+- hypothesis: B-155's closed-loop variants, base against the resonant closed chimneys (`chimneys=True`), on the deep reed at ff: does the ear prefer either? (On the lumped reed in B3 the chimneys were heard worse.)
+- family: the passive path; the ear
+- depth: shell reed (ff, B-155's runs; `bassoon_passive_path.py listen`)
+- method: `reports/woodwind/bassoon/passive/listen/<note>_ff_{base,chim,tinysol}.wav`, -20 LUFS, A#1 C2 E2 C#3 D3 F3 G3 B3.
+- result: the user: the chim version "doesn't sound too bad, it does have a bit of the bassoon's nasal tone"; "some crackle and fizz" heard; "other than that it's not too bad". The user's call: **use the deep reed with the chimneys for the first version of the tuned instrument** (BASSOON_TUNING_HANDOFF.md).
+- verdict: heard, chosen for the tuned instrument (not yet a default: the tuned instrument is built behind a switch first). The crackle and fizz stay open (OPEN A1).
+- why: n/a (an ear verdict). Unlike B3's lumped reed, where the chimneys were heard worse: the reed under them differs.
+- retry only if: n/a.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/passive/README.md](../../../reports/woodwind/bassoon/passive/README.md) "For the ear"; [BASSOON_TUNING_HANDOFF.md](../BASSOON_TUNING_HANDOFF.md)
+
 ---
 
 
