@@ -2,7 +2,9 @@
 per note, pp / mf / ff, from every recorded set we have, and ours on the same measures. H1, the
 diminuendo on the seam (``ramp``).
 
-Sets (first register, Bb1-F3, 20 notes; each set's own dynamic names):
+Sets (each set's own dynamic names; the summary over the first register, Bb1-F3, 20 notes; the
+per-note values Bb1-B4 since 2026-12-08, for the practising player's upper notes; C5-D5 have no
+harmonic under 500 Hz to measure the tilt against):
 
 - TinySOL (Ircam SOL, 1996-99; one player): pp / mf / ff, one note per file, as recorded ('-N-N')
   else retuned ('-N-T..': a pitch shifter, level kept); the transposed ('R100') never.
@@ -47,7 +49,9 @@ from tutti.woodwind import bassoon as bn  # noqa: E402
 
 OUT = ROOT / "reports/woodwind/bassoon/human"
 REF = ROOT / "real instrument samples"
-NOTES = tuple(bn.FIRST_REGISTER)
+NOTES = tuple(bn.FIRST_REGISTER)  # the summary (H0's table)
+# the per-note values: up to B4 (the tilt is re the harmonics under 500 Hz; C5-D5 have none)
+ALL = tuple(n for n in bn.FULL_RANGE if b3.hz(b3.midi(n)) < 500.0)
 DYNS = ("pp", "mf", "ff")
 BANDS = ("0.5-1k", "1-1.4k", "1.4-2k", "2-4k")
 HOP_S = 0.01
@@ -117,9 +121,11 @@ def pitch_ok(x: np.ndarray, fs: float, nominal: float) -> bool:
     return abs(cs[int(np.argmax(sc))]) <= 60
 
 
-def measures(x: np.ndarray, fs: float, note: str) -> dict:
+def measures(x: np.ndarray, fs: float, note: str) -> dict | None:
     nominal = b3.hz(b3.midi(note))
     f0 = r2r.f0_of(x, fs, nominal)
+    if f0 >= 500.0:  # no harmonic under 500 Hz to measure the tilt against (a sharp B4)
+        return None
     hf = ppp.hf_measures(x, fs, f0)
     return {
         "level_db": 20 * math.log10(float(np.std(x)) + 1e-20),
@@ -144,7 +150,7 @@ def _read(path: Path) -> tuple[np.ndarray, float]:
 def tinysol() -> dict:
     d = REF / "TinySOL bassoon"
     out = {}
-    for note in NOTES:
+    for note in ALL:
         for dyn in DYNS:
             cands = sorted(d.glob(f"Bn-ord-{note}-{dyn}-N-*.wav"))
             cands = [p for p in cands if "R100" not in p.name]
@@ -156,18 +162,20 @@ def tinysol() -> dict:
             if y is None:
                 continue
             m = measures(y, fs, note)
+            if m is None:
+                continue
             m.update(file=cands[0].name, floor_db=floor_db(x, fs))
             out[(note, dyn)] = m
     return out
 
 
 IOWA_FILES = {
-    "pp": ("Bb1B1", "C2B2", "C3B3"),
-    "mf": ("Bb1B1", "C2B2", "C3B3"),
-    "ff": ("Bb1B1", "C2B2", "C3Bb3"),
+    "pp": ("Bb1B1", "C2B2", "C3B3", "C4B4", "C5D5"),
+    "mf": ("Bb1B1", "C2B2", "C3B3", "C4B4", "C5D5"),
+    "ff": ("Bb1B1", "C2B2", "C3Bb3", "C4B4", "C5D5"),
 }
-IOWA_COUNT = {"Bb1B1": 2, "C2B2": 12, "C3B3": 12, "C3Bb3": 11}
-IOWA_FIRST = {"Bb1B1": "A#1", "C2B2": "C2", "C3B3": "C3", "C3Bb3": "C3"}
+IOWA_COUNT = {"Bb1B1": 2, "C2B2": 12, "C3B3": 12, "C3Bb3": 11, "C4B4": 12, "C5D5": 3}
+IOWA_FIRST = {"Bb1B1": "A#1", "C2B2": "C2", "C3B3": "C3", "C3Bb3": "C3", "C4B4": "C4", "C5D5": "C5"}
 
 
 def _note_name(m: int) -> str:
@@ -184,12 +192,14 @@ def chromatic(x: np.ndarray, fs: float, first: str, count: int, src: str, dyn: s
     m0 = b3.midi(first)
     for k, (a, b) in enumerate(segs):
         note = _note_name(m0 + k)
-        if note not in NOTES:
+        if note not in ALL:
             continue
         y = sustain(x[a:b], fs)
         if y is None:
             continue
         m = measures(y, fs, note)
+        if m is None:
+            continue
         m.update(floor_db=fl)
         out[(note, dyn)] = m
         notes.setdefault(dyn, []).append(note)
@@ -220,7 +230,7 @@ def philharmonia() -> dict:
     import soundfile as sf
 
     out = {}
-    for note in NOTES:
+    for note in ALL:
         nm = note.replace("#", "s")
         for dyn in DYNS:
             for length in ("15", "1", "05"):
@@ -235,6 +245,8 @@ def philharmonia() -> dict:
             if y is None or y.size < 0.2 * fs:
                 continue
             m = measures(y, float(fs), note)
+            if m is None:
+                continue
             m.update(file=path.name, floor_db=floor_db(x, float(fs)))
             out[(note, dyn)] = m
     return out
@@ -300,7 +312,8 @@ def _stats(v: list[float]) -> dict | None:
 
 def summarize(d: dict, ref_pp: dict | None = None) -> dict:
     """Per set: pp - ff and mf - ff levels, the bands' growth pp -> ff, the pp's tilt and energy
-    above 1 / 2 kHz, notes with the right pitch at every dynamic compared."""
+    above 1 / 2 kHz, notes with the right pitch at every dynamic compared (the first register)."""
+    d = {k: v for k, v in d.items() if k[0] in NOTES}
     ok = {k: v for k, v in d.items() if v.get("pitch_ok", True)}
     res: dict = {}
     for lo in ("pp", "mf"):

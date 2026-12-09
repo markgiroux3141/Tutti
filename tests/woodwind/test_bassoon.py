@@ -28,6 +28,47 @@ def test_each_semitone_opens_a_lower_first_hole():
     assert all(b <= a for a, b in zip(first, first[1:], strict=False))
 
 
+def test_upper_chart_is_wfgs():
+    """CHART_UPPER is WFG's chart (data/datasheets/wfg_bassoon_chart.csv) in Petersen's key names,
+    and the first register's rows there are CHART's."""
+    import csv
+
+    # WFG's keys before the digits, per hand (LH thumb's Bb is low Bb, RH thumb's its Bb key)
+    thumbs = ({"C#": "Ct"}, {"F#": "Fs", "Bb": "Bbt"})
+    pinky = {"C#": "Cs", "G#": "Gs"}  # and after them
+    with open(ROOT / "data/datasheets/wfg_bassoon_chart.csv", encoding="utf-8") as f:
+        wfg = {r["note"]: r["fingering"] for r in csv.DictReader(f)}
+    assert set(wfg) == set(bn.FULL_RANGE)
+
+    def ours(fing: str) -> str:
+        sides = []
+        for side, thumb in zip(fing.split("|"), thumbs, strict=True):
+            toks = []
+            for t in side.split():
+                if t[0] in "123-¼½¾":
+                    d = next((k for k, ch in enumerate(t) if ch not in "123-¼½¾"), len(t))
+                    toks.append(t[:d] + pinky.get(t[d:], t[d:]))
+                else:
+                    toks.append(thumb.get(t, t))
+            sides.append(" ".join(toks))
+        return "|".join(sides)
+
+    for n, fing in wfg.items():
+        assert bn._pressed(ours(fing)) == bn._pressed(bn.fingering(n)), n
+
+
+def test_half_holes_and_the_whisper_key():
+    """The half-hole notes open LH 1 by their share; the whisper pip stays shut to G#3 (the lock in
+    the first register, W held above it) and opens from A3, where the chart releases it."""
+    l1, pip = bn.hole_index(552.0), bn.hole_index(300.5)
+    for n, share in (("F#3", 0.75), ("G3", 0.5), ("G#3", 0.25), ("G4", 0.5), ("G#4", 0.25)):
+        assert bn.hole_fractions(n)[l1] == share, n
+    for n in bn.FULL_RANGE:
+        up = bn.FULL_RANGE.index(n) >= bn.FULL_RANGE.index("A3")
+        assert (pip in bn.open_holes(n)) == (up and n not in ("G4", "G#4")), n
+    assert all(v == 1.0 for n in bn.FIRST_REGISTER for v in bn.hole_fractions(n).values())
+
+
 def test_reed_channel_in_front():
     body = bn.Body()
     plain, reed = body.bore(reed=False), body.bore(reed=True)

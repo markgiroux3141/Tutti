@@ -1,0 +1,7 @@
+device: "the Heckel-system (German) bassoon, as fingered by players"
+document: "T. Reichard, The Woodwind Fingering Guide: Basic Fingering Chart for Heckel-System Bassoon (first, second, third octaves) and Alternate Fingerings, third octave (1998-2005), wfg.woodwind.org"
+scan_source: "saved pages, cache/woodwind/sources/bassoon/instrument/wfg/ (wfg_basn_bas_1-3.html, wfg_basn_alt_3.html, the notation in wfg_basn_fing.html)"
+read_by: "scripts/woodwind/parse_wfg_bassoon.py (Claude Opus 5.5, 2026-12-08): the HTML tables parsed, the note from each row's staff image alt text"
+curves:
+  wfg_bassoon_chart.csv: "Each note's basic fingering Bb1-Bb4 (the first row marked 'Basic.'), and for B4-D5 the alternate chart's first fingering (the basic chart stops at Bb4). WFG text notation: LH | RH; thumb keys before the digits, little-finger keys after; 1 2 3 a finger down, - up; the fractions (Latin-1 0xBC 0xBD 0xBE) a hole partly covered (F#3 'leave more than half of LH 1 hole open', G3 'about half', G#3 'more than half covered'); a b d the A, B, D flick keys; W the whisper key; C# before the LH digits the thumb C#, after them the little-finger C#."
+notes: "Fingerings, not measurements. The chart's first register matches bassoon.CHART key for key (Petersen's names)."

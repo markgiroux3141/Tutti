@@ -99,11 +99,17 @@ def hz(m: float, a4: float = 440.0) -> float:
 
 
 def breath_pa(m: int, dyn: str) -> float:
-    """Bn1's mouth pressure (Pa) for the note at pp / mp / mf / ff."""
+    """Bn1's mouth pressure (Pa) for the note at pp / mp / mf / ff. Above Bb4 (Bn1's top) Bb4's,
+    scaled by Grothe 2015 Fig. 3's mean mouth pressure re his Bb4 (five bassoons, an artificial
+    mouth: its shape over B4-D5, provisional for a player's level)."""
     down = BN1_DOWN[dyn][::-1] + (BN1_UP[dyn][-1],)  # Bb1..F4, then Bb4 (played once)
     avg = [0.5 * (u + d) for u, d in zip(BN1_UP[dyn], down, strict=True)]
     avg[-1] = BN1_UP[dyn][-1]
-    return float(np.interp(m, BN1_MIDI, avg)) * CMH2O_PA
+    pa = float(np.interp(m, BN1_MIDI, avg)) * CMH2O_PA
+    if m > BN1_MIDI[-1]:
+        g = grothe("pm_pa")
+        pa *= g[m]["mean"] / g[BN1_MIDI[-1]]["mean"]
+    return pa
 
 
 def grothe(quantity: str) -> dict[int, dict[str, float]]:
@@ -183,8 +189,8 @@ def play(
     body = main_bassoon()
     bore = body.bore(reed=True)
     area = np.zeros((1, len(body.holes)))
-    for h in bn.open_holes(note):
-        area[0, h] = math.pi * body.holes[h].b_m ** 2
+    for h, share in bn.hole_fractions(note).items():  # share 1 but for a half-holed finger
+        area[0, h] = share * math.pi * body.holes[h].b_m ** 2
     pm = breath_pa(m, dyn)
     lip = lip_force_n(m, dyn, lips) if lip_n is None else lip_n
     n = int(dur_s * FS_SIM)
@@ -375,8 +381,8 @@ def ramp_one(note: str, pmax: float, up_s: float, down_s: float, wall: str = "en
     m = midi(note)
     body = main_bassoon()
     area = np.zeros((1, len(body.holes)))
-    for h in bn.open_holes(note):
-        area[0, h] = math.pi * body.holes[h].b_m ** 2
+    for h, share in bn.hole_fractions(note).items():
+        area[0, h] = share * math.pi * body.holes[h].b_m ** 2
     nu, nd = int(up_s * FS_SIM), int(down_s * FS_SIM)
     mouth = np.concatenate([np.linspace(0, pmax, nu), np.linspace(pmax, 0, nd)])
     reed = br.embouchure(lip_force_n(m))

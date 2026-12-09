@@ -200,6 +200,13 @@ KEYS: dict[str, tuple[str, tuple[float, ...]]] = {
     "L2": ("F", (633.0,)),
     "L1": ("F", (552.0,)),
     "W": ("O", (300.5,)),  # LH thumb whisper key: the pip
+    # LH thumb's flick keys (WFG: the D, B, A flick keys top to bottom of the upper thumb row; the
+    # IDRS picture's D, C, A keys): Fig. 7's three small wing holes, shut in all three panels. The
+    # vent for the highest note nearest the reed (provisional: model knowledge; checked on the
+    # second register's impedance, scripts/woodwind/bassoon_range.py)
+    "d": ("C", (354.1,)),
+    "b": ("C", (391.9,)),
+    "a": ("C", (448.8,)),
 }
 
 # WFG's Heckel chart, the first register (Petersen's names; LH | RH; digits fingers down, '-' up; a
@@ -229,31 +236,83 @@ CHART: dict[str, str] = {
 }
 FIRST_REGISTER = tuple(CHART)
 
+# Above the first register (data/datasheets/wfg_bassoon_chart.csv: WFG's basic chart to Bb4, its
+# alternate chart's first fingering B4-D5), in the names above: WFG's thumb F# / Bb / C# are Fs /
+# Bbt / Ct, its little-finger G# / C# are Gs / Cs. A fraction is a finger hole partly covered
+# (WFG: '¼' cover a small part, '½' half, '¾' most): the hole open by 1 - that (provisional: an
+# area share at the same chimney). The whisper key is released from A3 (no lock up here).
+CHART_UPPER: dict[str, str] = {
+    "F#3": "W ¼23|Fs 123F",
+    "G3": "W ½23Eb|123",
+    "G#3": "W ¾23|123Gs",
+    "A3": "123|12-",
+    "A#3": "123|Bbt 12-",
+    "B3": "123|1--",
+    "C4": "123|---",
+    "C#4": "D Ct 123|---",
+    "D4": "12-|---",
+    "D#4": "12-|123",
+    "E4": "1-3Eb|123",
+    "F4": "1-3Eb|12-",
+    "F#4": "-23Eb|Bbt 12-",
+    "G4": "W ½23Eb|1--F",
+    "G#4": "W ¾23Eb|--3",
+    "A4": "a Ct 123Eb|--3",
+    "A#4": "a Ct 123Eb|12-F",
+    "B4": "b 12-Eb|Bbt 12-F",
+    "C5": "b 1--Eb|Bbt 12-F",
+    "C#5": "d b 1-3Eb|1-3",
+    "D5": "d -½3Eb|Bbt --3F",
+}
+FULL_RANGE = FIRST_REGISTER + tuple(CHART_UPPER)
+_COVER = {"1": 1.0, "2": 1.0, "3": 1.0, "-": 0.0, "¼": 0.25, "½": 0.5, "¾": 0.75}
 
-def _pressed(fingering: str) -> set[str]:
+
+def fingering(note: str) -> str:
+    return CHART[note] if note in CHART else CHART_UPPER[note]
+
+
+def _pressed(fingering: str) -> tuple[set[str], dict[str, float]]:
+    """The keys pressed, and each finger's cover (1 down, 0 up, a fraction partly covered)."""
     left, right = fingering.split("|")
     out: set[str] = set()
+    cover: dict[str, float] = {}
     for side, fingers in ((left, ("L1", "L2", "L3")), (right, ("R1", "R2", "R3"))):
         for tok in side.split():
-            digits = tok[:3] if tok[:1] in "123-" else ""
+            digits = tok[:3] if tok[:1] in _COVER else ""
             for i, ch in enumerate(digits):
+                cover[fingers[i]] = _COVER[ch]
                 if ch != "-":
                     out.add(fingers[i])
             rest = tok[len(digits) :]
             if rest:
                 out.add(rest)
+    return out, cover
+
+
+def hole_fractions(
+    note: str, keys: dict[str, tuple[str, tuple[float, ...]]] | None = None
+) -> dict[int, float]:
+    """Each open hole of ``note``'s chart fingering (indices into HOLES) and how open it is (1, or
+    a half-holed finger's share); every hole no key moves stays shut. The first register holds the
+    whisper pip shut (Petersen's Bb1 has it shut without W: a lock)."""
+    keys = keys or KEYS
+    pressed, cover = _pressed(fingering(note))
+    if note in CHART:
+        pressed |= {"W"}
+    out: dict[int, float] = {}
+    for name, (standing, xs) in keys.items():
+        down = name in pressed
+        if standing == "F":
+            share = 1.0 - cover.get(name, 0.0)
+        else:
+            share = 1.0 if (standing == "C" and down) or (standing == "O" and not down) else 0.0
+        if share > 0:
+            for x in xs:
+                out[hole_index(x)] = share
     return out
 
 
 def open_holes(note: str, keys: dict[str, tuple[str, tuple[float, ...]]] | None = None) -> set[int]:
-    """The holes open in ``note``'s chart fingering (indices into HOLES); every hole no key moves
-    stays shut."""
-    keys = keys or KEYS
-    pressed = _pressed(CHART[note]) | {"W"}
-    out: set[int] = set()
-    for name, (standing, xs) in keys.items():
-        down = name in pressed
-        is_open = (standing == "C" and down) or (standing in "OF" and not down)
-        if is_open:
-            out |= {hole_index(x) for x in xs}
-    return out
+    """The holes open (at all) in ``note``'s chart fingering (indices into HOLES)."""
+    return set(hole_fractions(note, keys))
