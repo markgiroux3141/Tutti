@@ -27,6 +27,11 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
    On fingerings with many open holes the openings interfere there by up to ±10 dB per band. G3's 1.4-2 kHz
    sat in a null, D3's 1-1.4 kHz in another (B-153). Compare bands with the sound power
    (`bassoon_passive_path.py openings`) before blaming a note.
+8. **A single deep-reed run was one draw** (until 2026-12-09 night, B-157): ARPACK's random start made the reed's
+   basis differ in round-off, which the note amplified: ~0.5 dB per band, a state flip on ~1 note in 10. Fixed
+   (`v0`); before trusting a difference under ~1 dB in older results, re-run both sides. Also: importing
+   `bassoon_shell_play` (or `bassoon_reed_dyn`) replaces `bassoon_reed.simulate` for the whole process. A test or
+   script that imports it must put the original back (`test_bassoon_reed_shell.py`'s autouse fixture).
 
 ---
 
@@ -138,6 +143,18 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
 - Tests: `tests/woodwind/test_bassoon_passive.py`.
 - Trust it for: our model's split between mouthpiece and room, and the listener's effect. Not for the real
   path above 1.4 kHz: nothing measured checks it (B-152).
+
+### The passive variants played, `bassoon_fizz_split.py NOTE STRUCT MODE OUT_DIR` + `bassoon_passive_path.py closed | g517 | a9 | listen`
+
+- What: the fizz split's struct takes `chimneys`, `wall` (b3.play's, closed loop) and `hole_loss` (the holes' jet
+  loss x, patched into the deep reed's simulate copy); `closed` scores each note x variant (mouthpiece, abeam,
+  sound power vs TinySOL / Iowa, medians over the notes every variant plays, the implied source); `closed
+  summary` re-summarises without the drives; `g517` the path vs Fig. 5.17; `a9` the jet loss vs the base;
+  `listen` -20 LUFS takes with TinySOL beside them.
+- Cost: ~3 min a note alone; 96 runs in ~21 min at 12 jobs; `closed all` ~5-10 min (92 pulse drives).
+- Output: `reports/woodwind/bassoon/passive/closed/` (reproducible), `closed_r1/` (before B-157), `a9/`, `listen/`.
+- Faults: the harmonics' count from the radiated's own f0 can differ by one (trimmed); F#4's ff reference doesn't
+  play in the split.
 
 ## C. Inversions and magic
 

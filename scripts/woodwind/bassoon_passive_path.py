@@ -401,6 +401,62 @@ def g517_path(variant: str = "base") -> dict:
     return res
 
 
+ISHIBASHI = OUT / "ishibashi"
+ISH_BANDS = ((500, 1000), (1000, 1400), (1400, 2000), (2000, 3000), (3000, 4000))
+
+
+def ishibashi() -> dict:
+    """The source above 1.4 kHz against a measurement: Ishibashi & Idogawa 1985 Fig. 12, the reed's
+    opening (optical at 2 mm from the tip, flat to 20 kHz) and the pressure 30-40 mm in (its probe
+    tube's correction noisy above ~2 kHz), C2 and E2, an artificial mouth, a medium dynamic
+    (data/datasheets/ishibashi_1985_fig8_fig12.csv: the envelope, dB re its maximum). Ours: the
+    deep reed's ff (bassoon_fizz_split.py ... reports/woodwind/bassoon/passive/ishibashi): the
+    slit's area and the pressure 35 mm in, harmonics dB re the strongest. Per harmonic ours - his
+    (his envelope at the harmonic), band means; and each one's fall from 1-1.4 kHz to 1.4-2 kHz."""
+    import bassoon_corners as bc
+
+    env: dict = {}
+    with bc.DATA.open(encoding="utf-8") as fh:
+        for r in csv_rows(fh):
+            if r["figure"] == "12":
+                env.setdefault(r["panel"], []).append((float(r["x"]), float(r["y"])))
+    hdr = " ".join(f"{lo / 1000:g}-{hi / 1000:g}k".rjust(7) for lo, hi in ISH_BANDS)
+    print(f"Ishibashi & Idogawa 1985 Fig. 12 against the deep reed's ff (dB re the strongest)\n"
+          f"{'':26} {hdr}    fall")  # fmt: skip
+    res: dict = {}
+    for p in sorted(ISHIBASHI.glob("fizz_*_harm.npz")):
+        note = p.name.split("_")[1]
+        h = np.load(p)
+        fs = float(h["fs_sim"])
+        for what, x in (("opening", h["s"]), ("pressure", h["probe"])):
+            x = np.asarray(x, float)
+            if not x.size:
+                continue
+            f0 = float(h["fk"][0])
+            fk, db = bc.harmonic_db(x, fs, f0, 4900.0)
+            rows = {"ours": db}
+            pts = env.get(f"{note}_{what}")
+            if pts:
+                a = np.array(sorted(pts))
+                his = np.interp(fk, a[:, 0], a[:, 1])
+                rows["Ishibashi"] = his
+                rows["ours - his"] = db - his
+            out = {}
+            for k, v in rows.items():
+                b = [float(np.mean(v[(fk >= lo) & (fk < hi)])) for lo, hi in ISH_BANDS]
+                out[k] = b
+                print(f"{note:4} {what:9} {k:11} " + " ".join(f"{x:+7.1f}" for x in b)
+                      + f"  {b[1] - b[2]:+6.1f}")  # fmt: skip
+            res[f"{note} {what}"] = out
+    return res
+
+
+def csv_rows(fh):
+    import csv
+
+    return csv.DictReader(fh)
+
+
 A9 = OUT / "a9"
 
 
@@ -479,7 +535,9 @@ def listen(notes: list[str], variants: list[str]) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("holes", "openings", "closed", "listen", "g517", "a9"))
+    ap.add_argument(
+        "cmd", choices=("holes", "openings", "closed", "listen", "g517", "a9", "ishibashi")
+    )
     ap.add_argument("--variants", nargs="+", default=["base", "chim"], choices=list(VARIANTS))
     ap.add_argument("notes", nargs="*", default=["D3", "C2", "G3"])
     ap.add_argument("--jobs", type=int, default=8)
@@ -498,6 +556,12 @@ def main() -> None:
         return
     if a.cmd == "listen":
         listen(a.notes, a.variants)
+        return
+    if a.cmd == "ishibashi":
+        res = ishibashi()
+        path = ISHIBASHI / "ishibashi.json"
+        path.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
+        print(f"-> {path.relative_to(ROOT)}")
         return
     if a.cmd == "a9":
         res = a9()

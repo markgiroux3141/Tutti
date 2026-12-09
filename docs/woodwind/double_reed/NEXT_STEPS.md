@@ -78,6 +78,13 @@ This is the test that splits "the reed makes the fizz" from "the tube / radiatio
      open loop.
   4. The cheap checks after step 1 (A9 nonlinear losses, step 3's `lip_loss` 3 lag), not run.
 
+**Done overnight 2026-12-09 (B-155 to B-160, passive/README.md section 5):** call 3's measurement (the variants
+closed loop, 23 notes: the chimneys -5.5 dB at 2-4 kHz only, the wall nothing; still no), A9 at ff (the holes'
+jet loss exists and isn't the lever), the implied source (the players need our mouthpiece to 1.4 kHz and 8-11 dB
+less above), the deep reed made reproducible (B-157), and Ishibashi's measured source (B-161: not darker than
+ours above 1.4 kHz, so a human source or the path). Calls 1, 2 and 3's ear stand; the next session's handoff:
+[BASSOON_SOURCE_EDGE_HANDOFF.md](../BASSOON_SOURCE_EDGE_HANDOFF.md).
+
 **Decision rule:** if the passive corrections bring our ff within ~3 dB of the players at 1.4-4 kHz, re-score
 runs 3-4's held pp states with the corrected transfer. The C3-D3 states already reach H0's level and fail only
 on the bands, **so "0 / 34" may partly flip without touching the reed.** If they don't, the fizz is the source's,

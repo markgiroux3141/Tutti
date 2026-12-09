@@ -71,6 +71,21 @@ def test_openings_sum_to_simulates_radiated() -> None:
     assert np.median(np.abs(err)) < 0.5
 
 
+def test_hole_loss_switch_reaches_the_deep_reeds_simulate(monkeypatch) -> None:
+    # bassoon_fizz_split's 'hole_loss' (OPEN A9): the deep reed plays through bassoon_shell_play's
+    # copy of simulate, whose namespace was copied from bassoon_reed at import; the switch sets it
+    # there (bassoon_reed.HOLE_LOSS alone wouldn't reach it)
+    from tutti.woodwind import bassoon_reed as br
+
+    monkeypatch.setattr(br, "simulate", br.simulate)  # importing the shell play replaces it
+    import bassoon_shell_play  # noqa: F401
+
+    g = br.simulate.__globals__
+    assert g is not vars(br) and g["HOLE_LOSS"] == br.HOLE_LOSS == 1.0
+    monkeypatch.setitem(g, "HOLE_LOSS", 2.0)
+    assert br.simulate.__globals__["HOLE_LOSS"] == 2.0 and br.HOLE_LOSS == 1.0
+
+
 def test_closed_variants_tags_and_drive() -> None:
     # the closed-loop files' tags are the fizz split's ("_".join(k + str(v)) of its struct)
     for tag, chim, wall in pp.VARIANTS.values():

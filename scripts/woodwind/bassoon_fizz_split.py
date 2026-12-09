@@ -116,8 +116,12 @@ def main() -> None:
     rad = np.asarray(out["rad"], float)[int(0.6 * fs_r) :]
     fk, a_mp = harm_amps(p, fs, f0)
     _, a_rad = harm_amps(rad, fs_r, float(fk[0]))
+    # also the held window's slit area and the pressure 35 mm in (Ishibashi & Idogawa 1985's
+    # opening and probe, Fig. 12: bassoon_passive_path.py ishibashi)
+    probe = np.asarray(r.get("probe_full", np.zeros(0)), float)[i0:]
     np.savez(path.with_name(path.stem + "_harm.npz"), fk=fk, mouthpiece=a_mp, radiated=a_rad,
-             rad=np.asarray(out["rad"], np.float32), fs_rad=fs_r)  # fmt: skip
+             rad=np.asarray(out["rad"], np.float32), fs_rad=fs_r, s=s.astype(np.float32),
+             probe=probe.astype(np.float32), fs_sim=float(fs))  # fmt: skip
 
 
 def harm_amps(x: np.ndarray, fs: float, f0: float, top_hz: float = 10000.0) -> tuple:

@@ -6,6 +6,9 @@
 - **D3's excess is made in the path,** but "D3 alone" was partly our one abeam listener. In sound power the
   fizz is on every note.
 - **The players' steep fall above ~1.4 kHz is missing in ours, even at the mouthpiece.**
+- **Overnight (B-155 to B-161):** the variants played closed loop on 23 notes, still no; an artificially blown
+  source (Ishibashi 1985) is not darker than ours above 1.4 kHz. Next:
+  [BASSOON_SOURCE_EDGE_HANDOFF.md](BASSOON_SOURCE_EDGE_HANDOFF.md).
 
 Start from `main`: the `bassoon` branch was merged into it on 2026-12-09 (f21b0a9) and the work continues there,
 fresh. This is NEXT_STEPS step 1, sharpened by the reed walk's last result. It is written for a fresh session;

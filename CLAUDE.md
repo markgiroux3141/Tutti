@@ -209,9 +209,13 @@ built there and imported; the instruments are maintained only here.
   path (2026-12-09, branch `bassoon-passive`, reports/woodwind/bassoon/passive/): no passive variant
   (chimneys, wall) brings the ff within 3 dB. D3's excess is made in the path, but "note-specific" was
   partly our one abeam listener on an unfolded line (±10 dB per band; in sound power every note has the
-  fizz). The players fall 4-30 dB above ~1.4 kHz and ours doesn't, even at the mouthpiece. No path or
-  human spectrum above ~1.5 kHz is measured: Grothe's bassoonist mouthpiece recordings would settle it
-  (the user's call).
+  fizz). The players fall 4-30 dB above ~1.4 kHz and ours doesn't, even at the mouthpiece. Overnight
+  (B-155 to B-161): the variants played closed loop on 23 notes, still no (the chimneys -5.5 dB at 2-4
+  kHz only); through our path the players need a source 8-11 dB darker above 1.4 kHz, yet an artificially
+  blown one (Ishibashi 1985) isn't darker than ours: a human source unlike an artificial mouth, or the
+  path. The deep reed was not reproducible run to run (ARPACK's random start, fixed in `shell_reed.py`).
+  Next: docs/woodwind/BASSOON_SOURCE_EDGE_HANDOFF.md (the chimneys' A / B, Grothe's mouthpiece data,
+  Brown's IOA papers: the user's calls).
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).

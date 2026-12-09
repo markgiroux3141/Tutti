@@ -98,6 +98,15 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   - **No measured path or human spectrum above ~1.5 kHz exists in our sources.** Grothe's simultaneous
     mouthpiece + room recordings of a bassoonist would settle it.
   - The user's calls are in [NEXT_STEPS](NEXT_STEPS.md) step 1.
+- **Overnight 2026-12-09 (B-155 to B-160; passive/README.md section 5):** the variants played closed loop on 23
+  notes. Still no: the chimneys take 5.5 dB off 2-4 kHz and nothing at 1.4-2 kHz, the wall nothing, the reed
+  doesn't answer either. **Through our path, the players need our mouthpiece to 1.4 kHz and 8-11 dB less above,
+  on every note** (B-156), **yet the one measured source above 1.4 kHz (Ishibashi 1985, an artificial mouth) is
+  not darker than ours** (B-161). So the edge is a human source unlike an artificial mouth's, or the path above
+  1.4 kHz.
+  **The deep reed wasn't reproducible** (B-157, ARPACK's random start, fixed): ~0.5 dB per band, a state flip on
+  ~1 note in 10, in every earlier single run. A9's holes' jet loss exists already and isn't the lever (B-159).
+  The chimneys on the deep reed await the ear (`passive/listen/`).
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg

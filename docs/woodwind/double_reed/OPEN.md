@@ -67,9 +67,33 @@ Row IDs point into the [LEDGER](LEDGER.md).
     part made in the path on D3 (unmeasured, its holes mostly provisional), seen through a listener that
     swings multi-opening notes by up to ±10 dB per band.
 
+- **Done, 2026-12-09 overnight (B-155 to B-160, passive/README.md section 5):**
+  - **Closed loop, 23 notes: still no.** The reed doesn't answer the variants (its mouthpiece moves < 0.5 dB).
+    The chimneys take 5.5 dB off 2-4 kHz in sound power (medians), nothing at 1.4-2 kHz; the wall nothing. The
+    excess: base +8.4 / +10.7 dB (1.4-2 / 2-4 kHz), chim +8.1 / +5.7 (B-155).
+  - **The implied source** (B-156): the players' bands taken back through our sound-power path need a mouthpiece
+    equal to ours within 1.4 dB up to 1.4 kHz, and 8-11 dB darker above (17 at 4-5 kHz), on every note.
+  - **Fig. 5.17 has no path data above 1.4 kHz** (B-158): his reed pressure is under the figure's -24 dB by
+    harmonic 4-5.
+  - **The literature** (a search, 2026-12-09 night): no published human-played double-reed internal spectrum
+    above ~1.5 kHz, none for a bassoon at any bandwidth. Leads: Brown's IOA papers (c. 1987, the bassoon's reed
+    cavity probed while played; bandwidth unknown), Aragó et al. IOA 2024 (crumhorn; a sentence that lips
+    "filter high frequencies", unverified), Li et al. 2015 (saxophonists' tracts shape harmonics to 10 kHz).
+    Grothe & Amengual Garí's DAGA 2021 musician recordings remain the direct route.
+  - **A measured source above 1.4 kHz, missed until now** (B-161): Ishibashi & Idogawa 1985 Fig. 12 (an
+    artificial mouth, C2 / E2). Our deep reed's opening equals his on E2 to 4 kHz; our pressure inside is 4-6 dB
+    *darker* than his at 1.4-2 kHz, with the same edge.
+  - **So A1 now reads:** the path, as modelled, is right to 1.4 kHz (B-026) and its variants can't make the
+    edge; through it the players imply a source 8-11 dB darker above 1.4 kHz than ours, on every note; but an
+    artificially blown source isn't darker than ours. Either **a human source is ~8-14 dB darker above 1.4 kHz
+    than an artificial mouth's** (the lips, the tract), or **the real path is darker than ours above 1.4 kHz**
+    on every note alike. A human mouthpiece spectrum (Grothe's) tells which; so would a measured path above
+    1.4 kHz.
+
 **Cheapest decisive tests now:**
 - Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).
-- The chimneys closed loop on the deep reed at ff (their effect on the reed itself; B-151 was open loop).
+- Fetch Brown's IOA papers (the user: the URLs are in the passive-path handoff of 2026-12-09 night).
+- Hear the chimneys on the deep reed (`passive/listen/`).
 - Score bands by the sound power, not the abeam point (the user's call).
 
 **The earlier tests (1-2 done 2026-12-09, above; 3 still open):**
@@ -164,8 +188,11 @@ Row IDs point into the [LEDGER](LEDGER.md).
 
 Szwarcberg et al. 2024 (B-149): vortex shedding at an open end (p = rho C_nl v|v|, C_nl ~0.7 measured) lowers
 the amplitude's slope at the threshold without turning the onset inverse, "could help clarinetists to control
-the softest dynamics". That is onset condition 3 (the shallow branch). Our tube has no nonlinear loss anywhere;
-the bassoon's small, long holes are where the acoustic velocity is highest. Never tried, in no family before.
+the softest dynamics". That is onset condition 3 (the shallow branch). ~~Our tube has no nonlinear loss
+anywhere~~ **Corrected 2026-12-09 (B-159):** the time-domain tube has one at each open hole (`air.HOLE_LOSS`
+1.0 on rho / (2 A^2) U|U|, Bernoulli's jet); only the bell and the HB model are without. At ff, x 2 lowers the
+level 1.5-2.7 dB and flattens 9-18 c, and the 1.4-4 kHz bands don't darken: not the fizz's lever. The onset
+question (below) is still untested.
 
 - **Cheapest test:** the loss at the first two or three open holes (and the bell) in the harmonic-balance model
   (`bassoon_hb*.py`), C3 D3 E2 G2: do conditions 1-3 move, and does the ff's level fall (it acts more at ff)?
@@ -260,6 +287,9 @@ Each gives both sources. Where CLAUDE.md or a plan's Status is stale, the report
   reaches past ~1.5 kHz; Grothe's simultaneous human mouthpiece + room recordings would.
 - **Every spectral score of ours uses one listener** (1 m abeam an unfolded line), which swings multi-opening
   notes by up to ±10 dB per band (B-153).
+- **Every deep-reed result before 2026-12-09 night was one draw of a random process** (B-157: ARPACK's random
+  start; fixed). Per band ~0.1-0.5 dB, up to 5-6 dB on a note, and ~1 note in 10 in another state. Rankings by
+  under ~1 dB (walks, the practising player's keeps) were inside that noise.
 - **The oboe has never had a deep (shell) reed.** Every oboe reed idea was lumped, two-mode or magic.
 - **No ear verdict on the bassoon since 2026-12-07.** Every 2026-12-08 result is by measure.
 - **Unreproducible pieces:**

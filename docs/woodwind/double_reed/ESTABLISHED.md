@@ -356,6 +356,11 @@ mouthpiece.**
     measured (B-152).
   - The players' single microphones move bands about ±3 dB (A4).
 - Date: 2026-12-09.
+- **Extended overnight (B-155, B-156):** on the 20 notes every passive variant plays, medians: the players +10.0,
+  our mouthpiece +7.4, our sound power +4.6. The players' bands taken back through our path imply a mouthpiece
+  within 1.4 dB of ours to 1.4 kHz and 8-11 dB under it above. No passive variant moves our mouthpiece (< 0.5
+  dB) or the 1.4-2 kHz band. An artificially blown reed (Ishibashi & Idogawa 1985, C2 / E2) is not darker than
+  ours above 1.4 kHz (B-161), so the edge is not shown to be the source's.
 
 ## E. The ear (verified only on the files heard)
 
