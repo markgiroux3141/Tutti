@@ -90,6 +90,29 @@ def test_a_rules_timing_keeps_the_tempo_and_moves_the_bow_with_its_notes():
     assert sorted(spans.values()) == sch.strokes
 
 
+def test_a_rest_counts_in_the_note_before_it():
+    """A rest joins the note before it (its IOI, ``rest_beats``); the note sounds its own share
+    of the IOI; the schedule plays the next note at its time; a leading rest is skipped."""
+    from tutti.strings.violin import score
+    from tutti.strings.violin import timing_rules as tr
+
+    sc = [(1, [("r", 1, 1, ""), ("F#4", 0.5, 2, ""), ("r", 0.5, 3, ""), ("F#4", 2, 4, "")]),
+          (2, [("E4", 1.5, 5, ""), ("F#4", 0.5, 5, ""), ("E4", 2, 6, "")])]  # fmt: skip
+    pc = score.Piece(sc, [(1, 0, 0.3)], 80.0, phrases=((1, 2),))
+    notes = tr.notes_of(pc, (1, 2))
+    assert [(n.bar, n.index, n.beats, n.rest_beats) for n in notes[:2]] == [
+        (1, 1, 1.0, 0.5),
+        (1, 3, 2.0, 0.0),
+    ]
+    t, _info = tr.timing(pc, (1, 2), tr.load_style("elman_1919"), noise="white", seed=3)
+    (a0, e0), (a1, _e1) = t[(1, 1)], t[(1, 3)]
+    assert e0 - a0 == pytest.approx(0.5 * (a1 - a0))
+    pc.timing = t
+    sch = score.schedule(pc, (1, 2))
+    assert len(sch.notes) == 5
+    assert sch.notes[1][0] - sch.notes[0][0] == pytest.approx(a1 - a0)
+
+
 def test_the_random_part_has_its_size_and_correlation():
     """``variation``: the asked rms; white (beta 0) has no lag-1 correlation, 1/f (beta 1) a
     positive one."""

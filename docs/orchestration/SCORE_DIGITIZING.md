@@ -67,12 +67,32 @@ they need numpy, scipy, Pillow, mido, pyloudnorm, and pymupdf (the `digitize` ex
 - chords;
 - tuplets, grace notes and `\repeat unfold`;
 - dynamics, hairpins and text;
+- string marks (the concerto): bow directions, glissando, open string, a trill's accidental,
+  artificial harmonics `<a d'\harmonic>`;
 - transposing parts;
 - marks after a slur's close (`c8)_"dim."`);
 - bar checks (`Movement.bar_errors`).
 
 The user decided against music21, LilyPond and MuseScore as dependencies
 (ORCHESTRATION_PLAN decision 1), so the subset grows as pieces need it.
+
+## From a LilyPond edition instead of a PDF (Mutopia)
+
+When a Mutopia edition exists there is nothing to read by eye: `scripts/scores/ly_relative.py`
+converts its LilyPond (relative pitches, English note names, two voices on a staff, `\markup`)
+into the subset above, with a bar check and the bar's number on every bar, timed against the
+score's own tempo and time-signature map (`global.ily`). First used on the Tchaikovsky Violin
+Concerto's solo part (2026-12-09, `data/scores/tchaikovsky/violin_concerto/solo_violin.ly`).
+
+- **Check the conversion against the edition's own MIDI** (`--midi-dir`): Mutopia's MIDI comes
+  from the same source, so every converted note's pitch and onset must be in it. On the concerto
+  this caught LilyPond's rule for `\relative` after `<< \\ >>`: the next note counts from the
+  last voice, not the first (an octave off otherwise). It proves the conversion, not the edition:
+  proofread against a scan, and put corrections in the script's `CORRECTIONS` (the output is
+  regenerated, never edited).
+- **Where a passage merges two voices**, the second voice's notes that start with the first's
+  become double stops; anything else is listed as left out.
+- Then `ly_check.py` as for a PDF transcription.
 
 ## Not done
 

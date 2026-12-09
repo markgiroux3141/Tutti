@@ -60,6 +60,11 @@ built there and imported; the instruments are maintained only here.
   fingerboard contact, Python only), the harmonic glissando, the notated glissando's own time, and
   `mvib` from violinists. Open: the battuto ring decays fast and clicks, the snap rings bright
   (VIOLIN_PLAN.md "Articulations, the cello's pass carried over").
+  Tchaikovsky's concerto (2026-12-09, `scripts/strings/violin_tchaikovsky.py`, the solo part
+  converted from Mutopia by `scripts/scores/ly_relative.py`): the Canzonetta, the finale's bagpipe
+  episode, the first theme (reports/strings/violin/tchaikovsky/); dots too short for the
+  staccato's stop are played détaché (by ear), the timing rules read rests, the timing's random
+  part is a switch (VIOLIN_PLAN.md "Tchaikovsky's concerto").
   Ensembles (`scripts/strings/violin_ensemble.py`, docs/strings/STRING_SECTION_PLAN.md): first
   takes (Telemann's 4 parts, the Air's violin I at 1 / 4 / 8, Winter's sections) await the ear;
   a take is ~13-16x real time, render only on an idle machine.

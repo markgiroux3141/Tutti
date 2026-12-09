@@ -111,6 +111,10 @@ class Note:
     x: float  # the note's middle's place in its phrase, 0-1
     tonic: int  # the passage's tonic, a pitch class
     shift_next: bool = False
+    # the rest after the note (beats), counted in its IOI (``beats`` includes it), as the CNSM
+    # soloist's takes were read (docs/strings/VIOLIN_PLAN.md "The second player": bar 28's rest
+    # counted in the F#4 before it); the note sounds for ``beats - rest_beats`` of it
+    rest_beats: float = 0.0
 
 
 @dataclass
@@ -131,7 +135,9 @@ class TimingStyle:
 
 def notes_of(piece, bars: tuple[int, int], keys: dict | None = None) -> list[Note]:
     """A piece's notes over ``bars`` in score order, with what the features read. ``keys``:
-    {first bar: tonic pitch class} (the passage's key from that bar on; default C)."""
+    {first bar: tonic pitch class} (the passage's key from that bar on; default C). A rest
+    (``"r"``) joins the note before it (``Note.rest_beats``); one before the first note is
+    skipped (a take starts at its first note)."""
     from tutti.strings.violin import score
 
     keys = keys or {0: 0}
@@ -142,6 +148,12 @@ def notes_of(piece, bars: tuple[int, int], keys: dict | None = None) -> list[Not
             continue
         beat = 0.0
         for index, (name, beats, stroke, flags) in enumerate(content):
+            if name == "r":
+                if rows:
+                    rows[-1].beats += beats
+                    rows[-1].rest_beats += beats
+                beat += beats
+                continue
             mid = bar + (beat + 0.5 * beats) / bpb
             ph, x = -1, 0.5
             for k, (b0, b1) in enumerate(piece.phrases):
@@ -417,7 +429,10 @@ def timing(
     ioi = nominal * np.exp(total)
     ioi *= nominal.sum() / ioi.sum()  # the mean tempo kept
     on = np.r_[0.0, np.cumsum(ioi)[:-1]]
-    out = {(nt.bar, nt.index): (float(a), float(a + b)) for nt, a, b in zip(notes, on, ioi)}
+    out = {
+        (nt.bar, nt.index): (float(a), float(a + b * (1.0 - nt.rest_beats / nt.beats)))
+        for nt, a, b in zip(notes, on, ioi, strict=True)
+    }
     info = {
         "deviation": dev.tolist(),
         "random": rnd.tolist(),
