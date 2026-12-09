@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violin composer 4: the playable grid</title>
+<link rel="stylesheet" href="violin.css">
+<style>
+.body { flex: 1; display: grid; grid-template-columns: 1fr 300px; min-height: 0; }
+.main { background: var(--deep); overflow: auto; padding: 10px 12px; }
+.side { border-left: 1px solid var(--line); background: var(--panel); padding: 14px 16px; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+.cell { cursor: crosshair; }
+.nblk { cursor: pointer; }
+.sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.legend div { margin: 4px 0; font-size: 12px; color: var(--mute); }
+input[type=range] { accent-color: var(--accent); width: 110px; }
+.brush { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <span class="brand">tutti</span>
+    <button class="tab">Play</button><button class="tab">Room</button><button class="tab on">Score</button>
+    <span class="spacer"></span><a class="lbl" href="index.html">← all violin mockups</a>
+  </div>
+  <div class="toolbar">
+    <div class="title"><b>Violin I · the playable grid</b><span>Mockup 4 of 4: the grid shows what the hand can reach in time</span></div>
+    <span class="lbl">Write</span>
+    <div class="seg" id="mode"><button data-v="note" class="on">Notes</button><button data-v="ds">Double stops</button></div>
+    <span class="lbl">Length</span>
+    <div class="seg" id="len"><button data-v="1">♬ 16th</button><button data-v="2" class="on">♪ 8th</button><button data-v="4">♩ quarter</button><button data-v="8">half</button></div>
+    <span class="lbl">♩ =</span><input type="range" id="tempo" min="50" max="180" value="112"><span id="tempov" class="mono">112</span>
+    <span class="spacer"></span>
+    <span class="mockbadge">mockup · limits provisional</span>
+    <button class="btn">Audition</button><button class="btn primary">Render</button>
+  </div>
+  <div class="body">
+    <div class="main"><svg id="grid"></svg></div>
+    <aside class="side">
+      <div class="panel" style="padding:10px 12px">
+        <h3 style="margin-bottom:8px">The shading</h3>
+        <div class="hint" style="margin-bottom:6px" id="shadehint"></div>
+        <div class="legend">
+          <div><span class="sw" style="background:rgba(95,192,134,.45)"></span>same hand: no shift, a neighbouring string at most</div>
+          <div><span class="sw" style="background:rgba(224,184,79,.45)"></span>a shift, or a crossing over a string</div>
+          <div><span class="sw" style="background:rgba(224,100,90,.5)"></span>too fast for that move at this tempo</div>
+          <div><span class="sw" style="background:#0c0e11;border:1px solid #2a2f36"></span>not on the violin</div>
+        </div>
+      </div>
+      <div class="panel" style="padding:10px 12px">
+        <h3 style="margin-bottom:8px">Technique brush</h3>
+        <div class="brush" id="brush">
+          <button class="chip on" data-v="">None</button>
+          <button class="chip" data-v="spicc">Spiccato</button>
+          <button class="chip" data-v="trem">Tremolo</button>
+          <button class="chip" data-v="harm">Harmonic</button>
+          <button class="chip" data-v="sulG">Sul G</button>
+          <button class="chip" data-v="lhpizz">LH pizz.</button>
+          <button class="chip" data-v="vib">Vibrato</button>
+        </div>
+        <div class="hint" style="margin-top:8px" id="brushhint">Pick a technique: the notes it can go on light up, the rest say why not. Click a lit note to apply it.</div>
+      </div>
+      <div class="panel" style="padding:10px 12px" id="noteinfo"></div>
+      <div class="hint">Click an empty cell to write a note there (the length above); click a note to select it, right-click to delete it. In <b>Double stops</b> mode the selected note's column shows its partners.
+        Strings and fingers are the player's plan (a shortest path, as in mockup 2), re-planned on every edit.</div>
+    </aside>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script src="violin_core.js"></script>
+<script>
+const LO = 55, HI = 96; // G3 .. C7
+const COLS = 64, CW = 17, RH = 14, GX = 96, GY = 30;
+const SHIFT_S = 0.09; // player.SHIFT_S: a shift's slide
+const SKIP_S = 0.12; // crossing over a string cleanly (provisional)
+const $ = (id) => document.getElementById(id);
+const tip = $('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = e.clientX + 14 + 'px'; tip.style.top = e.clientY + 14 + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+
+// an invented start: a scale in sixteenths, leaps in eighths; the last two bars are empty to write in
+let N = [];
+const add = (n, c, len) => N.push({ m: VN.midi(n), c, len, dyad: null, tech: new Set() });
+['D5', 'E5', 'F#5', 'G5', 'A5', 'B5', 'C#6', 'D6'].forEach((n, i) => add(n, i, 1));
+['A5', 'F#5', 'D5', 'A4'].forEach((n, i) => add(n, 8 + i * 2, 2));
+['B4', 'G5', 'E5', 'C#6'].forEach((n, i) => add(n, 16 + i * 2, 2));
+add('D6', 24, 4); add('A4', 28, 4);
+let tempo = 112, mode = 'note', len = 2, brush = '', sel = N.length - 1, hoverCol = null;
+let PLAN = [];
+const secPer16 = () => 60 / tempo / 4;
+const row = (m) => GY + (HI - m) * RH;
+const colX = (c) => GX + c * CW;
+
+function replan() {
+  N.sort((a, b) => a.c - b.c);
+  PLAN = VN.plan(N.map((x, i) => ({ m: x.m, afterRest: i > 0 && N[i - 1].c + N[i - 1].len < x.c, pin: x.tech.has('sulG') ? { s: 0 } : null })));
+}
+// how hard m is to reach from place q in dt seconds
+function reach(q, m, dt) {
+  let best = null;
+  for (const p of VN.places(m)) {
+    if (p.st > 0) continue;
+    const hand = p.f === 0 ? q.hand : p.b;
+    const shift = p.f !== 0 && hand !== q.hand ? Math.abs(hand - q.hand) : 0;
+    const cross = Math.abs(p.s - q.s);
+    const cost = (shift ? 1 + 0.1 * shift : 0) + (cross > 1 ? 0.5 * (cross - 1) : 0) + (p.f === 0 ? 0.05 : 0);
+    const need = (shift ? SHIFT_S : 0) + (cross > 1 ? SKIP_S : 0);
+    const r = { p: { ...p, hand }, shift, cross, cost, need };
+    if (!best || r.cost < best.cost) best = r;
+  }
+  if (!best) return null;
+  best.grade = best.need > dt ? 'hard' : best.cost === 0 || best.cost <= 0.05 ? 'easy' : 'moderate';
+  // a faster way exists? (a hard move whose alternative is merely awkward)
+  return best;
+}
+const GCOL = { easy: 'rgba(95,192,134,.42)', moderate: 'rgba(224,184,79,.42)', hard: 'rgba(224,100,90,.5)' };
+
+// a brush's verdict on note i
+function brushOk(i) {
+  const x = N[i], p = PLAN[i], rate = 1 / (x.len * secPer16());
+  switch (brush) {
+    case 'spicc': return rate >= 3 && rate <= 12 ? [true, `${rate.toFixed(1)} notes a second: in spiccato's range`] : [false, rate < 3 ? `${rate.toFixed(1)} a second: too slow to bounce (3+)` : 'too fast: sautillé (not built)'];
+    case 'trem': return [true, 'any note can be tremolo'];
+    case 'harm': { const h = VN.harmonics(x.m); const n = h.nat.filter((z) => z.built).length; return n ? [true, `natural, ${h.nat.map((z) => VN.SNAME[z.s] + ' string, partial ' + z.n).join('; ')}`] : h.art.some((a) => a.built) ? [true, 'artificial (a 4th touched)'] : [false, 'no harmonic sounds this pitch']; }
+    case 'sulG': return x.m - VN.OPEN[0] <= 16 + 7 ? [true, 'on the G string'] : [false, 'too high for the G string (past position X)'];
+    case 'lhpizz': return p.f === 0 ? [true, 'an open string: a finger plucks it'] : i && PLAN[i - 1].s === p.s && PLAN[i - 1].d > p.d ? [true, 'a pull-off from the note before'] : [false, 'needs an open string or a pull-off from a higher note on the same string'];
+    case 'vib': return p.f === 0 ? [false, 'an open string has no vibrato (take it on the lower string)'] : [true, 'stopped: vibrato'];
+    default: return [true, ''];
+  }
+}
+
+function draw() {
+  replan();
+  const svg = $('grid');
+  const W = GX + COLS * CW + 20, H = GY + (HI - LO + 1) * RH + 120;
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  let g = '';
+  // rows (pitches), the black keys darker
+  for (let m = LO; m <= HI; m++) {
+    const black = [1, 3, 6, 8, 10].includes(m % 12);
+    g += `<rect x="${GX}" y="${row(m)}" width="${COLS * CW}" height="${RH}" fill="${black ? '#111316' : '#15181c'}"/>`;
+    if (!black || m === LO) g += `<text x="${GX - 34}" y="${row(m) + 10.5}" class="mono" style="font-size:10px" fill="${m % 12 === 0 ? '#c9d1da' : '#5b6470'}">${VN.pretty(VN.name(m))}</text>`;
+  }
+  // the strings' ranges: open to position X
+  for (let s = 0; s < 4; s++) {
+    const top = Math.min(HI, VN.OPEN[s] + VN.MAX_BASE + 7), bot = VN.OPEN[s];
+    const x = GX - 52 + s * 4;
+    g += `<rect x="${x - 40}" y="${row(top)}" width="3" height="${row(bot) + RH - row(top)}" fill="${VN.SCOL[s]}" opacity=".8" rx="1.5" data-tip="the ${VN.SNAME[s]} string: ${VN.name(bot)} (open) to ${VN.name(top)} (4th finger in position X)"/>`;
+  }
+  g += `<text x="${GX - 92}" y="${GY - 8}" class="lbl" style="font-size:9px">strings</text>`;
+  // columns
+  for (let c = 0; c <= COLS; c++) g += `<line x1="${colX(c)}" x2="${colX(c)}" y1="${GY}" y2="${row(LO) + RH}" stroke="${c % 16 === 0 ? '#3a414b' : c % 4 === 0 ? '#252a30' : '#1a1d21'}"/>`;
+  for (let b = 0; b < COLS / 16; b++) g += `<text x="${colX(b * 16) + 4}" y="${GY - 8}" class="lbl" style="font-size:11px">bar ${b + 1}</text>`;
+
+  // the shading: the hovered column, else the one after the last note (or the selected note's, for double stops)
+  const shadeCol = mode === 'ds' ? (N[sel] ? N[sel].c : null) : hoverCol ?? (N.length ? N[N.length - 1].c + N[N.length - 1].len : 0);
+  let shadeTxt = '';
+  if (shadeCol != null && shadeCol < COLS) {
+    if (mode === 'ds' && N[sel]) {
+      const p = PLAN[sel];
+      const ds = VN.doubleStops({ s: p.s, d: p.d, f: null });
+      for (let m = LO; m <= HI; m++) {
+        const r = ds.find((z) => z.m === m);
+        g += `<rect class="cell" data-c="${shadeCol}" data-m="${m}" x="${colX(shadeCol)}" y="${row(m)}" width="${N[sel].len * CW}" height="${RH}" fill="${r ? GCOL[r.grade] : '#0c0e11'}" data-tip="${r ? `<b>${VN.pretty(VN.name(m))}</b> with ${VN.pretty(VN.name(N[sel].m))}: ${r.ivName}, ${VN.SNAME[r.t]} string, fingers ${r.fSel}/${r.fPart} · ${r.grade}` : `${VN.pretty(VN.name(m))}: not with ${VN.pretty(VN.name(N[sel].m))} on the ${VN.SNAME[p.s]} string`}"/>`;
+      }
+      shadeTxt = `The selected note's partners: every pitch that can sound with ${VN.pretty(VN.name(N[sel].m))} on the ${VN.SNAME[PLAN[sel].s]} string, coloured by difficulty. Click one to write the double stop.`;
+    } else {
+      const k = N.findLastIndex((x) => x.c < shadeCol);
+      const q = k >= 0 ? PLAN[k] : null;
+      const dt = k >= 0 ? (shadeCol - N[k].c) * secPer16() : 1;
+      for (let m = LO; m <= HI; m++) {
+        let fill = '#0c0e11', t = `${VN.pretty(VN.name(m))}: not on the violin`;
+        const r = q ? reach(q, m, Math.min(dt, N[k].len * secPer16())) : { grade: 'easy', p: VN.firstPlace(m) };
+        if (r && r.p) {
+          fill = GCOL[r.grade];
+          const how = !q ? 'the first note' : r.shift ? `a shift of ${r.shift} semitones to ${VN.posName(r.p.hand)}${r.cross ? `, and a crossing ${VN.SNAME[q.s]} → ${VN.SNAME[r.p.s]}` : ''}` : r.cross > 1 ? `a crossing over ${r.cross - 1} string${r.cross > 2 ? 's' : ''}` : r.cross ? `the next string (${VN.SNAME[r.p.s]})` : 'the same string, the same hand';
+          t = `<b>${VN.pretty(VN.name(m))}</b> after ${VN.pretty(VN.name(N[k]?.m ?? m))}: ${how}${r.need ? `<br>needs ~${Math.round(r.need * 1000)} ms; the note before lasts ${Math.round(Math.min(dt, N[k].len * secPer16()) * 1000)} ms` : ''}`;
+        }
+        g += `<rect class="cell" data-c="${shadeCol}" data-m="${m}" x="${colX(shadeCol)}" y="${row(m)}" width="${len * CW}" height="${RH}" fill="${fill}" data-tip="${t}"/>`;
+      }
+      shadeTxt = k >= 0 ? `Column ${shadeCol + 1}: what the hand can reach after ${VN.pretty(VN.name(N[k].m))} (${VN.SNAME[q.s]} string, ${q.f ? `finger ${q.f}, ${VN.posName(q.hand)}` : 'open'}) in the ${Math.round(Math.min(dt, N[k].len * secPer16()) * 1000)} ms it lasts at ♩ = ${tempo}. Move the mouse over the grid to see another column.` : 'The first note: anything on the violin.';
+    }
+  }
+  $('shadehint').innerHTML = shadeTxt;
+  // the invisible cells for writing (a column per click)
+  g += `<rect id="hit" x="${GX}" y="${GY}" width="${COLS * CW}" height="${(HI - LO + 1) * RH}" fill="transparent" class="cell"/>`;
+
+  // the notes
+  N.forEach((x, i) => {
+    const p = PLAN[i];
+    const [ok, why] = brush ? brushOk(i) : [true, ''];
+    const heads = [x.m, ...(x.dyad ? [x.dyad] : [])];
+    for (const m of heads) {
+      const isMain = m === x.m;
+      const col = isMain ? VN.SCOL[p.s] : '#c9d1da';
+      g += `<g class="nblk" data-i="${i}" data-tip="<b>${VN.pretty(VN.name(m))}</b> · ${isMain ? `${VN.SNAME[p.s]} string, ${p.f ? `finger ${p.f}, ${VN.posName(p.hand)}` : 'open'}` : 'the double stop\'s other note'}${x.tech.size ? '<br>' + [...x.tech].join(', ') : ''}${brush ? `<br><span style=color:${ok ? 'var(--easy)' : 'var(--hard)'}>${why}</span>` : ''}">`;
+      g += `<rect x="${colX(x.c) + 1}" y="${row(m) + 1}" width="${x.len * CW - 2}" height="${RH - 2}" rx="3" fill="${col}" opacity="${brush && !ok ? 0.25 : 0.9}" stroke="${i === sel ? 'var(--accent)' : brush && ok ? '#e3e7ec' : 'none'}" stroke-width="${i === sel ? 2 : 1.2}"/>`;
+      if (isMain && x.len * CW > 14) g += `<text x="${colX(x.c) + 4}" y="${row(m) + 10.5}" style="font-size:9.5px;font-family:var(--mono);font-weight:700" fill="#0f1114">${p.f}</text>`;
+      if (x.tech.size && isMain) g += `<text x="${colX(x.c) + x.len * CW - 4}" y="${row(m) - 2}" text-anchor="end" style="font-size:9px" fill="var(--accent)">${[...x.tech].map((t) => ({ spicc: 'spicc', trem: '≡', harm: '○', sulG: 'sul G', lhpizz: '+', vib: 'vib' }[t])).join(' ')}</text>`;
+      g += `</g>`;
+    }
+  });
+  // the bow's string and the hand's position under the grid
+  const y0 = row(LO) + RH + 22;
+  g += `<text x="${GX - 92}" y="${y0 + 12}" class="lbl" style="font-size:11px">bow: string</text>`;
+  g += `<text x="${GX - 92}" y="${y0 + 64}" class="lbl" style="font-size:11px">hand: position</text>`;
+  for (let s = 0; s < 4; s++) g += `<line x1="${GX}" x2="${GX + COLS * CW}" y1="${y0 + 30 - s * 9}" y2="${y0 + 30 - s * 9}" stroke="${VN.SCOL[s]}" opacity=".25"/>`;
+  N.forEach((x, i) => {
+    const p = PLAN[i];
+    const yy = y0 + 30 - p.s * 9 - (x.dyad ? 4.5 * Math.sign((VN.places(x.dyad).find(() => true) || { s: p.s }).s - p.s || 1) : 0);
+    g += `<line x1="${colX(x.c)}" x2="${colX(x.c + x.len)}" y1="${yy}" y2="${yy}" stroke="${VN.SCOL[p.s]}" stroke-width="3"/>`;
+    if (!i || PLAN[i - 1].hand !== p.hand) g += `<text x="${colX(x.c) + 2}" y="${y0 + 66}" fill="var(--accent)" style="font-size:11px;font-weight:600">${VN.posName(p.hand)}</text>`;
+  });
+  svg.innerHTML = g;
+
+  const hit = $('hit');
+  const cellAt = (e) => { const r = svg.getBoundingClientRect(); const c = Math.floor((e.clientX - r.left - GX) / CW); const m = HI - Math.floor((e.clientY - r.top - GY) / RH); return { c, m }; };
+  svg.querySelectorAll('.cell').forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const { c } = cellAt(e);
+      if (mode === 'note' && c !== hoverCol && c >= 0 && c < COLS) { hoverCol = c; draw(); return; }
+      if (el.dataset.tip) showTip(e, el.dataset.tip); else hideTip();
+    });
+    el.addEventListener('mouseleave', hideTip);
+    el.addEventListener('click', (e) => {
+      const { c, m } = cellAt(e);
+      if (m < LO || m > HI || c < 0 || c >= COLS) return;
+      if (mode === 'ds') {
+        if (!N[sel]) return;
+        const p = PLAN[sel];
+        const ok = VN.doubleStops({ s: p.s, d: p.d, f: null }).some((z) => z.m === m);
+        if (ok) { N[sel].dyad = N[sel].dyad === m ? null : m; draw(); }
+        return;
+      }
+      if (!VN.places(m).length) return;
+      // a new note replaces what it overlaps
+      N = N.filter((x) => x.c + x.len <= c || x.c >= c + len);
+      N.push({ m, c, len, dyad: null, tech: new Set() });
+      replan(); sel = N.findIndex((x) => x.c === c); hoverCol = c + len; draw();
+    });
+  });
+  svg.querySelectorAll('.nblk').forEach((el) => {
+    el.addEventListener('mousemove', (e) => showTip(e, el.dataset.tip));
+    el.addEventListener('mouseleave', hideTip);
+    el.addEventListener('click', () => {
+      const i = +el.dataset.i;
+      if (brush) { const [ok] = brushOk(i); if (ok) { if (N[i].tech.has(brush)) N[i].tech.delete(brush); else N[i].tech.add(brush); } }
+      sel = i; draw();
+    });
+    el.addEventListener('contextmenu', (e) => { e.preventDefault(); N.splice(+el.dataset.i, 1); sel = Math.min(sel, N.length - 1); hideTip(); draw(); });
+  });
+  info();
+}
+function info() {
+  const x = N[sel]; if (!x) { $('noteinfo').innerHTML = ''; return; }
+  const p = PLAN[sel];
+  $('noteinfo').innerHTML = `<h3 style="margin-bottom:6px">Selected</h3><div style="font-size:22px;font-weight:600">${VN.pretty(VN.name(x.m))}${x.dyad ? ' + ' + VN.pretty(VN.name(x.dyad)) : ''}</div>
+    <div class="hint">${VN.SNAME[p.s]} string · ${p.f ? `finger ${p.f} · ${VN.posName(p.hand)}` : 'open'} · ${Math.round(x.len * secPer16() * 1000)} ms</div>
+    ${x.tech.size ? `<div class="hint" style="margin-top:4px;color:var(--accent)">${[...x.tech].join(' · ')}</div>` : ''}`;
+}
+for (const [id, set] of [['mode', (v) => { mode = v; hoverCol = null; }], ['len', (v) => (len = +v)]]) {
+  $(id).querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { set(b.dataset.v); $(id).querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); draw(); }));
+}
+$('brush').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { brush = b.dataset.v; $('brush').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); draw(); }));
+$('tempo').addEventListener('input', (e) => { tempo = +e.target.value; $('tempov').textContent = tempo; draw(); });
+$('grid').addEventListener('mouseleave', () => { if (hoverCol !== null) { hoverCol = null; draw(); } });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+                                              ~~^^^
+                                              ~~^^^
+    a = np.array([r["a_pa"] for r in rows]) / pm[0]
+    a = np.array([r["a_pa"] for r in rows]) / pm[0]
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_hb_kind.py", line 32, in <module>
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_hb_kind.py", line 32, in <module>
+C3 lipD_x10.75_m2_C11_c29.npz margin -0.04 | D(2f1) 1.02   -3deg | 0.05:+0.1 0.08:+0.1 0.12:+0.4 0.19:+1.0 0.28:+3.7 0.43:+1.2 0.65:+1.1 0.99:+5.2 1.50:+39.5 | last a 1.50
+C3 lipD_x10.75_m2_C11_c29.npz*d250 margin +0.02 | D(2f1) 1.02  -27deg | 0.05:+0.1 0.08:+0.1 0.12:+0.3 0.19:+0.7 0.29:+1.6 0.43:+3.9 0.66:+11.4 1.00:+42.6 1.52:+61.5 | last a 1.52
+C3 shellD_rig.npz*d250 margin +0.01 | D(2f1) 1.05  -27deg | 0.05:+0.1 0.08:+0.1 0.12:+0.3 0.19:+0.7 0.29:+1.6 0.43:+4.0 0.66:+11.0 1.00:+26.5 1.52:+59.6 | last a 1.52
+C3 shellD_rig.npz*d400 margin +0.10 | D(2f1) 1.05  -42deg | 0.05:+0.1 0.08:+0.1 0.12:+0.3 0.19:+0.6 0.29:+1.5 0.44:+3.5 0.66:+8.3 1.01:+6.7 1.53:+22.1 | last a 1.53
+D3 lipD_x10.75_m2_C11_c29.npz margin -0.02 | D(2f1) 1.02   -3deg | 0.05:+0.0 0.08:+0.1 0.12:+0.2 0.19:+0.5 0.28:+1.2 0.43:+2.5 0.65:+4.5 0.99:+8.1 1.50:+27.4 | last a 1.50
+D3 shellD_rig.npz*d250 margin +0.04 | D(2f1) 1.05  -30deg | 0.05:+0.1 0.08:+0.1 0.12:+0.3 0.19:+0.7 0.28:+1.5 0.43:+3.3 0.66:+7.2 1.00:+19.1 | last a 1.00
+D3 shellD_rig.npz*d400 margin +0.15 | D(2f1) 1.05  -46deg | 0.05:+0.1 0.08:+0.1 0.12:+0.3 0.19:+0.6 0.29:+1.4 0.44:+3.2 0.66:+7.5 1.01:+3.7 1.53:+21.9 | last a 1.53
+E2 lipD_x10.75_m2_C11_c29.npz margin -0.10 | D(2f1) 1.01   -2deg | 0.05:+0.5 0.08:+1.2 0.12:+2.4 0.19:+4.9 0.28:+10.1 0.43:+20.9 0.65:+41.9 | last a 0.65
+E2 shellD_rig.npz*d250 margin -0.06 | D(2f1) 1.02  -17deg | 0.05:+0.1 0.08:+0.3 0.12:+0.7 0.19:+1.5 0.29:+3.1 0.44:+5.2 0.66:-3.0 1.00:-1.7 1.53:+22.8 | last a 1.53
+E2 shellD_rig.npz*d400 margin -0.02 | D(2f1) 1.02  -26deg | 0.05:+0.1 0.08:+0.2 0.13:+0.3 0.19:+0.8 0.29:+1.7 0.44:+3.1 0.67:+2.5 1.01:+3.1 1.54:+21.3 | last a 1.54
+G2 lipD_x10.75_m2_C11_c29.npz margin -0.07 | D(2f1) 1.01   -2deg | 0.05:+0.5 0.08:+1.1 0.12:+2.3 0.19:+4.7 0.28:+8.2 0.43:+9.0 0.65:+16.5 0.99:+32.4 | last a 0.99
+G2 lipD_x10.75_m2_C11_c29.npz*d250 margin -0.04 | D(2f1) 1.01  -20deg | 0.05:+0.1 0.08:+0.2 0.12:+0.4 0.19:+1.0 0.29:+2.1 0.44:+3.5 0.66:+2.9 1.00:+5.0 | last a 1.00
+G2 shellD_rig.npz*d250 margin -0.05 | D(2f1) 1.02  -20deg | 0.05:+0.1 0.08:+0.2 0.12:+0.5 0.19:+1.1 0.29:+2.3 0.43:+3.9 0.66:+3.3 1.00:+4.6 | last a 1.00
+G2 shellD_rig.npz*d400 margin +0.00 | D(2f1) 1.02  -30deg | 0.05:+0.1 0.08:+0.1 0.13:+0.3 0.19:+0.7 0.29:+1.5 0.44:+3.1 0.67:+5.1 1.01:+8.9 1.54:+20.4 | last a 1.54
+IndexError: index 0 is out of bounds for axis 0 with size 0
+IndexError: index 0 is out of bounds for axis 0 with size 0
+Traceback (most recent call last):
+Traceback (most recent call last):

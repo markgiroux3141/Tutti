@@ -1,0 +1,4 @@
+D:\Claude Code Projects\Tutti Physics Based Instruments\scripts\woodwind\bassoon_human_loop.py:438: RuntimeWarning: All-NaN slice encountered
+  "cents": float(np.nanmedian(cents)) if regimes else None,
+D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,

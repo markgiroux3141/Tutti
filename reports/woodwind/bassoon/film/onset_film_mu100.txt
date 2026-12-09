@@ -1,0 +1,50 @@
+[642 s]
+FAILED ['A#1', 'pp', 0.0, 1200.0, 'film_mu100']: ValueError('array must not contain infs or NaNs') | Traceback (most recent call last):
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\scipy\linalg\_decomp_lu.py", line 196, in _lu_solve
+    b1 = asarray_chkfinite(b)
+         ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py", line 685, in asarray_chkfinite
+    raise ValueError(
+ValueError: array must not contain infs or NaNs
+
+FAILED ['G2', 'pp', 0.0, 1400.0, 'film_mu100']: ValueError('array must not contain infs or NaNs') | Traceback (most recent call last):
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\scipy\linalg\_decomp_lu.py", line 196, in _lu_solve
+    b1 = asarray_chkfinite(b)
+         ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py", line 685, in asarray_chkfinite
+    raise ValueError(
+ValueError: array must not contain infs or NaNs
+
+FAILED ['G2', 'pp', 0.0, 1800.0, 'film_mu100']: ValueError('array must not contain infs or NaNs') | Traceback (most recent call last):
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\scipy\linalg\_decomp_lu.py", line 196, in _lu_solve
+    b1 = asarray_chkfinite(b)
+         ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py", line 685, in asarray_chkfinite
+    raise ValueError(
+ValueError: array must not contain infs or NaNs
+
+FAILED ['D3', 'pp', 0.0, 1000.0, 'film_mu100']: ValueError('array must not contain infs or NaNs') | Traceback (most recent call last):
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\scipy\linalg\_decomp_lu.py", line 196, in _lu_solve
+    b1 = asarray_chkfinite(b)
+         ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Claude Code Projects\Tutti Physics Based Instruments\.venv\Lib\site-packages\numpy\lib\_function_base_impl.py", line 685, in asarray_chkfinite
+    raise ValueError(
+ValueError: array must not contain infs or NaNs
+
+note dyn glot | pm kPa lung | regime        c   | shut  min | prms/pm | level  re ff | >1k re TS  1-1.4k re TS
+A#1  pp     0 |  1.00  1.00 | silent        +nan | 1.00  0.00 |   nan   |    nan   +nan |   +nan      +nan
+A#1  pp     0 |  1.40  1.40 | silent        +nan | 1.00  0.00 |   nan   |    nan   +nan |   +nan      +nan
+A#1  pp     0 |  1.80  1.80 | silent        +nan | 1.00  0.00 |   nan   |    nan   +nan |   +nan      +nan
+E2   pp     0 |  1.00  1.00 | silent        +nan | 0.96  0.00 |   nan   |    nan   +nan |   +nan      +nan
+E2   pp     0 |  1.20  1.20 | silent        +nan | 0.90  0.00 |   nan   |    nan   +nan |   +nan      +nan
+E2   pp     0 |  1.40  1.40 | none/+3327c  +3327 | 0.00  0.87 |  0.03   |  -48.8   +nan |   +nan      +nan
+E2   pp     0 |  1.80  1.80 | silent        +nan | 1.00  0.00 |   nan   |    nan   +nan |   +nan      +nan
+G2   pp     0 |  1.00  1.00 | silent        +nan | 1.00  0.00 |   nan   |    nan   +nan |   +nan      +nan
+G2   pp     0 |  1.20  1.20 | silent       +4628 | 0.00  1.01 |  0.01   |  -53.6   +nan |   +nan      +nan
+D3   pp     0 |  1.20  1.20 | silent        +nan | 1.00  0.00 |   nan   |    nan   +nan |   +nan      +nan
+D3   pp     0 |  1.40  1.40 | none          +nan | 0.00  0.88 |  0.06   |  -36.2   +nan |   +nan      +nan
+D3   pp     0 |  1.80  1.80 | none          +nan | 0.00  0.79 |  0.05   |  -36.3   +nan |   +nan      +nan
+F3   pp     0 |  1.00  1.00 | none/+3266c  +3266 | 0.00  0.95 |  0.06   |  -43.1   +nan |   +nan      +nan
+F3   pp     0 |  1.20  1.20 | silent        +nan | 1.00  0.00 |   nan   |    nan   +nan |   +nan      +nan
+F3   pp     0 |  1.40  1.40 | none          +nan | 0.00  0.87 |  0.05   |  -40.0   +nan |   +nan      +nan
+F3   pp     0 |  1.80  1.80 | none          +nan | 0.00  0.80 |  0.05   |  -35.1   +nan |   +nan      +nan

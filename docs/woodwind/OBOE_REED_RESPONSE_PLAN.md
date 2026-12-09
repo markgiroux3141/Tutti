@@ -224,6 +224,15 @@ classical transformation flattens, which fits the too-bright top. Without a meas
 external pressure at once) this can't be settled: Almeida, Vergez, Causse & Rodet, ISMA 2004 Nara, "Physical model
 of an oboe: comparison with experiments" (mouthpiece and external pressure of a played oboe) would.
 
+### The listening player at the nearly-shut point (2026-12-07, the reed lab's side probe)
+
+`scripts/woodwind/oboe_shut_player.py` -> `shut_player.json` (reports/woodwind/bassoon/reed_lab/README.md): E4,
+G4, A4, C5, E5, A5 at mf, 2 seeds, at `m0.15` and at the corrected point with the slit (`m0.3` + `vs:1`). Open
+loop and the muscles' motion: 0 / 12. With `feedback.Player`: 2 / 12 and 4 / 12 (A5, G4 only); it rescues 3
+times a note and never hears E4, A4, C5 or E5. A player's correction doesn't hold the register there.
+Also: Almeida, Vergez, Causse & Rodet, ISMA 2004 (option 2 below) is in the cache already
+(`cache/woodwind/sources/oboe/Physical model of an oboe.pdf`, HAL hal-01161130).
+
 ## What is left (the user's call)
 
 1. **Stop the reed line**: today's oboe stays (the realistic one by ear); the English horn recorded as E4-A5's h1

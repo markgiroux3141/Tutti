@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violin composer mockups</title>
+<style>
+body{margin:0;background:#0f1114;color:#e3e7ec;font-family:'Segoe UI',system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:48px 16px}
+h1{font-size:24px;margin:0 0 8px}
+p{color:#8b95a1;font-size:14px;line-height:1.5}
+li{margin:14px 0;font-size:15px}
+li span{display:block;color:#8b95a1;font-size:13px;margin-top:3px;line-height:1.45}
+a{color:#f0a238}a:hover{color:#ffc46e}
+</style>
+</head>
+<body>
+<main>
+  <h1>The violin composer: four directions</h1>
+  <p>Mockups for writing for the violin with what the instrument can do in view (2026-12-08; the brainstorm
+  and the choices are in <code>docs/orchestration/VIOLIN_COMPOSER.md</code>). They are live: the places,
+  double stops, chords, harmonics and fingerings are computed in <code>violin_core.js</code> from the model's
+  open strings and finger table (<code>tutti/strings/violin/player.py</code>) and a fingering planner shaped like
+  <code>fingering.plan</code>, with provisional weights. The phrases are invented; nothing plays.</p>
+  <ol>
+    <li><a href="1_fingerboard.html">The fingerboard explorer</a>
+      <span>Select a note: every place it can be played, the hand's reach, its double-stop partners on the
+      neighbouring strings (coloured by difficulty), the path to the next note, the harmonic nodes.
+      Click a place to move the note there; click a partner to write the double stop.</span></li>
+    <li><a href="2_string_lanes.html">String lanes</a>
+      <span>The phrase as four string lanes under the staff: which string each note is on, the hand's position,
+      shifts (silent or a slide, B or L), crossings, the bow's tilt and its place from frog to tip. Click a note to
+      move it to another string, click a shift to make it a slide; the player re-plans around you and shows why.</span></li>
+    <li><a href="3_note_card.html">The note card</a>
+      <span>Everything a violinist can do with the selected note, in context: where it lives, double stops as an
+      interval matrix, named 3- and 4-note chords in the key, harmonics, trills, the bow strokes that fit its
+      speed, colours, pizzicato and effects. Each item says whether Tutti plays it today.</span></li>
+    <li><a href="4_playable_grid.html">The playable grid</a>
+      <span>A piano roll that shades, as you write, what the hand can reach from the last note in the time it
+      has at the tempo (green, a shift, too fast). A double-stop mode, and technique brushes that show which notes
+      a technique can go on and why not.</span></li>
+  </ol>
+  <p>The first round (2026-12-01, all instruments): <a href="../index.html">../index.html</a>.</p>
+</main>
+</body>
+</html>

@@ -35,6 +35,8 @@ are Fable's answers.
 - [TONE_HOLE_PLAN.md](woodwind/TONE_HOLE_PLAN.md): each tone hole's own end corrections and
   series mass, and the open holes heard by each other (TH0-TH5, nothing built).
 - [FLUTE_PLAN.md](woodwind/FLUTE_PLAN.md): the Pearl PF-661 and its jet, the measured player.
+- [BASSOON_PLAN.md](woodwind/BASSOON_PLAN.md): a Heckel-system bassoon on the oboe's engine, with the
+  oboe's lessons applied from the start (B0-B7; 2026-12-06: B1 the tube and B2 the reed built).
 
 ## Brass
 
@@ -70,6 +72,9 @@ are Fable's answers.
 
 - [ORCHESTRATION_PLAN.md](orchestration/ORCHESTRATION_PLAN.md): scores that say how an
   instrument is played; [mockups](orchestration/mockups/index.html).
+- [VIOLIN_COMPOSER.md](orchestration/VIOLIN_COMPOSER.md): the violin composer (places, double
+  stops, slides, crossings, techniques per note); [mockups](orchestration/mockups/violin/index.html).
+- [COMPOSER_SCOPE.md](orchestration/COMPOSER_SCOPE.md): the same composer for every family (scope only).
 - [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
 - [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
 - [DANSE_ARABE_STRINGS_HANDOFF.md](orchestration/DANSE_ARABE_STRINGS_HANDOFF.md): the Danse

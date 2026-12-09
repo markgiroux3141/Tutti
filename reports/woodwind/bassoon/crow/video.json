@@ -1,0 +1,83 @@
+{
+ "tight 1:09": {
+  "period_hz": 905.7,
+  "peak_hz": 861.3,
+  "centroid_hz": 2520.0,
+  "above_1k_db": -3.2,
+  "above_2k_db": -4.6,
+  "rms": 0.30696730074366135,
+  "kind": "tight"
+ },
+ "tight 1:22": {
+  "period_hz": 827.6,
+  "peak_hz": 1608.4,
+  "centroid_hz": 2188.0,
+  "above_1k_db": -1.8,
+  "above_2k_db": -6.0,
+  "rms": 0.3107749809645416,
+  "kind": "tight"
+ },
+ "whine 1:26": {
+  "period_hz": 238.8,
+  "peak_hz": 717.8,
+  "centroid_hz": 997.0,
+  "above_1k_db": -4.5,
+  "above_2k_db": -18.6,
+  "rms": 0.2759009894339057,
+  "kind": "whine"
+ },
+ "whine 1:34": {
+  "period_hz": 350.4,
+  "peak_hz": 711.9,
+  "centroid_hz": 1115.0,
+  "above_1k_db": -2.8,
+  "above_2k_db": -17.4,
+  "rms": 0.19663202935788612,
+  "kind": "whine"
+ },
+ "crow 1:49": {
+  "period_hz": 200.8,
+  "peak_hz": 782.2,
+  "centroid_hz": 1702.0,
+  "above_1k_db": -3.2,
+  "above_2k_db": -7.5,
+  "rms": 0.26556607266053217,
+  "kind": "crow"
+ },
+ "crow 2:03": {
+  "period_hz": 244.9,
+  "peak_hz": 1467.8,
+  "centroid_hz": 1667.0,
+  "above_1k_db": -1.6,
+  "above_2k_db": -7.6,
+  "rms": 0.2533225801378434,
+  "kind": "crow"
+ },
+ "crow 2:27": {
+  "period_hz": 384.0,
+  "peak_hz": 776.4,
+  "centroid_hz": 1792.0,
+  "above_1k_db": -2.9,
+  "above_2k_db": -7.2,
+  "rms": 0.2694779792835106,
+  "kind": "crow"
+ },
+ "crow 2:44": {
+  "period_hz": 189.7,
+  "peak_hz": 776.4,
+  "centroid_hz": 1848.0,
+  "above_1k_db": -2.7,
+  "above_2k_db": -7.0,
+  "rms": 0.25975436564218307,
+  "kind": "crow"
+ },
+ "crow 2:51": {
+  "period_hz": 417.4,
+  "peak_hz": 770.5,
+  "centroid_hz": 1691.0,
+  "above_1k_db": -2.0,
+  "above_2k_db": -7.9,
+  "rms": 0.24768497358336203,
+  "kind": "crow"
+ }
+}

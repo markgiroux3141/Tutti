@@ -1,0 +1,282 @@
+[
+ {
+  "note": "A#1",
+  "f1_hz": 57.35,
+  "threshold_kpa": 2.559,
+  "y2_over_y1": [
+   0.4,
+   -0.65
+  ],
+  "kappa": -2.9,
+  "modal_kappa": -2.76,
+  "inharm_ours_c": 64.3,
+  "inharm_petersen_c": -30.7,
+  "petersen_kappa": -1.97
+ },
+ {
+  "note": "B1",
+  "f1_hz": 61.53,
+  "threshold_kpa": 2.13,
+  "y2_over_y1": [
+   0.44,
+   -0.48
+  ],
+  "kappa": -2.9,
+  "modal_kappa": -3.05,
+  "inharm_ours_c": 53.7,
+  "inharm_petersen_c": -29.9,
+  "petersen_kappa": -1.66
+ },
+ {
+  "note": "C2",
+  "f1_hz": 66.15,
+  "threshold_kpa": 2.193,
+  "y2_over_y1": [
+   0.48,
+   -0.36
+  ],
+  "kappa": -4.49,
+  "modal_kappa": -5.03,
+  "inharm_ours_c": 49.7,
+  "inharm_petersen_c": 105.7,
+  "petersen_kappa": -1.64
+ },
+ {
+  "note": "C#2",
+  "f1_hz": 69.36,
+  "threshold_kpa": 2.211,
+  "y2_over_y1": [
+   0.5,
+   -0.29
+  ],
+  "kappa": -5.6,
+  "modal_kappa": -6.32,
+  "inharm_ours_c": 48.7,
+  "inharm_petersen_c": 47.2,
+  "petersen_kappa": -6.56
+ },
+ {
+  "note": "D2",
+  "f1_hz": 74.84,
+  "threshold_kpa": 2.186,
+  "y2_over_y1": [
+   0.53,
+   -0.21
+  ],
+  "kappa": -7.57,
+  "modal_kappa": -8.44,
+  "inharm_ours_c": 50.1,
+  "inharm_petersen_c": 112.3,
+  "petersen_kappa": -1.92
+ },
+ {
+  "note": "D#2",
+  "f1_hz": 78.28,
+  "threshold_kpa": 2.206,
+  "y2_over_y1": [
+   0.53,
+   -0.2
+  ],
+  "kappa": -8.5,
+  "modal_kappa": -9.34,
+  "inharm_ours_c": 54.7,
+  "inharm_petersen_c": 26.1,
+  "petersen_kappa": -6.77
+ },
+ {
+  "note": "E2",
+  "f1_hz": 83.68,
+  "threshold_kpa": 1.974,
+  "y2_over_y1": [
+   0.54,
+   -0.21
+  ],
+  "kappa": -8.17,
+  "modal_kappa": -8.87,
+  "inharm_ours_c": 64.2,
+  "inharm_petersen_c": 83.0,
+  "petersen_kappa": -5.04
+ },
+ {
+  "note": "F2",
+  "f1_hz": 87.91,
+  "threshold_kpa": 1.961,
+  "y2_over_y1": [
+   0.54,
+   -0.21
+  ],
+  "kappa": -8.66,
+  "modal_kappa": -9.24,
+  "inharm_ours_c": 73.9,
+  "inharm_petersen_c": 93.9,
+  "petersen_kappa": -5.14
+ },
+ {
+  "note": "F#2",
+  "f1_hz": 92.56,
+  "threshold_kpa": 1.717,
+  "y2_over_y1": [
+   0.55,
+   -0.17
+  ],
+  "kappa": -7.61,
+  "modal_kappa": -8.01,
+  "inharm_ours_c": 83.0,
+  "inharm_petersen_c": 61.6,
+  "petersen_kappa": -7.58
+ },
+ {
+  "note": "G2",
+  "f1_hz": 98.67,
+  "threshold_kpa": 1.676,
+  "y2_over_y1": [
+   0.57,
+   -0.12
+  ],
+  "kappa": -9.73,
+  "modal_kappa": -9.97,
+  "inharm_ours_c": 95.3,
+  "inharm_petersen_c": 107.5,
+  "petersen_kappa": -7.47
+ },
+ {
+  "note": "G#2",
+  "f1_hz": 103.35,
+  "threshold_kpa": 1.599,
+  "y2_over_y1": [
+   0.58,
+   -0.03
+  ],
+  "kappa": -10.69,
+  "modal_kappa": -10.73,
+  "inharm_ours_c": 102.3,
+  "inharm_petersen_c": 115.7,
+  "petersen_kappa": -8.65
+ },
+ {
+  "note": "A2",
+  "f1_hz": 103.9,
+  "threshold_kpa": 1.648,
+  "y2_over_y1": [
+   0.57,
+   0.04
+  ],
+  "kappa": -9.88,
+  "modal_kappa": -9.77,
+  "inharm_ours_c": 98.0,
+  "inharm_petersen_c": 117.0,
+  "petersen_kappa": -8.13
+ },
+ {
+  "note": "A#2",
+  "f1_hz": 118.81,
+  "threshold_kpa": 1.39,
+  "y2_over_y1": [
+   0.69,
+   1.0
+  ],
+  "kappa": -2.11,
+  "modal_kappa": -2.31,
+  "inharm_ours_c": 57.1,
+  "inharm_petersen_c": 97.3,
+  "petersen_kappa": -7.57
+ },
+ {
+  "note": "B2",
+  "f1_hz": 128.47,
+  "threshold_kpa": 1.315,
+  "y2_over_y1": [
+   0.8,
+   1.8
+  ],
+  "kappa": -1.26,
+  "modal_kappa": -1.4,
+  "inharm_ours_c": 22.2,
+  "inharm_petersen_c": 53.5,
+  "petersen_kappa": -1.91
+ },
+ {
+  "note": "C3",
+  "f1_hz": 134.97,
+  "threshold_kpa": 1.358,
+  "y2_over_y1": [
+   0.83,
+   1.9
+  ],
+  "kappa": -1.22,
+  "modal_kappa": -1.32,
+  "inharm_ours_c": 20.3,
+  "inharm_petersen_c": 58.5,
+  "petersen_kappa": -1.89
+ },
+ {
+  "note": "C#3",
+  "f1_hz": 139.62,
+  "threshold_kpa": 1.66,
+  "y2_over_y1": [
+   0.88,
+   2.04
+  ],
+  "kappa": -1.19,
+  "modal_kappa": -1.33,
+  "inharm_ours_c": 5.1,
+  "inharm_petersen_c": 97.8,
+  "petersen_kappa": -25.62
+ },
+ {
+  "note": "D3",
+  "f1_hz": 147.29,
+  "threshold_kpa": 1.508,
+  "y2_over_y1": [
+   1.2,
+   3.59
+  ],
+  "kappa": -0.91,
+  "modal_kappa": -1.04,
+  "inharm_ours_c": -63.5,
+  "inharm_petersen_c": 28.4,
+  "petersen_kappa": -1.38
+ },
+ {
+  "note": "D#3",
+  "f1_hz": 156.54,
+  "threshold_kpa": 1.508,
+  "y2_over_y1": [
+   3.33,
+   7.14
+  ],
+  "kappa": -0.71,
+  "modal_kappa": -0.96,
+  "inharm_ours_c": -148.0,
+  "inharm_petersen_c": -77.8,
+  "petersen_kappa": -0.88
+ },
+ {
+  "note": "E3",
+  "f1_hz": 160.79,
+  "threshold_kpa": 1.449,
+  "y2_over_y1": [
+   4.27,
+   6.28
+  ],
+  "kappa": -0.55,
+  "modal_kappa": -0.92,
+  "inharm_ours_c": -157.1,
+  "inharm_petersen_c": 24.9,
+  "petersen_kappa": 0.43
+ },
+ {
+  "note": "F3",
+  "f1_hz": 179.9,
+  "threshold_kpa": 1.497,
+  "y2_over_y1": [
+   1.23,
+   1.4
+  ],
+  "kappa": 0.06,
+  "modal_kappa": 0.84,
+  "inharm_ours_c": -370.5,
+  "inharm_petersen_c": -69.5,
+  "petersen_kappa": -0.97
+ }
+]

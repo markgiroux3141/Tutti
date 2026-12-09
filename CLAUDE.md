@@ -150,9 +150,66 @@ built there and imported; the instruments are maintained only here.
   The user's calls: snap 0.93, the ricochet's hair, the strike's Rust port, a thermal wood term for
   tratto, a press past 1 for a sliding stop (the pizz glissando dies in the slide), snap pizz.
   docs/strings/CELLO_PLAN.md "The body and its radiation".
+- **Bassoon** (`tutti/woodwind/bassoon.py`, `bassoon_design.py`, `config/woodwind/bassoon.json`):
+  B1, the passive tube. A provisional Heckel bore through Petersen 2021's anchors, 32 holes at
+  Fig. 7's places, the key map from the measured impedances, fitted to Petersen's 20 fingerings
+  (46 c rms; A2, A#2, D3, D#3, F3 stuck at 75-100 c, the user chose to go on). B2, the reed
+  (`bassoon_reed.py`): Grothe's measured reed with stiffening blades and his lips, a gentle
+  closing; on Shimizu's cone the right regimes in order, thresholds high, B♭1 sharp. B3, the reed
+  on the tube (`scripts/woodwind/bassoon_b3.py`, reports/woodwind/bassoon/b3/): Grothe 2015's lips
+  and flows digitized. Defaults: his paired lips and the reed's volume made up to his 1.9 cm³
+  (44 / 60 whole notes Bb1-F3, his formants). The resonant closed chimneys were heard worse (kept
+  off). pp (2026-12-07, reports/woodwind/bassoon/pp/): too loud and bright (our pp is brighter
+  than a real ff). The tube's wall loss is fitted to Grothe Fig. 2.14 (`--wall grothe`, off: it
+  costs 10 whole notes); the hand of God says the real pp is a non-beating reed; the brightness is
+  made at the reed's shutting and reopening corners, which match the measured reed. Our onset is
+  inverse (no quiet non-beating state); every reference we match is an artificial mouth. The pp and
+  the darkness are one problem on both double reeds (ours slams shut, a real reed lives nearly
+  shut): the user's "white whale". The reed lab's design (docs/fable/REED_LAB_DESIGN.md, 2026-12-07):
+  a two-rate reed (Grothe's static law kept, 3 x stiffer for fast motion, ~0.5 ms; checks only, in
+  `scripts/woodwind/bassoon_reed_dyn.py`) holds 20 / 20 pp notes at TinySOL's level and darkness;
+  unsourced. Its candidate physics is the lip's mass holding the blade (Avanzini & van Walstijn's reed
+  replicated with Gazengel's lips, `scripts/woodwind/reed_lip_bar.py`); as a damped mass on the tube the pp
+  reed stops shutting but loses the mids (the user: "a bassoon that's missing the nasally mids"). Heard
+  (`bassoon_reed_dyn_listen.py`, reed_lab/listen/): tuning and attacks first. Retuned by taking the volume
+  lump off: 59 / 60 whole notes (today 44), pp to ff 14.8 dB (TinySOL 17.3); the attack is still 2 x
+  today's. Heard again: today's reed is "full and gritty and real" but too bright, the two-rate reeds
+  "struggling" (pinched, near threshold): not adopted. The real pp is today's reed with a cushion under it;
+  the user's call: invent that force as magic first. A wall on today's reed with a tighter embouchure
+  gives TinySOL's pp level and brightness on 11 / 20 notes; heard as "pretty close in tone" if its attack
+  and pitch behave. Made to behave (still magic, check script only; reed_lab/README.md "The wall,
+  behaving"): the click was the simulation's start (the reed starts open; a fault on today's reed too), the
+  octaves need an embouchure and wall per note: pp 20 / 20 whole notes (today 15), mf 20 / 20; renders in
+  reed_lab/listen/wall/ await the ear. A player's waver
+  (`bassoon_reed.simulate(reed_track=)`) sounds more natural; kept for later. Sourced candidates for
+  the wall spent (the inverse, Grothe's lipped curves, his leak, his hysteresis as friction: not the
+  wall). **The deep reed** (the user, 2026-12-07: build the real reed, not another lumped variant;
+  docs/woodwind/BASSOON_DEEP_REED_PLAN.md): the blade as a shell (`tutti/woodwind/depth/reed_shell.py`,
+  reports/woodwind/bassoon/deep_reed/) fitted to Grothe's reed closes from the corners inward unprompted,
+  gamma 1.43 (his 1.47). Both blades under his lip (`reed_shell.Pair`) reproduce his lip rig (Fig. 4.19,
+  V3 passes). Overnight 2026-12-08: the missing stiffening under the lip is **the seam band** (the blades
+  meeting the rail over a band, `Blade.seam_*`, unsourced geometry, provisional;
+  `scripts/woodwind/bassoon_reed_seam.py`): V1, V3 pass, V4 within 12 %. On the tube
+  (`depth/shell_reed.py`, `scripts/woodwind/bassoon_shell_play.py`, ~60-90 s a note; `quasi_static_hz`
+  fixes the contacts' chatter) it matches Grothe's artificial mouth (V9) and no longer slams, but pp is
+  still ~10 dB too near ff and too bright: its onset is inverse at every embouchure, like the rig's own
+  softest. Lips with mass fail V8 (`bassoon_reed_player.py`); two lips, the seal, the lip's place don't
+  help (`bassoon_shell_onset.py`). The user (2026-12-08): go beyond the artificial mouth, replicate
+  what a human does, and fix the dynamic range (ours pp - ff 5-7 dB, TinySOL 17.3):
+  docs/woodwind/BASSOON_HUMAN_PP_HANDOFF.md, reports/woodwind/bassoon/human/README.md. H0 the human
+  target (pp -11..-17 dB re ff, 1-1.4 kHz +10..+17 pp -> ff, pp as dark as TinySOL's). H1-H4 negative
+  (2026-12-08): the hysteresis, a breath / lip loop (latency x growth 1-20 e-folds), a vocal tract
+  (`bassoon_human_loop.Tract`, Chen 2011's magnitudes), the reed's loss x 4, cane, Ewell's single reeds:
+  the onset stays inverse everywhere. H5 not started (nothing holds the pp); the untried sourced lever
+  is the slit's viscous film at pp openings (the deep-reed plan's idea 2): the user's call.
+  Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
+  Merged to main 2026-12-09 (the `bassoon` branch). The full range Bb1-D5 is built (A3 up flat).
+  The practising player and the reed walk find the pp's level but never its tone. The ff fizz above
+  1.4 kHz is note-specific: D3 is +11..+21 dB over the players with every reed build. Next:
+  docs/woodwind/BASSOON_PASSIVE_PATH_HANDOFF.md (is the fizz the reed's or the passive path's?).
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
-  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), a bassoon, the orchestration
-  suite, scores, conducting (docs/orchestration/).
+  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
+  scores, conducting (docs/orchestration/).
 
 ## Commands
 
@@ -192,6 +249,9 @@ uv run python scripts/woodwind/clarinet_mozart_k622.py --help   # scripts: scrip
 
 ## Conventions
 
+- **Double reeds (oboe, bassoon): `docs/woodwind/double_reed/` is the record** (the user's "bible",
+  2026-12-08). Read it before any reed work (FAMILIES, OPEN, NEXT_STEPS: nothing already falsified gets
+  retried unknowingly); write every result into it (LEDGER row, family, OPEN, the README's state).
 - SI units in code; put the unit in the name where it isn't obvious (`_s`, `_hz`, `_pa`, `_m`).
 - Sketch outputs are 48 kHz (`core.common.FS`); engines run at their own rate (`FS_SIM`).
 - Listening files are invented phrases that isolate the symptom; repertoire tests the whole.

@@ -1,0 +1,43 @@
+note lip | start kPa | fold kPa | quietest: kPa  re seam ff  re seam pp | shut  min | >1k re TS pp  1-1.4k re TS pp | prms/pm
+A#1  mf  |  1.62     |  1.16    |  1.16    -6.8        -0.9     | 0.01  0.01 |  +16.7         +21.6          | 1.56
+B1   mf  |  1.70     |  1.06    |  1.06    -5.3        +nan     | 0.00  0.01 |  +10.3         +12.1          | 1.32
+C2   mf  |  1.79     |  1.28    |  1.28    -5.4        +4.3     | 0.03  0.00 |   +nan          +nan          | 1.75
+C#2  mf  |  1.88     |  1.16    |  1.16    -5.1        +nan     | 0.02  0.01 |  +23.5         +26.5          | 1.67
+D2   mf  |  1.96     |  1.31    |  1.94    -4.2        +2.8     | 0.04  0.00 |   +7.2         +11.7          | 1.82
+D#2  mf  |  2.01     |  1.44    |  1.44    -5.6        -1.1     | 0.04  0.00 |  +18.8         +19.4          | 1.60
+E2   mf  |  2.06     |  1.28    |  1.28    -6.4        +1.8     | 0.00  0.01 |  +10.3          +8.5          | 1.30
+F2   mf  |  2.11     |  2.00    |  2.00    -1.8        +nan     | 0.01  0.01 |  +10.7         +16.4          | 1.33
+F#2  mf  |  2.22     |  1.06    |  1.06    +nan        -1.1     | 0.00  0.02 |   +7.6          +8.8          | 1.45
+G2   mf  | no held note
+G#2  mf  | no held note
+A2   mf  | no held note
+A#2  mf  | no held note
+B2   mf  | no held note
+C3   mf  | no held note
+C#3  mf  |  2.61     |  1.25    |  1.25    +nan        +nan     | 0.00  0.02 |  +11.2         +14.9          | 1.31
+D3   mf  |  2.60     |  1.25    |  1.61    -5.6        +nan     | 0.00  0.01 |   +5.0          -1.4          | 1.47
+D#3  mf  |  2.68     |  2.17    |  2.17    +nan        +nan     | 0.04  0.00 |  +19.7         +14.7          | 1.44
+E3   mf  | no held note
+F3   mf  |  2.84     |  1.50    |  2.70    -4.9        +2.5     | 0.00  0.01 |   +9.2          +8.2          | 1.15
+A#1  pp  |  1.62     |  1.00    |  1.00   -10.2        -4.3     | 0.00  0.01 |  +15.1         +20.2          | 1.27
+B1   pp  | no held note
+C2   pp  | no held note
+C#2  pp  |  1.88     |  1.78    |  1.78    -4.4        +nan     | 0.00  0.01 |  +23.4         +26.6          | 1.40
+D2   pp  | no held note
+D#2  pp  |  2.01     |  1.06    |  1.06    -6.6        -2.1     | 0.00  0.01 |  +16.3         +22.7          | 1.52
+E2   pp  |  2.06     |  0.89    |  0.89   -12.1        -3.9     | 0.00  0.02 |  +10.1          +7.6          | 1.31
+F2   pp  |  2.11     |  0.91    |  0.91    -8.0        +nan     | 0.00  0.02 |   +7.0         +14.1          | 1.52
+F#2  pp  |  2.22     |  0.86    |  0.86    +nan        -3.7     | 0.00  0.04 |   +7.7          +9.3          | 1.29
+G2   pp  | no held note
+G#2  pp  | no held note
+A2   pp  | no held note
+A#2  pp  | no held note
+B2   pp  | no held note
+C3   pp  | no held note
+C#3  pp  | no held note
+D3   pp  |  2.60     |  2.22    |  2.22   -10.0        +nan     | 0.00  0.04 |   +7.9          -0.3          | 0.79
+D#3  pp  | no held note
+E3   pp  |  2.76     |  1.32    |  1.32    +nan        +nan     | 0.00  0.05 |  +15.7         +17.4          | 1.11
+F3   pp  |  2.84     |  1.10    |  1.10    -9.3        -1.9     | 0.00  0.06 |   -0.5          +4.2          | 1.02
+lip mf: n 13, quietest re seam ff -5.3 dB, >1k re TS pp +10.5, 1-1.4k re TS pp +13.4, shut 0.01, fold at 0.62 x the mf breath
+lip pp: n 9, quietest re seam ff -9.3 dB, >1k re TS pp +10.1, 1-1.4k re TS pp +14.1, shut 0.00, fold at 0.48 x the mf breath
