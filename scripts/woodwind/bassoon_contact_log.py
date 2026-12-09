@@ -62,28 +62,6 @@ class Logged:
         return area, swept
 
 
-class Sub:
-    """The reed alone at dt / n: built at n x FS_SIM and stepped n times per tube step, the
-    pressure held; returns the last area and the mean pumped flow (the volume's change over the
-    tube's step)."""
-
-    def __init__(self, reed, n: int):
-        self.reed, self.n = reed, n
-
-    def __getattr__(self, name):
-        return getattr(self.reed, name)
-
-    def reset(self) -> None:
-        self.reed.reset()
-
-    def step(self, dp_pa: float, tongue: float = 0.0):
-        sw = 0.0
-        for _ in range(self.n):
-            area, s = self.reed.step(dp_pa, tongue)
-            sw += s
-        return area, sw / self.n
-
-
 def _tag(note: str, k: float | None, sub: int = 1) -> str:
     t = note if k is None else f"{note}_k{k:.0e}"
     return t if sub == 1 else f"{t}_sub{sub}"
@@ -91,9 +69,9 @@ def _tag(note: str, k: float | None, sub: int = 1) -> str:
 
 def _run(args: tuple) -> str:
     """(note, k_contact or None: the instrument's 1e6, bassoon_practice_live.SEAM; the reed's
-    substeps per tube step)."""
+    substeps per tube step, ShellReed.substeps: 1 = the reed as first heard, 2 the default since
+    B-169)."""
     import bassoon_practice_live as pl
-    import bassoon_shell_play as sp
     import bassoon_tuning as tu
 
     from tutti.woodwind.air import FS_SIM
@@ -101,13 +79,11 @@ def _run(args: tuple) -> str:
     note, k, sub = args
     if k is not None:  # the contact's penalty, numerical (shell_reed.k_contact_n_m)
         pl.SEAM = dict(pl.SEAM, k_contact=k)
-    if sub > 1:  # the reed built at dt / sub (the build's cache keyed on it by the extra entry)
-        pl.SEAM = dict(pl.SEAM, dt_sub=sub)
-        sp.FS_SIM = FS_SIM * sub
+    pl.SEAM = dict(pl.SEAM, dt_sub=sub)
     box = {}
 
     def hook(sr):
-        box["log"] = Logged(Sub(sr, sub) if sub > 1 else sr)
+        box["log"] = Logged(sr)
         return box["log"]
 
     r = tu.play_tuned(note, reed_hook=hook)

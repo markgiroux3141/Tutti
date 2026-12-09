@@ -288,7 +288,8 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
   - `quasi_static_hz` is None by default in `ShellReed` (the user's call).
   - (3) **Still open, 2026-12-09 (B-169): the contact is unresolved at the tube's 96 kHz step even with
     `quasi_static_hz`.** Its set flips 130-240 times a cycle and makes the audible crackle (~10 clicks a second,
-    B-168); the reed at dt / 2 converges it (`bassoon_contact_log.py`'s `Sub`). Every shell-reed run carries it.
+    B-168); the reed at dt / 2 converges it. **Fixed by `ShellReed.substeps`** (2 by default in
+    `bassoon_shell_play.build`, `DT_SUB`, the user's call). Every shell-reed run before it carries the crackle.
 - Fault: the film at x10-1000 viscosity is numerically unstable (NaN).
 
 ### Onset and regime scans

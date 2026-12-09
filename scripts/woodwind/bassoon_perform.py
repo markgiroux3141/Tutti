@@ -276,8 +276,13 @@ def calibrate_many(phrases: list[list[str]], spec: dict | None, embs: dict | Non
     import json
     from concurrent.futures import ProcessPoolExecutor
 
-    key = json.dumps({"spec": spec, "embs": embs, "targets": targets}, sort_keys=True,
-                     default=str)  # fmt: skip
+    import bassoon_practice_live as pl
+    import bassoon_shell_play as sp
+
+    # the reed's substeps too: presses found on the crackling reed (1) don't carry over
+    sub = int(pl.SEAM.get("dt_sub", sp.DT_SUB))
+    key = json.dumps({"spec": spec, "embs": embs, "targets": targets, "dt_sub": sub},
+                     sort_keys=True, default=str)  # fmt: skip
     have = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
     if have.get("_key") != key:
         have = {"_key": key}

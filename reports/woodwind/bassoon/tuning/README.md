@@ -173,6 +173,14 @@ repeating part; dt / 4 -26 / -29 / -22), pitch and level held; a stiffer contact
 `listen/crackle/ab/<note>_{dt,dt2,dt4,k1e5}.wav`: as heard, the reed at dt / 2, dt / 4, a soft contact.
 The fix (the reed's substeps, 2-2.5 x the cost) is the user's call.
 
+**Adopted the same night (the user: "we can step the reed twice per tube step"):** `ShellReed.substeps`
+(the reed at dt / n inside one tube step, dp held), 2 by default in `bassoon_shell_play.build` (`DT_SUB`),
+bit for bit the dt / 2 runs above; tested (`test_substeps_are_the_reed_at_a_finer_step`). The calibration
+cache is keyed on it. `listen/scale_tuned_chunk1.wav` is the tuned scale on it,
+`listen/scale_tuned_chunk1_dt1.wav` the same as first heard: the crackle per note, median -5 -> -16 dB,
+G2-C4 at -16..-34 (TinySOL ~-21). The embouchure was trimmed on the old reed, so some notes moved (C#4, E4,
+F4 lost their note, D#4 found one, B2 warbles): `t5_bar_sub2` rechecks the bar, then a re-trim.
+
 ## T8. For the ear (`listen/`)
 
 All at -20 LUFS (`common.finish`, each with a `_plate` version), screened by describe.py (`*_screen.txt`;

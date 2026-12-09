@@ -318,6 +318,26 @@ def test_shell_reed_static_limit_and_pumping(pair):
     assert sr.lip_margin() == 0.0
 
 
+def test_substeps_are_the_reed_at_a_finer_step(pair):
+    """ShellReed.substeps n at dt is the reed at dt / n stepped n times per dt with dp held: the
+    same last area and the mean pumped flow, bit for bit (LEDGER B-169: the contact needs it)."""
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    kw = {"eta": 1 / 4.3, "n_modes": 12}
+    two = ShellReed(pair, [(lip, z)], 1 / 48000, substeps=2, **kw)
+    fine = ShellReed(pair, [(lip, z)], 1 / 96000, **kw)
+    assert two.h == fine.dt
+    rng = np.random.default_rng(3)
+    for dp in 3000.0 * rng.random(400):  # into contact and out
+        a2, s2 = two.step(dp)
+        _, sa = fine.step(dp)
+        af, sb = fine.step(dp)
+        assert a2 == af and s2 == 0.5 * (sa + sb)
+
+
 def test_shell_reed_builds_the_same_reed_every_time(pair, plate):
     """ARPACK's start vector is fixed (its default is random): the reduced basis, and so a played
     note, is the same bit for bit build after build (2026-12-09: unfixed, the same D3 ff run twice

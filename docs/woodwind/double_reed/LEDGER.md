@@ -3955,7 +3955,7 @@ marked *(proposed)* are the reader's, not the record's.
   - Cost: dt / 2 ~220 s, dt / 4 ~310 s a 1.5 s note (dt 110-125 s).
 - verdict: verified (three notes): **the crackle is numerical: the deep reed's contact unresolved at the tube's 96 kHz step.** It converges away by dt / 2 to about TinySOL's level, and a stiffer penalty makes it worse (the method diverges toward rigid contact). Every shell-reed run so far carries it.
 - why: the contact is a penalty solved within Newmark's step; at the tube's step the active set flips on ~1 step in 5, and each flip moves the blades within one step (the area and the pumped flow jump).
-- retry only if: n/a. **The fix (the user's call):** step the reed 2 (or 4) times per tube step (`Sub`), 2-2.5 x the cost; it changes the default engine and every deep-reed render. Then re-check the tuning (B2 moved 13 c) and the pp.
+- retry only if: n/a. **The fix, the user's call the same night ("we can step the reed twice per tube step"):** `ShellReed.substeps`, 2 by default in `bassoon_shell_play.build` (`DT_SUB`); 2-2.5 x the cost. It changes every deep-reed render from here on. Then re-check the tuning (B2 moved 13 c) and the pp.
 - invalidated later?: no
 - links: [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) "Aside"; `tuning/listen/crackle/ab/`; B-068
 

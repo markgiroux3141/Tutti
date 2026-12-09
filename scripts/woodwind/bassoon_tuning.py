@@ -887,7 +887,7 @@ def _rms(cs) -> float | None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["pin", "pumps", "baseline", "summary", "fit1", "fit2", "trim",
-                                    "check", "config"])  # fmt: skip
+                                    "check", "recheck", "config"])  # fmt: skip
     ap.add_argument("--passes", nargs="+", default=["t4_trim"], help="check: the trim passes")
     ap.add_argument("--specs", nargs="+", default=["t3_best"], help="check: each pass's spec")
     ap.add_argument("--spec", default="t2_best", help="fit2: the tube to start from ({spec}.json)")
@@ -924,6 +924,13 @@ def main() -> None:
         with (OUT / "logs" / "t5_check.log").open("w", encoding="utf-8") as log:
             rows = run_jobs(check_jobs(doc), a.jobs, log)
         bar_table(rows, doc, "t5_bar")
+    elif a.cmd == "recheck":
+        # the saved tuned instrument (t5_tuned.json) replayed on today's reed, e.g. after the
+        # reed's substeps (LEDGER B-169): python bassoon_tuning.py recheck --name t5_bar_sub2
+        doc = json.loads((OUT / "t5_tuned.json").read_text(encoding="utf-8"))
+        with (OUT / "logs" / f"{a.name}.log").open("w", encoding="utf-8") as log:
+            rows = run_jobs(check_jobs(doc), a.jobs, log)
+        bar_table(rows, doc, a.name)
     elif a.cmd == "trim":
         # T4: python bassoon_tuning.py trim --spec t3_best --start t3_best --name t4_trim
         from tutti.woodwind import bassoon as bn

@@ -15,7 +15,8 @@ and K-diagonal. Each reduced mode is damped at c = eta omega (the blade's loss f
 damping at its own frequency; eta = 1 / Qr, Grothe 2014 Table 3.2's bare reed, Qr 4.3: the reed's
 mode dominates its response). The slit's contact: the tip row's vertices on the mid-plane, a stiff
 damped penalty, implicit within the active set (``k_contact_n_m``, numerical: small penetration).
-Time: Newmark's average acceleration (unconditionally stable, no numerical damping), the tube's dt.
+Time: Newmark's average acceleration (unconditionally stable, no numerical damping), the tube's dt
+split into ``substeps`` (the contact needs dt / 2 at 96 kHz: LEDGER B-169).
 
 The pressure difference dp acts on the blades' outer faces: over the whole face (Grothe's
 Prototype II doesn't seal, p. 54) or, with ``seal``, only ahead of the foremost lip's line (a human
@@ -87,6 +88,12 @@ class ShellReed:
     # 1.08 (medium), 1.07 (high): a loss factor 2 zeta ~1.3-2.2 (the tissue taken as lossy as the
     # whole lip: provisional). The bare reed's is 0.23 (Grothe's Qr 4.3).
     lip_loss: float = 0.0
+    # The reed's own steps per ``dt`` (the tube's step): Newmark and the contact at dt / substeps,
+    # the pressure difference held over them; ``step`` returns the last area and the mean pumped
+    # flow. At the tube's 96 kHz step the contact's active set flips on ~1 step in 5 and makes an
+    # audible crackle; dt / 2 converges it to a real bassoon's (reports/woodwind/bassoon/tuning/
+    # README.md "Aside", LEDGER B-169). 1: one step per dt (as before).
+    substeps: int = 1
     # the player's moves while playing (set_lip_press, set_lip_body): off until set (a class
     # default, so reeds pickled before these existed step as they did)
     _press_on = False
@@ -202,8 +209,8 @@ class ShellReed:
             nn, idx = g["n"][on], g["idx"][on]
             b = np.einsum("gi,gir->gr", nn, self.phi_s[idx] + side * self.phi_a[idx])
             self.lip_b.append((b, c0, kw))
-        # Newmark (average acceleration), M = I in these coordinates
-        dt = self.dt
+        # Newmark (average acceleration), M = I in these coordinates, at the reed's own step
+        dt = self.h
         self.c = self.eta * self.omega
         if self.lip_loss and self.lip_b:
             k_cush = sum(0.5 * (kw[:, None] * b * b).sum(axis=0) for b, _, kw in self.lip_b)
@@ -289,7 +296,7 @@ class ShellReed:
         mass stays. The press keeps its displacement (its force scales with k_b)."""
         if not self.n_body or not hasattr(self, "_g_del0"):
             raise ValueError("set_lip_body needs lip_body (built with this version)")
-        dt = self.dt
+        dt = self.h
         if k_b is not None:
             self._ku = self._ku - 0.5 * self._kb + 0.5 * k_b
             if self._press_on:
@@ -430,10 +437,27 @@ class ShellReed:
         self._film_B = None
         self._f_p_reed = 0.0
 
+    @property
+    def h(self) -> float:
+        """The reed's own step (s): dt / substeps (reeds pickled before ``substeps`` step at dt)."""
+        return self.dt / getattr(self, "substeps", 1)
+
     def step(self, dp_pa: float, tongue: float = 0.0) -> tuple[float, float]:
-        """One step under the pressure difference dp (mouth minus the slit's): (the slit's area
-        m^2, the pumped flow into the tube m^3/s)."""
-        dt = self.dt
+        """One tube step under the pressure difference dp (mouth minus the slit's): (the slit's
+        area m^2, the pumped flow into the tube m^3/s). ``substeps`` reed steps, dp held: the
+        last area, the mean flow (the volume's change over dt)."""
+        n = getattr(self, "substeps", 1)
+        if n == 1:
+            return self._step_once(dp_pa, tongue)
+        swept = 0.0
+        for _ in range(n):
+            area, s = self._step_once(dp_pa, tongue)
+            swept += s
+        return area, swept / n
+
+    def _step_once(self, dp_pa: float, tongue: float = 0.0) -> tuple[float, float]:
+        """One reed step (dt / substeps)."""
+        dt = self.h
         q, v, a = self.q, self.v, self.acc
         qn = dp_pa * self._fp_k + self._al * q + self._be * v + self._ga * a
         if tongue > 0:

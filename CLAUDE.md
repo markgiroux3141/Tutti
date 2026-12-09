@@ -218,7 +218,8 @@ built there and imported; the instruments are maintained only here.
   Brown's IOA papers: the user's calls). The tuning (2026-12-09, branch `bassoon-tuning`,
   reports/woodwind/bassoon/tuning/): the deep reed with chimneys at ff, the tube fitted to played pitch and the
   embouchure trimmed, B♭1-C#4 27 / 28 in tune (D4-D5 open: the bore), moving fingers and slurs, behind
-  `main_bassoon(tuned=True)` (off) until the user's ear.
+  `main_bassoon(tuned=True)` (off) until the user's ear. The deep reed's audible crackle was its contact
+  unresolved at 96 kHz: `ShellReed.substeps` 2 is the default since (LEDGER B-169, the user's call).
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
