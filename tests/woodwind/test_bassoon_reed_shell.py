@@ -369,6 +369,29 @@ def test_lip_press_moves_the_body_on_its_spring(pair):
         assert area < a.area_rest  # pressed: the slit narrower
 
 
+def test_lip_loss_damps_the_lipped_modes(pair):
+    """The lips' tissue loss (ShellReed.lip_loss): 0 is today's reed; a loss adds damping to each
+    mode in proportion to the cushion's share of its stiffness (never more than lip_loss x omega,
+    nothing to a mode the lip doesn't strain), keeps the static response, and flattens the reed's
+    own resonance in the slit's response."""
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    mk = lambda loss: ShellReed(pair, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12,  # noqa: E731
+                                lip_loss=loss)  # fmt: skip
+    a, b = mk(0.0), mk(2.0)
+    np.testing.assert_array_equal(a.c, a.eta * a.omega)
+    extra = b.c - b.eta * b.omega
+    assert np.all(extra >= 0) and np.all(extra <= 2.0 * b.omega * (1 + 1e-9))
+    assert extra.max() > 0.05 * b.omega[np.argmax(extra)]
+    f = np.array([1.0, 200.0, 1000.0, 2000.0, 3000.0])
+    ra, rb = np.abs(a.area_response(f)), np.abs(b.area_response(f))
+    assert rb[0] == pytest.approx(ra[0], rel=1e-6)  # static: damping changes nothing
+    assert (rb[1:] / rb[0]).max() < (ra[1:] / ra[0]).max()  # the resonance's rise taken down
+
+
 def test_lip_body_rigid_limit(pair):
     """A body too heavy and stiff to move is the rig's rigid lip."""
     from tutti.woodwind.depth.reed_shell import Lip

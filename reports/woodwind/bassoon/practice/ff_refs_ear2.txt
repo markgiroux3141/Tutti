@@ -1,0 +1,92 @@
+== lip_loss 0
+A#1 ff: {'live': {'level_db': 72.60173840930868, 'band_db': 130.08385453951553, 'harm_share': 0.98504806170958
+B1 ff: {'live': {'level_db': 72.41078542199558, 'band_db': 133.54166808786889, 'harm_share': 0.978105172989771
+C2 ff: {'live': {'level_db': 74.42355909448221, 'band_db': 137.84434180087, 'harm_share': 0.9667605936402239, 
+C#2 ff: {'live': {'level_db': 73.40821741857644, 'band_db': 138.25748211598204, 'harm_share': 0.98648796925948
+D2 ff: {'live': {'level_db': 73.99163285067486, 'band_db': 133.06789040133486, 'harm_share': 0.984032625034809
+D#2 ff: {'live': {'level_db': -120.0, 'band_db': -120.0, 'harm_share': 0.0, 'odd_share': 0.0, 'f0_hz': 75.1322
+E2 ff: {'live': {'level_db': 74.03685411762156, 'band_db': 137.2371776842015, 'harm_share': 0.9904502449165911
+F2 ff: {'live': {'level_db': 74.4817121600656, 'band_db': 135.26704187293308, 'harm_share': 0.9946090306740517
+F#2 ff: {'live': {'level_db': 71.37814645204321, 'band_db': 132.6221845901404, 'harm_share': 0.982790705989132
+G2 ff: {'live': {'level_db': 72.03933378053827, 'band_db': 133.5476875252398, 'harm_share': 0.9805317060454704
+G#2 ff: {'live': {'level_db': 71.31918312292859, 'band_db': 130.60777403144098, 'harm_share': 0.99811939392278
+A2 ff: {'live': {'level_db': 71.6172607682827, 'band_db': 131.62111143621556, 'harm_share': 8.549533739262342e
+A#2 ff: {'live': {'level_db': 72.35633952897687, 'band_db': 138.05394764693108, 'harm_share': 0.00070630834338
+B2 ff: {'live': {'level_db': 71.99754029269175, 'band_db': 129.32694305954337, 'harm_share': 0.998327375373831
+C3 ff: {'live': {'level_db': 70.25118922223876, 'band_db': 130.9170371026309, 'harm_share': 0.0204455342683860
+C#3 ff: {'live': {'level_db': 71.37641461214075, 'band_db': 133.07219712324215, 'harm_share': 0.99867125790565
+D3 ff: {'live': {'level_db': 72.87111181945517, 'band_db': 131.74602186486072, 'harm_share': 0.330136547463042
+D#3 ff: {'live': {'level_db': 72.24288707029295, 'band_db': 128.62973676227563, 'harm_share': 0.00396063253997
+E3 ff: {'live': {'level_db': 71.17767004491334, 'band_db': 130.58615631561227, 'harm_share': 0.000475163050372
+F3 ff: {'live': {'level_db': 70.7727868248661, 'band_db': 131.7818442005934, 'harm_share': 0.2002097594808692,
+D#2 ff_mf: {'live': {'level_db': 72.62930897765659, 'band_db': 130.10172807440878, 'harm_share': 0.99382318718
+F#2 ff: no ff on either lips
+G#2 ff_mf: {'live': {'level_db': 69.83132386143443, 'band_db': 123.59164781334243, 'harm_share': 0.99906305098
+A2 ff: no ff on either lips
+A#2 ff_mf: {'live': {'level_db': 69.33020686339218, 'band_db': 126.10170066373782, 'harm_share': 0.82833060457
+C3 ff_mf: {'live': {'level_db': 71.56471674913553, 'band_db': 128.17488368330766, 'harm_share': 0.999571525194
+D3 ff_mf: {'live': {'level_db': 72.88019797876538, 'band_db': 129.33887143492288, 'harm_share': 0.998835345025
+D#3 ff: no ff on either lips
+E3 ff_mf: {'live': {'level_db': 70.48848225248156, 'band_db': 122.1728737125263, 'harm_share': 0.9802019193225
+F3 ff_mf: {'live': {'level_db': 70.29071727415626, 'band_db': 129.17370993749748, 'harm_share': 0.999308068007
+== lip_loss 3
+A#1 ff: {'live': {'level_db': 72.69940829149817, 'band_db': 128.6460627911416, 'harm_share': 0.987247669794025
+B1 ff: {'live': {'level_db': -86.28134750562617, 'band_db': -31.211613639553644, 'harm_share': 0.9415695625565
+C2 ff: {'live': {'level_db': -120.0, 'band_db': -120.0, 'harm_share': 0.0, 'odd_share': 0.0, 'f0_hz': 63.17840
+C#2 ff: {'live': {'level_db': 73.36117503618009, 'band_db': 134.1796081552498, 'harm_share': 0.994448381373437
+D2 ff: {'live': {'level_db': -120.0, 'band_db': -120.0, 'harm_share': 0.0, 'odd_share': 0.0, 'f0_hz': 70.91536
+D#2 ff: {'live': {'level_db': 73.56278547059803, 'band_db': 135.14749144871047, 'harm_share': 0.90183242433658
+E2 ff: {'live': {'level_db': 73.66014051187263, 'band_db': 136.9456048128892, 'harm_share': 0.8915197653372305
+F2 ff: {'live': {'level_db': 74.10052553966213, 'band_db': 134.7917784713554, 'harm_share': 0.9957342186934971
+F#2 ff: {'live': {'level_db': 71.13885483184946, 'band_db': 130.41906812478072, 'harm_share': 0.75318962860301
+G2 ff: {'live': {'level_db': 72.47070870135752, 'band_db': 129.21104440089007, 'harm_share': 0.709540117006406
+G#2 ff: {'live': {'level_db': 70.87984422615773, 'band_db': 132.29660400545418, 'harm_share': 0.99862873583161
+A2 ff: {'live': {'level_db': 71.23479062263887, 'band_db': 133.1491256000436, 'harm_share': 0.0005689270812177
+A#2 ff: {'live': {'level_db': 73.3203225269325, 'band_db': 124.38278003939303, 'harm_share': 0.998338008993279
+B2 ff: {'live': {'level_db': 71.95582490619114, 'band_db': 123.65231972098772, 'harm_share': 0.998996377313605
+C3 ff: {'live': {'level_db': 69.7430919740211, 'band_db': 122.81869930350803, 'harm_share': 0.0093818698757035
+C#3 ff: {'live': {'level_db': 71.6679713304904, 'band_db': 134.1815250864553, 'harm_share': 0.9918377168700919
+D3 ff: {'live': {'level_db': 71.56665390495037, 'band_db': 131.0615408968832, 'harm_share': 0.0005360132572461
+D#3 ff: {'live': {'level_db': 70.94682208995943, 'band_db': 128.07154967654245, 'harm_share': 0.00422679882998
+E3 ff: {'live': {'level_db': 70.85012261377149, 'band_db': 129.37277135860805, 'harm_share': 0.000707635882202
+F3 ff: {'live': {'level_db': 69.99007408156064, 'band_db': 123.14816929322667, 'harm_share': 0.000346371098404
+B1 ff: no ff on either lips
+C2 ff_mf: {'live': {'level_db': 73.32483501783676, 'band_db': 130.98265700039997, 'harm_share': 0.993008546701
+D2 ff_mf: {'live': {'level_db': 73.76125754561849, 'band_db': 130.57531737512815, 'harm_share': 0.974498979132
+F#2 ff: no ff on either lips
+G#2 ff: no ff on either lips
+A2 ff: no ff on either lips
+C3 ff_mf: {'live': {'level_db': 71.03638075394889, 'band_db': 125.5600701600259, 'harm_share': 0.9995540255994
+D3 ff_mf: {'live': {'level_db': 72.62659281880539, 'band_db': 129.22514628182677, 'harm_share': 0.998511446482
+D#3 ff_mf: {'live': {'level_db': 72.7603554416197, 'band_db': 132.5426495734177, 'harm_share': 0.5600277770336
+E3 ff: no ff on either lips
+F3 ff_mf: {'live': {'level_db': 70.01999648702981, 'band_db': 127.6712180318844, 'harm_share': 0.9998885853376
+== lip_loss 1
+A#1 ff: {'live': {'level_db': 72.65527804082346, 'band_db': 129.65556637990719, 'harm_share': 0.98559056870201
+B1 ff: {'live': {'level_db': 72.60297182764155, 'band_db': 132.24968659970665, 'harm_share': 0.983367025750804
+C2 ff: {'live': {'level_db': 74.0605382412541, 'band_db': 137.1552251785091, 'harm_share': 0.9661938543926828,
+C#2 ff: {'live': {'level_db': 73.20846616751956, 'band_db': 136.93438739014343, 'harm_share': 0.98923212946652
+D2 ff: {'live': {'level_db': 73.73889220792617, 'band_db': 132.5728873718827, 'harm_share': 0.9829347804140586
+D#2 ff: {'live': {'level_db': 73.87092720543865, 'band_db': 136.3019922021685, 'harm_share': 0.981721968302191
+E2 ff: {'live': {'level_db': 73.858405736686, 'band_db': 138.86131851864914, 'harm_share': 0.9498277338950856,
+F2 ff: {'live': {'level_db': 74.40866661737576, 'band_db': 135.11931189041204, 'harm_share': 0.995854736299416
+F#2 ff: {'live': {'level_db': 71.28731536049413, 'band_db': 131.98239305237752, 'harm_share': 0.93609388855267
+G2 ff: {'live': {'level_db': 71.88106998321506, 'band_db': 131.7329539440106, 'harm_share': 0.9607266503362273
+G#2 ff: {'live': {'level_db': 71.21513886582517, 'band_db': 131.22371555148843, 'harm_share': 0.99855737117236
+A2 ff: {'live': {'level_db': 71.51678163369117, 'band_db': 132.25424007514823, 'harm_share': 0.108495271885855
+A#2 ff: {'live': {'level_db': 73.37806397375326, 'band_db': 126.00466875759956, 'harm_share': 0.99915238051381
+B2 ff: {'live': {'level_db': 71.95295647005526, 'band_db': 126.26599671411746, 'harm_share': 0.998839984359967
+C3 ff: {'live': {'level_db': -120.0, 'band_db': -120.0, 'harm_share': 0.0, 'odd_share': 0.0, 'f0_hz': 126.3568
+C#3 ff: {'live': {'level_db': 71.189566733468, 'band_db': 133.29415357035646, 'harm_share': 0.9987128164721687
+D3 ff: {'live': {'level_db': 72.06727765108079, 'band_db': 130.9517839884517, 'harm_share': 0.0004627355633526
+D#3 ff: {'live': {'level_db': 72.5890416112876, 'band_db': 129.0922727027949, 'harm_share': 0.0031996127202399
+E3 ff: {'live': {'level_db': 71.4214856105097, 'band_db': 130.58019042224143, 'harm_share': 0.0003957411810234
+F3 ff: {'live': {'level_db': 70.14608116151604, 'band_db': 130.1453154034645, 'harm_share': 0.0002396452940720
+F#2 ff: no ff on either lips
+G#2 ff: no ff on either lips
+A2 ff: no ff on either lips
+C3 ff_mf: {'live': {'level_db': 70.84656320015925, 'band_db': 124.97065033525855, 'harm_share': 0.999355865835
+D3 ff_mf: {'live': {'level_db': 73.11564653377323, 'band_db': 128.6393288503454, 'harm_share': 0.9984338815678
+D#3 ff_mf: {'live': {'level_db': 72.42014315430418, 'band_db': 133.26995774876332, 'harm_share': 0.53118807715
+E3 ff_mf: {'live': {'level_db': 70.53337100006125, 'band_db': 123.73070293854063, 'harm_share': 0.906713919832
+F3 ff_mf: {'live': {'level_db': 71.64937424737465, 'band_db': 131.43282411711536, 'harm_share': 0.999433501284

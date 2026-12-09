@@ -293,7 +293,8 @@ def build(
                    film_rows=int(var.get("film_rows", 0)),
                    film_mu_pa_s=1.8e-5 * var.get("film_mu_x", 1.0),
                    film_h_floor_m=var.get("film_floor_m", 1e-6),
-                   film_squeeze=bool(var.get("film_squeeze", True)))  # fmt: skip
+                   film_squeeze=bool(var.get("film_squeeze", True)),
+                   lip_loss=float(var.get("lip_loss", 0.0)))  # fmt: skip
     if CACHE_BUILDS:  # off in searches (bassoon_practice.py): ~10 MB a reed, each used once
         CACHE.mkdir(parents=True, exist_ok=True)
         with path.open("wb") as fh:

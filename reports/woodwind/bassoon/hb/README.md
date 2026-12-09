@@ -295,3 +295,100 @@ in-between) then the note. C3's found state replays at -9.4 dB, +8 dB (plays, to
 E2's is the octave. Listening (-20 LUFS; TinySOL's pp first, then ours cold, eased in from mf, and the
 end of the practice session): practice/listen/D3_*.wav, G2_*.wav; the whole sessions (the search
 heard): practice/live_<note>_s<seed>.wav.
+
+## 10. All the notes, and the tone (night, 2026-12-08)
+
+### The ear, fixed
+
+Run 2 (the 16 other notes) crashed on C2 (TinySOL has no C2 pp: the held end now falls back to Iowa, RWC,
+Philharmonia) and showed the ear's faults: A#1 s1 held a doubled period that the ear called the note
+(`sub_share`, the energy between the harmonics, now counts), B1 started in the octave and never left (a
+flat penalty: now graded), bests were lost on the way back (a rejected move now ramps back and re-listens).
+The ear now judges the radiated bands re < 500 Hz against the players' (TinySOL..Iowa +-3 dB) through the
+note's own mouthpiece-to-room transfer (measured on our ff; the radiation is linear).
+
+**A bug that hid a third of the notes:** the ear's f0 was the peak bin of a 0.15 s window (6.7 Hz coarse)
+and the harmonics were read at multiples of it, the error growing with the harmonic. On F#2, G2, A2, A#2,
+D#3, E3, F3 the ff references read "not the note" (harm_share ~0) and their bands came out -20..-45 dB.
+`comb_f0` (the f0 whose first 8 harmonics carry the most, to 0.5 c, zero-padded) fixes it (synthetic notes
+58-175 Hz, +-40 c: harm_share 0.99, octave odd 0.00). The ff references were measured again (`EAR = 2`);
+where the ff lips don't start the note, the ff breath on the mf lips (`ff_mf`). **No ff on either lips:
+F#2, A2, D#3** (today's reed); those notes have no reference and aren't practised.
+
+### The tone at ff, today's reed against the players
+
+`bassoon_practice_summary.py --ff`: the radiated ff's bands re < 500 Hz minus the players' ff (the mean of
+TinySOL and Iowa), median over the notes that sound (dB):
+
+| reed | notes | 0.5-1 kHz | 1-1.4 kHz | 1.4-2 kHz | 2-4 kHz |
+|---|---|---|---|---|---|
+| today's (two relaxed lips, 'human small' bodies) | 17 | +0.6 | +3.5 | **+7.2** | **+10.9** |
+| lip_loss 1 | 17 | +0.2 | +5.1 | +7.5 | +10.1 |
+| lip_loss 3 | 15 | -1.0 | +3.7 | +5.9 | +8.3 |
+
+The mids at ff are right; the fizz is above 1.4 kHz (the earlier finding, reed_to_room/README.md).
+
+### The lips' tissue loss (`ShellReed.lip_loss`, new, off)
+
+The cushion between each lip's body and the blade is a pure spring today. A lip is lossy: Gazengel 2007's
+lips as bodies are near critical (zeta 0.64-1.08, a loss factor 2 zeta ~1.3-2.2). Each reduced mode gains
+lip_loss x its cushion stiffness / omega (hysteretic, diagonal). Small signal (`bassoon_lip_loss.py`, D3,
+the practice's reed): the slit's response re 100 Hz
+
+| lip_loss | 500 Hz | 1 kHz | 1.4 kHz | 2 kHz | 3 kHz |
+|---|---|---|---|---|---|
+| 0 (today) | -1.6 dB / +3 deg | +0.7 / -2 | +4.3 / -12 | **+9.3 / -110** | -7.0 / -157 |
+| 1 | -1.6 / 0 | +0.3 / -11 | +2.8 / -29 | +3.5 / -94 | -7.5 / -141 |
+| 3 | -1.8 / -5 | -0.9 / -25 | -0.6 / -46 | -2.4 / -84 | -9.1 / -118 |
+
+At 3 the reed's own ~2 kHz resonance is gone and the response is flat with a growing lag: the measured real
+reed's shape (the oboe's: flat to 1.7 kHz, 15-35 deg). **On the tube it buys 1-2.5 dB** of the fizz (table
+above), and three more notes lose their ff.
+
+### Where the fizz is made (`bassoon_fizz_split.py`, D2 ff, the brightest)
+
+The bands re < 500 Hz of the slit's area S, its speed from the drop v = sqrt(2 dp / rho), the flow q = S v,
+the mouthpiece pressure, and the radiated:
+
+| D2 | 0.5-1 kHz | 1-1.4 kHz | 1.4-2 kHz | 2-4 kHz |
+|---|---|---|---|---|
+| S | -15.3 | -17.0 | -20.4 | -36.5 |
+| v | -15.1 | -24.7 | -32.9 | -36.2 |
+| q | -8.1 | -12.5 | -14.7 | -22.4 |
+| mouthpiece | -10.9 | -27.4 | -30.0 | -34.1 |
+| radiated | +1.5 | -9.3 | -14.9 | -16.8 |
+| the players' ff | -11.5..-5.5 | -23.8..-16.3 | -33.4..-28.0 | -41.0..-29.0 |
+
+- **Not the slit's shutting corner.** S rounded where it shuts (open loop, S -> sqrt(S^2 + e^2) - e) takes
+  0.2-3 dB off every band alike, e up to 0.2 x the median opening.
+- **Not mainly the reed's resonance.** lip_loss 3 (on the mf lips, ff breath) darkens S by 4-6 dB at 1-2
+  kHz and the radiated by 2.
+- The flow is brighter than both its factors because its low harmonics cancel (the slit opens as the
+  mouthpiece pressure rises: S and v in opposition at the playing frequency).
+- The vocal tract (H3, Chen's magnitudes) moved the tone by ~1 dB.
+- **The flow's fundamental.** Because S and v cancel at f1 (a quasi-static reed opens exactly as the drop
+  falls), a reed that lags (the measured 15-35 deg) should cancel less and put more into the low band. The
+  magic lag at ff doesn't play: band-limited (0.25 ms under 800 Hz) D2 ff is silent; whole-band with
+  lip_loss 3 (the reed's resonance damped) it blows up. Not a route to the tone.
+- With the lips at 7 mm (nearer the tip, a human's place) the sourced loss already flattens the response
+  (lip_loss 1: +1.0 dB at 2 kHz against +6.9 without; 3: a roll-off from 1 kHz, -5 dB at 2 kHz).
+  `LIP_X_MM=7 bassoon_lip_loss.py D3` -> `lip_loss_D3_x7.json`.
+
+### Run 3: the 17 notes with an ff, the fixed ear (`--suffix _ear2`, live_run3.txt)
+
+`bassoon_practice_summary.py --glob 'live_*_ear2.json'`. The strict pass (the note, the level in -17..-11
+re ff, > 1 kHz within 5 dB of TinySOL, **and no band more than 3 dB outside the players'**): **0 / 34**.
+By run 1's pass (without the bands): **D3 s1** (-13.4 dB, +2.2), **F3 s1 / s2** (-14.4 / +0.1, -13.9 /
+-3.7): 2 notes; C#3 s1 just under the band (-18.7, -1.9), s2 just over in brightness (-13.2, +5.9). Every
+one of these misses the bands above 1.4 kHz by 9-13 dB: the fizz, as at ff.
+
+- **The low register (A#1-E2) finds nothing.** The held ends: the octave, twelfth, a doubled period or
+  'below' (the describer's lower regime), or the note too loud (-4..-11 dB) and +7..+19 dB bright.
+- **13 of 34 held ends lost what the walk had found** (held score 60-70: silent or the wrong regime,
+  including G2 and D3 s2, which run 1 held): at the walk's end the player ramped back to the kept
+  embouchure from a rejected trial and held without listening; the state doesn't come back that way.
+- **The pitch drifts**: the kept states sit +30..+60 c re the nominal on 15 sessions.
+
+For run 4: the walk ends only on a state just heard and kept (within 1 of the best, up to 5 s over),
+held without a move; the steps shrink to a third over the walk's last third; the ear charges the pitch
+re the note's ff beyond 15 c (0.1 a cent).

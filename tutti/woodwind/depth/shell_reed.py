@@ -78,6 +78,15 @@ class ShellReed:
     film_h_floor_m: float = 1e-6  # the gap where the blades touch: the surfaces' roughness
     # (provisional: model knowledge, a few um; the contact's penalty sits behind it)
     film_squeeze: bool = True
+    # The lips' tissue loss (a loss factor): the cushion is viscoelastic, not a pure spring. Each
+    # reduced mode gains the damping of the cushion's strain energy in it at its own frequency,
+    # lip_loss x (its cushion stiffness) / omega (hysteretic, projected on the modes: diagonal, the
+    # cross terms and the bodies' share dropped). 0: the elastic cushion (today's reed).
+    # Experiments only (reports/woodwind/bassoon/hb/README.md). The lip's own loss: Gazengel et
+    # al. 2007 Table 1's lips as bodies are near critical, zeta = c / (2 sqrt(k m)) 0.64 (small),
+    # 1.08 (medium), 1.07 (high): a loss factor 2 zeta ~1.3-2.2 (the tissue taken as lossy as the
+    # whole lip: provisional). The bare reed's is 0.23 (Grothe's Qr 4.3).
+    lip_loss: float = 0.0
     # the player's moves while playing (set_lip_press, set_lip_body): off until set (a class
     # default, so reeds pickled before these existed step as they did)
     _press_on = False
@@ -192,6 +201,9 @@ class ShellReed:
         # Newmark (average acceleration), M = I in these coordinates
         dt = self.dt
         self.c = self.eta * self.omega
+        if self.lip_loss and self.lip_b:
+            k_cush = sum(0.5 * (kw[:, None] * b * b).sum(axis=0) for b, _, kw in self.lip_b)
+            self.c = self.c + self.lip_loss * k_cush / np.maximum(self.omega, 1.0)
         self.k_eff = self.omega**2 + 2 * self.c / dt + 4 / dt**2
         # the reduced modes far above the audio band (the static shapes' stiff directions) held
         # quasi-static: Newmark's average acceleration leaves them ringing at Nyquist undamped,
