@@ -72,6 +72,9 @@ are Fable's answers.
   instrument is played; [mockups](orchestration/mockups/index.html).
 - [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
 - [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
+- [DANSE_ARABE_STRINGS_HANDOFF.md](orchestration/DANSE_ARABE_STRINGS_HANDOFF.md): the Danse
+  arabe, bars 1-41, for two violins and two cellos (the drone as cello double stops); arranged,
+  not rendered.
 
 ## The port
 
