@@ -3534,3 +3534,49 @@ carried over"), each fitted to the Philharmonia violinist.
 
 Tests: `test_violin_col_legno.py` (9). Takes: `reports/strings/violin/{col_legno,snap}/listen/`,
 `reports/strings/violin/articulations/listen/`.
+
+## Tchaikovsky's concerto (2026-12-09)
+
+Worktree `Tutti-violin-concerto`, branch `violin-concerto`. The solo part of Op. 35 comes from
+Mutopia 466 (Eulenburg 1920, public domain), converted by `scripts/scores/ly_relative.py`
+(data/scores/README.md; 0 differences against the edition's own MIDI). It is played by
+`scripts/strings/violin_tchaikovsky.py` (`dry | take PASSAGE`, `listen NAME ...`). Takes and their
+numbers: `reports/strings/violin/tchaikovsky/README.md`.
+
+- **Passages.**
+  - The Canzonetta's theme (II 12-34, con sordino): 96 % Helmholtz.
+  - The finale's bagpipe episode (III 368-392): fast double stops over the open D, octaves, and
+    the run up to the E7 harmonic.
+  - The first theme (I 28-35).
+  - The renders ran at ~13 x real time on one core beside the bassoon's 12-process pool, not the 5 x
+    quoted elsewhere.
+- **Dots too short for the staccato's stop are played détaché.** The staccato stops the bow after
+  `STACCATO_SHARE` of the note, then decelerates over `STACCATO_STOP_S`. A note shorter than
+  0.1 / (1 - 0.4) = 0.167 s never gets going again: the bagpipe's 16ths at 155 bpm are 0.1 s. On
+  bars 368-371 the user heard détaché and spiccato as "a lot cleaner" than the stopped staccato,
+  while the slip counter scored all three alike (12-19 % Helmholtz). Détaché is now the bridge's
+  default (`--dots detache | spicc | staccato`). The ear ranks these strokes and the counter
+  doesn't, as with the cello's scratch.
+- **The drone's string.** The fingering plan put the bagpipe's D4 on the G string with the 3rd
+  finger where the hand sat in 3rd position, so every note crossed two strings. A passage's
+  `drone` now plays on its open string (`--no-open-drone` for the plan's choice).
+- **Left on the short strokes.** On 83 ms détaché strokes the bow's mean speed is about half its
+  peak (most of the note is the turn: `CHANGE_S` and `CHANGE_ACCEL` 7.6 m/s^2), at a sustained
+  note's force. Most of these notes read raucous or multiple. The player's turn and force on short
+  strokes are the next lever (untried).
+- **Rests in the timing rules.** A rest counts in the IOI of the note before it
+  (`timing_rules.Note.rest_beats`), as the CNSM soloist's takes were read. The note sounds its own
+  share. Pieces without rests are bit for bit as before. Test:
+  `test_a_rest_counts_in_the_note_before_it`.
+- **Humanizing.**
+  - Already on in every take: the intonation, the bow's wander, the vibrato's per-cycle variation,
+    and the fingers' jitter.
+  - The timing's random part (the CNSM soloist's 8 % a note) is a switch:
+    `--timing-noise white | style`, off by default. The first theme is rendered with and without
+    white jitter for the user's A/B.
+  - Not built: a per-note scatter of the vibrato's depth (Elman's rules leave ~2.7 dB rms a note,
+    an upper bound) and of the dynamics (to measure on the CNSM scales first).
+- **Open.**
+  - The cadenza and the rest of movement 1 (not converted).
+  - III bar 398's likely typo (proofread against a scan).
+  - Bow directions (the down-bow retakes) are ignored.

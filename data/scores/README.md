@@ -60,6 +60,56 @@ any notation program open it.
   (reports/scores/danse_arabe/, WAVs not tracked). Checked by the user's ear 2026-12-08 (the
   whole piece and the doubtful passages' excerpts): "sounds good".
 
+## Tchaikovsky: Violin Concerto in D major, Op. 35 (a range demo for the violin)
+
+`tchaikovsky/violin_concerto/mutopia/` (the whole score as LilyPond source; the solo violin is
+`mvmt{1,2,3}/solo.ily` plus `mvmt1/cadenza.ily`, the orchestra one `.ily` per part, `parts/`
+the part books, `tchai_op35.ly` the score's entry)
+
+- Source: the Mutopia Project, piece 466, "Violin Concerto in D Major (All three movements)",
+  Mutopia-2017/11/06-466, typeset in LilyPond 2.18.2 by Will Oram, web:
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=466 (zip
+  `tchai_op35-lys.zip`, sha256 6d479850de1e091edc997493718d73610e53c6928c5f2cb464909dd97f2c53e3,
+  downloaded 2026-12-09). The files are byte for byte the zip's.
+- Edition: Eulenburg, 1920 (`header.ily`), so Tchaikovsky's text, not Auer's cut version.
+- Licence: public domain ("placed in the Public Domain by the typesetter").
+- The source uses `\relative` and English note names (`csharp`, `bflat`), `<< \\ >>` voices,
+  `\markup` text and few bar checks, so it is not read directly: the solo part is **converted**
+  (2026-12-09) by `scripts/scores/ly_relative.py` into `tchaikovsky/violin_concerto/solo_violin.ly`
+  (variables `vnSoloI`, `vnSoloII`, `vnSoloIII`), the reader's subset with a bar check and the
+  bar's number on every bar. Generated, never hand-edited: proofreading corrections go in the
+  script's `CORRECTIONS`. Checked: every converted note's pitch and onset against Mutopia's own
+  MIDI of the same source (0 differences in all three movements; graces, tremolos and tied
+  continuations aside), every bar check on a barline, the range G3-E7 (`ly_check.py`); movement
+  3 has 639 bars, the typesetter's own count. This proves the conversion, not the edition.
+  Movement 1 is converted up to the cadenza (bar 211); the cadenza (unbarred) and the rest of
+  the movement are not yet. One note is left out where two voices merge (mvmt1/solo.ily line
+  285: the second voice's appoggiatura E). The tempo marks are the score's: the printed words,
+  and the typesetter's metronome marks, hidden in print, which set only Mutopia's MIDI
+  (provisional). Mutopia's MIDI files (`tchai_op35-mids.zip`) go in the ignored
+  `cache/scores/sources/tchaikovsky_op35/` for the check. The edition's "0" is read as the open
+  string on an open string's pitch, else as a natural harmonic (`\flageolet`: the finale's E7s
+  at bars 392-393, two octaves over the open E).
+- To proofread against a scan: III bar 398's artificial harmonic `<b' fis''\harmonic>` touches
+  a fifth over the stopped note, where the same figure at bars 394 and 396 touches a fourth
+  (`<b' e''\harmonic>`): probably a typo for `e''` (mvmt3/solo.ily line 415).
+- Passages for the violin (bars of `solo_violin.ly`): II, the Canzonetta's theme, con sordino
+  (12-34); I, the opening solo and the first theme (23-33), the short-long figures (34-38), the
+  staccato crossings into double stops (107-118), the trills and slurred crossings (119-126),
+  the chords before the cadenza (207-211); III, the opening's pizzicato and bowed chords (17-52),
+  the repeated down bows and tremolo (164-195), the "bagpipe" episode with glissandi, octaves
+  and artificial harmonics (352-399), the Molto meno mosso lament (416-458).
+- The solo part's marks (counted 2026-12-09; movements I / cadenza / II / III): staccato
+  882 / 24 / 28 / 251, slurs 682 / 93 / 91 / 251, tenuto 50 / 24 / 60 / 30, accents
+  89 / 0 / 0 / 2, dynamics 45 / 3 / 13 / 79, hairpins 51 / 0 / 14 / 64, down bows
+  14 / 13 / 0 / 41, trills 32 / 4 / 8 / 0, harmonics 0 / 2 / 0 / 23, glissandi 0 / 0 / 0 / 19;
+  double stops throughout I and III; text marks include dolce, grazioso, con molto espress.,
+  legato, con sordino (all of II), senza sordini, pizz., arco.
+- Mutopia makes no claim of accuracy: proofread any passage before using it against a scan on
+  IMSLP, web: https://imslp.org/wiki/Violin_Concerto,_Op.35_(Tchaikovsky,_Pyotr) (the Eulenburg
+  score Mutopia used, Jurgenson's first edition, the Complete Collected Works urtext, and Kotek's
+  manuscript copy of the solo part).
+
 Every file was opened and counted after download (parts, bars, notes, slurs, articulations,
 dynamics). These are crowd transcriptions: much cleaner than OCR, but spot-check a passage
 against a PDF of the edition before treating it as ground truth.

@@ -54,6 +54,20 @@ def test_dynamics_hairpins_and_text_land_on_their_notes():
     assert {"accent", "dyn:mf"} <= f.marks
 
 
+def test_string_marks_and_an_artificial_harmonic():
+    # the Tchaikovsky finale's figures: down bows, a glissando, an open string, a flat-trill, and
+    # <b e'\harmonic> (B4 stopped, E5 touched: sounds B6)
+    mv = read_lilypond(
+        r"\time 2/4 <b' b''>8 \downbow <a' a''>8 \downbow \glissando e''8 \open"
+        r" a''8 \trill \trillflat | <b' e''\harmonic>4 d''4 \upbow |"
+    )
+    bb, aa, e, a, harm, d = mv.unfold()
+    assert "downbow" in bb.marks and {"downbow", "glissando"} <= aa.marks
+    assert "open" in e.marks and {"trill", "trillflat"} <= a.marks
+    assert harm.chord == (76, 71) and {"harmonic", "touch:76"} <= harm.marks
+    assert "upbow" in d.marks and not mv.bar_errors
+
+
 def test_a_wrong_bar_is_reported_and_parts_are_read_by_name():
     mv = read_lilypond(r"\time 3/8 c'4. | d'4 | e'4. |")
     assert mv.bar_errors  # the second bar is a quarter short

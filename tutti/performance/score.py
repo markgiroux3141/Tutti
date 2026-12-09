@@ -19,6 +19,13 @@ part is written as printed; the notes come out at sounding pitch), ``\\tempo "Te
 and ``\\mark "A"`` (marks on the next note), ``\\repeat unfold N { }`` (written out). Marks may
 follow a slur's close (``c8)_"dim."``). Bar checks ``|`` are verified (``Movement.bar_errors``).
 
+For string parts (the Tchaikovsky concerto's solo, ``scripts/scores/ly_relative.py``):
+``\\downbow``, ``\\upbow``, ``\\glissando`` (to the next note), ``\\open`` (an open string),
+``\\flageolet`` (a natural harmonic),
+``\\trillflat`` / ``\\trillsharp`` / ``\\trillnatural`` (a trill's accidental, with ``\\trill``),
+and artificial harmonics as chords ``<a d'\\harmonic>`` (marks ``harmonic`` and
+``touch:<midi>``, the touched note).
+
 ``read_lilypond(text, name)`` returns a ``Movement``: its blocks (plain or repeated, each a list
 of ``Event``), ``Movement.unfold(repeats)`` the notes as played with the given repeats taken
 (beats from the start, bar numbers, beat in the bar).
@@ -41,7 +48,8 @@ _PITCH = re.compile(r"^([a-g])((?:is|es|s)*)([',]*)(!|\?)?$")
 _REST = re.compile(r"^([rRs])(\d+)?(\.*)((?:\*\d+(?:/\d+)?)*)(.*)$")
 _CHORD = re.compile(r"^@chord\[([^\]]*)\](\d+)?(\.*)(.*)$")
 _MARKS = ("prall", "trill", "fermata", "staccato", "accent", "tenuto", "mordent", "turn",
-          "marcato", "staccatissimo", "portato")  # fmt: skip
+          "marcato", "staccatissimo", "portato", "downbow", "upbow", "glissando", "open",
+          "flageolet", "trillflat", "trillsharp", "trillnatural")  # fmt: skip
 _SHORT = {".": "staccato", ">": "accent", "-": "tenuto", "^": "marcato", "!": "staccatissimo",
           "_": "portato"}  # fmt: skip
 _DYNAMICS = ("ppppp", "pppp", "ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "ffff", "fp",
@@ -49,6 +57,7 @@ _DYNAMICS = ("ppppp", "pppp", "ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "f
 _DYN_RE = re.compile(r"\\(" + "|".join(_DYNAMICS) + r")(?![a-zA-Z])")
 _HAIRPIN = {"<": "hairpin:<", ">": "hairpin:>", "!": "hairpin:end"}
 _GRACE = ("grace", "acciaccatura", "appoggiatura")
+_HARMONIC = "\\harmonic"  # a chord member's touched note
 
 
 @dataclass
@@ -448,9 +457,13 @@ def _event(
     quotes = quotes or []
     m = _CHORD.match(tk)
     if m:
-        pitches = sorted((_pitch(p) for p in m.group(1).split(";") if p), reverse=True)
+        members = [p for p in m.group(1).split(";") if p]
+        touched = [_pitch(p.removesuffix(_HARMONIC)) for p in members if p.endswith(_HARMONIC)]
+        pitches = sorted((_pitch(p.removesuffix(_HARMONIC)) for p in members), reverse=True)
         d = _dur(m.group(2), m.group(3), prev)
         marks, tie, s0, s1 = _post(m.group(4), quotes)
+        if touched:  # <a d'\harmonic>: an artificial harmonic, stopped a, touched d'
+            marks |= {"harmonic"} | {f"touch:{t}" for t in touched}
         e = Event(pitches[0], d, tie, s0, s1, frozenset(marks), tuple(pitches))
         return e, d
     m = _REST.match(tk)
