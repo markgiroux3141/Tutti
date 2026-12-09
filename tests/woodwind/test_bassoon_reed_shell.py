@@ -10,6 +10,16 @@ from tutti.woodwind.depth.reed_shell import Blade, Shell
 A_M, B_M, T_M, E_PA, NU, RHO = 0.03, 0.015, 0.5e-3, 5e9, 0.3, 1000.0
 
 
+@pytest.fixture(autouse=True)
+def _keep_bassoon_simulate(monkeypatch):
+    """Importing scripts/woodwind/bassoon_shell_play (two tests here) installs the deep reed's
+    simulate in bassoon_reed for the whole process: today's is put back after each test (2026-12-09:
+    test_bassoon_reed.py run after this file failed 4 tests on the copy)."""
+    from tutti.woodwind import bassoon_reed as br
+
+    monkeypatch.setattr(br, "simulate", br.simulate)
+
+
 def _plate(**kw) -> Blade:
     return Blade(
         length_m=A_M,
@@ -306,6 +316,21 @@ def test_shell_reed_static_limit_and_pumping(pair):
     assert vol == pytest.approx(v_static, rel=2e-2)
     assert sr.vol_compliance_m3_pa * dp == pytest.approx(vol, rel=1e-3)
     assert sr.lip_margin() == 0.0
+
+
+def test_shell_reed_builds_the_same_reed_every_time(pair, plate):
+    """ARPACK's start vector is fixed (its default is random): the reduced basis, and so a played
+    note, is the same bit for bit build after build (2026-12-09: unfixed, the same D3 ff run twice
+    gave a shut share 0.061 / 0.057, and G2 played in another state)."""
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    a, b = (ShellReed(pair, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12) for _ in range(2))
+    assert np.array_equal(a.phi_s, b.phi_s) and np.array_equal(a.omega, b.omega)
+    (fa, va), (fb, vb) = plate.modes(4), plate.modes(4)
+    assert np.array_equal(fa, fb) and np.array_equal(va, vb)
 
 
 def test_lip_body_static_is_the_lip_on_its_spring(pair):

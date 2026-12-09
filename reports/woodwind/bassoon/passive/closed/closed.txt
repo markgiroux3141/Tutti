@@ -1,0 +1,582 @@
+
+A#1 (ff): base 58.3 Hz -16.0 dB, chim 58.3 Hz -16.0 dB, wall 58.0 Hz -19.5 dB, chim_wall 58.0 Hz -19.5 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -2.5   -15.3   -23.6   -29.4   -46.8   +8.4
+Philharmonia                    -3.9   -13.9   -20.0   -24.1   -32.4   +6.1
+base mouthpiece                -15.3   -28.9   -32.8   -36.3   -41.7   +3.9
+base abeam                      -5.0   -15.6   -14.1   -18.6   -26.1   -1.5
+base power                      -5.0   -15.6   -14.1   -18.6   -26.0   -1.5
+base power - players            -2.5    -0.3    +9.5   +10.8   +20.8   -9.9
+chim mouthpiece                -15.4   -28.5   -33.8   -35.7   -40.5   +5.3
+chim abeam                      -5.1   -14.3   -15.2   -23.7   -32.0   +1.0
+chim power                      -5.1   -14.3   -15.2   -23.6   -31.8   +1.0
+chim power - players            -2.5    +1.0    +8.4    +5.8   +15.0   -7.4
+wall mouthpiece                -15.4   -25.2   -34.3   -37.0   -41.5   +9.1
+wall abeam                      -6.9   -12.9   -16.9   -20.8   -27.0   +4.0
+wall power                      -6.9   -12.9   -16.9   -20.7   -26.8   +4.0
+wall power - players            -4.4    +2.4    +6.7    +8.7   +19.9   -4.4
+chim_wall mouthpiece           -15.4   -25.4   -34.5   -37.3   -42.5   +9.2
+chim_wall abeam                 -6.8   -13.2   -18.0   -27.7   -34.9   +4.8
+chim_wall power                 -6.8   -13.2   -18.0   -27.6   -34.7   +4.8
+chim_wall power - players       -4.3    +2.1    +5.6    +1.8   +12.1   -3.6
+power - abeam (base)            -0.0    -0.0    -0.0    +0.0    +0.1   +0.0
+implied source                 -12.8   -28.6   -42.4   -47.0   -62.5  +13.8
+
+B1 (ff): base 61.9 Hz -15.6 dB, chim 61.8 Hz -15.3 dB, wall 61.3 Hz -16.8 dB, chim_wall 61.4 Hz -16.8 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -4.0   -19.7   -24.2   -28.7   -46.4   +4.5
+Philharmonia                    -5.7   -26.9   -26.2   -27.0   -45.8   -0.7
+base mouthpiece                -15.9   -27.4   -35.0   -39.0   -44.3   +7.7
+base abeam                      -1.5   -12.9   -16.2   -20.3   -28.5   +3.3
+base power                      +1.5   -16.7   -17.6   -22.5   -29.3   +0.8
+base power - players            +5.5    +3.0    +6.6    +6.3   +17.1   -3.7
+chim mouthpiece                -15.6   -26.3   -32.6   -38.2   -43.9   +6.3
+chim abeam                      -1.3   -11.9   -15.2   -24.6   -35.6   +3.3
+chim power                      +1.6   -15.8   -16.6   -27.6   -35.8   +0.8
+chim power - players            +5.6    +3.9    +7.7    +1.1   +10.7   -3.7
+wall mouthpiece                -15.8   -22.4   -32.3   -35.8   -41.6   +9.9
+wall abeam                      -3.5    -8.0   -14.3   -18.6   -27.7   +6.3
+wall power                      -1.2   -11.8   -16.1   -20.9   -28.9   +4.3
+wall power - players            +2.8    +8.0    +8.1    +7.9   +17.5   -0.2
+chim_wall mouthpiece           -15.5   -22.4   -32.8   -35.5   -40.3  +10.3
+chim_wall abeam                 -3.1    -8.3   -15.2   -22.5   -33.9   +6.8
+chim_wall power                 -0.8   -12.1   -17.1   -25.8   -34.1   +5.0
+chim_wall power - players       +3.2    +7.6    +7.1    +3.0   +12.3   +0.5
+power - abeam (base)            +3.0    -3.8    -1.4    -2.1    -0.9   -2.4
+implied source                 -21.3   -30.4   -41.7   -45.3   -61.3  +11.3
+
+C2 (ff): base 65.2 Hz -10.3 dB, chim 65.2 Hz -10.4 dB, wall 64.5 Hz -12.3 dB, chim_wall 64.5 Hz -12.3 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -2.4   -13.7   -19.7   -26.6   -49.5   +6.0
+Philharmonia                    -6.6   -14.8   -24.7   -33.2   -51.2   +9.9
+base mouthpiece                 -9.5   -23.0   -27.2   -31.7   -38.0   +4.2
+base abeam                      -0.6    -7.2   -13.6   -16.9   -24.3   +6.4
+base power                      +3.0   -12.0   -15.0   -17.8   -25.8   +2.9
+base power - players            +5.4    +1.7    +4.8    +8.8   +23.7   -3.1
+chim mouthpiece                 -9.3   -23.2   -28.0   -33.1   -39.5   +4.8
+chim abeam                      -0.4    -8.1   -14.9   -25.9   -32.6   +6.9
+chim power                      +3.1   -12.8   -15.8   -26.3   -33.5   +3.0
+chim power - players            +5.5    +0.8    +3.9    +0.3   +16.0   -3.0
+wall mouthpiece                -10.2   -23.9   -27.8   -32.8   -38.4   +4.0
+wall abeam                      -1.7    -6.5   -12.3   -17.9   -26.6   +5.8
+wall power                      +1.9   -11.2   -13.8   -18.9   -27.9   +2.6
+wall power - players            +4.3    +2.5    +5.9    +7.7   +21.6   -3.4
+chim_wall mouthpiece           -10.1   -23.4   -26.9   -32.6   -39.8   +3.4
+chim_wall abeam                 -1.5    -6.7   -12.8   -28.1   -35.0   +6.1
+chim_wall power                 +2.0   -11.4   -14.1   -28.0   -35.9   +2.7
+chim_wall power - players       +4.5    +2.3    +5.6    -1.4   +13.6   -3.3
+power - abeam (base)            +3.7    -4.8    -1.3    -1.0    -1.5   -3.5
+implied source                 -14.9   -24.7   -32.0   -40.5   -61.7   +7.3
+
+C#2 (ff): base 68.5 Hz -12.4 dB, chim 68.5 Hz -12.6 dB, wall 68.1 Hz -14.5 dB, chim_wall 68.1 Hz -14.5 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -2.2   -19.9   -23.6   -33.2   -52.8   +3.6
+Philharmonia                    -1.5   -26.1   -27.2   -31.7   -54.5   +1.1
+base mouthpiece                -15.0   -21.4   -29.7   -34.9   -38.7   +8.2
+base abeam                      -1.6    -4.3   -13.2   -18.8   -23.9   +8.9
+base power                      -2.2    -9.3   -15.2   -19.3   -25.1   +5.9
+base power - players            +0.0   +10.7    +8.4   +13.9   +27.7   +2.3
+chim mouthpiece                -15.1   -21.2   -31.2   -34.5   -39.5  +10.0
+chim abeam                      -1.5    -4.6   -14.8   -28.0   -30.9  +10.2
+chim power                      -2.1    -9.5   -16.4   -27.6   -32.1   +7.0
+chim power - players            +0.1   +10.5    +7.1    +5.6   +20.6   +3.3
+wall mouthpiece                -14.3   -23.1   -30.4   -35.1   -38.1   +7.4
+wall abeam                      -3.0    -5.8   -14.8   -20.7   -25.1   +8.9
+wall power                      -2.7   -10.8   -17.0   -20.9   -26.5   +6.2
+wall power - players            -0.5    +9.2    +6.6   +12.3   +26.2   +2.6
+chim_wall mouthpiece           -14.2   -22.6   -31.5   -35.0   -38.0   +9.0
+chim_wall abeam                 -2.9    -5.7   -16.3   -28.0   -31.8  +10.5
+chim_wall power                 -2.6   -10.7   -18.1   -26.8   -32.9   +7.4
+chim_wall power - players       -0.4    +9.3    +5.5    +6.3   +19.8   +3.8
+power - abeam (base)            -0.5    -5.0    -2.0    -0.5    -1.2   -3.0
+implied source                 -15.0   -32.1   -38.1   -48.8   -66.4   +5.9
+
+D2 (ff): base 71.2 Hz -9.9 dB, chim 71.3 Hz -10.1 dB, wall 74.3 Hz -256.8 dB, chim_wall 72.5 Hz -260.0 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -8.5   -20.0   -30.7   -35.0   -55.9  +10.7
+Philharmonia                    -9.9   -26.8   -31.7   -43.3   -61.7   +4.8
+base mouthpiece                -10.9   -27.4   -30.1   -34.2   -40.6   +2.7
+base abeam                      +1.5    -9.4   -15.0   -16.9   -27.1   +5.6
+base power                      +2.2   -12.8   -15.4   -18.5   -27.7   +2.6
+base power - players           +10.7    +7.2   +15.3   +16.5   +28.2   -8.1
+chim mouthpiece                -10.8   -27.9   -31.2   -34.4   -41.6   +3.2
+chim abeam                      +1.5   -10.1   -16.8   -24.4   -34.1   +6.8
+chim power                      +2.4   -13.4   -17.0   -26.0   -34.8   +3.6
+chim power - players           +10.9    +6.7   +13.7    +9.0   +21.1   -7.0
+wall mouthpiece                -57.1   -61.2   -64.6   -68.8   -77.6   +3.4
+wall abeam                     -40.4   -41.5   -45.4   -48.9   -60.5   +3.8
+wall power                     -37.7   -42.3   -41.4   -46.6   -57.8   -0.9
+wall power - players           -29.2   -22.2   -10.7   -11.6    -1.9  -11.5
+chim_wall mouthpiece           -45.3   -55.1   -57.8   -59.6   -68.9   +2.7
+chim_wall abeam                -39.9   -43.2   -47.5   -56.3   -64.7   +4.3
+chim_wall power                -28.6   -31.9   -32.9   -43.8   -53.1   +1.1
+chim_wall power - players      -20.1   -11.8    -2.2    -8.8    +2.8   -9.6
+power - abeam (base)            +0.7    -3.5    -0.5    -1.6    -0.6   -3.0
+implied source                 -21.6   -34.6   -45.3   -50.7   -68.8  +10.8
+
+D#2 (ff_mf): base 77.6 Hz -12.2 dB, chim 77.6 Hz -12.3 dB, wall 77.2 Hz -14.8 dB, chim_wall 77.2 Hz -14.8 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -4.9   -14.9   -28.4   -35.0   -49.7  +13.5
+Philharmonia                   -11.9   -21.9   -29.2   -38.8   -55.7   +7.3
+base mouthpiece                -17.6   -29.5   -35.0   -36.3   -41.9   +5.5
+base abeam                      +0.2   -11.3   -17.9   -18.7   -27.1   +6.6
+base power                      +1.3   -11.8   -16.3   -18.3   -25.8   +4.6
+base power - players            +6.2    +3.2   +12.1   +16.6   +23.9   -8.9
+chim mouthpiece                -17.7   -29.6   -35.2   -37.0   -43.8   +5.6
+chim abeam                      +0.2   -11.4   -18.3   -23.0   -36.2   +6.8
+chim power                      +1.3   -11.9   -17.1   -23.7   -35.2   +5.2
+chim power - players            +6.2    +3.0   +11.3   +11.3   +14.5   -8.3
+wall mouthpiece                -17.4   -27.7   -33.3   -36.3   -41.6   +5.6
+wall abeam                      -2.0   -12.6   -18.6   -19.7   -28.6   +6.0
+wall power                      -1.9   -12.8   -16.1   -19.6   -27.8   +3.3
+wall power - players            +2.9    +2.1   +12.3   +15.4   +21.9  -10.2
+chim_wall mouthpiece           -17.4   -27.8   -33.0   -36.1   -41.4   +5.2
+chim_wall abeam                 -1.9   -12.5   -19.2   -24.4   -35.3   +6.6
+chim_wall power                 -1.7   -12.7   -16.9   -25.2   -34.4   +4.2
+chim_wall power - players       +3.1    +2.2   +11.5    +9.8   +15.3   -9.3
+power - abeam (base)            +1.1    -0.4    +1.6    +0.3    +1.3   -2.0
+implied source                 -23.8   -32.7   -47.1   -52.9   -65.8  +14.4
+
+E2 (ff): base 81.2 Hz -8.5 dB, chim 81.1 Hz -8.6 dB, wall 78.7 Hz -10.4 dB, chim_wall 78.6 Hz -10.5 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -4.2   -20.6   -26.9   -33.4   -52.3   +6.3
+Philharmonia                    -2.9   -16.5   -27.1   -39.4   -50.5  +10.6
+base mouthpiece                -13.1   -23.4   -33.2   -33.9   -42.0   +9.9
+base abeam                      -9.3   -13.0   -21.2   -20.8   -32.9   +8.2
+base power                     -11.6   -19.5   -25.2   -27.0   -37.3   +5.7
+base power - players            -7.5    +1.1    +1.7    +6.4   +15.0   -0.6
+chim mouthpiece                -13.1   -23.3   -33.1   -34.9   -42.2   +9.8
+chim abeam                      -9.4   -13.2   -21.9   -26.2   -38.6   +8.8
+chim power                     -11.6   -19.6   -26.0   -33.0   -43.6   +6.4
+chim power - players            -7.4    +1.0    +0.9    +0.4    +8.8   +0.1
+wall mouthpiece                -13.6   -20.9   -29.5   -33.3   -40.2   +8.6
+wall abeam                      -3.7    -7.3   -15.1   -19.0   -30.0   +7.7
+wall power                      -4.0   -10.6   -17.1   -21.8   -31.5   +6.5
+wall power - players            +0.2   +10.0    +9.8   +11.7   +20.8   +0.2
+chim_wall mouthpiece           -13.5   -20.8   -29.4   -33.3   -37.3   +8.6
+chim_wall abeam                 -3.6    -7.5   -15.9   -23.7   -32.7   +8.4
+chim_wall power                 -3.8   -10.7   -17.8   -27.4   -34.3   +7.1
+chim_wall power - players       +0.4   +10.0    +9.1    +6.0   +18.1   +0.8
+power - abeam (base)            -2.4    -6.6    -4.0    -6.2    -4.4   -2.6
+implied source                  -5.6   -24.5   -34.9   -40.3   -57.0  +10.5
+
+F2 (ff): base 86.2 Hz -9.0 dB, chim 86.3 Hz -9.1 dB, wall 85.9 Hz -10.7 dB, chim_wall 85.9 Hz -10.8 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -0.1   -15.2   -27.5   -30.2   -50.6  +12.3
+Philharmonia                    -9.2   -20.6   -30.2   -36.7   -50.5   +9.6
+base mouthpiece                -11.6   -25.2   -33.4   -36.1   -41.0   +8.2
+base abeam                      +3.5    -9.2   -15.4   -19.3   -26.4   +6.2
+base power                      +4.9    -8.4   -12.8   -16.9   -23.5   +4.4
+base power - players            +5.0    +6.7   +14.7   +13.3   +27.2   -7.9
+chim mouthpiece                -11.7   -25.3   -33.7   -37.2   -43.2   +8.4
+chim abeam                      +3.4    -9.6   -16.9   -26.0   -34.8   +7.4
+chim power                      +4.8    -8.7   -14.2   -25.1   -32.1   +5.5
+chim power - players            +5.0    +6.5   +13.2    +5.1   +18.5   -6.8
+wall mouthpiece                -11.6   -24.0   -33.1   -35.7   -40.5   +9.1
+wall abeam                      +3.1    -8.2   -16.2   -19.8   -26.8   +7.9
+wall power                      +4.5    -7.8   -14.0   -17.5   -24.3   +6.2
+wall power - players            +4.6    +7.4   +13.5   +12.7   +26.3   -6.1
+chim_wall mouthpiece           -11.7   -24.1   -33.4   -36.0   -40.5   +9.3
+chim_wall abeam                 +3.1    -8.5   -17.3   -24.6   -34.1   +8.8
+chim_wall power                 +4.5    -7.9   -15.0   -24.4   -31.6   +7.0
+chim_wall power - players       +4.6    +7.2   +12.5    +5.8   +19.0   -5.3
+power - abeam (base)            +1.4    +0.8    +2.6    +2.4    +2.9   -1.8
+implied source                 -16.7   -31.9   -48.0   -49.4   -68.2  +16.1
+
+G2 (ff): base 97.6 Hz -13.8 dB, chim 93.8 Hz -11.5 dB, wall 93.8 Hz -11.8 dB, chim_wall 93.8 Hz -11.7 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -5.8   -21.2   -30.9   -36.1   -49.8   +9.7
+Philharmonia                    -9.9   -22.1   -39.0   -32.1   -52.1  +16.9
+base mouthpiece                -21.5   -32.4   -40.2   -41.2   -49.3   +7.8
+base abeam                     -13.9   -15.7   -22.7   -24.6   -35.2   +7.1
+base power                     -10.5   -16.2   -21.6   -24.0   -34.5   +5.4
+base power - players            -4.8    +5.0    +9.4   +12.1   +15.4   -4.4
+chim mouthpiece                -10.6   -27.4   -33.3   -37.5   -46.8   +5.9
+chim abeam                      -3.8   -12.6   -18.2   -28.1   -42.7   +5.6
+chim power                      +0.7   -11.4   -16.3   -26.9   -39.4   +4.9
+chim power - players            +6.4    +9.8   +14.7    +9.3   +10.5   -4.8
+wall mouthpiece                 -9.9   -25.4   -30.6   -35.4   -44.7   +5.2
+wall abeam                      -4.2   -12.5   -14.9   -23.2   -35.3   +2.4
+wall power                      +0.9   -10.4   -15.2   -20.2   -32.2   +4.8
+wall power - players            +6.6   +10.8   +15.7   +15.9   +17.6   -5.0
+chim_wall mouthpiece           -10.1   -25.6   -30.9   -35.9   -44.0   +5.4
+chim_wall abeam                 -4.5   -12.7   -15.4   -28.8   -41.5   +2.7
+chim_wall power                 +0.5   -10.6   -15.6   -27.6   -38.8   +5.0
+chim_wall power - players       +6.2   +10.6   +15.4    +8.5   +11.0   -4.8
+power - abeam (base)            +3.4    -0.5    +1.2    +0.7    +0.7   -1.7
+implied source                 -16.7   -37.4   -49.5   -53.3   -64.7  +12.1
+
+G#2 (ff_mf): base 103.3 Hz -14.7 dB, chim 103.8 Hz -16.2 dB, wall 103.1 Hz -16.6 dB, chim_wall 102.8 Hz -16.2 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)        +10.2    -9.2   -19.5   -25.8   -39.0  +10.4
+Philharmonia                    +5.4    -7.7   -23.4   -27.3   -42.6  +15.8
+base mouthpiece                -19.0   -29.5   -31.5   -39.2   -49.3   +2.0
+base abeam                      -4.5    -8.5   -19.6   -21.2   -35.6  +11.1
+base power                      -0.4    -8.7   -14.3   -18.6   -30.6   +5.6
+base power - players           -10.5    +0.5    +5.2    +7.2    +8.3   -4.8
+chim mouthpiece                -17.5   -30.0   -39.2   -40.2   -52.8   +9.3
+chim abeam                      -4.3   -14.9   -25.0   -27.4   -48.9  +10.0
+chim power                      -1.1   -11.1   -19.9   -24.3   -44.8   +8.8
+chim power - players           -11.3    -1.9    -0.3    +1.5    -5.8   -1.6
+wall mouthpiece                -19.8   -30.9   -32.9   -39.7   -50.5   +2.0
+wall abeam                      -5.5   -10.8   -20.2   -22.6   -37.7   +9.4
+wall power                      -2.5   -11.2   -15.7   -20.2   -33.3   +4.5
+wall power - players           -12.7    -2.0    +3.9    +5.6    +5.7   -5.8
+chim_wall mouthpiece           -19.0   -25.0   -35.0   -37.0   -48.4  +10.1
+chim_wall abeam                -10.2   -17.9   -22.2   -36.6   -48.4   +4.3
+chim_wall power                 -7.3   -12.9   -18.5   -31.6   -44.8   +5.6
+chim_wall power - players      -17.5    -3.8    +1.0    -5.8    -5.9   -4.8
+power - abeam (base)            +4.2    -0.2    +5.3    +2.6    +4.9   -5.4
+implied source                  -8.5   -29.9   -36.7   -46.4   -57.6   +6.8
+
+A#2 (ff_mf): base 112.8 Hz -18.1 dB, chim 112.8 Hz -18.0 dB, wall 111.3 Hz -19.2 dB, chim_wall 111.3 Hz -19.3 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -0.2   -17.8   -28.0   -33.6   -49.9  +10.2
+Philharmonia                    -8.5   -17.3   -31.1   -39.5   -53.6  +13.8
+base mouthpiece                -17.6   -33.0   -42.1   -46.9   -59.1   +9.2
+base abeam                      -9.0   -15.7   -26.3   -28.8   -45.4  +10.5
+base power                      -5.9   -11.5   -18.5   -23.8   -38.7   +7.0
+base power - players            -5.6    +6.3    +9.5    +9.8   +11.2   -3.2
+chim mouthpiece                -17.5   -32.6   -41.1   -44.2   -59.0   +8.5
+chim abeam                      -8.8   -15.7   -26.0   -33.9   -52.4  +10.3
+chim power                      -5.6   -11.1   -17.8   -27.6   -47.0   +6.7
+chim power - players            -5.3    +6.7   +10.2    +6.0    +2.9   -3.5
+wall mouthpiece                -23.5   -32.4   -39.8   -41.8   -54.5   +7.4
+wall abeam                     -11.7   -10.0   -21.2   -26.5   -40.2  +11.2
+wall power                      -9.6    -9.1   -14.8   -20.2   -36.3   +5.7
+wall power - players            -9.3    +8.7   +13.2   +13.4   +13.5   -4.5
+chim_wall mouthpiece           -23.7   -32.0   -39.3   -43.0   -53.0   +7.3
+chim_wall abeam                -12.0   -10.4   -20.5   -29.5   -52.3  +10.1
+chim_wall power                 -9.8    -9.3   -13.8   -23.7   -47.5   +4.5
+chim_wall power - players       -9.6    +8.5   +14.2    +9.9    +2.4   -5.7
+power - abeam (base)            +3.1    +4.2    +7.8    +5.0    +6.7   -3.5
+implied source                 -12.0   -39.2   -51.7   -56.8   -70.3  +12.4
+
+B2 (ff): base 124.5 Hz -13.6 dB, chim 124.7 Hz -13.7 dB, wall 124.5 Hz -15.7 dB, chim_wall 121.9 Hz -22.1 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -7.7   -18.0   -28.0   -36.1   -47.5  +10.0
+Philharmonia                   -11.7   -22.1   -31.0   -38.2   -51.7   +8.8
+base mouthpiece                -18.3   -30.0   -38.4   -41.8   -51.8   +8.5
+base abeam                      -9.8   -18.0   -25.1   -28.1   -39.4   +7.0
+base power                      -6.2   -14.2   -19.6   -25.6   -36.2   +5.4
+base power - players            +1.5    +3.8    +8.4   +10.5   +11.3   -4.6
+chim mouthpiece                -18.4   -29.3   -38.7   -41.8   -49.2   +9.4
+chim abeam                     -10.2   -18.3   -25.7   -36.9   -41.2   +7.4
+chim power                      -6.7   -14.2   -19.4   -33.4   -37.9   +5.3
+chim power - players            +1.0    +3.8    +8.5    +2.7    +9.6   -4.7
+wall mouthpiece                -18.6   -29.2   -37.3   -39.1   -47.4   +8.1
+wall abeam                     -10.3   -17.7   -23.5   -25.2   -34.9   +5.8
+wall power                      -5.7   -13.4   -18.0   -22.4   -31.6   +4.6
+wall power - players            +2.0    +4.6   +10.0   +13.8   +15.9   -5.4
+chim_wall mouthpiece           -16.6   -26.0   -35.3   -43.8   -52.5   +9.3
+chim_wall abeam                 -6.9   -11.8   -17.5   -29.7   -39.9   +5.7
+chim_wall power                 +4.6    -5.2   -14.2   -30.0   -38.3   +9.0
+chim_wall power - players      +12.3   +12.8   +13.8    +6.2    +9.2   -1.0
+power - abeam (base)            +3.5    +3.8    +5.4    +2.5    +3.1   -1.6
+implied source                 -19.8   -33.7   -46.8   -52.3   -63.1  +13.0
+
+C3 (ff_mf): base 132.9 Hz -18.5 dB, chim 132.9 Hz -18.6 dB, wall 132.6 Hz -23.5 dB, chim_wall 135.9 Hz -15.5 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         +0.8   -12.3   -18.1   -32.0   -41.4   +5.8
+Philharmonia                    -1.4   -11.3   -33.6   -28.5   -46.8  +22.3
+base mouthpiece                -19.3   -30.1   -36.2   -40.9   -48.9   +6.1
+base abeam                      -2.1   -10.3   -17.2   -20.9   -30.7   +6.9
+base power                      -0.1   -12.5   -16.2   -21.1   -30.4   +3.7
+base power - players            -0.9    -0.2    +1.9   +10.9   +11.0   -2.1
+chim mouthpiece                -19.2   -30.2   -37.3   -41.0   -49.5   +7.1
+chim abeam                      -2.2   -11.0   -18.4   -30.4   -34.7   +7.4
+chim power                      -0.1   -13.0   -17.4   -30.8   -34.2   +4.4
+chim power - players            -0.9    -0.7    +0.8    +1.1    +7.2   -1.5
+wall mouthpiece                -19.5   -31.2   -36.9   -41.2   -49.8   +5.7
+wall abeam                      -2.8   -12.6   -18.5   -22.6   -32.7   +5.9
+wall power                      +0.8   -11.3   -15.5   -20.7   -30.9   +4.3
+wall power - players            -0.0    +1.0    +2.6   +11.2   +10.5   -1.5
+chim_wall mouthpiece           -11.8   -25.6   -34.2   -34.6   -41.7   +8.6
+chim_wall abeam                 -3.1   -15.7   -20.4   -25.2   -32.7   +4.6
+chim_wall power                 -0.5   -10.7   -17.8   -26.5   -32.9   +7.1
+chim_wall power - players       -1.2    +1.6    +0.3    +5.4    +8.5   +1.3
+power - abeam (base)            +2.0    -2.1    +1.0    -0.2    +0.3   -3.1
+implied source                 -18.4   -29.9   -38.1   -51.8   -59.9   +8.2
+
+C#3 (ff): base 134.8 Hz -12.6 dB, chim 134.9 Hz -12.6 dB, wall 134.6 Hz -14.3 dB, chim_wall 134.6 Hz -14.3 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -0.4   -11.2   -20.6   -25.4   -42.5   +9.4
+Philharmonia                    -6.7   -14.6   -31.6   -41.6   -47.2  +17.1
+base mouthpiece                -13.2   -30.6   -35.9   -35.8   -43.1   +5.3
+base abeam                      +1.6    -9.1   -17.1   -15.7   -25.9   +8.0
+base power                      +5.9    -7.9   -12.2   -12.8   -22.8   +4.3
+base power - players            +6.3    +3.3    +8.4   +12.6   +19.7   -5.1
+chim mouthpiece                -13.2   -31.3   -36.2   -37.0   -45.7   +4.8
+chim abeam                      +1.6    -9.9   -17.8   -19.9   -32.3   +8.0
+chim power                      +5.9    -8.5   -12.8   -18.7   -27.8   +4.3
+chim power - players            +6.4    +2.7    +7.8    +6.7   +14.7   -5.1
+wall mouthpiece                -13.8   -30.3   -35.9   -36.3   -42.6   +5.6
+wall abeam                      +0.3    -9.8   -18.4   -17.4   -27.2   +8.6
+wall power                      +4.5    -8.4   -13.5   -14.5   -24.1   +5.1
+wall power - players            +4.9    +2.8    +7.1   +10.9   +18.4   -4.3
+chim_wall mouthpiece           -13.8   -30.6   -35.8   -36.1   -42.7   +5.2
+chim_wall abeam                 +0.2   -10.2   -18.8   -20.7   -31.1   +8.6
+chim_wall power                 +4.5    -8.7   -13.9   -19.6   -26.6   +5.1
+chim_wall power - players       +4.9    +2.4    +6.7    +5.8   +15.9   -4.3
+power - abeam (base)            +4.3    +1.2    +4.9    +2.8    +3.1   -3.7
+implied source                 -19.5   -33.9   -44.3   -48.3   -62.8  +10.4
+
+D3 (ff_mf): base 142.5 Hz -14.5 dB, chim 142.5 Hz -14.6 dB, wall 140.8 Hz -17.6 dB, chim_wall 140.8 Hz -17.7 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         +0.3   -11.1   -27.3   -34.6   -48.8  +16.1
+Philharmonia                    -6.1   -11.7   -41.2   -33.3   -47.4  +29.5
+base mouthpiece                -15.4   -31.1   -35.8   -40.1   -48.7   +4.7
+base abeam                      -4.6   -24.4   -15.3   -22.7   -33.1   -9.0
+base power                      -0.3   -15.4   -11.9   -18.9   -28.7   -3.5
+base power - players            -0.6    -4.3   +15.4   +15.7   +20.2  -19.7
+chim mouthpiece                -15.5   -31.5   -35.5   -39.8   -49.0   +4.0
+chim abeam                      -4.4   -24.9   -15.5   -26.3   -36.9   -9.5
+chim power                      -0.2   -16.0   -11.9   -22.8   -32.1   -4.1
+chim power - players            -0.5    -4.8   +15.4   +11.7   +16.7  -20.3
+wall mouthpiece                -13.4   -27.8   -35.4   -37.9   -45.6   +7.5
+wall abeam                      -2.9   -21.9   -13.9   -20.3   -29.0   -8.0
+wall power                      +4.2   -10.0   -10.9   -16.3   -25.2   +0.9
+wall power - players            +3.9    +1.1   +16.4   +18.3   +23.6  -15.3
+chim_wall mouthpiece           -13.3   -28.2   -34.9   -38.8   -46.0   +6.8
+chim_wall abeam                 -2.5   -23.3   -14.0   -26.8   -34.7   -9.2
+chim_wall power                 +4.5   -10.9   -11.0   -24.2   -30.1   +0.1
+chim_wall power - players       +4.2    +0.3   +16.3   +10.3   +18.7  -16.0
+power - abeam (base)            +4.3    +8.9    +3.4    +3.9    +4.5   +5.5
+implied source                 -14.8   -26.8   -51.2   -55.8   -68.9  +24.4
+
+E3 (ff_mf): base 157.4 Hz -15.1 dB, chim 168.8 Hz -15.3 dB, wall 172.2 Hz -16.9 dB, chim_wall 157.8 Hz -17.0 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)        -20.7   -22.6   -30.5   -38.9   -52.1   +7.9
+Philharmonia                   -12.9   -22.7   -33.1   -35.1   -47.5  +10.3
+base mouthpiece                -21.3   -34.6   -38.6   -41.5   -53.5   +4.1
+base abeam                     -14.9   -22.8   -23.8   -25.3   -41.4   +1.0
+base power                     -12.5   -16.4   -19.6   -23.4   -38.5   +3.3
+base power - players            +8.2    +6.2   +10.8   +15.5   +13.7   -4.6
+chim mouthpiece                -19.3   -59.2   -42.0   -41.7   -52.4  -17.2
+chim abeam                      -2.8   -42.1   -29.5   -24.8   -45.5  -12.6
+chim power                      -5.1   -42.1   -23.9   -23.8   -41.4  -18.1
+chim power - players           +15.6   -19.5    +6.6   +15.2   +10.8  -26.1
+wall mouthpiece                -29.5   -28.7   -43.4   -46.2   -63.5  +14.7
+wall abeam                     -23.3   -13.5   -32.3   -31.9   -52.4  +18.7
+wall power                     -20.1   -14.5   -28.4   -33.1   -52.3  +13.9
+wall power - players            +0.6    +8.0    +2.1    +5.8    -0.2   +6.0
+chim_wall mouthpiece           -21.5   -34.9   -38.6   -41.8   -54.6   +3.7
+chim_wall abeam                -15.5   -24.0   -25.3   -28.3   -50.7   +1.3
+chim_wall power                -12.7   -18.7   -21.5   -27.4   -45.4   +2.8
+chim_wall power - players       +8.1    +3.9    +9.0   +11.6    +6.8   -5.1
+power - abeam (base)            +2.4    +6.4    +4.2    +1.9    +2.9   +2.2
+implied source                 -29.5   -40.8   -49.5   -57.0   -67.2   +8.7
+
+F3 (ff_mf): base 176.9 Hz -16.8 dB, chim 177.0 Hz -17.1 dB, wall 176.9 Hz -18.6 dB, chim_wall 176.9 Hz -18.6 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         +6.5    -6.8   -15.9   -23.7   -36.4   +9.1
+Philharmonia                    -2.5    -7.5   -27.5   -27.1   -42.1  +19.9
+base mouthpiece                -17.5   -31.0   -37.3   -40.5   -51.5   +6.3
+base abeam                      -0.3   -13.5   -11.6   -17.3   -31.5   -1.8
+base power                      +3.4    -7.2   -10.0   -15.0   -28.7   +2.8
+base power - players            -3.0    -0.4    +5.9    +8.7    +7.7   -6.3
+chim mouthpiece                -17.6   -31.8   -37.8   -41.7   -50.4   +6.0
+chim abeam                      -0.4   -13.8   -12.0   -19.6   -37.8   -1.8
+chim power                      +3.4    -7.2   -10.4   -17.6   -32.3   +3.3
+chim power - players            -3.1    -0.3    +5.5    +6.0    +4.1   -5.8
+wall mouthpiece                -17.6   -31.5   -37.3   -39.7   -50.4   +5.7
+wall abeam                      -2.6   -14.0   -14.0   -18.4   -31.6   -0.0
+wall power                      +1.7    -7.1   -11.6   -15.7   -29.1   +4.6
+wall power - players            -4.8    -0.3    +4.2    +7.9    +7.3   -4.5
+chim_wall mouthpiece           -17.7   -31.7   -37.3   -40.1   -49.8   +5.6
+chim_wall abeam                 -2.6   -14.0   -14.0   -20.2   -39.4   -0.1
+chim_wall power                 +1.6    -7.1   -11.7   -17.8   -34.1   +4.6
+chim_wall power - players       -4.9    -0.3    +4.2    +5.9    +2.3   -4.4
+power - abeam (base)            +3.8    +6.2    +1.6    +2.3    +2.8   +4.6
+implied source                 -14.5   -30.6   -43.2   -49.2   -59.2  +12.6
+
+F#3 (ff): base 177.5 Hz -7.8 dB, chim 177.5 Hz -7.8 dB, wall 177.6 Hz -9.4 dB, chim_wall 177.6 Hz -9.5 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         +7.1   -12.1   -22.4   -25.9   -42.4  +10.3
+Philharmonia                    -7.4   -19.7   -32.3   -30.7   -48.1  +12.5
+base mouthpiece                -10.7   -25.3   -33.0   -37.0   -42.5   +7.7
+base abeam                      +7.5    -8.0   -11.6   -19.3   -24.8   +3.6
+base power                     +10.8    -4.2    -8.9   -15.3   -22.8   +4.6
+base power - players            +3.7    +7.8   +13.5   +10.6   +19.6   -5.7
+chim mouthpiece                -10.7   -25.3   -32.9   -37.0   -39.8   +7.6
+chim abeam                      +7.4    -7.8   -12.5   -23.0   -31.7   +4.7
+chim power                     +10.8    -4.1    -9.6   -19.4   -28.0   +5.4
+chim power - players            +3.7    +7.9   +12.8    +6.5   +14.4   -4.9
+wall mouthpiece                -11.3   -24.9   -33.4   -36.9   -42.3   +8.5
+wall abeam                      +6.1    -7.8   -13.0   -19.2   -26.1   +5.2
+wall power                      +9.8    -5.4   -10.5   -16.5   -24.1   +5.2
+wall power - players            +2.7    +6.7   +11.9    +9.4   +18.3   -5.2
+chim_wall mouthpiece           -11.3   -25.1   -33.5   -37.4   -41.0   +8.4
+chim_wall abeam                 +6.1    -7.7   -13.6   -23.6   -33.6   +5.9
+chim_wall power                 +9.8    -5.3   -11.1   -21.2   -29.8   +5.8
+chim_wall power - players       +2.7    +6.8   +11.3    +4.7   +12.6   -4.5
+power - abeam (base)            +3.4    +3.7    +2.7    +4.0    +2.0   +1.0
+implied source                 -14.4   -33.1   -46.5   -47.7   -62.0  +13.4
+
+G3 (ff): base 190.3 Hz -11.0 dB, chim 190.2 Hz -10.9 dB, wall 189.8 Hz -12.2 dB, chim_wall 189.7 Hz -12.2 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         +1.9   -11.0   -25.6   -28.5   -44.2  +14.7
+Philharmonia                    -8.2   -21.2   -36.9   -30.4   -43.5  +15.7
+base mouthpiece                 -9.4   -23.5   -30.9   -33.8   -43.1   +7.4
+base abeam                      -5.2   -12.7   -22.1   -15.8   -34.4   +9.4
+base power                      +5.2    -8.2   -13.1   -14.0   -27.6   +4.9
+base power - players            +3.3    +2.8   +12.5   +14.5   +16.6   -9.7
+chim mouthpiece                 -9.3   -23.5   -29.9   -33.9   -39.9   +6.5
+chim abeam                      -5.1   -12.8   -22.2   -20.4   -35.6   +9.4
+chim power                      +5.5    -8.2   -12.8   -18.1   -31.7   +4.6
+chim power - players            +3.6    +2.7   +12.8   +10.4   +12.5  -10.1
+wall mouthpiece                -10.4   -23.2   -31.5   -33.5   -40.9   +8.3
+wall abeam                      -7.4   -15.0   -23.2   -17.4   -33.3   +8.2
+wall power                      +3.8   -10.0   -14.2   -15.4   -26.9   +4.3
+wall power - players            +1.9    +1.0   +11.4   +13.0   +17.3  -10.4
+chim_wall mouthpiece           -10.4   -23.4   -30.8   -34.1   -40.7   +7.5
+chim_wall abeam                 -7.3   -15.5   -23.2   -21.0   -36.2   +7.7
+chim_wall power                 +3.9   -10.3   -14.4   -19.2   -33.3   +4.1
+chim_wall power - players       +2.0    +0.6   +11.2    +9.3   +10.9  -10.6
+power - abeam (base)           +10.4    +4.5    +9.0    +1.8    +6.8   -4.4
+implied source                 -12.7   -26.3   -43.4   -48.3   -59.7  +17.2
+
+G#3 (ff): base 204.9 Hz -9.7 dB, chim 204.8 Hz -17.5 dB, wall 203.8 Hz -11.6 dB, chim_wall 206.7 Hz -19.6 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         -0.2    -9.4   -23.1   -24.6   -40.0  +13.7
+Philharmonia                    -3.2    -4.9   -25.9   -29.4   -40.1  +21.0
+base mouthpiece                -15.3   -26.9   -30.2   -35.0   -45.9   +3.3
+base abeam                      -1.6    -7.1   -15.2   -18.5   -30.2   +8.1
+base power                      +0.7    -9.7   -14.0   -19.3   -31.2   +4.4
+base power - players            +0.9    -0.3    +9.0    +5.3    +8.8   -9.3
+chim mouthpiece                +30.2   +11.2    +6.3    +1.9    -4.4   +4.9
+chim abeam                     +31.8   +27.6    +0.1   +18.4    -7.0  +27.5
+chim power                     +48.7   +30.1   +20.2   +14.8    -2.4   +9.8
+chim power - players           +48.9   +39.5   +43.3   +39.4   +37.6   -3.9
+wall mouthpiece                -16.1   -26.6   -32.2   -34.2   -44.6   +5.5
+wall abeam                      -1.5    -8.1   -14.4   -18.2   -29.1   +6.3
+wall power                      -0.8   -11.5   -15.4   -19.7   -31.3   +4.0
+wall power - players            -0.5    -2.1    +7.6    +4.9    +8.7   -9.7
+chim_wall mouthpiece           +33.8   +14.4    +8.1    +5.9    -1.0   +6.3
+chim_wall abeam                +33.6   +28.2    -0.1   +19.8    -8.7  +28.2
+chim_wall power                +47.2   +31.1   +19.8   +13.3    -0.4  +11.2
+chim_wall power - players      +47.5   +40.5   +42.9   +37.9   +39.7   -2.5
+power - abeam (base)            +2.3    -2.6    +1.2    -0.8    -1.0   -3.8
+implied source                 -16.2   -26.6   -39.2   -40.3   -54.7  +12.6
+
+A#3 (ff_mf): base 228.9 Hz -15.6 dB, chim 228.8 Hz -15.7 dB, wall 230.7 Hz -16.6 dB, chim_wall 230.5 Hz -16.7 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)        -13.1   -17.4   -29.0   -34.1   -49.0  +11.7
+Philharmonia                    +1.5   -20.7   -27.7   -31.4   -45.1   +7.1
+base mouthpiece                -23.4   -29.2   -39.8   -40.9   -56.2  +10.6
+base abeam                      -5.7    -7.6   -24.3   -20.1   -42.1  +16.7
+base power                      -4.8    -4.1   -13.4   -15.2   -33.2   +9.3
+base power - players            +8.2   +13.2   +15.6   +18.9   +15.8   -2.4
+chim mouthpiece                -23.7   -28.5   -38.6   -43.3   -58.2  +10.1
+chim abeam                      -5.9    -7.5   -23.4   -27.4   -48.4  +15.9
+chim power                      -5.1    -4.1   -12.5   -20.0   -41.8   +8.4
+chim power - players            +8.0   +13.3   +16.5   +14.1    +7.2   -3.2
+wall mouthpiece                -22.5   -28.6   -38.6   -41.3   -52.0  +10.0
+wall abeam                      -1.1   -11.2   -24.4   -20.6   -41.2  +13.3
+wall power                      -0.4    -5.5   -13.7   -14.4   -30.5   +8.2
+wall power - players           +12.7   +11.9   +15.4   +19.8   +18.5   -3.5
+chim_wall mouthpiece           -22.4   -28.6   -36.4   -39.8   -50.7   +7.8
+chim_wall abeam                 -1.0   -11.7   -24.3   -26.3   -43.2  +12.5
+chim_wall power                 -0.5    -6.0   -13.4   -17.6   -35.1   +7.4
+chim_wall power - players      +12.6   +11.4   +15.6   +16.6   +13.9   -4.2
+power - abeam (base)            +0.8    +3.5   +10.8    +4.9    +9.0   -7.4
+implied source                 -31.6   -42.4   -55.4   -59.9   -72.0  +12.9
+
+B3 (ff_mf): base 243.2 Hz -11.5 dB, chim 243.2 Hz -11.5 dB, wall 245.0 Hz -14.9 dB, chim_wall 245.3 Hz -15.1 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)        -19.6   -17.9   -24.8   -41.2   -50.2   +6.9
+Philharmonia                   -13.1   -19.6   -33.5   -39.2   -45.8  +13.9
+base mouthpiece                -26.0   -29.9   -37.2   -42.1   -52.8   +7.3
+base abeam                     -22.9   -21.2   -29.9   -31.7   -45.3   +8.7
+base power                     -14.0   -10.8   -20.9   -25.3   -36.7  +10.1
+base power - players            +5.6    +7.1    +3.8   +15.9   +13.5   +3.2
+chim mouthpiece                -26.1   -29.6   -37.3   -40.7   -53.9   +7.7
+chim abeam                     -22.9   -21.2   -29.2   -44.3   -51.4   +7.9
+chim power                     -13.9   -10.9   -20.0   -39.1   -42.8   +9.1
+chim power - players            +5.6    +7.0    +4.8    +2.2    +7.4   +2.2
+wall mouthpiece                -23.6   -29.7   -38.9   -39.8   -47.2   +9.1
+wall abeam                     -22.2   -19.0   -25.9   -25.9   -37.4   +6.9
+wall power                      -6.7    -8.9   -16.5   -20.1   -31.0   +7.6
+wall power - players           +12.9    +9.0    +8.3   +21.1   +19.2   +0.8
+chim_wall mouthpiece           -23.3   -30.5   -38.5   -42.2   -55.4   +8.0
+chim_wall abeam                -21.1   -19.6   -26.6   -42.4   -46.5   +7.0
+chim_wall power                 -5.6    -9.3   -17.3   -38.5   -40.2   +7.9
+chim_wall power - players      +13.9    +8.6    +7.5    +2.7   +10.0   +1.1
+power - abeam (base)            +8.9   +10.4    +9.0    +6.4    +8.6   +1.4
+implied source                 -31.6   -36.9   -41.0   -58.0   -66.3   +4.1
+
+C4 (ff_mf): base 255.6 Hz -14.8 dB, chim 255.6 Hz -14.9 dB, wall 256.1 Hz -16.5 dB, chim_wall 256.0 Hz -16.5 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)        +12.8    -0.5   -10.6   -21.2   -37.5  +10.0
+Philharmonia                    +1.7    +0.5   -28.5   -27.2   -36.6  +29.0
+base mouthpiece                -14.6   -25.2   -37.4   -38.7   -51.7  +12.2
+base abeam                      -2.9    -4.6   -11.9   -14.3   -34.5   +7.3
+base power                      +3.6    -1.6    -9.2   -11.3   -27.8   +7.6
+base power - players            -9.2    -1.1    +1.4    +9.8    +9.8   -2.5
+chim mouthpiece                -14.4   -25.1   -38.2   -38.8   -47.4  +13.1
+chim abeam                      -2.8    -4.3   -12.1   -24.1   -39.3   +7.8
+chim power                      +3.7    -1.4    -9.4   -20.9   -29.9   +8.0
+chim power - players            -9.1    -0.8    +1.2    +0.2    +7.7   -2.0
+wall mouthpiece                -14.8   -27.5   -38.4   -38.5   -49.6  +10.9
+wall abeam                      -4.6    -8.9   -15.8   -16.6   -35.4   +6.9
+wall power                      +2.6    -5.0   -11.8   -13.3   -27.7   +6.7
+wall power - players           -10.3    -4.5    -1.2    +7.8    +9.8   -3.3
+chim_wall mouthpiece           -14.8   -27.6   -39.8   -39.3   -48.6  +12.1
+chim_wall abeam                 -4.6    -8.8   -16.4   -24.1   -41.6   +7.6
+chim_wall power                 +2.4    -5.0   -12.4   -21.1   -31.4   +7.4
+chim_wall power - players      -10.4    -4.5    -1.9    +0.1    +6.1   -2.6
+power - abeam (base)            +6.5    +3.0    +2.7    +3.0    +6.7   +0.3
+implied source                  -5.4   -24.1   -38.8   -48.5   -61.4  +14.6
+
+F#4 (ff_mf): base 378.9 Hz -210.7 dB, chim 377.2 Hz -218.7 dB, wall 372.2 Hz -274.4 dB, chim_wall 384.9 Hz -250.4 dB
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k   fall
+players (TinySOL, Iowa)         +1.7   -12.1   -22.3   -35.3   -44.8  +10.3
+Philharmonia                   -13.7   -20.1   -29.8   -41.0   -49.0   +9.7
+base mouthpiece                -50.9   -68.5   -65.4   -54.9   -43.7   -3.1
+base abeam                     -79.1   -92.1   -91.7   -81.9   -71.7   -0.4
+base power                     -37.8   -50.8   -47.6   -42.3   -36.2   -3.2
+base power - players           -39.5   -38.7   -25.2    -7.0    +8.5  -13.4
+chim mouthpiece                -50.7   -60.7   -59.5   -39.4   -44.7   -1.1
+chim abeam                     -82.8   -87.4   -85.8   -78.6   -83.2   -1.7
+chim power                     -37.8   -43.5   -42.5   -31.7   -43.5   -0.9
+chim power - players           -39.4   -31.4   -20.2    +3.6    +1.3  -11.2
+wall mouthpiece                -17.6   -21.4   -19.5    -5.1    -0.5   -1.8
+wall abeam                     -33.1   -35.0   -33.8   -19.6   -21.3   -1.2
+wall power                      -3.7    -9.9    -6.1    +7.2   +11.3   -3.7
+wall power - players            -5.4    +2.2   +16.2   +42.5   +56.1  -14.0
+chim_wall mouthpiece           -25.5   -32.2   -30.5   -18.3   -18.6   -1.8
+chim_wall abeam                -55.9   -59.1   -60.1   -51.4   -59.1   +1.0
+chim_wall power                -11.8   -22.1   -18.6   -12.5   -20.5   -3.5
+chim_wall power - players      -13.5   -10.0    +3.7   +22.8   +24.3  -13.8
+power - abeam (base)           +41.3   +41.3   +44.1   +39.6   +35.4   -2.7
+implied source                 -11.4   -29.8   -40.1   -47.9   -52.2  +10.3
+
+not the note (silent, or another regime): base -; chim G2, E3; wall D2, G2, E3, F#4; chim_wall D2, G2, F#4
+across the 20 notes every variant plays (A#1 B1 C2 C#2 D#2 E2 F2 G#2 A#2 B2 C3 C#3 D3 F3 F#3 G3 G#3 A#3 B3 C4)
+                              0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k
+players (TinySOL, Iowa)         -1.1   -13.7   -23.3   -30.2   -45.9  sd  7.2  4.9  4.7  4.9  4.9  fall med +10.0
+base mouthpiece                -15.9   -27.7   -34.6   -38.1   -46.6  sd  4.1  3.2  3.6  3.5  5.8  fall med +7.4
+base abeam                      -3.7   -11.7   -17.9   -20.4   -32.1  sd  6.0  5.2  5.2  4.4  6.6  fall med +7.2
+base power                      -0.5   -10.5   -14.9   -18.8   -29.4  sd  5.9  4.4  3.9  4.2  4.8  fall med +4.6
+base power - players            +0.6    +3.2    +8.4   +11.3   +16.4  sd  5.4  4.2  4.4  3.7  6.1  fall med -4.7
+chim mouthpiece                -13.5   -25.7   -33.2   -36.4   -44.6  sd 10.9  9.1  9.6  9.3 10.9  fall med +7.3
+chim abeam                      -2.0   -10.4   -17.8   -24.6   -36.9  sd  9.8 10.1  6.4 11.4  9.5  fall med +7.6
+chim power                      +1.9    -8.6   -13.7   -23.2   -33.8  sd 12.3  9.9  8.7 10.3  9.1  fall med +5.4
+chim power - players            +3.0    +5.1    +9.6    +6.9   +12.0  sd 11.9  9.0  9.1  8.5  8.4  fall med -3.8
+chim mouthpiece - base          +2.4    +1.9    +1.4    +1.6    +2.0  sd  9.9  8.3  8.3  8.2  9.3  fall med +0.2
+chim power - base               +2.4    +1.9    +1.2    -4.4    -4.4  sd 10.5  8.7  7.7  9.2  8.1  fall med +0.5
+wall mouthpiece                -16.2   -27.0   -34.5   -37.3   -45.0  sd  4.0  3.3  3.3  2.7  4.8  fall med +7.8
+wall abeam                      -4.2   -11.4   -17.7   -20.4   -31.4  sd  5.7  4.2  4.0  2.8  4.8  fall med +6.6
+wall power                      -0.4    -9.7   -14.7   -18.5   -28.8  sd  4.6  2.5  2.1  2.7  3.2  fall med +4.6
+wall power - players            +0.7    +4.0    +8.7   +11.7   +17.1  sd  6.4  4.5  4.4  4.4  5.9  fall med -4.4
+wall mouthpiece - base          -0.3    +0.6    +0.1    +0.7    +1.6  sd  1.5  1.8  1.5  1.5  1.9  fall med +0.0
+wall power - base               +0.1    +0.7    +0.3    +0.3    +0.6  sd  3.2  3.0  2.6  2.3  2.5  fall med +0.0
+chim_wall mouthpiece           -13.1   -24.3   -32.2   -35.3   -42.6  sd 11.5  9.4  9.8  9.9 10.9  fall med +8.2
+chim_wall abeam                 -2.4   -10.0   -17.3   -24.3   -36.3  sd 10.0  9.8  5.4 11.3  8.6  fall med +6.9
+chim_wall power                 +2.3    -7.4   -13.3   -23.1   -33.1  sd 11.4  9.2  8.0  9.7  8.9  fall med +5.7
+chim_wall power - players       +3.4    +6.3   +10.0    +7.0   +12.7  sd 12.6  9.2  9.0  8.5  8.8  fall med -3.9
+chim_wall mouthpiece - base     +2.8    +3.4    +2.4    +2.8    +4.0  sd 10.9  8.9  8.5  9.0  9.7  fall med +0.7
+chim_wall power - base          +2.8    +3.0    +1.6    -4.3    -3.7  sd 10.9  9.3  8.0  9.2  8.8  fall med +1.3
+power - abeam (base)            +3.2    +1.2    +3.0    +1.6    +2.7  sd  2.9  4.5  3.9  2.8  3.6  fall med -2.5
+implied source                 -16.5   -30.9   -43.0   -49.4   -63.0  sd  6.8  4.8  5.8  5.4  4.5  fall med +12.6
+-> reports\woodwind\bassoon\passive\closed\closed.json

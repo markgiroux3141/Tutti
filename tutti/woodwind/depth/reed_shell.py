@@ -709,7 +709,8 @@ class Shell:
 
     def modes(self, k: int = 12) -> tuple[np.ndarray, np.ndarray]:
         """The lowest k modes: frequencies (Hz) and mass-normalised shapes (ndof x k)."""
-        vals, vecs = spla.eigsh(self.Kr, k=k, M=self.Mr, sigma=0.0, which="LM")
+        v0 = np.ones(self.Kr.shape[0])  # ARPACK's start fixed (its default is random)
+        vals, vecs = spla.eigsh(self.Kr, k=k, M=self.Mr, sigma=0.0, which="LM", v0=v0)
         order = np.argsort(vals)
         vals, vecs = vals[order], vecs[:, order]
         full = np.zeros((self.ndof, k))

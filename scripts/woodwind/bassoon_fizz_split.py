@@ -9,6 +9,12 @@ neither and q does, their product (the slit's corners).
     uv run python scripts/woodwind/bassoon_fizz_split.py D2 [LIP_LOSS]       # ~2 min
     uv run python scripts/woodwind/bassoon_fizz_split.py D2 '{"film_rows": 4, "body": null}'
     uv run python scripts/woodwind/bassoon_fizz_split.py D3 0 ff_mf   # the ff breath, mf lips
+    uv run python scripts/woodwind/bassoon_fizz_split.py D3 '{"chimneys": true}' ff_mf [OUT_DIR]
+    uv run python scripts/woodwind/bassoon_fizz_split.py D3 '{"wall": "grothe"}' ff_mf
+
+The chimneys and the wall (bassoon_b3.play's) are the passive variants played closed loop;
+``hole_loss`` scales the open holes' jet loss (bassoon_reed.HOLE_LOSS, a probe: OPEN A9);
+OUT_DIR (default reports/woodwind/bassoon/hb) is where the results go.
 
 Also writes the harmonics' amplitudes of the mouthpiece and the radiated (``*_harm.npz``) for
 the passive transfers (``bassoon_reed_to_room.py apply``).
@@ -44,11 +50,22 @@ def main() -> None:
     if struct.get("film_rows"):  # the gap's film needs its flow law hooked into simulate
         import bassoon_human_loop  # noqa: F401
     tag = arg if not arg.startswith("{") else "_".join(f"{k}{v}" for k, v in struct.items())
+    # the passive variants closed loop (the reed answers the changed tube): bassoon_b3.play's
+    # chimneys / wall, popped before the reed's build
+    passive = {k: struct.pop(k) for k in ("chimneys", "wall") if k in struct}
+    if "hole_loss" in struct:  # the open holes' jet loss x (air.HOLE_LOSS, 1: Bernoulli's; OPEN A9)
+        import bassoon_shell_play  # noqa: F401 (installs the deep reed's simulate, a patched copy)
+
+        from tutti.woodwind import bassoon_reed as br
+
+        hl = float(struct.pop("hole_loss"))
+        br.HOLE_LOSS = hl
+        br.simulate.__globals__["HOLE_LOSS"] = hl  # the copy's own namespace
     cap = []
     inner = b3.play
 
     def play(*a, **k):
-        r = inner(*a, **k)
+        r = inner(*a, **(k | passive))
         cap.append(r)
         return r
 
@@ -87,7 +104,9 @@ def main() -> None:
           f"shut {shut:.2f}, reversed while open {reverse:.2f}")  # fmt: skip
     for k, b in rows.items():
         print(f"  {k:16s} {b}")
-    path = ROOT / f"reports/woodwind/bassoon/hb/fizz_{note}_{mode}_{tag}.json"
+    out_dir = ROOT / (sys.argv[4] if len(sys.argv) > 4 else "reports/woodwind/bassoon/hb")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"fizz_{note}_{mode}_{tag}.json"
     rows["shut"] = shut
     rows["reversed_open"] = reverse
     path.write_text(json.dumps(rows, indent=1), encoding="utf-8", newline="\n")
@@ -97,7 +116,8 @@ def main() -> None:
     rad = np.asarray(out["rad"], float)[int(0.6 * fs_r) :]
     fk, a_mp = harm_amps(p, fs, f0)
     _, a_rad = harm_amps(rad, fs_r, float(fk[0]))
-    np.savez(path.with_name(path.stem + "_harm.npz"), fk=fk, mouthpiece=a_mp, radiated=a_rad)
+    np.savez(path.with_name(path.stem + "_harm.npz"), fk=fk, mouthpiece=a_mp, radiated=a_rad,
+             rad=np.asarray(out["rad"], np.float32), fs_rad=fs_r)  # fmt: skip
 
 
 def harm_amps(x: np.ndarray, fs: float, f0: float, top_hz: float = 10000.0) -> tuple:

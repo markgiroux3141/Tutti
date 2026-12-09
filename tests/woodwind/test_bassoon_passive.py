@@ -69,3 +69,22 @@ def test_openings_sum_to_simulates_radiated() -> None:
         ps = np.sum(np.abs(d["hsr"][m][b]) ** 2)
         assert abs(10 * np.log10(pt / ps)) < 1.0, (lo, hi)
     assert np.median(np.abs(err)) < 0.5
+
+
+def test_closed_variants_tags_and_drive() -> None:
+    # the closed-loop files' tags are the fizz split's ("_".join(k + str(v)) of its struct)
+    for tag, chim, wall in pp.VARIANTS.values():
+        struct = {"chimneys": chim} | ({"wall": wall} if wall != "engine" else {})
+        if not chim and wall != "engine":
+            struct.pop("chimneys")
+        assert "_".join(f"{k}{v}" for k, v in struct.items()) == tag
+    assert pp.fall([0.0, -3.0, -15.0, -20.0, -30.0]) == 12.0
+    # the variants' drive: today's by default, and the chimneys' still the openings' sum
+    base = pp.drive("C2")
+    same = pp.drive("C2", None, False, "engine")
+    assert np.array_equal(base["hsr"], same["hsr"])
+    d = pp.drive("C2", None, True, "grothe")
+    m = d["f"] >= 1000
+    assert not np.allclose(d["hsr"][m], base["hsr"][m])
+    tot = d["per"].sum(axis=0)[m]
+    assert abs(10 * np.log10(np.sum(np.abs(tot) ** 2) / np.sum(np.abs(d["hsr"][m]) ** 2))) < 1.0

@@ -165,7 +165,11 @@ class ShellReed:
                 f_s = np.zeros(n)
                 np.add.at(f_s, g["idx"][on], 0.5 * kw[:, None] * g["n"][on])
                 loads.append(np.concatenate([f_s, side * f_s])[keep][:, None])
-        vals, vecs = spla.eigsh(kc, k=self.n_modes, M=mc, sigma=0.0, which="LM")
+        # ARPACK's start vector fixed: its default is random, and the reduced basis's round-off
+        # then differs run to run, which the played note amplifies (the same D3 ff: the share
+        # shut 0.061 / 0.057, bands +-0.2 dB; 2026-12-09, the reproducibility rule)
+        v0 = np.ones(kc.shape[0])
+        vals, vecs = spla.eigsh(kc, k=self.n_modes, M=mc, sigma=0.0, which="LM", v0=v0)
         lu = spla.splu(kc)
         statics = lu.solve(np.column_stack(loads))
         x = np.column_stack([vecs, statics])
