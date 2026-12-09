@@ -837,6 +837,45 @@ def bar_table(rows: list[dict], doc: dict, name: str) -> dict:
     return out
 
 
+def save_config(name: str = "t5_tuned") -> dict:
+    """config/woodwind/bassoon_tuned.json (bassoon_tuned.CONFIG) from the merged tuning: the spec,
+    the embouchure table with its sources, the bar's answer and Petersen's rms on the tuned tube.
+    A switch, off by default (main_bassoon(tuned=True)); nothing is adopted without the ear."""
+    import bassoon_tune as bt
+
+    from tutti.woodwind import bassoon_tuned
+
+    doc = json.loads((OUT / f"{name}.json").read_text(encoding="utf-8"))
+    spec = doc["spec"]
+    r_pet, _ = bt.petersen_resid(bt.body_from_spec(spec), spec)
+    r0, _ = bt.petersen_resid(bt.body_from_spec({}), {})
+    bar = {}
+    if (OUT / "t5_bar.json").exists():
+        bar = json.loads((OUT / "t5_bar.json").read_text(encoding="utf-8"))["summary"]
+    out = {
+        "source": "design: optimized (played pitch at ff on the deep shell reed with the closed "
+        "chimneys, Bn1's ff breath; the maker's loop on the Petersen fit's bocal, reed seat and "
+        "provisional holes (T2), the whisper pip, flick holes and half-hole covers (T3); "
+        "scripts/woodwind/bassoon_tuning.py, reports/woodwind/bassoon/tuning/)",
+        "petersen_rms_c": float(np.sqrt(np.mean(r_pet**2))),
+        "petersen_rms_c_replica": float(np.sqrt(np.mean(r0**2))),
+        "bar": bar,
+        "spec": spec,
+        "embouchure_source": "design: optimized (T4: each note's lips' force (Grothe 2015's "
+        "paired ff or mean, thesis Fig. 5.27), both lips' press (provisional, -400..+500 um) and "
+        "Bn1's ff breath x0.85-1.15 (Fuks & Sundberg 1999), trimmed to 0 c on the tuned tube)",
+        "embouchure": doc["embouchure"],
+        "fingerings_source": "WFG's Heckel alternates (data/datasheets/wfg_bassoon_alternates.csv) "
+        "where one tuned better than the chart",
+        "chosen": doc["chosen"],
+    }
+    bassoon_tuned.CONFIG.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8",
+                                    newline="\n")  # fmt: skip
+    print(f"wrote {bassoon_tuned.CONFIG}: Petersen {out['petersen_rms_c']:.1f} c "
+          f"(replica {out['petersen_rms_c_replica']:.1f})")  # fmt: skip
+    return out
+
+
 def _rms(cs) -> float | None:
     v = [c for c in cs if c is not None]
     return float(np.sqrt(np.mean(np.square(v)))) if v else None
@@ -845,7 +884,7 @@ def _rms(cs) -> float | None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["pin", "pumps", "baseline", "summary", "fit1", "fit2", "trim",
-                                    "check"])  # fmt: skip
+                                    "check", "config"])  # fmt: skip
     ap.add_argument("--passes", nargs="+", default=["t4_trim"], help="check: the trim passes")
     ap.add_argument("--specs", nargs="+", default=["t3_best"], help="check: each pass's spec")
     ap.add_argument("--spec", default="t2_best", help="fit2: the tube to start from ({spec}.json)")
@@ -874,6 +913,8 @@ def main() -> None:
 
         fit_rounds(a.notes or list(bn.FIRST_REGISTER), a.start, a.tiers, a.rounds, a.jobs,
                    a.name if a.name != "t1_baseline" else "t2_fit")  # fmt: skip
+    elif a.cmd == "config":
+        save_config()
     elif a.cmd == "check":
         # T5: python bassoon_tuning.py check --passes t4_trim t4_trim2 --specs t3_best t4_pass2_spec
         doc = merge(a.passes, a.specs, "t5_tuned")
