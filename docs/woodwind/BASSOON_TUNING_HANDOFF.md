@@ -126,6 +126,7 @@ default off. Report how far it moves from Petersen's 95 measured peaks (today's 
   - A fit of 3-6 replay rounds: ~1 h.
   - The embouchure trim (~6 plays a note): ~1 h.
   - The robustness check (2 extra plays a note): ~20 min.
+  - T7's slurs (10 phrases, chimneys on and off): ~20 runs of ~5 min, ~10-15 min at 12 jobs.
 - The lumped reed, as a diagnostic: b3's 60-note grid took 90 s on 10 workers.
 - Run the machine at 12 jobs with `OPENBLAS_NUM_THREADS=1`; nothing else heavy alongside.
 
@@ -203,15 +204,93 @@ default off. Report how far it moves from Petersen's 95 measured peaks (today's 
 - Run `test_bassoon*.py` and add tests for the switch: off reproduces today's tube bit for bit; on loads the
   tuned config and the embouchure table.
 
-**T6. For the ear** (stop here). At -20 LUFS, screened by `describe.py` and `b3.analyse`:
+**T6. The fingers move while the note sounds** (the user, 2026-12-09: "we would want to build in the
+ability to change the fingerings as a note is being played"; budget 2-3 h).
 
+Today `bassoon_reed.simulate(chimneys=True)` raises `NotImplementedError("chimneys=True needs a fixed
+fingering")` (`bassoon_reed.py` ~l. 321-334). The closed holes' resonators are built once, for the holes shut
+at the first sample, and the volume split is fixed. A real chimney is the same side tube whether its cover is
+up or down; only its outer end changes:
+
+- **shut:** a quarter-wave resonator at 2.2-3.7 kHz (Petersen 2021 Table II);
+- **opening:** an orifice of growing area at the outer end (the curtain under the finger or pad);
+- **open:** today's open hole, with the inner mass `l_in`, the outer `l_out`, the Bernoulli jet loss and the
+  radiation.
+
+Also: the bassoon has never played a fingering change at all, with or without chimneys. Every bassoon script
+holds one fingering (`hole_area_m2` of shape (1, holes)). The engine itself takes per-sample hole areas
+(`ah` is (n, holes)); the clarinet and oboe slur on it.
+
+1. **The model.** Every hole keeps its side tube for the whole run, with an outer end whose area follows the
+   cover, so the hole passes continuously from shut to open. One way: the chimney as a few lumped cells (mass
+   and volume), terminated by the outer orifice of area `ah(t)` with today's `l_out` and jet loss. Choose the
+   cells so that:
+   - the shut limit hits Petersen's measured chimney resonances, as today's branch does (~2 %);
+   - the open limit gives today's open-hole inertance.
+
+   Check both limits before anything is played. Sources: Petersen 2021 Secs. V-VI; Keefe 1982's tone-hole
+   model (open and closed series / shunt impedances) for the limits; Fletcher & Rossing Eq. 8.20 for the
+   wall loss (as today).
+2. **Stability.** Chimneys are short, so watch the explicit step's limit. `CHIMNEY_MAX_HZ` already excludes the
+   whisper pip; sub-step the branch if needed.
+3. **Where it goes:** `bassoon_reed.simulate`, behind the existing `chimneys=True` (allowed: it isn't air.py,
+   double_reed.py or oboe.py).
+   - With fixed fingerings, chimneys off stays bit for bit.
+   - Chimneys on with a fixed fingering should match today's branch to within numerical noise. Show this on 3
+     notes: f0 within 1 c, bands within 0.2 dB. If it can't be exact, say so and re-measure the T1 pull table.
+   - **The deep reed compiles a patched copy of `simulate` from its source text**
+     (`bassoon_shell_play._patched`, which finds the reed's update by text and raises if it isn't found once).
+     Keep that block intact, and test that the shell path still builds.
+4. **The fingers' motion.** Build a bassoon `perform` (a check script, or `bassoon.py`) that turns a list of
+   notes and times into per-sample hole areas:
+   - It reuses `air.py`'s finger kinetics (`FINGER_*`, after Almeida, Chow, Smith & Wolfe 2009: key motions
+     ~10 ms, fingers in one transition tens of ms apart, intermediate fingerings heard) and `air.hole_area`'s
+     curtain, by import. Don't edit air.py.
+   - It reuses `fingers.soft_landing`, the soft seal that removed the clarinet's clicks.
+   - Half holes (`bassoon.hole_fractions`) roll between their shares.
+   - The whisper key's release from A3 up is a key move like any other.
+   - The embouchure moves from one note's trim (T4's table) to the next's over the change (provisional:
+     linear over 30 ms, as `air.LEGATO_BREATH_S`), through `ShellReed.set_lip_press`.
+5. **Tests:**
+   - a fixed fingering reproduces today's result;
+   - a hole closing slowly from open to shut gives a continuous mouthpiece pressure (no step, no ringing at
+     the branch's switch);
+   - the shut / open limits against the formulas;
+   - the shell path builds.
+
+**T7. Slurs, to test it** (~15-20 min of runs: a 2-3 s slur is ~5 min a job on the deep reed).
+
+Invented phrases that isolate the transitions, at ff, slurred (no tongue between the notes), both directions.
+Use notes that pass the bar after T5; else the replica's best-playing notes, and say so.
+
+- (a) a step with one finger (e.g. in the low register);
+- (b) a step where several holes and keys change at once (a cross-fingering);
+- (c) a leap of a fifth, and one of an octave, in the first register;
+- (d) the register crossing, the first register's top into the second (the whisper key and the half hole move);
+- (e) a slow chromatic slur of five notes;
+- (f) each of (a)-(e) with the chimneys off as well (the moving fingers alone), to show that the chimneys'
+  moving branch adds no click.
+
+Judge each transition by:
+
+- the new note arriving whole, in its register (no octave, no squeak, no silent gap), by `describe.py` and
+  `b3.analyse` on the note after the change;
+- the transition's time: from the first cover moving to the pitch held within 20 c;
+- clicks, with the clarinet's measure (the 6-16 kHz burst re the note's own, `fingers.py`'s docstring).
+
+The real references:
+
+- a bassoon legato recording if `real instrument samples/` has one (check Philharmonia's and Iowa's folders);
+  else name the gap;
+- the times against Almeida et al. 2009's flute transitions (provisional: another instrument).
+
+**T8. For the ear** (stop here). At -20 LUFS, screened by `describe.py` and `b3.analyse`:
+
+- T7's slurs, chimneys on and off;
 - a chromatic scale B♭1-D5 at ff, tongued notes of 0.6 s, on the tuned instrument and on the replica tube
-  (both with the chimneys);
-- a slow arpeggio phrase over the range;
-- TinySOL's same notes beside them.
-
-`chimneys=True` needs a fixed fingering (`simulate` raises otherwise). So render each note on its own and
-splice the notes at the tongue's silences, as the cello's mute was spliced. Say so in the README.
+  (both with the chimneys), now played with moving fingers rather than spliced;
+- a slow slurred arpeggio phrase over the range;
+- TinySOL's same notes beside the scale.
 
 Then stop: nothing becomes a default without the user's ear.
 
@@ -221,12 +300,14 @@ Then stop: nothing becomes a default without the user's ear.
 - [BASSOON_PLAN.md](BASSOON_PLAN.md) "Status": one entry.
 - The double-reed record:
   - LEDGER rows from B-163 (B-162 is the user's ear on the chimneys), for the pinned instrument and its pull
-    table (T1), the channel-volume lever (T2), and the deep reed's state flips;
+    table (T1), the channel-volume lever (T2), the deep reed's state flips, the moving chimneys (T6) and the
+    slurs (T7);
   - OPEN A6 (the shell's tuning), updated;
   - README's state, one line;
   - NEXT_STEPS: point back to BASSOON_SOURCE_EDGE_HANDOFF.md as the next reed step.
 - CLAUDE.md's bassoon paragraph: one sentence at the end.
-- Commit at milestones on `bassoon-tuning`: after T0-T1, after T2, after T3-T4, and after T5-T6's files.
+- Commit at milestones on `bassoon-tuning`: after T0-T1, after T2, after T3-T4, after T5, after T6, and after
+  T7-T8's files.
 
 ## Standing rules (this phase)
 
@@ -239,6 +320,8 @@ Then stop: nothing becomes a default without the user's ear.
   tube (the user lifted the rule for this phase).
 - Experiments in check scripts and default-off switches. Don't edit air.py, double_reed.py or oboe.py.
   `config/woodwind/bassoon.json` stays as it is; the tuned tube gets its own config.
+- T6 edits `bassoon_reed.simulate`. Fixed fingerings must stay as today (chimneys off bit for bit), and the deep
+  reed's patched copy must still build.
 - Targeted tests only (`tests/woodwind/test_bassoon*.py`, `test_bore_impedance.py`), plus a test for each new
   switch. `test_bassoon_reed_shell.py` restores `bassoon_reed.simulate` after each test (importing
   `bassoon_shell_play` replaces it process-wide).
@@ -257,9 +340,11 @@ We're tuning the bassoon. Read docs/woodwind/BASSOON_TUNING_HANDOFF.md first and
 every note B♭1-D5 in tune or close at ff; tone, the fizz and pp are out of scope for now. The instrument is
 the deep shell reed at its ff embouchure with the closed chimneys on (I heard passive/listen/ and liked the
 chim version, LEDGER B-162). Make a new branch bassoon-tuning from bassoon-passive (or from main if I've
-merged it). Do T0-T6 in order: pin the instrument, the baseline with the embouchure's trim range, fit the
+merged it). Do T0-T8 in order: pin the instrument, the baseline with the embouchure's trim range, fit the
 tube to played pitch (first register, then the upper register's vents and WFG's alternates), the player's
-per-note trim, the check against the bar, and listening files. Estimate run times first, keep the Petersen
+per-note trim, the check against the bar, then let the fingerings change while a note sounds (the chimneys
+following the covers, a bassoon perform with real finger motion), test it with rendered slurs, and make
+listening files. Estimate run times first, keep the Petersen
 tube as the default (the tuned instrument is a switch), write results to reports/woodwind/bassoon/tuning/
 and the double-reed record, commit at milestones, and stop for my ear before anything is adopted. Report
 with the bar's answer per note.
