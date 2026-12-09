@@ -4,6 +4,11 @@ Written 2026-12-09 from the whole record ([LEDGER](LEDGER.md), [FAMILIES](FAMILI
 the user's request: "what should our next steps be?" It is a recommendation, not a decision. The user picks.
 The reasoning is laid out so a later session can disagree with it.
 
+**The user's detour, 2026-12-09:** the reed work pauses while the bassoon is tuned on any reed that plays
+(lumped allowed, ff only, tone out of scope): [BASSOON_TUNING_HANDOFF.md](../BASSOON_TUNING_HANDOFF.md). The
+reed work resumes on the tuned instrument from [BASSOON_SOURCE_EDGE_HANDOFF.md](../BASSOON_SOURCE_EDGE_HANDOFF.md)
+once the user has found papers.
+
 ## The read: two problems, scored as one
 
 1. **The tone: the fizz above 1.4 kHz.**
