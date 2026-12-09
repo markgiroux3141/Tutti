@@ -368,6 +368,8 @@ def session(args: tuple) -> dict:
     struct = args[8] if len(args) > 8 else 1.0
     struct = dict(struct) if isinstance(struct, dict) else {"eta_x": struct}
     eta_x = struct.pop("eta_x", 1.0)
+    # the lip force x (the player's bite for this reed: bassoon_reed_walk.py's ff ladder); 1 today
+    lip_x = struct.pop("lip_x", 1.0)
     import bassoon_b3 as b3
     import bassoon_pp_god as god
     import bassoon_pp_probe as ppp
@@ -382,7 +384,7 @@ def session(args: tuple) -> dict:
     ff_like = mode in ("ff", "ff_mf")  # 'ff_mf': the ff breath on the mf lips (an ff that won't
     # start on the ff lips, C3 2026-12-08)
     dyn = "ff" if mode == "ff" or target == "ff" else "mf"
-    lip_n = b3.lip_force_n(m, dyn, "paired")
+    lip_n = b3.lip_force_n(m, dyn, "paired") * lip_x
     pm = b3.breath_pa(m, "ff" if ff_like else dyn)
     # the ff: the player's ff lips (Gazengel's 'human small', 'human auto' at ff); the walk starts
     # at the mf lip force (ff's for an ff) with the same relaxed lips, two, at x_lip_mm
@@ -441,7 +443,7 @@ def session(args: tuple) -> dict:
     out = {"note": note, "mode": mode, "seed": seed, "elapsed_s": time.perf_counter() - t0,
            "log": player.log, "live": live, "level_db": 20 * math.log10(float(np.std(seg)) + 1e-12),
            "x_lip_mm": x_lip_mm, "target": target, "eta_x": eta_x,
-           "struct": {"eta_x": eta_x} | struct,
+           "struct": {"eta_x": eta_x} | ({"lip_x": lip_x} if lip_x != 1.0 else {}) | struct,
            "rad": rad_all.astype(np.float32), "fs_rad": fs_r}  # fmt: skip
     try:
         f0 = god.refine_f0(seg, fs_r, b3.hz(m), span_c=60.0)

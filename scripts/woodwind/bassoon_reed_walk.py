@@ -67,6 +67,8 @@ STRUCT = {
 NAMES = list(STRUCT)
 FF_SLACK_DB, FF_COST = 3.0, 0.5
 NO_FF, NO_PP = 60.0, 50.0  # a note with no ff on this reed; a walk that broke
+# the ff's bites, tried in turn: (session mode, the lip force x b3's paired forces); provisional
+FF_LADDER = (("ff", 1.0), ("ff_mf", 1.0), ("ff", 0.6), ("ff", 1.6))
 
 
 def to_struct(z: np.ndarray) -> dict:
@@ -119,27 +121,29 @@ def safe(args: tuple) -> dict:
 
 
 def evaluate(ex, reeds: list[dict], notes: list[str], walk_s: float, seed: int) -> list[dict]:
-    """Every reed on every note: its ff (the ff lips, else the mf lips at the ff breath), then the
-    practising player's walk to pp on the notes that have an ff. Returns per reed its score and
-    parts."""
+    """Every reed on every note: its ff, the first of FF_LADDER that plays the note (a player bites
+    a new reed as it needs: today's ff lips, the mf lips at the ff breath, lighter, harder), then
+    the practising player's walk to pp from that bite's mf, on the notes that have an ff. Returns
+    per reed its score and parts."""
     pairs = [(i, n) for i in range(len(reeds)) for n in notes]
     ffs: dict = {}
     todo = pairs
-    for kind in ("ff", "ff_mf"):
+    for step, (kind, lip_x) in enumerate(FF_LADDER):
         jobs = []
         for i, n in todo:
             st, x = split(reeds[i])
-            jobs.append((n, kind, None, 0, 0.0, x, None, "pp", st))
+            jobs.append((n, kind, None, 0, 0.0, x, None, "pp", st | {"lip_x": lip_x}))
         for (i, n), r in zip(todo, ex.map(safe, jobs), strict=True):
             ok = "error" not in r and is_note(r["live"])
-            if ok or kind == "ff_mf":
-                ffs[(i, n)] = {"ok": ok, "kind": kind, **({"live": r["live"],
+            if ok or step == len(FF_LADDER) - 1:
+                ffs[(i, n)] = {"ok": ok, "kind": kind, "lip_x": lip_x, **({"live": r["live"],
                                "level_db": r["level_db"]} if ok else {})}  # fmt: skip
         todo = [p for p in todo if p not in ffs]
     walk = [p for p in pairs if ffs[p]["ok"]]
     jobs = []
     for i, n in walk:
         st, x = split(reeds[i])
+        st |= {"lip_x": ffs[(i, n)]["lip_x"]}
         jobs.append((n, "walk", ffs[(i, n)]["live"], seed, walk_s, x, None, "pp", st))
     sessions = dict(zip(walk, ex.map(safe, jobs), strict=True))
     out = []
@@ -161,7 +165,7 @@ def evaluate(ex, reeds: list[dict], notes: list[str], walk_s: float, seed: int) 
                                                  else NO_PP)  # fmt: skip
             end = held[-1] if held else {}
             per[n] = {"score": pp + FF_COST * miss, "pp": pp, "ff_miss": miss, "ff_d": d,
-                      "ff_kind": f["kind"], "held": bool(held),
+                      "ff_kind": f["kind"], "lip_x": f["lip_x"], "held": bool(held),
                       "re_ff_db": end.get("rad_re_ff_db"), "tilt": end.get("rad_tilt_db"),
                       "cents": end.get("cents"), "shut": end.get("shut"),
                       "params": end.get("params"), "rad": r["rad"],
@@ -208,6 +212,7 @@ def main() -> None:
             won = False
             if par is None:
                 st["parent"], won = strip(res[0]), True  # its sessions written below
+                st["today"] = strip(res[0])  # kept: the walk's yardstick (walk2 lost it)
                 best_rads = {n: p for n, p in res[0]["per"].items() if "rad" in p}
                 res = res[1:]
             grew = False

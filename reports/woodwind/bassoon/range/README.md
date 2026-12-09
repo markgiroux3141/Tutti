@@ -71,6 +71,21 @@ lips the upper notes up (Grothe 2015's lip forces rise there). Tuning them is it
 fit of the register vents, which the first register doesn't use). For the pp search it doesn't block: the
 practising player judges pitch against the note's own ff.
 
+## The deep shell reed's ff up the range (`bassoon_practice_live.py --ff-only`, `practice/ff_refs_upper.txt`)
+
+The practising player's references (the seam reed, Gazengel's lips, Bn1's ff breath; the ff lips, else
+the mf lips at the ff breath): **F#3, G3, G#3** play on the ff lips (-61, -52, -24 c); **A#3, B3, C4,
+F#4** only on the mf lips (-7, -60, -59, -61 c); **A3, C#4-F4, G4-B4** give no ff (not periodic at the
+note). Seven upper notes can be practised; walked: F#3, G3, G#3, A#3, B3, C4 (`live_run_upper.txt`,
+seed 1, walk 20 s, run 4's player). `bassoon_practice_summary.py --glob 'live_*_s1_ear3.json'`:
+
+- **G3 holds a whole note at -14.5 dB re ff**, > 1 kHz +8.6 dB re TinySOL, the bands [3.4, 7.2, 0.0, 3.4]
+  dB outside the players': the nearest any note has come to H0's tone (the first register's best miss
+  8-14 dB above 1.4 kHz). It fails the strict pass on the 1-1.4 kHz band.
+- A#3: the note, too loud (-7.6 dB) and bright; F#3 too loud (-2.7) and broken; C4 in between; G#3 and
+  B3 die in the hold.
+- So the second register is not easier on the whole (1 of 6), but its one success is the darkest pp yet.
+
 ## The human target up the range
 
 `bassoon_human.py target` now keeps every set's per-note values B♭1-B4 (TinySOL, Iowa's C4B4 / C5D5 runs,
