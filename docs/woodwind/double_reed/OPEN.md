@@ -128,6 +128,21 @@ Row IDs point into the [LEDGER](LEDGER.md).
 - **The film at exaggerated viscosity** with a stable solver (B-113: x10-1000 gave NaN). The exaggerated case was
   never a valid test.
 
+### A9. Localized nonlinear losses at the holes and the bell (added 2026-12-08, late)
+
+Szwarcberg et al. 2024 (B-149): vortex shedding at an open end (p = rho C_nl v|v|, C_nl ~0.7 measured) lowers
+the amplitude's slope at the threshold without turning the onset inverse, "could help clarinetists to control
+the softest dynamics". That is onset condition 3 (the shallow branch). Our tube has no nonlinear loss anywhere;
+the bassoon's small, long holes are where the acoustic velocity is highest. Never tried, in no family before.
+
+- **Cheapest test:** the loss at the first two or three open holes (and the bell) in the harmonic-balance model
+  (`bassoon_hb*.py`), C3 D3 E2 G2: do conditions 1-3 move, and does the ff's level fall (it acts more at ff)?
+  Minutes, no shell run.
+- **Caveat:** a clarinet model whose onset is direct to begin with; ours is inverse for the cone's own reason
+  (B-115). It may give the shallow branch and leave condition 1 (the note first) where it is.
+- **Also check:** whether it touches the 1.4-4 kHz bands (A1): an amplitude-dependent loss at the holes changes
+  the ff's waveform.
+
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 
 From [DOUBLE_REED_RECORD_HANDOFF.md](../DOUBLE_REED_RECORD_HANDOFF.md):

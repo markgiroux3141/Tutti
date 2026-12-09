@@ -3549,18 +3549,18 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [reports/woodwind/bassoon/range/README.md](../../../reports/woodwind/bassoon/range/README.md) (working copy), [reports/woodwind/bassoon/practice/ff_refs_upper.txt](../../../reports/woodwind/bassoon/practice/ff_refs_upper.txt); uncommitted
 
-### B-144 The upper-notes practice (running)
+### B-144 The upper-notes practice
 - date: 2026-12-08   instrument: bassoon
 - hypothesis: the human pp comes easier in the middle of the instrument.
 - family: players and searches
 - depth: search (shell (deep) reed)
-- method: run 4's player (`_ear3`) on F#3 G3 G#3 A#3 B3 C4 (`practice/live_run_upper.txt`); still running.
-- result (on disk now: live_run_upper.txt, live_F#3_s1_ear3.json, live_G3_s1_ear3.json): F#3 s1 held -2.7 dB re ff, +16.4 dB > 1 kHz re TinySOL pp, tilt_miss [0.0, 12.7, 22.9, 24.7]; G3 s1 -14.5 dB, +8.6, tilt_miss [3.4, 7.2, 0.0, 3.4]. Both fail the strict pass (and run 1's: G3's +8.6 > 5). G#3, A#3, B3, C4 not yet on disk.
-- verdict: inconclusive (running; 0 / 2 so far)
-- why: n/a
-- retry only if: n/a
-- invalidated later?: n/a
-- links: [reports/woodwind/bassoon/practice/live_run_upper.txt](../../../reports/woodwind/bassoon/practice/live_run_upper.txt), [reports/woodwind/bassoon/practice/live_G3_s1_ear3.json](../../../reports/woodwind/bassoon/practice/live_G3_s1_ear3.json); uncommitted
+- method: run 4's player (`_ear3`) on F#3 G3 G#3 A#3 B3 C4, seed 1, walk 20 s (`practice/live_run_upper.txt`); `bassoon_practice_summary.py --glob 'live_*_s1_ear3.json'`. The human target extended to B4 for it (`bassoon_human.py target`, H0's summary unchanged).
+- result (range/README.md, "The deep shell reed's ff up the range"): "**G3 holds a whole note at -14.5 dB re ff**, > 1 kHz +8.6 dB re TinySOL, the bands [3.4, 7.2, 0.0, 3.4] dB outside the players': the nearest any note has come to H0's tone"; "A#3: the note, too loud (-7.6 dB) and bright; F#3 too loud (-2.7) and broken; C4 in between; G#3 and B3 die in the hold." 0 / 6 by the strict pass (G3 misses on 1-1.4 kHz).
+- verdict: falsified (as "easier": 1 / 6 reach the level), with one lead: G3's held pp is the darkest yet
+- why: unknown; G3 is a second-register note (passive peak +96 c, 4.7 dB over the first register's).
+- retry only if: on the step-2 bench (NEXT_STEPS), or to ask why G3's held state is darker (its mouthpiece spectrum against C3-D3's).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/range/README.md](../../../reports/woodwind/bassoon/range/README.md), [reports/woodwind/bassoon/practice/live_run_upper.txt](../../../reports/woodwind/bassoon/practice/live_run_upper.txt), [reports/woodwind/bassoon/practice/live_G3_s1_ear3.json](../../../reports/woodwind/bassoon/practice/live_G3_s1_ear3.json); commit e826a4e
 
 ### B-145 The reed walk, walk2 (running; FF_LADDER uncommitted)
 - date: 2026-12-08   instrument: bassoon
@@ -3568,8 +3568,8 @@ marked *(proposed)* are the reader's, not the record's.
 - family: players and searches (reed walk) (+ the families of B-142)
 - depth: search (shell (deep) reed)
 - method: uncommitted diff of `bassoon_reed_walk.py`: `FF_LADDER = (("ff", 1.0), ("ff_mf", 1.0), ("ff", 0.6), ("ff", 1.6))` (session mode, the lip force x b3's paired forces; provisional), and `lip_x` in `bassoon_practice_live.session` ("the player's bite for this reed"); the walk to pp starts from that bite's mf. The record handoff: "(1+4) ES ... scored on C2 D3 G3".
-- result: **nothing on disk**: `reed_walk/walk2.txt` is 0 bytes (created 22:29); no walk2.json yet.
-- verdict: inconclusive (running)
+- result (gen 1, walk2.json): one child beat today's reed, 28.8 against 32.6 (today's isn't logged in walk2: same seed and code path as walk1; logging fixed after, `st["today"]`): `e_long_gpa` 1.956, `e_ratio` 0.161, `thick_scale` 1.116, `a_tip_mm` 0.703, `seam_m` 0.504 mm, `eta_x` 1.749, `lip_loss` 0, `x_lip_mm` 10.6. Per note: C2 pp 18.7 (-19.0 dB re ff, shut 0.51), D3 25.8 (-17.4 dB), G3 15.8 (-14.8 dB, shut 0.74); its ff bands minus the players' D3 [+0.6, -2.4, **+17.4, +16.9**]. The other children 37.9 and 32.4 (one needed the 1.6 x bite). **Across all 7 reeds of walk1 + walk2 gen 1, D3's ff stays +13..+19 dB over the players above 1.4 kHz** whatever the build: the ff fizz barely moves with the reed (consistent with OPEN A1, not proof).
+- verdict: inconclusive (running; the user, 2026-12-08: "Once our current runs are done, I'll take your lead"; read as a check, not as the answer: NEXT_STEPS' overfitting point stands)
 - why: n/a
 - retry only if: n/a
 - invalidated later?: n/a
@@ -3587,6 +3587,45 @@ marked *(proposed)* are the reader's, not the record's.
 - retry only if: (proposed) to test lip place / overbite as walked dimensions offline; record gives none.
 - invalidated later?: n/a
 - links: [scripts/woodwind/bassoon_practice.py](../../../scripts/woodwind/bassoon_practice.py) (untracked)
+
+### B-147 The tone-hole lattice cutoff of our tube
+- date: 2026-12-08 (late)   instrument: bassoon
+- hypothesis: our provisional holes make the lattice too open (cutoff too high), so the tube radiates too much above it (Wolfe's double-reed page: "roughly ... 600 Hz* for the bassoon", "very approximate"; small, long holes darken).
+- family: the passive path (holes)
+- depth: arithmetic on the fitted tube (no simulation)
+- method: fc = 0.11 (b / a) v / sqrt(s t) (Wolfe & Smith 2003, Benade 1976; t = chimney + 1.5 b, provisional), the first open holes past each first-register fingering's sounding length; a scratch script (not kept; the formula and inputs are in this row).
+- result: our cutoff 330-530 Hz per note, median ~390 Hz (C#2 474, D2 452, F2 394, G2 434, A#2 325, C3 342, D3 342, F3 524).
+- verdict: falsified (as "our cutoff is too high": it is at or below Wolfe's rough figure, which would darken, not brighten)
+- why: the one-number cutoff doesn't reach 1.4-4 kHz; what happens far above it (hole and bell radiation, wall loss, chimneys, nonlinear hole losses) is untested.
+- retry only if: a measured bassoon cutoff (Petersen 2020, `petersen_2020_tonehole_lattice_cutoff_conical.pdf`, is in the sources and wasn't used for this).
+- invalidated later?: no
+- links: [docs/fable/REEDS_FINDINGS.md](../../fable/REEDS_FINDINGS.md) (the page's earlier visit); web: https://phys.unsw.edu.au/jw/double-reed-acoustics.html, https://phys.unsw.edu.au/jw/cutoff.html
+
+### B-148 A blind LLM's map of the problem (the user's objectivity check)
+- date: 2026-12-08 (late)   instrument: bassoon
+- hypothesis: (the user) the repo's context gives us tunnel vision; an LLM with no context would propose leads we missed.
+- family: literature
+- depth: review
+- method: the user gave the problem to an LLM with no context: [docs/blind llm insights/bassoon-pp-handoff.md](../../blind%20llm%20insights/bassoon-pp-handoff.md); each lead checked against the repo (grep for its sources and mechanisms).
+- result: covered already: low-note pp hard for humans (H0's target), the bifurcation's kind and ramp delay (pp_regime, Bergeot handled by seeded holds; harmonic balance = continuation), Taillard's losses (H4), Almeida 2007's pressure recovery (`double_reed.C_P` 0.8), distributed lips (the shell with lip bodies), playability maps, noise / waver (the crow takes, parked), mouthpiece vs radiated (answered: the mouthpiece matches Grothe's rig), the tract (H3), Grothe's data. **New: Szwarcberg et al. 2024 (B-149) and writing to the experts** (drafts in [expert_emails/](../expert_emails/README.md)).
+- verdict: verified (no textbook lead missed); it can't test our interpretations (it never saw the model).
+- why: n/a
+- retry only if: with the record's interpretations shown to it (a blind review of ESTABLISHED / OPEN), which this wasn't.
+- invalidated later?: no
+- links: [docs/blind llm insights/bassoon-pp-handoff.md](../../blind%20llm%20insights/bassoon-pp-handoff.md); commit e826a4e
+
+### B-149 Localized nonlinear losses (Szwarcberg et al. 2024): untried, sourced
+- date: 2026-12-08 (late)   instrument: bassoon (a clarinet model)
+- hypothesis: energy lost to vortex shedding where the air leaves the open end or open holes (p = rho C_nl v|v|) lowers the amplitude's slope at the threshold (onset condition 3, the shallow branch, hb/README.md), and, being amplitude-dependent, acts more at ff.
+- family: the passive path (holes, nonlinear); the onset
+- depth: literature + a check that our model lacks it
+- method: Szwarcberg, Colinot, Vergez & Jousserand, "Oscillation threshold of a Raman clarinet with localized nonlinear losses at the open end", arXiv:2411.18185v4 (2025), filed `cache/woodwind/sources/bassoon/physics/szwarcberg_colinot_vergez_jousserand_2024_raman_clarinet_nonlinear_losses_threshold_arxiv.pdf` with a row in that folder's README; grep of `tutti/woodwind/air.py`, `double_reed.py`, `bassoon*.py` for any nonlinear hole or end loss.
+- result: the paper, Sec. 5.2: "localized nonlinear losses significantly reduce the amplitude of the acoustic pressure without altering too much the value of gamma_osc nor changing the nature of the bifurcation"; "the slope of the amplitude around gamma_osc decreases, whereas linear losses increase it ... eventually leading to an inverse bifurcation"; "could help clarinetists to control the softest dynamics". C_nl 0.5 theory, 0.7 measured (Atig 2004, Dalmont & Frappé 2007); said to apply at side holes (Chaigne & Kergomard 2016, 8.4.5.2). **Our tube has no localized nonlinear losses anywhere.**
+- verdict: untested (a lead)
+- why: a cylinder with an ideal reed: the onset there is direct to begin with; whether the losses help where ours is inverse for the cone's own reason (B-115) is the open part.
+- retry only if: n/a (not tried). Cheapest test: add the loss at the first open holes in the harmonic-balance model and read conditions 1-3 (OPEN A9).
+- invalidated later?: n/a
+- links: the paper above; [cache/woodwind/sources/bassoon/physics/README.md](../../../cache/woodwind/sources/bassoon/physics/README.md) (git-ignored)
 
 ---
 

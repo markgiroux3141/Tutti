@@ -246,7 +246,11 @@ Three to five guises over both reeds.
   - The fizz split's mouthpiece bands (-30.0 / -34.1 dB at 1.4-2 / 2-4 kHz, re < 500 Hz) become -14.9 / -16.8
     radiated, while the players' radiated ff is -33.4..-28.0 / -41.0..-29.0.
   - See [OPEN.md](OPEN.md) A1.
+- **Added 2026-12-08, late:** B-147 the lattice cutoff by Wolfe's formula, 330-530 Hz (not too high ✘);
+  B-149 localized nonlinear losses (Szwarcberg et al. 2024), absent from our tube.
 - **Left untried:**
+  - **Localized nonlinear losses at the holes and the bell** (vortex shedding, p = rho C_nl v|v|; B-149, OPEN A9):
+    sourced for the shallow branch at the threshold; in no family before.
   - The holes' external interaction (Lefebvre, Scavone & Kergomard 2013): "the next probe if the user wants the
     upper peaks pursued".
   - Distributed oblique chimneys (bassoon decision 6(b), "cheap, never run").

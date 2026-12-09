@@ -159,6 +159,9 @@ uv run python scripts/woodwind/clarinet_mozart_k622.py --help   # scripts: scrip
 
 ## Conventions
 
+- **Double reeds (oboe, bassoon): `docs/woodwind/double_reed/` is the record** (the user's "bible",
+  2026-12-08). Read it before any reed work (FAMILIES, OPEN, NEXT_STEPS: nothing already falsified gets
+  retried unknowingly); write every result into it (LEDGER row, family, OPEN, the README's state).
 - SI units in code; put the unit in the name where it isn't obvious (`_s`, `_hz`, `_pa`, `_m`).
 - Sketch outputs are 48 kHz (`core.common.FS`); engines run at their own rate (`FS_SIM`).
 - Listening files are invented phrases that isolate the symptom; repertoire tests the whole.

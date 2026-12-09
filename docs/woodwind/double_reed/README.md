@@ -80,10 +80,14 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
 - **The pp count:** the practising player reaches H0's level on C3, C#3, D3, but **no held pp passes the tone
   test (run 4: 0 / 34)**. Every one is 8-14 dB over the players above 1.4 kHz: the "fizz". The deep reed's ff
   carries the same fizz (+7.2 / +10.9 dB at 1.4-2 / 2-4 kHz).
-- **Running at the time of writing:**
-  - walk2, an outer (1+4) ES over the reed's build ([reed_walk/](../../../reports/woodwind/bassoon/reed_walk/));
-    `walk2.txt` was empty.
-  - The upper-notes practice: F#3 and G3 seed 1 on disk, both failing.
+- **Running:** walk2, an outer (1+4) ES over the reed's build
+  ([reed_walk/](../../../reports/woodwind/bassoon/reed_walk/), B-145; gen 1: one reed 28.8 vs today's 32.6,
+  the ff fizz unmoved by the build).
+- **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
+  but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
+  is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg
+  et al. 2024's **localized nonlinear losses** (absent from our tube: [OPEN](OPEN.md) A9) and **writing to the
+  experts** ([expert_emails/](../expert_emails/README.md), drafts for the user to send).
 - **Awaiting the ear:** run 1's D3 / G2 files, walk1's best files. **No ear verdict has been recorded on the
   bassoon since 2026-12-07.**
 
