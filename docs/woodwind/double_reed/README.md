@@ -96,6 +96,7 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
 | [FAMILIES.md](FAMILIES.md) | the rows grouped by idea: what was tried at which depth, and what is left inside each family. Read the family before proposing anything in it. |
 | [TOOLS.md](TOOLS.md) | each probe and measure: what it measures, how to run it, its known faults and fixed bugs, what to trust it for. |
 | [DECISIONS.md](DECISIONS.md) | the user's calls and ear verdicts, dated and quoted. They constrain what is worth trying. |
+| [NEXT_STEPS.md](NEXT_STEPS.md) | the recommended order of work (2026-12-09): settle the passive path above 1.4 kHz, a measured test bench, a physical lag, a human reference; what to stop; a paste-ready prompt. |
 | [OPEN.md](OPEN.md) | the open questions ranked, each with its cheapest decisive test; the contradictions and stale claims found while reading; how this record was checked. |
 
 **Before proposing an experiment:** find its family in FAMILIES.md, read the rows' "retry only if", and check

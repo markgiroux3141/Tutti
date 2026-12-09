@@ -1,0 +1,146 @@
+# Next steps (bassoon first, then the oboe)
+
+Written 2026-12-09 from the whole record ([LEDGER](LEDGER.md), [FAMILIES](FAMILIES.md), [OPEN](OPEN.md)), at
+the user's request: "what should our next steps be?" It is a recommendation, not a decision. The user picks.
+The reasoning is laid out so a later session can disagree with it.
+
+## The read: two problems, scored as one
+
+1. **The tone: the fizz above 1.4 kHz.**
+   - Every held pp is 8-14 dB over the players at 1.4-4 kHz, and so is the ff (+7.2 / +10.9 dB at 1.4-2 / 2-4 kHz).
+     The mids are right (B-132, B-137).
+   - A fault that appears equally at every dynamic looks more like the path from reed to listener than like the
+     reed.
+   - That path is checked against a measurement only up to 1.4 kHz ([ESTABLISHED](ESTABLISHED.md) B6).
+2. **The range: the inverse onset.**
+   - Our tube's 2nd-4th resonances reach threshold before the note's own, so any quasi-static reed jumps to hard
+     beating (B-115).
+   - Only a reed or lip response that lags between f1 and 2 f1 reorders that (B-122, B-126; lumped model only).
+
+Since 2026-12-08 the searches (practice runs 3-4, the reed walk) have been scored on both at once. If the fizz is
+partly passive, every reed change is being asked to fix something it can't.
+
+**The reed walk's score includes the ff fizz bands.** So it will prefer reeds that darken the source to hide a
+tube or radiation error: overfitting the reed to a wrong pipe.
+
+## The steps, in order
+
+### 0. Cheap, now
+
+- **Get the ear on the waiting files:** run 1's `practice/listen/D3_*.wav`, `G2_*.wav` and walk1's best takes.
+  No bassoon result has been heard since 2026-12-07, and the ear has overruled the scores three times
+  ([TOOLS](TOOLS.md), lesson 1).
+- **Pause walk2 until step 1 is settled** (the overfitting risk above). It is the user's / main session's call.
+
+### 1. Settle the passive path above 1.4 kHz (hours; mostly no simulation)
+
+This is the test that splits "the reed makes the fizz" from "the tube / radiation adds it" ([OPEN](OPEN.md) A1).
+
+- **(a) Arithmetic on what exists.**
+  - Save a mouthpiece-pressure spectrum of the deep reed at ff on Bb1 and F3. The fizz split does this per note
+    (`scripts/woodwind/bassoon_fizz_split.py`, ~2 min); those are the notes the npz cover.
+  - Apply the four transfers in the untracked
+    [reed_to_room/](../../../reports/woodwind/bassoon/reed_to_room/) `{base,chim,wall,chim_wall}_{Bb1,F3}.npz`
+    (`hsr`, 20 Hz-5 kHz).
+  - Compare the radiated 1.4-2 / 2-4 / 4-5 kHz bands with the players' ff.
+  - What the files already say: closing the chimneys cuts Bb1 by 9.2 dB at 2-4 kHz and F3 by 2.5 dB; the wall loss
+    is ~-1.5 dB flat.
+- **(b) A reference above 1.4 kHz.**
+  - Check whether Grothe & Amengual Garí 2019 has data past 1404 Hz. Our digitized curve stops there.
+  - Compare our radiated Bb1 tilt above 1.4 kHz with DAGA 2021's human Bb1, which reaches 10 kHz (B-031).
+- **(c) The radiation model.** Our end-fire lobes come from an unfolded line, not a folded bassoon whose holes
+  radiate (TOOLS, D). Above ~1.5 kHz this is where the model can most plausibly be wrong. Check it against
+  Grothe & Kob 2019's directivity, which was so far used only at F3 to 2.1 kHz (B-030).
+- **(d) Only with the user:** hear the closed chimneys again, **on the deep reed at ff**. The 2026-12-06
+  rejection ("no chim is better for sure") was on the lumped reed at mf, before the fizz was found.
+
+**Decision rule:** if the passive corrections bring our ff within ~3 dB of the players at 1.4-4 kHz, re-score
+runs 3-4's held pp states with the corrected transfer. The C3-D3 states already reach H0's level and fail only
+on the bands, **so "0 / 34" may partly flip without touching the reed.** If they don't, the fizz is the source's,
+and that is worth knowing plainly before more reed search.
+
+### 2. Make the test bench match reality before judging reeds
+
+- **The evidence:**
+  - Our low impedance peaks are 2-4 x too sharp: Bb1's first Q is 31.7 in the engine against Grothe's measured
+    8.5 (ESTABLISHED B4).
+  - The measured wall loss is off because it costs 10 whole notes, and it lowers the first peak most, which makes
+    the onset worse (hb §2).
+- **Read that as a clue, not a nuisance:**
+  - The real tube is *harder* to play pp on than ours, and humans do it. So the default tube props up a wrong reed.
+  - "Replicate, then relax": judge reed candidates on the measured tube (Grothe's wall loss, plus the chimneys if
+    step 1 supports them), not on the one the reed was tuned against.
+- **Expect** fewer whole notes at first. That is the real problem showing, not a regression to undo.
+- **Before anything is heard on the shell:** refit the channel and lump on the bench. The shell's tuning is off by
+  +30-40 c / -70..-130 c because the lump was fitted to today's reed ([OPEN](OPEN.md) A6).
+
+### 3. A physical source for the lag
+
+- **Where it stands:**
+  - Harmonic balance found that a short lag (0.25 ms, 24-27° at 2 f1, flat magnitude) meets all three onset
+    conditions on C3-D3, in the lumped model (B-126).
+  - The magic lag on the shell isn't clean (B-127).
+  - No sourced lip as a body gives it (V8, B-069).
+- **The one physical candidate in the record was never tested for it.** `ShellReed.lip_loss` 3 (Gazengel's
+  near-critical lips) gives "flat with a growing lag" in small signal (B-133).
+- **Test (seconds):** `scripts/woodwind/bassoon_hb_lipdump.py` with `lip_loss` 3, then
+  `scripts/woodwind/bassoon_hb_kind.py ... file:<npz>` on C3, D3, E2, G2. Check conditions 1-3 ([FAMILIES](FAMILIES.md) 4).
+- **If it passes:** put it on the shell on the step-2 bench, low notes first (A#1-E2 find nothing today).
+- **If it fails:** the lag family has no physical source left in the record. Say so, and look outside it (the lip's
+  tissue as a fractional or viscoelastic material, measured; the lips and tract together).
+
+### 4. A human reference
+
+- Every reed measurement we match is an artificial mouth, and Grothe's rig can't play pp either (ESTABLISHED C5).
+  So "the human pp is outside what was replicated" rests on rigs.
+- **Under way:** the expert emails drafted in [expert_emails/](../expert_emails/) ask Almeida and Grothe exactly
+  this: does a human pp reed close, and has anyone measured one ([email_almeida.md](../expert_emails/email_almeida.md),
+  [email_grothe.md](../expert_emails/email_grothe.md)). Their answers rank above any further reed search.
+- **Alongside them:** a targeted literature search, one session. Look for pressure measured inside a human-played
+  double reed at pp, high-speed video of a played reed, or lipped-reed compliance against frequency with human
+  lips (REED_LAB_DESIGN 1.8's wishes). The user fetches walled papers.
+- **If nothing exists, write it down**, and stop treating the rig's numbers as the limit of what this reed can do.
+
+### 5. Then
+
+- **The practising player per note on the step-2 bench**, holding states for 3 s, not a 0.15 s listen. Use fresh
+  seeds: runs 3-4 reused seeds 1, 2.
+- **H5:** the whole range and the swell.
+- **The oboe:** it has never had a deep reed, and it has its own measured passive error (open-hole fingerings
+  ~7 dB too resonant at 2-3 kHz, never fixed: ESTABLISHED B2, [OPEN](OPEN.md) A4). Do steps 1-3 there too.
+
+## What to stop
+
+- **More lip damping, mass or tissue passes as pp fixes.** There have been 15+ ([FAMILIES](FAMILIES.md) 1). The
+  exception is step 3's test, which asks for a lag, not damping.
+- **Lumped variants as the next step.** The user asked for the deep reed ([DECISIONS](DECISIONS.md)).
+- **Searches that recombine dimensions which each failed alone,** until the bench and the score are right.
+- **"A reed that lives nearly shut" as a target.** It came from a flow-law artifact ([OPEN](OPEN.md) C1).
+- **Quoting run 1's "human pp on D3 and G2" without its qualifier:** it passed on > 1 kHz energy only, and its D3
+  damping is below the human range ([OPEN](OPEN.md) C20).
+
+## The hypothesis behind this plan (held loosely)
+
+- **The correct tone** = the passive path fixed above 1.4 kHz (chimneys, radiation, possibly the holes' external
+  interaction), with today's reed, which the user heard as "full and gritty and real" and only too bright.
+- **The full range** = the oboe's lesson (dynamics by the lips' opening; the practising player already finds the
+  level on C3-D3), plus a frequency-dependent lip or reed response for the low register, where the higher
+  resonances dominate.
+- **The weakest link is step 3.** If no sourced lip gives that lag, the low notes' pp may need a human
+  measurement (step 4) or a mechanism nobody has proposed yet.
+- **Steps 0-2 are cheap,** and they say whether we have been fighting one problem or two.
+
+---
+
+## Paste-ready prompt
+
+```
+Read docs/woodwind/double_reed/NEXT_STEPS.md (and README.md beside it), then carry out step 1: settle the
+bassoon's passive path above 1.4 kHz. First (a): save the deep reed's ff mouthpiece spectrum on Bb1 and F3
+(bassoon_fizz_split.py), apply the four transfers in reports/woodwind/bassoon/reed_to_room/*.npz and compare
+the radiated 1.4-4 kHz bands with the players' ff; then (b) the references above 1.4 kHz (Grothe & Amengual
+Gari 2019 past 1404 Hz, DAGA 2021's human Bb1) and (c) the radiation model against Grothe & Kob 2019. Report
+with the decision rule's answer: does the passive correction bring our ff within ~3 dB of the players at
+1.4-4 kHz, and if so, how many of runs 3-4's held pp states pass when re-scored? Estimate run times first,
+change no defaults, and stop for my ear before (d).
+```
