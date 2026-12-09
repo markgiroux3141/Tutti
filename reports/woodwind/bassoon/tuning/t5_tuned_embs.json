@@ -1,0 +1,306 @@
+{
+ "A#1": {
+  "lips": "ff",
+  "pm_pa": 2402.62925,
+  "press_lo_um": -173.69999999999996,
+  "press_up_um": -173.69999999999996,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "B1": {
+  "lips": "ff",
+  "pm_pa": 2439.4041875000003,
+  "press_lo_um": 0.0,
+  "press_up_um": 0.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "C2": {
+  "lips": "ff",
+  "pm_pa": 2476.179125,
+  "press_lo_um": 203.29999999999998,
+  "press_up_um": 203.29999999999998,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "C#2": {
+  "lips": "ff",
+  "pm_pa": 2512.9540625,
+  "press_lo_um": 116.29999999999998,
+  "press_up_um": 116.29999999999998,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "D2": {
+  "lips": "ff",
+  "pm_pa": 2549.7290000000003,
+  "press_lo_um": 16.3965894313518,
+  "press_up_um": 16.3965894313518,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "D#2": {
+  "lips": "mf",
+  "pm_pa": 2615.106666666667,
+  "press_lo_um": -91.75,
+  "press_up_um": -91.75,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "E2": {
+  "lips": "ff",
+  "pm_pa": 2680.4843333333333,
+  "press_lo_um": 62.08700592885376,
+  "press_up_um": 62.08700592885376,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "F2": {
+  "lips": "ff",
+  "pm_pa": 2745.862,
+  "press_lo_um": 68.07623407643311,
+  "press_up_um": 68.07623407643311,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "F#2": {
+  "lips": "ff",
+  "pm_pa": 2853.7351500000004,
+  "press_lo_um": 193.75,
+  "press_up_um": 193.75,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "G2": {
+  "lips": "ff",
+  "pm_pa": 2961.6083,
+  "press_lo_um": -321.48538963391667,
+  "press_up_um": -321.48538963391667,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "G#2": {
+  "lips": "mf",
+  "pm_pa": 3069.48145,
+  "press_lo_um": -69.0,
+  "press_up_um": -69.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "A2": {
+  "lips": "mf",
+  "pm_pa": 3177.3546,
+  "press_lo_um": 142.97499999999997,
+  "press_up_um": 142.97499999999997,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "A#2": {
+  "lips": "ff",
+  "pm_pa": 3285.22775,
+  "press_lo_um": -45.70511569052783,
+  "press_up_um": -45.70511569052783,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "B2": {
+  "lips": "ff",
+  "pm_pa": 3322.0026875000003,
+  "press_lo_um": -22.795593330446078,
+  "press_up_um": -22.795593330446078,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "C3": {
+  "lips": "mf",
+  "pm_pa": 2888.128910296875,
+  "press_lo_um": -211.96333255975864,
+  "press_up_um": -211.96333255975864,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "C#3": {
+  "lips": "ff",
+  "pm_pa": 3395.5525625,
+  "press_lo_um": 0.0,
+  "press_up_um": 0.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "D3": {
+  "lips": "mf",
+  "pm_pa": 3432.3275000000003,
+  "press_lo_um": -119.58415029735086,
+  "press_up_um": -119.58415029735086,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "D#3": {
+  "lips": "ff",
+  "pm_pa": 3497.7051666666666,
+  "press_lo_um": 500.0,
+  "press_up_um": 500.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "E3": {
+  "lips": "mf",
+  "pm_pa": 3563.082833333334,
+  "press_lo_um": 114.975,
+  "press_up_um": 114.975,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "F3": {
+  "lips": "mf",
+  "pm_pa": 3628.4605,
+  "press_lo_um": -235.3300662364698,
+  "press_up_um": -235.3300662364698,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "F#3": {
+  "lips": "ff",
+  "pm_pa": 3932.4666500000003,
+  "press_lo_um": 0.0,
+  "press_up_um": 0.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "G3": {
+  "lips": "ff",
+  "pm_pa": 4236.4728000000005,
+  "press_lo_um": 0.0,
+  "press_up_um": 0.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "G#3": {
+  "lips": "ff",
+  "pm_pa": 4540.47895,
+  "press_lo_um": 98.55,
+  "press_up_um": 98.55,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "A3": {
+  "lips": "mf",
+  "pm_pa": 5503.577297855,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "A#3": {
+  "lips": "mf",
+  "pm_pa": 5148.49125,
+  "press_lo_um": -100.07035309056134,
+  "press_up_um": -100.07035309056134,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "B3": {
+  "lips": "mf",
+  "pm_pa": 5344.62425,
+  "press_lo_um": -35.65683537191512,
+  "press_up_um": -35.65683537191512,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "C4": {
+  "lips": "mf",
+  "pm_pa": 5540.757250000001,
+  "press_lo_um": -105.3998380841009,
+  "press_up_um": -105.3998380841009,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "C#4": {
+  "lips": "mf",
+  "pm_pa": 6594.752615550893,
+  "press_lo_um": 0.0,
+  "press_up_um": 0.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "D4": {
+  "lips": "mf",
+  "pm_pa": 5933.02325,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "D#4": {
+  "lips": "mf",
+  "pm_pa": 5965.712083333334,
+  "press_lo_um": -94.6043766122098,
+  "press_up_um": -94.6043766122098,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "E4": {
+  "lips": "mf",
+  "pm_pa": 6898.161054166666,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "F4": {
+  "lips": "mf",
+  "pm_pa": 6031.08975,
+  "press_lo_um": 0.0,
+  "press_up_um": 0.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "F#4": {
+  "lips": "mf",
+  "pm_pa": 5923.2166,
+  "press_lo_um": -300.0,
+  "press_up_um": -300.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "G#4": {
+  "lips": "mf",
+  "pm_pa": 5707.470300000001,
+  "press_lo_um": -56.99725794530673,
+  "press_up_um": -56.99725794530673,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "A#4": {
+  "lips": "mf",
+  "pm_pa": 6315.482599999999,
+  "press_lo_um": -300.0,
+  "press_up_um": -300.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "B4": {
+  "lips": "mf",
+  "pm_pa": 6075.900779866789,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "C5": {
+  "lips": "mf",
+  "pm_pa": 6023.022658871229,
+  "press_lo_um": 0.0,
+  "press_up_um": 0.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ },
+ "C#5": {
+  "lips": "mf",
+  "pm_pa": 6027.689568451912,
+  "press_lo_um": 49.60000000000001,
+  "press_up_um": 49.60000000000001,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null
+ }
+}

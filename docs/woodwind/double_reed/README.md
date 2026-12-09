@@ -115,8 +115,10 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   ear. The reed work resumes from [BASSOON_SOURCE_EDGE_HANDOFF.md](../BASSOON_SOURCE_EDGE_HANDOFF.md).
 - **The crackle is numerical (2026-12-09 late, B-168, B-169):** the user's "pop rocks" (~10 random clicks a
   second) is the deep reed's contact unresolved at the tube's step; the reed at dt / 2 converges it to TinySOL's
-  level. **Every deep-reed run so far carries it.** The fix (the reed's substeps) is the user's call. It is not
-  the band excess above 1.4 kHz, which stays open.
+  level. **Every deep-reed run before it carries it.** The fix (`ShellReed.substeps` 2) was adopted the same night
+  and heard: "much cleaner, that seemed to work". It is not the band excess above 1.4 kHz, which stays open.
+  On the substepped reed the tuning was rechecked and re-trimmed (B-170): **28 / 41 pass, B♭1-C#4 26 / 28** (2
+  close), the slurs' click +10 dB re the note (Philharmonia +6.6, the old reed +16); renders await the ear.
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg

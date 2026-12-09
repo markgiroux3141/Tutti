@@ -263,6 +263,11 @@ the way the oboe ended up being built, with the oboe's lessons applied from the 
   provisional bore's inharmonicity is the limit. Behind `main_bassoon(tuned=True)` (config/woodwind/bassoon_tuned.json,
   `design: optimized`), off. The fingers move while the reed plays (moving chimneys, `bassoon_perform.py`); slurs
   30 / 30 whole, glides as Philharmonia's, clicks ~9 dB over. Listening files in tuning/listen/ await the ear.
+- 2026-12-09 (late), **the crackle and the retune** (LEDGER B-168 to B-170). The user's "pop rocks" (~10 random clicks
+  a second) was the deep reed's contact unresolved at 96 kHz; `ShellReed.substeps` 2 (the reed at dt / 2) is the
+  default, heard "much cleaner". The tuning rechecked and re-trimmed on it: **28 / 41 pass, 3 close, 6 off, 4 no
+  note; B♭1-C#4 26 / 28 (C3 +21, A3 -20)**, robust 22; slurs' click median +10 dB (Philharmonia +6.6, the old
+  reed +16). The listening files re-rendered on it; the switch stays off until the ear.
 
 ## What the oboe taught, and what it means here
 

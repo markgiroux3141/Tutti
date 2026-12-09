@@ -115,8 +115,9 @@ against 6), and it is already in the mouthpiece pressure. Every fizz measure bef
 levels, so it couldn't tell a brighter steady tone from crackle. **Answered (B-169): numerical.** The contact
 is unresolved at the tube's 96 kHz step; the reed stepped at dt / 2 converges it to TinySOL's level (B2 / D3 / G3
 -11 / -8 / -2 -> -25 / -22 / -19 dB), pitch and level held. The crackle is the user's "pop rocks", not the band
-excess: the bands move 1-3 dB. The fix (the reed's substeps) is the user's call; the A / B is in
-`tuning/listen/crackle/ab/`. The band excess above 1.4 kHz stays open as above.
+excess: the bands move 1-3 dB. The fix (`ShellReed.substeps` 2) is adopted (the user: "much cleaner"); the
+A / B is in `tuning/listen/crackle/ab/`, the tuning rechecked on it (B-170). The band excess above 1.4 kHz stays
+open as above; the pp's dynamic range on the substepped reed is not yet rechecked.
 
 ### A2. Is the human pp a state of *this* reed at all?
 

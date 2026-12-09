@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / "scripts/woodwind"))
 import numpy as np  # noqa: E402
 
 OUT = ROOT / "reports/woodwind/bassoon/tuning/slurs"
-TUNED = ROOT / "reports/woodwind/bassoon/tuning/t5_tuned.json"
+TUNED = ROOT / "config/woodwind/bassoon_tuned.json"  # the tuned instrument (spec, embouchure)
 FIRST_S, NOTE_S, LAST_S = 0.8, 0.6, 0.8  # the first note (its attack), each next, the last held
 
 PHRASES = {

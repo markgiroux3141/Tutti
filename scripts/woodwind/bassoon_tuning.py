@@ -840,7 +840,7 @@ def bar_table(rows: list[dict], doc: dict, name: str) -> dict:
     return out
 
 
-def save_config(name: str = "t5_tuned") -> dict:
+def save_config(name: str = "t5_tuned", bar_name: str = "t5_bar") -> dict:
     """config/woodwind/bassoon_tuned.json (bassoon_tuned.CONFIG) from the merged tuning: the spec,
     the embouchure table with its sources, the bar's answer and Petersen's rms on the tuned tube.
     A switch, off by default (main_bassoon(tuned=True)); nothing is adopted without the ear."""
@@ -853,8 +853,8 @@ def save_config(name: str = "t5_tuned") -> dict:
     r_pet, _ = bt.petersen_resid(bt.body_from_spec(spec), spec)
     r0, _ = bt.petersen_resid(bt.body_from_spec({}), {})
     bar = {}
-    if (OUT / "t5_bar.json").exists():
-        bar = json.loads((OUT / "t5_bar.json").read_text(encoding="utf-8"))["summary"]
+    if (OUT / f"{bar_name}.json").exists():
+        bar = json.loads((OUT / f"{bar_name}.json").read_text(encoding="utf-8"))["summary"]
     out = {
         "source": "design: optimized (played pitch at ff on the deep shell reed with the closed "
         "chimneys, Bn1's ff breath; the maker's loop on the Petersen fit's bocal, reed seat and "
@@ -887,7 +887,10 @@ def _rms(cs) -> float | None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["pin", "pumps", "baseline", "summary", "fit1", "fit2", "trim",
-                                    "check", "recheck", "config"])  # fmt: skip
+                                    "check", "recheck", "merge", "config"])  # fmt: skip
+    ap.add_argument("--tuned", default="t5_tuned",
+                    help="recheck / merge / config: the tuned instrument's json")  # fmt: skip
+    ap.add_argument("--bar", default="t5_bar", help="config: the bar's json")
     ap.add_argument("--passes", nargs="+", default=["t4_trim"], help="check: the trim passes")
     ap.add_argument("--specs", nargs="+", default=["t3_best"], help="check: each pass's spec")
     ap.add_argument("--spec", default="t2_best", help="fit2: the tube to start from ({spec}.json)")
@@ -917,7 +920,12 @@ def main() -> None:
         fit_rounds(a.notes or list(bn.FIRST_REGISTER), a.start, a.tiers, a.rounds, a.jobs,
                    a.name if a.name != "t1_baseline" else "t2_fit")  # fmt: skip
     elif a.cmd == "config":
-        save_config()
+        save_config(a.tuned, a.bar)
+    elif a.cmd == "merge":
+        # after the reed's substeps: python bassoon_tuning.py merge --passes t6_recheck_pass
+        #   t6_retrim t6_retrim2a t6_retrim2b --specs t5_tuned t5_tuned t5_tuned t4_pass2_spec
+        #   --tuned t6_tuned
+        merge(a.passes, a.specs, a.tuned)
     elif a.cmd == "check":
         # T5: python bassoon_tuning.py check --passes t4_trim t4_trim2 --specs t3_best t4_pass2_spec
         doc = merge(a.passes, a.specs, "t5_tuned")
@@ -927,7 +935,7 @@ def main() -> None:
     elif a.cmd == "recheck":
         # the saved tuned instrument (t5_tuned.json) replayed on today's reed, e.g. after the
         # reed's substeps (LEDGER B-169): python bassoon_tuning.py recheck --name t5_bar_sub2
-        doc = json.loads((OUT / "t5_tuned.json").read_text(encoding="utf-8"))
+        doc = json.loads((OUT / f"{a.tuned}.json").read_text(encoding="utf-8"))
         with (OUT / "logs" / f"{a.name}.log").open("w", encoding="utf-8") as log:
             rows = run_jobs(check_jobs(doc), a.jobs, log)
         bar_table(rows, doc, a.name)

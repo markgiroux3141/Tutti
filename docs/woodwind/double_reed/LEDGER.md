@@ -3955,9 +3955,26 @@ marked *(proposed)* are the reader's, not the record's.
   - Cost: dt / 2 ~220 s, dt / 4 ~310 s a 1.5 s note (dt 110-125 s).
 - verdict: verified (three notes): **the crackle is numerical: the deep reed's contact unresolved at the tube's 96 kHz step.** It converges away by dt / 2 to about TinySOL's level, and a stiffer penalty makes it worse (the method diverges toward rigid contact). Every shell-reed run so far carries it.
 - why: the contact is a penalty solved within Newmark's step; at the tube's step the active set flips on ~1 step in 5, and each flip moves the blades within one step (the area and the pumped flow jump).
-- retry only if: n/a. **The fix, the user's call the same night ("we can step the reed twice per tube step"):** `ShellReed.substeps`, 2 by default in `bassoon_shell_play.build` (`DT_SUB`); 2-2.5 x the cost. It changes every deep-reed render from here on. Then re-check the tuning (B2 moved 13 c) and the pp.
+- retry only if: n/a. **The fix, the user's call the same night ("we can step the reed twice per tube step"):** `ShellReed.substeps`, 2 by default in `bassoon_shell_play.build` (`DT_SUB`); 2-2.5 x the cost. It changes every deep-reed render from here on. Then re-check the tuning (B2 moved 13 c) and the pp. **Heard (2026-12-09, `scale_tuned_chunk1.wav` against the old reed's):** "much cleaner, that seemed to work".
 - invalidated later?: no
 - links: [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) "Aside"; `tuning/listen/crackle/ab/`; B-068
+
+### B-170 The tuning on the substepped reed (the recheck and re-trim)
+- date: 2026-12-09 (late)   instrument: bassoon
+- hypothesis: the crackle's fix (B-169) changes the reed's numerics, not its physics, so the T5 tuning carries over; notes near an edge may move.
+- family: measure/tool (tuning); the reed (contact numerics)
+- depth: shell reed (ff, chimneys on, the tuned tube, `ShellReed.substeps` 2)
+- method: `bassoon_tuning.py recheck` (T5's embouchures replayed: base, x0.95 / x1.05 breath, mf, replica) -> `t5_bar_sub2`; T4's trim on the losing and off notes (`t6_retrim`, `t6_retrim2a` the other lips, `t6_retrim2b` alternates); `merge` -> `t6_tuned.json`; `recheck` -> `t6_bar`; `config`; the listening files re-rendered (`bassoon_listen.py scale --chunk 1`, `arpeggio`, `bassoon_slurs.py run`).
+- result:
+  - **The recheck: 25 pass, 2 close, robust 21 (T5 30 / 2 / 23).** Notes that kept their state held within ~5 c (B2 +1 -> 0, D2 -4 -> -8); 8 lost the state whole (B♭1, A#2, C#4, D4, E4, F4, C5, C#5).
+  - **After the re-trim: 28 pass, 3 close, 6 off, 4 no note, robust 22, rms 27.3 c over 37 whole notes (T5 32.0).** B♭1-C#4 26 / 28 pass, 2 close (C3 +21, A3 -20.2); C#4 back at -16 c only on the other lips (ff, +325 um, 6.6 kPa); C#5 (T5's alternate +12) has no note now, not re-trimmed. The replica tube with the same embouchure passes 10.
+  - **Slurs (15 transitions each): glide median 47 ms (Philharmonia 55), the click median +10.4 dB chimneys on / +11.6 off (T7 +16.2 / +14.9; Philharmonia +6.6)**; 15 / 15 whole; E3 -> D3 lands -45 c (T7 +15).
+  - The arpeggio's middle (C3-C4-C3) whole and clean (T7's warble on G3 gone); C2 / G2 squeak: on E3's phrase reed C2 has no whole press, G2 -86 c.
+- verdict: verified (the bar replayed on all 41 notes): **the tuning survives the fix but for whole-state flips on notes near an edge**; a third of T7's excess click over Philharmonia was the crackle.
+- why: the substeps change the reed's motion near the contact, so notes whose state sat near an edge in T4 (non-robust, or upper notes on the provisional bore) flip; held states move a few cents.
+- retry only if: n/a (the switch stays off until the user's ear).
+- invalidated later?: no
+- links: [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) "T9"; B-163 to B-169
 
 ---
 

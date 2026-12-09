@@ -35,7 +35,7 @@ import numpy as np  # noqa: E402
 
 TUNING = ROOT / "reports/woodwind/bassoon/tuning"
 LISTEN = TUNING / "listen"
-TUNED = TUNING / "t5_tuned.json"
+TUNED = ROOT / "config/woodwind/bassoon_tuned.json"  # the tuned instrument (spec, embouchure)
 SCALE_CHUNK = 6
 NOTE_S, FIRST_S, GAP_S = 0.6, 0.8, 0.06
 ARPEGGIO = ["C2", "G2", "C3", "E3", "G3", "C4", "G3", "E3", "C3", "G2", "C2"]

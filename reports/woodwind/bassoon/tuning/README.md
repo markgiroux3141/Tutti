@@ -179,28 +179,70 @@ bit for bit the dt / 2 runs above; tested (`test_substeps_are_the_reed_at_a_fine
 cache is keyed on it. `listen/scale_tuned_chunk1.wav` is the tuned scale on it,
 `listen/scale_tuned_chunk1_dt1.wav` the same as first heard: the crackle per note, median -5 -> -16 dB,
 G2-C4 at -16..-34 (TinySOL ~-21). The embouchure was trimmed on the old reed, so some notes moved (C#4, E4,
-F4 lost their note, D#4 found one, B2 warbles): `t5_bar_sub2` rechecks the bar, then a re-trim.
+F4 lost their note, D#4 found one, B2 warbles): `t5_bar_sub2` rechecks the bar, then a re-trim (T9).
+
+## T9. The tuning on the substepped reed (`t5_bar_sub2`, `t6_*`, `t6_bar`; LEDGER B-170)
+
+The T5 embouchures replayed on the reed at dt / 2 (`bassoon_tuning.py recheck --tuned t5_tuned --name
+t5_bar_sub2`): **25 pass, 2 close, robust 21** (T5 30 / 2 / 23). Where a note kept its state its pitch held
+within ~5 c; the losses were whole states: B♭1, A#2, C#4, D4, E4, F4, C5, C#5 lost their note (8). Re-trimmed
+(T4's trim on the losing and off notes, `t6_retrim*.json`, `*_table.json`):
+
+- pass 1 (T4's grid): B♭1 +8 and A#2 -19 back; C#4 -26 close, C5 +35 close, D4-B4 off;
+- pass 2a (the other lips, `t6_flip_embs.json`): C#4 -16 (the ff lips pressed +325 um, breath 6.6 kPa);
+- pass 2b (the whisper / alternate fingerings): nothing new.
+
+`merge` takes each note's best whole play over T5 and the passes (`t6_tuned.json`), `recheck` checks it
+(`t6_bar.txt`, `.json`), `config` writes it (`config/woodwind/bassoon_tuned.json`, still behind the switch).
+
+| | pass (±20 c) | close (±35 c) | off | no note | robust |
+|---|---|---|---|---|---|
+| B♭1-C#4 (28) | 26 | 2 (C3 +21, A3 -20.2) | 0 | 0 | 18 |
+| D4-D5 (13) | 2 (D#4, G#4) | 1 (C5 +35) | 6 (D4 -49, E4 -75, F4 -47, F#4 -52, A#4 -74, B4 -73) | 4 (G4, A4, C#5, D5) | 4 |
+| **all 41** | **28** | **3** | **6** | **4** | **22** |
+| replica, same embouchure | 10 | 2 | 18 | 11 | |
+
+- rms over the 37 whole notes 27.3 c (T5 32.0 c), the upper notes still carrying it.
+- A3 is close by 0.2 c (T5 -19). C#5's alternate passed in T5 (+12) and has no note now; not re-trimmed.
+- Not robust (±5 % breath moves the state past 10 c): B♭1, C2, D2, A2, A#2, B2, C3, F3, A3, B3 below D4.
+- The listening files re-rendered on this reed (T8): the per-note scale, both slur sets, both arpeggios.
+- **Slurs on the new reed** (`slurs/t7_slurs.json`, recalibrated `slurs/press_cal.json`):
+
+| | whole | glide median (p10-p90) | click median (p90, max) | arrival median | |c| > 20 |
+|---|---|---|---|---|---|
+| chimneys on | 15 / 15 | 47 ms (37-64) | +10.4 dB (+22.6, +28.7) | 25 ms | 3 |
+| chimneys off | 15 / 15 | 47 ms (40-64) | +11.6 dB (+18.3, +32.7) | 25 ms | 3 |
+| T7, the old reed, chimneys on | 15 / 15 | 50 ms (40-83) | +16.2 dB (+23.7, +31.0) | 35 ms | 2 |
+| Philharmonia | | 55 ms (30-95) | +6.6 dB (+17, +28) | | |
+
+  The changes click ~4-5 dB over Philharmonia now (T7 ~9): part of T7's click was the crackle. Off by more
+  than 20 c: E3 -> D3 -45 c (D3's press on E3's reed; T7 +15), C#2 -> D2 -22, D3 -> D2 +31 (both as T7).
+  D3 -> E3 clicks +29 / +33 dB, the highest; F3 -> G3 still glides 210 ms through a 0.3 s warble.
 
 ## T8. For the ear (`listen/`)
 
 All at -20 LUFS (`common.finish`, each with a `_plate` version), screened by describe.py (`*_screen.txt`;
-it reads every note below G2 as "below", TinySOL's too: TOOLS.md).
+it reads every note below G2 as "below", TinySOL's too: TOOLS.md). **All re-rendered on the substepped reed
+(T9)**; the old reed's renders are deleted (the six-note phrases with them: their finding is below, its
+calibrations kept in `press_cal_{tuned,replica}.json`).
 
 | file | what |
 |---|---|
-| `scale_tuned_chunk1.wav` | **the tuned instrument as the bar measured it**: B♭1-D5, each note on its own reed with its T5 embouchure, 0.8 s |
+| `scale_tuned_chunk1.wav` | **the tuned instrument as the bar measured it**: B♭1-D5, each note on its own reed with its T9 embouchure, 0.8 s |
 | `scale_replica_chunk1.wav` | the same on the Petersen tube with T1's embouchure (today's instrument) |
 | `scale_tinysol.wav` | TinySOL's ff notes, 0.6 s |
-| `scale_tuned.wav`, `scale_replica.wav` | the scale tongued in phrases of six on one reed each, with moving fingers |
 | `arpeggio_{chim,nochim}.wav` | C2-C4-C2 slurred on the tuned tube |
 | `slur_*_{chim,nochim}.wav` | T7's phrases |
-| `crackle/` | the fizz split (see the aside above) |
+| `crackle/` | the fizz split, TinySOL's side (`<note>_tinysol`); `ab/` the reed at dt / 2 and dt / 4 |
 
-- **A phrase's one reed loses the lips' force notes.** In the six-note phrases each reed is built for the
-  firmest lips and each note's press calibrated on it (`press_cal_tuned.json`): on C3's reed D#3 reaches only
+- **A phrase's one reed loses the lips' force notes** (the old reed's six-note phrases, deleted). Each reed is
+  built for the firmest lips and each note's press calibrated on it (`press_cal_tuned.json`): on C3's reed D#3 reaches only
   -134 c, B2 -74; on E3's F3 -88, G#3 -72; on D4's B3 -149. The lips' force is built into the deep reed, so it
   can't change from note to note in a phrase as a player's does, and T4 tuned D#3, F3, A2, A3 with it. A
   runtime lip force (not only a press) is what phrases need.
-- `scale_tuned_chunk1`'s screen: G2-C#4 mostly "note"; F3 in-between (non-robust in T5), A3 / D4 an onset
-  squeak, A#3 a warble; D#4-D5 warble or unpitched, as the bar.
-- The arpeggios: whole but for a warble on G3 (0.28 s) and a slow G2 (0.16 s); chimneys on and off alike.
+- `scale_tuned_chunk1`'s screen (T9): G2-F4 mostly "note" (describe's ±50 c window passes E4 / F4); G#2 / A2
+  in-between, F3 in-between (non-robust), B2 a warble, E3 / A3 / G#4 / C5 an onset squeak, D4 / F#4 a warble;
+  G4 "below", A4-B4 and C#5-D5 unpitched, as the bar.
+- The arpeggios (T9): C3-C4-C3 whole and clean (the old reed's warble on G3 and split E3s gone); C2 and G2 squeak
+  at both ends, chimneys on and off: the phrase's reed is built for E3's lips, and on it C2 has no whole press
+  (-228..-1823 um tried) and G2's best is -86 c (`press_cal_arpeggio.json`; the finding above).
