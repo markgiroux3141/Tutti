@@ -1,0 +1,42 @@
+ricochet_probe Helmholtz 0.0 of 16 notes
+bow-change dip (dB, quartiles) [-7.05 -3.91 -3.01]
+settled within 90 ms 0.0 within 10 ms 0.0
+1:R 1:M 1:M 1:R 1:R 1:M 1:R 1:R 1:R 1:M 1:R 1:R 1:R 1:M 1:R 1:R
+notes: 50D:raucous 52D:multiple 53D:multiple 55D:raucous 57A:raucous 55D:multiple 53D:raucous 52D:raucous 50D:raucous 52D:multiple 53D:raucous 55D:raucous 57A:raucous 55D:multiple 53D:raucous 52D:raucous
+sound: rough frames 0.596, floor median -19.7 dB (quartiles -26.5 / -15.6, 16 notes)
+throw at 0.400 s: peak 2.999 N (cap (0.15, 3.0)), bounce 11.1 Hz
+  notes    0.000 0.250 0.500 0.750
+  landings 0.000 0.197 0.388 0.574 0.756 0.933
+    bounce peak  2.99 N  v 0.195 m/s  x 114 mm  F_max(open) 3.99 N
+    bounce peak  2.90 N  v 0.226 m/s  x 74 mm  F_max(open) 7.14 N
+    bounce peak  2.82 N  v 0.190 m/s  x 74 mm  F_max(open) 6.01 N
+    bounce peak  2.73 N  v 0.208 m/s  x 72 mm  F_max(open) 6.75 N
+    bounce peak  2.66 N  v 0.230 m/s  x 72 mm  F_max(open) 7.41 N
+    bounce peak  2.58 N  v 0.210 m/s  x 71 mm  F_max(open) 6.83 N
+throw at 1.400 s: peak 2.999 N (cap (0.15, 3.0)), bounce 11.7 Hz
+  notes    0.000 0.250 0.500 0.750
+  landings 0.000 0.186 0.367 0.543 0.714 0.881
+    bounce peak  3.00 N  v 0.201 m/s  x 72 mm  F_max(open) 5.47 N
+    bounce peak  2.90 N  v 0.236 m/s  x 72 mm  F_max(open) 6.38 N
+    bounce peak  2.82 N  v 0.173 m/s  x 73 mm  F_max(open) 5.52 N
+    bounce peak  2.73 N  v 0.206 m/s  x 71 mm  F_max(open) 6.77 N
+    bounce peak  2.65 N  v 0.204 m/s  x 70 mm  F_max(open) 6.73 N
+    bounce peak  2.56 N  v 0.228 m/s  x 68 mm  F_max(open) 7.81 N
+throw at 2.400 s: peak 2.999 N (cap (0.15, 3.0)), bounce 11.5 Hz
+  notes    0.000 0.250 0.500 0.750
+  landings 0.000 0.189 0.374 0.553 0.728 0.898
+    bounce peak  2.99 N  v 0.233 m/s  x 66 mm  F_max(open) 8.14 N
+    bounce peak  2.90 N  v 0.213 m/s  x 70 mm  F_max(open) 7.13 N
+    bounce peak  2.81 N  v 0.250 m/s  x 71 mm  F_max(open) 8.21 N
+    bounce peak  2.72 N  v 0.191 m/s  x 72 mm  F_max(open) 6.14 N
+    bounce peak  2.64 N  v 0.205 m/s  x 73 mm  F_max(open) 6.54 N
+    bounce peak  2.57 N  v 0.217 m/s  x 71 mm  F_max(open) 7.14 N
+throw at 3.400 s: peak 2.999 N (cap (0.15, 3.0)), bounce 11.7 Hz
+  notes    0.000 0.250 0.500 0.750
+  landings 0.000 0.186 0.367 0.543 0.714 0.881
+    bounce peak  3.00 N  v 0.209 m/s  x 70 mm  F_max(open) 5.79 N
+    bounce peak  2.90 N  v 0.200 m/s  x 74 mm  F_max(open) 5.31 N
+    bounce peak  2.82 N  v 0.222 m/s  x 73 mm  F_max(open) 7.06 N
+    bounce peak  2.73 N  v 0.206 m/s  x 75 mm  F_max(open) 6.42 N
+    bounce peak  2.65 N  v 0.202 m/s  x 77 mm  F_max(open) 6.13 N
+    bounce peak  2.56 N  v 0.210 m/s  x 76 mm  F_max(open) 6.40 N

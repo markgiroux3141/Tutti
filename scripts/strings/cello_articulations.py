@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import dataclasses
 import json
 import sys
 import traceback
@@ -65,6 +66,33 @@ def phrase(flags: str = "", pairs: bool = True, vel: float = MF, beats: float = 
         ],
         vel=vel,
     )
+
+
+# a lyrical line (the vibrato takes): long notes, eighths in passagework, an A3 held
+LYRICAL = [
+    ("D3", 2.0, 0),
+    ("F#3", 1.0, 1),
+    ("A3", 1.0, 2),
+    ("D4", 3.0, 3),
+    ("C#4", 0.5, 4),
+    ("B3", 0.5, 4),
+    ("A3", 2.0, 5),
+    ("G3", 1.0, 6),
+    ("F#3", 1.0, 7),
+    ("A2", 0.5, 8),
+    ("B2", 0.5, 8),
+    ("C#3", 0.5, 8),
+    ("D3", 0.5, 8),
+    ("E3", 0.5, 9),
+    ("F#3", 0.5, 9),
+    ("G3", 0.5, 9),
+    ("A3", 0.5, 9),
+    ("D3", 4.0, 10),
+]
+
+
+def lyrical(flags: str = ""):
+    return piece([(n, b, st, flags) for n, b, st in LYRICAL], 66.0, 0.5)
 
 
 def each(names, beats, flags, vel=MF, tempo=84.0, slur=1):
@@ -162,9 +190,9 @@ def takes() -> dict:
         ),
         "ricochet": (
             each(
-                ["D3", "E3", "F3", "G3", "A3", "G3", "F3", "E3"] * 2, 0.25, "ric", tempo=60, slur=4
+                ["D3", "E3", "F3", "G3", "A3", "G3", "F3", "E3"] * 2, 0.25, "ric", tempo=120, slur=4
             ),  # fmt: skip
-            "ricochet: four notes a throw at 4 a beat",
+            "ricochet: four notes a throw, 8 a second (120 bpm)",
             {},
         ),
         "pizz": (
@@ -505,6 +533,8 @@ COLOUR_NOTES = {
     "tasto": ([36, 39, 42, 46, 51, 53, 57, 63], "piano", "arco-sul-tasto"),
     "ponticello": ([36, 42, 43, 47, 48, 52, 55], "fortissimo", "arco-sul-ponticello"),
     "flautando": ([36, 39, 42, 46, 51, 53, 57, 63], "piano", None),
+    # col legno tratto: his phrase's pitches (``cello.simulate(tratto=True)``)
+    "tratto": ([36, 39, 42, 45, 48, 51, 55, 57], "mezzo-forte", "arco-col-legno-tratto"),
 }
 # trills: his readable trills (``reference``: notes as named, the interval by kind), 1 s at mp
 TRILLS = [("C#2", 2), ("D#3", 2), ("D#4", 2), ("F#2", 2), ("F#4", 2), ("G2", 2), ("G4", 2),
@@ -606,8 +636,16 @@ def _note_run(job: tuple) -> dict:
 
     importlib.reload(player)  # pool workers keep module state
     saved = dict(ce.PROFILE)
+    saved_finger = ce.FINGER
+    saved_tratto = (ce.TRATTO_WOOD, ce.TRATTO_HAIR)
     for kv in settings:  # NAME=VALUE: a cello.PROFILE entry or a player constant for the job
         k, v = kv.split("=")
+        if k == "FINGER":  # the stop, (k N/m, r kg/s): cello.set_finger
+            ce.set_finger(**dict(zip(("k_n_m", "r_n_s_m"), ast.literal_eval(v), strict=True)))
+            continue
+        if k in ("TRATTO_WOOD", "TRATTO_HAIR"):  # col legno tratto's friction
+            setattr(ce, k, ast.literal_eval(v))
+            continue
         ce.PROFILE[k] = ast.literal_eval(v)  # a number, or a tuple (a map)
     try:
         m = score.midi(note) if isinstance(note, str) else int(note)
@@ -630,12 +668,12 @@ def _note_run(job: tuple) -> dict:
             events = [Event(t0, m, True, vel), Event(t1, m, False)]
             if kind == "tremolo":
                 kw["tremolo"] = [(t0, t1, None)]
-            elif kind in COLOUR_NOTES:
+            elif kind in COLOUR_NOTES and kind != "tratto":
                 kw["articulations"] = [(t0, t1, kind)]
             elif kind.startswith("trill"):
                 kw["trills"] = [(t0, t1, m + int(kind[-1]), None)]
         ctl, plan = ce.perform_plan(events, t1 + 0.5, seed=seed, **kw)
-        out = ce.simulate(ctl)
+        out = ce.simulate(ctl, tratto=kind == "tratto")
         x = out["radiated"]
         p = plan.notes[0][2]
         res = {"kind": kind, "note": note, "midi": m, "dynamic": dyn, "seed": seed, "set": settings}
@@ -690,6 +728,8 @@ def _note_run(job: tuple) -> dict:
             res["stroke_helmholtz_share"] = round(float(np.mean([q == "helmholtz" for q in c])), 3)
         return res
     finally:
+        ce.FINGER = saved_finger
+        ce.TRATTO_WOOD, ce.TRATTO_HAIR = saved_tratto
         ce.PROFILE.clear()
         ce.PROFILE.update(saved)
 
@@ -1034,34 +1074,126 @@ def listen_takes() -> dict:
             [
                 (
                     "model_lyrical",
-                    piece(
-                        [
-                            ("D3", 2.0, 0, ""),
-                            ("F#3", 1.0, 1, ""),
-                            ("A3", 1.0, 2, ""),
-                            ("D4", 3.0, 3, ""),
-                            ("C#4", 0.5, 4, ""),
-                            ("B3", 0.5, 4, ""),
-                            ("A3", 2.0, 5, ""),
-                            ("G3", 1.0, 6, ""),
-                            ("F#3", 1.0, 7, ""),
-                            ("A2", 0.5, 8, ""),
-                            ("B2", 0.5, 8, ""),
-                            ("C#3", 0.5, 8, ""),
-                            ("D3", 0.5, 8, ""),
-                            ("E3", 0.5, 9, ""),
-                            ("F#3", 0.5, 9, ""),
-                            ("G3", 0.5, 9, ""),
-                            ("A3", 0.5, 9, ""),
-                            ("D3", 4.0, 10, ""),
-                        ],
-                        66.0,
-                        0.5,
-                    ),
+                    lyrical(),
                     "long notes, eighths in passagework, an A3 held (stopped on the D)",
                 ),
             ],
             [],
+        ),
+        # bariolage (``sul:A`` on the open A, ``sul:D`` on the moving voice under it): sixteenths in
+        # slurs of four, the bow rocking between the strings
+        "bariolage": (
+            [
+                (
+                    "model_bariolage",
+                    piece(
+                        [
+                            (n, 0.25, k // 4, "sul:A" if n == "A3" else "sul:D")
+                            for k, n in enumerate(
+                                ["E3", "A3", "F3", "A3", "G3", "A3", "F3", "A3"] * 2
+                                + ["D3", "A3", "E3", "A3", "F3", "A3", "E3", "A3"] * 2
+                            )
+                        ]
+                        + [("A3", 2.0, 99, "sul:A")],
+                        96.0,
+                        0.5,
+                    ),
+                    "the open A against a line on the D string",
+                ),
+            ],
+            [],
+        ),
+        # pizzicato tremolo (``z trem``: plucked again by two fingers in turn) and glissando (``z
+        # gliss``: plucked once, the finger sliding on; CELLO_PLAN.md "Pizzicato tremolo and
+        # glissando"); no cello recording of either
+        "pizz_more": (
+            [
+                (
+                    "model_pizz_tremolo",
+                    each(["G2", "D3", "A3", "D3", "G2"], 2.0, "z trem", vel=0.6, tempo=72),
+                    "pizzicato tremolo, two beats a note (9.3 plucks a second)",
+                ),
+                (
+                    "model_pizz_gliss",
+                    piece(
+                        [
+                            (n, 2.0, k, "z gliss" if k % 2 == 0 else "z")
+                            for k, n in enumerate(["D3", "A3", "F3", "D4", "C4", "G3"])
+                        ],
+                        72.0,
+                        0.6,
+                    ),
+                    "pizzicato glissando: each pair plucked once",
+                ),
+            ],
+            [],
+        ),
+        # the notated glissando (``gliss``: the next note reached by the expressive slide;
+        # CELLO_PLAN.md "The notated glissando"): leaps of a third to an octave, two notes a bow
+        "gliss": (
+            [
+                (
+                    f"model_{tag}",
+                    piece(
+                        [
+                            (n, 2.0, k // 2, flag if k % 2 == 0 else "")
+                            for k, n in enumerate(
+                                ["D3", "A3", "F3", "D4", "C4", "G3", "E3", "C3", "A2", "E3"]
+                            )
+                        ],
+                        72.0,
+                        0.5,
+                    ),
+                    what,
+                )
+                for tag, flag, what in (
+                    ("gliss", "gliss", "each bow's two notes joined by a glissando"),
+                    ("plain", "", "the same, no glissando"),
+                )
+            ],
+            [("arco-glissando", "C2", "mezzo-forte")],
+        ),
+        # the mute put on and taken off in the rests (``sord``; CELLO_PLAN.md "The mute mid-piece"):
+        # the phrase's first half open, a bar's rest, con sordino, a bar's rest, open again
+        "mute_midpiece": (
+            [
+                (
+                    "model_mute_midpiece",
+                    piece(
+                        [(n, 1.0, k // 2, "") for k, n in enumerate(PHRASE[:8])]
+                        + [("r", 4.0, 90, "")]
+                        + [(n, 1.0, 100 + k // 2, "sord") for k, n in enumerate(PHRASE[:8])]
+                        + [("r", 4.0, 190, "")]
+                        + [(n, 1.0, 200 + k // 2, "") for k, n in enumerate(PHRASE[:8])],
+                        84.0,
+                        0.5,
+                    ),
+                    "open, con sord. after a bar's rest, senza sord. after another",
+                ),
+            ],
+            [("con-sord", "C2", "piano")],
+        ),
+        # the score's vibrato marks (``mvib`` / ``nvib``; CELLO_PLAN.md "Vibrato marks"): one note
+        # plain, molto, non, then the lyrical phrase all molto and all non; his marked phrases
+        "vibrato_marks": (
+            [
+                (
+                    "model_marks_compare",
+                    piece(
+                        [
+                            (n, 3.0, 3 * j + k, f)
+                            for j, n in enumerate(("D4", "F3"))
+                            for k, f in enumerate(("", "mvib", "nvib"))
+                        ],
+                        66.0,
+                        0.5,
+                    ),
+                    "D4 then F3, each plain, molto vibrato, non vibrato",
+                ),
+                ("model_lyrical_molto", lyrical("mvib"), "the lyrical phrase, molto vibrato"),
+                ("model_lyrical_non", lyrical("nvib"), "the lyrical phrase, non vibrato"),
+            ],
+            [("molto-vibrato", "C2", "forte"), ("non-vibrato", "C2", "forte")],
         ),
         "pizz": (
             [
@@ -1140,19 +1272,38 @@ def listen_takes() -> dict:
                     each(PHRASE * 2, 0.25, "spicc", tempo=96),
                     "sautille: sixteenths at 96 bpm (6.4 a second)",
                 ),
+            ],
+            [("arco-spiccato", n, "mezzo-forte") for n in ("C2", "D3", "A3", "A4")],
+        ),
+        # ricochet at 8 a second (the violin's take's rate; Guettler & Askenfelt's ~10): at 4 a
+        # second (sessions 8-9) the free bounce can't fly so long (the throw at its 3 N cap, 7
+        # landings against 4 notes, notes without a contact). Neither set records a cello's.
+        "ricochet": (
+            [
                 (
                     "model_ricochet",
                     each(
                         ["D3", "E3", "F3", "G3", "A3", "G3", "F3", "E3"] * 2,
                         0.25,
                         "ric",
-                        tempo=60,
+                        tempo=120,
                         slur=4,
                     ),  # fmt: skip
-                    "ricochet: four notes a throw at 4 a beat",
+                    "ricochet: four notes a throw, 8 a second",
+                ),
+                (
+                    "model_ricochet_arpeggio",
+                    each(
+                        ["C2", "G2", "D3", "A3", "A3", "D3", "G2", "C2"] * 2,
+                        0.25,
+                        "ric",
+                        tempo=120,
+                        slur=4,
+                    ),  # fmt: skip
+                    "ricochet across the open strings, a throw each way",
                 ),
             ],
-            [("arco-spiccato", n, "mezzo-forte") for n in ("C2", "D3", "A3", "A4")],
+            [("arco-spiccato", n, "mezzo-forte") for n in ("D3", "A3")],
         ),
         "portato": (
             [
@@ -1199,9 +1350,15 @@ def _ab_take(job: tuple) -> dict:
 
     saved = dict(ce.PROFILE)
     saved_vm = {}
+    saved_finger = ce.FINGER
+    saved_pluck = ce.PLUCK
     for kv in settings:  # NAME=VALUE: cello.PROFILE; vm.NAME=VALUE: violin_meditation's
         k, v = kv.split("=", 1)
-        if k.startswith("vm."):
+        if k == "FINGER":  # the stop, (k N/m, r kg/s): cello.set_finger
+            ce.set_finger(**dict(zip(("k_n_m", "r_n_s_m"), ast.literal_eval(v), strict=True)))
+        elif k == "PLUCK_SNAP":  # the fingertip's snap (``engine.Pluck.snap``)
+            ce.PLUCK = dataclasses.replace(ce.PLUCK, snap=float(v))
+        elif k.startswith("vm."):
             saved_vm[k[3:]] = getattr(vm, k[3:])
             setattr(vm, k[3:], ast.literal_eval(v))
         else:
@@ -1216,6 +1373,8 @@ def _ab_take(job: tuple) -> dict:
         li.write(f"{name}_{label}", ce.to_wav(res["_out"]["radiated"], 48000).astype(float))
         return {"name": f"{name}_{label}", "set": settings}
     finally:
+        ce.FINGER = saved_finger
+        ce.PLUCK = saved_pluck
         ce.PROFILE.clear()
         ce.PROFILE.update(saved)
         for k, v in saved_vm.items():
@@ -1240,6 +1399,19 @@ AB = {
     "spiccato": {
         "A_peak2": [],
         "B_peak1": ["SPICC_PEAK=1.0"],
+    },
+    # ricochet's place on the hair (CELLO_PLAN.md "Ricochet"): the violin's 0.45 m (74 % of the
+    # cello's hair) against its middle, 0.30 m (bounce 18-19 -> 11-12 Hz, contacts ~2 x longer;
+    # Helmholtz notes 0 -> 8 of 16 at 8 a second); every job sets it (a pool's worker keeps it)
+    "ricochet": {
+        "A_hair0.45": ["RICOCHET_HAIR_M=0.45"],
+        "B_hair0.30": ["RICOCHET_HAIR_M=0.30"],
+    },
+    # the fingertip's snap (CELLO_PLAN.md "The fingertip's snap"): 0.93 puts the 6-8 kHz top on
+    # the Philharmonia cellist's; every job sets it (a pool's worker keeps the last one)
+    "pizz": {
+        "A_snap1": ["PLUCK_SNAP=1.0"],
+        "B_snap0.93": ["PLUCK_SNAP=0.93"],
     },
 }
 

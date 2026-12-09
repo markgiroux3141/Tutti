@@ -1,0 +1,499 @@
+{
+ "summary": {
+  "set": [
+   "TRATTO_HAIR=0.2"
+  ],
+  "seeds": [
+   1
+  ],
+  "tratto": {
+   "centroid_ratio": [
+    1.182,
+    1.466,
+    1.641
+   ],
+   "h1_diff_db": [
+    -16.293,
+    -12.12,
+    -7.465
+   ],
+   "floor_diff_db": [
+    0.65,
+    3.275,
+    6.093
+   ],
+   "real": {
+    "centroid_ratio": [
+     0.896,
+     0.992,
+     1.122
+    ],
+    "h1_diff_db": [
+     -5.132,
+     -0.815,
+     0.565
+    ],
+    "floor_diff_db": [
+     -3.578,
+     1.59,
+     3.353
+    ]
+   },
+   "rough_frames": [
+    0.027,
+    0.028,
+    0.054
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "tratto",
+   "note": 36,
+   "midi": 36,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -41.93,
+     -18.5,
+     -1.62,
+     -27.48,
+     -10.27,
+     -8.94,
+     -12.16,
+     -20.37,
+     -27.91,
+     -27.15
+    ],
+    "floor_db": -31.1,
+    "centroid_hz": 253.2
+   },
+   "rough_frames": 0.056
+  },
+  {
+   "kind": "tratto",
+   "note": 39,
+   "midi": 39,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -33.86,
+     -10.93,
+     -6.83,
+     -15.76,
+     -13.65,
+     -2.04,
+     -25.51,
+     -29.61,
+     -22.39,
+     -21.44
+    ],
+    "floor_db": -33.06,
+    "centroid_hz": 389.5
+   },
+   "rough_frames": 0.056
+  },
+  {
+   "kind": "tratto",
+   "note": 42,
+   "midi": 42,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -24.7,
+     -9.17,
+     -1.37,
+     -14.79,
+     -9.63,
+     -33.62,
+     -36.81,
+     -28.2,
+     -40.66,
+     -29.07
+    ],
+    "floor_db": -43.71,
+    "centroid_hz": 290.6
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "tratto",
+   "note": 45,
+   "midi": 45,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -33.32,
+     -10.16,
+     -11.11,
+     -1.69,
+     -22.54,
+     -15.31,
+     -10.34,
+     -22.39,
+     -28.39,
+     -18.46
+    ],
+    "floor_db": -39.59,
+    "centroid_hz": 460.5
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "tratto",
+   "note": 48,
+   "midi": 48,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -14.84,
+     -7.86,
+     -6.1,
+     -10.14,
+     -10.92,
+     -5.25,
+     -21.88,
+     -15.06,
+     -14.21,
+     -22.07
+    ],
+    "floor_db": -36.73,
+    "centroid_hz": 572.7
+   },
+   "rough_frames": 0.054
+  },
+  {
+   "kind": "tratto",
+   "note": 51,
+   "midi": 51,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -10.97,
+     -4.69,
+     -4.17,
+     -12.69,
+     -14.24,
+     -19.35,
+     -10.45,
+     -28.76,
+     -29.6,
+     -27.26
+    ],
+    "floor_db": -43.15,
+    "centroid_hz": 474.8
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "tratto",
+   "note": 55,
+   "midi": 55,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -5.41,
+     -6.21,
+     -13.38,
+     -11.89,
+     -10.04,
+     -8.53,
+     -19.24,
+     -18.43,
+     -18.79,
+     -10.78
+    ],
+    "floor_db": -38.96,
+    "centroid_hz": 715.9
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "tratto",
+   "note": 57,
+   "midi": 57,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -10.86,
+     -2.71,
+     -16.61,
+     -7.93,
+     -13.12,
+     -27.79,
+     -18.15,
+     -10.24,
+     -14.11,
+     -37.17
+    ],
+    "floor_db": -38.6,
+    "centroid_hz": 733.0
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 36,
+   "midi": 36,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -19.74,
+     -11.04,
+     -3.98,
+     -16.59,
+     -8.01,
+     -7.03,
+     -9.41,
+     -21.98,
+     -26.43,
+     -20.12
+    ],
+    "floor_db": -32.19,
+    "centroid_hz": 288.1
+   },
+   "rough_frames": 0.139
+  },
+  {
+   "kind": "normal",
+   "note": 39,
+   "midi": 39,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -16.42,
+     -2.87,
+     -11.96,
+     -7.51,
+     -11.07,
+     -9.58,
+     -22.84,
+     -20.3,
+     -20.79,
+     -20.68
+    ],
+    "floor_db": -35.83,
+    "centroid_hz": 255.1
+   },
+   "rough_frames": 0.083
+  },
+  {
+   "kind": "normal",
+   "note": 42,
+   "midi": 42,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -8.79,
+     -3.81,
+     -4.82,
+     -12.96,
+     -12.51,
+     -30.08,
+     -20.17,
+     -23.12,
+     -40.2,
+     -31.89
+    ],
+    "floor_db": -43.04,
+    "centroid_hz": 236.2
+   },
+   "rough_frames": 0.056
+  },
+  {
+   "kind": "normal",
+   "note": 45,
+   "midi": 45,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -20.15,
+     -9.4,
+     -6.41,
+     -3.06,
+     -18.0,
+     -14.79,
+     -13.35,
+     -18.03,
+     -20.0,
+     -15.04
+    ],
+    "floor_db": -38.84,
+    "centroid_hz": 443.9
+   },
+   "rough_frames": 0.083
+  },
+  {
+   "kind": "normal",
+   "note": 48,
+   "midi": 48,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -3.77,
+     -12.43,
+     -4.79,
+     -17.7,
+     -11.34,
+     -11.94,
+     -20.69,
+     -23.19,
+     -16.92,
+     -26.16
+    ],
+    "floor_db": -41.67,
+    "centroid_hz": 347.3
+   },
+   "rough_frames": 0.056
+  },
+  {
+   "kind": "normal",
+   "note": 51,
+   "midi": 51,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -2.44,
+     -6.74,
+     -8.57,
+     -16.98,
+     -15.49,
+     -20.97,
+     -19.23,
+     -29.15,
+     -24.93,
+     -22.25
+    ],
+    "floor_db": -46.93,
+    "centroid_hz": 289.7
+   },
+   "rough_frames": 0.056
+  },
+  {
+   "kind": "normal",
+   "note": 55,
+   "midi": 55,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -1.14,
+     -7.99,
+     -21.17,
+     -15.46,
+     -18.46,
+     -21.19,
+     -28.43,
+     -28.28,
+     -24.18,
+     -21.41
+    ],
+    "floor_db": -48.51,
+    "centroid_hz": 288.0
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "normal",
+   "note": 57,
+   "midi": 57,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRATTO_HAIR=0.2"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -6.82,
+     -2.15,
+     -14.08,
+     -14.27,
+     -12.22,
+     -28.63,
+     -19.26,
+     -19.41,
+     -16.62,
+     -41.28
+    ],
+    "floor_db": -49.12,
+    "centroid_hz": 521.9
+   },
+   "rough_frames": 0.054
+  }
+ ]
+}

@@ -32,7 +32,7 @@ from __future__ import annotations
 import json
 import math
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -150,19 +150,21 @@ BOW = "full"
 # "w03")
 THERMAL_LAW = "g04"
 
-# The stop: the violin's finger (fitted on S08's violin D: ``violin.FINGER``) with its stiffness
-# times the strings' mean tension ratio (2.39), so the stop gives as the violin's does (T / k, the
-# stop's correction, the same); a cellist's fingertip wider on thicker strings (provisional: 10
-# mm). On the violin's k the stopped pizzicato died too soon: T20 x 0.70 of Iowa's (9 notes, the
-# open strings x 1.09); x 2 1.18, x 4 1.22 (the damping x 0.25 1.01; design: by Iowa's stopped
-# decay and the tension, CELLO_PLAN.md CE6).
-TENSION_RE_VIOLIN = sum(
-    st.rho_l * (2 * LENGTH_M * 440 * 2 ** ((m - 69) / 12)) ** 2
-    for st, m in zip(STRINGS, OPEN_MIDI, strict=True)
-) / sum(vn.tensions_n())
-FINGER = en.Finger(
-    k_n_m=vn.FINGER.k_n_m * TENSION_RE_VIOLIN, r_n_s_m=vn.FINGER.r_n_s_m, width_m=0.010
-)
+# The stop (CELLO_PLAN.md "The ring", session 9): a Kelvin-Voigt end on the string, 10 mm wide
+# (provisional: a cellist's fingertip on the thicker strings). Sessions 1-8 used the violin's finger
+# (S08's violin D) with its stiffness times the strings' tension ratio: k 2.6e5 N/m, r 30 kg/s. Its
+# corner k / r sat at ~1.4 kHz, so below it the absorption fell as omega^2 and the stopped notes'
+# low partials rang 3-7 x too long (125-250 Hz: 4.5-12 dB/s, Iowa's 31-39, the Philharmonia
+# cellist's 58-66; scripts/strings/cello_ring.py): the pizzicato "very open ... almost like a
+# fretted instrument" (the user). The references' stopped-minus-open loss is about flat in dB/s over
+# the partials: a stop whose corner (~80 Hz) lies under the notes, absorbing ~4 Z0 / r above it.
+# Swept k 3-8e4, r 60-150 (reports/strings/cello/ring/): this one gives Iowa's stopped T20 x 0.71
+# (was x 1.68), the cellist's p pizzicato +2.9 dB at 0.3 s (was +6.8), single stopped notes on
+# Iowa's decay; it absorbs less than the old stop at the Helmholtz corner's frequencies (2-4 kHz).
+# Heard against the old stop and adopted by the user (2026-12-08: "stop9 sounds proper"). design:
+# fitted to Iowa's and the Philharmonia cellist's stopped pizzicato decays (one stop for the four
+# strings: the C's stopped notes still ring x 1.3-1.6 of Iowa's, the D's and A's x 0.6-0.8).
+FINGER = en.Finger(k_n_m=5.0e4, r_n_s_m=100.0, width_m=0.010)
 
 # The plucking fingertip: the violin's (``violin.PLUCK``), a wider pad on the thicker strings
 # (provisional), its slipping phase 1.6 ms (the violin's 0.8, fitted on Iowa's violin; guitarists
@@ -170,6 +172,109 @@ FINGER = en.Finger(
 # spectral centroid within 0.4 harmonics of Iowa's cello pizzicato (13 notes at mf; 0.8 ms at
 # the violin's scaled place: +1.9 harmonics, too bright). Design: fitted, CELLO_PLAN.md CE6.
 PLUCK = en.Pluck(k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.012, slip_s=1.6e-3)
+
+# The struck stick (col legno battuto, CELLO_PLAN.md "Col legno"; ``engine.Strike``). The stick
+# bends (EI ~6 N m^2: pernambuco's E ~25 GPa along the grain, a ~8.5 mm round stick; lateral
+# stiffness ~450 N/m at mid-bow), so over a contact of ~1 ms only its mass within a bending wave's
+# reach (~170 m/s at 500 Hz, ~0.08 kg/m: +-0.17 m) takes part, ~15-30 g, not the pivoted bow's J /
+# r^2 (~54 g at mid-bow). The contact squeezes the wood across its grain (E ~1.6 GPa): a Hertz
+# contact of crossed cylinders (the stick's 4.25 mm radius, the string's ~0.6 mm, R = sqrt(R1 R2)),
+# F = 4/3 E sqrt(R) d^1.5, linearized near 2 N: ~3.5e5 N/m; its damping 0.1 of critical on the
+# mass. All provisional (model knowledge of the bow's wood and size); the width the grid's (the
+# real patch is under a mm). Against the Philharmonia cellist's 18 battuto notes
+# (scripts/strings/cello_col_legno.py) that stick is too dark: its 9 ms contact (the mass on the
+# string's spring T / x + T / (L - x), the bridge 72 mm away) leaves the fundamental the strongest
+# (h1 0 dB re the strongest harmonic, his -7.9; the centroid 1.8 harmonics, his 2.65). The mass
+# that takes part is ~1 g (design: fitted, 20 / 8 / 3 / 1 g: centroid 1.78 / 2.0 / 2.0 / 2.67, h1
+# 0 / 0 / -0.9 / -8.6 dB): the hair touching first (a segment of the ~5 g ribbon) or the stick's
+# tip, not the stick's middle. The contact's stiffness doesn't matter (1e4-3.5e5 N/m the same
+# within 0.1 harmonics): the string's own compliance sets the contact.
+STRIKE = en.Strike(mass_kg=0.001, k_n_m=3.5e5, r_n_s_m=17.0, width_m=0.008)
+
+# The bow striking (CELLO_PLAN.md "Col legno", the user 2026-12-08: "the stick is obviously the
+# bow"; ``struck_bow``, ``engine.StruckBow``): the cello bow (Woolhouse's taper, G12's wood, ~80 g,
+# held at the frog) struck with its stick at ``BATTUTO_BOW_X_M`` from the frog end onto the string,
+# normal to the top: the vertical polarization, driving the body by its own vertical answer
+# (``vertical_gains``). ``BATTUTO_BOW`` False: the point mass ``STRIKE`` (session 9's, superseded).
+BATTUTO_BOW = True
+BATTUTO_BOW_X_M = 0.35  # provisional: about the hair's middle (cello.py's spiccato point 0.30 m)
+
+# The body's answer to a push down the bridge (CELLO_PLAN.md "The body's boom"; the user,
+# 2026-12-09: "it's just a boom", estimate it and tune it by ear). A push from the side rocks the
+# bridge, the feet opposed; a push down moves both feet together. Each mode's drive by it, over the
+# rocking's, is g = (s / 2H)(1 + r) / (1 - r), r its treble foot's motion over the bass foot's
+# (measured by Zhang & Woodhouse, not to hand). Estimated: A0 (the air with the top breathing, the
+# feet together) ``VERTICAL_A0_RATIO`` times every other mode's one g; that g is solved so the top's
+# static stiffness under the feet is Paupy et al. 2025's (Archives of Acoustics 50(2), Table 3, a
+# cello loaded by springs to its strings' deflection: bass foot 75, treble foot 171 kN/m, in
+# parallel 246; ours under the violin's c 0.2 was 3.7 MN/m). The ratio is the ear's; 3 gives his
+# boom (A0's band re the strongest harmonic, median -4.0 dB, his -3.2; 1 -15.5, 4 -0.2), A0's g
+# then 1.83, the rest's 0.61 (r ~0.6 and ~0.16 at s / 2H ~0.44, provisional: model knowledge of a
+# cello bridge's ~75 mm feet and ~85 mm height).
+VERTICAL_STIFFNESS_N_M = 75e3 + 171e3
+VERTICAL_A0_RATIO = 3.0
+# The bridge's bounce (its top on its legs, along its height), between the strings and the feet:
+# on a violin's bridge the in-plane modes are ~3 kHz rocking and ~6 kHz bouncing (provisional:
+# model knowledge), so the cello's ~2 x its rocking (BRIDGE_HZ 1.09 kHz). His battuto attacks ring
+# at ~2.5 kHz (0.40 ms in his C3 and E4's 2-12 kHz band, decaying to Q ~22), which his arco,
+# spiccato and pizz attacks (1.8-2.2 kHz, the body's) don't: a push down drives it, a bow across
+# doesn't. 2.5 kHz, Q 20 (design: fitted to his battuto rings); the top's mass the rocking fit's.
+BRIDGE_BOUNCE_HZ = 2500.0
+BRIDGE_BOUNCE_Q = 20.0
+
+
+def vertical_gains(modes: list[bd.Mode]) -> list[float]:
+    """Each mode's drive by a vertical force at the feet over the horizontal one's (``Body.bv``)."""
+    comp = [1.0 / (m.mass_kg * (2 * math.pi * m.f_hz) ** 2) for m in modes]
+    ratio = [VERTICAL_A0_RATIO if m.name == "A0" else 1.0 for m in modes]
+    total = sum(c * r * r for c, r in zip(comp, ratio, strict=True))
+    g = math.sqrt(1.0 / (VERTICAL_STIFFNESS_N_M * total))
+    return [g * r for r in ratio]
+
+
+# the stick sliding while it is down: the wood's friction across the string (tratto's wood on
+# metal, ``TRATTO_WOOD``) and the winding's turns along it (``struck_bow.LATERAL_RATIO`` ...). Off:
+# at a player's speeds the turns give no rasp (CELLO_PLAN.md "The rasp"); kept for the wood's grain.
+BATTUTO_SLIDE = False
+_STRUCK: dict = {}
+
+
+def struck_bow():
+    """The struck bow's model for the engine (built once per setting)."""
+    from tutti.strings.violin import struck_bow as sb
+
+    key = (BATTUTO_BOW_X_M, sb.ANGLE_RAD, sb.RESTITUTION, sb.HELD_Q, sb.GRIP_K_N_M,
+           BATTUTO_SLIDE, sb.LATERAL_RATIO, sb.SKEW_RAD, sb.RIDGE_DEPTH, sb.WIRE_D_M,
+           sb.WOOD_E_ACROSS_PA, sb.CONTACT_SOFTNESS)  # fmt: skip
+    if key not in _STRUCK:
+        wood = en.Friction(TRATTO_WOOD[0], TRATTO_WOOD[1], FRICTION.v0_m_s)
+        _STRUCK[key] = sb.strike_model(
+            sb.cello_bow(), BATTUTO_BOW_X_M, en.FS_SIM, wood if BATTUTO_SLIDE else None
+        )
+    return _STRUCK[key]
+
+
+# Col legno tratto (CELLO_PLAN.md "Col legno"; ``simulate(tratto=True)``): the stick drawn on
+# the string with a few of the hairs, so the friction is wood's on the string (dry, no rosin:
+# wood on metal 0.2-0.6 static, the kinetic a little under it; provisional: model knowledge of
+# engineering friction tables, 0.4 / 0.3) mixed with the rosin's (``FRICTION``) by the hairs'
+# share ``TRATTO_HAIR``, the curve's speed scale the rosin's, on the ribbon without the rosin's
+# heat (the thermal law is rosin's). The share is design: fitted against the Philharmonia cellist's
+# tratto phrase re his ordinary notes (scripts/strings/cello_articulations.py notes --kinds tratto,
+# 8 pitches; his centroid x 0.99, h1 -0.8 dB, the floor +1.6 dB): 0 / 0.2 / 0.5 / 0.8 / 1 -> x 1.28
+# / 1.47 / 1.21 / 1.04 / 1.07, h1 -20.8 / -12.1 / -10.4 / -3.9 / -5.1, the floor +1.1 / +3.3 /
+# +3.9 / +4.8 / +6.2: the wood alone loses the fundamental (its narrow stick-slip window), and the rest of
+# the gap at 0.8 is the heat-free ribbon's own roughness (1, rosin only, has it too).
+TRATTO_WOOD = (0.4, 0.3)
+TRATTO_HAIR = 0.8
+
+
+def tratto_friction() -> en.Friction:
+    """The friction curve of the stick with ``TRATTO_HAIR`` of the hairs."""
+    h = TRATTO_HAIR
+    mu_s = h * FRICTION.mu_s + (1 - h) * TRATTO_WOOD[0]
+    mu_d = h * FRICTION.mu_d + (1 - h) * TRATTO_WOOD[1]
+    return en.Friction(mu_s, mu_d, FRICTION.v0_m_s)
 
 
 # The body seen from the bridge (``body.state_space``: modes driven through the bridge's rocking).
@@ -398,10 +503,13 @@ def _radiation() -> bd.Radiation:
 RADIATION = _radiation()
 
 
-def body(unit: int | None = None, law: bd.Radiation | None = None) -> en.Body:
+def body(
+    unit: int | None = None, law: bd.Radiation | None = None, vertical: bool = False
+) -> en.Body:
     """The cello's body: ``BODY``'s signature modes and one draw (``unit``) of its statistical
     ones, the areas scaled by ``law`` (``RADIATION``): A0 by ``air``, the other signature modes by
-    ``plate``, the statistical ones by ``stat_scale``."""
+    ``plate``, the statistical ones by ``stat_scale``. ``vertical``: with its answer to a vertical
+    force at the feet (``vertical_gains``)."""
     law = RADIATION if law is None else law
     modes = bd.unit_modes(BODY, BODY_UNIT if unit is None else unit)
     names = {m.name for m in BODY.signature}
@@ -414,7 +522,10 @@ def body(unit: int | None = None, law: bd.Radiation | None = None) -> en.Body:
         else:
             a = m.area_m2 * law.stat_scale(m.f_hz)
         out.append(bd.Mode(m.name, m.f_hz, m.q, m.mass_kg, a))
-    return bd.state_space(BODY, out)
+    vt = None
+    if vertical:
+        vt = bd.Vertical(tuple(vertical_gains(out)), BRIDGE_KG, BRIDGE_BOUNCE_HZ, BRIDGE_BOUNCE_Q)
+    return bd.state_space(BODY, out, vertical=vt)
 
 
 def nominal_tensions_n() -> list[float]:
@@ -544,12 +655,30 @@ def _force_by_dynamic(ctl: en.Controls) -> None:
     ctl.bow_force_n = ctl.bow_force_n * zr[None, :] ** (pw[:, None] - 1.0)
 
 
-def stop_correction_m() -> tuple[float, ...]:
-    """How much nearer the bridge the cellist stops than the geometric place: the stop's
-    compliance lengthens the string by T / k, which a player corrects by ear (the violin's
-    ``stop_correction_m`` counts only the change from its fitted finger: on the cello's tensions
-    the whole of it, 1.2-1.6 mm, is 4-8 cents)."""
-    return tuple(t / FINGER.k_n_m for t in tensions_n())
+def stop_correction_m():
+    """How much nearer the bridge the cellist stops than the geometric place, per (string, offset
+    in semitones): the stop's compliance lengthens the string, which a player corrects by ear (the
+    violin's ``stop_correction_m`` counts only the change from its fitted finger). A Kelvin-Voigt
+    end Z = r + k / (i omega) far above Z0 moves the string's end by (T / k) / (1 + (omega r /
+    k)^2) at the note's fundamental: T / k while the spring dominates, less above the stop's
+    corner k / r (CELLO_PLAN.md "The ring")."""
+    ts = tensions_n()
+    k, r = FINGER.k_n_m, FINGER.r_n_s_m
+
+    def corr(string: int, offset: int) -> float:
+        w = 2 * math.pi * OPEN_HZ[string] * 2 ** (offset / 12)
+        return ts[string] / k / (1 + (w * r / k) ** 2)
+
+    return corr
+
+
+def set_finger(**kw: float) -> None:
+    """Replace the stop's fields (``en.Finger``) for a study, the player's press -> damping map
+    with them (``PROFILE``'s ``FINGER_FULL_R`` / ``FINGER_CLAMP_FROM``)."""
+    global FINGER
+    FINGER = replace(FINGER, **kw)
+    PROFILE["FINGER_FULL_R"] = FINGER.r_n_s_m
+    PROFILE["FINGER_CLAMP_FROM"] = FINGER.clamp_from
 
 
 def bow_model(kind: str = BOW, speed_m_s: float | None = None) -> en.BowModel | None:
@@ -602,21 +731,27 @@ def simulate(
     law: bd.Radiation | None = None,
     engine: str | None = None,
     mute_kg: float = 0.0,
+    tratto: bool = False,
 ) -> dict:
     """``mute_kg``: a mute on the bridge's top (``body.with_mute`` on MUTE_F_HZ / MUTE_Q; 0 none,
-    ``MUTE_KG`` the fitted one)."""
+    ``MUTE_KG`` the fitted one). ``tratto``: col legno tratto (``tratto_friction`` on the
+    ribbon, the whole take)."""
     tor = TORSION_ON if torsion is None else torsion
+    struck_v = bool(ctl.strikes) and BATTUTO_BOW  # the bow's push down: the vertical polarization
     return en.simulate(
         grids(),
-        bd.with_mute(body(unit, law), mute_kg, MUTE_F_HZ, MUTE_Q),
-        FRICTION,
+        bd.with_mute(body(unit, law, struck_v), mute_kg, MUTE_F_HZ, MUTE_Q),
+        tratto_friction() if tratto else FRICTION,
         (FINGER,) * 4,
         0.0,
         ctl,
         torsion=torsion_grids() if tor else None,
-        bow_model=bow_model(BOW if bow is None else bow, bowing_speed(ctl)),
+        bow_model=bow_model("ribbon" if tratto else BOW if bow is None else bow, bowing_speed(ctl)),
         pluck=PLUCK if ctl.pluck_string is not None else None,
-        engine=ENGINE if engine is None else engine,
+        # struck sticks are in the Python reference only (``engine.Strike``, ``StruckBow``)
+        engine="python" if ctl.strikes else ENGINE if engine is None else engine,
+        strike=(struck_bow() if BATTUTO_BOW else STRIKE) if ctl.strikes else None,
+        vertical=1.0 if struck_v else None,  # the body's own vertical drive (c unused)
     )
 
 
@@ -715,12 +850,42 @@ def _bow_length(speaking: np.ndarray, force: np.ndarray) -> np.ndarray:
 # (natural player) the pitch's sd 5.2 -> 2.2 c, the floor at 0.5-2 kHz 0.35 -> 0.19 %, the level
 # -0.6 dB, all Helmholtz (0.5: 3.1 c, 0.23 %); the user heard it better (texture_ab/).
 STOP_FORCE_POWER = 1.0
+# The stopped notes' lean (CELLO_PLAN.md "The stopped notes' lean"). The adopted stop ("The ring")
+# made some stopped notes fail (C#4 sul C at pp 2 / 6 seeds in Helmholtz, the scale's G-string
+# notes on the octave); the cellist leans a little more on a stopped note. x 1.3 on every stopped
+# note fixed both but the user heard the scale "a bit scratchy"; the scale's best was x 1.15, the
+# high C#4's x 1.3. So the lean ramps with the position: x ``STOP_LEAN_LOW`` from the first
+# semitone (no step at an open / stopped change), rising to ``STOP_LEAN_HIGH`` from
+# ``STOP_LEAN_FROM`` to ``STOP_LEAN_TO`` semitones up the string (the fourth position to the
+# octave, where the thumb comes in). design: swept (scripts/strings/cello_stop_force.py: C#4 6 / 6,
+# the scale 121 / 140 clean with 1 on the octave, the Bach 227 / 320); the user heard the A / B
+# (reports/strings/cello/ring/lean/) and made it the default. The
+# stop's loss ratio per note (scripts/strings/cello_lean_law.py) was tried as the lean and failed:
+# it leans most on the low positions of the C and G and least on C#4, the note that needs it.
+# ``STOP_FORCE_GAIN``, a number, replaces the ramp with one lean on every stopped note (studies).
+STOP_LEAN_LOW = 1.15
+STOP_LEAN_HIGH = 1.3
+STOP_LEAN_FROM = 5.0
+STOP_LEAN_TO = 12.0
+STOP_FORCE_GAIN: float | None = None
+
+
+def _stop_lean(speaking: np.ndarray) -> np.ndarray:
+    """The lean at each sample, from the semitones above the open string."""
+    semis = 12 * np.log2(LENGTH_M / np.maximum(speaking, 1e-3))
+    on = np.clip(semis, 0.0, 1.0)
+    if STOP_FORCE_GAIN is not None:
+        return 1 + (STOP_FORCE_GAIN - 1) * on
+    up = np.clip((semis - STOP_LEAN_FROM) / (STOP_LEAN_TO - STOP_LEAN_FROM), 0.0, 1.0)
+    lean = STOP_LEAN_LOW + (STOP_LEAN_HIGH - STOP_LEAN_LOW) * up
+    return 1 + (lean - 1) * on
 
 
 def _stop_force(speaking: np.ndarray, force: np.ndarray) -> np.ndarray:
     """The factor on the map's force for the stop (``player.STOP_FORCE``)."""
-    s = _VIOLIN_BOW_LENGTH(np.maximum(np.asarray(speaking, dtype=float), BOW_KNEE_M), force)
-    return (s / LENGTH_M) ** STOP_FORCE_POWER
+    speaking = np.asarray(speaking, dtype=float)
+    s = _VIOLIN_BOW_LENGTH(np.maximum(speaking, BOW_KNEE_M), force)
+    return (s / LENGTH_M) ** STOP_FORCE_POWER * _stop_lean(speaking)
 
 
 # The attack's acceleration per string (``player.ATTACK_STRING``). Guettler's attack diagram asks a
@@ -856,6 +1021,10 @@ PROFILE = {
     "VIBRATO_HZ": VIBRATO_HZ,
     "VIBRATO_CENTS": VIBRATO_CENTS,
     "PIZZ_X_M": PIZZ_X_M,
+    # col legno battuto: the stick strikes at the cellist's ordinary bow place (W18's 72 mm), its
+    # speed fitted to his level re his ordinary mezzo-piano notes (-8.9 dB; the model -9.0)
+    "BATTUTO_X_M": 0.072,
+    "BATTUTO_SPEED": ((0.2, 0.126), (0.5, 0.38), (0.8, 0.76)),
     "PIZZ_FORCE": PIZZ_FORCE,
     # the bow's place wanders as Wofford 2018's cellist's: the distance from the bridge's sd
     # within a note 2.2 +- 2.3 mm over 1297 notes (W18 Table 6.2; the violinists' CNSM 1.7 mm

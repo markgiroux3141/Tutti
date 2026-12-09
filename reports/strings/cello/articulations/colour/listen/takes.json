@@ -3,7 +3,7 @@
   "kind": "colour",
   "name": "model_ordinary_p",
   "what": "the phrase at p, ordinary",
-  "helmholtz_share": 0.643,
+  "helmholtz_share": 0.571,
   "motions": [
    "48G:helmholtz",
    "52D:multiple",
@@ -11,7 +11,7 @@
    "60A:multiple",
    "64A:helmholtz",
    "62A:helmholtz",
-   "60A:helmholtz",
+   "60A:multiple",
    "59A:helmholtz",
    "57A:helmholtz",
    "55D:multiple",
@@ -25,12 +25,12 @@
   "kind": "colour",
   "name": "model_tasto_p",
   "what": "sul tasto at p (TASTO_X_M 0.11 m)",
-  "helmholtz_share": 1.0,
+  "helmholtz_share": 0.857,
   "motions": [
    "48G:helmholtz",
    "52D:helmholtz",
    "55D:helmholtz",
-   "60A:helmholtz",
+   "60A:raucous",
    "64A:helmholtz",
    "62A:helmholtz",
    "60A:helmholtz",
@@ -39,7 +39,7 @@
    "55D:helmholtz",
    "53D:helmholtz",
    "52D:helmholtz",
-   "50D:helmholtz",
+   "50D:multiple",
    "48G:helmholtz"
   ]
  },
@@ -51,18 +51,18 @@
   "motions": [
    "48G:raucous",
    "52D:multiple",
-   "55D:multiple",
+   "55D:helmholtz",
    "60A:multiple",
    "64A:helmholtz",
    "62A:helmholtz",
    "60A:multiple",
    "59A:helmholtz",
-   "57A:multiple",
-   "55D:helmholtz",
-   "53D:helmholtz",
+   "57A:raucous",
+   "55D:multiple",
+   "53D:multiple",
    "52D:helmholtz",
    "50D:multiple",
-   "48G:multiple"
+   "48G:helmholtz"
   ]
  },
  {
@@ -79,11 +79,11 @@
    "62A:helmholtz",
    "60A:helmholtz",
    "59A:helmholtz",
-   "57A:multiple",
+   "57A:helmholtz",
    "55D:helmholtz",
    "53D:helmholtz",
    "52D:helmholtz",
-   "50D:helmholtz",
+   "50D:raucous",
    "48G:helmholtz"
   ]
  },

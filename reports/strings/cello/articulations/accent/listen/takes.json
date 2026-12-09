@@ -25,7 +25,7 @@
   "kind": "accent",
   "name": "model_plain",
   "what": "the same unmarked",
-  "helmholtz_share": 0.786,
+  "helmholtz_share": 0.857,
   "motions": [
    "48G:helmholtz",
    "52D:helmholtz",
@@ -34,13 +34,13 @@
    "64A:helmholtz",
    "62A:helmholtz",
    "60A:helmholtz",
-   "59A:multiple",
-   "57A:helmholtz",
+   "59A:helmholtz",
+   "57A:multiple",
    "55D:helmholtz",
    "53D:helmholtz",
-   "52D:helmholtz",
-   "50D:raucous",
-   "48G:multiple"
+   "52D:multiple",
+   "50D:helmholtz",
+   "48G:helmholtz"
   ]
  }
 ]

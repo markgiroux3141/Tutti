@@ -2,12 +2,12 @@
  "take": "take",
  "seconds": 6.914291666666666,
  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
- "spl_db_rms": 75.44668203271426,
+ "spl_db_rms": 75.53630390476891,
  "spl_db_peak": 89.91525823710933,
  "spl_db_0p4s_max": 79.06960008679289,
- "spl_db_0p4s_median": 74.90955584424883,
+ "spl_db_0p4s_median": 74.91201373038132,
  "peak_dbfs_dry": -10.084741762890667,
- "peak_dbfs_plate": -10.245000208295599,
+ "peak_dbfs_plate": -10.245000208295597,
  "bars": [
   1,
   99
@@ -17,7 +17,7 @@
  "helmholtz_share": 0.5714285714285714,
  "settled_90ms_share": 0.14285714285714285,
  "settled_10ms_share": 0.0,
- "finger_k_n_m": 259990.72696649327,
+ "finger_k_n_m": 50000.0,
  "instrument": "cello",
  "rubato": 0.0,
  "swell_vel": 0.0,
@@ -27,7 +27,7 @@
   -3.43,
   -5.37,
   -3.12,
-  -7.31
+  -7.4
  ],
  "tremolo": [],
  "trills": [],
@@ -117,7 +117,7 @@
    "finger": 4,
    "stroke": 6,
    "motion": "helmholtz",
-   "settle_s": 0.14
+   "settle_s": 0.13
   }
  ],
  "note_times": [

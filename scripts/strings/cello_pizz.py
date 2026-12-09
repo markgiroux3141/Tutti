@@ -7,6 +7,7 @@ T20 / T60, each harmonic's T60, the first 100 ms's harmonics and centroid) and c
 ratios model / Iowa (the violin's were x 1.12 open, x 1.54 stopped), the early harmonics.
 
     OPENBLAS_NUM_THREADS=1 uv run python scripts/strings/cello_pizz.py [--dyn mf] [--workers 12]
+        [--finger k_n_m=...] [--tag _x]
 
 -> reports/strings/cello/pizz/notes_<dyn>.json
 """
@@ -53,13 +54,15 @@ def iowa(dyn: str) -> dict:
     return out
 
 
-def play_note(args: tuple[int, int, str]) -> tuple[str, dict]:
-    s, midi, dyn = args
+def play_note(args: tuple) -> tuple[str, dict]:
+    s, midi, dyn, finger = args
     from tutti.strings.violin import cello as ce
     from tutti.strings.violin import engine as en
     from tutti.strings.violin import reference as r
     from tutti.woodwind.air import Event
 
+    if finger:
+        ce.set_finger(**finger)
     t0 = 0.3
     ev = [Event(t0, midi, True, DYNS[dyn]), Event(t0 + HOLD_S, midi, False)]
     ctl = ce.perform(ev, t0 + HOLD_S + 0.3, seed=1, only_string=s, pizz=[(0.0, t0 + HOLD_S + 1.0)])
@@ -78,9 +81,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dyn", default="mf", choices=tuple(DYNS))
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--finger", nargs="*", default=[], help="cello.FINGER fields, k_n_m=...")
+    ap.add_argument("--tag", default="")
     a = ap.parse_args()
+    finger = {k: float(v) for k, v in (kv.split("=") for kv in a.finger)}
     ref = iowa(a.dyn)
-    jobs = [(s, m, a.dyn) for s, ms in NOTES.items() for m in ms]
+    jobs = [(s, m, a.dyn, finger) for s, ms in NOTES.items() for m in ms]
     with ProcessPoolExecutor(a.workers) as ex:
         model = dict(ex.map(play_note, jobs))
     rows = []
@@ -125,7 +131,7 @@ def main() -> None:
         ),
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"notes_{a.dyn}.json").write_text(
+    (OUT / f"notes_{a.dyn}{a.tag}.json").write_text(
         json.dumps({"summary": summary, "rows": rows, "iowa": ref, "model": model}, indent=1)
         + "\n",
         encoding="utf-8",

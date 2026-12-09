@@ -2,29 +2,29 @@
  "take": "take",
  "seconds": 9.533333333333333,
  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
- "spl_db_rms": 78.88992312852307,
- "spl_db_peak": 92.68683241525767,
- "spl_db_0p4s_max": 84.19424855393402,
- "spl_db_0p4s_median": 77.11218906638126,
- "peak_dbfs_dry": -7.313167584742332,
- "peak_dbfs_plate": -7.2949354089631235,
+ "spl_db_rms": 78.82066616655362,
+ "spl_db_peak": 92.39207885808625,
+ "spl_db_0p4s_max": 84.01943121551244,
+ "spl_db_0p4s_median": 77.07208504439737,
+ "peak_dbfs_dry": -7.607921141913754,
+ "peak_dbfs_plate": -7.522840307085648,
  "bars": [
   1,
   99
  ],
  "tempo_bpm": 72.0,
  "seed": 7,
- "helmholtz_share": 1.0,
- "settled_90ms_share": 0.25,
+ "helmholtz_share": 0.75,
+ "settled_90ms_share": 0.5,
  "settled_10ms_share": 0.0,
- "finger_k_n_m": 259990.72696649327,
+ "finger_k_n_m": 50000.0,
  "instrument": "cello",
  "rubato": 0.0,
  "swell_vel": 0.0,
  "bow_change_dip_db": [
-  -1.98,
   -3.35,
-  -3.72
+  -3.99,
+  -2.65
  ],
  "tremolo": [],
  "trills": [],
@@ -48,11 +48,11 @@
    "string": "A",
    "finger": 1,
    "stroke": 0,
-   "motion": "helmholtz",
+   "motion": "raucous",
    "settle_s": 0.16,
    "voice_settle_s": [
     0.16,
-    0.08
+    0.12
    ]
   },
   {
@@ -63,10 +63,10 @@
    "finger": 2,
    "stroke": 1,
    "motion": "helmholtz",
-   "settle_s": 0.15,
+   "settle_s": 0.11,
    "voice_settle_s": [
-    0.15,
-    0.03
+    0.11,
+    0.04
    ]
   },
   {
@@ -77,10 +77,10 @@
    "finger": 4,
    "stroke": 2,
    "motion": "helmholtz",
-   "settle_s": 0.08,
+   "settle_s": 0.06,
    "voice_settle_s": [
-    0.08,
-    0.01
+    0.06,
+    0.0
    ]
   },
   {
@@ -91,10 +91,10 @@
    "finger": 3,
    "stroke": 3,
    "motion": "helmholtz",
-   "settle_s": 0.12,
+   "settle_s": 0.08,
    "voice_settle_s": [
-    0.12,
-    0.01
+    0.08,
+    0.0
    ]
   }
  ],

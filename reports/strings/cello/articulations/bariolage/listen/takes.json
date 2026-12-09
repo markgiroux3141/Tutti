@@ -1,0 +1,43 @@
+[
+ {
+  "kind": "bariolage",
+  "name": "model_bariolage",
+  "what": "the open A against a line on the D string",
+  "helmholtz_share": 0.576,
+  "motions": [
+   "52D:helmholtz",
+   "57A:multiple",
+   "53D:multiple",
+   "57A:helmholtz",
+   "55D:multiple",
+   "57A:helmholtz",
+   "53D:multiple",
+   "57A:helmholtz",
+   "52D:multiple",
+   "57A:helmholtz",
+   "53D:multiple",
+   "57A:helmholtz",
+   "55D:multiple",
+   "57A:helmholtz",
+   "53D:multiple",
+   "57A:helmholtz",
+   "50D:multiple",
+   "57A:helmholtz",
+   "52D:helmholtz",
+   "57A:helmholtz",
+   "53D:multiple",
+   "57A:helmholtz",
+   "52D:multiple",
+   "57A:helmholtz",
+   "50D:multiple",
+   "57A:helmholtz",
+   "52D:helmholtz",
+   "57A:helmholtz",
+   "53D:multiple",
+   "57A:helmholtz",
+   "52D:multiple",
+   "57A:helmholtz",
+   "57A:helmholtz"
+  ]
+ }
+]

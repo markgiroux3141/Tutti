@@ -29,9 +29,9 @@
    "59A:helmholtz",
    "57D:helmholtz",
    "59A:helmholtz",
-   "57A:multiple",
-   "59A:helmholtz",
    "57A:helmholtz",
+   "59A:helmholtz",
+   "57A:multiple",
    "55D:helmholtz",
    "54D:helmholtz"
   ]
@@ -40,9 +40,9 @@
   "kind": "doublestops",
   "name": "model_chords",
   "what": "rolled three- and four-note chords at f",
-  "helmholtz_share": 1.0,
+  "helmholtz_share": 0.75,
   "motions": [
-   "59A:helmholtz",
+   "59A:raucous",
    "60A:helmholtz",
    "66A:helmholtz",
    "67A:helmholtz"

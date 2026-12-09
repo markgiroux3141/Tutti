@@ -3,15 +3,15 @@
   "kind": "martele",
   "name": "model_martele",
   "what": "ff quarters, each its own bow",
-  "helmholtz_share": 0.875,
+  "helmholtz_share": 0.625,
   "motions": [
-   "50G:helmholtz",
+   "50G:multiple",
    "50G:helmholtz",
    "57D:helmholtz",
    "57D:helmholtz",
    "62A:helmholtz",
-   "62A:raucous",
-   "57D:helmholtz",
+   "62A:multiple",
+   "57D:multiple",
    "50G:helmholtz"
   ]
  }

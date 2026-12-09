@@ -106,3 +106,11 @@ def test_the_cellos_pizzicato() -> None:
     ev = [Event(0.02, 48, True, 0.6), Event(0.25, 48, False)]
     ctl = ce.perform(ev, 0.3, seed=7, pizz=[(0.0, 1.0)])
     _agree(lambda engine: ce.simulate(ctl, engine=engine))
+
+
+def test_the_fingertips_snap(monkeypatch: pytest.MonkeyPatch) -> None:
+    """``Pluck.snap`` < 1: the string leaves the pad part-way through the slip."""
+    monkeypatch.setattr(ce, "PLUCK", dataclasses.replace(ce.PLUCK, snap=0.5))
+    ev = [Event(0.02, 48, True, 0.6), Event(0.25, 48, False)]
+    ctl = ce.perform(ev, 0.3, seed=7, pizz=[(0.0, 1.0)])
+    _agree(lambda engine: ce.simulate(ctl, engine=engine))

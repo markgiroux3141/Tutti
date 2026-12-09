@@ -23,10 +23,18 @@ A ``Piece``'s ``score`` is ``[(bar, [(pitch, beats, stroke, flags), ...]), ...]`
   (``player.ricochet_bow``).
 - ``sul:G`` (``D``, ``A``, ``E``) a string indication: the note on that string (the articulation
   kind ``sul_G``; a bariolage's moving voice on the string under the open one).
+- ``sord`` con sordino (the notes between the score's "con sord." and "senza sord."; the mute
+  goes on and comes off in the rests: ``muted_spans``);
+- ``mvib`` molto vibrato, ``nvib`` non vibrato (the note's vibrato wider and faster, or none:
+  ``vibrato_rules.apply_marks``);
 - ``port`` a portamento: the note is reached by an expressive slide from the note before (the
   fingering made a shift on one string there if the hand can: ``tutti.strings.violin.fingering``);
   ``noport`` none (a shift there is a plain one). A passage's default is ``Piece.slides``.
-A pitch ``"Bb5/Db6"`` (low to high, up to four) is a double stop or chord
+- ``gliss`` a notated glissando to the next note: that note is reached by the expressive slide
+  (as if marked ``port``; the Philharmonia cellist's ``arco-glissando`` glides take 0.215 s, the
+  slide's ``player.SLIDE_S`` 0.24: CELLO_PLAN.md "The notated glissando").
+A pitch ``"r"`` is a rest (its beats pass, no note). A pitch ``"Bb5/Db6"`` (low to high, up to
+four) is a double stop or chord
 (``player.perform(chords=)``: adjacent strings, tuned pure, three or four notes rolled); the
 schedule's note carries its top note.
 ``dynamics`` are (bar, beat, velocity) breakpoints, linear between (hairpins).
@@ -34,6 +42,7 @@ schedule's note carries its top note.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -127,6 +136,8 @@ class Schedule:
     # per note, its slide mark: True (``port``), False (``noport``, or an "off" passage), "auto" (an
     # "on" passage), None (the fingering style's rule)
     slides: list = field(default_factory=list)
+    # the vibrato marks: (t0, t1, "molto" | "non") per marked note (``mvib`` / ``nvib``)
+    vib_marks: list = field(default_factory=list)
 
 
 def velocity(piece: Piece, bar: int, beat: float) -> float:
@@ -170,6 +181,10 @@ def schedule(piece: Piece, bars: tuple[int, int], lead_s: float = 0.4) -> Schedu
                 dur = (
                     beats * beat_s / (0.5 * (f0 + f1)) / tempo_arch(piece, bar, beat + 0.5 * beats)
                 )
+            if name == "r":  # a rest
+                t += dur
+                beat += beats
+                continue
             ms = [midi(x) for x in name.split("/")]
             notes.append((t, t + dur, max(ms), bar, beat, stroke, flags))
             if piece.vibrato:
@@ -207,12 +222,12 @@ def schedule(piece: Piece, bars: tuple[int, int], lead_s: float = 0.4) -> Schedu
             rate = float(tr[1]) * per_beat if len(tr) > 1 else None
             trills.append((a, b, aux, rate, piece.trill_start))
     slide_of = []
-    for _a, _b, _m, bar, _beat, _st, flags in notes:
+    for i, (_a, _b, _m, bar, _beat, _st, flags) in enumerate(notes):
         mk = None
         for b0, b1, how in piece.slides:
             if b0 <= bar <= b1:
                 mk = {"on": "auto", "off": False}[how]
-        if mark(flags, "port") is not None:
+        if mark(flags, "port") is not None or (i and mark(notes[i - 1][-1], "gliss") is not None):
             mk = True
         elif mark(flags, "noport") is not None:
             mk = False
@@ -225,6 +240,12 @@ def schedule(piece: Piece, bars: tuple[int, int], lead_s: float = 0.4) -> Schedu
         sul = mark(flags, "sul")
         if sul:
             arts.append((a, b, f"sul_{sul[0]}"))
+    vib_marks = [
+        (a, b, kind)
+        for a, b, *_rest, flags in notes
+        for name, kind in (("mvib", "molto"), ("nvib", "non"))
+        if mark(flags, name) is not None
+    ]
     return Schedule(
         sorted(events, key=lambda e: (e.t_s, e.on)),
         sorted(strokes.values()),
@@ -236,7 +257,29 @@ def schedule(piece: Piece, bars: tuple[int, int], lead_s: float = 0.4) -> Schedu
         chords,
         vib,
         slide_of,
+        vib_marks,
     )
+
+
+def muted_spans(notes) -> list[tuple[float, float]]:
+    """The con sordino passages of a schedule's ``notes`` ((t0, t1, ..., flags)): the runs of
+    ``sord`` notes, each from the middle of the rest before it (the take's start for its first
+    note) to the middle of the rest after it (its end for the last), where the player puts the
+    mute on and takes it off."""
+    out = []
+    i = 0
+    while i < len(notes):
+        if mark(notes[i][-1], "sord") is None:
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(notes) and mark(notes[j + 1][-1], "sord") is not None:
+            j += 1
+        a = 0.0 if i == 0 else 0.5 * (notes[i - 1][1] + notes[i][0])
+        b = math.inf if j == len(notes) - 1 else 0.5 * (notes[j][1] + notes[j + 1][0])
+        out.append((a, b))
+        i = j + 1
+    return out
 
 
 def with_marks(piece: Piece, marks: dict) -> Piece:

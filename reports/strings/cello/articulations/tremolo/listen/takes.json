@@ -35,7 +35,7 @@
   "kind": "tremolo",
   "name": "model_ordinary_ff",
   "what": "same, unbowed",
-  "helmholtz_share": 1.0,
+  "helmholtz_share": 0.875,
   "motions": [
    "43C:helmholtz",
    "50G:helmholtz",
@@ -44,7 +44,7 @@
    "62A:helmholtz",
    "57D:helmholtz",
    "50G:helmholtz",
-   "43C:helmholtz"
+   "43C:multiple"
   ]
  }
 ]

@@ -37,10 +37,10 @@
    "59A:helmholtz",
    "57A:helmholtz",
    "55D:helmholtz",
-   "53D:helmholtz",
+   "53D:multiple",
    "52D:helmholtz",
    "50D:helmholtz",
-   "48G:multiple"
+   "48G:helmholtz"
   ]
  }
 ]

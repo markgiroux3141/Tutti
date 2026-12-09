@@ -2,33 +2,33 @@
  "take": "take",
  "seconds": 14.533333333333333,
  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
- "spl_db_rms": 81.60960441404973,
- "spl_db_peak": 96.84741440146537,
- "spl_db_0p4s_max": 86.87549522075835,
- "spl_db_0p4s_median": 79.22957398420763,
- "peak_dbfs_dry": -3.1525855985346274,
- "peak_dbfs_plate": -3.162469120046003,
+ "spl_db_rms": 80.28060434403274,
+ "spl_db_peak": 95.55314891697243,
+ "spl_db_0p4s_max": 85.64109474059143,
+ "spl_db_0p4s_median": 78.05405293927654,
+ "peak_dbfs_dry": -4.446851083027565,
+ "peak_dbfs_plate": -4.41920997935797,
  "bars": [
   1,
   99
  ],
  "tempo_bpm": 72,
  "seed": 7,
- "helmholtz_share": 1.0,
- "settled_90ms_share": 0.75,
+ "helmholtz_share": 0.875,
+ "settled_90ms_share": 0.625,
  "settled_10ms_share": 0.0,
- "finger_k_n_m": 259990.72696649327,
+ "finger_k_n_m": 50000.0,
  "instrument": "cello",
  "rubato": 0.0,
  "swell_vel": 0.0,
  "bow_change_dip_db": [
-  -4.77,
-  -1.92,
-  -10.33,
-  -12.97,
-  -9.95,
-  -8.91,
-  -1.22
+  -4.25,
+  -2.87,
+  -7.55,
+  -12.25,
+  -6.84,
+  -7.32,
+  -2.6
  ],
  "tremolo": [],
  "trills": [],
@@ -78,7 +78,7 @@
    "finger": 4,
    "stroke": 0,
    "motion": "helmholtz",
-   "settle_s": 0.15
+   "settle_s": 0.14
   },
   {
    "bar": 1,
@@ -88,7 +88,7 @@
    "finger": 4,
    "stroke": 1,
    "motion": "helmholtz",
-   "settle_s": 0.09
+   "settle_s": 0.08
   },
   {
    "bar": 2,
@@ -108,7 +108,7 @@
    "finger": 4,
    "stroke": 3,
    "motion": "helmholtz",
-   "settle_s": 0.06
+   "settle_s": 0.07
   },
   {
    "bar": 3,
@@ -118,7 +118,7 @@
    "finger": 2,
    "stroke": 4,
    "motion": "helmholtz",
-   "settle_s": 0.06
+   "settle_s": 0.05
   },
   {
    "bar": 3,
@@ -128,7 +128,7 @@
    "finger": 4,
    "stroke": 5,
    "motion": "helmholtz",
-   "settle_s": 0.07
+   "settle_s": 0.03
   },
   {
    "bar": 4,
@@ -138,7 +138,7 @@
    "finger": 4,
    "stroke": 6,
    "motion": "helmholtz",
-   "settle_s": 0.07
+   "settle_s": 0.12
   },
   {
    "bar": 4,
@@ -147,8 +147,8 @@
    "string": "C",
    "finger": 4,
    "stroke": 7,
-   "motion": "helmholtz",
-   "settle_s": 0.17
+   "motion": "multiple",
+   "settle_s": 0.25
   }
  ],
  "note_times": [

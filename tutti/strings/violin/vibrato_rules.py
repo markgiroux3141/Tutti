@@ -447,6 +447,39 @@ def stopped_open_notes(
     return out
 
 
+# The score's per-note vibrato marks (``score``'s ``mvib`` / ``nvib``): non vibrato has none;
+# molto vibrato is the URMP cellists' widest ordinary vibrato, the 90th percentile of their long
+# stopped notes (151 notes of 0.8 s or more, reports/strings/cello/vibrato/notes.json): the swing
+# 19.0 c against the median 13.3 (x 1.43), the rate 6.25 Hz against 5.5 (x 1.14). Measured on
+# cellists; the violin takes the same ratios (provisional). The Philharmonia cellist's marked
+# files don't set it: his "non-vibrato" phrase is vibrated as much as his "molto-vibrato" one
+# (CELLO_PLAN.md "Vibrato marks").
+MOLTO_SWING = 1.43
+MOLTO_RATE = 1.14
+
+
+def apply_marks(vib_notes: list, marks: list, level_c: float | None = None) -> list:
+    """``vib_notes`` ((t0, rate_hz, half swing cents, rise_s, t1), ``player.perform``'s
+    ``vibrato_notes``) with the score's marks ((t0, t1, "molto" | "non"), ``Schedule.vib_marks``):
+    a "non" note's swing 0; a "molto" note's swing x ``MOLTO_SWING`` (from at least ``level_c``,
+    the style's level, or the take's median vibrated swing: a short note the rules leave still is
+    vibrated when marked) and its rate x ``MOLTO_RATE``."""
+    if not marks:
+        return list(vib_notes)
+    kind = {round(a, 6): k for a, _b, k in marks}
+    swings = [c for _t, _r, c, *_x in vib_notes if c > 0]
+    base = level_c if level_c is not None else (float(np.median(swings)) if swings else 0.0)
+    out = []
+    for t0, r, c, *rest in vib_notes:
+        k = kind.get(round(t0, 6))
+        if k == "non":
+            c = 0.0
+        elif k == "molto":
+            c, r = max(c, base) * MOLTO_SWING, r * MOLTO_RATE
+        out.append((t0, r, c, *rest))
+    return out
+
+
 RULES_FILE = "config/strings/violin/vibrato_rules.json"
 # the cellists' styles (scripts/strings/cello_vibrato_rules.py fit: "urmp_cellists")
 CELLO_RULES_FILE = "config/strings/cello/vibrato_rules.json"

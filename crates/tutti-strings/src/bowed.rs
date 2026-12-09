@@ -226,6 +226,9 @@ pub struct Pluck {
     pub r: f64,
     pub width: f64,
     pub slip_n: usize,
+    /// the samples into the slipping phase after which the string leaves the pad (the grip
+    /// left then falls at once; `Pluck.snap`); `slip_n` when the fade runs out
+    pub snap_n: usize,
     pub cos_a: f64,
     pub sin_a: f64,
 }
@@ -1313,7 +1316,7 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
                     o.releases.push(mp as i64);
                 } else if pk_state[mp] == 2 {
                     pk_slip[mp] += 1;
-                    if pk_slip[mp] >= pl.slip_n {
+                    if pk_slip[mp] >= pl.snap_n {
                         pk_state[mp] = 3;
                     }
                 }

@@ -2,12 +2,12 @@
  "take": "take",
  "seconds": 5.575,
  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
- "spl_db_rms": 71.84610510136173,
- "spl_db_peak": 86.22880507112355,
- "spl_db_0p4s_max": 75.68236161385964,
- "spl_db_0p4s_median": 71.05372255551686,
- "peak_dbfs_dry": -13.771194928876454,
- "peak_dbfs_plate": -13.760185613929885,
+ "spl_db_rms": 71.29504001327903,
+ "spl_db_peak": 86.43662899213034,
+ "spl_db_0p4s_max": 76.02608998582012,
+ "spl_db_0p4s_median": 70.70110449524476,
+ "peak_dbfs_dry": -13.563371007869655,
+ "peak_dbfs_plate": -13.633289111830866,
  "bars": [
   1,
   99
@@ -17,7 +17,7 @@
  "helmholtz_share": 0.0,
  "settled_90ms_share": 0.0,
  "settled_10ms_share": 0.0,
- "finger_k_n_m": 259990.72696649327,
+ "finger_k_n_m": 50000.0,
  "instrument": "cello",
  "rubato": 0.0,
  "swell_vel": 0.0,
@@ -64,7 +64,7 @@
    "string": "D",
    "finger": 4,
    "stroke": 2,
-   "motion": "multiple",
+   "motion": "raucous",
    "settle_s": NaN
   },
   {
@@ -74,7 +74,7 @@
    "string": "A",
    "finger": 2,
    "stroke": 3,
-   "motion": "raucous",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {
@@ -104,7 +104,7 @@
    "string": "A",
    "finger": 1,
    "stroke": 6,
-   "motion": "raucous",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {
@@ -124,7 +124,7 @@
    "string": "A",
    "finger": 0,
    "stroke": 8,
-   "motion": "raucous",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {
@@ -154,7 +154,7 @@
    "string": "D",
    "finger": 1,
    "stroke": 11,
-   "motion": "multiple",
+   "motion": "raucous",
    "settle_s": NaN
   },
   {
@@ -184,7 +184,7 @@
    "string": "G",
    "finger": 3,
    "stroke": 14,
-   "motion": "multiple",
+   "motion": "raucous",
    "settle_s": NaN
   },
   {
@@ -214,7 +214,7 @@
    "string": "A",
    "finger": 1,
    "stroke": 17,
-   "motion": "raucous",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {
@@ -234,7 +234,7 @@
    "string": "A",
    "finger": 3,
    "stroke": 19,
-   "motion": "raucous",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {
@@ -264,7 +264,7 @@
    "string": "A",
    "finger": 0,
    "stroke": 22,
-   "motion": "multiple",
+   "motion": "raucous",
    "settle_s": NaN
   },
   {
@@ -274,7 +274,7 @@
    "string": "D",
    "finger": 3,
    "stroke": 23,
-   "motion": "raucous",
+   "motion": "multiple",
    "settle_s": NaN
   },
   {

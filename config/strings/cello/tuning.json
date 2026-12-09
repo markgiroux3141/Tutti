@@ -16,7 +16,7 @@
   0.67,
   3.49,
   3.72,
-  12.69
+  12.68
  ],
  "rounds": [
   {
@@ -82,5 +82,6 @@
     12.69
    ]
   }
- ]
+ ],
+ "verified": "the stored tension_factor re-measured (--verify)"
 }

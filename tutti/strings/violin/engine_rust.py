@@ -189,6 +189,7 @@ def simulate(
             "r": pluck.r_n_s_m,
             "width": pluck.width_m,
             "slip_n": max(int(round(pluck.slip_s * en.FS_SIM)), 1),
+            "snap_n": max(int(round(pluck.snap * max(int(round(pluck.slip_s * en.FS_SIM)), 1))), 1),
             "cos_a": math.cos(pluck.angle_rad),
             "sin_a": math.sin(pluck.angle_rad),
         },

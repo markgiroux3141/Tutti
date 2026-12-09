@@ -6,7 +6,8 @@ free decay, the level 0.3 and 0.6 s after the peak re the peak (10 ms RMS). The 
 notes, ours minus his: a shape and a decay, so the room's level and the recording's gain drop out.
 
     OPENBLAS_NUM_THREADS=1 PYTHONPATH=. .venv/Scripts/python.exe scripts/strings/cello_pizz_phil.py
-        [--set NAME=VALUE ...] [--pluck slip_s=1.6e-3 width_m=0.012] [--tag NAME]
+        [--set NAME=VALUE ...] [--pluck slip_s=1.6e-3 width_m=0.012] [--finger k_n_m=...]
+        [--tag NAME]
 
 ``--set``: ``cello.PROFILE`` entries (``PIZZ_X_M``, ...); ``--pluck``: ``cello.PLUCK``'s fields.
 -> reports/strings/cello/pizz/phil/<tag>.json
@@ -92,7 +93,7 @@ def his_notes() -> dict:
 
 
 def _model(job: tuple) -> tuple[str, list]:
-    dyn, midis, sets, pluck = job
+    dyn, midis, sets, pluck, finger, engine = job
     from dataclasses import replace
 
     from tutti.strings.violin import cello as ce
@@ -102,6 +103,8 @@ def _model(job: tuple) -> tuple[str, list]:
     for kv in sets:
         k, v = kv.split("=", 1)
         ce.PROFILE[k] = ast.literal_eval(v)
+    if finger:
+        ce.set_finger(**finger)
     if pluck:
         ce.PLUCK = replace(ce.PLUCK, **{k: float(v) for k, v in (kv.split("=") for kv in pluck)})
     t0 = 0.3
@@ -111,7 +114,7 @@ def _model(job: tuple) -> tuple[str, list]:
         ev += [Event(a, m, True, DYN_VEL[dyn]), Event(a + SPACING_S * 0.95, m, False)]
     dur = t0 + len(midis) * SPACING_S + 0.5
     ctl = ce.perform(ev, dur, seed=7, pizz=[(0.0, dur + 1.0)])
-    out = ce.simulate(ctl)
+    out = ce.simulate(ctl, engine=engine)
     fs = en.FS_SIM
     x = np.asarray(out["radiated"], float)
     rows = []
@@ -150,13 +153,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", nargs="*", default=[])
     ap.add_argument("--pluck", nargs="*", default=[])
+    ap.add_argument("--finger", nargs="*", default=[], help="cello.FINGER fields, k_n_m=...")
     ap.add_argument("--tag", default="defaults")
+    ap.add_argument("--engine", default=None, help="python: the reference (Pluck.snap)")
     a = ap.parse_args()
+    finger = {k: float(v) for k, v in (kv.split("=") for kv in a.finger)}
     his = his_notes()
-    jobs = [(d, [r["midi"] for r in rows], a.set, a.pluck) for d, rows in his.items()]
+    jobs = [
+        (d, [r["midi"] for r in rows], a.set, a.pluck, finger, a.engine) for d, rows in his.items()
+    ]
     with ProcessPoolExecutor(len(jobs)) as ex:
         ours = dict(ex.map(_model, jobs))
-    res = {"set": a.set, "pluck": a.pluck, "bands_hz": list(BANDS)}
+    res = {"set": a.set, "pluck": a.pluck, "finger": finger, "bands_hz": list(BANDS)}
     for d in his:
         res[d] = {"notes": len(his[d]), **compare(his[d], ours[d])}
         print(d, json.dumps(res[d]))

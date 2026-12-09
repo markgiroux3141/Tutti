@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -300,7 +301,9 @@ def piece(timing: str | None = None, vibrato: str | None = None, ports: bool = T
 def load_vibrato(name: str) -> dict:
     """{(bar, index): (rate_hz, cents, rise_s), "default": (...)} from
     ``config/strings/violin/vibrato/<name>.json``."""
-    d = json.loads((ROOT / "config" / "strings" / "violin" / "vibrato" / f"{name}.json").read_bytes())
+    d = json.loads(
+        (ROOT / "config" / "strings" / "violin" / "vibrato" / f"{name}.json").read_bytes()
+    )
     out = {
         (n["bar"], n["index"]): (n["rate_hz"], n["extent_cents"], n["onset_s"]) for n in d["notes"]
     }
@@ -311,7 +314,9 @@ def load_vibrato(name: str) -> dict:
 def load_timing(name: str) -> dict:
     """{(bar, index): (onset_s, end_s)} from ``config/strings/violin/timing/<name>.json`` (the
     recording's seconds, its speed corrected)."""
-    d = json.loads((ROOT / "config" / "strings" / "violin" / "timing" / f"{name}.json").read_bytes())
+    d = json.loads(
+        (ROOT / "config" / "strings" / "violin" / "timing" / f"{name}.json").read_bytes()
+    )
     return {(n["bar"], n["index"]): (n["onset_s"], n["end_s"]) for n in d["notes"]}
 
 
@@ -434,6 +439,43 @@ def _motion(dv, vb, m, a, sch, ctl, fs, vl, dv_all) -> str:
     return vl.classify(dv, f0, vb, fs)
 
 
+# The mute put on and taken off mid-take (``score``'s ``sord``, ``score.muted_spans``): only in
+# a rest, so the take is rendered open and muted and the radiated sound spliced at the rests'
+# middles (a raised-cosine crossfade of MUTE_XFADE_S); the body is linear and the strings hardly
+# feel the mute, so the analysis (slips, motions) is the open take's. A rest under MUTE_REST_S
+# is reported (no player can place a mute in it; provisional: model knowledge, ~1 s at least).
+MUTE_XFADE_S = 0.03
+MUTE_REST_S = 1.0
+
+
+def _splice_muted(out: dict, out_m: dict, spans: list, notes: list, fs: float) -> dict:
+    """``out``'s radiated sound with ``out_m``'s (the muted take) over ``spans``."""
+    x, xm = out["radiated"], out_m["radiated"]
+    n = x.size
+    w = np.zeros(n)
+    t = np.arange(n) / fs
+    h = 0.5 * MUTE_XFADE_S
+    for a, b in spans:
+        on = np.clip((t - (a - h)) / MUTE_XFADE_S, 0.0, 1.0) if a > 0 else np.ones(n)
+        off = np.clip(((b + h) - t) / MUTE_XFADE_S, 0.0, 1.0) if math.isfinite(b) else np.ones(n)
+        w = np.maximum(w, np.minimum(on, off))
+    w = 0.5 - 0.5 * np.cos(np.pi * w)
+    for a, b in spans:
+        for edge in (a, b):
+            if 0 < edge < math.inf:
+                gap = min(
+                    (
+                        abs(nb[0] - na[1])
+                        for na, nb in zip(notes, notes[1:], strict=False)
+                        if na[1] <= edge <= nb[0]
+                    ),
+                    default=0.0,
+                )
+                if gap < MUTE_REST_S:
+                    print(f"the mute changes at {edge:.2f} s in a {gap:.2f} s rest", flush=True)
+    return {**out, "radiated": (1.0 - w) * x + w * xm, "mute_spans_s": spans}
+
+
 def play(
     pc,
     bars: tuple[int, int],
@@ -472,8 +514,10 @@ def play(
         def _perform(ev, d, **kw):
             return ce.perform_plan(ev, d, **kw)
 
-        def _simulate(c):
-            return ce.simulate(c, mute_kg=mute_kg)
+        def _simulate(c, mk=mute_kg):
+            return ce.simulate(c, mute_kg=mk)
+
+        mute_fitted = ce.MUTE_KG
 
         names, open_midi, finger_k, to_wav = "CGDA", ce.OPEN_MIDI, ce.FINGER.k_n_m, ce.to_wav
         vl = SimpleNamespace(classify=ce.classify_motion)
@@ -483,8 +527,10 @@ def play(
         def _perform(ev, d, **kw):
             return player.perform(ev, d, (vn.LENGTH_M,) * 4, **kw)
 
-        def _simulate(c):
-            return vn.simulate(c, mute_kg=mute_kg)
+        def _simulate(c, mk=mute_kg):
+            return vn.simulate(c, mute_kg=mk)
+
+        mute_fitted = vn.MUTE_KG
 
         names, open_midi, finger_k, to_wav = "GDAE", player.OPEN_MIDI, vn.FINGER.k_n_m, vn.to_wav
         rules_name, rules_lower = VIBRATO_RULES, None
@@ -531,6 +577,9 @@ def play(
         feats = vr.schedule_features(sch, starts or None)
         ornaments["vibrato_notes"] = vr.plan(feats, style)
         stops = vr.stopped_open_notes(notes, marked=sch.articulations, lower=rules_lower)
+        # a non-vibrato note at an open string's pitch stays open (nothing to vibrate for)
+        still = {round(a, 6) for a, _b, k in sch.vib_marks if k == "non"}
+        stops = [s for s in stops if round(s[0], 6) not in still]
         if stops:
             ornaments["articulations"] = list(sch.articulations) + stops
         rules = {
@@ -539,6 +588,12 @@ def play(
             "level_c": style.level_c,
             "stopped_open": [(round(a, 3), k) for a, _b, k in stops],
         }
+    if sch.vib_marks and "vibrato_notes" in ornaments:  # the score's mvib / nvib
+        from tutti.strings.violin import vibrato_rules as vr
+
+        ornaments["vibrato_notes"] = vr.apply_marks(
+            ornaments["vibrato_notes"], sch.vib_marks, rules["level_c"] if rules else None
+        )
     bow_info = None
     if BOWING:
         from tutti.strings.violin import bowing as bw
@@ -575,7 +630,13 @@ def play(
             kw = dict(ornaments, **({"fingering": fixed} if fixed else {}))
             return places_of(_perform(events, dur, **perform_kw, **kw)[1])
 
-        fixed, slides, places, repaired = fg.greedy(sch, run, SLIDES)
+        if instrument == "cello":  # the repair's places on the cello's strings and hand
+            from tutti.strings.violin import cello as ce
+
+            with ce.playing():
+                fixed, slides, places, repaired = fg.greedy(sch, run, SLIDES)
+        else:
+            fixed, slides, places, repaired = fg.greedy(sch, run, SLIDES)
         if fixed:
             ornaments["fingering"] = fixed
         if slides:
@@ -588,8 +649,15 @@ def play(
         ]
     ctl, plan = _perform(events, dur, **perform_kw, **ornaments)
     slide_rows = fg.slide_table(sch, ornaments.get("slides", []), plan.slides)
-    out = _simulate(ctl)
     fs = en.FS_SIM
+    muted = score.muted_spans(notes) if not mute_kg else []
+    if muted and muted == [(0.0, math.inf)]:  # con sordino throughout
+        out = _simulate(ctl, mute_fitted)
+        muted = []
+    else:
+        out = _simulate(ctl)
+    if muted:
+        out = _splice_muted(out, _simulate(ctl, mute_fitted), muted, notes, fs)
     motions = []
     placed = {round(t, 6): ps for t, ps in plan.chords}
     for (a, b, m, bar, beat, st, _f), (_t, _midi, p, _l) in zip(notes, plan.notes, strict=False):

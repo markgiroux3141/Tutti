@@ -110,3 +110,23 @@ def test_a_rule_vibrato_reaches_the_finger():
     s = vr.note_swing(t, 1200 * np.log2(np.median(x) / x))
     assert abs(s["swing_cents"] - target) < 0.15 * target, (s, target)
     assert abs(s["rate_hz"] - 6.8) < 0.6
+
+
+def test_the_scores_vibrato_marks():
+    """``mvib`` / ``nvib`` (``score.Schedule.vib_marks``, ``apply_marks``): a molto note's swing
+    and rate up by the cellists' 90th percentile, a non note still, an unmarked one unchanged, and
+    a molto note the rules left still vibrated from the style's level."""
+    from tutti.strings.violin import score
+
+    notes = [("D4", 2.0, 0, ""), ("D4", 2.0, 1, "mvib"), ("D4", 2.0, 2, "nvib"), ("E4", 2.0, 3, "")]
+    pc = score.Piece([(1, notes)], [(1, 0, 0.5), (2, 0, 0.5)], 60.0)
+    sch = score.schedule(pc, (1, 1))
+    assert [k for _a, _b, k in sch.vib_marks] == ["molto", "non"]
+    vib = [(a, 5.5, 10.0, 0.0, b) for a, b, *_rest in sch.notes]
+    out = vr.apply_marks(vib, sch.vib_marks)
+    assert out[0] == vib[0] and out[3] == vib[3]
+    assert np.isclose(out[1][2], 10.0 * vr.MOLTO_SWING)
+    assert np.isclose(out[1][1], 5.5 * vr.MOLTO_RATE)
+    assert out[2][2] == 0.0
+    still = [(a, r, 0.0, s, b) for a, r, _c, s, b in vib]
+    assert np.isclose(vr.apply_marks(still, sch.vib_marks, 14.0)[1][2], 14.0 * vr.MOLTO_SWING)

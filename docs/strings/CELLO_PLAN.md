@@ -950,7 +950,7 @@ and the cleanest costs the attack. The landing force stays Demoucron's (sourced)
 reports/strings/cello/articulations/spiccato/ab/ (`AB["spiccato"]`).
 
 **Open:** ricochet (every bounce raucous, 3 of 16 notes without a contact; `RICOCHET_*` the violin's),
-sautillé at 6.4 a second (mostly raucous or multiple).
+sautillé at 6.4 a second (mostly raucous or multiple). Session 9: "Ricochet".
 
 ## Pizzicato's refit (session 8, 2026-12-08)
 
@@ -983,10 +983,542 @@ provisional; no reference records one). **Snap pizzicato** is step 7's new conta
 For the ear: reports/strings/cello/articulations/pizz/listen/ (a walking line, a melody at p, left-hand
 pizzicato, his two phrases).
 
+## The ring (session 9, 2026-12-08)
+
+CELLO_ARTICULATIONS_HANDOFF_2.md A. Code: `scripts/strings/cello_ring.py` (per-partial decay rates, dB/s from
+a line over each harmonic's STFT track 0.04-0.45 s after the peak, for the Philharmonia cellist's plucks,
+Iowa's and ours; and the model's predicted loss per partial split into the string's own (the scheme's
+Valette fit), the bridge's (4 Z0 Re Y per round trip) and the stop's (a Kelvin-Voigt end, 4 Z0 r / ((Z0 +
+r)^2 + (k / omega)^2) per round trip)), `cello_pizz_note.py` (one note beside Iowa's and his),
+`cello_stop_pitch.py`, `cello_ring_probe.py`, `cello_ring_seeds.py`; `--finger` on `cello_pizz.py` /
+`cello_pizz_phil.py`, `FINGER=(k, r)` in `cello_articulations.py --set`; `cello.set_finger`. Reports:
+reports/strings/cello/ring/.
+
+**The diagnosis** (median dB/s by octave band; the prediction matched the model's measured rates within a few
+dB/s, so the split is trusted):
+
+| stopped notes | 125 Hz | 250 | 500 | 1 k |
+|---|---|---|---|---|
+| the Philharmonia cellist | 58 | 66 | 61 | 66 |
+| Iowa | 31 | 39 | 45 | 65 |
+| ours (session 8's stop) | 4.5 | 12 | 37 | 100 |
+| of which the stop | 0.7 | 2.7 | 9.4 | 26.5 |
+
+Open strings: ours 8 / 13 / 34 at 125 / 250 / 500 Hz, Iowa 8 / 18 / 20, his 12 / 35 / 58 (the references
+disagree; left alone). The stop's corner k / r was ~1.4 kHz (k 2.6e5 N/m, r 30 kg/s: the violin's finger
+scaled by tension), so below it the absorption fell as omega^2 and the low partials of stopped notes rang
+3-7 x too long. The references' stopped-minus-open loss is about flat in dB/s over the partials: an
+absorption per reflection flat in frequency, a stop with its corner under the notes. The user heard ours as
+"very open ... almost like a fretted instrument".
+
+**The new stop** (`cello.FINGER` k 5e4 N/m, r 100 kg/s; swept k 3-8e4, r 60-150, sweep1/2.sh):
+
+| | Iowa stopped T20 | his p 0.3 / 0.6 s | his ff 0.3 / 0.6 s |
+|---|---|---|---|
+| session 8's stop | x 1.68 | +6.8 / +8.9 dB | +11.2 / +20.6 |
+| **k 5e4, r 100 (adopted)** | **x 0.71** | **+2.9 / +7.0** | +8.3 / +15.6 |
+| k 4e4, r 80 | x 0.65 | +1.2 / +5.6 | +6.0 / +14.1 |
+| k 3e4, r 60 | x 0.53 | -1.5 / +3.7 | +4.6 / +12.7 |
+
+Single notes (`cello_pizz_note.py`, level re the peak at 1.2 s): F#2 on the C -14.6 -> -29.2 dB (Iowa -31.7), E3
+on the D -23.1 -> -39.1 (Iowa -25.1). By string the C's stopped notes still ring x 1.3-1.6 of Iowa's and the
+D's and A's x 0.6-0.8 (one stop for four strings; Iowa has 2-3 notes a string). His ff phrase stays long
+(+8 dB at 0.3 s) and his notes scatter (his ff F#2 rings longer than ours, his ff E3 is gone by 0.3 s): he
+damps some notes by hand, which our player doesn't.
+
+**The stop's pitch:** a Kelvin-Voigt end far above Z0 moves the string's end by (T / k) / (1 + (omega r / k)^2),
+not T / k, once omega passes k / r. On T / k (session 8's correction) every stopped note sat 8-23 c sharp on
+the new stop; `stop_correction_m` now returns the shift per (string, offset) at the note's fundamental
+(`player` takes a callable or the violin's tuple): +3.3 c median (session 8: +2.9), 20 of 20 in Helmholtz
+(`cello_stop_pitch.py`).
+
+**The bowed tone** (the acceptance list): `test_cello.py` 27 / 27 and the handoff's list 88 / 88; the tone
+set's mf / ff third octaves within 0.9 dB (a touch brighter over 3 kHz: less absorbed at the corner), Helmholtz
+100 / 100 %, pp 41 of 42 (C#4 25 semitones up the C at pp: 2 of 6 seeds in Helmholtz, was 6 of 6; F2, C3, G3
+on the C and D4 on the G hold 6 / 6); the wolf 0 of 36 out of Helmholtz; the open strings' tuning unchanged.
+Over 5 seeds: the Bach's stopped notes in Helmholtz 134 -> 130 of 200 (octaves 36 -> 39), the scale's 91 -> 86
+of 105 (octaves 0 -> 5), the legato 40 / 40 (+1.8 c).
+
+**The strokes:** spiccato's tail at the next stroke -13.1 -> -15.9 dB (his -26), its fall to -10 dB 292 ->
+178 ms (his 108), the envelope 6.6 -> 4.9 dB rms; the open-string wedges don't move. Staccato's tail -20.2 ->
+-20.4 (his -28.5): the free string's fix leaves it, so it is the resting bow's (or the open strings'
+sympathy), not the free string's as session 8 thought.
+
+**The user's ear:** the first A / B sounded the same: a bug (a pool's worker kept the last job's stop, so the
+pizz and spiccato B files played on A's stop). Fixed (every job sets its stop); the user then: "stop9 sounds
+proper, we can make that the default". Adopted; the old stop's renders deleted;
+reports/strings/cello/ring/listen/ and articulations/*/listen/ re-rendered on it.
+
+**Open:** the open strings (Iowa agrees with ours, the cellist doesn't); the player's damping between plucks;
+a stop per string; staccato's resting bow.
+
+## The stopped notes' lean (session 9, 2026-12-08)
+
+The new stop absorbs more each period, so a stopped note needs more bow (Schelleng's least force grows with
+the string's loss). Its two costs (reports/strings/cello/ring/costs/): C#4 sul C at pp fell to 2 / 6 seeds in
+Helmholtz, and the C major scale's G-string notes went to the octave (8 notes on 5 seeds, 2 before). Real
+cellists meet the same: high on a thick string at pp is a known hard spot, and they lean a little more on a
+stopped note. First one lean on every stopped note (`cello.STOP_FORCE_GAIN`), reached by the first semitone
+(no step between open and stopped). The sweep (`scripts/strings/cello_stop_force.py`, 5 seeds; C#4
+over 6):
+
+| gain | C#4 sul C pp | scale: clean of 140 / octave | Bach: clean of 320 / octave | legato of 50 |
+|---|---|---|---|---|
+| 1.0 | 2 / 6 | 113 / 8 | 207 / 71 | 48 |
+| 1.15 | 5 / 6 | 123 / 1 | 227 / 58 | 48 |
+| 1.3 | 6 / 6 | 117 / 2 | 242 / 47 | 49 |
+
+At 1.3 (the user first: "1.3x seems to fix it") held pitch -0.7..+1.4 c, test_cello 27 / 27, the tone set
+100 % Helmholtz at pp / mf / ff, the wolf 0 / 36 out of Helmholtz, levels within 0.4 dB; +1 to +1.7 dB above
+4 kHz, -0.5 to -1 dB under 600 Hz. Then the user heard the scale "a bit scratchy" at 1.3 and asked for a
+smarter lean, only where it is needed.
+
+**The stop's loss as the lean (tried, dropped).** Schelleng's least force grows in proportion to the loss per
+period, so the lean could be the new stop's loss over the old one's per (string, semitone)
+(`scripts/strings/cello_lean_law.py`: the string's, the bridge's 4 Z0 Re Y and the stop's loss, the mean over
+the first 4 harmonics). The ratio: C 1.5-2.2 in the first positions, 1.1 at C#4 (25 semitones); G 1.6-1.9 ->
+~1; D 1.2-1.4 -> 0.8; A 1.1-1.2 -> 0.6 (high up the new stop, r 100 >> Z0, absorbs less than the old r 30).
+As the lean (never under 1, the string from the bow's tilt), to the power 0.5 (the window's geometric centre)
+and 1: C#4 3 / 6 and 3 / 6, the scale 114 / 4 and 94 / 2 (-4.3 c), the Bach 225 / 53 and 239 / 44, the
+scale's force 1.38 and 1.54 N (1.3's 1.44). It leans where the scale lives and not on C#4, the note that needs
+it: C#4's failure (both multiple and raucous seeds) isn't the loss. Dropped.
+
+**The ramp (the user's shape; heard and made the default).** x `STOP_LEAN_LOW` 1.15 from the
+first semitone (the scale's best), rising to `STOP_LEAN_HIGH` 1.3 from `STOP_LEAN_FROM` 5 to `STOP_LEAN_TO`
+12 semitones up the string (the fourth position to the octave); design: swept. Same checks:
+
+| mode | C#4 sul C pp | scale | Bach | legato | the scale's median force |
+|---|---|---|---|---|---|
+| 1.0 | 2 / 6 | 113 / 8 | 207 / 71 | 48 | 1.19 N |
+| 1.3 | 6 / 6 | 117 / 2 | 242 / 47 | 49 | 1.44 N |
+| ramp 1.15 -> 1.3, 5-12 | 6 / 6 | 121 / 1 | 227 / 58 | 47 | 1.31 N |
+| ramp 1.1 -> 1.3, 5-12 | 6 / 6 | 115 / 4 | 221 / 64 | 47 | 1.27 N |
+| ramp 1.15 -> 1.3, 3-10 | 6 / 6 | 114 / 1 | 226 / 58 | 49 | 1.18 N (legato) |
+
+The ramp keeps C#4 and gives the scale its best count on 9 % less force than 1.3; the Bach keeps 1.15's
+figures (227 / 58, between 1.0's and 1.3's). A / B for the ear: reports/strings/cello/ring/lean/ (Bach,
+scale, legato at seed 7: `lean1.0`, `lean1.3`, `leanramp`). `cello.STOP_FORCE_GAIN`, a number, replaces the
+ramp (studies only). The user heard the A / B: "that sounds good, let's make it the default". On the ramp:
+test_cello 27 / 27; the tone set 100 % Helmholtz at pp / mf / ff (1.0: pp 97.6 %), rms off Iowa 9.5 / 8.1 /
+7.9 dB (1.0 9.9 / 8.3 / 8.0, 1.3 9.4 / 8.1 / 7.8), levels within 0.2 dB of 1.3's, +0.7-0.8 dB above 4 kHz
+against 1.0 (1.3 +0.8-0.9), under 600 Hz unchanged (reports/strings/cello/ring/tone_ramp/); the wolf notes 36
+/ 36 in Helmholtz (ring/wolf_ramp.txt).
+
+**Iowa's C#4 against ours** (the user: "a much different tone than ours"; `cello_cs4_tone.py`,
+`cello_pp_harmonics.py`, reports/strings/cello/ring/cs4/). On C#4 Iowa's h2 / h3 sit 1 / 3 dB under its
+fundamental, ours 22-25 / 29-37 dB, the Philharmonia cellist's (on the A string) 18 / 9-11 dB. Over 12 pp
+notes D3-A4, h2-h6 re the fundamental, median: ours - Philharmonia +2.2 / -0.9 / +2.2 / +3.6 / +3.4 dB, ours -
+Iowa -1.4 / -4.2 / -4.1 / -14.4 / -15.6, Iowa - Philharmonia -2.6 / +0.7 / +1.7 / +21.3 / +13.1. No
+systematic gap: Iowa is the bright outlier (session 7), and a single note's harmonics differ by 15-20 dB
+between any two cellos (their bodies' resonances; CE6's 14-15 dB rms). C#4's h3 (831 Hz) is the model's
+own hole; Philharmonia's is 20 dB higher there.
+
+## The fingertip's snap (session 9; the A / B awaits the ear)
+
+CELLO_ARTICULATIONS_HANDOFF_2.md B. `scripts/strings/cello_pizz_click.py`: the 6.3-8 kHz band's envelope from
+each pluck, his against ours. At ff (his p sits ~20 dB over the recording's background there) the top's
+timing matches his (57 % of its first-100-ms energy in the first 5 ms, his 59 %), but it is 5 dB weak over
+0-5 ms (-51.9 dB re 250-1000 Hz, his -46.8) and 6.4 dB weak after (-69.0, his -62.6), and falls faster (-21 /
+-30 dB at 12 / 20 ms re its peak, his -15 / -17). The harp's sourced fingertip (`tutti/strings/harp/finger.py`;
+Chadefaux 2012: the force falls over the slip, then the release is a step) says the string leaves the pad's
+edge with force left; our pluck fades the grip to nothing. `Pluck.snap` (the share of the slipping phase after
+which the string leaves, the grip left falling at once; 1 = before).
+
+**The sweep** (Python reference; ff, the click measure's top re 250-1000 Hz over 0-5 / 5-100 ms, his -46.8 /
+-62.6): snap 1 -51.9 / -69.0, 0.95 -50.8 / -59.9, 0.93 -46.0 / -58.4, 0.9 -45.3 / -56.0, 0.8 -37.3 /
+-49.4, 0.5 -28.5 / -41.9 (a click: 83 % of the top in the first 5 ms, his 59 %). Steep: the step's size is
+the grip left, which the fade's smooth curve keeps small until its end. The step also excites the string's
+high partials (the 5-100 ms band rises with it), so the top's fast fall (session 9's -21 / -30 dB at 12 / 20
+ms) is partly the fade's softness. On the handoff's check (`cello_pizz_phil.py`, his two phrases, the new
+stop; Rust):
+
+| snap | shape rms ff / p | 6-8 kHz (top) ff / p | 6.3 / 8 kHz ff | 1.6 / 2 kHz p |
+|---|---|---|---|---|
+| 1 (today) | 4.91 / 6.35 dB | -3.9 / -3.0 | -9.1 / -9.5 | +7.8 / +6.2 |
+| 0.97 | 4.42 / 5.96 | -2.5 / -2.1 | -6.7 / -8.8 | +7.9 / +6.4 |
+| 0.93 | 4.16 / 6.02 | -0.1 / -0.3 | -3.1 / -7.1 | +9.5 / +8.2 |
+
+0.93 puts the top on his and the shape better at both dynamics; its cost, the piano's 1.6-2 kHz (already
+over his) +2 dB. **The Rust port:** `Pluck.snap_n` in crates/tutti-strings (`bowed.rs`), the Python
+reference kept; `test_bowed_rust.py::test_the_fingertips_snap` (snap 0.5) agrees, and the Rust figures at
+0.93 equal the Python ones. **For the ear:** articulations/pizz/ab/ (`A_snap1`, `B_snap0.93`: the walking
+line mf, the melody p, the left hand; 6-8 kHz +2 / +3 / 0 dB, the left hand's pluck is the stopping
+finger's). The default stays 1 until the user hears it. The violin untouched (its `PLUCK.snap` 1).
+
+## Col legno (session 9; battuto and tratto await the ear)
+
+CELLO_ARTICULATIONS_HANDOFF_2.md D. Two new contacts on the cello only (the violin unchanged: its scores
+never ask for them).
+
+**His battuto** (`scripts/strings/cello_col_legno_ref.py` -> articulations/col_legno/reference.json; the
+Philharmonia cellist's 18 `arco-col-legno-battuto` notes against his ordinary notes and Iowa's pizzicato):
+-8.9 dB under his ordinary mp over the first 250 ms; the envelope -3.4 / -7.4 / -11.9 / -13.1 dB at 10 /
+50 / 100 / 200 ms re its peak; -47 dB a second after; the centroid over 20-150 ms 2.65 harmonics; the
+fundamental -7.9 dB under the strongest harmonic; almost nothing above 4 kHz in the first 10 ms (0.1 %).
+A struck string that rings, darker and shorter than his pizzicato.
+
+**The strike** (`engine.Strike`, `Controls.strikes`; `cello.STRIKE`; the player's `battuto` spans, the
+note's string struck at `BATTUTO_X_M` 72 mm from the bridge at `BATTUTO_SPEED` by velocity): a point mass on
+a one-sided contact (a spring and damper that only push), solved implicitly with the string as the
+pluck is, then flying off on its own; the stroke leaves the string free (no damping at the note's end).
+The stick's physics (`cello.STRIKE`'s comment: its bending, the bending wave's reach over a ~1 ms
+contact, a Hertz contact across the grain) says 15-30 g and ~3.5e5 N/m, all provisional. That stick is
+too dark: the contact lasts ~9 ms, set by the mass on the string's own spring (T / x + T / (L - x)), and
+leaves the fundamental the strongest. Fitted (`scripts/strings/cello_col_legno.py`, his 18 notes):
+
+| mass | centroid (his 2.65 harmonics) | h1 re max (his -7.9 dB) |
+|---|---|---|
+| 20 g | 1.78 | 0 |
+| 8 g | 2.0 | 0 |
+| 3 g | 2.0 | -0.9 |
+| **1 g (adopted)** | **2.67** | **-8.6** |
+
+The contact's stiffness doesn't matter (1e4-3.5e5 N/m within 0.1 harmonics): the string's compliance sets
+the contact. 1 g is the hair touching first (a segment of the ~5 g ribbon) or the stick's tip, not the
+stick's middle (design: fitted). The speed by velocity then fitted to his level (-9.0 dB, his -8.9).
+**At the fit:** the centroid 2.62 harmonics, h1 -8.5 dB, -46 dB a second (his -47). **Left over:** the
+envelope at 100 ms -7.7 dB (his -11.9: our ring holds up a little longer), and the first 10 ms above 4 kHz
+1.3 % (his 0.1 %: our string struck near the bridge rings its top briefly). The place is the player's
+(40 mm: louder by 3 dB and darker, centroid 1.9).
+
+**The engine:** the strike is Python only (~11 x real time; `simulate` takes the Python engine for any
+take with strikes, the Rust raises). A Rust port is a new engine path: **the user's call**.
+
+**His tratto** (one phrase, `arco-col-legno-tratto`; `notes --kinds tratto`, 8 pitches, against his
+ordinary notes): the centroid x 0.99, h1 -0.8 dB, the floor between harmonics +1.6 dB. The stick drawn
+with a few hairs: `cello.tratto_friction` mixes dry wood on metal (0.4 / 0.3, provisional: model knowledge
+of engineering tables) with the rosin's curve by the hairs' share `TRATTO_HAIR`, on the ribbon bow without
+the rosin's heat (`simulate(tratto=True)`):
+
+| hairs' share | centroid | h1 | floor |
+|---|---|---|---|
+| 0 (wood alone) | x 1.28 | -20.8 dB | +1.1 dB |
+| 0.2 | x 1.47 | -12.1 | +3.3 |
+| 0.5 | x 1.21 | -10.4 | +3.9 |
+| **0.8 (adopted)** | **x 1.04** | **-3.9** | **+4.8** |
+| 1 (rosin only) | x 1.07 | -5.1 | +6.2 |
+
+Wood alone loses the fundamental (its narrow stick-slip window); the rest of the gap at 0.8 is the
+heat-free ribbon's own roughness (rosin alone has it). Closing it needs a wood term in the thermal law (new
+engine physics): **the user's call**.
+
+**Heard (2026-12-08): "a stiff pluck", not a stick.** What the fit missed: his battuto has the body's air
+mode (~95 Hz) as loud as the note's strongest harmonic over 0-150 ms (median 0 dB over 9 notes; his
+ordinary notes -47 dB, so the strike's, not his room's); ours -20 to -32 dB. The suspect: his stick
+strikes toward the top (the vertical polarization, pushing the bridge into the body), ours sideways
+(the one polarization our string has); the 1 g fit is a flick, not a 15-30 g stick. The ear test first
+(`scripts/strings/cello_battuto_boom.py` -> articulations/col_legno/boom/, `boom.json`; ~90 s): our take
+plus A0 (97 Hz, Q 18) driven by our strike's force, one gain matching his median boom on the five notes
+(his -8.8 / -11.2 / -3.2 / +3.4 / +4.9 dB, ours -0.6 / +3.9 / -5.8 / -3.2 / -4.2), with -6 / +6 dB rungs.
+Not physics; if the boom is the stick, the build is the vertical polarization (the snap's too).
+**Heard: the boom wasn't it** ("it still just sounds like a plucked string ... you hear the percussive
+sound of something getting hit"; renders deleted, `boom.json` kept).
+
+**The stick's own sound** (the second ear test, `scripts/strings/cello_battuto_stick.py` ->
+articulations/col_legno/stick/, `stick.json`; ~90 s). Our stick is a point mass: it pushes the string
+but can't ring or radiate, and the engine's strike starts at full force in its first sample (then
+~1.7 ms on the string): an ideal hammer blow, which the string answers as a pluck. What his first 40 ms
+has off the string's harmonics, by band (dB re all of 60 Hz-12 kHz; the five notes' medians):
+
+| | 60-300 | 300-800 | 800-1500 | 1500-2500 | 2500-4000 | 4-8 kHz |
+|---|---|---|---|---|---|---|
+| his | -4.0 | -9.3 | -11.8 | -18.1 | -20.0 | -33.3 |
+| ours | -12.9 | -16.2 | -25.2 | -20.0 | -23.7 | -30.4 |
+| + the stick's modes | -8.4 | -9.7 | -19.9 | -16.4 | -25.7 | -34.2 |
+| + the click | -5.5 | -6.5 | -14.1 | -20.6 | -27.2 | -34.0 |
+
+The "whack" is 7-13 dB missing below 1.5 kHz, not a bright crack (his first 10 ms 1.8 % above 4 kHz).
+Driven by our strike's force landing over a wood-on-metal Hertz time (0.5 ms, provisional): the stick
+as a free-free round rod (0.72 m, r 4.5 mm, pernambuco 30 GPa / 1100 kg/m^3, Q 100, provisional; modes
+81, 222, 436, 721, 1077, 1504, 2003 Hz ...) struck at 0.4 of its length, or the click (the force's rate
+over 1 ms); radiation, hit and contact times swept against his bands (design: fitted). The stick keeps
+his crest (19.5 dB, his 19.7); the click's spectrum is nearer but it is a spike (crest 30 dB: its
+renders 7-8 dB under -20 LUFS, peak-limited). Not physics yet: if the ear hears a stick, the build is
+the stick as a modal object in the strike's contact (and its radiation), a new engine path.
+**Heard: neither.** The click "a loud click and almost inaudible string"; the stick "someone knocking on
+a hollow wooden sphere with their fist". Renders deleted (`stick.json` kept). G12 confirms the stick
+can't radiate it: a tapped bow's own sound is "almost certainly much less than" a tap on the bridge.
+
+**The bow strikes** (the user, 2026-12-08: "the stick is obviously the bow ... if we just do what
+actually happens in reality, the sound will naturally fall out of the physics"). Built
+(`tutti/strings/violin/struck_bow.py`, `engine.StruckBow`, `cello.BATTUTO_BOW`; Python only, as the
+point mass):
+
+- **The bow**: an Euler-Bernoulli beam (Hermite elements) of the Tourte taper with its head and frog.
+  **Replicated first**: G12 Table I's free violin bow (700 mm, 5.3 -> 8.6 mm, 22 GPa, 1200 kg/m^3, 1.2
+  g head, 10 g frog), its seven in-plane modes within 0.1-1.7 % with and without the frog, 49.3 g (his
+  ~49). **The cello bow**: G11 Fig. 6's Woolhouse cello taper (6.3 -> 9.4 mm, eq. 21, K 175 mm over 590
+  mm, 720 mm), G12's wood, 80 g (web: 77-84 g; the frog 17.5 g the rest of a provisional 2 g head, 7 g of
+  fittings, the hair's 4.7 g); it balances at 247 mm (the makers' ~230: the stick's own weight, left
+  so). Modes 56 / 135 / 270 / 446 / 668 / 939 / 1253 Hz. The hair's tension isn't a compression of the
+  stick (G12 Fig. 6: the in-plane stick mode stays "almost constant" as it tightens). Held at the frog
+  (60 mm; a spring and damper to the arm, provisional), the stick's Q 10 (G12's held bow). Its
+  effective mass at the hit over a contact's milliseconds ~10-20 g, the rigid swing's ~70 g.
+- **The contact**: Hertz, wood across the grain (~2.2 GPa, E_L / 10, provisional) on the string's
+  metal, crossed cylinders; Hunt and Crossley's damping (restitution 0.6, provisional), its rate centred
+  as the string's scheme needs (a one-sided rate, and a name clash with the body's step factors, drove
+  the first runs unstable). The bow swings about the hand, struck 0.35 m from the frog end (provisional),
+  normal to the top: the string's vertical polarization (`engine.simulate(vertical=c)`).
+- **What falls out**: the bow lands and stays ~25 ms on the string (the string 72 mm from the bridge a
+  spring under its swing), 3.9 N at the old 0.38 m/s, then is thrown off: a spiccato's landing, not a
+  flick. His recordings agree in kind: some of his notes have a small click ~3 ms in, a quiet stretch,
+  and the ring 20-40 ms later. Off the harmonics his first 40 ms is now nearly matched below 300 Hz and
+  at 0.8-1.5 kHz (the bow's modes reach the bridge through the string), short at 300-800 Hz (-19 dB,
+  his -9) and over at 4-8 kHz (-22, his -33). Darker in the ring (centroid 1.3-1.5 harmonics, his
+  2.65). The level rests on c, the vertical polarization's coupling to the body (unsourced for the
+  cello): c 0.2 -> 1 +13 dB (c 1 at the old speeds is his level), a faster throw raises it linearly
+  without changing the colour.
+- **For the ear**: articulations/col_legno/bow/ (`scripts/strings/cello_battuto_bow.py`; ~2 min):
+  `A_point_mass` (session 9's 1 g), `B_bow_c1` (c 1, the speeds as they were), `C_bow_c05` (c 0.5,
+  speeds x 1.82: the same level), notes and ostinato, beside `real_battuto_notes`. `BATTUTO_BOW` stays
+  False until the ear chooses.
+
+**The rasp** (the user, 2026-12-08: "sounding a lot better", but the real one has the wound strings'
+rasp, "the back of the bow slipping off the ridges"). Checks in the scratchpad (not in the repo), 3-5
+notes, c 1:
+
+- **His rasp is a burst, not a click.** His 2.5-10 kHz band, in 1 ms steps, rises over ~5 ms and holds
+  until ~14 ms (4-14 ms -7 dB re the first 250 ms rms; 0-3 ms and 15-30 ms both ~-19). Ours is the
+  reverse: a click at the touch (0-3 ms -11), then a decay (4-14 ms -16, 15-30 ms -26). The burst
+  follows the contact's force. Its peak moves from stroke to stroke (1.9-3.6 kHz over his 18 battuto
+  samples), unlike his arco / spiccato / pizz attacks, which all peak at the body's 1.8-2.2 kHz (ours
+  too). So it is not a fixed stick mode and not the body.
+- **The windings can't make it at a player's speeds** (built: `engine.ridge_height`, the slide's
+  friction, `struck_bow.WIRE_D_M` / `SKEW_RAD` / `RIDGE_DEPTH`, `cello.BATTUTO_SLIDE`). The turns run
+  around the string and the bow moves across it, along them. Only a skew moves it along the string:
+  5 deg crosses 0.2 mm turns at ~150 Hz, over ~1 um of relief (a 4 mm stick on 0.1 mm wires). Nothing
+  changed (the bands within 0.3 dB of no slide). The stick's own Q (10 / 40 / 120) changed nothing
+  either. His first 10 ms is only reached with x 10 relief, 3 x the sideways speed and 30 deg skew, and
+  then it rasps for the whole 25 ms contact.
+- **The wood's grain can.** The bow moves along its own length, so the string's crown runs along the
+  stick's surface, across its grain's rays (~7 per mm, provisional) at the stroke's 0.33 m/s: ~2.3 kHz.
+  A seeded random relief there (the ridge path with the profile swapped, scratch only) gives a burst that
+  follows the force, in his band. 2 um: 2.5-5 / 5-10 kHz -15..-21 / -25 (his -7..-13 / -14..-23); 6 um:
+  -11..-17 / -15..-17. About 3-4 um would be his level (provisional: unsourced relief). Two faults
+  remain: the touch's click is too strong (0-3 ms ~-10, his -19), and the contact lasts 25 ms where his
+  burst ends by ~15 ms.
+
+**The body's boom** (the user, 2026-12-08: another sample has a boom from the body answering the
+blow; add it if the transfer through the bridge can be calculated). The path is in the engine: the
+stick holds the string down, and the string's slope at the bridge pushes the top (the vertical
+polarization, the body driven by F_h + c F_v). What is wrong is the body's answer to a vertical push.
+**Paupy et al. 2025** (Archives of Acoustics 50(2) 235-242, Table 3; a cello's top under each bridge
+foot, loaded by calibrated springs to the strings' deflection, interferometer): **bass foot 75 +- 4,
+treble foot (soundpost) 171 +- 8 kN/m** (18-36 % softer after a luthier moved the post). In parallel
+246 kN/m. Ours at c 0.2 is 3.74 MN/m (the modes' static compliance 6.68 um/N horizontal-referred,
+x c^2), 15 x too stiff. One c matched to Paupy is 0.78. But one c doesn't make the boom
+(`boom_db`, A0's band re the strongest harmonic, his median -3.2): c 0.2 / 0.78 / 1 give -15.7 / -15.6
+/ -15.5, the level +11 / +13 dB. One number scales every mode alike. The physics is per mode: a push
+from the side rocks the bridge (the feet opposed) and barely drives the breathing modes (A0 5.1 kg at
+the foot in Wofford's fit), while a push straight down moves both feet together, which is what drives
+A0 and the breathing modes. Each mode's vertical drive is (s / 2H)(1 + r) / (1 - r), with r the treble
+foot's motion over the bass foot's, s the feet's spacing and H the bridge's height. That needs the
+feet's motion per mode: Zhang & Woodhouse, "Motion of the cello bridge" (IOA) measured it (their
+server answered 502). The engine change is small (a second input and readout on the body, Python
+path). Paupy's two foot stiffnesses constrain the r's but can't fix them alone.
+
+**Built, estimated** (the user, 2026-12-09: the paper is paywalled; "it's just a boom ... make it
+plausible", tune it by ear):
+
+- **The body's own vertical drive** (`engine.Body.bv` / `cv`, `body.Vertical`,
+  `body.state_space(vertical=)`, `cello.vertical_gains`). The vertical polarization pushes the
+  bridge's top. The bridge bounces on its legs and pushes each mode with g times its force, and the
+  two polarizations' bridge steps are solved together (2 x 2). Python path only; the Rust path refuses
+  it. Without `bv` the violin's scalar c is unchanged (the violin doesn't move: test_violin_pizz,
+  test_bowed_rust pass).
+- **The gains**: A0 `VERTICAL_A0_RATIO` times every other mode's single g, that g solved to Paupy's
+  246 kN/m under the feet. 3 gives his boom (A0's band re the strongest harmonic, median -4.0 dB, his
+  -3.2; x 1 -15.5, x 4 -0.2). A0's g is then 1.83 and the rest 0.61: the treble foot moving ~0.6 of the
+  bass foot in A0 and ~0.16 in the rest (s / 2H ~0.44, provisional). With the bounce in series it is
+  221 kN/m at the bridge's top.
+- **The bridge's bounce** (`BRIDGE_BOUNCE_HZ` 2.5 kHz, Q 20, the rocking fit's 8.86 g; design: fitted
+  to his battuto rings). A violin bridge bounces at ~2 x its rocking, and his battuto attacks ring at
+  ~2.5 kHz (Q ~22) where his arco, spiccato and pizz attacks don't. Without it the push reached the
+  modes unfiltered and the touch clicked (+2..+6 dB in the first 3 ms).
+- **A bug on the way**: with the force on the modes directly, the sound lacked the force's direct
+  part. A slow push then radiated its own deflection, 25 dB too loud below 150 Hz. With the bounce
+  between them, the modes see only the bounce's spring and the sound has no direct part.
+- **What it gives** (5 notes, x 3): the boom as above. The high band's envelope at 4-14 / 15-30 ms is
+  -9.8 / -18.6 (his -7.3 / -18.5). The centroid is 3.2 harmonics (his 2.65; 1.5 before, dark). Left: the
+  touch's click, 0-3 ms -4 dB (his -20), the contact's own (see "The rasp").
+- **The bow is the default** (`BATTUTO_BOW` True: the user's "the stick is obviously the bow").
+  `BATTUTO_VERTICAL_C` is gone. `BATTUTO_SLIDE` is off (the windings ruled out).
+- **For the ear**: articulations/col_legno/bow/ (`scripts/strings/cello_battuto_bow.py`, ~3 min):
+  `battuto_notes` / `battuto_ostinato` at `boom_x1`, `boom_x3`, `boom_x5`, beside `before_*` (12-08's
+  bow, c 1 through the bridge's rocking) and `real_battuto_notes`. The ratio is the ear's.
+- **Heard (2026-12-09): "x3 sounds good for the boom"** (the default; x1 / x5 deleted). "The hit on the
+  strings sounds a bit loud": the touch's contact stiffness (`struck_bow.WOOD_E_ACROSS_PA`, provisional;
+  a wound string's turns give under a point load too) softened. 5 notes, the high band 0-3 / 4-14 /
+  15-30 ms, the centroid, the boom:
+
+  | stiffness | 0-3 ms | 4-14 ms | 15-30 ms | centroid | boom |
+  |---|---|---|---|---|---|
+  | x 1 (as built) | -4.0 | -9.8 | -18.6 | 3.23 | -4.0 |
+  | x 0.3 | -5.6 | -15.6 | -22.1 | 2.74 | -4.1 |
+  | x 0.1 | -8.1 | -19.8 | -25.0 | 1.61 | -4.2 |
+  | x 0.03 | -11.4 | -22.8 | -30.2 | 1.34 | -3.5 |
+  | his | -19.6 | -7.3 | -18.5 | 2.65 | -3.2 |
+
+  Softer quiets the whole attack, not only the click. The boom is unmoved. **Heard: 0.07 "about
+  perfect"** (between 0.1 and 0.03), now the default (`struck_bow.CONTACT_SOFTNESS`, design: by
+  ear). The ladder's renders are deleted; `cello_battuto_bow.py` renders the default.
+- **Mars** (the user, 2026-12-09): `scripts/strings/cello_holst_mars.py`, the cellos' opening
+  ostinato in 5/4 on the open G, 12 bars pp -> mf at 160 bpm. Written from memory, not from the score
+  (bars, dynamics and tempo provisional). -> reports/strings/cello/repertoire/mars/.
+
+**For the ear:** articulations/col_legno/listen/ (`battuto_notes` against `real_battuto_notes`,
+`battuto_ostinato`, `tratto_line` against `real_tratto_phrase`, `ordinary_line`;
+`scripts/strings/cello_col_legno_listen.py`).
+
+## Ricochet (session 9; the hair point's A / B awaits the ear)
+
+CELLO_ARTICULATIONS_HANDOFF_2.md C. `scripts/strings/cello_ricochet_probe.py`: per throw the solved peak and
+its landings against the notes, per bounce its force against Schelleng's maximum, each note's motion, and
+the take's sound (rough frames, the floor between harmonics per note).
+
+**The take asked for the impossible.** Sessions 8-9's take was four notes a throw at 60 bpm, 4 a second.
+A bow left to bounce in its upper half (0.45 m: 18-19 Hz) can't fly that long: the throw sits at its 3 N
+cap, 7 landings fall against 4 notes, and some notes get no contact (the handoff's idea 1, confirmed). A
+ricochet is a fast stroke (Guettler & Askenfelt 1998: onsets ~95 ms apart, ~10 a second; the violin's take
+is 8 a second). At 8 a second (120 bpm) the throw solves under the cap (2.2-2.3 N) and every note gets its
+landing (0, 0.13, 0.255, 0.375 s against 0, 0.125, 0.25, 0.375). The take is now 8 a second (`takes()`'s
+`ricochet`, its own listening kind `ricochet`, with an arpeggio over the open strings).
+
+**Not past Schelleng's maximum** (idea 2): the bounces' peaks are 1.5-2.5 N against F_max 4-8 N at their
+speed and beta (open lengths). The remaining roughness is the landing's, as in spiccato.
+
+**The hair point** (idea 3; 120 bpm, the scale, `--set RICOCHET_HAIR_M=`):
+
+| hair point | bounce | Helmholtz notes | floor median (quartiles) | rough frames |
+|---|---|---|---|---|
+| 0.26 m | 9.7-10.2 Hz | 5 / 16 | -21.7 dB (-26.0 / -17.9) | 0.57 |
+| **0.30 m (the hair's middle)** | 11.1-11.7 | **8 / 16** | -21.8 (-27.8 / -19.5) | 0.59 |
+| 0.33 m | 12.2-12.9 | 6 / 16 | -20.5 | 0.65 |
+| 0.35 m | 13.0 | 5 / 16 | -23.7 | 0.70 |
+| 0.40 m | 15.3 | 2 / 16 | -23.4 | 0.70 |
+| 0.45 m (the violin's) | 18.2-19.5 | 0 / 16 (5 too short to judge) | -24.7 (-27.3 / -18.8) | 0.70 |
+| the same notes in spiccato | | 0 / 16 | -17.8 | 0.57 |
+
+At 0.45 m the contacts are ~25 ms, too short for the Helmholtz motion to form (their force's peak half is
+under 3 periods on 5 notes); at the middle the slower bounce holds each contact about twice as long, at
+1.6-1.9 N. The sound measures barely move between hair points (the floor within 3 dB, and the short notes'
+windows hold the last note's ring), and the ricochet is no rougher than our spiccato at the same rate:
+the slip classes decide, as far as they can, and the ear decides. 150 bpm (10 a second) at 0.30 m: 3 / 16;
+96 bpm: 2 / 16 (the throw at 2.4 N). **For the ear:** articulations/ricochet/ab/ (`A_hair0.45`,
+`B_hair0.30`: the scale 0 / 7 Helmholtz notes of 16, the arpeggio 0 / 3, its low open strings' contacts
+too short to judge), articulations/ricochet/listen/ (today's 0.45 m, his spiccato for colour). 0.30 m would
+go in `cello.PROFILE` (`RICOCHET_HAIR_M`), the violin's 0.45 untouched.
+
+**Sautillé** (6.4 a second): the same notes in spiccato at 96 bpm have no Helmholtz note at the adopted
+landing force (`SPICC_PEAK` 2: floor -21.0 dB) nor at 1 x the map (-23.6 dB, every note multiple). It is the
+spiccato's landing (Guettler's attack diagram: the bow already moving when the force arrives), decided by
+the spiccato's A / B (articulations/spiccato/ab/), not apart.
+
+## Part 1's remaining marks (session 9: E)
+
+CELLO_ARTICULATIONS_HANDOFF_2.md E. Notation marks in `score` (shared with the violin: a score that doesn't use
+them plays as before), each with a listening folder under articulations/.
+
+### Vibrato marks
+
+`mvib` (molto vibrato) and `nvib` (non vibrato), per note (`score.Schedule.vib_marks`,
+`vibrato_rules.apply_marks`, applied in `violin_meditation.play` after the rules or a recording's vibrato).
+**His marked files don't set a target** (`scripts/strings/cello_vibrato_marks.py` ->
+articulations/vibrato_marks/reference.json): his single notes are too short to read a vibrato (0.2-0.5 s
+active, under 2.5 cycles), and of his three C2 phrases (YIN per held note) the "non-vibrato" one is vibrated
+(6.25 Hz, ±13.8 c, 79 % of notes) as much as the "molto-vibrato" one (6.45 Hz, ±11.9 c, 67 %), while his
+con sordino phrase is the flat one (±2.2 c, 12 %). So:
+- **non vibrato:** no swing; an open-pitch note marked `nvib` stays on its open string.
+- **molto vibrato:** the URMP cellists' widest ordinary vibrato, the 90th percentile of their 151 long stopped
+  notes (reports/strings/cello/vibrato/notes.json): swing x 1.43 (19.0 c against the median 13.3), rate x
+  1.14 (6.25 Hz against 5.5); a note the rules leave still is vibrated from the style's level. The violin
+  takes the same ratios (provisional).
+- **On the render** (YIN, articulations/vibrato_marks/listen/model_marks_compare): D4 plain 5.5 Hz ±9.7 c,
+  molto 6.4 Hz ±17.9 c, non ±1.8 c; F3 ±10.0 / ±16.0 / ±1.1 c.
+- Takes: `model_marks_compare` (D4 and F3 each plain, molto, non), the lyrical phrase all molto and all non,
+  his molto and non phrases. Test: `test_violin_vibrato_rules.py::test_the_scores_vibrato_marks`.
+
+### The mute mid-piece
+
+`sord` marks the notes under "con sord." (`score.muted_spans`: each run of them from the middle of the rest
+before it to the middle of the rest after it). A mute goes on and comes off only in a rest, and the body is
+linear, so `play` renders the take open and muted (`MUTE_KG`, the fitted mute) and crossfades the radiated
+sound at the rests' middles (30 ms; `violin_meditation._splice_muted`), without an engine change; the
+strings hardly feel the mute, so the analysis is the open take's. A change in a rest under 1 s is reported
+(no player places a mute that fast; provisional). The score gains rests for it: a pitch `"r"`. On the take
+(articulations/mute_midpiece/listen/: the phrase's first half open, a bar's rest, con sordino, a bar's rest,
+open), the muted middle has 1-2 kHz -2.1 dB and 2-4 kHz -3.1 dB re the open halves, at the same level.
+
+### The notated glissando
+
+`gliss` on a note: the next note is reached by the expressive slide (as if marked `port`). **His**
+`arco-glissando` phrase (`scripts/strings/cello_gliss_ref.py` -> articulations/gliss/reference.json): held
+notes of ~0.7 s joined by quick slides, the clear glides 0.215 s (67 ms a semitone), the rest 0.12 s: the
+player's slide (`SLIDE_S` 0.24 s, a raised cosine, Elman's) already matches. **Fixed on the way:** the
+greedy fingering repair (`fingering.greedy`, which places a `port` note on one string) planned on the
+violin's strings for the cello (`fingering` bound the violin's `OPEN_MIDI` at import, and the repair ran
+outside `cello.playing`). It now reads `player.OPEN_MIDI` at the call (the same object for the violin) and
+runs under `cello.playing`: all five slides of the take are made on one string. Ours: 0.17-0.21 s (his
+0.215). Takes: articulations/gliss/listen/ (`model_gliss`, `model_plain`, his phrase).
+
+### Pizzicato tremolo and glissando
+
+- **Tremolo** (`z trem`): the note plucked again by two fingers in turn (the second in the left hand's slot,
+  free in a right-hand span), an unmeasured one at `PIZZ_TREMOLO_RATE` 9.3 a second (Moelants 2004's medium
+  for string players' tremolos; no cello recording of a plucked one). On the take: 9.26 plucks a second,
+  each 14-24 dB over the ring. The bowed tremolo skips pizzicato spans.
+- **Glissando** (`z gliss`): plucked once, the finger sliding on (no new pluck), pressed through the slide
+  (`PIZZ_GLISS_PRESS` 1; the bowed slide's eased press killed the ring at once). **Open:** the moving stop
+  still drains the string: after the slide the slid note is 22 dB under the open D's sympathetic ring (heard
+  as the note dying in the slide). The stop's damping is not the cause (r 20 kg/s: the same); its stiffness
+  is (k 5e5 N/m: 9 dB under; the adopted stop's 5e4 is soft at the grid's scale, so the moving contact
+  sweeps energy out). A firmer finger through a slide needs the engine's press law past 1 (Python and Rust):
+  **the user's call.**
+- Takes: articulations/pizz_more/listen/.
+
+### Bariolage
+
+Already there: `sul:A` / `sul:D` marks put the open A against a line on the D string
+(articulations/bariolage/listen/model_bariolage: sixteenths at 96 bpm in slurs of four; every note on its
+marked string, the open A's Helmholtz, the D string's notes mostly multiple at 156 ms each).
+
+### Not built
+
+- **Snap pizzicato** (his `snap-pizz`, 1 file): the string pulled away from the fingerboard and slapping it.
+  The cello runs one polarization (the bowing plane), so the fingerboard (under the string) has nowhere to
+  be. It needs either the second polarization with a one-sided distributed contact along the board, or a
+  barrier in the bowing plane standing in for it: a new engine contact (Python and Rust), **the user's call**,
+  with a sourced plan first (part 1's rule).
+- **The thumb position:** the fingering already reaches high positions (the planner to the 16th); the thumb
+  changes which finger stops, not the sound. Build when a piece's fingering needs it.
+- **Au talon / punta d'arco:** the violin's session 24 measured that a good player's sound hardly changes with
+  the bow's place along the stick; the handoff says build it if the ear asks.
+
 ## Status
 
-**Next: [CELLO_ARTICULATIONS_HANDOFF_2.md](CELLO_ARTICULATIONS_HANDOFF_2.md)** (the ring, the fingertip
-click, ricochet, col legno, then the rest; a paste-ready prompt).
+**2026-12-08, session 9 (read this first):** A, the ring, is done and adopted by ear ("The ring": the stop,
+k 5e4 N/m, r 100 kg/s, with its pitch shift per note); its cost on stopped notes is paid by the
+lean: x 1.3 on every stopped note heard "a bit scratchy" on the scale, so now a ramp, x 1.15 in the low
+positions to 1.3 from 5 to 12 semitones up (`cello.STOP_LEAN_*`), heard and adopted (A / B in
+ring/lean/; "The stopped notes' lean").
+- **B, the snap:** swept and ported to Rust; 0.93 puts the pizzicato's 6-8 kHz top on his. A / B in
+  articulations/pizz/ab/, the default 1 until heard ("The fingertip's snap").
+- **D, col legno:** tratto as wood mixed with 0.8 of the hairs' rosin (fitted to his phrase). Battuto
+  (2026-12-08/09) is the bow itself striking ("The bow strikes"), its push reaching the body per mode
+  ("The body's boom": A0 x 3 and the touch 0.07, both heard and chosen); the 1 g mass is superseded.
+  Takes in articulations/col_legno/bow/ and repertoire/mars/ (Holst's ostinato, "pretty good"). The
+  user's calls: the strike's Rust port, a wood term in the thermal law. Open: the wound strings' rasp
+  and the touch's click ("The rasp").
+- **C, ricochet:** the 4 a second take was unplayable for a free bounce; now 8 a second. The hair's middle
+  (0.30 m) against the violin's 0.45 m: A / B in articulations/ricochet/ab/ ("Ricochet"). Sautillé is the
+  spiccato's landing (its A / B).
+- **E** ("Part 1's remaining marks"): vibrato marks (`mvib` / `nvib`), the mute mid-piece (`sord`, rests
+  `"r"`), the notated glissando (`gliss`; the cello's fingering repair fixed), pizzicato tremolo and
+  glissando, bariolage checked; folders under articulations/. Open: the pizzicato glissando's ring (the
+  stop's stiffness in a slide), snap pizzicato (a new contact), thumb position, au talon / punta.
+- **The user's calls:** snap 0.93 (pizz/ab/), the ricochet's hair point (ricochet/ab/), the strike's Rust
+  port, a wood term in the thermal law for tratto, a press past 1 for a sliding stop, snap pizzicato's
+  contact.
 
 **2026-12-08, session 8, later: steps 4-6 (read this first).**
 - **Step 4 is done:** sul tasto 0.11 m, sul ponticello 6 mm, flautando, the natural harmonics (the measure's

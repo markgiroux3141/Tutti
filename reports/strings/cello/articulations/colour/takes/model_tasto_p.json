@@ -2,32 +2,32 @@
  "take": "take",
  "seconds": 11.914291666666667,
  "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
- "spl_db_rms": 65.34187952572326,
- "spl_db_peak": 77.67873757202287,
- "spl_db_0p4s_max": 70.75025457103057,
- "spl_db_0p4s_median": 64.525738431176,
- "peak_dbfs_dry": -22.321262427977135,
- "peak_dbfs_plate": -22.25009196285619,
+ "spl_db_rms": 65.27164404432656,
+ "spl_db_peak": 79.11760904062359,
+ "spl_db_0p4s_max": 70.72597962596925,
+ "spl_db_0p4s_median": 64.55641751497039,
+ "peak_dbfs_dry": -20.8823909593764,
+ "peak_dbfs_plate": -20.86019773240111,
  "bars": [
   1,
   99
  ],
  "tempo_bpm": 84.0,
  "seed": 7,
- "helmholtz_share": 1.0,
- "settled_90ms_share": 1.0,
+ "helmholtz_share": 0.8571428571428571,
+ "settled_90ms_share": 0.8571428571428571,
  "settled_10ms_share": 0.21428571428571427,
- "finger_k_n_m": 259990.72696649327,
+ "finger_k_n_m": 50000.0,
  "instrument": "cello",
  "rubato": 0.0,
  "swell_vel": 0.0,
  "bow_change_dip_db": [
-  -11.07,
-  -5.25,
-  -6.79,
-  -5.7,
-  -7.37,
-  -8.94
+  -10.56,
+  -7.13,
+  -8.21,
+  -6.18,
+  -8.15,
+  -8.51
  ],
  "tremolo": [],
  "trills": [],
@@ -52,7 +52,7 @@
    "finger": 4,
    "stroke": 0,
    "motion": "helmholtz",
-   "settle_s": 0.05
+   "settle_s": 0.04
   },
   {
    "bar": 1,
@@ -72,7 +72,7 @@
    "finger": 4,
    "stroke": 1,
    "motion": "helmholtz",
-   "settle_s": 0.05
+   "settle_s": 0.03
   },
   {
    "bar": 1,
@@ -81,8 +81,8 @@
    "string": "A",
    "finger": 2,
    "stroke": 1,
-   "motion": "helmholtz",
-   "settle_s": 0.06
+   "motion": "raucous",
+   "settle_s": 0.14
   },
   {
    "bar": 2,
@@ -92,7 +92,7 @@
    "finger": 4,
    "stroke": 2,
    "motion": "helmholtz",
-   "settle_s": 0.05
+   "settle_s": 0.08
   },
   {
    "bar": 2,
@@ -112,7 +112,7 @@
    "finger": 1,
    "stroke": 3,
    "motion": "helmholtz",
-   "settle_s": 0.04
+   "settle_s": 0.07
   },
   {
    "bar": 2,
@@ -142,7 +142,7 @@
    "finger": 3,
    "stroke": 4,
    "motion": "helmholtz",
-   "settle_s": 0.04
+   "settle_s": 0.06
   },
   {
    "bar": 3,
@@ -152,7 +152,7 @@
    "finger": 1,
    "stroke": 5,
    "motion": "helmholtz",
-   "settle_s": 0.07
+   "settle_s": 0.03
   },
   {
    "bar": 3,
@@ -171,8 +171,8 @@
    "string": "D",
    "finger": 0,
    "stroke": 6,
-   "motion": "helmholtz",
-   "settle_s": 0.02
+   "motion": "multiple",
+   "settle_s": 0.21
   },
   {
    "bar": 4,
@@ -182,7 +182,7 @@
    "finger": 3,
    "stroke": 6,
    "motion": "helmholtz",
-   "settle_s": 0.03
+   "settle_s": 0.04
   }
  ],
  "note_times": [
