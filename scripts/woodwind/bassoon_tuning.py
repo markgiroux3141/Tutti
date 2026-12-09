@@ -134,13 +134,16 @@ def play_tuned(
     area: np.ndarray | None = None,
     mouth: tuple[np.ndarray, np.ndarray] | None = None,
     reed_hook=None,
+    build_note: str | None = None,
 ) -> dict:
     """One note on the chosen instrument: b3.play's tongued attack and tube, the deep reed in it
     (bassoon_shell_play's patched simulate), ``body`` (None: main_bassoon(), the Petersen fit), the
     embouchure ``emb`` (None: the note's ff reference's). ``area``: per-sample hole areas (n, holes)
     in place of the note's fingering (T6); ``mouth``: (mouth_pa, tongue) per sample in place of the
     tongued attack; ``reed_hook(sr)``: returns the object the tube steps (a wrapper that moves the
-    lips while the note sounds). Returns the traces (b3.play's) and the radiated."""
+    lips while the note sounds); ``build_note``: the reed built for that note's lips (emb.lips) in
+    place of this note's (a phrase's one reed, T7). Returns the traces (b3.play's) and the
+    radiated."""
     import bassoon_b3 as b3
     import bassoon_shell_play as sp
 
@@ -151,7 +154,7 @@ def play_tuned(
     emb = emb or default_emb(note)
     body = body or main_bassoon()
     m = b3.midi(note)
-    sr, lip_n = build_reed(note, emb)
+    sr, lip_n = build_reed(build_note or note, emb)
     sr.reset()
     apply_emb(sr, emb)
     sp._DEEP["reed"] = reed_hook(sr) if reed_hook else sr
@@ -269,15 +272,17 @@ def body_of(spec):
 
 
 def job(args: tuple) -> dict:
-    """(note, emb dict, body spec, chimneys, tag[, fractions]) -> the analysed row (no signals)."""
+    """(note, emb dict, body spec, chimneys, tag[, fractions[, build note]]) -> the analysed row
+    (no signals)."""
     note, emb_d, spec, chim, tag = args[:5]
     fr = args[5] if len(args) > 5 else None
+    build_note = args[6] if len(args) > 6 else None
     if fr is None and spec and any(spec.get(k) for k in ("keys", "fingerings", "covers")):
         import bassoon_tune as bt
 
         fr = bt.fractions(note, spec)  # the spec's key map, fingerings and covers
     emb = Emb(**emb_d) if emb_d else default_emb(note)
-    r = play_tuned(note, body_of(spec), emb, chimneys=chim, fractions=fr)
+    r = play_tuned(note, body_of(spec), emb, chimneys=chim, fractions=fr, build_note=build_note)
     row = {"note": note, "tag": tag, "emb": asdict(emb), "pm_pa": r["pm_pa"], "lip_n": r["lip_n"],
            "chimneys": chim, "elapsed_s": r["elapsed_s"], **window_pitch(r)}  # fmt: skip
     row["bar"] = judge(row)
@@ -701,6 +706,137 @@ def trim(notes: list[str], spec, n_jobs: int, name: str, start: str | None = Non
     return table
 
 
+# --- T5: the tuned instrument and its check ---------------------------------------------------
+
+
+def merge(passes: list[str], spec_names: list[str], name: str = "t5_tuned") -> dict:
+    """Each note's best whole play over the trim passes (|c| least; a pass gives its spec's
+    fingering for the note): the final spec (the first pass's, plus the alternates that won) and
+    the embouchure table, written to {name}.json."""
+    from tutti.woodwind import bassoon as bn
+
+    best: dict[str, tuple[dict, dict]] = {}
+    for pname, sname in zip(passes, spec_names, strict=True):
+        plays = json.loads((OUT / f"{pname}.json").read_text(encoding="utf-8"))["plays"]
+        spec = json.loads((OUT / f"{sname}.json").read_text(encoding="utf-8"))["spec"]
+        for n, rows in plays.items():
+            for r in rows:
+                if not (r["whole"] and r["cents"] is not None):
+                    continue
+                if n not in best or abs(r["cents"]) < abs(best[n][0]["cents"]):
+                    best[n] = (r, spec)
+    spec0 = json.loads((OUT / f"{spec_names[0]}.json").read_text(encoding="utf-8"))["spec"]
+    final = {k: v for k, v in spec0.items() if k != "fingerings"}
+    fings = dict(spec0.get("fingerings") or {})
+    table, chosen = {}, {}
+    for n in bn.FULL_RANGE:
+        if n not in best:
+            continue
+        r, spec = best[n]
+        f = (spec.get("fingerings") or {}).get(n)
+        if f:
+            fings[n] = f
+        table[n] = {k: v for k, v in r["emb"].items()}
+        chosen[n] = {"cents": r["cents"], "bar": r["bar"], "fingering": f or bn.fingering(n),
+                     "fingering_source": "WFG alternate" if f else "chart"}  # fmt: skip
+    if fings:
+        final["fingerings"] = fings
+    doc = {"spec": final, "embouchure": table, "chosen": chosen}
+    (OUT / f"{name}.json").write_text(json.dumps(doc, indent=1), encoding="utf-8", newline="\n")
+    return doc
+
+
+def check_jobs(doc: dict, chim: bool = True) -> list[tuple]:
+    """T5: per note with a trimmed embouchure, its play and the ff breath +-5 % (the bar's
+    robustness); per note the mf reference (Grothe's mean lips, Bn1's mf breath), reported."""
+    import bassoon_b3 as b3
+
+    from tutti.woodwind import bassoon as bn
+
+    spec = doc["spec"]
+    jobs = []
+    for n in bn.FULL_RANGE:
+        e = doc["embouchure"].get(n)
+        if e:
+            emb = Emb(**e)
+            pm = b3.breath_pa(b3.midi(n), "ff") if emb.pm_pa is None else emb.pm_pa
+            jobs.append((n, asdict(emb), spec, chim, "base"))
+            for x in (1 - ROBUST_X, 1 + ROBUST_X):
+                jobs.append((n, asdict(replace(emb, pm_pa=pm * x)), spec, chim, f"pm x{x:.2f}"))
+        mf = Emb(lips="mf", pm_pa=b3.breath_pa(b3.midi(n), "mf"))
+        jobs.append((n, asdict(mf), spec, chim, "mf"))
+        # the replica tube with the same player (its chart fingering), for comparison
+        jobs.append((n, asdict(Emb(**e)) if e else asdict(default_emb(n)), None, chim, "replica"))
+    return jobs
+
+
+def bar_table(rows: list[dict], doc: dict, name: str) -> dict:
+    """The bar's answer per note: the played cents, the bar, robust (+-5 % breath within 10 c,
+    whole), the mf reference's cents, Grothe Fig. 5.28 (re A440); the rms over the whole notes."""
+    from tutti.woodwind import bassoon as bn
+
+    by: dict[str, dict[str, dict]] = {}
+    for r in rows:
+        by.setdefault(r["note"], {})[r["tag"]] = r
+    out, lines = {}, []
+    lines.append("note | played c | bar | robust (x0.95 / x1.05) | mf c | replica c (bar) | "
+                 "Grothe c | fingering | embouchure")  # fmt: skip
+    for n in bn.FULL_RANGE:
+        d = by.get(n, {})
+        b = d.get("base")
+        rob = [d.get(f"pm x{x:.2f}") for x in (1 - ROBUST_X, 1 + ROBUST_X)]
+        robust = None
+        if b and b["whole"] and all(rob):
+            robust = all(r["whole"] and r["cents"] is not None
+                         and abs(r["cents"] - b["cents"]) <= ROBUST_C for r in rob)  # fmt: skip
+        e = doc["embouchure"].get(n, {})
+        ch = doc["chosen"].get(n, {})
+        row = {
+            "played_c": b.get("cents") if b else None,
+            "bar": b["bar"] if b else "no note",
+            "robust": robust,
+            "robust_c": [r.get("cents") if r else None for r in rob],
+            "mf_c": d.get("mf", {}).get("cents"),
+            "mf_bar": d.get("mf", {}).get("bar"),
+            "replica_c": d.get("replica", {}).get("cents"),
+            "replica_bar": d.get("replica", {}).get("bar"),
+            "grothe_c": grothe_c(n),
+            "fingering": ch.get("fingering", bn.fingering(n)),
+            "emb": e,
+        }
+        out[n] = row
+
+        def fc(v):
+            return "  -  " if v is None else f"{v:+5.0f}"
+
+        rb = "-" if robust is None else ("yes" if robust else "NO " + "/".join(
+            fc(c) for c in row["robust_c"]))  # fmt: skip
+        emb_s = (f"lips {e.get('lips')} press {e.get('press_lo_um', 0):+.0f} um"
+                 + (f" breath {e['pm_pa'] / 1e3:.2f} kPa" if e.get("pm_pa") else "")) if e else "-"
+        lines.append(f"{n:4s} | {fc(row['played_c'])} | {row['bar']:8s} | {rb:14s} | "
+                     f"{fc(row['mf_c'])} | {fc(row['replica_c'])} ({row['replica_bar'] or '-'}) | "
+                     f"{fc(row['grothe_c'])} | {row['fingering']:20s} | "
+                     f"{emb_s}")  # fmt: skip
+    whole = [r["played_c"] for r in out.values() if r["played_c"] is not None]
+    summ = {
+        "n_notes": len(out),
+        "replica_pass": sum(1 for r in out.values() if r["replica_bar"] == "pass"),
+        "pass": sum(1 for r in out.values() if r["bar"] == "pass"),
+        "close": sum(1 for r in out.values() if r["bar"] == "close"),
+        "robust": sum(1 for r in out.values() if r["robust"]),
+        "rms_c": _rms(whole),
+    }
+    lines.append(f"pass {summ['pass']} / close {summ['close']} of {summ['n_notes']}; robust "
+                 f"{summ['robust']}; rms over the whole notes {summ['rms_c']:.1f} c")  # fmt: skip
+    txt = "\n".join(lines)
+    print(txt, flush=True)
+    (OUT / f"{name}.txt").write_text(txt + "\n", encoding="utf-8", newline="\n")
+    doc_out = {"notes": out, "summary": summ, "rows": rows}
+    (OUT / f"{name}.json").write_text(json.dumps(doc_out, indent=1), encoding="utf-8",
+                                      newline="\n")  # fmt: skip
+    return out
+
+
 def _rms(cs) -> float | None:
     v = [c for c in cs if c is not None]
     return float(np.sqrt(np.mean(np.square(v)))) if v else None
@@ -708,7 +844,10 @@ def _rms(cs) -> float | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["pin", "pumps", "baseline", "summary", "fit1", "fit2", "trim"])
+    ap.add_argument("cmd", choices=["pin", "pumps", "baseline", "summary", "fit1", "fit2", "trim",
+                                    "check"])  # fmt: skip
+    ap.add_argument("--passes", nargs="+", default=["t4_trim"], help="check: the trim passes")
+    ap.add_argument("--specs", nargs="+", default=["t3_best"], help="check: each pass's spec")
     ap.add_argument("--spec", default="t2_best", help="fit2: the tube to start from ({spec}.json)")
     ap.add_argument("--embs", default=None, help="fit2: {note: Emb} json in the report folder")
     ap.add_argument("--tiers", nargs="+", default=["global", "holes"])
@@ -735,6 +874,12 @@ def main() -> None:
 
         fit_rounds(a.notes or list(bn.FIRST_REGISTER), a.start, a.tiers, a.rounds, a.jobs,
                    a.name if a.name != "t1_baseline" else "t2_fit")  # fmt: skip
+    elif a.cmd == "check":
+        # T5: python bassoon_tuning.py check --passes t4_trim t4_trim2 --specs t3_best t4_pass2_spec
+        doc = merge(a.passes, a.specs, "t5_tuned")
+        with (OUT / "logs" / "t5_check.log").open("w", encoding="utf-8") as log:
+            rows = run_jobs(check_jobs(doc), a.jobs, log)
+        bar_table(rows, doc, "t5_bar")
     elif a.cmd == "trim":
         # T4: python bassoon_tuning.py trim --spec t3_best --start t3_best --name t4_trim
         from tutti.woodwind import bassoon as bn

@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import math
 import sys
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -37,74 +37,16 @@ from tutti.woodwind import bassoon as bn  # noqa: E402
 from tutti.woodwind import bore_impedance as bi  # noqa: E402
 from tutti.woodwind.bassoon_design import main_bassoon  # noqa: E402
 
-BOCAL_END_M = 0.328  # bassoon.PROFILE_X_M's bocal (Grothe's straight bocal, 328 mm)
+# the spec -> body / fractions machinery lives in the package (T5's switch)
+from tutti.woodwind.bassoon_tuned import (  # noqa: E402, F401
+    BOCAL_END_M,
+    TunedBody,
+    body_from_spec,
+    fractions,
+    keys_of,
+)
+
 FREQS = np.geomspace(40.0, 2500.0, 5000)
-
-
-@dataclass
-class TunedBody(bn.Body):
-    veq_m3: float | None = None
-
-
-def body_from_spec(spec: dict | None) -> TunedBody:
-    base = main_bassoon()
-    spec = spec or {}
-    holes = list(base.holes)
-    for k, (bx, tx) in (spec.get("holes") or {}).items():
-        i = int(k)
-        holes[i] = replace(holes[i], b_m=holes[i].b_m * bx, t_m=holes[i].t_m * tx)
-    if spec.get("whisper"):
-        x_mm, b_m, t_m = spec["whisper"]
-        holes[0] = replace(holes[0], x_m=x_mm * 1e-3, b_m=b_m, t_m=t_m)
-    px, pr, length = list(base.profile_x_m), list(base.profile_r_m), base.length_m
-    dl = float(spec.get("bocal_dl_m", 0.0))
-    if dl:
-        st = (BOCAL_END_M + dl) / BOCAL_END_M
-
-        def mv(x: float) -> float:
-            return x * st if x <= BOCAL_END_M + 1e-9 else x + dl
-
-        px = [mv(x) for x in px]
-        holes = [replace(h, x_m=mv(h.x_m)) for h in holes]
-        length += dl
-    return TunedBody(profile_x_m=tuple(px), profile_r_m=tuple(pr), length_m=length,
-                     holes=tuple(holes), veq_m3=spec.get("veq_m3"))  # fmt: skip
-
-
-def keys_of(spec: dict | None) -> dict:
-    keys = dict(bn.KEYS)
-    for k, (st, xs) in ((spec or {}).get("keys") or {}).items():
-        keys[k] = (st, tuple(xs))
-    return keys
-
-
-def fractions(note: str, spec: dict | None = None, body: bn.Body | None = None) -> dict[int, float]:
-    """The note's open holes and shares on the spec's key map and fingering
-    (bassoon.hole_fractions's rule; a moved bocal moves the keys' holes with it, so holes are found
-    by index)."""
-    spec = spec or {}
-    keys = keys_of(spec)
-    fing = (spec.get("fingerings") or {}).get(note)
-    covers = (spec.get("covers") or {}).get(note)
-    if fing is None and not covers:
-        return bn.hole_fractions(note, keys)
-    pressed, cover = bn._pressed(fing or bn.fingering(note))
-    for f, v in (covers or {}).items():  # a half hole's cover, tuned (T3)
-        if f in cover and 0 < cover[f] < 1:
-            cover[f] = float(v)
-    if note in bn.CHART and not spec.get("no_lock"):
-        pressed |= {"W"}
-    out: dict[int, float] = {}
-    for name, (standing, xs) in keys.items():
-        down = name in pressed
-        if standing == "F":
-            share = 1.0 - cover.get(name, 0.0)
-        else:
-            share = 1.0 if (standing == "C" and down) or (standing == "O" and not down) else 0.0
-        if share > 0:
-            for x in xs:
-                out[bn.hole_index(x)] = share
-    return out
 
 
 def wfg_to_ours(fing: str) -> str:
