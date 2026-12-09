@@ -1,7 +1,12 @@
 # Handoff: the bassoon's fizz, reed or path? (2026-12-09)
 
-Branch `bassoon`. This is NEXT_STEPS step 1, sharpened by the reed walk's last result. It is written for a
-fresh session; the paste-ready prompt is at the end.
+Start from `main`: the `bassoon` branch was merged into it on 2026-12-09 (f21b0a9) and the work continues there,
+fresh. This is NEXT_STEPS step 1, sharpened by the reed walk's last result. It is written for a fresh session;
+the paste-ready prompt is at the end.
+
+**The branch for this work:** make a new one from `main`, `bassoon-passive`, and commit there. Merging back
+is the user's call. Main gained the cello and the Danse arabe in the merge, and its Rust engines changed, so
+the first `uv run` rebuilds `tutti_engines` (a few minutes; stop any Python that imported it first).
 
 ## Read first: the double-reed record
 
@@ -151,7 +156,7 @@ These are in the harmonic-balance model, with no shell runs and no defaults touc
   endings, utf-8.
 - **Run ruff on named files only** (`uv run ruff check <files> && uv run ruff format --check <files>`).
 - **Machine:** `OPENBLAS_NUM_THREADS=1` when jobs run in parallel. No new dependencies.
-- **Commit at milestones on `bassoon`.**
+- **Commit at milestones on `bassoon-passive`** (branched from `main`).
 - **Write every result into `docs/woodwind/double_reed/`:**
   - a LEDGER row (B-150 onward, the ledger's fields);
   - OPEN A1's evidence (and A9 if run);
@@ -179,7 +184,9 @@ These are in the harmonic-balance model, with no shell runs and no defaults touc
 ## Paste-ready prompt
 
 ```
-We're on branch `bassoon`, working on the bassoon's double reed. Before anything else, read the double-reed
+We're starting fresh from `main` (the `bassoon` branch was merged into it on 2026-12-09). Make a new branch,
+`bassoon-passive`, from main and commit there; merging back is my call. We're working on the bassoon's double
+reed. Before anything else, read the double-reed
 record in docs/woodwind/double_reed/ (README, NEXT_STEPS, OPEN, FAMILIES, ESTABLISHED, TOOLS; search LEDGER
 as needed). It is our bible for all oboe and bassoon reed work: read from it, and write every result back into
 it (LEDGER row from B-150, OPEN, FAMILIES, README's state, NEXT_STEPS).

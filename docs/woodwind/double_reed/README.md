@@ -68,7 +68,7 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
     per-note picks ([OBOE_REED_RESPONSE_PLAN.md](../OBOE_REED_RESPONSE_PLAN.md)).
   - A5's pp 29 c flat; the tongued pp attack's mf blip; the low notes' depth; held vel-0 pp dying on 9 notes.
 
-**Bassoon** (branch `bassoon`, unmerged):
+**Bassoon** (on `main` since 2026-12-09, f21b0a9; the `bassoon` branch is merged):
 
 - **Defaults:**
   - B1's provisional Heckel bore fitted to Petersen 2021 (46 c rms).
