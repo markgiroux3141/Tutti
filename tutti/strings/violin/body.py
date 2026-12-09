@@ -141,20 +141,40 @@ def with_areas(
     return [Mode(m.name, m.f_hz, m.q, m.mass_kg, area[i]) for i, m in enumerate(modes)]
 
 
-def direct_state_space(modes: list[Mode], distance_m: float = 1.0) -> Body:
+def direct_state_space(
+    modes: list[Mode], distance_m: float = 1.0, vertical: Vertical | None = None
+) -> Body:
     """Modes driven directly at the bridge's top (a measured admittance, bridge included):
-    state [x_1, v_1, ...], w = sum x_i."""
+    state [x_1, v_1, ...], w = sum x_i. ``vertical``: with the body's answer to a vertical
+    force at the bridge's top (two states more, the bridge top's vertical displacement and
+    velocity on its bounce, as ``state_space``'s; ``Body.bv`` / ``cv`` set): the bounce pushes
+    each mode with g times its spring's force, so the sound has no direct part in it."""
     n = len(modes)
-    a = np.zeros((2 * n, 2 * n))
-    b = np.zeros(2 * n)
-    cw = np.zeros(2 * n)
-    cp = np.zeros(2 * n)
+    dim = 2 * n + (2 if vertical is not None else 0)
+    a = np.zeros((dim, dim))
+    b = np.zeros(dim)
+    cw = np.zeros(dim)
+    cp = np.zeros(dim)
     dp = 0.0
+    fv = np.zeros(dim)  # the bounce's force on the feet: k_v (w_v - sum g x) + c_v (v_v - sum g v)
+    if vertical is not None:
+        if len(vertical.gains) != n:
+            raise ValueError("direct_state_space: one vertical gain per mode")
+        iwv, ivv = 2 * n, 2 * n + 1
+        wv = 2 * math.pi * vertical.bounce_hz
+        k_v = vertical.bounce_kg * wv * wv
+        c_v = vertical.bounce_kg * wv / vertical.bounce_q
+        fv[iwv], fv[ivv] = k_v, c_v
+        for i, g in enumerate(vertical.gains):
+            fv[2 * i] -= k_v * g
+            fv[2 * i + 1] -= c_v * g
     for i, m in enumerate(modes):
         w = 2 * math.pi * m.f_hz
         a[2 * i, 2 * i + 1] = 1.0
         a[2 * i + 1, 2 * i] = -w * w
         a[2 * i + 1, 2 * i + 1] = -w / m.q
+        if vertical is not None:
+            a[2 * i + 1] += vertical.gains[i] * fv / m.mass_kg
         b[2 * i + 1] = 1 / m.mass_kg
         cw[2 * i] = 1.0
         # p = rho A x'' / (4 pi r), x'' = a-row . x + F / m: the force's part is the direct
@@ -163,7 +183,15 @@ def direct_state_space(modes: list[Mode], distance_m: float = 1.0) -> Body:
         g = RHO_AIR * m.area_m2 / (4 * math.pi * distance_m)
         cp += g * a[2 * i + 1]
         dp += g / m.mass_kg
-    return Body(a, b, cw, cp, dp)
+    if vertical is None:
+        return Body(a, b, cw, cp, dp)
+    a[iwv, ivv] = 1.0
+    a[ivv] -= fv / vertical.bounce_kg
+    bv = np.zeros(dim)
+    cv = np.zeros(dim)
+    bv[ivv] = 1.0 / vertical.bounce_kg
+    cv[iwv] = 1.0
+    return Body(a, b, cw, cp, dp, bv, cv)
 
 
 def with_top_mass(body: Body, mass_kg: float) -> Body:

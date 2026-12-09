@@ -30,9 +30,17 @@ A ``Piece``'s ``score`` is ``[(bar, [(pitch, beats, stroke, flags), ...]), ...]`
 - ``port`` a portamento: the note is reached by an expressive slide from the note before (the
   fingering made a shift on one string there if the hand can: ``tutti.strings.violin.fingering``);
   ``noport`` none (a shift there is a plain one). A passage's default is ``Piece.slides``.
+- ``clb`` col legno battuto: the note struck with the bow's stick (``player.perform(battuto=)``,
+  the instrument's struck bow); ``clt`` col legno tratto: the stick drawn (its passages from rest
+  to rest, as ``sord``'s: ``muted_spans(notes, "clt")``; the take rendered with the wood's
+  friction there); ``snap`` a snap (Bartók) pizzicato: pinched, pulled up off the fingerboard,
+  slapping it (``player.perform(snap=)``; the violin only: its ``simulate`` has the board);
+- ``hgliss:PITCH`` a harmonic glissando: the touch slides on the open string from where the note
+  would be stopped to where PITCH would (``hgliss_spans``, ``player.perform(hgliss=)``);
 - ``gliss`` a notated glissando to the next note: that note is reached by the expressive slide
-  (as if marked ``port``; the Philharmonia cellist's ``arco-glissando`` glides take 0.215 s, the
-  slide's ``player.SLIDE_S`` 0.24: CELLO_PLAN.md "The notated glissando").
+  (as if marked ``port``) over ``player.GLISS_S0`` + ``GLISS_S_PER_SEMITONE`` a semitone
+  (``gliss_targets``; the violinist's 0.226 + 0.055, the cellist's 0.24 flat: CELLO_PLAN.md "The
+  notated glissando").
 A pitch ``"r"`` is a rest (its beats pass, no note). A pitch ``"Bb5/Db6"`` (low to high, up to
 four) is a double stop or chord
 (``player.perform(chords=)``: adjacent strings, tuned pure, three or four notes rolled); the
@@ -261,19 +269,20 @@ def schedule(piece: Piece, bars: tuple[int, int], lead_s: float = 0.4) -> Schedu
     )
 
 
-def muted_spans(notes) -> list[tuple[float, float]]:
+def muted_spans(notes, name: str = "sord") -> list[tuple[float, float]]:
     """The con sordino passages of a schedule's ``notes`` ((t0, t1, ..., flags)): the runs of
     ``sord`` notes, each from the middle of the rest before it (the take's start for its first
     note) to the middle of the rest after it (its end for the last), where the player puts the
-    mute on and takes it off."""
+    mute on and takes it off. ``name``: another mark's passages the same way (``clt``, col legno
+    tratto: the bow turned to its wood between notes)."""
     out = []
     i = 0
     while i < len(notes):
-        if mark(notes[i][-1], "sord") is None:
+        if mark(notes[i][-1], name) is None:
             i += 1
             continue
         j = i
-        while j + 1 < len(notes) and mark(notes[j + 1][-1], "sord") is not None:
+        while j + 1 < len(notes) and mark(notes[j + 1][-1], name) is not None:
             j += 1
         a = 0.0 if i == 0 else 0.5 * (notes[i - 1][1] + notes[i][0])
         b = math.inf if j == len(notes) - 1 else 0.5 * (notes[j][1] + notes[j + 1][0])
@@ -340,3 +349,39 @@ def pizz_spans(notes) -> tuple[list[tuple[float, float]], list[tuple[float, floa
         return out
 
     return spans("z"), spans("+")
+
+
+def gliss_targets(notes) -> list[tuple[float, float]]:
+    """The notes a ``gliss`` reaches (the note after a marked one) as ``player.perform(gliss=)``'s
+    (onset, semitones from the marked note)."""
+    out = []
+    for (_a, _b, m0, *_r0, f0), (a1, _b1, m1, *_r1) in zip(notes, notes[1:], strict=False):
+        if mark(f0, "gliss") is not None:
+            out.append((a1, float(m1 - m0)))
+    return out
+
+
+def hgliss_spans(notes) -> list[tuple[float, float, int, int]]:
+    """The ``hgliss:PITCH`` notes (a harmonic glissando from the note's pitch to PITCH, the touch
+    sliding where they'd be stopped) as ``player.perform(hgliss=)``'s (t0, t1, from, to)."""
+    out = []
+    for a, b, m, *_rest, flags in notes:
+        arg = mark(flags, "hgliss")
+        if arg:
+            out.append((a, b, int(m), midi(arg[0])))
+    return out
+
+
+def mark_spans(notes, name: str) -> list[tuple[float, float]]:
+    """The notes marked ``name`` as the player's spans, as ``pizz_spans`` makes them: ``clb``
+    (col legno battuto, ``player.perform(battuto=)``), ``snap`` (snap pizzicato, ``snap=``),
+    ``clt`` (col legno tratto: the stick's grain, ``tratto=``)."""
+    out: list[tuple[float, float]] = []
+    for a, b, *_rest, flags in notes:
+        if name not in marks(flags):
+            continue
+        if out and abs(out[-1][1] - a) < 0.02:
+            out[-1] = (out[-1][0], b)
+        else:
+            out.append((a - 0.001, b))
+    return out

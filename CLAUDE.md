@@ -54,7 +54,12 @@ built there and imported; the instruments are maintained only here.
 - **Tuba**: fitted to the BE994's impedance; the one-mode lip's faults are open
   (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md).
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
-  (docs/strings/VIOLIN_HANDOFF.md).
+  (docs/strings/VIOLIN_HANDOFF.md). Session 25 (2026-12-09) carried over the cello's articulations
+  and refitted each to the Philharmonia violinist: col legno battuto (the real bow, the body's
+  vertical answer at McLennan's 150 kN/m), tratto (with the stick's grain), snap pizzicato (a
+  fingerboard contact, Python only), the harmonic glissando, the notated glissando's own time, and
+  `mvib` from violinists. Open: the battuto ring decays fast and clicks, the snap rings bright
+  (VIOLIN_PLAN.md "Articulations, the cello's pass carried over").
   Ensembles (`scripts/strings/violin_ensemble.py`, docs/strings/STRING_SECTION_PLAN.md): first
   takes (Telemann's 4 parts, the Air's violin I at 1 / 4 / 8, Winter's sections) await the ear;
   a take is ~13-16x real time, render only on an idle machine.

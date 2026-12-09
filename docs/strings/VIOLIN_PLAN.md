@@ -3037,6 +3037,176 @@ was refused here (the site's player is for listening in a browser), so the user 
 align` on it as on Elman (the transfer's speed from its tuning), `slides`, and the two players' places compared before any
 rule.
 
+## Articulations, the cello's pass carried over (2026-12-09, twenty-fifth session)
+
+Worktree `Tutti-violin-art`, branch `violin-articulations`. Every technique in the inventory
+(VIOLIN_HANDOFF.md "Articulations not built") is now built or measured. Each one was fitted against
+the Philharmonia violinist the way the cello's were against its cellist (CELLO_PLAN.md
+"Articulations ..."). The engine's new parts (the board, the snap's angle) are Python only; the Rust
+engine refuses them.
+
+### The cello's marks on the violin
+
+These came with the shared player and score and needed only the violin's numbers. Takes are in
+`reports/strings/violin/articulations/listen/` (`scripts/strings/violin_articulations_listen.py`,
+seed 7, -20 LUFS).
+
+- **`mvib` / `nvib`.** Molto vibrato is the players' 90th percentile of long stopped notes
+  (0.8 s or more) against their median. The cello's ratios, from the URMP cellists, were x 1.43
+  swing and x 1.14 rate, and the violin had borrowed them. The violin now has its own
+  (`vibrato_rules.MOLTO`), from the CNSM soloist and Elman pooled
+  (`reports/strings/violin/vibrato_rules/notes.json`, 257 notes): **x 1.62 swing, x 1.32 rate**.
+  The soloist alone gives x 1.77 / x 1.38 over 232 notes, Elman x 1.22 / x 1.10 over 25; his
+  vibrato is wide throughout. The cello keeps its own ratios (`apply_marks(instrument=)`).
+- **`sord` mid-piece.** The mute is put on and taken off inside a take: rendered both ways and
+  spliced over the rests. The take's 18 notes are 94 % Helmholtz.
+- **`gliss`, the notated glissando.** On the cello the expressive slide's 0.24 s matched its
+  cellist's quick glides (0.215 s). The violinist's are slower. The cellist's glide measure
+  (YIN, as `cello_gliss_ref`) on his 28 `arco-glissando` phrases finds 27 glides:
+  - 0.47 s median (quartiles 0.31-0.59);
+  - fitted as 0.226 + 0.055 s a semitone (r 0.55) over 0.8-11 semitones;
+  - his notes between them are held ~0.35 s.
+
+  Ours took 0.15-0.19 s. The slide into a note reached by a `gliss` now takes
+  `GLISS_S0 + GLISS_S_PER_SEMITONE * |interval|` (`score.gliss_targets` ->
+  `perform(gliss=)`). Every other slide keeps `SLIDE_S`. The cello's profile pins its flat time
+  (0.24, 0), so the cello is unchanged.
+- **Pizzicato tremolo (`z trem`) and glissando (`z gliss`).** As the cello's, at
+  `PIZZ_TREMOLO_RATE` 9.3. A pizzicato glissando takes the notated glissando's time. His 8
+  `pizz-glissando` files slide 4-5 semitones in 0.3-0.4 s (As4, F4, F5); the rule gives ~0.5 s.
+
+### Col legno battuto (`clb`)
+
+The cello's method (CELLO_PLAN.md "The bow strikes" to "The body's boom"): the real bow strikes the
+string's vertical polarization, and the body answers a push down.
+
+- **The bow.** `struck_bow.violin_bow()`: G12's stick with the violin's hair, fittings to
+  Guettler's 60 g. It balances at 237 mm; Guettler's bow balances at 190 mm.
+- **The strings' diameters.** Now parameters of `strike_model`. D1's G, D and A (twice the radii
+  in `STRINGS`), S08's E. The windings are provisional.
+- **The body's vertical answer.** The measured state space (`body.direct_state_space(vertical=)`)
+  gets the cello's two bounce states. Its static stiffness at the feet is solved to
+  **McLennan's 150 kN/m**: his violin No 2 with the soundpost in, bass foot 70 kN/m and treble
+  about 80 kN/m in parallel (web: https://newt.phys.unsw.edu.au/music/people/mclennan_soundpost.html,
+  thesis p. 165). The cello's A0 x 3 gave a boom of -3 / -4 dB against his -22; **x 1** gives -20
+  (`VERTICAL_A0_RATIO`, design: fitted). The bridge's bounce is at 6 kHz, Q 20 (provisional).
+- **The player.**
+  - `BATTUTO_SPEED` ((0.2, 0.6), (0.5, 1.8), (0.8, 3.6)) m/s by velocity, fitted on the level
+    re ordinary: pp / p **-5.0 / -4.6 dB, his -4.6 / -4.7** (42 notes, 21 each, his
+    `col-legno-battuto` 025 files; `scripts/strings/violin_col_legno.py`).
+  - The strike near the stick's head (`BATTUTO_BOW_X_M` 0.62 m) brought the centroid from x 1.18
+    to his side (x 1.33 / 1.41, his 2.67 / 1.96).
+
+The defaults against him (pp / p medians, `reports/strings/violin/col_legno/defaults.json`):
+
+| | his | ours |
+|---|---|---|
+| level re ordinary (dB) | -4.6 / -4.7 | -5.0 / -4.6 |
+| boom (dB) | -21.8 / -22.2 | -20.5 / -20.3 |
+| centroid 20-150 ms (harmonics) | 2.67 / 1.96 | 1.33 / 1.41 |
+| decay (dB/s) | -32 / -51 | -90 / -93 |
+| 2.5-10 kHz at 4-14 ms, re the ordinary note (dB) | -42 / -44 | -7 / -8 |
+
+**Open:** the ring decays ~2-3 x too fast, and the click is ~14 dB too strong once each is taken
+against its own ordinary note (his ordinary notes are themselves 13-20 dB duller than ours in
+2.5-10 kHz). Both come from the 60 g bow leaving a 0.1-0.9 g string quasi-statically. Tried and not
+it: the strike's angle, the place on the string, the contact's softness (0.07 kept; softer only
+darkens). Candidates are physics the cello's strike doesn't have either: the hand lifting the bow
+actively, or the hair touching with the wood. Takes: `reports/strings/violin/col_legno/listen/`
+(`battuto_notes`, `battuto_figure`, his `real_battuto_notes`).
+
+### Col legno tratto (`clt`)
+
+The cello's tratto: the wood mixed with the rosin (`TRATTO_WOOD` (0.4, 0.3), `TRATTO_HAIR` 0.8,
+`violin.tratto_friction`) on the ribbon bow without heat. His 13 piano tratto notes against his
+ordinary ones (`violin_articulations.py colour`):
+- centroid x 1.11 (1.05-1.32);
+- h1 -1.4 dB, the upper harmonics +2 to +4 dB;
+- **the floor between the harmonics +11.5 dB**;
+- 93 % harmonic, 78 % speaking.
+
+The friction alone gives a floor of +1.3 dB at a hair share of 0.8, -1.2 at 0.5, -2.2 at 0.2: the
+noise isn't the friction law. The stick's grain supplies it (`player.TRATTO_GRAIN`, a friction
+fluctuation over 0.5-4 kHz at each contact point, the rays' passing rate as the cello's rasp
+estimate). Its level, fitted:
+
+| grain | floor | centroid | h1 | Helmholtz |
+|---|---|---|---|---|
+| 0.1 | +9.1 | x 1.16 | -0.8 | 0.62 |
+| **0.13** | **+11.0** | **x 1.15** | **-0.7** | **0.69** |
+| 0.3 | +17.0 | x 1.19 | -1.1 | 0.23 |
+
+At 0.13 the upper harmonics are +0.8 / +3.9 dB at h4-h5 and 96 % of the notes speak. In a score,
+`clt` takes are rendered whole with tratto, or spliced like the mute. One case is left: a take
+muted throughout and all tratto loses the mute.
+
+### Snap pizzicato (`snap`)
+
+The string is pulled up and released onto the fingerboard.
+- **The engine.** A board under each string (`engine.Board`, `board_heights`): the fingerboard's
+  end 58 mm from the bridge, heights 5.5 / 5.0 / 4.5 / 3.5 mm at its end and 0.6-0.3 mm at the
+  nut, all provisional. A stopped string lies on the board at its stop. The contact is
+  implicit, 1e9 N/m², 50 N s/m² (0.015-0.04 of critical over the grid). The pluck's direction
+  (`Controls.pluck_angle`) is vertical for a snap, so the twin grids carry it.
+- **The player.** Pinches, pulls `SNAP_PULL` ((0.5, 4.2 mm), (0.9, 8.4 mm)) and opens at once.
+
+Fitted to his 12 snap files, each against the same player's ordinary pizz
+(`scripts/strings/violin_snap.py`, `reports/strings/violin/snap/pull14.json`):
+- level -2.75 dB (his -2.15);
+- above 4 kHz at 0-10 ms x 33.5 (his x 33.3);
+- the envelope at 10 / 50 / 100 ms within 1-2 dB.
+
+**Open:** the ring is too bright, its centroid x 2.28 re pizz against his x 1.4, and the slap's
+first 3 ms too strong (+17.8 dB re pizz, his +9.8).
+
+### Harmonic glissando (`hgliss:PITCH`)
+
+A natural harmonic's touch (the second finger) slides at an even speed along the open string, from
+where the note would be stopped to where PITCH would (`perform(hgliss=)`), so each harmonic it
+passes speaks. **His** four phrases (`harmonic-glissando`, f, ~2 s) are arcs, up and back, through
+4-6 partials of one string (D: h2 h5 h6 h3 h2; E: h8 down to h2 and up). Measured as the share of
+loud 20 ms frames whose strongest peak lies within 0.5 semitone of the open string's h2-h10: **76-99 %,
+and h1 in none**.
+
+**First take: wrong.** With the held harmonic's touch (1 N s/m, Wiertlewski & Hayward's fingertip)
+and the bow placed by the whole string, ours glided continuously at the stopped pitch: 36 % of frames
+on a partial. Between the nodes, a touch a few times the string's impedance reflects about 60 % of
+the wave and acts as a half-stop. A real light touch absorbs every partial without a node under the
+finger. Swept on one slide G3 -> D5's place and back:
+
+| touch (N s/m) | bow placed by | h2-h10 | h1 |
+|---|---|---|---|
+| 1.0 | whole string | 0.36 | 0.11 |
+| 0.4 | whole string | 0.30 | 0.19 |
+| 0.15 | whole string | 0.36 | 0.36 |
+| 0.05 | whole string | 0.14 | 0.84 (the open G) |
+| 1.0 | 0.2 of it | 0.68 | 0 |
+| 0.4 | 0.35 / 0.2 | 0.78 / 0.77 | 0.06 / 0 |
+| 0.15 | 0.35 | 0.82 | 0.11 |
+| **0.15** | **0.2** | **0.87** | **0** |
+
+The touch alone isn't enough: the bow must sit near the bridge, as a held harmonic's does (by its
+segment), or the open string's h1 sounds. `HGLISS_TOUCH_R` 0.15 and `HGLISS_SPEAK` 0.2 (design:
+fitted). The steps follow the nodes in order (9, 7, 6, 5 near the nut, then 3 at a third, and on).
+His phrase's arc is two marks (`hgliss:D5` then `hgliss:G3`). Takes:
+`articulations/listen/harmonic_gliss.wav`. Open: the touch's 0.15 N s/m is fitted, not measured;
+Wiertlewski & Hayward's 0.7-1 is at 0.6 N of push, and a gliding touch presses less.
+
+### Au talon, punta d'arco, quasi-guitar (measured, not built)
+
+- **Au talon** (12 of his ff 0.5 s strokes against his ordinary notes, `violin_articulations.py
+  colour`, now in `COLOUR_TECHNIQUES`): the harmonics within ±5 dB, the centroid x 0.93
+  (0.68-1.21), but the floor +8.9 dB and the third-octave bands at 250-630 Hz +12-16 dB, and only 4
+  of 12 strokes speak cleanly. At the frog he plays a crunching, heavy stroke: an attack (the
+  force and the bow's weight there), not a colour. It needs the bow's place along the stick as a
+  real mass and force, which session 24 found a good player doesn't let through in held tone. Not
+  built; the accent and martelé cover the heavy stroke for now.
+- **Punta d'arco** (9 phrases): the single-note measure breaks on phrases. On the 5 it holds for,
+  the harmonics move ±2 dB and the centroid x 0.94-1.26, the spread of his ordinary notes. Nothing
+  to build (as session 24's "The bow's place along the stick").
+- **Quasi-guitar pizzicato** (1 file): the violin held like a guitar and strummed. Not built; a
+  pizz chord rolled (`z` on a chord) is the nearest.
+
 ## Gaps (2026-11-30)
 
 **The articulations not built**, against the Philharmonia violinist's techniques (col legno,
@@ -3343,3 +3513,24 @@ build ("The bow's place along the stick"); **the weak-tone noise** probed with t
 ribbon: none closes its 10-20 dB ("The weak-tone noise, probed again"); **the defaults** set to the user's ("The command
 line's defaults"). The user's verdict: the violin is complete enough; the rest is a last pass once more instruments are done.
 Merged into main the same day (`193d7d9`, the user's word); the worktree and its branch removed.
+
+Session 25 (2026-12-09, worktree `Tutti-violin-art`, branch `violin-articulations`): **the
+articulations the cello's pass built, carried to the violin** ("Articulations, the cello's pass
+carried over"), each fitted to the Philharmonia violinist.
+- **Col legno battuto.** The real 60 g bow strikes the vertical polarization; the measured body
+  answers at McLennan's 150 kN/m. Level, boom and the strike's place are on him; the ring decays
+  2-3 x too fast and clicks (open).
+- **Col legno tratto.** The cello's wood and rosin, plus the stick's grain at 0.13: the floor
+  +11.0 dB (his +11.5).
+- **Snap pizzicato.** A new fingerboard contact in the engine (Python only). Level, slap and
+  envelope are on him; the ring is too bright (open).
+- **Harmonic glissando.** A light gliding touch with the bow near the bridge: 87 % of frames on the
+  open string's partials (his 76-99 %).
+- **The shared marks.** `mvib` now uses the violinists' own 90th percentile (x 1.62 / 1.32). The
+  notated `gliss` takes the violinist's slower time, 0.226 + 0.055 s a semitone (his 0.47 s
+  median).
+- **Measured, not built:** au talon (an attack, not a colour), punta d'arco (nothing to build), and
+  quasi-guitar.
+
+Tests: `test_violin_col_legno.py` (9). Takes: `reports/strings/violin/{col_legno,snap}/listen/`,
+`reports/strings/violin/articulations/listen/`.

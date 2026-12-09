@@ -44,8 +44,26 @@ twenty-fourth (the user's slide picks, the slide's burst closed, stale takes re-
 - **Radiation fit:** `violin_radiation_fit.py` fits through each note's own bridge force (35
   notes from keys, cached in `cache/strings/violin/bridge_notes_*.json`) at the CNSM scales' dynamic, f
   (`ANCHOR_VELOCITY` 0.7); `--rounding mean` is the old single rounding, `--out DIR` a study.
-- **Tests:** `tests/strings/test_violin_{engine,body,variation,contact,soft,anchor,pizz,finger,phrasing,articulations,timbre,sympathy,chords,spiccato,stick,hair,expression,vibrato_rules,timing_rules,fingering}.py`,
-  143 pass (~4-12 min while another session's jobs share the CPU).
+- **Tests:** `tests/strings/test_violin_{engine,body,variation,contact,soft,anchor,pizz,finger,phrasing,articulations,timbre,sympathy,chords,spiccato,stick,hair,expression,vibrato_rules,timing_rules,fingering,col_legno}.py`,
+  with `test_cello.py`, `test_struck_bow.py` and `test_bowed_rust.py`: 188 pass (session 25; 10.5 min with another session's jobs on the CPU; 5 skip in a worktree that can't reach the CNSM data or Elman).
+- **Session 25 (2026-12-09, the articulations carried over from the cello; worktree `Tutti-violin-art`,
+  branch `violin-articulations`):**
+  - **Col legno battuto.** `struck_bow.violin_bow()`; `strike_model(string_d_m=, wire_d_m=)`;
+    `body.direct_state_space(vertical=)`. In `violin.py`: `BATTUTO_BOW_X_M`, `STRING_D_M`,
+    `WIRE_D_M`, `VERTICAL_*`, `BRIDGE_BOUNCE_*`, `vertical_gains`, `struck_bow`.
+  - **The board.** `BOARD` / `engine.Board` / `board_heights`, `simulate(board=)`.
+  - **Snap.** `Controls.pluck_angle`; `player.SNAP_PULL`.
+  - **Tratto.** `TRATTO_*`, `violin.tratto_friction`, `simulate(tratto=)`, `player.TRATTO_GRAIN`.
+  - **Harmonic glissando.** `player.HGLISS_*`.
+  - **Notated glissando.** `player.GLISS_S0` / `GLISS_S_PER_SEMITONE`, `perform(gliss=)`,
+    `score.gliss_targets`; the cello's profile pins its own.
+  - **Vibrato marks.** `vibrato_rules.MOLTO` per instrument.
+  - **Score marks.** `clb`, `clt`, `snap`, `hgliss:PITCH` (`score.mark_spans`, `hgliss_spans`,
+    `muted_spans(name=)`), all rendered by `violin_meditation.play`.
+  - **Scripts.** `scripts/strings/violin_col_legno.py`, `violin_snap.py` (`reference | model |
+    listen`), `violin_articulations_listen.py [--only ...]`; `violin_articulations.py` gained the
+    `tratto` kind and `arco-au-talon` in `colour`.
+  - **Tests.** `tests/strings/test_violin_col_legno.py` (9).
 - **Session 24 (the user's slide picks, the slide's burst):** `violin_meditation.PORTS` (Elman's eight places, the user's pick,
   the score's default; `piece(ports=False)` the bare score for the fingering studies; the take's JSON `score_ports`);
   `scripts/strings/violin_glide_flare.py portamento [--takes STEM ...]` (`changes`: at each leap between connected notes the
@@ -468,30 +486,28 @@ with the dynamic in the default, the soloist's phrase-end bloom, his Bach factor
 
 Parked (the user's, session 18): spiccato's landing two-slip phase. Reopen only with a new lead.
 
-## Articulations not built (inventory, 2026-12-08)
+## Articulations (inventory, rewritten 2026-12-09, session 25)
 
 Listed against the Philharmonia violinist's techniques
 (`real instrument samples/Philharmonia strings/violin/`; the file count is the reference available for
-each). Written on the `cello` branch when the cello's articulations were planned
-(docs/strings/CELLO_ARTICULATIONS_HANDOFF.md). The cello shares the player, so anything built here
-serves both instruments.
+each). The cello shares the player, so anything built here serves both instruments. Session 25
+built or measured every item; details and numbers are in VIOLIN_PLAN.md "Articulations, the cello's
+pass carried over".
 
-**Not built at all:**
-
-| Technique | Reference files | What it needs |
-|---|---|---|
-| col legno battuto | 44 | The stick's wood striking the string. A contact like the pluck's or the bounce's, but hard and brief, with the hair partly touching. No measured stick-string contact yet. |
-| col legno tratto | 29 | The stick drawn along the string. A low-friction, low-grip contact; the friction law of wood on string is unsourced. |
-| snap (Bartók) pizzicato | 12 | The string pulled up and released to strike the fingerboard. A string-fingerboard collision, so a new contact in the engine. |
-| pizzicato glissando | 8 | The finger sliding after the pluck. Pluck plus slide: the slide exists for the bowed note, but not on a ringing plucked string. |
-| harmonic glissando | 4 | The touching finger sliding along the string, sounding the harmonic series. The harmonic touch exists, at fixed nodes only. |
-| pizzicato tremolo | 1 | Repeated plucks by alternating fingers. The repeated pluck at a tremolo rate is not in the player. |
-| quasi-guitar pizzicato | 1 | The violin held like a guitar and strummed. A strum across strings, with the pluck's direction (open in "Gaps"). |
-| arco glissando (notated) | 28 | A notated slide over a whole note's length to a target. The expressive slide `port` is short and placed by the fingering; a `gliss` mark over a note's span is not in the score. |
-| au talon / punta d'arco | 24 / 9 | Playing at the frog or the tip. The bow's place along the stick is fixed at its middle. Session 24 measured that a good player's sound hardly changes with it ("The bow's place along the stick"), but at the frog the bow's weight and the hair's stiffness change the attack. |
-| molto vibrato / non vibrato as marks | 45 / 25 | Per-note marks ("senza vib.", "molto vib.") in the score. The vibrato rules and a recording's per-note vibrato exist, but the score has no such mark. |
-| con sordino mid-piece | 44 | The mute put on and taken off within a take. The mute exists for a whole take only (`mute=True`). |
-| sautillé apart from spiccato | none separate | Spiccato at its own rate covers it (Demoucron's forces were sautillé's). Build it separately only if the ear asks. |
+| Technique | Files | State | Open |
+|---|---|---|---|
+| col legno battuto (`clb`) | 44 | Built: the real bow striking, the body's vertical answer at McLennan's 150 kN/m; level, boom, place fitted | the ring decays 2-3 x too fast, the click ~14 dB strong |
+| col legno tratto (`clt`) | 29 | Built: wood + rosin + the stick's grain (0.13); floor +11.0 dB (his +11.5) | a take muted throughout and all tratto loses the mute |
+| snap pizzicato (`snap`) | 12 | Built: a fingerboard contact in the engine (Python only); level, slap, envelope fitted | the ring too bright (centroid x 2.3 re pizz, his x 1.4) |
+| pizzicato glissando (`z gliss`) | 8 | Built (the cello's), at the notated glissando's time | his 0.3-0.4 s for 4-5 semitones, ours ~0.5 s |
+| harmonic glissando (`hgliss:PITCH`) | 4 | Built: a light touch (0.15 N s/m) gliding, the bow by a fifth of the string; 87 % of frames on partials (his 76-99 %) | the touch's damping fitted, not measured |
+| pizzicato tremolo (`z trem`) | 1 | Built (the cello's, 9.3 a second) | unmeasured rate |
+| quasi-guitar pizzicato | 1 | Not built (a rolled pizz chord is nearest) | the strum |
+| arco glissando (`gliss`) | 28 | Built: the slide over 0.226 + 0.055 s a semitone (his 0.47 s median) | |
+| au talon / punta d'arco | 24 / 9 | Measured: at the frog an attack (floor +8.9, 250-630 Hz +12-16 dB, 4 of 12 speak), not a colour; at the tip nothing to build | the frog's stroke needs the bow's place as a mass and force |
+| molto / non vibrato (`mvib` / `nvib`) | 45 / 25 | Built: the violinists' 90th percentile, x 1.62 swing / x 1.32 rate | |
+| con sordino mid-piece (`sord`) | 44 | Built (the cello's: rendered both ways, spliced over rests) | |
+| sautillé apart from spiccato | none separate | Spiccato at its own rate covers it | only if the ear asks |
 
 **Built, with known misses (already in "The last pass" and "Gaps"):**
 - the tremolo is brighter than the violinist's;
@@ -501,10 +517,6 @@ serves both instruments.
 - Bach's chords from a score;
 - tenuto is only +0.05 velocity at full length (provisional, not measured against the violinist's
   13 tenuto files).
-
-Order suggested when this is picked up: the per-note marks (vibrato, mute, gliss: notation only,
-cheap), then col legno and snap pizzicato (new contacts in the engine: a plan and sources first),
-then pizzicato's glissando and tremolo, then au talon / punta d'arco if the ear asks.
 
 ## At the end of every session
 

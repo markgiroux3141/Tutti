@@ -1,0 +1,241 @@
+{
+ "take": "take",
+ "seconds": 11.2,
+ "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+ "spl_db_rms": 65.33947163241488,
+ "spl_db_peak": 78.96925975579839,
+ "spl_db_0p4s_max": 69.61433196898159,
+ "spl_db_0p4s_median": 63.3443728895805,
+ "peak_dbfs_dry": -21.030740244201613,
+ "peak_dbfs_plate": -20.651428552294767,
+ "bars": [
+  1,
+  99
+ ],
+ "tempo_bpm": 72.0,
+ "seed": 7,
+ "helmholtz_share": 1.0,
+ "settled_90ms_share": 0.6,
+ "settled_10ms_share": 0.0,
+ "finger_k_n_m": 110000.0,
+ "instrument": "violin",
+ "rubato": 0.0,
+ "swell_vel": 0.0,
+ "bow_change_dip_db": [
+  -6.77,
+  -10.37,
+  -12.61,
+  -11.89
+ ],
+ "tremolo": [],
+ "trills": [],
+ "vibrato_rules": {
+  "style": "elman_1919",
+  "depth": 0.69,
+  "level_c": 26.94765619116943,
+  "stopped_open": [
+   [
+    0.4,
+    "sul_D"
+   ],
+   [
+    2.067,
+    "sul_A"
+   ],
+   [
+    7.067,
+    "sul_D"
+   ]
+  ]
+ },
+ "fingering": {
+  "style": "greedy",
+  "slides_mode": "style",
+  "repaired": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "slides": [
+   2.0667,
+   3.7333,
+   5.4,
+   7.0667
+  ],
+  "places": [
+   [
+    1,
+    4,
+    7,
+    1
+   ],
+   [
+    1,
+    4,
+    14,
+    8
+   ],
+   [
+    1,
+    4,
+    19,
+    13
+   ],
+   [
+    1,
+    4,
+    12,
+    6
+   ],
+   [
+    1,
+    4,
+    7,
+    1
+   ]
+  ]
+ },
+ "bow_dirs": null,
+ "divided_slurs": [],
+ "slides_started": {
+  "2.0667": 1.7612,
+  "3.7333": 3.4828,
+  "5.4": 5.0945,
+  "7.0667": 6.8162
+ },
+ "slides": [
+  {
+   "bar": 1,
+   "n": 2,
+   "beat": 2.0,
+   "from": "A4",
+   "to": "E5",
+   "semitones": 7,
+   "onset_s": 2.067,
+   "start_s": 1.761
+  },
+  {
+   "bar": 2,
+   "n": 1,
+   "beat": 0.0,
+   "from": "E5",
+   "to": "A5",
+   "semitones": 5,
+   "onset_s": 3.733,
+   "start_s": 3.483
+  },
+  {
+   "bar": 2,
+   "n": 2,
+   "beat": 2.0,
+   "from": "A5",
+   "to": "D5",
+   "semitones": -7,
+   "onset_s": 5.4,
+   "start_s": 5.095
+  },
+  {
+   "bar": 3,
+   "n": 1,
+   "beat": 0.0,
+   "from": "D5",
+   "to": "A4",
+   "semitones": -5,
+   "onset_s": 7.067,
+   "start_s": 6.816
+  }
+ ],
+ "slide_marks": {},
+ "notes": [
+  {
+   "bar": 1,
+   "beat": 0.0,
+   "midi": 69,
+   "string": "D",
+   "finger": 4,
+   "stroke": 0,
+   "motion": "helmholtz",
+   "settle_s": 0.03
+  },
+  {
+   "bar": 1,
+   "beat": 2.0,
+   "midi": 76,
+   "string": "D",
+   "finger": 4,
+   "stroke": 1,
+   "motion": "helmholtz",
+   "settle_s": 0.07
+  },
+  {
+   "bar": 2,
+   "beat": 0.0,
+   "midi": 81,
+   "string": "D",
+   "finger": 4,
+   "stroke": 2,
+   "motion": "helmholtz",
+   "settle_s": 1.63
+  },
+  {
+   "bar": 2,
+   "beat": 2.0,
+   "midi": 74,
+   "string": "D",
+   "finger": 4,
+   "stroke": 3,
+   "motion": "helmholtz",
+   "settle_s": NaN
+  },
+  {
+   "bar": 3,
+   "beat": 0.0,
+   "midi": 69,
+   "string": "D",
+   "finger": 4,
+   "stroke": 4,
+   "motion": "helmholtz",
+   "settle_s": 0.05
+  }
+ ],
+ "note_times": [
+  {
+   "t": 0.4,
+   "end": 2.066666666666667,
+   "midi": 69,
+   "bar": 1,
+   "string": "D"
+  },
+  {
+   "t": 2.066666666666667,
+   "end": 3.7333333333333334,
+   "midi": 76,
+   "bar": 1,
+   "string": "D"
+  },
+  {
+   "t": 3.7333333333333334,
+   "end": 5.4,
+   "midi": 81,
+   "bar": 2,
+   "string": "D"
+  },
+  {
+   "t": 5.4,
+   "end": 7.066666666666667,
+   "midi": 74,
+   "bar": 2,
+   "string": "D"
+  },
+  {
+   "t": 7.066666666666667,
+   "end": 10.4,
+   "midi": 69,
+   "bar": 3,
+   "string": "D"
+  }
+ ],
+ "section_spl_db": {}
+}

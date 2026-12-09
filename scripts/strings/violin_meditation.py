@@ -446,10 +446,23 @@ def _motion(dv, vb, m, a, sch, ctl, fs, vl, dv_all) -> str:
 # is reported (no player can place a mute in it; provisional: model knowledge, ~1 s at least).
 MUTE_XFADE_S = 0.03
 MUTE_REST_S = 1.0
+# Col legno tratto's passages (``score``'s ``clt``) the same way: the take rendered with the
+# wood's friction too (``violin.simulate(tratto=True)``) and spliced at the rests' middles; the
+# bow turned to its stick in a rest of TRATTO_REST_S at least (provisional: a turn of the hand).
+TRATTO_REST_S = 0.2
 
 
-def _splice_muted(out: dict, out_m: dict, spans: list, notes: list, fs: float) -> dict:
-    """``out``'s radiated sound with ``out_m``'s (the muted take) over ``spans``."""
+def _splice_muted(
+    out: dict,
+    out_m: dict,
+    spans: list,
+    notes: list,
+    fs: float,
+    what: str = "mute",
+    rest_s: float = MUTE_REST_S,
+) -> dict:
+    """``out``'s radiated sound with ``out_m``'s (the muted take, or ``what`` else) over
+    ``spans``."""
     x, xm = out["radiated"], out_m["radiated"]
     n = x.size
     w = np.zeros(n)
@@ -471,9 +484,9 @@ def _splice_muted(out: dict, out_m: dict, spans: list, notes: list, fs: float) -
                     ),
                     default=0.0,
                 )
-                if gap < MUTE_REST_S:
-                    print(f"the mute changes at {edge:.2f} s in a {gap:.2f} s rest", flush=True)
-    return {**out, "radiated": (1.0 - w) * x + w * xm, "mute_spans_s": spans}
+                if gap < rest_s:
+                    print(f"the {what} changes at {edge:.2f} s in a {gap:.2f} s rest", flush=True)
+    return {**out, "radiated": (1.0 - w) * x + w * xm, f"{what}_spans_s": spans}
 
 
 def play(
@@ -514,8 +527,8 @@ def play(
         def _perform(ev, d, **kw):
             return ce.perform_plan(ev, d, **kw)
 
-        def _simulate(c, mk=mute_kg):
-            return ce.simulate(c, mute_kg=mk)
+        def _simulate(c, mk=mute_kg, tratto=False):
+            return ce.simulate(c, mute_kg=mk, tratto=tratto)
 
         mute_fitted = ce.MUTE_KG
 
@@ -527,8 +540,8 @@ def play(
         def _perform(ev, d, **kw):
             return player.perform(ev, d, (vn.LENGTH_M,) * 4, **kw)
 
-        def _simulate(c, mk=mute_kg):
-            return vn.simulate(c, mute_kg=mk)
+        def _simulate(c, mk=mute_kg, tratto=False):
+            return vn.simulate(c, mute_kg=mk, tratto=tratto)
 
         mute_fitted = vn.MUTE_KG
 
@@ -546,6 +559,16 @@ def play(
     events, strokes, notes = sch.events, sch.strokes, sch.notes
     dur = notes[-1][1] + 0.8
     pizz, lh_pizz = score.pizz_spans(notes)
+    # col legno and snap pizzicato (``score``'s ``clb``, ``clt``, ``snap``)
+    col_spans = {
+        k: score.mark_spans(notes, m)
+        for k, m in (("battuto", "clb"), ("snap", "snap"), ("tratto", "clt"))
+    }
+    col_spans = {k: v for k, v in col_spans.items() if v}
+    if score.hgliss_spans(notes):  # harmonic glissandos (``hgliss:PITCH``)
+        col_spans["hgliss"] = score.hgliss_spans(notes)
+    if score.gliss_targets(notes):  # notated glissandos' times (``gliss``)
+        col_spans["gliss"] = score.gliss_targets(notes)
     n_ctl = int(dur * en.FS_SIM) + 2
     dyn = None if flat else score.dynamic_curve(pc, notes, n_ctl, en.FS_SIM)
     ornaments = {}
@@ -592,7 +615,10 @@ def play(
         from tutti.strings.violin import vibrato_rules as vr
 
         ornaments["vibrato_notes"] = vr.apply_marks(
-            ornaments["vibrato_notes"], sch.vib_marks, rules["level_c"] if rules else None
+            ornaments["vibrato_notes"],
+            sch.vib_marks,
+            rules["level_c"] if rules else None,
+            instrument,
         )
     bow_info = None
     if BOWING:
@@ -608,6 +634,7 @@ def play(
         "vibrato": True,
         "strokes": strokes,
         **({"pizz": pizz, "lh_pizz": lh_pizz} if pizz or lh_pizz else {}),
+        **col_spans,
         "dynamic": dyn,
     }
 
@@ -658,6 +685,13 @@ def play(
         out = _simulate(ctl)
     if muted:
         out = _splice_muted(out, _simulate(ctl, mute_fitted), muted, notes, fs)
+    drawn = score.muted_spans(notes, "clt")  # col legno tratto's passages
+    if drawn == [(0.0, math.inf)]:
+        out = _simulate(ctl, tratto=True)
+    elif drawn:
+        out = _splice_muted(
+            out, _simulate(ctl, tratto=True), drawn, notes, fs, "tratto", TRATTO_REST_S
+        )
     motions = []
     placed = {round(t, 6): ps for t, ps in plan.chords}
     for (a, b, m, bar, beat, st, _f), (_t, _midi, p, _l) in zip(notes, plan.notes, strict=False):

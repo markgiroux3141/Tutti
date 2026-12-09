@@ -1114,6 +1114,10 @@ PROFILE = {
     # contacts 59 ms (A & G's mechanical 40-60), the envelope 6.7 dB rms (the rule's 7.4); near A &
     # G's typical point, the hair's middle (0.30 m here). design: fitted.
     "SPICC_HAIR_RANGE_M": (0.26, 0.45),
+    # the notated glissando: the cellist's clear glides take 0.215 s (CELLO_PLAN.md "The notated
+    # glissando"), the expressive slide's time, whatever the interval
+    "GLISS_S0": player.SLIDE_S,
+    "GLISS_S_PER_SEMITONE": 0.0,
 }
 # the violin's functions the player reads (``player.perform`` imports ``violin`` for them)
 VIOLIN_PROFILE = {

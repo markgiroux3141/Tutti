@@ -211,6 +211,42 @@ def cello_bow(hand: bool = True) -> BowSpec:
     return spec
 
 
+# The violin bow as struck (docs/strings/VIOLIN_PLAN.md "Col legno"): G12's stick (the Vuillaume
+# taper, its 1.2 g head and 10 g frog, 49.3 g), the hair's ~4 g shared between its ends (~160
+# hairs of ~0.18 mm, horsehair ~1300 kg/m^3, 0.65 m: provisional, model knowledge, as
+# ``violin.HAIR_K_N_M``'s), the frog's fittings (the button at the end, the lapping over the grip,
+# 3 : 4 as the cello bow's; provisional) making up Guettler's 60 g bow (``player.BOW_MASS_KG``;
+# Guettler, "Some Physical Properties of the Modern Violin Bow", CISM lecture: 60 g balancing at
+# 190 mm).
+VIOLIN_BOW_MASS_KG = 0.060
+_VN_HAIR_KG = 160 * math.pi * 0.09e-3**2 * 1300 * 0.65
+
+
+def violin_bow(hand: bool = True) -> BowSpec:
+    """The violin bow (G12's stick with its hair and the fittings to 60 g), held by the hand as
+    ``cello_bow`` is (``GRIP_*``, ``HELD_Q``)."""
+    g = violin_g12(frog=True)
+    base = BowSpec(
+        **{**g.__dict__, "head_kg": g.head_kg + _VN_HAIR_KG / 2,
+           "extra": ((g.frog_x_m, _VN_HAIR_KG / 2),),
+           "source": "G12's violin bow with its hair and fittings to Guettler's 60 g "
+                     "(provisional)"},
+    )  # fmt: skip
+    fittings = VIOLIN_BOW_MASS_KG - fe(base, f_max_hz=10.0).mass_kg
+    spec = BowSpec(
+        **{
+            **base.__dict__,
+            "extra": base.extra + ((0.0, 3 / 7 * fittings), (0.08, 4 / 7 * fittings)),
+        },
+    )  # fmt: skip
+    if hand:
+        spec = BowSpec(
+            **{**spec.__dict__, "grip_x_m": GRIP_X_M, "grip_k_n_m": GRIP_K_N_M,
+               "grip_r_n_s_m": GRIP_R_N_S_M, "q": HELD_Q},
+        )  # fmt: skip
+    return spec
+
+
 # The hand (provisional: model knowledge): the thumb at the frog's front, 60 mm from the end; the
 # grip's stiffness and damping to the arm. G12: holding the bow lowers its modes ~2.6 % and
 # damps them x 2.5 (Bissinger & Ye), his model's held stick Q 10.
@@ -259,12 +295,18 @@ def _at(md: Modes, x_m: float) -> np.ndarray:
     return np.array([np.interp(x_m, md.x_m, md.shapes[:, k]) for k in range(md.f_hz.size)])
 
 
-def strike_model(spec: BowSpec, hit_x_m: float, fs: float, friction=None):
+def strike_model(
+    spec: BowSpec, hit_x_m: float, fs: float, friction=None, string_d_m=None, wire_d_m=None
+):
     """The struck bow for ``engine.simulate`` (``engine.StruckBow``), hit at ``hit_x_m`` from the
     frog end; ``friction`` (``engine.Friction``, the wood on the string): the stick slides while
     it is down (``LATERAL_RATIO``, ``SKEW_RAD``, the windings ``WIRE_D_M``, ``RIDGE_DEPTH``); None
-    it doesn't."""
+    it doesn't. ``string_d_m`` / ``wire_d_m``: the strings' and windings' diameters per string
+    (None: the cello's, ``STRING_D_M`` / ``WIRE_D_M``)."""
     from tutti.strings.violin import engine as en
+
+    string_d = STRING_D_M if string_d_m is None else tuple(string_d_m)
+    wire_d = WIRE_D_M if wire_d_m is None else tuple(wire_d_m)
 
     md = fe(spec)
     n = md.f_hz.size
@@ -297,14 +339,14 @@ def strike_model(spec: BowSpec, hit_x_m: float, fs: float, friction=None):
     r_stick = 0.5 * float(spec.diameter(np.array([hit_x_m]))[0])
     e_star = CONTACT_SOFTNESS * WOOD_E_ACROSS_PA / (1 - WOOD_NU**2)
     hk = []
-    for d, w in zip(STRING_D_M, WIRE_D_M, strict=True):
+    for d, w in zip(string_d, wire_d, strict=True):
         r_along = 1.0 / (2.0 / w + 1.0 / r_stick)  # the crown along the string, the stick's round
         hk.append(4 / 3 * e_star * math.sqrt(math.sqrt(r_along * 0.5 * d)))
     return en.StruckBow(
         phi=e[: 2 * n, : 2 * n], gam=e[: 2 * n, 2 * n], c=c, x_unit=x_unit, hertz_k=tuple(hk),
         restitution=RESTITUTION, angle_rad=ANGLE_RAD, gap_s=GAP_S, width_m=WIDTH_M,
         friction=friction, lateral_ratio=LATERAL_RATIO if friction else 0.0,
-        skew_rad=SKEW_RAD, ridge_pitch_m=WIRE_D_M, ridge_wire_r_m=tuple(w / 2 for w in WIRE_D_M),
+        skew_rad=SKEW_RAD, ridge_pitch_m=wire_d, ridge_wire_r_m=tuple(w / 2 for w in wire_d),
         stick_r_m=r_stick, ridge_depth=RIDGE_DEPTH if friction else 0.0,
     )  # fmt: skip
 
