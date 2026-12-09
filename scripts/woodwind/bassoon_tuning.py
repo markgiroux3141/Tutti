@@ -58,6 +58,7 @@ BREATH_SPAN = 0.15  # the ff breath's trim range, x (1 +- this): provisional (se
 ROBUST_X = 0.05  # the bar's robustness: the ff breath +-5 %
 PRESS_RANGE_UM = (-400.0, 1500.0)  # bassoon_practice_live.DOF (provisional)
 PASS_C, CLOSE_C, RMS_C, ROBUST_C = 20.0, 35.0, 12.0, 10.0
+REGISTER_MARGIN_DB = 3.0  # the upper notes' peak above the strongest below it (the handoff's T3)
 
 
 @dataclass(frozen=True)
@@ -271,6 +272,10 @@ def job(args: tuple) -> dict:
     """(note, emb dict, body spec, chimneys, tag[, fractions]) -> the analysed row (no signals)."""
     note, emb_d, spec, chim, tag = args[:5]
     fr = args[5] if len(args) > 5 else None
+    if fr is None and spec and any(spec.get(k) for k in ("keys", "fingerings", "covers")):
+        import bassoon_tune as bt
+
+        fr = bt.fractions(note, spec)  # the spec's key map, fingerings and covers
     emb = Emb(**emb_d) if emb_d else default_emb(note)
     r = play_tuned(note, body_of(spec), emb, chimneys=chim, fractions=fr)
     row = {"note": note, "tag": tag, "emb": asdict(emb), "pm_pa": r["pm_pa"], "lip_n": r["lip_n"],
@@ -524,17 +529,24 @@ def targets_from(pulls: dict[str, float]) -> dict[str, float]:
 
 
 def replay(spec, notes: list[str], n_jobs: int, tag: str, embs: dict | None = None) -> list[dict]:
-    jobs = [(n, asdict((embs or {}).get(n) or default_emb(n)), spec, True, tag) for n in notes]
+    """Each note's play on the spec's tube (summarise's 'base' row), the rows kept as {tag}.json."""
+    jobs = [(n, asdict((embs or {}).get(n) or default_emb(n)), spec, True, "base") for n in notes]
     with (OUT / "logs" / f"{tag}.log").open("w", encoding="utf-8") as log:
-        return run_jobs(jobs, n_jobs, log)
+        rows = run_jobs(jobs, n_jobs, log)
+    (OUT / f"{tag}.json").write_text(json.dumps({"spec": spec, "rows": rows}, indent=1),
+                                     encoding="utf-8", newline="\n")  # fmt: skip
+    return rows
 
 
 def fit_rounds(notes: list[str], start_summary: str, tiers: list[str], rounds: int, n_jobs: int,
                name: str, spec0: dict | None = None, heights: dict | None = None,
-               holes: list[int] | None = None) -> dict:  # fmt: skip
+               holes: list[int] | None = None, embs: dict | None = None,
+               fit_notes: list[str] | None = None) -> dict:  # fmt: skip
     """The maker's loop: fit the tube so each note's peak sits at its nominal less the pull, replay,
     re-measure the pull on the new tube, refit; each round freed in ``tiers`` order, stopping at
-    the first tier whose replay passes the bar on every note."""
+    the first tier whose replay passes the bar on every note. ``embs``: {note: Emb} where not the
+    ff reference's; ``fit_notes``: the notes whose parameters are freed (default all; T3 frees
+    the upper register's while every note's residual stays in)."""
     import bassoon_tune as bt
 
     s = json.loads((OUT / f"{start_summary}_summary.json").read_text(encoding="utf-8"))
@@ -543,30 +555,150 @@ def fit_rounds(notes: list[str], start_summary: str, tiers: list[str], rounds: i
     spec = dict(spec0 or {})
     hist = []
     for rnd in range(1, rounds + 1):
-        for tier in tiers:
-            params = bt.free_params(tier, notes, spec, holes)
+        for tier in tiers if rnd == 1 else tiers[-1:]:  # later rounds: the last tier refitted
+            params = bt.free_params(tier, fit_notes or notes, spec, holes)
             fit = bt.fit_tube(targets_from(pulls), pm, params, spec, heights=heights)
             print(f"round {rnd} tier {tier}: play rms {fit['play_rms_c']:.1f} c, Petersen "
                   f"{fit['petersen_rms_c']:.1f} c, {fit['nfev']} evals {fit['elapsed_s']:.0f} s",
                   flush=True)  # fmt: skip
             tag = f"{name}_r{rnd}_{tier}"
-            rows = replay(fit["spec"], notes, n_jobs, tag)
+            played = fit_notes or notes  # T3: only the freed notes move, only they replay
+            rows = replay(fit["spec"], played, n_jobs, tag, embs)
             sm = summarise(rows, fit["spec"], tag)
-            n_pass = sum(1 for n in notes if sm[n]["bar"] == "pass")
-            rms = _rms([sm[n]["played_c"] for n in notes])
+            n_pass = sum(1 for n in played if sm[n]["bar"] == "pass")
+            rms = _rms([sm[n]["played_c"] for n in played])
             rec = {"round": rnd, "tier": tier, "fit": fit, "pulls_used": pulls,
-                   "bar": {n: sm[n]["bar"] for n in notes},
-                   "played_c": {n: sm[n]["played_c"] for n in notes}, "n_pass": n_pass,
+                   "bar": {n: sm[n]["bar"] for n in played},
+                   "played_c": {n: sm[n]["played_c"] for n in played}, "n_pass": n_pass,
                    "played_rms_c": rms}  # fmt: skip
             hist.append(rec)
-            print(f"  -> {n_pass}/{len(notes)} pass, rms {rms}", flush=True)
+            print(f"  -> {n_pass}/{len(played)} pass, rms {rms}", flush=True)
             (OUT / f"{name}.json").write_text(json.dumps(hist, indent=1, default=float),
                                               encoding="utf-8", newline="\n")  # fmt: skip
             spec = fit["spec"]
             pulls = pulls_from(sm, notes, pulls)
-            if n_pass == len(notes):
+            if n_pass == len(played):
                 return rec
     return hist[-1]
+
+
+# --- T4: the player's trim ---------------------------------------------------------------------
+
+TRIM_PRESS_UM = (-400.0, 500.0)  # both lips' press (T1: -400 often kills, +500 ~ +30..+60 c)
+TRIM_SLOPE_C_PER_UM = 0.1  # T1's press slope where the note holds (C2, C#3, D2: +20..+60 c)
+TRIM_BREATH = (0.85, 1.15)  # x the note's ff breath (T1's breath range; more breath is sharper)
+TRIM_SLOPE_C_PER_X = 200.0  # T1: x1.15 moves +10..+50 c
+TRIM_PLAYS = 6
+RESCUE = ((-150.0, 1.0), (150.0, 1.0), (0.0, 1.1), (300.0, 1.0), (-300.0, 1.0), (0.0, 0.9))
+
+
+def _trim_one(args: tuple) -> list[dict]:
+    """One note's trim, played in sequence: a whole note first (RESCUE's presses / breaths if the
+    base has none), then the secant on the press toward 0 c, then on the breath if the press can't
+    reach the bar; returns every play (the best is picked by the caller)."""
+    note, emb_d, spec, base_row = args
+    import bassoon_b3 as b3
+
+    emb0 = Emb(**emb_d)
+    pm0 = b3.breath_pa(b3.midi(note), "ff") if emb0.pm_pa is None else emb0.pm_pa
+    rows = [base_row] if base_row else []
+
+    def play(p_um: float, x: float) -> dict:
+        e = replace(emb0, press_lo_um=p_um, press_up_um=p_um, pm_pa=pm0 * x)
+        r = job((note, asdict(e), spec, True, f"trim {p_um:+.0f} x{x:.3f}"))
+        r["press_um"], r["breath_x"] = p_um, x
+        rows.append(r)
+        return r
+
+    def ok(r):
+        return r["whole"] and r["cents"] is not None
+
+    if base_row is None:
+        base_row = play(emb0.press_lo_um, 1.0)
+    base_row.setdefault("press_um", emb0.press_lo_um)
+    base_row.setdefault("breath_x", 1.0)
+    cur = base_row if ok(base_row) else None
+    for p, x in RESCUE:
+        if cur is not None or len(rows) >= TRIM_PLAYS:
+            break
+        r = play(p, x)
+        cur = r if ok(r) else None
+    if cur is None:
+        return rows
+    # the press: a secant on (press, cents) among the whole plays at this breath
+    x = cur["breath_x"]
+    pts = [(cur["press_um"], cur["cents"])]
+    while len(rows) < TRIM_PLAYS and abs(min(pts, key=lambda q: abs(q[1]))[1]) > 5.0:
+        if len(pts) >= 2:
+            (p1, c1), (p2, c2) = sorted(pts, key=lambda q: abs(q[1]))[:2]
+            s = TRIM_SLOPE_C_PER_UM
+            if abs(p2 - p1) > 1 and abs(c2 - c1) > 1:
+                s = (c2 - c1) / (p2 - p1)
+            s = max(s, 0.02)  # the press always sharpens (T1)
+        else:
+            p1, c1 = pts[0]
+            s = TRIM_SLOPE_C_PER_UM
+        p = float(np.clip(p1 - c1 / s, *TRIM_PRESS_UM))
+        if any(abs(p - q) < 10 for q, _ in pts):
+            break
+        r = play(p, x)
+        if ok(r):
+            pts.append((p, r["cents"]))
+        else:  # lost the note: halve back toward the best
+            p_half = 0.5 * (p + p1)
+            if len(rows) < TRIM_PLAYS and all(abs(p_half - q) >= 10 for q, _ in pts):
+                r = play(p_half, x)
+                if ok(r):
+                    pts.append((p_half, r["cents"]))
+            break
+    pb, cb = min(pts, key=lambda q: abs(q[1]))
+    # the breath, if the press left the note off the bar
+    if abs(cb) > PASS_C and len(rows) < TRIM_PLAYS + 2:
+        xb = float(np.clip(x - cb / TRIM_SLOPE_C_PER_X, *TRIM_BREATH))
+        if abs(xb - x) > 0.01:
+            r = play(pb, xb)
+            if ok(r) and abs(r["cents"]) < abs(cb) and len(rows) < TRIM_PLAYS + 2:
+                s = (r["cents"] - cb) / (xb - x) if abs(r["cents"] - cb) > 1 else TRIM_SLOPE_C_PER_X
+                x2 = float(np.clip(x - cb / max(s, 20.0), *TRIM_BREATH))
+                if abs(x2 - xb) > 0.01:
+                    play(pb, x2)
+    return rows
+
+
+def trim(notes: list[str], spec, n_jobs: int, name: str, start: str | None = None,
+         embs: dict | None = None) -> dict:  # fmt: skip
+    """Each note's embouchure trimmed to the bar (T4); the table {note: Emb} with the chosen play,
+    written to {name}.json (every play) and {name}_table.json."""
+    base = {}
+    if start:
+        for r in json.loads((OUT / f"{start}.json").read_text(encoding="utf-8"))["rows"]:
+            if r.get("tag") == "base":
+                base[r["note"]] = r
+    jobs = [(n, asdict((embs or {}).get(n) or default_emb(n)), spec, base.get(n)) for n in notes]
+    out, table = {}, {}
+    t0 = time.perf_counter()
+    with ProcessPoolExecutor(max_workers=n_jobs) as ex, \
+            (OUT / "logs" / f"{name}.log").open("w", encoding="utf-8") as log:  # fmt: skip
+        for n, rows in zip(notes, ex.map(_trim_one, jobs), strict=True):
+            out[n] = rows
+            whole = [r for r in rows if r["whole"] and r["cents"] is not None]
+            best = min(whole, key=lambda r: abs(r["cents"])) if whole else None
+            for r in rows:
+                log.write(line(r) + "\n")
+            msg = (f"{n:4s} best " + (f"{best['cents']:+6.1f} c ({best['bar']}) press "
+                   f"{best.get('press_um', 0):+.0f} um breath x{best.get('breath_x', 1):.3f}"
+                   if best else "no whole note") + f"  [{len(rows)} plays]")  # fmt: skip
+            print(msg, flush=True)
+            log.write(msg + "\n")
+            log.flush()
+            if best:
+                table[n] = {**best["emb"], "cents": best["cents"], "bar": best["bar"]}
+    print(f"[trim {len(notes)} notes, {time.perf_counter() - t0:.0f} s]", flush=True)
+    (OUT / f"{name}.json").write_text(json.dumps({"spec": spec, "plays": out}, indent=1),
+                                      encoding="utf-8", newline="\n")  # fmt: skip
+    (OUT / f"{name}_table.json").write_text(json.dumps(table, indent=1), encoding="utf-8",
+                                            newline="\n")  # fmt: skip
+    return table
 
 
 def _rms(cs) -> float | None:
@@ -576,7 +708,9 @@ def _rms(cs) -> float | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["pin", "pumps", "baseline", "summary", "fit1"])
+    ap.add_argument("cmd", choices=["pin", "pumps", "baseline", "summary", "fit1", "fit2", "trim"])
+    ap.add_argument("--spec", default="t2_best", help="fit2: the tube to start from ({spec}.json)")
+    ap.add_argument("--embs", default=None, help="fit2: {note: Emb} json in the report folder")
     ap.add_argument("--tiers", nargs="+", default=["global", "holes"])
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--start", default="t1_baseline")
@@ -601,6 +735,34 @@ def main() -> None:
 
         fit_rounds(a.notes or list(bn.FIRST_REGISTER), a.start, a.tiers, a.rounds, a.jobs,
                    a.name if a.name != "t1_baseline" else "t2_fit")  # fmt: skip
+    elif a.cmd == "trim":
+        # T4: python bassoon_tuning.py trim --spec t3_best --start t3_best --name t4_trim
+        from tutti.woodwind import bassoon as bn
+
+        spec = json.loads((OUT / f"{a.spec}.json").read_text(encoding="utf-8"))["spec"]
+        embs = {}
+        if a.embs:
+            embs = {n: Emb(**{k: v for k, v in e.items() if k in Emb.__dataclass_fields__})
+                    for n, e in json.loads((OUT / f"{a.embs}.json").read_text(
+                        encoding="utf-8")).items()}  # fmt: skip
+        trim(a.notes or list(bn.FULL_RANGE), spec, a.jobs,
+             a.name if a.name != "t1_baseline" else "t4_trim",
+             None if a.start == "t1_baseline" else a.start, embs)  # fmt: skip
+    elif a.cmd == "fit2":
+        # T3: the upper register's vents on T2's tube, the first register's residuals kept
+        from tutti.woodwind import bassoon as bn
+
+        spec0 = json.loads((OUT / f"{a.spec}.json").read_text(encoding="utf-8"))["spec"]
+        embs = {}
+        if a.embs:
+            embs = {n: Emb(**{k: v for k, v in e.items() if k in Emb.__dataclass_fields__})
+                    for n, e in json.loads((OUT / f"{a.embs}.json").read_text(
+                        encoding="utf-8")).items()}  # fmt: skip
+        upper = [n for n in bn.CHART_UPPER if (not a.notes or n in a.notes)]
+        fit_rounds(list(bn.FIRST_REGISTER) + upper, a.start, ["upper"], a.rounds, a.jobs,
+                   a.name if a.name != "t1_baseline" else "t3_fit", spec0=spec0,
+                   heights={n: REGISTER_MARGIN_DB for n in upper}, embs=embs,
+                   fit_notes=upper)  # fmt: skip
 
 
 if __name__ == "__main__":

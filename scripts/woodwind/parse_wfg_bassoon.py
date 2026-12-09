@@ -73,5 +73,32 @@ def main() -> None:
         print(f"  {note:4s} {table[note][0]}")
 
 
+ALT_OUT = ROOT / "data/datasheets/wfg_bassoon_alternates.csv"
+ALT_PAGES = ("wfg_basn_alt_1.html", "wfg_basn_alt_2.html", "wfg_basn_alt_3.html")
+
+
+def alternates() -> None:
+    """Every fingering WFG lists per note (the basic pages' and the alternate pages' rows, in page
+    order) -> data/datasheets/wfg_bassoon_alternates.csv: the tuning's per-note choice
+    (docs/woodwind/BASSOON_TUNING_HANDOFF.md T3: players pick alternates for intonation)."""
+    seen: set[tuple[str, str]] = set()
+    out = []
+    for page in PAGES + ALT_PAGES:
+        for k, (note, fing, desc) in enumerate(rows(page)):
+            if (note, fing) in seen:
+                continue
+            seen.add((note, fing))
+            out.append((midi(note), note, fing, desc, page, k))
+    out.sort(key=lambda r: (r[0], r[4], r[5]))
+    with ALT_OUT.open("w", encoding="utf-8", newline="\n") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["note", "midi", "fingering", "description", "page"])
+        for m, note, fing, desc, page, _k in out:
+            w.writerow([note, m, fing, desc, page])
+    print(f"{len(out)} fingerings -> {ALT_OUT.relative_to(ROOT)}")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+
+    alternates() if sys.argv[1:2] == ["alternates"] else main()

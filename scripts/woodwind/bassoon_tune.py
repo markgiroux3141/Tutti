@@ -85,9 +85,13 @@ def fractions(note: str, spec: dict | None = None, body: bn.Body | None = None) 
     spec = spec or {}
     keys = keys_of(spec)
     fing = (spec.get("fingerings") or {}).get(note)
-    if fing is None:
+    covers = (spec.get("covers") or {}).get(note)
+    if fing is None and not covers:
         return bn.hole_fractions(note, keys)
-    pressed, cover = bn._pressed(fing)
+    pressed, cover = bn._pressed(fing or bn.fingering(note))
+    for f, v in (covers or {}).items():  # a half hole's cover, tuned (T3)
+        if f in cover and 0 < cover[f] < 1:
+            cover[f] = float(v)
     if note in bn.CHART and not spec.get("no_lock"):
         pressed |= {"W"}
     out: dict[int, float] = {}
@@ -213,6 +217,7 @@ class Param:
     lo: float
     hi: float
     prior: float  # the residual per unit of the parameter (0: no prior)
+    center: float | None = None  # the prior's centre (None: fit_tube's rule)
 
 
 def free_params(tier: str, notes_used: list[str], spec0: dict | None = None,
@@ -223,6 +228,8 @@ def free_params(tier: str, notes_used: list[str], spec0: dict | None = None,
     from tutti.woodwind import bassoon_design as bd
     from tutti.woodwind import bassoon_reed as br
 
+    if tier == "upper":
+        return upper_params(notes_used, holes)
     out = [Param("bocal_dl", *BOCAL_DL_MM, 1.0 / BOCAL_PRIOR_MM)]
     out.append(Param("veq", 1.5, br.GROTHE_VEQ_M3 * 1e6, 0.0))
     if tier == "global":
@@ -242,14 +249,54 @@ def free_params(tier: str, notes_used: list[str], spec0: dict | None = None,
     return out
 
 
+WHISPER_DX_MM = (-20.0, 20.0)  # the pip's place along the bocal (provisional: model knowledge)
+# a half hole's cover by WFG's word ('cover a small part / about half / more than half'):
+# provisional ranges around bassoon._COVER's 0.25 / 0.5 / 0.75
+COVER_RANGE = {0.25: (0.1, 0.45), 0.5: (0.35, 0.65), 0.75: (0.55, 0.9)}
+FLICK_HOLES = (1, 2, 3, 4)  # Fig. 7's small shut wing holes: 354, 392, 449, 527 mm
+
+
+def upper_params(notes_used: list[str], holes: list[int] | None = None) -> list[Param]:
+    """T3: the register's vents, the first register's tube held: the whisper pip's place (mm) and
+    its radius and chimney (log x, 0.6-1.6), the flick holes' (log x, 0.6-1.6) and each half-holed
+    note's cover within its WFG word's range."""
+    from tutti.woodwind import bassoon_design as bd
+
+    prior = bd.PRIOR_C / math.log(1.5) / bd.FLOOR_C
+    out = [Param("wx", *WHISPER_DX_MM, 1.0 / 10.0, 0.0)]
+    out += [Param(k, math.log(0.6), math.log(1.6), prior, 0.0) for k in ("wb", "wt")]
+    for i in holes or FLICK_HOLES:
+        out += [Param(f"{k}:{i}", math.log(0.6), math.log(1.6), prior, 0.0) for k in ("hb", "ht")]
+    for n in notes_used:
+        _, cover = bn._pressed(bn.fingering(n))
+        for f, c in cover.items():
+            if 0 < c < 1:
+                lo, hi = COVER_RANGE[c]
+                out.append(Param(f"cov:{n}:{f}", lo, hi, 1.0 / 0.15, c))
+    return out
+
+
 def spec_from(p: np.ndarray, params: list[Param], base: dict | None = None) -> dict:
     spec = {k: (dict(v) if isinstance(v, dict) else v) for k, v in (base or {}).items()}
     holes = {int(k): list(v) for k, v in (spec.get("holes") or {}).items()}
+    h0 = bn.HOLES[0]
+    wh = list(spec.get("whisper") or [h0.x_m * 1e3, h0.b_m, h0.t_m])
+    covers = {n: dict(v) for n, v in (spec.get("covers") or {}).items()}
     for v, q in zip(p, params, strict=True):
         if q.name == "bocal_dl":
             spec["bocal_dl_m"] = float(v) * 1e-3
         elif q.name == "veq":
             spec["veq_m3"] = float(v) * 1e-6
+        elif q.name == "wx":
+            wh[0] = h0.x_m * 1e3 + float(v)
+            spec["whisper"] = wh
+        elif q.name in ("wb", "wt"):
+            wh[1 if q.name == "wb" else 2] = (h0.b_m if q.name == "wb" else h0.t_m) * math.exp(v)
+            spec["whisper"] = wh
+        elif q.name.startswith("cov:"):
+            _, n, f = q.name.split(":")
+            covers.setdefault(n, {})[f] = float(v)
+            spec["covers"] = covers
         else:
             kind, i = q.name.split(":")
             h = holes.setdefault(int(i), [1.0, 1.0])
@@ -264,12 +311,21 @@ def p_from(spec: dict | None, params: list[Param]) -> np.ndarray:
     from tutti.woodwind import bassoon_reed as br
 
     holes = {int(k): v for k, v in (spec.get("holes") or {}).items()}
+    h0 = bn.HOLES[0]
+    wh = spec.get("whisper") or [h0.x_m * 1e3, h0.b_m, h0.t_m]
     out = []
     for q in params:
         if q.name == "bocal_dl":
             v = spec.get("bocal_dl_m", 0.0) * 1e3
         elif q.name == "veq":
             v = (spec.get("veq_m3") or br.GROTHE_VEQ_M3) * 1e6
+        elif q.name == "wx":
+            v = wh[0] - h0.x_m * 1e3
+        elif q.name in ("wb", "wt"):
+            v = math.log(wh[1] / h0.b_m) if q.name == "wb" else math.log(wh[2] / h0.t_m)
+        elif q.name.startswith("cov:"):
+            _, n, f = q.name.split(":")
+            v = (spec.get("covers") or {}).get(n, {}).get(f, q.center)
         else:
             kind, i = q.name.split(":")
             v = math.log(holes.get(int(i), [1.0, 1.0])[0 if kind == "hb" else 1])
@@ -316,7 +372,9 @@ def fit_tube(targets: dict[str, float], pumps: dict, params: list[Param],
     pri = np.array([q.prior for q in params])
     pc = p0.copy()  # priors pull toward the start (the fitted Petersen body: zeros for holes)
     for k, q in enumerate(params):
-        if q.name.startswith(("hb", "ht")) or q.name == "bocal_dl":
+        if q.center is not None:
+            pc[k] = q.center
+        elif q.name.startswith(("hb", "ht")) or q.name == "bocal_dl":
             pc[k] = 0.0
     ctx = (targets, pumps, params, spec0, heights, pc, pri)
 
