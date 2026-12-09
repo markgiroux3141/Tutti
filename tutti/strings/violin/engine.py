@@ -185,6 +185,45 @@ class StruckBow:
     ridge_depth: float = 0.0
 
 
+@dataclass(frozen=True)
+class Board:
+    """The fingerboard under the strings (snap pizzicato, docs/strings/VIOLIN_PLAN.md "Snap
+    pizzicato"): a one-sided barrier on each string's vertical polarization (the twins,
+    ``simulate(vertical=)``) from ``end_m`` (the board's end, from the bridge) to the nut, the
+    string's height over it on the open string ``end_height_m`` at the board's end and
+    ``nut_height_m`` at the nut, per string, straight between (the board's scoop left out). A
+    stopped string lies on the board at its stop (the stopping finger nearest the bridge pressed
+    past half), so its height there is 0 and the line to the bridge rises from it. The contact a
+    spring and damper per unit length (``k_n_m2``, ``r_n_s_m2``) on each node it overlaps,
+    pushing only, solved implicitly as the finger is."""
+
+    end_m: float
+    end_height_m: tuple[float, ...]
+    nut_height_m: tuple[float, ...]
+    k_n_m2: float
+    r_n_s_m2: float
+
+
+def board_heights(
+    board: Board, s: int, x_m: np.ndarray, length_m: float, stop_m: float
+) -> np.ndarray:
+    """The string's rest line's height over the board at ``x_m`` (from the bridge; NaN off the
+    board), the string stopped at ``stop_m`` (``length_m``: open)."""
+    he, hn = board.end_height_m[s], board.nut_height_m[s]
+    # the bridge's height over the board's plane, from the open string's line through the
+    # board's end and the nut
+    hb = (he - hn * board.end_m / length_m) / (1.0 - board.end_m / length_m)
+    if stop_m >= length_m - 1e-9:  # open: the line from the bridge to the nut
+        h = hb + (hn - hb) * x_m / length_m
+    else:  # stopped: on the board at the stop, beyond it to the nut
+        h = np.where(
+            x_m <= stop_m,
+            hb * (1.0 - x_m / stop_m),
+            hn * (x_m - stop_m) / max(length_m - stop_m, 1e-9),
+        )
+    return np.where(x_m >= board.end_m, h, np.nan)
+
+
 def ridge_height(u_m: float, pitch_m: float, wire_r_m: float, stick_r_m: float) -> float:
     """The stick's height over a wound string's surface (<= 0, 0 on a crown) at u along the
     string: a cylinder of ``stick_r_m`` resting on round wires of ``wire_r_m`` every
@@ -295,6 +334,10 @@ class Controls:
     # struck sticks (col legno battuto, ``Strike``): (sample, string, distance from the bridge m,
     # the stick's speed m/s along the bowing direction at the string) entries
     strikes: list | None = None
+    # (n, P) each plucking finger's pull direction from the bowing plane (rad; None: the
+    # ``Pluck``'s ``angle_rad`` for all): a snap pizzicato pulls the string up off the board
+    # (pi / 2)
+    pluck_angle: np.ndarray | None = None
 
 
 @dataclass
@@ -389,6 +432,7 @@ def simulate(
     stick: Stick | None = None,
     engine: str = "python",
     strike: Strike | StruckBow | None = None,
+    board: Board | None = None,
 ) -> dict[str, np.ndarray]:
     """The sound (``radiated``, Pa at 1 m), the bridge's horizontal force (``bridge_n``), the
     bow's relative slip per string (``slip``, n x strings; with a ``bow_model`` its points'
@@ -397,7 +441,8 @@ def simulate(
     force on the string (``pluck_n``, n x P) and the samples it let go at (``pluck_release``);
     with struck sticks (``strike``, ``Controls.strikes``) their force on the strings
     (``strike_n``, n); with a struck bow (``StruckBow``) also its contact point's travel
-    (``strike_bow_m``, n, along the strike, re its start).
+    (``strike_bow_m``, n, along the strike, re its start); with a fingerboard (``board``, the
+    vertical polarization's barrier) its force on the strings (``board_n``, n).
     ``engine``: "python" (this loop, the reference) or "rust" (``engine_rust``, the same to
     rounding)."""
     if engine == "rust":
@@ -405,6 +450,8 @@ def simulate(
 
         if ctl.strikes:
             raise NotImplementedError("struck sticks are in the Python reference only")
+        if board is not None or ctl.pluck_angle is not None:
+            raise NotImplementedError("the fingerboard and a pluck's own angle: Python only")
         if vertical is not None and body.bv is not None:
             raise NotImplementedError("the body's vertical drive is in the Python reference only")
         return engine_rust.simulate(
@@ -532,6 +579,9 @@ def simulate(
         out_pk = np.zeros((n, npk))
         cos_a, sin_a = math.cos(pluck.angle_rad), math.sin(pluck.angle_rad)
         pols = ((0, cos_a), (nh, sin_a)) if vert else ((0, 1.0),)
+        p_ang = ctl.pluck_angle
+        if p_ang is not None and not vert and np.any(p_ang != 0.0):
+            raise ValueError("a pluck off the bowing plane needs the vertical polarization")
         releases: list[tuple[int, int]] = []
         p_s, p_x, p_y = ctl.pluck_string, ctl.pluck_x_m, ctl.pluck_y_m
         p_p, p_r = ctl.pluck_press, ctl.pluck_release_n
@@ -554,6 +604,16 @@ def simulate(
         out_sb = np.zeros(n)
         sb_slide = strike.friction is not None and abs(sb_sa) > 0.999
         sb_ridges = strike.ridge_depth > 0.0 and abs(strike.skew_rad) > 0.0
+    brd = board is not None
+    if brd:
+        if not vert:
+            raise ValueError("the fingerboard needs the vertical polarization")
+        brd_x = [grids[s].x() for s in range(nh)]
+        brd_len = [grids[s].length_m for s in range(nh)]
+        brd_key = [None] * nh
+        brd_idx: list[np.ndarray] = [np.zeros(0, int)] * nh
+        brd_h: list[np.ndarray] = [np.zeros(0)] * nh
+        out_brd = np.zeros(n)
     scales: dict[int, list[tuple[int, float]]] = {}
     for i_, s_, f_ in ctl.state_scale or ():
         scales.setdefault(int(i_), []).append((int(s_), float(f_)))
@@ -802,7 +862,11 @@ def simulate(
                 gg = bk[s] * c_.jj
                 f2 = 0.0
                 f_pk = 0.0
-                for off, share in pols:
+                pols_m = pols
+                if p_ang is not None and vert:  # this finger's own pull direction
+                    a_ = float(p_ang[i, m])
+                    pols_m = ((0, math.cos(a_)), (nh, math.sin(a_)))
+                for off, share in pols_m:
                     zs = slice(zoff[s + off] + 1 + c_.i0, zoff[s + off] + 1 + c_.i1)
                     ym, yv = share * ym0, share * yv0
                     phi_free = hk[s] * float(c_.j @ zn[zs])
@@ -938,6 +1002,38 @@ def simulate(
                 if not (touched and f == 0.0 and v_s * side < 0.0) and i - i_on < FS_SIM:
                     keep.append([s_, c_, y_s, v_s, touched, i_on, side])
             st_active = keep
+        # the fingerboard under each string's vertical polarization (after every other contact):
+        # a node whose free step lands under the board is pushed back, F = K (d+ + d-) / 2 +
+        # R (d+ - d-) / 2k on its overlap d = -h - u, implicit, pushing only
+        if brd:
+            for s in range(nh):
+                xf = brd_len[s]  # the stop: the pressed finger on s nearest the bridge
+                for m in range(nf):
+                    if int(f_s[i, m]) == s and f_p[i, m] > 0.5 and f_x[i, m] < xf:
+                        xf = float(f_x[i, m])
+                key = round(xf, 4)
+                if brd_key[s] != key:
+                    hgt = board_heights(board, s, brd_x[s], brd_len[s], xf)
+                    ok = np.flatnonzero(np.isfinite(hgt))
+                    brd_idx[s] = zoff[s + nh] + 1 + ok
+                    brd_h[s] = hgt[ok]
+                    brd_key[s] = key
+                idx = brd_idx[s]
+                uf = zn[idx]
+                pen = uf < -brd_h[s]
+                if pen.any():
+                    ii = idx[pen]
+                    hp = brd_h[s][pen]
+                    d_f = -hp - uf[pen]
+                    d_m = -hp - zp[ii]
+                    ggb = bk[s] / hk[s]
+                    kb, rb = board.k_n_m2 * hk[s], board.r_n_s_m2 * hk[s]
+                    fb_ = (0.5 * kb * (d_f + d_m) + rb * (d_f - d_m) / k2) / (
+                        1.0 + 0.5 * ggb * kb + ggb * rb / k2
+                    )
+                    fb_ = np.maximum(fb_, 0.0)
+                    zn[ii] += ggb * fb_
+                    out_brd[i] += float(fb_.sum())
         # the strings' pull on the bridge and the bridge's step together: w+ = w_free +
         # y0 F, F = sum T (u_1+ - w+) / h (the end springs implicit)
         q *= lam
@@ -1004,6 +1100,8 @@ def simulate(
     if plucking:
         out["pluck_n"] = out_pk
         out["pluck_release"] = np.array(releases, dtype=int).reshape(-1, 2)
+    if brd:
+        out["board_n"] = out_brd
     return out
 
 

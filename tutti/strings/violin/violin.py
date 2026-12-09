@@ -353,20 +353,132 @@ MUTE_F_HZ = 1100.0
 MUTE_Q = 2.5
 
 
-def body(unit: int | None = None, violin: str | None = "default") -> en.Body:
+# -- col legno (docs/strings/VIOLIN_PLAN.md "Col legno"; the cello's, CELLO_PLAN.md "Col legno",
+# carried over and refitted to the Philharmonia violinist).
+#
+# Battuto: the bow itself strikes (``struck_bow.violin_bow``: G12's stick with its hair and
+# fittings, Guettler's 60 g), its stick at ``BATTUTO_BOW_X_M`` from the frog end onto the string,
+# normal to the top: the vertical polarization, driving the body by its own vertical answer
+# (``vertical_gains``) through the bridge's bounce.
+# Where on the stick (from the frog end): design, fitted to the Philharmonia violinist's battuto
+# (scripts/strings/violin_col_legno.py, 4 notes at p, VIOLIN_PLAN.md "Col legno"): at the hair's
+# middle (0.33 m, the cello's choice) the string is struck by most of the bow's mass and keeps
+# little (the ring's centroid 1.18 harmonics, his 1.58; the boom -13 dB, his -22); 0.5 m 0.97 /
+# -19.5; near the head, 0.62 m, 1.67 / -19.3, where less of the stick takes part.
+BATTUTO_BOW_X_M = 0.62
+# The strings' diameters at the stick's contact (G D A E): twice D1's radii in ``STRINGS`` (0.425,
+# 0.44, 0.30 mm) and S08's plain E (0.26 mm across); the windings' wires (provisional: model
+# knowledge, ~0.1 mm on the G and D, 0.08 on the A, the E plain) are read only by a sliding stick
+# (the cello's ``BATTUTO_SLIDE``, off; not built on the violin).
+STRING_D_M = (0.85e-3, 0.88e-3, 0.60e-3, 0.26e-3)
+WIRE_D_M = (0.10e-3, 0.10e-3, 0.08e-3, 0.26e-3)
+# The top's static stiffness under the bridge's feet: McLennan's violin No 2, the soundpost in its
+# normal place, bass foot 70 kN/m, treble ~80 kN/m (loaded at the feet, strings slack, no bridge;
+# web: https://newt.phys.unsw.edu.au/music/people/mclennan_soundpost.html, thesis p. 165), in
+# parallel 150 kN/m. A0 (the air with the top breathing, the feet together) driven
+# ``VERTICAL_A0_RATIO`` times every other mode; the modes counted as A0 those between
+# ``A0_BAND_HZ`` (the fitted Stoppani's two near 271 and 278 Hz). The ratio fitted to the
+# violinist's boom (A0's band re the strongest harmonic over 0-150 ms, his median -22 dB at pp and
+# p): the cello's 3 (its ear's) gives -3 / -4 dB, 1 gives -20 (design: fitted; VIOLIN_PLAN.md
+# "Col legno"). On the violin the stiffness solved gives g 0.65 (A0 1.94 at 3), the vertical
+# admittance 0.3-0.7 x the measured horizontal one away from A0.
+VERTICAL_STIFFNESS_N_M = 150e3
+VERTICAL_A0_RATIO = 1.0
+A0_BAND_HZ = (255.0, 300.0)
+# The bridge's bounce (its top on its legs along its height): a violin bridge's in-plane modes ~3
+# kHz rocking (``BODY.bridge_f_hz``) and ~6 kHz bouncing (provisional: model knowledge, the cello's
+# own fitted at 2.3 x its rocking), Q the cello's fitted 20, the top's mass the rocking's.
+BRIDGE_BOUNCE_HZ = 6000.0
+BRIDGE_BOUNCE_Q = 20.0
+_STRUCK: dict = {}
+
+
+def vertical_gains(modes: list[bd.Mode]) -> list[float]:
+    """Each mode's drive by a vertical force at the bridge over the horizontal one's (``Body.bv``):
+    A0's ``VERTICAL_A0_RATIO`` times the rest's one g, that g solved to the top's static
+    stiffness ``VERTICAL_STIFFNESS_N_M``."""
+    comp = [1.0 / (m.mass_kg * (2 * math.pi * m.f_hz) ** 2) for m in modes]
+    lo, hi = A0_BAND_HZ
+    ratio = [VERTICAL_A0_RATIO if lo <= m.f_hz <= hi else 1.0 for m in modes]
+    total = sum(c * r * r for c, r in zip(comp, ratio, strict=True))
+    g = math.sqrt(1.0 / (VERTICAL_STIFFNESS_N_M * total))
+    return [g * r for r in ratio]
+
+
+def struck_bow():
+    """The struck violin bow's model for the engine (built once per setting)."""
+    from tutti.strings.violin import struck_bow as sb
+
+    key = (BATTUTO_BOW_X_M, sb.ANGLE_RAD, sb.RESTITUTION, sb.HELD_Q, sb.GRIP_K_N_M,
+           sb.WOOD_E_ACROSS_PA, sb.CONTACT_SOFTNESS, STRING_D_M)  # fmt: skip
+    if key not in _STRUCK:
+        _STRUCK[key] = sb.strike_model(
+            sb.violin_bow(), BATTUTO_BOW_X_M, en.FS_SIM, None, STRING_D_M, WIRE_D_M
+        )
+    return _STRUCK[key]
+
+
+# The fingerboard (snap pizzicato, VIOLIN_PLAN.md "Snap pizzicato"; ``engine.Board``): its end
+# 58 mm from the bridge (270 mm from the nut on the 328 mm string, ``player.PIZZ_X_M``'s); the
+# strings' height over it at its end G 5.5, D 5.0, A 4.5, E 3.5 mm and at the nut 0.6 / 0.5 / 0.4
+# / 0.3 mm (provisional: model knowledge of a luthier's standard set-up, the G and E ends; the D,
+# A between); the contact stiff and lightly damped (provisional: ebony under a string, a contact
+# 50-200 x the string's own T / h at the grids' 1.5-4.8 mm spacing; its loss 0.015-0.04 of
+# critical on a node's mass, G to E).
+BOARD = en.Board(
+    end_m=0.058,
+    end_height_m=(5.5e-3, 5.0e-3, 4.5e-3, 3.5e-3),
+    nut_height_m=(0.6e-3, 0.5e-3, 0.4e-3, 0.3e-3),
+    k_n_m2=1e9,
+    r_n_s_m2=50.0,
+)
+
+
+# Tratto: the stick drawn on the string with a few hairs, the friction wood's on the string (the
+# cello's dry wood on metal, 0.4 / 0.3, provisional) mixed with the rosin's by the hairs' share,
+# on the ribbon without the rosin's heat (``simulate(tratto=True)``). The share is the violinist's
+# (design: fitted to his tratto notes re his ordinary ones, VIOLIN_PLAN.md "Col legno").
+TRATTO_WOOD = (0.4, 0.3)
+TRATTO_HAIR = 0.8
+
+
+def tratto_friction() -> en.Friction:
+    """The friction curve of the stick with ``TRATTO_HAIR`` of the hairs."""
+    h = TRATTO_HAIR
+    mu_s = h * FRICTION.mu_s + (1 - h) * TRATTO_WOOD[0]
+    mu_d = h * FRICTION.mu_d + (1 - h) * TRATTO_WOOD[1]
+    return en.Friction(mu_s, mu_d, FRICTION.v0_m_s)
+
+
+def body(
+    unit: int | None = None, violin: str | None = "default", vertical: bool = False
+) -> en.Body:
     """A violin's body: ``violin`` one of the CNSM violins (Klimke, Levaggi, Stoppani), None
     the provisional one; ``unit`` draws the statistical modes (above 6 kHz for a measured
     body) and the radiating areas (None: a measured violin's draw nearest its recordings,
-    scripts/strings/violin_radiation_fit.py; 1 for the provisional body)."""
+    scripts/strings/violin_radiation_fit.py; 1 for the provisional body). ``vertical``: with its
+    answer to a vertical force at the bridge (``vertical_gains``, the bounce)."""
     if violin == "default":
         violin = BODY_VIOLIN
     if violin is None:
-        return bd.state_space(BODY, bd.unit_modes(BODY, 1 if unit is None else unit))
+        modes = bd.unit_modes(BODY, 1 if unit is None else unit)
+        vt = None
+        if vertical:
+            vt = bd.Vertical(
+                tuple(vertical_gains(modes)), BODY.bridge_mass_kg, BRIDGE_BOUNCE_HZ, BRIDGE_BOUNCE_Q
+            )
+        return bd.state_space(BODY, modes, vertical=vt)
     from tutti.strings.violin import body_fit
 
     if unit is None:
         unit = body_fit.radiation_unit(violin)
-    return bd.direct_state_space(body_fit.modes(body_fit.load(violin), BODY, unit))
+    modes = body_fit.modes(body_fit.load(violin), BODY, unit)
+    vt = None
+    if vertical:
+        vt = bd.Vertical(
+            tuple(vertical_gains(modes)), BODY.bridge_mass_kg, BRIDGE_BOUNCE_HZ, BRIDGE_BOUNCE_Q
+        )
+    return bd.direct_state_space(modes, vertical=vt)
 
 
 def simulate(
@@ -375,22 +487,34 @@ def simulate(
     torsion: bool | None = None,
     bow: str | None = None,
     mute_kg: float = 0.0,
+    tratto: bool = False,
 ) -> dict:
     """``mute_kg``: a mute on the bridge's top (``body.with_mute`` on MUTE_F_HZ / MUTE_Q; 0
-    none, ``MUTE_KG`` the fitted one)."""
+    none, ``MUTE_KG`` the fitted one). ``tratto``: col legno tratto (``tratto_friction`` on the
+    ribbon, the whole take). Struck notes (``Controls.strikes``, col legno battuto): the bow
+    strikes (``struck_bow``) in the vertical polarization, the body's own vertical answer; a snap
+    pizzicato (``Controls.pluck_angle``) the same, over the fingerboard (``BOARD``)."""
     tor = TORSION_ON if torsion is None else torsion
+    snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
+    struck = bool(ctl.strikes) or snapped
+    if struck:
+        # the body's own vertical drive (c unused), the board under the strings
+        vert = {"vertical": 1.0, "board": BOARD}
+    else:
+        vert = {} if VERTICAL_C is None else {"vertical": VERTICAL_C}
     return en.simulate(
         grids(),
-        bd.with_mute(body(unit), mute_kg, MUTE_F_HZ, MUTE_Q),
-        FRICTION,
+        bd.with_mute(body(unit, vertical=struck), mute_kg, MUTE_F_HZ, MUTE_Q),
+        tratto_friction() if tratto else FRICTION,
         fingers(),
         BOW_WIDTH_M,
         ctl,
         torsion=torsion_grids() if tor else None,
-        bow_model=bow_model(BOW if bow is None else bow, bowing_speed(ctl)),
+        bow_model=bow_model("ribbon" if tratto else BOW if bow is None else bow, bowing_speed(ctl)),
         pluck=PLUCK if ctl.pluck_string is not None else None,
         stick=en.Stick(STICK_MODES_HZ, STICK_Q, STICK_GAIN_PER_N) if STICK_GAIN_PER_N else None,
-        **({} if VERTICAL_C is None else {"vertical": VERTICAL_C}),
+        strike=struck_bow() if ctl.strikes else None,
+        **vert,
     )
 
 

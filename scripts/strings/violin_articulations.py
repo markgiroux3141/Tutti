@@ -108,6 +108,30 @@ TIMBRE["mute"] = (
         ("A6", "piano"),
     ],
 )
+# col legno tratto (``violin.simulate(tratto=True)``; VIOLIN_PLAN.md "Col legno tratto"): his 1 s
+# piano notes
+TIMBRE["tratto"] = (
+    None,
+    "arco-col-legno-tratto",
+    [
+        (n, "piano")
+        for n in (
+            "G3",
+            "G#3",
+            "C#4",
+            "E4",
+            "F4",
+            "G4",
+            "A#4",
+            "C5",
+            "D#5",
+            "G#5",
+            "C#6",
+            "D6",
+            "A6",
+        )  # fmt: skip
+    ],
+)
 HARMONIC_KINDS = {k: v[0] for k, v in TIMBRE.items()}
 TRILL_NOTES = ["D4", "G4", "A#4", "B4", "C5", "D#5", "E5", "A5", "B5", "D6"]
 NOTE_S = 2.0
@@ -277,6 +301,8 @@ COLOUR_TECHNIQUES = (
     "natural-harmonic",
     "artificial-harmonic",
     "arco-punta-d'arco",
+    "arco-col-legno-tratto",
+    "arco-au-talon",
 )
 DYN_ORDER = ("pianissimo", "piano", "mezzo-piano", "mezzo-forte", "forte", "fortissimo")
 
@@ -432,6 +458,7 @@ def _vn_defaults() -> dict:
                 "MUTE_Q",
                 "ROSIN_SLIP_V_M_S",
                 "ROSIN_SLIP_EXP",
+                "TRATTO_HAIR",
             ):
                 out[t.id] = ast.literal_eval(node.value)
     return out
@@ -533,6 +560,8 @@ def _note_run(job: tuple) -> dict:
             kw["articulations"] = [(a, a + ioi, kind) for a in starts]
     if HARMONIC_KINDS.get(kind):
         kw["articulations"] = [(t0, t1, HARMONIC_KINDS[kind])]
+    if kind == "tratto":  # the stick's grain under the string (``player.TRATTO_GRAIN``)
+        kw["tratto"] = [(0.0, t1 + 0.6)]
     if kind == "tremolo":
         kw["tremolo"] = [(t0, t1, None)]
     elif kind == "trill":
@@ -540,7 +569,7 @@ def _note_run(job: tuple) -> dict:
     ctl, plan = player.perform(
         events, t1 + 0.6, (vn.LENGTH_M,) * 4, seed=seed, natural=True, vibrato=True, **kw
     )
-    out = vn.simulate(ctl, mute_kg=vn.MUTE_KG if kind == "mute" else 0.0)
+    out = vn.simulate(ctl, mute_kg=vn.MUTE_KG if kind == "mute" else 0.0, tratto=kind == "tratto")
     fs = en.FS_SIM
     p = plan.notes[0][2]
     x = out["radiated"]

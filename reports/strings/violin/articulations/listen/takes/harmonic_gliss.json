@@ -1,0 +1,121 @@
+{
+ "take": "take",
+ "seconds": 15.2,
+ "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+ "spl_db_rms": 56.805029544143835,
+ "spl_db_peak": 72.13523284726296,
+ "spl_db_0p4s_max": 60.80638494602824,
+ "spl_db_0p4s_median": 56.369024922524,
+ "peak_dbfs_dry": -27.864767152737038,
+ "peak_dbfs_plate": -27.232964227763947,
+ "bars": [
+  1,
+  99
+ ],
+ "tempo_bpm": 60.0,
+ "seed": 7,
+ "helmholtz_share": 0.0,
+ "settled_90ms_share": 0.0,
+ "settled_10ms_share": 0.0,
+ "finger_k_n_m": 110000.0,
+ "instrument": "violin",
+ "rubato": 0.0,
+ "swell_vel": 0.0,
+ "bow_change_dip_db": [
+  -21.83,
+  -17.72,
+  -15.19
+ ],
+ "tremolo": [],
+ "trills": [],
+ "vibrato_rules": {
+  "style": "elman_1919",
+  "depth": 0.69,
+  "level_c": 26.94765619116943,
+  "stopped_open": [
+   [
+    10.4,
+    "sul_D"
+   ]
+  ]
+ },
+ "fingering": null,
+ "bow_dirs": null,
+ "divided_slurs": [],
+ "slides_started": {},
+ "slides": [],
+ "slide_marks": {},
+ "notes": [
+  {
+   "bar": 1,
+   "beat": 0.0,
+   "midi": 55,
+   "string": "G",
+   "finger": 0,
+   "stroke": 0,
+   "motion": "multiple",
+   "settle_s": NaN
+  },
+  {
+   "bar": 2,
+   "beat": 1.0,
+   "midi": 74,
+   "string": "G",
+   "finger": 0,
+   "stroke": 2,
+   "motion": "multiple",
+   "settle_s": NaN
+  },
+  {
+   "bar": 3,
+   "beat": 1.0,
+   "midi": 69,
+   "string": "A",
+   "finger": 0,
+   "stroke": 4,
+   "motion": "raucous",
+   "settle_s": NaN
+  },
+  {
+   "bar": 3,
+   "beat": 3.0,
+   "midi": 88,
+   "string": "A",
+   "finger": 0,
+   "stroke": 5,
+   "motion": "raucous",
+   "settle_s": NaN
+  }
+ ],
+ "note_times": [
+  {
+   "t": 0.4,
+   "end": 4.4,
+   "midi": 55,
+   "bar": 1,
+   "string": "G"
+  },
+  {
+   "t": 5.4,
+   "end": 9.4,
+   "midi": 74,
+   "bar": 2,
+   "string": "G"
+  },
+  {
+   "t": 10.4,
+   "end": 12.4,
+   "midi": 69,
+   "bar": 3,
+   "string": "A"
+  },
+  {
+   "t": 12.4,
+   "end": 14.4,
+   "midi": 88,
+   "bar": 3,
+   "string": "A"
+  }
+ ],
+ "section_spl_db": {}
+}

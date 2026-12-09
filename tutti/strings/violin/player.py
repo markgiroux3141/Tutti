@@ -77,6 +77,15 @@ SLIDE_S = 0.24
 SLIDE_LEAD = 0.5
 SLIDE_MAX_PREV = 0.6
 SLIDE_PRESS = SHIFT_PRESS  # the sliding finger's press through an expressive slide
+# A notated glissando (the score's ``gliss``; ``perform(gliss=)``): the same slide, over a time
+# that grows with the interval. The Philharmonia violinist's ``arco-glissando`` (28 phrases, 27
+# glides from leaving a held note by 0.3 semitones to arriving within 0.3 of the next: YIN, as
+# ``cello_gliss_ref``): 0.47 s median (0.31-0.59), fitted 0.226 + 0.055 s a semitone (r 0.55)
+# over 0.8-11 semitones; his notes between them are held ~0.35 s. Elman's expressive slides
+# (SLIDE_S) are 2-3 x quicker. design: fitted; VIOLIN_PLAN.md "Articulations, the cello's pass
+# carried over".
+GLISS_S0 = 0.226
+GLISS_S_PER_SEMITONE = 0.055
 # -- the bow: provisional, model knowledge
 BOW_LENGTH_M = 0.65
 # A string crossing's tilt: the CNSM motion capture's slurred crossings take 92 ms 20-80 % (a
@@ -194,9 +203,24 @@ LH_PULL_MIN_SEMITONES = 2
 # bridge (provisional: the bow's ordinary place), at BATTUTO_SPEED by the note's velocity
 # ((velocity, m/s) pairs, linear between: the stick's speed along the bowing direction, which
 # carries its sideways share of a mostly downward strike; fitted to the level), the left hand as
-# in pizzicato, the note left to ring (``engine.Strike``).
+# in pizzicato, the note left to ring (``engine.Strike``). The violinist's (``violin.struck_bow``,
+# VIOLIN_PLAN.md "Col legno battuto"): the place hardly matters (0.03 / 0.06 m within 0.5 dB and
+# 0.2 harmonics); the speed fitted to the Philharmonia violinist's level re his ordinary 0.25 s
+# notes at pp and p (-4.6 / -4.7 dB; ours -4.4 / -4.5, scripts/strings/violin_col_legno.py), the
+# stick struck near its head (``violin.BATTUTO_BOW_X_M``), whose tip moves faster than the hand.
+# Above p (mf, f) the line extended at the cello's ratios (provisional: no violin file there).
 BATTUTO_X_M = 0.03
-BATTUTO_SPEED = ((0.2, 0.1), (0.5, 0.3), (0.8, 0.6))
+BATTUTO_SPEED = ((0.2, 0.6), (0.5, 1.8), (0.8, 3.6))
+# Snap (Bartók) pizzicato (``snap``: the score's "snap" notes; docs/strings/VIOLIN_PLAN.md "Snap
+# pizzicato"): the string pinched between thumb and finger over the fingerboard's end, pulled up
+# off the board (``Controls.pluck_angle`` pi / 2: the vertical polarization) by SNAP_PULL (velocity
+# -> m, linear between) over the pluck's sticking time, and let go at once (the pinch opens: no
+# slip), so it swings down and slaps the board (``violin.BOARD``, ``engine.Board``). The pull:
+# design, fitted to the Philharmonia violinist's 12 snaps re his pizzicato at the same pitch
+# (scripts/strings/violin_snap.py; 0-250 ms level -2.15 dB, ours -2.75; the first 10 ms above 4
+# kHz x 33.3 his pizzicato's, ours x 33.5); 3 / 6 mm gave -4.95 dB. Left over: the ring brighter
+# (centroid x 2.3 his pizzicato's, his x 1.4) and the peak +2.6 dB (his +4.5).
+SNAP_PULL = ((0.5, 4.2e-3), (0.9, 8.4e-3))
 
 # -- double stops and chords (``chords``; docs/strings/VIOLIN_PLAN.md "Double stops and chords"). A chord's
 # notes on adjacent strings in one hand position (``chord_places``: an open string at any position;
@@ -371,6 +395,20 @@ ACCENT_BITE = 1.6
 # bow plays the segment between the bridge and the first node: beta is taken on it (Schelleng's
 # limits follow the vibrating segment), so a high harmonic is bowed near the bridge.
 HARMONIC_TOUCH_R = 1.0
+# A harmonic glissando (``perform(hgliss=)``; the score's ``hgliss:PITCH``; VIOLIN_PLAN.md
+# "Harmonic glissando"): the natural harmonic's touch (second finger: provisional) gliding at an
+# even speed along the open string after HGLISS_LEAD_S (the bow's start, provisional), so the
+# harmonics it passes speak one after another. The touch lighter than a held harmonic's and the
+# bow nearer the bridge (placed by HGLISS_SPEAK of the open string, as a harmonic's by its
+# segment): the Philharmonia violinist's four harmonic glissandos sound the open string's h2-h10
+# in 76-99 % of their loud 20 ms frames and its h1 in none. One slide G3 -> D5's place and back
+# (design: fitted): the held harmonic's touch (1 N s/m) glides at the stopped pitch, h2-h10 36 %
+# of frames with the bow by the whole string, 68 % by a fifth of it; touch 0.15 by a fifth 87 %,
+# h1 0 % (0.4: 77 %; by 0.35 of the string 82 %, h1 11 %; 0.05 by the whole: the open G, h1 84 %).
+HGLISS_FINGER = 1
+HGLISS_LEAD_S = 0.05
+HGLISS_TOUCH_R = 0.15
+HGLISS_SPEAK = 0.2
 HARMONIC_MAX_N = 6  # higher partials (7, 8) don't speak in the model: see "Harmonics"
 HARMONIC_TOL_CENTS = 30.0
 ARTIFICIAL_MAX_OFFSET = 14  # the stopped note's highest place, semitones (provisional)
@@ -760,6 +798,9 @@ def perform(
     pizz: list[tuple[float, float]] | None = None,
     lh_pizz: list[tuple[float, float]] | None = None,
     battuto: list[tuple[float, float]] | None = None,
+    snap: list[tuple[float, float]] | None = None,
+    tratto: list[tuple[float, float]] | None = None,
+    hgliss: list[tuple[float, float, int, int]] | None = None,
     tensions_n: tuple[float, ...] | None = None,
     pad_k_n_m: float = 1.5e3,
     dynamic: np.ndarray | None = None,
@@ -771,6 +812,7 @@ def perform(
     fingering: list[tuple[float, int, Place]] | None = None,
     slides: list[float] | None = None,
     bow_dirs: list[tuple[float, int]] | None = None,
+    gliss: list[tuple[float, float]] | None = None,
 ) -> tuple[Controls, Plan]:
     """The controls for the key events (monophonic, last-note priority). ``ideal``: fingers
     move at once (0.3 ms) and the bow crosses in 1 ms (the control). ``stops``: (string,
@@ -793,6 +835,13 @@ def perform(
     string, or a stopped one as a pull-off; ``LH_PIZZ_*``, ``LH_PULL_*``); ``tensions_n`` (each
     string's) and ``pad_k_n_m`` (the fingertip pad's stiffness) time the pull so the string lets
     go at the note's time. ``battuto``: the score's col legno battuto spans (``BATTUTO_*``).
+    ``snap``: snap pizzicato spans (``SNAP_PULL``; a note in one is plucked, pulled up off the
+    fingerboard; the instrument's ``simulate`` adds the board). ``tratto``: col legno tratto
+    spans: the stick's grain under the string (``TRATTO_GRAIN``) in the friction there (the
+    instrument's ``simulate(tratto=True)`` sets the wood's friction). ``hgliss``: harmonic
+    glissandos, (t0, t1, from midi, to midi): the note at t0 bowed on the highest open string under
+    both, every finger off but a touch (``HARMONIC_TOUCH_R``'s) sliding from where the first
+    pitch is stopped to where the second is, over the note (``HGLISS_*``).
     ``dynamic``: a velocity per sample (the score's hairpins through each note, a swell): while
     a note sounds, its bow speed, force and beta follow it through ``dynamics`` relative to the
     velocity the note started with (a crescendo within a note; without it each note holds the
@@ -818,10 +867,13 @@ def perform(
     on one string from the note before, ``SLIDE_*``: it arrives at the onset). ``bow_dirs``: (a
     stroke's start, +1 down / -1 up) from a bowing plan (``tutti.strings.violin.bowing``): a stroke starts
     that way (a stroke the same way as the one before is hooked: the bow slows through the change
-    and goes on); without it a take starts down and alternates."""
+    and goes on); without it a take starts down and alternates. ``gliss``: (onset, semitones) of
+    the notes a notated glissando reaches (``score.gliss_targets``): their slide (in ``slides``)
+    takes ``GLISS_S0 + GLISS_S_PER_SEMITONE * |semitones|`` in place of ``SLIDE_S``."""
     planned = {(round(t, 6), m): q for t, m, q in fingering or ()}
     dir_at = {round(t, 6): float(d) for t, d in bow_dirs or ()}
     slide_at = {round(t, 6) for t in slides or ()}
+    slide_len = {round(t, 6): GLISS_S0 + GLISS_S_PER_SEMITONE * abs(iv) for t, iv in gliss or ()}
     n = int(round(seconds * FS_SIM))
     g = rng(seed, "violin fingers")
     bias = g.uniform(0.0, FINGER_BIAS_S, N_FINGERS)
@@ -850,13 +902,14 @@ def perform(
     pk_y = [_Track(n, 0.0) for _ in range(3)]
     pk_press = [_Track(n, 0.0) for _ in range(3)]
     pk_release = [_Track(n, math.inf) for _ in range(3)]
+    pk_angle = [_Track(n, 0.0) for _ in range(3)]
     pk_dir = {"sign": 1.0}
 
     def within(t: float, spans) -> bool:
         return bool(spans) and any(a - 1e-6 <= t < b - 1e-6 for a, b in spans)
 
     def is_pizz(t: float) -> bool:
-        return within(t, pizz) or within(t, lh_pizz) or within(t, battuto)
+        return within(t, pizz) or within(t, lh_pizz) or within(t, battuto) or within(t, snap)
 
     def pluck(t: float, p: Place, vel: float, second: bool = False) -> None:
         """A finger plucks ``p``'s string so it lets go at ``t``: the right hand's over the
@@ -883,6 +936,23 @@ def perform(
         t0 = max(t - PIZZ_STICK_S, 0.0)
         pk_string[slot].set_from(t0, p.string)
         pk_x[slot].set_from(t0, x)
+        if within(t, snap) and not left:  # pinched, pulled up off the board, let go at once
+            xs, ys = zip(*SNAP_PULL, strict=True)
+            pk_angle[slot].set_from(t0, math.pi / 2)
+            pk_release[slot].set_from(t0, math.inf)
+            pk_press[slot].a[int(round(t0 * FS_SIM)) :] = 0.0
+            pk_press[slot].ramp(t0 + 1.0 / FS_SIM, PIZZ_TOUCH_S, 1.0)
+            pk_y[slot].set_from(t0, 0.0)
+            pk_y[slot].ramp(
+                t0 + PIZZ_TOUCH_S,
+                max(t - t0 - PIZZ_TOUCH_S, 1e-3),
+                float(np.interp(vel, xs, ys)),
+                "linear",
+            )
+            pk_press[slot].set_from(t, 0.0)
+            pk_string[slot].set_from(t + PIZZ_LIFT_S, -1)
+            pk_angle[slot].set_from(t + PIZZ_LIFT_S, 0.0)
+            return
         pk_release[slot].set_from(t0, f_rel)
         pk_press[slot].a[int(round(t0 * FS_SIM)) :] = 0.0
         pk_press[slot].ramp(t0 + 1.0 / FS_SIM, PIZZ_TOUCH_S, 1.0)
@@ -1002,7 +1072,8 @@ def perform(
         """When an expressive slide into the note at ``t`` starts (``slides``), or None."""
         if round(t, 6) not in slide_at or last_on["t"] is None or ideal:
             return None
-        return t - min(SLIDE_LEAD * SLIDE_S, SLIDE_MAX_PREV * (t - last_on["t"]))
+        d = slide_len.get(round(t, 6), SLIDE_S)
+        return t - min(SLIDE_LEAD * d, SLIDE_MAX_PREV * (t - last_on["t"]))
 
     def left_hand(t: float, p: Place, prev: Place | None) -> None:
         """Fingers 1..p.finger down on p's string (the ones behind at their places in the
@@ -1018,8 +1089,9 @@ def perform(
         if moved:
             t_land = t + (0.3 if ideal else 1.0) * SHIFT_S * (0.85 if guide else 1.0)
         sl = slide_start(t) if guide else None
+        sl_s = slide_len.get(round(t, 6), SLIDE_S)
         if sl is not None:
-            t_land = sl + 0.85 * SLIDE_S
+            t_land = sl + 0.85 * sl_s
             slid[round(t, 6)] = sl
         if guide:
             k = prev.finger - 1
@@ -1032,7 +1104,7 @@ def perform(
             off = p.offset if prev.finger == p.finger else p.position + TETRA[prev.finger]
             xg = x_of(Place(p.string, prev.finger, off, p.position), prev.finger == p.finger)
             if sl is not None:
-                put(sl, k, p.string, xg, True, slide_s=SLIDE_S)
+                put(sl, k, p.string, xg, True, slide_s=sl_s)
             else:
                 put(t, k, p.string, xg, True)
         for k in range(N_FINGERS):
@@ -1207,7 +1279,7 @@ def perform(
             t_arrive = t + (0.3 if ideal else 1.0) * SHIFT_S * (0.85 if guide else 1.0)
         sl = slide_start(t) if guide and p.finger else None
         if sl is not None:  # an expressive slide: no vibrato from its start to its arrival
-            t_still, t_arrive = sl, sl + SLIDE_S
+            t_still, t_arrive = sl, sl + slide_len.get(round(t, 6), SLIDE_S)
         a = vib_env.a
         i0 = min(max(int(round(t_still * FS_SIM)), 0), a.size)
         ia = min(max(int(round(t_arrive * FS_SIM)), 0), a.size)
@@ -1558,6 +1630,32 @@ def perform(
                 state["place"] = p
                 continue
             state["pizz"] = False
+            hg = next((g for g in hgliss or () if abs(g[0] - e.t_s) < 1e-3), None)
+            if hg is not None:  # a harmonic glissando: the touch slides on the open string
+                _a, g1, m0, m1 = hg
+                lo = min(m0, m1)
+                cand = [k for k in range(len(OPEN_MIDI)) if OPEN_MIDI[k] <= lo]
+                s_ = only_string if only_string is not None else (cand[-1] if cand else 0)
+                ln = lengths_m[s_]
+                x0 = stop_m(ln, m0 - OPEN_MIDI[s_])
+                x1 = stop_m(ln, m1 - OPEN_MIDI[s_])
+                p = Place(s_, 0, 0, state["base"])
+                press = touch_press(HGLISS_TOUCH_R)
+                for k in range(N_FINGERS):
+                    if k == HGLISS_FINGER:
+                        put(e.t_s, k, s_, x0, False, True, press)
+                    else:
+                        lift(e.t_s, k, gentle=finger_at[k][0] != s_)
+                t_go = e.t_s + HGLISS_LEAD_S
+                f_x[HGLISS_FINGER].ramp(t_go, max(g1 - t_go, 0.01), x1, "linear")
+                finger_at[HGLISS_FINGER] = (s_, x1, True)
+                vib_env.set_from(e.t_s, 0.0)
+                bow_to(e.t_s, e.vel, s_, legato=sounding)
+                speaking.set_from(e.t_s, HGLISS_SPEAK * ln)
+                plan.notes.append((e.t_s, e.midi, p, sounding))
+                state["place"] = p
+                sounding = True
+                continue
             hk = {"harmonic": "natural", "artificial": "artificial"}
             hkind = next((hk[k] for k in articulation_at(e.t_s)[0] if k in hk), None)
             hp = harmonic_hand(e.t_s, e.midi, hkind) if hkind else None
@@ -1727,6 +1825,12 @@ def perform(
     if HAIR_NOISE > 0:  # the hair's longitudinal modes in the bow's speed at the contact
         bow_speed = bow_speed * (1 + hair_noise(n, seed))
     rosin = rosin_noise(n, seed) if natural and ROSIN_NOISE > 0 else None
+    if tratto and TRATTO_GRAIN > 0:  # the stick's grain under the string (col legno tratto)
+        grain = rosin_noise(n, seed, TRATTO_GRAIN, TRATTO_GRAIN_BAND_HZ, "violin tratto grain")
+        on = np.zeros(n, dtype=bool)
+        for a, b in tratto:
+            on[int(round(a * FS_SIM)) : int(round(b * FS_SIM))] = True
+        rosin = (np.zeros((n, ROSIN_POINTS)) if rosin is None else rosin) + grain * on[:, None]
     ctl = Controls(
         bow_speed,
         bow_force,
@@ -1747,8 +1851,10 @@ def perform(
             up = np.flatnonzero(on[1:] & ~on[:-1])
             if up.size:
                 ctl.state_scale.append((i0 + int(up[0]) + 1, s_, SPICC_LAND_SCALE))
-    if pizz or lh_pizz:
+    if pizz or lh_pizz or snap:
         ctl.pluck_string = np.stack([tr.a for tr in pk_string], axis=1).astype(int)
+        if snap:
+            ctl.pluck_angle = np.stack([tr.a for tr in pk_angle], axis=1)
         ctl.pluck_x_m = np.stack([tr.a for tr in pk_x], axis=1)
         ctl.pluck_y_m = np.stack([tr.a for tr in pk_y], axis=1)
         ctl.pluck_press = np.stack([tr.a for tr in pk_press], axis=1)
@@ -2303,15 +2409,29 @@ ROSIN_BAND_HZ = (50.0, 1000.0)
 ROSIN_POINTS = 4  # engine.BowModel.max_points
 
 
-def rosin_noise(n: int, seed: int, level: float | None = None, band_hz=None) -> np.ndarray:
+# Col legno tratto's wood (``tratto`` spans; docs/strings/VIOLIN_PLAN.md "Col legno"): the stick's
+# grain under the string, its rays (~7 a mm, provisional: the cello's estimate, CELLO_PLAN.md "The
+# rasp") passing at the bow's 0.1-0.5 m/s, a friction fluctuation over ~0.5-4 kHz at each contact
+# point, added to the rosin's; its level design: fitted to the Philharmonia violinist's tratto floor
+# between harmonics re his ordinary notes (13 piano notes, `violin_articulations.py notes --kinds
+# tratto`): his +11.5 dB; ours +9.1 / +11.0 / +17.0 at 0.1 / 0.13 / 0.3 (+1.3 with no grain), the
+# centroid x 1.15 (his x 1.11), h1 -0.7 dB (his -1.4), h4-h5 +0.8 / +3.9 (his +2 to +4).
+TRATTO_GRAIN = 0.13
+TRATTO_GRAIN_BAND_HZ = (500.0, 4000.0)
+
+
+def rosin_noise(
+    n: int, seed: int, level: float | None = None, band_hz=None, name: str = "violin rosin"
+) -> np.ndarray:
     """Each contact point's own fluctuation of its friction, (n, ROSIN_POINTS), rms
-    ``level`` (default ROSIN_NOISE), band-limited to ``band_hz`` (ROSIN_BAND_HZ)."""
+    ``level`` (default ROSIN_NOISE), band-limited to ``band_hz`` (ROSIN_BAND_HZ), from the
+    seeded streams ``name`` (one per point)."""
     level = ROSIN_NOISE if level is None else level
     band_hz = ROSIN_BAND_HZ if band_hz is None else band_hz
     sos = signal.butter(2, band_hz, "bandpass", fs=FS_SIM, output="sos")
     out = np.zeros((n, ROSIN_POINTS))
     for m in range(ROSIN_POINTS):
-        y = signal.sosfilt(sos, rng(seed, f"violin rosin {m}").standard_normal(n))
+        y = signal.sosfilt(sos, rng(seed, f"{name} {m}").standard_normal(n))
         out[:, m] = level * y / max(float(np.std(y)), 1e-30)
     return out
 
