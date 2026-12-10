@@ -4026,6 +4026,37 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [scripts/woodwind/bassoon_squeeze_probe.py](../../../scripts/woodwind/bassoon_squeeze_probe.py); [reports/woodwind/bassoon/film/squeeze_probe.json](../../../reports/woodwind/bassoon/film/squeeze_probe.json); B-072, B-126, B-155-B-161, B-171, B-172
 
+### B-174 The threshold-order atlas, A1: the whole tract space, and a tract tuned to f or 2 f
+- date: 2026-12-09 (late)   instrument: bassoon
+- hypothesis: (the user: "can we be confident that ruling out things one by one means that they couldn't work in some combination?") A quiet note at its threshold needs the note's resonance to go unstable first (hb section 2). That is linear, so a whole space of a human's settings can be searched at once: if no point puts the note first, no combination of it gives the pp. A1: the player's airway in series with the bore, over all of Story's tract shapes, not H3's one cylinder. A1b (the user's brainstorm in another session): an idealized mouth resonance tuned to f or 2 f, its strength the knob.
+- family: breath, vocal tract, player loops
+- depth: harmonic balance (linear: each resonance's own threshold)
+- method: `scripts/woodwind/bassoon_atlas.py` (new). Z = Z_bore + Z_tract (Benade; Fritz & Wolfe 2005), `bassoon_hb.mode_thresholds` on 1 / Z, main's pp reed's law, each note's pp lip; the reed quasi-static (`qs`) and with the shell's tabulated response (`hb/shellD_rig.npz`). The note's margin: the lowest other resonance's threshold minus the note's (kPa; > 0 the note first). A1 (`tract`): Story et al. 2018's adult male tract (`tutti.woodwind.tract`, Fritz & Wolfe's glottis model) over [q1, q2] 11 x 9 spanning Table II's vowels, glottis 5 / 15 / 50 mm^2 (297 tracts), the 20 first-register notes (446 s). A1b (`ideal`): one passive parallel resonance at f1 or 2 f1, Q 5 / 10, peak 1 / 3 / 10 / 20 / 50 MPa s m^-3 (a human's 2-6, Chen 2011; the bore's peaks 100-250), A#1 / E2 / G2 / D3 / F3 (8 s).
+- result (`atlas/atlas.json`, logs in atlas/logs/):
+  - **A1: no tract puts the note first on any note where the bare tube doesn't** (0 / 297 on A#1-D3 with either response; D#3-F3 already first with `qs`, never with the shell's). The best tract moves the margin by <= 0.02 kPa (A#1 -0.422 -> -0.399, C3 -0.042 -> -0.041). Story's tract is 1-2 MPa s m^-3 against the bore's 100-250: ~1 % of the load.
+  - **A1b: at 2 f the resonance makes it worse or nothing** (it adds to the octave's peak: D3 -0.011 -> -0.030 at 50, G2 -0.114 -> -0.140). **At f it helps, but in the human range (1-3) by 0.003-0.03 kPa**; at 50 it closes A#1 / E2 / G2 by a third to a half (A#1 -0.42 -> -0.15, E2 -0.17 -> -0.07) and puts the note first only on D3 (qs, from 20). Q doesn't matter (the peak's height does).
+- verdict: falsified for a human: no airway, realistic or idealized at a human's strength, reorders the thresholds. The shape the pp needs is a taller peak at f relative to 2 f (not anything at 2 f), at a bore's strength: the bore, the bocal or the reed, not the player's airway (B-175's test tubes vary exactly that).
+- why: the airway is a series load ~1 % of the bore's; only a peak comparable to the bore's at f reorders.
+- retry only if: a measured bassoonist's tract far above Chen's magnitudes (none known).
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_atlas.py](../../../scripts/woodwind/bassoon_atlas.py); [reports/woodwind/bassoon/atlas/atlas.json](../../../reports/woodwind/bassoon/atlas/atlas.json); B-107 (H3), B-115, B-126
+
+### B-175 Test tubes: the deep reed on tubes that put the note first, a ladder to the bassoon
+- date: 2026-12-09 (late)   instrument: bassoon
+- hypothesis: (the user: "a tailor made tube at the end of the reed that is engineered to be easy to make the pp sound ... if we get a few different tubes working, we can try the actual bassoon shape") On a tube whose first resonance is its tallest, the cause hb section 2 names (the octave first) is gone. If the deep reed then gives a quiet, graded note, the reed and its flow law can make a pp and the ladder measures what the bassoon lacks; if it still jumps, the reed's own onset (condition 3) is at fault too.
+- family: the passive path (bore impedance peaks); the onset
+- depth: shell reed on the tube (the onset rig of B-171: `so.SEAM`, the pp lip, substeps 2, the breath held), with harmonic balance per tube
+- method: `scripts/woodwind/bassoon_test_tubes.py` (new). Each tube starts as the bassoon does (Grothe's reed channel, the bocal's 1.91 mm input), has no holes, and is cut so its first resonance is the note's (the same reed, lip and lump throughout): `t0` a cylinder; `t25`..`t100` straight cones at that % of main's mean taper (6.2 mm/m, a line fitted from the input); `bn` main's own profile cut to length. Per tube the first peaks, each one's quasi-static threshold (qs and the shell's response), the lumped branch's kind; then the deep reed at 0.8-3.0 kPa (9 breaths), C3 and E2 (108 runs, 29 min on 14 cores). A smoke run's file write was lost to a concurrent write (no result lost).
+- result (`test_tubes/test_tubes.json`, logs in test_tubes/logs/):
+  - **The ladder (C3 / E2), the 2nd peak re the 1st, dB:** t0 -10.3 / -8.3, t25 -7.3 / -3.6, t50 -4.0 / +0.5, t75 -1.0 / +3.1, t100 +1.3 / +4.7, bn +2.2 / +4.8 (Benade's Strasser 4-5). Linear: the note first on C3 t0-t50 (t75 with qs only), E2 t0-t25; the lumped quasi-static branch direct on nearly all.
+  - **The deep reed still jumps, but less as the note's peak leads.** C3's first swing at threshold (pr / pm): bn 1.22 (below 0.8 kPa), t100 1.22, t75 0.93, t50 0.91 (1.0 kPa), t25 **0.64** (1.2 kPa), t0 **0.56** (1.2 kPa); at t25 / t0 the reed **never shuts at threshold** (open_min 0.19 / 0.18, against 0.07-0.08). E2: bn / t100 1.70, t75 1.49, t50 1.31, t25 1.10 (1.8 kPa, slamming); the E2 cylinder plays off pitch (-500..-690 c) from 2.5 kPa.
+  - **C3 t25's note grows with the breath and brightens as a human's:** pr / pm 0.64 -> 0.81 over 1.2-2.1 kPa, the radiated energy above 1 kHz re the total -22.6 -> -7.7 dB (+15; H0's pp -> ff +10..+17), above 2 kHz -31.6 -> -17.6. (Levels across tubes aren't comparable: a 3 mm open end barely radiates.)
+- verdict: partly: the note's peak leading is necessary but not sufficient. It takes the slam out of the threshold and gives a human's tone growth on C3, but the deep reed's onset is still a jump to >= 0.56 pm with the note first (condition 3 is the reed's own). At 0.2 kPa steps; a finer step at t0 / t25's threshold not yet run.
+- why: the quasi-static lumped reed's branch is direct on these tubes; the deep reed's isn't, so its own nonlinearity (contacts, seam band, the slit's shape) makes the onset subcritical.
+- retry only if: n/a; next the governor on these tubes (B-176), a finer breath step at threshold.
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_test_tubes.py](../../../scripts/woodwind/bassoon_test_tubes.py); [reports/woodwind/bassoon/test_tubes/test_tubes.json](../../../reports/woodwind/bassoon/test_tubes/test_tubes.json); B-115, B-126, B-171, B-174
+
 ---
 
 

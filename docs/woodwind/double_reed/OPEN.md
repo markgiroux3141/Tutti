@@ -221,6 +221,19 @@ question (below) is still untested.
   (B-115). It may give the shallow branch and leave condition 1 (the note first) where it is.
 - **Also check:** whether it touches the 1.4-4 kHz bands (A1): an amplitude-dependent loss at the holes changes
   the ff's waveform.
+- **Running (2026-12-09, B-176, `scripts/woodwind/bassoon_governor.py`):** played on the deep reed in time
+  (the HB model can't hold a loss inside the tube). Smoke: the holes x 1 reproduces B-171; the bell at C_nl 0.7
+  changes nothing on C3 (its air leaves by the holes). Then the user's design: the governor made deliberately
+  strong (holes x 10 / 30 / 100, bell C_nl 7 / 21 / 70) until the pp holds, and the breath the ff then needs
+  (to 5 kPa; a human's 1.3-3.7, Fuks & Sundberg); and on the test tubes (B-175), where the note goes first and
+  the narrow open end makes the bell's governor bite at C_nl 0.7.
+
+### A10. The deep reed's own onset (B-175, 2026-12-09)
+
+With the note's resonance first (the test tubes), the deep reed still jumps to >= 0.56 pm where the lumped
+quasi-static reed's branch is direct: something in the shell (the contacts, the seam band, the slit's shape)
+makes its onset subcritical. Cheap next: a finer breath step at t0 / t25's threshold (C3 1.0-1.2 kPa); the
+shell's static S(dp) near rest against Grothe's law (its curvature sets the branch's kind).
 
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 

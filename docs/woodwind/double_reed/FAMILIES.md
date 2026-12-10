@@ -174,6 +174,7 @@ Three to five guises over both reeds.
 | lumped (oboe) | O-006 vibrato ★; O-007 / O-008 dynamics within a note; O-015 LipListener ~; O-034 t2 the breath swept ✘ (no recolour); O-039 the airway ✘; O-110 a breath governor holding Iowa's swing ✘; O-135 the airway again (overnight) ✘; O-142 D0 the breath alone ✔ (not the lever) |
 | lumped (bassoon) | B-014 the breath ramps; B-034 the player's waver on the crow ★ ("much more natural", back pocket); B-035 / B-036 the pp regime ramp and hold (228 runs) ✘; B-039 the waver on the instrument ✘ for pp (it flips borderline regimes) |
 | shell | B-103 H1 the hysteresis ✘; B-104 H2 the player as a closed loop ✘ (latency x growth 1-20 e-folds); B-105 growth rates; **B-106 a gentler regime at low breath on D3 and F3 (kept, unexplained)**; B-107 H3 lungs, glottis, tract ✘ |
+| harmonic balance (linear) | **B-174 the threshold-order atlas, A1: Story's whole tract space (297 shapes x glottis 5 / 15 / 50 mm^2) on 20 notes: the note never goes first where it isn't bare (the margin moved <= 0.02 kPa); A1b a hand-of-God mouth resonance at f or 2 f, 1-50 MPa s m^-3: at 2 f worse, at f the note first only on D3 at >= 20 (bore-sized)** ✘ |
 
 - **Repeats:** the airway twice on the oboe (12-04, 12-06), then the tract on the bassoon (H3). The hysteresis on
   today's reed, then on the seam (H1). H1 knew of the earlier.
@@ -181,6 +182,7 @@ Three to five guises over both reeds.
 - **Left untried:**
   - The waver folded in, on both reeds (the user's back pocket).
   - A measured human internal pp pressure. No source exists.
+  - ~~A tract tuned against 2 f~~ (the user's brainstorm, 2026-12-09): answered by B-174 A1b, no.
 
 ## 9. Embouchure: force, place, overbite, two lips, the opening
 
@@ -229,6 +231,7 @@ Three to five guises over both reeds.
 
 | depth | rows |
 |---|---|
+| test tubes (shell on tube) | **B-175 tubes cut to the note, a cylinder to the bassoon's bore (the 2nd peak -10 to +5 dB re the 1st): the note's peak leading shrinks the first swing (C3 1.22 -> 0.56 pm) and takes the slam out of the threshold, C3 t25 grows +15 dB above 1 kHz pp -> ff as a human's; but the onset still jumps (condition 3 is the deep reed's own)** ~ |
 | oboe | O-011 / X-002 the holes' viscous loss ★; O-029-O-031 radiation: the path is linear and right as physics (self-consistent); Iowa through it asks for a source 5-15 dB darker > 2.5 kHz ✘ (radiation not the darkener); O-038 directivity, losses ✘; O-049 the room explains ~3-5 dB; O-055 Fig. 7 the tube vs YOB-441 (peaks 1.5-2.6 kHz 5-9 dB over) ~; O-074 the EQ (the gap is the source) ✔; O-075-O-078 low body: **Bb3 right to 1.9 kHz ✔**, Plitnik & Strong ~, loss is not the darkener ✘; **O-133 open holes +7 dB at 2-3 kHz ✔ (measured, never fixed)**; O-134 the upper peaks lowered in the loop ✘; O-140 the radiation transfer ~ (no reference); O-150 the half-hole 0.5 mm ★; O-154 Almeida 2004 has no spectra |
 | bassoon | B-010 the resonant closed chimneys ✋ ("no chim is better for sure"); B-012 the mf / ff excess: source or tube? ~; B-016 the wall loss fitted to Grothe ✔ (off: costs 10 whole notes); B-025 "the brightness is made between the reed and the microphone" ↷; **B-026 the reed-to-room transfer ✔ Bb1 0.1-1.4 kHz, nothing above**; B-027 the impedance to 2.5 kHz ✔; B-028 / B-029 vs Fig. 5.17 and TinySOL; B-030 directivity ✔ (±3 dB); B-031 DAGA ✔ (one note); B-038 DGK's criterion ~; B-115 the higher resonances first (HB); B-132 the deep reed's ff vs the players; **B-135 the fizz split** ~; B-139 the full range's passive peaks; **B-150 the split on D3 / C2 / G3 ✔ (D3's excess in the path); B-151 the variants on the played spectra ✘; B-152 no reference above 1.5 kHz ~; B-153 the listener's place ✔; B-154 the players' edge above 1.4 kHz ✔; B-155 the variants played closed loop, 23 notes ✘ (chim -5.5 dB at 2-4 kHz only); B-156 the implied source ✔ (ours to 1.4 kHz, 8-11 dB darker above); B-158 Fig. 5.17 above 1.4 kHz ~ (no data); B-159 the holes' jet loss x 0 / x 2 ✘; B-160 the holes' size ~ (retunes); B-161 the source vs Ishibashi's measured one ✔ (not darker than ours above 1.4 kHz)** |
 

@@ -125,6 +125,11 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   than H4's loss x 4 at air's or a wet gap's viscosity; the onset's lag only at ~x1000 near closure. That magic
   x1000 squeeze played on the tube (B-173): the onset still jumps (lag alone doesn't make it direct), the range
   unchanged, but the source 5-9 dB darker above 1 kHz and 10-13 dB above 2 kHz (unheard; OPEN A8).
+  Combinations, checked whole (B-174): no vocal tract (Story's 297 shapes, or a tuned resonance at a human's
+  strength) reorders the thresholds; a mouth would need 50-800 MPa s m^-3 at f (a human's 2-6). Test tubes
+  (B-175): with the note's peak leading, the first swing shrinks (C3 1.22 -> 0.56 pm) and stops slamming, C3's
+  tone grows as a human's, but the onset still jumps (OPEN A10). The governor (amplitude-dependent loss at the
+  openings, OPEN A9): running (B-176).
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg
