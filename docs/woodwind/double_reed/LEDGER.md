@@ -4236,6 +4236,19 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [reports/woodwind/bassoon/twist/twist.json](../../../reports/woodwind/bassoon/twist/twist.json); [scripts/woodwind/bassoon_twist.py](../../../scripts/woodwind/bassoon_twist.py); [tutti/woodwind/depth/reed_shell.py](../../../tutti/woodwind/depth/reed_shell.py) (`unequal_pair`); B-185; X-204
 
+### B-188 The attack and the noise don't skew the top; the excess lives above 4 kHz
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user, on the whole-note files: "if you take out the messiness at the top, our soft seal is closer in tone to pp and ff tinySOL than I thought ... take E2 or C2 ... I'm wondering if the noisiness, or also the intense top heavy spike at the beginning of the sound is skewing things a bit") the top's excess in the numbers (B-181, B-186) is the attack's spike and the seal's noise, not the sustained tone.
+- family: measures; reed closing (the area's edge)
+- depth: analysis of renders (no new physics)
+- method: `scripts/woodwind/bassoon_seal_sustain.py` on `reports/woodwind/bassoon/soft_seal/listen/<note>/` (C2 E2 G2 C3 D3; bare and the seal d150_f0.3, TinySOL; each at -20 LUFS): per band ours minus TinySOL over the whole clip, the sustain (0.4 s to the end - 0.1 s), and the sustain's partials only (within 0.1 f0 of k f0, f0 searched +-100 c); the attack's (first 120 ms) > 2 kHz share re the sustain's -> `reports/woodwind/bassoon/soft_seal/sustain.json`. For the ear: `bassoon_seal_sustain.py cut --fc 4000`, the seal's pp / ff low-passed at 4 kHz (a probe, not a fix) beside TinySOL's, in `listen/cut/`.
+- result: the whole clip and the sustain agree within ~1 dB in every band (the attack is ~0.1 s of ~1.4 s): the attack doesn't move the measures. Removing the noise moves the good notes' top by 1-5 dB only. The seal's sustained partials, ours minus TinySOL, 1-2 / 2-4 / 4-8 / 8-24 kHz: C2 pp +6 / +9 / +19 / +26, C2 ff 0 / 0 / +19 / +15, E2 pp +7 / +20 / +32 / +36, E2 ff +6 / +8 / +25 / +26; G2, C3, D3 ff 2-4 kHz +7..+17. The pp attacks are top-heavier than their sustains where the pp is poor (C3 +12 dB, G2 +10, D3 +9; TinySOL +2..+6), not on C2 / E2 (+3..+4, TinySOL +3..+4); ff +0.6..+1.5 (TinySOL -5..+4). The noise is the pp's on the poor notes: the 2-4 kHz band is 17 % partials on C3 pp, 50 % on D3 pp (TinySOL 77 / 84 %), 95-98 % on C2 / E2.
+- verdict: verified (the user's ear and the numbers agree): on C2 and E2 the seal's tone is near TinySOL's below ~2-4 kHz (C2 within 0..+9 dB, ff 0), and the excess that stays is a harmonic top above 4 kHz, 15-36 dB over TinySOL, steady through the note. The attack spike and the crackle are real but belong to the poor pp notes (C3, D3, G2). Whether the 4 kHz top is the remaining "messiness" is for the ear: the cut files.
+- why: TinySOL's partials above 4 kHz sit 45-60 dB under the note; ours 20-30.
+- retry only if: the cut files still sound unlike TinySOL (then the excess is below 4 kHz: try --fc 2000).
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_seal_sustain.py](../../../scripts/woodwind/bassoon_seal_sustain.py); [reports/woodwind/bassoon/soft_seal/sustain.json](../../../reports/woodwind/bassoon/soft_seal/sustain.json); B-181; B-186
+
 ---
 
 

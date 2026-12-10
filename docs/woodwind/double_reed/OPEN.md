@@ -269,7 +269,9 @@ scaled lens. The twisted pair (B-187, unequal blades in the solver) doesn't zip:
 blades' sum and the twist cancels in it (the frames' tilt is the assembly's twist, which leaves the
 gap). Where the excess sits (B-186): 4-24 kHz, 20-45 dB over TinySOL, harmonic at ff (the edge),
 noise at the seal's pp (the leak's crackle); 1-4 kHz is within -3..+13 dB at ff. The user's ear on
-the band files decides which band is "the top". **Open:** what rounds the area's edge without a
+the band files decides which band is "the top". Without the attack and the noise (B-188) the excess stays: on C2 / E2 the
+seal is near TinySOL below ~2-4 kHz and 15-36 dB over it above 4 kHz, harmonic and steady; the
+attack spike and the crackle belong to the poor pp notes (C3, D3, G2). **Open:** what rounds the area's edge without a
 lag; the reed's own closing mechanics at ff.
 
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
