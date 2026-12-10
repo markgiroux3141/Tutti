@@ -1,0 +1,13 @@
+{
+ "air": 0.056903509736015406,
+ "plate": 0.2081746140918659,
+ "stat": 15.654173855348068,
+ "knee_hz": 11999.999999941096,
+ "slope": -0.9076950109216083,
+ "signature_rel": {
+  "P119": 0.999999999,
+  "P237": 0.999999999
+ },
+ "unit": 1,
+ "source": "fitted to three real basses' consensus (Iowa 2001, Iowa 2012, the Philharmonia bassist; held notes pp / mf / ff) by scripts/strings/bass_tone.py fit: the model notes' bridge forces through the body's radiativity, each note normalized to its own power, the third-octave shape 35 Hz-10 kHz, mf x 2"
+}

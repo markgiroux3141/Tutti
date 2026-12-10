@@ -1,0 +1,170 @@
+{
+ "summary": {
+  "dyn": "mf",
+  "t20_model_over_iowa_open": 0.68,
+  "t20_model_over_iowa_stopped": 0.82,
+  "centroid_model_minus_iowa_h": 0.22
+ },
+ "notes": [
+  {
+   "string": "E",
+   "midi": 28,
+   "model_t20": 0.49,
+   "model_centroid": 2.95,
+   "iowa01_t20": 1.94,
+   "iowa01_centroid": 2.32,
+   "iowa12_t20": 0.51,
+   "iowa12_centroid": 2.36
+  },
+  {
+   "string": "E",
+   "midi": 30,
+   "model_t20": 0.3,
+   "model_centroid": 2.05,
+   "iowa01_t20": 0.57,
+   "iowa01_centroid": 2.1,
+   "iowa12_t20": 0.4,
+   "iowa12_centroid": 2.19
+  },
+  {
+   "string": "E",
+   "midi": 33,
+   "model_t20": 0.45,
+   "model_centroid": 1.99,
+   "iowa01_t20": 0.22,
+   "iowa01_centroid": 1.87,
+   "iowa12_t20": 0.35,
+   "iowa12_centroid": 1.66
+  },
+  {
+   "string": "E",
+   "midi": 35,
+   "model_t20": 0.39,
+   "model_centroid": 1.59,
+   "iowa01_t20": 0.21,
+   "iowa01_centroid": 1.12,
+   "iowa12_t20": 0.47,
+   "iowa12_centroid": 1.19
+  },
+  {
+   "string": "A",
+   "midi": 33,
+   "model_t20": 0.41,
+   "model_centroid": 2.08,
+   "iowa01_t20": 1.01,
+   "iowa01_centroid": 1.86,
+   "iowa12_t20": 0.23,
+   "iowa12_centroid": 1.93
+  },
+  {
+   "string": "A",
+   "midi": 35,
+   "model_t20": 0.29,
+   "model_centroid": 1.75,
+   "iowa01_t20": 0.39,
+   "iowa01_centroid": 1.31,
+   "iowa12_t20": 0.22,
+   "iowa12_centroid": 1.24
+  },
+  {
+   "string": "A",
+   "midi": 38,
+   "model_t20": 0.27,
+   "model_centroid": 2.69,
+   "iowa01_t20": 0.71,
+   "iowa01_centroid": 1.16,
+   "iowa12_t20": 0.73,
+   "iowa12_centroid": 1.04
+  },
+  {
+   "string": "A",
+   "midi": 40,
+   "model_t20": 0.21,
+   "model_centroid": 1.41,
+   "iowa01_t20": 0.43,
+   "iowa01_centroid": 1.03,
+   "iowa12_t20": 0.26,
+   "iowa12_centroid": 1.19
+  },
+  {
+   "string": "D",
+   "midi": 38,
+   "model_t20": 0.54,
+   "model_centroid": 2.85,
+   "iowa01_t20": 1.55,
+   "iowa01_centroid": 1.51,
+   "iowa12_t20": 3.99,
+   "iowa12_centroid": 1.48
+  },
+  {
+   "string": "D",
+   "midi": 40,
+   "model_t20": 0.33,
+   "model_centroid": 1.69,
+   "iowa01_t20": 0.99,
+   "iowa01_centroid": 1.04,
+   "iowa12_t20": 0.78,
+   "iowa12_centroid": 1.56
+  },
+  {
+   "string": "D",
+   "midi": 43,
+   "model_t20": 0.69,
+   "model_centroid": 1.09,
+   "iowa01_t20": 0.32,
+   "iowa01_centroid": 1.1,
+   "iowa12_t20": 0.32,
+   "iowa12_centroid": 1.02
+  },
+  {
+   "string": "D",
+   "midi": 45,
+   "model_t20": 0.98,
+   "model_centroid": 1.08,
+   "iowa01_t20": 0.49,
+   "iowa01_centroid": 1.13,
+   "iowa12_t20": 0.13,
+   "iowa12_centroid": 1.02
+  },
+  {
+   "string": "G",
+   "midi": 43,
+   "model_t20": 0.95,
+   "model_centroid": 1.15,
+   "iowa01_t20": 0.59,
+   "iowa01_centroid": 1.15,
+   "iowa12_t20": 0.5,
+   "iowa12_centroid": 1.09
+  },
+  {
+   "string": "G",
+   "midi": 45,
+   "model_t20": 0.84,
+   "model_centroid": 1.18,
+   "iowa01_t20": 0.62,
+   "iowa01_centroid": 1.18,
+   "iowa12_t20": 0.29,
+   "iowa12_centroid": 1.16
+  },
+  {
+   "string": "G",
+   "midi": 48,
+   "model_t20": 0.76,
+   "model_centroid": 1.61,
+   "iowa01_t20": 1.06,
+   "iowa01_centroid": 0.97,
+   "iowa12_t20": 0.32,
+   "iowa12_centroid": 1.01
+  },
+  {
+   "string": "G",
+   "midi": 50,
+   "model_t20": 0.22,
+   "model_centroid": 1.21,
+   "iowa01_t20": 2.11,
+   "iowa01_centroid": 0.99,
+   "iowa12_t20": 0.49,
+   "iowa12_centroid": 1.15
+  }
+ ]
+}
