@@ -200,8 +200,8 @@ built there and imported; the instruments are maintained only here.
   target (pp -11..-17 dB re ff, 1-1.4 kHz +10..+17 pp -> ff, pp as dark as TinySOL's). H1-H4 negative
   (2026-12-08): the hysteresis, a breath / lip loop (latency x growth 1-20 e-folds), a vocal tract
   (`bassoon_human_loop.Tract`, Chen 2011's magnitudes), the reed's loss x 4, cane, Ewell's single reeds:
-  the onset stays inverse everywhere. H5 not started (nothing holds the pp); the untried sourced lever
-  is the slit's viscous film at pp openings (the deep-reed plan's idea 2): the user's call.
+  the onset stays inverse everywhere. H5 not started (nothing holds the pp); the slit's viscous film was
+  tried too (B-113: at real viscosity the onset still jumps; x10-1000 numerically broken, never a valid test).
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch). The full range Bb1-D5 is built (A3 up flat).
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above

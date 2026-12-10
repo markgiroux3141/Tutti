@@ -3994,6 +3994,21 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [human/README.md](../../../reports/woodwind/bassoon/human/README.md) "After the crackle's fix"; B-070, B-072, B-101, B-169
 
+### B-172 The squeeze film's lag (the film at exaggerated viscosity, read without playing)
+- date: 2026-12-09 (late)   instrument: bassoon
+- hypothesis: B-113's x10-1000 films were never a valid test (NaN). The user chose to fix the solver and run a "wet reed" film (2026-12-09; the option was offered after I had wrongly called the film untried, OPEN C4). The film's squeeze is a damper between the blades; if it lags the reed's response at 2 f1 by the onset's 24-27 deg (B-126) at a physical viscosity, the onset may turn direct.
+- family: the flow law, film, leak, Bernoulli; lag, two-rate
+- depth: shell reed (`film_rows` 4, the pp lip, substeps 2)
+- method: first the play: a per-step trace of `film_flow` (A#1 1.4 kPa x10, E2 1.2 kPa x100). Then, before building a solver, the cheap check: `scripts/woodwind/bassoon_film_response.py` (new): the slit's small-signal area response D(f) with the squeeze's damping matrix (`_film_B`) at rest and at the static shape under 1.2 kPa (contacts free, an upper bound), at f1 / 2 f1 / 3 f1, film x1 / 10 / 100 / 1000; references the bare reed and H4's loss x 4 on the same reed (E2, G2, C3, D3; ~2 min).
+- result (`film/film_response.json`, overbite/README.md "The gap's viscous film"):
+  - **Lag at 2 f1 (E2 / G2 / C3 / D3), deg: bare 1.2 / 1.3 / 1.6 / 1.9; loss x 4 4.7 / 5.0 / 6.4 / 7.6; film x1 under the breath 1.2 / 1.3 / 2.0 / 2.1; x100 2.4 / 3.7 / 7.3 / 6.3; x1000 at rest 5.7 / 9.0 / 19.4 / 15.0, under the breath 12.6 / 22.7 / 41.1 / 35.1** (the gain at 2 f1 there 0.98 / 0.91 / 0.72 / 0.80).
+  - Why the plays fail: the film routes squeezed air through shut segments as 1 um channels (x100: 1.5e10 Pa at the first step, the rails' strips touching at rest), and the reed's pressure from 40 unchecked Newton steps diverges (A#1 x10: 24 kPa inside a 1.4 kPa breath by step 14 000, NaN at 16 934).
+- verdict: falsified at physical viscosity (as a lag): air and a saliva-filled gap (x50-170, provisional: model knowledge) lag no more than H4's loss x 4, which didn't turn the onset (B-108). Only x1000 (~18 mPa s) near closure reaches the onset's lag: a magic value.
+- why: the squeeze's damping goes as mu / h^3; at the rest gap (0.14-0.28 mm at the tip) it is a few % of the blade's own loss until mu is ~1000 x air's.
+- retry only if: a physical cause for a damping ~x1000 air's film near closure is found (then a solver that seals shut segments and checks its Newton); or as a magic lag-by-damping probe (the user's call; B-127's magic delay blew up the 2 kHz resonance, a damper wouldn't).
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_film_response.py](../../../scripts/woodwind/bassoon_film_response.py); [reports/woodwind/bassoon/film/film_response.json](../../../reports/woodwind/bassoon/film/film_response.json); B-108, B-113, B-126, B-127
+
 ---
 
 

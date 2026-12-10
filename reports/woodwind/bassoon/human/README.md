@@ -208,7 +208,10 @@ nothing is rendered and no default is proposed. What the items rule out and what
 - **Ruled out** (each against H0, on the seam): the hysteresis (H1), a human-paced loop on breath or lip
   (H2: latency x growth 1-20 e-folds), the player's source (H3), the reed's loss, material, mass, stiffness and
   scrape (H4).
-- **Untried, sourced: the slit's own flow at pp openings.** The shell's slit is Bernoulli's alone (with the
+- ~~Untried, sourced~~ **Tried later the same day (LEDGER B-113, `film_rows`, ../film/; OPEN C4): at real
+  viscosity the reed stops shutting but the onset still jumps and the low notes stay +11..+18 dB too bright;
+  x10-1000 went NaN (the film's load is applied one step late), never a valid test.** As first written:
+  **the slit's own flow at pp openings.** The shell's slit is Bernoulli's alone (with the
   lateral gaps' area). Grothe 2014 pp. 72-81: below ~0.3 mm the vena contracta vanishes and Poiseuille fits his
   measured flow; the deep-reed plan's D-items (a Reynolds film over the tip) were never built. The theory puts
   the onset's direction in the flow law's curvature near closure, which is where a viscous gap changes it. On the
@@ -236,4 +239,5 @@ commands on the converged reed (`rig_qs_sub2`, `player_qs_sub2`, onset `rig_sub2
 **Nothing about the pp moved.** More notes are whole (state flips; where a note kept its state its level held
 within ~0.5 dB), the bands' growth gained ~3-4 dB, still a third of the humans'. The onset is still inverse at
 A#1 / E2 / G2 / C3: silence, then pr_rms / pm 1.0-1.7 within one 0.2 kPa step. The pp never shuts, so the
-contact's numerics never touched it. H1-H4 stand, and so does the section above.
+contact's numerics never touched it. H1-H4 stand, and so does the section above (with its film item, since
+tried: B-113).

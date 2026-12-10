@@ -121,6 +121,8 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   close), the slurs' click +10 dB re the note (Philharmonia +6.6, the old reed +16); renders await the ear.
   **The pp re-checked on it (B-171): unchanged** (pp re ff -6.5 dB, humans -12; the onset inverse; pp > 1 kHz
   +10 dB re TinySOL). The pp never shuts, so the contact's numerics never touched it: H1-H4 stand.
+  The film at exaggerated viscosity, answered without a solver (B-172): the squeeze lags the reed at 2 f1 no more
+  than H4's loss x 4 at air's or a wet gap's viscosity; the onset's lag only at ~x1000 near closure.
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg

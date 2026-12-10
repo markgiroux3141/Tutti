@@ -137,15 +137,15 @@ Three to five guises over both reeds.
 | lumped (oboe) | O-017 turbulence at the slit, a 3 % stand-in ○; O-020 the law against Almeida 2007 ✔; O-028 unsteady Bernoulli, the slit's inertia ✘; O-035 the slit's viscosity; O-062 slit viscosity, jet inertia ✘; O-067 the water film ✘; **O-071 the leak ✋ ("no leak")**; O-114 where the closing force acts ✘; O-115 the viscous tip ✘; O-136 **the re-inversion with a viscous slit: the real reed never shut, 0.16-0.46 S0** ✔ (as a re-analysis); O-137 R3 with the viscous slit in the engine ✘; O-145 Psi, the viscous slit ✘; X-003 the lipped recovery ~ |
 | 2D Navier-Stokes | O-066 the solver validated (Cd 0.69-0.73 vs ~0.62-0.65); O-068 the discharge map and the fold ✘; O-069 the unsteady closing ✘. Verdict: "resolved flow doesn't taper" |
 | lumped (bassoon) | B-013 the flow parameter (below 0.8 softens but loses the register); B-037 ✘; **B-041 the viscous slit `vs1`: the best pp so far, but falsified by Grothe's Fig. 4.16 (B-042)**; B-058 Grothe's residual flow ✘ |
-| shell | B-073 V2 and the lateral gaps' flow `side_leak` ✘ (as a pp lever); **B-113 (= B-074) the gap's viscous film `film_rows`: at real viscosity "the reed stops shutting (open_min 0.04-0.11) but the onset still jumps and the low notes stay +11..+18 dB too bright"; x10-1000 numerically unstable (NaN)** |
+| shell | B-073 V2 and the lateral gaps' flow `side_leak` ✘ (as a pp lever); **B-113 (= B-074) the gap's viscous film `film_rows`: at real viscosity "the reed stops shutting (open_min 0.04-0.11) but the onset still jumps and the low notes stay +11..+18 dB too bright"; x10-1000 numerically unstable (NaN)**; **B-172 the squeeze's lag read without playing: at air's and a saliva-filled gap's viscosity no more than H4's loss x 4 (2-7 deg at 2 f1); the onset's 24-27 deg only at ~x1000 near closure** ✘ |
 
 - **Repeats:** the viscous slit came three times, as the oboe's `vs` / `visc` (12-04, 12-06), the bassoon's lumped
   `vs1` (12-07) and the shell's film (12-08). Each knew the one before.
-- **Contradiction:** CLAUDE.md, human/README.md's last section and the bassoon memory note still call the film
-  "the untried sourced lever". It was run (e762b42), and hb section 2 lists it among the failed static levers.
+- ~~**Contradiction:** CLAUDE.md, human/README.md's last section and the bassoon memory note still call the film
+  "the untried sourced lever".~~ Corrected 2026-12-09 (it misled once more first: OPEN C4).
 - **Left untried:**
   - Head loss and pressure recovery in the channel (deep-reed candidate (a)).
-  - A stable solver for the exaggerated film.
+  - ~~A stable solver for the exaggerated film.~~ Answered without one (B-172): no lag at a physical viscosity.
   - Slit turbulence as physics.
   - 3D side-edge flow.
   - A resolved flow coupled to the shell (tier 2, LBM on the GPU; warp-lang pending the user).
