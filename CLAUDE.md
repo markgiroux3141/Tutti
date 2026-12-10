@@ -217,8 +217,16 @@ built there and imported; the instruments are maintained only here.
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above
   1.4 kHz is note-specific: D3 is +11..+21 dB over the players with every reed build. Next:
   docs/woodwind/BASSOON_PASSIVE_PATH_HANDOFF.md (is the fizz the reed's or the passive path's?).
-- **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
-  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
+- **Viola** (`tutti/strings/viola/`, `config/strings/viola/`; merged 2026-12-10): **no Rust** (the
+  user's call), the violin's Python engine (`viola.ENGINE = "python"`) through `viola.playing()`;
+  never edit `tutti/strings/violin/*.py` for it. Maestre 2013's measured body, radiation fitted to
+  TinySOL with per-mode area factors (the tone heard "sounds good"). VA6 pizzicato, VA7 every
+  articulation against the Philharmonia violist (staccato's attack from rest chosen by ear).
+  `viola.PROFILE` starts from `cello.PROFILE`: an unset key is silently the cello's. Re-tune
+  (`viola_tuning.py`) after any change to the bow. Listening sets await the ear; next VA8, the
+  ensemble (docs/strings/VIOLA_PLAN.md "Status").
+- **Planned, nothing built:** bass (docs/strings/BOWED_STRINGS_PLAN.md; in progress on the `bass`
+  branch), the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
 
 ## Commands
