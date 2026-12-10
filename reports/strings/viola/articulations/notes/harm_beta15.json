@@ -1,0 +1,905 @@
+{
+ "summary": {
+  "set": [
+   "HARMONIC_BETA=1.5"
+  ],
+  "seeds": [
+   1
+  ],
+  "harmonic": {
+   "centroid_ratio": [
+    0.815,
+    0.85,
+    0.92
+   ],
+   "h1_diff_db": [
+    0.302,
+    0.555,
+    0.795
+   ],
+   "floor_diff_db": [
+    -6.185,
+    -3.37,
+    1.262
+   ],
+   "real": {
+    "centroid_ratio": [
+     0.594,
+     0.848,
+     1.012
+    ],
+    "h1_diff_db": [
+     -0.583,
+     1.17,
+     2.955
+    ],
+    "floor_diff_db": [
+     -2.018,
+     4.7,
+     8.83
+    ]
+   },
+   "rough_frames": [
+    0.0,
+    0.027,
+    0.027
+   ],
+   "named": "8 of 8",
+   "speaks": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "real_speaks": 0.852
+  },
+  "artificial": {
+   "centroid_ratio": [
+    0.814,
+    0.91,
+    0.92
+   ],
+   "h1_diff_db": [
+    0.415,
+    0.75,
+    1.0
+   ],
+   "floor_diff_db": [
+    -4.68,
+    -2.52,
+    -1.395
+   ],
+   "real": {
+    "centroid_ratio": [
+     0.529,
+     0.665,
+     0.825
+    ],
+    "h1_diff_db": [
+     0.71,
+     2.57,
+     5.94
+    ],
+    "floor_diff_db": [
+     -3.11,
+     0.16,
+     4.99
+    ]
+   },
+   "rough_frames": [
+    0.0,
+    0.027,
+    0.027
+   ],
+   "named": "7 of 7",
+   "speaks": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "real_speaks": 0.876
+  }
+ },
+ "rows": [
+  {
+   "kind": "harmonic",
+   "note": 67,
+   "midi": 67,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -2.84,
+     -4.51,
+     -12.27,
+     -16.91,
+     -17.26,
+     -17.18,
+     -25.15,
+     -26.8,
+     -26.25,
+     -32.49
+    ],
+    "floor_db": -44.73,
+    "centroid_hz": 690.5
+   },
+   "rough_frames": 0.0,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "harmonic",
+   "note": 72,
+   "midi": 72,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -1.07,
+     -9.86,
+     -18.04,
+     -10.26,
+     -24.14,
+     -35.95,
+     -38.05,
+     -44.21,
+     -48.69,
+     -49.2
+    ],
+    "floor_db": -49.11,
+    "centroid_hz": 751.1
+   },
+   "rough_frames": 0.027,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "harmonic",
+   "note": 74,
+   "midi": 74,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -6.38,
+     -5.38,
+     -5.58,
+     -7.66,
+     -18.5,
+     -18.99,
+     -23.83,
+     -38.45,
+     -33.98,
+     -34.26
+    ],
+    "floor_db": -37.9,
+    "centroid_hz": 1473.9
+   },
+   "rough_frames": 0.027,
+   "named_pitch": true,
+   "share": 0.999,
+   "speaks": 1.0
+  },
+  {
+   "kind": "harmonic",
+   "note": 76,
+   "midi": 76,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -0.27,
+     -12.53,
+     -28.38,
+     -26.94,
+     -31.58,
+     -42.03,
+     -54.82,
+     -54.1,
+     -53.49,
+     -50.83
+    ],
+    "floor_db": -53.33,
+    "centroid_hz": 704.1
+   },
+   "rough_frames": 0.0,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "harmonic",
+   "note": 79,
+   "midi": 79,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -0.64,
+     -10.42,
+     -16.19,
+     -17.28,
+     -25.77,
+     -48.46,
+     -40.72,
+     -36.17,
+     -55.85,
+     -50.42
+    ],
+    "floor_db": -52.27,
+    "centroid_hz": 947.0
+   },
+   "rough_frames": 0.0,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "harmonic",
+   "note": 81,
+   "midi": 81,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -1.12,
+     -7.56,
+     -14.89,
+     -17.64,
+     -32.56,
+     -34.09,
+     -28.44,
+     -50.47,
+     -39.06,
+     -38.06
+    ],
+    "floor_db": -44.22,
+    "centroid_hz": 1150.3
+   },
+   "rough_frames": 0.027,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "harmonic",
+   "note": 83,
+   "midi": 83,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -3.82,
+     -2.48,
+     -22.45,
+     -18.65,
+     -31.79,
+     -37.06,
+     -50.87,
+     -43.94,
+     -42.8,
+     -44.31
+    ],
+    "floor_db": -42.14,
+    "centroid_hz": 1602.1
+   },
+   "rough_frames": 0.027,
+   "named_pitch": true,
+   "share": 0.999,
+   "speaks": 1.0
+  },
+  {
+   "kind": "harmonic",
+   "note": 88,
+   "midi": 88,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -1.35,
+     -6.72,
+     -13.46,
+     -23.98,
+     -25.31,
+     -34.26,
+     -31.04,
+     -38.54,
+     -56.34,
+     -42.28
+    ],
+    "floor_db": -37.31,
+    "centroid_hz": 1760.4
+   },
+   "rough_frames": 0.027,
+   "named_pitch": true,
+   "share": 0.999,
+   "speaks": 1.0
+  },
+  {
+   "kind": "artificial",
+   "note": 72,
+   "midi": 72,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -2.22,
+     -13.48,
+     -13.72,
+     -6.22,
+     -18.28,
+     -13.59,
+     -18.57,
+     -28.95,
+     -37.72,
+     -41.95
+    ],
+    "floor_db": -35.27,
+    "centroid_hz": 1160.7
+   },
+   "rough_frames": 0.027,
+   "named_pitch": true,
+   "share": 0.978,
+   "speaks": 1.0
+  },
+  {
+   "kind": "artificial",
+   "note": 75,
+   "midi": 75,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -2.88,
+     -3.38,
+     -23.4,
+     -18.31,
+     -21.94,
+     -38.96,
+     -47.43,
+     -49.43,
+     -49.26,
+     -40.14
+    ],
+    "floor_db": -45.65,
+    "centroid_hz": 958.1
+   },
+   "rough_frames": 0.0,
+   "named_pitch": true,
+   "share": 0.999,
+   "speaks": 1.0
+  },
+  {
+   "kind": "artificial",
+   "note": 79,
+   "midi": 79,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -0.46,
+     -10.18,
+     -28.66,
+     -24.32,
+     -33.9,
+     -48.13,
+     -47.82,
+     -42.23,
+     -62.12,
+     -55.72
+    ],
+    "floor_db": -55.13,
+    "centroid_hz": 871.8
+   },
+   "rough_frames": 0.0,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "artificial",
+   "note": 82,
+   "midi": 82,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -0.58,
+     -9.33,
+     -25.63,
+     -23.02,
+     -35.24,
+     -45.92,
+     -37.93,
+     -51.48,
+     -46.85,
+     -48.89
+    ],
+    "floor_db": -50.85,
+    "centroid_hz": 1062.6
+   },
+   "rough_frames": 0.027,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "artificial",
+   "note": 84,
+   "midi": 84,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -5.65,
+     -1.48,
+     -18.49,
+     -26.11,
+     -34.26,
+     -35.71,
+     -50.6,
+     -45.31,
+     -48.51,
+     -48.97
+    ],
+    "floor_db": -53.35,
+    "centroid_hz": 1830.9
+   },
+   "rough_frames": 0.027,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "artificial",
+   "note": 88,
+   "midi": 88,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -0.88,
+     -7.67,
+     -21.23,
+     -25.24,
+     -27.29,
+     -41.02,
+     -33.86,
+     -41.59,
+     -54.15,
+     -49.24
+    ],
+    "floor_db": -46.17,
+    "centroid_hz": 1590.3
+   },
+   "rough_frames": 0.0,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "artificial",
+   "note": 93,
+   "midi": 93,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -0.54,
+     -9.37,
+     -35.11,
+     -39.87,
+     -33.87,
+     -38.07,
+     -46.62,
+     -42.24,
+     -50.33,
+     -67.04
+    ],
+    "floor_db": -52.45,
+    "centroid_hz": 1970.6
+   },
+   "rough_frames": 0.027,
+   "named_pitch": true,
+   "share": 1.0,
+   "speaks": 1.0
+  },
+  {
+   "kind": "normal",
+   "note": 67,
+   "midi": 67,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -3.22,
+     -4.67,
+     -13.22,
+     -14.8,
+     -13.31,
+     -14.6,
+     -24.28,
+     -19.45,
+     -24.44,
+     -28.41
+    ],
+    "floor_db": -36.52,
+    "centroid_hz": 799.4
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 72,
+   "midi": 72,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -3.05,
+     -10.79,
+     -11.3,
+     -5.58,
+     -15.25,
+     -15.17,
+     -21.29,
+     -29.57,
+     -34.83,
+     -32.96
+    ],
+    "floor_db": -43.6,
+    "centroid_hz": 1252.3
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 74,
+   "midi": 74,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -7.0,
+     -6.23,
+     -5.46,
+     -6.98,
+     -14.02,
+     -15.53,
+     -22.57,
+     -29.26,
+     -29.63,
+     -27.03
+    ],
+    "floor_db": -38.77,
+    "centroid_hz": 1629.3
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 75,
+   "midi": 75,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -4.94,
+     -3.64,
+     -9.72,
+     -11.97,
+     -11.93,
+     -20.99,
+     -31.18,
+     -31.71,
+     -31.17,
+     -27.31
+    ],
+    "floor_db": -40.04,
+    "centroid_hz": 1347.6
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 76,
+   "midi": 76,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -0.81,
+     -11.15,
+     -12.57,
+     -17.0,
+     -18.34,
+     -27.1,
+     -36.07,
+     -33.66,
+     -29.09,
+     -33.67
+    ],
+    "floor_db": -43.2,
+    "centroid_hz": 879.4
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 79,
+   "midi": 79,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -1.21,
+     -10.7,
+     -9.79,
+     -13.64,
+     -23.27,
+     -32.55,
+     -29.25,
+     -25.14,
+     -45.82,
+     -42.42
+    ],
+    "floor_db": -47.97,
+    "centroid_hz": 1156.8
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 81,
+   "midi": 81,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -1.16,
+     -7.74,
+     -14.51,
+     -16.11,
+     -31.59,
+     -31.36,
+     -23.25,
+     -41.78,
+     -37.0,
+     -37.9
+    ],
+    "floor_db": -46.66,
+    "centroid_hz": 1188.7
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 82,
+   "midi": 82,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -0.87,
+     -8.63,
+     -15.62,
+     -19.12,
+     -32.16,
+     -30.41,
+     -26.8,
+     -37.07,
+     -35.02,
+     -41.27
+    ],
+    "floor_db": -48.33,
+    "centroid_hz": 1168.1
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 83,
+   "midi": 83,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -5.14,
+     -2.79,
+     -9.33,
+     -13.88,
+     -27.98,
+     -22.88,
+     -34.2,
+     -28.38,
+     -28.1,
+     -37.01
+    ],
+    "floor_db": -39.7,
+    "centroid_hz": 1916.8
+   },
+   "rough_frames": 0.054
+  },
+  {
+   "kind": "normal",
+   "note": 84,
+   "midi": 84,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -6.82,
+     -1.54,
+     -11.29,
+     -20.78,
+     -29.21,
+     -22.73,
+     -36.93,
+     -31.36,
+     -34.88,
+     -43.23
+    ],
+    "floor_db": -49.6,
+    "centroid_hz": 2005.2
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 88,
+   "midi": 88,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -1.42,
+     -6.87,
+     -12.31,
+     -21.33,
+     -24.62,
+     -29.05,
+     -28.2,
+     -32.82,
+     -48.62,
+     -36.55
+    ],
+    "floor_db": -44.68,
+    "centroid_hz": 1819.9
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 93,
+   "midi": 93,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "HARMONIC_BETA=1.5"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -0.62,
+     -9.13,
+     -21.57,
+     -32.47,
+     -27.73,
+     -33.48,
+     -40.65,
+     -39.84,
+     -48.66,
+     -54.94
+    ],
+    "floor_db": -51.15,
+    "centroid_hz": 2021.0
+   },
+   "rough_frames": 0.027
+  }
+ ]
+}

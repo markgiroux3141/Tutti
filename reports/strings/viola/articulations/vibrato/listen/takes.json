@@ -1,0 +1,28 @@
+[
+ {
+  "kind": "vibrato",
+  "name": "model_lyrical",
+  "what": "long notes, eighths in passagework, an A4 held (stopped on the D)",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "62D:helmholtz",
+   "66D:helmholtz",
+   "69A:helmholtz",
+   "74A:helmholtz",
+   "73A:helmholtz",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "67D:helmholtz",
+   "66D:helmholtz",
+   "57G:helmholtz",
+   "59G:helmholtz",
+   "61G:helmholtz",
+   "62D:helmholtz",
+   "64D:helmholtz",
+   "66D:helmholtz",
+   "67D:helmholtz",
+   "69A:helmholtz",
+   "62D:helmholtz"
+  ]
+ }
+]

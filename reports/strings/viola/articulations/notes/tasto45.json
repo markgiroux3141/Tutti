@@ -1,0 +1,555 @@
+{
+ "summary": {
+  "set": [
+   "TASTO_X_M=0.045"
+  ],
+  "seeds": [
+   1
+  ],
+  "tasto": {
+   "centroid_ratio": [
+    0.984,
+    0.994,
+    1.006
+   ],
+   "h1_diff_db": [
+    -0.07,
+    0.14,
+    0.18
+   ],
+   "floor_diff_db": [
+    1.57,
+    2.31,
+    3.85
+   ],
+   "real": {
+    "centroid_ratio": [
+     0.873,
+     1.03,
+     1.423
+    ],
+    "h1_diff_db": [
+     -40.82,
+     -0.37,
+     0.76
+    ],
+    "floor_diff_db": [
+     -1.64,
+     3.61,
+     6.29
+    ]
+   },
+   "rough_frames": [
+    0.027,
+    0.027,
+    0.027
+   ]
+  }
+ },
+ "rows": [
+  {
+   "kind": "tasto",
+   "note": 48,
+   "midi": 48,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -29.34,
+     -3.97,
+     -8.99,
+     -10.42,
+     -7.04,
+     -10.9,
+     -11.02,
+     -22.3,
+     -21.34,
+     -20.21
+    ],
+    "floor_db": -42.2,
+    "centroid_hz": 494.9
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "tasto",
+   "note": 49,
+   "midi": 49,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -23.86,
+     -3.27,
+     -15.82,
+     -10.74,
+     -8.18,
+     -11.59,
+     -16.49,
+     -12.16,
+     -11.02,
+     -15.14
+    ],
+    "floor_db": -37.28,
+    "centroid_hz": 582.0
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "tasto",
+   "note": 51,
+   "midi": 51,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -23.22,
+     -9.44,
+     -3.68,
+     -12.11,
+     -7.84,
+     -10.27,
+     -13.68,
+     -12.39,
+     -15.65,
+     -23.03
+    ],
+    "floor_db": -44.86,
+    "centroid_hz": 654.5
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "tasto",
+   "note": 54,
+   "midi": 54,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -19.08,
+     -2.86,
+     -12.32,
+     -8.33,
+     -9.46,
+     -12.1,
+     -16.61,
+     -12.8,
+     -19.53,
+     -24.2
+    ],
+    "floor_db": -46.06,
+    "centroid_hz": 639.9
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "tasto",
+   "note": 58,
+   "midi": 58,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -8.57,
+     -3.65,
+     -9.23,
+     -8.73,
+     -15.57,
+     -13.72,
+     -15.32,
+     -16.61,
+     -14.55,
+     -17.05
+    ],
+    "floor_db": -40.18,
+    "centroid_hz": 741.7
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "tasto",
+   "note": 63,
+   "midi": 63,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -6.88,
+     -10.07,
+     -6.15,
+     -8.23,
+     -16.16,
+     -14.14,
+     -6.96,
+     -18.31,
+     -22.15,
+     -17.41
+    ],
+    "floor_db": -29.83,
+    "centroid_hz": 1197.7
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "tasto",
+   "note": 64,
+   "midi": 64,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -6.1,
+     -2.68,
+     -16.88,
+     -13.99,
+     -11.81,
+     -16.07,
+     -12.95,
+     -22.56,
+     -25.28,
+     -23.76
+    ],
+    "floor_db": -29.15,
+    "centroid_hz": 821.7
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "tasto",
+   "note": 69,
+   "midi": 69,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -2.54,
+     -7.9,
+     -16.84,
+     -15.22,
+     -6.8,
+     -22.18,
+     -19.6,
+     -26.61,
+     -29.45,
+     -38.87
+    ],
+    "floor_db": -45.6,
+    "centroid_hz": 990.7
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "tasto",
+   "note": 72,
+   "midi": 72,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -2.9,
+     -10.95,
+     -12.19,
+     -5.51,
+     -15.28,
+     -15.84,
+     -22.11,
+     -25.6,
+     -34.66,
+     -35.99
+    ],
+    "floor_db": -39.09,
+    "centroid_hz": 1232.6
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 48,
+   "midi": 48,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -29.27,
+     -3.87,
+     -9.71,
+     -10.32,
+     -7.06,
+     -10.91,
+     -10.68,
+     -18.65,
+     -25.47,
+     -20.61
+    ],
+    "floor_db": -44.55,
+    "centroid_hz": 497.7
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "normal",
+   "note": 49,
+   "midi": 49,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -23.79,
+     -3.35,
+     -15.17,
+     -10.59,
+     -7.98,
+     -11.25,
+     -14.36,
+     -11.6,
+     -12.98,
+     -15.99
+    ],
+    "floor_db": -39.59,
+    "centroid_hz": 572.5
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "normal",
+   "note": 51,
+   "midi": 51,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -23.44,
+     -9.6,
+     -3.69,
+     -11.97,
+     -8.02,
+     -8.9,
+     -13.2,
+     -15.73,
+     -15.56,
+     -22.13
+    ],
+    "floor_db": -45.11,
+    "centroid_hz": 650.5
+   },
+   "rough_frames": 0.028
+  },
+  {
+   "kind": "normal",
+   "note": 54,
+   "midi": 54,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -18.94,
+     -2.96,
+     -12.24,
+     -8.31,
+     -8.7,
+     -15.31,
+     -17.46,
+     -11.67,
+     -17.8,
+     -21.17
+    ],
+    "floor_db": -45.24,
+    "centroid_hz": 654.9
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 58,
+   "midi": 58,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -8.71,
+     -3.64,
+     -9.36,
+     -8.75,
+     -15.54,
+     -12.57,
+     -16.36,
+     -20.61,
+     -13.51,
+     -16.26
+    ],
+    "floor_db": -42.25,
+    "centroid_hz": 751.1
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 63,
+   "midi": 63,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -7.56,
+     -10.04,
+     -6.64,
+     -8.65,
+     -16.63,
+     -14.48,
+     -5.55,
+     -17.04,
+     -23.92,
+     -19.05
+    ],
+    "floor_db": -33.9,
+    "centroid_hz": 1294.9
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 64,
+   "midi": 64,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -5.91,
+     -2.75,
+     -17.38,
+     -13.87,
+     -11.98,
+     -15.72,
+     -13.21,
+     -22.83,
+     -22.73,
+     -23.38
+    ],
+    "floor_db": -33.0,
+    "centroid_hz": 819.2
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 69,
+   "midi": 69,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -2.72,
+     -6.78,
+     -16.53,
+     -14.45,
+     -7.6,
+     -22.31,
+     -18.35,
+     -26.03,
+     -30.6,
+     -38.03
+    ],
+    "floor_db": -47.17,
+    "centroid_hz": 968.3
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 72,
+   "midi": 72,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TASTO_X_M=0.045"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -3.05,
+     -10.79,
+     -11.3,
+     -5.58,
+     -15.25,
+     -15.17,
+     -21.29,
+     -29.57,
+     -34.83,
+     -32.96
+    ],
+    "floor_db": -43.6,
+    "centroid_hz": 1252.3
+   },
+   "rough_frames": 0.027
+  }
+ ]
+}

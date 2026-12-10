@@ -1,0 +1,51 @@
+[
+ {
+  "kind": "doublestops",
+  "name": "model_held_pairs",
+  "what": "held pairs: open fifths, sixths, the wolf's F4, thirds, an octave",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "55G:helmholtz",
+   "62D:helmholtz",
+   "69A:helmholtz",
+   "60G:helmholtz",
+   "67D:helmholtz",
+   "65D:helmholtz",
+   "69A:helmholtz",
+   "71A:helmholtz",
+   "74A:helmholtz"
+  ]
+ },
+ {
+  "kind": "doublestops",
+  "name": "model_sixths_thirds",
+  "what": "an invented phrase in sixths, then thirds, slurred in pairs (mf)",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "71A:helmholtz",
+   "73A:helmholtz",
+   "74A:helmholtz",
+   "73A:helmholtz",
+   "71A:helmholtz",
+   "69D:helmholtz",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "67D:helmholtz",
+   "66D:helmholtz"
+  ]
+ },
+ {
+  "kind": "doublestops",
+  "name": "model_chords",
+  "what": "rolled three- and four-note chords at f",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "71A:helmholtz",
+   "72A:helmholtz",
+   "78A:helmholtz",
+   "79A:helmholtz"
+  ]
+ }
+]

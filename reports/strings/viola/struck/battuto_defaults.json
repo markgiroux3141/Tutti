@@ -1,0 +1,251 @@
+{
+ "set": [],
+ "median": {
+  "level_100ms_re_detache_db": {
+   "his": -7.54,
+   "ours": -17.075
+  },
+  "fall10_s": {
+   "his": 0.011,
+   "ours": 0.036
+  },
+  "centroid_5_60ms_hz": {
+   "his": 352.25,
+   "ours": 534.75
+  },
+  "hi_0_3ms_db": {
+   "his": -34.75,
+   "ours": -12.35
+  },
+  "hi_4_14ms_db": {
+   "his": -52.75,
+   "ours": -13.0
+  },
+  "hi_15_30ms_db": {
+   "his": -52.4,
+   "ours": -18.35
+  },
+  "aper": {
+   "his": 1.987,
+   "ours": 0.032
+  }
+ },
+ "per_note": [
+  {
+   "midi": 48,
+   "kind": "battuto",
+   "level_100ms_dbfs": -54.13,
+   "peak_db": -50.31,
+   "fall10_s": 0.156,
+   "centroid_5_60ms_hz": 506.4,
+   "f0_hz": 131.3,
+   "aper": 0.009,
+   "hi_0_3ms_db": -10.8,
+   "hi_4_14ms_db": -20.4,
+   "hi_15_30ms_db": -21.5,
+   "level_100ms_re_detache_db": -14.55
+  },
+  {
+   "midi": 48,
+   "kind": "detache",
+   "level_100ms_dbfs": -38.85,
+   "peak_db": -43.81,
+   "fall10_s": null,
+   "centroid_5_60ms_hz": 360.7,
+   "f0_hz": 130.0,
+   "aper": 0.015,
+   "hi_0_3ms_db": -36.0,
+   "hi_4_14ms_db": -40.5,
+   "hi_15_30ms_db": -36.2
+  },
+  {
+   "midi": 53,
+   "kind": "battuto",
+   "level_100ms_dbfs": -54.18,
+   "peak_db": -47.71,
+   "fall10_s": 0.0535,
+   "centroid_5_60ms_hz": 460.0,
+   "f0_hz": 175.3,
+   "aper": 0.039,
+   "hi_0_3ms_db": -10.7,
+   "hi_4_14ms_db": -20.0,
+   "hi_15_30ms_db": -23.9,
+   "level_100ms_re_detache_db": -14.6
+  },
+  {
+   "midi": 53,
+   "kind": "detache",
+   "level_100ms_dbfs": -40.69,
+   "peak_db": -43.14,
+   "fall10_s": null,
+   "centroid_5_60ms_hz": 406.4,
+   "f0_hz": 174.7,
+   "aper": 0.012,
+   "hi_0_3ms_db": -37.1,
+   "hi_4_14ms_db": -36.0,
+   "hi_15_30ms_db": -33.2
+  },
+  {
+   "midi": 55,
+   "kind": "battuto",
+   "level_100ms_dbfs": -57.81,
+   "peak_db": -49.25,
+   "fall10_s": 0.0075,
+   "centroid_5_60ms_hz": 622.3,
+   "f0_hz": 197.0,
+   "aper": 0.091,
+   "hi_0_3ms_db": -12.3,
+   "hi_4_14ms_db": -10.2,
+   "hi_15_30ms_db": -15.2,
+   "level_100ms_re_detache_db": -18.23
+  },
+  {
+   "midi": 55,
+   "kind": "detache",
+   "level_100ms_dbfs": -41.32,
+   "peak_db": -44.28,
+   "fall10_s": null,
+   "centroid_5_60ms_hz": 746.9,
+   "f0_hz": 195.9,
+   "aper": 0.007,
+   "hi_0_3ms_db": -33.8,
+   "hi_4_14ms_db": -30.9,
+   "hi_15_30ms_db": -22.1
+  },
+  {
+   "midi": 57,
+   "kind": "battuto",
+   "level_100ms_dbfs": -57.64,
+   "peak_db": -49.25,
+   "fall10_s": 0.0075,
+   "centroid_5_60ms_hz": 622.5,
+   "f0_hz": 220.7,
+   "aper": 0.031,
+   "hi_0_3ms_db": -12.5,
+   "hi_4_14ms_db": -10.4,
+   "hi_15_30ms_db": -16.1,
+   "level_100ms_re_detache_db": -18.06
+  },
+  {
+   "midi": 57,
+   "kind": "detache",
+   "level_100ms_dbfs": -37.02,
+   "peak_db": -36.82,
+   "fall10_s": null,
+   "centroid_5_60ms_hz": 708.0,
+   "f0_hz": 220.3,
+   "aper": 0.003,
+   "hi_0_3ms_db": -34.9,
+   "hi_4_14ms_db": -31.0,
+   "hi_15_30ms_db": -24.8
+  },
+  {
+   "midi": 59,
+   "kind": "battuto",
+   "level_100ms_dbfs": -53.6,
+   "peak_db": -49.25,
+   "fall10_s": 0.0075,
+   "centroid_5_60ms_hz": 554.9,
+   "f0_hz": 248.1,
+   "aper": 0.008,
+   "hi_0_3ms_db": -16.6,
+   "hi_4_14ms_db": -14.3,
+   "hi_15_30ms_db": -20.2,
+   "level_100ms_re_detache_db": -14.02
+  },
+  {
+   "midi": 59,
+   "kind": "detache",
+   "level_100ms_dbfs": -35.01,
+   "peak_db": -36.3,
+   "fall10_s": null,
+   "centroid_5_60ms_hz": 500.0,
+   "f0_hz": 247.6,
+   "aper": 0.002,
+   "hi_0_3ms_db": -37.4,
+   "hi_4_14ms_db": -33.8,
+   "hi_15_30ms_db": -29.3
+  },
+  {
+   "midi": 62,
+   "kind": "battuto",
+   "level_100ms_dbfs": -55.67,
+   "peak_db": -51.97,
+   "fall10_s": 0.1675,
+   "centroid_5_60ms_hz": 357.5,
+   "f0_hz": 294.2,
+   "aper": 0.014,
+   "hi_0_3ms_db": -15.0,
+   "hi_4_14ms_db": -14.3,
+   "hi_15_30ms_db": -19.2,
+   "level_100ms_re_detache_db": -16.09
+  },
+  {
+   "midi": 62,
+   "kind": "detache",
+   "level_100ms_dbfs": -39.44,
+   "peak_db": -39.74,
+   "fall10_s": null,
+   "centroid_5_60ms_hz": 1151.3,
+   "f0_hz": 293.3,
+   "aper": 0.005,
+   "hi_0_3ms_db": -29.2,
+   "hi_4_14ms_db": -25.6,
+   "hi_15_30ms_db": -17.2
+  },
+  {
+   "midi": 64,
+   "kind": "battuto",
+   "level_100ms_dbfs": -58.34,
+   "peak_db": -52.26,
+   "fall10_s": 0.0575,
+   "centroid_5_60ms_hz": 598.0,
+   "f0_hz": 331.3,
+   "aper": 0.033,
+   "hi_0_3ms_db": -12.4,
+   "hi_4_14ms_db": -11.7,
+   "hi_15_30ms_db": -17.5,
+   "level_100ms_re_detache_db": -18.76
+  },
+  {
+   "midi": 64,
+   "kind": "detache",
+   "level_100ms_dbfs": -39.72,
+   "peak_db": -39.42,
+   "fall10_s": null,
+   "centroid_5_60ms_hz": 732.4,
+   "f0_hz": 329.7,
+   "aper": 0.004,
+   "hi_0_3ms_db": -27.0,
+   "hi_4_14ms_db": -22.6,
+   "hi_15_30ms_db": -18.4
+  },
+  {
+   "midi": 67,
+   "kind": "battuto",
+   "level_100ms_dbfs": -60.92,
+   "peak_db": -51.78,
+   "fall10_s": 0.0195,
+   "centroid_5_60ms_hz": 514.6,
+   "f0_hz": 131.5,
+   "aper": 0.166,
+   "hi_0_3ms_db": -9.8,
+   "hi_4_14ms_db": -9.0,
+   "hi_15_30ms_db": -16.2,
+   "level_100ms_re_detache_db": -21.34
+  },
+  {
+   "midi": 67,
+   "kind": "detache",
+   "level_100ms_dbfs": -41.96,
+   "peak_db": -42.31,
+   "fall10_s": null,
+   "centroid_5_60ms_hz": 751.9,
+   "f0_hz": 391.1,
+   "aper": 0.003,
+   "hi_0_3ms_db": -30.5,
+   "hi_4_14ms_db": -27.4,
+   "hi_15_30ms_db": -19.9
+  }
+ ]
+}

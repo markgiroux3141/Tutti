@@ -1,0 +1,166 @@
+{
+ "source": "URMP (Li et al. 2019), the viola parts' Notes_* and F0s_* (10 ms)",
+ "method": "URMP (Li, Liu, Dinesh, Duan & Sharma, IEEE Trans. Multimedia 2019): chamber parts recorded one player at a time, each with a hand-corrected note list (``Notes_*``: onset s, f0 Hz, duration s) and a pitch track every 10 ms (``F0s_*``). The viola parts (``viola.reference.urmp_stems``: each distinct take once, K. 515's two violists both). Per note of at least ``MIN_NOTE_S``, away from the open strings (an open string can't vibrate): the track from ``SKIP_ON_S`` after the onset to ``SKIP_OFF_S`` before the end, in cents about its median, a line removed; the rate is the periodogram's peak in 3.5-9 Hz (zero-padded), the depth half the swing (sqrt 2 x the rms of the 3-10 Hz band), as ``player.VIBRATO_CENTS`` is defined. A note counts as vibrato when the band holds at least half of the detrended variance.",
+ "pooled": {
+  "notes": 253,
+  "vibrato_notes": 214,
+  "rate_hz_median": 5.49,
+  "rate_hz_iqr": [
+   5.22,
+   5.79
+  ],
+  "cents_median": 14.7,
+  "cents_iqr": [
+   12.2,
+   17.3
+  ]
+ },
+ "by_register": {
+  "C3-B3": {
+   "notes": 124,
+   "vibrato_notes": 92,
+   "rate_hz_median": 5.57,
+   "rate_hz_iqr": [
+    5.3,
+    5.82
+   ],
+   "cents_median": 14.7,
+   "cents_iqr": [
+    11.0,
+    18.0
+   ]
+  },
+  "C4-B4": {
+   "notes": 129,
+   "vibrato_notes": 122,
+   "rate_hz_median": 5.44,
+   "rate_hz_iqr": [
+    5.22,
+    5.74
+   ],
+   "cents_median": 15.0,
+   "cents_iqr": [
+    12.9,
+    17.1
+   ]
+  },
+  "C5-": {
+   "notes": 0,
+   "vibrato_notes": 0
+  }
+ },
+ "pieces": {
+  "Notes_3_va_13_Hark": {
+   "notes": 5,
+   "vibrato_notes": 5,
+   "rate_hz_median": 5.52,
+   "rate_hz_iqr": [
+    5.32,
+    5.52
+   ],
+   "cents_median": 14.6,
+   "cents_iqr": [
+    14.2,
+    15.3
+   ]
+  },
+  "Notes_3_va_24_Pirates": {
+   "notes": 9,
+   "vibrato_notes": 9,
+   "rate_hz_median": 5.79,
+   "rate_hz_iqr": [
+    5.74,
+    5.93
+   ],
+   "cents_median": 20.0,
+   "cents_iqr": [
+    14.3,
+    23.6
+   ]
+  },
+  "Notes_3_va_26_King": {
+   "notes": 4,
+   "vibrato_notes": 4,
+   "rate_hz_median": 5.66,
+   "rate_hz_iqr": [
+    5.57,
+    5.73
+   ],
+   "cents_median": 16.8,
+   "cents_iqr": [
+    15.9,
+    16.9
+   ]
+  },
+  "Notes_3_va_32_Fugue": {
+   "notes": 50,
+   "vibrato_notes": 32,
+   "rate_hz_median": 5.21,
+   "rate_hz_iqr": [
+    4.95,
+    5.54
+   ],
+   "cents_median": 8.4,
+   "cents_iqr": [
+    6.9,
+    10.6
+   ]
+  },
+  "Notes_3_va_35_Rondeau": {
+   "notes": 43,
+   "vibrato_notes": 43,
+   "rate_hz_median": 5.37,
+   "rate_hz_iqr": [
+    5.2,
+    5.58
+   ],
+   "cents_median": 16.2,
+   "cents_iqr": [
+    13.7,
+    17.5
+   ]
+  },
+  "Notes_3_va_38_Jerusalem": {
+   "notes": 41,
+   "vibrato_notes": 41,
+   "rate_hz_median": 5.59,
+   "rate_hz_iqr": [
+    5.37,
+    5.81
+   ],
+   "cents_median": 17.4,
+   "cents_iqr": [
+    14.6,
+    19.6
+   ]
+  },
+  "Notes_3_va_44_K515": {
+   "notes": 57,
+   "vibrato_notes": 57,
+   "rate_hz_median": 5.59,
+   "rate_hz_iqr": [
+    5.3,
+    5.79
+   ],
+   "cents_median": 14.7,
+   "cents_iqr": [
+    12.9,
+    17.0
+   ]
+  },
+  "Notes_4_va_44_K515": {
+   "notes": 44,
+   "vibrato_notes": 23,
+   "rate_hz_median": 5.71,
+   "rate_hz_iqr": [
+    5.47,
+    5.93
+   ],
+   "cents_median": 13.0,
+   "cents_iqr": [
+    11.3,
+    15.9
+   ]
+  }
+ }
+}

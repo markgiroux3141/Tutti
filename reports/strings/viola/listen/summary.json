@@ -1,0 +1,768 @@
+{
+ "real_open_strings_iowa12": {
+  "take": "real_open_strings_iowa12",
+  "seconds": 12.02,
+  "peak_dbfs_dry": -8.189939747988014,
+  "peak_dbfs_plate": -8.151424903620674
+ },
+ "real_held_pp_mf_ff_iowa12": {
+  "take": "real_held_pp_mf_ff_iowa12",
+  "seconds": 18.55,
+  "peak_dbfs_dry": -8.403214599072703,
+  "peak_dbfs_plate": -8.101349822667121
+ },
+ "real_open_strings_tinysol": {
+  "take": "real_open_strings_tinysol",
+  "seconds": 35.856625,
+  "peak_dbfs_dry": -9.588221233523749,
+  "peak_dbfs_plate": -9.594928233547593
+ },
+ "real_held_phil": {
+  "take": "real_held_phil",
+  "seconds": 5.7133125,
+  "peak_dbfs_dry": -8.26059361672241,
+  "peak_dbfs_plate": -7.433783121178148
+ },
+ "open_strings": {
+  "take": "open_strings",
+  "seconds": 9.0,
+  "peak_dbfs_dry": -5.299829450554108,
+  "peak_dbfs_plate": -5.8036673441681454,
+  "notes": [
+   [
+    0.2,
+    48,
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    2.2,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    4.2,
+    62,
+    [
+     2,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    6.2,
+    69,
+    [
+     3,
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "motion": [
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz"
+  ],
+  "spl_db_rms_1m": 58.3
+ },
+ "held_pp_mf_ff": {
+  "take": "held_pp_mf_ff",
+  "seconds": 11.8,
+  "peak_dbfs_dry": -7.188430806543536,
+  "peak_dbfs_plate": -6.759903440156671,
+  "notes": [
+   [
+    0.2,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    2.0,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    3.8,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    5.6,
+    62,
+    [
+     2,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    7.4,
+    62,
+    [
+     2,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    9.2,
+    62,
+    [
+     2,
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "motion": [
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz"
+  ],
+  "spl_db_rms_1m": 57.4
+ },
+ "scale_c": {
+  "take": "scale_c",
+  "seconds": 14.05,
+  "peak_dbfs_dry": -4.356011223990385,
+  "peak_dbfs_plate": -4.842841765088251,
+  "notes": [
+   [
+    0.2,
+    48,
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    0.65,
+    50,
+    [
+     0,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    1.1,
+    52,
+    [
+     0,
+     2,
+     4,
+     1
+    ]
+   ],
+   [
+    1.55,
+    53,
+    [
+     0,
+     3,
+     5,
+     1
+    ]
+   ],
+   [
+    2.0,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    2.45,
+    57,
+    [
+     1,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    2.9,
+    59,
+    [
+     1,
+     2,
+     4,
+     1
+    ]
+   ],
+   [
+    3.35,
+    60,
+    [
+     1,
+     3,
+     5,
+     1
+    ]
+   ],
+   [
+    3.8,
+    62,
+    [
+     2,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    4.25,
+    64,
+    [
+     2,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    4.7,
+    65,
+    [
+     2,
+     2,
+     3,
+     1
+    ]
+   ],
+   [
+    5.15,
+    67,
+    [
+     2,
+     3,
+     5,
+     1
+    ]
+   ],
+   [
+    5.6,
+    69,
+    [
+     3,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    6.05,
+    71,
+    [
+     3,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    6.5,
+    72,
+    [
+     3,
+     2,
+     3,
+     1
+    ]
+   ],
+   [
+    6.95,
+    71,
+    [
+     3,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    7.4,
+    69,
+    [
+     3,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    7.85,
+    67,
+    [
+     2,
+     3,
+     5,
+     1
+    ]
+   ],
+   [
+    8.3,
+    65,
+    [
+     2,
+     2,
+     3,
+     1
+    ]
+   ],
+   [
+    8.75,
+    64,
+    [
+     2,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    9.2,
+    62,
+    [
+     2,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    9.65,
+    60,
+    [
+     1,
+     3,
+     5,
+     1
+    ]
+   ],
+   [
+    10.1,
+    59,
+    [
+     1,
+     2,
+     4,
+     1
+    ]
+   ],
+   [
+    10.55,
+    57,
+    [
+     1,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    11.0,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    11.45,
+    53,
+    [
+     0,
+     3,
+     5,
+     1
+    ]
+   ],
+   [
+    11.9,
+    52,
+    [
+     0,
+     2,
+     4,
+     1
+    ]
+   ],
+   [
+    12.35,
+    50,
+    [
+     0,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    12.8,
+    48,
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "motion": [
+   "raucous",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "raucous",
+   "helmholtz",
+   "raucous",
+   "helmholtz",
+   "raucous",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "raucous",
+   "helmholtz",
+   "helmholtz",
+   "raucous",
+   "raucous"
+  ],
+  "spl_db_rms_1m": 56.1
+ },
+ "legato_vib": {
+  "take": "legato_vib",
+  "seconds": 9.8,
+  "peak_dbfs_dry": -5.7701856282692345,
+  "peak_dbfs_plate": -6.383571799648298,
+  "notes": [
+   [
+    0.2,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    1.1,
+    57,
+    [
+     1,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    1.55,
+    59,
+    [
+     1,
+     2,
+     4,
+     1
+    ]
+   ],
+   [
+    2.0,
+    60,
+    [
+     1,
+     3,
+     5,
+     1
+    ]
+   ],
+   [
+    3.2,
+    64,
+    [
+     2,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    4.1,
+    62,
+    [
+     2,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    4.55,
+    60,
+    [
+     1,
+     3,
+     5,
+     1
+    ]
+   ],
+   [
+    5.0,
+    59,
+    [
+     1,
+     2,
+     4,
+     1
+    ]
+   ],
+   [
+    5.9,
+    57,
+    [
+     1,
+     1,
+     2,
+     1
+    ]
+   ],
+   [
+    6.5,
+    52,
+    [
+     0,
+     2,
+     4,
+     1
+    ]
+   ],
+   [
+    7.4,
+    48,
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "motion": [
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "multiple",
+   "helmholtz"
+  ],
+  "spl_db_rms_1m": 59.3
+ },
+ "swell_g3": {
+  "take": "swell_g3",
+  "seconds": 10.8,
+  "peak_dbfs_dry": -6.613276788983743,
+  "peak_dbfs_plate": -6.470726064642431,
+  "notes": [
+   [
+    0.2,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    1.6,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    3.0,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    4.4,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    5.8,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    7.2,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    8.6,
+    55,
+    [
+     1,
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "motion": [
+   "multiple",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "helmholtz",
+   "raucous"
+  ],
+  "spl_db_rms_1m": 58.2
+ },
+ "open_strings__peaks": {
+  "take": "open_strings__peaks",
+  "seconds": 9.0,
+  "peak_dbfs_dry": -9.47713025577891,
+  "peak_dbfs_plate": -7.675674682142455
+ },
+ "open_strings__even": {
+  "take": "open_strings__even",
+  "seconds": 9.0,
+  "peak_dbfs_dry": -9.930716509606185,
+  "peak_dbfs_plate": -7.208227824222596
+ },
+ "held_pp_mf_ff__peaks": {
+  "take": "held_pp_mf_ff__peaks",
+  "seconds": 11.8,
+  "peak_dbfs_dry": -6.757666084966169,
+  "peak_dbfs_plate": -6.124734131665032
+ },
+ "held_pp_mf_ff__even": {
+  "take": "held_pp_mf_ff__even",
+  "seconds": 11.8,
+  "peak_dbfs_dry": -8.551759338203789,
+  "peak_dbfs_plate": -7.8832032251102095
+ },
+ "scale_c__peaks": {
+  "take": "scale_c__peaks",
+  "seconds": 14.05,
+  "peak_dbfs_dry": -5.559466643433842,
+  "peak_dbfs_plate": -5.1910706552497174
+ },
+ "scale_c__even": {
+  "take": "scale_c__even",
+  "seconds": 14.05,
+  "peak_dbfs_dry": -5.134942391582882,
+  "peak_dbfs_plate": -4.475350799945822
+ },
+ "legato_vib__peaks": {
+  "take": "legato_vib__peaks",
+  "seconds": 9.8,
+  "peak_dbfs_dry": -8.185827842435646,
+  "peak_dbfs_plate": -7.67296139470144
+ },
+ "legato_vib__even": {
+  "take": "legato_vib__even",
+  "seconds": 9.8,
+  "peak_dbfs_dry": -8.462276216724657,
+  "peak_dbfs_plate": -8.250125135035775
+ },
+ "swell_g3__peaks": {
+  "take": "swell_g3__peaks",
+  "seconds": 10.8,
+  "peak_dbfs_dry": -8.202267571532206,
+  "peak_dbfs_plate": -7.319537906037113
+ },
+ "swell_g3__even": {
+  "take": "swell_g3__even",
+  "seconds": 10.8,
+  "peak_dbfs_dry": -8.54993538966933,
+  "peak_dbfs_plate": -7.544626853928863
+ }
+}

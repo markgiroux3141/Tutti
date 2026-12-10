@@ -507,7 +507,10 @@ def play(
     (``player.perform(tremolo=, trills=)``); ``mute_kg``: con sordino (``violin.simulate``).
     ``instrument`` "cello": the cellist (``cello.perform_plan``, ``cello.simulate``, its strings and
     its classifier ``cello.classify_motion``) with the cellists' vibrato rules
-    (``CELLO_VIBRATO_RULES``) in place of the violinist's (``VIBRATO_RULES``)."""
+    (``CELLO_VIBRATO_RULES``) in place of the violinist's (``VIBRATO_RULES``). "viola": the violist
+    (``viola.perform_plan``, ``viola.simulate``; docs/strings/VIOLA_PLAN.md) with the vibrato the
+    viola was heard with (URMP's violists' rate and swing on the cellists' hand: ``viola.PROFILE``),
+    not a style's rules (the viola has none yet)."""
     import sys
     from types import SimpleNamespace
 
@@ -521,7 +524,21 @@ def play(
     from tutti.strings.violin import playback, player, score
     from tutti.strings.violin import violin as vn
 
-    if instrument == "cello":
+    if instrument == "viola":
+        from tutti.strings.viola import viola as va
+
+        def _perform(ev, d, **kw):
+            return va.perform_plan(ev, d, **kw)
+
+        def _simulate(c, mk=mute_kg, tratto=False):
+            return va.simulate(c, mute_kg=mk, tratto=tratto)
+
+        mute_fitted = va.MUTE_KG
+
+        names, open_midi, finger_k, to_wav = "CGDA", va.OPEN_MIDI, va.FINGER.k_n_m, va.to_wav
+        vl = SimpleNamespace(classify=va.classify_motion)
+        rules_name, rules_lower = "", None
+    elif instrument == "cello":
         from tutti.strings.violin import cello as ce
 
         def _perform(ev, d, **kw):
@@ -611,6 +628,14 @@ def play(
             "level_c": style.level_c,
             "stopped_open": [(round(a, 3), k) for a, _b, k in stops],
         }
+    if sch.vib_marks and "vibrato_notes" not in ornaments and instrument == "viola":
+        # the viola has no vibrato style (its vibrato is ``viola.PROFILE``'s rate and swing on
+        # every note): a take with marks lists every note at those, for the marks to act on (the
+        # hand's per-note shaping, ``player.perform(vibrato_notes=)``, on the whole take)
+        vp = va.PROFILE
+        ornaments["vibrato_notes"] = [
+            (a, vp["VIBRATO_HZ"], vp["VIBRATO_CENTS"], 0.0, b) for a, b, *_rest in notes
+        ]
     if sch.vib_marks and "vibrato_notes" in ornaments:  # the score's mvib / nvib
         from tutti.strings.violin import vibrato_rules as vr
 
@@ -657,10 +682,13 @@ def play(
             kw = dict(ornaments, **({"fingering": fixed} if fixed else {}))
             return places_of(_perform(events, dur, **perform_kw, **kw)[1])
 
-        if instrument == "cello":  # the repair's places on the cello's strings and hand
-            from tutti.strings.violin import cello as ce
+        if instrument in ("cello", "viola"):  # the repair's places on its strings and hand
+            if instrument == "viola":
+                from tutti.strings.viola import viola as hand_of
+            else:
+                from tutti.strings.violin import cello as hand_of
 
-            with ce.playing():
+            with hand_of.playing():
                 fixed, slides, places, repaired = fg.greedy(sch, run, SLIDES)
         else:
             fixed, slides, places, repaired = fg.greedy(sch, run, SLIDES)

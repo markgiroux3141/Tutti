@@ -93,6 +93,10 @@ Méditation's first bars at seed 2) and its 68 tests pass.
 
 ## The viola (VA1-VA5)
 
+**Superseded (2026-12-10) by [VIOLA_PLAN.md](VIOLA_PLAN.md)**, which rewrites this with what the cello
+and the bass taught (own package, a measured body: Maestre's viola digitized, five references, the
+stop's ring first). Kept for the record:
+
 The smallest step, so it is BS0's first check. Same hand, longer strings, a body too small for
 its tuning.
 

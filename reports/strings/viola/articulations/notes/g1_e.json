@@ -1,0 +1,276 @@
+{
+ "summary": {
+  "set": [
+   "TRILL_RATE=12.55"
+  ],
+  "seeds": [
+   1
+  ],
+  "trill": {
+   "rate_hz": [
+    12.2,
+    12.24,
+    12.37
+   ],
+   "real_rate_hz": [
+    12.33,
+    12.55,
+    13.1
+   ],
+   "transition_s": [
+    0.006,
+    0.006,
+    0.008
+   ],
+   "real_transition_s": [
+    0.0085,
+    0.013,
+    0.016
+   ],
+   "read": "12",
+   "of": 12
+  }
+ },
+ "rows": [
+  {
+   "kind": "trill2",
+   "note": "C3",
+   "midi": 48,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "C",
+   "rate_hz": 12.5,
+   "transition_s": 0.014,
+   "notes_c": [
+    -1.4,
+    212.1
+   ],
+   "frames_ok": 0.861,
+   "seconds": 0.83,
+   "changes": 7
+  },
+  {
+   "kind": "trill2",
+   "note": "G3",
+   "midi": 55,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "G",
+   "rate_hz": 12.03,
+   "transition_s": 0.011,
+   "notes_c": [
+    1.7,
+    210.3
+   ],
+   "frames_ok": 0.859,
+   "seconds": 0.81,
+   "changes": 8
+  },
+  {
+   "kind": "trill2",
+   "note": "C4",
+   "midi": 60,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "G",
+   "rate_hz": 12.24,
+   "transition_s": 0.008,
+   "notes_c": [
+    0.5,
+    203.6
+   ],
+   "frames_ok": 0.957,
+   "seconds": 0.97,
+   "changes": 8
+  },
+  {
+   "kind": "trill2",
+   "note": "E4",
+   "midi": 64,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "D",
+   "rate_hz": 12.28,
+   "transition_s": 0.006,
+   "notes_c": [
+    -8.0,
+    203.3
+   ],
+   "frames_ok": 0.992,
+   "seconds": 0.72,
+   "changes": 8
+  },
+  {
+   "kind": "trill2",
+   "note": "G4",
+   "midi": 67,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "D",
+   "rate_hz": 12.2,
+   "transition_s": 0.006,
+   "notes_c": [
+    0.2,
+    199.7
+   ],
+   "frames_ok": 0.966,
+   "seconds": 0.77,
+   "changes": 8
+  },
+  {
+   "kind": "trill2",
+   "note": "D5",
+   "midi": 74,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "A",
+   "rate_hz": 12.24,
+   "transition_s": 0.005,
+   "notes_c": [
+    -0.5,
+    208.3
+   ],
+   "frames_ok": 0.983,
+   "seconds": 0.7,
+   "changes": 8
+  },
+  {
+   "kind": "trill2",
+   "note": "F5",
+   "midi": 77,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "A",
+   "rate_hz": 12.32,
+   "transition_s": 0.006,
+   "notes_c": [
+    4.1,
+    197.1
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.7,
+   "changes": 8
+  },
+  {
+   "kind": "trill1",
+   "note": "C#3",
+   "midi": 49,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "C",
+   "rate_hz": 12.5,
+   "transition_s": 0.008,
+   "notes_c": [
+    -2.0,
+    109.9
+   ],
+   "frames_ok": 0.921,
+   "seconds": 0.78,
+   "changes": 7
+  },
+  {
+   "kind": "trill1",
+   "note": "F#3",
+   "midi": 54,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "C",
+   "rate_hz": 12.5,
+   "transition_s": 0.006,
+   "notes_c": [
+    -6.6,
+    110.3
+   ],
+   "frames_ok": 0.955,
+   "seconds": 0.67,
+   "changes": 8
+  },
+  {
+   "kind": "trill1",
+   "note": "B3",
+   "midi": 59,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "G",
+   "rate_hz": 11.49,
+   "transition_s": 0.006,
+   "notes_c": [
+    -0.9,
+    104.5
+   ],
+   "frames_ok": 1.0,
+   "seconds": 1.13,
+   "changes": 11
+  },
+  {
+   "kind": "trill1",
+   "note": "A4",
+   "midi": 69,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "A",
+   "rate_hz": 12.2,
+   "transition_s": 0.006,
+   "notes_c": [
+    7.1,
+    110.8
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.8,
+   "changes": 8
+  },
+  {
+   "kind": "trill1",
+   "note": "E5",
+   "midi": 76,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "TRILL_RATE=12.55"
+   ],
+   "string": "A",
+   "rate_hz": 12.24,
+   "transition_s": 0.006,
+   "notes_c": [
+    -5.6,
+    110.7
+   ],
+   "frames_ok": 1.0,
+   "seconds": 0.75,
+   "changes": 8
+  }
+ ]
+}

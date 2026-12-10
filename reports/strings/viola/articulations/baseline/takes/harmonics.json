@@ -1,0 +1,147 @@
+{
+ "take": "take",
+ "seconds": 11.2,
+ "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+ "spl_db_rms": 54.97529101596568,
+ "spl_db_peak": 68.50420370357286,
+ "spl_db_0p4s_max": 60.734667488150194,
+ "spl_db_0p4s_median": 51.71373431503548,
+ "peak_dbfs_dry": -31.495796296427137,
+ "peak_dbfs_plate": -31.744963548098898,
+ "bars": [
+  1,
+  99
+ ],
+ "tempo_bpm": 72,
+ "seed": 7,
+ "helmholtz_share": 0.0,
+ "settled_90ms_share": 0.8333333333333334,
+ "settled_10ms_share": 0.0,
+ "finger_k_n_m": 30000.0,
+ "instrument": "viola",
+ "rubato": 0.0,
+ "swell_vel": 0.0,
+ "bow_change_dip_db": [
+  -2.43,
+  -5.26,
+  -14.34,
+  -6.56,
+  -20.26
+ ],
+ "tremolo": [],
+ "trills": [],
+ "vibrato_rules": null,
+ "fingering": null,
+ "bow_dirs": null,
+ "divided_slurs": [],
+ "slides_started": {},
+ "slides": [],
+ "slide_marks": {},
+ "notes": [
+  {
+   "bar": 1,
+   "beat": 0.0,
+   "midi": 60,
+   "string": "C",
+   "finger": 0,
+   "stroke": 0,
+   "motion": "harmonic",
+   "settle_s": 0.04
+  },
+  {
+   "bar": 1,
+   "beat": 2.0,
+   "midi": 67,
+   "string": "G",
+   "finger": 0,
+   "stroke": 1,
+   "motion": "harmonic",
+   "settle_s": 0.12
+  },
+  {
+   "bar": 2,
+   "beat": 0.0,
+   "midi": 74,
+   "string": "D",
+   "finger": 0,
+   "stroke": 2,
+   "motion": "harmonic",
+   "settle_s": 0.03
+  },
+  {
+   "bar": 2,
+   "beat": 2.0,
+   "midi": 81,
+   "string": "A",
+   "finger": 0,
+   "stroke": 3,
+   "motion": "harmonic",
+   "settle_s": 0.02
+  },
+  {
+   "bar": 3,
+   "beat": 0.0,
+   "midi": 88,
+   "string": "A",
+   "finger": 0,
+   "stroke": 4,
+   "motion": "harmonic",
+   "settle_s": 0.03
+  },
+  {
+   "bar": 3,
+   "beat": 2.0,
+   "midi": 93,
+   "string": "A",
+   "finger": 0,
+   "stroke": 5,
+   "motion": "harmonic",
+   "settle_s": 0.06
+  }
+ ],
+ "note_times": [
+  {
+   "t": 0.4,
+   "end": 2.066666666666667,
+   "midi": 60,
+   "bar": 1,
+   "string": "C"
+  },
+  {
+   "t": 2.066666666666667,
+   "end": 3.7333333333333334,
+   "midi": 67,
+   "bar": 1,
+   "string": "G"
+  },
+  {
+   "t": 3.7333333333333334,
+   "end": 5.4,
+   "midi": 74,
+   "bar": 2,
+   "string": "D"
+  },
+  {
+   "t": 5.4,
+   "end": 7.066666666666667,
+   "midi": 81,
+   "bar": 2,
+   "string": "A"
+  },
+  {
+   "t": 7.066666666666667,
+   "end": 8.733333333333334,
+   "midi": 88,
+   "bar": 3,
+   "string": "A"
+  },
+  {
+   "t": 8.733333333333334,
+   "end": 10.4,
+   "midi": 93,
+   "bar": 3,
+   "string": "A"
+  }
+ ],
+ "section_spl_db": {}
+}

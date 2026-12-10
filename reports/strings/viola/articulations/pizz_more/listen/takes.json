@@ -1,0 +1,29 @@
+[
+ {
+  "kind": "pizz_more",
+  "name": "model_pizz_tremolo",
+  "what": "pizzicato tremolo, two beats a note (9.3 plucks a second)",
+  "helmholtz_share": 0.0,
+  "motions": [
+   "55G:tremolo",
+   "62D:tremolo",
+   "69A:tremolo",
+   "62D:tremolo",
+   "55G:tremolo"
+  ]
+ },
+ {
+  "kind": "pizz_more",
+  "name": "model_pizz_gliss",
+  "what": "pizzicato glissando: each pair plucked once",
+  "helmholtz_share": 0.0,
+  "motions": [
+   "62G:decaying",
+   "69G:decaying",
+   "65D:decaying",
+   "74D:decaying",
+   "72D:decaying",
+   "67D:decaying"
+  ]
+ }
+]
