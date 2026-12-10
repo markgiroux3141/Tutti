@@ -1,0 +1,46 @@
+[
+ {
+  "kind": "staccato",
+  "name": "model_staccato",
+  "what": "eighths at his spacing (0.30 s), each its own bow",
+  "helmholtz_share": 0.429,
+  "motions": [
+   "60G:helmholtz",
+   "64D:multiple",
+   "67D:helmholtz",
+   "72A:multiple",
+   "76A:helmholtz",
+   "74A:multiple",
+   "72A:helmholtz",
+   "71A:helmholtz",
+   "69A:multiple",
+   "67D:helmholtz",
+   "65D:multiple",
+   "64D:multiple",
+   "62D:multiple",
+   "60G:multiple"
+  ]
+ },
+ {
+  "kind": "staccato",
+  "name": "model_detache",
+  "what": "the same unmarked, 0.92 s apart (his d\u00e9tach\u00e9)",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "60G:helmholtz",
+   "64D:helmholtz",
+   "67D:helmholtz",
+   "72A:helmholtz",
+   "76A:helmholtz",
+   "74A:helmholtz",
+   "72A:helmholtz",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "67D:helmholtz",
+   "65D:helmholtz",
+   "64D:helmholtz",
+   "62D:helmholtz",
+   "60G:helmholtz"
+  ]
+ }
+]

@@ -1,0 +1,1032 @@
+{
+ "summary": {
+  "set": [
+   "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+  ],
+  "seeds": [
+   1
+  ],
+  "spiccato": {
+   "ioi_s": [
+    0.228,
+    0.233,
+    0.253
+   ],
+   "attack_s": [
+    0.024,
+    0.03,
+    0.04
+   ],
+   "fall10_s": [
+    0.098,
+    0.123,
+    0.15
+   ],
+   "end_db": [
+    -16.165,
+    -14.055,
+    -13.023
+   ],
+   "stroke_helmholtz_share": [
+    0.0,
+    0.0,
+    0.042
+   ],
+   "contact_share": [
+    0.245,
+    0.247,
+    0.248
+   ],
+   "peak_force_n": [
+    0.969,
+    1.122,
+    1.333
+   ],
+   "contacts": [
+    6.0,
+    6.0,
+    6.0
+   ],
+   "contact_ms": [
+    54.35,
+    54.75,
+    54.825
+   ],
+   "real": {
+    "ioi_s": [
+     0.172,
+     0.225,
+     0.239
+    ],
+    "attack_s": [
+     0.034,
+     0.036,
+     0.038
+    ],
+    "fall10_s": [
+     0.042,
+     0.059,
+     0.066
+    ],
+    "end_db": [
+     -19.21,
+     -17.671,
+     -16.117
+    ]
+   },
+   "envelope_db": [
+    -17.55,
+    -13.78,
+    -7.38,
+    -3.06,
+    -1.67,
+    -1.46,
+    -2.43,
+    -3.51,
+    -3.27,
+    -3.81,
+    -4.43,
+    -5.17,
+    -6.0,
+    -6.69,
+    -7.19,
+    -7.8,
+    -8.31,
+    -9.0,
+    -9.66,
+    -10.34,
+    -11.16,
+    -12.23,
+    -12.7,
+    -13.35,
+    -11.11,
+    -10.64,
+    -10.41,
+    -4.71,
+    -5.85,
+    -3.74
+   ],
+   "real_envelope_db": [
+    -18.22,
+    -10.54,
+    -7.89,
+    -6.35,
+    -2.62,
+    -3.06,
+    -3.63,
+    -4.09,
+    -5.02,
+    -5.67,
+    -5.57,
+    -6.53,
+    -6.95,
+    -8.02,
+    -9.47,
+    -9.49,
+    -10.07,
+    -10.82,
+    -10.43,
+    -11.01,
+    -11.87,
+    -11.67,
+    -12.61,
+    -14.26,
+    -11.66,
+    -12.99,
+    -12.2,
+    -12.98,
+    -14.4,
+    -13.3,
+    -13.51,
+    -13.59,
+    -12.04,
+    -13.07,
+    -10.23,
+    -11.84,
+    -9.99,
+    -9.33,
+    -7.53,
+    -9.09,
+    -7.58,
+    -8.68
+   ],
+   "envelope_err_db": 3.16,
+   "vs_ordinary": {
+    "centroid_ratio": [
+     0.907,
+     0.931,
+     0.999
+    ],
+    "h1_diff_db": [
+     0.21,
+     0.84,
+     1.897
+    ],
+    "floor_diff_db": [
+     17.99,
+     18.49,
+     22.273
+    ]
+   },
+   "real_vs_ordinary": {
+    "centroid_ratio": [
+     0.79,
+     0.815,
+     1.033
+    ],
+    "h1_diff_db": [
+     0.323,
+     0.54,
+     3.343
+    ],
+    "floor_diff_db": [
+     -3.763,
+     5.15,
+     16.003
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "kind": "spiccato",
+   "note": "C3",
+   "midi": 48,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "C",
+   "notes": 2,
+   "ioi_s": 0.59,
+   "attack_s": 0.057,
+   "fall10_s": 0.206,
+   "end_db": -13.844,
+   "envelope_db": [
+    -88.85,
+    -86.68,
+    -84.4,
+    -83.75,
+    -14.88,
+    -11.58,
+    -10.33,
+    -5.62,
+    -2.79,
+    -3.05,
+    -3.1,
+    -2.25,
+    -3.14,
+    -4.08,
+    -3.95,
+    -4.6,
+    -5.17,
+    -4.97,
+    -5.19,
+    -5.95,
+    -5.8,
+    -5.71,
+    -6.41,
+    -6.85,
+    -6.64,
+    -6.08,
+    -4.42,
+    -4.71,
+    -5.85,
+    -3.74
+   ],
+   "stroke_classes": [
+    "multiple",
+    "multiple",
+    "multiple",
+    "multiple",
+    "multiple",
+    "raucous"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -28.91,
+     -2.56,
+     -12.49,
+     -10.36,
+     -7.16,
+     -14.84,
+     -12.31,
+     -21.46,
+     -27.63,
+     -25.23
+    ],
+    "floor_db": -21.49,
+    "centroid_hz": 434.4
+   },
+   "contact_share": 0.249,
+   "peak_force_n": 1.604,
+   "contacts": 6,
+   "contact_ms": 54.9,
+   "stroke_helmholtz_share": 0.0
+  },
+  {
+   "kind": "spiccato",
+   "note": "F3",
+   "midi": 53,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "C",
+   "notes": 6,
+   "ioi_s": 0.231,
+   "attack_s": 0.029,
+   "fall10_s": 0.123,
+   "end_db": -14.267,
+   "envelope_db": [
+    -15.49,
+    -11.84,
+    -7.8,
+    -2.24,
+    -1.06,
+    -0.67,
+    -1.03,
+    -2.09,
+    -2.62,
+    -3.54,
+    -4.4,
+    -5.18,
+    -6.15,
+    -6.98,
+    -7.36,
+    -8.17,
+    -8.85,
+    -9.86,
+    -10.67,
+    -11.3,
+    -11.97,
+    -13.32,
+    -13.81,
+    -15.07,
+    -17.24,
+    -17.56,
+    -17.57,
+    -16.26,
+    -17.25,
+    -17.71
+   ],
+   "stroke_classes": [
+    "multiple",
+    "multiple",
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -16.96,
+     -3.12,
+     -8.01,
+     -8.12,
+     -9.67,
+     -16.09,
+     -19.92,
+     -16.76,
+     -20.85,
+     -21.17
+    ],
+    "floor_db": -19.03,
+    "centroid_hz": 552.6
+   },
+   "contact_share": 0.247,
+   "peak_force_n": 1.604,
+   "contacts": 6,
+   "contact_ms": 54.7,
+   "stroke_helmholtz_share": 0.0
+  },
+  {
+   "kind": "spiccato",
+   "note": "G3",
+   "midi": 55,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "G",
+   "notes": 3,
+   "ioi_s": 0.266,
+   "attack_s": 0.024,
+   "fall10_s": 0.14,
+   "end_db": -12.095,
+   "envelope_db": [
+    -12.56,
+    -9.52,
+    -4.56,
+    -2.97,
+    -1.29,
+    -0.63,
+    -1.4,
+    -2.45,
+    -2.73,
+    -3.51,
+    -4.42,
+    -5.16,
+    -5.85,
+    -6.39,
+    -7.02,
+    -7.43,
+    -7.67,
+    -8.13,
+    -8.66,
+    -9.16,
+    -9.61,
+    -10.05,
+    -10.7,
+    -10.32,
+    -9.34,
+    -8.35,
+    -7.31,
+    -1.73,
+    -2.07,
+    -3.09
+   ],
+   "stroke_classes": [
+    "multiple",
+    "multiple",
+    "multiple",
+    "multiple",
+    "helmholtz",
+    "multiple"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -11.05,
+     -5.82,
+     -10.7,
+     -5.03,
+     -13.51,
+     -13.7,
+     -11.75,
+     -11.57,
+     -15.76,
+     -19.89
+    ],
+    "floor_db": -20.32,
+    "centroid_hz": 776.2
+   },
+   "contact_share": 0.25,
+   "peak_force_n": 1.243,
+   "contacts": 6,
+   "contact_ms": 55.0,
+   "stroke_helmholtz_share": 0.167
+  },
+  {
+   "kind": "spiccato",
+   "note": "C4",
+   "midi": 60,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "G",
+   "notes": 2,
+   "ioi_s": 0.249,
+   "attack_s": 0.054,
+   "fall10_s": 0.123,
+   "end_db": -13.332,
+   "envelope_db": [
+    -88.56,
+    -87.76,
+    -84.85,
+    -82.49,
+    -11.29,
+    -7.16,
+    -4.62,
+    -1.73,
+    -1.69,
+    -1.73,
+    -2.1,
+    -3.18,
+    -3.27,
+    -3.64,
+    -4.35,
+    -5.56,
+    -6.82,
+    -7.89,
+    -8.56,
+    -9.37,
+    -10.36,
+    -11.14,
+    -11.58,
+    -12.61,
+    -10.31,
+    -10.37,
+    -10.41,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "stroke_classes": [
+    "multiple",
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -1.46,
+     -9.19,
+     -11.49,
+     -17.48,
+     -17.59,
+     -15.32,
+     -23.54,
+     -17.99,
+     -21.8,
+     -27.34
+    ],
+    "floor_db": -19.7,
+    "centroid_hz": 455.1
+   },
+   "contact_share": 0.247,
+   "peak_force_n": 1.243,
+   "contacts": 6,
+   "contact_ms": 54.8,
+   "stroke_helmholtz_share": 0.0
+  },
+  {
+   "kind": "spiccato",
+   "note": "D4",
+   "midi": 62,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "D",
+   "notes": 5,
+   "ioi_s": 0.226,
+   "attack_s": 0.02,
+   "fall10_s": 0.178,
+   "end_db": -11.992,
+   "envelope_db": [
+    -12.65,
+    -7.14,
+    -2.91,
+    -0.85,
+    -0.59,
+    -1.29,
+    -2.29,
+    -3.5,
+    -3.76,
+    -4.07,
+    -4.44,
+    -4.9,
+    -5.34,
+    -6.31,
+    -6.77,
+    -6.54,
+    -7.77,
+    -8.02,
+    -8.47,
+    -8.66,
+    -9.26,
+    -9.75,
+    -10.96,
+    -10.54,
+    -10.7,
+    -10.91,
+    -11.7,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "stroke_classes": [
+    "multiple",
+    "raucous",
+    "helmholtz",
+    "helmholtz",
+    "helmholtz",
+    "helmholtz"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -6.75,
+     -13.78,
+     -4.46,
+     -16.01,
+     -6.82,
+     -13.72,
+     -10.94,
+     -15.87,
+     -23.89,
+     -26.44
+    ],
+    "floor_db": -26.57,
+    "centroid_hz": 1056.0
+   },
+   "contact_share": 0.248,
+   "peak_force_n": 1.0,
+   "contacts": 6,
+   "contact_ms": 54.8,
+   "stroke_helmholtz_share": 0.667
+  },
+  {
+   "kind": "spiccato",
+   "note": "G4",
+   "midi": 67,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "D",
+   "notes": 5,
+   "ioi_s": 0.236,
+   "attack_s": 0.036,
+   "fall10_s": 0.064,
+   "end_db": -20.28,
+   "envelope_db": [
+    -20.13,
+    -16.95,
+    -14.38,
+    -5.55,
+    -1.95,
+    -3.91,
+    -3.76,
+    -3.53,
+    -4.2,
+    -5.23,
+    -7.01,
+    -8.7,
+    -9.06,
+    -9.96,
+    -10.46,
+    -11.06,
+    -12.52,
+    -12.55,
+    -13.83,
+    -14.91,
+    -16.71,
+    -17.84,
+    -19.7,
+    -20.08,
+    -16.95,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "stroke_classes": [
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -3.01,
+     -5.61,
+     -13.37,
+     -11.62,
+     -15.3,
+     -12.36,
+     -22.95,
+     -21.02,
+     -21.91,
+     -24.91
+    ],
+    "floor_db": -17.92,
+    "centroid_hz": 841.9
+   },
+   "contact_share": 0.246,
+   "peak_force_n": 1.0,
+   "contacts": 6,
+   "contact_ms": 54.6,
+   "stroke_helmholtz_share": 0.0
+  },
+  {
+   "kind": "spiccato",
+   "note": "D5",
+   "midi": 74,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "A",
+   "notes": 5,
+   "ioi_s": 0.228,
+   "attack_s": 0.022,
+   "fall10_s": 0.088,
+   "end_db": -19.014,
+   "envelope_db": [
+    -19.62,
+    -14.67,
+    -3.96,
+    -1.04,
+    -2.81,
+    -1.63,
+    -2.57,
+    -3.68,
+    -5.43,
+    -6.29,
+    -7.26,
+    -7.78,
+    -8.05,
+    -9.15,
+    -10.37,
+    -11.67,
+    -12.99,
+    -13.56,
+    -14.12,
+    -15.01,
+    -16.57,
+    -17.65,
+    -18.38,
+    -18.5,
+    -19.87,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "stroke_classes": [
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -5.68,
+     -6.98,
+     -6.25,
+     -7.19,
+     -12.8,
+     -14.06,
+     -23.7,
+     -29.89,
+     -28.37,
+     -25.65
+    ],
+    "floor_db": -20.39,
+    "centroid_hz": 1599.0
+   },
+   "contact_share": 0.242,
+   "peak_force_n": 0.877,
+   "contacts": 6,
+   "contact_ms": 53.6,
+   "stroke_helmholtz_share": 0.0
+  },
+  {
+   "kind": "spiccato",
+   "note": "E5",
+   "midi": 76,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "A",
+   "notes": 5,
+   "ioi_s": 0.228,
+   "attack_s": 0.032,
+   "fall10_s": 0.102,
+   "end_db": -15.216,
+   "envelope_db": [
+    -15.11,
+    -12.89,
+    -6.97,
+    -3.14,
+    -1.39,
+    -0.32,
+    -1.63,
+    -4.1,
+    -5.59,
+    -5.49,
+    -6.28,
+    -6.96,
+    -7.95,
+    -8.87,
+    -9.74,
+    -10.49,
+    -10.9,
+    -11.21,
+    -12.6,
+    -13.95,
+    -14.29,
+    -14.59,
+    -15.12,
+    -14.09,
+    -11.51,
+    -12.21,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "stroke_classes": [
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous",
+    "raucous"
+   ],
+   "spectrum": {
+    "harm_db": [
+     -0.65,
+     -11.63,
+     -13.16,
+     -19.2,
+     -20.97,
+     -27.94,
+     -36.39,
+     -37.39,
+     -33.3,
+     -36.87
+    ],
+    "floor_db": -25.02,
+    "centroid_hz": 823.9
+   },
+   "contact_share": 0.241,
+   "peak_force_n": 0.877,
+   "contacts": 6,
+   "contact_ms": 53.5,
+   "stroke_helmholtz_share": 0.0
+  },
+  {
+   "kind": "normal",
+   "note": 48,
+   "midi": 48,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -29.27,
+     -3.87,
+     -9.71,
+     -10.32,
+     -7.06,
+     -10.91,
+     -10.68,
+     -18.65,
+     -25.47,
+     -20.61
+    ],
+    "floor_db": -44.55,
+    "centroid_hz": 497.7
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "normal",
+   "note": 53,
+   "midi": 53,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "C",
+   "spectrum": {
+    "harm_db": [
+     -19.78,
+     -3.77,
+     -7.09,
+     -8.48,
+     -8.47,
+     -17.37,
+     -17.8,
+     -14.91,
+     -19.94,
+     -18.85
+    ],
+    "floor_db": -43.35,
+    "centroid_hz": 597.3
+   },
+   "rough_frames": 0.0
+  },
+  {
+   "kind": "normal",
+   "note": 55,
+   "midi": 55,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -15.43,
+     -3.35,
+     -14.08,
+     -5.65,
+     -16.08,
+     -14.19,
+     -13.37,
+     -15.55,
+     -15.82,
+     -14.68
+    ],
+    "floor_db": -37.74,
+    "centroid_hz": 712.5
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 60,
+   "midi": 60,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "G",
+   "spectrum": {
+    "harm_db": [
+     -1.67,
+     -9.53,
+     -9.83,
+     -17.35,
+     -16.65,
+     -20.45,
+     -20.93,
+     -14.84,
+     -20.12,
+     -24.61
+    ],
+    "floor_db": -41.71,
+    "centroid_hz": 495.3
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 62,
+   "midi": 62,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -8.34,
+     -14.45,
+     -5.83,
+     -14.16,
+     -4.97,
+     -13.25,
+     -9.17,
+     -16.68,
+     -22.63,
+     -23.72
+    ],
+    "floor_db": -34.17,
+    "centroid_hz": 1216.3
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 67,
+   "midi": 67,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "D",
+   "spectrum": {
+    "harm_db": [
+     -3.22,
+     -4.67,
+     -13.22,
+     -14.8,
+     -13.31,
+     -14.6,
+     -24.28,
+     -19.45,
+     -24.44,
+     -28.41
+    ],
+    "floor_db": -36.52,
+    "centroid_hz": 799.4
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 74,
+   "midi": 74,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -7.0,
+     -6.23,
+     -5.46,
+     -6.98,
+     -14.02,
+     -15.53,
+     -22.57,
+     -29.26,
+     -29.63,
+     -27.03
+    ],
+    "floor_db": -38.77,
+    "centroid_hz": 1629.3
+   },
+   "rough_frames": 0.027
+  },
+  {
+   "kind": "normal",
+   "note": 76,
+   "midi": 76,
+   "dynamic": "mezzo-forte",
+   "seed": 1,
+   "set": [
+    "SPICC_HAIR_RANGE_M=(0.32, 0.45)"
+   ],
+   "string": "A",
+   "spectrum": {
+    "harm_db": [
+     -0.81,
+     -11.15,
+     -12.57,
+     -17.0,
+     -18.34,
+     -27.1,
+     -36.07,
+     -33.66,
+     -29.09,
+     -33.67
+    ],
+    "floor_db": -43.2,
+    "centroid_hz": 879.4
+   },
+   "rough_frames": 0.027
+  }
+ ]
+}

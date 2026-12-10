@@ -1,0 +1,196 @@
+{
+ "rows": [
+  {
+   "string": 0,
+   "midi": 48,
+   "vel": 0.2,
+   "rms_db": -42.78
+  },
+  {
+   "string": 0,
+   "midi": 48,
+   "vel": 0.3,
+   "rms_db": -39.38
+  },
+  {
+   "string": 0,
+   "midi": 48,
+   "vel": 0.5,
+   "rms_db": -32.16
+  },
+  {
+   "string": 0,
+   "midi": 48,
+   "vel": 0.9,
+   "rms_db": -25.22
+  },
+  {
+   "string": 0,
+   "midi": 55,
+   "vel": 0.2,
+   "rms_db": -49.34
+  },
+  {
+   "string": 0,
+   "midi": 55,
+   "vel": 0.3,
+   "rms_db": -45.85
+  },
+  {
+   "string": 0,
+   "midi": 55,
+   "vel": 0.5,
+   "rms_db": -38.68
+  },
+  {
+   "string": 0,
+   "midi": 55,
+   "vel": 0.9,
+   "rms_db": -31.11
+  },
+  {
+   "string": 1,
+   "midi": 55,
+   "vel": 0.2,
+   "rms_db": -47.76
+  },
+  {
+   "string": 1,
+   "midi": 55,
+   "vel": 0.3,
+   "rms_db": -44.27
+  },
+  {
+   "string": 1,
+   "midi": 55,
+   "vel": 0.5,
+   "rms_db": -37.1
+  },
+  {
+   "string": 1,
+   "midi": 55,
+   "vel": 0.9,
+   "rms_db": -30.1
+  },
+  {
+   "string": 1,
+   "midi": 62,
+   "vel": 0.2,
+   "rms_db": -49.17
+  },
+  {
+   "string": 1,
+   "midi": 62,
+   "vel": 0.3,
+   "rms_db": -45.56
+  },
+  {
+   "string": 1,
+   "midi": 62,
+   "vel": 0.5,
+   "rms_db": -38.69
+  },
+  {
+   "string": 1,
+   "midi": 62,
+   "vel": 0.9,
+   "rms_db": -31.4
+  },
+  {
+   "string": 2,
+   "midi": 62,
+   "vel": 0.2,
+   "rms_db": -47.83
+  },
+  {
+   "string": 2,
+   "midi": 62,
+   "vel": 0.3,
+   "rms_db": -44.28
+  },
+  {
+   "string": 2,
+   "midi": 62,
+   "vel": 0.5,
+   "rms_db": -37.22
+  },
+  {
+   "string": 2,
+   "midi": 62,
+   "vel": 0.9,
+   "rms_db": -30.76
+  },
+  {
+   "string": 2,
+   "midi": 69,
+   "vel": 0.2,
+   "rms_db": -45.65
+  },
+  {
+   "string": 2,
+   "midi": 69,
+   "vel": 0.3,
+   "rms_db": -42.19
+  },
+  {
+   "string": 2,
+   "midi": 69,
+   "vel": 0.5,
+   "rms_db": -35.57
+  },
+  {
+   "string": 2,
+   "midi": 69,
+   "vel": 0.9,
+   "rms_db": -29.01
+  },
+  {
+   "string": 3,
+   "midi": 69,
+   "vel": 0.2,
+   "rms_db": -43.89
+  },
+  {
+   "string": 3,
+   "midi": 69,
+   "vel": 0.3,
+   "rms_db": -40.55
+  },
+  {
+   "string": 3,
+   "midi": 69,
+   "vel": 0.5,
+   "rms_db": -33.76
+  },
+  {
+   "string": 3,
+   "midi": 69,
+   "vel": 0.9,
+   "rms_db": -27.45
+  },
+  {
+   "string": 3,
+   "midi": 76,
+   "vel": 0.2,
+   "rms_db": -49.24
+  },
+  {
+   "string": 3,
+   "midi": 76,
+   "vel": 0.3,
+   "rms_db": -45.54
+  },
+  {
+   "string": 3,
+   "midi": 76,
+   "vel": 0.5,
+   "rms_db": -38.44
+  },
+  {
+   "string": 3,
+   "midi": 76,
+   "vel": 0.9,
+   "rms_db": -31.57
+  }
+ ]
+}

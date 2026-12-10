@@ -1,0 +1,112 @@
+[
+ {
+  "kind": "colour",
+  "name": "model_ordinary_p",
+  "what": "the phrase at p, ordinary",
+  "helmholtz_share": 0.929,
+  "motions": [
+   "60G:multiple",
+   "64D:helmholtz",
+   "67D:helmholtz",
+   "72A:helmholtz",
+   "76A:helmholtz",
+   "74A:helmholtz",
+   "72A:helmholtz",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "67D:helmholtz",
+   "65D:helmholtz",
+   "64D:helmholtz",
+   "62D:helmholtz",
+   "60G:helmholtz"
+  ]
+ },
+ {
+  "kind": "colour",
+  "name": "model_tasto_p",
+  "what": "sul tasto at p (TASTO_X_M 55 mm)",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "60G:helmholtz",
+   "64D:helmholtz",
+   "67D:helmholtz",
+   "72A:helmholtz",
+   "76A:helmholtz",
+   "74A:helmholtz",
+   "72A:helmholtz",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "67D:helmholtz",
+   "65D:helmholtz",
+   "64D:helmholtz",
+   "62D:helmholtz",
+   "60G:helmholtz"
+  ]
+ },
+ {
+  "kind": "colour",
+  "name": "model_flautando_p",
+  "what": "flautando at p",
+  "helmholtz_share": 0.714,
+  "motions": [
+   "60G:helmholtz",
+   "64D:multiple",
+   "67D:helmholtz",
+   "72A:multiple",
+   "76A:helmholtz",
+   "74A:helmholtz",
+   "72A:multiple",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "67D:helmholtz",
+   "65D:helmholtz",
+   "64D:helmholtz",
+   "62D:helmholtz",
+   "60G:raucous"
+  ]
+ },
+ {
+  "kind": "colour",
+  "name": "model_ordinary_ff",
+  "what": "the phrase at ff, ordinary",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "60G:helmholtz",
+   "64D:helmholtz",
+   "67D:helmholtz",
+   "72A:helmholtz",
+   "76A:helmholtz",
+   "74A:helmholtz",
+   "72A:helmholtz",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "67D:helmholtz",
+   "65D:helmholtz",
+   "64D:helmholtz",
+   "62D:helmholtz",
+   "60G:helmholtz"
+  ]
+ },
+ {
+  "kind": "colour",
+  "name": "model_ponticello_ff",
+  "what": "sul ponticello at ff",
+  "helmholtz_share": 0.071,
+  "motions": [
+   "60G:multiple",
+   "64D:multiple",
+   "67D:multiple",
+   "72A:multiple",
+   "76A:multiple",
+   "74A:helmholtz",
+   "72A:multiple",
+   "71A:multiple",
+   "69A:multiple",
+   "67D:multiple",
+   "65D:multiple",
+   "64D:multiple",
+   "62D:multiple",
+   "60G:multiple"
+  ]
+ }
+]

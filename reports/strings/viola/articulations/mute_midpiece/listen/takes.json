@@ -1,0 +1,34 @@
+[
+ {
+  "kind": "mute_midpiece",
+  "name": "model_mute_midpiece",
+  "what": "open, con sord. after a bar's rest, senza sord. after another",
+  "helmholtz_share": 0.958,
+  "motions": [
+   "60G:helmholtz",
+   "64D:helmholtz",
+   "67D:helmholtz",
+   "72A:helmholtz",
+   "76A:helmholtz",
+   "74A:helmholtz",
+   "72A:helmholtz",
+   "71A:helmholtz",
+   "60G:helmholtz",
+   "64D:multiple",
+   "67D:helmholtz",
+   "72A:helmholtz",
+   "76A:helmholtz",
+   "74A:helmholtz",
+   "72A:helmholtz",
+   "71A:helmholtz",
+   "60G:helmholtz",
+   "64D:helmholtz",
+   "67D:helmholtz",
+   "72A:helmholtz",
+   "76A:helmholtz",
+   "74A:helmholtz",
+   "72A:helmholtz",
+   "71A:helmholtz"
+  ]
+ }
+]

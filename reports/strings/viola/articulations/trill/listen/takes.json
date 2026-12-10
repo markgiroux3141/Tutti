@@ -1,0 +1,17 @@
+[
+ {
+  "kind": "trill",
+  "name": "model_trills",
+  "what": "mp, whole and half tones",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "54C:helmholtz",
+   "62D:helmholtz",
+   "64D:helmholtz",
+   "67D:helmholtz",
+   "69A:helmholtz",
+   "79A:helmholtz",
+   "60C:helmholtz"
+  ]
+ }
+]

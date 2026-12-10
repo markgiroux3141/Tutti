@@ -1,0 +1,68 @@
+[
+ {
+  "kind": "vibrato_marks",
+  "name": "model_marks_compare",
+  "what": "D5 then F4, each plain, molto vibrato, non vibrato",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "74A:helmholtz",
+   "74A:helmholtz",
+   "74A:helmholtz",
+   "65D:helmholtz",
+   "65D:helmholtz",
+   "65D:helmholtz"
+  ]
+ },
+ {
+  "kind": "vibrato_marks",
+  "name": "model_lyrical_molto",
+  "what": "the lyrical phrase, molto vibrato",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "62D:helmholtz",
+   "66D:helmholtz",
+   "69A:helmholtz",
+   "74A:helmholtz",
+   "73A:helmholtz",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "67D:helmholtz",
+   "66D:helmholtz",
+   "57G:helmholtz",
+   "59G:helmholtz",
+   "61G:helmholtz",
+   "62D:helmholtz",
+   "64D:helmholtz",
+   "66D:helmholtz",
+   "67D:helmholtz",
+   "69A:helmholtz",
+   "62D:helmholtz"
+  ]
+ },
+ {
+  "kind": "vibrato_marks",
+  "name": "model_lyrical_non",
+  "what": "the lyrical phrase, non vibrato",
+  "helmholtz_share": 0.944,
+  "motions": [
+   "62D:helmholtz",
+   "66D:helmholtz",
+   "69A:helmholtz",
+   "74A:helmholtz",
+   "73A:helmholtz",
+   "71A:helmholtz",
+   "69A:helmholtz",
+   "67D:helmholtz",
+   "66D:helmholtz",
+   "57G:helmholtz",
+   "59G:helmholtz",
+   "61G:helmholtz",
+   "62D:helmholtz",
+   "64D:helmholtz",
+   "66D:helmholtz",
+   "67D:helmholtz",
+   "69A:multiple",
+   "62D:helmholtz"
+  ]
+ }
+]

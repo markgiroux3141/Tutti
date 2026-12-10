@@ -31,6 +31,10 @@ for p in (ROOT, Path(__file__).resolve().parent):
 
 F2_HZ = 2000.0
 DB = 20 / math.log(10)  # amplitude nepers/s -> dB/s
+# strings whose fundamental's point is Percival's measured r1, not the law's (VIOLA_PLAN.md VA6):
+# the law, ruled by the high bands, left the open G's fundamental at 3.9 dB/s (T60 19.6 s) where
+# Percival measured 12.2 and both Iowas' open G3 plucks decay at 13-20; the bridge drains < 1 there
+FUNDAMENTAL_MEASURED = (1,)
 
 
 def main() -> None:
@@ -98,14 +102,17 @@ def main() -> None:
                 pred = DB * (sig0 + sig1 * xi[m])
                 print(f"   {lo:5d}-{hi:<5d} Hz: Iowa {np.median(rate[m]):6.1f} dB/s, bridge {np.median(bridge[m]):5.1f}, "
                       f"own {np.median(own[m]):6.1f}, law {np.median(pred):6.1f} ({m.sum()})")  # fmt: skip
-        out_pts.append([f0, t60(f0), F2_HZ, t60(F2_HZ)])
+        t60_f0 = math.log(1000) / va.STRINGS[s].r1 if s in FUNDAMENTAL_MEASURED else t60(f0)
+        out_pts.append([f0, t60_f0, F2_HZ, t60(F2_HZ)])
     if a.write:
         va.LOSSES_JSON.parent.mkdir(parents=True, exist_ok=True)
         va.LOSSES_JSON.write_text(json.dumps({
             "source": "design: fitted to both Iowa MIS violas' open plucks per partial (pp / mf / ff), each "
             "partial's decay less the bridge's predicted loss, the scheme's sigma0 + sigma1 xi by least squares "
             "(scripts/strings/viola_string_loss.py); replaces Percival 2013's r1 / r10 points, ~2 x too lossy "
-            "above 1 kHz against Iowa",
+            "above 1 kHz against Iowa; the G's fundamental point is Percival's measured r1 "
+            "(Table 3.5, 1.4 /s; "
+            "VIOLA_PLAN.md VA6: the law left it at 3.9 dB/s, Iowa's open G3 13-20)",
             "t60_points": out_pts}, indent=1) + "\n", encoding="utf-8", newline="\n")  # fmt: skip
         print("wrote", va.LOSSES_JSON)
 

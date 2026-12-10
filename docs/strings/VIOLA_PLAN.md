@@ -119,6 +119,67 @@ come up, not first): held notes' time to speak and texture per string against th
 swell_g3's softest notes (unjudged by ear), tests/strings/test_viola*.py. The paste-ready prompt is at
 the end ("Handoff").
 
+**2026-12-10, session 2 (the articulations; uncommitted).** The machinery, from the viola's side only
+(no file of `tutti/strings/violin/` edited):
+- `viola.py` registers `philharmonia.ANALYSIS["viola"]` (pad 4, 12 ms windows, 100 harmonic cycles:
+  sized for C3) and `simulate` takes the mute (`mute_kg`; the violin's clip, provisional until group 3
+  fits the viola's own) and tratto (the cello's wood / rosin mix).
+- `violin_meditation.play(instrument="viola")` plays phrases through `viola.perform_plan`, the fingering
+  repair on the viola's strings (as the cello's).
+- `scripts/strings/viola_articulations.py` is the cello's script on the viola (baseline, reference,
+  colour, notes, listen, ab), its phrases an octave up and its reference notes the violist's.
+- `tests/strings/test_viola.py` (5 tests, ~1 min).
+
+The violist's references (reference.json, colour.json under reports/strings/viola/articulations/):
+- **Strokes:**
+  - staccato every 0.304 s, attack 54 ms, fall 85 ms, end -22 dB;
+  - spiccato 0.225 s / 36 / 59 / -17.7;
+  - au talon 0.328 s / 43 / 78 / -18.9.
+- **Tremolo:** 10.7 / 11.3 strokes a second (mf / ff).
+- **Trills:** 12.55 notes a second.
+- **Colour, each mark against his ordinary notes:**
+  - ponticello: centroid x 2.08, h1 -16 dB;
+  - tasto: x 1.03;
+  - con sord: x 0.93, a -7..-13 dB dip at 1.25-3.15 kHz;
+  - natural and artificial harmonics: x 0.85 / 0.67;
+  - non vibrato: x 0.87.
+
+VA6 (pizzicato) done: above, "VA6 pizzicato" (snap 0.95, the G's fundamental on Percival's r1).
+VA7: the baseline (24 takes, no failures) and group 1. The tremolo and trill rates are now the
+violist's. The staccato's attack is a known miss (81 ms against his 54: no staccato-only acceleration
+without editing the violin's player). The listening set awaits the ear ("VA7 articulations"). Next:
+group 2, double stops and chords.
+
+The user on the staccato's bowings: **"C sounds the best for sure"** (the strong attack, set down at
+x 0.7 the force): the default for every attack from rest.
+
+**VA7 groups 2-7 done (2026-12-10; "VA7 articulations", "Found on the way" onwards).** Every kind has
+the violist's measure beside it where he has a file:
+- **Found:** the viola inherited every unset key of `cello.PROFILE`, among them the battuto's speed and
+  the glissando's time. Each is now fitted to the violist or kept as the cello's on purpose.
+- **Re-tuned:** the open A was 6.5 c sharp under today's bow.
+- **Fitted:**
+  - tasto 55 mm;
+  - ponticello 5 mm at x 0.7 the force;
+  - harmonics bowed x 1.5 farther (all speak);
+  - the viola's own mute, 4 g at 1.3 kHz, Q 1 (rms 6.3 -> 3.2 dB);
+  - spiccato's hair from 0.32 m;
+  - the snap's pull x 2;
+  - battuto at x 3 the cello's speed;
+  - the glissando 0.391 + 0.015 s a semitone;
+  - molto vibrato x 1.32 the swing (`vibrato_rules.MOLTO["viola"]`, and marks now reach the viola).
+- **Known misses (the violin's too, except battuto's colour):**
+  - ponticello's noise;
+  - spiccato's and the snap's ring (the free string; the board);
+  - the artificial harmonics' brightness;
+  - battuto's pitched ring against his dark knock.
+- **Awaits the ear:**
+  - articulations/*/listen/ (19 kinds);
+  - struck/listen/;
+  - the spiccato hair A / B (0.26 / 0.32 m) in spiccato/ab/.
+
+Next: the listening verdicts, then VA8 (the ensemble).
+
 ## What the cello and the bass changed in the plan
 
 The 12-01 plan was written from the violin alone. The cello (nine sessions, "sounds amazing") and the
@@ -286,6 +347,45 @@ tuning.json`), `--verify` against played pitch.
 The violin's / cello's pluck (`engine.Pluck`, the snap), slip refitted to Iowa's plucks (open and
 stopped, pp / mf / ff) and the violist's 39 pizz-normal; T20 per partial against both Iowas.
 
+**Done (2026-12-10, session 2; `scripts/strings/viola_pizz.py`, reports/strings/viola/pizz/).** Every
+pluck the references hold is rendered once (85: the violist's 39 at p / ff, both Iowas' open, +2, +5
+and +9 semitones per string at pp / mf / ff; ~3.5 min on 3 workers) and judged beside the same note:
+the third-octave shape over the first 100 ms (re 250-1000 Hz, `cello_pizz_phil.note_measure`), the
+top over 2.5 kHz, the click (6.3-8 kHz over 0-5 / 5-100 ms, `cello_pizz_click`), the level at 0.3 /
+0.6 s, the pluck's peak re the same player's bowed note, and each partial's decay
+(`cello_ring.partial_rates`). The pluck is the violin's pad scaled (10 mm, 1.1 ms slip), its place and
+force scaled by length and tension (`viola.PIZZ_X_M`, `PIZZ_FORCE`).
+- **The snap.** At 1.0 the plucks are dark: the top -3.5 / -4.6 dB against the violist (ff / p), -1.3..-1.8
+  against Iowa 1996, -1.3..-4.0 against Iowa 2012; the first 5 ms' click 9-22 dB short of every
+  reference. Swept (`--pluck snap=`): 0.93 (the cello's) top -0.4..+0.5 / +3.4..+5.4 / -4.7..+4.1, 0.95
+  -2.4..-1.7 / +1.2..+2.6 / -0.5..+1.7 (shape rms mean 6.0 dB for both, from 6.6 at 1.0; against the
+  violist's ff 5.2 -> 4.5), 0.7 and 0.5 +12..+22 (far too bright). A shorter slip (0.6 ms) gets the
+  click but a worse shape (6.6 rms against his ff). Iowa 2012's pp click is its noise floor (-4.7 dB).
+  **Default: snap 0.95** (`viola.PLUCK`).
+- **The open G rings too long.** Per partial over 0.45 s (noisy, but one result holds against all
+  three): the open G3's fundamental decays at 4 dB/s, both Iowas' at 13-20 (the violist's 49-56, his hand
+  or room). Not the body: Maestre's measured bridge drains 0.8 dB/s there (Re Yhh; Yvv 0.6), our fitted
+  body 0.6. VA1's loss law sigma0 + sigma1 xi, fitted on octave-band medians, is ruled by the high bands
+  and left the G's fundamental at T60 19.6 s (law 3.9 dB/s against Iowa's own 12.9 in 0-400 Hz).
+  Percival 2013 measured this string mounted: r1 1.4 /s, 12.2 dB/s. **Default: the G's fundamental
+  point on Percival's r1** (T60 4.93 s; the 2 kHz point kept; config/strings/viola/losses.json,
+  `viola_string_loss.FUNDAMENTAL_MEASURED`): G3 h1 13 dB/s, h3 13 -> 22, h4 38 ->
+  46 (the Iowas 11-34, 23-87), and the open C3's h3 (392 Hz, the open G's h2: they beat) 151 -> 70
+  (the references 19-31). It changes every bowed note on the G string too (the ear, with the bowed
+  left-hand take). The C's fundamental already sits on Percival's (5.2 dB/s; Iowa 2012 11, the violist
+  4-9: they disagree), D and A unchanged.
+- **Kept:** the level re arco (ours +10.5 dB at ff, +9 at p / mf; the references 4.9-10.0 / 3.2-7.9:
+  +2-4 over the violist and Iowa 1996, on Iowa 2012), the stopped decays (Iowa 1996: 33 / 60 / 60 / 86
+  dB/s at 125-1000 Hz against 32 / 46 / 62 / 90; 2 kHz 107-116 against 150-164, as VA5's stop), the
+  level at 0.6 s against the violist (-10..-14 dB: his room holds it; the Iowas, anechoic, agree with ours).
+- **Heard (the user, 2026-12-10):** A (snap 1.0), B (0.95) and C (0.95 + the G's loss) "all very
+  similar, use whatever you think is best": C, the one nearest the references, is the default; A and B
+  deleted. reports/strings/viola/articulations/pizz/listen/ (eight of his plucks C3-C6 strung 0.9 s
+  apart at p and ff, `real_notes_*`, beside the model's) and .../pizz/ab/ (a walking line at mf, a
+  melody at p, left-hand plucks between bowed notes, his C3 plucks beside them). Re-running
+  `viola_string_loss.py --write` on today's (Q-capped) body moves the other points by < 0.6 %: the
+  file keeps the heard ones.
+
 ### VA7 articulations
 
 Every kind the player has (built on the violin, extended on the cello; CELLO_ARTICULATIONS_HANDOFF.md
@@ -301,6 +401,185 @@ Every kind the player has (built on the violin, extended on the cello; CELLO_ART
    Maestre's Yvv, a measurement the cello didn't have) and tratto;
 7. the rest: au talon (4), glissando (20), vibrato marks (molto / non: 21 + 21), the mute mid-piece,
    bariolage.
+
+**The baseline (2026-12-10, session 2; `viola_articulations.py baseline`, 24 takes, ~12 min on 4
+workers):** every articulation plays as inherited, no failures (reports/strings/viola/articulations/
+baseline/). The slip counter is a screen only: ponticello 0.07 Helmholtz (as a ponticello should),
+the off-string strokes and harmonics 0, the rest 0.88-1.0.
+
+**Group 1, from notation (2026-12-10; `viola_articulations.py notes --kinds tremolo trill staccato`,
+the model on his notes, ~5-8 min a setting).**
+
+| | the violin's values | the violist | now (`viola.PROFILE`) |
+|---|---|---|---|
+| tremolo, strokes a second (mf / ff) | 11.4 / 12.6 | 10.7 / 11.3 | his rates commanded |
+| tremolo tone re ordinary (centroid / h1 / floor / swing) | x 1.15 / -1.9 / +9.0 / 9.7 dB | x 1.17 / -2.3 / +10.4 / 8.9 | x 1.13 / -2.6 / +6.9 / 9.4 |
+| trill, notes a second | 13.72 | 12.55 (12.33-13.1) | 12.24 |
+| staccato attack / fall / end | 81 ms / 84 ms / -32 dB | 54 / 85 / -22 | unchanged |
+
+- **The tremolo:** `TREMOLO_RATE` is his phrases' rates, mf 10.7, ff 11.3. A 1.5 s note's read moves in
+  steps of ~0.67 a second (whole strokes: 9.5 and 10.1 both read 10.03, 10.7 and 13.2 both 11.39), so
+  his own rates are commanded, not fitted to the read. The force stays the cello's x 0.6 (inherited from
+  `cello.PROFILE`; the violin's is x 3): the tone against his ordinary notes is already his.
+- **The trill:** `TRILL_RATE` 12.55, his median (reads 12.24; the read jumps between 12.35 and 12.7 as
+  whole alternations fit the 1 s note). The finger's change is 6 ms against his 13 (kept: the violin's).
+- **The staccato's attack is a known miss.** His staccato speaks in 54 ms where his détaché takes 111;
+  ours in 81 (the violinists' `ATTACK_ACCEL`, 1.5 m/s^2 at mf). The player has no acceleration of the
+  staccato's own (adding one is the violin's `player.py`, out of bounds here). The viola's whole
+  `ATTACK_ACCEL` x 2 gets 71 ms but its strokes fall from Helmholtz (1.0 -> 0.75) and every ordinary
+  attack would move: not adopted. `REST_TURN_ATTACK` (the cello's) changes nothing: it acts on slurred
+  strokes from rest, and every staccato stroke is already Helmholtz. His end -22 dB is his room (ours
+  -32, dry).
+- **The staccato's bowing (the user, 2026-12-10: "a little scratchy and sloppy").**
+  `scripts/strings/viola_staccato.py` judges every stroke on its audio against his 10 staccato
+  phrases (219 strokes, mf). The measures: the noise between the harmonics over 60-180 ms; the pitch over
+  15-75 ms against 60-180 ms, both by YIN (his phrases are scales: a comb pitch finder read them an
+  octave off); the time to speak.
+  - **The fault is the start, not the noise.** Each register's noise is his (125-190 Hz -6.5 against
+    -6.3 dB, 280-420 Hz -17.3 against -18.1), but our strokes start 15-35 c flat for their first ~50 ms
+    where his start in tune (-2..+2 c, with a short burst of bow noise). A flat start is a bow pressing
+    before the string is caught.
+  - **The cause:** the staccato starts from rest (Guettler's attack, not a bow change), at the
+    violinists' acceleration (1.5 m/s^2 at mf). The viola leans on its heavy strings (force x 2.73 / 1.79 /
+    1.24 / 1 on C / G / D / A, each string's impedance), and the cello's rule (`ATTACK_STRING`, written
+    for a cello whose C gets only x 1.3) slows the C's acceleration x 0.44. So force / acceleration is
+    1.6 s on the C, 0.48 on the G (Schoonderwaldt's violinists 0.2-0.3). Holding the ratio alone (each
+    string's acceleration x its force) leaves the upper strings flat: they need a strong attack.
+  - **Swept** (the stroke's noise / pitch at the start / time to speak; his -17.0 dB / -3 c / 64 ms):
+    | | noise | start | speak |
+    |---|---|---|---|
+    | today | -13.5 | -22 c | 76 ms |
+    | acceleration x 3 | -18.6 | -12 | 65 |
+    | x 5 | -16.6 | -12 | 62 |
+    | set down at x 0.7 the force | -17.1 | -16 | 81 |
+    | **B:** the strong attack, mf 4.5 m/s^2 (Schoonderwaldt's strong attacks 3-10; f capped at the bow change's 7.6, pp's soft 0.5 kept), no slower C | -18.6 | -11 | 50 |
+    | **C:** B, the bow set down at x 0.7 the force (eased over 0.15 s) | -16.7 | -9 | 68 |
+
+    The ratio alone (acceleration x the string's force): -13.5 / -20.5 c / 72 ms. On the listening
+    phrase: today 26 c flat, B 17, C 14. C's strokes all speak (15-20 dB rises), but more slowly than
+    the onset finder's 10 dB in 40 ms, so it counts fewer.
+  - The acceleration acts on every attack from rest (a phrase's first note, a note after a rest),
+    not on legato bow changes (`max(acc, CHANGE_ACCEL)`: under 7.6 everywhere).
+  - **Heard (the user, 2026-12-10): "C sounds the best for sure"**: the default (`viola.ATTACK_STRING`
+    1 on every string, `ATTACK_ACCEL` ((0.2, 0.5), (0.5, 4.5), (0.7, 7.6)), `BITE` 0.7); A and B
+    deleted. reports/strings/viola/articulations/staccato/ab/ (`model_staccato`, `model_detache`, his
+    `real_staccato_*`).
+- Martelé, accents and portato have no file of his to fit: the violin's rules, by ear, beside his au
+  talon, détaché and legato.
+- **Listening (awaits the ear):** reports/strings/viola/articulations/{tremolo,trill,staccato,martele,
+  accent,portato}/listen/, each take beside his files (`real_*`), -20 LUFS. The staccato's eighths are at
+  his 0.30 s spacing and the détaché's at his 0.92 s (the cello's script had the cellist's 0.44 / 0.54).
+
+**Found on the way: the viola had inherited all of the cello's profile.** `viola.PROFILE` starts from
+`cello.PROFILE`, so every key the viola doesn't set itself is the cello's. Unset until this session:
+`BATTUTO_SPEED` (the cello's 0.38 m/s at mf, fitted to the cellist), `TREMOLO_FORCE` (x 0.6; group 1's
+fit was measured on it, so only the plan's "the violin's x 3" was wrong, now corrected),
+`STACCATO_STOP_S` 0.15, `REST_TURN_ATTACK`, the vibrato's hand shape (`VIBRATO_HOLD_S` ...) and
+`GLISS_S0` / `_PER_SEMITONE`. Each is now either fitted to the violist (below) or a deliberate cello
+value.
+
+**The open strings re-tuned (2026-12-10).** The double stops showed the open A 4.7 c sharp (D4/A4 706.6
+c). `viola_tuning.py`'s own measure read it +6.5 c: the stored tensions were tuned when the bow
+flattened the A by 11 c, and today's player flattens it by 5. Re-tuned by the bow (the script says to
+after any change to the bow): factors 1.00382 / 1.00387 / 1.0055 / 1.00586 (were 1.00417 / 1.00531 /
+1.00644 / 1.01338), all four within 0.02 c bowed, the free strings 3.3-4.7 c sharp. Every render before
+this has its A 6.5 c sharp.
+
+**Group 2, double stops and chords (`scripts/strings/viola_doublestops.py held`, the cello's check; no
+recording of his has double stops).** 12 pairs (the open fifths, sixths, thirds, an octave, three around
+F4), each against its notes alone, mf, before the re-tuning:
+- 24 of 24 voices in Helmholtz (alone 24 of 24); each voice's level within ~0.5 dB of its note alone,
+  the octave's D5 +3.8 dB (the open D below rings it in sympathy); the forces follow each string's
+  impedance (x 1.08-1.42 of the note alone, the chord's lean).
+- Intervals: stopped against open pure (E3/C4 812.1 c, pure 813.7; C4/E4 388.6, 386.3); F4/A4 394.4
+  and D4/A4 706.6 were the sharp open A (fixed by the re-tuning). Two stopped notes keep the old rule
+  (F4/D5 892.6, G4/B4 397.8).
+- Listening: articulations/doublestops/listen/ (held pairs, a phrase in sixths and thirds, rolled
+  chords).
+
+**Group 3, colour (`viola_articulations.py notes`, each mark on his pitches against an ordinary note
+there; his against his, `colour.json`).**
+
+| | the violist | before | now |
+|---|---|---|---|
+| sul tasto (centroid / h1 / floor) | x 1.03 / -0.4 / +3.6 dB | 70 mm: x 0.98 / +0.2 / +9.5 | **55 mm:** x 1.00 / +0.1 / +4.2 |
+| sul ponticello | x 2.08 / -16.3 / +7.3 | 8 mm x 2: x 1.19 / -8.3 / -5.8 | **5 mm x 0.7 force:** x 1.46 / -21.7 / -1.3 |
+| natural harmonics (speaking) | x 0.85 / +1.2 / +4.7 (85 %) | x 0.89 / +0.4 / -6.3 (100 %) | **bow x 1.5 farther:** x 0.85 / +0.6 / -3.4 (100 %) |
+| artificial harmonics | x 0.67 / +2.6 / +0.2 (88 %) | x 0.94 / +0.3 / -7.2 (100 %) | x 0.91 / +0.8 / -2.5 (100 %) |
+| con sordino (rms over the bands from 630 Hz) | his dip -5.6..-11.7 dB at 1.25-3.15 kHz | the violin's mute | **4 g, 1.3 kHz, Q 1:** 3.16 dB (none 6.33) |
+| col legno tratto | x 1.04 / +6.4 | x 1.04 / +6.2 | unchanged |
+
+- Tasto: the violin's 62 mm scaled (70 mm) was rough; 45 mm overshoots (+2.3). 55 mm sits by the
+  board's end (`BOARD.end_m` 65 mm, provisional).
+- Ponticello: 4-6 mm at the note's force reach x 1.4-1.5 and an h1 past his (-24); x 0.7 the force at
+  5 mm adds the roughness. **Known miss (the violin's):** his ponticello is noisy and his brightness
+  carries the noise; ours stays clean.
+- Flautando: no file of his; it plays at the tasto place (55 mm) with the violin's force / speed.
+- Harmonics: every note speaks at its pitch (8 of 8 natural, 7 of 7 artificial). **Known miss:** his
+  artificial harmonics are darker (x 0.67); the bow's place moves ours only to x 0.91.
+- The mute (`scripts/strings/viola_mute.py`, the cello's closed form R / (1 + Y Z) through the viola's
+  body on his 26 con sordino notes): 4 g on a clip at 1.3 kHz, Q 1; shallow (3-5 g, 1.15-1.45 kHz, Q
+  0.7-1 within 0.05 dB). A rigid mass is 5.1 dB at best.
+
+**Group 4, off the string (`notes --kinds spiccato`, his 9 spiccato phrases' first notes at 0.225 s).**
+The violin's rule for the place on the hair (the bounce 2.5 Hz over the note rate) put the viola bow near
+the frog, contacts 87.5 ms. Its floor swept:
+
+| hair floor | contact | attack | fall to -10 dB | envelope rms | floor re ordinary |
+|---|---|---|---|---|---|
+| the violist | | 36 ms | 59 ms | | +5.2 dB |
+| 0.10 m (the violin's) | 87.5 ms | 36 | 141 | 3.27 | +22.3 |
+| 0.20 m | 82 | 37 | 120 | 3.28 | +24.3 |
+| 0.26 m (the cello's) | 66 | 34 | 118 | 3.71 | +19.1 |
+| **0.32 m** | 55 | 30 | 123 | **3.16** | +18.5 |
+
+0.32 m is the default (contacts in Askenfelt & Guettler's 40-60 ms, the best envelope); 0.26 / 0.32 are
+an A / B for the ear (articulations/spiccato/ab/). **Known miss (the violin's, 112 against 62 ms):** the
+fall. Ours is the free string ringing after the bow lifts, longest on the open strings (C3 184 ms, D4
+170), and the floor between the harmonics is +18 dB over an ordinary note (his +5). Sautillé is the same
+stroke faster; ricochet keeps the violin's throw (no file of his).
+
+**Group 5, plucked (`scripts/strings/viola_struck.py snap`; the vertical polarization: `viola.BOARD`, the
+body's vertical answer fitted jointly to Maestre 2013's measured viola, hv 1.8 / vv 4.1 dB rms).** His 11
+ff snaps against his pizz at the nearest pitch: peak +5.2 dB, the first 250 ms +1.6, the centroid x 1.41.
+
+| | peak re pizz | 0-250 ms re pizz | centroid re pizz | decay |
+|---|---|---|---|---|
+| the violist | +5.2 dB | +1.6 | x 1.41 | -63 dB/s |
+| the violin's pull (8.4 mm at ff) | -0.1 | -6.3 | x 2.9 | -117 |
+| x 1.5 | +2.3 | -4.4 | x 2.6 | -111 |
+| the board's damping x 0.2 | -0.1 | -6.2 | x 2.4 | -116 |
+| **x 2 (16.8 mm at ff)** | +4.3 | -2.8 | x 2.2 | -130 |
+
+Pull x 2 is the default (fitted to the peak; ~20 N to hold it on the C, a hard pinch). **Known miss (the
+violin's too):** the ring decays twice as fast as his and rings bright. Without the board it decays at
+-86 dB/s with the centroid x 1.0: the string keeps rattling on the board, and the board's damping
+doesn't matter. Pizz tremolo and glissando keep the cello's rules; his 8 pizz glissandos are beside
+them (articulations/pizz_more/listen/).
+
+**Group 6, col legno (`viola_struck.py battuto`).** His one battuto take (a C3 phrase at mf, ~75
+strikes): its 20 strong strikes are -7.5 dB re his détaché over the first 100 ms, fall 10 dB in 11 ms,
+and are dark and mostly pitchless (centroid 352 Hz; 2.5-10 kHz -53 dB re the strike by 4 ms). Ours at
+the inherited cello speed: -17.1 dB. The level follows the speed (~20 log v): **the cello's speed x 3**
+(1.14 m/s at mf) gives -7.2 dB, the default. **Known miss:** ours is a pitched ring (centroid 568 Hz,
+the high band -10 dB); the stick's place (80 mm) and a softer touch (0.02) move it little. With one
+take of his, no more is fitted. Tratto already matched (above).
+
+**Group 7, the rest.**
+- **The notated glissando:** his 20 glissando files hold 14 clear glides, 0.475 s median over 1-11
+  semitones, nearly flat in the interval: fitted 0.391 + 0.015 s a semitone (rms 0.13 s; the violin's
+  rule 0.17; the cello's inherited 0.24 s flat).
+- **Vibrato marks:** his marked files are clean (the cellist's weren't): molto 6.22 Hz, ±22.9 c (18
+  of 21 vibrated), non flat (±0.5-2 c, none vibrated); his ordinary 1 s notes 6.09 Hz, ±17.4 c (76 of
+  98). So molto is x 1.32 the swing, x 1.02 the rate (`vibrato_rules.MOLTO["viola"]`, registered from
+  the viola's side). The viola has no vibrato style, so the marks reached nothing: a take with marks
+  now lists every note at the viola's vibrato (`violin_meditation.play`), and the marks act on those.
+- Au talon is martelé's reference (group 1). The mute mid-piece and bariolage use the cello's
+  machinery (by ear).
+
+**Listening (awaits the ear):** reports/strings/viola/articulations/*/listen/ (19 kinds, 42 takes, his
+files beside each), struck/listen/ (snaps, pizz, a battuto figure beside his phrase), spiccato/ab/
+(hair 0.26 / 0.32), all at -20 LUFS, rendered on the re-tuned strings.
 
 ### VA8 the ensemble
 

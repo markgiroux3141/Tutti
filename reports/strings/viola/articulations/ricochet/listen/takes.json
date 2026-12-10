@@ -1,0 +1,50 @@
+[
+ {
+  "kind": "ricochet",
+  "name": "model_ricochet",
+  "what": "ricochet: four notes a throw, 8 a second",
+  "helmholtz_share": 0.0,
+  "motions": [
+   "62D:raucous",
+   "64D:multiple",
+   "65D:multiple",
+   "67D:raucous",
+   "69A:raucous",
+   "67D:raucous",
+   "65D:multiple",
+   "64D:raucous",
+   "62D:multiple",
+   "64D:raucous",
+   "65D:raucous",
+   "67D:raucous",
+   "69A:multiple",
+   "67D:raucous",
+   "65D:multiple",
+   "64D:raucous"
+  ]
+ },
+ {
+  "kind": "ricochet",
+  "name": "model_ricochet_arpeggio",
+  "what": "ricochet across the open strings, a throw each way",
+  "helmholtz_share": 0.0,
+  "motions": [
+   "48C:decaying",
+   "55G:multiple",
+   "62D:multiple",
+   "69A:raucous",
+   "69A:multiple",
+   "62D:multiple",
+   "55G:multiple",
+   "48C:raucous",
+   "48C:off",
+   "55G:raucous",
+   "62D:raucous",
+   "69A:raucous",
+   "69A:raucous",
+   "62D:multiple",
+   "55G:raucous",
+   "48C:raucous"
+  ]
+ }
+]

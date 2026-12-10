@@ -1,0 +1,50 @@
+[
+ {
+  "kind": "tremolo",
+  "name": "model_tremolo_ff",
+  "what": "ff",
+  "helmholtz_share": 0.125,
+  "motions": [
+   "55G:tremolo",
+   "62D:tremolo",
+   "69A:tremolo",
+   "76A:tremolo",
+   "74A:helmholtz",
+   "69A:tremolo",
+   "62D:tremolo",
+   "55G:tremolo"
+  ]
+ },
+ {
+  "kind": "tremolo",
+  "name": "model_tremolo_mp",
+  "what": "mp",
+  "helmholtz_share": 0.0,
+  "motions": [
+   "55G:tremolo",
+   "62D:tremolo",
+   "69A:tremolo",
+   "76A:tremolo",
+   "74A:tremolo",
+   "69A:tremolo",
+   "62D:tremolo",
+   "55G:tremolo"
+  ]
+ },
+ {
+  "kind": "tremolo",
+  "name": "model_ordinary_ff",
+  "what": "same, unbowed",
+  "helmholtz_share": 1.0,
+  "motions": [
+   "55G:helmholtz",
+   "62D:helmholtz",
+   "69A:helmholtz",
+   "76A:helmholtz",
+   "74A:helmholtz",
+   "69A:helmholtz",
+   "62D:helmholtz",
+   "55G:helmholtz"
+  ]
+ }
+]
