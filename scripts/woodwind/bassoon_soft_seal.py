@@ -369,27 +369,31 @@ def listen(notes: list[str], variants: list[str], jobs: int) -> None:
         rows = list(ex.map(one, tasks))
     out = OUT / "listen"
     out.mkdir(parents=True, exist_ok=True)
-    gap = np.zeros(int(0.6 * FS))
-    lines = ["The soft seal, by ear (bassoon_soft_seal.py listen). -20 LUFS unless noted.", ""]
+    gap = np.zeros(int(1.5 * FS))  # 0.6 s ran the clips together (the user, 2026-12-10)
+    label = {v: ("ours_bare" if v == "bare" else f"ours_seal_{v}") for v in variants}
+    lines = ["The soft seal, by ear (bassoon_soft_seal.py listen). -20 LUFS unless noted.",
+             "Each note's clips, in order, also one file each in <note>/ (numbered in the order "
+             "<note>_matched.wav plays them), 1.5 s of silence between clips.", ""]  # fmt: skip
     for n in notes:
         name = n.replace("#", "s")
-        lines.append(f"{name}_matched.wav: " + ", ".join(f"{v} pp, ff" for v in variants)
-                     + ", TinySOL pp, ff (each at -20 LUFS)")  # fmt: skip
-        lines.append(f"{name}_levels.wav: " + ", ".join(f"{v} pp, ff" for v in variants)
-                     + " (one gain per variant: the range as played)")  # fmt: skip
-        matched, levels = [], []
+        each = out / name
+        each.mkdir(exist_ok=True)
+        for old in each.glob("*.wav"):
+            old.unlink()
+        matched, levels, order, scr = [], [], [], []
         for v in variants:
             pair = []
             for d in DYNS:
                 r = next(q for q in rows if q["note"] == n and q["variant"] == v and q["dyn"] == d)
                 if "error" in r or "radiated" not in r:
-                    lines.append(f"  {v} {d}: ERROR {r.get('error', 'no audio')[:60]}")
+                    scr.append(f"  {v} {d}: ERROR {r.get('error', 'no audio')[:60]}")
                     continue
                 x = ol._clip(r)
                 pair.append(x)
                 matched.append(x * loudness_gain(x))
+                order.append(f"{label[v]}_{d}")
                 reg = "note" if r["whole"] else "/".join(dict.fromkeys(r["regimes"]))
-                lines.append(f"  {v:11} {d}: {reg[:12]:12} | {ol._screen(r, n)}")
+                scr.append(f"  {v:11} {d}: {reg[:12]:12} | {ol._screen(r, n)}")
             if pair:
                 g = loudness_gain(np.concatenate(pair))
                 levels += [x * g for x in pair]
@@ -397,6 +401,16 @@ def listen(notes: list[str], variants: list[str], jobs: int) -> None:
             ref = dl._tinysol(n, d, 2.0)
             if ref is not None:
                 matched.append(ref * loudness_gain(ref))
+                order.append(f"TinySOL_{d}")
+            else:
+                scr.append(f"  TinySOL {d}: no recording")
+        for k, (clip, what) in enumerate(zip(matched, order, strict=True), 1):
+            sf.write(each / f"{k}_{what}.wav", clip.astype(np.float32), FS)
+        lines.append(f"{name}_matched.wav, in order: " + ", ".join(
+            f"{k} {w}" for k, w in enumerate(order, 1)) + " (each at -20 LUFS)")  # fmt: skip
+        lines.append(f"{name}_levels.wav: " + ", ".join(f"{v} pp, ff" for v in variants)
+                     + " (one gain per variant: the range as played)")  # fmt: skip
+        lines += scr
         for fname, clips in ((f"{name}_matched.wav", matched), (f"{name}_levels.wav", levels)):
             if clips:
                 y = np.concatenate([c for clip in clips for c in (clip, gap)])

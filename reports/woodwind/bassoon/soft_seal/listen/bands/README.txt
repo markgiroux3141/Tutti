@@ -35,3 +35,5 @@ C3   seal ff     |       -4.9       -2.5      -11.8      -18.7      -23.2      -
 C3   TinySOL pp  |       -0.4      -10.7      -25.9      -45.7      -53.4      -53.7
 C3   TinySOL ff  |       -2.8       -5.0       -8.4      -31.3      -39.6      -43.1
 
+
+The WAVs were deleted on 2026-12-10: the user listens to whole notes (../README.txt, one file per clip in ../<note>/).
