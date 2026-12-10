@@ -3976,6 +3976,24 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) "T9"; B-163 to B-169
 
+### B-171 The pp re-checked on the substepped reed: the range and the onset unchanged
+- date: 2026-12-09 (late)   instrument: bassoon
+- hypothesis: every deep-reed pp result before B-169 carried the crackle; if the unresolved contact shaped the pp (its level, its brightness, the inverse onset), the converged reed plays a different pp.
+- family: the reed (contact numerics); pp / dynamic range; onset
+- depth: shell reed (the seam, the Petersen tube, `ShellReed.substeps` 2)
+- method: B-070's commands with new tags: `bassoon_shell_play.py run --dyns pp mf ff gsoft gloud --tag rig_qs_sub2 --k-lip 1e9 --seam 0.45 0.09 1 --refit 1.671 1.1392 --k-contact 1e6 --qs-hz 2e4`, the same with `--two-lips --body "human auto" --seal --dyns pp mf ff --tag player_qs_sub2` (20 notes B♭1-F3); B-072's sweep `bassoon_shell_onset.py --tag rig_sub2` (A#1, E2, G2, C3, 0.8-3.0 kPa); H0's comparison `bassoon_human.py target --seam rig_qs rig_qs_sub2 player_qs_sub2 --name pp_recheck_sub2` (new `--name`, several `--seam`). ~55 min at 15 jobs.
+- result (`human/pp_recheck_sub2.txt`, `.json`; `deep_reed/play.json`, `onset.json`):
+  - **pp re ff: rig -7.2 -> -6.5 dB (n 6 -> 10), player -6.8 -> -6.9** (B-070's rows); humans -12.0 (-6.5..-17.3), TinySOL -17.3. The reed pressure's own pp re ff -4.7 / -5.6 (was -5.7).
+  - **The 1-1.4 kHz growth pp -> ff +4.0 / +3.6 dB (was +0.7); 2-4 kHz +3.9 / +2.8 (was -1.1)**; humans +13.1 / +16.3.
+  - **pp > 1 kHz re TinySOL's pp +9.7 / +10.2 dB (was +9.3), > 2 kHz +17.9 / +17.0 (was +19.5)**; ff > 1 kHz +2.6 / +1.0 (was +2.4).
+  - Whole notes: rig pp 9 -> 15, mf 14 -> 13, ff 11 -> 13, gsoft 16 -> 14, gloud 8 -> 10; player pp 10 -> 12, mf 12, ff 14. Where a note kept its state the level held within ~0.5 dB and the pitch within a few cents; the changes are state flips. The pp still never shuts (shut share 0.00); the ff shuts more (0.03-0.08 -> 0.07-0.17).
+  - **The onset is still inverse**: at A#1 / E2 / G2 / C3 every note jumps from silence to pr_rms / pm 1.0-1.7 within one 0.2 kPa step (A#1's threshold 1.4 -> 1.2 kPa); every other step within ~0.5 dB of B-072.
+- verdict: verified (the same commands, the converged reed): **the crackle was not the pp's problem.** The range, the pp's brightness and the inverse onset are the reed's physics as modelled, not its numerics; H1-H4's negatives (B-101 to B-116) stand.
+- why: the crackle lives at the contact, and the pp never shuts.
+- retry only if: n/a.
+- invalidated later?: no
+- links: [human/README.md](../../../reports/woodwind/bassoon/human/README.md) "After the crackle's fix"; B-070, B-072, B-101, B-169
+
 ---
 
 

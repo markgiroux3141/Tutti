@@ -219,3 +219,21 @@ nothing is rendered and no default is proposed. What the items rule out and what
   state of this reed at all (a different reed, adjusted for pp, as Ewell's notes imply players choose reeds
   for it). That would need a measured human pp (a pressure in a player's reed at pp), which H0 found no
   source for.
+
+## After the crackle's fix (2026-12-09, LEDGER B-171; `pp_recheck_sub2.txt`, `.json`)
+
+The deep reed's crackle was its contact unresolved at the tube's step (B-169); the reed now steps twice per
+tube step. Every run above carried it, so H0's seam rows and B-072's onset sweep were rerun with the same
+commands on the converged reed (`rig_qs_sub2`, `player_qs_sub2`, onset `rig_sub2`):
+
+| | pp re ff | 1-1.4k growth | 2-4k growth | pp > 1k re TinySOL | pp > 2k re TinySOL | whole pp |
+|---|---|---|---|---|---|---|
+| humans (H0) | -12.0 (-6.5..-17.3) | +13.1 | +16.3 | -0.3 | +0.7 | 18-20 |
+| seam, rig lip, before | -7.2 | +0.7 | -1.1 | +9.3 | +19.5 | 9 |
+| seam, rig lip, substepped | -6.5 | +4.0 | +3.9 | +9.7 | +17.9 | 15 |
+| seam, player's lips, substepped | -6.9 (before -6.8) | +3.6 | +2.8 | +10.2 | +17.0 | 12 (before 10) |
+
+**Nothing about the pp moved.** More notes are whole (state flips; where a note kept its state its level held
+within ~0.5 dB), the bands' growth gained ~3-4 dB, still a third of the humans'. The onset is still inverse at
+A#1 / E2 / G2 / C3: silence, then pr_rms / pm 1.0-1.7 within one 0.2 kPa step. The pp never shuts, so the
+contact's numerics never touched it. H1-H4 stand, and so does the section above.

@@ -220,7 +220,8 @@ built there and imported; the instruments are maintained only here.
   embouchure trimmed, B♭1-C#4 26 / 28 in tune, 2 close, on the substepped reed (D4-D5 open: the bore; LEDGER
   B-170), moving fingers and slurs, behind
   `main_bassoon(tuned=True)` (off) until the user's ear. The deep reed's audible crackle was its contact
-  unresolved at 96 kHz: `ShellReed.substeps` 2 is the default since (LEDGER B-169, the user's call).
+  unresolved at 96 kHz: `ShellReed.substeps` 2 is the default since (LEDGER B-169, the user's call); the pp
+  re-checked on it is unchanged (B-171: the crackle was not the pp's problem).
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).

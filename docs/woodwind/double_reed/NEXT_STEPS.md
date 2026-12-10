@@ -10,8 +10,8 @@ reed work resumes on the tuned instrument from [BASSOON_SOURCE_EDGE_HANDOFF.md](
 once the user has found papers. **The tuning is done to C#4 (B-163 to B-167):** B♭1-C#4 27 / 28 pass at ff, D4-D5 open,
 behind `main_bassoon(tuned=True)` until the user's ear; the reed work's next step is that handoff. **The crackle
 was numerical (B-169), fixed by the reed's substeps**; on the fixed reed the tuning holds B♭1-C#4 26 / 28 pass, 2
-close (B-170). Every deep-reed result before B-169 carries the crackle: the pp's dynamic range is to be rechecked
-on the substepped reed before it is built on.
+close (B-170). Every deep-reed result before B-169 carries the crackle; the pp re-checked on the substepped reed is
+unchanged (B-171: pp re ff -6.5 dB, the onset inverse), so the pp's open items stand as written.
 
 ## The read: two problems, scored as one
 

@@ -117,7 +117,8 @@ is unresolved at the tube's 96 kHz step; the reed stepped at dt / 2 converges it
 -11 / -8 / -2 -> -25 / -22 / -19 dB), pitch and level held. The crackle is the user's "pop rocks", not the band
 excess: the bands move 1-3 dB. The fix (`ShellReed.substeps` 2) is adopted (the user: "much cleaner"); the
 A / B is in `tuning/listen/crackle/ab/`, the tuning rechecked on it (B-170). The band excess above 1.4 kHz stays
-open as above; the pp's dynamic range on the substepped reed is not yet rechecked.
+open as above. The pp re-checked on the substepped reed (B-171): unchanged (pp re ff -6.5 / -6.9 dB, the
+onset inverse): the crackle was not the pp's problem.
 
 ### A2. Is the human pp a state of *this* reed at all?
 

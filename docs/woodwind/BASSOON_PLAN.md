@@ -267,7 +267,9 @@ the way the oboe ended up being built, with the oboe's lessons applied from the 
   a second) was the deep reed's contact unresolved at 96 kHz; `ShellReed.substeps` 2 (the reed at dt / 2) is the
   default, heard "much cleaner". The tuning rechecked and re-trimmed on it: **28 / 41 pass, 3 close, 6 off, 4 no
   note; B♭1-C#4 26 / 28 (C3 +21, A3 -20)**, robust 22; slurs' click median +10 dB (Philharmonia +6.6, the old
-  reed +16). The listening files re-rendered on it; the switch stays off until the ear.
+  reed +16). The listening files re-rendered on it; the switch stays off until the ear. The pp re-checked on it
+  (B-171, reports/woodwind/bassoon/human/README.md "After the crackle's fix"): unchanged, pp re ff -6.5 dB
+  (humans -12), the onset inverse; the crackle was not the pp's problem.
 
 ## What the oboe taught, and what it means here
 
