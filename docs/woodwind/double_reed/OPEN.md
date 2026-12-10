@@ -93,10 +93,16 @@ Row IDs point into the [LEDGER](LEDGER.md).
     32-capsule sphere) is as dark as its front capsules (within 1-3 dB, 0.5-16 kHz) and as TinySOL / Iowa;
     ours in sound power stays +5..+12 dB over it at 1.4-2 kHz, +7..+17 above. The path option narrows to
     the inside (bore, holes, radiation impedance); the fork H / P stands.
+  - **2026-12-10 (B-191): one slope, the edge is the target.** B-190's "ours" was B-153's older reed; today's
+    seal gives the same ff. Against TinySOL (heard) the seal's ff is matched below 4 kHz on C2 (TinySOL's C2 is
+    bright: +14 dB at 2-4 kHz over the sphere), +5..+7 on E2 / G2, +14..+15 at 2-4 kHz on C3 / D3; every pp
+    +3..+22 at 1.4-4 kHz; above 4 kHz +10..+42 everywhere. The excess rises steadily from ~1.4 kHz: one
+    cause, the pulse's edge (B-183, A11). The user's framing: hunt the high end's physical source; H / P is
+    no longer the frame.
 
 **Cheapest decisive tests now:**
 - Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).
-- Fetch Brown's IOA papers (the user: the URLs are in the passive-path handoff of 2026-12-09 night).
+- ~~Fetch Brown's IOA papers~~ (the user, 2026-12-10: the pages no longer exist).
 - Hear the chimneys on the deep reed (`passive/listen/`).
 - Score bands by the sound power, not the abeam point (the user's call).
 
