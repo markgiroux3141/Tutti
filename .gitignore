@@ -27,6 +27,7 @@ reports/**/*.png
 reports/**/*.log
 reports/**/logs/
 reports/**/*_signals.npz
+reports/**/*_audio.npz
 
 # OS / editors
 .DS_Store
