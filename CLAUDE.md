@@ -212,7 +212,27 @@ built there and imported; the instruments are maintained only here.
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above
   1.4 kHz is note-specific: D3 is +11..+21 dB over the players with every reed build. Next:
   docs/woodwind/BASSOON_PASSIVE_PATH_HANDOFF.md (is the fizz the reed's or the passive path's?).
-- **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
+- **Double bass** (`tutti/strings/bass/`, `config/strings/bass/`; branch `bass`, session 1
+  2026-12-09, docs/strings/BASS_PLAN.md): the violin's engine and the cello's player through
+  `bass.playing()`, its own package so the violin's and cello's caches stay put. Spirocore strings
+  (stiffness fitted to Iowa's plucks, losses from Iowa's octave-band decays), GBA08's body (2.0 dB
+  rms on its mobility), the radiation fitted to Iowa 2001 / 2012 and the Philharmonia bassist. The
+  open E's losses and the flat 18 mm hair are design (it double slips at Iowa's loss). A two-point
+  loss can make sigma0 negative (the free string grows): `bass.grids` refuses it. Four strings; the
+  C extension, the mute and the test pieces are next.
+  **The bowed tone (an outside opinion, 11 rounds by ear, 2026-12-09/10;
+  docs/fable/BASS_TONE_FABLE.md, reports/strings/bass/fable/README.md).** Nothing in it is a
+  default yet: every setting is patched at run time by `scripts/strings/fable_bass_*.py`. The
+  user's picks: the rosin's own grip, the bow's sound as a tick made by sliding, the hair carrying
+  waves (Q 2), the bow with inertia (`engine.Hand`, 0.6 kg in a hand of 300 N/m), no extra force
+  at the bow change, the left hand stopping an open string the bow has left, slurs, dynamics and
+  vibrato: `ode11_7` "we should adopt it" (2026-12-10). In the engine, Python and Rust, off unless asked for:
+  `engine.Bounce` (the second polarization under the bow), `engine.Hand`. Open: the low strings'
+  start (ours settles in ~15 periods of several slips a period, the bassist's from the first; no
+  bow gesture, damping or friction law fixes it: rounds 8-9), F#2 6 dB over its neighbours.
+  Next:
+  docs/strings/BASS_ARTICULATIONS_HANDOFF.md (the picks made defaults, then the articulations).
+- **Planned, nothing built:** viola (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
 
