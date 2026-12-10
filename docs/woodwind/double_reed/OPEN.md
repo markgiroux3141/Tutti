@@ -98,7 +98,8 @@ Row IDs point into the [LEDGER](LEDGER.md).
     bright: +14 dB at 2-4 kHz over the sphere), +5..+7 on E2 / G2, +14..+15 at 2-4 kHz on C3 / D3; every pp
     +3..+22 at 1.4-4 kHz; above 4 kHz +10..+42 everywhere. The excess rises steadily from ~1.4 kHz: one
     cause, the pulse's edge (B-183, A11). The user's framing: hunt the high end's physical source; H / P is
-    no longer the frame.
+    no longer the frame. The user's ear: the vowel matches (pp "oooo", ff "ahhhh", ours and TinySOL alike):
+    the formants are right, the slope above them is wrong.
 
 **Cheapest decisive tests now:**
 - Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).
