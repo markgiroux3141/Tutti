@@ -105,6 +105,8 @@ Row IDs point into the [LEDGER](LEDGER.md).
   - **B-193: not the shut time or extra closings.** The edges match Ishibashi's G2, the shut time is
     1.2-2 x his but alike on every note, and the 4-8 kHz excess doesn't track it; extra closings are octave
     regimes. Side lead: the 2-4 kHz excess at ff rises with the share of the period shut (C3 / D3).
+  - **B-194: not the wall loss.** Grothe's measured wall takes 1-2 dB off 4-8 kHz at ff and costs C3 ff
+    and every sealed pp.
 
 **Cheapest decisive tests now:**
 - Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).

@@ -4327,6 +4327,19 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [scripts/woodwind/bassoon_shut_time.py](../../../scripts/woodwind/bassoon_shut_time.py); [reports/woodwind/bassoon/corners/shut_time.json](../../../reports/woodwind/bassoon/corners/shut_time.json); B-023; B-161; B-192
 
+### B-194 Grothe's measured wall loss against the top: 1-2 dB, and it costs notes
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: our tube is far less lossy than a real one (B♭1's first peak Q 32 against Grothe Fig. 2.14's 8.5; `bassoon_reed.GROTHE_WALL`, off since it cost 10 whole notes on the lumped reed, B-016). B-155's closed-loop runs, read above 4 kHz for the first time (`scripts/woodwind/bassoon_path_top.py`, `passive/closed/path_top.json`), had it cutting the abeam radiated 4-8 kHz by 1-10 dB (A#1 -10.3, B1 -7.5, E2 -1.2, D3 -2.4, F3 -8.1) on the older deep reed. On today's reed it could take part of the top.
+- family: the passive path (wall loss)
+- depth: shell reed (substeps 2), played closed loop, radiated abeam
+- method: `bassoon_soft_seal.py listen --variants bare wall d150_f0.3 d150_f0.3_wall --out listen_wall` (`bassoon_b3.play(wall="grothe")`), C2 E2 G2 C3 D3 pp / ff; `bassoon_seal_vs_sphere.py --listen listen_wall ... --out wall_vs_sphere.json`.
+- result (ff minus TinySOL, 4-8 kHz, without -> with the wall): bare C2 +22.2 -> +20.6, E2 +25.9 -> +24.0, G2 +12.3 -> +9.8, C3 +17.3 -> +21.1 (unpitched: lost), D3 +17.2 -> +15.6; the seal C2 +19.8 -> +17.5, E2 +23.4 -> +21.9, G2 +14.6 -> +14.2, C3 +15.4 -> +14.3, D3 +14.5 -> +12.6. 1.4-4 kHz within ~1-2 dB. pp: the seal with the wall sounds no note on any of the five (squeaks, in-between); the bare reed with the wall loses C2 (octave) and C3 (twelfth).
+- verdict: falsified (as the top's lever): the measured wall takes 1-2 dB off the top at ff and costs C3 ff and every sealed pp. B-155's larger cuts were the older reed's closed loop (its mouthpiece brightened as its path darkened).
+- why: the excess (+12..+26 dB) is far beyond a wall loss's reach above 4 kHz.
+- retry only if: n/a
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_path_top.py](../../../scripts/woodwind/bassoon_path_top.py); [reports/woodwind/bassoon/passive/closed/path_top.json](../../../reports/woodwind/bassoon/passive/closed/path_top.json); [reports/woodwind/bassoon/sphere/wall_vs_sphere.json](../../../reports/woodwind/bassoon/sphere/wall_vs_sphere.json); B-016; B-155; B-192; B-193
+
 ---
 
 

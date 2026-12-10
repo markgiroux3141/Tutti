@@ -87,7 +87,12 @@ VARIANTS: dict[str, tuple[float, float, float | None]] = {
     "arealp3000": (0.0, 0.0, None),
     "film1": (0.0, 0.0, None),
     "film1_nosq": (0.0, 0.0, None),
+    "wall": (0.0, 0.0, None),
+    "d150_f0.3_wall": (150.0, 0.3, None),
 }
+# The tube's wall loss fitted to Grothe Fig. 2.14's measured impedance (bassoon_reed.GROTHE_WALL;
+# bassoon_b3.play's wall "grothe"), never scored above 4 kHz (B-155: 1.4-4 kHz only; B-194).
+PLAY: dict[str, dict] = {"wall": {"wall": "grothe"}, "d150_f0.3_wall": {"wall": "grothe"}}
 # The gap's viscous flow (the user, 2026-12-10: "Air has viscosity and would drag as it moved around
 # a corner, would this smooth anything out?"): `ShellReed.film_rows`, the first 4 element rows
 # from the tip (~4 mm) as a channel with Poiseuille's loss per strip behind a Bernoulli entry, at
@@ -277,7 +282,7 @@ def one(args: tuple) -> dict:
         return w
 
     def play(*a, **k):
-        got["r"] = orig_play(*a, **k)
+        got["r"] = orig_play(*a, **(k | PLAY.get(name, {})))
         return got["r"]
 
     if name in FILM:
