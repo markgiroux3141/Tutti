@@ -4291,6 +4291,23 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [scripts/woodwind/bassoon_seal_vs_sphere.py](../../../scripts/woodwind/bassoon_seal_vs_sphere.py); [reports/woodwind/bassoon/sphere/seal_vs_sphere.json](../../../reports/woodwind/bassoon/sphere/seal_vs_sphere.json); B-183; B-186; B-188; B-190
 
+### B-192 The slit's viscous drag against the top: no rounding at air's viscosity
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "Air has viscosity and would drag as it moved around a corner, would this smooth anything out?") The top is the jet's area edge (B-183); near closure the slit's flow turns viscous (Poiseuille, ~h^3, crossing Bernoulli's at ~0.1 mm over a ~4 mm channel at 3 kPa: estimate), a static law that could round the flow's last corner without a lag. The film (B-113) was judged only on the pp onset, never on the top above 4 kHz.
+- family: the flow law, film (FAMILIES 6)
+- depth: shell reed (substeps 2), played closed loop, radiated abeam
+- method: `bassoon_soft_seal.py listen --variants bare film1 film1_nosq --out listen_film`: `ShellReed.film_rows` 4 (~4 mm from the tip), air's viscosity, with and without the blades' squeeze (the flow law hooked by bassoon_human_loop); C2 E2 G2 C3 D3 pp / ff; `bassoon_seal_vs_sphere.py --listen listen_film ... --out film_vs_sphere.json` (the sustain's partials per band re < 500 Hz, minus TinySOL and the sphere).
+- result:
+  - bare re-rendered beside them: the same bands as B-191's to 0.1 dB (the hook doesn't touch the bare reed).
+  - **film1_nosq (the drag alone), ff minus TinySOL, 1.4-2 / 2-4 / 4-8 / 8-16 kHz, against bare**: C2 -1.6 / +0.9 / +21.9 / +13.3 (bare -1.3 / +0.8 / +22.2 / +13.9); E2 +5.7 / +7.0 / +24.5 / -4.2 (+5.9 / +6.9 / +25.9 / +15.9); G2 +2.8 / +2.8 / +10.4 / +8.1 (+2.1 / +5.7 / +12.3 / +10.2); C3 +2.6 / +16.2 / +17.4 / +12.2 (+2.7 / +15.8 / +17.3 / +11.7); D3 +8.8 / +16.9 / +16.8 / +15.2 (+7.9 / +16.8 / +17.2 / +16.0). Within ~1-3 dB below 8 kHz on every ff; 8-16 kHz -20 dB on E2 only. pp: C2 an octave, C3 lost (+69 dB, unpitched), D3 / G2 / E2 within ~3 dB of bare below 8 kHz.
+  - film1 (with the squeeze): unplayable (C2 ff, G2 ff, C3 ff, D3 ff "none", unpitched squeaks; E2 ff +65..+78 dB): the squeeze's coupling fails on the substepped reed, as B-113's exaggerated films did. Not read as physics.
+  - Why so little (C2 / E2 ff, the 27 x 15 profiles): the tip's centre spends 2-4 % of the period between 0 and 0.1 mm, where the drag rules, and the jet's flow there is already small; the pulse's shape is set by the blades' motion, not the law near shut.
+- verdict: falsified (as the top's lever): the slit's viscous drag at air's viscosity doesn't round the edge (ff within 1-3 dB below 8 kHz). The squeeze variant is a numerical failure on the substepped reed, untested.
+- why: the drag acts only in the last ~0.1 mm of the gap, a few % of the period at small flow.
+- retry only if: the squeeze's coupling is made stable with substeps (then its physical, x1, value; B-172 says its lag is small).
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_soft_seal.py](../../../scripts/woodwind/bassoon_soft_seal.py); [scripts/woodwind/bassoon_seal_vs_sphere.py](../../../scripts/woodwind/bassoon_seal_vs_sphere.py); [reports/woodwind/bassoon/sphere/film_vs_sphere.json](../../../reports/woodwind/bassoon/sphere/film_vs_sphere.json); B-041; B-113; B-172; B-173; B-183; B-191
+
 ---
 
 

@@ -100,6 +100,8 @@ Row IDs point into the [LEDGER](LEDGER.md).
     cause, the pulse's edge (B-183, A11). The user's framing: hunt the high end's physical source; H / P is
     no longer the frame. The user's ear: the vowel matches (pp "oooo", ff "ahhhh", ours and TinySOL alike):
     the formants are right, the slope above them is wrong.
+  - **B-192: not the slit's viscous drag.** At air's viscosity (no squeeze) the ff top moves 1-3 dB below
+    8 kHz: the drag rules only the last ~0.1 mm of the gap, a few % of the period.
 
 **Cheapest decisive tests now:**
 - Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).

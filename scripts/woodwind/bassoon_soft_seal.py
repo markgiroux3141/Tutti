@@ -85,6 +85,17 @@ VARIANTS: dict[str, tuple[float, float, float | None]] = {
     "arealp1500": (0.0, 0.0, None),
     "arealp2000": (0.0, 0.0, None),
     "arealp3000": (0.0, 0.0, None),
+    "film1": (0.0, 0.0, None),
+    "film1_nosq": (0.0, 0.0, None),
+}
+# The gap's viscous flow (the user, 2026-12-10: "Air has viscosity and would drag as it moved around
+# a corner, would this smooth anything out?"): `ShellReed.film_rows`, the first 4 element rows
+# from the tip (~4 mm) as a channel with Poiseuille's loss per strip behind a Bernoulli entry, at
+# air's viscosity (B-113, the same law, judged then only on the pp onset); with and without the
+# squeeze between the blades. The flow law is hooked into simulate by bassoon_human_loop.
+FILM: dict[str, dict] = {
+    "film1": {"film_rows": 4, "film_mu_x": 1.0},
+    "film1_nosq": {"film_rows": 4, "film_mu_x": 1.0, "film_squeeze": False},
 }
 # Attribution (hands of God, 2026-12-10): where does the flow's > 1.4 kHz come from? "kall": every
 # contact softened (the seam band's too: the sides' slap; the reed's static law moves with it);
@@ -269,11 +280,14 @@ def one(args: tuple) -> dict:
         got["r"] = orig_play(*a, **k)
         return got["r"]
 
+    if name in FILM:
+        import bassoon_human_loop  # noqa: F401 (hooks the film's flow law into simulate)
     sp.build = build
     b3.play = play
     t0 = time.perf_counter()
     try:
-        row = sp.one((note, dyn, False, tuple(dict(so.SEAM, tag=f"seal_{name}").items())))
+        var = dict(so.SEAM, tag=f"seal_{name}", **FILM.get(name, {}))
+        row = sp.one((note, dyn, False, tuple(var.items())))
     except Exception as exc:  # noqa: BLE001 (a silent run fails the analysis)
         return {"note": note, "dyn": dyn, "variant": name, "error": repr(exc)}
     finally:
@@ -354,7 +368,7 @@ def show(rows: list[dict]) -> None:
               f"      {tot} |              {dif}")  # fmt: skip
 
 
-def listen(notes: list[str], variants: list[str], jobs: int) -> None:
+def listen(notes: list[str], variants: list[str], jobs: int, sub: str = "listen") -> None:
     """Per note: ``<note>_matched.wav`` (each clip at -20 LUFS: per variant its pp then ff, then
     TinySOL's pp, ff) and ``<note>_levels.wav`` (per variant pp then ff at one gain: the dynamic
     range as played), screened by tutti.woodwind.describe."""
@@ -367,7 +381,7 @@ def listen(notes: list[str], variants: list[str], jobs: int) -> None:
     tasks = [(n, d, v, True) for n in notes for v in variants for d in DYNS]
     with ProcessPoolExecutor(max_workers=jobs) as ex:
         rows = list(ex.map(one, tasks))
-    out = OUT / "listen"
+    out = OUT / sub
     out.mkdir(parents=True, exist_ok=True)
     gap = np.zeros(int(1.5 * FS))  # 0.6 s ran the clips together (the user, 2026-12-10)
     label = {v: ("ours_bare" if v == "bare" else f"ours_seal_{v}") for v in variants}
@@ -427,6 +441,7 @@ def main() -> None:
     ap.add_argument("--dyns", nargs="+", default=list(DYNS))
     ap.add_argument("--variants", nargs="+", default=list(VARIANTS))
     ap.add_argument("--jobs", type=int, default=14)
+    ap.add_argument("--out", default="listen", help="listen: the folder under soft_seal/")
     a = ap.parse_args()
     path = OUT / "seal.json"
     old = json.loads(path.read_text(encoding="utf-8"))["rows"] if path.exists() else []
@@ -434,7 +449,7 @@ def main() -> None:
         show(old)
         return
     if a.cmd == "listen":
-        listen(a.notes, a.variants, a.jobs)
+        listen(a.notes, a.variants, a.jobs, a.out)
         return
     tasks = [(n, d, v) for v in a.variants for n in a.notes for d in a.dyns]
     t0 = time.perf_counter()
