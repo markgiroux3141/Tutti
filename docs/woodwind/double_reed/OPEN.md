@@ -102,6 +102,9 @@ Row IDs point into the [LEDGER](LEDGER.md).
     the formants are right, the slope above them is wrong.
   - **B-192: not the slit's viscous drag.** At air's viscosity (no squeeze) the ff top moves 1-3 dB below
     8 kHz: the drag rules only the last ~0.1 mm of the gap, a few % of the period.
+  - **B-193: not the shut time or extra closings.** The edges match Ishibashi's G2, the shut time is
+    1.2-2 x his but alike on every note, and the 4-8 kHz excess doesn't track it; extra closings are octave
+    regimes. Side lead: the 2-4 kHz excess at ff rises with the share of the period shut (C3 / D3).
 
 **Cheapest decisive tests now:**
 - Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).

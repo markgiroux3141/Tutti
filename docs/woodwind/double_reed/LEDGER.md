@@ -4308,6 +4308,25 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [scripts/woodwind/bassoon_soft_seal.py](../../../scripts/woodwind/bassoon_soft_seal.py); [scripts/woodwind/bassoon_seal_vs_sphere.py](../../../scripts/woodwind/bassoon_seal_vs_sphere.py); [reports/woodwind/bassoon/sphere/film_vs_sphere.json](../../../reports/woodwind/bassoon/sphere/film_vs_sphere.json); B-041; B-113; B-172; B-173; B-183; B-191
 
+### B-193 How long the reed stays shut, and how often it closes: not the top
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (after B-192; the user: "ya, let's do it") B-161 had the deep reed's G2 shut twice as long as Ishibashi's (w90 1.85 against 0.85 ms) and closing ~2.3 times a period (his once). A pulse open for less of the period carries more high harmonics; the extra closings add edges. Does either track the top's excess note by note?
+- family: the reed (source); measures
+- depth: analysis of saved traces (shell reed, bare, 27 x 15, substeps 2)
+- method: `scripts/woodwind/bassoon_shut_time.py`: the slit's area from bassoon_mesh.py's tip profiles (`mesh/profile_27x15_<note>_<dyn>.npz`, the last 0.6 s), `bassoon_corners.edges` (close, open, foot, w50, w90), closings a period, the share fully shut (S < 1 % of its 99th percentile); against the same bare reed's radiated excess over TinySOL (B-192's re-render) -> `reports/woodwind/bassoon/corners/shut_time.json`. Ishibashi measured G2 only (loud / soft: close 0.24-0.26 / 0.42-0.45, open 0.14-0.60 / 0.26, w50 1.47 / 1.29-1.34, w90 0.60-1.09 / 0.61-0.63 ms).
+- result (ff; close / open / w50 / w90 ms; w50 % of the period; closings a period; fully shut %; the excess 2-4 / 4-8 kHz):
+  - C2 0.39 / 0.17 / 1.80 / 1.24; 12 %; 1.02; 6.9 %; +0.8 / +22.2
+  - E2 0.27 / 0.19 / 1.81 / 1.35; 15 %; 0.99; 9.3 %; +6.9 / +25.9
+  - G2 0.41 / 0.16 / 1.84 / 1.27; 18 %; 1.96 (the bare G2 plays its octave); 14.5 %; +5.7 / +12.3
+  - C3 0.22 / 0.20 / 2.06 / 1.64; 27 %; 0.99; 18.3 %; +15.8 / +17.3
+  - D3 0.20 / 0.15 / 1.58 / 1.22; 23 %; 0.95; 14.7 %; +16.8 / +17.2
+  - pp: the extra closings (E2 1.42, G2 2.01, C3 1.99, D3 1.60) are the notes the screen calls octave / twelfth: a wrong regime, not a feature of a sounding note.
+- verdict: falsified (as the top's cause): the edges match Ishibashi's G2; the shut time is ~1.2-2 x his on G2 (w50 1.84 against 1.47, w90 1.27 against 0.60-1.09) but alike on every note (w50 1.6-2.1 ms); the 4-8 kHz excess doesn't track it (C2 / E2, the shortest share, are the worst). On whole notes the reed closes once a period. A side result: the 2-4 kHz excess at ff rises with the share shut (C2 12 % +0.8, C3 27 % +15.8): a near-constant shut time in ms is a larger share of a shorter period. Whether a real reed's shut time shortens up the range is unmeasured (Ishibashi: G2 only): a lead for C3 / D3's 2-4 kHz, not for the top above 4 kHz.
+- why: these measures resolve the motion at ~0.1 ms (1-3 kHz); the top above 4 kHz is finer than the edges' 10-90 % times.
+- retry only if: a measured reed's shut time on a higher note appears.
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_shut_time.py](../../../scripts/woodwind/bassoon_shut_time.py); [reports/woodwind/bassoon/corners/shut_time.json](../../../reports/woodwind/bassoon/corners/shut_time.json); B-023; B-161; B-192
+
 ---
 
 
