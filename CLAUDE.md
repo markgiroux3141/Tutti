@@ -227,7 +227,8 @@ built there and imported; the instruments are maintained only here.
   unresolved at 96 kHz: `ShellReed.substeps` 2 is the default since (LEDGER B-169, the user's call); the pp
   re-checked on it is unchanged (B-171: the crackle was not the pp's problem).
 - **Planned, nothing built:** viola / bass (docs/strings/BOWED_STRINGS_PLAN.md), the
-  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
+  trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the English horn
+  (docs/woodwind/ENGLISH_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
 
 ## Commands
