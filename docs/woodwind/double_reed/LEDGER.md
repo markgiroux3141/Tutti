@@ -4057,6 +4057,22 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [scripts/woodwind/bassoon_test_tubes.py](../../../scripts/woodwind/bassoon_test_tubes.py); [reports/woodwind/bassoon/test_tubes/test_tubes.json](../../../reports/woodwind/bassoon/test_tubes/test_tubes.json); B-115, B-126, B-171, B-174
 
+### B-176 The governor: a loss that grows with the swing at the openings (OPEN A9's onset)
+- date: 2026-12-09/10 (night)   instrument: bassoon
+- hypothesis: (the user: "Loss that grows with amplitude ... seems almost like a steam governor") Szwarcberg et al. 2024's vortex loss at the openings (p = rho C_nl v|v|) lowers the amplitude's slope at the threshold: the onset's condition 3. B-159 tested the holes' existing jet loss at ff only. The user's design: make it deliberately strong until the pp holds, then see what breath the ff needs ("It might be easier to just blow harder to reach a loud note than try to balance on a knife edge").
+- family: the passive path (holes, nonlinear); the onset
+- depth: shell reed on the tube (the onset rig of B-171)
+- method: `scripts/woodwind/bassoon_governor.py` (new): a patched copy of the deep reed's simulate (the engine's file untouched) with the open holes' jet loss x `hole` (`air.HOLE_LOSS` 1.0 is C_nl 0.5) and a vortex loss at the bell, C_nl `bell`, in series with the radiation's mass branch (semi-implicit). Smoke: x1 / 0 reproduces B-171 (C3 1.2 kPa: none, 0.84, -26.2 dB). Main's fingered A#1 / E2 / G2 / C3 at hole x 10 / 30 / 100 with bell C_nl 7 / 21 / 70, breath 0.8-5.0 kPa (12; 44 min); the test tubes (B-175) t0 / t25 C3 and t50 E2 with bell C_nl 0.7 / 7 / 70 (the narrow open end: the bell's governor bites at the measured value).
+- result (`governor/governor.json` keys smoke / strong / tubes; logs in governor/logs/):
+  - **The bell at the measured C_nl 0.7 changes nothing on main's C3** (its air leaves by the holes).
+  - **Strong on main: quieter, but the wrong register and no ff.** E2 x 100: a note at 0.67 pm, -31 dB (today ~-20) but still a jump (silent at 1.4, 0.67 at 1.6 kPa); C3 plays the twelfth or none at every strength, G2 the octave, E2 the twelfth from 2.1 kPa. From threshold to 5 kPa the level rises 3-8 dB only; C3 and G2 fall silent above 3 kPa. The holes end the note's standing wave, so their loss brakes the note's own resonance most.
+  - **On the tubes (the note first): still a jump.** t0 C3: silent -> 0.52 / 0.55 / 0.44 pm at C_nl 0.7 / 7 / 70 (the threshold 1.2 -> 1.4 -> 1.8 kPa); t25 C3 0.63 / 0.58 / 0.47; t50 E2 1.29 / 1.35 / 0.96 (slamming). The first swing trimmed by up to a quarter, never small. (All silent from 3.0-3.6 kPa: the pp lip's reed blown shut.)
+- verdict: falsified (as the pp's lever, at the openings, at any strength tried): on the bassoon it brakes the note most and caps the level; on note-first tubes it trims but doesn't grade the onset. The user's question answered: with a governor strong enough to quiet the note, more breath goes to other registers or silence, not to ff.
+- why: the jump survives because it is the deep reed's own (B-175, OPEN A10); a loss at the openings acts on the tube's modes, not on the reed's fold.
+- retry only if: OPEN A10 finds the deep reed's own jump and removes it (then a governor might shape a graded branch).
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_governor.py](../../../scripts/woodwind/bassoon_governor.py); [reports/woodwind/bassoon/governor/governor.json](../../../reports/woodwind/bassoon/governor/governor.json); B-149, B-159, B-175
+
 ---
 
 

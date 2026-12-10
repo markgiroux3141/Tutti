@@ -129,7 +129,9 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   strength) reorders the thresholds; a mouth would need 50-800 MPa s m^-3 at f (a human's 2-6). Test tubes
   (B-175): with the note's peak leading, the first swing shrinks (C3 1.22 -> 0.56 pm) and stops slamming, C3's
   tone grows as a human's, but the onset still jumps (OPEN A10). The governor (amplitude-dependent loss at the
-  openings, OPEN A9): running (B-176).
+  openings, B-176): no. Strong on the bassoon it quiets the note but flips it to the twelfth / octave and caps the
+  level (no ff); on note-first tubes it trims the first swing, the onset still jumps. A passive absorber bank at
+  2-6 f1 (B-177) reorders every note's thresholds on paper; played in time: running.
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg
