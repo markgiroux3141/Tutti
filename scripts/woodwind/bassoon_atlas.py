@@ -184,6 +184,91 @@ def report_ideal(rows: list[dict]) -> None:
                           + f" | {kind}")  # fmt: skip
 
 
+ABS_G = [1e-10, 3e-10, 1e-9, 3e-9, 1e-8, 3e-8, 1e-7]  # m^3 / (Pa s); 1 / the bore's peaks ~4-10e-9
+ABS_KINDS = ["hp1.3", "hp1.5", "rc1.5", "rc2.5", "rc4", "bank1", "bank2", "bank4", "bw1.5", "n2"]
+ABS_KINDS += ["n23"]
+
+
+def absorber_y(freqs: np.ndarray, f1: float, kind: str, g0: float) -> np.ndarray:
+    """A hand-of-God absorber across the tube's input (an admittance to the outside): 'hp<k>' a
+    4th-order high-pass leak above k f1 (x^4 / (1 + x^4), real); 'n2' a resonant absorber (a
+    series branch, Q 5) at 2 f1; 'n23' one at 2 f1 and one at 3 f1."""
+    f = np.maximum(np.asarray(freqs, float), 1e-3)
+    if kind.startswith("bw"):  # causal but NOT passive: Re < 0 near its corner (a source there)
+        from scipy import signal
+
+        b, a = signal.butter(4, 2 * np.pi * float(kind[2:]) * f1, "highpass", analog=True)
+        return g0 * signal.freqs(b, a, worN=2 * np.pi * f)[1]
+    if kind.startswith("rc"):  # passive, causal: a resistance in series with a volume, corner k f1
+        s_tau = 1j * f / (float(kind[2:]) * f1)
+        return g0 * s_tau / (1 + s_tau)
+    if kind.startswith("bank"):  # passive, causal: series R-L-C absorbers at 2..6 f1, quality Q
+        q = float(kind[4:])
+        return sum(g0 / (1 + 1j * q * (f / (k * f1) - k * f1 / f)) for k in range(2, 7))
+    if kind.startswith("hp"):
+        x4 = (f / (float(kind[2:]) * f1)) ** 4
+        return g0 * x4 / (1 + x4) + 0j
+    out = np.zeros(f.size, complex)
+    for k in {"n2": (2,), "n23": (2, 3)}[kind]:
+        fr = k * f1
+        out += g0 / (1 + 1j * 5.0 * (f / fr - fr / f))
+    return out
+
+
+def absorber_one(args: tuple) -> list[dict]:
+    """Each absorber on one note: the margins, and where the note goes first the branch's kind."""
+    note, with_branch = args
+    import bassoon_hb as hb
+
+    tb0 = hb.tube(note)
+    law = hb.law_of("grothe", tb0.reed)
+    resp = {"qs": None, "shell": hb.response(f"file:{SHELL_D}")}
+    rows = []
+    for kind in [None, *ABS_KINDS]:
+        for g0 in [0.0] if kind is None else ABS_G:
+            if kind is None:
+                tb = tb0
+            else:
+                y = 1 / tb0.z + absorber_y(tb0.freqs, tb0.f1, kind, g0)
+                tb = replace(tb0, z=1 / y)
+            # the note's own peak, as the absorber leaves it
+            k1 = int(np.searchsorted(tb.freqs, tb0.f1))
+            j0, j1 = max(k1 - 200, 1), k1 + 200
+            for name, d in resp.items():
+                z1 = float(np.abs(tb.z[j0:j1]).max() / 1e6)
+                row = {"note": note, "resp": name, "kind": kind, "g0": g0, "z1_mohm": z1}
+                row.update(margins(tb, law, d))
+                if with_branch and kind is not None and (row["margin_kpa"] or -1) > 0:
+                    try:
+                        row["branch"] = hb.summary(hb.branch(tb, law, d))
+                    except Exception as exc:  # noqa: BLE001 (a failed continuation is a result)
+                        row["branch"] = {"error": repr(exc)}
+                rows.append(row)
+    return rows
+
+
+def report_absorber(rows: list[dict]) -> None:
+    print("note  resp  kind   | margin kPa at G0 = 0 / " + " / ".join(f"{g:g}" for g in ABS_G)
+          + " | first G0 with the note first: |Z1| MOhm, kind")  # fmt: skip
+    for note in dict.fromkeys(r["note"] for r in rows):
+        for resp in ("qs", "shell"):
+            rs = [r for r in rows if r["note"] == note and r["resp"] == resp]
+            bare = next(r for r in rs if r["kind"] is None)
+            for kind in ABS_KINDS:
+                ks = sorted((r for r in rs if r["kind"] == kind), key=lambda r: r["g0"])
+                ms = [bare["margin_kpa"]] + [r["margin_kpa"] for r in ks]
+                first = next((r for r in ks if (r["margin_kpa"] or -1) > 0), None)
+                tail = ""
+                if first is not None:
+                    b = first.get("branch", {})
+                    bk = b.get("kind", b.get("error", "-"))
+                    z1, z0 = first["z1_mohm"], bare["z1_mohm"]
+                    tail = f"{first['g0']:g}: {z1:.0f} (bare {z0:.0f}), {bk}"
+                print(f"{note:4}  {resp:5} {kind:6} | "
+                      + " / ".join("  nan " if m is None else f"{m:+.3f}" for m in ms)
+                      + f" | {tail}")  # fmt: skip
+
+
 def report(rows: list[dict]) -> None:
     print(
         "note  resp   bare margin kPa | tracts with the note first / all "
@@ -207,7 +292,7 @@ def main() -> None:
     from tutti.woodwind import bassoon as bn
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["tract", "ideal", "report"])
+    ap.add_argument("cmd", choices=["tract", "ideal", "absorber", "report"])
     ap.add_argument("--notes", nargs="+", default=None)
     ap.add_argument("--jobs", type=int, default=12)
     ap.add_argument("--no-branch", action="store_true", help="ideal: the margins only")
@@ -221,8 +306,21 @@ def main() -> None:
             report(d["tract"])
         if "ideal" in d:
             report_ideal(d["ideal"])
+        if "absorber" in d:
+            report_absorber(d["absorber"])
         return
     t0 = time.perf_counter()
+    if a.cmd == "absorber":
+        notes = a.notes or list(bn.FIRST_REGISTER)
+        with ProcessPoolExecutor(max_workers=min(a.jobs, len(notes))) as ex:
+            tasks = [(n, not a.no_branch) for n in notes]
+            rows = [r for rs in ex.map(absorber_one, tasks) for r in rs]
+        d["absorber"] = [r for r in d.get("absorber", []) if r["note"] not in notes] + rows
+        report_absorber(rows)
+        print(f"[{time.perf_counter() - t0:.0f} s]")
+        OUT.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(d, indent=1, default=float), encoding="utf-8", newline="\n")
+        return
     if a.cmd == "ideal":
         notes = a.notes or IDEAL_NOTES
         with ProcessPoolExecutor(max_workers=min(a.jobs, len(notes))) as ex:

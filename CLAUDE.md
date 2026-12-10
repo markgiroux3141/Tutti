@@ -203,6 +203,9 @@ built there and imported; the instruments are maintained only here.
   the onset stays inverse everywhere. H5 not started (nothing holds the pp); the slit's viscous film was
   tried too (B-113: at real viscosity the onset still jumps; B-172: no lag below ~x1000 air's; B-173: a magic
   x1000 squeeze played keeps the onset inverse but darkens the source 10-13 dB above 2 kHz, unheard).
+  Combinations (2026-12-09/10, B-174-B-177): no vocal tract reorders the thresholds; test tubes with the
+  note's peak first, a strong amplitude governor at the openings, a passive absorber bank at 2-6 f1 (holds
+  the note, but strips the mids): the onset still jumps every time. The jump is the deep reed's own (OPEN A10).
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch). The full range Bb1-D5 is built (A3 up flat).
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above

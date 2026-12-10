@@ -232,6 +232,11 @@ quasi-static reed's branch is direct: something in the shell (the contacts, the 
 makes its onset subcritical. Cheap next: a finer breath step at t0 / t25's threshold (C3 1.0-1.2 kPa); the
 shell's static S(dp) near rest against Grothe's law (its curvature sets the branch's kind).
 
+**The mode order is not the way in (B-177, 2026-12-10).** A passive absorber bank at 2-6 f1 reorders every note
+on paper and, played, keeps the note against the octave, but the onset still jumps, and it takes the mids with it:
+the upper peaks that let the octave go first are the ones the note's harmonics 2-6 (the 0.5-1 kHz formant) sit on.
+A real bassoon keeps them, so this question (the reed's own jump) is the one left.
+
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 
 From [DOUBLE_REED_RECORD_HANDOFF.md](../DOUBLE_REED_RECORD_HANDOFF.md):

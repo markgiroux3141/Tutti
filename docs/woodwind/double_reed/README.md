@@ -131,7 +131,9 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   tone grows as a human's, but the onset still jumps (OPEN A10). The governor (amplitude-dependent loss at the
   openings, B-176): no. Strong on the bassoon it quiets the note but flips it to the twelfth / octave and caps the
   level (no ff); on note-first tubes it trims the first swing, the onset still jumps. A passive absorber bank at
-  2-6 f1 (B-177) reorders every note's thresholds on paper; played in time: running.
+  2-6 f1 (B-177) reorders every note's thresholds on paper and, played, holds the note against the octave and
+  starts 4-13 dB quieter, but still jumps, narrows the range to 2-7 dB, flattens, and strips the 0.5-1 kHz mids
+  while the top stays bright: the peaks that order the onset make the mids. Left: the reed's own jump (OPEN A10).
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg
