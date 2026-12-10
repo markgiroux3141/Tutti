@@ -142,7 +142,9 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   The same day (B-181-B-185): the soft seal holds the pp's note and level but not its tone; the top is the
   jet's area edge (a low-pass of the area removes most of it, as a loop lag that detunes); the pumped flow
   cancels part of it; contact softness, a finer mesh and a lopsided blade don't round the edge. A real oboe
-  reed's stroboscopic frames (X-204) show a twisted, lopsided, non-self-similar opening.
+  reed's stroboscopic frames (X-204) show a twisted, lopsided, non-self-similar opening. A twisted pair
+(B-187) cancels in the slit. The excess is mostly 4-24 kHz (B-186: harmonic at ff, the leak's noise at
+the seal's pp); band files await the ear.
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg

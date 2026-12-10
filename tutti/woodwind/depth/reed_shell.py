@@ -142,6 +142,9 @@ class Blade:
     # the band's profile: z = seam_slope seam_m (d / seam_m)^seam_power at d from the rail (1: a
     # straight V; 2: tangent to the mid-plane at the rail, the contact spreading continuously)
     seam_power: float = 1.0
+    # the thickness field read at -y (the other blade of a twisted pair: Ewell's columns read from
+    # each blade's own outside, so the two blades are thick on opposite sides; ``unequal_pair``)
+    mirror: bool = False
 
     @cached_property
     def ewell(self) -> dict:
@@ -168,6 +171,7 @@ class Blade:
         if self.thick_const_m > 0:
             return np.full(x.size, self.thick_const_m)
         e = self.ewell
+        y = -np.asarray(y, float) if self.mirror else y
         eta = np.clip(np.atleast_1d(np.asarray(y, float)) / self.half_width(x), -1, 1)
         cols = np.array([np.interp(x, e["x_m"], e["thick_m"][:, c]) for c in range(5)])
         out = np.array([np.interp(eta[i], EWELL_COL_ETA, cols[:, i]) for i in range(x.size)])
@@ -740,10 +744,16 @@ class Pair:
     lips, each on one blade: a lip's load f on the lower blade is f / 2 in each part (on the upper
     blade, -f / 2 in the antisymmetric one), and it feels w_sym + side w_anti. Both parts linear
     (the large-deflection terms change the lip's curves by ~1 %, reports/woodwind/bassoon/
-    deep_reed/README.md)."""
+    deep_reed/README.md).
+
+    Unequal blades (``unequal_pair``: the lower blade L, the upper U, the same mesh): in Pair's
+    half energy the parts carry (K_L + K_U) / 2 each and couple through ``k_sa`` = (K_L - K_U) / 2
+    (the masses alike, ``m_sa``); None: equal blades, uncoupled."""
 
     sym: Shell
     anti: Shell
+    k_sa: sp.spmatrix | None = None
+    m_sa: sp.spmatrix | None = None
 
     def solve(
         self,
@@ -774,6 +784,9 @@ class Pair:
         act = np.zeros(s.nv, bool) if state is None else state["act"].copy()
         act &= freev
 
+        if large and self.k_sa is not None:
+            raise ValueError("large deflection with unequal blades: not built")
+
         def terms(ds, da):
             if large:
                 g_l, t_l = s.internal(ds + da)
@@ -782,12 +795,19 @@ class Pair:
                 ra = 0.5 * (g_l - g_u)
                 kss = kaa = 0.5 * (t_l + t_u)
                 ksa = 0.5 * (t_l - t_u)
+            elif self.k_sa is not None:
+                rs = s.K @ ds + self.k_sa @ da - f_sym
+                ra = a.K @ da + self.k_sa @ ds
+                kss, kaa, ksa = s.K, a.K, self.k_sa
             else:
                 rs = s.K @ ds - f_sym
                 ra = a.K @ da
                 kss, kaa, ksa = s.K, a.K, sp.csr_matrix((n, n))
             forces, areas = [], []
             for lip, z in lips:
+                if lip.side < 0 and self.k_sa is not None:
+                    # the lips feel the sym shell's outer face, the lower blade's
+                    raise ValueError("a lip on the upper blade of unequal blades: not built")
                 fl, kl, force, area = s.lip_terms(lip, z, ds + lip.side * da)
                 rs = rs - 0.5 * fl
                 ra = ra - 0.5 * lip.side * fl
@@ -841,3 +861,23 @@ class Pair:
                 }
             act = new
         raise RuntimeError("the contact did not settle")
+
+
+def unequal_pair(lower: Blade, upper: Blade, nx: int, ny: int, **anti_kw) -> Pair:
+    """Two different blades on the same mesh (a twisted pair: ``upper`` and the same blade with
+    ``mirror``). Both parts carry the blades' mean stiffness and mass and couple through half their
+    difference (Pair's docstring); the slit's contact, the pressure load, the area and the swept
+    volume stay the sym part's (they see w_L + w_U only). The lips feel the lower blade's outer
+    face. ``anti_kw``: the anti shell's boundary (``rails_tie``)."""
+    sym = Shell(lower, nx, ny)
+    anti = Shell(lower, nx, ny, anti=True, **anti_kw)
+    up = Shell(upper, nx, ny)
+    if not (np.array_equal(sym.pts, up.pts) and np.array_equal(sym.tris, up.tris)):
+        raise ValueError("the blades' meshes differ")
+    k_l, m_l, b_l = sym.K, sym.M, sym.K_bend
+    for sh in (sym, anti):
+        sh.K = 0.5 * (k_l + up.K)
+        sh.M = 0.5 * (m_l + up.M)
+        sh.K_bend = 0.5 * (b_l + up.K_bend)
+        sh._constraints()
+    return Pair(sym, anti, k_sa=0.5 * (k_l - up.K), m_sa=0.5 * (m_l - up.M))

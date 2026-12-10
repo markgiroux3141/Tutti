@@ -211,7 +211,9 @@ built there and imported; the instruments are maintained only here.
   (B-181-B-185): a leaky seal holds the pp's note and level but not its tone; the top is the jet's area edge
   (a low-pass of the area removes most of it, as a lag that detunes); the pumped flow cancels part of it;
   contact softness, a 27 x 31 mesh and a lopsided blade don't round the edge. A real oboe reed's frames
-  (X-204) open twisted and lopsided. Open (OPEN A11): what rounds the edge without a lag (a twisted pair?).
+  (X-204) open twisted and lopsided. A twisted pair (`reed_shell.unequal_pair`, B-187) cancels in the slit. The excess vs TinySOL is
+  mostly 4-24 kHz (B-186; band files in reports/woodwind/bassoon/soft_seal/listen/bands/ await the ear).
+  Open (OPEN A11): what rounds the edge without a lag.
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch). The full range Bb1-D5 is built (A3 up flat).
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above

@@ -118,7 +118,9 @@ class ShellReed:
         fp_s = s.pressure_load(weight)
         self.rest = self.pair.solve(np.zeros(n), self.lips)
         ds0, da0 = self.rest["ds"], self.rest["da"]
-        kss, kaa, ksa = s.K, a.K, sp.csr_matrix((n, n))
+        k_sa, m_sa = self.pair.k_sa, self.pair.m_sa  # unequal blades (reed_shell.unequal_pair)
+        kss, kaa = s.K, a.K
+        ksa = sp.csr_matrix((n, n)) if k_sa is None else k_sa
         g = s._w_gp
         lip_rows, lip_c0, lip_k = [], [], []
         for lip, z in self.lips:
@@ -136,7 +138,10 @@ class ShellReed:
             lip_k.append(lip.k_pa_m * g["wt"][on])
         keep = np.concatenate([s.free, n + a.free])
         kc = sp.bmat([[kss, ksa], [ksa, kaa]]).tocsr()[keep][:, keep].tocsc()
-        mc = sp.block_diag([s.M, a.M]).tocsr()[keep][:, keep].tocsc()
+        if m_sa is None:
+            mc = sp.block_diag([s.M, a.M]).tocsr()[keep][:, keep].tocsc()
+        else:
+            mc = sp.bmat([[s.M, m_sa], [m_sa, a.M]]).tocsr()[keep][:, keep].tocsc()
         nk = keep.size
         fp = np.zeros(2 * n)
         fp[:n] = fp_s
@@ -160,7 +165,10 @@ class ShellReed:
             fl_rest = np.zeros(n)
             for lip, z in self.lips:
                 fl_rest += 0.5 * s.lip_terms(lip, z, ds0 + lip.side * da0)[0]
-            react = (s.K @ ds0 - fl_rest)[: s.nv]
+            react = s.K @ ds0 - fl_rest
+            if k_sa is not None:
+                react = react + k_sa @ da0
+            react = react[: s.nv]
             act0 = self.rest["act"]
             lam0 = np.where(act0[cv], np.maximum(react[cv], 0.0), 0.0)
         self.c_vert = cv

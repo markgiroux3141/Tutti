@@ -4210,6 +4210,32 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [reports/woodwind/bassoon/asym/asym.json](../../../reports/woodwind/bassoon/asym/asym.json); [scripts/woodwind/bassoon_asym.py](../../../scripts/woodwind/bassoon_asym.py); X-204; B-183; B-184
 
+### B-186 Where the top is: the bands that differ, split for the ear
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user, after hearing the soft seal: "I just want to make sure when we're diagnosing this "top end issues", it's in the band that matters ... can you maybe try to isolate this top end range so I can listen to it") the excess the B-18x runs chase (> ~1.4-2 kHz) is where ours and TinySOL actually differ, and it is the same thing at pp and ff.
+- family: the passive path (radiation); reed closing (the area's edge); measures
+- depth: analysis of renders (no new physics)
+- method: `scripts/woodwind/bassoon_band_listen.py` on the soft seal's matched listening files (B-181: bare pp / ff, seal d150_f0.3 pp / ff, TinySOL pp / ff, each at -20 LUFS): six bands (0-0.5, 0.5-1, 1-2, 2-4, 4-8, 8-24 kHz; FFT masks with 1/6-octave raised-cosine edges summing to one), each band's share of its clip's power; a harmonic share per band (the power within the note's partials vs all). For the ear, in `reports/woodwind/bassoon/soft_seal/listen/bands/` (C2 E2 G2 C3): `<note>_bands.wav` (each band alone, ours vs TinySOL, at its level inside the note), `_below2k.wav` (all above 2 kHz removed), `_topswap.wav` (ours with its top > 1.4 kHz set to TinySOL's share); the band shares in its README.txt.
+- result: each band's share, ours minus TinySOL, over the four notes: ff 1-2 kHz -3..+7 dB, 2-4 kHz +3..+13, 4-8 kHz +18..+31, 8-24 kHz +20..+29; the seal's pp 1-2 kHz +6..+14, 2-4 kHz +9..+30, 4-8 kHz +26..+44, 8-24 kHz +27..+48. Below 1 kHz within ~3 dB everywhere (C3 pp's 0-500 Hz excepted). The ff top above 4 kHz is harmonic (97-100 % of the 4-8 kHz band in the partials): the reed's pulse, the area's edge of B-183. The seal's pp top is noise (24-55 % harmonic, the measure's floor ~24 %), C3's from 1 kHz: crackle from the leak whose area follows the contact's force (B-181), the user's "rough".
+- verdict: verified as a diagnosis (the band that differs most is 4-24 kHz, 20-45 dB over TinySOL; at ff 1-4 kHz differs far less, -3..+13). Two problems at pp with the seal: the edge's harmonics and the leak's crackle. The ear's verdict on the band files is pending.
+- why: TinySOL's spectrum falls 20-30 dB more steeply above 4 kHz than ours at both dynamics; ours keeps the sharp closing's harmonics to 24 kHz.
+- retry only if: the user hears the excess elsewhere (the band files decide which band is "the top").
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_band_listen.py](../../../scripts/woodwind/bassoon_band_listen.py); [reports/woodwind/bassoon/soft_seal/listen/bands/README.txt](../../../reports/woodwind/bassoon/soft_seal/listen/bands/README.txt); B-181; B-183
+
+### B-187 The twisted pair: the slit sees only the blades' mean, so the twist cancels
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "we can try the twisted pair for completeness"; B-185's retry) the two blades thick on opposite sides (Ewell's columns read from each blade's own outside; the oboe frames' S, X-204) couple the slit to the assembly's bending, so the slit's closing leans across the width as the reed swings and rounds the area's edge without a loop lag.
+- family: reed closing, contact, seam, slit geometry; stiffness, material, cane, scrape
+- depth: shell (deep) reed
+- method: unequal blades built into the shell: `Blade.mirror` (the field read at -y) and `reed_shell.unequal_pair(lower, upper, ...)`: both parts carry the blades' mean K and M and couple through `Pair.k_sa` / `m_sa` = half their difference (Pair's half energy), in `Pair.solve` and `ShellReed._build`; None (equal blades) is today's code path. Tests: equal blades through `unequal_pair` give today's rest and modes exactly; the pair's half energy is the two blades' own (K and M, rel 1e-10). `scripts/woodwind/bassoon_twist.py run` (C2 E2 G2 C3 D3 pp / ff, 20 runs, 506 s) -> `reports/woodwind/bassoon/twist/twist.json`; the upper blade today's field with its odd part x 1 (t1) or x 2.5 (t2.5), the lower the same mirrored; controls B-185's s0 / s1 / s2.5. At rest the coupling is weak: the low modes move 1-25 Hz, the 5th mode's anti share 0 -> 0.34 (t1) / 0.64 (t2.5).
+- result: no zipper: the tip's first touch re the centre's closing is left-right symmetric as s0's (E2 pp t2.5 +0.03 .. +0.06 ms; s2.5 -0.06 .. +0.14), because the slit's gap is w_L + w_U and the blades' odd parts cancel in it; only the coupled anti motion could break that, and it barely does. The flow's bands at ff within ~1 dB of s0; radiated > 2 kHz re TinySOL s0 / t1 / t2.5: C2 ff +5.5 / +3.9 / +3.9, E2 ff +13.9 / +12.7 / +13.4, E2 pp +28.0 / +27.9 / +27.2. Whole notes pp s0 2 / 5, t1 2 / 5, t2.5 3 / 5 (the third D3 at -104 c); ff 4 / 5 all (G2 the octave).
+- verdict: falsified (the twist is invisible to the slit). The oboe frames' tilted centre line (X-204) is the assembly's twist, the anti part, which moves both lips together and leaves the gap, and so the flow, as it was.
+- why: the flow sees the slit's height, the blades' sum; a twisted pair's lopsidedness is antisymmetric between the blades and drops out of the sum to first order.
+- retry only if: a lopsided pair that is lopsided the same way (B-185, the zipper) together with a slower closing at ff; or a slit whose height itself is lopsided at rest (a reed scraped unevenly across the tip).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/twist/twist.json](../../../reports/woodwind/bassoon/twist/twist.json); [scripts/woodwind/bassoon_twist.py](../../../scripts/woodwind/bassoon_twist.py); [tutti/woodwind/depth/reed_shell.py](../../../tutti/woodwind/depth/reed_shell.py) (`unequal_pair`); B-185; X-204
+
 ---
 
 

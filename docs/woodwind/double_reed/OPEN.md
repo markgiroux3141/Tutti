@@ -265,8 +265,12 @@ anti-phased and cancels part of it (without it every note is 5-10 dB brighter); 
 at 27 x 15 and 27 x 31 alike (B-184). A lopsided blade zips the slit shut (0.2-0.4 ms at pp) but at ff
 too fast to matter (1.5-3 dB at 2.5 x Ewell's mean lopsidedness, B-185). A real oboe reed seen vibrating
 (X-204, no lips) is twisted and opens lopsided, and its near-shut slit spans much of the width, not a
-scaled lens. **Open:** what rounds the area's edge without a lag: a twisted pair (unequal blades,
-Ewell's mirrored reading), the reed's own closing mechanics at ff.
+scaled lens. The twisted pair (B-187, unequal blades in the solver) doesn't zip: the slit is the
+blades' sum and the twist cancels in it (the frames' tilt is the assembly's twist, which leaves the
+gap). Where the excess sits (B-186): 4-24 kHz, 20-45 dB over TinySOL, harmonic at ff (the edge),
+noise at the seal's pp (the leak's crackle); 1-4 kHz is within -3..+13 dB at ff. The user's ear on
+the band files decides which band is "the top". **Open:** what rounds the area's edge without a
+lag; the reed's own closing mechanics at ff.
 
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 
