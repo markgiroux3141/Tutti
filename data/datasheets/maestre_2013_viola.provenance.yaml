@@ -1,0 +1,32 @@
+device: "one 'decent quality' viola of McGill's (no maker, size or strings given), at the bridge: strings
+  damped with rubber bands, held vertically by the neck, the body's bottom on foam"
+curve: "Fig. 7: the 2 x 2 bridge driving-point admittance, top to bottom |Yhh|, arg Yhh, |Yvv|, arg Yvv,
+  |Yhv|, arg Yhv (h: horizontal, the bowing direction; v: vertical; at the bridge's edge), the
+  measurement dashed (columns in maestre_2013_viola_measured.csv) and the authors' passive modal fit
+  solid (M = 22, f_min 8 Hz, f_max 1300 Hz for the frequency / bandwidth stage; ..._model.csv)"
+document: "E. Maestre, G. P. Scavone, J. O. Smith III, 'Digital modeling of bridge driving-point
+  admittances from measurements on violin-family instruments', Proc. Stockholm Music Acoustics
+  Conference (SMAC) 2013, pp. 101-108 (CC BY 3.0)"
+date: 2013
+figure: "Fig. 7, p. 7 (the method: Fig. 2-4, a PCB 086E80 impact hammer and a Polytec LDV-100, 22.05
+  kHz, several hits averaged and the most coherent set kept; coherence in Fig. 4)"
+scan_source: "../Tutti Physics Based Instruments/cache/sources/bowed_strings/viola/maestre_scavone_smith_2013_bridge_admittance_violin_family.pdf
+  (web: https://mtg.upf.edu/system/files/publications/smac_adm_2013_v3.pdf)"
+digitized_with: "scripts/strings/digitize_maestre_2013.py: vector paths (dashed = measured, solid =
+  model), each panel mapped by its own decade ticks (x) and labelled left ticks (y); every path
+  sampled along its segments and Bezier pieces at 0.05 pt; a 1/48-octave grid 20 Hz-10 kHz, |Y|
+  averaged in log amplitude per cell"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-10
+units: "the figure's 'dB' read as dB re 1 m/s/N: Maestre's cello (Fig. 8, measured the same way) sits a
+  median +2.2 / +3.0 dB from Wofford 2018's two measured cellos in third-octave bands 100 Hz-1.5 kHz,
+  where those two real cellos differ by -3..+3 dB; above 2 kHz Maestre reads +5-8 dB higher (his laser at
+  the bridge's corner, Wofford's accelerometers on its side) (scripts/strings/viola_maestre_check.py)"
+estimated_error: "the ticks fit their lines to < 0.05 pt (0.002 decade, 0.05 dB); the grid's averaging
+  smooths features narrower than 1/48 octave (Qs above ~35 are not resolved); phases are the plotted
+  ones (wrapped to +-pi)"
+caveats: "peaks below ~100 Hz are the holding rig (the paper says so), not the viola; one instrument"
+files: [maestre_2013_viola_measured.csv, maestre_2013_viola_model.csv, maestre_2013_viola.png]
+notes: "The viola's body replica is fitted to |Yhh| (docs/strings/VIOLA_PLAN.md VA2). Peaks read off it
+  (-3 dB Q, grid-limited): 247 Hz Q ~10 (A0), 359 Hz Q ~14 (A1 / B1-, the wolf candidate F4), 453 Hz
+  Q ~8.5 (B1+), then 772, 918, 1061, 1243, 1458 Hz; the bridge hill ~2.1 kHz"

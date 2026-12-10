@@ -1,0 +1,107 @@
+{
+ "source": "design: tuned by the bow (scripts/strings/viola_tuning.py): each open string bowed at mf (vel 0.5, seed 1, no wander or vibrato) until its Helmholtz period is at pitch, as a violist tunes",
+ "tension_factor": [
+  1.00417,
+  1.00531,
+  1.00644,
+  1.01338
+ ],
+ "bowed_cents": [
+  0.0,
+  0.01,
+  -0.01,
+  0.04
+ ],
+ "free_cents": [
+  3.61,
+  4.57,
+  5.55,
+  11.02
+ ],
+ "rounds": [
+  {
+   "round": 0,
+   "factors": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "bowed_cents": [
+    -3.59,
+    -4.67,
+    -5.68,
+    -11.9
+   ],
+   "free_cents": [
+    0.02,
+    0.01,
+    0.04,
+    -0.3
+   ]
+  },
+  {
+   "round": 1,
+   "factors": [
+    1.00416,
+    1.00541,
+    1.00658,
+    1.01385
+   ],
+   "bowed_cents": [
+    -0.02,
+    0.09,
+    0.11,
+    0.42
+   ],
+   "free_cents": [
+    3.6,
+    4.66,
+    5.67,
+    11.41
+   ]
+  },
+  {
+   "round": 2,
+   "factors": [
+    1.00418,
+    1.00531,
+    1.00645,
+    1.01336
+   ],
+   "bowed_cents": [
+    0.0,
+    0.01,
+    0.01,
+    -0.02
+   ],
+   "free_cents": [
+    3.61,
+    4.58,
+    5.56,
+    11.0
+   ]
+  },
+  {
+   "round": 3,
+   "factors": [
+    1.00417,
+    1.00531,
+    1.00644,
+    1.01338
+   ],
+   "bowed_cents": [
+    0.0,
+    0.01,
+    -0.01,
+    0.04
+   ],
+   "free_cents": [
+    3.61,
+    4.57,
+    5.55,
+    11.02
+   ]
+  }
+ ]
+}

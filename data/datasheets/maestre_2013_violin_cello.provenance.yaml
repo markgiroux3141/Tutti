@@ -1,0 +1,18 @@
+device: "one violin (Fig. 6) and one cello (Fig. 8) of McGill's, measured as the viola (see
+  maestre_2013_viola.provenance.yaml): strings damped, held by the neck, at the bridge's edge"
+curve: "Figs. 6 and 8: the 2 x 2 bridge admittance (|Yhh|, arg Yhh, |Yvv|, arg Yvv, |Yhv|, arg Yhv),
+  measured dashed, the authors' passive modal fit solid (cello: M = 27, f_max 900 Hz)"
+document: "E. Maestre, G. P. Scavone, J. O. Smith III, SMAC 2013, pp. 101-108 (CC BY 3.0)"
+date: 2013
+figure: "Fig. 6, p. 6 (violin); Fig. 8, p. 7 (cello)"
+scan_source: "../Tutti Physics Based Instruments/cache/sources/bowed_strings/viola/maestre_scavone_smith_2013_bridge_admittance_violin_family.pdf"
+digitized_with: "scripts/strings/digitize_maestre_2013.py (as the viola's)"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-10
+estimated_error: "as the viola's"
+files: [maestre_2013_violin_measured.csv, maestre_2013_violin_model.csv, maestre_2013_violin.png,
+  maestre_2013_cello_measured.csv, maestre_2013_cello_model.csv, maestre_2013_cello.png]
+notes: "Digitized for the viola's checks: the cello against Wofford 2018's two measured cellos fixes
+  the figures' units (scripts/strings/viola_maestre_check.py); the violin, viola and cello measured by
+  one rig place the viola between them (+3.2 dB over the cello, the violin +7.2, medians of
+  third-octave |Yhh|^2 100 Hz-5 kHz)"

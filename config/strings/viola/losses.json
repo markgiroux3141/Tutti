@@ -1,0 +1,29 @@
+{
+ "source": "design: fitted to both Iowa MIS violas' open plucks per partial (pp / mf / ff), each partial's decay less the bridge's predicted loss, the scheme's sigma0 + sigma1 xi by least squares (scripts/strings/viola_string_loss.py); replaces Percival 2013's r1 / r10 points, ~2 x too lossy above 1 kHz against Iowa",
+ "t60_points": [
+  [
+   130.8127826502993,
+   14.45202430850935,
+   2000.0,
+   0.26653335202816136
+  ],
+  [
+   195.99771799087463,
+   19.620082881515454,
+   2000.0,
+   1.1087236397084546
+  ],
+  [
+   293.6647679174076,
+   2.4890176156101527,
+   2000.0,
+   1.3595087150853662
+  ],
+  [
+   440.0,
+   4.101069699090769,
+   2000.0,
+   3.5089480586049744
+  ]
+ ]
+}
