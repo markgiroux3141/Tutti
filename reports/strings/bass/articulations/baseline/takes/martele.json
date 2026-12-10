@@ -1,0 +1,260 @@
+{
+ "take": "take",
+ "seconds": 6.491,
+ "playback": "0 dBFS = 2.0 Pa peak at 1 m (fixed for every take)",
+ "spl_db_rms": 73.77843952767151,
+ "spl_db_peak": 87.07761579185991,
+ "spl_db_0p4s_max": 77.9858713751994,
+ "spl_db_0p4s_median": 73.19407122076524,
+ "peak_dbfs_dry": -12.922384208140091,
+ "peak_dbfs_plate": -12.903916199627218,
+ "bars": [
+  1,
+  99
+ ],
+ "tempo_bpm": 147.42014742014743,
+ "seed": 7,
+ "helmholtz_share": 0.4166666666666667,
+ "settled_90ms_share": 0.5,
+ "settled_10ms_share": 0.0,
+ "finger_k_n_m": 114999.99999999999,
+ "instrument": "bass",
+ "rubato": 0.0,
+ "swell_vel": 0.0,
+ "bow_change_dip_db": [
+  -20.45,
+  -4.07,
+  -14.71,
+  -18.72,
+  -13.2,
+  -14.29,
+  -20.36,
+  -16.29,
+  -12.06,
+  -15.27,
+  -15.21
+ ],
+ "tremolo": [],
+ "trills": [],
+ "vibrato_rules": {
+  "style": "urmp_cellists",
+  "depth": 1.0,
+  "level_c": 14.137372402503916,
+  "stopped_open": []
+ },
+ "fingering": null,
+ "bow_dirs": null,
+ "divided_slurs": [],
+ "slides_started": {},
+ "slides": [],
+ "slide_marks": {},
+ "notes": [
+  {
+   "bar": 1,
+   "beat": 0.0,
+   "midi": 28,
+   "string": "E",
+   "finger": 0,
+   "stroke": 0,
+   "motion": "multiple",
+   "settle_s": NaN
+  },
+  {
+   "bar": 1,
+   "beat": 1.0,
+   "midi": 30,
+   "string": "E",
+   "finger": 1,
+   "stroke": 1,
+   "motion": "multiple",
+   "settle_s": NaN
+  },
+  {
+   "bar": 1,
+   "beat": 2.0,
+   "midi": 32,
+   "string": "E",
+   "finger": 4,
+   "stroke": 2,
+   "motion": "multiple",
+   "settle_s": NaN
+  },
+  {
+   "bar": 1,
+   "beat": 3.0,
+   "midi": 33,
+   "string": "A",
+   "finger": 0,
+   "stroke": 3,
+   "motion": "multiple",
+   "settle_s": NaN
+  },
+  {
+   "bar": 2,
+   "beat": 0.0,
+   "midi": 35,
+   "string": "A",
+   "finger": 1,
+   "stroke": 4,
+   "motion": "multiple",
+   "settle_s": NaN
+  },
+  {
+   "bar": 2,
+   "beat": 1.0,
+   "midi": 37,
+   "string": "A",
+   "finger": 4,
+   "stroke": 5,
+   "motion": "raucous",
+   "settle_s": 0.1
+  },
+  {
+   "bar": 2,
+   "beat": 2.0,
+   "midi": 38,
+   "string": "D",
+   "finger": 0,
+   "stroke": 6,
+   "motion": "helmholtz",
+   "settle_s": 0.06
+  },
+  {
+   "bar": 2,
+   "beat": 3.0,
+   "midi": 40,
+   "string": "D",
+   "finger": 1,
+   "stroke": 7,
+   "motion": "helmholtz",
+   "settle_s": 0.05
+  },
+  {
+   "bar": 3,
+   "beat": 0.0,
+   "midi": 42,
+   "string": "D",
+   "finger": 4,
+   "stroke": 8,
+   "motion": "multiple",
+   "settle_s": 0.07
+  },
+  {
+   "bar": 3,
+   "beat": 1.0,
+   "midi": 43,
+   "string": "G",
+   "finger": 0,
+   "stroke": 9,
+   "motion": "helmholtz",
+   "settle_s": 0.02
+  },
+  {
+   "bar": 3,
+   "beat": 2.0,
+   "midi": 45,
+   "string": "G",
+   "finger": 1,
+   "stroke": 10,
+   "motion": "helmholtz",
+   "settle_s": 0.07
+  },
+  {
+   "bar": 3,
+   "beat": 3.0,
+   "midi": 47,
+   "string": "G",
+   "finger": 4,
+   "stroke": 11,
+   "motion": "helmholtz",
+   "settle_s": 0.09
+  }
+ ],
+ "note_times": [
+  {
+   "t": 0.4,
+   "end": 0.8069999999999999,
+   "midi": 28,
+   "bar": 1,
+   "string": "E"
+  },
+  {
+   "t": 0.8069999999999999,
+   "end": 1.214,
+   "midi": 30,
+   "bar": 1,
+   "string": "E"
+  },
+  {
+   "t": 1.214,
+   "end": 1.621,
+   "midi": 32,
+   "bar": 1,
+   "string": "E"
+  },
+  {
+   "t": 1.621,
+   "end": 2.028,
+   "midi": 33,
+   "bar": 1,
+   "string": "A"
+  },
+  {
+   "t": 2.028,
+   "end": 2.435,
+   "midi": 35,
+   "bar": 2,
+   "string": "A"
+  },
+  {
+   "t": 2.435,
+   "end": 2.842,
+   "midi": 37,
+   "bar": 2,
+   "string": "A"
+  },
+  {
+   "t": 2.842,
+   "end": 3.249,
+   "midi": 38,
+   "bar": 2,
+   "string": "D"
+  },
+  {
+   "t": 3.249,
+   "end": 3.656,
+   "midi": 40,
+   "bar": 2,
+   "string": "D"
+  },
+  {
+   "t": 3.656,
+   "end": 4.063,
+   "midi": 42,
+   "bar": 3,
+   "string": "D"
+  },
+  {
+   "t": 4.063,
+   "end": 4.47,
+   "midi": 43,
+   "bar": 3,
+   "string": "G"
+  },
+  {
+   "t": 4.47,
+   "end": 4.877,
+   "midi": 45,
+   "bar": 3,
+   "string": "G"
+  },
+  {
+   "t": 4.877,
+   "end": 5.691,
+   "midi": 47,
+   "bar": 3,
+   "string": "G"
+  }
+ ],
+ "section_spl_db": {}
+}

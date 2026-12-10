@@ -1,0 +1,4349 @@
+{
+ "take": "staccato",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "rows": [
+  {
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "E": {
+    "attack_s": 0.146,
+    "peak_db": -18.1,
+    "harm_share": 0.321,
+    "helmholtz": 0.0
+   },
+   "A": {
+    "attack_s": 0.138,
+    "peak_db": -20.7,
+    "harm_share": 0.269,
+    "helmholtz": 0.22
+   },
+   "D": {
+    "attack_s": 0.116,
+    "peak_db": -20.0,
+    "harm_share": 0.861,
+    "helmholtz": 0.33
+   },
+   "G": {
+    "attack_s": 0.08,
+    "peak_db": -20.7,
+    "harm_share": 0.94,
+    "helmholtz": 0.56
+   }
+  },
+  {
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      0.3,
+      6.0
+     ],
+     [
+      0.3,
+      3.0
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "E": {
+    "attack_s": 0.148,
+    "peak_db": -18.3,
+    "harm_share": 0.528,
+    "helmholtz": 0.11
+   },
+   "A": {
+    "attack_s": 0.152,
+    "peak_db": -21.9,
+    "harm_share": 0.776,
+    "helmholtz": 0.11
+   },
+   "D": {
+    "attack_s": 0.118,
+    "peak_db": -20.1,
+    "harm_share": 0.881,
+    "helmholtz": 0.44
+   },
+   "G": {
+    "attack_s": 0.094,
+    "peak_db": -21.1,
+    "harm_share": 0.929,
+    "helmholtz": 0.67
+   }
+  },
+  {
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      0.7,
+      2.0
+     ],
+     [
+      0.7,
+      1.5
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "E": {
+    "attack_s": 0.132,
+    "peak_db": -18.1,
+    "harm_share": 0.432,
+    "helmholtz": 0.11
+   },
+   "A": {
+    "attack_s": 0.096,
+    "peak_db": -20.9,
+    "harm_share": 0.747,
+    "helmholtz": 0.22
+   },
+   "D": {
+    "attack_s": 0.126,
+    "peak_db": -20.8,
+    "harm_share": 0.695,
+    "helmholtz": 0.22
+   },
+   "G": {
+    "attack_s": 0.092,
+    "peak_db": -20.8,
+    "harm_share": 0.928,
+    "helmholtz": 0.67
+   }
+  },
+  {
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "beta_x": 0.8
+   },
+   "E": {
+    "attack_s": 0.146,
+    "peak_db": -16.9,
+    "harm_share": 0.545,
+    "helmholtz": 0.22
+   },
+   "A": {
+    "attack_s": 0.126,
+    "peak_db": -24.0,
+    "harm_share": 0.728,
+    "helmholtz": 0.0
+   },
+   "D": {
+    "attack_s": 0.118,
+    "peak_db": -22.5,
+    "harm_share": 0.772,
+    "helmholtz": 0.44
+   },
+   "G": {
+    "attack_s": 0.098,
+    "peak_db": -24.0,
+    "harm_share": 0.947,
+    "helmholtz": 0.56
+   }
+  },
+  {
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "beta_x": 1.3
+   },
+   "E": {
+    "attack_s": 0.138,
+    "peak_db": -19.1,
+    "harm_share": 0.371,
+    "helmholtz": 0.22
+   },
+   "A": {
+    "attack_s": 0.128,
+    "peak_db": -22.8,
+    "harm_share": 0.795,
+    "helmholtz": 0.22
+   },
+   "D": {
+    "attack_s": 0.108,
+    "peak_db": -21.6,
+    "harm_share": 0.741,
+    "helmholtz": 0.67
+   },
+   "G": {
+    "attack_s": 0.072,
+    "peak_db": -21.8,
+    "harm_share": 0.951,
+    "helmholtz": 0.78
+   }
+  },
+  {
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "force_x": 0.8
+   },
+   "E": {
+    "attack_s": 0.126,
+    "peak_db": -19.1,
+    "harm_share": 0.511,
+    "helmholtz": 0.11
+   },
+   "A": {
+    "attack_s": 0.128,
+    "peak_db": -23.8,
+    "harm_share": 0.83,
+    "helmholtz": 0.0
+   },
+   "D": {
+    "attack_s": 0.118,
+    "peak_db": -22.1,
+    "harm_share": 0.851,
+    "helmholtz": 0.33
+   },
+   "G": {
+    "attack_s": 0.102,
+    "peak_db": -22.8,
+    "harm_share": 0.957,
+    "helmholtz": 0.33
+   }
+  },
+  {
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "force_x": 0.8,
+    "beta_x": 0.8
+   },
+   "E": {
+    "attack_s": 0.142,
+    "peak_db": -17.8,
+    "harm_share": 0.557,
+    "helmholtz": 0.11
+   },
+   "A": {
+    "attack_s": 0.14,
+    "peak_db": -26.1,
+    "harm_share": 0.697,
+    "helmholtz": 0.22
+   },
+   "D": {
+    "attack_s": 0.13,
+    "peak_db": -21.8,
+    "harm_share": 0.932,
+    "helmholtz": 0.11
+   },
+   "G": {
+    "attack_s": 0.085,
+    "peak_db": -24.65,
+    "harm_share": 0.958,
+    "helmholtz": 0.38
+   }
+  },
+  {
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_EASE_S": 0.05
+   },
+   "E": {
+    "attack_s": 0.142,
+    "peak_db": -17.2,
+    "harm_share": 0.435,
+    "helmholtz": 0.22
+   },
+   "A": {
+    "attack_s": 0.146,
+    "peak_db": -21.5,
+    "harm_share": 0.804,
+    "helmholtz": 0.44
+   },
+   "D": {
+    "attack_s": 0.128,
+    "peak_db": -20.0,
+    "harm_share": 0.805,
+    "helmholtz": 0.33
+   },
+   "G": {
+    "attack_s": 0.082,
+    "peak_db": -21.0,
+    "harm_share": 0.941,
+    "helmholtz": 0.89
+   }
+  },
+  {
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_EASE_S": 0.25
+   },
+   "E": {
+    "attack_s": 0.134,
+    "peak_db": -21.5,
+    "harm_share": 0.529,
+    "helmholtz": 0.0
+   },
+   "A": {
+    "attack_s": 0.098,
+    "peak_db": -26.7,
+    "harm_share": 0.818,
+    "helmholtz": 0.11
+   },
+   "D": {
+    "attack_s": 0.11,
+    "peak_db": -22.1,
+    "harm_share": 0.764,
+    "helmholtz": 0.22
+   },
+   "G": {
+    "attack_s": 0.096,
+    "peak_db": -22.6,
+    "harm_share": 0.934,
+    "helmholtz": 0.56
+   }
+  }
+ ],
+ "runs": [
+  {
+   "name": "staccato",
+   "seed": 1,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.188,
+     "fall10_s": 0.088,
+     "peak_db": -13.9,
+     "early_snr_db": null,
+     "harm_share": 0.319,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.146,
+     "fall10_s": 0.09,
+     "peak_db": -18.1,
+     "early_snr_db": null,
+     "harm_share": 0.41,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.124,
+     "fall10_s": 0.118,
+     "peak_db": -24.8,
+     "early_snr_db": null,
+     "harm_share": 0.248,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.176,
+     "fall10_s": 0.11,
+     "peak_db": -23.5,
+     "early_snr_db": null,
+     "harm_share": 0.269,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.138,
+     "fall10_s": 0.09,
+     "peak_db": -16.9,
+     "early_snr_db": null,
+     "harm_share": 0.113,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.15,
+     "fall10_s": 0.068,
+     "peak_db": -20.5,
+     "early_snr_db": null,
+     "harm_share": 0.18,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.162,
+     "fall10_s": 0.064,
+     "peak_db": -21.7,
+     "early_snr_db": null,
+     "harm_share": 0.533,
+     "helmholtz": false,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.088,
+     "fall10_s": 0.076,
+     "peak_db": -19.4,
+     "early_snr_db": null,
+     "harm_share": 0.954,
+     "helmholtz": false,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.124,
+     "fall10_s": 0.112,
+     "peak_db": -16.6,
+     "early_snr_db": null,
+     "harm_share": 0.944,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.164,
+     "fall10_s": 0.094,
+     "peak_db": -22.7,
+     "early_snr_db": null,
+     "harm_share": 0.755,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.064,
+     "fall10_s": 0.1,
+     "peak_db": -27.3,
+     "early_snr_db": null,
+     "harm_share": 0.871,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.072,
+     "fall10_s": 0.258,
+     "peak_db": -18.7,
+     "early_snr_db": null,
+     "harm_share": 0.992,
+     "helmholtz": true,
+     "settle_s": 0.05
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 2,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.184,
+     "fall10_s": 0.07,
+     "peak_db": -17.6,
+     "early_snr_db": null,
+     "harm_share": 0.321,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.126,
+     "fall10_s": 0.128,
+     "peak_db": -20.8,
+     "early_snr_db": null,
+     "harm_share": 0.19,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.122,
+     "fall10_s": 0.14,
+     "peak_db": -25.8,
+     "early_snr_db": null,
+     "harm_share": 0.167,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.136,
+     "fall10_s": 0.102,
+     "peak_db": -27.0,
+     "early_snr_db": null,
+     "harm_share": 0.32,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.13,
+     "fall10_s": 0.106,
+     "peak_db": -17.1,
+     "early_snr_db": null,
+     "harm_share": 0.364,
+     "helmholtz": false,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.094,
+     "fall10_s": 0.082,
+     "peak_db": -20.7,
+     "early_snr_db": null,
+     "harm_share": 0.757,
+     "helmholtz": true,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.184,
+     "fall10_s": 0.054,
+     "peak_db": -24.3,
+     "early_snr_db": null,
+     "harm_share": 0.492,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.082,
+     "fall10_s": 0.068,
+     "peak_db": -20.3,
+     "early_snr_db": null,
+     "harm_share": 0.966,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.116,
+     "fall10_s": 0.118,
+     "peak_db": -16.5,
+     "early_snr_db": null,
+     "harm_share": 0.861,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.088,
+     "fall10_s": 0.122,
+     "peak_db": -20.7,
+     "early_snr_db": null,
+     "harm_share": 0.956,
+     "helmholtz": false,
+     "settle_s": 0.09
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.08,
+     "fall10_s": 0.124,
+     "peak_db": -25.7,
+     "early_snr_db": null,
+     "harm_share": 0.87,
+     "helmholtz": false,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.068,
+     "fall10_s": 0.27,
+     "peak_db": -18.2,
+     "early_snr_db": null,
+     "harm_share": 0.997,
+     "helmholtz": true,
+     "settle_s": 0.03
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 3,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.174,
+     "fall10_s": 0.108,
+     "peak_db": -14.3,
+     "early_snr_db": null,
+     "harm_share": 0.41,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.152,
+     "fall10_s": 0.084,
+     "peak_db": -17.2,
+     "early_snr_db": null,
+     "harm_share": 0.401,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.118,
+     "fall10_s": 0.136,
+     "peak_db": -24.7,
+     "early_snr_db": null,
+     "harm_share": 0.401,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.18,
+     "fall10_s": 0.116,
+     "peak_db": -23.0,
+     "early_snr_db": null,
+     "harm_share": 0.211,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.174,
+     "fall10_s": 0.08,
+     "peak_db": -21.4,
+     "early_snr_db": null,
+     "harm_share": 0.237,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.102,
+     "fall10_s": 0.092,
+     "peak_db": -20.5,
+     "early_snr_db": null,
+     "harm_share": 0.684,
+     "helmholtz": true,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.112,
+     "fall10_s": 0.114,
+     "peak_db": -26.9,
+     "early_snr_db": null,
+     "harm_share": 0.38,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.12,
+     "fall10_s": 0.07,
+     "peak_db": -20.0,
+     "early_snr_db": null,
+     "harm_share": 0.835,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.108,
+     "fall10_s": 0.112,
+     "peak_db": -15.1,
+     "early_snr_db": null,
+     "harm_share": 0.982,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.094,
+     "fall10_s": 0.134,
+     "peak_db": -20.4,
+     "early_snr_db": null,
+     "harm_share": 0.94,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.064,
+     "fall10_s": 0.104,
+     "peak_db": -27.2,
+     "early_snr_db": null,
+     "harm_share": 0.93,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.096,
+     "fall10_s": 0.264,
+     "peak_db": -17.9,
+     "early_snr_db": null,
+     "harm_share": 0.992,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 1,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      0.3,
+      6.0
+     ],
+     [
+      0.3,
+      3.0
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.168,
+     "fall10_s": 0.096,
+     "peak_db": -18.3,
+     "early_snr_db": null,
+     "harm_share": 0.58,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.14,
+     "fall10_s": 0.09,
+     "peak_db": -17.2,
+     "early_snr_db": null,
+     "harm_share": 0.755,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.026,
+     "fall10_s": 0.108,
+     "peak_db": -27.2,
+     "early_snr_db": null,
+     "harm_share": 0.38,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.158,
+     "fall10_s": 0.112,
+     "peak_db": -26.7,
+     "early_snr_db": null,
+     "harm_share": 0.35,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.13,
+     "fall10_s": 0.112,
+     "peak_db": -18.2,
+     "early_snr_db": null,
+     "harm_share": 0.855,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.162,
+     "fall10_s": 0.068,
+     "peak_db": -21.8,
+     "early_snr_db": null,
+     "harm_share": 0.776,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.17,
+     "fall10_s": 0.07,
+     "peak_db": -21.7,
+     "early_snr_db": null,
+     "harm_share": 0.554,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.118,
+     "fall10_s": 0.074,
+     "peak_db": -19.2,
+     "early_snr_db": null,
+     "harm_share": 0.674,
+     "helmholtz": false,
+     "settle_s": 0.08
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.124,
+     "fall10_s": 0.116,
+     "peak_db": -17.5,
+     "early_snr_db": null,
+     "harm_share": 0.919,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.13,
+     "fall10_s": 0.098,
+     "peak_db": -21.1,
+     "early_snr_db": null,
+     "harm_share": 0.895,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.11,
+     "fall10_s": 0.098,
+     "peak_db": -27.2,
+     "early_snr_db": null,
+     "harm_share": 0.506,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.074,
+     "fall10_s": 0.254,
+     "peak_db": -18.7,
+     "early_snr_db": null,
+     "harm_share": 0.994,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 2,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      0.3,
+      6.0
+     ],
+     [
+      0.3,
+      3.0
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.17,
+     "fall10_s": 0.096,
+     "peak_db": -16.8,
+     "early_snr_db": null,
+     "harm_share": 0.528,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.158,
+     "fall10_s": 0.074,
+     "peak_db": -17.5,
+     "early_snr_db": null,
+     "harm_share": 0.48,
+     "helmholtz": true,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.024,
+     "fall10_s": 0.132,
+     "peak_db": -27.6,
+     "early_snr_db": null,
+     "harm_share": 0.376,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.152,
+     "fall10_s": 0.106,
+     "peak_db": -25.7,
+     "early_snr_db": null,
+     "harm_share": 0.309,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.142,
+     "fall10_s": 0.108,
+     "peak_db": -14.7,
+     "early_snr_db": null,
+     "harm_share": 0.803,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.124,
+     "fall10_s": 0.078,
+     "peak_db": -21.9,
+     "early_snr_db": null,
+     "harm_share": 0.872,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.186,
+     "fall10_s": 0.054,
+     "peak_db": -23.8,
+     "early_snr_db": null,
+     "harm_share": 0.452,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.088,
+     "fall10_s": 0.068,
+     "peak_db": -20.3,
+     "early_snr_db": null,
+     "harm_share": 0.962,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.106,
+     "fall10_s": 0.116,
+     "peak_db": -16.0,
+     "early_snr_db": null,
+     "harm_share": 0.93,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.068,
+     "fall10_s": 0.13,
+     "peak_db": -21.1,
+     "early_snr_db": null,
+     "harm_share": 0.963,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.118,
+     "fall10_s": 0.1,
+     "peak_db": -26.0,
+     "early_snr_db": null,
+     "harm_share": 0.537,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.074,
+     "fall10_s": 0.266,
+     "peak_db": -18.2,
+     "early_snr_db": null,
+     "harm_share": 0.996,
+     "helmholtz": true,
+     "settle_s": 0.03
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 3,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      0.3,
+      6.0
+     ],
+     [
+      0.3,
+      3.0
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.162,
+     "fall10_s": 0.074,
+     "peak_db": -19.7,
+     "early_snr_db": null,
+     "harm_share": 0.574,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.148,
+     "fall10_s": 0.068,
+     "peak_db": -17.5,
+     "early_snr_db": null,
+     "harm_share": 0.467,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.098,
+     "fall10_s": 0.088,
+     "peak_db": -26.6,
+     "early_snr_db": null,
+     "harm_share": 0.612,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.18,
+     "fall10_s": 0.096,
+     "peak_db": -26.8,
+     "early_snr_db": null,
+     "harm_share": 0.329,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.154,
+     "fall10_s": 0.094,
+     "peak_db": -17.4,
+     "early_snr_db": null,
+     "harm_share": 0.76,
+     "helmholtz": true,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.134,
+     "fall10_s": 0.062,
+     "peak_db": -22.2,
+     "early_snr_db": null,
+     "harm_share": 0.925,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.126,
+     "fall10_s": 0.048,
+     "peak_db": -25.4,
+     "early_snr_db": null,
+     "harm_share": 0.354,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.108,
+     "fall10_s": 0.07,
+     "peak_db": -20.1,
+     "early_snr_db": null,
+     "harm_share": 0.881,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.108,
+     "fall10_s": 0.112,
+     "peak_db": -15.2,
+     "early_snr_db": null,
+     "harm_share": 0.983,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.094,
+     "fall10_s": 0.134,
+     "peak_db": -20.3,
+     "early_snr_db": null,
+     "harm_share": 0.929,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.064,
+     "fall10_s": 0.102,
+     "peak_db": -27.2,
+     "early_snr_db": null,
+     "harm_share": 0.929,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.102,
+     "fall10_s": 0.256,
+     "peak_db": -17.9,
+     "early_snr_db": null,
+     "harm_share": 0.982,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 1,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      0.7,
+      2.0
+     ],
+     [
+      0.7,
+      1.5
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.11,
+     "fall10_s": 0.158,
+     "peak_db": -18.1,
+     "early_snr_db": null,
+     "harm_share": 0.432,
+     "helmholtz": false,
+     "settle_s": 0.0
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.134,
+     "fall10_s": 0.088,
+     "peak_db": -17.0,
+     "early_snr_db": null,
+     "harm_share": 0.524,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.104,
+     "fall10_s": 0.14,
+     "peak_db": -26.7,
+     "early_snr_db": null,
+     "harm_share": 0.357,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.088,
+     "fall10_s": 0.144,
+     "peak_db": -28.2,
+     "early_snr_db": null,
+     "harm_share": 0.192,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.096,
+     "fall10_s": 0.112,
+     "peak_db": -18.3,
+     "early_snr_db": null,
+     "harm_share": 0.805,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.126,
+     "fall10_s": 0.078,
+     "peak_db": -20.3,
+     "early_snr_db": null,
+     "harm_share": 0.479,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.166,
+     "fall10_s": 0.074,
+     "peak_db": -21.9,
+     "early_snr_db": null,
+     "harm_share": 0.561,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.118,
+     "fall10_s": 0.076,
+     "peak_db": -19.4,
+     "early_snr_db": null,
+     "harm_share": 0.695,
+     "helmholtz": false,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.126,
+     "fall10_s": 0.114,
+     "peak_db": -17.2,
+     "early_snr_db": null,
+     "harm_share": 0.937,
+     "helmholtz": false,
+     "settle_s": 0.07
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.156,
+     "fall10_s": 0.092,
+     "peak_db": -21.3,
+     "early_snr_db": null,
+     "harm_share": 0.78,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.106,
+     "fall10_s": 0.094,
+     "peak_db": -26.7,
+     "early_snr_db": null,
+     "harm_share": 0.704,
+     "helmholtz": false,
+     "settle_s": 0.07
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.072,
+     "fall10_s": 0.256,
+     "peak_db": -18.6,
+     "early_snr_db": null,
+     "harm_share": 0.991,
+     "helmholtz": true,
+     "settle_s": 0.05
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 2,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      0.7,
+      2.0
+     ],
+     [
+      0.7,
+      1.5
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.182,
+     "fall10_s": 0.088,
+     "peak_db": -15.4,
+     "early_snr_db": null,
+     "harm_share": 0.422,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.144,
+     "fall10_s": 0.09,
+     "peak_db": -17.3,
+     "early_snr_db": null,
+     "harm_share": 0.479,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.02,
+     "fall10_s": 0.174,
+     "peak_db": -26.8,
+     "early_snr_db": null,
+     "harm_share": 0.347,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.118,
+     "fall10_s": 0.11,
+     "peak_db": -24.8,
+     "early_snr_db": null,
+     "harm_share": 0.365,
+     "helmholtz": false,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.104,
+     "fall10_s": 0.104,
+     "peak_db": -15.7,
+     "early_snr_db": null,
+     "harm_share": 0.747,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.086,
+     "fall10_s": 0.094,
+     "peak_db": -21.2,
+     "early_snr_db": null,
+     "harm_share": 0.75,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.172,
+     "fall10_s": 0.054,
+     "peak_db": -23.2,
+     "early_snr_db": null,
+     "harm_share": 0.476,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.112,
+     "fall10_s": 0.076,
+     "peak_db": -22.2,
+     "early_snr_db": null,
+     "harm_share": 0.938,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.13,
+     "fall10_s": 0.078,
+     "peak_db": -20.8,
+     "early_snr_db": null,
+     "harm_share": 0.677,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.082,
+     "fall10_s": 0.134,
+     "peak_db": -20.8,
+     "early_snr_db": null,
+     "harm_share": 0.96,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.086,
+     "fall10_s": 0.086,
+     "peak_db": -25.8,
+     "early_snr_db": null,
+     "harm_share": 0.679,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.092,
+     "fall10_s": 0.242,
+     "peak_db": -18.1,
+     "early_snr_db": null,
+     "harm_share": 0.983,
+     "helmholtz": true,
+     "settle_s": 0.06
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 3,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_STRING": [
+     [
+      0.7,
+      2.0
+     ],
+     [
+      0.7,
+      1.5
+     ],
+     [
+      0.8,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ]
+    ]
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.132,
+     "fall10_s": 0.112,
+     "peak_db": -19.3,
+     "early_snr_db": null,
+     "harm_share": 0.445,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.14,
+     "fall10_s": 0.076,
+     "peak_db": -16.8,
+     "early_snr_db": null,
+     "harm_share": 0.422,
+     "helmholtz": true,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.08,
+     "fall10_s": 0.14,
+     "peak_db": -27.0,
+     "early_snr_db": null,
+     "harm_share": 0.593,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.068,
+     "fall10_s": 0.114,
+     "peak_db": -29.7,
+     "early_snr_db": null,
+     "harm_share": 0.378,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.13,
+     "fall10_s": 0.088,
+     "peak_db": -17.3,
+     "early_snr_db": null,
+     "harm_share": 0.867,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.086,
+     "fall10_s": 0.092,
+     "peak_db": -20.9,
+     "early_snr_db": null,
+     "harm_share": 0.846,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.136,
+     "fall10_s": 0.048,
+     "peak_db": -25.6,
+     "early_snr_db": null,
+     "harm_share": 0.439,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.106,
+     "fall10_s": 0.068,
+     "peak_db": -20.1,
+     "early_snr_db": null,
+     "harm_share": 0.872,
+     "helmholtz": true,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.11,
+     "fall10_s": 0.112,
+     "peak_db": -15.2,
+     "early_snr_db": null,
+     "harm_share": 0.981,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.094,
+     "fall10_s": 0.134,
+     "peak_db": -20.4,
+     "early_snr_db": null,
+     "harm_share": 0.928,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.064,
+     "fall10_s": 0.104,
+     "peak_db": -27.2,
+     "early_snr_db": null,
+     "harm_share": 0.928,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.096,
+     "fall10_s": 0.26,
+     "peak_db": -17.9,
+     "early_snr_db": null,
+     "harm_share": 0.984,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 1,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "beta_x": 0.8
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.146,
+     "fall10_s": 0.084,
+     "peak_db": -16.1,
+     "early_snr_db": null,
+     "harm_share": 0.545,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.156,
+     "fall10_s": 0.094,
+     "peak_db": -17.0,
+     "early_snr_db": null,
+     "harm_share": 0.584,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.116,
+     "fall10_s": 0.06,
+     "peak_db": -24.7,
+     "early_snr_db": null,
+     "harm_share": 0.147,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.154,
+     "fall10_s": 0.104,
+     "peak_db": -26.4,
+     "early_snr_db": null,
+     "harm_share": 0.228,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.194,
+     "fall10_s": 0.084,
+     "peak_db": -21.5,
+     "early_snr_db": null,
+     "harm_share": 0.728,
+     "helmholtz": false,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.094,
+     "fall10_s": 0.06,
+     "peak_db": -24.3,
+     "early_snr_db": null,
+     "harm_share": 0.892,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.124,
+     "fall10_s": 0.11,
+     "peak_db": -27.5,
+     "early_snr_db": null,
+     "harm_share": 0.551,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.118,
+     "fall10_s": 0.068,
+     "peak_db": -18.4,
+     "early_snr_db": null,
+     "harm_share": 0.879,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.118,
+     "fall10_s": 0.09,
+     "peak_db": -15.4,
+     "early_snr_db": null,
+     "harm_share": 0.945,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.176,
+     "fall10_s": 0.092,
+     "peak_db": -25.9,
+     "early_snr_db": null,
+     "harm_share": 0.892,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.104,
+     "fall10_s": 0.114,
+     "peak_db": -24.8,
+     "early_snr_db": null,
+     "harm_share": 0.947,
+     "helmholtz": false,
+     "settle_s": 0.08
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.072,
+     "fall10_s": 0.258,
+     "peak_db": -17.9,
+     "early_snr_db": null,
+     "harm_share": 0.994,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 2,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "beta_x": 0.8
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.17,
+     "fall10_s": 0.106,
+     "peak_db": -15.7,
+     "early_snr_db": null,
+     "harm_share": 0.539,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.142,
+     "fall10_s": 0.09,
+     "peak_db": -16.9,
+     "early_snr_db": null,
+     "harm_share": 0.755,
+     "helmholtz": true,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.02,
+     "fall10_s": 0.14,
+     "peak_db": -26.8,
+     "early_snr_db": null,
+     "harm_share": 0.176,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.126,
+     "fall10_s": 0.134,
+     "peak_db": -28.1,
+     "early_snr_db": null,
+     "harm_share": 0.288,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.142,
+     "fall10_s": 0.094,
+     "peak_db": -17.5,
+     "early_snr_db": null,
+     "harm_share": 0.783,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.124,
+     "fall10_s": 0.074,
+     "peak_db": -24.0,
+     "early_snr_db": null,
+     "harm_share": 0.865,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.104,
+     "fall10_s": 0.1,
+     "peak_db": -26.8,
+     "early_snr_db": null,
+     "harm_share": 0.669,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.108,
+     "fall10_s": 0.09,
+     "peak_db": -24.7,
+     "early_snr_db": null,
+     "harm_share": 0.772,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.162,
+     "fall10_s": 0.07,
+     "peak_db": -22.5,
+     "early_snr_db": null,
+     "harm_share": 0.732,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.138,
+     "fall10_s": 0.09,
+     "peak_db": -25.4,
+     "early_snr_db": null,
+     "harm_share": 0.907,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.076,
+     "fall10_s": 0.124,
+     "peak_db": -24.0,
+     "early_snr_db": null,
+     "harm_share": 0.947,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.076,
+     "fall10_s": 0.252,
+     "peak_db": -17.1,
+     "early_snr_db": null,
+     "harm_share": 0.997,
+     "helmholtz": true,
+     "settle_s": 0.03
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 3,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "beta_x": 0.8
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.164,
+     "fall10_s": 0.102,
+     "peak_db": -15.9,
+     "early_snr_db": null,
+     "harm_share": 0.551,
+     "helmholtz": false,
+     "settle_s": 0.0
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.148,
+     "fall10_s": 0.088,
+     "peak_db": -16.1,
+     "early_snr_db": null,
+     "harm_share": 0.405,
+     "helmholtz": true,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.034,
+     "fall10_s": 0.12,
+     "peak_db": -26.4,
+     "early_snr_db": null,
+     "harm_share": 0.565,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.122,
+     "fall10_s": 0.14,
+     "peak_db": -29.1,
+     "early_snr_db": null,
+     "harm_share": 0.368,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.162,
+     "fall10_s": 0.092,
+     "peak_db": -17.1,
+     "early_snr_db": null,
+     "harm_share": 0.727,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.11,
+     "fall10_s": 0.09,
+     "peak_db": -20.3,
+     "early_snr_db": null,
+     "harm_share": 0.939,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.096,
+     "fall10_s": 0.112,
+     "peak_db": -26.1,
+     "early_snr_db": null,
+     "harm_share": 0.562,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.142,
+     "fall10_s": 0.062,
+     "peak_db": -21.3,
+     "early_snr_db": null,
+     "harm_share": 0.889,
+     "helmholtz": true,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.122,
+     "fall10_s": 0.088,
+     "peak_db": -15.6,
+     "early_snr_db": null,
+     "harm_share": 0.972,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.094,
+     "fall10_s": 0.104,
+     "peak_db": -21.0,
+     "early_snr_db": null,
+     "harm_share": 0.94,
+     "helmholtz": true,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.132,
+     "fall10_s": 0.098,
+     "peak_db": -25.8,
+     "early_snr_db": null,
+     "harm_share": 0.767,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.098,
+     "fall10_s": 0.228,
+     "peak_db": -16.9,
+     "early_snr_db": null,
+     "harm_share": 0.996,
+     "helmholtz": true,
+     "settle_s": 0.05
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 1,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "beta_x": 1.3
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.126,
+     "fall10_s": 0.11,
+     "peak_db": -18.7,
+     "early_snr_db": null,
+     "harm_share": 0.371,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.128,
+     "fall10_s": 0.074,
+     "peak_db": -18.1,
+     "early_snr_db": null,
+     "harm_share": 0.604,
+     "helmholtz": true,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.138,
+     "fall10_s": 0.056,
+     "peak_db": -24.8,
+     "early_snr_db": null,
+     "harm_share": 0.259,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.136,
+     "fall10_s": 0.098,
+     "peak_db": -26.2,
+     "early_snr_db": null,
+     "harm_share": 0.294,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.132,
+     "fall10_s": 0.094,
+     "peak_db": -19.2,
+     "early_snr_db": null,
+     "harm_share": 0.854,
+     "helmholtz": true,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.11,
+     "fall10_s": 0.076,
+     "peak_db": -21.7,
+     "early_snr_db": null,
+     "harm_share": 0.871,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.126,
+     "fall10_s": 0.092,
+     "peak_db": -23.1,
+     "early_snr_db": null,
+     "harm_share": 0.283,
+     "helmholtz": true,
+     "settle_s": 0.07
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.096,
+     "fall10_s": 0.084,
+     "peak_db": -21.2,
+     "early_snr_db": null,
+     "harm_share": 0.741,
+     "helmholtz": false,
+     "settle_s": 0.07
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.108,
+     "fall10_s": 0.08,
+     "peak_db": -17.8,
+     "early_snr_db": null,
+     "harm_share": 0.932,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.068,
+     "fall10_s": 0.13,
+     "peak_db": -21.8,
+     "early_snr_db": null,
+     "harm_share": 0.973,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.066,
+     "fall10_s": 0.16,
+     "peak_db": -29.0,
+     "early_snr_db": null,
+     "harm_share": 0.678,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.084,
+     "fall10_s": 0.276,
+     "peak_db": -18.9,
+     "early_snr_db": null,
+     "harm_share": 0.982,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 2,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "beta_x": 1.3
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.178,
+     "fall10_s": 0.086,
+     "peak_db": -19.2,
+     "early_snr_db": null,
+     "harm_share": 0.394,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.154,
+     "fall10_s": 0.068,
+     "peak_db": -19.1,
+     "early_snr_db": null,
+     "harm_share": 0.363,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.098,
+     "fall10_s": 0.128,
+     "peak_db": -24.5,
+     "early_snr_db": null,
+     "harm_share": 0.376,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.154,
+     "fall10_s": 0.076,
+     "peak_db": -26.6,
+     "early_snr_db": null,
+     "harm_share": 0.343,
+     "helmholtz": false,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.082,
+     "fall10_s": 0.11,
+     "peak_db": -22.6,
+     "early_snr_db": null,
+     "harm_share": 0.717,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.084,
+     "fall10_s": 0.082,
+     "peak_db": -22.8,
+     "early_snr_db": null,
+     "harm_share": 0.886,
+     "helmholtz": true,
+     "settle_s": 0.02
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.124,
+     "fall10_s": 0.088,
+     "peak_db": -23.1,
+     "early_snr_db": null,
+     "harm_share": 0.568,
+     "helmholtz": true,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.078,
+     "fall10_s": 0.07,
+     "peak_db": -21.8,
+     "early_snr_db": null,
+     "harm_share": 0.935,
+     "helmholtz": false,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.096,
+     "fall10_s": 0.088,
+     "peak_db": -17.1,
+     "early_snr_db": null,
+     "harm_share": 0.933,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.072,
+     "fall10_s": 0.122,
+     "peak_db": -22.0,
+     "early_snr_db": null,
+     "harm_share": 0.951,
+     "helmholtz": true,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.032,
+     "fall10_s": 0.112,
+     "peak_db": -28.4,
+     "early_snr_db": null,
+     "harm_share": 0.577,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.084,
+     "fall10_s": 0.276,
+     "peak_db": -18.6,
+     "early_snr_db": null,
+     "harm_share": 0.987,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 3,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "beta_x": 1.3
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.194,
+     "fall10_s": 0.106,
+     "peak_db": -18.0,
+     "early_snr_db": null,
+     "harm_share": 0.436,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.152,
+     "fall10_s": 0.072,
+     "peak_db": -18.9,
+     "early_snr_db": null,
+     "harm_share": 0.328,
+     "helmholtz": true,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.098,
+     "fall10_s": 0.13,
+     "peak_db": -24.0,
+     "early_snr_db": null,
+     "harm_share": 0.159,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.13,
+     "fall10_s": 0.116,
+     "peak_db": -28.5,
+     "early_snr_db": null,
+     "harm_share": 0.254,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.128,
+     "fall10_s": 0.086,
+     "peak_db": -18.4,
+     "early_snr_db": null,
+     "harm_share": 0.795,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.112,
+     "fall10_s": 0.08,
+     "peak_db": -22.8,
+     "early_snr_db": null,
+     "harm_share": 0.891,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.116,
+     "fall10_s": 0.086,
+     "peak_db": -21.6,
+     "early_snr_db": null,
+     "harm_share": 0.513,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.094,
+     "fall10_s": 0.074,
+     "peak_db": -21.7,
+     "early_snr_db": null,
+     "harm_share": 0.943,
+     "helmholtz": true,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.126,
+     "fall10_s": 0.088,
+     "peak_db": -18.6,
+     "early_snr_db": null,
+     "harm_share": 0.566,
+     "helmholtz": false,
+     "settle_s": 0.07
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.076,
+     "fall10_s": 0.128,
+     "peak_db": -21.0,
+     "early_snr_db": null,
+     "harm_share": 0.95,
+     "helmholtz": true,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.026,
+     "fall10_s": 0.208,
+     "peak_db": -31.3,
+     "early_snr_db": null,
+     "harm_share": 0.87,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.096,
+     "fall10_s": 0.252,
+     "peak_db": -18.5,
+     "early_snr_db": null,
+     "harm_share": 0.987,
+     "helmholtz": true,
+     "settle_s": 0.06
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 1,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "force_x": 0.8
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.116,
+     "fall10_s": 0.114,
+     "peak_db": -19.2,
+     "early_snr_db": null,
+     "harm_share": 0.548,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.18,
+     "fall10_s": 0.094,
+     "peak_db": -19.1,
+     "early_snr_db": null,
+     "harm_share": 0.49,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.038,
+     "fall10_s": 0.194,
+     "peak_db": -27.0,
+     "early_snr_db": null,
+     "harm_share": 0.511,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.144,
+     "fall10_s": 0.138,
+     "peak_db": -26.7,
+     "early_snr_db": null,
+     "harm_share": 0.323,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.142,
+     "fall10_s": 0.106,
+     "peak_db": -21.3,
+     "early_snr_db": null,
+     "harm_share": 0.811,
+     "helmholtz": false,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.108,
+     "fall10_s": 0.068,
+     "peak_db": -23.8,
+     "early_snr_db": null,
+     "harm_share": 0.9,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.156,
+     "fall10_s": 0.056,
+     "peak_db": -24.7,
+     "early_snr_db": null,
+     "harm_share": 0.597,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.136,
+     "fall10_s": 0.046,
+     "peak_db": -26.0,
+     "early_snr_db": null,
+     "harm_share": 0.428,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.114,
+     "fall10_s": 0.11,
+     "peak_db": -16.3,
+     "early_snr_db": null,
+     "harm_share": 0.985,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.15,
+     "fall10_s": 0.088,
+     "peak_db": -25.4,
+     "early_snr_db": null,
+     "harm_share": 0.967,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.096,
+     "fall10_s": 0.12,
+     "peak_db": -26.4,
+     "early_snr_db": null,
+     "harm_share": 0.972,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.178,
+     "fall10_s": 0.158,
+     "peak_db": -18.8,
+     "early_snr_db": null,
+     "harm_share": 0.957,
+     "helmholtz": false,
+     "settle_s": 0.17
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 2,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "force_x": 0.8
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.15,
+     "fall10_s": 0.094,
+     "peak_db": -18.0,
+     "early_snr_db": null,
+     "harm_share": 0.511,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.126,
+     "fall10_s": 0.11,
+     "peak_db": -17.5,
+     "early_snr_db": null,
+     "harm_share": 0.758,
+     "helmholtz": true,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.024,
+     "fall10_s": 0.126,
+     "peak_db": -26.6,
+     "early_snr_db": null,
+     "harm_share": 0.419,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.132,
+     "fall10_s": 0.114,
+     "peak_db": -28.4,
+     "early_snr_db": null,
+     "harm_share": 0.592,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.13,
+     "fall10_s": 0.106,
+     "peak_db": -15.6,
+     "early_snr_db": null,
+     "harm_share": 0.83,
+     "helmholtz": false,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.072,
+     "fall10_s": 0.112,
+     "peak_db": -27.5,
+     "early_snr_db": null,
+     "harm_share": 0.888,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.118,
+     "fall10_s": 0.058,
+     "peak_db": -27.7,
+     "early_snr_db": null,
+     "harm_share": 0.327,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.092,
+     "fall10_s": 0.078,
+     "peak_db": -20.2,
+     "early_snr_db": null,
+     "harm_share": 0.972,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.122,
+     "fall10_s": 0.116,
+     "peak_db": -17.6,
+     "early_snr_db": null,
+     "harm_share": 0.94,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.102,
+     "fall10_s": 0.094,
+     "peak_db": -22.6,
+     "early_snr_db": null,
+     "harm_share": 0.914,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.068,
+     "fall10_s": 0.128,
+     "peak_db": -25.0,
+     "early_snr_db": null,
+     "harm_share": 0.953,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.188,
+     "fall10_s": 0.144,
+     "peak_db": -18.9,
+     "early_snr_db": null,
+     "harm_share": 0.977,
+     "helmholtz": false,
+     "settle_s": 0.16
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 3,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "force_x": 0.8
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.166,
+     "fall10_s": 0.09,
+     "peak_db": -17.0,
+     "early_snr_db": null,
+     "harm_share": 0.551,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.164,
+     "fall10_s": 0.084,
+     "peak_db": -17.8,
+     "early_snr_db": null,
+     "harm_share": 0.602,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.024,
+     "fall10_s": 0.14,
+     "peak_db": -26.8,
+     "early_snr_db": null,
+     "harm_share": 0.257,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.128,
+     "fall10_s": 0.104,
+     "peak_db": -28.9,
+     "early_snr_db": null,
+     "harm_share": 0.728,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.116,
+     "fall10_s": 0.106,
+     "peak_db": -19.4,
+     "early_snr_db": null,
+     "harm_share": 0.88,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.112,
+     "fall10_s": 0.08,
+     "peak_db": -23.7,
+     "early_snr_db": null,
+     "harm_share": 0.925,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.096,
+     "fall10_s": 0.122,
+     "peak_db": -27.5,
+     "early_snr_db": null,
+     "harm_share": 0.674,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.14,
+     "fall10_s": 0.058,
+     "peak_db": -22.1,
+     "early_snr_db": null,
+     "harm_share": 0.851,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.11,
+     "fall10_s": 0.11,
+     "peak_db": -15.3,
+     "early_snr_db": null,
+     "harm_share": 0.979,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.14,
+     "fall10_s": 0.082,
+     "peak_db": -22.8,
+     "early_snr_db": null,
+     "harm_share": 0.869,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.1,
+     "fall10_s": 0.102,
+     "peak_db": -26.4,
+     "early_snr_db": null,
+     "harm_share": 0.819,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.088,
+     "fall10_s": 0.26,
+     "peak_db": -18.2,
+     "early_snr_db": null,
+     "harm_share": 0.996,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 1,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "force_x": 0.8,
+    "beta_x": 0.8
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.142,
+     "fall10_s": 0.084,
+     "peak_db": -16.8,
+     "early_snr_db": null,
+     "harm_share": 0.572,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.12,
+     "fall10_s": 0.09,
+     "peak_db": -19.5,
+     "early_snr_db": null,
+     "harm_share": 0.713,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.042,
+     "fall10_s": 0.126,
+     "peak_db": -26.5,
+     "early_snr_db": null,
+     "harm_share": 0.467,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.116,
+     "fall10_s": 0.104,
+     "peak_db": -30.4,
+     "early_snr_db": null,
+     "harm_share": 0.575,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.16,
+     "fall10_s": 0.094,
+     "peak_db": -20.8,
+     "early_snr_db": null,
+     "harm_share": 0.854,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.144,
+     "fall10_s": 0.056,
+     "peak_db": -27.1,
+     "early_snr_db": null,
+     "harm_share": 0.697,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.156,
+     "fall10_s": 0.1,
+     "peak_db": -27.0,
+     "early_snr_db": null,
+     "harm_share": 0.397,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.128,
+     "fall10_s": 0.07,
+     "peak_db": -19.8,
+     "early_snr_db": null,
+     "harm_share": 0.966,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.108,
+     "fall10_s": 0.088,
+     "peak_db": -15.7,
+     "early_snr_db": null,
+     "harm_share": 0.979,
+     "helmholtz": false,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.138,
+     "fall10_s": 0.108,
+     "peak_db": -28.3,
+     "early_snr_db": null,
+     "harm_share": 0.822,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.086,
+     "fall10_s": 0.246,
+     "peak_db": -17.7,
+     "early_snr_db": null,
+     "harm_share": 0.995,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 2,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "force_x": 0.8,
+    "beta_x": 0.8
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.17,
+     "fall10_s": 0.086,
+     "peak_db": -17.8,
+     "early_snr_db": null,
+     "harm_share": 0.546,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.148,
+     "fall10_s": 0.1,
+     "peak_db": -17.2,
+     "early_snr_db": null,
+     "harm_share": 0.732,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.104,
+     "fall10_s": 0.14,
+     "peak_db": -26.2,
+     "early_snr_db": null,
+     "harm_share": 0.519,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.14,
+     "fall10_s": 0.092,
+     "peak_db": -29.2,
+     "early_snr_db": null,
+     "harm_share": 0.467,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.166,
+     "fall10_s": 0.088,
+     "peak_db": -21.9,
+     "early_snr_db": null,
+     "harm_share": 0.523,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.12,
+     "fall10_s": 0.1,
+     "peak_db": -25.8,
+     "early_snr_db": null,
+     "harm_share": 0.905,
+     "helmholtz": true,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.144,
+     "fall10_s": 0.082,
+     "peak_db": -29.1,
+     "early_snr_db": null,
+     "harm_share": 0.804,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.13,
+     "fall10_s": 0.064,
+     "peak_db": -21.8,
+     "early_snr_db": null,
+     "harm_share": 0.932,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.102,
+     "fall10_s": 0.084,
+     "peak_db": -21.2,
+     "early_snr_db": null,
+     "harm_share": 0.864,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.084,
+     "fall10_s": 0.162,
+     "peak_db": -28.8,
+     "early_snr_db": null,
+     "harm_share": 0.855,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.08,
+     "fall10_s": 0.122,
+     "peak_db": -23.7,
+     "early_snr_db": null,
+     "harm_share": 0.924,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.192,
+     "fall10_s": 0.132,
+     "peak_db": -18.2,
+     "early_snr_db": null,
+     "harm_share": 0.99,
+     "helmholtz": false,
+     "settle_s": 0.2
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 3,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "force_x": 0.8,
+    "beta_x": 0.8
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.162,
+     "fall10_s": 0.094,
+     "peak_db": -17.6,
+     "early_snr_db": null,
+     "harm_share": 0.557,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.146,
+     "fall10_s": 0.09,
+     "peak_db": -17.8,
+     "early_snr_db": null,
+     "harm_share": 0.717,
+     "helmholtz": true,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.096,
+     "fall10_s": 0.102,
+     "peak_db": -26.5,
+     "early_snr_db": null,
+     "harm_share": 0.331,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.154,
+     "fall10_s": 0.092,
+     "peak_db": -29.2,
+     "early_snr_db": null,
+     "harm_share": 0.397,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.12,
+     "fall10_s": 0.098,
+     "peak_db": -20.6,
+     "early_snr_db": null,
+     "harm_share": 0.873,
+     "helmholtz": true,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.074,
+     "fall10_s": 0.054,
+     "peak_db": -26.1,
+     "early_snr_db": null,
+     "harm_share": 0.902,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.136,
+     "fall10_s": 0.082,
+     "peak_db": -26.0,
+     "early_snr_db": null,
+     "harm_share": 0.397,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.132,
+     "fall10_s": 0.046,
+     "peak_db": -23.8,
+     "early_snr_db": null,
+     "harm_share": 0.943,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.116,
+     "fall10_s": 0.078,
+     "peak_db": -18.8,
+     "early_snr_db": null,
+     "harm_share": 0.977,
+     "helmholtz": false,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.072,
+     "fall10_s": 0.148,
+     "peak_db": -29.2,
+     "early_snr_db": null,
+     "harm_share": 0.968,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.062,
+     "fall10_s": 0.156,
+     "peak_db": -25.6,
+     "early_snr_db": null,
+     "harm_share": 0.99,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.258,
+     "fall10_s": 0.086,
+     "peak_db": -17.2,
+     "early_snr_db": null,
+     "harm_share": 0.949,
+     "helmholtz": false,
+     "settle_s": 0.21
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 1,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_EASE_S": 0.05
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.174,
+     "fall10_s": 0.084,
+     "peak_db": -17.2,
+     "early_snr_db": null,
+     "harm_share": 0.409,
+     "helmholtz": false,
+     "settle_s": 0.01
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.148,
+     "fall10_s": 0.09,
+     "peak_db": -16.8,
+     "early_snr_db": null,
+     "harm_share": 0.634,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.022,
+     "fall10_s": 0.13,
+     "peak_db": -24.6,
+     "early_snr_db": null,
+     "harm_share": 0.109,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.166,
+     "fall10_s": 0.116,
+     "peak_db": -24.8,
+     "early_snr_db": null,
+     "harm_share": 0.196,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.16,
+     "fall10_s": 0.084,
+     "peak_db": -22.5,
+     "early_snr_db": null,
+     "harm_share": 0.621,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.11,
+     "fall10_s": 0.084,
+     "peak_db": -20.5,
+     "early_snr_db": null,
+     "harm_share": 0.828,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.184,
+     "fall10_s": 0.054,
+     "peak_db": -23.3,
+     "early_snr_db": null,
+     "harm_share": 0.475,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.124,
+     "fall10_s": 0.062,
+     "peak_db": -19.8,
+     "early_snr_db": null,
+     "harm_share": 0.384,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.136,
+     "fall10_s": 0.08,
+     "peak_db": -19.2,
+     "early_snr_db": null,
+     "harm_share": 0.932,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.098,
+     "fall10_s": 0.108,
+     "peak_db": -21.5,
+     "early_snr_db": null,
+     "harm_share": 0.941,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.06,
+     "fall10_s": 0.092,
+     "peak_db": -26.8,
+     "early_snr_db": null,
+     "harm_share": 0.742,
+     "helmholtz": false,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.082,
+     "fall10_s": 0.252,
+     "peak_db": -18.6,
+     "early_snr_db": null,
+     "harm_share": 0.988,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 2,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_EASE_S": 0.05
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.172,
+     "fall10_s": 0.134,
+     "peak_db": -15.5,
+     "early_snr_db": null,
+     "harm_share": 0.464,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.142,
+     "fall10_s": 0.078,
+     "peak_db": -16.7,
+     "early_snr_db": null,
+     "harm_share": 0.651,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.03,
+     "fall10_s": 0.106,
+     "peak_db": -24.5,
+     "early_snr_db": null,
+     "harm_share": 0.183,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.146,
+     "fall10_s": 0.078,
+     "peak_db": -24.1,
+     "early_snr_db": null,
+     "harm_share": 0.359,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.132,
+     "fall10_s": 0.092,
+     "peak_db": -13.5,
+     "early_snr_db": null,
+     "harm_share": 0.804,
+     "helmholtz": true,
+     "settle_s": 0.02
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.07,
+     "fall10_s": 0.09,
+     "peak_db": -21.5,
+     "early_snr_db": null,
+     "harm_share": 0.927,
+     "helmholtz": true,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.19,
+     "fall10_s": 0.056,
+     "peak_db": -24.1,
+     "early_snr_db": null,
+     "harm_share": 0.471,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.142,
+     "fall10_s": 0.058,
+     "peak_db": -22.8,
+     "early_snr_db": null,
+     "harm_share": 0.805,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.098,
+     "fall10_s": 0.116,
+     "peak_db": -15.7,
+     "early_snr_db": null,
+     "harm_share": 0.984,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.072,
+     "fall10_s": 0.138,
+     "peak_db": -21.0,
+     "early_snr_db": null,
+     "harm_share": 0.953,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.092,
+     "fall10_s": 0.106,
+     "peak_db": -25.1,
+     "early_snr_db": null,
+     "harm_share": 0.826,
+     "helmholtz": true,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.068,
+     "fall10_s": 0.27,
+     "peak_db": -18.3,
+     "early_snr_db": null,
+     "harm_share": 0.997,
+     "helmholtz": true,
+     "settle_s": 0.03
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 3,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_EASE_S": 0.05
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.148,
+     "fall10_s": 0.078,
+     "peak_db": -17.5,
+     "early_snr_db": null,
+     "harm_share": 0.435,
+     "helmholtz": false,
+     "settle_s": 0.0
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.13,
+     "fall10_s": 0.102,
+     "peak_db": -15.9,
+     "early_snr_db": null,
+     "harm_share": 0.588,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.026,
+     "fall10_s": 0.168,
+     "peak_db": -24.7,
+     "early_snr_db": null,
+     "harm_share": 0.078,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.17,
+     "fall10_s": 0.096,
+     "peak_db": -24.3,
+     "early_snr_db": null,
+     "harm_share": 0.221,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.148,
+     "fall10_s": 0.078,
+     "peak_db": -17.2,
+     "early_snr_db": null,
+     "harm_share": 0.83,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.082,
+     "fall10_s": 0.082,
+     "peak_db": -21.1,
+     "early_snr_db": null,
+     "harm_share": 0.881,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.128,
+     "fall10_s": 0.054,
+     "peak_db": -24.8,
+     "early_snr_db": null,
+     "harm_share": 0.422,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.102,
+     "fall10_s": 0.07,
+     "peak_db": -20.0,
+     "early_snr_db": null,
+     "harm_share": 0.961,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.108,
+     "fall10_s": 0.104,
+     "peak_db": -15.2,
+     "early_snr_db": null,
+     "harm_share": 0.981,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.094,
+     "fall10_s": 0.134,
+     "peak_db": -20.4,
+     "early_snr_db": null,
+     "harm_share": 0.935,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.07,
+     "fall10_s": 0.102,
+     "peak_db": -27.2,
+     "early_snr_db": null,
+     "harm_share": 0.926,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.11,
+     "fall10_s": 0.256,
+     "peak_db": -18.0,
+     "early_snr_db": null,
+     "harm_share": 0.976,
+     "helmholtz": true,
+     "settle_s": 0.06
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 1,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_EASE_S": 0.25
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.144,
+     "fall10_s": 0.082,
+     "peak_db": -16.6,
+     "early_snr_db": null,
+     "harm_share": 0.514,
+     "helmholtz": false,
+     "settle_s": 0.0
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.134,
+     "fall10_s": 0.084,
+     "peak_db": -17.2,
+     "early_snr_db": null,
+     "harm_share": 0.713,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.024,
+     "fall10_s": 0.086,
+     "peak_db": -27.2,
+     "early_snr_db": null,
+     "harm_share": 0.169,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.1,
+     "fall10_s": 0.12,
+     "peak_db": -27.5,
+     "early_snr_db": null,
+     "harm_share": 0.818,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.078,
+     "fall10_s": 0.1,
+     "peak_db": -19.8,
+     "early_snr_db": null,
+     "harm_share": 0.894,
+     "helmholtz": false,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.078,
+     "fall10_s": 0.054,
+     "peak_db": -24.6,
+     "early_snr_db": null,
+     "harm_share": 0.845,
+     "helmholtz": false,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.156,
+     "fall10_s": 0.054,
+     "peak_db": -24.5,
+     "early_snr_db": null,
+     "harm_share": 0.386,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.102,
+     "fall10_s": 0.086,
+     "peak_db": -22.1,
+     "early_snr_db": null,
+     "harm_share": 0.764,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.114,
+     "fall10_s": 0.112,
+     "peak_db": -16.0,
+     "early_snr_db": null,
+     "harm_share": 0.979,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.158,
+     "fall10_s": 0.094,
+     "peak_db": -23.5,
+     "early_snr_db": null,
+     "harm_share": 0.821,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.118,
+     "fall10_s": 0.124,
+     "peak_db": -26.8,
+     "early_snr_db": null,
+     "harm_share": 0.707,
+     "helmholtz": false,
+     "settle_s": 0.06
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.072,
+     "fall10_s": 0.256,
+     "peak_db": -18.6,
+     "early_snr_db": null,
+     "harm_share": 0.994,
+     "helmholtz": true,
+     "settle_s": 0.04
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 2,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_EASE_S": 0.25
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.152,
+     "fall10_s": 0.094,
+     "peak_db": -16.6,
+     "early_snr_db": null,
+     "harm_share": 0.494,
+     "helmholtz": false,
+     "settle_s": 0.0
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.026,
+     "fall10_s": 0.078,
+     "peak_db": -26.6,
+     "early_snr_db": null,
+     "harm_share": 0.607,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.106,
+     "fall10_s": 0.106,
+     "peak_db": -27.3,
+     "early_snr_db": null,
+     "harm_share": 0.748,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.126,
+     "fall10_s": 0.11,
+     "peak_db": -26.7,
+     "early_snr_db": null,
+     "harm_share": 0.72,
+     "helmholtz": false,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.138,
+     "fall10_s": 0.098,
+     "peak_db": -18.9,
+     "early_snr_db": null,
+     "harm_share": 0.823,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.088,
+     "fall10_s": 0.11,
+     "peak_db": -27.8,
+     "early_snr_db": null,
+     "harm_share": 0.807,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.16,
+     "fall10_s": 0.052,
+     "peak_db": -25.5,
+     "early_snr_db": null,
+     "harm_share": 0.542,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.094,
+     "fall10_s": 0.08,
+     "peak_db": -19.9,
+     "early_snr_db": null,
+     "harm_share": 0.955,
+     "helmholtz": false,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.154,
+     "fall10_s": 0.06,
+     "peak_db": -23.6,
+     "early_snr_db": null,
+     "harm_share": 0.752,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.084,
+     "fall10_s": 0.15,
+     "peak_db": -22.6,
+     "early_snr_db": null,
+     "harm_share": 0.953,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.104,
+     "fall10_s": 0.086,
+     "peak_db": -25.8,
+     "early_snr_db": null,
+     "harm_share": 0.702,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.07,
+     "fall10_s": 0.262,
+     "peak_db": -18.2,
+     "early_snr_db": null,
+     "harm_share": 0.996,
+     "helmholtz": true,
+     "settle_s": 0.03
+    }
+   ]
+  },
+  {
+   "name": "staccato",
+   "seed": 3,
+   "settings": {
+    "db.RIBBON_WIDTH_M": 0.07,
+    "db.RIBBON_POINTS": 12,
+    "START_EASE_S": 0.25
+   },
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.164,
+     "fall10_s": 0.076,
+     "peak_db": -17.4,
+     "early_snr_db": null,
+     "harm_share": 0.529,
+     "helmholtz": false,
+     "settle_s": 0.0
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.152,
+     "fall10_s": 0.072,
+     "peak_db": -21.5,
+     "early_snr_db": null,
+     "harm_share": 0.581,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.07,
+     "fall10_s": 0.106,
+     "peak_db": -26.9,
+     "early_snr_db": null,
+     "harm_share": 0.493,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.098,
+     "fall10_s": 0.108,
+     "peak_db": -28.9,
+     "early_snr_db": null,
+     "harm_share": 0.764,
+     "helmholtz": false,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.128,
+     "fall10_s": 0.094,
+     "peak_db": -17.5,
+     "early_snr_db": null,
+     "harm_share": 0.808,
+     "helmholtz": true,
+     "settle_s": NaN
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.036,
+     "fall10_s": 0.132,
+     "peak_db": -27.6,
+     "early_snr_db": null,
+     "harm_share": 0.884,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.094,
+     "fall10_s": 0.05,
+     "peak_db": -25.5,
+     "early_snr_db": null,
+     "harm_share": 0.735,
+     "helmholtz": false,
+     "settle_s": NaN
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.11,
+     "fall10_s": 0.07,
+     "peak_db": -19.8,
+     "early_snr_db": null,
+     "harm_share": 0.915,
+     "helmholtz": false,
+     "settle_s": 0.05
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.108,
+     "fall10_s": 0.104,
+     "peak_db": -15.1,
+     "early_snr_db": null,
+     "harm_share": 0.984,
+     "helmholtz": true,
+     "settle_s": 0.03
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.096,
+     "fall10_s": 0.134,
+     "peak_db": -20.5,
+     "early_snr_db": null,
+     "harm_share": 0.934,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.066,
+     "fall10_s": 0.106,
+     "peak_db": -27.1,
+     "early_snr_db": null,
+     "harm_share": 0.894,
+     "helmholtz": true,
+     "settle_s": 0.04
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.096,
+     "fall10_s": 0.26,
+     "peak_db": -18.0,
+     "early_snr_db": null,
+     "harm_share": 0.994,
+     "helmholtz": true,
+     "settle_s": 0.05
+    }
+   ]
+  }
+ ]
+}

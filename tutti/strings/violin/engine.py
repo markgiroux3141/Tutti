@@ -78,6 +78,35 @@ modes above the bounce (resonators with no response at DC: the steady pull is th
 their sum modulates every string's bow force one sample later, fn (1 + m). The friction is
 periodic in Helmholtz motion, at f0 and above, past the modes; irregular slipping is broadband and
 drives them at resonance.
+
+**The bow's bounce** (optional, ``Bounce``, with ``vertical``; docs/fable/BASS_TONE_FABLE.md
+"Round 5"): the bow's normal force is no longer the player's number but the hair's. The bow is
+Askenfelt & Guettler's rigid stick turning about the frog (CASJ 3(6), 1998): at the contact a mass
+J / r^2 on the hair's transverse spring T L / (r (L - r)), which presses each bowed string's
+vertical polarization (one spreading vector of the ribbon's width) and pushes only. The player's
+``bow_force_n`` is the force they hold on a string at rest: the bow's coordinate y is its
+departure from the place that holds that force (the hair's own compression and the string's
+static yield F x (x_f - x) / (T x_f) under it are the player's, fed forward), so
+
+    N = max(0, F + K (y + y_s - u) + R (y' - u')),    M y'' + D y' = F - N,
+
+u the string's vertical displacement at the bow. N presses the vertical polarization and is the
+friction's normal force. On a string at rest N = F; the string's vertical vibration works against
+the hair with the heavy stick as its anchor (N swings at the string's frequencies, and leaves the
+string when the swing passes F), and the stick answers at the bounce mode, sqrt(K_series / M)
+(12-15 Hz on a violin, Q ``Bounce.q``). One bow coordinate per string (a double stop's two
+strings each carry the whole stick: provisional).
+
+**The bow's inertia** (optional, ``Hand``; docs/fable/BASS_TONE_FABLE.md "Round 9"): the string
+pushes back on the bow. Without it the bow moves at the plan's speed whatever the friction does
+(a fair picture of a violin: ~0.3 N on a 60 g bow and an arm; on a bass's E string the friction is
+5-10 N on a ~140 g bow). With it the bow is a mass M held to the plan by the hand's spring K and
+damper R, the plan's own acceleration fed forward (off the string it follows the plan exactly):
+
+    M v' = M v_plan' + K x + R (v_plan - v) - F,    x' = v_plan - v,
+
+F the friction on the strings (summed), v the speed every contact sees, one sample later (as the
+stick's modes). ``hand_speed`` gives v back from a run's ``bow_n``.
 """
 
 from __future__ import annotations
@@ -183,6 +212,12 @@ class StruckBow:
     ridge_wire_r_m: tuple[float, ...] = ()
     stick_r_m: float = 0.0
     ridge_depth: float = 0.0
+    # the hand holding the stick on the string after the strike (0: off, the stick bounces away):
+    # ``hold_n`` pressing it toward the string at the contact for ``hold_s`` from the strike's
+    # start, the string's vibration striking it again and again (a buzz the impacts' loss damps),
+    # then let go
+    hold_n: float = 0.0
+    hold_s: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -241,6 +276,45 @@ class Stick:
     modes_hz: tuple[float, ...]
     q: float
     gain_per_n: float
+
+
+@dataclass(frozen=True)
+class Bounce:
+    """The bow's vertical motion at the contact (the module's docstring): the stick's mass there
+    (J / r^2, kg), the hair's transverse stiffness there (T L / (r (L - r)), N/m), the bounce
+    mode's Q on a rigid string (the hand's damping of the stick: D = sqrt(K M) / Q; inf: none),
+    and the hair's own loss against the string's vertical motion (N s/m)."""
+
+    mass_kg: float
+    k_n_m: float
+    q: float = math.inf
+    r_n_s_m: float = 0.0
+
+
+@dataclass(frozen=True)
+class Hand:
+    """The bow's inertia along its stroke (the module's docstring): the mass the friction works
+    against (the bow and what of the hand moves with it, kg), the hand's stiffness (N/m) and
+    damping (N s/m) holding it to the planned motion."""
+
+    mass_kg: float
+    k_n_m: float
+    r_n_s_m: float
+
+
+def hand_speed(bow_v_m_s: np.ndarray, bow_n: np.ndarray, hand: Hand) -> np.ndarray:
+    """The bow's own speed in a run with ``hand`` (``simulate``'s recursion on its ``bow_n``)."""
+    k = 1.0 / FS_SIM
+    f = np.asarray(bow_n).reshape(bow_v_m_s.size, -1).sum(axis=1)
+    out = np.empty(bow_v_m_s.size)
+    v, x = float(bow_v_m_s[0]), 0.0
+    for i in range(out.size):
+        out[i] = v
+        vp = float(bow_v_m_s[i])
+        x += k * (vp - v)
+        ff = float(bow_v_m_s[i + 1]) - vp if i + 1 < out.size else 0.0
+        v += ff + k * (hand.k_n_m * x + hand.r_n_s_m * (vp - v) - f[i]) / hand.mass_kg
+    return out
 
 
 @dataclass(frozen=True)
@@ -433,6 +507,8 @@ def simulate(
     engine: str = "python",
     strike: Strike | StruckBow | None = None,
     board: Board | None = None,
+    bounce: Bounce | None = None,
+    hand: Hand | None = None,
 ) -> dict[str, np.ndarray]:
     """The sound (``radiated``, Pa at 1 m), the bridge's horizontal force (``bridge_n``), the
     bow's relative slip per string (``slip``, n x strings; with a ``bow_model`` its points'
@@ -442,7 +518,8 @@ def simulate(
     with struck sticks (``strike``, ``Controls.strikes``) their force on the strings
     (``strike_n``, n); with a struck bow (``StruckBow``) also its contact point's travel
     (``strike_bow_m``, n, along the strike, re its start); with a fingerboard (``board``, the
-    vertical polarization's barrier) its force on the strings (``board_n``, n).
+    vertical polarization's barrier) its force on the strings (``board_n``, n); with a bouncing
+    bow (``bounce``) the hair's normal force per string (``normal_n``, n x strings).
     ``engine``: "python" (this loop, the reference) or "rust" (``engine_rust``, the same to
     rounding)."""
     if engine == "rust":
@@ -456,10 +533,12 @@ def simulate(
             raise NotImplementedError("the body's vertical drive is in the Python reference only")
         return engine_rust.simulate(
             grids, body, friction, finger, bow_width_m, ctl, probes, torsion, bow_model, pluck,
-            vertical, stick,
+            vertical, stick, bounce, hand,
         )  # fmt: skip
     if engine != "python":
         raise ValueError(f"engine {engine!r}: 'python' or 'rust'")
+    if bounce is not None and vertical is None:
+        raise ValueError("the bow's bounce needs the vertical polarization")
     k = 1.0 / FS_SIM
     n = ctl.bow_v_m_s.size
     nh = len(grids)  # the strings (their horizontal polarization)
@@ -513,6 +592,20 @@ def simulate(
         st_x = [[0.0, 0.0, 0.0, 0.0] for _ in st_ba]  # x1, x2, y1, y2 per mode
         st_m = 0.0
         out_stick = np.zeros(n)
+    bnc = bounce is not None
+    if bnc:
+        bn_m, bn_k, bn_r = bounce.mass_kg, bounce.k_n_m, bounce.r_n_s_m
+        # the hand's damper, half a step's worth (the stick's leapfrog, its damping centred)
+        bn_a = 0.0 if math.isinf(bounce.q) else k * math.sqrt(bn_k * bn_m) / bounce.q / (2 * bn_m)
+        bn_w = bow_width_m if bow_model is None else bow_model.width_m
+        bn_c = [_Contact() for _ in range(nh)]
+        bn_on = [False] * nh
+        bn_y = [0.0] * nh  # the stick at the contact, re the place that holds the player's force
+        bn_v = [0.0] * nh  # its speed, half a step behind
+        out_nrm = np.zeros((n, nh))
+    hd_on = hand is not None
+    hd_v = float(ctl.bow_v_m_s[0]) if n else 0.0  # the bow's own speed, the plan's lead on it
+    hd_x = 0.0
     out_probe = np.zeros((n, len(probes)))
     t_h = np.array([g.tension_n / g.h for g in grids])
     k_end = float(t_h.sum())
@@ -636,9 +729,45 @@ def simulate(
             _csr_matvec(*tv1, y_t, yn_t)
             _csr_matvec(*tv0, yp_t, yn_t)
         # the bow on each string it touches
-        vb = bow_v[i]
+        vb = hd_v if hd_on else bow_v[i]
         for s in range(nh):
             fn = bow_f[i, s]
+            if bnc and fn <= 0.0:
+                bn_on[s] = False
+            elif bnc:  # the hair's force on the vertical polarization: the normal force
+                g = grids[s]
+                cb = bn_c[s] = _place(bn_c[s], g, bow_x[i], bn_w, 0.05 * hk[s])
+                zv = slice(zoff[s + nh] + 1 + cb.i0, zoff[s + nh] + 1 + cb.i1)
+                phi_free = hk[s] * float(cb.j @ zn[zv])
+                phi_m = hk[s] * float(cb.j @ zp[zv])
+                # the string's static yield under the player's force (the stop: the pressed
+                # finger nearest the bridge)
+                xf = g.length_m
+                for m in range(nf):
+                    if int(f_s[i, m]) == s and f_p[i, m] > 0.5 and f_x[i, m] < xf:
+                        xf = float(f_x[i, m])
+                xb = bow_x[i]
+                y_s = fn * xb * (xf - xb) / (g.tension_n * xf) if xb < xf else 0.0
+                if not bn_on[s]:  # landing: the hair on the string as it lies
+                    bn_y[s] = hk[s] * float(cb.j @ z[zv]) - y_s
+                    bn_v[s] = 0.0
+                    bn_on[s] = True
+                gg = bk[s] * cb.jj
+                # N = F + K (y + y_s - (phi+ + phi-) / 2) + R (y' - (phi+ - phi-) / (2 k)), phi+ =
+                # phi_free + gg N
+                num = phi_free + gg * (
+                    fn + bn_k * (bn_y[s] + y_s - phi_m / 2) + bn_r * (bn_v[s] + phi_m / k2)
+                )
+                phi_n = num / (1 + gg * bn_k / 2 + gg * bn_r / k2)
+                nrm = (phi_n - phi_free) / gg if gg > 0 else fn
+                if nrm > 0.0:
+                    zn[zv] += ((phi_n - phi_free) / cb.jj) * cb.j
+                else:  # the hair off the string
+                    nrm = 0.0
+                bn_v[s] = ((1 - bn_a) * bn_v[s] + k * (fn - nrm) / bn_m) / (1 + bn_a)
+                bn_y[s] += k * bn_v[s]
+                out_nrm[i, s] = nrm
+                fn = nrm
             if fn <= 0.0:
                 stuck[s], prev_dv[s] = False, 0.0
                 if bm is not None:
@@ -782,6 +911,12 @@ def simulate(
                 st_m += y_
             st_m *= stick.gain_per_n
             out_stick[i] = st_m
+        if hd_on:  # the friction pushes back on the bow: the next sample's speed
+            f_tot = float(out_bow[i].sum())
+            vp = bow_v[i]
+            hd_x += k * (vp - hd_v)
+            ff = bow_v[i + 1] - vp if i + 1 < n else 0.0
+            hd_v += ff + k * (hand.k_n_m * hd_x + hand.r_n_s_m * (vp - hd_v) - f_tot) / hand.mass_kg
         # the fingers
         for m in range(nf):
             s = int(f_s[i, m])
@@ -917,7 +1052,10 @@ def simulate(
                 gg = bk[s_] * c_.jj
                 phis = [hk[s_] * float(c_.j @ zn[z_]) for z_ in sl]
                 u_free = side * sum(sh * ph for (_, sh), ph in zip(sb_pols, phis, strict=True))
+                held = strike.hold_n > 0.0 and i - i_on < strike.hold_s * FS_SIM
                 xf = strike.phi @ xb
+                if held:  # the hand's push toward the string over the step
+                    xf = xf + strike.gam * strike.hold_n
                 y_free = y0_ + float(strike.c @ xf)
                 d_free = y_free - u_free  # the overlap with no force
                 if sb_ridges:  # the stick over the winding's turns, sliding along the string
@@ -968,7 +1106,7 @@ def simulate(
                 out_st[i] += pf
                 out_sb[i] = float(strike.c @ xb)
                 # the bow gone: having touched, off the string and moving away, or a second
-                away = touched and pf == 0.0 and d_new < d_prev and d_new < -2e-4
+                away = touched and not held and pf == 0.0 and d_new < d_prev and d_new < -2e-4
                 if not away and i - i_on < FS_SIM:
                     keep.append(
                         [s_, c_, sl, side, xb, y0_, va, d_new, d_prev, touched, i_on, u_ax,
@@ -1102,6 +1240,8 @@ def simulate(
         out["pluck_release"] = np.array(releases, dtype=int).reshape(-1, 2)
     if brd:
         out["board_n"] = out_brd
+    if bnc:
+        out["normal_n"] = out_nrm
     return out
 
 

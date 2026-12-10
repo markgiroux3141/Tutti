@@ -139,6 +139,14 @@ CHANGE_ACCEL = 7.6
 # phrase for the "bite" attack (8 of 10 notes Helmholtz at 3.2, 6 at 2.4, 5 at 1.6); with
 # Guettler's attack at the measured forces none is needed (the Méditation's tables).
 BITE = 1.0
+# A start from rest per string (the bass's, BASS_PLAN.md "Clean starts per string"; the user,
+# 2026-12-10: "a real player would adjust his bowing depending on what note he was on"): None,
+# every string BITE and the dynamic's acceleration (the violin's, the cello's); or per string
+# (start force x the note's, acceleration x the dynamic's), the force eased to the note's over
+# START_EASE_S once the bow is at speed. Only a start from rest (a staccato's next stroke, a first
+# note, a note after a rest), not a bow change on the string, nor martelé or an accent's bite.
+START_STRING: tuple[tuple[float, float], ...] | None = None
+START_EASE_S = 0.12
 BITE_EASE_S = 0.15
 # A bow change between a score's slurs (``strokes``); the "bite" attack's was 1.6
 LEGATO_BITE = 1.0
@@ -147,8 +155,38 @@ CHANGE_S = 0.03  # a bow change: the speed through zero, then an attack in the n
 CHANGE_FORCE = 0.5  # the force's dip at the turn, of the note's
 STOP_S = 0.05
 LIFT_S = 0.02
+# The bow's release (the bass's, docs/strings/BASS_PLAN.md "The release"): None, a stroke ends on
+# the string (the bow stops there, then lifts: the violin's, the cello's); a time (s), the bow
+# leaves the string while it still moves (the force to 0 over it, the speed kept), so the string
+# rings free, and stops in the air. Where: a staccato's stop (not slurred on), the last key's
+# release, and with DETACHE_SHARE a separate stroke's note (unmarked or accented, its own bow, at
+# most DETACHE_MAX_S long) after that share of it. The stopping finger stays down through the
+# ring, until the next note or RELEASE_RING_S. Before it leaves, the bow slows over the stop's time
+# to RELEASE_SPEED of its speed (the ring's swing goes with the bow's speed: 1, it lifts at speed).
+RELEASE_S: float | None = None
+RELEASE_SPEED = 1.0
+# After a release, a hand stops the ring instead of the bow (the bass's study, BASS_PLAN.md "The
+# hand's damping"; the user, 2026-12-10: "we need a hand or something to dampen the sound after
+# the bow lifts off"). None: nothing (the string rings on, the finger's own lift aside); "hand":
+# the right hand's touch at the plucking point (the pizzicato's damper, gripping, then letting go);
+# "finger": a stopping finger eases to a light touch and lifts (``lift(gentle=True)``), an open
+# string the hand's touch. When: RELEASE_DAMP_S after the bow leaves; None, RELEASE_DAMP_HOLD_S
+# before the next note (the touch off 5 ms before it). Provisional, by ear.
+RELEASE_DAMP: str | None = None
+RELEASE_DAMP_S: float | None = None
+RELEASE_DAMP_HOLD_S = 0.06
+DETACHE_SHARE: float | None = None
+DETACHE_MAX_S = 0.6
+RELEASE_RING_S = 1.0
 STRING_ANGLE = 1.0  # the bow's tilt between adjacent strings (units: strings)
 STRING_HALF_WIDTH = 0.35  # a string takes the bow's force within this much tilt of it
+# The left hand laid on an open string the bow has left for another string (``damp_open``): one
+# more finger on that string, beside the hand's place for the new note, its press (of the clamp's:
+# its damping only) up over 30 ms from 30 ms after the crossing, off 30 ms before that string's next
+# note. provisional: model knowledge (bassists stop an open string's ring with the fingers' flats;
+# no measurement). 0: off (the violin's and the cello's open strings ring on); the bass's 0.4 is the
+# user's (docs/fable/BASS_TONE_FABLE.md round 10, ``ode10_6``)
+DAMP_OPEN = 0.0
 
 # -- pizzicato (docs/strings/VIOLIN_PLAN.md "Pizzicato"). The right hand plucks over the fingerboard's
 # end (the fingerboard 270 mm from the nut ends 58 mm from the bridge on 328 mm): the point's
@@ -221,6 +259,13 @@ BATTUTO_SPEED = ((0.2, 0.6), (0.5, 1.8), (0.8, 3.6))
 # kHz x 33.3 his pizzicato's, ours x 33.5); 3 / 6 mm gave -4.95 dB. Left over: the ring brighter
 # (centroid x 2.3 his pizzicato's, his x 1.4) and the peak +2.6 dB (his +4.5).
 SNAP_PULL = ((0.5, 4.2e-3), (0.9, 8.4e-3))
+# The pull's direction from the bowing plane (rad): pi / 2 straight up off the board (the violin's,
+# the cello's); less, a share of the pull sideways, which rings on after the slap (the bass's:
+# BASS_PLAN.md "Group 4, plucked").
+SNAP_ANGLE_RAD = math.pi / 2
+# The pinch opening (s): 0 at once (the violin's, whose first 10 ms above 4 kHz were fitted so);
+# more, the grip let go over that time, as the pizzicato's finger slides off (the bass's).
+SNAP_RELEASE_S = 0.0
 
 # -- double stops and chords (``chords``; docs/strings/VIOLIN_PLAN.md "Double stops and chords"). A chord's
 # notes on adjacent strings in one hand position (``chord_places``: an open string at any position;
@@ -886,6 +931,7 @@ def perform(
     force = _Track(n, 0.0)
     tilt = _Track(n, 0.0)  # the bow's angle, in strings (0 G .. 3 E)
     note_ons = sorted({round(e.t_s, 9) for e in events if e.on})  # a chord's notes once
+    note_off_at: dict[float, float] = {}  # a note's start -> its key's release (``RELEASE_S``)
     beta = _Track(n, 1 / 9.0)
     x_place = _Track(n, 0.0)  # a fixed distance from the bridge (sul pont., sul tasto) ...
     x_share = _Track(n, 0.0)  # ... and how much it replaces beta's (0..1)
@@ -923,7 +969,7 @@ def perform(
         left = within(t, lh_pizz) and (p.finger == 0 or pull_off)
         slot = 2 if left or second else 0
         f_rel = pizz_force(vel) * (LH_PIZZ_FORCE if left else 1.0)
-        length = x_of(p) if p.finger else lengths_m[p.string]
+        length = x_of(p) if p.finger else stop_m(lengths_m[p.string], p.offset)
         if left:
             x = stop_m(lengths_m[p.string], off)
         else:
@@ -938,7 +984,7 @@ def perform(
         pk_x[slot].set_from(t0, x)
         if within(t, snap) and not left:  # pinched, pulled up off the board, let go at once
             xs, ys = zip(*SNAP_PULL, strict=True)
-            pk_angle[slot].set_from(t0, math.pi / 2)
+            pk_angle[slot].set_from(t0, SNAP_ANGLE_RAD)
             pk_release[slot].set_from(t0, math.inf)
             pk_press[slot].a[int(round(t0 * FS_SIM)) :] = 0.0
             pk_press[slot].ramp(t0 + 1.0 / FS_SIM, PIZZ_TOUCH_S, 1.0)
@@ -949,9 +995,12 @@ def perform(
                 float(np.interp(vel, xs, ys)),
                 "linear",
             )
-            pk_press[slot].set_from(t, 0.0)
-            pk_string[slot].set_from(t + PIZZ_LIFT_S, -1)
-            pk_angle[slot].set_from(t + PIZZ_LIFT_S, 0.0)
+            if SNAP_RELEASE_S > 0.0:
+                pk_press[slot].ramp(t, SNAP_RELEASE_S, 0.0, "linear")
+            else:
+                pk_press[slot].set_from(t, 0.0)
+            pk_string[slot].set_from(t + max(PIZZ_LIFT_S, SNAP_RELEASE_S + 1e-3), -1)
+            pk_angle[slot].set_from(t + max(PIZZ_LIFT_S, SNAP_RELEASE_S + 1e-3), 0.0)
             return
         pk_release[slot].set_from(t0, f_rel)
         pk_press[slot].a[int(round(t0 * FS_SIM)) :] = 0.0
@@ -965,7 +1014,7 @@ def perform(
 
     def damp(t: float, p: Place) -> None:
         """A touch at the plucking point stops a pizzicato note."""
-        length = x_of(p) if p.finger else lengths_m[p.string]
+        length = x_of(p) if p.finger else stop_m(lengths_m[p.string], p.offset)
         pk_string[1].set_from(t, p.string)
         pk_x[1].set_from(t, min(PIZZ_X_M, 0.6 * length))
         pk_y[1].set_from(t, 0.0)
@@ -1407,6 +1456,15 @@ def perform(
         bite_now = MARTELE_BITE if "martele" in kinds else None
         if bite_now is None and "accent" in kinds:
             bite_now = ACCENT_BITE
+
+        def rest_start(t: float, fo: float, sp: float, acc: float, bite: float | None) -> None:
+            """A start from rest: the string's own (START_STRING) unless a bite is asked."""
+            if START_STRING is not None and bite is None:
+                b, ax = START_STRING[min(max(int(round(string)), 0), len(START_STRING) - 1)]
+                start(t, fo, sp, acc * ax, b, START_EASE_S)
+            else:
+                start(t, fo, sp, acc, bite or BITE)
+
         if legato:
             state["used"] = bow_used_until(t)
             at_rest = abs(speed.a[min(int(t * FS_SIM), n - 1)]) < 1e-3
@@ -1414,7 +1472,7 @@ def perform(
                 # a study: the bow already stopped on the string (a portato's last dot) turns
                 # as an attack from rest, the force kept (docs/strings/VIOLIN_PLAN.md "The louré's ticks")
                 state["dir"], state["used"] = -state["dir"], 0.0
-                start(t, fo, sp, acc, bite_now or BITE)
+                rest_start(t, fo, sp, acc, bite_now)
             elif new_stroke or state["used"] > BOW_LENGTH_M - 0.05:  # a new stroke, or out of bow
                 bow_change(t)
                 force.ramp(t, CHANGE_S / 2, CHANGE_FORCE * fo)
@@ -1429,7 +1487,7 @@ def perform(
                 # the bow stopped on the string within the slur (a portato's dot): the note
                 # starts from rest, as an attack (``start``: Guettler's, at the dynamic's
                 # acceleration), the same way
-                start(t, fo, sp, acc, bite_now or BITE)
+                rest_start(t, fo, sp, acc, bite_now)
             else:
                 speed.ramp(t, 0.03, state["dir"] * sp)
                 force.ramp(t, 0.03, fo)
@@ -1447,7 +1505,7 @@ def perform(
             else:
                 state["dir"], state["used"] = dir_at.get(round(t, 6), 1.0), 0.0
                 tilt.set_from(t, string)
-                start(t, fo, sp, acc, bite_now or BITE)
+                rest_start(t, fo, sp, acc, bite_now)
         share = MARTELE_SHARE if "martele" in kinds else STACCATO_SHARE
         stop_s = MARTELE_STOP_S if "martele" in kinds else STACCATO_STOP_S
         if t_end is not None and ("staccato" in kinds or "martele" in kinds):
@@ -1461,9 +1519,63 @@ def perform(
             floor = (
                 PORTATO_MIN_SPEED * state["dir"] * sp if slurred and "martele" not in kinds else 0.0
             )
-            speed.ramp(t + share * (t_end - t), stop_s, floor)
+            t_stop = t + share * (t_end - t)
+            if RELEASE_S is not None and floor == 0.0 and "martele" not in kinds:
+                release(t_stop, stop_s)
+            else:
+                speed.ramp(t_stop, stop_s, floor)
+        elif RELEASE_S is not None and DETACHE_SHARE is not None and kinds <= {"accent"}:
+            t_off = note_off_at.get(round(t, 6))
+            own = t_off is not None and any(
+                abs(a - t) < 1e-6 and b <= t_off + 0.02 for a, b in strokes or ()
+            )
+            if own and t_off - t <= DETACHE_MAX_S:
+                release(t + DETACHE_SHARE * (t_off - t), STOP_S)
         beta.ramp(t, 0.05, be)
         state["t"], state["speed"] = t, sp
+
+    def release(t: float, slow_s: float = 0.0) -> None:
+        """The bow slowing over ``slow_s`` to RELEASE_SPEED of its speed, then leaving the string
+        while it moves (``RELEASE_S``) and stopping in the air."""
+        if slow_s > 0 and RELEASE_SPEED != 1.0:
+            v = float(speed.a[min(max(int(round(t * FS_SIM)), 0), n - 1)])
+            speed.ramp(t, slow_s, RELEASE_SPEED * v)
+        else:
+            slow_s = 0.0
+        force.ramp(t + slow_s, RELEASE_S, 0.0)
+        speed.ramp(t + slow_s + RELEASE_S, STOP_S, 0.0)
+        state["released"] = t + slow_s + RELEASE_S
+
+    def damp_released(t_on: float, p: Place) -> None:
+        """The hand's damping after the release of the note at ``t_on`` (``RELEASE_DAMP``)."""
+        t_l = state.pop("released", None)
+        if t_l is None or RELEASE_DAMP is None or p is None:
+            return
+        k_next = bisect.bisect_right(note_ons, t_on + 1e-9)
+        nxt = note_ons[k_next] if k_next < len(note_ons) else math.inf
+        if RELEASE_DAMP_S is not None:
+            t_d = t_l + RELEASE_DAMP_S
+        else:
+            t_d = nxt - RELEASE_DAMP_HOLD_S if nxt < math.inf else t_l + RELEASE_RING_S
+        t_d = max(t_d, t_l)
+        t_end = min(t_d + PIZZ_DAMP_S, nxt - 0.005)
+        if t_end <= t_d + 0.005:
+            return
+        if RELEASE_DAMP == "finger" and p.finger:
+            for k in range(N_FINGERS):
+                if finger_at[k][0] == p.string and finger_at[k][2]:
+                    lift(t_d, k, gentle=True)
+            return
+        length = x_of(p) if p.finger else stop_m(lengths_m[p.string], p.offset)
+        pk_string[1].set_from(t_d, p.string)
+        pk_x[1].set_from(t_d, min(PIZZ_X_M, 0.6 * length))
+        pk_y[1].set_from(t_d, 0.0)
+        pk_release[1].set_from(t_d, math.inf)
+        pk_press[1].a[int(round(t_d * FS_SIM)) :] = 0.0
+        pk_press[1].ramp(t_d + 1.0 / FS_SIM, PIZZ_DAMP_TOUCH_S, 1.0)
+        pk_press[1].ramp(t_end, 0.005, 0.0)
+        pk_string[1].set_from(t_end + 0.006, -1)
+        state["hand_damped"] = True
 
     def articulation_at(t: float) -> tuple[set, float | None]:
         """The articulation kinds of a note starting at t, and its end."""
@@ -1495,9 +1607,11 @@ def perform(
             speed.ramp(t0, 0.5 * cross, state["dir"] * sp * CROSS_SPEED)
             speed.ramp(t0 + cross, CROSS_EASE_S, state["dir"] * sp)
 
-    def start(t: float, fo: float, sp: float, acc: float, bite: float) -> None:
+    def start(
+        t: float, fo: float, sp: float, acc: float, bite: float, ease_s: float | None = None
+    ) -> None:
         """The bow moving off at t in the stroke's direction to speed ``sp`` with force ``fo``
-        (``ATTACK``)."""
+        (``ATTACK``); a bite eased to the note's force over ``ease_s`` (BITE_EASE_S)."""
         if ATTACK == "bite":
             attack_force(t, fo, bite)
             speed.ramp(t, ATTACK_S, state["dir"] * sp)
@@ -1506,7 +1620,7 @@ def perform(
         ramp = min(sp / acc, ATTACK_MAX_S)
         speed.ramp(t + SETTLE_S, ramp, state["dir"] * sp, "linear")
         if bite != 1.0:
-            force.ramp(t + SETTLE_S + ramp, BITE_EASE_S, fo)
+            force.ramp(t + SETTLE_S + ramp, BITE_EASE_S if ease_s is None else ease_s, fo)
 
     def attack_force(t: float, fo: float, bite: float | None = None) -> None:
         """The force at an attack: up with the speed to ``bite`` (BITE) times the note's,
@@ -1523,6 +1637,13 @@ def perform(
         speed.ramp(t, CHANGE_S / 2, 0.0)
 
     presses: dict[int, int] = {}  # a key pressed again before its release: one release each
+    if RELEASE_S is not None:  # each note's end, for a separate stroke's release
+        pending: dict[int, list[float]] = {}
+        for e in sorted(events, key=lambda e: (e.t_s, e.on)):
+            if e.on:
+                pending.setdefault(e.midi, []).append(e.t_s)
+            elif pending.get(e.midi):
+                note_off_at[round(pending[e.midi].pop(0), 6)] = e.t_s
     for e in sorted(events, key=lambda e: (e.t_s, e.on)):
         if not e.on:
             presses[e.midi] = presses.get(e.midi, 0) - 1
@@ -1551,7 +1672,9 @@ def perform(
                 bow_to(e.t_s, e.vel, s_lo + 0.5, legato=sounding)
                 if len(places) > 2:  # rolled: the lower pair, then the upper pair held
                     tilt.ramp(e.t_s + ROLL_S, ROLL_CROSS_S, places[-1].string - 0.5)
-                lengths = [x_of(q) if q.finger else lengths_m[q.string] for q in places]
+                lengths = [
+                    x_of(q) if q.finger else stop_m(lengths_m[q.string], q.offset) for q in places
+                ]
                 if CHORD_BETA_ON == "low":
                     lengths = lengths[:1] if len(places) <= 2 else lengths[-2:-1]
                 elif CHORD_BETA_ON == "high":
@@ -1608,7 +1731,7 @@ def perform(
                 if within(e.t_s, battuto):  # the stick strikes; the note rings on
                     xs, vs = zip(*BATTUTO_SPEED, strict=True)
                     v_st = float(np.interp(e.vel, xs, vs))
-                    length = x_of(p) if p.finger else lengths_m[p.string]
+                    length = x_of(p) if p.finger else stop_m(lengths_m[p.string], p.offset)
                     x_st = min(BATTUTO_X_M, 0.6 * length)
                     strikes.append((int(round(e.t_s * FS_SIM)), p.string, x_st, v_st))
                     state["battuto"] = True
@@ -1682,8 +1805,9 @@ def perform(
                 if abs(a - e.t_s) < 1e-6:
                     b = sounding_end(a, b, articulations, strokes)
                     trill(a, b, aux, rate, p, upper=bool(how) and how[0] == "upper")
-            speaking.set_from(e.t_s, x_of(p) if p.finger else lengths_m[p.string])
+            speaking.set_from(e.t_s, x_of(p) if p.finger else stop_m(lengths_m[p.string], p.offset))
             plan.notes.append((e.t_s, e.midi, p, sounding))
+            damp_released(e.t_s, p)
             state["place"] = p
             state["sounding_places"] = [p]
             sounding = True
@@ -1704,7 +1828,9 @@ def perform(
                 new_note(e.t_s, p)
                 left_hand(e.t_s, p, prev)
                 bow_to(e.t_s, vel_of[held[-1]], p.string, legato=True)
-                speaking.set_from(e.t_s, x_of(p) if p.finger else lengths_m[p.string])
+                speaking.set_from(
+                    e.t_s, x_of(p) if p.finger else stop_m(lengths_m[p.string], p.offset)
+                )
                 state["place"] = p
             elif state.get("pizz") and state.get("battuto"):
                 state["place"] = None  # a struck note rings until the hand moves on
@@ -1712,6 +1838,17 @@ def perform(
                 damp(e.t_s, state["place"])
                 for k in range(N_FINGERS):
                     lift(e.t_s + PIZZ_DAMP_S, k)
+                state["place"] = None
+            elif RELEASE_S is not None:
+                # the bow released while it moves; the finger holds the ring until the next note
+                release(e.t_s, STOP_S)
+                damp_released(e.t_s, state["place"])
+                k_next = bisect.bisect_right(note_ons, e.t_s + 1e-9)
+                nxt = note_ons[k_next] if k_next < len(note_ons) else math.inf
+                t_lift = max(e.t_s + STOP_S + FINGER_HOLD_S, min(e.t_s + RELEASE_RING_S, nxt))
+                for k in range(N_FINGERS):
+                    lift(t_lift, k)
+                sounding = False
                 state["place"] = None
             else:
                 speed.ramp(e.t_s, STOP_S, 0.0)
@@ -1851,7 +1988,7 @@ def perform(
             up = np.flatnonzero(on[1:] & ~on[:-1])
             if up.size:
                 ctl.state_scale.append((i0 + int(up[0]) + 1, s_, SPICC_LAND_SCALE))
-    if pizz or lh_pizz or snap:
+    if pizz or lh_pizz or snap or state.get("hand_damped"):
         ctl.pluck_string = np.stack([tr.a for tr in pk_string], axis=1).astype(int)
         if snap:
             ctl.pluck_angle = np.stack([tr.a for tr in pk_angle], axis=1)
@@ -1862,7 +1999,71 @@ def perform(
     if strikes:
         ctl.strikes = strikes
     plan.slides = dict(slid)
+    if DAMP_OPEN > 0:
+        offs = [e.t_s for e in events if not e.on]
+        damp_open(ctl, plan, max(offs) if offs else seconds, DAMP_OPEN, lengths_m)
     return ctl, plan
+
+
+def damp_open(ctl: Controls, plan: Plan, end_s: float, press: float, lengths_m) -> int:
+    """``DAMP_OPEN``'s touch added to the controls (a finger column of its own); ``end_s`` the
+    last note's end (a string not played again is held to it). A chord (``plan.chords``) sounds
+    all its strings: none of them is damped while it sounds, and each open string it leaves is
+    (the second and later of those in a column of their own). Returns the touches."""
+    n = ctl.bow_v_m_s.size
+    notes = plan.notes
+    st = [int(q[2].string) for q in notes]
+    chord_of = {round(t, 6): places for t, places in plan.chords}
+
+    def strings_of(k: int) -> set[int]:
+        places = chord_of.get(round(notes[k][0], 6))
+        return {int(q.string) for q in places} if places else {st[k]}
+
+    def open_left(k: int) -> list[int]:
+        """The open strings note ``k - 1`` sounded that note ``k`` doesn't, its own string first."""
+        places = chord_of.get(round(notes[k - 1][0], 6))
+        if places:
+            opens = [int(q.string) for q in places if not q.finger]
+        else:
+            opens = [st[k - 1]] if notes[k - 1][1] == OPEN_MIDI[st[k - 1]] else []
+        opens.sort(key=lambda s: s != st[k - 1])
+        return [s for s in opens if s not in strings_of(k)]
+
+    cols: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+
+    def column(j: int):
+        while len(cols) <= j:
+            cols.append(
+                (
+                    np.full(n, -1, dtype=ctl.finger_string.dtype),
+                    np.full(n, 0.5 * lengths_m[0]),
+                    np.zeros(n),
+                )
+            )
+        return cols[j]
+
+    column(0)
+    count = 0
+    for k in range(1, len(notes)):
+        for j, left in enumerate(open_left(k)):
+            back = next((notes[q][0] for q in range(k, len(notes)) if left in strings_of(q)), end_s)
+            a, b = int((notes[k][0] + 0.03) * FS_SIM), min(int((back - 0.03) * FS_SIM), n)
+            if b - a < int(0.06 * FS_SIM):
+                continue
+            off = notes[k][1] - OPEN_MIDI[st[k]]
+            ramp = int(0.03 * FS_SIM)
+            f_s, f_x, f_p = column(j)
+            f_s[a:b] = left
+            f_x[a:b] = lengths_m[left] * (2 ** (-off / 12) if off else 0.8)
+            f_p[a:b] = press
+            f_p[a : a + ramp] = press * np.linspace(0.0, 1.0, ramp)
+            f_p[b - ramp : b] = press * np.linspace(1.0, 0.0, ramp)
+            count += 1
+    for f_s, f_x, f_p in cols:
+        ctl.finger_string = np.concatenate([ctl.finger_string, f_s[:, None]], axis=1)
+        ctl.finger_x_m = np.concatenate([ctl.finger_x_m, f_x[:, None]], axis=1)
+        ctl.finger_press = np.concatenate([ctl.finger_press, f_p[:, None]], axis=1)
+    return count
 
 
 def tremolo_rate(vel: float) -> float:

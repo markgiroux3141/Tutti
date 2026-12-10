@@ -458,7 +458,11 @@ def stopped_open_notes(
 #   reports/strings/violin/vibrato_rules/notes.json): the swing x 1.62, the rate x 1.32 (the
 #   soloist alone x 1.77 / x 1.38 over 232 notes, Elman x 1.22 / x 1.10 over 25: his vibrato is
 #   wide throughout). VIOLIN_PLAN.md "Articulations, the cello's pass carried over".
-MOLTO = {"cello": (1.43, 1.14), "violin": (1.62, 1.32)}
+# - the bass: the Philharmonia bassist's marked phrases do mean their marks (unlike the cellist's):
+#   his molto-vibrato phrase (10 held notes, YIN at 5 ms) 8.8 c half swing at 6.37 Hz against his
+#   ordinary phrases' (19 notes) 5.1 c at 4.88 Hz (x 1.73, x 1.31); his non-vibrato notes 3.3 c with
+#   no rate peak (still). One player, few notes. BASS_PLAN.md "The first pass's rest".
+MOLTO = {"cello": (1.43, 1.14), "violin": (1.62, 1.32), "bass": (1.73, 1.31)}
 
 
 def apply_marks(

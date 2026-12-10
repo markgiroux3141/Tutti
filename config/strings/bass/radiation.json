@@ -1,0 +1,13 @@
+{
+ "air": 0.17244718364399572,
+ "plate": 0.18755891142998204,
+ "stat": 18.903847695709334,
+ "knee_hz": 4408.616707414539,
+ "slope": -0.9999999999999999,
+ "signature_rel": {
+  "P119": -1.1735550645426231,
+  "P237": 0.1634480356715748
+ },
+ "unit": 20,
+ "source": "fitted to three real basses' consensus (the Philharmonia bassist's mf single notes, Iowa 2001, Iowa 2012) by scripts/strings/bass_radiation_refit.py (draw 20, 'cancel+flip+coincidence'): per held note and harmonic the recording's level less the model's bridge force's (the user's bowed-tone picks, ode11_7, on draw 1's body), each note's level free, the radiativity per sixth octave; A0 from the cavity's cancellation (bass.A0_CANCELS: air unused), P119's sign flipped, the statistical areas rising at most as f^1 to a knee between 2 and 12 kHz (below the plates' coincidence; provisional: model knowledge); the areas' common scale set so the mf tone set radiates today's power. Left-out notes 7.0 dB rms (session 2's law on draw 1: 8.3 on the old bowing's forces; the EQ curve's own freedom 5.6); GBA08 Fig. 8 5.1 dB rms (7.9). Chosen by ear (the user, 2026-12-10: ode_draw20_cancel_flip_coincidence 'the best one')"
+}

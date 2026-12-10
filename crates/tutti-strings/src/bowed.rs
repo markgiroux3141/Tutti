@@ -4,7 +4,7 @@
 //! every branch of the reference is here (the point bow and the ribbon, hair springs and hair
 //! waves, the thermal laws, the rosin's fluctuation, torsion, stopping fingers with their pulp,
 //! plucking fingers, the second polarization, the stick's modes, the hairs landing one by one,
-//! the state-scaling study).
+//! the state-scaling study, the bow's bounce).
 //!
 //! Sums follow numpy's order where numpy sums (pairwise, `np_sum`) and the arithmetic keeps the
 //! reference's association; the dot products numpy hands to BLAS can't be matched bit for bit,
@@ -241,6 +241,29 @@ pub struct Stick {
     pub gain: f64,
 }
 
+/// The bow's bounce (`engine.Bounce`): the stick's mass at the contact on the hair's transverse
+/// spring `k` and loss `r`, the hand's damper as `a` (half a step's worth, k D / 2 M), the
+/// contact's width, and each string's tension and length (its static yield under the bow).
+#[derive(Deserialize)]
+pub struct Bounce {
+    pub mass: f64,
+    pub k: f64,
+    pub r: f64,
+    pub a: f64,
+    pub width: f64,
+    pub tension: Vec<f64>,
+    pub length: Vec<f64>,
+}
+
+/// The bow's inertia (`engine.Hand`): the mass the friction works against, the hand's
+/// stiffness and damping holding it to the planned motion.
+#[derive(Deserialize)]
+pub struct Hand {
+    pub mass: f64,
+    pub k: f64,
+    pub r: f64,
+}
+
 /// The body's exact diagonal step (complex parts split) and the bridge's ends.
 #[derive(Deserialize)]
 pub struct Body {
@@ -274,6 +297,10 @@ pub struct Model {
     pub bow: Option<BowModel>,
     pub pluck: Option<Pluck>,
     pub stick: Option<Stick>,
+    #[serde(default)]
+    pub bounce: Option<Bounce>,
+    #[serde(default)]
+    pub hand: Option<Hand>,
     pub probes: Vec<usize>,
     /// (sample, string, factor)
     pub scales: Vec<(usize, usize, f64)>,
@@ -306,6 +333,14 @@ impl Model {
         }
         if self.fingers.len() != self.nh {
             return Err("bowed: one stop per string".into());
+        }
+        if let Some(bn) = &self.bounce {
+            if self.vertical.is_none() {
+                return Err("the bow's bounce needs the vertical polarization".into());
+            }
+            if bn.tension.len() != self.nh || bn.length.len() != self.nh {
+                return Err("bowed: the bounce's strings don't match nh".into());
+            }
         }
         let b = &self.body;
         let m = b.lam_re.len();
@@ -415,6 +450,8 @@ pub struct Outputs {
     pub stick: Vec<f64>,
     pub pluck: Vec<f64>,
     pub releases: Vec<i64>,
+    /// the hair's normal force per string (the bow's bounce)
+    pub normal: Vec<f64>,
 }
 
 /// numpy's sum of a contiguous float64 array (its pairwise summation, 8 accumulators per block of
@@ -821,7 +858,21 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
         stick: Vec::new(),
         pluck: Vec::new(),
         releases: Vec::new(),
+        normal: Vec::new(),
     };
+    // the bow's bounce: per string its contact on the vertical twin, the stick's place and speed
+    let bnc = m.bounce.as_ref();
+    let mut bn_c: Vec<Contact> = vec![Contact::new(); nh];
+    let mut bn_on = vec![false; nh];
+    let mut bn_y = vec![0.0; nh];
+    let mut bn_v = vec![0.0; nh];
+    if bnc.is_some() {
+        o.normal = vec![0.0; n * nh];
+    }
+    // the bow's inertia: its own speed, the plan's lead on it
+    let hand = m.hand.as_ref();
+    let mut hd_v: f64 = if n > 0 { ctl.bow_v[0] } else { 0.0 };
+    let mut hd_x: f64 = 0.0;
     // the stick's modes
     let st_on = m.stick.as_ref().is_some_and(|s| s.gain != 0.0);
     let mut st_x: Vec<[f64; 4]> = m
@@ -936,9 +987,71 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
             t0.matvec_add(&yp_t, &mut yn_t);
         }
         // the bow on each string it touches
-        let vb = ctl.bow_v[i];
+        let vb = if hand.is_some() { hd_v } else { ctl.bow_v[i] };
         for s in 0..nh {
             let mut fn_ = ctl.bow_f[i * nh + s];
+            if let Some(bn) = bnc {
+                if fn_ <= 0.0 {
+                    bn_on[s] = false;
+                } else {
+                    // the hair's force on the vertical polarization: the normal force
+                    place(
+                        &mut bn_c[s],
+                        sg.geo[s],
+                        ctl.bow_x[i],
+                        bn.width,
+                        0.05 * hk[s],
+                    );
+                    let cb = &bn_c[s];
+                    let (a, b) = (zoff[s + nh] + 1 + cb.i0, zoff[s + nh] + 1 + cb.i1);
+                    let phi_free = hk[s] * dot(&cb.j, &zn[a..b]);
+                    let phi_m = hk[s] * dot(&cb.j, &zp[a..b]);
+                    // the string's static yield under the player's force
+                    let mut xf = bn.length[s];
+                    for mf in 0..nf {
+                        if ctl.finger_string[i * nf + mf] == s as i64
+                            && ctl.finger_press[i * nf + mf] > 0.5
+                            && ctl.finger_x[i * nf + mf] < xf
+                        {
+                            xf = ctl.finger_x[i * nf + mf];
+                        }
+                    }
+                    let xb = ctl.bow_x[i];
+                    let y_s = if xb < xf {
+                        fn_ * xb * (xf - xb) / (bn.tension[s] * xf)
+                    } else {
+                        0.0
+                    };
+                    if !bn_on[s] {
+                        bn_y[s] = hk[s] * dot(&cb.j, &z[a..b]) - y_s;
+                        bn_v[s] = 0.0;
+                        bn_on[s] = true;
+                    }
+                    let gg = bk[s] * cb.jj;
+                    let num = phi_free
+                        + gg * (fn_
+                            + bn.k * (bn_y[s] + y_s - phi_m / 2.0)
+                            + bn.r * (bn_v[s] + phi_m / k2));
+                    let phi_n = num / (1.0 + gg * bn.k / 2.0 + gg * bn.r / k2);
+                    let mut nrm = if gg > 0.0 {
+                        (phi_n - phi_free) / gg
+                    } else {
+                        fn_
+                    };
+                    if nrm > 0.0 {
+                        let w = (phi_n - phi_free) / cb.jj;
+                        for (x, jv) in (a..b).zip(&cb.j) {
+                            zn[x] += w * jv;
+                        }
+                    } else {
+                        nrm = 0.0;
+                    }
+                    bn_v[s] = ((1.0 - bn.a) * bn_v[s] + k * (fn_ - nrm) / bn.mass) / (1.0 + bn.a);
+                    bn_y[s] += k * bn_v[s];
+                    o.normal[i * nh + s] = nrm;
+                    fn_ = nrm;
+                }
+            }
             if fn_ <= 0.0 {
                 stuck[s] = false;
                 prev_dv[s] = 0.0;
@@ -1170,6 +1283,18 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
             }
             st_m *= st.gain;
             o.stick[i] = st_m;
+        }
+        if let Some(hd) = hand {
+            // the friction pushes back on the bow: the next sample's speed
+            let f_tot = np_sum(&o.bow[i * nh..(i + 1) * nh]);
+            let vp = ctl.bow_v[i];
+            hd_x += m.k * (vp - hd_v);
+            let ff = if i + 1 < n {
+                ctl.bow_v[i + 1] - vp
+            } else {
+                0.0
+            };
+            hd_v += ff + m.k * (hd.k * hd_x + hd.r * (vp - hd_v) - f_tot) / hd.mass;
         }
         // the fingers
         for mf in 0..nf {

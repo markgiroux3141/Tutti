@@ -1,0 +1,200 @@
+[
+ {
+  "name": "harmonics",
+  "settings": {},
+  "seed": 1,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.235,
+    "unsettled": 0
+   },
+   "A": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.1,
+    "unsettled": 0
+   },
+   "D": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": 0.06,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": 0.09,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "harmonicity": [
+    {
+     "midi": 40,
+     "share": 0.998,
+     "speaks": 1.0
+    },
+    {
+     "midi": 45,
+     "share": 0.906,
+     "speaks": 1.0
+    },
+    {
+     "midi": 50,
+     "share": 0.988,
+     "speaks": 1.0
+    },
+    {
+     "midi": 55,
+     "share": 0.821,
+     "speaks": 0.667
+    },
+    {
+     "midi": 47,
+     "share": 0.994,
+     "speaks": 1.0
+    },
+    {
+     "midi": 52,
+     "share": 0.75,
+     "speaks": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "harmonics",
+  "settings": {},
+  "seed": 2,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.1,
+    "unsettled": 0
+   },
+   "A": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.115,
+    "unsettled": 0
+   },
+   "D": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": 0.05,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": 0.04,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "harmonicity": [
+    {
+     "midi": 40,
+     "share": 0.997,
+     "speaks": 1.0
+    },
+    {
+     "midi": 45,
+     "share": 0.921,
+     "speaks": 1.0
+    },
+    {
+     "midi": 50,
+     "share": 0.981,
+     "speaks": 1.0
+    },
+    {
+     "midi": 55,
+     "share": 0.823,
+     "speaks": 0.667
+    },
+    {
+     "midi": 47,
+     "share": 0.998,
+     "speaks": 1.0
+    },
+    {
+     "midi": 52,
+     "share": 0.773,
+     "speaks": 0.5
+    }
+   ]
+  }
+ },
+ {
+  "name": "harmonics",
+  "settings": {},
+  "seed": 3,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.145,
+    "unsettled": 0
+   },
+   "A": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.095,
+    "unsettled": 0
+   },
+   "D": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": 0.1,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": 0.05,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "harmonicity": [
+    {
+     "midi": 40,
+     "share": 0.999,
+     "speaks": 1.0
+    },
+    {
+     "midi": 45,
+     "share": 0.897,
+     "speaks": 1.0
+    },
+    {
+     "midi": 50,
+     "share": 0.991,
+     "speaks": 1.0
+    },
+    {
+     "midi": 55,
+     "share": 0.764,
+     "speaks": 0.333
+    },
+    {
+     "midi": 47,
+     "share": 0.997,
+     "speaks": 1.0
+    },
+    {
+     "midi": 52,
+     "share": 0.875,
+     "speaks": 0.5
+    }
+   ]
+  }
+ }
+]

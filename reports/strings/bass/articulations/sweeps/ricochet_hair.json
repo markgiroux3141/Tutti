@@ -1,0 +1,416 @@
+[
+ {
+  "name": "ricochet",
+  "settings": {},
+  "seed": 1,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 4
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.02,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.06,
+    "unsettled": 2
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.2,
+    "unsettled": 1
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {},
+  "seed": 2,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 4
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.06,
+    "unsettled": 2
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {},
+  "seed": 3,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 4
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.04,
+    "unsettled": 1
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {
+   "RICOCHET_HAIR_M": 0.35
+  },
+  "seed": 1,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 4
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {
+   "RICOCHET_HAIR_M": 0.35
+  },
+  "seed": 2,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": 0.0,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.2,
+    "unsettled": 1
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {
+   "RICOCHET_HAIR_M": 0.35
+  },
+  "seed": 3,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 4
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.2,
+    "unsettled": 1
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {
+   "RICOCHET_HAIR_M": 0.28
+  },
+  "seed": 1,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": 0.0,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {
+   "RICOCHET_HAIR_M": 0.28
+  },
+  "seed": 2,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": 0.0,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.03,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {
+   "RICOCHET_HAIR_M": 0.28
+  },
+  "seed": 3,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": 0.0,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {
+   "RICOCHET_HAIR_M": 0.22
+  },
+  "seed": 1,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 4
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.06,
+    "unsettled": 2
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {
+   "RICOCHET_HAIR_M": 0.22
+  },
+  "seed": 2,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 4
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.0,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": 0.05,
+    "unsettled": 1
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "ricochet",
+  "settings": {
+   "RICOCHET_HAIR_M": 0.22
+  },
+  "seed": 3,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 4,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 4
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.05,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.06,
+    "unsettled": 2
+   },
+   "G": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   }
+  },
+  "measures": {}
+ }
+]

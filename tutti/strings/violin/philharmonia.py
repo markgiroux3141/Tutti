@@ -19,6 +19,8 @@ The same zip holds the orchestra's cellist (``Strings/cello/``, extracted beside
 ``.../Philharmonia strings/cello/``; docs/strings/CELLO_ARTICULATIONS_HANDOFF.md): ``samples`` and
 ``available`` take the ``instrument``, and the measures an ``instrument`` whose analysis settings
 (``ANALYSIS``) suit its range. The violin's are the ones every violin figure was measured with.
+The bassist (``instrument="double-bass"``, the folder ``double bass``; docs/strings/
+BASS_ARTICULATIONS_HANDOFF.md) likewise: 852 files, C1-G4 (the extension's C1-D#1 too).
 """
 
 from __future__ import annotations
@@ -36,10 +38,12 @@ SAMPLES = wr.SAMPLES
 if not (SAMPLES / "Philharmonia strings").exists():  # a worktree reaches the main checkout's samples
     SAMPLES = SAMPLES.parents[1] / "Tutti Physics Based Instruments" / "real instrument samples"
 INSTRUMENTS = ("violin", "viola", "cello", "double-bass")
+# a folder named otherwise than its files' prefix (the bassist's: "double bass/double-bass_*.mp3")
+FOLDERS = {"double-bass": "double bass"}
 
 
 def folder(instrument: str = "violin") -> Path:
-    return SAMPLES / "Philharmonia strings" / instrument
+    return SAMPLES / "Philharmonia strings" / FOLDERS.get(instrument, instrument)
 
 
 DIR = folder("violin")
@@ -69,6 +73,11 @@ ANALYSIS = {
     # design: the bands hold >= 3 bins at C2 (1.25 Hz), the windows a period and a half of C2
     # harm_cycles 100: the main lobe +-2 % of f0 (C3 0.76 s, C4 0.38 s, A5 0.11 s)
     "cello": Analysis(pad=8, env_s=0.02, art_s=0.02, harm_cycles=100.0),
+    # the bass's lowest file is C1 (32.7 Hz, the extension; his E1 41.2 Hz): design, as the cello's
+    # on C2: the bands hold >= 3 bins at C1 (0.625 Hz in a 1.96 Hz band), the windows 1.3 periods
+    # of C1 (30.6 ms), the harmonicity's window 100 periods (C1 3.1 s, E1 2.4 s: most notes are
+    # shorter and take one window)
+    "double-bass": Analysis(pad=16, env_s=0.04, art_s=0.04, harm_cycles=100.0),
 }
 
 

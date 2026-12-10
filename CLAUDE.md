@@ -225,8 +225,35 @@ built there and imported; the instruments are maintained only here.
   `viola.PROFILE` starts from `cello.PROFILE`: an unset key is silently the cello's. Re-tune
   (`viola_tuning.py`) after any change to the bow. Listening sets await the ear; next VA8, the
   ensemble (docs/strings/VIOLA_PLAN.md "Status").
-- **Planned, nothing built:** bass (docs/strings/BOWED_STRINGS_PLAN.md; in progress on the `bass`
-  branch), the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
+- **Double bass** (`tutti/strings/bass/`, `config/strings/bass/`; merged 2026-12-10, session 1
+  2026-12-09, docs/strings/BASS_PLAN.md): the violin's engine and the cello's player through
+  `bass.playing()`, its own package so the violin's and cello's caches stay put. Spirocore strings
+  (stiffness fitted to Iowa's plucks, losses from Iowa's octave-band decays), GBA08's body (2.0 dB
+  rms on its mobility), the radiation fitted to Iowa 2001 / 2012 and the Philharmonia bassist. The
+  open E's losses and the flat 18 mm hair are design (it double slips at Iowa's loss). A two-point
+  loss can make sigma0 negative (the free string grows): `bass.grids` refuses it. Four strings; the
+  C extension, the mute and the test pieces are next.
+  **The bowed tone (an outside opinion, 11 rounds by ear, 2026-12-09/10;
+  docs/fable/BASS_TONE_FABLE.md, reports/strings/bass/fable/README.md).** Nothing in it is a
+  default yet: every setting is patched at run time by `scripts/strings/fable_bass_*.py`. The
+  user's picks: the rosin's own grip, the bow's sound as a tick made by sliding, the hair carrying
+  waves (Q 2), the bow with inertia (`engine.Hand`, 0.6 kg in a hand of 300 N/m), no extra force
+  at the bow change, the left hand stopping an open string the bow has left, slurs, dynamics and
+  vibrato: `ode11_7` "we should adopt it" (2026-12-10). In the engine, Python and Rust, off unless asked for:
+  `engine.Bounce` (the second polarization under the bow), `engine.Hand`. Open: the low strings'
+  start (ours settles in ~15 periods of several slips a period, the bassist's from the first; no
+  bow gesture, damping or friction law fixes it: rounds 8-9), F#2 6 dB over its neighbours.
+  **Articulations, the first pass (2026-12-10; BASS_PLAN.md "Articulations, step 1-2" to "Gaps
+  heard by the user"):** every articulation fitted against the Philharmonia bassist
+  (`scripts/strings/bass_articulations.py`; listening in reports/strings/bass/articulations/listen/).
+  The low strings' slow start limits the short strokes (per-string starts accepted). The user's
+  gaps, parked for their ideas: natural harmonics, spiccato sounds plucked, pizz too dark, no
+  fingerboard slap in the snap; battuto dies too fast (the bass's own 136 g struck bow adopted).
+  Double stops needed a fix in `player.damp_open` (chords). The C extension built (`bass.EXTENSION`,
+  off until heard: a 1.3355 m E string, a gate and keys as contacts; C1 speaks in 0.2-0.85 s, his
+  0.1). Open: our ordinary vibrato twice his swing; battuto sounds gentle at any force (parked
+  until Holst's Mars).
+- **Planned, nothing built:** the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
 
 ## Commands

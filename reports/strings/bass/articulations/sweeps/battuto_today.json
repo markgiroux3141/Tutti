@@ -1,0 +1,230 @@
+[
+ {
+  "name": "battuto",
+  "settings": {},
+  "seed": 1,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 1
+   },
+   "D": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 1
+   }
+  },
+  "measures": {
+   "notes": [
+    {
+     "midi": 28,
+     "peak_db": -30.5,
+     "fall_db_s": -41.3,
+     "centroid_hz": 99.0
+    },
+    {
+     "midi": 33,
+     "peak_db": -30.8,
+     "fall_db_s": -69.0,
+     "centroid_hz": 112.0
+    },
+    {
+     "midi": 38,
+     "peak_db": -32.5,
+     "fall_db_s": -67.7,
+     "centroid_hz": 128.4
+    },
+    {
+     "midi": 43,
+     "peak_db": -28.2,
+     "fall_db_s": -33.2,
+     "centroid_hz": 102.4
+    },
+    {
+     "midi": 47,
+     "peak_db": -28.7,
+     "fall_db_s": -62.3,
+     "centroid_hz": 228.3
+    }
+   ],
+   "fall_db_s": [
+    -67.7,
+    -62.3,
+    -41.3
+   ],
+   "centroid_hz": [
+    102.0,
+    112.0,
+    128.0
+   ]
+  }
+ },
+ {
+  "name": "battuto",
+  "settings": {},
+  "seed": 2,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 1
+   },
+   "D": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 1
+   }
+  },
+  "measures": {
+   "notes": [
+    {
+     "midi": 28,
+     "peak_db": -30.5,
+     "fall_db_s": -41.3,
+     "centroid_hz": 99.0
+    },
+    {
+     "midi": 33,
+     "peak_db": -30.7,
+     "fall_db_s": -61.8,
+     "centroid_hz": 113.5
+    },
+    {
+     "midi": 38,
+     "peak_db": -32.5,
+     "fall_db_s": -85.6,
+     "centroid_hz": 158.3
+    },
+    {
+     "midi": 43,
+     "peak_db": -28.7,
+     "fall_db_s": -95.1,
+     "centroid_hz": 110.9
+    },
+    {
+     "midi": 47,
+     "peak_db": -28.8,
+     "fall_db_s": -46.4,
+     "centroid_hz": 173.3
+    }
+   ],
+   "fall_db_s": [
+    -85.6,
+    -61.8,
+    -46.4
+   ],
+   "centroid_hz": [
+    111.0,
+    114.0,
+    158.0
+   ]
+  }
+ },
+ {
+  "name": "battuto",
+  "settings": {},
+  "seed": 3,
+  "helmholtz_share": 0.0,
+  "by_string": {
+   "E": {
+    "notes": 2,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 1
+   },
+   "D": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 1
+   }
+  },
+  "measures": {
+   "notes": [
+    {
+     "midi": 28,
+     "peak_db": -30.5,
+     "fall_db_s": -41.3,
+     "centroid_hz": 99.0
+    },
+    {
+     "midi": 33,
+     "peak_db": -30.8,
+     "fall_db_s": -76.2,
+     "centroid_hz": 112.5
+    },
+    {
+     "midi": 38,
+     "peak_db": -32.4,
+     "fall_db_s": -87.6,
+     "centroid_hz": 184.3
+    },
+    {
+     "midi": 43,
+     "peak_db": -28.4,
+     "fall_db_s": -41.8,
+     "centroid_hz": 112.6
+    },
+    {
+     "midi": 47,
+     "peak_db": -28.5,
+     "fall_db_s": -80.4,
+     "centroid_hz": 333.4
+    }
+   ],
+   "fall_db_s": [
+    -80.4,
+    -76.2,
+    -41.8
+   ],
+   "centroid_hz": [
+    112.0,
+    113.0,
+    184.0
+   ]
+  }
+ }
+]

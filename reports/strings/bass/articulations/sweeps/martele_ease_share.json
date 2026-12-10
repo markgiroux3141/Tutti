@@ -1,0 +1,1154 @@
+[
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 1,
+  "helmholtz_share": 0.417,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.07,
+    "unsettled": 1
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.02,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.095,
+    "unsettled": 1
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.418,
+    "attack_s": 0.11,
+    "fall10_s": 0.09,
+    "end_db": -30.47,
+    "pitch_ioi_s": 0.4,
+    "pitch_notes": 12
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 2,
+  "helmholtz_share": 0.25,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.09,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.07,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.12,
+    "unsettled": 2
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.1,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.412,
+    "attack_s": 0.082,
+    "fall10_s": 0.076,
+    "end_db": -31.691,
+    "pitch_ioi_s": 0.38,
+    "pitch_notes": 14
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 3,
+  "helmholtz_share": 0.5,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.08,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.06,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.065,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.06,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.404,
+    "attack_s": 0.098,
+    "fall10_s": 0.086,
+    "end_db": -30.169,
+    "pitch_ioi_s": 0.37,
+    "pitch_notes": 14
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.06,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 1,
+  "helmholtz_share": 0.167,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.09,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.07,
+    "unsettled": 2
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.15,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 12,
+    "ioi_s": 0.406,
+    "attack_s": 0.07,
+    "fall10_s": 0.083,
+    "end_db": -30.507,
+    "pitch_ioi_s": 0.39,
+    "pitch_notes": 10
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.06,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 2,
+  "helmholtz_share": 0.25,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.08,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.095,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.07,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.418,
+    "attack_s": 0.086,
+    "fall10_s": 0.088,
+    "end_db": -32.399,
+    "pitch_ioi_s": 0.39,
+    "pitch_notes": 15
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.06,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 3,
+  "helmholtz_share": 0.083,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.12,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 13,
+    "ioi_s": 0.408,
+    "attack_s": 0.086,
+    "fall10_s": 0.072,
+    "end_db": -29.03,
+    "pitch_ioi_s": 0.385,
+    "pitch_notes": 15
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 1,
+  "helmholtz_share": 0.5,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.06,
+    "unsettled": 1
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.06,
+    "unsettled": 1
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.045,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.09,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.402,
+    "attack_s": 0.14,
+    "fall10_s": 0.08,
+    "end_db": -29.495,
+    "pitch_ioi_s": 0.4,
+    "pitch_notes": 13
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 2,
+  "helmholtz_share": 0.583,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.09,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.06,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.06,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.02,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 12,
+    "ioi_s": 0.405,
+    "attack_s": 0.12,
+    "fall10_s": 0.083,
+    "end_db": -27.463,
+    "pitch_ioi_s": 0.38,
+    "pitch_notes": 14
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 3,
+  "helmholtz_share": 0.667,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.06,
+    "unsettled": 1
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.03,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.02,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.02,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.406,
+    "attack_s": 0.094,
+    "fall10_s": 0.096,
+    "end_db": -29.987,
+    "pitch_ioi_s": 0.395,
+    "pitch_notes": 11
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.06,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 1,
+  "helmholtz_share": 0.417,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.07,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.1,
+    "unsettled": 1
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.02,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.03,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.406,
+    "attack_s": 0.1,
+    "fall10_s": 0.074,
+    "end_db": -29.837,
+    "pitch_ioi_s": 0.44,
+    "pitch_notes": 13
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.06,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 2,
+  "helmholtz_share": 0.25,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.105,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.1,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 12,
+    "ioi_s": 0.41,
+    "attack_s": 0.095,
+    "fall10_s": 0.092,
+    "end_db": -29.002,
+    "pitch_ioi_s": 0.31,
+    "pitch_notes": 17
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.06,
+   "MARTELE_SHARE": 0.5
+  },
+  "seed": 3,
+  "helmholtz_share": 0.333,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.06,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.085,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.08,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 10,
+    "ioi_s": 0.403,
+    "attack_s": 0.075,
+    "fall10_s": 0.099,
+    "end_db": -29.957,
+    "pitch_ioi_s": 0.42,
+    "pitch_notes": 12
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 1,
+  "helmholtz_share": 0.5,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.04,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.07,
+    "unsettled": 1
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.07,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.07,
+    "unsettled": 1
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 6,
+    "ioi_s": 0.634,
+    "attack_s": 0.179,
+    "fall10_s": 0.117,
+    "end_db": -21.113,
+    "pitch_ioi_s": 0.435,
+    "pitch_notes": 13
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 2,
+  "helmholtz_share": 0.333,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.07,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.12,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.07,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 8,
+    "ioi_s": 0.415,
+    "attack_s": 0.089,
+    "fall10_s": 0.132,
+    "end_db": -19.414,
+    "pitch_ioi_s": 0.38,
+    "pitch_notes": 15
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 3,
+  "helmholtz_share": 0.167,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.07,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.04,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.03,
+    "unsettled": 2
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.11,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 7,
+    "ioi_s": 0.442,
+    "attack_s": 0.128,
+    "fall10_s": 0.122,
+    "end_db": -21.306,
+    "pitch_ioi_s": 0.41,
+    "pitch_notes": 13
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 1,
+  "helmholtz_share": 0.5,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.07,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.03,
+    "unsettled": 0
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.05,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.03,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 4,
+    "ioi_s": 1.005,
+    "attack_s": 0.173,
+    "fall10_s": 0.088,
+    "end_db": -21.822,
+    "pitch_ioi_s": 0.39,
+    "pitch_notes": 14
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 2,
+  "helmholtz_share": 0.5,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.03,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.07,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.04,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.06,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 5,
+    "ioi_s": 0.414,
+    "attack_s": 0.142,
+    "fall10_s": 0.102,
+    "end_db": -23.279,
+    "pitch_ioi_s": 0.38,
+    "pitch_notes": 14
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.5,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.03,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 3,
+  "helmholtz_share": 0.667,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.02,
+    "unsettled": 0
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.045,
+    "unsettled": 1
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.03,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.06,
+    "unsettled": 1
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 4,
+    "ioi_s": 1.423,
+    "attack_s": 0.134,
+    "fall10_s": 0.124,
+    "end_db": -25.241,
+    "pitch_ioi_s": 0.42,
+    "pitch_notes": 14
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.0,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.15,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 1,
+  "helmholtz_share": 0.75,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.02,
+    "unsettled": 0
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.01,
+    "unsettled": 0
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.07,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.02,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 1,
+    "ioi_s": 2.874,
+    "attack_s": 0.148,
+    "fall10_s": 0.108,
+    "end_db": -24.158,
+    "pitch_ioi_s": 0.41,
+    "pitch_notes": 14
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.0,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.15,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 2,
+  "helmholtz_share": 0.5,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.045,
+    "unsettled": 1
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.07,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.04,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.07,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 1,
+    "ioi_s": 2.868,
+    "attack_s": 0.634,
+    "fall10_s": 0.098,
+    "end_db": -23.768,
+    "pitch_ioi_s": 0.38,
+    "pitch_notes": 16
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 1.0,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.15,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 3,
+  "helmholtz_share": 0.667,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.035,
+    "unsettled": 1
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.02,
+    "unsettled": 0
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.07,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.04,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 5,
+    "ioi_s": 0.866,
+    "attack_s": 0.164,
+    "fall10_s": 0.102,
+    "end_db": -23.872,
+    "pitch_ioi_s": 0.36,
+    "pitch_notes": 16
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.0,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.02,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 1,
+  "helmholtz_share": 0.417,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.07,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.12,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.1,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.02,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 7,
+    "ioi_s": 0.414,
+    "attack_s": 0.124,
+    "fall10_s": 0.112,
+    "end_db": -19.501,
+    "pitch_ioi_s": 0.39,
+    "pitch_notes": 14
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.0,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.02,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 2,
+  "helmholtz_share": 0.417,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.08,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.07,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.08,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 5,
+    "ioi_s": 0.814,
+    "attack_s": 0.206,
+    "fall10_s": 0.098,
+    "end_db": -23.676,
+    "pitch_ioi_s": 0.415,
+    "pitch_notes": 13
+   }
+  }
+ },
+ {
+  "name": "martele",
+  "settings": {
+   "MARTELE_BITE": 2.0,
+   "MARTELE_ACCEL": 10.0,
+   "BITE_EASE_S": 0.02,
+   "MARTELE_SHARE": 0.75
+  },
+  "seed": 3,
+  "helmholtz_share": 0.5,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.06,
+    "unsettled": 2
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.09,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.07,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 4,
+    "ioi_s": 1.013,
+    "attack_s": 0.157,
+    "fall10_s": 0.088,
+    "end_db": -24.01,
+    "pitch_ioi_s": 0.41,
+    "pitch_notes": 13
+   }
+  }
+ }
+]
