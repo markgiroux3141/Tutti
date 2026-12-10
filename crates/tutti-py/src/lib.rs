@@ -347,6 +347,7 @@ fn bowed_run<'py>(
         o.stick.into_pyarray(py),
         o.pluck.into_pyarray(py),
         o.releases.into_pyarray(py),
+        o.normal.into_pyarray(py),
     )
         .into_pyobject(py)?
         .into_any())

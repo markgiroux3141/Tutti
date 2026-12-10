@@ -114,3 +114,41 @@ def test_the_fingertips_snap(monkeypatch: pytest.MonkeyPatch) -> None:
     ev = [Event(0.02, 48, True, 0.6), Event(0.25, 48, False)]
     ctl = ce.perform(ev, 0.3, seed=7, pizz=[(0.0, 1.0)])
     _agree(lambda engine: ce.simulate(ctl, engine=engine))
+
+
+@pytest.mark.parametrize("kind", ["point", "full"])
+def test_the_bows_inertia(kind: str) -> None:
+    """``engine.Hand``: the friction pushes back on the bow (a light bow in a soft hand, so the
+    string moves it), under the point bow and the ribbon; a bow too heavy to move keeps the
+    plan's speed."""
+    ctl = vn.perform(_two_notes(55, 64, 0.2), 0.2, seed=8)
+    bm = None if kind == "point" else vn.bow_model("full", vn.bowing_speed(ctl))
+    hand = en.Hand(0.06, 300.0, 5.0)
+    run = _violin(ctl, bm, hand=hand)
+    _agree(run)
+    out = run("rust")
+    v = en.hand_speed(ctl.bow_v_m_s, out["bow_n"], hand)
+    on = ctl.bow_force_n.sum(axis=1) > 0.05
+    assert np.max(np.abs(v[on] - ctl.bow_v_m_s[on])) > 0.01  # the string moves the bow
+    assert abs(np.mean(v[on] - ctl.bow_v_m_s[on])) < 0.05  # and the hand holds it to the plan
+    heavy = en.Hand(1e9, 0.0, 0.0)
+    v = en.hand_speed(ctl.bow_v_m_s, _violin(ctl, bm, hand=heavy)("rust")["bow_n"], heavy)
+    assert np.max(np.abs(v - ctl.bow_v_m_s)) < 1e-8
+
+
+@pytest.mark.parametrize("kind", ["point", "full", "hop"])
+def test_the_bows_bounce(kind: str) -> None:
+    """``engine.Bounce``: the hair's force on the vertical polarization as the normal force, under
+    the point bow and the ribbon (Guettler's violin bow at 0.35 m of hair, hand-held); "hop": hair
+    stiff enough that the string's vertical motion throws the bow off (the contact's one-sided
+    branch). The hair's own loss is on under the ribbon only: under the point bow's friction
+    curve it speeds the growth of rounding past the tolerance within the phrase."""
+    ctl = vn.perform(_two_notes(55, 64, 0.2), 0.2, seed=8)
+    bm = None if kind == "point" else vn.bow_model("full", vn.bowing_speed(ctl))
+    hop = kind == "hop"
+    bounce = en.Bounce(0.0433, 1e5 if hop else 371.0, 17.0, 0.0 if bm is None else 0.05)
+    run = _violin(ctl, bm, vertical=1.0 if hop else 0.3, bounce=bounce)
+    _agree(run)
+    nrm, force = run("rust")["normal_n"], ctl.bow_force_n
+    assert np.any(nrm[force > 0] != force[force > 0])
+    assert np.any(nrm[force > 0.05] == 0.0) == hop

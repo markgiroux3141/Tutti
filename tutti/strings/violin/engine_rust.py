@@ -87,6 +87,8 @@ def simulate(
     pluck: en.Pluck | None = None,
     vertical: float | None = None,
     stick: en.Stick | None = None,
+    bounce: en.Bounce | None = None,
+    hand: en.Hand | None = None,
 ) -> dict[str, np.ndarray]:
     """``engine.simulate`` in Rust: the same arguments, the same outputs."""
     engines.check_build()
@@ -142,6 +144,20 @@ def simulate(
             "a": [list(map(float, a)) for _b, a in ba],
             "gain": float(stick.gain_per_n),
         }
+    bn = None
+    if bounce is not None:
+        if not vert:
+            raise ValueError("the bow's bounce needs the vertical polarization")
+        d = 0.0 if math.isinf(bounce.q) else math.sqrt(bounce.k_n_m * bounce.mass_kg) / bounce.q
+        bn = {
+            "mass": float(bounce.mass_kg),
+            "k": float(bounce.k_n_m),
+            "r": float(bounce.r_n_s_m),
+            "a": k * d / (2 * bounce.mass_kg),
+            "width": float(bow_width_m if bm is None else bm.width_m),
+            "tension": [float(g.tension_n) for g in grids],
+            "length": [float(g.length_m) for g in grids],
+        }
     plucking = ctl.pluck_string is not None
     if plucking and pluck is None:
         raise ValueError("plucking controls need a Pluck")
@@ -194,6 +210,10 @@ def simulate(
             "sin_a": math.sin(pluck.angle_rad),
         },
         "stick": st,
+        "bounce": bn,
+        "hand": None
+        if hand is None
+        else {"mass": float(hand.mass_kg), "k": float(hand.k_n_m), "r": float(hand.r_n_s_m)},
         "probes": [int(p) for p in probes],
         "scales": [(int(i), int(s), float(f)) for i, s, f in (ctl.state_scale or ())],
         "nf": nf,
@@ -217,7 +237,7 @@ def simulate(
         _flat(ctl.pluck_press, n, npk),
         _flat(ctl.pluck_release_n, n, npk),
     )
-    rad, bridge, slip, bow_n, probe, temp, hair, stick_o, pk, rel = out
+    rad, bridge, slip, bow_n, probe, temp, hair, stick_o, pk, rel, normal = out
     res = {
         "radiated": rad,
         "bridge_n": bridge,
@@ -234,4 +254,6 @@ def simulate(
     if plucking:
         res["pluck_n"] = pk.reshape(n, npk)
         res["pluck_release"] = rel.reshape(-1, 2).astype(int)
+    if bn is not None:
+        res["normal_n"] = normal.reshape(n, nh)
     return res
