@@ -4262,6 +4262,19 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [scripts/woodwind/bassoon_human.py](../../../scripts/woodwind/bassoon_human.py); [scripts/woodwind/bassoon_seal_sustain.py](../../../scripts/woodwind/bassoon_seal_sustain.py); B-186; B-188
 
+### B-190 A human bassoon's sound power: the microphone isn't the missing edge
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the top's hunt, step 1: the source or the path? OPEN A1, A11) every human reference is one front microphone and ours is scored in sound power (B-153); a real bassoon's sound power could be brighter above 1.4 kHz than its front microphones (directivity), and part of the excess be that.
+- family: the passive path (radiation, directivity); measures
+- depth: analysis of recordings
+- method: the TU Berlin anechoic database (Weinzierl et al. 2017, DOI 10.14279/depositonce-5861.2; Shabtai et al. 2017): a modern Püchner bassoon played by Zoltan Kovacs (443 Hz), single notes at pp and ff, on a calibrated 32-capsule sphere (r 2.1 m, compensated for the array); A#1 C2 E2 G2 C3 D3 F3 fetched from the 2.07 GB zip by range requests (329 MB; `real instrument samples/TU Berlin directivity database bassoon/README.md`). `scripts/woodwind/bassoon_sphere.py`: the steady part's partials per band re < 500 Hz, the sound power (the mean square over the 32 capsules, the database's Lw) against the front capsules (2, 4, 26) and the 32 capsules' 10-90 % span; TinySOL and Iowa through the same bands; ours = B-153's deep-reed ff sound power (`passive/openings.txt`) -> `reports/woodwind/bassoon/sphere/sphere.json`.
+- result: **the human sound power is as dark as its front capsules**: within 1-3 dB in every band from 0.5 to 16 kHz on A#1 C2 E2 C3 D3 F3 (G2 the sound power 2-5 dB brighter at ff, D3 pp 9 dB at 1.4-2 kHz only). The 32 capsules span 3-9 dB (10-90 %) on A#1-E2, 10-16 dB on C3 / D3 / F3. The anechoic player agrees with TinySOL / Iowa within ~6 dB per band. Human sound power re < 500 Hz, ff: 1.4-2 kHz -14..-32, 2-4 kHz -20..-37, 4-8 kHz -29..-45, 8-16 kHz -34..-58; pp: 2-4 kHz -38..-49, 4-8 kHz -45..-55, the bands above 4 kHz 25-55 % partials (noise). **Ours (sound power, ff) minus the human's sound power**, 1.4-2 / 2-4 / 4-5 kHz: A#1 +7.1 / +10.7 / +16.9, C2 +5.6 / +13.2 / +16.0, D3 +11.9 / +14.6 / +11.0, F3 +5.1 / +6.9 / +5.0.
+- verdict: verified: directivity and the microphone's place are ruled out as the missing edge (OPEN A1's path option narrows to the inside: bore, holes, radiation impedance). Against a human's sound power ours stays +5..+12 dB at 1.4-2 kHz and +7..+17 above. The fork between a human source (H) and the path inside (P) stands.
+- why: a bassoon's radiation above 1.4 kHz is spread nearly evenly over the sphere (the openings' many paths), so the front microphone reads close to the sound power.
+- retry only if: n/a (a measure). The rest of the database (A#1-E5, scales) is in the zip if more notes are needed; the oboe and English horn are in the same record (`1_Oboe_modern.zip`, `1_English_horn_modern.zip`).
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_sphere.py](../../../scripts/woodwind/bassoon_sphere.py); [reports/woodwind/bassoon/sphere/sphere.json](../../../reports/woodwind/bassoon/sphere/sphere.json); B-153; B-155; B-156; B-161; B-189
+
 ---
 
 

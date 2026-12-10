@@ -89,6 +89,10 @@ Row IDs point into the [LEDGER](LEDGER.md).
     than an artificial mouth's** (the lips, the tract), or **the real path is darker than ours above 1.4 kHz**
     on every note alike. A human mouthpiece spectrum (Grothe's) tells which; so would a measured path above
     1.4 kHz.
+  - **2026-12-10 (B-190): not the microphone.** A human-played bassoon's sound power (TU Berlin's anechoic
+    32-capsule sphere) is as dark as its front capsules (within 1-3 dB, 0.5-16 kHz) and as TinySOL / Iowa;
+    ours in sound power stays +5..+12 dB over it at 1.4-2 kHz, +7..+17 above. The path option narrows to
+    the inside (bore, holes, radiation impedance); the fork H / P stands.
 
 **Cheapest decisive tests now:**
 - Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).
