@@ -4249,6 +4249,19 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [scripts/woodwind/bassoon_seal_sustain.py](../../../scripts/woodwind/bassoon_seal_sustain.py); [reports/woodwind/bassoon/soft_seal/sustain.json](../../../reports/woodwind/bassoon/soft_seal/sustain.json); B-181; B-186
 
+### B-189 How much a real bassoon has above 4 kHz
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user, after hearing the seal's C2 match TinySOL's pp and ff once cut at 4 kHz, B-188: "how much useful information is at this higher range in a real bassoon?") real bassoons carry little above 4 kHz, and at pp most of it is noise.
+- family: measures; the passive path (radiation)
+- depth: analysis of recordings
+- method: four sets (TinySOL, Iowa, RWC, Philharmonia; all 44.1 kHz), the sustained notes Bb1-F3 (`bassoon_human`'s loaders, its sustain trim), each band's share of the note's power and its partials' share of the band (`bassoon_seal_sustain.shares`), medians over 18-20 notes per set and dynamic (a scratch run, not kept).
+- result: band shares re the note, dB [partials' share]: 4-8 kHz pp -50..-56 [0.51-0.56], ff -35..-43 [0.76-0.95]; 8-24 kHz pp -55..-64 [0.24-0.42], ff -42..-47 [0.41-0.87]; for scale 1-2 kHz pp -24..-31, ff -10..-19, 2-4 kHz pp -40..-46, ff -24..-32. The four sets agree within ~6 dB per band. Ours (the seal, B-188) 4-8 kHz: C2 pp ~-32, C2 ff ~-25, E2 pp ~-27, E2 ff ~-28.
+- verdict: verified: above 4 kHz a real bassoon's pp is 50-64 dB under the note and about half noise (the recordings' floor, breath and room; > 8 kHz three quarters); its ff has true partials to 8 kHz at -35..-43 dB (a little edge), little above. Ours sits 15-30 dB over that, all partials.
+- why: the real reed's closing is gentle enough that its partials fall ~45 dB from the note to 4-8 kHz; ours ~20-30.
+- retry only if: n/a (a measure)
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_human.py](../../../scripts/woodwind/bassoon_human.py); [scripts/woodwind/bassoon_seal_sustain.py](../../../scripts/woodwind/bassoon_seal_sustain.py); B-186; B-188
+
 ---
 
 
