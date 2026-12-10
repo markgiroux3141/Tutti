@@ -205,7 +205,13 @@ built there and imported; the instruments are maintained only here.
   x1000 squeeze played keeps the onset inverse but darkens the source 10-13 dB above 2 kHz, unheard).
   Combinations (2026-12-09/10, B-174-B-177): no vocal tract reorders the thresholds; test tubes with the
   note's peak first, a strong amplitude governor at the openings, a passive absorber bank at 2-6 f1 (holds
-  the note, but strips the mids): the onset still jumps every time. The jump is the deep reed's own (OPEN A10).
+  the note, but strips the mids): the onset still jumps every time. Bisected to ~10 Pa (B-178, 2026-12-10) the
+  onset is direct where the octave's peak sits >= 7 dB under the note's (test tubes) and jumps from -4 dB up;
+  no bassoon geometry gets there (B-179, the bend included), players play pp in tune (B-180). The pp's tone
+  (B-181-B-185): a leaky seal holds the pp's note and level but not its tone; the top is the jet's area edge
+  (a low-pass of the area removes most of it, as a lag that detunes); the pumped flow cancels part of it;
+  contact softness, a 27 x 31 mesh and a lopsided blade don't round the edge. A real oboe reed's frames
+  (X-204) open twisted and lopsided. Open (OPEN A11): what rounds the edge without a lag (a twisted pair?).
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch). The full range Bb1-D5 is built (A3 up flat).
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above

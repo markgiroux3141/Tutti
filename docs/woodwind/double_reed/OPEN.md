@@ -237,6 +237,37 @@ on paper and, played, keeps the note against the octave, but the onset still jum
 the upper peaks that let the octave go first are the ones the note's harmonics 2-6 (the 0.5-1 kHz formant) sit on.
 A real bassoon keeps them, so this question (the reed's own jump) is the one left.
 
+**Answered: the jump is the mode order's after all, at a finer step (B-178, 2026-12-10).** Bisected to ~10 Pa
+with a gentle start, the deep reed's onset is **direct** on C3 t0 / t25 (the octave's peak -10 / -7 dB re the
+note's: a swing from 0.11 growing with the breath, never shut) and a jump from -4 dB up (t50, t75, the designed
+bocal, main; E2 t25 / t50 / main), with 120-750 Pa of hysteresis. B-175's "still jumps" was the 0.2 kPa grid and
+the tongue. No geometry of ours reaches -7 dB (B-179: holes, local bumps, a designed bocal at -3 dB, the bend),
+and a measured bassoon's octave peak is +6.3 dB (Grothe Fig. 2.14). The players play pp in tune (B-180). So a
+direct onset is out of reach on a bassoon; the open question moves to the beating state's tone (A11).
+
+### A11. Does a real pp beat? The seal (B-181, 2026-12-10)
+
+"pp keeps the reed from closing" came from our own inversion (B-019), through our tube and flow law, and
+depends on the mean flow assumed (B-056). Grothe, who measured lipped bassoon reeds: "in the normal playing
+regimes on the bassoon, the reed closes once per period"; "tight embouchures, with small slit heights, are
+required to play softly". Our tight embouchures already reach the pp's level while beating (B-036, the
+practising player); the tone is what fails. Our closing edge matches the only measured one (Ishibashi 0.252 ms,
+B-025), but light measures the visible gap, not the air. The user's idea: a real edge is imperfect (warp,
+fibres, a wet porous tip) and leaks after it touches, until the clamp irons it out; a light pp clamp leaks
+longer than a hard ff one. Tested as a hand-of-God seal in B-181.
+
+**What followed (2026-12-10).** The seal (B-181) holds the pp's note and level on 4 / 5 notes but leaves
+> 2 kHz 15-25 dB bright: the top isn't made at the seal's instant. The attribution (B-182, B-183): the top
+is the jet's area waveform, its fast edges (the area low-pass at 1.5 kHz takes E2 ff > 2 kHz re TinySOL
++12.4 -> +3.6 dB, but as a loop lag: -106..-121 c, three notes lost); the blades' pumped flow is
+anti-phased and cancels part of it (without it every note is 5-10 dB brighter); no contact softness
+(the tip's or every contact's, to 1 mm of give) moves it. The tip closes all at once across its middle,
+at 27 x 15 and 27 x 31 alike (B-184). A lopsided blade zips the slit shut (0.2-0.4 ms at pp) but at ff
+too fast to matter (1.5-3 dB at 2.5 x Ewell's mean lopsidedness, B-185). A real oboe reed seen vibrating
+(X-204, no lips) is twisted and opens lopsided, and its near-shut slit spans much of the width, not a
+scaled lens. **Open:** what rounds the area's edge without a lag: a twisted pair (unequal blades,
+Ewell's mirrored reading), the reed's own closing mechanics at ff.
+
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 
 From [DOUBLE_REED_RECORD_HANDOFF.md](../DOUBLE_REED_RECORD_HANDOFF.md):

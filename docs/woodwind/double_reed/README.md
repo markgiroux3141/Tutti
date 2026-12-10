@@ -134,6 +134,15 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   2-6 f1 (B-177) reorders every note's thresholds on paper and, played, holds the note against the octave and
   starts 4-13 dB quieter, but still jumps, narrows the range to 2-7 dB, flattens, and strips the 0.5-1 kHz mids
   while the top stays bright: the peaks that order the onset make the mids. Left: the reed's own jump (OPEN A10).
+  The onset bisected to ~10 Pa with a gentle start (B-178, 2026-12-10): **direct** where the octave's peak sits
+  >= 7 dB under the note's (C3 t0 / t25: a swing from 0.11, never shut), a jump from -4 dB up, so A10's "own jump"
+  was the 0.2 kPa grid and the tongue. No bassoon geometry gets near -7 dB (B-179: holes, bumps, a designed bocal at
+  -3 dB that still jumps, the bend; a measured bassoon is +6.3 dB), and players play pp in tune (B-180). The
+  question moves to whether a real pp beats, and what makes its tone (OPEN A11; the soft seal, B-181).
+  The same day (B-181-B-185): the soft seal holds the pp's note and level but not its tone; the top is the
+  jet's area edge (a low-pass of the area removes most of it, as a loop lag that detunes); the pumped flow
+  cancels part of it; contact softness, a finer mesh and a lopsided blade don't round the edge. A real oboe
+  reed's stroboscopic frames (X-204) show a twisted, lopsided, non-self-similar opening.
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg

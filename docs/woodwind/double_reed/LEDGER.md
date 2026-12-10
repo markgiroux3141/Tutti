@@ -4092,6 +4092,124 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [scripts/woodwind/bassoon_absorber.py](../../../scripts/woodwind/bassoon_absorber.py); [scripts/woodwind/bassoon_atlas.py](../../../scripts/woodwind/bassoon_atlas.py); [reports/woodwind/bassoon/absorber/absorber.json](../../../reports/woodwind/bassoon/absorber/absorber.json); B-115, B-174, B-175, B-176, H0
 
+### B-178 The onset bisected: soft where the octave's peak sits >= 7 dB under the note's, a jump above
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "how finely have we been stepping the breath at the boundary of silence and full volume in all of our tests?" ... "I would even do binary partition. Find the boundary and keep splitting the difference until you get something soft. If you can do this on the easiest test tube, move to others, then to the actual instrument") Every onset verdict so far came from tongued starts on 0.2 kPa steps (B-072, B-171, B-175). A jump on that grid can hide a narrow direct branch; a tongue's kick can throw a bistable reed onto its loud branch.
+- family: the onset (breath; the passive path's mode order)
+- depth: shell reed on the tube (B-175's rig: `so.SEAM`, the pp lip, substeps 2), the breath held from a gentle 30 ms rise (no tongue), then mapping runs tongued and ramped down
+- method: `scripts/woodwind/bassoon_onset_bisect.py` (new): k-section, 13 breaths a round across the bracket, 2 rounds, 4 s each; the envelope above f0 / 2 per 20 ms re the breath, its slope per 0.25 s (accelerating growth: a jump; a slope falling to 0 at a small swing: soft), `state` settled / grows / decays; ramps (2-2.4 kPa -> 0.5-0.8 over 6 s, tongued) for the fold; `bassoon_onset_bisect_chain.sh` queues them (14 jobs). Cases `tube:note` (B-175's tubes, `main`, `design-<name>`: B-179's bocal). ~25 min a case. Results `onset_bisect/bisect.json`, logs in `onset_bisect/logs/`.
+- result (the octave's peak re the note's from B-175 / B-179; swing pr / pm):
+  - **C3 t0 (-10.3 dB): soft.** Threshold ~1080 Pa; 0.11 (1083), 0.15, 0.18, 0.21, 0.23, 0.25, 0.26 (1100), 0.40 (1133), 0.46 (1167), 0.52 (1200 Pa); never shuts; above 1 kHz -120 -> -26 dB re the total (TinySOL C3 pp -24.6); pitch +64 c at threshold, falling with the breath.
+  - **C3 t25 (-7.3 dB): soft.** ~1035 Pa; 0.12 (1038) -> 0.38 (1064), 0.50 (1100), 0.66 (1300); +54..+62 c on the soft branch; no octave.
+  - **C3 t50 (-4.0 dB): jump.** Silent to 1007 Pa; at 1014 grows 1.5 s and lands at 0.90 (open_min 0.11, +130 c); ramped down it holds to ~880 Pa.
+  - **C3 designed bocal (-3.0 dB, B-179): jump.** At 1007 Pa sigma ~ 0 (a swing of 0.002 held 4 s: the script's "SOFT" flag is a false positive at the critical point), at 1018 lands at 0.79 (open_min 0.13); non-note regimes -719 c (1.2-1.35 kPa) and +2063 c (1.5-1.95 kPa), the note again from 2.1 kPa (+33..+37 c); tongued fold ~920 Pa.
+  - **C3 t75 (-1.0 dB): jump.** 992-1000 Pa -> 1.13 (open_min 0.08, +81 c); from 1.77 kPa another regime (0.79).
+  - **C3 main (+2.2 dB): jump.** Gentle start silent to ~950 Pa, ~1000 -> 1.05; "none" 1.17-1.33 kPa, the octave from 1.5 kPa; tongued fold ~700 Pa.
+  - **E2 t25 (-3.6 dB): jump.** 1854-1864 Pa -> 1.09 (open_min 0.024, +78 c). **E2 t50 (+0.5 dB)**: silent to ~1740, ~1745 -> 1.41, tongued fold ~1150. **E2 main (+4.8 dB)**: sigma = 0 at ~1617, 1625 -> 1.64, the twelfth from 2.1 kPa, tongued fold ~870.
+  - Gentle starts on the jumping cases stay silent where tongued ones sound: hysteresis of 120-750 Pa between the fold and the threshold.
+- verdict: verified (two notes, nine cases): **the deep reed's onset is direct (supercritical) when the octave's peak sits at least ~7 dB under the note's, and inverse from ~-4 dB up.** B-175's "the deep reed still jumps" on t0 / t25 was the 0.2 kPa grid and the tongue. Neither the bassoon (+2..+6 dB on the low notes) nor any bore we can design (B-179) is near -7 dB.
+- why: the octave's branch: with its resonance near the note's, the note's branch is born attached to it (Dalmont et al. 2023, "the bichromator", Forum Acusticum: a two-mode cone whose octave peak is the taller makes the note appear abruptly; not yet read here, from ChatGPT's survey).
+- retry only if: n/a. Implication: if a real pp beats (B-181's premise; Grothe 2014: "the reed closes once per period"; "tight embouchures, with small slit heights, are required to play softly"), the onset's kind is not the pp's lever.
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_onset_bisect.py](../../../scripts/woodwind/bassoon_onset_bisect.py); [reports/woodwind/bassoon/onset_bisect/bisect.json](../../../reports/woodwind/bassoon/onset_bisect/bisect.json); B-072, B-171, B-175, OPEN A10
+
+### B-179 The bore's octave peak: holes, a measured bassoon, the sensitivity map, a designed bocal, the bend
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "Does the size of the hole change the balance between the notes resonance and the octaves?"; "Is there a way to engineer a shape that doesn't have such extreme octave resonances?"; "I think it's worth doing the sensitivity map to see if there's a geometry that puts the octave below the note, and if this allows us to reach a pp state for that note"; "is our bassoon a straight tube, or is it bend ... we could do it just for completeness and to rule it out") Some geometry, passive and physical, puts the note's peak first and so (B-178) the onset direct.
+- family: the passive path (bore impedance peaks); tuning and design
+- depth: linear impedance (`bore_impedance.input_impedance`, main's fingerings, the pp reed's volume), then the shell reed on the designed bore (B-178)
+- method: scratch `hole_scale.py` (every hole's radius x 0.5-2); scratch `grothe_peaks.py` (Grothe 2014 Fig. 2.14's measured B-flat-1, all closed, against ours); `scripts/woodwind/bassoon_bore_sensitivity.py` (a +-10 % Gaussian radius bump, w 25 mm, at 41 places, A#1 C2 E2 G2 C3 D3; `bore_design/sensitivity.json`); `scripts/woodwind/bassoon_bore_design.py` (a PCHIP log-multiplier at 12 knots, x 0.5-2, Powell, the octave minimized with the harmonicity within 15 c of today's, the formant's peaks >= -1 dB, the tuning +-50 c; `design_C3.json`); `scripts/woodwind/bassoon_bend.py` (the boot's U-turn as a cavity 2-10 cm^3, a length change +-10-20 mm, a 10-20 % constriction, at 1.15 / 1.20 / 1.25 m, and the bocal's crook +-5-10 mm; `bend.json`).
+- result:
+  - **Holes:** x 0.5-2 moves the octave re the note <= +-0.5 dB on the low notes; it retunes.
+  - **A measured bassoon is steeper than ours:** Grothe's B-flat-1 peaks 2-5 re the first +6.3 / +8.4 / +9.7 / +8.8 dB; ours +4.5 / +6.2 / +8.3 / +7.3. (B-175 / B-177's "Benade's Strasser 4-5 dB" is the oboe: the Strasser is an oboe. Corrected here.)
+  - **The 1D model holds:** the first non-planar mode's cutoff ~5.8 kHz at the widest bore (17.3 mm).
+  - **Sensitivity:** the base octave / twelfth / peaks 4-8 re the note: A#1 +6.0 / +9.3 / +7.7, C2 +5.4 / +8.7 / +3.8, E2 +5.0 / +6.5 / -1.5, G2 +4.8 / +4.0 / -3.8, C3 +2.0 / -7.4 / -7.5, D3 +0.6 / -7.9 / -8.3 dB. A local +-10 % bump anywhere moves the octave re the note <= 0.6 dB.
+  - **The designed bocal (C3):** knots x 1.42 / 0.98 / 0.87 over the bocal, the rest x 1: the octave -3.0 dB re the note (today +2.0), |Z(2 f1)| -11.0 (-6.1), harmonicity -81 c (-92), formant +4.1 dB, f1 131.0 Hz (134.75). Played (B-178): still a jump, with non-note regimes.
+  - **The bend:** over all 31 variants and 6 notes, the octave changes <= 0.43 dB, the twelfth <= 0.71, the harmonicity <= 19 c, the note <= 27 c (the length changes, which a maker's tuning absorbs). Ruled out.
+- verdict: falsified as a pp lever: no physical geometry of ours gets near the -7 dB B-178 needs; the bocal alone reaches -3 dB and still jumps; the fold doesn't matter.
+- why: the cone's truncation sets the upper peaks' heights (they grow with the bore's taper toward the bell); local changes and holes move tenths of a dB.
+- retry only if: n/a
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_bore_sensitivity.py](../../../scripts/woodwind/bassoon_bore_sensitivity.py); [scripts/woodwind/bassoon_bore_design.py](../../../scripts/woodwind/bassoon_bore_design.py); [scripts/woodwind/bassoon_bend.py](../../../scripts/woodwind/bassoon_bend.py); [reports/woodwind/bassoon/bore_design/](../../../reports/woodwind/bassoon/bore_design/); B-175, B-177, B-178
+
+### B-180 The players' pp pitch: no detour around the octave
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "what is the pitch of a real bassoon's pp notes at these problematic frequencies? Are they doing anything weird like playing slightly flat or slightly sharp to not trigger the octave or 12th resonance?")
+- family: measure/tool (references); the onset
+- depth: recordings
+- method: scratch `pp_pitch.py` (bassoon_human's segmentation; an 8-harmonic comb +-150 c, parabolic peak): TinySOL, Iowa, RWC, Philharmonia, A#1-F3 pp / mf / ff -> `onset_bisect/players_pitch.json`.
+- result: pp - ff, same player and note: TinySOL median -0.3 c (36 notes, -16..+14), RWC +0.6 (33, -9..+8), Philharmonia +0.1 (36, -14..+11), Iowa **+12** (31, -6..+36, sharp on nearly every note). C3: +2 / +1 / +11 / +13; E2: +2 / 0 / 0 / +12. Nothing singles out the notes whose octave peak is tallest. Ours at onset: +54..+64 c (t0 / t25 C3), +78..+130 c on the jumps.
+- verdict: verified: the players play pp in tune (one 12 c sharp everywhere, consistent with a firmer, smaller slit); no pitch detour.
+- why: n/a
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/onset_bisect/players_pitch.json](../../../reports/woodwind/bassoon/onset_bisect/players_pitch.json); B-178
+
+### B-181 The soft seal: a leak through an imperfect edge that the clamp irons out (OPEN A11)
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "a real reed is an imperfect edge and wouldn't stop air the moment it shuts. It can be porous, have some warp etc. The 'give' in the reed would allow the reed to leak air until there's enough pressure to iron out the warp ... Maybe this is our God force") a passage through +-d of imperfections that closes as the contact force reaches F_seal gives a quiet, dark pp and leaves ff alone.
+- family: closing edge / soft closure (leak at contact); the pp's tone
+- depth: magic (a wrapper on the shell (deep) reed; the engine untouched)
+- method: `scripts/woodwind/bassoon_soft_seal.py run` (the onset rig's reed, so.SEAM; C2 E2 G2 C3 D3 at pp / ff; d 15 / 50 / 150 um x F_seal 0.03 / 0.3 N against bare) -> `reports/woodwind/bassoon/soft_seal/seal.json`; `listen` -> soft_seal/listen/ (E2, G2: bare, d50_f0.3, d150_f0.3 and TinySOL, -20 LUFS, screened by describe). Passage p(g) = g above d, (g + d)^2 / 4d within +-d, 0 below; touching, g = -d F / F_seal.
+- result: d150_f0.3: pp whole notes 4 / 5 (bare 1 / 5: E2, G2, C3 flip to the octave or twelfth bare); pp re ff E2 -12.1 (TinySOL -14.2), G2 -19.0 (-16.6), C2 -13.9, C3 -36.6 (open_min 0.53: the leak alone plays it); ff within 0..-2.6 dB of bare but G2 ff flips to the octave. Tone: E2 pp tilt 0.5-1 / 1-1.4 / 1.4-2 / 2-4 kHz +1 / -18 / -20 / -24 (TinySOL -4 / -28 / -45 / -49); G2 pp -17 / -31 / -36 / -38 (-4 / -28 / -42 / -54); > 2 kHz re TinySOL +27..+29 dB at pp (bare E2 pp not a note). At pp the tip touches all cycle (touch share 1.00): the leak acts as a standing corner leak, not a timed one. d15 changes nothing (leak 0.002-0.006 S0).
+- verdict: inconclusive (leaning negative for the tone): the leak holds the pp's note and level on 4 / 5 notes but leaves > 2 kHz 15-25 dB bright and strips G2's mids; renders await the ear.
+- why: the brightness isn't made at the seal's instant (B-182: the flow's top comes from the jet's pulse and the pumped flow, not the last microns of the closing).
+- retry only if: the ear likes the d150 renders' pp (then as a sourced leak: a measured reed's closed-slit flow).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/soft_seal/seal.json](../../../reports/woodwind/bassoon/soft_seal/seal.json); [scripts/woodwind/bassoon_soft_seal.py](../../../scripts/woodwind/bassoon_soft_seal.py); soft_seal/listen/README.txt; OPEN A11; B-140 (Grothe's leak)
+
+### B-182 Where the flow's top comes from: the jet's pulse and the pumped flow; the tip closes all at once
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "Where could this high frequency information be coming from?"; "Is there anything funky happening at the corners ...?") the flow's > 1.4 kHz is made by one part of the reed's motion that can be named.
+- family: measure/tool (the source's split); closing edge
+- depth: shell (deep) reed, logged
+- method: scratch `flow_split.py` / `flow_split2.py` on B-169's ff logs (jet = S sqrt(2 dp / rho), pumped = the blades' swept flow, harmonic bands re the total's < 500 Hz); scratch `tip_profile.py` (each tip vertex's gap and contact per step, E2 / C2 pp / ff) -> soft_seal/profile_*.npz (not committed); `bassoon_soft_seal.py` logs the flow bands per run.
+- result: the jet adds ~10 dB above 500 Hz over the opening alone (dp never < 0 while open: no reverse flow; the opening and dp are anti-phased, so their product is a peaky pulse); the pumped flow equals or exceeds the jet above ~2.5-3 kHz (E2 ff pumped - jet: -5.2 / -6.5 / -0.9 / +3.2 / +1.2 / -1.5 dB at 0.5-1 / 1-1.4 / 1.4-2 / 2-3 / 3-4 / 4-6 kHz). The tip (15 vertices, 27 x 15 grid): the motion is self-similar to the rest lens, the middle closes within 0.07-0.12 ms; the corner zone is one 1.35 mm element; at pp the corners are shut all cycle, at ff they touch ~0.3 ms early and bounce. The closing edge still matches Ishibashi's (0.253 vs 0.252 ms, B-025).
+- verdict: verified (within the model): two named sources, neither at the seal's instant.
+- why: n/a
+- retry only if: n/a
+- invalidated later?: no
+- links: B-169; B-181; [scripts/woodwind/bassoon_soft_seal.py](../../../scripts/woodwind/bassoon_soft_seal.py) flow_bands
+
+### B-183 Attribution by hands of God: the jet's area edge makes the top; the pumped flow cancels part of it; no contact softness helps
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "Where could this high frequency information be coming from? ... what about its motion is causing the sharpness"; "A truly soft contact, with tens of um of give ... we should probably try this") one named part of the reed's output carries the > 1.4 kHz: the tip's impact, the sides' slap, the pumped flow or the jet's area.
+- family: closing edge / soft closure; the flow law (attribution); magic forces
+- depth: magic (wrappers on the shell (deep) reed, closed loop; the engine untouched)
+- method: `scripts/woodwind/bassoon_soft_seal.py run --variants bare k1e4 kall1e4 nopump pumplp1500 arealp1500 arealp2000 arealp3000` (C2 E2 G2 C3 D3 at pp / ff, 80 runs, 1622 s) -> `reports/woodwind/bassoon/soft_seal/seal.json`; k3e4 / k3e3 / k1e3 (the tip only) in the E2 ff smoke. k: the tip row's penalty (critically damped) lowered; kall: every contact, the seam band's too; nopump: the blades' swept flow withheld from the tube; pumplp / arealp: two-pole low-passes of the swept flow / the slit's area handed to the tube. The flow's harmonic bands (jet = S sqrt(2 dp / rho), pumped, total; dB re the total's < 500 Hz) logged per run.
+- result: the soft tip: penetration 23 -> 240-265 um (k1e4), 1012 um (k1e3, E2 ff), the flow's bands within 0.5 dB on all ten runs, the radiated E2 ff > 2 kHz re TinySOL +12.4 -> +11.2 (k1e3). kall1e4 (penetration 270-340 um): 1-2 kHz 2-8 dB darker at pp (C2 pp -16.3 / -18.9 -> -23.4 / -26.4), +-1-3 dB at ff; G2 ff and D3 pp become whole notes; E2 ff > 2 kHz +12.4 -> +10.6, G2 ff +5.9. nopump: the flow 5-10 dB brighter on every note (E2 ff 0.5-1 / 1-1.4 / 1.4-2 / 2-3 kHz -9.9 / -16.2 / -20.1 / -26.6 -> -0.6 / -8.4 / -14.8 / -14.0), +23..+97 c sharp; E2 ff radiated > 2 kHz +18.9. pumplp1500: 3-4 kHz +12..+16 dB (the cancellation broken). arealp1500: the flow 1-3 kHz 8-16 dB darker (C2 ff -19.9 / -23.9 / -24.6 -> -34.1 / -31.5 / -40.9); radiated E2 ff > 1 / > 2 kHz re TinySOL +7.8 / +12.4 -> +1.4 / +3.6, C2 ff +3.1 / +3.3 -> -5.2 / -7.0; but ff -106 / -121 c (C2 / E2), C3 ff, D3 ff and D3 pp lose the note. arealp3000: ~3-5 dB darker, -43..-92 c, D3 ff lost.
+- verdict: verified (as attribution, within the model): the top is made by the jet's area waveform (its fast edges); the blades' pumped flow is anti-phased and cancels part of it; the tip's impact contributes nothing; softening every contact helps a little at pp. Smoothing the area by a filter is a loop lag: it detunes and loses notes (as the oboe's O-062: "works on A#3 only").
+- why: the area's edges carry the harmonics; any filter that rounds them delays the reed's feedback.
+- retry only if: n/a for the filters; the area's edges must be rounded by the reed's mechanics without a lag (the finer mesh, B-184; a non-self-similar closing as the oboe frames suggest, X-204).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/soft_seal/seal.json](../../../reports/woodwind/bassoon/soft_seal/seal.json); [scripts/woodwind/bassoon_soft_seal.py](../../../scripts/woodwind/bassoon_soft_seal.py) (EXTRA); B-182; O-062; O-028
+
+### B-184 The finer mesh (27 x 31): the same reed, the same simultaneous closing
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "let's do the work to test all our new hypothesis about the reed including the finer mesh") the tip closes all at once because 27 x 15 resolves the corner zone as one 1.35 mm element; a finer grid closes progressively and darkens the flow.
+- family: reed closing, contact, seam, slit geometry (numerics)
+- depth: shell (deep) reed
+- method: `bassoon_reed_shell.py rig2 --grid 27 31` (the rig's fit, 201 s) and `scripts/woodwind/bassoon_mesh.py fit --grid 27 31` (the seam reed 0.45 / 0.09 refitted, V1 / Fig. 4.12 / V3 / V4, 1817 s), then `bassoon_mesh.py play` at 27 x 31 and 27 x 15 (bassoon_soft_seal.one's bare reed, C2 E2 G2 C3 D3 pp / ff, the tip's vertices logged) -> `reports/woodwind/bassoon/mesh/mesh.json`.
+- result: the rig 1.940 -> 1.918 GPa, scale 1.073 -> 1.079; the seam refit E 1.671 -> 1.650 GPa, thickness 1.1392 -> 1.1436; V4 within ~10 Hz (0.27 mm: 2008 -> 2020, Grothe 1790), V1 S_inf / pM / kappa within 2-15 %. Played: the flow's bands within ~1 dB at ff on every note (E2 ff 0.5-1 / 1-1.4 / 1.4-2 / 2-3 kHz -9.9 / -16.2 / -20.1 / -26.6 -> -9.8 / -15.9 / -20.2 / -25.8); the ff regimes and pitches the same (D3 ff -85 / -84 c); the pp notes flip between meshes (C2 pp note -> octave, E2 pp octave -> note +40 c, C3 pp octave -> twelfth). The tip: the middle 0-4.7 mm touches within 0.01-0.02 ms of the centre at both grids (first touch +0.05..+0.11 ms after the centre's 20 % crossing); the vertices beside the corners (6.8 mm) ~0.27 ms early at ff, at both grids. (`profile`'s close_90_10_ms is broken: longer than a period; not used.)
+- verdict: falsified: the simultaneous closing is the blade's, not the grid's. 27 x 15 stays (the pp regimes are on an edge either way).
+- why: n/a
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/mesh/mesh.json](../../../reports/woodwind/bassoon/mesh/mesh.json); [scripts/woodwind/bassoon_mesh.py](../../../scripts/woodwind/bassoon_mesh.py); B-182, B-183
+
+### B-185 The lopsided reed: a zipper, too slow at ff to round the area's edge
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "let's do the asymmetric reed", after the oboe frames' lopsided opening, X-204) a blade thicker on one side shuts the slit across the width over time and rounds the area's edge without the loop lag of the area low-pass (B-183).
+- family: reed closing, contact, seam, slit geometry; stiffness, material, cane, scrape
+- depth: shell (deep) reed
+- method: `scripts/woodwind/bassoon_asym.py run` (C2 E2 G2 C3 D3 pp / ff, 50 runs, 1255 s) -> `reports/woodwind/bassoon/asym/asym.json`. Ewell 2002's thickness columns: their left-right odd part scaled (s0 x 0, s1 x 1 = today's, s2.5 x 2.5), and reed #46 alone as measured and made symmetric (r46, r46s0); E and the thickness scale the onset rig's for all. Found on the way: `ewell_fields` averages the blades column by column (the same-side reading; Fig. 1 draws only the upper blade, the convention isn't printed), so today's blade is already lopsided, (col 1 - col 5) / mean -0.13, (col 2 - col 4) -0.08 within 12 mm of the tip; single blades -0.40..+0.11 / -0.18..+0.01.
+- result: the zipper is real and grows with the odd part: the middle's first touch re the centre's closing spans 0.03-0.05 ms (s0), ~0.1 ms (s1: E2 pp +0.02 .. +0.14), 0.2-0.4 ms at pp (s2.5: E2 pp -0.06 .. +0.14, G2 pp -0.14 .. +0.26) but ~0.08 ms at ff (E2 ff -0.01 .. +0.07). The flow's bands at ff unchanged (E2 ff 1-1.4 / 1.4-2 / 2-3 kHz s0 -16.4 / -20.2 / -27.1, s2.5 -15.8 / -20.6 / -26.8); radiated > 2 kHz re TinySOL s0 / s1 / s2.5: C2 ff +5.5 / +3.3 / +2.6, E2 ff +13.9 / +12.4 / +12.0, E2 pp +28.0 / - (octave) / +24.7. Whole notes pp s0 2 / 5, s1 1 / 5, s2.5 1 / 5; ff the same. Reed #46 on the averaged reed's E and thickness scale presses 90-155 um into the contact and touches all cycle; it plays worse either way (r46 / r46s0 E2 ff "none/no"): not comparable without its own refit.
+- verdict: falsified as the darkening (1.5-3 dB above 2 kHz at 2.5 x the measured lopsidedness, mostly at pp; the area low-pass took ~9 dB). The lopsided blade does zip the slit shut, but at ff the blades arrive too fast for the zipper to round the edge.
+- why: the zipper's spread is a fraction of the closing; at ff the closing is quick and the spread small.
+- retry only if: a twisted pair (the blades thick on opposite sides: Ewell's mirrored reading, the oboe frames' S), which couples the slit to the assembly's bending and needs unequal blades in the solver; or reed #46 with its own refit.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/asym/asym.json](../../../reports/woodwind/bassoon/asym/asym.json); [scripts/woodwind/bassoon_asym.py](../../../scripts/woodwind/bassoon_asym.py); X-204; B-183; B-184
+
 ---
 
 
@@ -4215,3 +4333,16 @@ marked *(proposed)* are the reader's, not the record's.
 - retry only if: n/a; the bassoon's blade version is V8 (B-069, failed).
 - invalidated later?: its transfer to the bassoon failed at V8 (B-069).
 - links: [docs/fable/REED_LAB_DESIGN.md](../../../docs/fable/REED_LAB_DESIGN.md) 0.7; [scripts/woodwind/reed_lip_bar.py](../../../scripts/woodwind/reed_lip_bar.py); [reports/woodwind/bassoon/reed_lab/lip_bar.json](../../../reports/woodwind/bassoon/reed_lab/lip_bar.json)
+
+### X-204 A real oboe reed seen vibrating: Fuks & Sarvat's stroboscopic frames, traced by hand
+- date: 2026-12-10   instrument: shared (an oboe reed; read for both double reeds)
+- hypothesis: (the user: "It look like a mouth with the left corner bent downwards and the right corner bent up") the real reed's tip shape through a cycle differs from our reeds' (the bassoon shell's self-similar lens; the oboe's lumped reed has none).
+- family: reed closing, contact, seam, slit geometry (a measured reference)
+- depth: measure/tool (images)
+- method: web: https://www.youtube.com/watch?v=jHvx8EJQFd0 (L. Fuks and M. A. Sarvat, videostroboscopy; the reed sucked from the bore's end, no lips; G#4, 415 Hz; "6 sequential photograms", "about 2.1 milliseconds"); seven screenshots by the user in docs/woodwind/double_reed/high speed camera oboe reed/ (README there); four edges and the corners traced by the user with `scripts/woodwind/reed_trace_tool.py`; `scripts/woodwind/oboe_reed_frames.py` levels each frame on its corners -> `reports/woodwind/oboe/reed_frames/frames.json`, overlay.png. Units: the corner-to-corner width w (~7 mm on an oboe: provisional, model knowledge).
+- result: the slit's centre line sits ~3 deg off the corner line in every frame, the shut one included (-2.5..-3.9 deg; +12..+22 x 1e-3 w at u 0.1, -22..-40 at u 0.9): a built-in twist of this reed, not motion. The gap's area 2.3 / 10.8 / 13.0 / 12.0 / 15.1 / 35.8 / 73.0 x 1e-3 w^2 (frames 1-7); widest a centred, sine-like lens (gap 0.13 w at u 0.45, open u 0.07-0.94); nearly shut (frames 2-5, 0.15-0.2 of the widest area) a thin slit open over much of the width and lopsided (centroid u 0.38-0.49; frame 5 shut from u 0.8). Tracing noise ~2-3 x 1e-3 w (frame 1).
+- verdict: verified as shapes per frame (each frame levelled and scaled on its own corners, so the user's by-eye cropping doesn't matter); no timing: the user took a screenshot "where I thought the image changed", so the frames are not equidistant and the area sequence is not a waveform
+- why: n/a
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/oboe/reed_frames/frames.json](../../../reports/woodwind/oboe/reed_frames/frames.json); [docs/woodwind/double_reed/high speed camera oboe reed/README.md](high%20speed%20camera%20oboe%20reed/README.md); O-136 (the viscous re-inversion: never shut, 0.16-0.46 S0); B-182, B-183
