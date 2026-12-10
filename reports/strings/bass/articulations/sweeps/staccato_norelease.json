@@ -1,0 +1,587 @@
+[
+ {
+  "name": "staccato",
+  "settings": {
+   "RELEASE_S": null,
+   "STACCATO_SHARE": 0.4
+  },
+  "seed": 1,
+  "helmholtz_share": 0.417,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.05,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.05,
+    "unsettled": 0
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.03,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.362,
+    "attack_s": 0.098,
+    "fall10_s": 0.086,
+    "end_db": -26.634,
+    "pitch_ioi_s": 0.35,
+    "pitch_notes": 12
+   },
+   "envelope_db": [
+    -23.9,
+    -21.65,
+    -17.26,
+    -14.44,
+    -11.7,
+    -10.08,
+    -9.41,
+    -8.02,
+    -6.35,
+    -4.7,
+    -3.1,
+    -2.69,
+    -1.82,
+    -0.85,
+    -0.79,
+    -0.44,
+    -0.52,
+    -0.82,
+    -0.9,
+    -1.44,
+    -1.37,
+    -2.38,
+    -3.28,
+    -4.34,
+    -5.32,
+    -7.8,
+    -9.57,
+    -10.4,
+    -12.46,
+    -12.98,
+    -13.84,
+    -14.89,
+    -16.67,
+    -18.2,
+    -21.01,
+    -20.35,
+    -21.91,
+    -23.02,
+    -25.2,
+    -26.92,
+    -26.21,
+    -28.1,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "envelope_err_db": 4.56
+  }
+ },
+ {
+  "name": "staccato",
+  "settings": {
+   "RELEASE_S": null,
+   "STACCATO_SHARE": 0.4
+  },
+  "seed": 2,
+  "helmholtz_share": 0.333,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.04,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.045,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.03,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.354,
+    "attack_s": 0.094,
+    "fall10_s": 0.118,
+    "end_db": -26.596,
+    "pitch_ioi_s": 0.35,
+    "pitch_notes": 11
+   },
+   "envelope_db": [
+    -22.93,
+    -19.34,
+    -16.56,
+    -14.7,
+    -10.77,
+    -9.57,
+    -8.82,
+    -7.69,
+    -5.66,
+    -5.04,
+    -4.12,
+    -3.17,
+    -2.27,
+    -1.35,
+    -1.2,
+    -1.23,
+    -0.91,
+    -0.96,
+    -1.04,
+    -1.06,
+    -1.67,
+    -2.58,
+    -3.73,
+    -4.55,
+    -5.91,
+    -7.46,
+    -8.44,
+    -10.31,
+    -11.78,
+    -13.42,
+    -14.7,
+    -16.28,
+    -19.17,
+    -19.98,
+    -21.29,
+    -23.68,
+    -18.97,
+    -19.64,
+    -19.67,
+    -21.27,
+    -21.81,
+    -21.19,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "envelope_err_db": 4.32
+  }
+ },
+ {
+  "name": "staccato",
+  "settings": {
+   "RELEASE_S": null,
+   "STACCATO_SHARE": 0.4
+  },
+  "seed": 3,
+  "helmholtz_share": 0.25,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.06,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": 0.03,
+    "unsettled": 2
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.04,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 10,
+    "ioi_s": 0.369,
+    "attack_s": 0.092,
+    "fall10_s": 0.109,
+    "end_db": -26.141,
+    "pitch_ioi_s": 0.36,
+    "pitch_notes": 12
+   },
+   "envelope_db": [
+    -25.08,
+    -22.64,
+    -17.54,
+    -13.56,
+    -13.01,
+    -9.66,
+    -9.53,
+    -9.15,
+    -7.18,
+    -5.75,
+    -4.52,
+    -3.98,
+    -1.56,
+    -1.59,
+    -1.3,
+    -0.92,
+    -0.93,
+    -0.95,
+    -1.1,
+    -0.89,
+    -1.7,
+    -3.07,
+    -3.42,
+    -5.21,
+    -6.53,
+    -7.84,
+    -8.96,
+    -11.22,
+    -12.05,
+    -12.79,
+    -14.47,
+    -15.75,
+    -17.09,
+    -19.03,
+    -20.33,
+    -22.91,
+    -23.96,
+    -17.65,
+    -15.5,
+    -16.91,
+    -19.08,
+    -20.73,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "envelope_err_db": 4.62
+  }
+ },
+ {
+  "name": "staccato",
+  "settings": {},
+  "seed": 1,
+  "helmholtz_share": 0.417,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.04,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.055,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.035,
+    "unsettled": 1
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 9,
+    "ioi_s": 0.368,
+    "attack_s": 0.078,
+    "fall10_s": 0.102,
+    "end_db": -20.913,
+    "pitch_ioi_s": 0.27,
+    "pitch_notes": 12
+   },
+   "envelope_db": [
+    -21.36,
+    -13.6,
+    -10.83,
+    -9.48,
+    -7.73,
+    -7.04,
+    -5.77,
+    -4.23,
+    -3.38,
+    -2.22,
+    -1.71,
+    -0.85,
+    -0.79,
+    -0.9,
+    -1.52,
+    -2.72,
+    -3.73,
+    -5.05,
+    -4.97,
+    -6.22,
+    -5.97,
+    -6.71,
+    -8.59,
+    -9.2,
+    -9.77,
+    -10.54,
+    -10.88,
+    -11.01,
+    -11.36,
+    -11.63,
+    -12.5,
+    -12.51,
+    -12.69,
+    -13.61,
+    -15.71,
+    -16.21,
+    -16.87,
+    -18.55,
+    -19.58,
+    -21.23,
+    -23.82,
+    -24.6,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "envelope_err_db": 3.2
+  }
+ },
+ {
+  "name": "staccato",
+  "settings": {},
+  "seed": 2,
+  "helmholtz_share": 0.333,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.04,
+    "unsettled": 1
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.04,
+    "unsettled": 2
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.07,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 11,
+    "ioi_s": 0.356,
+    "attack_s": 0.064,
+    "fall10_s": 0.106,
+    "end_db": -21.039,
+    "pitch_ioi_s": 0.37,
+    "pitch_notes": 10
+   },
+   "envelope_db": [
+    -20.23,
+    -14.82,
+    -12.55,
+    -9.83,
+    -7.52,
+    -6.01,
+    -3.96,
+    -2.98,
+    -2.57,
+    -1.75,
+    -1.21,
+    -0.77,
+    -0.41,
+    -0.71,
+    -1.2,
+    -1.69,
+    -2.77,
+    -4.02,
+    -4.96,
+    -5.95,
+    -7.36,
+    -8.05,
+    -9.52,
+    -9.98,
+    -10.61,
+    -11.82,
+    -13.46,
+    -13.95,
+    -14.82,
+    -14.48,
+    -15.09,
+    -15.76,
+    -15.82,
+    -17.32,
+    -18.24,
+    -18.4,
+    -14.08,
+    -9.08,
+    -10.07,
+    -12.72,
+    -9.24,
+    -12.06,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "envelope_err_db": 1.93
+  }
+ },
+ {
+  "name": "staccato",
+  "settings": {},
+  "seed": 3,
+  "helmholtz_share": 0.417,
+  "by_string": {
+   "E": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.04,
+    "unsettled": 0
+   },
+   "D": {
+    "notes": 3,
+    "helmholtz": 0.0,
+    "settle_s": null,
+    "unsettled": 3
+   },
+   "G": {
+    "notes": 3,
+    "helmholtz": 1.0,
+    "settle_s": 0.03,
+    "unsettled": 0
+   }
+  },
+  "measures": {
+   "articulated": {
+    "notes": 10,
+    "ioi_s": 0.361,
+    "attack_s": 0.076,
+    "fall10_s": 0.108,
+    "end_db": -21.772,
+    "pitch_ioi_s": 0.36,
+    "pitch_notes": 11
+   },
+   "envelope_db": [
+    -20.63,
+    -14.74,
+    -11.98,
+    -9.28,
+    -6.87,
+    -4.52,
+    -4.42,
+    -3.86,
+    -2.19,
+    -1.89,
+    -1.39,
+    -0.73,
+    -0.98,
+    -0.89,
+    -1.42,
+    -2.16,
+    -2.3,
+    -3.5,
+    -3.94,
+    -6.24,
+    -7.52,
+    -8.96,
+    -9.36,
+    -11.28,
+    -11.73,
+    -12.12,
+    -13.72,
+    -15.23,
+    -15.31,
+    -15.79,
+    -16.17,
+    -16.54,
+    -17.42,
+    -17.87,
+    -18.25,
+    -19.93,
+    -14.44,
+    -12.38,
+    -11.47,
+    -12.58,
+    -16.12,
+    -16.89,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "envelope_err_db": 1.61
+  }
+ }
+]

@@ -230,8 +230,16 @@ built there and imported; the instruments are maintained only here.
   `engine.Bounce` (the second polarization under the bow), `engine.Hand`. Open: the low strings'
   start (ours settles in ~15 periods of several slips a period, the bassist's from the first; no
   bow gesture, damping or friction law fixes it: rounds 8-9), F#2 6 dB over its neighbours.
-  Next:
-  docs/strings/BASS_ARTICULATIONS_HANDOFF.md (the picks made defaults, then the articulations).
+  **Articulations, the first pass (2026-12-10; BASS_PLAN.md "Articulations, step 1-2" to "Gaps
+  heard by the user"):** every articulation fitted against the Philharmonia bassist
+  (`scripts/strings/bass_articulations.py`; listening in reports/strings/bass/articulations/listen/).
+  The low strings' slow start limits the short strokes (per-string starts accepted). The user's
+  gaps, parked for their ideas: natural harmonics, spiccato sounds plucked, pizz too dark, no
+  fingerboard slap in the snap; battuto dies too fast (the bass's own 136 g struck bow adopted).
+  Double stops needed a fix in `player.damp_open` (chords). The C extension built (`bass.EXTENSION`,
+  off until heard: a 1.3355 m E string, a gate and keys as contacts; C1 speaks in 0.2-0.85 s, his
+  0.1). Open: our ordinary vibrato twice his swing; battuto sounds gentle at any force (parked
+  until Holst's Mars).
 - **Planned, nothing built:** viola (docs/strings/BOWED_STRINGS_PLAN.md), the
   trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).

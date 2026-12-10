@@ -212,6 +212,12 @@ class StruckBow:
     ridge_wire_r_m: tuple[float, ...] = ()
     stick_r_m: float = 0.0
     ridge_depth: float = 0.0
+    # the hand holding the stick on the string after the strike (0: off, the stick bounces away):
+    # ``hold_n`` pressing it toward the string at the contact for ``hold_s`` from the strike's
+    # start, the string's vibration striking it again and again (a buzz the impacts' loss damps),
+    # then let go
+    hold_n: float = 0.0
+    hold_s: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -1046,7 +1052,10 @@ def simulate(
                 gg = bk[s_] * c_.jj
                 phis = [hk[s_] * float(c_.j @ zn[z_]) for z_ in sl]
                 u_free = side * sum(sh * ph for (_, sh), ph in zip(sb_pols, phis, strict=True))
+                held = strike.hold_n > 0.0 and i - i_on < strike.hold_s * FS_SIM
                 xf = strike.phi @ xb
+                if held:  # the hand's push toward the string over the step
+                    xf = xf + strike.gam * strike.hold_n
                 y_free = y0_ + float(strike.c @ xf)
                 d_free = y_free - u_free  # the overlap with no force
                 if sb_ridges:  # the stick over the winding's turns, sliding along the string
@@ -1097,7 +1106,7 @@ def simulate(
                 out_st[i] += pf
                 out_sb[i] = float(strike.c @ xb)
                 # the bow gone: having touched, off the string and moving away, or a second
-                away = touched and pf == 0.0 and d_new < d_prev and d_new < -2e-4
+                away = touched and not held and pf == 0.0 and d_new < d_prev and d_new < -2e-4
                 if not away and i - i_on < FS_SIM:
                     keep.append(
                         [s_, c_, sl, side, xb, y0_, va, d_new, d_prev, touched, i_on, u_ax,

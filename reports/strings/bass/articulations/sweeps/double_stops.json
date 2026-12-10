@@ -1,0 +1,83 @@
+[
+ {
+  "name": "double_stops",
+  "settings": {},
+  "seed": 1,
+  "helmholtz_share": 0.667,
+  "by_string": {
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.67,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 2,
+    "helmholtz": 0.5,
+    "settle_s": 0.72,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 1,
+    "helmholtz": 1.0,
+    "settle_s": 1.79,
+    "unsettled": 0
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "double_stops",
+  "settings": {},
+  "seed": 2,
+  "helmholtz_share": 0.5,
+  "by_string": {
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.33,
+    "settle_s": 0.38,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 2,
+    "helmholtz": 1.0,
+    "settle_s": 0.43,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 1,
+    "helmholtz": 0.0,
+    "settle_s": 1.8,
+    "unsettled": 0
+   }
+  },
+  "measures": {}
+ },
+ {
+  "name": "double_stops",
+  "settings": {},
+  "seed": 3,
+  "helmholtz_share": 0.667,
+  "by_string": {
+   "A": {
+    "notes": 3,
+    "helmholtz": 0.67,
+    "settle_s": 0.8,
+    "unsettled": 2
+   },
+   "D": {
+    "notes": 2,
+    "helmholtz": 0.5,
+    "settle_s": 0.33,
+    "unsettled": 1
+   },
+   "G": {
+    "notes": 1,
+    "helmholtz": 1.0,
+    "settle_s": 1.83,
+    "unsettled": 0
+   }
+  },
+  "measures": {}
+ }
+]

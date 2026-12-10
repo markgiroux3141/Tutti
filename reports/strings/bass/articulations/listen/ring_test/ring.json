@@ -1,0 +1,26 @@
+{
+ "settings": {
+  "RELEASE_S": 0.02,
+  "RELEASE_SPEED": 1.0,
+  "STACCATO_SHARE": 0.4,
+  "DETACHE_SHARE": null,
+  "RELEASE_RING_S": 10.0,
+  "DAMP_OPEN": 0.0
+ },
+ "staccato": {
+  "bow_off_s": 0.164,
+  "ring_fall_db_s": -11.3
+ },
+ "detache": {
+  "bow_off_s": 0.4,
+  "ring_fall_db_s": -11.4
+ },
+ "his_arco-staccato": {
+  "phrases": [],
+  "median_fall_db_s": NaN
+ },
+ "his_arco-detache": {
+  "phrases": [],
+  "median_fall_db_s": NaN
+ }
+}

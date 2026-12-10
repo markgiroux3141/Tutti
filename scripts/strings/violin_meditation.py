@@ -220,6 +220,9 @@ RULES_DEPTH: float | None = None
 # (scripts/strings/cello_vibrato_rules.py, docs/strings/CELLO_PLAN.md "Vibrato"); "" plays the
 # cello's old sine (URMP's mean rate and swing, grown in over 0.3 s)
 CELLO_VIBRATO_RULES = "urmp_cellists"
+# the bass's open pitches -> the string below (``vibrato_rules.CELLO_OPEN_MIDI_LOWER`` for the bass:
+# A1 on the E, D2 on the A, G2 on the D; provisional, the cellist's habit carried over)
+BASS_OPEN_MIDI_LOWER = {33: ("E", 28), 38: ("A", 33), 43: ("D", 38)}
 # VN5c: the fingering planned over each phrase in this style (``tutti.strings.violin.fingering``,
 # ``config/strings/violin/fingering.json``: "cnsm_soloist" the soloist's strings, "elman_1919" the same
 # with Elman's expressive slides at its shifts); None: the player's note-by-note choice
@@ -507,7 +510,10 @@ def play(
     (``player.perform(tremolo=, trills=)``); ``mute_kg``: con sordino (``violin.simulate``).
     ``instrument`` "cello": the cellist (``cello.perform_plan``, ``cello.simulate``, its strings and
     its classifier ``cello.classify_motion``) with the cellists' vibrato rules
-    (``CELLO_VIBRATO_RULES``) in place of the violinist's (``VIBRATO_RULES``)."""
+    (``CELLO_VIBRATO_RULES``) in place of the violinist's (``VIBRATO_RULES``). "bass": the bassist
+    (``bass.perform_plan``, ``bass.simulate``) with the cellists' rules and marks (the bass has none
+    of its own yet: docs/strings/BASS_ARTICULATIONS_HANDOFF.md), an open string stopped on the
+    string below as the cellist's (``BASS_OPEN_MIDI_LOWER``)."""
     import sys
     from types import SimpleNamespace
 
@@ -521,7 +527,21 @@ def play(
     from tutti.strings.violin import playback, player, score
     from tutti.strings.violin import violin as vn
 
-    if instrument == "cello":
+    if instrument == "bass":
+        from tutti.strings.bass import bass as db
+
+        def _perform(ev, d, **kw):
+            return db.perform_plan(ev, d, **kw)
+
+        def _simulate(c, mk=mute_kg, tratto=False):
+            return db.simulate(c, mute_kg=mk, tratto=tratto)
+
+        mute_fitted = db.MUTE_KG
+
+        names, open_midi, finger_k, to_wav = "EADG", db.OPEN_MIDI, db.FINGER.k_n_m, db.to_wav
+        vl = SimpleNamespace(classify=db.classify_motion)
+        rules_name, rules_lower = CELLO_VIBRATO_RULES, None
+    elif instrument == "cello":
         from tutti.strings.violin import cello as ce
 
         def _perform(ev, d, **kw):
@@ -591,6 +611,8 @@ def play(
 
         if instrument == "cello":
             rules_lower = vr.CELLO_OPEN_MIDI_LOWER
+        elif instrument == "bass":
+            rules_lower = BASS_OPEN_MIDI_LOWER
         style = vr.style(rules_name, RULES_DEPTH)
         starts = []
         for b0, _b1 in pc.phrases:
@@ -657,10 +679,13 @@ def play(
             kw = dict(ornaments, **({"fingering": fixed} if fixed else {}))
             return places_of(_perform(events, dur, **perform_kw, **kw)[1])
 
-        if instrument == "cello":  # the repair's places on the cello's strings and hand
-            from tutti.strings.violin import cello as ce
+        if instrument in ("cello", "bass"):  # the repair's places on its strings and hand
+            if instrument == "bass":
+                from tutti.strings.bass import bass as hand_of
+            else:
+                from tutti.strings.violin import cello as hand_of
 
-            with ce.playing():
+            with hand_of.playing():
                 fixed, slides, places, repaired = fg.greedy(sch, run, SLIDES)
         else:
             fixed, slides, places, repaired = fg.greedy(sch, run, SLIDES)

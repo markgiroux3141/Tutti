@@ -1,0 +1,867 @@
+{
+ "source": "The short strokes' attack per string (BASS_PLAN.md \"Group 1\"; the handoff's \"What will go wrong\": the E and A strings' slow start, reported per string, not tuned around). Each note of a take (``bass_articulations.takes``: the scale E1-B2, three notes a string) measured as ``philharmonia.articulated`` measures a phrase: from the 10 ms level's local minimum before the note's scheduled start (the onset) to 3 dB under the note's peak (``attack_s``), its peak to 10 dB under it (``fall10_s``); the medians per string over seeds. His figures are per phrase (``reference.json``), his phrases start on A1, B1, E2, F#2.",
+ "takes": {
+  "staccato": {
+   "by_string": {
+    "E": {
+     "notes": 9,
+     "attack_s": 0.156,
+     "fall10_s": 0.114
+    },
+    "A": {
+     "notes": 9,
+     "attack_s": 0.134,
+     "fall10_s": 0.09
+    },
+    "D": {
+     "notes": 9,
+     "attack_s": 0.112,
+     "fall10_s": 0.082
+    },
+    "G": {
+     "notes": 9,
+     "attack_s": 0.072,
+     "fall10_s": 0.138
+    }
+   },
+   "his_attack_s": [
+    0.054,
+    0.056,
+    0.058
+   ],
+   "his_fall10_s": [
+    0.121,
+    0.121,
+    0.123
+   ],
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.198,
+     "fall10_s": 0.086
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.156,
+     "fall10_s": 0.074
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.118,
+     "fall10_s": 0.14
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.172,
+     "fall10_s": 0.094
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.144,
+     "fall10_s": 0.09
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.09,
+     "fall10_s": 0.082
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.138,
+     "fall10_s": 0.078
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.086,
+     "fall10_s": 0.082
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.104,
+     "fall10_s": 0.084
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.098,
+     "fall10_s": 0.124
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.102,
+     "fall10_s": 0.11
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.072,
+     "fall10_s": 0.264
+    },
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.18,
+     "fall10_s": 0.12
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.158,
+     "fall10_s": 0.068
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.114,
+     "fall10_s": 0.148
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.142,
+     "fall10_s": 0.122
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.134,
+     "fall10_s": 0.096
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.116,
+     "fall10_s": 0.078
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.126,
+     "fall10_s": 0.066
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.09,
+     "fall10_s": 0.076
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.112,
+     "fall10_s": 0.118
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.106,
+     "fall10_s": 0.124
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.062,
+     "fall10_s": 0.138
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.072,
+     "fall10_s": 0.266
+    },
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.17,
+     "fall10_s": 0.114
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.128,
+     "fall10_s": 0.104
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.112,
+     "fall10_s": 0.128
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.122,
+     "fall10_s": 0.19
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.17,
+     "fall10_s": 0.082
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.098,
+     "fall10_s": 0.082
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.104,
+     "fall10_s": 0.086
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.144,
+     "fall10_s": 0.062
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.122,
+     "fall10_s": 0.096
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.066,
+     "fall10_s": 0.114
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.042,
+     "fall10_s": 0.176
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.09,
+     "fall10_s": 0.256
+    }
+   ]
+  },
+  "martele": {
+   "by_string": {
+    "E": {
+     "notes": 8,
+     "attack_s": 0.173,
+     "fall10_s": 0.122
+    },
+    "A": {
+     "notes": 9,
+     "attack_s": 0.098,
+     "fall10_s": 0.122
+    },
+    "D": {
+     "notes": 9,
+     "attack_s": 0.138,
+     "fall10_s": 0.082
+    },
+    "G": {
+     "notes": 9,
+     "attack_s": 0.044,
+     "fall10_s": 0.264
+    }
+   },
+   "his_attack_s": [
+    0.041,
+    0.042,
+    0.047
+   ],
+   "his_fall10_s": [
+    0.142,
+    0.158,
+    0.165
+   ],
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.3,
+     "fall10_s": 0.076
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.1,
+     "fall10_s": 0.094
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.098,
+     "fall10_s": 0.168
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.05,
+     "fall10_s": null
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.138,
+     "fall10_s": 0.09
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.102,
+     "fall10_s": 0.056
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.09,
+     "fall10_s": 0.076
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.104,
+     "fall10_s": 0.056
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.15,
+     "fall10_s": 0.144
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.246,
+     "fall10_s": 0.066
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.014,
+     "fall10_s": 0.352
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.044,
+     "fall10_s": 0.264
+    },
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.196,
+     "fall10_s": 0.152
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.206,
+     "fall10_s": 0.09
+    },
+    {
+     "midi": 32,
+     "string": "E",
+     "attack_s": 0.078,
+     "fall10_s": 0.19
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.032,
+     "fall10_s": null
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.096,
+     "fall10_s": 0.186
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.116,
+     "fall10_s": 0.138
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.138,
+     "fall10_s": 0.06
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.072,
+     "fall10_s": 0.172
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.168,
+     "fall10_s": 0.084
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.048,
+     "fall10_s": null
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.016,
+     "fall10_s": 0.228
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.092,
+     "fall10_s": 0.28
+    },
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.176,
+     "fall10_s": 0.15
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.17,
+     "fall10_s": 0.08
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.058,
+     "fall10_s": 0.288
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.132,
+     "fall10_s": 0.122
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.098,
+     "fall10_s": 0.078
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.194,
+     "fall10_s": 0.072
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.04,
+     "fall10_s": 0.138
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.202,
+     "fall10_s": 0.082
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.026,
+     "fall10_s": 0.2
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.024,
+     "fall10_s": null
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.048,
+     "fall10_s": 0.474
+    }
+   ]
+  },
+  "accent": {
+   "by_string": {
+    "E": {
+     "notes": 6,
+     "attack_s": 0.202,
+     "fall10_s": null
+    },
+    "A": {
+     "notes": 6,
+     "attack_s": 0.167,
+     "fall10_s": null
+    },
+    "D": {
+     "notes": 7,
+     "attack_s": 0.178,
+     "fall10_s": null
+    },
+    "G": {
+     "notes": 6,
+     "attack_s": 0.063,
+     "fall10_s": 0.668
+    }
+   },
+   "his_attack_s": null,
+   "his_fall10_s": null,
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.21,
+     "fall10_s": null
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.19,
+     "fall10_s": null
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.092,
+     "fall10_s": null
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.196,
+     "fall10_s": null
+    },
+    {
+     "midi": 38,
+     "string": "D",
+     "attack_s": 0.0,
+     "fall10_s": null
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.164,
+     "fall10_s": null
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.232,
+     "fall10_s": null
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.0,
+     "fall10_s": null
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.128,
+     "fall10_s": 0.668
+    },
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.194,
+     "fall10_s": null
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.216,
+     "fall10_s": null
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.138,
+     "fall10_s": null
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.236,
+     "fall10_s": null
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.188,
+     "fall10_s": null
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.178,
+     "fall10_s": null
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.0,
+     "fall10_s": null
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.214,
+     "fall10_s": 0.128
+    },
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.184,
+     "fall10_s": null
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.214,
+     "fall10_s": null
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.134,
+     "fall10_s": null
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.222,
+     "fall10_s": null
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.098,
+     "fall10_s": null
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.178,
+     "fall10_s": null
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.012,
+     "fall10_s": null
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.114,
+     "fall10_s": 0.668
+    }
+   ]
+  },
+  "detache": {
+   "by_string": {
+    "E": {
+     "notes": 6,
+     "attack_s": 0.238,
+     "fall10_s": null
+    },
+    "A": {
+     "notes": 7,
+     "attack_s": 0.17,
+     "fall10_s": null
+    },
+    "D": {
+     "notes": 5,
+     "attack_s": 0.178,
+     "fall10_s": null
+    },
+    "G": {
+     "notes": 7,
+     "attack_s": 0.0,
+     "fall10_s": 0.227
+    }
+   },
+   "his_attack_s": [
+    0.087,
+    0.092,
+    0.099
+   ],
+   "his_fall10_s": [
+    0.175,
+    0.186,
+    0.203
+   ],
+   "notes": [
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.2,
+     "fall10_s": null
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.284,
+     "fall10_s": null
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.22,
+     "fall10_s": null
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.062,
+     "fall10_s": null
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.192,
+     "fall10_s": null
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.132,
+     "fall10_s": null
+    },
+    {
+     "midi": 43,
+     "string": "G",
+     "attack_s": 0.0,
+     "fall10_s": 0.07
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.0,
+     "fall10_s": null
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.142,
+     "fall10_s": 0.644
+    },
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.192,
+     "fall10_s": null
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.304,
+     "fall10_s": null
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.2,
+     "fall10_s": null
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.218,
+     "fall10_s": null
+    },
+    {
+     "midi": 40,
+     "string": "D",
+     "attack_s": 0.178,
+     "fall10_s": null
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.208,
+     "fall10_s": null
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.0,
+     "fall10_s": null
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.128,
+     "fall10_s": 0.13
+    },
+    {
+     "midi": 28,
+     "string": "E",
+     "attack_s": 0.244,
+     "fall10_s": null
+    },
+    {
+     "midi": 30,
+     "string": "E",
+     "attack_s": 0.232,
+     "fall10_s": null
+    },
+    {
+     "midi": 33,
+     "string": "A",
+     "attack_s": 0.17,
+     "fall10_s": null
+    },
+    {
+     "midi": 35,
+     "string": "A",
+     "attack_s": 0.012,
+     "fall10_s": null
+    },
+    {
+     "midi": 37,
+     "string": "A",
+     "attack_s": 0.0,
+     "fall10_s": null
+    },
+    {
+     "midi": 42,
+     "string": "D",
+     "attack_s": 0.152,
+     "fall10_s": null
+    },
+    {
+     "midi": 45,
+     "string": "G",
+     "attack_s": 0.0,
+     "fall10_s": null
+    },
+    {
+     "midi": 47,
+     "string": "G",
+     "attack_s": 0.24,
+     "fall10_s": 0.324
+    }
+   ]
+  }
+ }
+}

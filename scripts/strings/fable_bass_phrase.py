@@ -54,14 +54,19 @@ DEFAULTS = {
     "vibrato": False,  # the player's vibrato (bass.VIBRATO_*: M25's bassists)
     "vels": None,  # the notes' velocities (None: the piece's own)
     # the left hand's touch (a press under the finger's clamp: its damping only) on an open
-    # string the bow has left for another string (``damp_open``); None: it rings on
+    # string the bow has left for another string (``player.DAMP_OPEN``); None: the bass's (0.4
+    # since 2026-12-10), 0: it rings on
     "damp_open": None,
     "mu_s": None,  # the rosin's cold friction (thermal.W03_MU[0])
     "fall": None,  # x the kelvin over which the rosin's friction falls (thermal.W03_FALL_K)
     "patch": 0.0,  # the rosin's patches along the hair: a 4-30 Hz fluctuation of the friction, rms
-    "rosin": 0.25,  # the grain, x the violin's ROSIN_NOISE (the bass's default 0.25)
-    "band": (50.0, 1000.0),  # the grain's band, Hz
-    "slip_v": 0.0,  # > 0: the grain grows with the sliding speed and is gone while sticking
+    # the grain, x the violin's ROSIN_NOISE; None: the bass's (x 5 since 2026-12-10, the tick; 0.25
+    # before)
+    "rosin": None,
+    "band": None,  # the grain's band, Hz; None: the bass's (4-16 kHz; 50 Hz-1 kHz before)
+    # > 0: the grain grows with the sliding speed and is gone while sticking; 0 off; None: the
+    # bass's (1 m/s, the square, since 2026-12-10)
+    "slip_v": None,
     # the grain's growth with the sliding speed, (|dv| / slip_v) ** slip_exp capped at slip_cap
     # (None: the engine's 0.75 and 10)
     "slip_exp": None,
@@ -90,54 +95,18 @@ DEFAULTS = {
     "only_string": None,  # every note on this string (0 the E)
     # how each note from rest starts (``gesture``): {"v": points, "f": points, "x": points}
     "gesture": None,
-    # the hair's longitudinal waves (``engine.HairWaves``, the violin's option, off in the bass):
-    # {"q": the first quarter-wave mode's Q, "z": x the bundle's wave impedance E A / c}
+    # the hair's longitudinal waves (``engine.HairWaves``): {"q": the first quarter-wave mode's Q,
+    # "z": x the bundle's wave impedance E A / c}; None: the bass's (Q 2 since 2026-12-10), False:
+    # none
     "hair_waves": None,
     # the friction: "ribbon" the plain friction curve (no contact temperature), None the thermal law
     "bow_kind": None,
     "thermal_force": None,  # the heat kernel's force (bass.THERMAL_FORCE_N, 4 N), N
-    # the bow's inertia (``engine.Hand``): {"m": kg, "k": N/m, "r": N s/m (None: critical)}
+    # the bow's inertia (``engine.Hand``): {"m": kg, "k": N/m, "r": N s/m (None: critical)}; None:
+    # the bass's (``bass.HAND``, 0.6 kg / 300 N/m since 2026-12-10), False none
     "hand": None,
     "t60_500": None,  # the strings' T60 at 500 Hz (bass.STRING_T60_F1_S), s
 }
-
-
-def damp_open(ctl, plan, notes, end_s: float, press: float, fs: float) -> int:
-    """The left hand laid on an open string the bow has left for another string: one more
-    finger in the controls, on that string beside the hand's place for the new note (an open
-    note's: 0.8 of the length from the bridge), its press up over 30 ms from 30 ms after the
-    crossing, off 30 ms before that string's next note. provisional: model knowledge (bassists
-    stop an open string's ring with the fingers' flats; no measurement). Returns the touches."""
-    import numpy as np
-
-    import tutti.strings.bass.bass as db
-
-    n = ctl.bow_v_m_s.size
-    st = [int(q[2].string) for q in plan.notes]
-    f_s = np.full(n, -1, dtype=ctl.finger_string.dtype)
-    f_x = np.full(n, 0.5 * db.LENGTH_M)
-    f_p = np.zeros(n)
-    count = 0
-    for k in range(1, len(notes)):
-        left = st[k - 1]
-        if st[k] == left or notes[k - 1][1] != db.OPEN_MIDI[left]:
-            continue
-        back = next((notes[q][0] for q in range(k, len(notes)) if st[q] == left), end_s)
-        a, b = int((notes[k][0] + 0.03) * fs), min(int((back - 0.03) * fs), n)
-        if b - a < int(0.06 * fs):
-            continue
-        off = notes[k][1] - db.OPEN_MIDI[st[k]]
-        ramp = int(0.03 * fs)
-        f_s[a:b] = left
-        f_x[a:b] = db.LENGTH_M * (2 ** (-off / 12) if off else 0.8)
-        f_p[a:b] = press
-        f_p[a : a + ramp] = press * np.linspace(0.0, 1.0, ramp)
-        f_p[b - ramp : b] = press * np.linspace(1.0, 0.0, ramp)
-        count += 1
-    ctl.finger_string = np.concatenate([ctl.finger_string, f_s[:, None]], axis=1)
-    ctl.finger_x_m = np.concatenate([ctl.finger_x_m, f_x[:, None]], axis=1)
-    ctl.finger_press = np.concatenate([ctl.finger_press, f_p[:, None]], axis=1)
-    return count
 
 
 def hair_waves(spec: dict, hair_k_n_m: float):
@@ -254,7 +223,7 @@ def simulate(
     from tutti.strings.violin import cello as ce
     from tutti.strings.violin import engine as en
 
-    if torsion is None and stick is None and bounce is None and oversample == 1 and not hand:
+    if torsion is None and stick is None and bounce is None and oversample == 1 and hand is None:
         return db.simulate(ctl)
     c, bnc = fbb.bounce_of(bounce)
     kw = {
@@ -264,7 +233,7 @@ def simulate(
         "engine": db.ENGINE,
         "vertical": c,
         "bounce": bnc,
-        "hand": hand_of(hand),
+        "hand": db.HAND if hand is None else hand_of(hand),
     }
     if oversample == 1:
         return en.simulate(db.grids(), db.body(), db.FRICTION, (db.FINGER,) * 4, 0.0, ctl, **kw)
@@ -294,7 +263,7 @@ def hand_of(spec: dict | None):
     """``engine.Hand`` from a job's {"m", "k", "r"} (r None: critical, 2 sqrt(k m))."""
     from tutti.strings.violin import engine as en
 
-    if not spec:
+    if not spec:  # False: none (None, the bass's own, is ``simulate``'s)
         return None
     r = spec.get("r")
     return en.Hand(spec["m"], spec["k"], 2 * math.sqrt(spec["k"] * spec["m"]) if r is None else r)
@@ -471,17 +440,31 @@ def play(job: dict) -> dict:
     db.RIBBON_WIDTH_M = keep["ribbon"] if j["ribbon_m"] is None else j["ribbon_m"]
     from tutti.strings.violin import player as pl
 
-    db.PROFILE = {**keep["profile"], **(j["profile"] or {}),
-                  "ROSIN_NOISE": j["rosin"] * pl.ROSIN_NOISE, "ROSIN_BAND_HZ": tuple(j["band"]),
-                  "ROSIN_POINTS": max(j["points"] or 0, pl.ROSIN_POINTS)}  # fmt: skip
+    kp = keep["profile"]
+
+    def own(key, value):  # the job's value, or the bass's own
+        return kp[key] if value is None else value
+
+    db.PROFILE = {
+        **kp,
+        **(j["profile"] or {}),
+        "ROSIN_NOISE": own(
+            "ROSIN_NOISE", None if j["rosin"] is None else j["rosin"] * pl.ROSIN_NOISE
+        ),
+        "ROSIN_BAND_HZ": own("ROSIN_BAND_HZ", None if j["band"] is None else tuple(j["band"])),
+        "ROSIN_POINTS": max(j["points"] or 0, kp["ROSIN_POINTS"]),
+        "DAMP_OPEN": own("DAMP_OPEN", j["damp_open"]),
+    }
     base_bm = play.__dict__.setdefault("bow_model", db.bow_model)
     slip_v = j["slip_v"]
 
     def bow_model(kind=db.BOW, speed_m_s=None):
         bm = base_bm(j["bow_kind"] or kind, speed_m_s)
-        if bm is not None and j["hair_waves"]:
+        if bm is not None and j["hair_waves"] is False:
+            bm = dataclasses.replace(bm, hair_waves=None)
+        elif bm is not None and j["hair_waves"]:
             bm = dataclasses.replace(bm, hair_waves=hair_waves(j["hair_waves"], bm.hair_k_n_m))
-        if bm is None or not slip_v:
+        if bm is None or slip_v is None:
             return bm
         return dataclasses.replace(
             bm,
@@ -536,8 +519,6 @@ def play(job: dict) -> dict:
     ctl.bow_force_n = ctl.bow_force_n * j["force"]
     if j["gesture"]:
         gesture(ctl, plan, pc.NOTES, j["gesture"], fs)
-    if j["damp_open"]:
-        damp_open(ctl, plan, pc.NOTES, pc.END_S, j["damp_open"], fs)
     if j["speed_force"]:
         g = np.clip(np.abs(ctl.bow_v_m_s) / v_ref, 0.3, 3.0) ** j["speed_force"]
         ctl.bow_force_n = ctl.bow_force_n * g[:, None]
@@ -626,8 +607,9 @@ def play(job: dict) -> dict:
         m_ = out["normal_n"].shape[0] // ms * ms
         res["normal_ms"] = out["normal_n"][:m_].sum(1).reshape(-1, ms).mean(1).tolist()
         res["force_ms"] = ctl.bow_force_n[:m_].sum(1).reshape(-1, ms).mean(1).tolist()
-    if j["hand"]:  # the bow's own speed: its ripple in each note's later half, re the plan's
-        v = en.hand_speed(ctl.bow_v_m_s, out["bow_n"], hand_of(j["hand"]))
+    hand = db.HAND if j["hand"] is None else hand_of(j["hand"])
+    if hand:  # the bow's own speed: its ripple in each note's later half, re the plan's
+        v = en.hand_speed(ctl.bow_v_m_s, out["bow_n"], hand)
         for r in rows:
             a, b = int((r["t"] + 0.5 * r["dur"]) * fs), int((r["t"] + 0.9 * r["dur"]) * fs)
             vp = ctl.bow_v_m_s[a:b]

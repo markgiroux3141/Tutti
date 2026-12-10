@@ -1,5 +1,8 @@
 # Double bass: the articulations, a handoff (2026-12-10)
 
+**Status (2026-12-10, end): the first pass of every articulation is done; see BASS_PLAN.md
+"Articulations, step 1-2" to "Gaps heard by the user" for the results and the parked gaps.**
+
 The bass's bowed tone has a stopping point. The user, on
 `reports/strings/bass/fable/ode11_7_no_extra_force_hair_absorbs_more` (2026-12-10): it "seemed to
 get rid of some of the crunch but kept the attack fast, we should adopt it".
@@ -47,6 +50,11 @@ The paste-ready prompt is at the end.
   behaviour is a profile entry that defaults to what they do now.
 
 ## Step 0: the user's picks are not defaults yet
+
+**Done 2026-12-10** (BASS_PLAN.md "Step 0"): the picks are the bass's defaults, `ode11_7` proven
+sample for sample. The two EQs below are retired too: the radiation was refitted so the body
+carries the approved tone (BASS_PLAN.md "The radiation refit"; the user: no EQ masking the
+instrument), so listening files are the bass as it is, -20 LUFS, no plate.
 
 The tone work ran under "don't change the bass's defaults": every setting the user chose is
 patched at run time by `scripts/strings/fable_bass_phrase.py` (`play`, `DEFAULTS`, `PICK8`).

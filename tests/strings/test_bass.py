@@ -79,3 +79,85 @@ def test_open_string_bowed_mf_in_helmholtz_and_in_tune(s: int) -> None:
     st = db.slip_starts(dv, vb)
     cents = 1200 * np.log2(fs / float(np.median(np.diff(st))) / db.OPEN_HZ[s])
     assert abs(cents) < 5
+
+
+def test_picks_are_the_bass_defaults() -> None:
+    # the user's bowed-tone picks (docs/strings/BASS_PLAN.md "Step 0"): the tick, the hair's waves
+    # at Q 2, the bow's inertia; the player's rules off for the violinist and the cellist
+    bm = db.bow_model()
+    assert bm.rosin_slip_v_m_s == 1.0 and bm.rosin_slip_exp == 2.0
+    assert bm.hair_waves is not None
+    assert db.HAND.mass_kg == 0.6 and db.HAND.k_n_m == 300.0
+    assert player.DAMP_OPEN == 0.0 and db.PROFILE["DAMP_OPEN"] == 0.4
+    assert db.PROFILE["ATTACK_STRING"] is None
+
+
+def test_the_hand_damps_an_open_string_left_behind() -> None:
+    # the open D, then the G string's A2: the D is touched while the A2 sounds (one more finger
+    # column, pressed on the D only)
+    ev = [Event(0.1, 38, True, 0.5), Event(0.705, 38, False), Event(0.7, 45, True, 0.5),
+          Event(1.6, 45, False)]  # fmt: skip
+    ev.sort(key=lambda e: (e.t_s, e.on))
+    ctl, plan = db.perform_plan(ev, 2.0, seed=1)
+    assert [int(n[2].string) for n in plan.notes] == [2, 3]
+    pressed = ctl.finger_press[:, -1] > 0
+    assert ctl.finger_press.shape[1] == 5 and pressed.any()
+    assert set(ctl.finger_string[pressed, -1].tolist()) == {2}
+
+
+def test_the_bow_releases_a_detache_note_and_rings() -> None:
+    # the player's release (BASS_PLAN.md "The release"; off for every instrument, the ring test's):
+    # two separate détaché strokes on the open D (0.4 s each), the bow leaving the string after
+    # DETACHE_SHARE of the first and landing for the second
+    assert player.RELEASE_S is None and "RELEASE_S" not in db.PROFILE
+    saved = dict(db.PROFILE)
+    db.PROFILE.update({"RELEASE_S": 0.02, "RELEASE_SPEED": 0.1, "DETACHE_SHARE": 0.6})
+    try:
+        ev = [Event(0.1, 38, True, 0.5), Event(0.51, 38, False), Event(0.5, 38, True, 0.5),
+              Event(0.91, 38, False)]  # fmt: skip
+        ev.sort(key=lambda e: (e.t_s, e.on))
+        ctl = db.perform(ev, 1.2, seed=1, strokes=[(0.1, 0.5), (0.5, 0.9)])
+    finally:
+        db.PROFILE.clear()
+        db.PROFILE.update(saved)
+    f = ctl.bow_force_n[:, 2]
+    i = lambda t: int(t * en.FS_SIM)  # noqa: E731
+    off = 0.1 + 0.6 * 0.41 + player.STOP_S + 0.03
+    assert f[i(0.3)] > 0.1  # bowed
+    assert f[i(off) : i(0.49)].max() == 0.0  # off the string before the next note
+    assert f[i(0.6)] > 0.1  # the next stroke lands
+
+
+def test_a_start_from_rest_is_the_strings_own() -> None:
+    # the open E from rest: the bass starts at START_STRING's half force and eases to the note's
+    # (BASS_PLAN.md "Clean starts per string"); the violin's and cello's player keeps BITE
+    assert player.START_STRING is None
+    b_e = db.PROFILE["START_STRING"][0][0]
+    ev = [Event(0.1, 28, True, 0.5), Event(0.9, 28, False)]
+    ctl = db.perform(ev, 1.2, seed=1)
+    f = ctl.bow_force_n[:, 0]
+    i = lambda t: int(t * en.FS_SIM)  # noqa: E731
+    held = f[i(0.6)]
+    assert f[i(0.1 + 0.012)] == pytest.approx(b_e * held, rel=0.15)
+
+
+def test_the_c_extension_gates_the_e_string(monkeypatch) -> None:
+    # off by default; on, C1-D#1 are the E string's (no finger), the gate holds E1's place and
+    # lifts for the extension's notes, the key stops D1 behind the old nut, the E grid is C1's
+    assert db.EXTENSION is False
+    monkeypatch.setattr(db, "EXTENSION", True)
+    assert db.grids()[0].n > db.grids()[1].n
+    ev = [Event(0.1, 28, True, 0.5), Event(0.6, 28, False), Event(0.7, 26, True, 0.5),
+          Event(1.2, 26, False), Event(1.3, 24, True, 0.5), Event(1.8, 24, False)]  # fmt: skip
+    ev.sort(key=lambda e: (e.t_s, e.on))
+    ctl, plan = db.perform_plan(ev, 2.0, seed=1)
+    assert [(int(q.string), q.finger, q.offset) for _t, _m, q, *_r in plan.notes] == [
+        (0, 0, 0),
+        (0, 0, -2),
+        (0, 0, -4),
+    ]
+    i = lambda t: int(t * en.FS_SIM)  # noqa: E731
+    gate, key_d1 = ctl.finger_press[:, -5], ctl.finger_press[:, -3]
+    assert gate[i(0.3)] == 1.0 and gate[i(0.9)] == 0.0 and gate[i(1.5)] == 0.0
+    assert key_d1[i(0.9)] == 1.0 and key_d1[i(1.5)] == 0.0
+    assert ctl.finger_x_m[i(0.9), -3] > db.LENGTH_M

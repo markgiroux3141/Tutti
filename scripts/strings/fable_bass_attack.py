@@ -780,7 +780,7 @@ def _sets() -> dict:
                         **fph.BEST,
                         **fph.STRONG,
                         **fph.TICK_REAL,
-                        "hair_waves": None,
+                        "hair_waves": False,
                         "strokes": "each",
                         "profile": {**fph.GRIP["profile"], "LEGATO_BITE": 1.5, **accel(4.0)},
                     },
@@ -836,7 +836,7 @@ def _sets() -> dict:
                         "strokes": fph.Ode.SLURS,
                         "vels": fph.Ode.VELS,
                         "vibrato": True,
-                        "hand": None,
+                        "hand": False,
                     },
                 ),
             )
@@ -861,7 +861,7 @@ def _sets() -> dict:
                 ("ode11_3_lighter_through_the_turn", {"CHANGE_FORCE": 0.25}, {}),
                 ("ode11_4_slower_turn", {"CHANGE_S": 0.06}, {}),
                 ("ode11_5_hair_absorbs_more", {}, {"hair_waves": {"q": 2.0}}),
-                ("ode11_6_bow_without_inertia", {}, {"hand": None}),
+                ("ode11_6_bow_without_inertia", {}, {"hand": False}),
                 (
                     "ode11_7_no_extra_force_hair_absorbs_more",
                     {"LEGATO_BITE": 1.0},
