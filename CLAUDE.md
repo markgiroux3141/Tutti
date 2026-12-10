@@ -201,7 +201,8 @@ built there and imported; the instruments are maintained only here.
   (2026-12-08): the hysteresis, a breath / lip loop (latency x growth 1-20 e-folds), a vocal tract
   (`bassoon_human_loop.Tract`, Chen 2011's magnitudes), the reed's loss x 4, cane, Ewell's single reeds:
   the onset stays inverse everywhere. H5 not started (nothing holds the pp); the slit's viscous film was
-  tried too (B-113: at real viscosity the onset still jumps; x10-1000 numerically broken, never a valid test).
+  tried too (B-113: at real viscosity the onset still jumps; B-172: no lag below ~x1000 air's; B-173: a magic
+  x1000 squeeze played keeps the onset inverse but darkens the source 10-13 dB above 2 kHz, unheard).
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch). The full range Bb1-D5 is built (A3 up flat).
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above

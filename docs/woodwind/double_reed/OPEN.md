@@ -199,6 +199,10 @@ onset inverse): the crackle was not the pp's problem.
 - ~~**The film at exaggerated viscosity** with a stable solver (B-113: x10-1000 gave NaN). The exaggerated case was
   never a valid test.~~ **Answered without a solver (B-172):** the squeeze's lag at 2 f1 at air's and a wet gap's
   viscosity is no more than H4's loss x 4 (falsified); the onset's 24-27 deg only at ~x1000 near closure (magic).
+  Played as magic (B-173): the onset still inverse, but the source 10-13 dB darker above 2 kHz.
+- **A damper near closure as a tone lever** (B-173, magic): x1000 air's squeeze darkens the deep reed's source by
+  about the 8-11 dB above 1.4 kHz that B-155-B-161 said the players need, without making the onset direct. No
+  physical cause known; unheard. The user's call whether to render it.
 
 ### A9. Localized nonlinear losses at the holes and the bell (added 2026-12-08, late)
 

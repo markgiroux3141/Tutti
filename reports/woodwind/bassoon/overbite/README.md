@@ -63,3 +63,11 @@ viscosity**, so a stable solver isn't needed for that question. Why the x10-1000
 (`film_flow`, 2026-12-09): squeezed air is routed through shut segments as 1 um channels (x100: 1.5e10 Pa on the
 first step, where the rails' strips touch at rest), and the reed's pressure from 40 unchecked Newton steps stops
 converging (A#1 x10: 24 kPa inside a 1.4 kPa breath by step 14 000, NaN by 16 934).
+
+**The magic squeeze played (2026-12-09, LEDGER B-173; `scripts/woodwind/bassoon_squeeze_probe.py`,
+`film/squeeze_probe.json`).** A pure squeeze (Reynolds per strip, shut strips sealed, no flow Newton) at x1000 on
+the onset rig, A#1 / E2 / G2 / C3 / D3, 0.8-3 kPa, then 0.05 kPa steps across each threshold; x1 reproduces
+B-171. The onset is still a jump (the smallest state C3 at 1.1 kPa, pr/pm 0.61, -33.6 dB, the reed never
+shutting) and the range is 1-8 dB (TinySOL 17.3): the lag alone doesn't make the deep reed's onset direct. But the
+source is 5-9 dB darker above 1 kHz and 10-13 dB above 2 kHz (re the note's total), about what the players need
+above 1.4 kHz (B-155-B-161). Magic, unheard.

@@ -4006,8 +4006,25 @@ marked *(proposed)* are the reader's, not the record's.
 - verdict: falsified at physical viscosity (as a lag): air and a saliva-filled gap (x50-170, provisional: model knowledge) lag no more than H4's loss x 4, which didn't turn the onset (B-108). Only x1000 (~18 mPa s) near closure reaches the onset's lag: a magic value.
 - why: the squeeze's damping goes as mu / h^3; at the rest gap (0.14-0.28 mm at the tip) it is a few % of the blade's own loss until mu is ~1000 x air's.
 - retry only if: a physical cause for a damping ~x1000 air's film near closure is found (then a solver that seals shut segments and checks its Newton); or as a magic lag-by-damping probe (the user's call; B-127's magic delay blew up the 2 kHz resonance, a damper wouldn't).
-- invalidated later?: no
+- invalidated later?: partly answered by B-173 (the magic probe played).
 - links: [scripts/woodwind/bassoon_film_response.py](../../../scripts/woodwind/bassoon_film_response.py); [reports/woodwind/bassoon/film/film_response.json](../../../reports/woodwind/bassoon/film/film_response.json); B-108, B-113, B-126, B-127
+
+### B-173 The magic squeeze played: lag by damping on the tube
+- date: 2026-12-09 (late)   instrument: bassoon
+- hypothesis: B-172's x1000 squeeze (magic, ~18 mPa s) gives the onset's lag at 2 f1. Played on the tube, it may turn the onset direct: a quiet non-beating state that grows with the breath (the user: "let's just try the experiment for completeness").
+- family: the flow law, film, leak, Bernoulli; lag, two-rate
+- depth: shell reed (`film_rows` 4, the pp lip, substeps 2), the onset rig of B-072 / B-171
+- method: `scripts/woodwind/bassoon_squeeze_probe.py` (new): a pure squeeze film (Reynolds' per-strip Laplacian over the gap's interior rows, zero pressure at the tip and the reed's side, strips with any shut node left out, so no 1 um channels and no flow Newton), its damping matrix built each step into `_film_B` (the solver's implicit path). Check first: the lag at 2 f1 under the breath, C3 / D3 24.8 / 32.2 deg at x1000 (gain 0.89 / 0.84), x100 <= 5.7. Then the onset: A#1 / E2 / G2 / C3 / D3 at 0.8-3.0 kPa, x100 and x1000; x1 on C3 as the control; a 0.05 kPa step at x1000 across each threshold (1.05-1.35 kPa). 15 jobs, ~63 + 19 min.
+- result (`film/squeeze_probe.json`, keys sweep / x1_c3 / fine; logs in film/logs/):
+  - **x1 reproduces B-171 exactly** (C3 1.0 kPa note pr/pm 1.05, -23.5 dB; 1.2 none 0.84).
+  - **The onset is still inverse.** x1000 raises the thresholds 0.1-0.35 kPa (A#1 1.2 -> 1.4, E2 1.0 -> 1.3, G2 1.0 -> 1.15, C3 0.8 -> 1.1, D3 1.0 (x100) -> 1.25 kPa) and at 0.05 kPa steps every note jumps from silence to pr/pm 0.61-1.34. The smallest state is C3 at 1.1 kPa: 0.61, -33.6 dB, the reed never shutting (open_min 0.24); it grows only to 0.83 by 1.4 kPa. x100 is B-171's reed.
+  - **The range is not wider:** threshold to 3 kPa at x1000, A#1 6.4 / E2 6.2 / G2 1.5 / C3 7.6 / D3 0.8 dB (TinySOL 17.3); x1000's notes are 1-3 dB quieter than x1's at the same breath. Whole notes at the pp lip lost above 1.6-1.8 kPa on E2 / G2 (octaves), as at x1.
+  - **The source is darker:** energy above 1 kHz / 2 kHz re the note's total, x1000 vs x1 near threshold, A#1 -18.5 / -34.0 vs -12.4 / -21.4 dB, E2 -21.0 / -35.2 vs -11.8 / -21.9, G2 -24.7 / -39.9 vs -15.8 / -26.8: 5-9 dB darker above 1 kHz, 10-13 dB above 2 kHz (the rig's measure, not radiated). Growth with breath above 1 kHz +4 (A#1) to +8 dB (D3), short of H0's +13. The reed shuts less (open_min 0.04-0.17 vs 0.01-0.05 at x100).
+- verdict: falsified as the onset's lever: a damper giving the lumped theory's lag (B-126) does not turn the deep reed's onset direct. A side result: heavy damping near closure darkens the source by about what B-155-B-161 said the players need above 1.4 kHz (8-11 dB). Magic (x1000 air's viscosity, no physical cause).
+- why: the lag alone does not make the onset supercritical on the deep reed; the jump survives at 0.05 kPa steps. The darkening is the damper rounding the shutting and reopening corners (where the brightness is made: corners/README.md), so it acts on the tone, not on the onset.
+- retry only if: a physical damping of this size near closure is found (then for the tone, not the onset); the user's call whether a magic damper as a tone lever is worth hearing.
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_squeeze_probe.py](../../../scripts/woodwind/bassoon_squeeze_probe.py); [reports/woodwind/bassoon/film/squeeze_probe.json](../../../reports/woodwind/bassoon/film/squeeze_probe.json); B-072, B-126, B-155-B-161, B-171, B-172
 
 ---
 
