@@ -1,10 +1,13 @@
 [package]
 name = "tutti-strings"
 version = "0.1.0"
-description = "The bowed strings' time loop (bowed.rs): the violin family's coupled strings, bow, fingers and body"
+description = "The bowed strings (violin, viola, cello, bass): the engine as components (grid, body, bow, fingers, plucks) and its time loop"
 edition.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
 [dependencies]
 serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

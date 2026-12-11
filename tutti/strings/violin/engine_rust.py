@@ -1,5 +1,5 @@
 """``engine.simulate``'s loop in Rust (``tutti_engines.bowed_run``, crates/tutti-strings/src/
-bowed.rs): the same setup as the reference (the grids' operators on the state's layout, the body's
+engine.rs): the same setup as the reference (the grids' operators on the state's layout, the body's
 exact step, the contacts, the thermal kernel and law), the same outputs. Agrees with the Python
 reference to rounding (``tests/strings/test_bowed_rust.py``): numpy's short dot products go
 through BLAS, whose summation order the port can't follow.

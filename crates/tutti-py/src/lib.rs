@@ -8,7 +8,8 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use tutti_brass::brass;
 use tutti_deep::flow2d;
-use tutti_strings::bowed;
+use tutti_strings::engine as bowed;
+use tutti_strings::grid as string_grid;
 use tutti_woodwind::{flute, reeds};
 
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
@@ -289,8 +290,8 @@ fn deep_flow2d_run<'py>(
         .into_any())
 }
 
-/// The bowed strings' time loop (`bowed.rs`'s `run`; `tutti/strings/violin/engine_rust.py`
-/// builds `model`, a `bowed::Model` as JSON, from `engine.simulate`'s arguments). The 2-D
+/// The bowed strings' time loop (`tutti_strings::engine::run`; `tutti/strings/violin/engine_rust.py`
+/// builds `model`, an `engine::Model` as JSON, from `engine.simulate`'s arguments). The 2-D
 /// controls row-major (n x strings, n x fingers, n x rosin columns, n x plucks); the optional
 /// ones (noise, rosin, contact, the plucks') empty when off. Returns (radiated, bridge, slip,
 /// bow, probe, temperature, hair, stick, pluck, releases), the 2-D ones row-major, the absent
@@ -353,6 +354,22 @@ fn bowed_run<'py>(
         .into_any())
 }
 
+/// A string's grid built in Rust (`tutti_strings::grid::build`, the port of `fd.build`): `spec` a
+/// `StringSpec` as JSON (length_m, tension_n, rho_l, ei, t60 = [f1, T60, f2, T60]); returns the
+/// grid as JSON (n, h, length_m, rho_l, a1 / a0 as CSR, b, tension_n), for the Python tests to
+/// check against the reference.
+#[pyfunction]
+fn strings_grid(spec: &str, fs: f64, h_scale: f64) -> PyResult<String> {
+    let s: string_grid::StringSpec =
+        serde_json::from_str(spec).map_err(|e| invalid(format!("strings_grid: {e}")))?;
+    if !(s.length_m > 0.0 && s.tension_n > 0.0 && s.rho_l > 0.0 && fs > 0.0 && h_scale >= 1.0) {
+        return Err(invalid(
+            "strings_grid: a length, tension, density or rate <= 0",
+        ));
+    }
+    serde_json::to_string(&string_grid::build(&s, fs, h_scale)).map_err(invalid)
+}
+
 #[pymodule]
 fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
@@ -364,5 +381,6 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(brass_tube, m)?)?;
     m.add_function(wrap_pyfunction!(deep_flow2d_run, m)?)?;
     m.add_function(wrap_pyfunction!(bowed_run, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_grid, m)?)?;
     Ok(())
 }

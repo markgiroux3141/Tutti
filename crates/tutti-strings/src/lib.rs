@@ -1,7 +1,27 @@
-//! The strings' engines, each the port of a Python reference in `tutti/strings/` checked
-//! against it by the Python tests (`tests/strings/test_bowed_rust.py`).
+//! The bowed strings (violin, viola, cello, bass) in Rust: docs/strings/STRINGS_RUST_PLAN.md.
 //!
-//! - [`bowed`]: the violin family's coupled strings, bow, fingers and body
-//!   (`tutti/strings/violin/engine.py`'s `simulate`).
+//! The four instruments share every mechanism and differ in data, so the crate is organised by
+//! component, not by instrument:
+//!
+//! - [`num`]: numpy's summation order, sparse operators;
+//! - [`grid`]: the stiff lossy string's grid (Bilbao), its state, the contacts' spreading vectors;
+//! - [`body`]: the body's exact diagonal step;
+//! - [`friction`]: the rosin's curve, Coulomb's, the thermal law;
+//! - [`bow`]: the point bow, the ribbon, the bow's bounce, inertia and modes;
+//! - [`finger`]: the stopping fingers; [`pluck`]: the plucking fingers;
+//! - [`engine`]: the time loop over them (the port of `tutti/strings/violin/engine.py`'s
+//!   `simulate`, checked against it by `tests/strings/test_bowed_rust.py`).
 
-pub mod bowed;
+pub mod body;
+pub mod bow;
+pub mod engine;
+pub mod finger;
+pub mod friction;
+pub mod grid;
+pub mod num;
+pub mod pluck;
+
+#[cfg(test)]
+mod legacy;
+#[cfg(test)]
+mod split_check;

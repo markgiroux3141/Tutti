@@ -1,0 +1,157 @@
+# The bowed strings in Rust
+
+Started 2026-12-10 (the user: "our first port of instruments to Rust ... much more structured, so we
+can scale this cleanly. The first clean set: the strings, so violin, viola, cello and bass. Determine
+what these instruments share so we can make code reusable"). Worktree `../Tutti-strings-rust`, branch
+`strings-rust` off main 73ba8c6.
+
+This supersedes the "no Rust for the viola" of VIOLA_PLAN.md and the "ports are the user's call one at
+a time" for these four: the user called the port of all four at once.
+
+## Status
+
+Session 1 (2026-12-10), uncommitted in the worktree:
+
+- **SR0 (this plan): done.** The audit below says what the four share.
+- **SR1 (the engine as components): done.** `crates/tutti-strings` is split into modules (`num`,
+  `grid`, `body`, `friction`, `bow`, `finger`, `pluck`, `engine`); `bowed.rs` is gone (the binding's
+  `bowed_run` and its JSON model are unchanged). Checks:
+  - `src/split_check.rs`: the components against a frozen copy of the monolith (`src/legacy.rs`,
+    test-only) on 8 synthetic four-string instruments that between them take every branch, every
+    output bit for bit. It caught one slip on its first run (the ribbon's hair compliance left out of
+    the contact's). Delete both files once SR3 has settled the engine's shape.
+  - `tests/strings/test_bowed_rust.py` (the 15 agreement tests against the Python reference) pass.
+  - A 2.95 s cello phrase through `bowed_run`: the same output digest from the old build (main's
+    venv) and the new; 1.62 s vs 1.76 s (the contacts' reads no longer allocate).
+- **SR2 (the builders): started.** `grid::build` (Bilbao's operators, `fd.build`'s port) and
+  `Grids::stack` are in Rust, exposed as `tutti_engines.strings_grid` for the tests.
+  `tests/strings/test_strings_rust_build.py`: bit for bit with `fd.build` on all 24 grids of the four
+  instruments as built today (strings, the violin's and cello's torsion, the bass's C extension).
+  Two things had to follow Python exactly: scipy divides a sparse matrix by a scalar as a product with
+  the reciprocal, and Python's `x ** 4` is the C library's `pow`, not repeated squaring (`powi`).
+  Next: the body's state space and its diagonal step (decision 1 below), then the stacked model.
+- SR3-SR8: not started.
+
+The tone studies' caches (`scripts/strings/cello_tone.py`, `bass_tone.py`) hash the engines' sources,
+so they re-render once after this branch, as after any Rust change.
+
+## What the four share (the audit, 2026-12-10)
+
+Each instrument today is a Python module (`violin.py`, `cello.py`, `viola/viola.py`, `bass/bass.py`)
+that defines the same parts with its own numbers, hands them to one engine
+(`tutti/strings/violin/engine.py`'s `simulate`, or its Rust loop) and plays through one player
+(`player.py`, the violinist, re-parameterised per instrument by a `PROFILE` dict of ~40-60 of its
+module constants, set for the call by `playing()`).
+
+### Identical physics, only the numbers differ (shared code, per-instrument data)
+
+| part | what it is | where the numbers come from |
+|---|---|---|
+| string | Bilbao's stiff lossy FD string, bridge end on the body, the nut fixed (`fd.build`) | length, tension, rho_l, EI, two T60 points per string. Each instrument derives the T60s its own way (violin: one constant; cello / bass: Valette's Q law; viola: `losses.json`), so the *derivation* is a fit and the *result* is data |
+| torsion | a second grid per string for the surface's twist (`TorsionSpec`) | violin, cello; off by default everywhere |
+| tuning | tension set in situ (the bridge's admittance at f0) then by the bow (`tuning.json`) | cello, viola, bass (the violin is nominal); the result is data |
+| bow friction | S08's hyperbolic rosin curve with stick and hysteresis | the same 0.8 / 0.4 / 0.2 for all four |
+| ribbon bow | 4 contact points across the hair, the hair's longitudinal stiffness | width and stiffness per bow (cello's and bass's scaled by hairs and length) |
+| thermal friction | each point's mu(T), Woodhouse 2003's kernel at the take's bow speed, the law (w03 / g04) | violin w03, the others g04; the kernel is an NNLS fit (stays in Python, frozen as a table by speed) |
+| rosin noise | per point, its amplitude growing with the sliding speed | cello / viola / bass' own exponents |
+| hair waves | the hair's two halves as lossy delay lines | bass on; violin option |
+| stick modes, bounce, hand | the bow's modes, its vertical bounce, its inertia along the stroke | stick: violin study; hand: bass on |
+| stopping finger | spring + damper growing with the press, the pulp's damper | k, r, width per instrument |
+| plucking finger | Chadefaux's Kelvin-Voigt pad, the slip, the snap | pad and width per instrument |
+| struck bow (battuto) | the bow's FE beam as a state space, Hertz contacts (`struck_bow.py`) | each bow's taper and wood; the beam's modes are a build step (stays in Python, frozen) |
+| fingerboard | a one-sided barrier on the vertical polarization (snap pizz) | heights per instrument |
+| body | modes driven at the bridge, a mute on the bridge's top, the body's answer to a vertical force | modes per instrument (see below) |
+| tratto | the wood's friction mixed with the hair's | the cello's mixture for all |
+
+### Where the mechanisms really differ (few)
+
+1. **The body's construction.** Violin, cello and bass: signature modes + a statistical draw (numpy's
+   Rayleigh / chi-square: not reproducible bit for bit in Rust) behind the rocking bridge
+   (`body.state_space`). The viola: Maestre's measured modes driven directly at the bridge's top
+   (`body.direct_state_space`). Both end as one linear system x' = A x + b F; so the shared part is
+   "a list of modes (frozen as data) + an optional rocking bridge + an optional vertical answer + an
+   optional mute", built and diagonalized in Rust.
+2. **The viola's output filter**: a 2nd-order high-pass at `CANCEL_HZ` on the radiated sound. A
+   general output stage (a list of biquads) covers it.
+3. **The bass's C extension**: the E string's grid longer (`EXTENSION`), and a gate plus three keys
+   as extra stopping-finger columns written from the plan (`bass.gate`). In the engine that is
+   nothing new (stopping fingers); it belongs to the player layer.
+4. **Battuto**: the violin's and cello's `Strike` (a lumped stick) vs the bowed `StruckBow`. Both
+   stay, as two strike models.
+
+### The player
+
+One player (the violinist's `player.py`, 2 700 lines, with `bowing`, `fingering`, `vibrato_rules`,
+`timing_rules`, `score`) is shared; each instrument overrides ~40-60 of its constants and a few of
+its functions (`finger_of`, `_bow_length`, `STOP_FORCE`). Cello, viola and bass share a second layer
+on top, "the cellist's bowing" (a fixed bow distance, the force leaned on the impedance by dynamic,
+the stop's lean), with their own numbers. In Rust that is one `Player` with a `PlayerProfile`
+struct (the violinist's defaults, each instrument's overrides as data) and the cellist's bowing as
+an optional part of it: no monkey-patching.
+
+## The architecture
+
+```
+config/strings/<instrument>/instrument.json   frozen by Python (--freeze), every value sourced
+        |
+        v
+tutti-strings::spec      InstrumentSpec (serde): strings, body modes, bridge, bow, fingers, pluck,
+        |                strike, board, mute, output stage. Pure data.
+        v
+tutti-strings::build     grids (Bilbao), the body's state space + its exact diagonal step (faer's
+        |                eig), contacts' parameters  ->  engine::Model
+        v
+tutti-strings::engine    the time loop over components (grid, body, bow, finger, pluck, ...)
+        ^
+        | Controls (per sample)
+tutti-strings::player    (later) score events -> Controls, a PlayerProfile per instrument
+```
+
+- **One crate, `tutti-strings`, modules per component.** The four instruments are data, not code:
+  adding the fifth string instrument (or a section's seeded variants, STRING_SECTION_PLAN.md) is a
+  new JSON, not a new module.
+- **Fits stay in Python, results are frozen as data**: the body's statistical draw and radiation fit,
+  the thermal kernel (NNLS), the struck bow's FE modes, the loss laws, the tuning. Rust builds
+  everything that is arithmetic on that data (grids, state spaces, diagonalization).
+- **The Python reference stays** (CLAUDE.md), with a test per stage that Rust agrees with it: the
+  engine to rounding (RTOL 1e-6 of each output's peak, the existing test), the builders to 1e-9.
+- **Refactors inside Rust are bit for bit**: a frozen copy of the code before the refactor, compared
+  sample for sample on synthetic instruments that cover every branch, then deleted.
+
+## Milestones
+
+Each ends with its check passing; the user's ear where the sound could change (it shouldn't, until
+SR8).
+
+- **SR1. The engine as components** (done, see Status). No behaviour change.
+- **SR2. The builders in Rust.** `grid::build` (Bilbao's operators, as `fd.build`), the body's state
+  space (`state_space`, `direct_state_space`, `with_mute`, the vertical answer) and its diagonal step
+  (`faer`'s general eigendecomposition; a new dependency, pure Rust). Checked against the Python
+  builders (operators to 1e-12, the body's admittance to 1e-9 on a frequency grid; the eig itself
+  differs in order and scaling, the step's products don't).
+- **SR3. The Python-only branches.** Struck sticks (`Strike`, `StruckBow` with its slide, ridges and
+  hold), the fingerboard, the body's own vertical drive (`Body.bv` / `cv`), the per-pluck angle.
+  Then every articulation of all four runs in Rust; `engine="python"` only as the reference.
+- **SR4. The instrument specs.** `InstrumentSpec` + a `--freeze` per instrument writing
+  `config/strings/<instrument>/instrument.json` (with sources), Rust building the engine's model from
+  it. Check: the built model's run against `<instrument>.simulate` on the same controls.
+- **SR5. Every instrument on Rust.** `ENGINE = "rust"` for violin and viola too (agreement tests per
+  instrument), the Python bridge reading the frozen spec.
+- **SR6. The player in Rust, part 1**: the plan (fingering, string choice, bow plan), the bow's
+  strokes and dynamics into Controls, `PlayerProfile` as data. Checked against `player.perform`'s
+  Controls on test phrases (to rounding; the rng streams go through one seeded generator per item,
+  ported exactly or the random draws passed in from Python first).
+- **SR7. The player, part 2**: articulations, vibrato and timing rules, the score reader.
+- **SR8. A Rust-only render**: score -> Controls -> engine -> 48 kHz WAV, no Python, for each of the
+  four. The ear checks one phrase per instrument against today's renders.
+
+## Decisions (the user's; recommended defaults first)
+
+1. **faer for the body's eigendecomposition** (SR2): the one new dependency (pure Rust; nalgebra has
+   no general eigenvectors). Alternative: freeze the discretized body as data (no mute or body
+   variants built in Rust).
+2. **The player's random draws** (SR6): port numpy's PCG64 and its distributions exactly (renders
+   bit for bit with Python's), or a Rust generator of our own (renders agree in statistics only, the
+   Python player re-seeded from it to compare). Recommended: exact first, while the two coexist.
+3. **Where the Rust-only render lives** (SR8): a `tutti-strings` binary / library call here, or the
+   native app (NATIVE_APP_PLAN.md).

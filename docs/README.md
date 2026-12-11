@@ -56,6 +56,9 @@ are Fable's answers.
 - [STRING_SECTION_PLAN.md](strings/STRING_SECTION_PLAN.md): violins in ensemble, several parts
   and sections (first takes rendered, awaiting the ear).
 - [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass.
+- [STRINGS_RUST_PLAN.md](strings/STRINGS_RUST_PLAN.md): the four bowed strings in Rust, organised by
+  component with the instruments as data (SR1-SR8), begun 2026-12-10 in the worktree
+  `../Tutti-strings-rust`.
 - [CELLO_PLAN.md](strings/CELLO_PLAN.md): the cello (CE1-CE6), begun 2026-12-06 in the worktree
   `../Tutti-cello`: strings, body, tuning, the player's profile, radiation fitted to Iowa.
 - [HARP_PLAN.md](strings/HARP_PLAN.md): the concert pedal harp (built; merged into main

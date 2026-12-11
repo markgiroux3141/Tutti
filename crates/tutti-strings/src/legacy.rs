@@ -1,14 +1,6 @@
-//! The violin family's time loop: the port of `tutti/strings/violin/engine.py`'s `simulate` (its
-//! docstring has the physics). `tutti/strings/violin/engine_rust.py` builds [`Model`] from the
-//! same grids, body and contacts as the Python reference and passes the per-sample controls;
-//! every branch of the reference is here (the point bow and the ribbon, hair springs and hair
-//! waves, the thermal laws, the rosin's fluctuation, torsion, stopping fingers with their pulp,
-//! plucking fingers, the second polarization, the stick's modes, the hairs landing one by one,
-//! the state-scaling study, the bow's bounce).
-//!
-//! Sums follow numpy's order where numpy sums (pairwise, `np_sum`) and the arithmetic keeps the
-//! reference's association; the dot products numpy hands to BLAS can't be matched bit for bit,
-//! so the two engines agree to rounding, not exactly (the tests' tolerance).
+//! The engine as it was before it was split into components (bowed.rs at 73ba8c6), frozen: the
+//! oracle the components are checked against bit for bit (`tests::the_components_are_the_monolith`).
+//! Test-only; delete once the split has settled.
 
 use serde::Deserialize;
 
