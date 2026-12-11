@@ -284,6 +284,14 @@ pub const TERMS: &[Term] = &[
         None,
     ),
     t(
+        "attack_x",
+        "strings",
+        Extended,
+        Number("factor"),
+        "how fast the bow comes into the note: a factor on the player's acceleration (a start from rest or a bow change), 1 the player's own",
+        None,
+    ),
+    t(
         "stroke",
         "strings",
         Extended,

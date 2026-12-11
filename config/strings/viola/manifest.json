@@ -147,8 +147,14 @@
       "source": "tutti/strings/violin/score.py Piece.vibrato"
     },
     "vib_rise_s": {
-      "status": "built",
-      "source": "tutti/strings/violin/score.py Piece.vibrato"
+      "status": "not_built",
+      "fallback": "the player's own onset (VIBRATO_HOLD_S, VIBRATO_GROW_S)",
+      "source": "perform reads vibrato_notes' rise and ignores it (player.py's _rise_s)"
+    },
+    "attack_x": {
+      "status": "not_built",
+      "fallback": "the player's rule (attack_accel, CHANGE_ACCEL)",
+      "source": "no per-note attack in the player yet (docs/strings/GESTURES_PLAN.md G2)"
     },
     "stroke": {
       "status": "built",

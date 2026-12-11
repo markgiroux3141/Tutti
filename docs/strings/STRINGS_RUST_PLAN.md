@@ -359,6 +359,10 @@ viola on Rust).
       - a bar mark in an upbeat bar (`27@3.89 level=...`) landed a bar early: the upbeat's beats
         now count as `place_in` counts them.
     - The test file: 15 tests (~1 min with the crates built).
+  - **Gestures (the user's, 2026-12-11; docs/strings/GESTURES_PLAN.md): G1 built
+    (uncommitted).** Each bow start's `attack_x`, a factor on the player's own acceleration
+    drawn per note with a measured spread times a degree; pins kept. The player doesn't read
+    it yet (G2, the user's call: re-porting the player, the engine-hash caches).
   - **Next: SR8** (a Rust-only render reading the format).
 - SR8: not started. **A Rust-only render reading this format:** score text, then `tutti-score`
   (parse, unfold, fill), then the planners (SR7), then lowering to the player's `Request`, then

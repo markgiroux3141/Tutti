@@ -568,6 +568,49 @@ def test_the_timing_planner_writes_each_note_s_seconds_and_why(danse_vn):
     assert abs(rules["times_s"][-1][1] - nominal[-1][1]) < 1e-9
 
 
+def test_the_gestures_planner_draws_each_bow_start_s_attack(danse_vn, tmp_path):
+    from tutti.strings.violin import player
+
+    out = rplan.part(danse_vn, "violin", STYLE, gestures="default", seed=5, bowing="plan")
+    notes = out["part"]["notes"]
+    has = [i for i, n in enumerate(notes) if "attack_x" in n["fields"]]
+    assert has and len(has) < len(notes)
+    bowless = {"pizz", "lh_pizz", "snap", "battuto", "spiccato", "ricochet"}
+    for i in has:
+        f = notes[i]["fields"]
+        assert f.get("stroke", {}).get("value") not in bowless and "trem" not in f
+        r = f["attack_x"]["from"]
+        assert r["planner"] == "gestures" and r["rule"] == "measured", r
+        assert r["why"].startswith(("a start from rest", "a bow change")), r["why"]
+        sd = r["terms"]["sd"]
+        assert sd in (0.3, 0.77)
+        # the factor is exp(sd x z), z clipped to 2.5
+        assert abs(f["attack_x"]["value"] - 2.718281828459045 ** (sd * r["terms"]["z"])) < 2e-3
+    # the take's first note starts from rest
+    assert notes[has[0]]["fields"]["attack_x"]["from"]["why"].startswith("a start from rest")
+    # degree 0 is the player's rule; a pin is kept and the other notes' draws don't move
+    flat = rplan.part(danse_vn, "violin", STYLE, gestures="default", gestures_degree=0.0)
+    assert {
+        n["fields"]["attack_x"]["value"] for n in flat["part"]["notes"] if "attack_x" in n["fields"]
+    } == {1.0}
+    filled = json.loads(danse_vn.read_text(encoding="utf-8"))
+    edit = {"kind": "edit", "origin": {"kind": "inline"}}
+    k = has[1]
+    filled["notes"][k]["fields"]["attack_x"] = {"value": 0.5, "from": edit}
+    path = tmp_path / "attack.json"
+    path.write_text(json.dumps(filled), encoding="utf-8", newline="\n")
+    pinned = rplan.part(path, "violin", STYLE, gestures="default", seed=5, bowing="plan")
+    got = pinned["part"]["notes"]
+    assert got[k]["fields"]["attack_x"] == {"value": 0.5, "from": edit}
+    assert all(
+        got[i]["fields"]["attack_x"] == notes[i]["fields"]["attack_x"] for i in has if i != k
+    )
+    # the player doesn't read it yet: the manifest says so
+    man = json.loads((REPO / "config/strings/violin/manifest.json").read_text(encoding="utf-8"))
+    assert man["terms"]["attack_x"]["status"] == "not_built"
+    assert player.CHANGE_ACCEL == 7.6  # the spread's source is this rule's measurement
+
+
 def test_the_style_says_the_player_decides(danse_vn):
     # the style's planners are "player" (today's defaults): nothing planned
     out = rplan.part(danse_vn, "violin", STYLE)

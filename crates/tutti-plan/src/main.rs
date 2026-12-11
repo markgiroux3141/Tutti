@@ -7,6 +7,7 @@
 //!     [--slides style|all|none] [--silent]
 //!     [--timing NAME|player --timing-rules T.json] [--timing-amount A]
 //!     [--timing-noise style|white|none] [--seed N]
+//!     [--gestures NAME|default|player --gestures-file G.json] [--gestures-degree D]
 //! tutti-plan batch < requests.json          the agreement tests' requests, one answer each
 //! ```
 //!
@@ -34,8 +35,8 @@ use std::io::Read;
 use std::process::ExitCode;
 use tutti_plan::bowing::{self, SNote};
 use tutti_plan::fingering::{self, Note, Styles};
-use tutti_plan::service::{self, Options, TimingChoice, VibratoChoice};
-use tutti_plan::{timing, vibrato};
+use tutti_plan::service::{self, GestureChoice, Options, TimingChoice, VibratoChoice};
+use tutti_plan::{gestures, timing, vibrato};
 use tutti_score::fill::Interpreted;
 use tutti_strings::player::hand::Place;
 use tutti_strings::player::profile::PlayerProfile;
@@ -252,6 +253,7 @@ fn part(args: &[String]) -> Result<String, String> {
     let mut bowing: String = "player".into();
     let mut vib: String = "player".into();
     let mut tim: String = "player".into();
+    let mut gest: String = "player".into();
     if let Some(sp) = flag(args, "--style") {
         let s: Value = serde_json::from_str(&read(&sp)?).map_err(|e| format!("{sp}: {e}"))?;
         let pl = &s["planners"]["value"];
@@ -267,6 +269,9 @@ fn part(args: &[String]) -> Result<String, String> {
         if let Some(t) = pl["timing"].as_str() {
             tim = t.into();
         }
+        if let Some(g) = pl["gestures"].as_str() {
+            gest = g.into();
+        }
     }
     if let Some(t) = flag(args, "--timing") {
         tim = t;
@@ -276,17 +281,31 @@ fn part(args: &[String]) -> Result<String, String> {
             .map(|d| d.parse::<f64>().map_err(|e| format!("{name}: {e}")))
             .transpose()
     };
+    let seed = flag(args, "--seed")
+        .map(|s| s.parse::<u64>().map_err(|e| format!("--seed: {e}")))
+        .transpose()?
+        .unwrap_or(0);
     let timing = match tim.as_str() {
         "player" => None,
         name => {
             let path = flag(args, "--timing-rules").ok_or("a timing style needs --timing-rules")?;
             let style = ld.timing(&path)?.get(name, number("--timing-amount")?)?;
             let noise = flag(args, "--timing-noise").unwrap_or_else(|| "style".into());
-            let seed = flag(args, "--seed")
-                .map(|s| s.parse::<u64>().map_err(|e| format!("--seed: {e}")))
-                .transpose()?
-                .unwrap_or(0);
             Some(TimingChoice { style, noise, seed })
+        }
+    };
+    if let Some(g) = flag(args, "--gestures") {
+        gest = g;
+    }
+    let gestures = match gest.as_str() {
+        "player" => None,
+        name => {
+            let path =
+                flag(args, "--gestures-file").ok_or("a gestures style needs --gestures-file")?;
+            let text = read(&path)?;
+            let styles = gestures::Styles::parse(&text).map_err(|e| format!("{path}: {e}"))?;
+            let style = styles.get(name, number("--gestures-degree")?)?;
+            Some(GestureChoice { style, seed })
         }
     };
     if let Some(f) = flag(args, "--fingering") {
@@ -336,6 +355,7 @@ fn part(args: &[String]) -> Result<String, String> {
         slides,
         vibrato,
         timing,
+        gestures,
         tell: !args.iter().any(|a| a == "--silent"),
     };
     let prof = ld.profile(&pp)?;

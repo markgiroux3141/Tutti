@@ -10,14 +10,15 @@
 //! - **What runs:** the style's `planners` setting ("player": the player decides at render, as
 //!   today's defaults; a fingering or vibrato style's name; "plan" for the bowing), overridable
 //!   per call. The order: timing (the seconds the rest read), bowing (its strokes feed the rest),
-//!   vibrato (its stopped open pitches are kept by the fingering), fingering.
+//!   gestures (each stroke's start), vibrato (its stopped open pitches are kept by the
+//!   fingering), fingering.
 //! - **Time:** the planners read seconds: the timing planner's (`on_s` / `end_s` planned per
 //!   note), the score's own when every note pins them (a recording's), else the notes timed
 //!   nominally: the printed tempo, no rubato, no grace notes before the beat (`nominal_times`).
 
 use crate::bowing::{self, SNote};
 use crate::fingering::{self, NamedStyle, Note, SlideMark};
-use crate::{timing, vibrato};
+use crate::{gestures, timing, vibrato};
 use serde::Serialize;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -39,8 +40,17 @@ pub struct Options {
     pub vibrato: Option<VibratoChoice>,
     /// None: the notes at the printed tempo (the player's own timing at render)
     pub timing: Option<TimingChoice>,
+    /// None: the player's own gestures (its rules, no drift)
+    pub gestures: Option<GestureChoice>,
     /// plan and tell (true) or plan silently
     pub tell: bool,
+}
+
+/// The gestures planner's style (its spreads and degree) and the take's seed.
+#[derive(Clone, Debug)]
+pub struct GestureChoice {
+    pub style: gestures::Style,
+    pub seed: u64,
 }
 
 /// The timing planner's style and its random part.
@@ -239,6 +249,9 @@ pub fn plan_part(
     }
     if opts.bowing {
         plan_bowing(it, prof, &times, &mut stroke, &mut out.notes, &mut w);
+    }
+    if let Some(g) = &opts.gestures {
+        plan_gestures(it, g, &times, &stroke, &mut out.notes, &mut w);
     }
     let mut stops = BTreeMap::new();
     if let Some(v) = &opts.vibrato {
@@ -475,6 +488,82 @@ fn plan_timing(
         st.name, st.amount, tc.noise, tc.seed
     );
     Ok((times, label))
+}
+
+/// The strokes with a start of their own (`gestures`): not plucked, struck, bounced or
+/// tremolo'd (those have their own models).
+const BOWLESS: [&str; 6] = ["pizz", "lh_pizz", "snap", "battuto", "spiccato", "ricochet"];
+
+fn stroke_word(n: &INote) -> Option<&str> {
+    n.fields.get("stroke").and_then(|r| r.value.as_str())
+}
+
+/// The gestures planner on the part: each bow start's `attack_x` (the first note of each stroke,
+/// after the bowing's divisions), a start from rest (the take's first, after a gap, a stopped or
+/// lifted stroke) or a bow change (the bow moving), with that start's measured spread; pins kept.
+fn plan_gestures(
+    it: &Interpreted,
+    g: &GestureChoice,
+    times: &[(f64, f64)],
+    stroke: &[i64],
+    notes: &mut [INote],
+    w: &mut Writer,
+) {
+    let st = &g.style;
+    for (i, n) in it.notes.iter().enumerate() {
+        if i > 0 && stroke[i] == stroke[i - 1] {
+            continue; // slurred: no start of its own
+        }
+        let bowless = |m: &INote| {
+            m.fields.contains_key("trem") || stroke_word(m).is_some_and(|s| BOWLESS.contains(&s))
+        };
+        if bowless(n) || pin(n, "attack_x").is_some() {
+            continue;
+        }
+        let start = match i.checked_sub(1).map(|k| &it.notes[k]) {
+            None => gestures::Start::Rest,
+            Some(p) => {
+                let gap = times[i].0 - times[i - 1].1 > 1e-3;
+                let stopped = stroke_word(p).is_some_and(|s| s == "staccato" || s == "martele");
+                if gap || stopped || bowless(p) {
+                    gestures::Start::Rest
+                } else {
+                    gestures::Start::Change
+                }
+            }
+        };
+        let z = gestures::draw(g.seed, &n.address);
+        let (x, sd, zc) = gestures::factor(st, start, z);
+        let why = format!(
+            "{}: the player's acceleration x {x:.3} ({} at degree {}: {sd} sd in log x z {zc:+.2})",
+            start.name(),
+            st.name,
+            st.degree
+        );
+        let terms: BTreeMap<String, f64> = [
+            ("z".to_string(), round3(zc)),
+            ("sd".to_string(), sd),
+            ("degree".to_string(), st.degree),
+        ]
+        .into_iter()
+        .collect();
+        let from = planned(
+            w,
+            gestures::PLANNER,
+            gestures::VERSION,
+            &st.name,
+            why,
+            terms,
+            None,
+        );
+        notes[i].fields.insert(
+            "attack_x".into(),
+            Resolved {
+                value: json!(x),
+                from,
+            },
+        );
+    }
 }
 
 fn planned(
