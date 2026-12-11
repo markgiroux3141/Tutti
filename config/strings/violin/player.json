@@ -294,7 +294,85 @@
     4,
     6
    ]
-  ]
+  ],
+  "TREMOLO_RATE": [
+   [
+    0.2,
+    13.6
+   ],
+   [
+    0.4,
+    13.3
+   ],
+   [
+    0.5,
+    13.2
+   ],
+   [
+    0.9,
+    11.7
+   ]
+  ],
+  "TREMOLO_LAW": "speed",
+  "TREMOLO_SPEED": 1.0,
+  "TREMOLO_ACCEL": 21.0,
+  "TREMOLO_ACCEL_REF_VEL": 0.5,
+  "TREMOLO_FORCE": 3.0,
+  "TREMOLO_TURN_DIP": false,
+  "TREMOLO_BETA": 1.0,
+  "SPICC_LAND_SCALE": 1.0,
+  "BOW_J_KG_M2": 0.0053,
+  "BOW_MASS_KG": 0.06,
+  "BOW_BALANCE_M": 0.19,
+  "HAIR_TENSION_N": 60.0,
+  "HAIR_LENGTH_M": 0.65,
+  "BOUNCE_Q": 17.0,
+  "SPICC_HAIR_M": null,
+  "SPICC_ABOVE_RATE_HZ": 2.5,
+  "SPICC_HAIR_RANGE_M": [
+   0.1,
+   0.45
+  ],
+  "SPICC_PEAK": 2.0,
+  "SPICC_STATIC_SHARE": 0.25,
+  "SPICC_SPEED": [
+   [
+    0.3,
+    0.08
+   ],
+   [
+    0.5,
+    0.33
+   ],
+   [
+    0.7,
+    0.76
+   ]
+  ],
+  "SPICC_LAG_DEG": -153.0,
+  "SPICC_BETA": 1.0,
+  "SPICC_ROLL": 0.0,
+  "BOUNCE_SLOPE": 2.2,
+  "BOUNCE_RIPPLE_HZ": 150.0,
+  "BOUNCE_RIPPLE_Q": 30.0,
+  "RICOCHET_PRESS": 1.0,
+  "RICOCHET_HAIR_M": 0.45,
+  "RICOCHET_PEAK_RANGE_N": [
+   0.15,
+   3.0
+  ],
+  "RICOCHET_SPEED": 0.64,
+  "STICK_MODES_HZ": [
+   59.0,
+   157.0,
+   169.0
+  ],
+  "STICK_Q": 30.0,
+  "HAIR_E_PA": 5000000000.0,
+  "HAIR_RHO_KG_M3": 1300.0,
+  "HAIR_PLACE_M": 0.325,
+  "HAIR_MODE_Q": 20.0,
+  "HAIR_MODES": 3
  },
  "hand": {
   "finger_table": [
@@ -847,6 +925,44 @@
   "ROSIN_NOISE": "player.ROSIN_NOISE",
   "ROSIN_POINTS": "player.ROSIN_POINTS",
   "TRATTO_GRAIN": "player.TRATTO_GRAIN",
-  "TETRA": "player.TETRA"
+  "TETRA": "player.TETRA",
+  "TREMOLO_RATE": "player.TREMOLO_RATE",
+  "TREMOLO_LAW": "player.TREMOLO_LAW",
+  "TREMOLO_SPEED": "player.TREMOLO_SPEED",
+  "TREMOLO_ACCEL": "player.TREMOLO_ACCEL",
+  "TREMOLO_ACCEL_REF_VEL": "player.TREMOLO_ACCEL_REF_VEL",
+  "TREMOLO_FORCE": "player.TREMOLO_FORCE",
+  "TREMOLO_TURN_DIP": "player.TREMOLO_TURN_DIP",
+  "TREMOLO_BETA": "player.TREMOLO_BETA",
+  "SPICC_LAND_SCALE": "player.SPICC_LAND_SCALE",
+  "BOW_J_KG_M2": "player.BOW_J_KG_M2",
+  "BOW_MASS_KG": "player.BOW_MASS_KG",
+  "BOW_BALANCE_M": "player.BOW_BALANCE_M",
+  "HAIR_TENSION_N": "player.HAIR_TENSION_N",
+  "HAIR_LENGTH_M": "player.HAIR_LENGTH_M",
+  "BOUNCE_Q": "player.BOUNCE_Q",
+  "SPICC_HAIR_M": "player.SPICC_HAIR_M",
+  "SPICC_ABOVE_RATE_HZ": "player.SPICC_ABOVE_RATE_HZ",
+  "SPICC_HAIR_RANGE_M": "player.SPICC_HAIR_RANGE_M",
+  "SPICC_PEAK": "player.SPICC_PEAK",
+  "SPICC_STATIC_SHARE": "player.SPICC_STATIC_SHARE",
+  "SPICC_SPEED": "player.SPICC_SPEED",
+  "SPICC_LAG_DEG": "player.SPICC_LAG_DEG",
+  "SPICC_BETA": "player.SPICC_BETA",
+  "SPICC_ROLL": "player.SPICC_ROLL",
+  "BOUNCE_SLOPE": "player.BOUNCE_SLOPE",
+  "BOUNCE_RIPPLE_HZ": "player.BOUNCE_RIPPLE_HZ",
+  "BOUNCE_RIPPLE_Q": "player.BOUNCE_RIPPLE_Q",
+  "RICOCHET_PRESS": "player.RICOCHET_PRESS",
+  "RICOCHET_HAIR_M": "player.RICOCHET_HAIR_M",
+  "RICOCHET_PEAK_RANGE_N": "player.RICOCHET_PEAK_RANGE_N",
+  "RICOCHET_SPEED": "player.RICOCHET_SPEED",
+  "STICK_MODES_HZ": "player.STICK_MODES_HZ",
+  "STICK_Q": "player.STICK_Q",
+  "HAIR_E_PA": "player.HAIR_E_PA",
+  "HAIR_RHO_KG_M3": "player.HAIR_RHO_KG_M3",
+  "HAIR_PLACE_M": "player.HAIR_PLACE_M",
+  "HAIR_MODE_Q": "player.HAIR_MODE_Q",
+  "HAIR_MODES": "player.HAIR_MODES"
  }
 }

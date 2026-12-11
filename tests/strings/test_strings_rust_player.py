@@ -3,8 +3,9 @@ Python's (``<instrument>.perform_plan``, the violin's ``violin.perform``), sampl
 control, the strikes and the plan, on phrases that walk ``perform``'s branches (legato and
 crossings with a swell, the articulations, chords, the plucked and struck notes, harmonics and the
 harmonic glissando, trills, slides and a planned fingering, per-note vibrato, col legno tratto, the
-release studies, the bass's extension) for the four instruments; and the frozen profile against the
-live one (docs/strings/STRINGS_RUST_PLAN.md, SR6)."""
+release studies, the bass's extension; SR7's separate strokes: spiccato, ricochet, the bowed
+tremolo, with their study switches and the stick's and hair's modes) for the four instruments; and
+the frozen profile against the live one (docs/strings/STRINGS_RUST_PLAN.md, SR6-SR7)."""
 
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ INSTRUMENTS = ps.INSTRUMENTS
 
 FIELDS = ("bow_v_m_s", "bow_force_n", "bow_x_m", "finger_string", "finger_x_m", "finger_press",
           "noise", "rosin", "pluck_string", "pluck_x_m", "pluck_y_m", "pluck_press",
-          "pluck_release_n", "pluck_angle")  # fmt: skip
+          "pluck_release_n", "pluck_angle", "bow_contact")  # fmt: skip
 
 
 def _notes(seq) -> list[Event]:
@@ -189,6 +190,34 @@ def crossings(name):
     return _notes(seq), 3.6, kw, None
 
 
+def strokes(name):
+    """The separate strokes (SR7): spiccato (two notes turning, two under one slur: a flying
+    staccato), two ricochet groups (each one stroke), bowed tremolos (unmeasured, then at a
+    given rate, slurred on), an ordinary note after."""
+    om = _open(name)
+    seq, arts = [], []
+    for k in range(4):
+        t = 0.1 + 0.12 * k
+        seq.append((t, t + 0.12, om[2] + 2 * k, 0.5 + 0.1 * (k % 2)))
+        arts.append((t, t + 0.12, "spiccato"))
+    for k in range(4):
+        t = 0.8 + 0.1 * k
+        seq.append((t, t + 0.1, om[2] + 4 - k, 0.6))
+        arts.append((t, t + 0.1, "ricochet"))
+    for k in range(3):
+        t = 1.3 + 0.1 * k
+        seq.append((t, t + 0.1, om[1] + 5 + k, 0.5))
+        arts.append((t, t + 0.1, "ricochet"))
+    seq += [(1.8, 2.4, om[1] + 4, 0.5), (2.4, 2.9, om[2] + 1, 0.7), (3.0, 3.4, om[2] + 3, 0.5)]
+    kw = dict(
+        articulations=arts,
+        strokes=[(0.1, 0.22), (0.22, 0.34), (0.34, 0.58), (0.8, 1.2), (1.3, 1.6), (1.8, 2.4),
+                 (2.4, 2.9), (3.0, 3.4)],
+        tremolo=[(1.8, 2.4, None), (2.4, 2.9, 9.0)],
+    )  # fmt: skip
+    return _notes(seq), 3.8, kw, None
+
+
 def extension(name):
     om = _open(name)
     seq = [(0.1, 0.6, om[0] - 4, 0.6), (0.7, 1.2, om[0] - 2, 0.6), (1.3, 1.8, om[0], 0.6),
@@ -205,6 +234,7 @@ PHRASES = {
     "trills": trills,
     "vibrato": vibrato,
     "crossings": crossings,
+    "strokes": strokes,
 }
 
 
@@ -244,9 +274,11 @@ def assert_same(a, b, plan_a, plan_b) -> None:
                 f"{x.reshape(-1)[i]!r} vs {y.reshape(-1)[i]!r}"
             )
     assert list(a.strikes or []) == list(b.strikes or [])
+    assert a.state_scale == b.state_scale
     assert [tuple(q) for q in plan_a.notes] == [tuple(q) for q in plan_b.notes]
     assert [(t, list(ps_)) for t, ps_ in plan_a.chords] == plan_b.chords
     assert dict(plan_a.slides) == plan_b.slides
+    assert list(plan_a.bounces) == list(plan_b.bounces)
 
 
 def run(name, phrase, seed=1, **extra):
@@ -307,12 +339,29 @@ def test_bass_extension():
     assert ctl.finger_string.shape[1] > player.N_FINGERS + 1
 
 
-def test_refuses_what_it_does_not_play():
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_stroke_studies(name, monkeypatch):
+    """The strokes' study switches: the stick's and hair's modes, the hairs landing one by one,
+    spiccato's landing scaled and its distance, the tremolo's place, its turns and its law, a
+    fixed spiccato place, the rigid bow (no hair mass)."""
+    monkeypatch.setattr(player, "STICK_NOISE", 0.05)
+    monkeypatch.setattr(player, "HAIR_NOISE", 0.02)
+    monkeypatch.setattr(player, "SPICC_ROLL", 0.5)
+    monkeypatch.setattr(player, "SPICC_LAND_SCALE", 0.5)
+    monkeypatch.setattr(player, "SPICC_BETA", 1.3)
+    monkeypatch.setattr(player, "TREMOLO_BETA", 1.4)
+    monkeypatch.setattr(player, "TREMOLO_TURN_DIP", True)
+    monkeypatch.setattr(player, "TREMOLO_LAW", "accel")
+    run(name, "strokes", seed=7)
+    monkeypatch.setattr(player, "SPICC_HAIR_M", 0.3)
+    monkeypatch.setattr(player, "BOUNCE_SLOPE", 1.0)
+    run(name, "strokes", seed=8)
+
+
+def test_unknown_argument_is_unplayable():
     ev = _notes([(0.1, 0.5, 69, 0.6)])
-    with pytest.raises(ps.Unplayable, match="spiccato"):
-        ps.perform("violin", ev, 0.8, articulations=[(0.1, 0.5, "spiccato")])
-    with pytest.raises(ps.Unplayable, match="tremolo"):
-        ps.perform("violin", ev, 0.8, tremolo=[(0.1, 0.5, None)])
+    with pytest.raises(ps.Unplayable, match="no_such"):
+        ps.perform("violin", ev, 0.8, no_such=1)
 
 
 def test_ported_sources_are_current():
@@ -346,10 +395,8 @@ def test_instruments_play_rust(name, monkeypatch):
 
 
 def test_falls_back_to_python(monkeypatch):
-    """A spiccato (SR7) and a patched player function play in Python."""
+    """A patched player function plays in Python."""
     ev = _notes([(0.1, 0.3, 50, 0.6), (0.3, 0.5, 52, 0.6)])
-    kw = {"articulations": [(0.1, 0.5, "spiccato")], "seed": 2}
-    assert ps.take("cello", ev, 0.8, **kw) is None
     name = next(k for k in ps._FUNCTIONS if k not in ps._OWN)
     monkeypatch.setattr(player, name, lambda *a, **k: None)
     monkeypatch.setattr(ps, "_warned", set())

@@ -229,7 +229,22 @@ viola on Rust).
     (`test_ported_sources_are_current` prints it). The takes are the same sample for sample, so no
     render moves; caches keyed on the instruments' modules' bytes miss once. The tests (52, ~1
     min): the four instruments' own routes on "rust" equal "python", the fallbacks.
-- SR7-SR8: not started. Open (the user's): SR8's home.
+- **SR7 (the player, part 2): started 2026-12-11.**
+  - **The separate strokes: done, bit for bit.** `crates/tutti-strings/src/player/strokes.rs`:
+    the bowed tremolo (`bowed_tremolo`, its place `TREMOLO_BETA`, turns, both laws), spiccato
+    (`bounced_bow`: `bounce_contact`, `bounce_pulse` with the hair's mass or the rigid bow,
+    `spiccato_hair_m`'s bisection, a flying staccato's kept direction, `SPICC_BETA`, the hairs'
+    roll `SPICC_ROLL` as `Controls.bow_contact`, the landing study `SPICC_LAND_SCALE` as
+    `state_scale`), ricochet (`ricochet_bow`, `ricochet_throw`'s search over numpy's `geomspace`,
+    `ricochet_train`, `Plan.bounces`); the stick's and hair's modes (`noise.rs`, scipy's `iirpeak`
+    and `lfilter` in `npy`). The Rust player now refuses nothing; `player_spec.take` falls back to
+    Python only for a patched function or changed sources. The profiles gained 37 constants
+    (re-frozen). Tests: a "strokes" phrase per instrument (four spiccato notes, two under one
+    slur; two ricochet groups; an unmeasured and a measured tremolo) and the study switches, all
+    first run; 60 tests.
+  - Next: the plans read from a score (`fingering.py`, `bowing.py`, `vibrato_rules`' plan,
+    `timing_rules`' apply, `score.py`).
+- SR8: not started. Open (the user's): SR8's home.
 
 The tone studies' caches (`scripts/strings/cello_tone.py`, `bass_tone.py`) hash the engines' sources,
 so they re-render once after this branch, as after any Rust change.
@@ -401,3 +416,11 @@ decision), `score.py` (387).
    symbol, marked default or override), built live from the modules for Python's route (a study's
    patched constants play, as `spec.play`) and frozen by `--freeze` for SR8. Alternative: the
    violinist's file plus per-instrument override files.
+7. **Rust the source of truth** (the user, 2026-12-11: "python will only be used for
+   experimentation. Everything meaningful will live in rust"; seeded differences in the audio are
+   fine). Bit for bit with Python is the porting gate through SR7 (cheap; it catches port bugs).
+   At SR8 Rust becomes the reference: Python's renders frozen as a baseline, the agreement tests
+   statistical (per-note level, pitch, time to speak, texture, several seeds), the player's
+   `PORTED_SHA256` fallback retired, faer's own body step in place of numpy's, new player features
+   in Rust only. Where exactness would cost a large port for nothing audible (numpy's `irfft` in
+   the timing's random part), agreement to rounding is enough already in SR7.

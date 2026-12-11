@@ -98,6 +98,10 @@ impl Performer<'_> {
             (fo, sp) = (fo * c.harmonic_force, sp * c.harmonic_speed);
             be = py_max(be * c.harmonic_beta, c.beta_range.0 * c.harmonic_beta);
         }
+        if (has("spiccato") || has("ricochet")) && c.spicc_beta != 1.0 {
+            // a study: the bow farther from the bridge
+            be = py_min(be * c.spicc_beta, c.beta_range.1);
+        }
         let mut place = None;
         if has("ponticello") {
             place = Some(c.pont_x_m);

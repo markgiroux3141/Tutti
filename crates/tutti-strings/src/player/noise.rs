@@ -1,8 +1,9 @@
 //! The player's random parts, each from its own stream (`player.rng(seed, name)`): the arm's
 //! tremor in the bow force, the rosin's grain per contact point (`rosin_noise`), the bow's wander
-//! (`_wander`) and the vibrato (`_vibrato`, the drifting sine and the hand's irregular cycles).
+//! (`_wander`) and the vibrato (`_vibrato`, the drifting sine and the hand's irregular cycles);
+//! the studies' stick and hair modes (`stick_noise`, `hair_noise`).
 
-use super::npy::{clip, cpow, cumsum, interp_many, mean, py_max, sosfilt, std};
+use super::npy::{clip, cpow, cumsum, iirpeak, interp_many, lfilter2, mean, py_max, sosfilt, std};
 use super::profile::PlayerProfile;
 use crate::random::player_rng;
 
@@ -18,6 +19,65 @@ impl PlayerProfile {
             *v *= scale;
         }
         y
+    }
+
+    /// White noise through second-order peaks at `modes_hz` (each its own draws from `name`'s
+    /// stream, in turn), summed, rms `level` (`stick_noise`, `hair_noise`).
+    fn modal_noise(
+        &self,
+        n: usize,
+        seed: u64,
+        name: &str,
+        modes_hz: &[f64],
+        q: f64,
+        level: f64,
+    ) -> Result<Vec<f64>, String> {
+        let mut g = player_rng(seed, name);
+        let mut out = vec![0.0; n];
+        for &f in modes_hz {
+            let (b, a) = iirpeak(f, q, self.fs)?;
+            let y = lfilter2(&b, &a, &g.standard_normals(n));
+            for (o, v) in out.iter_mut().zip(&y) {
+                *o += v;
+            }
+        }
+        let sq: Vec<f64> = out.iter().map(|v| v * v).collect();
+        let den = py_max(mean(&sq).sqrt(), 1e-30);
+        Ok(out.iter().map(|v| v * level / den).collect())
+    }
+
+    /// `stick_noise(n, seed)`: `STICK_NOISE` through the stick's modes (a relative force).
+    pub fn stick_noise(&self, n: usize, seed: u64) -> Result<Vec<f64>, String> {
+        let c = &self.constants;
+        self.modal_noise(
+            n,
+            seed,
+            "violin stick",
+            &c.stick_modes_hz,
+            c.stick_q,
+            c.stick_noise,
+        )
+    }
+
+    /// `hair_modes_hz()`: the hair's quarter-wave modes seen at the contact, each half.
+    pub fn hair_modes_hz(&self) -> Vec<f64> {
+        let c = &self.constants;
+        let speed = (c.hair_e_pa / c.hair_rho_kg_m3).sqrt();
+        let mut out = Vec::new();
+        for half in [c.hair_place_m, c.hair_length_m - c.hair_place_m] {
+            for k in 0..c.hair_modes {
+                out.push(speed / (4.0 * half) * (2 * k + 1) as f64);
+            }
+        }
+        out.retain(|&f| f < 0.45 * self.fs);
+        out
+    }
+
+    /// `hair_noise(n, seed)`: `HAIR_NOISE` through the hair's modes (a relative bow speed).
+    pub fn hair_noise(&self, n: usize, seed: u64) -> Result<Vec<f64>, String> {
+        let c = &self.constants;
+        let modes = self.hair_modes_hz();
+        self.modal_noise(n, seed, "violin hair", &modes, c.hair_mode_q, c.hair_noise)
     }
 
     /// `rosin_noise(n, seed, level, band, name)`: (n, points) row-major.

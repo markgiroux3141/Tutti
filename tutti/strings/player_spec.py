@@ -14,9 +14,8 @@ default) or ``<module>.PROFILE`` (the instrument's override).
 (``wrapper=False``: ``player.perform``'s, its defaults and the lengths given).
 
 ``take(...)`` is the instruments' route (``<instrument>.PLAYER`` "rust"): ``perform``, or None
-where the take plays in Python: what the Rust player doesn't play yet (spiccato, ricochet, a
-bowed tremolo, the stick's and hair's noises: SR7), a function of ``player`` patched by a study,
-or the Python it ports changed since (``PORTED_SHA256``, with a warning)."""
+where the take plays in Python: a function of ``player`` patched by a study, or the Python it
+ports changed since (``PORTED_SHA256``, with a warning)."""
 
 from __future__ import annotations
 
@@ -61,7 +60,15 @@ CONSTANTS = (
     "STICK_NOISE HAIR_NOISE VIBRATO_HZ VIBRATO_CENTS VIBRATO_START VIBRATO_ONSET_S VIBRATO_ARRIVE "
     "VIBRATO_GROW_S VIBRATO_HOLD_S VIBRATO_END VIBRATO_END_S VIBRATO_PERIOD_SD VIBRATO_SWING_SD "
     "VIBRATO_SWING_RHO WANDER_SPEED WANDER_FORCE WANDER_X_M INTONATION_CENTS ROSIN_NOISE "
-    "ROSIN_POINTS TRATTO_GRAIN TETRA"
+    "ROSIN_POINTS TRATTO_GRAIN TETRA "
+    # the separate strokes (SR7)
+    "TREMOLO_RATE TREMOLO_LAW TREMOLO_SPEED TREMOLO_ACCEL TREMOLO_ACCEL_REF_VEL TREMOLO_FORCE "
+    "TREMOLO_TURN_DIP TREMOLO_BETA SPICC_LAND_SCALE BOW_J_KG_M2 BOW_MASS_KG BOW_BALANCE_M "
+    "HAIR_TENSION_N HAIR_LENGTH_M BOUNCE_Q SPICC_HAIR_M SPICC_ABOVE_RATE_HZ SPICC_HAIR_RANGE_M "
+    "SPICC_PEAK SPICC_STATIC_SHARE SPICC_SPEED SPICC_LAG_DEG SPICC_BETA SPICC_ROLL BOUNCE_SLOPE "
+    "BOUNCE_RIPPLE_HZ BOUNCE_RIPPLE_Q RICOCHET_PRESS RICOCHET_HAIR_M RICOCHET_PEAK_RANGE_N "
+    "RICOCHET_SPEED STICK_MODES_HZ STICK_Q HAIR_E_PA HAIR_RHO_KG_M3 HAIR_PLACE_M HAIR_MODE_Q "
+    "HAIR_MODES"
 ).split()
 
 # the stop's correction is frozen per (string, offset) over these offsets (a stop beyond them is
@@ -418,6 +425,10 @@ def perform(instrument: str, events, seconds: float, *, dynamic=None, profile=No
             ctl.pluck_angle = cols("pluck_angle", k)
     if o["strikes"]:
         ctl.strikes = [(int(i), int(s), float(x), float(v)) for i, s, x, v in o["strikes"]]
+    if o["bow_contact"] is not None:
+        ctl.bow_contact = np.asarray(o["bow_contact"])
+    if o["state_scale"] is not None:
+        ctl.state_scale = [(int(i), int(s), float(f)) for i, s, f in o["state_scale"]]
     raw = json.loads(o["plan"])
 
     def place(q: dict) -> player.Place:
@@ -428,6 +439,7 @@ def perform(instrument: str, events, seconds: float, *, dynamic=None, profile=No
         [(t, [place(q) for q in ps]) for t, ps in raw["chords"]],
     )
     plan.slides = {t: s for t, s in raw["slides"]}
+    plan.bounces = raw["bounces"]
     return ctl, plan
 
 

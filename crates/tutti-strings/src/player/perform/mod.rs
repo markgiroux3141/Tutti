@@ -3,10 +3,8 @@
 //! dynamic, the bass's extension). `perform`'s closures are [`Performer`]'s methods: the left hand
 //! ([`left`]), the bow ([`bow`]), the plucking hand ([`pluck`]); its `state` dict is the struct's
 //! fields. Checked against `player.perform` / `<instrument>.perform_plan` by
-//! `tests/strings/test_strings_rust_player.py`.
-//!
-//! Not yet (SR7; refused with an error): spiccato and ricochet (`bounced_bow`, `ricochet_bow`), a
-//! bowed tremolo (`bowed_tremolo`; a pizzicato tremolo plays), the stick's and the hair's noise.
+//! `tests/strings/test_strings_rust_player.py`. The separate strokes (spiccato, ricochet, the
+//! bowed tremolo) are [`super::strokes`]'s, written over the bow's tracks as `perform` does.
 
 mod after;
 mod bow;
@@ -17,6 +15,7 @@ use super::dynamics::stop_m;
 use super::hand::Place;
 use super::npy::{fkey, maximum, minimum, py_round, round_int};
 use super::profile::{PlayerProfile, StringForce};
+use super::strokes::{Bounce, StrokeNote};
 use super::track::{Shape, Track};
 use crate::random::{Generator, player_rng};
 use serde::{Deserialize, Serialize};
@@ -146,6 +145,8 @@ pub struct Plan {
     pub chords: Vec<(f64, Vec<Place>)>,
     /// onset -> the expressive slide's start, in insertion order
     pub slides: Vec<(f64, f64)>,
+    /// each ricochet throw's figures
+    pub bounces: Vec<Bounce>,
 }
 
 /// The plucking hand's controls (`Controls.pluck_*`), columns of n.
@@ -176,8 +177,15 @@ pub struct Performance {
     pub pluck: Option<PluckControls>,
     /// (sample, string, x from the bridge, the stick's speed)
     pub strikes: Vec<(i64, i32, f64, f64)>,
+    /// spiccato's hairs landing one by one (`SPICC_ROLL`; `Controls.bow_contact`)
+    pub bow_contact: Option<Vec<f64>>,
+    /// (sample, string, factor): spiccato's landing study (`SPICC_LAND_SCALE`)
+    pub state_scale: Option<Vec<(i64, i32, f64)>>,
     pub plan: Plan,
 }
+
+/// A ricochet group: its stroke's span (None: no slur) and its notes.
+type StrokeGroup = (Option<(f64, f64)>, Vec<StrokeNote>);
 
 /// `within(t, spans)`.
 fn within(t: f64, spans: &[(f64, f64)]) -> bool {
@@ -253,28 +261,17 @@ pub(crate) struct Performer<'a> {
     pub(crate) last_place: Option<Place>,
     pub(crate) last_on: Option<f64>,
     pub(crate) slid: Vec<(f64, f64)>,
+    /// the spiccato and ricochet notes (t0, t1, velocity, string)
+    pub(crate) spicc: Vec<StrokeNote>,
+    pub(crate) ric: Vec<StrokeNote>,
     /// a stop outside the frozen correction table (reported at the end)
     pub(crate) err: Option<String>,
     /// `dynamic is not None`
     pub(crate) has_dynamic: bool,
 }
 
-/// Refuses what the Rust player doesn't play yet (SR7).
-fn refuse(p: &PlayerProfile, r: &Request) -> Result<(), String> {
-    for (_, _, k) in &r.articulations {
-        if k == "spiccato" || k == "ricochet" {
-            return Err(format!("the Rust player has no {k} yet (SR7)"));
-        }
-    }
-    let plucked = |t: f64| {
-        within(t, &r.pizz) || within(t, &r.lh_pizz) || within(t, &r.battuto) || within(t, &r.snap)
-    };
-    if r.tremolo.iter().any(|&(t0, _, _)| !plucked(t0)) {
-        return Err("the Rust player has no bowed tremolo yet (SR7)".into());
-    }
-    if p.constants.stick_noise > 0.0 || p.constants.hair_noise > 0.0 {
-        return Err("the Rust player has no stick or hair noise (studies)".into());
-    }
+/// Refuses a take with no samples.
+fn refuse(_p: &PlayerProfile, r: &Request) -> Result<(), String> {
     if r.events.is_empty() && r.seconds <= 0.0 {
         return Err("perform: no samples".into());
     }
@@ -437,6 +434,8 @@ impl<'a> Performer<'a> {
             last_place: None,
             last_on: None,
             slid: Vec::new(),
+            spicc: Vec::new(),
+            ric: Vec::new(),
             err: None,
             has_dynamic,
         }
@@ -542,7 +541,35 @@ impl<'a> Performer<'a> {
                 self.note_off(e, &held, &vel_of);
             }
         }
-        // pizzicato tremolos were plucked above; a bowed one was refused
+        // the bowed tremolos (a pizzicato one was plucked above)
+        for &(t0, t1, rate) in &r.tremolo {
+            if self.is_pizz(t0) {
+                continue;
+            }
+            self.p.bowed_tremolo(
+                &mut self.speed.a,
+                &mut self.force.a,
+                &self.vel_track.a,
+                t0,
+                t1,
+                rate,
+            );
+            if c.tremolo_beta != 1.0 {
+                // the tremolo's place, farther from the bridge (or nearer)
+                let i0 = round_int(t0 * self.fs);
+                let i1 = round_int(t1 * self.fs).min(n as i64);
+                let len = i1 - i0;
+                if len > 0 {
+                    let ramp = ((0.02 * self.fs) as i64).min(len.max(1)) as usize;
+                    let lin = super::npy::linspace(0.0, 1.0, ramp);
+                    let (a, b) = py_slice(i0, i1, n);
+                    for (j, x) in self.beta.a[a..b].iter_mut().enumerate() {
+                        let w = if j < ramp { lin[j] } else { 1.0 };
+                        *x *= 1.0 + (c.tremolo_beta - 1.0) * w;
+                    }
+                }
+            }
+        }
         self.assemble(dynamic)
     }
 
@@ -658,6 +685,16 @@ impl<'a> Performer<'a> {
         self.left_hand(e.t_s, &p, prev);
         self.last_on = Some(e.t_s);
         self.bow_to(e.t_s, e.vel, p.string as f64, self.sounding);
+        let (kinds_now, t_end_now) = self.articulation_at(e.t_s);
+        if let Some(t_end) = t_end_now {
+            let note = (e.t_s, t_end, e.vel, p.string);
+            if kinds_now.iter().any(|k| k == "spiccato") {
+                self.spicc.push(note);
+            }
+            if kinds_now.iter().any(|k| k == "ricochet") {
+                self.ric.push(note);
+            }
+        }
         for tr in &r.trills {
             if (tr.t0 - e.t_s).abs() < 1e-6 {
                 let b = self
@@ -859,6 +896,91 @@ impl<'a> Performer<'a> {
                 x_bow[i] *= rb[i];
             }
         }
+        // the off-the-string strokes over the bow's speed and force: one caught bounce per
+        // spiccato note (a flying staccato's notes under one slur keep its direction), each
+        // ricochet stroke thrown and left to bounce
+        let spicc = std::mem::take(&mut self.spicc);
+        let mut nxt: Vec<f64> = Vec::new();
+        if !spicc.is_empty() {
+            let mut ons: Vec<f64> = r.events.iter().filter(|e| e.on).map(|e| e.t_s).collect();
+            ons.sort_by(|a, b| a.partial_cmp(b).expect("finite onsets"));
+            nxt = spicc
+                .iter()
+                .map(|&(a, ..)| {
+                    ons.iter()
+                        .copied()
+                        .find(|&u| u > a + 1e-6)
+                        .unwrap_or(f64::INFINITY)
+                })
+                .collect();
+            let span_of: Vec<Option<usize>> = spicc
+                .iter()
+                .map(|&(a, ..)| {
+                    r.strokes
+                        .iter()
+                        .position(|&(sa, sb)| sa - 1e-6 <= a && a < sb - 1e-6)
+                })
+                .collect();
+            let keep: Vec<bool> = (0..spicc.len())
+                .map(|j| j > 0 && span_of[j].is_some() && span_of[j] == span_of[j - 1])
+                .collect();
+            p.bounced_bow(
+                &mut bow_speed,
+                &mut bow_f,
+                &spicc,
+                &x_bow,
+                self.tensions,
+                &self.speaking.a,
+                &nxt,
+                &keep,
+            );
+        }
+        if !self.ric.is_empty() {
+            let mut ric = std::mem::take(&mut self.ric);
+            ric.sort_by(|a, b| a.partial_cmp(b).expect("finite ricochet notes"));
+            let mut groups: Vec<StrokeGroup> = Vec::new();
+            for note in ric {
+                let span = r
+                    .strokes
+                    .iter()
+                    .copied()
+                    .find(|&(sa, sb)| sa - 1e-6 <= note.0 && note.0 < sb - 1e-6);
+                match groups.last_mut() {
+                    Some(g) if span.is_some() && g.0 == span => g.1.push(note),
+                    _ => groups.push((span, vec![note])),
+                }
+            }
+            let groups: Vec<Vec<StrokeNote>> = groups.into_iter().map(|g| g.1).collect();
+            self.plan.bounces = p.ricochet_bow(
+                &mut bow_speed,
+                &mut bow_f,
+                &groups,
+                &x_bow,
+                self.tensions,
+                &self.speaking.a,
+            );
+        }
+        // the hairs landing one by one (``SPICC_ROLL``)
+        let mut bow_contact = None;
+        if !spicc.is_empty() && c.spicc_roll > 0.0 {
+            let mut contact = vec![1.0; n];
+            for (&(a, ..), &b) in spicc.iter().zip(&nxt) {
+                let i0 = round_int(a * fs);
+                let i1 = if b.is_finite() {
+                    round_int(b * fs).min(n as i64)
+                } else {
+                    n as i64
+                };
+                let (lo, hi) = py_slice(i0, i1, n);
+                let pk = bow_f[lo..hi].iter().fold(0.0, |m, &v| maximum(m, v));
+                if pk > 0.0 {
+                    for i in lo..hi {
+                        contact[i] = super::npy::clip(bow_f[i] / (c.spicc_roll * pk), 0.0, 1.0);
+                    }
+                }
+            }
+            bow_contact = Some(contact);
+        }
         if self.x_share.a.iter().any(|&v| v > 0.0) {
             for i in 0..n {
                 let xs = self.x_share.a[i];
@@ -917,7 +1039,18 @@ impl<'a> Performer<'a> {
                 }
             }
         }
-        let noise = p.bow_noise(n, seed);
+        let mut noise = p.bow_noise(n, seed);
+        if c.stick_noise > 0.0 {
+            for (a, b) in noise.iter_mut().zip(&p.stick_noise(n, seed)?) {
+                *a += b;
+            }
+        }
+        if c.hair_noise > 0.0 {
+            // the hair's longitudinal modes in the bow's speed at the contact
+            for (v, h) in bow_speed.iter_mut().zip(&p.hair_noise(n, seed)?) {
+                *v *= 1.0 + h;
+            }
+        }
         let mut rosin = if r.natural() && c.rosin_noise > 0.0 {
             Some(p.rosin(n, seed, c.rosin_noise, &p.filters.rosin, "violin rosin"))
         } else {
@@ -959,6 +1092,20 @@ impl<'a> Performer<'a> {
             release_n: cols(&self.pk_release),
             angle: (!r.snap.is_empty()).then(|| cols(&self.pk_angle)),
         });
+        // spiccato's landing study: each note's string scaled where its force first rises
+        let state_scale = (!spicc.is_empty() && c.spicc_land_scale != 1.0).then(|| {
+            let mut out = Vec::new();
+            for &(a, _, _, s) in &spicc {
+                let i0 = (round_int(a * fs) - (0.05 * fs) as i64).max(1);
+                let on: Vec<bool> = (i0.min(n as i64) as usize..n)
+                    .map(|i| bow_force[i * 4 + s as usize] > 0.0)
+                    .collect();
+                if let Some(k) = (1..on.len()).find(|&k| on[k] && !on[k - 1]) {
+                    out.push((i0 + k as i64, s, c.spicc_land_scale));
+                }
+            }
+            out
+        });
         self.plan.slides = self.slid.clone();
         if let Some(e) = self.err.take() {
             return Err(e);
@@ -975,6 +1122,8 @@ impl<'a> Performer<'a> {
             rosin,
             pluck,
             strikes: std::mem::take(&mut self.strikes),
+            bow_contact,
+            state_scale,
             plan: std::mem::take(&mut self.plan),
         };
         if c.damp_open > 0.0 {

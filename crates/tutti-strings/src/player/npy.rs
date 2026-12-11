@@ -162,6 +162,55 @@ pub fn sosfilt(sos: &[[f64; 6]], x: &[f64]) -> Vec<f64> {
     y
 }
 
+/// scipy's `lfilter(b, a, x)` from rest for a second-order filter (`_linear_filter`: the
+/// coefficients over `a[0]`, then the transposed direct form II, its sums in scipy's order).
+pub fn lfilter2(b: &[f64; 3], a: &[f64; 3], x: &[f64]) -> Vec<f64> {
+    let (b0, b1, b2) = (b[0] / a[0], b[1] / a[0], b[2] / a[0]);
+    let (a1, a2) = (a[1] / a[0], a[2] / a[0]);
+    let (mut z0, mut z1) = (0.0, 0.0);
+    x.iter()
+        .map(|&xn| {
+            let yn = z0 + b0 * xn;
+            z0 = z1 + xn * b1 - yn * a1;
+            z1 = xn * b2 - yn * a2;
+            yn
+        })
+        .collect()
+}
+
+/// scipy's `iirpeak(w0, Q, fs)`: (b, a) of the second-order peak (scipy 1.18's
+/// `_design_notch_peak_filter`, its -3 dB band, `beta = tan(bw / 2)`).
+pub fn iirpeak(w0_hz: f64, q: f64, fs: f64) -> Result<([f64; 3], [f64; 3]), String> {
+    use std::f64::consts::PI;
+    let w0 = 2.0 * w0_hz / fs;
+    if !(0.0..=1.0).contains(&w0) {
+        return Err(format!("iirpeak: {w0_hz} Hz outside (0, fs / 2)"));
+    }
+    let bw = w0 / q * PI;
+    let w0 = w0 * PI;
+    let beta = (bw / 2.0).tan();
+    let gain = 1.0 / (1.0 + beta);
+    let g = 1.0 - gain;
+    Ok((
+        [g, g * 0.0, -g],
+        [1.0, -2.0 * gain * w0.cos(), 2.0 * gain - 1.0],
+    ))
+}
+
+/// `np.geomspace(start, stop, num)` for positive ends (`logspace` of the ends' `log10`, C's `pow`
+/// of 10, the ends set exactly).
+pub fn geomspace(start: f64, stop: f64, num: usize) -> Vec<f64> {
+    let y = linspace(start.log10(), stop.log10(), num);
+    let mut out: Vec<f64> = y.iter().map(|&v| cpow(10.0, v)).collect();
+    if num > 0 {
+        out[0] = start;
+        if num > 1 {
+            out[num - 1] = stop;
+        }
+    }
+    out
+}
+
 /// C's `pow(x, y)`, as Python's `x ** y` and numpy's power call it. The base goes through
 /// `black_box`: with a literal base LLVM rewrites `pow` (`pow(2.0, y)` into `exp2(y)`, one ulp
 /// off the C runtime's `pow` at y = -0.5, a tritone's stop).

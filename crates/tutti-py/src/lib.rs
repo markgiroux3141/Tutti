@@ -769,6 +769,11 @@ fn strings_perform<'py>(
         None => out.set_item("plucks", py.None())?,
     }
     out.set_item("strikes", o.strikes)?;
+    match o.bow_contact {
+        Some(c) => out.set_item("bow_contact", c.into_pyarray(py))?,
+        None => out.set_item("bow_contact", py.None())?,
+    }
+    out.set_item("state_scale", o.state_scale)?;
     out.set_item("plan", serde_json::to_string(&o.plan).map_err(invalid)?)?;
     Ok(out)
 }
