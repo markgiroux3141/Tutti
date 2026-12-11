@@ -108,6 +108,9 @@ pub struct Request {
     pub bow_dirs: Vec<(f64, i32)>,
     #[serde(default)]
     pub gliss: Vec<(f64, f64)>,
+    /// (onset, attack_x): a note's factor on its start's acceleration (`perform(gestures=)`)
+    #[serde(default)]
+    pub gestures: Vec<(f64, f64)>,
     /// each string's length (default: the instrument's, as its `perform_plan` passes them)
     #[serde(default)]
     pub lengths_m: Option<[f64; 4]>,
@@ -204,6 +207,7 @@ pub(crate) struct Performer<'a> {
     pub(crate) stops: HashMap<(i32, i32), f64>,
     pub(crate) planned: HashMap<(u64, i32), Place>,
     pub(crate) dir_at: HashMap<u64, f64>,
+    pub(crate) attack_x_at: HashMap<u64, f64>,
     pub(crate) slide_at: HashSet<u64>,
     pub(crate) slide_len: HashMap<u64, f64>,
     pub(crate) g: Generator,
@@ -270,10 +274,13 @@ pub(crate) struct Performer<'a> {
     pub(crate) has_dynamic: bool,
 }
 
-/// Refuses a take with no samples.
+/// Refuses a take with no samples, or a note's attack_x not above 0.
 fn refuse(_p: &PlayerProfile, r: &Request) -> Result<(), String> {
     if r.events.is_empty() && r.seconds <= 0.0 {
         return Err("perform: no samples".into());
+    }
+    if r.gestures.iter().any(|&(_, x)| x.is_nan() || x <= 0.0) {
+        return Err("an attack_x must be above 0".into());
     }
     Ok(())
 }
@@ -369,6 +376,11 @@ impl<'a> Performer<'a> {
                 .bow_dirs
                 .iter()
                 .map(|&(t, d)| (fkey(py_round(t, 6)), d as f64))
+                .collect(),
+            attack_x_at: r
+                .gestures
+                .iter()
+                .map(|&(t, x)| (fkey(py_round(t, 6)), x))
                 .collect(),
             slide_at: r.slides.iter().map(|&t| fkey(py_round(t, 6))).collect(),
             slide_len: r

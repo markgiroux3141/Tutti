@@ -401,6 +401,12 @@ STOP_FORCE = None
 # The attack's acceleration per string: None, ``attack_accel``'s on every string (the violin's); or
 # a factor per string index (the cellist's, ``cello.ATTACK_STRING``).
 ATTACK_STRING = None
+# The limits on a note's ``attack_x`` (``perform(gestures=)``: a factor on its start's acceleration,
+# docs/strings/GESTURES_PLAN.md) per string index: None, none (the violin's); or (lowest, highest)
+# per string, None unbounded: where the string's speaking limit lies on one side (the bass's E and
+# A only faster, the cello's C only slower), so neither a drift nor a hand-set factor makes a note
+# fail to speak. A double stop's tilt takes both strings' limits.
+ATTACK_X_RANGE: tuple[tuple[float | None, float | None], ...] | None = None
 # The score's dynamic held through a rest while the bow is still on the string
 # (``_dynamic_ratios``).
 # False: the ratios fell to pp's at a note's end (sessions 9-17).
@@ -858,6 +864,7 @@ def perform(
     slides: list[float] | None = None,
     bow_dirs: list[tuple[float, int]] | None = None,
     gliss: list[tuple[float, float]] | None = None,
+    gestures: list[tuple[float, float]] | None = None,
 ) -> tuple[Controls, Plan]:
     """The controls for the key events (monophonic, last-note priority). ``ideal``: fingers
     move at once (0.3 ms) and the bow crosses in 1 ms (the control). ``stops``: (string,
@@ -914,9 +921,15 @@ def perform(
     that way (a stroke the same way as the one before is hooked: the bow slows through the change
     and goes on); without it a take starts down and alternates. ``gliss``: (onset, semitones) of
     the notes a notated glissando reaches (``score.gliss_targets``): their slide (in ``slides``)
-    takes ``GLISS_S0 + GLISS_S_PER_SEMITONE * |semitones|`` in place of ``SLIDE_S``."""
+    takes ``GLISS_S0 + GLISS_S_PER_SEMITONE * |semitones|`` in place of ``SLIDE_S``.
+    ``gestures``: (onset, attack_x) of notes whose bow comes in faster or slower than the rule's
+    (the gestures planner's drift, or a factor set on the note): a start from rest or a bow change
+    at that onset takes its acceleration x the factor, inside the string's ``ATTACK_X_RANGE``."""
     planned = {(round(t, 6), m): q for t, m, q in fingering or ()}
     dir_at = {round(t, 6): float(d) for t, d in bow_dirs or ()}
+    attack_x_at = {round(t, 6): float(x) for t, x in gestures or ()}
+    if any(not x > 0.0 for x in attack_x_at.values()):
+        raise ValueError("an attack_x must be above 0")
     slide_at = {round(t, 6) for t in slides or ()}
     slide_len = {round(t, 6): GLISS_S0 + GLISS_S_PER_SEMITONE * abs(iv) for t, iv in gliss or ()}
     n = int(round(seconds * FS_SIM))
@@ -1453,6 +1466,17 @@ def perform(
             x_share.ramp(t, 0.05, 0.0)
         if "martele" in kinds:
             acc = max(acc, MARTELE_ACCEL)
+        # the note's own factor on its start (``gestures``), inside its strings' limits
+        ax_note = attack_x_at.get(round(t, 6), 1.0)
+        if ATTACK_X_RANGE is not None:
+            lo_s = int(math.floor(string))
+            hi_s = min(int(math.ceil(string)), len(ATTACK_X_RANGE) - 1)
+            for s_lim in (lo_s, hi_s):
+                x_lo, x_hi = ATTACK_X_RANGE[s_lim]
+                if x_lo is not None:
+                    ax_note = max(ax_note, x_lo)
+                if x_hi is not None:
+                    ax_note = min(ax_note, x_hi)
         bite_now = MARTELE_BITE if "martele" in kinds else None
         if bite_now is None and "accent" in kinds:
             bite_now = ACCENT_BITE
@@ -1472,7 +1496,7 @@ def perform(
                 # a study: the bow already stopped on the string (a portato's last dot) turns
                 # as an attack from rest, the force kept (docs/strings/VIOLIN_PLAN.md "The louré's ticks")
                 state["dir"], state["used"] = -state["dir"], 0.0
-                rest_start(t, fo, sp, acc, bite_now)
+                rest_start(t, fo, sp, acc * ax_note, bite_now)
             elif new_stroke or state["used"] > BOW_LENGTH_M - 0.05:  # a new stroke, or out of bow
                 bow_change(t)
                 force.ramp(t, CHANGE_S / 2, CHANGE_FORCE * fo)
@@ -1480,14 +1504,14 @@ def perform(
                     t + CHANGE_S / 2,
                     fo,
                     sp,
-                    max(acc, CHANGE_ACCEL),
+                    max(acc, CHANGE_ACCEL) * ax_note,
                     bite_now or (LEGATO_BITE if new_stroke else BITE),
                 )
             elif PORTATO_ATTACK and abs(speed.a[min(int(t * FS_SIM), n - 1)]) < 0.3 * sp:
                 # the bow stopped on the string within the slur (a portato's dot): the note
                 # starts from rest, as an attack (``start``: Guettler's, at the dynamic's
                 # acceleration), the same way
-                rest_start(t, fo, sp, acc, bite_now)
+                rest_start(t, fo, sp, acc * ax_note, bite_now)
             else:
                 speed.ramp(t, 0.03, state["dir"] * sp)
                 force.ramp(t, 0.03, fo)
@@ -1500,12 +1524,12 @@ def perform(
             if sounding:
                 bow_change(t)
                 force.ramp(t, CHANGE_S / 2, CHANGE_FORCE * force.a[min(int(t * FS_SIM), n - 1)])
-                start(t + CHANGE_S / 2, fo, sp, max(acc, CHANGE_ACCEL), bite_now or BITE)
+                start(t + CHANGE_S / 2, fo, sp, max(acc, CHANGE_ACCEL) * ax_note, bite_now or BITE)
                 tilt.ramp(t, min(cross, CHANGE_S), string)
             else:
                 state["dir"], state["used"] = dir_at.get(round(t, 6), 1.0), 0.0
                 tilt.set_from(t, string)
-                rest_start(t, fo, sp, acc, bite_now)
+                rest_start(t, fo, sp, acc * ax_note, bite_now)
         share = MARTELE_SHARE if "martele" in kinds else STACCATO_SHARE
         stop_s = MARTELE_STOP_S if "martele" in kinds else STACCATO_STOP_S
         if t_end is not None and ("staccato" in kinds or "martele" in kinds):

@@ -202,6 +202,7 @@
    1.0
   ],
   "DYN_HOLD": true,
+  "ATTACK_X_RANGE": null,
   "STRING_FORCE": "z0",
   "MARTELE_BITE": 2.5,
   "MARTELE_ACCEL": 6.0,
@@ -903,6 +904,7 @@
   "BOW_X_GLIDE_S": "player.BOW_X_GLIDE_S",
   "ATTACK_STRING": "tutti.strings.viola.viola.PROFILE",
   "DYN_HOLD": "player.DYN_HOLD",
+  "ATTACK_X_RANGE": "tutti.strings.viola.viola.PROFILE",
   "STRING_FORCE": "player.STRING_FORCE",
   "MARTELE_BITE": "player.MARTELE_BITE",
   "MARTELE_ACCEL": "player.MARTELE_ACCEL",

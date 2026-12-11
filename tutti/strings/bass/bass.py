@@ -847,6 +847,11 @@ PROFILE = {
     # the strings alike (rounds 10-11; the per-string margin ``ATTACK_STRING`` kept as a figure)
     "ATTACK_ACCEL": ((0.2, 4.0), (0.5, 4.0), (0.7, 4.0)),
     "ATTACK_STRING": None,
+    # a note's attack_x (``player.ATTACK_X_RANGE``, docs/strings/GESTURES_PLAN.md): the E and A only
+    # faster, their speaking limit on the slow side (at 1 m/s^2 with full force they "barely
+    # sound", slow with more force the worst corner: BASS_PLAN.md rounds 8-9; ``START_STRING``
+    # below starts them at x 4 and x 2 already); the D and G free
+    "ATTACK_X_RANGE": ((1.0, None), (1.0, None), (None, None), (None, None)),
     # martelé (BASS_PLAN.md "Group 1, martelé"; the user, 2026-12-10, of four takes: "this one
     # works", ``4_ours_full_bite_short_ease_longer_stroke``): the violin's bite (x 2.5 the force
     # before the bow moves) eased over 30 ms, not 0.15 s (most of a 0.4 s bass note: no string

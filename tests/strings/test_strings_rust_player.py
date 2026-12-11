@@ -225,6 +225,22 @@ def extension(name):
     return _notes(seq), 3.4, {}, None
 
 
+# a factor per note on its start (``perform(gestures=)``), slower and faster in turn
+GESTURE_FACTORS = (0.5, 2.0, 1.4, 0.7, 3.0, 0.3)
+
+
+def _gestures(phrase):
+    """``phrase`` with every note's start given a factor (GESTURE_FACTORS in turn)."""
+
+    def make(name):
+        ev, sec, kw, dyn = phrase(name)
+        onsets = sorted({e.t_s for e in ev if e.on})
+        x = [GESTURE_FACTORS[k % len(GESTURE_FACTORS)] for k in range(len(onsets))]
+        return ev, sec, {**kw, "gestures": list(zip(onsets, x, strict=True))}, dyn
+
+    return make
+
+
 PHRASES = {
     "legato": legato,
     "articulations": articulations,
@@ -235,6 +251,9 @@ PHRASES = {
     "vibrato": vibrato,
     "crossings": crossings,
     "strokes": strokes,
+    "legato_gestures": _gestures(legato),
+    "articulations_gestures": _gestures(articulations),
+    "chords_gestures": _gestures(chords),
 }
 
 
@@ -356,6 +375,36 @@ def test_stroke_studies(name, monkeypatch):
     monkeypatch.setattr(player, "SPICC_HAIR_M", 0.3)
     monkeypatch.setattr(player, "BOUNCE_SLOPE", 1.0)
     run(name, "strokes", seed=8)
+
+
+def _attack(name, x, string=0, legato=False):
+    """Two notes on ``string`` (its open pitch, a whole step above), the second from rest or a bow
+    change (``legato``), its start x ``x`` (None: no ``gestures``): the bow's speed."""
+    m = _open(name)[string]
+    on = 0.5 if legato else 0.6
+    ev = _notes([(0.1, 0.5, m, 0.6), (on, 1.0, m + 2, 0.6)])
+    kw = {"strokes": [(0.1, 0.5), (0.5, 1.0)]} if legato else {}
+    if x is not None:
+        kw["gestures"] = [(on, x)]
+    ctl, plan = ps.perform(name, ev, 1.3, seed=1, **kw)
+    assert {q.string for _t, _m, q, _l in plan.notes} == {string}
+    return np.asarray(ctl.bow_v_m_s)
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_gestures_factor_and_limits(name):
+    """A factor of 1 is the take without it; the lowest string's limits bind (the cello's C only
+    slower, the bass's E only faster: ``ATTACK_X_RANGE``); the D string is free."""
+    for legato in (False, True):
+        base = _attack(name, None, legato=legato)
+        assert np.array_equal(_attack(name, 1.0, legato=legato), base)
+        assert np.array_equal(_attack(name, 3.0, legato=legato), base) == (name == "cello")
+        assert np.array_equal(_attack(name, 0.3, legato=legato), base) == (name == "bass")
+        free = _attack(name, None, string=2, legato=legato)
+        for x in (0.3, 3.0):
+            assert not np.array_equal(_attack(name, x, string=2, legato=legato), free)
+    with pytest.raises(ValueError, match="attack_x"):
+        _attack(name, 0.0)
 
 
 def test_unknown_argument_is_unplayable():

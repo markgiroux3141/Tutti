@@ -214,6 +214,24 @@
   "BOW_X_GLIDE_S": 0.05,
   "ATTACK_STRING": null,
   "DYN_HOLD": true,
+  "ATTACK_X_RANGE": [
+   [
+    1.0,
+    null
+   ],
+   [
+    1.0,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ]
+  ],
   "STRING_FORCE": "z0",
   "MARTELE_BITE": 2.5,
   "MARTELE_ACCEL": 10.0,
@@ -927,6 +945,7 @@
   "BOW_X_GLIDE_S": "player.BOW_X_GLIDE_S",
   "ATTACK_STRING": "tutti.strings.bass.bass.PROFILE",
   "DYN_HOLD": "player.DYN_HOLD",
+  "ATTACK_X_RANGE": "tutti.strings.bass.bass.PROFILE",
   "STRING_FORCE": "player.STRING_FORCE",
   "MARTELE_BITE": "tutti.strings.bass.bass.PROFILE",
   "MARTELE_ACCEL": "tutti.strings.bass.bass.PROFILE",

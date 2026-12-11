@@ -1,0 +1,880 @@
+{
+ "gestures": [
+  [
+   0.3,
+   1.2408498914285377
+  ],
+  [
+   1.05,
+   2.6444330155071394
+  ],
+  [
+   1.8,
+   0.8774163394578695
+  ],
+  [
+   2.55,
+   0.6806694201961669
+  ],
+  [
+   3.3,
+   3.200866993715589
+  ],
+  [
+   5.55,
+   1.0331210181227084
+  ],
+  [
+   6.3,
+   1.5441454805392976
+  ],
+  [
+   7.05,
+   1.1113099831448425
+  ],
+  [
+   7.8,
+   1.0740778018756882
+  ],
+  [
+   8.55,
+   1.028064853234354
+  ],
+  [
+   9.3,
+   1.480558500145608
+  ],
+  [
+   10.8,
+   0.5960401331655462
+  ],
+  [
+   12.3,
+   1.3051901245855464
+  ]
+ ],
+ "notes": [
+  {
+   "address": "1.1",
+   "onset": "0",
+   "beats": "1",
+   "wpos": "0",
+   "bar": 1,
+   "beat": "0",
+   "wbar": 1,
+   "wbeat": "0",
+   "slurred": false,
+   "midi": 55,
+   "marks": [
+    "dyn:mf",
+    "tempo:1=80"
+   ],
+   "fields": {
+    "attack_x": {
+     "value": 1.2408498914285377,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a start from rest: the player's acceleration x 1.241 (measured at degree 1: 0.3 sd in log x z +0.72)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.3,
+       "z": 0.719
+      }
+     }
+    },
+    "bow": {
+     "value": "down",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "first",
+      "why": "down: the bar's first beat",
+      "alternative": {
+       "value": "up",
+       "extra_cost": 1.6
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  },
+  {
+   "address": "1.2",
+   "onset": "1",
+   "beats": "1",
+   "wpos": "1",
+   "bar": 1,
+   "beat": "1",
+   "wbar": 1,
+   "wbeat": "1",
+   "slurred": false,
+   "midi": 57,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 2.6444330155071394,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 2.644 (measured at degree 1: 0.77 sd in log x z +1.26)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.77,
+       "z": 1.263
+      }
+     }
+    },
+    "bow": {
+     "value": "up",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "up: alternates",
+      "alternative": {
+       "value": "down",
+       "extra_cost": 1.2
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  },
+  {
+   "address": "1.3",
+   "onset": "2",
+   "beats": "1",
+   "wpos": "2",
+   "bar": 1,
+   "beat": "2",
+   "wbar": 1,
+   "wbeat": "2",
+   "slurred": false,
+   "midi": 59,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 0.8774163394578695,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 0.877 (measured at degree 1: 0.77 sd in log x z -0.17)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.77,
+       "z": -0.17
+      }
+     }
+    },
+    "bow": {
+     "value": "down",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "down: alternates",
+      "alternative": {
+       "value": "up",
+       "extra_cost": 1.2
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  },
+  {
+   "address": "1.4",
+   "onset": "3",
+   "beats": "1",
+   "wpos": "3",
+   "bar": 1,
+   "beat": "3",
+   "wbar": 1,
+   "wbeat": "3",
+   "slurred": false,
+   "midi": 60,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 0.6806694201961669,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 0.681 (measured at degree 1: 0.77 sd in log x z -0.50)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.77,
+       "z": -0.5
+      }
+     }
+    },
+    "bow": {
+     "value": "up",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "up: alternates",
+      "alternative": {
+       "value": "down",
+       "extra_cost": 1.2
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  },
+  {
+   "address": "2.1",
+   "onset": "4",
+   "beats": "2",
+   "wpos": "4",
+   "bar": 2,
+   "beat": "0",
+   "wbar": 2,
+   "wbeat": "0",
+   "slurred": false,
+   "midi": 62,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 3.200866993715589,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 3.201 (measured at degree 1: 0.77 sd in log x z +1.51)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.77,
+       "z": 1.511
+      }
+     }
+    },
+    "bow": {
+     "value": "down",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "down: alternates, on the bar's first beat",
+      "alternative": {
+       "value": "up",
+       "extra_cost": 1.7
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  },
+  {
+   "address": "2.2",
+   "onset": "7",
+   "beats": "1",
+   "wpos": "7",
+   "bar": 2,
+   "beat": "3",
+   "wbar": 2,
+   "wbeat": "3",
+   "slurred": false,
+   "midi": 55,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 1.0331210181227084,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a start from rest: the player's acceleration x 1.033 (measured at degree 1: 0.3 sd in log x z +0.11)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.3,
+       "z": 0.109
+      }
+     }
+    },
+    "bow": {
+     "value": "up",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "up: alternates",
+      "alternative": {
+       "value": "down",
+       "extra_cost": 0.7
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.1",
+   "onset": "8",
+   "beats": "1",
+   "wpos": "8",
+   "bar": 3,
+   "beat": "0",
+   "wbar": 3,
+   "wbeat": "0",
+   "slurred": false,
+   "midi": 64,
+   "marks": [
+    "staccato"
+   ],
+   "fields": {
+    "attack_x": {
+     "value": 1.5441454805392976,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 1.544 (measured at degree 1: 0.77 sd in log x z +0.56)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.77,
+       "z": 0.564
+      }
+     }
+    },
+    "bow": {
+     "value": "down",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "down: alternates, on the bar's first beat",
+      "alternative": {
+       "value": "up",
+       "extra_cost": 1.7
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "staccato",
+     "from": {
+      "kind": "written",
+      "mark": "staccato"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.2",
+   "onset": "9",
+   "beats": "1",
+   "wpos": "9",
+   "bar": 3,
+   "beat": "1",
+   "wbar": 3,
+   "wbeat": "1",
+   "slurred": false,
+   "midi": 62,
+   "marks": [
+    "staccato"
+   ],
+   "fields": {
+    "attack_x": {
+     "value": 1.1113099831448425,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a start from rest: the player's acceleration x 1.111 (measured at degree 1: 0.3 sd in log x z +0.35)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.3,
+       "z": 0.352
+      }
+     }
+    },
+    "bow": {
+     "value": "up",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "up: alternates",
+      "alternative": {
+       "value": "down",
+       "extra_cost": 1.2
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "staccato",
+     "from": {
+      "kind": "written",
+      "mark": "staccato"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.3",
+   "onset": "10",
+   "beats": "1",
+   "wpos": "10",
+   "bar": 3,
+   "beat": "2",
+   "wbar": 3,
+   "wbeat": "2",
+   "slurred": false,
+   "midi": 60,
+   "marks": [
+    "staccato"
+   ],
+   "fields": {
+    "attack_x": {
+     "value": 1.0740778018756882,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a start from rest: the player's acceleration x 1.074 (measured at degree 1: 0.3 sd in log x z +0.24)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.3,
+       "z": 0.238
+      }
+     }
+    },
+    "bow": {
+     "value": "down",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "down: alternates",
+      "alternative": {
+       "value": "up",
+       "extra_cost": 1.2
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "staccato",
+     "from": {
+      "kind": "written",
+      "mark": "staccato"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.4",
+   "onset": "11",
+   "beats": "1",
+   "wpos": "11",
+   "bar": 3,
+   "beat": "3",
+   "wbar": 3,
+   "wbeat": "3",
+   "slurred": false,
+   "midi": 59,
+   "marks": [
+    "staccato"
+   ],
+   "fields": {
+    "attack_x": {
+     "value": 1.028064853234354,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a start from rest: the player's acceleration x 1.028 (measured at degree 1: 0.3 sd in log x z +0.09)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.3,
+       "z": 0.092
+      }
+     }
+    },
+    "bow": {
+     "value": "up",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "up: alternates",
+      "alternative": {
+       "value": "down",
+       "extra_cost": 1.2
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "staccato",
+     "from": {
+      "kind": "written",
+      "mark": "staccato"
+     }
+    }
+   }
+  },
+  {
+   "address": "4.1",
+   "onset": "12",
+   "beats": "2",
+   "wpos": "12",
+   "bar": 4,
+   "beat": "0",
+   "wbar": 4,
+   "wbeat": "0",
+   "slurred": false,
+   "midi": 57,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 1.480558500145608,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a start from rest: the player's acceleration x 1.481 (measured at degree 1: 0.3 sd in log x z +1.31)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.3,
+       "z": 1.308
+      }
+     }
+    },
+    "bow": {
+     "value": "down",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "down: alternates, on the bar's first beat",
+      "alternative": {
+       "value": "up",
+       "extra_cost": 2.2
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  },
+  {
+   "address": "4.2",
+   "onset": "14",
+   "beats": "2",
+   "wpos": "14",
+   "bar": 4,
+   "beat": "2",
+   "wbar": 4,
+   "wbeat": "2",
+   "slurred": false,
+   "midi": 59,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 0.5960401331655462,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 0.596 (measured at degree 1: 0.77 sd in log x z -0.67)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.77,
+       "z": -0.672
+      }
+     }
+    },
+    "bow": {
+     "value": "up",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "up: alternates",
+      "alternative": {
+       "value": "down",
+       "extra_cost": 1.2
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  },
+  {
+   "address": "5.1",
+   "onset": "16",
+   "beats": "4",
+   "wpos": "16",
+   "bar": 5,
+   "beat": "0",
+   "wbar": 5,
+   "wbeat": "0",
+   "slurred": false,
+   "midi": 55,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 1.3051901245855464,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 1.305 (measured at degree 1: 0.77 sd in log x z +0.35)",
+      "terms": {
+       "degree": 1.0,
+       "sd": 0.77,
+       "z": 0.346
+      }
+     }
+    },
+    "bow": {
+     "value": "down",
+     "from": {
+      "kind": "planned",
+      "planner": "bowing",
+      "version": "1",
+      "rule": "alternate",
+      "why": "down: alternates, on the bar's first beat",
+      "alternative": {
+       "value": "up",
+       "extra_cost": 1.6
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  }
+ ]
+}

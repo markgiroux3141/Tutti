@@ -124,6 +124,25 @@ impl Performer<'_> {
         if martele {
             acc = py_max(acc, c.martele_accel);
         }
+        // the note's own factor on its start (`gestures`), inside its strings' limits
+        let mut ax_note = self
+            .attack_x_at
+            .get(&fkey(py_round(t, 6)))
+            .copied()
+            .unwrap_or(1.0);
+        if let Some(lim) = &c.attack_x_range {
+            let lo_s = string.floor() as usize;
+            let hi_s = (string.ceil() as usize).min(lim.len() - 1);
+            for s_lim in [lo_s, hi_s] {
+                let (x_lo, x_hi) = lim[s_lim];
+                if let Some(v) = x_lo {
+                    ax_note = py_max(ax_note, v);
+                }
+                if let Some(v) = x_hi {
+                    ax_note = py_min(ax_note, v);
+                }
+            }
+        }
         let mut bite_now = if martele { Some(c.martele_bite) } else { None };
         if bite_now.is_none() && has("accent") {
             bite_now = Some(c.accent_bite);
@@ -134,7 +153,7 @@ impl Performer<'_> {
             if c.rest_turn_attack && new_stroke && at_rest {
                 self.dir = -self.dir;
                 self.used = 0.0;
-                self.rest_start(t, fo, sp, acc, bite_now, string);
+                self.rest_start(t, fo, sp, acc * ax_note, bite_now, string);
             } else if new_stroke || self.used > c.bow_length_m - 0.05 {
                 self.bow_change(t);
                 self.force
@@ -144,12 +163,12 @@ impl Performer<'_> {
                     t + c.change_s / 2.0,
                     fo,
                     sp,
-                    py_max(acc, c.change_accel),
+                    py_max(acc, c.change_accel) * ax_note,
                     bite,
                     None,
                 );
             } else if c.portato_attack && self.speed.at_trunc(t).abs() < 0.3 * sp {
-                self.rest_start(t, fo, sp, acc, bite_now, string);
+                self.rest_start(t, fo, sp, acc * ax_note, bite_now, string);
             } else {
                 self.speed.ramp(t, 0.03, self.dir * sp, Shape::Cos);
                 self.force.ramp(t, 0.03, fo, Shape::Cos);
@@ -173,7 +192,7 @@ impl Performer<'_> {
                 t + c.change_s / 2.0,
                 fo,
                 sp,
-                py_max(acc, c.change_accel),
+                py_max(acc, c.change_accel) * ax_note,
                 or(bite_now, c.bite),
                 None,
             );
@@ -187,7 +206,7 @@ impl Performer<'_> {
                 .unwrap_or(1.0);
             self.used = 0.0;
             self.tilt.set_from(t, string);
-            self.rest_start(t, fo, sp, acc, bite_now, string);
+            self.rest_start(t, fo, sp, acc * ax_note, bite_now, string);
         }
         let share = if martele {
             c.martele_share

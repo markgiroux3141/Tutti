@@ -1003,6 +1003,10 @@ PROFILE = {
     "_bow_length": _bow_length,
     "STOP_FORCE": _stop_force,
     "ATTACK_STRING": ATTACK_STRING,
+    # a note's attack_x (``player.ATTACK_X_RANGE``, docs/strings/GESTURES_PLAN.md): the C only
+    # slower, its speaking limit on the fast side (at the violinist's acceleration the open C
+    # double-slipped for 0.35-0.41 s: ``ATTACK_STRING`` above); the others free
+    "ATTACK_X_RANGE": ((None, 1.0), (None, None), (None, None), (None, None)),
     # a slurred crossing: the bow slowed to half the note's speed over the tilt, back over 60 ms
     # (``player.crossing``; the violinist's 1, no measurement). The new string is caught by a bow
     # already at speed while the tilt's force still rises: an attack at full speed and low

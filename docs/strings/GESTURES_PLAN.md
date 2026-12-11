@@ -76,7 +76,7 @@ The fields (G1):
 
 ## Status
 
-- **G1: built 2026-12-11 (uncommitted).** The term `attack_x` (in the vocabulary; the manifests
+- **G1: built 2026-12-11 (0251779).** The term `attack_x` (in the vocabulary; the manifests
   say not built, the player's rule the fallback), `config/strings/violin/gestures.json` (style
   "measured"), `tutti-plan`'s `gestures` and the service's step after the bowing; `--gestures
   NAME|default|player`, `--gestures-degree`, `--seed` (shared with the timing's random part).
@@ -85,4 +85,51 @@ The fields (G1):
   (x 0.74-1.35 at degree 1), 22 bow changes (x 0.41-5.74: the change's spread is an upper bound,
   degree 1 is likely too much; the ear sets it in G3).
 - Also: the manifests said `vib_rise_s` was built; `perform` ignores it (`_rise_s`): now not built.
-- G2 (the player) waits for the user (its costs above).
+- **G2: built 2026-12-11 (uncommitted; the user accepted its costs).** `player.perform(gestures=[(onset,
+  attack_x)])`: a start from rest takes `acc x attack_x` (before `START_STRING`'s factor), a bow change
+  `max(acc, CHANGE_ACCEL) x attack_x`, martelé after its `MARTELE_ACCEL` floor; a factor not above 0
+  is refused. The limits are `player.ATTACK_X_RANGE`, per string (lowest, highest), a double stop
+  taking both strings': the violin none, the cello's C (None, 1) (only slower), the bass's E and A
+  (1, None) (only faster), the viola none (it would otherwise inherit the cello's through its
+  `PROFILE`). The Rust player is level (`Request.gestures`, `Constants.attack_x_range`); the four
+  `player.json` re-frozen (only the new key moved), `PORTED_SHA256` updated. With no factors, or
+  factors of 1, every take is bit for bit today's. `tutti.score.plan.gestures_of(planned, offset_s)`
+  turns a planned part's `attack_x` into `gestures`; the manifests say built.
+  Tests (`tests/strings/test_strings_rust_player.py`, 76): three phrases with a factor on every note
+  (0.3-3) Python = Rust on all four instruments; a factor 1 is the take without one; the cello's C
+  ignores x 3 and the bass's E ignores x 0.3, from rest and at a bow change; the D string takes both.
+  Its cost: `tutti_engines`' source hash moved, so the fit scripts' caches (`cello_tone.py`,
+  `bass_tone.py`, `viola_tone.py`, `violin_radiation_fit.py`) re-fit the next time those scripts
+  run; renders don't read them.
+- **G3: rendered 2026-12-11, awaiting the ear** (`scripts/strings/gestures_listen.py`,
+  reports/strings/gestures/listen/README.md): one phrase per instrument at degree 0, 0.5 and 1
+  (two seeds each), and every start at x 0.5 and x 2. The screen:
+  - on the violin and viola, starts from rest move as asked;
+  - the cello's C is pinned at mf (the slow side capped by `ATTACK_MAX_S`, the fast side by its
+    limit);
+  - the bass's open E speaks later when started faster (230 -> 399-547 ms), so its limit may need
+    to be a window, not "only faster".
+
+  The user (2026-12-11): some attacks sound scratchy, which is expected; keep the range (degree up
+  to 1). The extremes' use will show when composing with it, and guardrails can be set then.
+- **G4's first candidate, the user's (2026-12-11): the finger's landing.** It is "pretty quick in all
+  the samples". Today it is `FINGER_CLOSE_S` 8 ms (provisional: the woodwind fingers' order of
+  magnitude), x (1 + 0.15 z) per move, floored at x 0.3. Every instrument has the same value (none
+  overrides it).
+  - No measured landing time was found.
+  - Kinoshita & Obata 2009 (JASA 126, 388) measured the press on a sensor fingerboard: mean 2.7 N,
+    ~1 N at fast tempi, up to 5 N loud.
+  - Obata & Aiba 2016: peak 4.5 N slow, 1.7 N fast.
+
+  The probe (`scripts/strings/finger_landing_listen.py`, reports/strings/gestures/finger/listen/
+  README.md, awaiting the ear): violin, cello and bass at 4-64 ms.
+  - In the model, the landing time moves the sound little: 4 -> 64 ms delays a hammer-on's new
+    pitch by ~10-25 ms.
+  - The measured finger is timed differently from ours. Kazennikov & Wiesendanger 2009 (Table 1):
+    the finger lands ~26-41 ms **before** the bow reversal (spread 10-30 ms), and a lift comes
+    ~30-50 ms **after** it. Ours does both 0-8 ms after the bow change.
+  - Unmodelled: the finger's tap (its impact speed into the string; the press ramps with no
+    velocity).
+
+  The user heard the slow takes as late but not muffled, and asked for the physics. That work is
+  docs/strings/FINGER_PLAN.md: a pad that damps on touch, the string's stretch and the board.

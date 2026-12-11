@@ -772,6 +772,9 @@ PROFILE = {
     "_bow_length": _bow_length,
     "STOP_FORCE": _stop_force,
     "ATTACK_STRING": ATTACK_STRING,
+    # a note's attack_x free on every string (``player.ATTACK_X_RANGE``): the cello's C limit
+    # doesn't carry over (the viola's C dropped the cello's slower C above); no limit measured
+    "ATTACK_X_RANGE": None,
     "ATTACK_ACCEL": ATTACK_ACCEL,
     "BITE": BITE,
     "VIBRATO_HZ": VIBRATO_HZ,

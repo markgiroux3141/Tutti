@@ -103,6 +103,8 @@ pub struct Constants {
     pub rest_turn_attack: bool,
     pub bow_x_glide_s: f64,
     pub attack_string: Option<Vec<f64>>,
+    /// per string (lowest, highest) of a note's attack_x, None unbounded (`ATTACK_X_RANGE`)
+    pub attack_x_range: Option<Vec<(Option<f64>, Option<f64>)>>,
     pub dyn_hold: bool,
     pub string_force: Option<StringForce>,
     pub martele_bite: f64,

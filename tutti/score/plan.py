@@ -89,3 +89,15 @@ def part(
     if silent:
         args.append("--silent")
     return json.loads(run(*args, crate="tutti-plan"))
+
+
+def gestures_of(planned: dict, offset_s: float = 0.0) -> list[tuple[float, float]]:
+    """A planned part's ``attack_x`` (planned or pinned) as the player's ``gestures``: (onset,
+    factor) per note that has one, the onsets the planner's (``times_s``) + ``offset_s`` (where the
+    take's events start)."""
+    notes, times = planned["part"]["notes"], planned["times_s"]
+    return [
+        (t0 + offset_s, float(n["fields"]["attack_x"]["value"]))
+        for n, (t0, _t1) in zip(notes, times, strict=True)
+        if "attack_x" in n["fields"]
+    ]

@@ -93,9 +93,9 @@ def manifest(name: str) -> dict:
             "the player's own onset (VIBRATO_HOLD_S, VIBRATO_GROW_S)",
             "perform reads vibrato_notes' rise and ignores it (player.py's _rise_s)",
         ),
-        "attack_x": not_built(
-            "the player's rule (attack_accel, CHANGE_ACCEL)",
-            "no per-note attack in the player yet (docs/strings/GESTURES_PLAN.md G2)",
+        "attack_x": built(
+            "player.perform(gestures=) inside the strings' ATTACK_X_RANGE "
+            "(tutti.score.plan.gestures_of; docs/strings/GESTURES_PLAN.md G2)"
         ),
         "stroke": {
             "status": "built" if not fallback_stroke else "partly",
