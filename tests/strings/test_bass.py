@@ -78,7 +78,9 @@ def test_open_string_bowed_mf_in_helmholtz_and_in_tune(s: int) -> None:
     assert db.classify_motion(dv, db.OPEN_HZ[s], vb) == "helmholtz"
     st = db.slip_starts(dv, vb)
     cents = 1200 * np.log2(fs / float(np.median(np.diff(st))) / db.OPEN_HZ[s])
-    assert abs(cents) < 5
+    # the C extension's gate stops the open E as a padded finger: +6.6 c (BASS_PLAN.md "The C
+    # extension": ours +6..+7 c on three seeds, the Philharmonia bassist's E1 +15 c)
+    assert abs(cents) < (10 if db.EXTENSION and s == 0 else 5)
 
 
 def test_picks_are_the_bass_defaults() -> None:
@@ -100,9 +102,11 @@ def test_the_hand_damps_an_open_string_left_behind() -> None:
     ev.sort(key=lambda e: (e.t_s, e.on))
     ctl, plan = db.perform_plan(ev, 2.0, seed=1)
     assert [int(n[2].string) for n in plan.notes] == [2, 3]
-    pressed = ctl.finger_press[:, -1] > 0
-    assert ctl.finger_press.shape[1] == 5 and pressed.any()
-    assert set(ctl.finger_string[pressed, -1].tolist()) == {2}
+    # the C extension's gate, keys and damper (5 columns) come after the hand's
+    ext = 5 if db.EXTENSION else 0
+    pressed = ctl.finger_press[:, -1 - ext] > 0
+    assert ctl.finger_press.shape[1] == 5 + ext and pressed.any()
+    assert set(ctl.finger_string[pressed, -1 - ext].tolist()) == {2}
 
 
 def test_the_bow_releases_a_detache_note_and_rings() -> None:
@@ -141,11 +145,10 @@ def test_a_start_from_rest_is_the_strings_own() -> None:
     assert f[i(0.1 + 0.012)] == pytest.approx(b_e * held, rel=0.15)
 
 
-def test_the_c_extension_gates_the_e_string(monkeypatch) -> None:
-    # off by default; on, C1-D#1 are the E string's (no finger), the gate holds E1's place and
+def test_the_c_extension_gates_the_e_string() -> None:
+    # on by default: C1-D#1 are the E string's (no finger), the gate holds E1's place and
     # lifts for the extension's notes, the key stops D1 behind the old nut, the E grid is C1's
-    assert db.EXTENSION is False
-    monkeypatch.setattr(db, "EXTENSION", True)
+    assert db.EXTENSION is True
     assert db.grids()[0].n > db.grids()[1].n
     ev = [Event(0.1, 28, True, 0.5), Event(0.6, 28, False), Event(0.7, 26, True, 0.5),
           Event(1.2, 26, False), Event(1.3, 24, True, 0.5), Event(1.8, 24, False)]  # fmt: skip

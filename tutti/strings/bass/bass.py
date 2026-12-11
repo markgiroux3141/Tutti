@@ -60,8 +60,9 @@ KG_F = 9.80665
 # string behind it (C#1, D1, D#1) or none (C1). The gate and the keys are contacts on the string
 # with its finger model (``FINGER``: a padded stop, provisional), set ``EXTENSION_LEAD_S`` before
 # the note and pressed over ``EXTENSION_RAMP_S``; the string behind the closed gate is damped by a
-# light touch (``EXTENSION_DAMP_PRESS``, provisional: model knowledge). Off by default until heard.
-EXTENSION = False
+# light touch (``EXTENSION_DAMP_PRESS``, provisional: model knowledge). On by default since the
+# user heard it (2026-12-10: "it works"; docs/strings/BASS_PLAN.md "The C extension").
+EXTENSION = True
 EXTENSION_LOW_MIDI = 24  # C1
 EXTENSION_LEAD_S = 0.03
 EXTENSION_RAMP_S = 0.01

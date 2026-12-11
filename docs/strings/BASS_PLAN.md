@@ -134,7 +134,7 @@ gaps read "raucous"; it now ends at the release). Awaiting the ear.
 
 - The open E's damping at the bow (above); the E's losses are design, not Iowa's.
 - The radiation's remaining gaps: see Session 2.
-- The C extension (DB3): built 2026-12-10, off until heard ("The C extension" below).
+- The C extension (DB3): built 2026-12-10, on by default since heard ("The C extension" below).
 - The mute (Mahler 1 iii is con sordino), Beethoven 9's recitative.
 - Pizzicato against Iowa (`bass_pizz.py`).
 
@@ -747,7 +747,7 @@ Listening: `listen/group6_rest/`.
   (`damp_open`; the violin and cello have it off, single notes bit for bit). After: every pair
   both voices, the two within 1.5-8 dB; the fifths pure (G1/D2's voices within 2 c of 3:2). He has
   no double stops to compare.
-- **The C extension:** built afterwards, off until heard ("The C extension" below).
+- **The C extension:** built afterwards, on by default since heard ("The C extension" below).
 
 ### The orchestral leftovers (2026-12-10)
 
@@ -765,9 +765,10 @@ Never checked on the bass before; the shared player's, through new takes (`sul_s
   tremolo, 7-17 dB quieter; brighter than our held ponticello (x 2.6, his x 2.7), likely the
   tremolo's force (`TREMOLO_FORCE`) at the 30 mm place. No file of his: by ear.
 
-### The C extension (2026-12-10, DB3, off until heard)
+### The C extension (2026-12-10, DB3, on by default)
 
-`bass.EXTENSION` (False). The E string is the same string carried past the nut to C1: its grid
+`bass.EXTENSION` (True: the user heard
+listen/group8_c_extension/ and "it works", 2026-12-10, gate's shorter open-E ring included). The E string is the same string carried past the nut to C1: its grid
 1.3355 m (`extension_m`), its tension and losses unchanged. To the player C1-D#1 are the E string's
 "open" notes with negative offsets (`bass.place`: no finger, no vibrato, no shift, as a mechanical
 extension's keys); `bass.gate` turns the plan into contacts on the E string, each a finger column of
@@ -792,8 +793,8 @@ within 0.3 semitone), against his C1, D1, E1, F1 (mf):
 The extension's notes are in tune and speak, slowly: the E string's slow start (group 1), worse the
 lower. Plucked: in tune (+8..+22 c, as the plucked E1's +13). Through the gate the open E1's pluck
 falls 32 dB/s (25 without) and is 1 dB quieter: the gate damps as a fingertip; bowed it is within
-0.3 dB. Whether that is acceptable as the default is the user's call (the Iowa 2012 bass, which has
-an extension, is the reference to check its ring against).
+0.3 dB. The user heard it and made it the default (2026-12-10); the Iowa 2012 bass, which has an
+extension, is the reference to check its ring against if it is ever questioned.
 
 ### Gaps heard by the user, for later (2026-12-10)
 

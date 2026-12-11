@@ -250,7 +250,7 @@ built there and imported; the instruments are maintained only here.
   gaps, parked for their ideas: natural harmonics, spiccato sounds plucked, pizz too dark, no
   fingerboard slap in the snap; battuto dies too fast (the bass's own 136 g struck bow adopted).
   Double stops needed a fix in `player.damp_open` (chords). The C extension built (`bass.EXTENSION`,
-  off until heard: a 1.3355 m E string, a gate and keys as contacts; C1 speaks in 0.2-0.85 s, his
+  on since heard: a 1.3355 m E string, a gate and keys as contacts; C1 speaks in 0.2-0.85 s, his
   0.1). Open: our ordinary vibrato twice his swing; battuto sounds gentle at any force (parked
   until Holst's Mars).
 - **Planned, nothing built:** the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,

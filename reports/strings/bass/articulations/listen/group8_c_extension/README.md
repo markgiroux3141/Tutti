@@ -1,7 +1,7 @@
 # Group 8: the C extension
 
-All files are at -20 LUFS, with no EQ and no plate, seed 7. The extension is off by default
-(`bass.EXTENSION`); these are rendered with it on.
+All files are at -20 LUFS, with no EQ and no plate, seed 7. The extension is on by default
+(`bass.EXTENSION`, since the user heard these: "it works", 2026-12-10).
 
 - 1, 2: his C1 and D1, bowed.
 - 3: ours bowed, C1 C#1 D1 D#1 E1 F1, a bow each. The E string is the full 1.3355 m C1 string; a
