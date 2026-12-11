@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Reed tracer</title>
+<style>
+ html,body{margin:0;height:100%;background:#111;color:#ddd;font:13px system-ui,sans-serif;overflow:hidden}
+ #bar{position:absolute;left:0;right:0;top:0;padding:6px 8px;background:#1c1c1c;border-bottom:1px solid #333;
+      display:flex;flex-wrap:wrap;gap:6px;align-items:center;z-index:2}
+ #side{position:absolute;right:0;top:44px;bottom:0;width:250px;background:#181818;border-left:1px solid #333;
+       padding:8px;box-sizing:border-box;overflow:auto;z-index:2}
+ canvas{position:absolute;left:0;top:44px;cursor:crosshair}
+ button{background:#2a2a2a;color:#ddd;border:1px solid #444;border-radius:4px;padding:3px 8px;cursor:pointer}
+ button.on{background:#3d5a80;border-color:#6a8fc0;color:#fff}
+ .curve{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:4px;cursor:pointer;margin:2px 0}
+ .curve.on{background:#2d3d55}
+ .sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+ label{display:block;margin-top:6px}
+ input[type=range]{width:100%}
+ textarea{width:100%;height:70px;background:#222;color:#ddd;border:1px solid #444}
+ #status{margin-left:auto;color:#9c9}
+ .help{color:#999;font-size:12px;line-height:1.45;margin-top:10px}
+ kbd{background:#2a2a2a;border:1px solid #444;border-radius:3px;padding:0 3px}
+</style></head><body>
+<div id="bar"><span>Frame:</span><span id="frames"></span>
+ <button id="prevcopy" title="Copy the previous frame's corners into this one">corners from previous</button>
+ <button id="fit">fit view</button>
+ <button id="save">Save (Ctrl+S)</button><span id="status"></span></div>
+<canvas id="cv"></canvas>
+<div id="side">
+ <b>Curves</b> <span style="color:#888">(keys 1-5)</span><div id="curves"></div>
+ <label><input type="checkbox" id="others"> show this frame's other curves faintly (not clickable)</label>
+ <label><input type="checkbox" id="onion"> show the previous frame's curves faintly</label>
+ <label><input type="checkbox" id="smooth" checked> draw smooth (Catmull-Rom) through the points</label>
+ <label>Brightness <input type="range" id="bri" min="50" max="300" value="100"></label>
+ <label>Contrast <input type="range" id="con" min="50" max="400" value="100"></label>
+ <label>Notes for this frame<textarea id="notes" placeholder="e.g. lower inner edge unclear left of the hole"></textarea></label>
+ <div class="help">
+ <b>Click</b> to add a point to the selected curve (it joins the nearer end, or anywhere along it with
+ <kbd>Alt</kbd>+click).<br><b>Drag</b> a point to move it. <b>Right-click</b> a point to delete it.<br>
+ <b>Wheel</b> to zoom, <b>middle-drag</b> or <kbd>Space</kbd>+drag to pan.<br>
+ <kbd>Ctrl+Z</kbd> undo. Draw each edge from the left corner to the right; the corners are two points
+ (left, right). Points are saved in the image's own pixels.
+ </div>
+</div>
+<script>
+const CURVES=[
+ {k:"upper_outer",name:"upper blade, outer edge",c:"#ff5555"},
+ {k:"upper_inner",name:"upper blade, inner edge",c:"#ffb040"},
+ {k:"lower_inner",name:"lower blade, inner edge",c:"#40d0ff"},
+ {k:"lower_outer",name:"lower blade, outer edge",c:"#6080ff"},
+ {k:"corners",name:"corners (left, right)",c:"#a0ff60"}];
+let frames=[],data={},cur=0,active="upper_outer",imgs={},view={s:1,x:0,y:0},undo=[];
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const bri=document.getElementById("bri"),con=document.getElementById("con"),notes=document.getElementById("notes");
+function fd(f){if(!data[f])data[f]={notes:""};CURVES.forEach(c=>{if(!data[f][c.k])data[f][c.k]=[]});return data[f]}
+function status(t,col){const s=document.getElementById("status");s.textContent=t;s.style.color=col||"#9c9"}
+function resize(){cv.width=innerWidth-250;cv.height=innerHeight-44;draw()}
+function fitView(){const im=imgs[frames[cur]];if(!im)return;const s=Math.min(cv.width/im.width,cv.height/im.height)*0.97;
+ view={s:s,x:(cv.width-im.width*s)/2,y:(cv.height-im.height*s)/2};draw()}
+function toImg(px,py){return[(px-view.x)/view.s,(py-view.y)/view.s]}
+function toScr(p){return[p[0]*view.s+view.x,p[1]*view.s+view.y]}
+function crPath(pts){ // Catmull-Rom through the points as Bezier segments
+ if(pts.length<3||!document.getElementById("smooth").checked){pts.forEach((p,i)=>i?ctx.lineTo(...toScr(p)):ctx.moveTo(...toScr(p)));return}
+ const P=pts.map(toScr);ctx.moveTo(...P[0]);
+ for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||P[i+1];
+  ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1])}}
+function drawCurves(d,alpha,marks,only){CURVES.forEach(c=>{const pts=d[c.k]||[];if(!pts.length||(only&&!only(c.k)))return;
+ ctx.globalAlpha=alpha;ctx.strokeStyle=c.c;ctx.fillStyle=c.c;ctx.lineWidth=(c.k===active&&marks)?2:1.3;
+ if(c.k!=="corners"){ctx.beginPath();crPath(pts);ctx.stroke()}
+ if(marks||c.k==="corners")pts.forEach((p,i)=>{const q=toScr(p);ctx.beginPath();
+  ctx.arc(q[0],q[1],c.k==="corners"?5:(c.k===active?3.5:2.5),0,7);ctx.fill();
+  if(c.k==="corners"&&marks){ctx.font="11px sans-serif";ctx.fillText(i?"R":"L",q[0]+7,q[1]-7)}})});ctx.globalAlpha=1}
+function draw(){ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#111";ctx.fillRect(0,0,cv.width,cv.height);
+ const f=frames[cur],im=imgs[f];if(!im)return;
+ ctx.filter=`brightness(${bri.value}%) contrast(${con.value}%)`;ctx.imageSmoothingEnabled=view.s<3;
+ ctx.drawImage(im,view.x,view.y,im.width*view.s,im.height*view.s);ctx.filter="none";
+ if(document.getElementById("onion").checked&&cur>0&&data[frames[cur-1]])drawCurves(data[frames[cur-1]],0.25,false);
+ const d=fd(f),oth=document.getElementById("others").checked;
+ drawCurves(d,0.3,false,k=>k!==active&&(oth||k==="corners"));
+ drawCurves(d,1,true,k=>k===active)}
+function pushUndo(){undo.push(JSON.stringify(data));if(undo.length>200)undo.shift()}
+function hit(px,py){let best=null,bd=9;CURVES.filter(c=>c.k===active).forEach(c=>(fd(frames[cur])[c.k]).forEach((p,i)=>{const q=toScr(p);
+ const d=Math.hypot(q[0]-px,q[1]-py);if(d<bd){bd=d;best={k:c.k,i:i}}}));return best}
+function segDist(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1;let t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l;
+ t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+let drag=null,pan=null,space=false;
+cv.addEventListener("contextmenu",e=>e.preventDefault());
+cv.addEventListener("mousedown",e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ if(e.button===1||space){pan={x:px,y:py,vx:view.x,vy:view.y};return}
+ const h=hit(px,py),d=fd(frames[cur]);
+ if(e.button===2){if(h){pushUndo();d[h.k].splice(h.i,1);draw();dirty()}return}
+ if(h){pushUndo();drag=h;setActive(h.k);return}
+ const p=toImg(px,py).map(v=>Math.round(v*10)/10),pts=d[active];pushUndo();
+ if(active==="corners"){if(pts.length<2)pts.push(p);else{const i=Math.hypot(pts[0][0]-p[0],pts[0][1]-p[1])<
+   Math.hypot(pts[1][0]-p[0],pts[1][1]-p[1])?0:1;pts[i]=p}pts.sort((a,b)=>a[0]-b[0])}
+ else if(e.altKey&&pts.length>1){let bi=0,bd=1e18;for(let i=0;i<pts.length-1;i++){const dd=segDist(p,pts[i],pts[i+1]);
+   if(dd<bd){bd=dd;bi=i}}pts.splice(bi+1,0,p)}
+ else if(pts.length&&Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1])<Math.hypot(p[0]-pts[pts.length-1][0],p[1]-pts[pts.length-1][1]))pts.unshift(p);
+ else pts.push(p);
+ draw();dirty()});
+addEventListener("mousemove",e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ if(pan){view.x=pan.vx+px-pan.x;view.y=pan.vy+py-pan.y;draw();return}
+ if(drag){fd(frames[cur])[drag.k][drag.i]=toImg(px,py).map(v=>Math.round(v*10)/10);draw()}});
+addEventListener("mouseup",()=>{if(drag){const d=fd(frames[cur]);if(drag.k==="corners")d.corners.sort((a,b)=>a[0]-b[0]);dirty()}drag=null;pan=null});
+cv.addEventListener("wheel",e=>{e.preventDefault();const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ const k=Math.exp(-e.deltaY*0.0015),[ix,iy]=toImg(px,py);view.s*=k;view.x=px-ix*view.s;view.y=py-iy*view.s;draw()},{passive:false});
+addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;
+ if(e.code==="Space")space=true;
+ if(e.key>="1"&&e.key<="5")setActive(CURVES[+e.key-1].k);
+ if((e.ctrlKey||e.metaKey)&&e.key==="z"){e.preventDefault();if(undo.length){data=JSON.parse(undo.pop());draw();dirty()}}
+ if((e.ctrlKey||e.metaKey)&&e.key==="s"){e.preventDefault();save()}
+ if(e.key==="ArrowRight")setFrame(Math.min(cur+1,frames.length-1));
+ if(e.key==="ArrowLeft")setFrame(Math.max(cur-1,0))});
+addEventListener("keyup",e=>{if(e.code==="Space")space=false});
+function setActive(k){active=k;document.querySelectorAll(".curve").forEach(el=>el.classList.toggle("on",el.dataset.k===k));draw()}
+function setFrame(i){cur=i;document.querySelectorAll("#frames button").forEach((b,j)=>b.classList.toggle("on",j===i));
+ notes.value=fd(frames[cur]).notes||"";const im=imgs[frames[cur]];if(im&&im.complete)fitView();draw()}
+function dirty(){status("unsaved changes","#e8b04a")}
+async function save(){fd(frames[cur]).notes=notes.value;
+ const r=await fetch("/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+ status(r.ok?("saved "+new Date().toLocaleTimeString()):"SAVE FAILED",r.ok?"#9c9":"#f66")}
+document.getElementById("save").onclick=save;
+document.getElementById("fit").onclick=fitView;
+document.getElementById("prevcopy").onclick=()=>{if(cur<1)return;pushUndo();
+ fd(frames[cur]).corners=JSON.parse(JSON.stringify(fd(frames[cur-1]).corners));draw();dirty()};
+notes.addEventListener("input",()=>{fd(frames[cur]).notes=notes.value;dirty()});
+[bri,con].forEach(el=>el.addEventListener("input",draw));
+["onion","smooth","others"].forEach(id=>document.getElementById(id).addEventListener("change",draw));
+addEventListener("resize",resize);
+(async()=>{frames=await (await fetch("/frames")).json();data=await (await fetch("/traces")).json();
+ const cd=document.getElementById("curves");
+ CURVES.forEach((c,i)=>{const el=document.createElement("div");el.className="curve";el.dataset.k=c.k;
+  el.innerHTML=`<span class="sw" style="background:${c.c}"></span>${i+1}. ${c.name}`;el.onclick=()=>setActive(c.k);cd.appendChild(el)});
+ const fb=document.getElementById("frames");
+ frames.forEach((f,i)=>{const b=document.createElement("button");b.textContent=f.replace(/\.png$/,"");b.onclick=()=>setFrame(i);fb.appendChild(b);
+  const im=new Image();im.onload=()=>{if(i===cur)fitView()};im.src="/img/"+encodeURIComponent(f);imgs[f]=im});
+ resize();setActive(active);setFrame(0);status("loaded")})();
+</script></body></html>

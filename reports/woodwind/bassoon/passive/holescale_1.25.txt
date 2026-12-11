@@ -1,0 +1,37 @@
+
+D3: the radiated by opening (dB; 'alone' is each opening's power re the coherent total in the band)
+                                0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k
+total (re < 500 Hz)               +1.5   -19.4   -10.1   -18.2   -26.8
+hole 17 alone (re total)         -15.0    -6.6   -21.1   -17.7   -19.5
+hole 20 alone (re total)         -14.8    +0.0    -8.6    -9.6   -10.9
+hole 25 alone (re total)         -18.2    -8.8   -15.7   -17.1   -18.0
+hole 26 alone (re total)          -8.9    +0.9    -9.8    -7.8    -9.9
+hole 28 alone (re total)         -11.6    -0.0   -10.0    -9.7   -12.1
+hole 30 alone (re total)         -12.1    -1.1   -11.1    -9.9   -12.8
+hole 31 alone (re total)         -12.3    -4.5   -14.2   -14.3   -16.8
+bell alone (re total)            -13.4    -1.8    -5.5    -3.5    -2.4
+sound power (re < 500 Hz)         -1.6   -13.1   -12.2   -19.1   -28.0
+incoherent (re < 500 Hz)          -0.2   -10.8    -9.1   -15.8   -24.4
+players' ff (TinySOL, Iowa)       +0.3   -11.1   -27.3   -34.6   -48.8
+total - players                   +1.2    -8.3   +17.2   +16.4   +22.0
+sound power - players             -1.9    -2.0   +15.1   +15.5   +20.9
+incoherent - players              -0.5    +0.3   +18.1   +18.7   +24.4
+
+G3: the radiated by opening (dB; 'alone' is each opening's power re the coherent total in the band)
+                                0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k
+total (re < 500 Hz)               +2.3   -17.1   -23.7   -15.9   -36.5
+hole 20 alone (re total)         -17.2    -0.9    -1.7   -15.5    -7.8
+hole 25 alone (re total)         -11.0   -21.8    -3.0   -17.3   -14.3
+hole 26 alone (re total)          -9.5    -7.6    +2.2   -10.6    -8.3
+hole 27 alone (re total)         -11.8   -10.3    -6.1   -17.5   -13.0
+hole 28 alone (re total)         -11.4    -4.3    -3.0   -10.2    -6.3
+hole 30 alone (re total)         -14.8    -3.9    -4.3   -11.7    -7.9
+hole 31 alone (re total)         -22.7    -6.1    -9.2   -14.2   -10.5
+bell alone (re total)            -17.3    -2.3    +0.1    -5.6    +2.7
+sound power (re < 500 Hz)         +2.8    -9.2   -13.5   -14.2   -28.2
+incoherent (re < 500 Hz)          +2.3    -7.9   -12.1   -12.4   -26.1
+players' ff (TinySOL, Iowa)       +1.9   -11.0   -25.6   -28.5   -44.2
+total - players                   +0.4    -6.1    +2.0   +12.6    +7.7
+sound power - players             +0.9    +1.7   +12.1   +14.3   +16.0
+incoherent - players              +0.4    +3.1   +13.5   +16.1   +18.1
+-> reports\woodwind\bassoon\passive\openings_D3_G3_h8x1.25_h14x1.25_h17x1.25_h20x1.25_h25x1.25_h26x1.25_h27x1.25_h28x1.25_h30x1.25_h31x1.25.json

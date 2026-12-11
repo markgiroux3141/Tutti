@@ -1,0 +1,2697 @@
+{
+ "F#3": [
+  {
+   "fingering": "W \u00bc23|E Fs 123F",
+   "source": "WFG alt",
+   "mode": 2,
+   "cents": 8.296048087065925,
+   "re_below_db": 8.567693121586252
+  },
+  {
+   "fingering": "W \u00bc23|Fs 123F",
+   "source": "chart",
+   "mode": 2,
+   "cents": 25.65523361529803,
+   "re_below_db": 7.337268001108966
+  },
+  {
+   "fingering": "W \u00bc23|123F Fs",
+   "source": "WFG Basic. Use in combination with fingerings using the right thumb.",
+   "mode": 2,
+   "cents": 25.65523361529803,
+   "re_below_db": 7.337268001108966
+  },
+  {
+   "fingering": "a W \u00bc23|E Fs 123F",
+   "source": "WFG alt + flick a",
+   "mode": 2,
+   "cents": 51.864295741354766,
+   "re_below_db": 11.697219585553984
+  },
+  {
+   "fingering": "a W \u00bc23|Fs 123F",
+   "source": "chart + flick a",
+   "mode": 2,
+   "cents": 63.272935582156485,
+   "re_below_db": 10.580786761417638
+  },
+  {
+   "fingering": "a W \u00bc23|123F Fs",
+   "source": "WFG Basic. Use in combination with fingerings using the right thumb. + flick a",
+   "mode": 2,
+   "cents": 63.272935582156485,
+   "re_below_db": 10.580786761417638
+  },
+  {
+   "fingering": "b W \u00bc23|E Fs 123F",
+   "source": "WFG alt + flick b",
+   "mode": 2,
+   "cents": 99.06624752676376,
+   "re_below_db": 13.047120944435767
+  },
+  {
+   "fingering": "b W \u00bc23|Fs 123F",
+   "source": "chart + flick b",
+   "mode": 2,
+   "cents": 108.0438417253256,
+   "re_below_db": 12.08385814892087
+  },
+  {
+   "fingering": "b W \u00bc23|123F Fs",
+   "source": "WFG Basic. Use in combination with fingerings using the right thumb. + flick b",
+   "mode": 2,
+   "cents": 108.0438417253256,
+   "re_below_db": 12.08385814892087
+  },
+  {
+   "fingering": "d W \u00bc23|E Fs 123F",
+   "source": "WFG alt + flick d",
+   "mode": 2,
+   "cents": 139.12848403060528,
+   "re_below_db": 13.90352487951545
+  },
+  {
+   "fingering": "a W \u00bc23|123Fs",
+   "source": "WFG Use in combination with fingerings using the right thumb. + flick a",
+   "mode": 2,
+   "cents": 142.88361448435202,
+   "re_below_db": 4.514170417874447
+  },
+  {
+   "fingering": "d W \u00bc23|Fs 123F",
+   "source": "chart + flick d",
+   "mode": 2,
+   "cents": 146.94452889006288,
+   "re_below_db": 13.046911969285947
+  },
+  {
+   "fingering": "d W \u00bc23|123F Fs",
+   "source": "WFG Basic. Use in combination with fingerings using the right thumb. + flick d",
+   "mode": 2,
+   "cents": 146.94452889006288,
+   "re_below_db": 13.046911969285947
+  },
+  {
+   "fingering": "\u00bc23|E Fs 123F",
+   "source": "WFG alt",
+   "mode": 2,
+   "cents": 256.0669287781379,
+   "re_below_db": 14.604275142258057
+  },
+  {
+   "fingering": "\u00bc23|123F Fs",
+   "source": "WFG alt",
+   "mode": 2,
+   "cents": 261.77058205587855,
+   "re_below_db": 14.07181846031264
+  },
+  {
+   "fingering": "a \u00bc23|E Fs 123F",
+   "source": "WFG alt + flick a",
+   "mode": 2,
+   "cents": 287.9586986336228,
+   "re_below_db": 15.50693433954532
+  },
+  {
+   "fingering": "b \u00bc23|E Fs 123F",
+   "source": "WFG alt + flick b",
+   "mode": 2,
+   "cents": 311.0684029855281,
+   "re_below_db": 16.110929065391492
+  },
+  {
+   "fingering": "W \u00bc23|123Fs",
+   "source": "WFG Use in combination with fingerings using the right thumb.",
+   "mode": 2,
+   "cents": 131.79045878942964,
+   "re_below_db": 1.704104700597289
+  },
+  {
+   "fingering": "a \u00bc23|Fs 123",
+   "source": "WFG alt + flick a",
+   "mode": 1,
+   "cents": -82.14498030196613,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "a \u00bc23|123Fs",
+   "source": "WFG alt + flick a",
+   "mode": 1,
+   "cents": -82.14498030196613,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "b \u00bc23|Fs 123",
+   "source": "WFG alt + flick b",
+   "mode": 1,
+   "cents": -82.53888397421942,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "b \u00bc23|123Fs",
+   "source": "WFG alt + flick b",
+   "mode": 1,
+   "cents": -82.53888397421942,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "d \u00bc23|Fs 123",
+   "source": "WFG alt + flick d",
+   "mode": 1,
+   "cents": -83.80139208310817,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "d \u00bc23|123Fs",
+   "source": "WFG alt + flick d",
+   "mode": 1,
+   "cents": -83.80139208310817,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "\u00bc23|Fs 123",
+   "source": "WFG alt",
+   "mode": 1,
+   "cents": -116.24961818952194,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "\u00bc23|123Fs",
+   "source": "WFG alt",
+   "mode": 1,
+   "cents": -116.24961818952194,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "d W \u00bc23|123Fs",
+   "source": "WFG Use in combination with fingerings using the right thumb. + flick d",
+   "mode": 1,
+   "cents": -141.5080632738901,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "b W \u00bc23|123Fs",
+   "source": "WFG Use in combination with fingerings using the right thumb. + flick b",
+   "mode": 1,
+   "cents": -154.90353900466096,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "a \u00bc23|123F Fs",
+   "source": "WFG alt + flick a",
+   "mode": 1,
+   "cents": -280.0654615358862,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "b \u00bc23|123F Fs",
+   "source": "WFG alt + flick b",
+   "mode": 1,
+   "cents": -281.5896548363005,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "d \u00bc23|123F Fs",
+   "source": "WFG alt + flick d",
+   "mode": 1,
+   "cents": -283.022332946063,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "d \u00bc23|E Fs 123F",
+   "source": "WFG alt + flick d",
+   "mode": 1,
+   "cents": -324.8479495224233,
+   "re_below_db": 0.0
+  }
+ ],
+ "G3": [
+  {
+   "fingering": "a W \u00bd23Eb|123",
+   "source": "chart + flick a",
+   "mode": 2,
+   "cents": 34.71799676028791,
+   "re_below_db": 5.039847073363182
+  },
+  {
+   "fingering": "b W \u00bd23Eb|123",
+   "source": "chart + flick b",
+   "mode": 2,
+   "cents": 62.72982708978721,
+   "re_below_db": 7.0462783996263
+  },
+  {
+   "fingering": "d W \u00bd23Eb|123",
+   "source": "chart + flick d",
+   "mode": 2,
+   "cents": 91.95079738504423,
+   "re_below_db": 8.447889237920382
+  },
+  {
+   "fingering": "b W \u00bd23|123Gs",
+   "source": "WFG alt + flick b",
+   "mode": 2,
+   "cents": 134.6719348594603,
+   "re_below_db": 3.0940166029172085
+  },
+  {
+   "fingering": "d W \u00bd23|123Gs",
+   "source": "WFG alt + flick d",
+   "mode": 2,
+   "cents": 152.42938809210642,
+   "re_below_db": 4.674629896789112
+  },
+  {
+   "fingering": "W \u00bd23Eb|123",
+   "source": "chart",
+   "mode": 2,
+   "cents": 22.007669444137125,
+   "re_below_db": 2.0924519747943098
+  },
+  {
+   "fingering": "a W \u00bd23|123Gs",
+   "source": "WFG alt + flick a",
+   "mode": 2,
+   "cents": 121.69951285435098,
+   "re_below_db": 0.9859644176912286
+  },
+  {
+   "fingering": "b \u00bd23|123Gs",
+   "source": "WFG alt + flick b",
+   "mode": 1,
+   "cents": -73.92813821068958,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "d \u00bd23|123Gs",
+   "source": "WFG alt + flick d",
+   "mode": 1,
+   "cents": -74.30134810995041,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "a \u00bd23|123Gs",
+   "source": "WFG alt + flick a",
+   "mode": 1,
+   "cents": -75.8129921219787,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "\u00bd23|123Gs",
+   "source": "WFG alt",
+   "mode": 1,
+   "cents": -120.43991867994822,
+   "re_below_db": 0.0
+  },
+  {
+   "fingering": "W \u00bd23|123Gs",
+   "source": "WFG alt",
+   "mode": 2,
+   "cents": 118.93943818965295,
+   "re_below_db": -0.9936171045134805
+  }
+ ],
+ "G#3": [
+  {
+   "fingering": "b W \u00be23|123Gs",
+   "source": "chart + flick b",
+   "mode": 2,
+   "cents": 32.82130093847888,
+   "re_below_db": 3.6199098905055487
+  },
+  {
+   "fingering": "b W \u00be23|Gs 123",
+   "source": "WFG Basic. Use in combination with fingerings using the right little finger. + flick b",
+   "mode": 2,
+   "cents": 32.82130093847888,
+   "re_below_db": 3.6199098905055487
+  },
+  {
+   "fingering": "d W \u00be23|123Gs",
+   "source": "chart + flick d",
+   "mode": 2,
+   "cents": 51.29762363921303,
+   "re_below_db": 5.122392693331864
+  },
+  {
+   "fingering": "d W \u00be23|Gs 123",
+   "source": "WFG Basic. Use in combination with fingerings using the right little finger. + flick d",
+   "mode": 2,
+   "cents": 51.29762363921303,
+   "re_below_db": 5.122392693331864
+  },
+  {
+   "fingering": "\u00be23|123Gs",
+   "source": "WFG alt",
+   "mode": 2,
+   "cents": 121.65355987425353,
+   "re_below_db": 8.986803162509906
+  },
+  {
+   "fingering": "\u00be23|Gs 123",
+   "source": "WFG alt",
+   "mode": 2,
+   "cents": 121.65355987425353,
+   "re_below_db": 8.986803162509906
+  },
+  {
+   "fingering": "a \u00be23|123Gs",
+   "source": "WFG alt + flick a",
+   "mode": 2,
+   "cents": 132.09765138469385,
+   "re_below_db": 9.460673500025651
+  },
+  {
+   "fingering": "a \u00be23|Gs 123",
+   "source": "WFG alt + flick a",
+   "mode": 2,
+   "cents": 132.09765138469385,
+   "re_below_db": 9.460673500025651
+  },
+  {
+   "fingering": "b \u00be23|123Gs",
+   "source": "WFG alt + flick b",
+   "mode": 2,
+   "cents": 148.76311313371474,
+   "re_below_db": 10.243654338461639
+  },
+  {
+   "fingering": "b \u00be23|Gs 123",
+   "source": "WFG alt + flick b",
+   "mode": 2,
+   "cents": 148.76311313371474,
+   "re_below_db": 10.243654338461639
+  },
+  {
+   "fingering": "d \u00be23|123Gs",
+   "source": "WFG alt + flick d",
+   "mode": 2,
+   "cents": 164.0213479419325,
+   "re_below_db": 10.839335076522689
+  },
+  {
+   "fingering": "d \u00be23|Gs 123",
+   "source": "WFG alt + flick d",
+   "mode": 2,
+   "cents": 164.0213479419325,
+   "re_below_db": 10.839335076522689
+  },
+  {
+   "fingering": "a W \u00be23|123Gs",
+   "source": "chart + flick a",
+   "mode": 2,
+   "cents": 19.039453901223386,
+   "re_below_db": 1.5910366812967385
+  },
+  {
+   "fingering": "a W \u00be23|Gs 123",
+   "source": "WFG Basic. Use in combination with fingerings using the right little finger. + flick a",
+   "mode": 2,
+   "cents": 19.039453901223386,
+   "re_below_db": 1.5910366812967385
+  },
+  {
+   "fingering": "W \u00be23|123Gs",
+   "source": "chart",
+   "mode": 2,
+   "cents": 16.132107178779226,
+   "re_below_db": -0.5996842936610438
+  },
+  {
+   "fingering": "W \u00be23|Gs 123",
+   "source": "WFG Basic. Use in combination with fingerings using the right little finger.",
+   "mode": 2,
+   "cents": 16.132107178779226,
+   "re_below_db": -0.5996842936610438
+  }
+ ],
+ "A3": [
+  {
+   "fingering": "123|12-",
+   "source": "chart",
+   "mode": 2,
+   "cents": 22.50056237588913,
+   "re_below_db": 15.655754276717353
+  },
+  {
+   "fingering": "a 123|12-",
+   "source": "WFG Flick fingering for slurs.",
+   "mode": 2,
+   "cents": 32.7259503716972,
+   "re_below_db": 15.555694944791474
+  },
+  {
+   "fingering": "a 123|12-",
+   "source": "chart + flick a",
+   "mode": 2,
+   "cents": 32.7259503716972,
+   "re_below_db": 15.555694944791474
+  },
+  {
+   "fingering": "b 123|12-",
+   "source": "chart + flick b",
+   "mode": 2,
+   "cents": 49.04625599629742,
+   "re_below_db": 16.247050363057543
+  },
+  {
+   "fingering": "b a 123|12-",
+   "source": "WFG Flick fingering for slurs. + flick b",
+   "mode": 2,
+   "cents": 57.43772078015011,
+   "re_below_db": 15.986546017607504
+  },
+  {
+   "fingering": "d 123|12-",
+   "source": "chart + flick d",
+   "mode": 2,
+   "cents": 63.861817224931016,
+   "re_below_db": 16.731171745433755
+  },
+  {
+   "fingering": "d a 123|12-",
+   "source": "WFG Flick fingering for slurs. + flick d",
+   "mode": 2,
+   "cents": 72.56653525642778,
+   "re_below_db": 16.496746486356724
+  }
+ ],
+ "A#3": [
+  {
+   "fingering": "123|Bbt 12-",
+   "source": "chart",
+   "mode": 2,
+   "cents": 27.57852467186122,
+   "re_below_db": 13.684391143620218
+  },
+  {
+   "fingering": "123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3.",
+   "mode": 2,
+   "cents": 27.57852467186122,
+   "re_below_db": 13.684391143620218
+  },
+  {
+   "fingering": "a 123|Bbt 12-",
+   "source": "WFG Flick fingering for slurs.",
+   "mode": 2,
+   "cents": 28.499083047968654,
+   "re_below_db": 12.34159468971319
+  },
+  {
+   "fingering": "a 123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3, flick fingering for slurs.",
+   "mode": 2,
+   "cents": 28.499083047968654,
+   "re_below_db": 12.34159468971319
+  },
+  {
+   "fingering": "a 123|Bbt 12-",
+   "source": "chart + flick a",
+   "mode": 2,
+   "cents": 28.499083047968654,
+   "re_below_db": 12.34159468971319
+  },
+  {
+   "fingering": "a 123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3. + flick a",
+   "mode": 2,
+   "cents": 28.499083047968654,
+   "re_below_db": 12.34159468971319
+  },
+  {
+   "fingering": "b 123|Bbt 12-",
+   "source": "WFG Flick fingering for slurs.",
+   "mode": 2,
+   "cents": 30.900868882340532,
+   "re_below_db": 13.11498218611165
+  },
+  {
+   "fingering": "b 123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3, flick fingering for slurs.",
+   "mode": 2,
+   "cents": 30.900868882340532,
+   "re_below_db": 13.11498218611165
+  },
+  {
+   "fingering": "b 123|Bbt 12-",
+   "source": "chart + flick b",
+   "mode": 2,
+   "cents": 30.900868882340532,
+   "re_below_db": 13.11498218611165
+  },
+  {
+   "fingering": "b 123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3. + flick b",
+   "mode": 2,
+   "cents": 30.900868882340532,
+   "re_below_db": 13.11498218611165
+  },
+  {
+   "fingering": "b a 123|Bbt 12-",
+   "source": "WFG Flick fingering for slurs. + flick b",
+   "mode": 2,
+   "cents": 31.70984299850049,
+   "re_below_db": 11.71141139712254
+  },
+  {
+   "fingering": "a b 123|Bbt 12-",
+   "source": "WFG Flick fingering for slurs. + flick a",
+   "mode": 2,
+   "cents": 31.70984299850049,
+   "re_below_db": 11.71141139712254
+  },
+  {
+   "fingering": "b a 123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3, flick fingering for slurs. + flick b",
+   "mode": 2,
+   "cents": 31.70984299850049,
+   "re_below_db": 11.71141139712254
+  },
+  {
+   "fingering": "a b 123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3, flick fingering for slurs. + flick a",
+   "mode": 2,
+   "cents": 31.70984299850049,
+   "re_below_db": 11.71141139712254
+  },
+  {
+   "fingering": "d 123|Bbt 12-",
+   "source": "chart + flick d",
+   "mode": 2,
+   "cents": 38.995663457742,
+   "re_below_db": 13.70345974216609
+  },
+  {
+   "fingering": "d 123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3. + flick d",
+   "mode": 2,
+   "cents": 38.995663457742,
+   "re_below_db": 13.70345974216609
+  },
+  {
+   "fingering": "d a 123|Bbt 12-",
+   "source": "WFG Flick fingering for slurs. + flick d",
+   "mode": 2,
+   "cents": 39.6079271016516,
+   "re_below_db": 12.348695482698844
+  },
+  {
+   "fingering": "d a 123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3, flick fingering for slurs. + flick d",
+   "mode": 2,
+   "cents": 39.6079271016516,
+   "re_below_db": 12.348695482698844
+  },
+  {
+   "fingering": "d b 123|Bbt 12-",
+   "source": "WFG Flick fingering for slurs. + flick d",
+   "mode": 2,
+   "cents": 42.045491179281505,
+   "re_below_db": 13.158464038355246
+  },
+  {
+   "fingering": "d b 123|12-Bbt",
+   "source": "WFG Use in combination with fingerings not using RH 3, flick fingering for slurs. + flick d",
+   "mode": 2,
+   "cents": 42.045491179281505,
+   "re_below_db": 13.158464038355246
+  }
+ ],
+ "B3": [
+  {
+   "fingering": "123|1--",
+   "source": "chart",
+   "mode": 2,
+   "cents": 0.17947221513509656,
+   "re_below_db": 11.642212766011884
+  },
+  {
+   "fingering": "b 123|1--",
+   "source": "WFG Flick fingering for slurs.",
+   "mode": 2,
+   "cents": 1.45921299398772,
+   "re_below_db": 10.05663870906288
+  },
+  {
+   "fingering": "b 123|1--",
+   "source": "chart + flick b",
+   "mode": 2,
+   "cents": 1.45921299398772,
+   "re_below_db": 10.05663870906288
+  },
+  {
+   "fingering": "d 123|1--",
+   "source": "chart + flick d",
+   "mode": 2,
+   "cents": 1.7818165575102807,
+   "re_below_db": 10.746999329488428
+  },
+  {
+   "fingering": "d b 123|1--",
+   "source": "WFG Flick fingering for slurs. + flick d",
+   "mode": 2,
+   "cents": 3.0153526109501154,
+   "re_below_db": 9.237453750773874
+  },
+  {
+   "fingering": "a 123|1--",
+   "source": "chart + flick a",
+   "mode": 2,
+   "cents": 10.695377849434681,
+   "re_below_db": 9.19331186362315
+  },
+  {
+   "fingering": "a b 123|1--",
+   "source": "WFG Flick fingering for slurs. + flick a",
+   "mode": 2,
+   "cents": 12.765797795660516,
+   "re_below_db": 7.4075037551567915
+  }
+ ],
+ "C4": [
+  {
+   "fingering": "a b 123|---",
+   "source": "WFG Flick fingering for slurs. + flick a",
+   "mode": 2,
+   "cents": 3.1107541427877416,
+   "re_below_db": 3.264082435971515
+  },
+  {
+   "fingering": "a 123|---",
+   "source": "chart + flick a",
+   "mode": 2,
+   "cents": -8.087376352183043,
+   "re_below_db": 6.280558704049963
+  },
+  {
+   "fingering": "d b 123|---",
+   "source": "WFG Flick fingering for slurs. + flick d",
+   "mode": 2,
+   "cents": -23.123835808643115,
+   "re_below_db": 5.3641879210372725
+  },
+  {
+   "fingering": "b 123|---",
+   "source": "WFG Flick fingering for slurs.",
+   "mode": 2,
+   "cents": -25.57213449186282,
+   "re_below_db": 7.193113837789498
+  },
+  {
+   "fingering": "b 123|---",
+   "source": "chart + flick b",
+   "mode": 2,
+   "cents": -25.57213449186282,
+   "re_below_db": 7.193113837789498
+  },
+  {
+   "fingering": "d 123|---",
+   "source": "chart + flick d",
+   "mode": 2,
+   "cents": -32.294744367547175,
+   "re_below_db": 8.021085284142043
+  },
+  {
+   "fingering": "123|---",
+   "source": "chart",
+   "mode": 2,
+   "cents": -34.14247803395011,
+   "re_below_db": 9.844678755230582
+  }
+ ],
+ "C#4": [
+  {
+   "fingering": "a D Ct 123|---",
+   "source": "chart + flick a",
+   "mode": 2,
+   "cents": -46.44073253213227,
+   "re_below_db": 3.9222565437488526
+  },
+  {
+   "fingering": "Ct 123|-23F",
+   "source": "WFG For slurs.",
+   "mode": 3,
+   "cents": -59.938724116370636,
+   "re_below_db": 5.099055164828494
+  },
+  {
+   "fingering": "b D Ct 123|---",
+   "source": "chart + flick b",
+   "mode": 2,
+   "cents": -67.4333282655312,
+   "re_below_db": 4.750510188077611
+  },
+  {
+   "fingering": "a 12-|1--",
+   "source": "WFG Use in combination with D4 for a fast alternate, trill, or turn. + flick a",
+   "mode": 2,
+   "cents": -76.1731895515304,
+   "re_below_db": 3.1036885622117643
+  },
+  {
+   "fingering": "d D Ct 123|---",
+   "source": "chart + flick d",
+   "mode": 2,
+   "cents": -78.42115020209036,
+   "re_below_db": 5.628103211925407
+  },
+  {
+   "fingering": "D Ct 123|---",
+   "source": "chart",
+   "mode": 2,
+   "cents": -84.8055897335869,
+   "re_below_db": 8.235065530217913
+  },
+  {
+   "fingering": "b 12-|1--",
+   "source": "WFG Use in combination with D4 for a fast alternate, trill, or turn. + flick b",
+   "mode": 2,
+   "cents": -92.37085013364059,
+   "re_below_db": 3.897076413925142
+  },
+  {
+   "fingering": "d 12-|1--",
+   "source": "WFG Use in combination with D4 for a fast alternate, trill, or turn. + flick d",
+   "mode": 2,
+   "cents": -100.24234123392603,
+   "re_below_db": 4.753932825554961
+  },
+  {
+   "fingering": "12-|1--",
+   "source": "WFG Use in combination with D4 for a fast alternate, trill, or turn.",
+   "mode": 2,
+   "cents": -104.40202086684711,
+   "re_below_db": 7.107970973119524
+  },
+  {
+   "fingering": "d Ct 123|-23F",
+   "source": "WFG For slurs. + flick d",
+   "mode": 3,
+   "cents": -51.25584372226047,
+   "re_below_db": 2.6492614889834276
+  },
+  {
+   "fingering": "b Ct 123|-23F",
+   "source": "WFG For slurs. + flick b",
+   "mode": 3,
+   "cents": -39.96646184756116,
+   "re_below_db": 1.934598894358259
+  },
+  {
+   "fingering": "a Ct 123|-23F",
+   "source": "WFG For slurs. + flick a",
+   "mode": 3,
+   "cents": -20.235528416620035,
+   "re_below_db": 1.3616143726075622
+  },
+  {
+   "fingering": "Ct 123|Bbt 123F",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": 87.55318024036758,
+   "re_below_db": -3.92278231850675
+  },
+  {
+   "fingering": "a Ct 123|Bbt 123F",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": 119.30216929507586,
+   "re_below_db": -5.823919832729128
+  },
+  {
+   "fingering": "b Ct 123|Bbt 123F",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 109.45555727212822,
+   "re_below_db": -6.48425834847679
+  },
+  {
+   "fingering": "d Ct 123|Bbt 123F",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": 101.99528877012612,
+   "re_below_db": -6.537727771349509
+  }
+ ],
+ "D4": [
+  {
+   "fingering": "12-|-23F",
+   "source": "WFG Great for pp.",
+   "mode": 3,
+   "cents": -108.36688298100312,
+   "re_below_db": 3.232512624367661
+  },
+  {
+   "fingering": "12-|---",
+   "source": "chart",
+   "mode": 2,
+   "cents": -131.7019904825028,
+   "re_below_db": 5.590577864460672
+  },
+  {
+   "fingering": "d 12-|---",
+   "source": "WFG Flick fingering for slurs.",
+   "mode": 2,
+   "cents": -118.92627254884043,
+   "re_below_db": 2.198665967595806
+  },
+  {
+   "fingering": "d 12-|---",
+   "source": "chart + flick d",
+   "mode": 2,
+   "cents": -118.92627254884043,
+   "re_below_db": 2.198665967595806
+  },
+  {
+   "fingering": "b 12-|---",
+   "source": "WFG Flick fingering for slurs.",
+   "mode": 2,
+   "cents": -106.12791533569292,
+   "re_below_db": 1.3895500258246427
+  },
+  {
+   "fingering": "b 12-|---",
+   "source": "chart + flick b",
+   "mode": 2,
+   "cents": -106.12791533569292,
+   "re_below_db": 1.3895500258246427
+  },
+  {
+   "fingering": "a 12-|---",
+   "source": "chart + flick a",
+   "mode": 2,
+   "cents": -85.97061978685392,
+   "re_below_db": 0.8353869354881104
+  },
+  {
+   "fingering": "d 12-|-23F",
+   "source": "WFG Great for pp. + flick d",
+   "mode": 3,
+   "cents": -93.83795099332363,
+   "re_below_db": 0.12759954449888758
+  },
+  {
+   "fingering": "b 12-|-23F",
+   "source": "WFG Great for pp. + flick b",
+   "mode": 3,
+   "cents": -81.49893974279318,
+   "re_below_db": -0.5179132322450096
+  },
+  {
+   "fingering": "a 12-|-23F",
+   "source": "WFG Great for pp. + flick a",
+   "mode": 3,
+   "cents": -63.02523771977227,
+   "re_below_db": -0.8652776814737163
+  },
+  {
+   "fingering": "b d 12-|---",
+   "source": "WFG Flick fingering for slurs. + flick b",
+   "mode": 2,
+   "cents": -92.86332119785078,
+   "re_below_db": -1.858824434780189
+  },
+  {
+   "fingering": "d b 12-|---",
+   "source": "WFG Flick fingering for slurs. + flick d",
+   "mode": 2,
+   "cents": -92.86332119785078,
+   "re_below_db": -1.858824434780189
+  },
+  {
+   "fingering": "a d 12-|---",
+   "source": "WFG Flick fingering for slurs. + flick a",
+   "mode": 2,
+   "cents": -70.56138262139584,
+   "re_below_db": -2.814311182672189
+  },
+  {
+   "fingering": "a b 12-|---",
+   "source": "WFG Flick fingering for slurs. + flick a",
+   "mode": 2,
+   "cents": -60.29337572466024,
+   "re_below_db": -3.347940683449346
+  }
+ ],
+ "D#4": [
+  {
+   "fingering": "1-3Eb|---",
+   "source": "WFG alt",
+   "mode": 2,
+   "cents": -151.0936551239831,
+   "re_below_db": 1.9139027704350458
+  },
+  {
+   "fingering": "d Ct 12-|---",
+   "source": "WFG alt + flick d",
+   "mode": 2,
+   "cents": -164.36474449575013,
+   "re_below_db": 0.48221504215318745
+  },
+  {
+   "fingering": "b Ct 12-|---",
+   "source": "WFG alt + flick b",
+   "mode": 2,
+   "cents": -149.32731126489932,
+   "re_below_db": -0.2409821576532403
+  },
+  {
+   "fingering": "a Ct 12-|---",
+   "source": "WFG alt + flick a",
+   "mode": 2,
+   "cents": -128.37328918722966,
+   "re_below_db": -0.5905149119169618
+  },
+  {
+   "fingering": "12-|-23",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -70.5813443219991,
+   "re_below_db": -0.6910851059909091
+  },
+  {
+   "fingering": "12-Eb|123",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -70.48176868491052,
+   "re_below_db": -1.2925092355893693
+  },
+  {
+   "fingering": "12-|123",
+   "source": "chart",
+   "mode": 3,
+   "cents": -70.95137634667987,
+   "re_below_db": -1.2950069664965793
+  },
+  {
+   "fingering": "d 1-3Eb|---",
+   "source": "WFG alt + flick d",
+   "mode": 2,
+   "cents": -130.0678488218694,
+   "re_below_db": -2.332822423791062
+  },
+  {
+   "fingering": "a 12-|--3",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": 10.041802348114032,
+   "re_below_db": -2.859856369802042
+  },
+  {
+   "fingering": "b 1-3Eb|---",
+   "source": "WFG alt + flick b",
+   "mode": 2,
+   "cents": -117.83935329554801,
+   "re_below_db": -2.934747044458368
+  },
+  {
+   "fingering": "a 1-3Eb|---",
+   "source": "WFG alt + flick a",
+   "mode": 2,
+   "cents": -102.22842482767003,
+   "re_below_db": -3.0850969891781976
+  },
+  {
+   "fingering": "a 12-|-23",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -13.64133081607622,
+   "re_below_db": -3.939628324608467
+  },
+  {
+   "fingering": "b 12-|--3",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 1.327012679966243,
+   "re_below_db": -4.329834212911178
+  },
+  {
+   "fingering": "d 12-|-23",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -41.852008258060835,
+   "re_below_db": -4.4916888501515295
+  },
+  {
+   "fingering": "b 12-|-23",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -28.70681959773033,
+   "re_below_db": -4.541336630208962
+  },
+  {
+   "fingering": "12-|--3",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -23.93685845887655,
+   "re_below_db": -4.5763795793994255
+  },
+  {
+   "fingering": "a 12-|123",
+   "source": "chart + flick a",
+   "mode": 3,
+   "cents": -15.842257840405706,
+   "re_below_db": -4.835434830131813
+  },
+  {
+   "fingering": "a 12-Eb|123",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -15.232497288827524,
+   "re_below_db": -4.8354515277485755
+  },
+  {
+   "fingering": "d 12-|123",
+   "source": "chart + flick d",
+   "mode": 3,
+   "cents": -42.76473675446688,
+   "re_below_db": -4.859158382579319
+  },
+  {
+   "fingering": "d 12-Eb|123",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -42.206877950823944,
+   "re_below_db": -4.86362638216277
+  },
+  {
+   "fingering": "12-|1-3",
+   "source": "WFG Great for slurs from Ab4, excellent response.",
+   "mode": 3,
+   "cents": -26.34814738001588,
+   "re_below_db": -5.076360320055512
+  },
+  {
+   "fingering": "b 12-|123",
+   "source": "chart + flick b",
+   "mode": 3,
+   "cents": -30.161421126981516,
+   "re_below_db": -5.105700509165192
+  },
+  {
+   "fingering": "b 12-Eb|123",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -29.57802833530285,
+   "re_below_db": -5.106825407815504
+  },
+  {
+   "fingering": "a 12-|1-3",
+   "source": "WFG Great for slurs from Ab4, excellent response. + flick a",
+   "mode": 3,
+   "cents": 9.073293118901915,
+   "re_below_db": -5.183654955045452
+  },
+  {
+   "fingering": "d 12-|--3",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -6.117271318235547,
+   "re_below_db": -5.23665102600686
+  },
+  {
+   "fingering": "b 12-|1-3",
+   "source": "WFG Great for slurs from Ab4, excellent response. + flick b",
+   "mode": 3,
+   "cents": 0.5159278943397477,
+   "re_below_db": -6.4906718633382186
+  },
+  {
+   "fingering": "d 12-|1-3",
+   "source": "WFG Great for slurs from Ab4, excellent response. + flick d",
+   "mode": 3,
+   "cents": -7.019275843825103,
+   "re_below_db": -7.0927495604750845
+  },
+  {
+   "fingering": "Ct 12-|---",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": 180.22585212407807,
+   "re_below_db": -12.314763172122184
+  }
+ ],
+ "E4": [
+  {
+   "fingering": "1-3Eb|-23",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -107.77579340579535,
+   "re_below_db": -0.4516605725138148
+  },
+  {
+   "fingering": "1-3Eb|123",
+   "source": "chart",
+   "mode": 3,
+   "cents": -109.84886693922489,
+   "re_below_db": -2.068589764230283
+  },
+  {
+   "fingering": "a 1-3Eb|-23",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -43.45357014489706,
+   "re_below_db": -3.9142986069723458
+  },
+  {
+   "fingering": "b 1-3Eb|-23",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -56.3566562896247,
+   "re_below_db": -4.882928330638007
+  },
+  {
+   "fingering": "d 1-3Eb|-23",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -69.93104247983149,
+   "re_below_db": -5.060618960022144
+  },
+  {
+   "fingering": "a 1-3Eb|123",
+   "source": "chart + flick a",
+   "mode": 3,
+   "cents": -50.27402782935851,
+   "re_below_db": -5.713834887395166
+  },
+  {
+   "fingering": "1--Eb|---",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": 85.20415806719232,
+   "re_below_db": -5.9584240189507796
+  },
+  {
+   "fingering": "1--|---",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": 83.75752114583605,
+   "re_below_db": -5.968228175735586
+  },
+  {
+   "fingering": "d 1-3Eb|123",
+   "source": "chart + flick d",
+   "mode": 3,
+   "cents": -74.5785556943699,
+   "re_below_db": -6.078368305989708
+  },
+  {
+   "fingering": "b 1-3Eb|123",
+   "source": "chart + flick b",
+   "mode": 3,
+   "cents": -62.15995319326653,
+   "re_below_db": -6.195036768753357
+  },
+  {
+   "fingering": "a 1--Eb|---",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": 116.49785849867429,
+   "re_below_db": -7.080773664156857
+  },
+  {
+   "fingering": "a 1--|---",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": 115.00574462338457,
+   "re_below_db": -7.083154180769318
+  },
+  {
+   "fingering": "b 1--Eb|---",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 114.70026496713949,
+   "re_below_db": -8.415383164205895
+  },
+  {
+   "fingering": "b 1--|---",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 113.10356681669283,
+   "re_below_db": -8.430930854462671
+  },
+  {
+   "fingering": "d 1--Eb|---",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": 109.39745002985339,
+   "re_below_db": -9.09822741099833
+  },
+  {
+   "fingering": "d 1--|---",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": 107.81158054019076,
+   "re_below_db": -9.109197648790166
+  }
+ ],
+ "F4": [
+  {
+   "fingering": "1--|12-",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -108.56227294233842,
+   "re_below_db": -2.2504069010925494
+  },
+  {
+   "fingering": "1-3Eb|12-",
+   "source": "chart",
+   "mode": 3,
+   "cents": -132.48743663046972,
+   "re_below_db": -3.3639537746856343
+  },
+  {
+   "fingering": "1-3|12-",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -132.79640361705728,
+   "re_below_db": -3.369799998480445
+  },
+  {
+   "fingering": "a 1--|12-",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -34.425529845907036,
+   "re_below_db": -5.3390250021894055
+  },
+  {
+   "fingering": "-23Eb|12-",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": 0.5596811043469365,
+   "re_below_db": -6.199193232458258
+  },
+  {
+   "fingering": "-23|12-",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -0.28921093558650424,
+   "re_below_db": -6.232433798688254
+  },
+  {
+   "fingering": "a 1-3Eb|12-",
+   "source": "chart + flick a",
+   "mode": 3,
+   "cents": -65.81330662253484,
+   "re_below_db": -6.467611085026864
+  },
+  {
+   "fingering": "a 1-3|12-",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -66.2925456146901,
+   "re_below_db": -6.480208507474431
+  },
+  {
+   "fingering": "b 1--|12-",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -42.12976851326881,
+   "re_below_db": -6.487765406251407
+  },
+  {
+   "fingering": "d 1--|12-",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -55.447401831988934,
+   "re_below_db": -6.830760169089965
+  },
+  {
+   "fingering": "b 1-3Eb|12-",
+   "source": "chart + flick b",
+   "mode": 3,
+   "cents": -74.58062865835862,
+   "re_below_db": -7.315194360014678
+  },
+  {
+   "fingering": "b 1-3|12-",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -75.05109958658659,
+   "re_below_db": -7.3235852584806524
+  },
+  {
+   "fingering": "d 1-3Eb|12-",
+   "source": "chart + flick d",
+   "mode": 3,
+   "cents": -87.02074907598829,
+   "re_below_db": -7.4540397066795405
+  },
+  {
+   "fingering": "d 1-3|12-",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -87.46035939268327,
+   "re_below_db": -7.46587716398969
+  },
+  {
+   "fingering": "a -23Eb|12-",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": 46.60226857412702,
+   "re_below_db": -9.134008489535585
+  },
+  {
+   "fingering": "a -23|12-",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": 45.14698275156146,
+   "re_below_db": -9.203327971953588
+  },
+  {
+   "fingering": "b -23Eb|12-",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 46.417553312173354,
+   "re_below_db": -10.431791070993055
+  },
+  {
+   "fingering": "b -23|12-",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 44.93107561742468,
+   "re_below_db": -10.500777352008077
+  },
+  {
+   "fingering": "d -23Eb|12-",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": 40.79542256481712,
+   "re_below_db": -10.850471543695813
+  },
+  {
+   "fingering": "d -23|12-",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": 39.400827275125366,
+   "re_below_db": -10.918000852547527
+  }
+ ],
+ "F#4": [
+  {
+   "fingering": "---Eb|Gs 12-",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": 19.897326208704605,
+   "re_below_db": -3.4203538547771157
+  },
+  {
+   "fingering": "-23Eb|Bbt 12-",
+   "source": "chart",
+   "mode": 3,
+   "cents": -6.861905521716516,
+   "re_below_db": -3.6364233868480422
+  },
+  {
+   "fingering": "W \u00bd23Eb|1--",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -114.49330974018292,
+   "re_below_db": -3.9498856634738795
+  },
+  {
+   "fingering": "---Eb|Gs -2-",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": 20.044471552220067,
+   "re_below_db": -4.202034875113408
+  },
+  {
+   "fingering": "-2-Eb|Bbt 12-",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": 5.4899692996170035,
+   "re_below_db": -4.304476645622531
+  },
+  {
+   "fingering": "a W \u00bd23Eb|1--",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -79.09660125184449,
+   "re_below_db": -4.449346452291295
+  },
+  {
+   "fingering": "a W \u00bd23|1--",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -80.48173499033705,
+   "re_below_db": -4.527497013821682
+  },
+  {
+   "fingering": "-2-Eb|12-F",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": 66.0299995480841,
+   "re_below_db": -5.259782388797515
+  },
+  {
+   "fingering": "1-3Eb|Bbt 12-",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -110.78936232298011,
+   "re_below_db": -5.328138235752934
+  },
+  {
+   "fingering": "1-3|Bbt 12-",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -110.82036842643649,
+   "re_below_db": -5.328859534427562
+  },
+  {
+   "fingering": "a ---Eb|Gs 12-",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": 87.71302576275846,
+   "re_below_db": -5.4067094836198315
+  },
+  {
+   "fingering": "a 1-3Eb|Bbt 12-",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -57.34830262212972,
+   "re_below_db": -5.423896475980432
+  },
+  {
+   "fingering": "a 1-3|Bbt 12-",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -57.393986875685826,
+   "re_below_db": -5.425233038711101
+  },
+  {
+   "fingering": "b W \u00bd23Eb|1--",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -71.1432769320782,
+   "re_below_db": -5.513426659845581
+  },
+  {
+   "fingering": "b W \u00bd23|1--",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -72.76953621874767,
+   "re_below_db": -5.591622981107086
+  },
+  {
+   "fingering": "-23Eb|12-F",
+   "source": "WFG Basic.",
+   "mode": 4,
+   "cents": 64.72040780923851,
+   "re_below_db": -5.701331289174982
+  },
+  {
+   "fingering": "-2-|1--",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -42.377796130531884,
+   "re_below_db": -5.7773179638504635
+  },
+  {
+   "fingering": "a ---Eb|Gs -2-",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": 88.49670072395261,
+   "re_below_db": -6.082081802897137
+  },
+  {
+   "fingering": "d W \u00bd23Eb|1--",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -71.17819772899433,
+   "re_below_db": -6.082693121049726
+  },
+  {
+   "fingering": "d W \u00bd23|1--",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -72.85099950773605,
+   "re_below_db": -6.160947657236742
+  },
+  {
+   "fingering": "\u00bd23Eb|1--",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -67.07720109008835,
+   "re_below_db": -6.30893425755799
+  },
+  {
+   "fingering": "a -23Eb|Bbt 12-",
+   "source": "chart + flick a",
+   "mode": 3,
+   "cents": 39.30699529446682,
+   "re_below_db": -6.342385721122782
+  },
+  {
+   "fingering": "b ---Eb|Gs 12-",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 101.30681775185737,
+   "re_below_db": -6.454878130228986
+  },
+  {
+   "fingering": "a -2-Eb|12-F",
+   "source": "WFG alt + flick a",
+   "mode": 4,
+   "cents": 114.60328323853999,
+   "re_below_db": -6.606099714251382
+  },
+  {
+   "fingering": "a -2-Eb|Bbt 12-",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": 58.82170023562882,
+   "re_below_db": -6.606220000395306
+  },
+  {
+   "fingering": "d ---Eb|Gs 12-",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": 97.91767587996912,
+   "re_below_db": -6.922102802295129
+  },
+  {
+   "fingering": "a -23Eb|12-F",
+   "source": "WFG Basic. + flick a",
+   "mode": 4,
+   "cents": 110.10527174386912,
+   "re_below_db": -7.040971189506209
+  },
+  {
+   "fingering": "b 1-3Eb|Bbt 12-",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -58.36033345481283,
+   "re_below_db": -7.115621040925638
+  },
+  {
+   "fingering": "b 1-3|Bbt 12-",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -58.40842093785806,
+   "re_below_db": -7.117600149740212
+  },
+  {
+   "fingering": "b ---Eb|Gs -2-",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 102.51975558554653,
+   "re_below_db": -7.251348390768416
+  },
+  {
+   "fingering": "b -23Eb|Bbt 12-",
+   "source": "chart + flick b",
+   "mode": 3,
+   "cents": 44.424488158526614,
+   "re_below_db": -7.708220634195265
+  },
+  {
+   "fingering": "b -2-Eb|12-F",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": 127.89347149128109,
+   "re_below_db": -7.8258127303556115
+  },
+  {
+   "fingering": "d ---Eb|Gs -2-",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": 99.07073629634256,
+   "re_below_db": -7.902982734760187
+  },
+  {
+   "fingering": "b -2-Eb|Bbt 12-",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 66.4419302368224,
+   "re_below_db": -7.997434169897203
+  },
+  {
+   "fingering": "d 1-3Eb|Bbt 12-",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -66.10666103444687,
+   "re_below_db": -8.082632959767984
+  },
+  {
+   "fingering": "d 1-3|Bbt 12-",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -66.15168865697974,
+   "re_below_db": -8.083907195180256
+  },
+  {
+   "fingering": "d -23Eb|Bbt 12-",
+   "source": "chart + flick d",
+   "mode": 3,
+   "cents": 40.87612450256214,
+   "re_below_db": -8.197082172382707
+  },
+  {
+   "fingering": "b -23Eb|12-F",
+   "source": "WFG Basic. + flick b",
+   "mode": 4,
+   "cents": 121.67912357354462,
+   "re_below_db": -8.29059849890359
+  },
+  {
+   "fingering": "a -2-|1--",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -0.32163407511184533,
+   "re_below_db": -8.374525066243342
+  },
+  {
+   "fingering": "d -2-Eb|12-F",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 126.73421433033337,
+   "re_below_db": -8.577608919881632
+  },
+  {
+   "fingering": "d -2-Eb|Bbt 12-",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": 62.733928365119645,
+   "re_below_db": -8.643039559784736
+  },
+  {
+   "fingering": "d -23Eb|12-F",
+   "source": "WFG Basic. + flick d",
+   "mode": 4,
+   "cents": 120.42706221312304,
+   "re_below_db": -9.047069812467646
+  },
+  {
+   "fingering": "a \u00bd23Eb|1--",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -35.06121602658714,
+   "re_below_db": -9.222789926889348
+  },
+  {
+   "fingering": "b -2-|1--",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": 2.152079921322738,
+   "re_below_db": -9.861683348475745
+  },
+  {
+   "fingering": "d -2-|1--",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -1.9846322345650338,
+   "re_below_db": -10.468879208645351
+  },
+  {
+   "fingering": "b \u00bd23Eb|1--",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -34.25153941007698,
+   "re_below_db": -10.709947853204508
+  },
+  {
+   "fingering": "d \u00bd23Eb|1--",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -37.63142449517822,
+   "re_below_db": -11.242816168545367
+  },
+  {
+   "fingering": "W \u00bd23|1--",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": 111.68404098657119,
+   "re_below_db": -13.225034256300942
+  }
+ ],
+ "G4": [
+  {
+   "fingering": "a W \u00bd23Eb|1--F",
+   "source": "chart + flick a",
+   "mode": 4,
+   "cents": -21.542685377203302,
+   "re_below_db": -2.6551373735938446
+  },
+  {
+   "fingering": "b W \u00bd23Eb|1--F",
+   "source": "chart + flick b",
+   "mode": 4,
+   "cents": 3.107580218609939,
+   "re_below_db": -3.03622495027027
+  },
+  {
+   "fingering": "a W \u00bd23|1--F",
+   "source": "WFG alt + flick a",
+   "mode": 4,
+   "cents": -32.50273945673223,
+   "re_below_db": -3.1488450175087133
+  },
+  {
+   "fingering": "W \u00bd23Eb|1--F",
+   "source": "chart",
+   "mode": 4,
+   "cents": -46.139430978223785,
+   "re_below_db": -3.3985770083968694
+  },
+  {
+   "fingering": "d W \u00bd23Eb|1--F",
+   "source": "chart + flick d",
+   "mode": 4,
+   "cents": 15.508237346791969,
+   "re_below_db": -3.5185223729613444
+  },
+  {
+   "fingering": "b W \u00bd23|1--F",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": -14.744957140065914,
+   "re_below_db": -4.115074813807336
+  },
+  {
+   "fingering": "a W \u00bd23Eb|---Gs",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -101.02553116438398,
+   "re_below_db": -4.397963391153128
+  },
+  {
+   "fingering": "a W \u00bd23|---Gs",
+   "source": "WFG alt + flick a",
+   "mode": 3,
+   "cents": -101.86986522058793,
+   "re_below_db": -4.45035802162236
+  },
+  {
+   "fingering": "W \u00bd23Eb|---Gs",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -128.58455229979518,
+   "re_below_db": -4.9487529787625615
+  },
+  {
+   "fingering": "W \u00bd23|---Gs",
+   "source": "WFG alt",
+   "mode": 3,
+   "cents": -129.22046233878052,
+   "re_below_db": -4.985095852514671
+  },
+  {
+   "fingering": "d W \u00bd23Eb|---",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 136.52730622200116,
+   "re_below_db": -5.100172575028369
+  },
+  {
+   "fingering": "b W \u00bd23Eb|---",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": 123.54166585971282,
+   "re_below_db": -5.103383976538681
+  },
+  {
+   "fingering": "d W \u00bd23|1--F",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": -8.172172566867118,
+   "re_below_db": -5.155142207090587
+  },
+  {
+   "fingering": "b W \u00bd23Eb|---Gs",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -87.11955681826552,
+   "re_below_db": -5.267642104319857
+  },
+  {
+   "fingering": "b W \u00bd23|---Gs",
+   "source": "WFG alt + flick b",
+   "mode": 3,
+   "cents": -88.24336877168571,
+   "re_below_db": -5.337146240025738
+  },
+  {
+   "fingering": "d W \u00bd23Eb|---Gs",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -83.1943350466703,
+   "re_below_db": -5.986564663931522
+  },
+  {
+   "fingering": "d W \u00bd23|---Gs",
+   "source": "WFG alt + flick d",
+   "mode": 3,
+   "cents": -84.43622279755478,
+   "re_below_db": -6.0767601562369675
+  },
+  {
+   "fingering": "a W \u00bd23Eb|---",
+   "source": "WFG alt + flick a",
+   "mode": 4,
+   "cents": 90.78668748722497,
+   "re_below_db": -6.2868702715233695
+  },
+  {
+   "fingering": "W \u00bd23Eb|---",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": 86.00650321397445,
+   "re_below_db": -7.374222265473999
+  },
+  {
+   "fingering": "W \u00bd23|1--F",
+   "source": "WFG alt",
+   "mode": 5,
+   "cents": 43.40312037034866,
+   "re_below_db": -10.921292258165378
+  },
+  {
+   "fingering": "a W \u00bd23|---",
+   "source": "WFG alt + flick a",
+   "mode": 4,
+   "cents": 17.70465464094786,
+   "re_below_db": -17.04723782615053
+  },
+  {
+   "fingering": "W \u00bd23|---",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": 16.876185140123802,
+   "re_below_db": -18.214454677878887
+  },
+  {
+   "fingering": "b W \u00bd23|---",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": 18.478619685217808,
+   "re_below_db": -18.348047414394145
+  },
+  {
+   "fingering": "d W \u00bd23|---",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 19.071920508624736,
+   "re_below_db": -20.12312632414657
+  }
+ ],
+ "G#4": [
+  {
+   "fingering": "b W \u00bd23|Bbt -23",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": -15.08401874648136,
+   "re_below_db": -3.9005057262428666
+  },
+  {
+   "fingering": "b W \u00bd23Eb|Bbt -23",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": -15.591146516840526,
+   "re_below_db": -3.903149731246884
+  },
+  {
+   "fingering": "a W \u00be23Eb|--3",
+   "source": "chart + flick a",
+   "mode": 4,
+   "cents": -36.19519836405884,
+   "re_below_db": -3.9567906122898306
+  },
+  {
+   "fingering": "a W \u00bd23Eb|Bbt -23",
+   "source": "WFG alt + flick a",
+   "mode": 4,
+   "cents": -36.502960132313966,
+   "re_below_db": -4.077338175538472
+  },
+  {
+   "fingering": "b W \u00bd23|--3",
+   "source": "WFG alt + flick b",
+   "mode": 5,
+   "cents": -7.083394082273104,
+   "re_below_db": -4.110375387628443
+  },
+  {
+   "fingering": "a W \u00bd23|Bbt -23",
+   "source": "WFG alt + flick a",
+   "mode": 4,
+   "cents": -35.81066050570174,
+   "re_below_db": -4.118760707431054
+  },
+  {
+   "fingering": "d W \u00bd23|Bbt -23",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 0.24291989169343886,
+   "re_below_db": -4.152669898671937
+  },
+  {
+   "fingering": "a W \u00bd23Eb|--3",
+   "source": "WFG alt + flick a",
+   "mode": 4,
+   "cents": -35.49012261185204,
+   "re_below_db": -4.180142549244832
+  },
+  {
+   "fingering": "d W \u00bd23Eb|Bbt -23",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": -0.015369049387470435,
+   "re_below_db": -4.186363756282133
+  },
+  {
+   "fingering": "b W \u00be23Eb|--3",
+   "source": "chart + flick b",
+   "mode": 4,
+   "cents": -16.156371392053344,
+   "re_below_db": -4.236176518833254
+  },
+  {
+   "fingering": "a W \u00bd23|--3",
+   "source": "WFG alt + flick a",
+   "mode": 5,
+   "cents": -27.802875435484033,
+   "re_below_db": -4.356027675307254
+  },
+  {
+   "fingering": "d W \u00bd23|--3",
+   "source": "WFG alt + flick d",
+   "mode": 5,
+   "cents": 8.96690412070155,
+   "re_below_db": -4.387994732467658
+  },
+  {
+   "fingering": "b W \u00bd23|Bbt ---F",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": 10.440695962084542,
+   "re_below_db": -4.399472261781759
+  },
+  {
+   "fingering": "b W \u00bd23Eb|--3",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": -15.866623804079085,
+   "re_below_db": -4.43284164989615
+  },
+  {
+   "fingering": "b W \u00bd23Eb|Bbt ---F",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": 10.934606872656046,
+   "re_below_db": -4.452702991653994
+  },
+  {
+   "fingering": "d W \u00bd23|Bbt ---F",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 26.934116625933868,
+   "re_below_db": -4.604800676506645
+  },
+  {
+   "fingering": "d W \u00bd23Eb|Bbt ---F",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 27.12424287863211,
+   "re_below_db": -4.619675463013828
+  },
+  {
+   "fingering": "d W \u00be23Eb|--3",
+   "source": "chart + flick d",
+   "mode": 4,
+   "cents": 13.62568291099496,
+   "re_below_db": -4.636032639140519
+  },
+  {
+   "fingering": "a W \u00bd23|Bbt ---F",
+   "source": "WFG alt + flick a",
+   "mode": 4,
+   "cents": -9.723656512077165,
+   "re_below_db": -4.731726818698579
+  },
+  {
+   "fingering": "a W \u00bd23Eb|Bbt ---F",
+   "source": "WFG alt + flick a",
+   "mode": 4,
+   "cents": -11.017372666543292,
+   "re_below_db": -4.756802615006478
+  },
+  {
+   "fingering": "d W \u00bd23Eb|--3",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 13.859127960159707,
+   "re_below_db": -4.8176146356693454
+  },
+  {
+   "fingering": "W \u00be23Eb|--3",
+   "source": "chart",
+   "mode": 4,
+   "cents": -46.3395494147302,
+   "re_below_db": -5.1135832709534
+  },
+  {
+   "fingering": "W \u00bd23Eb|--3",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": -45.29445698488291,
+   "re_below_db": -5.268102891634795
+  },
+  {
+   "fingering": "W \u00bd23Eb|Bbt -23",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": -45.88091283974314,
+   "re_below_db": -5.314393864727664
+  },
+  {
+   "fingering": "W \u00bd23|Bbt -23",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": -44.803052072749935,
+   "re_below_db": -5.394256133900386
+  },
+  {
+   "fingering": "W \u00bd23|--3",
+   "source": "WFG alt",
+   "mode": 5,
+   "cents": -35.79854187203871,
+   "re_below_db": -5.685772512677922
+  },
+  {
+   "fingering": "W \u00bd23Eb|Bbt ---F",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": -17.869303095292718,
+   "re_below_db": -5.986494459711831
+  },
+  {
+   "fingering": "W \u00bd23|Bbt ---F",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": -16.55152492270276,
+   "re_below_db": -6.006543070209441
+  }
+ ],
+ "A4": [
+  {
+   "fingering": "b a Ct 123Eb|--3",
+   "source": "chart + flick b",
+   "mode": 4,
+   "cents": 33.85268005941353,
+   "re_below_db": -3.7896070814453124
+  },
+  {
+   "fingering": "b a Ct 123|--3",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": 32.20765933280804,
+   "re_below_db": -3.894466455698067
+  },
+  {
+   "fingering": "b a Ct 123Eb|Bbt -23",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": 28.82907467942689,
+   "re_below_db": -4.859187446111171
+  },
+  {
+   "fingering": "a Ct 123Eb|--3",
+   "source": "chart",
+   "mode": 4,
+   "cents": -3.3850557716514915,
+   "re_below_db": -5.096667499724102
+  },
+  {
+   "fingering": "a Ct 123|--3",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": -3.8849271877195406,
+   "re_below_db": -5.132988581218734
+  },
+  {
+   "fingering": "d a Ct 123Eb|--3",
+   "source": "chart + flick d",
+   "mode": 4,
+   "cents": 44.972897229291284,
+   "re_below_db": -5.17766170570975
+  },
+  {
+   "fingering": "d a Ct 123|--3",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 42.5464037328701,
+   "re_below_db": -5.340496968677858
+  },
+  {
+   "fingering": "a Ct 123Eb|Bbt -23",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": -11.538349257727756,
+   "re_below_db": -5.769231549469469
+  },
+  {
+   "fingering": "d a Ct 123Eb|Bbt -23",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 41.03002062914516,
+   "re_below_db": -6.082966430554419
+  },
+  {
+   "fingering": "a Ct \u00bd23Eb|--3",
+   "source": "WFG alt",
+   "mode": 4,
+   "cents": -1.4218986268859644,
+   "re_below_db": -6.277501759469278
+  },
+  {
+   "fingering": "b a Ct \u00bd23Eb|--3",
+   "source": "WFG alt + flick b",
+   "mode": 4,
+   "cents": 35.772454849368046,
+   "re_below_db": -7.142281936697124
+  },
+  {
+   "fingering": "a Ct 123|---F",
+   "source": "WFG alt",
+   "mode": 5,
+   "cents": -71.68342634027405,
+   "re_below_db": -7.1668966193408234
+  },
+  {
+   "fingering": "b a Ct 123|---F",
+   "source": "WFG alt + flick b",
+   "mode": 5,
+   "cents": -52.17200190558322,
+   "re_below_db": -7.631567919518309
+  },
+  {
+   "fingering": "a Ct 123Eb|---F",
+   "source": "WFG alt",
+   "mode": 5,
+   "cents": -68.38858364318956,
+   "re_below_db": -7.69229293114411
+  },
+  {
+   "fingering": "b a Ct 123Eb|---F",
+   "source": "WFG alt + flick b",
+   "mode": 5,
+   "cents": -51.41952610357942,
+   "re_below_db": -7.72775901743672
+  },
+  {
+   "fingering": "d a Ct \u00bd23Eb|--3",
+   "source": "WFG alt + flick d",
+   "mode": 4,
+   "cents": 47.79142235155048,
+   "re_below_db": -7.855128092275919
+  },
+  {
+   "fingering": "d a Ct 123|---F",
+   "source": "WFG alt + flick d",
+   "mode": 5,
+   "cents": -49.68548372663481,
+   "re_below_db": -9.033631684871864
+  },
+  {
+   "fingering": "d a Ct 123Eb|---F",
+   "source": "WFG alt + flick d",
+   "mode": 5,
+   "cents": -49.06938560358074,
+   "re_below_db": -9.131764325633377
+  }
+ ],
+ "A#4": [
+  {
+   "fingering": "b Ct W 123Eb|-2-F",
+   "source": "WFG alt + flick b",
+   "mode": 6,
+   "cents": -84.31259651014771,
+   "re_below_db": -0.7481423371689554
+  },
+  {
+   "fingering": "b Ct W 123Eb|E -2-F",
+   "source": "WFG alt + flick b",
+   "mode": 6,
+   "cents": -123.4955744784267,
+   "re_below_db": -0.835026738652651
+  },
+  {
+   "fingering": "a Ct W 123Eb|E -2-F",
+   "source": "WFG alt + flick a",
+   "mode": 6,
+   "cents": -139.47978036326825,
+   "re_below_db": -0.8714251532501394
+  },
+  {
+   "fingering": "a Ct W 123Eb|-2-F",
+   "source": "WFG alt + flick a",
+   "mode": 6,
+   "cents": -95.30480870964088,
+   "re_below_db": -1.453697533705535
+  },
+  {
+   "fingering": "d Ct W 123Eb|E -2-F",
+   "source": "WFG alt + flick d",
+   "mode": 6,
+   "cents": -106.35385816016245,
+   "re_below_db": -1.6536908657706673
+  },
+  {
+   "fingering": "a Ct W 123Eb|E 12-F",
+   "source": "WFG alt + flick a",
+   "mode": 6,
+   "cents": -142.67121502946415,
+   "re_below_db": -1.7251038109006491
+  },
+  {
+   "fingering": "d Ct W 123Eb|-2-F",
+   "source": "WFG alt + flick d",
+   "mode": 6,
+   "cents": -69.52566216619313,
+   "re_below_db": -1.762151415939094
+  },
+  {
+   "fingering": "b Ct W 123Eb|E 12-F",
+   "source": "WFG alt + flick b",
+   "mode": 6,
+   "cents": -127.96927658609968,
+   "re_below_db": -2.3932182441797907
+  },
+  {
+   "fingering": "Ct W 123Eb|E 12-F",
+   "source": "WFG alt",
+   "mode": 6,
+   "cents": -144.71983054190517,
+   "re_below_db": -2.679110928629173
+  },
+  {
+   "fingering": "Ct W 123Eb|E -2-F",
+   "source": "WFG alt",
+   "mode": 6,
+   "cents": -141.53544827848256,
+   "re_below_db": -3.122702446715473
+  },
+  {
+   "fingering": "d Ct W 123Eb|E 12-F",
+   "source": "WFG alt + flick d",
+   "mode": 6,
+   "cents": -112.42711702536549,
+   "re_below_db": -3.1782144368111584
+  },
+  {
+   "fingering": "Ct W 123Eb|-2-F",
+   "source": "WFG alt",
+   "mode": 6,
+   "cents": -95.93998285575758,
+   "re_below_db": -3.4010221590989924
+  },
+  {
+   "fingering": "a Ct 123Eb|12-F",
+   "source": "chart",
+   "mode": 6,
+   "cents": -25.493628604960758,
+   "re_below_db": -6.357464010468567
+  },
+  {
+   "fingering": "a Ct 123|12-F",
+   "source": "WFG alt",
+   "mode": 6,
+   "cents": -28.068664196976005,
+   "re_below_db": -6.451537895956223
+  },
+  {
+   "fingering": "b a Ct 123Eb|12-F",
+   "source": "chart + flick b",
+   "mode": 6,
+   "cents": -2.8714428261970295,
+   "re_below_db": -6.882828212802815
+  },
+  {
+   "fingering": "b a Ct 123|12-F",
+   "source": "WFG alt + flick b",
+   "mode": 6,
+   "cents": -5.665026876509528,
+   "re_below_db": -6.976848910881194
+  },
+  {
+   "fingering": "d a Ct 123Eb|12-F",
+   "source": "chart + flick d",
+   "mode": 6,
+   "cents": 10.455568902674218,
+   "re_below_db": -7.405732192830509
+  },
+  {
+   "fingering": "d a Ct 123|12-F",
+   "source": "WFG alt + flick d",
+   "mode": 6,
+   "cents": 7.189972483405058,
+   "re_below_db": -7.52535216551591
+  },
+  {
+   "fingering": "a Ct \u00bd23Eb|12-F",
+   "source": "WFG alt",
+   "mode": 6,
+   "cents": -6.81529490500603,
+   "re_below_db": -7.749216782352266
+  },
+  {
+   "fingering": "b a Ct \u00bd23Eb|12-F",
+   "source": "WFG alt + flick b",
+   "mode": 6,
+   "cents": 7.9062540631739635,
+   "re_below_db": -7.902083844321003
+  },
+  {
+   "fingering": "d a Ct \u00bd23Eb|12-F",
+   "source": "WFG alt + flick d",
+   "mode": 6,
+   "cents": 18.259110435279624,
+   "re_below_db": -8.339803260233365
+  }
+ ],
+ "B4": [
+  {
+   "fingering": "d b 12-Eb|Bbt 1--F",
+   "source": "WFG alt + flick d",
+   "mode": 5,
+   "cents": 139.3406474646771,
+   "re_below_db": -5.195617369468174
+  },
+  {
+   "fingering": "a b 12-Eb|Bbt 1--F",
+   "source": "WFG alt + flick a",
+   "mode": 5,
+   "cents": 146.85072468364706,
+   "re_below_db": -6.376486373421431
+  },
+  {
+   "fingering": "b 12-Eb|Bbt 1--F",
+   "source": "WFG alt",
+   "mode": 5,
+   "cents": 137.52448527139734,
+   "re_below_db": -6.517175035067596
+  },
+  {
+   "fingering": "a b 12-Eb|Bbt 12-F",
+   "source": "chart + flick a",
+   "mode": 5,
+   "cents": 70.23275440649044,
+   "re_below_db": -6.813648508654295
+  },
+  {
+   "fingering": "d b 12-Eb|Bbt 12-F",
+   "source": "chart + flick d",
+   "mode": 5,
+   "cents": 74.06324159233465,
+   "re_below_db": -7.29743306575274
+  },
+  {
+   "fingering": "b 12-Eb|Bbt 12-F",
+   "source": "chart",
+   "mode": 5,
+   "cents": 66.34422985397754,
+   "re_below_db": -7.3962859899746025
+  }
+ ],
+ "C5": [
+  {
+   "fingering": "b 1--Eb|Bbt 12-F",
+   "source": "chart",
+   "mode": 5,
+   "cents": -3.1223094635710513,
+   "re_below_db": -3.8950243890193406
+  },
+  {
+   "fingering": "d b 1--Eb|Bbt 12-F",
+   "source": "chart + flick d",
+   "mode": 5,
+   "cents": 3.0159829236647138,
+   "re_below_db": -4.916264878500792
+  },
+  {
+   "fingering": "b 1--Eb|Bbt 1--F",
+   "source": "WFG alt",
+   "mode": 5,
+   "cents": 52.199610451545595,
+   "re_below_db": -5.492793371223153
+  },
+  {
+   "fingering": "a b 1--Eb|Bbt 12-F",
+   "source": "chart + flick a",
+   "mode": 5,
+   "cents": 2.8647438413573623,
+   "re_below_db": -5.526904493841025
+  },
+  {
+   "fingering": "d b 1--Eb|Bbt 1--F",
+   "source": "WFG alt + flick d",
+   "mode": 5,
+   "cents": 53.91976587593293,
+   "re_below_db": -6.558513175440592
+  },
+  {
+   "fingering": "a b 1--Eb|Bbt 1--F",
+   "source": "WFG alt + flick a",
+   "mode": 5,
+   "cents": 62.769064542664985,
+   "re_below_db": -7.3249503910249825
+  }
+ ],
+ "C#5": [
+  {
+   "fingering": "d 1-3Eb|E 1-3",
+   "source": "WFG alt",
+   "mode": 7,
+   "cents": -36.970411726018796,
+   "re_below_db": -3.7056059342715204
+  },
+  {
+   "fingering": "d 1-3Eb|E 1-3Gs",
+   "source": "WFG alt",
+   "mode": 7,
+   "cents": -13.03245527798164,
+   "re_below_db": -4.192468992800227
+  },
+  {
+   "fingering": "d 1-3Eb|1-3",
+   "source": "WFG alt",
+   "mode": 6,
+   "cents": -22.431807925369366,
+   "re_below_db": -4.339291947478877
+  },
+  {
+   "fingering": "d 1-3Eb|1-3Gs",
+   "source": "WFG alt",
+   "mode": 6,
+   "cents": -7.848097846463379,
+   "re_below_db": -4.495409604075531
+  },
+  {
+   "fingering": "b d 1-3Eb|E 1-3",
+   "source": "WFG alt + flick b",
+   "mode": 7,
+   "cents": -35.62602666527752,
+   "re_below_db": -5.318031921590064
+  },
+  {
+   "fingering": "a d 1-3Eb|E 1-3",
+   "source": "WFG alt + flick a",
+   "mode": 7,
+   "cents": -26.06815394983281,
+   "re_below_db": -5.8319637294550555
+  },
+  {
+   "fingering": "b d 1-3Eb|E 1-3Gs",
+   "source": "WFG alt + flick b",
+   "mode": 7,
+   "cents": -10.470412427682902,
+   "re_below_db": -5.84892991639265
+  },
+  {
+   "fingering": "d b 1-3Eb|1-3",
+   "source": "chart",
+   "mode": 6,
+   "cents": -20.493367346606373,
+   "re_below_db": -6.026118119182775
+  },
+  {
+   "fingering": "b d 1-3Eb|1-3",
+   "source": "WFG alt + flick b",
+   "mode": 6,
+   "cents": -20.493367346606373,
+   "re_below_db": -6.026118119182775
+  },
+  {
+   "fingering": "b d 1-3Eb|1-3Gs",
+   "source": "WFG alt + flick b",
+   "mode": 6,
+   "cents": -5.065804031235888,
+   "re_below_db": -6.18164330648605
+  },
+  {
+   "fingering": "a d 1-3Eb|E 1-3Gs",
+   "source": "WFG alt + flick a",
+   "mode": 7,
+   "cents": 0.696734769252197,
+   "re_below_db": -6.276102728407177
+  },
+  {
+   "fingering": "a d 1-3Eb|1-3",
+   "source": "WFG alt + flick a",
+   "mode": 6,
+   "cents": -11.443746420206072,
+   "re_below_db": -6.564120801489692
+  },
+  {
+   "fingering": "a d 1-3Eb|1-3Gs",
+   "source": "WFG alt + flick a",
+   "mode": 6,
+   "cents": 5.387281398638923,
+   "re_below_db": -6.651258875392716
+  },
+  {
+   "fingering": "a d b 1-3Eb|1-3",
+   "source": "chart + flick a",
+   "mode": 6,
+   "cents": -9.125687623391508,
+   "re_below_db": -8.071053804775737
+  }
+ ],
+ "D5": [
+  {
+   "fingering": "--3Eb|--3F",
+   "source": "WFG alt",
+   "mode": 7,
+   "cents": -19.793794266048053,
+   "re_below_db": -6.711604156293907
+  },
+  {
+   "fingering": "d -23Eb|Bbt --3Gs",
+   "source": "WFG alt",
+   "mode": 5,
+   "cents": -9.10395343940773,
+   "re_below_db": -7.785362646940165
+  },
+  {
+   "fingering": "d -\u00bd3Eb|Bbt --3Gs",
+   "source": "WFG alt",
+   "mode": 5,
+   "cents": -6.103605593953043,
+   "re_below_db": -7.985100821159978
+  },
+  {
+   "fingering": "d --3Eb|--3Gs",
+   "source": "WFG alt",
+   "mode": 6,
+   "cents": -3.8408082007830635,
+   "re_below_db": -8.08845005061989
+  },
+  {
+   "fingering": "b -23Eb|Bbt --3Gs",
+   "source": "WFG alt",
+   "mode": 5,
+   "cents": 0.34569495316208343,
+   "re_below_db": -8.179159179243847
+  },
+  {
+   "fingering": "d --3Eb|--3F",
+   "source": "WFG alt + flick d",
+   "mode": 6,
+   "cents": -17.830361605436998,
+   "re_below_db": -8.893597852080005
+  },
+  {
+   "fingering": "a --3Eb|--3F",
+   "source": "WFG alt + flick a",
+   "mode": 7,
+   "cents": -1.0278805362334429,
+   "re_below_db": -9.070307960037757
+  },
+  {
+   "fingering": "b --3Eb|--3F",
+   "source": "WFG alt + flick b",
+   "mode": 6,
+   "cents": -10.735148906603953,
+   "re_below_db": -9.282548485441968
+  },
+  {
+   "fingering": "b d -23Eb|Bbt --3Gs",
+   "source": "WFG alt + flick b",
+   "mode": 5,
+   "cents": 3.555181293772877,
+   "re_below_db": -9.625358909678392
+  },
+  {
+   "fingering": "d b -23Eb|Bbt --3Gs",
+   "source": "WFG alt + flick d",
+   "mode": 5,
+   "cents": 3.555181293772877,
+   "re_below_db": -9.625358909678392
+  },
+  {
+   "fingering": "a d -23Eb|Bbt --3Gs",
+   "source": "WFG alt + flick a",
+   "mode": 5,
+   "cents": 16.498741797092194,
+   "re_below_db": -9.67006156035804
+  },
+  {
+   "fingering": "b d -\u00bd3Eb|Bbt --3Gs",
+   "source": "WFG alt + flick b",
+   "mode": 5,
+   "cents": 7.6460169876682516,
+   "re_below_db": -9.6740603434267
+  },
+  {
+   "fingering": "a d -\u00bd3Eb|Bbt --3Gs",
+   "source": "WFG alt + flick a",
+   "mode": 5,
+   "cents": 21.296236125239226,
+   "re_below_db": -9.713752736323363
+  },
+  {
+   "fingering": "a d --3Eb|--3Gs",
+   "source": "WFG alt + flick a",
+   "mode": 6,
+   "cents": 22.849067630703615,
+   "re_below_db": -9.733743475998862
+  },
+  {
+   "fingering": "b d --3Eb|--3Gs",
+   "source": "WFG alt + flick b",
+   "mode": 6,
+   "cents": 9.553433711689086,
+   "re_below_db": -9.77129759613185
+  },
+  {
+   "fingering": "a b -23Eb|Bbt --3Gs",
+   "source": "WFG alt + flick a",
+   "mode": 5,
+   "cents": 25.54986662197773,
+   "re_below_db": -10.100122940981551
+  },
+  {
+   "fingering": "d -\u00bd3Eb|Bbt --3F",
+   "source": "chart",
+   "mode": 7,
+   "cents": 47.246906944713174,
+   "re_below_db": -11.425507558371697
+  },
+  {
+   "fingering": "b d -\u00bd3Eb|Bbt --3F",
+   "source": "chart + flick b",
+   "mode": 6,
+   "cents": 56.48011584804294,
+   "re_below_db": -13.030368403883683
+  },
+  {
+   "fingering": "a d -\u00bd3Eb|Bbt --3F",
+   "source": "chart + flick a",
+   "mode": 5,
+   "cents": -54.411735370966866,
+   "re_below_db": -13.871349144044402
+  }
+ ]
+}

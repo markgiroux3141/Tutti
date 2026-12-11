@@ -1,0 +1,43 @@
+note | played c | bar | robust (x0.95 / x1.05) | mf c | replica c (bar) | Grothe c | fingering | embouchure
+A#1  |    +8 | pass     | NO   -  /  +11 |   -   |    -8 (pass) |   +12 | Bb B C D 123|E 123F  | lips ff press -150 um breath 2.40 kPa
+B1   |    -1 | pass     | yes            |   +14 |    +4 (pass) |    +3 | B C D 123|E 123F     | lips ff press +0 um breath 2.44 kPa
+C2   |    -3 | pass     | NO   -  /   +2 |   -   |    +9 (pass) |   +14 | C D 123|E 123F       | lips ff press +203 um breath 2.48 kPa
+C#2  |    -2 | pass     | yes            |    -7 |   -11 (pass) |    +9 | C D Cs 123|E 123F    | lips ff press +116 um breath 2.51 kPa
+D2   |    -8 | pass     | NO   -34/  +23 |   +42 |   -49 (off) |   +33 | D 123|E 123F         | lips ff press +16 um breath 2.55 kPa
+D#2  |    +1 | pass     | yes            |    -5 |   -13 (pass) |   +22 | D Eb 123|E 123F      | lips mf press -92 um breath 2.62 kPa
+E2   |    +1 | pass     | yes            |   +20 |   -15 (pass) |   +22 | W 123|E 123F         | lips ff press +62 um breath 2.68 kPa
+F2   |    +0 | pass     | yes            |    +2 |   -14 (pass) |   +13 | W 123|123F           | lips ff press +68 um breath 2.75 kPa
+F#2  |    +2 | pass     | yes            |   +11 |   -22 (close) |    +3 | W 123|Fs 123F        | lips ff press +194 um breath 2.85 kPa
+G2   |    +1 | pass     | yes            |   -   |   -66 (off) |    +4 | W 123|123            | lips ff press -321 um breath 2.96 kPa
+G#2  |    +2 | pass     | yes            |    +2 |   -   (no note) |    -4 | W 123|123Gs          | lips mf press -69 um breath 3.07 kPa
+A2   |   -16 | pass     | NO   -19/  -14 |   -38 |   -   (no note) |    +1 | W 123|12-            | lips mf press +143 um breath 3.18 kPa
+A#2  |   -19 | pass     | NO   -28/  -   |   -   |   -69 (off) |    +9 | W 123|Bbt 12-        | lips ff press -150 um breath 3.29 kPa
+B2   |    -0 | pass     | NO   -10/   +8 |   +58 |   +16 (pass) |    +0 | W 123|1--            | lips ff press -23 um breath 3.32 kPa
+C3   |   +21 | close    | NO   -80/  +26 |   -   |    -6 (pass) |    +8 | W 123|---            | lips mf press -244 um breath 2.89 kPa
+C#3  |    +2 | pass     | yes            |   +16 |   -44 (off) |    +4 | D Ct W 123|---       | lips ff press +0 um breath 3.40 kPa
+D3   |    -2 | pass     | yes            |    -6 |   -67 (off) |    +3 | W 12-|---            | lips mf press -120 um breath 3.43 kPa
+D#3  |   -11 | pass     | yes            |   -80 |   -58 (off) |   +14 | W 1-3|---            | lips ff press +500 um breath 3.50 kPa
+E3   |   -11 | pass     | yes            |   -47 |   -53 (off) |    +5 | W 1--|---            | lips mf press +115 um breath 3.56 kPa
+F3   |   +14 | pass     | NO   -14/  +28 |   +67 |   -61 (off) |   +11 | W ---|---            | lips mf press -235 um breath 3.63 kPa
+F#3  |    +3 | pass     | yes            |   +22 |   -72 (off) |   +23 | W ¼23|Fs 123F        | lips ff press +0 um breath 3.93 kPa
+G3   |    +3 | pass     | yes            |   +45 |   -56 (off) |    +7 | W ½23Eb|123          | lips ff press +0 um breath 4.24 kPa
+G#3  |    +1 | pass     | yes            |    -3 |    -8 (pass) |    +1 | W ¾23|123Gs          | lips ff press +99 um breath 4.54 kPa
+A3   |   -20 | close    | NO   -23/  -   |   -   |   -   (no note) |    +1 | 123|12-              | lips mf press -150 um breath 5.50 kPa
+A#3  |    -7 | pass     | yes            |   -22 |   -87 (off) |   -11 | 123|Bbt 12-          | lips mf press -100 um breath 5.15 kPa
+B3   |    -3 | pass     | NO   -17/  +12 |   -56 |   -38 (off) |   -14 | 123|1--              | lips mf press -36 um breath 5.34 kPa
+C4   |    -5 | pass     | yes            |   -28 |   -67 (off) |    -5 | 123|---              | lips mf press -105 um breath 5.54 kPa
+C#4  |   -16 | pass     | yes            |   -61 |   -74 (off) |    -5 | D Ct 123|---         | lips ff press +325 um breath 6.59 kPa
+D4   |   -49 | off      | yes            |   -41 |  -121 (off) |   -22 | b 12-|---            | lips ff press +163 um breath 5.93 kPa
+D#4  |    -3 | pass     | yes            |   -10 |   -73 (off) |   -17 | 12-|123              | lips mf press -95 um breath 5.97 kPa
+E4   |   -75 | off      | yes            |   -41 |  -126 (off) |   -17 | 1-3Eb|123            | lips ff press +150 um breath 6.90 kPa
+F4   |   -47 | off      | NO   -49/  -   |   -48 |   -   (no note) |   -14 | 1--|12-              | lips ff press +150 um breath 6.94 kPa
+F#4  |   -52 | off      | NO   -61/  -84 |   +41 |   -   (no note) |    +2 | ---Eb|Gs 12-         | lips ff press -300 um breath 6.81 kPa
+G4   |   -   | no note  | -              |   -   |   -   (no note) |   -12 | W ½23Eb|1--F         | -
+G#4  |    -4 | pass     | yes            |   -   |   -50 (off) |   -20 | W ¾23Eb|--3          | lips mf press -57 um breath 5.71 kPa
+A4   |   -   | no note  | -              |   -   |   -   (no note) |    -9 | a Ct 123Eb|--3       | -
+A#4  |   -74 | off      | NO   -76/  -   |   -   |   -   (no note) |   -18 | a Ct 123Eb|12-F      | lips mf press -300 um breath 7.26 kPa
+B4   |   -73 | off      | NO   -90/  -   |  -143 |   -   (no note) |    +4 | b 12-Eb|Bbt 12-F     | lips ff press +500 um breath 6.08 kPa
+C5   |   +35 | close    | NO   -  /  -   |   -   |   -20 (close) |    +8 | b 1--Eb|Bbt 12-F     | lips mf press +150 um breath 6.02 kPa
+C#5  |   -   | no note  | -              |   -   |   -   (no note) |    +7 | d b 1-3Eb|1-3        | -
+D5   |   -   | no note  | -              |   -   |   -   (no note) |    +2 | d -½3Eb|Bbt --3F     | -
+pass 28 / close 3 of 41; robust 22; rms over the whole notes 27.3 c

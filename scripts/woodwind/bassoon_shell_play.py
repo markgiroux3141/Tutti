@@ -65,6 +65,9 @@ CACHE = ROOT / "cache/woodwind/shell_reed"
 X_LIP_M = br.GROTHE_LIP_POS_MM * 1e-3
 _DEEP: dict = {"reed": None}
 CACHE_BUILDS = True
+# The reed's steps per tube step (ShellReed.substeps; ``var["dt_sub"]`` overrides): 2 since
+# 2026-12-09, the user's call. At 1 the contact is unresolved and crackles (LEDGER B-169).
+DT_SUB = 2
 
 
 def _patched():
@@ -257,8 +260,10 @@ def build(
     force_n: float, seal: bool, grid=(27, 15), k_lip: float = 1e8, var: dict | None = None
 ) -> ShellReed:
     var = var or {}
+    sub = int(var.get("dt_sub", DT_SUB))
+    head = [round(force_n, 4), seal, list(grid), k_lip, sorted(var.items()), sub]
     key = hashlib.sha256(
-        json.dumps([round(force_n, 4), seal, list(grid), k_lip, sorted(var.items())]).encode()
+        json.dumps(head).encode()
         + (ROOT / "tutti/woodwind/depth/shell_reed.py").read_bytes()
         + (ROOT / "tutti/woodwind/depth/reed_shell.py").read_bytes()
         + (OUT / "rig2.json").read_bytes()
@@ -289,7 +294,8 @@ def build(
     if var.get("body_mkc"):  # a lip body by numbers: mass g, damping N s/m, compliance um/N
         m_g, c_ns, comp = var["body_mkc"]
         body = (m_g * 1e-3, 1e6 / comp, c_ns)
-    sr = ShellReed(pair, lips, 1.0 / FS_SIM, eta=var.get("eta", 1 / br.GROTHE_QR), seal=seal,
+    sr = ShellReed(pair, lips, 1.0 / FS_SIM, substeps=int(var.get("dt_sub", DT_SUB)),
+                   eta=var.get("eta", 1 / br.GROTHE_QR), seal=seal,
                    band_contact=bool(var.get("band", False)), lip_body=body,
                    k_contact_n_m=var.get("k_contact", 1e5),
                    quasi_static_hz=var.get("qs_hz"),

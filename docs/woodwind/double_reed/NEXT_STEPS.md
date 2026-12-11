@@ -4,6 +4,62 @@ Written 2026-12-09 from the whole record ([LEDGER](LEDGER.md), [FAMILIES](FAMILI
 the user's request: "what should our next steps be?" It is a recommendation, not a decision. The user picks.
 The reasoning is laid out so a later session can disagree with it.
 
+**The user's detour, 2026-12-09:** the reed work pauses while the bassoon is tuned at ff (tone out of scope) on
+the deep reed with the closed chimneys, the version the user heard and chose (B-162): [BASSOON_TUNING_HANDOFF.md](../BASSOON_TUNING_HANDOFF.md). The
+reed work resumes on the tuned instrument from [BASSOON_SOURCE_EDGE_HANDOFF.md](../BASSOON_SOURCE_EDGE_HANDOFF.md)
+once the user has found papers. **The tuning is done to C#4 (B-163 to B-167):** B♭1-C#4 27 / 28 pass at ff, D4-D5 open,
+behind `main_bassoon(tuned=True)` until the user's ear; the reed work's next step is that handoff. **The crackle
+was numerical (B-169), fixed by the reed's substeps**; on the fixed reed the tuning holds B♭1-C#4 26 / 28 pass, 2
+close (B-170). Every deep-reed result before B-169 carries the crackle; the pp re-checked on the substepped reed is
+unchanged (B-171: pp re ff -6.5 dB, the onset inverse), so the pp's open items stand as written.
+
+## 2026-12-10, end of session: where to pick up (the user paused to think)
+
+**The user's order** (2026-12-10): "try and hunt down a solution to this top end noise, now that we know this is
+the problem, and after that see if we can find a way to make all of our notes behave well (including their
+attacks). If we really can't find a solution a top rolloff could work as a hack until we do find a problem, but
+it would be good to pin this down to a real physics source."
+
+**What the top is now** (B-186 to B-191; the frame below, "two problems", predates it):
+- one slope rising from ~1.4 kHz, worst above 4 kHz;
+- +10..+42 dB over TinySOL on every note and dynamic;
+- harmonic at ff (the jet's area edge, B-183);
+- at the seal's pp, the leak's crackle on top.
+
+The formants and vowel match by ear (B-191). The players' single microphones are not the cause (B-190).
+
+**Spent on it, all negative:**
+
+| family | rows |
+|---|---|
+| the contact and the shell | soft contact, finer mesh, a lopsided or twisted pair (B-183 to B-187) |
+| the slit's flow | viscous drag (B-192) |
+| the reed's motion | shut time and closings (B-193) |
+| the tube | the measured wall loss (B-194); earlier the chimneys and the holes' jet loss (B-155 to B-159) |
+
+**Why the cheap probes are spent.** The reed's opening matches the only measured one (Ishibashi 1985) wherever
+he measured it: the closing and reopening speeds, and the spectrum to ~4 kHz on E2. No source measures a
+bassoon above ~4 kHz inside the instrument, and our path (mouthpiece to radiated) is checked only to 1.4 kHz
+(B-026). The excess sits exactly in the unmeasured range.
+
+**Proposed, not chosen (the user's call):**
+1. **A `docs/fable/` handoff** with a paste-ready prompt. The question: what physically limits a real reed's
+   pulse, or the tube's radiation, above 4 kHz? Suspects not yet tried:
+   - the jet's own formation (a free jet needs time and distance to form; our flow law is quasi-static);
+   - the reed's ~25 mm internal channel as a waveguide (today a lumped volume, a low-frequency
+     approximation);
+   - the 1D tube's limit (higher modes in the bocal and the wide bore, which make the radiation
+     non-planar);
+   - the side lead from B-193: the 2-4 kHz excess at ff rising with the share of the period shut (C3 / D3).
+2. **The user's fallback:** a gentle roll-off above ~4 kHz, labelled as a hack and off by default, for
+   listening only. It lets the second goal start: every note and its attack behaving. That work is separate
+   from the top and open now:
+   - C3, D3 and G2's poor pp (attack spike, crackle, B-188);
+   - octave and twelfth jumps;
+   - the tuning's D4-D5 (B-170).
+
+The recommendation given: do both, the handoff first, then the roll-off for listening and the notes' behaviour.
+
 ## The read: two problems, scored as one
 
 1. **The tone: the fizz above 1.4 kHz.**
@@ -58,6 +114,32 @@ This is the test that splits "the reed makes the fizz" from "the tube / radiatio
   Grothe & Kob 2019's directivity, which was so far used only at F3 to 2.1 kHz (B-030).
 - **(d) Only with the user:** hear the closed chimneys again, **on the deep reed at ff**. The 2026-12-06
   rejection ("no chim is better for sure") was on the lumped reed at mf, before the fizz was found.
+
+**Done 2026-12-09 (a)-(c), on branch `bassoon-passive` (B-150 to B-154,
+[passive/README.md](../../../reports/woodwind/bassoon/passive/README.md)); (d) waits for the user.**
+- **The decision rule's answer: no.** No variant brings any note within ~3 dB at 1.4-4 kHz (D3 chim_wall
+  +10.3 / +7.2). Runs 3-4 were not re-scored.
+- **By (a)'s split, D3's excess appears between the mouthpiece and the room.** None of the four variants acts
+  at 1.4-2 kHz.
+- **(c) found the listener:** our one abeam point on an unfolded line swings multi-opening notes by up to
+  ±10 dB per band. In sound power the fizz is on every note.
+- **(b): no reference past ~1.5 kHz exists in our sources.** The players fall 4-30 dB above ~1.4 kHz on every
+  note, and our mouthpiece doesn't: a common part that looks like the source.
+- **The user's calls:**
+  1. Ask Grothe for a bassoonist's mouthpiece spectrum above 1.4 kHz: he recorded one with the room sound
+     (2019, DAGA 2021). It splits source from path directly.
+  2. Score bands by the sound power, not one abeam point. This changes every spectral score: the practising
+     player's ear and the walk's.
+  3. (d) the closed chimneys heard on the deep reed at ff. Optionally first measured closed loop: B-151 was
+     open loop.
+  4. The cheap checks after step 1 (A9 nonlinear losses, step 3's `lip_loss` 3 lag), not run.
+
+**Done overnight 2026-12-09 (B-155 to B-160, passive/README.md section 5):** call 3's measurement (the variants
+closed loop, 23 notes: the chimneys -5.5 dB at 2-4 kHz only, the wall nothing; still no), A9 at ff (the holes'
+jet loss exists and isn't the lever), the implied source (the players need our mouthpiece to 1.4 kHz and 8-11 dB
+less above), the deep reed made reproducible (B-157), and Ishibashi's measured source (B-161: not darker than
+ours above 1.4 kHz, so a human source or the path). Calls 1, 2 and 3's ear stand; the next session's handoff:
+[BASSOON_SOURCE_EDGE_HANDOFF.md](../BASSOON_SOURCE_EDGE_HANDOFF.md).
 
 **Decision rule:** if the passive corrections bring our ff within ~3 dB of the players at 1.4-4 kHz, re-score
 runs 3-4's held pp states with the corrected transfer. The C3-D3 states already reach H0's level and fail only

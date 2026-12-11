@@ -41,3 +41,33 @@ The real viscosity (`film_mu1`): the reed stops shutting (open_min 0.04-0.11) bu
 and the low notes stay +11..+18 dB too bright. Exaggerated (x10-1000) the shell's film is numerically
 unstable (NaN, swings of 38-4947 pm: `film/onset_film_mu*.txt`); the sweep was stopped. Not pursued: a
 static change (../hb/README.md section 2).
+
+**The squeeze's lag, read without playing (2026-12-09, LEDGER B-172; `scripts/woodwind/bassoon_film_response.py`,
+`film/film_response.json`).** The film's squeeze is a damper between the blades, and the onset needs a lag at
+2 f1 (hb section 8: 24-27 deg starts C3-D3 first). The slit's small-signal response with the squeeze's damping
+matrix at the pp lip, at rest and at the blades' shape under 1.2 kPa (contacts free: an upper bound), lag at 2 f1
+in degrees:
+
+| | E2 | G2 | C3 | D3 |
+|---|---|---|---|---|
+| bare reed | 1.2 | 1.3 | 1.6 | 1.9 |
+| H4's loss x 4 (B-108: the onset still jumps) | 4.7 | 5.0 | 6.4 | 7.6 |
+| film x1 (air), under the breath | 1.2 | 1.3 | 2.0 | 2.1 |
+| film x100 (a wet slit, ~saliva), under the breath | 2.4 | 3.7 | 7.3 | 6.3 |
+| film x1000, at rest / under the breath | 5.7 / 12.6 | 9.0 / 22.7 | 19.4 / 41.1 | 15.0 / 35.1 |
+
+At air's viscosity and at a saliva-filled gap's (x50-170, provisional) the squeeze lags no more than H4's loss x 4,
+which didn't turn the onset. Only at ~x1000 (~18 mPa s, several times saliva's) and near closure does it reach the
+onset's lag, with the gain at 2 f1 falling to 0.72-0.91. **The film can't give the onset at a physical
+viscosity**, so a stable solver isn't needed for that question. Why the x10-1000 plays fail
+(`film_flow`, 2026-12-09): squeezed air is routed through shut segments as 1 um channels (x100: 1.5e10 Pa on the
+first step, where the rails' strips touch at rest), and the reed's pressure from 40 unchecked Newton steps stops
+converging (A#1 x10: 24 kPa inside a 1.4 kPa breath by step 14 000, NaN by 16 934).
+
+**The magic squeeze played (2026-12-09, LEDGER B-173; `scripts/woodwind/bassoon_squeeze_probe.py`,
+`film/squeeze_probe.json`).** A pure squeeze (Reynolds per strip, shut strips sealed, no flow Newton) at x1000 on
+the onset rig, A#1 / E2 / G2 / C3 / D3, 0.8-3 kPa, then 0.05 kPa steps across each threshold; x1 reproduces
+B-171. The onset is still a jump (the smallest state C3 at 1.1 kPa, pr/pm 0.61, -33.6 dB, the reed never
+shutting) and the range is 1-8 dB (TinySOL 17.3): the lag alone doesn't make the deep reed's onset direct. But the
+source is 5-9 dB darker above 1 kHz and 10-13 dB above 2 kHz (re the note's total), about what the players need
+above 1.4 kHz (B-155-B-161). Magic, unheard.

@@ -210,13 +210,46 @@ built there and imported; the instruments are maintained only here.
   target (pp -11..-17 dB re ff, 1-1.4 kHz +10..+17 pp -> ff, pp as dark as TinySOL's). H1-H4 negative
   (2026-12-08): the hysteresis, a breath / lip loop (latency x growth 1-20 e-folds), a vocal tract
   (`bassoon_human_loop.Tract`, Chen 2011's magnitudes), the reed's loss x 4, cane, Ewell's single reeds:
-  the onset stays inverse everywhere. H5 not started (nothing holds the pp); the untried sourced lever
-  is the slit's viscous film at pp openings (the deep-reed plan's idea 2): the user's call.
+  the onset stays inverse everywhere. H5 not started (nothing holds the pp); the slit's viscous film was
+  tried too (B-113: at real viscosity the onset still jumps; B-172: no lag below ~x1000 air's; B-173: a magic
+  x1000 squeeze played keeps the onset inverse but darkens the source 10-13 dB above 2 kHz, unheard).
+  Combinations (2026-12-09/10, B-174-B-177): no vocal tract reorders the thresholds; test tubes with the
+  note's peak first, a strong amplitude governor at the openings, a passive absorber bank at 2-6 f1 (holds
+  the note, but strips the mids): the onset still jumps every time. Bisected to ~10 Pa (B-178, 2026-12-10) the
+  onset is direct where the octave's peak sits >= 7 dB under the note's (test tubes) and jumps from -4 dB up;
+  no bassoon geometry gets there (B-179, the bend included), players play pp in tune (B-180). The pp's tone
+  (B-181-B-185): a leaky seal holds the pp's note and level but not its tone; the top is the jet's area edge
+  (a low-pass of the area removes most of it, as a lag that detunes); the pumped flow cancels part of it;
+  contact softness, a 27 x 31 mesh and a lopsided blade don't round the edge. A real oboe reed's frames
+  (X-204) open twisted and lopsided. A twisted pair (`reed_shell.unequal_pair`, B-187) cancels in the slit. The excess vs TinySOL is
+  mostly 4-24 kHz (B-186; band files in reports/woodwind/bassoon/soft_seal/listen/bands/ await the ear).
+  Open (OPEN A11): what rounds the edge without a lag. The top's hunt (2026-12-10, B-188-B-194, the user's
+  order: the top's physical source first, then every note and attack behaving, a roll-off only as a hack): one
+  slope from ~1.4 kHz, worst above 4 kHz (+10..+42 dB over TinySOL); the vowel right by ear ("oooo" / "ahhhh");
+  a human's sound power as dark as the front microphones; not the slit's viscous drag, the shut time or the
+  measured wall loss. Paused for the user: double_reed/NEXT_STEPS.md "2026-12-10" (a fable handoff on what
+  limits the top above 4 kHz, a labelled roll-off).
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
-  Merged to main 2026-12-09 (the `bassoon` branch). The full range Bb1-D5 is built (A3 up flat).
+  Merged to main 2026-12-09 (the `bassoon` branch; `bassoon-passive` and `bassoon-tuning` on 2026-12-10).
+  The full range Bb1-D5 is built (A3 up flat).
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above
-  1.4 kHz is note-specific: D3 is +11..+21 dB over the players with every reed build. Next:
-  docs/woodwind/BASSOON_PASSIVE_PATH_HANDOFF.md (is the fizz the reed's or the passive path's?).
+  1.4 kHz is note-specific: D3 is +11..+21 dB over the players with every reed build. The passive
+  path (2026-12-09, branch `bassoon-passive`, reports/woodwind/bassoon/passive/): no passive variant
+  (chimneys, wall) brings the ff within 3 dB. D3's excess is made in the path, but "note-specific" was
+  partly our one abeam listener on an unfolded line (±10 dB per band; in sound power every note has the
+  fizz). The players fall 4-30 dB above ~1.4 kHz and ours doesn't, even at the mouthpiece. Overnight
+  (B-155 to B-161): the variants played closed loop on 23 notes, still no (the chimneys -5.5 dB at 2-4
+  kHz only); through our path the players need a source 8-11 dB darker above 1.4 kHz, yet an artificially
+  blown one (Ishibashi 1985) isn't darker than ours: a human source unlike an artificial mouth, or the
+  path. The deep reed was not reproducible run to run (ARPACK's random start, fixed in `shell_reed.py`).
+  Next: docs/woodwind/BASSOON_SOURCE_EDGE_HANDOFF.md (the chimneys' A / B, Grothe's mouthpiece data,
+  Brown's IOA papers: the user's calls). The tuning (2026-12-09, branch `bassoon-tuning`,
+  reports/woodwind/bassoon/tuning/): the deep reed with chimneys at ff, the tube fitted to played pitch and the
+  embouchure trimmed, B♭1-C#4 26 / 28 in tune, 2 close, on the substepped reed (D4-D5 open: the bore; LEDGER
+  B-170), moving fingers and slurs, behind
+  `main_bassoon(tuned=True)` (off) until the user's ear. The deep reed's audible crackle was its contact
+  unresolved at 96 kHz: `ShellReed.substeps` 2 is the default since (LEDGER B-169, the user's call); the pp
+  re-checked on it is unchanged (B-171: the crackle was not the pp's problem).
 - **Viola** (`tutti/strings/viola/`, `config/strings/viola/`; merged 2026-12-10): **no Rust** (the
   user's call), the violin's Python engine (`viola.ENGINE = "python"`) through `viola.playing()`;
   never edit `tutti/strings/violin/*.py` for it. Maestre 2013's measured body, radiation fitted to
@@ -253,7 +286,8 @@ built there and imported; the instruments are maintained only here.
   on since heard: a 1.3355 m E string, a gate and keys as contacts; C1 speaks in 0.2-0.85 s, his
   0.1). Open: our ordinary vibrato twice his swing; battuto sounds gentle at any force (parked
   until Holst's Mars).
-- **Planned, nothing built:** the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md), the orchestration suite,
+- **Planned, nothing built:** the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md),
+  the English horn (docs/woodwind/ENGLISH_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
 
 ## Commands

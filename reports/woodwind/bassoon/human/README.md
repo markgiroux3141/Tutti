@@ -208,7 +208,10 @@ nothing is rendered and no default is proposed. What the items rule out and what
 - **Ruled out** (each against H0, on the seam): the hysteresis (H1), a human-paced loop on breath or lip
   (H2: latency x growth 1-20 e-folds), the player's source (H3), the reed's loss, material, mass, stiffness and
   scrape (H4).
-- **Untried, sourced: the slit's own flow at pp openings.** The shell's slit is Bernoulli's alone (with the
+- ~~Untried, sourced~~ **Tried later the same day (LEDGER B-113, `film_rows`, ../film/; OPEN C4): at real
+  viscosity the reed stops shutting but the onset still jumps and the low notes stay +11..+18 dB too bright;
+  x10-1000 went NaN (the film's load is applied one step late), never a valid test.** As first written:
+  **the slit's own flow at pp openings.** The shell's slit is Bernoulli's alone (with the
   lateral gaps' area). Grothe 2014 pp. 72-81: below ~0.3 mm the vena contracta vanishes and Poiseuille fits his
   measured flow; the deep-reed plan's D-items (a Reynolds film over the tip) were never built. The theory puts
   the onset's direction in the flow law's curvature near closure, which is where a viscous gap changes it. On the
@@ -219,3 +222,22 @@ nothing is rendered and no default is proposed. What the items rule out and what
   state of this reed at all (a different reed, adjusted for pp, as Ewell's notes imply players choose reeds
   for it). That would need a measured human pp (a pressure in a player's reed at pp), which H0 found no
   source for.
+
+## After the crackle's fix (2026-12-09, LEDGER B-171; `pp_recheck_sub2.txt`, `.json`)
+
+The deep reed's crackle was its contact unresolved at the tube's step (B-169); the reed now steps twice per
+tube step. Every run above carried it, so H0's seam rows and B-072's onset sweep were rerun with the same
+commands on the converged reed (`rig_qs_sub2`, `player_qs_sub2`, onset `rig_sub2`):
+
+| | pp re ff | 1-1.4k growth | 2-4k growth | pp > 1k re TinySOL | pp > 2k re TinySOL | whole pp |
+|---|---|---|---|---|---|---|
+| humans (H0) | -12.0 (-6.5..-17.3) | +13.1 | +16.3 | -0.3 | +0.7 | 18-20 |
+| seam, rig lip, before | -7.2 | +0.7 | -1.1 | +9.3 | +19.5 | 9 |
+| seam, rig lip, substepped | -6.5 | +4.0 | +3.9 | +9.7 | +17.9 | 15 |
+| seam, player's lips, substepped | -6.9 (before -6.8) | +3.6 | +2.8 | +10.2 | +17.0 | 12 (before 10) |
+
+**Nothing about the pp moved.** More notes are whole (state flips; where a note kept its state its level held
+within ~0.5 dB), the bands' growth gained ~3-4 dB, still a third of the humans'. The onset is still inverse at
+A#1 / E2 / G2 / C3: silence, then pr_rms / pm 1.0-1.7 within one 0.2 kPa step. The pp never shuts, so the
+contact's numerics never touched it. H1-H4 stand, and so does the section above (with its film item, since
+tried: B-113).

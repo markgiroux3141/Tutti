@@ -1,0 +1,754 @@
+[
+ {
+  "name": "a_one_finger",
+  "tag": "a_one_finger_chim",
+  "chimneys": true,
+  "notes": [
+   "D3",
+   "E3",
+   "D3"
+  ],
+  "seed": 1,
+  "reed_built_for": "E3",
+  "presses_um": {
+   "D3": -579.5977866609871,
+   "E3": 114.975
+  },
+  "elapsed_s": 198.90363630000502,
+  "transitions": [
+   {
+    "from": "D3",
+    "to": "E3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -10.624056205699205,
+    "arrive_s": 0.02499999999999991,
+    "glide_s": 0.06500000000000006,
+    "click_db": 28.690978952359906,
+    "describe": "note (0.55 s)"
+   },
+   {
+    "from": "E3",
+    "to": "D3",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -44.88605883593839,
+    "arrive_s": 0.020000000000000018,
+    "glide_s": 0.03499999999999992,
+    "click_db": 5.395797057716344,
+    "describe": "note (0.71 s)"
+   }
+  ]
+ },
+ {
+  "name": "a_one_finger",
+  "tag": "a_one_finger_nochim",
+  "chimneys": false,
+  "notes": [
+   "D3",
+   "E3",
+   "D3"
+  ],
+  "seed": 1,
+  "reed_built_for": "E3",
+  "presses_um": {
+   "D3": -579.5977866609871,
+   "E3": 114.975
+  },
+  "elapsed_s": 185.26363949943334,
+  "transitions": [
+   {
+    "from": "D3",
+    "to": "E3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -10.951136738200379,
+    "arrive_s": 0.02499999999999991,
+    "glide_s": 0.06500000000000006,
+    "click_db": 32.68491784680703,
+    "describe": "note (0.55 s)"
+   },
+   {
+    "from": "E3",
+    "to": "D3",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -44.52023412581128,
+    "arrive_s": 0.020000000000000018,
+    "glide_s": 0.03499999999999992,
+    "click_db": 9.721784160690667,
+    "describe": "note (0.71 s)"
+   }
+  ]
+ },
+ {
+  "name": "b_cross",
+  "tag": "b_cross_chim",
+  "chimneys": true,
+  "notes": [
+   "B2",
+   "C#3",
+   "B2"
+  ],
+  "seed": 1,
+  "reed_built_for": "B2",
+  "presses_um": {
+   "B2": -22.795593330446078,
+   "C#3": -80.88749320614251
+  },
+  "elapsed_s": 237.34291560016572,
+  "transitions": [
+   {
+    "from": "B2",
+    "to": "C#3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 0.22257537882926082,
+    "arrive_s": 0.029999999999999916,
+    "glide_s": 0.040000000000000036,
+    "click_db": 9.00830686231906,
+    "describe": "note (0.56 s)"
+   },
+   {
+    "from": "C#3",
+    "to": "B2",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -0.031163428835287478,
+    "arrive_s": 0.025000000000000133,
+    "glide_s": 0.05500000000000016,
+    "click_db": 14.046088535229188,
+    "describe": "note (0.14 s), warble (0.54 s)"
+   }
+  ]
+ },
+ {
+  "name": "b_cross",
+  "tag": "b_cross_nochim",
+  "chimneys": false,
+  "notes": [
+   "B2",
+   "C#3",
+   "B2"
+  ],
+  "seed": 1,
+  "reed_built_for": "B2",
+  "presses_um": {
+   "B2": -22.795593330446078,
+   "C#3": -80.88749320614251
+  },
+  "elapsed_s": 221.19281340017915,
+  "transitions": [
+   {
+    "from": "B2",
+    "to": "C#3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 0.527754369054377,
+    "arrive_s": 0.03499999999999992,
+    "glide_s": 0.040000000000000036,
+    "click_db": 9.189402490917104,
+    "describe": "note (0.56 s)"
+   },
+   {
+    "from": "C#3",
+    "to": "B2",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -0.17271481821247986,
+    "arrive_s": 0.025000000000000133,
+    "glide_s": 0.05500000000000016,
+    "click_db": 15.774019654714046,
+    "describe": "note (0.68 s)"
+   }
+  ]
+ },
+ {
+  "name": "c_fifth",
+  "tag": "c_fifth_chim",
+  "chimneys": true,
+  "notes": [
+   "G2",
+   "D3",
+   "G2"
+  ],
+  "seed": 1,
+  "reed_built_for": "D3",
+  "presses_um": {
+   "G2": -377.0705358603615,
+   "D3": -119.58415029735086
+  },
+  "elapsed_s": 186.960762899369,
+  "transitions": [
+   {
+    "from": "G2",
+    "to": "D3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -2.435400980314803,
+    "arrive_s": 0.019999999999999907,
+    "glide_s": 0.04499999999999993,
+    "click_db": 10.35512375410913,
+    "describe": "note (0.55 s)"
+   },
+   {
+    "from": "D3",
+    "to": "G2",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 1.5943966201435598,
+    "arrive_s": null,
+    "glide_s": 0.04999999999999982,
+    "click_db": 8.47060592580332,
+    "describe": "note (0.69 s)"
+   }
+  ]
+ },
+ {
+  "name": "c_fifth",
+  "tag": "c_fifth_nochim",
+  "chimneys": false,
+  "notes": [
+   "G2",
+   "D3",
+   "G2"
+  ],
+  "seed": 1,
+  "reed_built_for": "D3",
+  "presses_um": {
+   "G2": -377.0705358603615,
+   "D3": -119.58415029735086
+  },
+  "elapsed_s": 170.95499010011554,
+  "transitions": [
+   {
+    "from": "G2",
+    "to": "D3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -2.080478053108541,
+    "arrive_s": 0.019999999999999907,
+    "glide_s": 0.050000000000000044,
+    "click_db": 10.672581348583108,
+    "describe": "note (0.55 s)"
+   },
+   {
+    "from": "D3",
+    "to": "G2",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 1.2463875238979976,
+    "arrive_s": null,
+    "glide_s": 0.04999999999999982,
+    "click_db": 11.571788092652213,
+    "describe": "note (0.68 s)"
+   }
+  ]
+ },
+ {
+  "name": "c_octave",
+  "tag": "c_octave_chim",
+  "chimneys": true,
+  "notes": [
+   "D2",
+   "D3",
+   "D2"
+  ],
+  "seed": 1,
+  "reed_built_for": "D3",
+  "presses_um": {
+   "D2": -424.69733523944944,
+   "D3": -119.58415029735086
+  },
+  "elapsed_s": 175.02888129930943,
+  "transitions": [
+   {
+    "from": "D2",
+    "to": "D3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -2.3922639476460477,
+    "arrive_s": 0.03499999999999992,
+    "glide_s": 0.06000000000000005,
+    "click_db": 12.449276271586228,
+    "describe": "note (0.56 s)"
+   },
+   {
+    "from": "D3",
+    "to": "D2",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 30.845121096134626,
+    "arrive_s": null,
+    "glide_s": 0.050000000000000044,
+    "click_db": 10.660303394698452,
+    "describe": "below (0.76 s)"
+   }
+  ]
+ },
+ {
+  "name": "c_octave",
+  "tag": "c_octave_nochim",
+  "chimneys": false,
+  "notes": [
+   "D2",
+   "D3",
+   "D2"
+  ],
+  "seed": 1,
+  "reed_built_for": "D3",
+  "presses_um": {
+   "D2": -424.69733523944944,
+   "D3": -119.58415029735086
+  },
+  "elapsed_s": 155.72771860007197,
+  "transitions": [
+   {
+    "from": "D2",
+    "to": "D3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -2.0599518951733007,
+    "arrive_s": 0.02499999999999991,
+    "glide_s": 0.06000000000000005,
+    "click_db": 13.910687537775189,
+    "describe": "note (0.55 s)"
+   },
+   {
+    "from": "D3",
+    "to": "D2",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 31.86315037823176,
+    "arrive_s": null,
+    "glide_s": 0.04500000000000015,
+    "click_db": 11.59215553271305,
+    "describe": "below (0.76 s)"
+   }
+  ]
+ },
+ {
+  "name": "d_register",
+  "tag": "d_register_chim",
+  "chimneys": true,
+  "notes": [
+   "F3",
+   "G3",
+   "A#3",
+   "G3"
+  ],
+  "seed": 1,
+  "reed_built_for": "A#3",
+  "presses_um": {
+   "F3": -162.20006623646998,
+   "G3": -292.2677162040527,
+   "A#3": -100.07035309056134
+  },
+  "elapsed_s": 279.51663069985807,
+  "transitions": [
+   {
+    "from": "F3",
+    "to": "G3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -1.0207751057067822,
+    "arrive_s": 0.20999999999999996,
+    "glide_s": 0.21500000000000008,
+    "click_db": 1.0880871980696867,
+    "describe": "warble (0.28 s), note (0.33 s)"
+   },
+   {
+    "from": "G3",
+    "to": "A#3",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -6.575844882092918,
+    "arrive_s": 0.025000000000000133,
+    "glide_s": 0.03500000000000014,
+    "click_db": 5.969517195660195,
+    "describe": "note (0.58 s)"
+   },
+   {
+    "from": "A#3",
+    "to": "G3",
+    "t_s": 2.0,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -0.944925227352711,
+    "arrive_s": 0.040000000000000036,
+    "glide_s": 0.04499999999999993,
+    "click_db": 5.50055419326781,
+    "describe": "note (0.73 s)"
+   }
+  ]
+ },
+ {
+  "name": "d_register",
+  "tag": "d_register_nochim",
+  "chimneys": false,
+  "notes": [
+   "F3",
+   "G3",
+   "A#3",
+   "G3"
+  ],
+  "seed": 1,
+  "reed_built_for": "A#3",
+  "presses_um": {
+   "F3": -162.20006623646998,
+   "G3": -292.2677162040527,
+   "A#3": -100.07035309056134
+  },
+  "elapsed_s": 265.5767690995708,
+  "transitions": [
+   {
+    "from": "F3",
+    "to": "G3",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -1.091690765785936,
+    "arrive_s": 0.20999999999999996,
+    "glide_s": 0.21999999999999997,
+    "click_db": 5.539818189791617,
+    "describe": "warble (0.33 s), note (0.28 s)"
+   },
+   {
+    "from": "G3",
+    "to": "A#3",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -6.5285276756277515,
+    "arrive_s": 0.025000000000000133,
+    "glide_s": 0.040000000000000036,
+    "click_db": 8.966727919543388,
+    "describe": "note (0.58 s)"
+   },
+   {
+    "from": "A#3",
+    "to": "G3",
+    "t_s": 2.0,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -0.9467433974851281,
+    "arrive_s": 0.040000000000000036,
+    "glide_s": 0.04499999999999993,
+    "click_db": 9.23962664105941,
+    "describe": "note (0.72 s)"
+   }
+  ]
+ },
+ {
+  "name": "e_chromatic",
+  "tag": "e_chromatic_chim",
+  "chimneys": true,
+  "notes": [
+   "C2",
+   "C#2",
+   "D2",
+   "D#2",
+   "E2"
+  ],
+  "seed": 1,
+  "reed_built_for": "D#2",
+  "presses_um": {
+   "C2": -273.6148238636364,
+   "C#2": -21.401090909090925,
+   "D2": -281.2322780115968,
+   "D#2": -91.75,
+   "E2": -289.3244124161779
+  },
+  "elapsed_s": 196.53820389974862,
+  "transitions": [
+   {
+    "from": "C2",
+    "to": "C#2",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -0.537252174459237,
+    "arrive_s": null,
+    "glide_s": 0.04500000000000015,
+    "click_db": 23.392490256465486,
+    "describe": "below (0.61 s)"
+   },
+   {
+    "from": "C#2",
+    "to": "D2",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -22.07363572192319,
+    "arrive_s": null,
+    "glide_s": null,
+    "click_db": 21.37576641185617,
+    "describe": "below (0.61 s)"
+   },
+   {
+    "from": "D2",
+    "to": "D#2",
+    "t_s": 2.0,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 0.862549216563955,
+    "arrive_s": null,
+    "glide_s": 0.04500000000000015,
+    "click_db": 19.40505408556697,
+    "describe": "below (0.60 s)"
+   },
+   {
+    "from": "D#2",
+    "to": "E2",
+    "t_s": 2.5999999999999996,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 1.8978089443018114,
+    "arrive_s": null,
+    "glide_s": 0.04999999999999982,
+    "click_db": 9.690327037460953,
+    "describe": "below (0.77 s)"
+   }
+  ]
+ },
+ {
+  "name": "e_chromatic",
+  "tag": "e_chromatic_nochim",
+  "chimneys": false,
+  "notes": [
+   "C2",
+   "C#2",
+   "D2",
+   "D#2",
+   "E2"
+  ],
+  "seed": 1,
+  "reed_built_for": "D#2",
+  "presses_um": {
+   "C2": -273.6148238636364,
+   "C#2": -21.401090909090925,
+   "D2": -281.2322780115968,
+   "D#2": -91.75,
+   "E2": -289.3244124161779
+  },
+  "elapsed_s": 172.43751159962267,
+  "transitions": [
+   {
+    "from": "C2",
+    "to": "C#2",
+    "t_s": 0.8,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -0.34153441757105185,
+    "arrive_s": null,
+    "glide_s": 0.04500000000000015,
+    "click_db": 20.004032857496718,
+    "describe": "below (0.61 s)"
+   },
+   {
+    "from": "C#2",
+    "to": "D2",
+    "t_s": 1.4,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": -22.37240300018254,
+    "arrive_s": null,
+    "glide_s": null,
+    "click_db": 15.841117983358565,
+    "describe": "below (0.61 s)"
+   },
+   {
+    "from": "D2",
+    "to": "D#2",
+    "t_s": 2.0,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 0.9370901919601866,
+    "arrive_s": null,
+    "glide_s": 0.04500000000000015,
+    "click_db": 14.981966618265353,
+    "describe": "below (0.60 s)"
+   },
+   {
+    "from": "D#2",
+    "to": "E2",
+    "t_s": 2.5999999999999996,
+    "regimes": [
+     "note",
+     "note",
+     "note",
+     "note"
+    ],
+    "whole": true,
+    "cents": 1.853368418653878,
+    "arrive_s": null,
+    "glide_s": 0.054999999999999716,
+    "click_db": 12.960795261461882,
+    "describe": "below (0.77 s)"
+   }
+  ]
+ }
+]

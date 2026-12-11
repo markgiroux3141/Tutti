@@ -1,0 +1,122 @@
+{
+ "A#1": {
+  "lips": "ff",
+  "pm_pa": 2402.62925,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": 7.880000000000001,
+  "bar": "pass"
+ },
+ "A#2": {
+  "lips": "ff",
+  "pm_pa": 3285.22775,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": -18.83,
+  "bar": "pass"
+ },
+ "C3": {
+  "lips": "mf",
+  "pm_pa": 2888.128910296875,
+  "press_lo_um": -244.1062633513268,
+  "press_up_um": -244.1062633513268,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": 21.205,
+  "bar": "close"
+ },
+ "A3": {
+  "lips": "mf",
+  "pm_pa": 5503.577297855,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": -20.22,
+  "bar": "close"
+ },
+ "C#4": {
+  "lips": "mf",
+  "pm_pa": 7583.965507883527,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": -25.68,
+  "bar": "close"
+ },
+ "D4": {
+  "lips": "mf",
+  "pm_pa": 6822.9767375,
+  "press_lo_um": -300.0,
+  "press_up_um": -300.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": -57.79,
+  "bar": "off"
+ },
+ "E4": {
+  "lips": "mf",
+  "pm_pa": 6898.161054166666,
+  "press_lo_um": -300.0,
+  "press_up_um": -300.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": -76.75,
+  "bar": "off"
+ },
+ "F4": {
+  "lips": "mf",
+  "pm_pa": 6031.08975,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": -49.644999999999996,
+  "bar": "off"
+ },
+ "F#4": {
+  "lips": "mf",
+  "pm_pa": 5923.2166,
+  "press_lo_um": -300.0,
+  "press_up_um": -300.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": -75.995,
+  "bar": "off"
+ },
+ "A#4": {
+  "lips": "mf",
+  "pm_pa": 7262.804989999999,
+  "press_lo_um": -300.0,
+  "press_up_um": -300.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": -74.47999999999999,
+  "bar": "off"
+ },
+ "B4": {
+  "lips": "mf",
+  "pm_pa": 6075.900779866789,
+  "press_lo_um": -150.0,
+  "press_up_um": -150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": -128.44,
+  "bar": "off"
+ },
+ "C5": {
+  "lips": "mf",
+  "pm_pa": 6023.022658871229,
+  "press_lo_um": 150.0,
+  "press_up_um": 150.0,
+  "k_lip_n_m": null,
+  "c_lip_ns_m": null,
+  "cents": 34.614999999999995,
+  "bar": "close"
+ }
+}

@@ -121,15 +121,33 @@ shouldn't come back without a reason that answers the verdict.
 | 2026-12-08 | "keep experimenting, all notes + the tone"; mid-run "how many notes hit pp" (memory only) | memory |
 | 2026-12-08 | "extend the instrument to its full range so we can test those notes" | [range/README.md](../../../reports/woodwind/bassoon/range/README.md) |
 | 2026-12-08 | the reed walk: "the user's idea" | hb/README.md section 10; `bassoon_reed_walk.py` |
+| 2026-12-09 | walk2 stopped at gen 4 (on the main session's advice) | LEDGER B-145 |
+| 2026-12-09 | **the closed chimneys on the deep reed: "doesn't sound too bad, it does have a bit of the bassoon's nasal tone"; "some crackle and fizz"; use the deep reed with the chimneys for the tuned instrument** | LEDGER B-162 |
+| 2026-12-09 | the detour: tune B♭1-D5 at ff before more reed work (tone out of scope) | [BASSOON_TUNING_HANDOFF.md](../BASSOON_TUNING_HANDOFF.md) |
+| 2026-12-09 | the fizz is "almost like pop rocks crackling in someone's mouth ... very irregular"; the fix "we can step the reed twice per tube step"; **heard: "much cleaner, that seemed to work"** (`ShellReed.substeps` 2) | LEDGER B-168, B-169 |
+| 2026-12-09 | the magic squeeze "for completeness"; "can we be confident that ruling out things one by one means that they couldn't work in some combination?"; the tailor-made test tubes; the governor ("almost like a steam governor") | LEDGER B-173 to B-176 |
+| 2026-12-10 | the absorber bank; the onset bisected ("keep splitting the difference until you get something soft"); a geometry that puts the octave under the note; the players' pp pitch | LEDGER B-177 to B-180 |
+| 2026-12-10 | the soft seal ("Maybe this is our God force"); where the top comes from; the finer mesh; the lopsided reed (after the user traced Fuks & Sarvat's oboe frames, X-204); the twisted pair "for completeness" | LEDGER B-181 to B-185, B-187 |
+| 2026-12-10 | **on the soft seal's files: "if you take out the messiness at the top, our soft seal is closer in tone to pp and ff tinySOL than I thought"**; the 4 kHz cut sounded close to TinySOL's pp and ff | LEDGER B-186, B-188, B-189 |
+| 2026-12-10 | **the order: "hunt down a solution to this top end noise ... after that see if we can find a way to make all of our notes behave well (including their attacks)"; a top roll-off only as a hack "until we do find a problem", the aim a real physics source** | [NEXT_STEPS.md](NEXT_STEPS.md) "2026-12-10" |
+| 2026-12-10 | Brown's IOA papers: "these pages don't exist anymore"; "is this statement 'our model is missing something above 1.4k' even true anymore?" | LEDGER B-191; [OPEN.md](OPEN.md) A1 |
+| 2026-12-10 | **the vowel matches: "both pp's make sort of an 'oooo' vowel, where ff makes as 'ahhhh' vowel. It's this sound that matches"** | LEDGER B-191 |
+| 2026-12-10 | the slit's viscosity ("would this smooth anything out?"); the shut time ("ya, let's do it"); after the wall loss (B-194) the user paused to think. The handoff and the roll-off are proposed, not chosen | LEDGER B-192 to B-194; NEXT_STEPS "2026-12-10" |
 
 **Bassoon defaults today:**
 - B1's bore and key map; Grothe's lumped reed; paired lips; the Veq lump; the full range's fingerings.
-- **Nothing since 2026-12-06 has changed a default.** Off: chimneys, wall loss, `smooth_s`, the slit, the leak,
-  `reed_track`, two-rate, the wall, the seam, the shell, `lip_loss`, `film_rows`, `Lagged`, the tract.
+- **Nothing since 2026-12-06 has changed the instrument's default.** Off: chimneys, wall loss, `smooth_s`, the
+  slit, the leak, `reed_track`, two-rate, the wall, the seam, the shell, `lip_loss`, `film_rows`, `Lagged`, the
+  tract, the soft seal.
+- **The deep reed's own default:** `ShellReed.substeps` 2 (B-169, heard).
+- **The tuned instrument** (the deep reed, the chimneys, the tube fitted to played pitch) is behind
+  `main_bassoon(tuned=True)`, off until the user's ear (B-170).
 
-**Bassoon listening files awaiting the ear** (no bassoon verdict since 2026-12-07):
+**Bassoon listening files awaiting the ear:**
 - `practice/listen/D3_*.wav` and `G2_*.wav`;
 - the whole sessions, `practice/live_<note>_s<seed>.wav`;
-- `reed_walk/walk1_best_*.wav`.
+- `reed_walk/walk1_best_*.wav`;
+- the tuned instrument's renders (`tuning/`, B-170);
+- the magic squeeze (B-173).
 
 **Oboe listening files never judged:** the lag in K. 314 (`reports/woodwind/oboe/reed_response/listen/`).

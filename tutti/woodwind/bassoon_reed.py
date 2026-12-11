@@ -75,11 +75,18 @@ LEAK_RAMP_PA = 100.0  # the residual flow's constant ramps in over this drop (pr
 # low-frequency volume is unchanged, so the tuning stays. Its loss is the wall's, 2 alpha c with
 # alpha = 3e-5 sqrt(f) / b (Fletcher & Rossing, The Physics of Musical Instruments, 2nd ed.,
 # Eq. 8.20): Q ~ 40. Only chimneys resonating below CHIMNEY_MAX_HZ get the branch (the whisper
-# pip's 2 mm resonates at ~36 kHz, beyond the band and the explicit step's limit).
+# pip's 2 mm resonates at ~36 kHz, beyond the band and the explicit step's limit). A hole that
+# opens or shuts during the run keeps its chimney, its outer end following the cover
+# (``chimney_cells``; 2026-12-09, docs/woodwind/BASSOON_TUNING_HANDOFF.md T6).
 CHIMNEY_BRANCH = 8 / math.pi**2
 WALL_ALPHA = 3e-5  # Fletcher & Rossing Eq. 8.20: alpha = 3e-5 sqrt(f) / a (1 / m; f Hz, a m)
 CLOSED_AREA_M2 = 1e-12  # an area at or below this is a closed hole
 CHIMNEY_MAX_HZ = FS_SIM / 8
+# A moving hole is the moving chimney while nearly shut and today's open hole once its cover has
+# opened this share of the hole's area (blended linearly in between; a lifted finger passes it
+# at ~b / 8 of lift): numerics, so that both limits are exact (chimney_cells' lumped open limit
+# alone plays a moved-open hole 4-13 c flat on the bassoon's slurs, 2026-12-09)
+MOVING_OPEN_SHARE = 0.25
 # Thesis Sec. 2.4.2: the reed's equivalent volume, 1.9 cm^3 (a cylinder r 3.6 mm, l 47 mm; ~2.3 x
 # the reed's geometric volume), from the played pitches against the tube's resonances.
 GROTHE_VEQ_M3 = 1.9e-6
@@ -252,6 +259,34 @@ def with_grothe_veq(reed: BassoonReed, channel_m3: float) -> BassoonReed:
     return replace(reed, volume_m3=lump)
 
 
+def chimney_cells(b_m, t_m) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """A moving hole's chimney (``simulate(chimneys=True)`` with a fingering that changes;
+    docs/woodwind/BASSOON_TUNING_HANDOFF.md T6): the same side tube whether its cover is up or
+    down, its outer end an orifice whose area follows the cover. Lumped as the bore, an inner mass
+    m_a (with the wall's resistance r), a volume c at X, an outer mass m_b, then the orifice
+    (``simulate``'s l_out, jet loss and radiation at the area ah(t)):
+
+    - shut (ah -> 0, the orifice's mass and loss unbounded): X is closed, and m_a, c, r are the
+      fixed branch's m_br, c_br, r_br (CHIMNEY_BRANCH of the volume, the resonance pi c / (2 t_e):
+      Petersen 2021 Table II's chimney resonances to ~2 %, as the fixed branch);
+    - open: m_a + m_b is the open hole's inner mass l_in = rho t_e / S_h, today's low-frequency
+      inertance; but the volume c sits behind m_a, not on the bore, which alone plays a moved-open
+      hole 4-13 c flat. So ``simulate`` blends the cells into today's open hole (its chimney's
+      whole volume on the bore) as the cover opens past MOVING_OPEN_SHARE: both limits exact.
+
+    m_b is held at >= 5 % of l_in (for t_e > 2 t; no bassoon hole). Returns (m_a, c, r, m_b)."""
+    b = np.asarray(b_m, float)
+    t = np.asarray(t_m, float)
+    s_h = math.pi * b * b
+    t_e = t + HOLE_INNER_CORR * b
+    c = CHIMNEY_BRANCH * s_h * t / (RHO * C * C)
+    w0 = math.pi * C / (2 * t_e)
+    m_a = 1 / (w0**2 * c)
+    r = 2 * WALL_ALPHA * np.sqrt(w0 / (2 * math.pi)) / b * C * m_a
+    l_in = RHO * t_e / s_h
+    return m_a, c, r, np.maximum(l_in - m_a, 0.05 * l_in)
+
+
 def _elastic(s: float, s0: float, inv_gamma: float) -> float:
     """1 - sgn(s) |s / s0|^(1 / gamma): the spring's pressure / pM (linear for gamma 1)."""
     if inv_gamma == 1.0:
@@ -274,7 +309,8 @@ def simulate(
 ) -> dict[str, np.ndarray]:
     """Runs the instrument (``double_reed.simulate``'s tube; this reed). Returns 'radiated' (Pa at
     1 m), 'mouthpiece' (Pa at the first node), 'reed' (the intake's area, m^2) and 'flow' (m^3/s),
-    at FS_SIM. ``chimneys``: the closed holes resonate (CHIMNEY_BRANCH; a fixed fingering only).
+    at FS_SIM. ``chimneys``: the closed holes resonate (CHIMNEY_BRANCH); a hole that is shut for
+    some of the run and moves is a chimney whose outer end follows the cover (chimney_cells).
     ``wall``: the bore's wall loss (``bore_impedance.WallLoss``; None: the engine's).
     ``forced_area_m2``: the intake's area per sample, imposed in place of the reed's motion (the
     "hand of God" diagnostic, scripts/woodwind/bassoon_pp_god.py; the flow law, the blades' pumping
@@ -318,12 +354,17 @@ def simulate(
         np.asarray(ctl.hole_area_m2, float).reshape(-1, nh) if nh else np.ones((1, 0)), 1e-14
     )
     shut = np.zeros(nh, bool)
+    mov = np.zeros(nh, bool)
     if chimneys and nh:
         f_chim = C / (4 * (t + HOLE_INNER_CORR * b))
-        shut = (ah[0] <= CLOSED_AREA_M2) & (f_chim < CHIMNEY_MAX_HZ)
-        if np.any((ah <= CLOSED_AREA_M2) != (ah[:1] <= CLOSED_AREA_M2)):
-            raise NotImplementedError("chimneys=True needs a fixed fingering")
-    vol += w_hole @ (hole_s * t * np.where(shut, 1 - CHIMNEY_BRANCH, 1.0))
+        # a hole whose area changes in the run and is shut some of it: the moving chimney
+        # (chimney_cells); a hole shut throughout: the fixed branch below; the rest as without
+        # chimneys (open throughout, or moving but never shut: the open hole with its area)
+        closes = np.any(ah <= CLOSED_AREA_M2, axis=0)
+        varies = np.any(ah != ah[:1], axis=0)
+        mov = varies & closes & (f_chim < CHIMNEY_MAX_HZ)
+        shut = (ah[0] <= CLOSED_AREA_M2) & ~varies & (f_chim < CHIMNEY_MAX_HZ)
+    vol += w_hole @ (hole_s * t * np.where(shut | mov, 1 - CHIMNEY_BRANCH, 1.0))
     ib = np.flatnonzero(shut)
     t_e = t[ib] + HOLE_INNER_CORR * b[ib]
     c_br = CHIMNEY_BRANCH * hole_s[ib] * t[ib] / (RHO * C * C)
@@ -347,6 +388,26 @@ def simulate(
         r_visc = r0_h + rk_h.sum(axis=0)
         km_h = np.array([[1 - math.exp(-2 * math.pi * fk * dt)] for fk in LOSS_CORNERS_HZ])
         mh = np.zeros((len(LOSS_CORNERS_HZ), nh))
+    # The moving chimneys (chimney_cells): bore - m_a - X (the branch's volume) - m_b - the outer
+    # orifice under the cover (today's l_out, jet loss and radiation at the area ah(t)), blended
+    # into today's open hole (with its whole chimney volume on the bore) as the cover opens past
+    # MOVING_OPEN_SHARE of the hole: shut it is the fixed branch exactly, open today's open hole.
+    im = np.flatnonzero(mov)
+    if im.size:
+        m_a, c_m, r_m, m_b = chimney_cells(b[im], t[im])
+        ua_m = np.zeros(im.size)
+        px_m = np.zeros(im.size)
+        ub_m = np.zeros(im.size)
+        uo_m = np.zeros(im.size)  # today's open hole's own flow (its state)
+        phi_m = np.zeros(im.size)
+        if visc:
+            r_visc_m, rk_m = r_visc[im], rk_h[:, im]
+            mh_m = np.zeros((len(LOSS_CORNERS_HZ), im.size))
+        w_open = np.clip(ah[:, im] / (MOVING_OPEN_SHARE * hole_s[im]), 0.0, 1.0)
+        nodes_m = np.unique(np.concatenate([j[im], j[im] + 1]))
+        vol_m0 = vol[nodes_m].copy()
+        dv_m = w_hole[nodes_m][:, im] * (CHIMNEY_BRANCH * hole_s[im] * t[im])[None, :]
+        w_last = np.full(im.size, -1.0)
     z_half = RHO * C / s_half
     scale = LOSS_REF_RADIUS_M / r_half
     if wall is None:
@@ -426,6 +487,18 @@ def simulate(
         q -= c1 * (p[1:] - p[:-1])
         q -= (c2 * dq).sum(axis=0)
         if nh:
+            if im.size:
+                u[im] = uo_m  # today's open hole steps on its own state
+                wm = w_open[ih]
+                if np.any(wm != w_last):  # the blended share's chimney volume on the bore
+                    vol_n = vol_m0 + dv_m @ wm
+                    kp[nodes_m] = dt * RHO * C * C / vol_n  # (kp_in is kp's view)
+                    w_inj[nodes_m] = kp[nodes_m, None] * w_hole[nodes_m]
+                    w_inj_br[nodes_m] = w_inj[nodes_m][:, ib]
+                    if shunt:
+                        kg0[nodes_m] = kp[nodes_m] * g0_sh[nodes_m]
+                        kgk[:, nodes_m] = kp[None, nodes_m] * gk_sh[:, nodes_m]
+                    w_last = wm
             ph = w_t @ p
             lo = l_out[ih]
             gr = g_rad[ih]
@@ -442,6 +515,23 @@ def simulate(
             if ib.size:  # the closed chimneys' mode, symplectic Euler (no numerical damping)
                 u_br = (m_br * u_br / dt + ph[ib] - v_br / c_br) / (m_br / dt + r_br)
                 v_br += dt * u_br
+            if im.size:  # the moving chimneys, the same scheme: inner mass, outer, then X
+                uo_m = u[im].copy()
+                ua_m = (m_a * ua_m / dt + ph[im] - px_m) / (m_a / dt + r_m)
+                lo_m, gr_m = lo[im], gr[im]
+                if visc:
+                    ub_m = (m_b * ub_m / dt + px_m + gr_m * phi_m / lo_m
+                            + (rk_m * mh_m).sum(axis=0)) / (
+                        m_b / dt + k_hole[ih][im] * np.abs(ub_m) + gr_m + r_visc_m
+                    )  # fmt: skip
+                    mh_m += km_h * (ub_m - mh_m)
+                else:
+                    ub_m = (m_b * ub_m / dt + px_m + gr_m * phi_m / lo_m) / (
+                        m_b / dt + k_hole[ih][im] * np.abs(ub_m) + gr_m
+                    )
+                phi_m += dt * gr_m * (ub_m - phi_m / lo_m)
+                px_m += dt * (ua_m - ub_m) / c_m
+                u[im] = (1 - wm) * ua_m + wm * uo_m  # the bore feels the blend
         # The reed, from the constriction's pressure difference at step i.
         pm = pm_arr[i]
         tg = tongue_arr[i]
@@ -520,6 +610,10 @@ def simulate(
         p[0] = base + kp0 * qr
         out_flow[i] = bell_out + u.sum()
         u_hist[i] = u
+        if im.size:  # a moving chimney radiates what leaves its orifice
+            u_rad = (1 - wm) * ub_m + wm * uo_m
+            out_flow[i] += (u_rad - u[im]).sum()
+            u_hist[i, im] = u_rad
         bell_hist[i] = bell_out
         out_mp[i] = p[0]
         out_s[i] = max(se, 0.0)

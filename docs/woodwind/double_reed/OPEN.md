@@ -48,7 +48,84 @@ Row IDs point into the [LEDGER](LEDGER.md).
     `bassoon_reed_to_room.py` needs D3 / C2 / G3 added to its `NOTES` (ours only; Grothe measured just Bb1 and
     F3).
 
-**Cheapest decisive tests (no new simulation for the first two):**
+- **Done, 2026-12-09 (B-150 to B-154, [passive/README.md](../../../reports/woodwind/bassoon/passive/README.md);
+  BASSOON_PASSIVE_PATH_HANDOFF steps 1-4):**
+  - **The decision rule: no.** No variant (chim, wall, chim_wall) brings any note within ~3 dB at 1.4-4 kHz.
+    D3's best is +10.3 / +7.2. The chimneys act only from 2 kHz (-1..-7 dB at 2-4 kHz), nothing at 1.4-2
+    (B-151).
+  - **But D3's excess is not in its mouthpiece** (B-150): D3's mouthpiece is darker at 1.4-2 kHz than C2's and
+    G3's. The path adds +20.4 dB there on D3, against +12.4 on C2 and +7.7 on G3.
+  - **The note-specificity was partly the listener** (B-153): one point abeam an unfolded line. In sound power
+    the fizz is on every note, +4..+16 dB at 1.4-2 kHz and +8..+16 at 2-4. G3's "near the players" was a null
+    at the listener.
+  - **The common part looks like the source** (B-154): every player set falls 4-30 dB (median ~12) from the
+    1-1.4 to the 1.4-2 kHz band on every note. Our mouthpiece falls 3-7, our sound power -4..+5. Bb1's
+    measured path follows ours up to that edge.
+  - **No measured path or human spectrum above ~1.5 kHz exists** in our sources (B-152). Grothe recorded a
+    bassoonist's mouthpiece and room pressure together (2019, DAGA 2021): that pair would settle A1.
+  - **So A1 now reads:** a common missing edge above ~1.4 kHz (source-like, unproven), plus a note-dependent
+    part made in the path on D3 (unmeasured, its holes mostly provisional), seen through a listener that
+    swings multi-opening notes by up to ±10 dB per band.
+
+- **Done, 2026-12-09 overnight (B-155 to B-160, passive/README.md section 5):**
+  - **Closed loop, 23 notes: still no.** The reed doesn't answer the variants (its mouthpiece moves < 0.5 dB).
+    The chimneys take 5.5 dB off 2-4 kHz in sound power (medians), nothing at 1.4-2 kHz; the wall nothing. The
+    excess: base +8.4 / +10.7 dB (1.4-2 / 2-4 kHz), chim +8.1 / +5.7 (B-155).
+  - **The implied source** (B-156): the players' bands taken back through our sound-power path need a mouthpiece
+    equal to ours within 1.4 dB up to 1.4 kHz, and 8-11 dB darker above (17 at 4-5 kHz), on every note.
+  - **Fig. 5.17 has no path data above 1.4 kHz** (B-158): his reed pressure is under the figure's -24 dB by
+    harmonic 4-5.
+  - **The literature** (a search, 2026-12-09 night): no published human-played double-reed internal spectrum
+    above ~1.5 kHz, none for a bassoon at any bandwidth. Leads: Brown's IOA papers (c. 1987, the bassoon's reed
+    cavity probed while played; bandwidth unknown), Aragó et al. IOA 2024 (crumhorn; a sentence that lips
+    "filter high frequencies", unverified), Li et al. 2015 (saxophonists' tracts shape harmonics to 10 kHz).
+    Grothe & Amengual Garí's DAGA 2021 musician recordings remain the direct route.
+  - **A measured source above 1.4 kHz, missed until now** (B-161): Ishibashi & Idogawa 1985 Fig. 12 (an
+    artificial mouth, C2 / E2). Our deep reed's opening equals his on E2 to 4 kHz; our pressure inside is 4-6 dB
+    *darker* than his at 1.4-2 kHz, with the same edge.
+  - **So A1 now reads:** the path, as modelled, is right to 1.4 kHz (B-026) and its variants can't make the
+    edge; through it the players imply a source 8-11 dB darker above 1.4 kHz than ours, on every note; but an
+    artificially blown source isn't darker than ours. Either **a human source is ~8-14 dB darker above 1.4 kHz
+    than an artificial mouth's** (the lips, the tract), or **the real path is darker than ours above 1.4 kHz**
+    on every note alike. A human mouthpiece spectrum (Grothe's) tells which; so would a measured path above
+    1.4 kHz.
+  - **2026-12-10 (B-190): not the microphone.** A human-played bassoon's sound power (TU Berlin's anechoic
+    32-capsule sphere) is as dark as its front capsules (within 1-3 dB, 0.5-16 kHz) and as TinySOL / Iowa;
+    ours in sound power stays +5..+12 dB over it at 1.4-2 kHz, +7..+17 above. The path option narrows to
+    the inside (bore, holes, radiation impedance); the fork H / P stands.
+  - **2026-12-10 (B-191): one slope, the edge is the target.** B-190's "ours" was B-153's older reed; today's
+    seal gives the same ff. Against TinySOL (heard) the seal's ff is matched below 4 kHz on C2 (TinySOL's C2 is
+    bright: +14 dB at 2-4 kHz over the sphere), +5..+7 on E2 / G2, +14..+15 at 2-4 kHz on C3 / D3; every pp
+    +3..+22 at 1.4-4 kHz; above 4 kHz +10..+42 everywhere. The excess rises steadily from ~1.4 kHz: one
+    cause, the pulse's edge (B-183, A11). The user's framing: hunt the high end's physical source; H / P is
+    no longer the frame. The user's ear: the vowel matches (pp "oooo", ff "ahhhh", ours and TinySOL alike):
+    the formants are right, the slope above them is wrong.
+  - **B-192: not the slit's viscous drag.** At air's viscosity (no squeeze) the ff top moves 1-3 dB below
+    8 kHz: the drag rules only the last ~0.1 mm of the gap, a few % of the period.
+  - **B-193: not the shut time or extra closings.** The edges match Ishibashi's G2, the shut time is
+    1.2-2 x his but alike on every note, and the 4-8 kHz excess doesn't track it; extra closings are octave
+    regimes. Side lead: the 2-4 kHz excess at ff rises with the share of the period shut (C3 / D3).
+  - **B-194: not the wall loss.** Grothe's measured wall takes 1-2 dB off 4-8 kHz at ff and costs C3 ff
+    and every sealed pp.
+  - **Where A1 stands (2026-12-10, end of session).** The reed's motion matches the one measured reed to
+    ~4 kHz. The excess lives above that, where nothing inside a bassoon is measured and our path is
+    unchecked (B-026: to 1.4 kHz). The cheap probes are spent. Untried suspects:
+    - the jet's formation (the flow law is quasi-static);
+    - the reed's internal channel as a waveguide above ~3 kHz (a lumped volume today);
+    - the 1D tube's limit (higher modes, non-planar radiation);
+    - B-193's 2-4 kHz shut-share lead (C3 / D3).
+
+    Proposed and the user's call ([NEXT_STEPS](NEXT_STEPS.md) "2026-12-10"): a `docs/fable/` handoff, and a
+    labelled roll-off for listening while the notes' behaviour is worked on.
+
+**Cheapest decisive tests now:**
+- Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).
+- ~~Fetch Brown's IOA papers~~ (the user, 2026-12-10: the pages no longer exist).
+- ~~Hear the chimneys on the deep reed (`passive/listen/`)~~ (heard 2026-12-09, chosen for the tuned
+  instrument: B-162).
+- Score bands by the sound power, not the abeam point (the user's call).
+
+**The earlier tests (1-2 done 2026-12-09, above; 3 still open):**
 1. **Offline arithmetic:** take the fizz split's D2 ff mouthpiece spectrum. Apply the base / chim / wall /
    chim_wall transfers from the npz (`hsr`), and compare the radiated 1.4-4 kHz bands with the players' ff. If
    the chimneys bring 2-4 kHz into the players' band, a measurable share of the fizz is passive. That takes
@@ -59,6 +136,18 @@ Row IDs point into the [LEDGER](LEDGER.md).
      through each transfer.
 3. Only then, with the user: hear the closed chimneys again **on the deep reed at ff**. The 2026-12-06 rejection
    ("no chim is better for sure") was on the lumped reed at mf, before the fizz was found.
+
+**New, 2026-12-09 late (B-168): the fizz is irregular, and it is made at the reed.** The user described it as
+"pop rocks crackling in someone's mouth ... very irregular", not a steady noise. Folded into its periods, our
+1.4 kHz+ band has a non-repeating part -8 dB re the repeating one (TinySOL ff -21, 17 notes), spiky (kurtosis 14
+against 6), and it is already in the mouthpiece pressure. Every fizz measure before this one averaged band
+levels, so it couldn't tell a brighter steady tone from crackle. **Answered (B-169): numerical.** The contact
+is unresolved at the tube's 96 kHz step; the reed stepped at dt / 2 converges it to TinySOL's level (B2 / D3 / G3
+-11 / -8 / -2 -> -25 / -22 / -19 dB), pitch and level held. The crackle is the user's "pop rocks", not the band
+excess: the bands move 1-3 dB. The fix (`ShellReed.substeps` 2) is adopted (the user: "much cleaner"); the
+A / B is in `tuning/listen/crackle/ab/`, the tuning rechecked on it (B-170). The band excess above 1.4 kHz stays
+open as above. The pp re-checked on the substepped reed (B-171): unchanged (pp re ff -6.5 / -6.9 dB, the
+onset inverse): the crackle was not the pp's problem.
 
 ### A2. Is the human pp a state of *this* reed at all?
 
@@ -101,9 +190,12 @@ Row IDs point into the [LEDGER](LEDGER.md).
 ### A6. The seam's geometry and the shell's tuning
 
 - The seam band (0.45 mm, slope 0.09) is unsourced and fitted to the checks it passes.
-- The shell's tuning (+30-40 c / -70..-130 c) needs the channel and lump refitted "before anything is heard".
-- **Cheapest test:** refit the channel's volume on the shell against Petersen's peaks (the deep-reed plan's
-  item). A source for the seam: Ewell's thickness maps, or a photograph of a cut reed.
+- The shell's tuning (+30-40 c / -70..-130 c) needed the channel and lump refitted "before anything is heard".
+  **Done another way (2026-12-09, B-163 to B-165):** the channel volume acts only above ~1.65 cm³ (the channel
+  plus the deep reed's own pumping already make that), so the tube was fitted to played pitch instead and the
+  embouchure trimmed: B♭1-C#4 27 / 28 pass at ff (`main_bassoon(tuned=True)`, off, awaiting the ear). D4-D5
+  stay open: no hole lever stands the register; the bore's inharmonicity is the limit (B-164).
+- **Cheapest test:** a source for the seam: Ewell's thickness maps, or a photograph of a cut reed.
 
 ### A7. The oboe's open calls (the user's)
 
@@ -133,15 +225,23 @@ Row IDs point into the [LEDGER](LEDGER.md).
 - **H2's gentle low-breath regime on D3 and F3** (B-106): kept, unexplained. Compare it with run 1's D3 state.
 - **The 1-2 kHz formant deficit and the fixed ~-6 dB at 4-8 kHz in the oboe's EQ:** "a candidate for the body",
   untested ([eq/README.md](../../../reports/woodwind/oboe/eq/README.md)).
-- **The film at exaggerated viscosity** with a stable solver (B-113: x10-1000 gave NaN). The exaggerated case was
-  never a valid test.
+- ~~**The film at exaggerated viscosity** with a stable solver (B-113: x10-1000 gave NaN). The exaggerated case was
+  never a valid test.~~ **Answered without a solver (B-172):** the squeeze's lag at 2 f1 at air's and a wet gap's
+  viscosity is no more than H4's loss x 4 (falsified); the onset's 24-27 deg only at ~x1000 near closure (magic).
+  Played as magic (B-173): the onset still inverse, but the source 10-13 dB darker above 2 kHz.
+- **A damper near closure as a tone lever** (B-173, magic): x1000 air's squeeze darkens the deep reed's source by
+  about the 8-11 dB above 1.4 kHz that B-155-B-161 said the players need, without making the onset direct. No
+  physical cause known; unheard. The user's call whether to render it.
 
 ### A9. Localized nonlinear losses at the holes and the bell (added 2026-12-08, late)
 
 Szwarcberg et al. 2024 (B-149): vortex shedding at an open end (p = rho C_nl v|v|, C_nl ~0.7 measured) lowers
 the amplitude's slope at the threshold without turning the onset inverse, "could help clarinetists to control
-the softest dynamics". That is onset condition 3 (the shallow branch). Our tube has no nonlinear loss anywhere;
-the bassoon's small, long holes are where the acoustic velocity is highest. Never tried, in no family before.
+the softest dynamics". That is onset condition 3 (the shallow branch). ~~Our tube has no nonlinear loss
+anywhere~~ **Corrected 2026-12-09 (B-159):** the time-domain tube has one at each open hole (`air.HOLE_LOSS`
+1.0 on rho / (2 A^2) U|U|, Bernoulli's jet); only the bell and the HB model are without. At ff, x 2 lowers the
+level 1.5-2.7 dB and flattens 9-18 c, and the 1.4-4 kHz bands don't darken: not the fizz's lever. The onset
+question (below) is still untested.
 
 - **Cheapest test:** the loss at the first two or three open holes (and the bell) in the harmonic-balance model
   (`bassoon_hb*.py`), C3 D3 E2 G2: do conditions 1-3 move, and does the ff's level fall (it acts more at ff)?
@@ -150,6 +250,59 @@ the bassoon's small, long holes are where the acoustic velocity is highest. Neve
   (B-115). It may give the shallow branch and leave condition 1 (the note first) where it is.
 - **Also check:** whether it touches the 1.4-4 kHz bands (A1): an amplitude-dependent loss at the holes changes
   the ff's waveform.
+- **Answered (2026-12-10, B-176, `scripts/woodwind/bassoon_governor.py`): no.** On main, strong (holes x 10-100,
+  bell C_nl 7-70) it quiets the note but flips it to the twelfth / octave and caps the level (+3-8 dB to 5 kPa:
+  no ff); on note-first test tubes it trims the first swing by up to a quarter but the onset still jumps (A10).
+
+### A10. The deep reed's own onset (B-175, 2026-12-09)
+
+With the note's resonance first (the test tubes), the deep reed still jumps to >= 0.56 pm where the lumped
+quasi-static reed's branch is direct: something in the shell (the contacts, the seam band, the slit's shape)
+makes its onset subcritical. Cheap next: a finer breath step at t0 / t25's threshold (C3 1.0-1.2 kPa); the
+shell's static S(dp) near rest against Grothe's law (its curvature sets the branch's kind).
+
+**The mode order is not the way in (B-177, 2026-12-10).** A passive absorber bank at 2-6 f1 reorders every note
+on paper and, played, keeps the note against the octave, but the onset still jumps, and it takes the mids with it:
+the upper peaks that let the octave go first are the ones the note's harmonics 2-6 (the 0.5-1 kHz formant) sit on.
+A real bassoon keeps them, so this question (the reed's own jump) is the one left.
+
+**Answered: the jump is the mode order's after all, at a finer step (B-178, 2026-12-10).** Bisected to ~10 Pa
+with a gentle start, the deep reed's onset is **direct** on C3 t0 / t25 (the octave's peak -10 / -7 dB re the
+note's: a swing from 0.11 growing with the breath, never shut) and a jump from -4 dB up (t50, t75, the designed
+bocal, main; E2 t25 / t50 / main), with 120-750 Pa of hysteresis. B-175's "still jumps" was the 0.2 kPa grid and
+the tongue. No geometry of ours reaches -7 dB (B-179: holes, local bumps, a designed bocal at -3 dB, the bend),
+and a measured bassoon's octave peak is +6.3 dB (Grothe Fig. 2.14). The players play pp in tune (B-180). So a
+direct onset is out of reach on a bassoon; the open question moves to the beating state's tone (A11).
+
+### A11. Does a real pp beat? The seal (B-181, 2026-12-10)
+
+"pp keeps the reed from closing" came from our own inversion (B-019), through our tube and flow law, and
+depends on the mean flow assumed (B-056). Grothe, who measured lipped bassoon reeds: "in the normal playing
+regimes on the bassoon, the reed closes once per period"; "tight embouchures, with small slit heights, are
+required to play softly". Our tight embouchures already reach the pp's level while beating (B-036, the
+practising player); the tone is what fails. Our closing edge matches the only measured one (Ishibashi 0.252 ms,
+B-025), but light measures the visible gap, not the air. The user's idea: a real edge is imperfect (warp,
+fibres, a wet porous tip) and leaks after it touches, until the clamp irons it out; a light pp clamp leaks
+longer than a hard ff one. Tested as a hand-of-God seal in B-181.
+
+**What followed (2026-12-10).** The seal (B-181) holds the pp's note and level on 4 / 5 notes but leaves
+> 2 kHz 15-25 dB bright: the top isn't made at the seal's instant. The attribution (B-182, B-183): the top
+is the jet's area waveform, its fast edges (the area low-pass at 1.5 kHz takes E2 ff > 2 kHz re TinySOL
++12.4 -> +3.6 dB, but as a loop lag: -106..-121 c, three notes lost); the blades' pumped flow is
+anti-phased and cancels part of it (without it every note is 5-10 dB brighter); no contact softness
+(the tip's or every contact's, to 1 mm of give) moves it. The tip closes all at once across its middle,
+at 27 x 15 and 27 x 31 alike (B-184). A lopsided blade zips the slit shut (0.2-0.4 ms at pp) but at ff
+too fast to matter (1.5-3 dB at 2.5 x Ewell's mean lopsidedness, B-185). A real oboe reed seen vibrating
+(X-204, no lips) is twisted and opens lopsided, and its near-shut slit spans much of the width, not a
+scaled lens. The twisted pair (B-187, unequal blades in the solver) doesn't zip: the slit is the
+blades' sum and the twist cancels in it (the frames' tilt is the assembly's twist, which leaves the
+gap). Where the excess sits (B-186): 4-24 kHz, 20-45 dB over TinySOL, harmonic at ff (the edge),
+noise at the seal's pp (the leak's crackle); 1-4 kHz is within -3..+13 dB at ff. The user's ear on
+the band files decides which band is "the top". Without the attack and the noise (B-188) the excess stays: on C2 / E2 the
+seal is near TinySOL below ~2-4 kHz and 15-36 dB over it above 4 kHz, harmonic and steady; the
+attack spike and the crackle belong to the poor pp notes (C3, D3, G2). **Open:** what rounds the area's edge without a
+lag; the reed's own closing mechanics at ff. Since then (B-191 to B-194): one slope from ~1.4 kHz; not the
+slit's viscous drag, the shut time or the wall loss; the hunt's state is under A1, "Where A1 stands".
 
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 
@@ -173,7 +326,7 @@ Each gives both sources. Where CLAUDE.md or a plan's Status is stale, the report
 | C1 | "a real reed lives nearly shut" (CLAUDE.md's bassoon paragraph; [BASSOON_PLAN.md](../BASSOON_PLAN.md) decision 15; [REED_LAB_HANDOFF.md](../REED_LAB_HANDOFF.md): "a reed that lives nearly shut without touching"; [deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md): the seam "lives nearly shut (min 0.01-0.07 S0), as the real one does") | The oboe's R0 "nearly shut" was **Bernoulli's artifact**: "the real reed is never shut ... today's reed already sits at a mean of 0.23-0.72 S0" ([OBOE_REED_RESPONSE_PLAN.md](../OBOE_REED_RESPONSE_PLAN.md), committed 2026-12-06 in e20a414, a day before the bassoon claims). [REED_LAB_SUMMARY.md](../REED_LAB_SUMMARY.md) §5: "My aim at 'a reed that lives nearly shut' was the wrong target". The bassoon's hand of God swings 0.11-0.14 -> 0.5-0.75 S0 and turns round before touching. The seam's minimum (0.01-0.07) is an order below that. |
 | C2 | "the tube and the flow law are right" (CLAUDE.md; [OBOE_CLOSING_HANDOFF.md](../OBOE_CLOSING_HANDOFF.md); [OBOE_BRIGHTNESS_PLAN.md](../OBOE_BRIGHTNESS_PLAN.md); REED_LAB_HANDOFF.md) | Self-agreement (ESTABLISHED F). The tube's real evidence covers Bb3 closed to 1.9 kHz only; the open holes are +7 dB at 2-3 kHz. The re-inversion shows L3 doesn't identify the flow law. |
 | C3 | "the tube is right (Bb3 within 3 dB of five measured Howarths)" (CLAUDE.md; memory `oboe-top.md`) | One fingering, holes shut, peaks only, to 1.9 kHz. The same report: against the Strasser "too resonant at every frequency" ([low_body/README.md](../../../reports/woodwind/oboe/low_body/README.md) 2b). |
-| C4 | "the untried sourced lever is the slit's viscous film at pp openings" (CLAUDE.md; [human/README.md](../../../reports/woodwind/bassoon/human/README.md) last section; memory `bassoon-plan.md`) | It was tried twice: lumped (`vs1`, falsified by Grothe Fig. 4.16, 2026-12-07, B-041 / B-042) and on the shell (`film_rows`, e762b42, B-113: the onset still jumps, low notes +11..+18 dB too bright). [hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) §2 lists "this session's film" among the failed static levers. |
+| C4 | "the untried sourced lever is the slit's viscous film at pp openings" (CLAUDE.md; [human/README.md](../../../reports/woodwind/bassoon/human/README.md) last section; memory `bassoon-plan.md`) | It was tried twice: lumped (`vs1`, falsified by Grothe Fig. 4.16, 2026-12-07, B-041 / B-042) and on the shell (`film_rows`, e762b42, B-113: the onset still jumps, low notes +11..+18 dB too bright). [hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) §2 lists "this session's film" among the failed static levers. **Resolved 2026-12-09:** CLAUDE.md and human/README.md corrected (the claim misled again that day). |
 | C5 | the wall renders "await the ear" (CLAUDE.md; BASSOON_PLAN.md Status; memory) | Heard: "in the ballpark if we can get it behaving a little better" ([reed_lab/README.md](../../../reports/woodwind/bassoon/reed_lab/README.md) "The inverse"). |
 | C6 | Ishibashi & Idogawa 1985 as "a player" ([deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "Where the pp gap is (not) made"; commit 1ba12c6; [REED_LAB_DESIGN.md](../../fable/REED_LAB_DESIGN.md) 1.8) | An artificial mouth: "silicone-rubber KE114S lips set by screws" ([ishibashi_1985.provenance.yaml](../../../data/datasheets/ishibashi_1985.provenance.yaml)). "Not too bright" was only ever checked against artificial mouths. |
 | C7 | the 1-1.4 kHz growth target "+8..+16 dB (median +13.3)" ([BASSOON_HUMAN_PP_HANDOFF.md](../BASSOON_HUMAN_PP_HANDOFF.md); the record handoff; memory) | H0: TinySOL +12.2 [+7.6, +15.4]; the humans' target +10..+17 (median +13.1) ([human/README.md](../../../reports/woodwind/bassoon/human/README.md)). The +8..+16 is the pre-H0 TinySOL range (reed_to_room); +13.3 matches neither. |
@@ -232,7 +385,13 @@ Each gives both sources. Where CLAUDE.md or a plan's Status is stale, the report
 
 - **No human-played reference for any reed's motion or internal pp pressure** (A2).
 - **Nothing above 1.4 kHz on the bassoon's passive path is checked against a measurement**, though our own
-  transfer to 5 kHz sits in the untracked npz (A1).
+  transfer to 5 kHz sits in the untracked npz (A1). Confirmed 2026-12-09 (B-152): none of the cached sources
+  reaches past ~1.5 kHz; Grothe's simultaneous human mouthpiece + room recordings would.
+- **Every spectral score of ours uses one listener** (1 m abeam an unfolded line), which swings multi-opening
+  notes by up to ±10 dB per band (B-153).
+- **Every deep-reed result before 2026-12-09 night was one draw of a random process** (B-157: ARPACK's random
+  start; fixed). Per band ~0.1-0.5 dB, up to 5-6 dB on a note, and ~1 note in 10 in another state. Rankings by
+  under ~1 dB (walks, the practising player's keeps) were inside that noise.
 - **The oboe has never had a deep (shell) reed.** Every oboe reed idea was lumped, two-mode or magic.
 - **No ear verdict on the bassoon since 2026-12-07.** Every 2026-12-08 result is by measure.
 - **Unreproducible pieces:**

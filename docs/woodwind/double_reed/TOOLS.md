@@ -23,6 +23,15 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
 5. **Above 2 kHz, TinySOL's pp is about half breath noise.** A "> 2 kHz re TinySOL" band compares our harmonics
    with their noise. Use harmonic shares or band tilts.
 6. **Band-matching is not the ear.** The closed chimneys matched the bands and were heard worse.
+7. **Our radiated is one point** (1 m abeam the middle of an unfolded line of openings; `air.LISTENER_M`).
+   On fingerings with many open holes the openings interfere there by up to ±10 dB per band. G3's 1.4-2 kHz
+   sat in a null, D3's 1-1.4 kHz in another (B-153). Compare bands with the sound power
+   (`bassoon_passive_path.py openings`) before blaming a note.
+8. **A single deep-reed run was one draw** (until 2026-12-09 night, B-157): ARPACK's random start made the reed's
+   basis differ in round-off, which the note amplified: ~0.5 dB per band, a state flip on ~1 note in 10. Fixed
+   (`v0`); before trusting a difference under ~1 dB in older results, re-run both sides. Also: importing
+   `bassoon_shell_play` (or `bassoon_reed_dyn`) replaces `bassoon_reed.simulate` for the whole process. A test or
+   script that imports it must put the original back (`test_bassoon_reed_shell.py`'s autouse fixture).
 
 ---
 
@@ -115,6 +124,37 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
 - **Fault: it does not split the reed from the passive path.** The mouthpiece and radiated rows are there
   (D2 ff: -30.0 / -34.1 -> -14.9 / -16.8 at 1.4-2 / 2-4 kHz), but there is no measured reference above 1.4 kHz,
   and its conclusions never discuss the mouthpiece-to-room gain.
+- **Since 2026-12-09:** a third argument sets the mode (`ff`, `ff_mf`), and it also writes
+  `hb/fizz_<note>_<mode>_<tag>_harm.npz`, the mouthpiece's and radiated's harmonics to 10 kHz, for
+  `bassoon_reed_to_room.py apply`. Read between notes, it splits mouthpiece from path (B-150). A re-run of D2
+  on main is within 0.7 dB of the first.
+
+### The passive path on played spectra, `scripts/woodwind/bassoon_reed_to_room.py run --notes ... | apply --notes ...`, `scripts/woodwind/bassoon_passive_path.py holes | openings`
+- **`run --notes D3 C2 G3`:** our transfers for notes Grothe didn't measure. The default stays Bb1 / F3, bit
+  for bit. The fingering is now as played (`hole_fractions`).
+- **`apply`** (~1.5 min, mostly reading the players' sets): each variant's h_s,r on the fizz split's mouthpiece
+  harmonics, to 5 kHz, against TinySOL / Iowa / Philharmonia ff and DAGA's bassoonist on Bb1.
+  - Open loop: a variant's change to the reed isn't in it.
+  - 'base' reproduces the played radiated within 1.5 dB above 1 kHz.
+- **`openings`** (~20 s): the radiated split by opening, the sound power over all directions of the unfolded
+  line, and the incoherent sum.
+  - The openings' sum matches `simulate`'s radiated within 1 dB a band (test).
+  - `--hole-scale` is a probe, not run.
+- Tests: `tests/woodwind/test_bassoon_passive.py`.
+- Trust it for: our model's split between mouthpiece and room, and the listener's effect. Not for the real
+  path above 1.4 kHz: nothing measured checks it (B-152).
+
+### The passive variants played, `bassoon_fizz_split.py NOTE STRUCT MODE OUT_DIR` + `bassoon_passive_path.py closed | g517 | a9 | listen`
+
+- What: the fizz split's struct takes `chimneys`, `wall` (b3.play's, closed loop) and `hole_loss` (the holes' jet
+  loss x, patched into the deep reed's simulate copy); `closed` scores each note x variant (mouthpiece, abeam,
+  sound power vs TinySOL / Iowa, medians over the notes every variant plays, the implied source); `closed
+  summary` re-summarises without the drives; `g517` the path vs Fig. 5.17; `a9` the jet loss vs the base;
+  `listen` -20 LUFS takes with TinySOL beside them.
+- Cost: ~3 min a note alone; 96 runs in ~21 min at 12 jobs; `closed all` ~5-10 min (92 pulse drives).
+- Output: `reports/woodwind/bassoon/passive/closed/` (reproducible), `closed_r1/` (before B-157), `a9/`, `listen/`.
+- Faults: the harmonics' count from the radiated's own f0 can differ by one (trimmed); F#4's ff reference doesn't
+  play in the split.
 
 ## C. Inversions and magic
 
@@ -246,6 +286,10 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
     (ebe9708). **Every band-contact run before it is invalid**, including rf45_09's "12 / 20, V9 +1.1 / +0.3",
     which is still quoted. The tip-row D3 grid (the "today's shell slams 10-47 %" row) was never re-run.
   - `quasi_static_hz` is None by default in `ShellReed` (the user's call).
+  - (3) **Still open, 2026-12-09 (B-169): the contact is unresolved at the tube's 96 kHz step even with
+    `quasi_static_hz`.** Its set flips 130-240 times a cycle and makes the audible crackle (~10 clicks a second,
+    B-168); the reed at dt / 2 converges it. **Fixed by `ShellReed.substeps`** (2 by default in
+    `bassoon_shell_play.build`, `DT_SUB`, the user's call). Every shell-reed run before it carries the crackle.
 - Fault: the film at x10-1000 viscosity is numerically unstable (NaN).
 
 ### Onset and regime scans
@@ -331,3 +375,28 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
 
 ### `scripts/woodwind/bassoon_practice.py` (untracked)
 - An offline ES with the lip place and overbite as DOFs. Never run; the live player dropped those two DOFs.
+
+## G. Added 2026-12-09 / 10 (B-162 to B-194)
+
+Each tool's run, faults and numbers are in its LEDGER row and its docstring; this is the index. Under
+`scripts/woodwind/` unless named.
+
+| tool | measures / does | rows | trust / faults |
+|---|---|---|---|
+| `bassoon_tuning.py`, `bassoon_tune.py`, `bassoon_perform.py`, `bassoon_slurs.py`, `bassoon_listen.py`, `bassoon_legato_ref.py`; `tutti/woodwind/bassoon_tuned.py` | the tuning detour: the chosen instrument pinned, the tube fitted to played pitch, moving fingers and chimneys, slurs vs Philharmonia's legato glides | B-163 to B-167, B-170; [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) | judged against the pitch bar, not tone; D4-D5 open |
+| `bassoon_crackle.py`, `bassoon_contact_log.py` | the fizz split into what repeats each cycle and what doesn't; the crackle against the contact's events | B-168, B-169 | showed the crackle numerical; every deep-reed run before B-169 carries it |
+| `bassoon_film_response.py`, `bassoon_squeeze_probe.py` | the squeeze film's small-signal lag; the magic x1000 squeeze played | B-172, B-173 | magic (x1000 air's viscosity) |
+| `bassoon_atlas.py` | threshold order over a human's space at once (tract, absorber), linear | B-174, B-177 | linear only: it predicts order, not the played onset |
+| `bassoon_test_tubes.py` | the deep reed on tubes built with the note's peak first, a ladder to the bassoon | B-175 | |
+| `bassoon_governor.py`, `bassoon_absorber.py` | amplitude-dependent loss at the openings (Szwarcberg 2024); a hand-of-God absorber bank at 2-6 f1 | B-176, B-177 | the absorber is magic |
+| `bassoon_onset_bisect.py` (+ `_chain.sh`), `bassoon_onset_listen.py` | the onset's boundary by k-section to ~10 Pa from a gentle start; soft or jump | B-178 | its "SOFT" flag is a false positive at the critical point (B-178, designed bocal) |
+| `bassoon_bore_sensitivity.py`, `bassoon_bore_design.py`, `bassoon_bend.py` | where the bore makes the octave's peak; a bore designed to put it under the note; the fold | B-179 | passive peaks only |
+| `bassoon_soft_seal.py` (`run`, `listen`; variants incl. the film, the wall) | the soft seal (a magic leak that irons out), the top's attribution (area / pump low-passes, contact softness), and the listening clips everything since B-181 is measured on | B-181 to B-183, B-192, B-194 | the seal is magic; clips abeam radiated, -20 LUFS |
+| `bassoon_mesh.py`, `bassoon_asym.py`, `bassoon_twist.py`; `reed_shell.unequal_pair` | the finer mesh (27 x 31) refitted and played; lopsided blades; the twisted pair | B-184, B-185, B-187 | `mesh/profile_*.npz` (the tip's gaps) feed `bassoon_shut_time.py` |
+| `oboe_reed_frames.py`, `reed_trace_tool.py` / `.html` | the user's hand traces of Fuks & Sarvat's stroboscopic oboe frames | X-204 | one note, no lips, hand-traced |
+| `bassoon_band_listen.py` | band-split listening files and each band's share (harmonic share per band) | B-186 | FFT masks, 1/6-octave edges |
+| `bassoon_seal_sustain.py` | the clips' bands on the sustain, with and without the noise; `shares` for the players | B-188, B-189 | sustain 0.4 s to end - 0.1 s |
+| `bassoon_sphere.py` | TU Berlin's anechoic sphere: a human bassoon's sound power vs its capsules, re < 500 Hz (`bands`) | B-190 | one player; the reference for D11 |
+| `bassoon_seal_vs_sphere.py --listen DIR --clips name=tag ... --out JSON` | any listening folder's clips against the sphere and TinySOL, per band | B-191, B-192, B-194 | seconds |
+| `bassoon_shut_time.py` | the slit's area from the tip profiles: edges, shut share, closings a period, vs Ishibashi's G2 | B-193 | the profiles' last 0.8 s |
+| `bassoon_path_top.py` | the path's tilt (radiated minus mouthpiece) above 4 kHz on B-155's closed-loop runs | B-194 | our path, no measurement above 1.4 kHz |

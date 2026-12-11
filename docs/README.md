@@ -37,6 +37,8 @@ are Fable's answers.
 - [FLUTE_PLAN.md](woodwind/FLUTE_PLAN.md): the Pearl PF-661 and its jet, the measured player.
 - [BASSOON_PLAN.md](woodwind/BASSOON_PLAN.md): a Heckel-system bassoon on the oboe's engine, with the
   oboe's lessons applied from the start (B0-B7; 2026-12-06: B1 the tube and B2 the reed built).
+- [ENGLISH_HORN_PLAN.md](woodwind/ENGLISH_HORN_PLAN.md): the cor anglais from the designed oboe (the bocal,
+  the bulb bell, the transposition); what recordings and physics exist (EH0-EH6, nothing built).
 
 ## Brass
 
