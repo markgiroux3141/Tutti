@@ -4,13 +4,13 @@
 //! damper beside the stop; the same grip on the string's surface (torsion). A stop holds both
 //! polarizations.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::grid::{Contact, Field};
 use crate::num::smooth;
 
 /// A string's stop when fully pressed, and how pressing reaches it.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct FingerSpec {
     pub k: f64,
     pub r: f64,

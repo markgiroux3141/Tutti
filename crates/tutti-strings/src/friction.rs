@@ -1,10 +1,10 @@
 //! The bow's friction laws: the rosin's curve with stick and hysteresis (`engine.friction_force`),
 //! Coulomb's at a given mu (`thermal.coulomb`), and the thermal law mu(T) (`thermal.law_params`).
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// mu(dv) = mu_d + (mu_s - mu_d) v0 / (v0 + |dv|) while slipping, up to mu_s sticking.
-#[derive(Deserialize, Clone, Copy, Debug)]
+#[derive(Deserialize, Serialize, Clone, Copy, Debug)]
 pub struct Friction {
     pub mu_s: f64,
     pub mu_d: f64,
@@ -101,7 +101,7 @@ pub fn coulomb(dv_free: f64, c: f64, fn_: f64, mu: f64) -> (f64, f64, bool) {
 }
 
 /// The thermal law mu(T): `kind` "softplus" (W03's family: "w03", "w03_s08", "g04") or "steady".
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Law {
     pub kind: String,
     pub mu_d: f64,
@@ -135,7 +135,7 @@ impl Law {
 
 /// The contact's heat (Woodhouse 2003): the kernel's per-step decay `e` and input weight `w` per
 /// lag (`thermal.Kernel.step`), kelvin per (m/s of friction power per newton), and the law.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Thermal {
     pub e: Vec<f64>,
     pub w: Vec<f64>,

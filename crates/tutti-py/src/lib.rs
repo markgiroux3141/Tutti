@@ -11,6 +11,14 @@ use tutti_deep::flow2d;
 use tutti_strings::engine as bowed;
 use tutti_strings::grid as string_grid;
 use tutti_strings::modal;
+use tutti_strings::spec as instrument;
+
+/// The bowed engine's controls from the binding's arrays of the same names.
+macro_rules! controls {
+    ($($f:ident),*) => {
+        bowed::Controls { $($f: $f.as_slice().map_err(invalid)?,)* }
+    };
+}
 use tutti_woodwind::{flute, reeds};
 
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
@@ -322,25 +330,30 @@ fn bowed_run<'py>(
     let m: bowed::Model =
         serde_json::from_str(model).map_err(|e| invalid(format!("bowed_run: {e}")))?;
     m.check().map_err(invalid)?;
-    let ctl = bowed::Controls {
-        bow_v: bow_v.as_slice().map_err(invalid)?,
-        bow_f: bow_f.as_slice().map_err(invalid)?,
-        bow_x: bow_x.as_slice().map_err(invalid)?,
-        finger_string: finger_string.as_slice().map_err(invalid)?,
-        finger_x: finger_x.as_slice().map_err(invalid)?,
-        finger_press: finger_press.as_slice().map_err(invalid)?,
-        noise: noise.as_slice().map_err(invalid)?,
-        rosin: rosin.as_slice().map_err(invalid)?,
-        contact: contact.as_slice().map_err(invalid)?,
-        pluck_string: pluck_string.as_slice().map_err(invalid)?,
-        pluck_x: pluck_x.as_slice().map_err(invalid)?,
-        pluck_y: pluck_y.as_slice().map_err(invalid)?,
-        pluck_press: pluck_press.as_slice().map_err(invalid)?,
-        pluck_release: pluck_release.as_slice().map_err(invalid)?,
-        pluck_angle: pluck_angle.as_slice().map_err(invalid)?,
-    };
+    let ctl = controls!(
+        bow_v,
+        bow_f,
+        bow_x,
+        finger_string,
+        finger_x,
+        finger_press,
+        noise,
+        rosin,
+        contact,
+        pluck_string,
+        pluck_x,
+        pluck_y,
+        pluck_press,
+        pluck_release,
+        pluck_angle
+    );
     let n = ctl.check(&m).map_err(invalid)?;
     let o = py.detach(|| bowed::run(&m, &ctl, n));
+    outputs(py, o)
+}
+
+/// The engine's outputs as `bowed_run` returns them.
+fn outputs(py: Python<'_>, o: bowed::Outputs) -> PyResult<Bound<'_, PyAny>> {
     Ok((
         o.radiated.into_pyarray(py),
         o.bridge.into_pyarray(py),
@@ -361,6 +374,120 @@ fn bowed_run<'py>(
     )
         .into_pyobject(py)?
         .into_any())
+}
+
+/// A take of an instrument built from its frozen spec (`tutti_strings::spec`, SR4): `spec` an
+/// `InstrumentSpec` as JSON (`config/strings/<instrument>/instrument.json`), `take` a `Take` as
+/// JSON (torsion, bow, mute_kg, tratto, strikes, scales, probes), the controls as `bowed_run`'s.
+/// Builds the model (`spec::build`), runs it, puts the radiated sound through the instrument's
+/// output stage; returns `bowed_run`'s tuple. Releases the GIL.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn strings_run<'py>(
+    py: Python<'py>,
+    spec: &str,
+    take: &str,
+    bow_v: PyReadonlyArray1<'py, f64>,
+    bow_f: PyReadonlyArray1<'py, f64>,
+    bow_x: PyReadonlyArray1<'py, f64>,
+    finger_string: PyReadonlyArray1<'py, i64>,
+    finger_x: PyReadonlyArray1<'py, f64>,
+    finger_press: PyReadonlyArray1<'py, f64>,
+    noise: PyReadonlyArray1<'py, f64>,
+    rosin: PyReadonlyArray1<'py, f64>,
+    contact: PyReadonlyArray1<'py, f64>,
+    pluck_string: PyReadonlyArray1<'py, i64>,
+    pluck_x: PyReadonlyArray1<'py, f64>,
+    pluck_y: PyReadonlyArray1<'py, f64>,
+    pluck_press: PyReadonlyArray1<'py, f64>,
+    pluck_release: PyReadonlyArray1<'py, f64>,
+    pluck_angle: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let s: instrument::InstrumentSpec =
+        serde_json::from_str(spec).map_err(|e| invalid(format!("strings_run: the spec: {e}")))?;
+    s.check().map_err(invalid)?;
+    let t: instrument::Take =
+        serde_json::from_str(take).map_err(|e| invalid(format!("strings_run: the take: {e}")))?;
+    let ctl = controls!(
+        bow_v,
+        bow_f,
+        bow_x,
+        finger_string,
+        finger_x,
+        finger_press,
+        noise,
+        rosin,
+        contact,
+        pluck_string,
+        pluck_x,
+        pluck_y,
+        pluck_press,
+        pluck_release,
+        pluck_angle
+    );
+    let o = py
+        .detach(|| -> Result<bowed::Outputs, String> {
+            let m = instrument::build(&s, &t, &ctl)?;
+            m.check()?;
+            let n = ctl.check(&m)?;
+            let mut o = bowed::run(&m, &ctl, n);
+            instrument::output_stage(&s.output, &mut o.radiated);
+            Ok(o)
+        })
+        .map_err(invalid)?;
+    outputs(py, o)
+}
+
+/// The engine's model `strings_run` builds for a take (`spec::build`), as JSON in the shape
+/// `bowed_run` reads: for the tests to check against the model `engine_rust` builds in Python.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn strings_model<'py>(
+    py: Python<'py>,
+    spec: &str,
+    take: &str,
+    bow_v: PyReadonlyArray1<'py, f64>,
+    bow_f: PyReadonlyArray1<'py, f64>,
+    bow_x: PyReadonlyArray1<'py, f64>,
+    finger_string: PyReadonlyArray1<'py, i64>,
+    finger_x: PyReadonlyArray1<'py, f64>,
+    finger_press: PyReadonlyArray1<'py, f64>,
+    noise: PyReadonlyArray1<'py, f64>,
+    rosin: PyReadonlyArray1<'py, f64>,
+    contact: PyReadonlyArray1<'py, f64>,
+    pluck_string: PyReadonlyArray1<'py, i64>,
+    pluck_x: PyReadonlyArray1<'py, f64>,
+    pluck_y: PyReadonlyArray1<'py, f64>,
+    pluck_press: PyReadonlyArray1<'py, f64>,
+    pluck_release: PyReadonlyArray1<'py, f64>,
+    pluck_angle: PyReadonlyArray1<'py, f64>,
+) -> PyResult<String> {
+    let s: instrument::InstrumentSpec =
+        serde_json::from_str(spec).map_err(|e| invalid(format!("strings_model: the spec: {e}")))?;
+    s.check().map_err(invalid)?;
+    let t: instrument::Take =
+        serde_json::from_str(take).map_err(|e| invalid(format!("strings_model: the take: {e}")))?;
+    let ctl = controls!(
+        bow_v,
+        bow_f,
+        bow_x,
+        finger_string,
+        finger_x,
+        finger_press,
+        noise,
+        rosin,
+        contact,
+        pluck_string,
+        pluck_x,
+        pluck_y,
+        pluck_press,
+        pluck_release,
+        pluck_angle
+    );
+    let m = py
+        .detach(|| instrument::build(&s, &t, &ctl))
+        .map_err(invalid)?;
+    serde_json::to_string(&m).map_err(invalid)
 }
 
 /// A string's grid built in Rust (`tutti_strings::grid::build`, the port of `fd.build`): `spec` a
@@ -408,7 +535,8 @@ fn strings_body_state_space<'py>(py: Python<'py>, spec: &str) -> PyResult<Bound<
 
 /// A body's exact step over `k` seconds built in Rust (`modal::BodySpec::step`, faer's
 /// eigendecomposition; `engine._discretize`'s port). Returns (lam_re, lam_im, beta_re, beta_im,
-/// cw_re, cw_im, cp_re, cp_im, dp, y0), the engine model's `body`. Releases the GIL.
+/// cw_re, cw_im, cp_re, cp_im, dp, y0, vertical), the engine model's `body`; vertical None or
+/// (beta_re, beta_im, cw_re, cw_im, (y_hh, y_hv, y_vh, y_vv)). Releases the GIL.
 #[pyfunction]
 fn strings_body_step<'py>(py: Python<'py>, spec: &str, k: f64) -> PyResult<Bound<'py, PyAny>> {
     let s = body_spec(spec, "strings_body_step")?;
@@ -427,6 +555,15 @@ fn strings_body_step<'py>(py: Python<'py>, spec: &str, k: f64) -> PyResult<Bound
         b.cp_im.into_pyarray(py),
         b.dp,
         b.y0,
+        b.vertical.map(|v| {
+            (
+                v.beta_re.into_pyarray(py),
+                v.beta_im.into_pyarray(py),
+                v.cw_re.into_pyarray(py),
+                v.cw_im.into_pyarray(py),
+                (v.y_hh, v.y_hv, v.y_vh, v.y_vv),
+            )
+        }),
     )
         .into_pyobject(py)?
         .into_any())
@@ -443,6 +580,8 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(brass_tube, m)?)?;
     m.add_function(wrap_pyfunction!(deep_flow2d_run, m)?)?;
     m.add_function(wrap_pyfunction!(bowed_run, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_run, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_model, m)?)?;
     m.add_function(wrap_pyfunction!(strings_grid, m)?)?;
     m.add_function(wrap_pyfunction!(strings_body_state_space, m)?)?;
     m.add_function(wrap_pyfunction!(strings_body_step, m)?)?;

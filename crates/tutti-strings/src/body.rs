@@ -3,10 +3,10 @@
 //! the bridge's displacement Re(cw . q), the sound Re(cp . q) + dp F. Optionally its own answer to
 //! a vertical force at the bridge's top (`Body.bv` / `cv`), in the same eigenbasis.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// The body's exact diagonal step (complex parts split) and the bridge's ends.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Body {
     pub lam_re: Vec<f64>,
     pub lam_im: Vec<f64>,
@@ -30,7 +30,7 @@ pub struct Body {
 /// (q+ = lam q + beta F + beta_v F_v), the top's vertical displacement Re(cwv . q), and the bridge's
 /// two displacements per the two forces held over a step (`y_hv`: the horizontal one per the
 /// vertical force, Re(cw . beta_v); `y_vh`: the vertical one per the horizontal, Re(cwv . beta)).
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Vertical {
     pub beta_re: Vec<f64>,
     pub beta_im: Vec<f64>,

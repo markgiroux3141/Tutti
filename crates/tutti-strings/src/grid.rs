@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use crate::num::{Csr, Op, dot, np_sum};
 
 /// A string's (or a torsion's) grid geometry: intervals and spacing.
-#[derive(Deserialize, Clone, Copy, Debug, PartialEq)]
+#[derive(Deserialize, Serialize, Clone, Copy, Debug, PartialEq)]
 pub struct Geo {
     pub n: usize,
     pub h: f64,
@@ -18,7 +18,7 @@ pub struct Geo {
 
 /// A block of grids stepped together: offsets of each grid's block in the state vector, the
 /// operators onto that layout, each grid's geometry and force gain `b`.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Grids {
     pub off: Vec<usize>,
     pub a1: Csr,
@@ -94,7 +94,7 @@ pub fn losses(f1_hz: f64, t1_s: f64, f2_hz: f64, t2_s: f64, c: f64, kappa: f64) 
 }
 
 /// The physical string a grid is built from (`fd.build`'s arguments).
-#[derive(Deserialize, Clone, Copy, Debug, PartialEq)]
+#[derive(Deserialize, Serialize, Clone, Copy, Debug, PartialEq)]
 pub struct StringSpec {
     pub length_m: f64,
     pub tension_n: f64,

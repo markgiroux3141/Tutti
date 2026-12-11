@@ -7,12 +7,12 @@
 //! or each finger's own per sample (`Controls.pluck_angle`: a snap pizzicato pulls the string up
 //! off the board).
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::grid::{Contact, Field};
 use crate::num::smooth;
 
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Pluck {
     pub k: f64,
     pub r: f64,

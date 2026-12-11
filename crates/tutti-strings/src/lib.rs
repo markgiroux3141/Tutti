@@ -12,7 +12,8 @@
 //! - [`finger`]: the stopping fingers; [`pluck`]: the plucking fingers;
 //! - [`strike`]: struck sticks (col legno battuto); [`board`]: the fingerboard (snap pizzicato);
 //! - [`engine`]: the time loop over them (the port of `tutti/strings/violin/engine.py`'s
-//!   `simulate`, checked against it by `tests/strings/test_bowed_rust.py`).
+//!   `simulate`, checked against it by `tests/strings/test_bowed_rust.py`);
+//! - [`spec`]: an instrument as data, and the engine's model built from it for a take.
 
 pub mod board;
 pub mod body;
@@ -24,4 +25,5 @@ pub mod grid;
 pub mod modal;
 pub mod num;
 pub mod pluck;
+pub mod spec;
 pub mod strike;

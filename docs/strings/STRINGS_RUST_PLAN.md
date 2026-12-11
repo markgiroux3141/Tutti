@@ -10,7 +10,7 @@ a time" for these four: the user called the port of all four at once.
 
 ## Status
 
-Session 1 (2026-12-10): SR1 and the grid (bda079d), the body (a52d1e7). Session 2 (2026-12-10): SR3.
+Session 1 (2026-12-10): SR1 and the grid (bda079d), the body (a52d1e7). Session 2 (2026-12-10): SR3 (67312b2), SR4.
 
 - **SR0 (this plan): done.** The audit below says what the four share.
 - **SR1 (the engine as components): done.** `crates/tutti-strings` is split into modules (`num`,
@@ -70,7 +70,43 @@ Session 1 (2026-12-10): SR1 and the grid (bda079d), the body (a52d1e7). Session 
   longer fall back to Python for battuto and snap. Rust vs Python: a second of cello battuto
   1.4 s vs 11.1 s (8x), of violin snap 0.6 s vs 7.6 s (13x).
   Next: SR4, the instrument specs (and the vertical drive in `modal::discretize`).
-- SR4-SR8: not started.
+- **SR4 (the instrument specs): done.** The four instruments are data:
+  `config/strings/<instrument>/instrument.json`, written by `python -m tutti.strings.spec --freeze
+  <instrument>`. The freeze reads each part from the module's own builders as it plays today (spies
+  on `fd.build`, `body.state_space` / `direct_state_space`, `thermal.kernel`; the bows, the fingers,
+  the pluck, the struck bow's beam step, the board, the mute, the viola's output high-pass), each
+  section with its `sources` (the Python symbol whose comments carry the citations). The one fit a
+  take makes, the thermal kernel at the take's bowing speed, is frozen as a table over 2-150 cm/s
+  (149 NNLS fits per instrument, ~5 min on 12 workers; reused while its key, thermal.py's source
+  and the kernel's arguments, holds).
+  Rust: `spec::InstrumentSpec` + a `Take` (torsion, bow, mute, tratto, strikes, scales, probes) ->
+  `spec::build` -> `engine::Model`, as `<instrument>.simulate` sets up a take: the grids and their
+  vertical twins, the articulation's set-up (battuto, snap: the body's vertical answer, the second
+  polarization, the board), the mute, the bow by kind with its kernel (numpy's median of the bowing
+  speed, Python's `round(v, 2)`), the pluck, the strike, the board; the output stage is scipy's
+  `sosfilt`. `modal::discretize` now builds the body's vertical answer too. Exposed as
+  `tutti_engines.strings_run(spec, take, controls...)`, `tutti.strings.spec.simulate` in Python;
+  `strings_model` returns the built model as JSON (the model's types now serialize too).
+  Checks (`tests/strings/test_strings_rust_spec.py`, 54 tests, ~5.5 min; 109 with the other four
+  strings Rust files, all passing):
+  - 25 takes (arco on each instrument's own bow, the violin's point bow, the cello's ribbon,
+    torsion on and off, the mute on three, tratto on three, pizzicato on four, snap on three,
+    battuto on four): Rust's model is the one `engine_rust` builds from `<instrument>.simulate`
+    bit for bit (the thermal kernel from the table included), all but the body. The body's step
+    is faer's eigenbasis, compared by its responses (within 1e-8, the vertical answer's too).
+  - The same 25 takes run on both models: within 1e-6 of each output's peak, the viola's output
+    stage included. Chaos limits four of them: the snaps to 8 ms past the first slap, and the
+    violin's point bow and tratto to 5 ms past their first sound. Their one-ulp twins (the
+    reference with its controls one ulp up) part as fast as the spec's take does. The bass's
+    tratto is held to 0.15 s; it holds to 4e-12 through its first note, and the second note's
+    slips grow the difference.
+  - Each frozen spec equals a fresh one (a stale spec fails), and the kernel's key holds.
+  - `test_strings_rust_body.py`: the vertical answer's three responses within 1e-8 of
+    `engine_rust._vertical`'s; its four displacements within 1e-10 of the 2 x 2's scale (the
+    cello's cross terms are 1e-4 of the diagonal).
+  Not yet: Rust builds the body's step for every take (0.4-1.2 s of eig on the cello and bass).
+  SR5 caches it.
+- SR5-SR8: not started.
 
 The tone studies' caches (`scripts/strings/cello_tone.py`, `bass_tone.py`) hash the engines' sources,
 so they re-render once after this branch, as after any Rust change.
@@ -169,10 +205,10 @@ SR8).
   (`faer`'s general eigendecomposition; a new dependency, pure Rust). Checked against the Python
   builders (operators to 1e-12, the body's admittance to 1e-9 on a frequency grid; the eig itself
   differs in order and scaling, the step's products don't).
-- **SR3. The Python-only branches.** Struck sticks (`Strike`, `StruckBow` with its slide, ridges and
+- **SR3. The Python-only branches** (done, see Status). Struck sticks (`Strike`, `StruckBow` with its slide, ridges and
   hold), the fingerboard, the body's own vertical drive (`Body.bv` / `cv`), the per-pluck angle.
   Then every articulation of all four runs in Rust; `engine="python"` only as the reference.
-- **SR4. The instrument specs.** `InstrumentSpec` + a `--freeze` per instrument writing
+- **SR4. The instrument specs** (done, see Status). `InstrumentSpec` + a `--freeze` per instrument writing
   `config/strings/<instrument>/instrument.json` (with sources), Rust building the engine's model from
   it. Check: the built model's run against `<instrument>.simulate` on the same controls.
 - **SR5. Every instrument on Rust.** `ENGINE = "rust"` for violin and viola too (agreement tests per

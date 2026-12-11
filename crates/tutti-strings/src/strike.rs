@@ -13,7 +13,7 @@
 //!   stick sliding across the string with the wood's friction, and its skew riding the winding's
 //!   turns.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::friction::{Friction, friction_force};
 use crate::grid::{Contact, Field};
@@ -21,7 +21,7 @@ use crate::num::dot;
 
 /// A lumped stick: the mass taking part at the contact, the contact's stiffness and damping, its
 /// width along the string.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Strike {
     pub mass: f64,
     pub k: f64,
@@ -30,7 +30,7 @@ pub struct Strike {
 }
 
 /// The struck bow (`engine.StruckBow`'s fields, `phi` row-major).
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct StruckBow {
     /// the beam's step over a sample (m x m), the held force's, the contact point's travel along
     /// the strike, the swing at unit speed at the contact
@@ -60,7 +60,7 @@ pub struct StruckBow {
     pub hold_s: f64,
 }
 
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Striker {
     Stick(Strike),
@@ -68,7 +68,7 @@ pub enum Striker {
 }
 
 /// The strikes of a run.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct StrikeModel {
     /// the sample rate (a strike lasts at most a second; the Hertz damping's rate)
     pub fs: f64,

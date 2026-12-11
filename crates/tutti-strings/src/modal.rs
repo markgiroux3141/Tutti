@@ -18,7 +18,7 @@ use faer::linalg::solvers::Solve;
 use faer::{Mat, c64};
 use serde::{Deserialize, Serialize};
 
-use crate::body::Body;
+use crate::body::{Body, Vertical as StepVertical};
 
 /// The air's density (`body.RHO_AIR`).
 pub const RHO_AIR: f64 = 1.2;
@@ -440,7 +440,9 @@ fn balance(a: &mut [f64], n: usize) -> Vec<f64> {
 
 /// `engine._discretize`: the zero-order-hold step diagonalized, q+ = lam q + beta F,
 /// lam = exp(s k), beta = (lam - 1) / s (V^-1 b), w = Re(cw V . q), p = Re(cp V . q) + dp F.
-/// The eigenvectors' order and scaling differ from LAPACK's; the step's products don't.
+/// The eigenvectors' order and scaling differ from LAPACK's; the step's products don't. With a
+/// vertical answer (`bv` / `cv`) its drive and the bridge's vertical displacement in the same
+/// eigenbasis (`body::Vertical`, as `engine.simulate` builds them).
 pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
     let n = ss.dim;
     // A = D B D^-1: B's eigenvectors U give A's as D U, so V^-1 b = U^-1 (D^-1 b), cw V = (cw D) U
@@ -453,8 +455,27 @@ pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
     let (u, s) = (evd.U(), evd.S().column_vector());
     let cw_d: Vec<f64> = ss.cw.iter().zip(&d).map(|(c, d)| c * d).collect();
     let cp_d: Vec<f64> = ss.cp.iter().zip(&d).map(|(c, d)| c * d).collect();
+    let lu = u.partial_piv_lu();
     let rhs = Mat::<c64>::from_fn(n, 1, |i, _| c64::new(ss.b[i] / d[i], 0.0));
-    let x = u.partial_piv_lu().solve(&rhs);
+    let x = lu.solve(&rhs);
+    let vert = !ss.bv.is_empty();
+    let (xv, cv_d) = if vert {
+        let rhs = Mat::<c64>::from_fn(n, 1, |i, _| c64::new(ss.bv[i] / d[i], 0.0));
+        let cv_d: Vec<f64> = ss.cv.iter().zip(&d).map(|(c, d)| c * d).collect();
+        (Some(lu.solve(&rhs)), cv_d)
+    } else {
+        (None, Vec::new())
+    };
+    let mut v = StepVertical {
+        beta_re: Vec::new(),
+        beta_im: Vec::new(),
+        cw_re: Vec::new(),
+        cw_im: Vec::new(),
+        y_hh: 0.0,
+        y_hv: 0.0,
+        y_vh: 0.0,
+        y_vv: 0.0,
+    };
     let mut body = Body {
         lam_re: Vec::with_capacity(n),
         lam_im: Vec::with_capacity(n),
@@ -487,6 +508,22 @@ pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
             }
         }
         y0 += (cw * beta).re;
+        if let Some(xv) = &xv {
+            let beta_v = (lam - c64::new(1.0, 0.0)) / ev * xv[(j, 0)];
+            let mut cwv = c64::new(0.0, 0.0);
+            for (i, &c) in cv_d.iter().enumerate() {
+                if c != 0.0 {
+                    cwv += u[(i, j)] * c;
+                }
+            }
+            v.y_hv += (cw * beta_v).re;
+            v.y_vh += (cwv * beta).re;
+            v.y_vv += (cwv * beta_v).re;
+            v.beta_re.push(beta_v.re);
+            v.beta_im.push(beta_v.im);
+            v.cw_re.push(cwv.re);
+            v.cw_im.push(cwv.im);
+        }
         body.lam_re.push(lam.re);
         body.lam_im.push(lam.im);
         body.beta_re.push(beta.re);
@@ -497,6 +534,10 @@ pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
         body.cp_im.push(cp.im);
     }
     body.y0 = y0;
+    if vert {
+        v.y_hh = y0;
+        body.vertical = Some(v);
+    }
     Ok(body)
 }
 

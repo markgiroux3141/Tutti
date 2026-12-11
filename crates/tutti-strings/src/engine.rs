@@ -18,7 +18,7 @@
 //! ([`np_sum`]); the dot products numpy hands to BLAS can't be matched bit for bit, so the
 //! engines agree to rounding (`tests/strings/test_bowed_rust.py`).
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::board::{Board, BoardState};
 use crate::body::{Body, BodyState, Vertical};
@@ -30,7 +30,7 @@ use crate::num::{dot, np_sum};
 use crate::pluck::{Pluck, PluckRow, Plucks};
 use crate::strike::{StrikeModel, Strikes};
 
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Model {
     /// the time step, 1 / FS_SIM
     pub k: f64,

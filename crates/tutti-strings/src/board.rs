@@ -6,13 +6,13 @@
 //! spring and damper per unit length, F = K (d+ + d-) / 2 + R (d+ - d-) / 2k on its overlap
 //! d = -h - u, implicit, pushing only (after every other contact).
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::finger::FingerRow;
 use crate::grid::{Field, Geo};
 use crate::num::np_sum;
 
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Board {
     /// the board's end, from the bridge (m)
     pub end: f64,

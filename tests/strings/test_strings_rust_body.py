@@ -1,9 +1,10 @@
 """The body built in Rust (crates/tutti-strings ``modal``, docs/strings/STRINGS_RUST_PLAN.md SR2)
 against ``body.py`` on each instrument's body as built today: the violin's measured body and the
 viola's (modes driven at the bridge's top), the cello's and the bass's (behind the rocking bridge),
-the vertical answers, the cello's fitted clip mute and a rigid mute. The continuous system entry by
-entry; the exact step by its responses (the eigenvectors' order and scaling are LAPACK's or faer's,
-the step's responses aren't); a cello phrase on the Rust-built body against the Python-built."""
+the vertical answers, the cello's fitted clip mute and a rigid mute. The continuous system entry
+by entry; the exact step by its responses (the eigenvectors' order and scaling are LAPACK's or
+faer's, the step's responses aren't), the vertical answer's too; a cello phrase on the Rust-built
+body against the Python-built."""
 
 from __future__ import annotations
 
@@ -128,7 +129,7 @@ def test_the_rust_body_is_body_py(name: str) -> None:
             np.testing.assert_allclose(y, x, rtol=1e-12, atol=tol, err_msg=f"{name} {key}")
     k = 1.0 / en.FS_SIM
     lam_p, beta_p, cw_p, cp_p = en._discretize(py, k)
-    lr, li, br, bi, wr, wi, pr, pi, dp_r, y0_r = tutti_engines.strings_body_step(text, k)
+    lr, li, br, bi, wr, wi, pr, pi, dp_r, y0_r, vt = tutti_engines.strings_body_step(text, k)
     lam_r, beta_r = lr + 1j * li, br + 1j * bi
     assert lam_r.size == lam_p.size
     assert abs(dp_r - py.dp) <= 1e-14 * abs(py.dp), name  # a rigid mute divides it by BLAS's sum
@@ -141,6 +142,32 @@ def test_the_rust_body_is_body_py(name: str) -> None:
         assert err < 1e-8, f"{name} {what}: {err:.2e}"
     y0_p = float(np.real(cw_p @ beta_p))
     assert abs(y0_r - y0_p) <= 1e-10 * abs(y0_p), name
+    assert (vt is None) == (py.bv is None), name
+    if vt is None:
+        return
+    # the vertical answer (``engine_rust._vertical``, the reference's): its three responses and the
+    # bridge's four displacements per held force
+    from tutti.strings.violin import engine_rust
+
+    v = engine_rust._vertical(py, k, lam_p, beta_p, cw_p)
+    bv_p, cwv_p = (
+        np.array(v["beta_re"]) + 1j * np.array(v["beta_im"]),
+        np.array(v["cw_re"]) + 1j * np.array(v["cw_im"]),
+    )
+    bvr, bvi, cvr, cvi, ys = vt
+    bv_r, cwv_r, cw_r = bvr + 1j * bvi, cvr + 1j * cvi, wr + 1j * wi
+    for what, (cp_, bp_), (cr_, br_) in (
+        ("h per v", (cw_p, bv_p), (cw_r, bv_r)),
+        ("v per h", (cwv_p, beta_p), (cwv_r, beta_r)),
+        ("v per v", (cwv_p, bv_p), (cwv_r, bv_r)),
+    ):
+        hp, hr = _transfer(lam_p, bp_, cp_, z), _transfer(lam_r, br_, cr_, z)
+        err = float(np.max(np.abs(hr - hp)) / np.max(np.abs(hp)))
+        assert err < 1e-8, f"{name} {what}: {err:.2e}"
+    # of the 2 x 2's scale: the cross terms are ~1e-4 of the diagonal (the cello's) and lose digits
+    scale = max(abs(v["y_hh"]), abs(v["y_vv"]))
+    for key, y in zip(("y_hh", "y_hv", "y_vh", "y_vv"), ys, strict=True):
+        assert abs(y - v[key]) <= 1e-10 * scale, f"{name} {key}"
 
 
 @pytest.mark.parametrize("name", ["violin vertical", "viola vertical"])
@@ -164,7 +191,7 @@ def test_the_rust_step_is_the_exact_step(name: str) -> None:
     ad, b_d = e[:n, :n], e[:n, n]
     z = np.exp(2j * np.pi * np.geomspace(20.0, 20_000.0, 40) * k)
     x = np.array([np.linalg.solve(zi * np.eye(n) - ad, b_d) for zi in z])
-    lr, li, br, bi, wr, wi, pr, pi, _dp, _y0 = tutti_engines.strings_body_step(json.dumps(spec), k)
+    lr, li, br, bi, wr, wi, pr, pi, *_ = tutti_engines.strings_body_step(json.dumps(spec), k)
     lam, beta = lr + 1j * li, br + 1j * bi
     for what, c, c_r in (("admittance", py.cw, wr + 1j * wi), ("radiativity", py.cp, pr + 1j * pi)):
         exact = x @ c
@@ -200,7 +227,8 @@ def test_a_cello_phrase_on_the_rust_body_agrees() -> None:
     names = ("lam_re", "lam_im", "beta_re", "beta_im", "cw_re", "cw_im", "cp_re", "cp_im")
     names = (*names, "dp", "y0")
     step = tutti_engines.strings_body_step(json.dumps(spec), model["k"])
-    body = zip(names, step, strict=True)
+    assert step[10] is None
+    body = zip(names, step[:10], strict=True)
     model["body"] = {n: (v.tolist() if hasattr(v, "tolist") else v) for n, v in body}
     out = tutti_engines.bowed_run(json.dumps(model), *got["args"][1:])
     for key, a, b in (("radiated", ref["radiated"], out[0]), ("bridge_n", ref["bridge_n"], out[1]),

@@ -4,7 +4,7 @@
 //! vertical motion (`Bounce`), its inertia along the stroke (`Hand`), its modes driven by the
 //! friction (`Stick`).
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 use crate::finger::FingerRow;
 use crate::friction::{Friction, Thermal, coulomb, friction_force};
@@ -13,7 +13,7 @@ use crate::num::np_sum;
 
 /// The hair's longitudinal waves: the bundle's wave impedance per point, each half's round trip in
 /// samples (frog side, tip side), the loss filter's pole.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct HairWaves {
     pub z: f64,
     pub delays: [usize; 2],
@@ -21,7 +21,7 @@ pub struct HairWaves {
 }
 
 /// The ribbon bow (`engine.BowModel`); `hair_k` None for rigid hair; `flight_cool` None for inf.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct BowModel {
     pub width: f64,
     pub max_points: usize,
@@ -35,7 +35,7 @@ pub struct BowModel {
 }
 
 /// The stick's modes: each an `iirpeak` biquad (b, a), and the gain per newton.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Stick {
     pub b: Vec<[f64; 3]>,
     pub a: Vec<[f64; 3]>,
@@ -45,7 +45,7 @@ pub struct Stick {
 /// The bow's bounce (`engine.Bounce`): the stick's mass at the contact on the hair's transverse
 /// spring `k` and loss `r`, the hand's damper as `a` (half a step's worth, k D / 2 M), the
 /// contact's width, and each string's tension and length (its static yield under the bow).
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Bounce {
     pub mass: f64,
     pub k: f64,
@@ -58,7 +58,7 @@ pub struct Bounce {
 
 /// The bow's inertia (`engine.Hand`): the mass the friction works against, the hand's
 /// stiffness and damping holding it to the planned motion.
-#[derive(Deserialize, Clone, Debug)]
+#[derive(Deserialize, Serialize, Clone, Debug)]
 pub struct Hand {
     pub mass: f64,
     pub k: f64,
