@@ -192,7 +192,9 @@ def reference(_args) -> None:
         "band_hz": FC.round(1).tolist(),
         "curves_db_re_0p6_6khz": curves,
     }
-    (OUT / "reference.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    (OUT / "reference.json").write_text(
+        json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
     plot(groups)
 
 
@@ -347,7 +349,9 @@ def remix(_args) -> None:
         "note": "diagnostics: *_match / *_cut are EQs toward URMP's violins, not a fix; "
         "all at -20 LUFS",
     }
-    (OUT / "remix.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    (OUT / "remix.json").write_text(
+        json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
     print("EQ toward URMP (dB) at bands:")
     for f, a, b in zip(FC, g_match, g_cut, strict=True):
         if MATCH_HZ[0] * 0.8 < f < MATCH_HZ[1] * 1.25:
