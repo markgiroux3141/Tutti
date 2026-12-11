@@ -220,7 +220,7 @@ def test_a_cello_phrase_on_the_rust_body_agrees() -> None:
     spec, _ = _body_spec_of(ce.body)
     tutti_engines.bowed_run = grab
     try:
-        ref = ce.simulate(ctl, engine="rust")
+        ref = ce.simulate(ctl, engine="rust-direct")
     finally:
         tutti_engines.bowed_run = real
     model = json.loads(got["args"][0])

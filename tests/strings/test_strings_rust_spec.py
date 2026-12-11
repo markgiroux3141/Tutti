@@ -29,6 +29,7 @@ from tutti.woodwind.air import Event
 
 RTOL = 1e-6  # test_bowed_rust's
 MODULES = {"violin": vn, "viola": va, "cello": ce, "bass": bs}
+ENGINES = {name: getattr(m, "ENGINE", None) for name, m in MODULES.items()}
 # a low and a high note per instrument
 NOTES = {"violin": (67, 76), "viola": (60, 67), "cello": (50, 66), "bass": (40, 47)}
 SLAP_S = 0.008  # test_bowed_rust's: the snaps compared to this far past the first slap
@@ -85,13 +86,19 @@ def _controls(take: str):
 
 
 def _reference(monkeypatch: pytest.MonkeyPatch, name: str, ctl, **kw) -> dict:
-    """``<instrument>.simulate`` with the engine forced to Rust."""
+    """``<instrument>.simulate`` with the engine forced to Rust through ``engine_rust`` (the
+    model built in Python: ``ENGINE`` "rust-direct", not the spec's route)."""
     orig = en.simulate
+    m = MODULES[name]
     monkeypatch.setattr(en, "simulate", lambda *a, **k: orig(*a, **{**k, "engine": "rust"}))
+    if hasattr(m, "ENGINE"):
+        monkeypatch.setattr(m, "ENGINE", "rust-direct")
     try:
-        return MODULES[name].simulate(ctl, **kw)
+        return m.simulate(ctl, **kw)
     finally:
         monkeypatch.setattr(en, "simulate", orig)
+        if hasattr(m, "ENGINE"):
+            monkeypatch.setattr(m, "ENGINE", ENGINES[name])
 
 
 def _python_model(monkeypatch: pytest.MonkeyPatch, name: str, ctl, **kw) -> dict:
@@ -199,6 +206,92 @@ def test_the_specs_take_is_the_instruments(take: str, monkeypatch: pytest.Monkey
         assert hit.size, "it never slapped"
         until = int(hit[0] + SLAP_S * en.FS_SIM)
     _agree(ref, got, until)
+
+
+def _same(ref: dict, got: dict) -> None:
+    assert set(ref) == set(got)
+    for k, a in ref.items():
+        np.testing.assert_array_equal(np.asarray(got[k]), np.asarray(a), err_msg=k)
+
+
+@pytest.mark.parametrize("take", list(TAKES))
+def test_the_played_take_is_the_direct_one(take: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """``spec.play`` (the spec built live, the kernel from the table, numpy's body step) is the
+    take ``engine_rust`` builds from ``<instrument>.simulate``, bit for bit, chaos and all."""
+    name, _, kw = TAKES[take]
+    ctl = _controls(take)
+    _same(_reference(monkeypatch, name, ctl, **kw), sp.play(name, ctl, **kw))
+
+
+@pytest.mark.parametrize(
+    "take",
+    ["violin arco", "violin snap", "viola arco", "viola muted", "cello arco", "cello battuto",
+     "bass snap", "bass tratto"],
+)  # fmt: skip
+def test_the_instruments_play_the_spec_route(take: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """``<instrument>.simulate`` with its ``ENGINE`` "rust" plays ``spec.play``."""
+    name, _, kw = TAKES[take]
+    m = MODULES[name]
+    assert m.ENGINE == "rust"
+    ctl = _controls(take)
+    called = []
+    real = sp.play
+    monkeypatch.setattr(sp, "play", lambda *a, **k: called.append(a[0]) or real(*a, **k))
+    got = m.simulate(ctl, **kw)
+    assert called == [name]
+    _same(_reference(monkeypatch, name, ctl, **kw), got)
+
+
+def test_a_studys_patch_plays(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Module constants a study patches at run time play on the spec's route: the cello's hair
+    (its ``FRICTION`` wouldn't do: the thermal law ``g04`` doesn't read it, on either path), the
+    bass's and viola's body draws and the ensemble's violin body (the body's step follows the
+    body)."""
+    for name, attr, value in (
+        ("cello", "HAIR_K_N_M", ce.HAIR_K_N_M * 0.7),
+        ("bass", "BODY_UNIT", bs.BODY_UNIT + 1),
+        ("viola", "BODY_UNIT", va.BODY_UNIT + 1),
+        ("violin", "BODY_VIOLIN", "Klimke"),
+    ):
+        ctl = _controls(f"{name} arco")
+        # the direct path first, before and after (a body cached under the old setting shows;
+        # the route rebuilds the viola's, so it would hide one)
+        before = _reference(monkeypatch, name, ctl)
+        monkeypatch.setattr(MODULES[name], attr, value)
+        ref = _reference(monkeypatch, name, ctl)
+        assert not np.array_equal(ref["radiated"], before["radiated"]), (name, attr)
+        _same(ref, MODULES[name].simulate(ctl))
+        monkeypatch.undo()
+
+
+def test_a_stale_kernel_table_is_fitted_live(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A table whose key no longer holds is not read: the module's own fit plays."""
+    ctl = _controls("cello arco")
+    ref = _reference(monkeypatch, "cello", ctl)  # fits the kernel (cached for play's fit)
+    monkeypatch.setattr(sp, "_thermal_key", lambda *a: "stale")
+    read = []
+    real = sp._frozen_table
+    monkeypatch.setattr(sp, "_frozen_table", lambda n: read.append(n) or real(n))
+    _same(ref, sp.play("cello", ctl))
+    assert read == ["cello"]
+
+
+def test_what_the_spec_cant_hold_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    """``play`` refuses what the spec doesn't hold (the instruments then play the direct path):
+    a bow kind outside the spec, the violin's speed-scale study."""
+    ctl = _controls("violin arco")
+    with pytest.raises(sp.Unrepresentable, match="full_static"):
+        sp.play("violin", ctl, bow="full_static")
+    monkeypatch.setattr(vn, "THERMAL_SPEED_SCALE", 1.5)
+    with pytest.raises(sp.Unrepresentable, match="THERMAL_SPEED_SCALE"):
+        sp.play("violin", ctl)
+
+
+def test_unit_and_law_play_the_direct_path(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A body draw or a radiation law isn't in the spec: ``simulate`` plays ``engine_rust``."""
+    monkeypatch.setattr(sp, "play", lambda *a, **k: pytest.fail("the spec's route"))
+    ctl = _controls("cello arco")
+    assert ce.simulate(ctl, unit=ce.BODY_UNIT)["radiated"].size
 
 
 @pytest.mark.parametrize("name", list(MODULES))

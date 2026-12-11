@@ -6,8 +6,10 @@
 use numpy::{IntoPyArray, PyReadonlyArray1};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use std::sync::{Mutex, MutexGuard};
 use tutti_brass::brass;
 use tutti_deep::flow2d;
+use tutti_strings::body::Body as StepBody;
 use tutti_strings::engine as bowed;
 use tutti_strings::grid as string_grid;
 use tutti_strings::modal;
@@ -376,12 +378,67 @@ fn outputs(py: Python<'_>, o: bowed::Outputs) -> PyResult<Bound<'_, PyAny>> {
         .into_any())
 }
 
+/// The bodies' steps Rust built in this process (`spec::StepCache`): a take of the same body
+/// skips the eig.
+static BODY_STEPS: Mutex<instrument::StepCache> = Mutex::new(instrument::StepCache::new(8));
+
+fn body_steps() -> MutexGuard<'static, instrument::StepCache> {
+    BODY_STEPS.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// The body's step from the cache, built (outside the lock: the eig is the slow part) on a miss.
+fn cached_step(bs: &modal::BodySpec, k: f64) -> Result<StepBody, String> {
+    let key = instrument::StepCache::key(bs, k);
+    let kept = body_steps().get(&key);
+    if let Some(b) = kept {
+        return Ok(b);
+    }
+    let b = bs.step(k)?;
+    body_steps().insert(key, b.clone());
+    Ok(b)
+}
+
+fn prebuilt_body(body: Option<&str>, who: &str) -> PyResult<Option<StepBody>> {
+    body.map(|js| serde_json::from_str(js).map_err(|e| invalid(format!("{who}: the body: {e}"))))
+        .transpose()
+}
+
+/// The take's model: the body's step the one given (checked against the take's body) or the
+/// cache's.
+fn take_model(
+    s: &instrument::InstrumentSpec,
+    t: &instrument::Take,
+    ctl: &bowed::Controls,
+    body: Option<StepBody>,
+) -> Result<bowed::Model, String> {
+    let mut body = body;
+    instrument::build_with(s, t, ctl, &mut |bs, k| match body.take() {
+        Some(b) => instrument::prebuilt(b, bs),
+        None => cached_step(bs, k),
+    })
+}
+
+/// The bodies' steps kept by this process's cache; `clear` empties it first (for measuring).
+#[pyfunction]
+#[pyo3(signature = (clear=false))]
+fn strings_body_cache(clear: bool) -> usize {
+    let mut c = body_steps();
+    if clear {
+        *c = instrument::StepCache::new(8);
+    }
+    c.len()
+}
+
 /// A take of an instrument built from its frozen spec (`tutti_strings::spec`, SR4): `spec` an
 /// `InstrumentSpec` as JSON (`config/strings/<instrument>/instrument.json`), `take` a `Take` as
 /// JSON (torsion, bow, mute_kg, tratto, strikes, scales, probes), the controls as `bowed_run`'s.
 /// Builds the model (`spec::build`), runs it, puts the radiated sound through the instrument's
-/// output stage; returns `bowed_run`'s tuple. Releases the GIL.
+/// output stage; returns `bowed_run`'s tuple. `body`: the body's step built elsewhere, as the
+/// model's `body` JSON (Python's numpy step: the take bit for bit with `engine_rust`'s), checked
+/// against the take's body; None: the process's cache of Rust's steps. Releases the GIL.
 #[pyfunction]
+#[pyo3(signature = (spec, take, bow_v, bow_f, bow_x, finger_string, finger_x, finger_press, noise, rosin, contact,
+    pluck_string, pluck_x, pluck_y, pluck_press, pluck_release, pluck_angle, body=None))]
 #[allow(clippy::too_many_arguments)]
 fn strings_run<'py>(
     py: Python<'py>,
@@ -402,7 +459,9 @@ fn strings_run<'py>(
     pluck_press: PyReadonlyArray1<'py, f64>,
     pluck_release: PyReadonlyArray1<'py, f64>,
     pluck_angle: PyReadonlyArray1<'py, f64>,
+    body: Option<&str>,
 ) -> PyResult<Bound<'py, PyAny>> {
+    let body = prebuilt_body(body, "strings_run")?;
     let s: instrument::InstrumentSpec =
         serde_json::from_str(spec).map_err(|e| invalid(format!("strings_run: the spec: {e}")))?;
     s.check().map_err(invalid)?;
@@ -427,7 +486,7 @@ fn strings_run<'py>(
     );
     let o = py
         .detach(|| -> Result<bowed::Outputs, String> {
-            let m = instrument::build(&s, &t, &ctl)?;
+            let m = take_model(&s, &t, &ctl, body)?;
             m.check()?;
             let n = ctl.check(&m)?;
             let mut o = bowed::run(&m, &ctl, n);
@@ -440,7 +499,10 @@ fn strings_run<'py>(
 
 /// The engine's model `strings_run` builds for a take (`spec::build`), as JSON in the shape
 /// `bowed_run` reads: for the tests to check against the model `engine_rust` builds in Python.
+/// `body` as `strings_run`'s.
 #[pyfunction]
+#[pyo3(signature = (spec, take, bow_v, bow_f, bow_x, finger_string, finger_x, finger_press, noise, rosin, contact,
+    pluck_string, pluck_x, pluck_y, pluck_press, pluck_release, pluck_angle, body=None))]
 #[allow(clippy::too_many_arguments)]
 fn strings_model<'py>(
     py: Python<'py>,
@@ -461,7 +523,9 @@ fn strings_model<'py>(
     pluck_press: PyReadonlyArray1<'py, f64>,
     pluck_release: PyReadonlyArray1<'py, f64>,
     pluck_angle: PyReadonlyArray1<'py, f64>,
+    body: Option<&str>,
 ) -> PyResult<String> {
+    let body = prebuilt_body(body, "strings_model")?;
     let s: instrument::InstrumentSpec =
         serde_json::from_str(spec).map_err(|e| invalid(format!("strings_model: the spec: {e}")))?;
     s.check().map_err(invalid)?;
@@ -485,7 +549,7 @@ fn strings_model<'py>(
         pluck_angle
     );
     let m = py
-        .detach(|| instrument::build(&s, &t, &ctl))
+        .detach(|| take_model(&s, &t, &ctl, body))
         .map_err(invalid)?;
     serde_json::to_string(&m).map_err(invalid)
 }
@@ -582,6 +646,7 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(bowed_run, m)?)?;
     m.add_function(wrap_pyfunction!(strings_run, m)?)?;
     m.add_function(wrap_pyfunction!(strings_model, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_body_cache, m)?)?;
     m.add_function(wrap_pyfunction!(strings_grid, m)?)?;
     m.add_function(wrap_pyfunction!(strings_body_state_space, m)?)?;
     m.add_function(wrap_pyfunction!(strings_body_step, m)?)?;

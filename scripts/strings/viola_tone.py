@@ -184,6 +184,14 @@ def _key() -> str:
     for d in ("violin", "viola"):
         for p in sorted((ROOT / "tutti" / "strings" / d).glob("*.py")):
             h.update(_code(p.read_text(encoding="utf-8")).encode())
+    from tutti.strings.viola import viola as va
+
+    if va.ENGINE != "python":  # the loop's own sources (crates/, as cello_tone's key)
+        from tutti.core import engines
+
+        h.update(engines.source_hash().encode())
+        spec = (ROOT / "tutti" / "strings" / "spec.py").read_text(encoding="utf-8")
+        h.update(_code(spec).encode())  # the spec's route (SR5)
     for name in ("tuning.json", "stiffness.json", "losses.json", "body.json"):
         p = ROOT / "config" / "strings" / "viola" / name
         if p.exists():

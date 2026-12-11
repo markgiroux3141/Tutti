@@ -432,6 +432,8 @@ FINGER = en.Finger(k_n_m=5.0e4 * 2.3, r_n_s_m=100.0 * 2.0, width_m=0.014)
 # the pluck: the cello's pad, wider on the bass's thick strings (provisional), the slip fitted later
 PLUCK = en.Pluck(k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.016, slip_s=2.4e-3)
 
+# The engine, as ``cello.ENGINE``: "rust" (the take built in Rust from the bass's spec as it stands,
+# ``tutti.strings.spec.play``), "rust-direct" (``engine_rust``) or "python" (the reference).
 ENGINE = "rust"
 
 # The user's bowed-tone picks (docs/fable/BASS_TONE_FABLE.md rounds 3-11; ``ode11_7``, "we should
@@ -597,6 +599,14 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
     col legno tratto (``cello.tratto_friction`` on the ribbon, the whole take); struck strokes
     (``ctl.strikes``, col legno battuto) and snap pizzicato (``ctl.pluck_angle``, over ``BOARD``)
     on the vertical polarization."""
+    engine = ENGINE if engine is None else engine
+    if engine == "rust" and unit is None and law is None:
+        from tutti.strings import spec
+
+        try:
+            return spec.play("bass", ctl, bow=bow, mute_kg=mute_kg, tratto=tratto)
+        except spec.Unrepresentable:
+            pass
     struck = bool(ctl.strikes)
     snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
     b = body(unit, law, vertical=struck and ce.BATTUTO_BOW)
@@ -613,7 +623,7 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
             "ribbon" if tratto else BOW if bow is None else bow, ce.bowing_speed(ctl)
         ),
         pluck=PLUCK if ctl.pluck_string is not None else None,
-        engine=ENGINE if engine is None else engine,
+        engine="rust" if engine == "rust-direct" else engine,
         strike=(struck_bow() if ce.BATTUTO_BOW else ce.STRIKE) if struck else None,
         vertical=1.0 if (struck and ce.BATTUTO_BOW) or snapped else None,
         board=BOARD if snapped or (struck and BATTUTO_BOARD) else None,

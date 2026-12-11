@@ -57,10 +57,12 @@ def _key(radiation: bool = False) -> str:
         h.update(ast.dump(ast.parse(p.read_text(encoding="utf-8"))).encode())
     from tutti.strings.violin import cello as ce
 
-    if ce.ENGINE == "rust":  # the loop's own sources (crates/, as the engines' build hashes them)
+    if ce.ENGINE != "python":  # the loop's own sources (crates/, as the engines' build hashes them)
         from tutti.core import engines
 
         h.update(engines.source_hash().encode())
+        spec = (ROOT / "tutti" / "strings" / "spec.py").read_text(encoding="utf-8")
+        h.update(ast.dump(ast.parse(spec)).encode())  # the spec's route (SR5)
     # tuning.json: only its tension factors (the inputs; a --verify rewrites the measured cents)
     t = ROOT / "config" / "strings" / "cello" / "tuning.json"
     if t.exists():

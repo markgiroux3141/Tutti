@@ -12,6 +12,7 @@ use std::collections::BTreeMap;
 use serde::Deserialize;
 
 use crate::board::Board;
+use crate::body::Body;
 use crate::bow::{BowModel, HairWaves, Hand, Stick};
 use crate::engine::{Controls, Model};
 use crate::finger::FingerSpec;
@@ -235,8 +236,97 @@ fn thermal(t: &ThermalTable, speed: f64, k: f64, law: &Law) -> Result<Thermal, S
     })
 }
 
+/// The bodies' exact steps last built (SR5): the eig is 0.4-1.2 s on the cello's and the bass's
+/// bodies, a note's loop about as long. Keyed on the body as a take builds it (its vertical
+/// answer and mute included) and the step's length; the oldest goes first.
+#[derive(Debug)]
+pub struct StepCache {
+    kept: usize,
+    entries: Vec<(String, Body)>,
+}
+
+impl StepCache {
+    pub const fn new(kept: usize) -> Self {
+        Self {
+            kept,
+            entries: Vec::new(),
+        }
+    }
+
+    /// The key of a body's step: the spec's `Debug` form (each float its shortest round trip, so
+    /// different bodies differ; the key lives only as long as the process) and the step's bits.
+    pub fn key(bs: &BodySpec, k: f64) -> String {
+        format!("{bs:?}|{:016x}", k.to_bits())
+    }
+
+    /// The step kept under `key`, made the newest.
+    pub fn get(&mut self, key: &str) -> Option<Body> {
+        let i = self.entries.iter().position(|(k, _)| k == key)?;
+        let e = self.entries.remove(i);
+        let b = e.1.clone();
+        self.entries.push(e);
+        Some(b)
+    }
+
+    pub fn insert(&mut self, key: String, body: Body) {
+        self.entries.retain(|(k, _)| *k != key);
+        self.entries.push((key, body));
+        while self.entries.len() > self.kept {
+            self.entries.remove(0);
+        }
+    }
+
+    pub fn len(&self) -> usize {
+        self.entries.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+}
+
+/// A step built elsewhere for the take's body `bs`: refused unless it has the body's states and,
+/// exactly when the take drives it, the vertical answer.
+pub fn prebuilt(body: Body, bs: &BodySpec) -> Result<Body, String> {
+    body.check()?;
+    let dim = bs.state_space().dim;
+    if body.modes() != dim {
+        return Err(format!(
+            "the prebuilt body step has {} states, the take's body {dim}",
+            body.modes()
+        ));
+    }
+    if body.vertical.is_some() != bs.vertical.is_some() {
+        return Err(format!(
+            "the prebuilt body step {} the vertical answer the take's body {}",
+            if body.vertical.is_some() {
+                "has"
+            } else {
+                "lacks"
+            },
+            if bs.vertical.is_some() {
+                "needs"
+            } else {
+                "doesn't drive"
+            },
+        ));
+    }
+    Ok(body)
+}
+
 /// The engine's model for a take of the instrument (`<instrument>.simulate`'s setup).
 pub fn build(s: &InstrumentSpec, t: &Take, ctl: &Controls) -> Result<Model, String> {
+    build_with(s, t, ctl, &mut |bs, k| bs.step(k))
+}
+
+/// [`build`] with the body's step from `step` (the take's body spec, the step's length): a cache,
+/// or a step built elsewhere (Python's numpy step, for renders bit for bit with today's).
+pub fn build_with(
+    s: &InstrumentSpec,
+    t: &Take,
+    ctl: &Controls,
+    step: &mut dyn FnMut(&BodySpec, f64) -> Result<Body, String>,
+) -> Result<Model, String> {
     let n = ctl.bow_v.len();
     let nh = s.strings.len();
     let k = 1.0 / s.fs;
@@ -298,7 +388,7 @@ pub fn build(s: &InstrumentSpec, t: &Take, ctl: &Controls) -> Result<Model, Stri
         q: s.mute.q,
     });
     bs.check()?;
-    let body = bs.step(k)?;
+    let body = step(&bs, k)?;
     // the bow
     let (friction, kind) = if t.tratto {
         (s.tratto_friction, "ribbon")
@@ -429,6 +519,84 @@ mod tests {
         for (x, want) in [(0.125, 0.12), (0.375, 0.38), (0.675, 0.68), (0.285, 0.28)] {
             assert_eq!(round2(x), want, "{x}");
         }
+    }
+
+    fn body(mute: Option<f64>, vertical: bool) -> BodySpec {
+        use crate::modal::{Mode, Vertical};
+        BodySpec {
+            modes: vec![
+                Mode {
+                    name: "a".into(),
+                    f_hz: 280.0,
+                    q: 15.0,
+                    mass_kg: 0.08,
+                    area_m2: 4e-3,
+                },
+                Mode {
+                    name: "b".into(),
+                    f_hz: 540.0,
+                    q: 25.0,
+                    mass_kg: 0.12,
+                    area_m2: 3e-3,
+                },
+            ],
+            bridge: None,
+            vertical: vertical.then(|| Vertical {
+                gains: vec![0.5, 1.2],
+                bounce_kg: 2e-3,
+                bounce_hz: 4800.0,
+                bounce_q: 20.0,
+            }),
+            mute: mute.map(|m| Mute {
+                mass_kg: m,
+                f_hz: Some(2800.0),
+                q: 6.0,
+            }),
+            distance_m: 1.0,
+        }
+    }
+
+    #[test]
+    fn the_step_cache_keys_the_whole_body_and_drops_the_oldest() {
+        let k = 1.0 / 96_000.0;
+        let plain = body(None, false);
+        let keys = [
+            StepCache::key(&plain, k),
+            StepCache::key(&body(Some(2e-3), false), k),
+            StepCache::key(&body(Some(2.000_000_000_000_001e-3), false), k),
+            StepCache::key(&body(None, true), k),
+            StepCache::key(&plain, 1.0 / 48_000.0),
+        ];
+        for (i, a) in keys.iter().enumerate() {
+            for b in &keys[i + 1..] {
+                assert_ne!(a, b);
+            }
+        }
+        assert_eq!(keys[0], StepCache::key(&plain.clone(), k));
+        let step = plain.step(k).expect("step");
+        let mut c = StepCache::new(2);
+        assert!(c.get(&keys[0]).is_none());
+        c.insert(keys[0].clone(), step.clone());
+        c.insert(keys[1].clone(), step.clone());
+        let got = c.get(&keys[0]).expect("kept");
+        assert_eq!(got.lam_re, step.lam_re);
+        c.insert(keys[2].clone(), step.clone()); // drops keys[1], the oldest since the get
+        assert_eq!(c.len(), 2);
+        assert!(c.get(&keys[1]).is_none());
+        assert!(c.get(&keys[0]).is_some() && c.get(&keys[2]).is_some());
+    }
+
+    #[test]
+    fn a_prebuilt_step_must_be_the_takes_body() {
+        let k = 1.0 / 96_000.0;
+        let (plain, vert, muted) = (body(None, false), body(None, true), body(Some(2e-3), false));
+        assert!(prebuilt(plain.step(k).unwrap(), &plain).is_ok());
+        assert!(prebuilt(vert.step(k).unwrap(), &vert).is_ok());
+        let e = prebuilt(plain.step(k).unwrap(), &muted).unwrap_err();
+        assert!(e.contains("states"), "{e}");
+        // the vertical answer adds two states: the same count, the answer missing
+        let e = prebuilt(muted.step(k).unwrap(), &vert).unwrap_err();
+        assert!(e.contains("vertical"), "{e}");
     }
 
     #[test]

@@ -50,9 +50,11 @@ REFS = ("iowa01", "iowa12", "phil")
 
 def source_key(radiation: bool = False) -> str:
     h = hashlib.sha256()
+    paths = []
     for d in ("violin", "bass"):
-        for p in sorted((ROOT / "tutti" / "strings" / d).glob("*.py")):
-            h.update(ast.dump(ast.parse(p.read_text(encoding="utf-8"))).encode())
+        paths += sorted((ROOT / "tutti" / "strings" / d).glob("*.py"))
+    for p in [*paths, ROOT / "tutti" / "strings" / "spec.py"]:  # the spec's route (SR5) too
+        h.update(ast.dump(ast.parse(p.read_text(encoding="utf-8"))).encode())
     from tutti.core import engines
 
     h.update(engines.source_hash().encode())

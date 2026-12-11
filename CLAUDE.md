@@ -88,7 +88,7 @@ built there and imported; the instruments are maintained only here.
   the eliminator on (the user's ear; the wolf 0 of 36), the attack's acceleration matched to the
   force (the attacks' octave in Iowa's range); the force following the stop (stopped notes sat at
   the window's top: flattened, flipping), the rosin x 0.25 (all by ear). The engine in Rust
-  (`crates/tutti-strings`, `cello.ENGINE = "rust"`, 13x; the violin keeps the reference; the
+  (`crates/tutti-strings`, `cello.ENGINE = "rust"`, 13x; all four on Rust since STRINGS_RUST_PLAN.md SR5; the
   worktree has its own `.venv`). An outside opinion (docs/fable/CELLO_TONE_FABLE.md): the body
   search dropped; the wolf 13 dB and the bridge top 3-4 x off their sources; held notes'
   roughness is the balance (the user confirmed); the Bach's scratch was the bowing. Session 7:
@@ -217,8 +217,8 @@ built there and imported; the instruments are maintained only here.
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above
   1.4 kHz is note-specific: D3 is +11..+21 dB over the players with every reed build. Next:
   docs/woodwind/BASSOON_PASSIVE_PATH_HANDOFF.md (is the fizz the reed's or the passive path's?).
-- **Viola** (`tutti/strings/viola/`, `config/strings/viola/`; merged 2026-12-10): **no Rust** (the
-  user's call), the violin's Python engine (`viola.ENGINE = "python"`) through `viola.playing()`;
+- **Viola** (`tutti/strings/viola/`, `config/strings/viola/`; merged 2026-12-10): on Rust since
+  docs/strings/STRINGS_RUST_PLAN.md SR5 (the user's call, 2026-12-10; "no Rust" before), the violin's engine (`viola.ENGINE = "rust"`) through `viola.playing()`;
   never edit `tutti/strings/violin/*.py` for it. Maestre 2013's measured body, radiation fitted to
   TinySOL with per-mode area factors (the tone heard "sounds good"). VA6 pizzicato, VA7 every
   articulation against the Philharmonia violist (staccato's attack from rest chosen by ear).

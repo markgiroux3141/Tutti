@@ -10,7 +10,9 @@ a time" for these four: the user called the port of all four at once.
 
 ## Status
 
-Session 1 (2026-12-10): SR1 and the grid (bda079d), the body (a52d1e7). Session 2 (2026-12-10): SR3 (67312b2), SR4.
+Session 1 (2026-12-10): SR1 and the grid (bda079d), the body (a52d1e7). Session 2 (2026-12-10): SR3 (67312b2), SR4 (615ce85).
+Session 3 (2026-12-10/11): SR5 (the cache, the instruments' route through the spec, the violin and
+viola on Rust).
 
 - **SR0 (this plan): done.** The audit below says what the four share.
 - **SR1 (the engine as components): done.** `crates/tutti-strings` is split into modules (`num`,
@@ -104,9 +106,75 @@ Session 1 (2026-12-10): SR1 and the grid (bda079d), the body (a52d1e7). Session 
   - `test_strings_rust_body.py`: the vertical answer's three responses within 1e-8 of
     `engine_rust._vertical`'s; its four displacements within 1e-10 of the 2 x 2's scale (the
     cello's cross terms are 1e-4 of the diagonal).
-  Not yet: Rust builds the body's step for every take (0.4-1.2 s of eig on the cello and bass).
-  SR5 caches it.
-- SR5-SR8: not started.
+- **SR5 (every instrument on Rust): done.** Measured first (the machine loaded by another study, 16 threads at 100 %:
+  times ~2-4x idle, ratios hold). Rust's body step was 84 / 64 / 35 % of a 0.25 / 1 / 3 s cello take
+  through `spec.simulate` (1.64 s of eig, 766 states) and 88 / 74 / 51 % of the bass's (5.1 s, 1176);
+  the violin's and viola's 2-22 % (0.04 s). The first take of a process on the `engine_rust` path
+  costs ~14 s: the thermal kernel's NNLS fit, again at every new bowing speed (1 cm/s steps). The
+  spec built live costs 24-73 ms once warm (its cold 13-21 s is that fit).
+  - **The cache** (`spec::StepCache`, held by the binding per process, 8 bodies): keyed on the body
+    as the take builds it (its vertical answer and mute included) and the step. A 1 s take through
+    `spec.simulate`: cello 2.63 -> 0.98 s, bass 8.33 -> 1.85 s (loaded). faer runs single-threaded
+    (no rayon), so pools pay no contention.
+  - **The prebuilt step:** `strings_run` / `strings_model` take an optional `body` (the model's body
+    JSON), checked against the take's body (its states, the vertical answer: `spec::prebuilt`).
+  - **The route** (the user's call, 2026-12-10: option A with numpy's body step):
+    `tutti.strings.spec.play` builds the spec live from the module as it stands (the bows' kernels
+    recorded, not fitted), takes the thermal kernel from the frozen table while its key holds (else
+    the module's own `bow_model` fit, cached as the direct path's), and passes numpy's body step
+    (`engine_rust.body_model`). The take is `engine_rust`'s bit for bit, so no render changes. A
+    study's patched constants play, because the spec is read from the same builders. `cello.ENGINE`
+    and `bass.ENGINE` "rust" now play `spec.play`; "rust-direct" is the `engine_rust` path, also
+    played for a body draw `unit`, a radiation `law`, or what `play` refuses (`spec.Unrepresentable`:
+    a bow kind outside the spec, the violin's `THERMAL_SPEED_SCALE`). Bench (1 s phrase): `play`
+    1.33 s cello, 1.87 s bass, as the direct path's warm take; the first take no longer fits a kernel.
+  - Checks (`test_strings_rust_spec.py`, 87 tests; 142 with the other four files, all passing):
+    `play` against `engine_rust` on the 25 takes, every output bit for bit (the chaotic ones whole);
+    the cello and bass route through it; a patched hair (cello) and body draw (bass) play on it; a
+    stale table's key falls back to the fit; refusals; `unit` plays direct. The cache and
+    `prebuilt` in `cargo test` (`spec::tests`). `test_bowed_rust._forced` and the body test now ask
+    for "rust-direct" explicitly (else they would compare the route with itself).
+  - Caches: no samples moved. `cello_tone.py` / `bass_tone.py` hash `tutti/strings/violin/*.py`
+    and the crates: they re-render once, the same notes. Found on the way (for the flip):
+    `viola_tone.py` hashes the Python packages but not the crates (with the viola on Rust, a Rust
+    change wouldn't re-render it; `cello_tone.py` adds `engines.source_hash()`), and
+    `violin_radiation_fit.py` hashes `varimu/violin/*.py`, a VST Experiments path that doesn't exist
+    here, so its `bridge_notes_*` caches (24 in main) ignore every code change.
+  - **The violin and viola on Rust** (the user's call, 2026-12-10): `violin.ENGINE` (new, with
+    `simulate(engine=)`) and `viola.ENGINE` "rust" (was "python", VIOLA_PLAN.md's "no Rust"
+    superseded), through `spec.play` as the cello's and bass's. Checks: `test_bowed_rust`'s
+    `test_the_violin_and_viola_as_played` (arco, muted, pizzicato, tratto, Python against Rust
+    through each `simulate`, within 1e-6 of the peak; tratto is chaotic: the violin's compared
+    5 ms past its first sound, the viola's 0.12 s, where the reference parts from its own one-ulp
+    twin as fast as from Rust, 5e-7 vs 1e-6 at the end); the route on all four; a patched
+    `BODY_VIOLIN` (the ensemble's `--body`) and viola `BODY_UNIT` play. 212 tests pass (the five
+    Rust files and the violin's / viola's tests that play through `simulate`).
+  - Found by those tests: the viola's body cache keyed on the `unit` argument (None), not the draw
+    as resolved, so a study patching `BODY_UNIT` after a first take kept the old body on any
+    engine (the route hid it: the spec rebuilds the viola's body). Keyed on the resolved draw now;
+    the default body is unchanged.
+  - **What the flip moves** (nothing on disk until a script is re-run):
+    - Every violin and viola render re-run after it: the scripts through `violin.simulate`
+      (`violin_meditation.render`, which 38 scripts use: the repertoire, Tchaikovsky, the
+      ensembles' takes, the listening sets; `violin_listen`, `violin_articulations`,
+      `violin_col_legno`, `violin_snap`, `violin_spiccato`, `violin_pizz`, ...) and
+      `viola.simulate` (`viola_listen`, `viola_articulations`, `viola_tone`, `viola_tuning`, ...).
+      How: Python to Rust agree within 1e-6 of the peak where the motion is regular (BLAS's
+      summation order); the chaotic stretches (the point bow's attacks, tratto, the snaps' and
+      battuto's slaps, raucous slips) take another, equally likely path after 5-120 ms. The level,
+      tone and timing are the same; the samples are not.
+    - Caches re-rendered once by their keys: `viola_tone.py` (it now hashes the crates and
+      `spec.py`, as the cello's), `cello_tone.py` and `bass_tone.py` (`spec.py` added; their notes
+      come out the same), `violin_radiation_fit.py` (its key fixed: the violin package, `spec.py`,
+      the crates; main's 24 `bridge_notes_*` files are orphaned, ~2 min to re-render).
+    - Not keyed on the engine (they would reuse Python-engine results): `violin_ensemble.py`'s
+      takes (`mix` reads whatever takes exist: re-render every part of a piece, not some),
+      `viola_listen.py`'s saved bridge forces (`listen_forces/`, radiated offline), and
+      `violin_anchor.py`'s ladder (only with `VIOLIN_REUSE=1`).
+    - `viola_tuning.py` (re-tune after any change to the bow) was fitted on Python; Rust agrees to
+      rounding, so the tuning holds.
+- SR6-SR8: not started. SR6's random draws: numpy's PCG64 ported exactly (decision 2, taken by the
+  user 2026-12-11). Open (the user's): SR8's home.
 
 The tone studies' caches (`scripts/strings/cello_tone.py`, `bass_tone.py`) hash the engines' sources,
 so they re-render once after this branch, as after any Rust change.
@@ -226,7 +294,7 @@ SR8).
 1. **faer for the body's eigendecomposition** (SR2; taken by the user 2026-12-10, built): the one new dependency (pure Rust; nalgebra has
    no general eigenvectors). Alternative: freeze the discretized body as data (no mute or body
    variants built in Rust).
-2. **The player's random draws** (SR6): port numpy's PCG64 and its distributions exactly (renders
+2. **The player's random draws** (SR6; taken by the user 2026-12-11: PCG64 exactly): port numpy's PCG64 and its distributions exactly (renders
    bit for bit with Python's), or a Rust generator of our own (renders agree in statistics only, the
    Python player re-seeded from it to compare). Recommended: exact first, while the two coexist.
 3. **Where the Rust-only render lives** (SR8): a `tutti-strings` binary / library call here, or the

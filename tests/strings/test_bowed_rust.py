@@ -165,11 +165,17 @@ def test_the_bows_bounce(kind: str) -> None:
 
 def _forced(monkeypatch: pytest.MonkeyPatch, simulate, ctl):
     """An instrument's own ``simulate`` (its body, board, strike, hand as it plays them) with the
-    engine forced, whatever the instrument asks for."""
+    engine forced, whatever the instrument asks for (its ``ENGINE`` "rust-direct": through
+    ``engine.simulate``, not the spec's route)."""
+    import inspect
+
     orig = en.simulate
+    mod = inspect.getmodule(simulate)
 
     def run(engine):
         monkeypatch.setattr(en, "simulate", lambda *a, **kw: orig(*a, **{**kw, "engine": engine}))
+        if hasattr(mod, "ENGINE"):
+            monkeypatch.setattr(mod, "ENGINE", "rust-direct")
         try:
             return simulate(ctl)
         finally:
@@ -256,3 +262,41 @@ def test_the_struck_bows_hold_slide_and_ridges(monkeypatch: pytest.MonkeyPatch) 
     ev = [Event(0.03, 50, True, 0.5), Event(0.3, 50, False)]
     ctl = ce.perform(ev, 0.15, seed=11, battuto=[(0.0, 1.0)])
     _agree(lambda engine: ce.simulate(ctl, engine=engine))
+
+
+# the violin and viola as played (SR5 put both on Rust): (perform's articulation, simulate's
+# options)
+_PLAYED = {
+    "arco": ({}, {}),
+    "muted": ({}, {"mute_kg": None}),
+    "pizz": ({"pizz": [(0.0, 1.0)]}, {}),
+    "tratto": ({}, {"tratto": True}),
+}
+
+
+@pytest.mark.parametrize("take", list(_PLAYED))
+@pytest.mark.parametrize("inst", ["violin", "viola"])
+def test_the_violin_and_viola_as_played(inst: str, take: str) -> None:
+    """``<instrument>.simulate`` on each engine (its own bow, body, mute, output stage). Tratto
+    is chaotic (the wood's friction): the violin's parts within 5 ms of its first sound, as
+    tests/strings/test_strings_rust_spec.py's; the viola's holds ~1e-12 through its first note,
+    then the second note's slips grow it ~10x per 20 ms (1e-6 of the peak at the end; the
+    Python reference against its own one-ulp twin, the bow's speed one ulp up: 5e-7, the same
+    growth window by window), so compared 0.12 s past its first sound (2e-11 there)."""
+    until_s = {("violin", "tratto"): 0.005, ("viola", "tratto"): 0.12}.get((inst, take))
+    m, (m0, m1) = {"violin": (vn, (67, 76)), "viola": (va, (60, 67))}[inst]
+    art, kw = _PLAYED[take]
+    kw = {k: m.MUTE_KG if v is None else v for k, v in kw.items()}
+    if art:
+        ev = [Event(0.03, m0, True, 0.6), Event(0.3, m0, False)]
+    else:
+        ev = _two_notes(m0, m1, 0.25)
+    ctl = m.perform(ev, 0.25, seed=12, **art)
+
+    def run(engine: str) -> dict:
+        return m.simulate(ctl, engine=engine, **kw)
+
+    def until(py: dict) -> int:
+        return int(np.flatnonzero(np.abs(py["radiated"]) > 0.0)[0] + until_s * en.FS_SIM)
+
+    _agree(run, None if until_s is None else until)

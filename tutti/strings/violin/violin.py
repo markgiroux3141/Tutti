@@ -481,6 +481,15 @@ def body(
     return bd.direct_state_space(modes, vertical=vt)
 
 
+# The engine, as ``cello.ENGINE``: "rust" (the take built in Rust from the violin's spec as it
+# stands, ``tutti.strings.spec.play``, bit for bit with "rust-direct"), "rust-direct" (Python builds
+# the engine's model, ``engine_rust``; also what "rust" plays for a body draw ``unit`` or what the
+# spec can't hold) or "python" (the reference; Rust agrees to rounding,
+# tests/strings/test_bowed_rust.py). The user's call, 2026-12-10 (docs/strings/STRINGS_RUST_PLAN.md
+# SR5); the reference before.
+ENGINE = "rust"
+
+
 def simulate(
     ctl: en.Controls,
     unit: int | None = None,
@@ -488,12 +497,24 @@ def simulate(
     bow: str | None = None,
     mute_kg: float = 0.0,
     tratto: bool = False,
+    engine: str | None = None,
 ) -> dict:
     """``mute_kg``: a mute on the bridge's top (``body.with_mute`` on MUTE_F_HZ / MUTE_Q; 0
     none, ``MUTE_KG`` the fitted one). ``tratto``: col legno tratto (``tratto_friction`` on the
     ribbon, the whole take). Struck notes (``Controls.strikes``, col legno battuto): the bow
     strikes (``struck_bow``) in the vertical polarization, the body's own vertical answer; a snap
-    pizzicato (``Controls.pluck_angle``) the same, over the fingerboard (``BOARD``)."""
+    pizzicato (``Controls.pluck_angle``) the same, over the fingerboard (``BOARD``). ``engine``:
+    None ``ENGINE``."""
+    engine = ENGINE if engine is None else engine
+    if engine == "rust" and unit is None:
+        from tutti.strings import spec
+
+        try:
+            return spec.play(
+                "violin", ctl, torsion=torsion, bow=bow, mute_kg=mute_kg, tratto=tratto
+            )
+        except spec.Unrepresentable:
+            pass
     tor = TORSION_ON if torsion is None else torsion
     snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
     struck = bool(ctl.strikes) or snapped
@@ -514,6 +535,7 @@ def simulate(
         pluck=PLUCK if ctl.pluck_string is not None else None,
         stick=en.Stick(STICK_MODES_HZ, STICK_Q, STICK_GAIN_PER_N) if STICK_GAIN_PER_N else None,
         strike=struck_bow() if ctl.strikes else None,
+        engine="rust" if engine == "rust-direct" else engine,
         **vert,
     )
 

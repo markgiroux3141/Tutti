@@ -5,8 +5,10 @@ fingerboard), the same outputs. Agrees with the Python
 reference to rounding (``tests/strings/test_bowed_rust.py``): numpy's short dot products go
 through BLAS, whose summation order the port can't follow.
 
-The engine is chosen per instrument: ``cello.ENGINE`` and ``bass.ENGINE`` are "rust"; the
-violin and the viola keep the reference until docs/strings/STRINGS_RUST_PLAN.md's SR5.
+The engine is chosen per instrument (``<instrument>.ENGINE``): all four are "rust" since
+docs/strings/STRINGS_RUST_PLAN.md's SR5 (the user's call, 2026-12-10), which plays
+``tutti.strings.spec.play`` (the model built in Rust from the instrument's spec, with this module's
+numpy body step: bit for bit with this path); "rust-direct" is this path, "python" the reference.
 """
 
 from __future__ import annotations
@@ -97,6 +99,27 @@ def _vertical(body: en.Body, k: float, lam, beta, cw) -> dict:
             "y_vv": float(np.real(cwv @ beta_v)),
         }
     return _BODY_VERTICAL[key]
+
+
+def body_model(body: en.Body, k: float, vertical: bool) -> dict:
+    """The body's exact step as the model's ``body`` (numpy's eig, kept per body); ``vertical``:
+    with its own answer to a vertical force where it has one."""
+    lam, beta, cw, cp = _discretize(body, k)
+    out = {
+        "lam_re": lam.real.tolist(),
+        "lam_im": lam.imag.tolist(),
+        "beta_re": beta.real.tolist(),
+        "beta_im": beta.imag.tolist(),
+        "cw_re": cw.real.tolist(),
+        "cw_im": cw.imag.tolist(),
+        "cp_re": cp.real.tolist(),
+        "cp_im": cp.imag.tolist(),
+        "dp": float(body.dp),
+        "y0": float(np.real(cw @ beta)),
+    }
+    if vertical and body.bv is not None:  # the body's own vertical drive (c unused)
+        out["vertical"] = _vertical(body, k, lam, beta, cw)
+    return out
 
 
 def striker(strike: en.Strike | en.StruckBow) -> dict:
@@ -255,7 +278,6 @@ def simulate(
     gs = list(grids) + list(grids) if vert else list(grids)
     if torsion is not None and vert:
         raise ValueError("torsion with the second polarization: not in the reference either")
-    lam, beta, cw, cp = _discretize(body, k)
     fingers = list(finger) if isinstance(finger, (list, tuple)) else [finger] * nh
     bm = bow_model
     bow = None
@@ -320,20 +342,7 @@ def simulate(
     if p_ang is not None and not vert and np.any(np.asarray(p_ang) != 0.0):
         raise ValueError("a pluck off the bowing plane needs the vertical polarization")
     strike_m = _strike(strike, ctl, vert)
-    body_m = {
-        "lam_re": lam.real.tolist(),
-        "lam_im": lam.imag.tolist(),
-        "beta_re": beta.real.tolist(),
-        "beta_im": beta.imag.tolist(),
-        "cw_re": cw.real.tolist(),
-        "cw_im": cw.imag.tolist(),
-        "cp_re": cp.real.tolist(),
-        "cp_im": cp.imag.tolist(),
-        "dp": float(body.dp),
-        "y0": float(np.real(cw @ beta)),
-    }
-    if vert and body.bv is not None:  # the body's own vertical drive (c unused)
-        body_m["vertical"] = _vertical(body, k, lam, beta, cw)
+    body_m = body_model(body, k, vert)
     nf = ctl.finger_x_m.shape[1]
     nr = 0 if ctl.rosin is None else ctl.rosin.shape[1]
     model = {

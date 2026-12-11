@@ -707,10 +707,12 @@ def bowing_speed(ctl: en.Controls) -> float:
     return float(np.median(v)) if v.size else THERMAL_SPEED_M_S
 
 
-# The engine (``engine.simulate``'s ``engine``): "rust" (crates/tutti-strings, ``engine_rust``; the
-# same as the Python reference to rounding, tests/strings/test_bowed_rust.py) or "python". The
-# cello's (the user's call, 2026-12-07: the body search's hundreds of renders); the violin keeps
-# the reference.
+# The engine: "rust" (crates/tutti-strings: the take built in Rust from the cello's spec as it
+# stands, ``tutti.strings.spec.play``, bit for bit with "rust-direct"), "rust-direct" (Python
+# builds the engine's model, ``engine_rust``; also what "rust" plays for a body draw ``unit``, a
+# radiation ``law`` or anything the spec can't hold), or "python" (the reference; Rust agrees to
+# rounding, tests/strings/test_bowed_rust.py). The cello's (the user's call, 2026-12-07: the body
+# search's hundreds of renders; the spec's route 2026-12-10, docs/strings/STRINGS_RUST_PLAN.md SR5).
 ENGINE = "rust"
 
 # The mute (docs/strings/CELLO_PLAN.md "The mute"): the violin's model (a mass on a compliant clip,
@@ -736,6 +738,14 @@ def simulate(
     """``mute_kg``: a mute on the bridge's top (``body.with_mute`` on MUTE_F_HZ / MUTE_Q; 0 none,
     ``MUTE_KG`` the fitted one). ``tratto``: col legno tratto (``tratto_friction`` on the
     ribbon, the whole take)."""
+    engine = ENGINE if engine is None else engine
+    if engine == "rust" and unit is None and law is None:
+        from tutti.strings import spec
+
+        try:
+            return spec.play("cello", ctl, torsion=torsion, bow=bow, mute_kg=mute_kg, tratto=tratto)
+        except spec.Unrepresentable:
+            pass
     tor = TORSION_ON if torsion is None else torsion
     struck_v = bool(ctl.strikes) and BATTUTO_BOW  # the bow's push down: the vertical polarization
     return en.simulate(
@@ -748,7 +758,7 @@ def simulate(
         torsion=torsion_grids() if tor else None,
         bow_model=bow_model("ribbon" if tratto else BOW if bow is None else bow, bowing_speed(ctl)),
         pluck=PLUCK if ctl.pluck_string is not None else None,
-        engine=ENGINE if engine is None else engine,
+        engine="rust" if engine == "rust-direct" else engine,
         strike=(struck_bow() if BATTUTO_BOW else STRIKE) if ctl.strikes else None,
         vertical=1.0 if struck_v else None,  # the body's own vertical drive (c unused)
     )

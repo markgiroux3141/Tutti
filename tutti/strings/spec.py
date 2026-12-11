@@ -6,8 +6,15 @@ body's modes from its construction call, the contacts, each bow, the struck bow'
 the mute, the output stage), each section with its ``source``: the Python symbol it came from,
 whose comments carry the citations. The one fit made per take, the bow's thermal kernel (an NNLS fit
 at the take's bowing speed), is frozen as a table by speed. Rust (crates/tutti-strings ``spec``)
-builds the engine's model from the spec and a take's options; ``simulate`` runs a take through it
-(``tutti_engines.strings_run``) with ``<instrument>.simulate``'s arguments and outputs.
+builds the engine's model from the spec and a take's options; ``simulate`` runs a take of the
+frozen spec through it (``tutti_engines.strings_run``, the body's step faer's, cached per process)
+with ``<instrument>.simulate``'s arguments and outputs.
+
+``play`` (SR5) is the instruments' own route (``<instrument>.simulate`` with ``ENGINE`` "rust"):
+the spec built live from the module as it stands (~20-70 ms), so a study's patched constants play;
+only the thermal kernel is read from the frozen table, while its key holds; the body's step is
+numpy's, so the take is ``engine_rust``'s bit for bit. What the spec can't hold (a body draw, a
+radiation law, a bow kind or study setting outside it) plays ``engine_rust`` directly.
 
     uv run python -m tutti.strings.spec --freeze violin viola cello bass
 
@@ -57,8 +64,16 @@ def _module(name: str):
     return importlib.import_module(MODULES[name])
 
 
-def _spy(owner, attr: str, make):
-    """``make()`` with ``owner.attr`` recording each call's arguments (defaults applied)."""
+class Unrepresentable(ValueError):
+    """The instrument's live state has something the spec can't hold (a study's setting)."""
+
+
+_NOT_FITTED = SimpleNamespace(what="a thermal kernel recorded, not fitted (spec.play)")
+
+
+def _spy(owner, attr: str, make, call: bool = True):
+    """``make()`` with ``owner.attr`` recording each call's arguments (defaults applied);
+    ``call`` False: not calling it (returning ``_NOT_FITTED``)."""
     real = getattr(owner, attr)
     sig = inspect.signature(real)
     calls = []
@@ -67,7 +82,7 @@ def _spy(owner, attr: str, make):
         b = sig.bind(*a, **kw)
         b.apply_defaults()
         calls.append(dict(b.arguments))
-        return real(*a, **kw)
+        return real(*a, **kw) if call else _NOT_FITTED
 
     setattr(owner, attr, f)
     try:
@@ -94,8 +109,9 @@ def _grids(make) -> list[dict]:
     return out
 
 
-def _body(make) -> dict:
-    """The body ``make`` builds, as ``modal::BodySpec`` (from its one construction call)."""
+def _body(make) -> tuple[dict, en.Body]:
+    """The body ``make`` builds, as ``modal::BodySpec`` (from its one construction call), and
+    the body itself."""
     calls = []
 
     def direct():
@@ -103,7 +119,7 @@ def _body(make) -> dict:
         calls.extend(("direct_state_space", a) for a in c)
         return out
 
-    c, _ = _spy(bd, "state_space", direct)
+    c, built = _spy(bd, "state_space", direct)
     calls.extend(("state_space", a) for a in c)
     assert len(calls) == 1, [c[0] for c in calls]
     kind, a = calls[0]
@@ -138,7 +154,7 @@ def _body(make) -> dict:
             "f_hz": float(s.bridge_f_hz),
             "q": float(s.bridge_q),
         }
-    return spec
+    return spec, built
 
 
 def _friction(f: en.Friction) -> dict:
@@ -223,6 +239,12 @@ def _striker(strike) -> dict:
 def spec(name: str, thermal: dict | None = None) -> dict:
     """The instrument ``name`` as data (``thermal``: its kernel table, None: the arguments only,
     ``"thermal": {"kernel": ...}``)."""
+    return _build(name, thermal)[0]
+
+
+def _build(name: str, thermal: dict | None = None, fit: bool = True) -> tuple[dict, dict]:
+    """``spec``'s, and the instrument's bodies as it plays them ({vertical answer: en.Body});
+    ``fit`` False: the bows' thermal kernels recorded but not fitted (``play``)."""
     from tutti.strings.violin import cello as ce
     from tutti.strings.violin import violin as vn
 
@@ -234,19 +256,19 @@ def spec(name: str, thermal: dict | None = None) -> dict:
     torsion = _grids(m.torsion_grids) if hasattr(m, "torsion_grids") else None
     if name == "viola":
         m._BODY_CACHE.clear()  # its construction call is what's captured
-    body = _body(lambda: m.body(vertical=True))
+    body, body_v = _body(lambda: m.body(vertical=True))
     if name == "viola":
         m._BODY_CACHE.clear()
-    flat = _body(lambda: m.body(vertical=False))
+    flat, body_flat = _body(lambda: m.body(vertical=False))
     assert flat["vertical"] is None and {**body, "vertical": None} == flat, name
     speed_fn = vn.bowing_speed if violin else ce.bowing_speed
     still = speed_fn(SimpleNamespace(bow_v_m_s=np.zeros(1)))
-    if violin:
-        assert vn.THERMAL_SPEED_SCALE == 1.0, "a study's speed scale isn't frozen"
+    if violin and vn.THERMAL_SPEED_SCALE != 1.0:
+        raise Unrepresentable("violin.THERMAL_SPEED_SCALE: a study's speed scale isn't in the spec")
     tratto = m.tratto_friction() if hasattr(m, "tratto_friction") else ce.tratto_friction()
     kinds, kernel_kw = {}, []
     for kind in dict.fromkeys((m.BOW, "ribbon", "point")):
-        calls, bm = _spy(th, "kernel", lambda kind=kind: m.bow_model(kind, 0.2))
+        calls, bm = _spy(th, "kernel", lambda kind=kind: m.bow_model(kind, 0.2), call=fit)
         kernel_kw += [{k: v for k, v in c.items() if k != "bow_speed_m_s"} for c in calls]
         kinds[kind] = _bow(bm, m.FRICTION)
     kw = None
@@ -360,7 +382,7 @@ def spec(name: str, thermal: dict | None = None) -> dict:
         "struck / snap / vertical_c": f"{mod}.simulate (its articulations' set-ups)",
         "output": f"{mod}.CANCEL_HZ (a 2nd-order Butterworth high-pass)" if output else None,
     }  # fmt: skip
-    return out
+    return out, {True: body_v, False: body_flat}
 
 
 def freeze(name: str, workers: int = 8) -> Path:
@@ -449,6 +471,112 @@ def model(
 
     take = _take(ctl, torsion, bow, mute_kg, tratto, probes)
     return json.loads(_engines().strings_model(text(name), take, *engine_rust.controls(ctl, NH)))
+
+
+# -- the instruments' route (SR5): ``<instrument>.simulate`` with ``ENGINE`` "rust" plays through
+# ``play``. The spec is built live from the module as it stands (a study's patched constants play),
+# the thermal kernel comes from the frozen table while its key holds (else it is fitted, as the
+# module would), and the body's step is numpy's (``engine_rust.body_model``): the take is the one
+# ``engine_rust`` builds from ``<instrument>.simulate``, bit for bit
+# (tests/strings/test_strings_rust_spec.py). What the spec can't hold raises ``Unrepresentable``,
+# and the instrument plays its direct path.
+
+_FROZEN: dict[str, tuple[float, dict | None]] = {}
+
+
+def _frozen_table(name: str) -> dict | None:
+    """The frozen spec's kernel table (re-read when the file changes); None without a file."""
+    p = path(name)
+    if not p.exists():
+        return None
+    mt = p.stat().st_mtime
+    if name not in _FROZEN or _FROZEN[name][0] != mt:
+        _FROZEN[name] = (mt, json.loads(text(name)).get("thermal"))
+    return _FROZEN[name][1]
+
+
+def _kernel_row(name: str, m, s: dict, ctl: en.Controls, kind: str) -> dict | None:
+    """The take's thermal kernel as a one-speed table: the frozen table's row while its key
+    holds, else the module's own fit (``bow_model``, cached per process as the direct path's)."""
+    b = s["bow"]["kinds"][kind]
+    kw = (s["thermal"] or {}).get("kernel")
+    if b is None or not b["thermal"] or kw is None:
+        return None
+    from tutti.strings.violin import cello as ce
+    from tutti.strings.violin import violin as vn
+
+    speed = (vn if name == "violin" else ce).bowing_speed(ctl)
+    cm = int(round(max(round(float(speed), 2), 0.02) * 100))
+    old = _frozen_table(name)
+    if old is not None and old.get("key") == _thermal_key(kw, SPEEDS_CM) and cm in old["speeds_cm"]:
+        i = old["speeds_cm"].index(cm)
+        res, k_per, poles = old["residues"][i], old["k_per"][i], old["poles"]
+    else:
+        k = m.bow_model(kind, speed).thermal
+        k_per = float(k.k_per_m_s or th.kelvin_per_m_s())  # as engine_rust.simulate
+        res, poles = k.residues.tolist(), k.poles.tolist()
+    return {"poles": poles, "speeds_cm": [cm], "residues": [res], "k_per": [k_per]}
+
+
+def _play(name, ctl, torsion, bow, mute_kg, tratto, probes) -> tuple[str, str, str]:
+    """(the live spec, the take, numpy's body step) as JSON, for ``strings_run``."""
+    from tutti.strings.violin import engine_rust
+
+    m = _module(name)
+    s, bodies = _build(name, fit=False)
+    kind = "ribbon" if tratto else s["bow"]["default"] if bow is None else bow
+    if kind not in s["bow"]["kinds"]:
+        raise Unrepresentable(f"{name}: the bow {kind!r} isn't in the spec")
+    s["thermal"] = _kernel_row(name, m, s, ctl, kind)
+    # the take's body as spec::build makes it: the vertical answer where its articulation
+    # drives the body, the take's mute
+    struck = any(int(e[0]) >= 0 for e in (ctl.strikes or ()))
+    snapped = (
+        ctl.pluck_string is not None
+        and ctl.pluck_angle is not None
+        and bool(np.any(np.asarray(ctl.pluck_angle) != 0.0))
+    )
+    active = [st for on, st in ((struck, s["struck"]), (snapped, s["snap"])) if on and st]
+    vertical = any(a["body_vertical"] for a in active)
+    body = bd.with_mute(bodies[vertical], mute_kg, s["mute"]["f_hz"], s["mute"]["q"])
+    step = engine_rust.body_model(body, 1.0 / s["fs"], vertical)
+    take = _take(ctl, torsion, bow, mute_kg, tratto, probes)
+    return json.dumps(s), take, json.dumps(step)
+
+
+def play(
+    name: str,
+    ctl: en.Controls,
+    torsion: bool | None = None,
+    bow: str | None = None,
+    mute_kg: float = 0.0,
+    tratto: bool = False,
+    probes: tuple[int, ...] = (),
+) -> dict[str, np.ndarray]:
+    """A take of the instrument ``name`` as its module stands, in Rust (``simulate``'s options
+    and outputs); raises ``Unrepresentable`` for what the spec can't hold."""
+    from tutti.strings.violin import engine_rust
+
+    s, take, body = _play(name, ctl, torsion, bow, mute_kg, tratto, probes)
+    out = _engines().strings_run(s, take, *engine_rust.controls(ctl, NH), body=body)
+    npk = 0 if ctl.pluck_string is None else ctl.pluck_string.shape[1]
+    return engine_rust.outputs(out, ctl.bow_v_m_s.size, NH, len(probes), npk)
+
+
+def play_model(
+    name: str,
+    ctl: en.Controls,
+    torsion: bool | None = None,
+    bow: str | None = None,
+    mute_kg: float = 0.0,
+    tratto: bool = False,
+    probes: tuple[int, ...] = (),
+) -> dict:
+    """The engine's model ``play`` runs (``engine_rust``'s shape)."""
+    from tutti.strings.violin import engine_rust
+
+    s, take, body = _play(name, ctl, torsion, bow, mute_kg, tratto, probes)
+    return json.loads(_engines().strings_model(s, take, *engine_rust.controls(ctl, NH), body=body))
 
 
 def main() -> None:
