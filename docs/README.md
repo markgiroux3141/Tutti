@@ -44,6 +44,8 @@ are Fable's answers.
 
 - [TRUMPET_PLAN.md](brass/TRUMPET_PLAN.md) (+ [handoff](brass/TRUMPET_HANDOFF.md)): the
   trumpet's lips, bell BEM, player and slurs.
+- [TRUMPET_LEGATO_PLAN.md](brass/TRUMPET_LEGATO_PLAN.md): the note changes' hole (the tongue's
+  seal hides noisy valve changes); valves, fingers and the legato tongue (L0-L6, nothing run).
 - [BRASS_PLAN.md](brass/BRASS_PLAN.md): what the brass still lacks (BR0-BR9); the tuba is in
   WOODWIND_PLAN.md's "The tuba".
 - [TROMBONE_HORN_PLAN.md](brass/TROMBONE_HORN_PLAN.md): the trombone (the moving slide) and the
