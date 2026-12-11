@@ -7,7 +7,11 @@
 //! 3. the bow as a body: the stick's modes ([`StickState`]) and its inertia ([`HandState`]),
 //!    both felt one sample later;
 //! 4. the stopping fingers ([`Stops`]), then the plucking ones ([`Plucks`]);
-//! 5. the strings' pull on the bridge and the body's step together ([`Bridge`], [`BodyState`]).
+//! 5. the struck sticks ([`Strikes`]), then the fingerboard under the vertical twins
+//!    ([`BoardState`]);
+//! 6. the strings' pull on the bridge and the body's step together ([`Bridge`], [`BodyState`]; with
+//!    the body's own vertical answer, the two polarizations' pulls and the bridge's two motions
+//!    solved together).
 //!
 //! The model ([`Model`]) is what `tutti/strings/violin/engine_rust.py` builds from the Python
 //! reference's grids, body and contacts. Sums follow numpy's order where numpy sums
@@ -16,15 +20,15 @@
 
 use serde::Deserialize;
 
-use crate::body::{Body, BodyState};
-use crate::bow::{
-    Bounce, BounceState, Bow, BowModel, FingerRow, Hand, HandState, Stick, StickState,
-};
-use crate::finger::{FingerSpec, Stops};
+use crate::board::{Board, BoardState};
+use crate::body::{Body, BodyState, Vertical};
+use crate::bow::{Bounce, BounceState, Bow, BowModel, Hand, HandState, Stick, StickState};
+use crate::finger::{FingerRow, FingerSpec, Stops};
 use crate::friction::Friction;
 use crate::grid::{Field, Grids};
 use crate::num::{dot, np_sum};
 use crate::pluck::{Pluck, PluckRow, Plucks};
+use crate::strike::{StrikeModel, Strikes};
 
 #[derive(Deserialize, Clone, Debug)]
 pub struct Model {
@@ -52,6 +56,12 @@ pub struct Model {
     pub bounce: Option<Bounce>,
     #[serde(default)]
     pub hand: Option<Hand>,
+    /// struck sticks (col legno battuto) and their events
+    #[serde(default)]
+    pub strike: Option<StrikeModel>,
+    /// the fingerboard under the vertical twins (snap pizzicato)
+    #[serde(default)]
+    pub board: Option<Board>,
     /// state indices recorded each sample
     pub probes: Vec<usize>,
     /// (sample, string, factor): the state-scaling study
@@ -101,6 +111,15 @@ impl Model {
             }
         }
         self.body.check()?;
+        if let Some(st) = &self.strike {
+            st.check(self.nh, self.vertical.is_some())?;
+        }
+        if let Some(b) = &self.board {
+            if self.vertical.is_none() {
+                return Err("the fingerboard needs the vertical polarization".into());
+            }
+            b.check(self.nh)?;
+        }
         if let Some(bm) = &self.bow {
             if let Some(th) = &bm.thermal
                 && th.e.len() != th.w.len()
@@ -136,6 +155,9 @@ pub struct Controls<'a> {
     pub pluck_y: &'a [f64],
     pub pluck_press: &'a [f64],
     pub pluck_release: &'a [f64],
+    /// each plucking finger's own pull direction from the bowing plane (rad; empty: the
+    /// `Pluck`'s)
+    pub pluck_angle: &'a [f64],
 }
 
 impl Controls<'_> {
@@ -178,6 +200,14 @@ impl Controls<'_> {
                 return Err("bowed: the plucks' controls don't match".into());
             }
         }
+        if !self.pluck_angle.is_empty() {
+            if self.pluck_angle.len() != n * m.npk {
+                return Err("bowed: the plucks' angles don't match".into());
+            }
+            if m.vertical.is_none() && self.pluck_angle.iter().any(|&a| a != 0.0) {
+                return Err("a pluck off the bowing plane needs the vertical polarization".into());
+            }
+        }
         let ns = m.strings.geo.len();
         let fs_ok = self.finger_string.iter().all(|&s| s < m.nh as i64);
         let ps_ok = self.pluck_string.iter().all(|&s| s < m.nh as i64);
@@ -210,12 +240,17 @@ pub struct Outputs {
     pub releases: Vec<i64>,
     /// the hair's normal force per string (the bow's bounce)
     pub normal: Vec<f64>,
+    /// the struck sticks' force on the strings; the struck bow's contact point's travel
+    pub strike: Vec<f64>,
+    pub strike_bow: Vec<f64>,
+    /// the fingerboard's force on the strings
+    pub board: Vec<f64>,
 }
 
 /// The strings' ends on the bridge: their end springs T / h (each polarization weighted by its
 /// coupling to the body), solved with the body's step (implicit: explicit, the light bridge and
 /// the lightest body modes went unstable).
-pub struct Bridge {
+pub struct Bridge<'a> {
     /// each grid's coupling to the body (1 horizontal, c vertical)
     c: Vec<f64>,
     /// c T / h
@@ -224,12 +259,16 @@ pub struct Bridge {
     k_end: f64,
     y0: f64,
     dp: f64,
+    /// the body's own vertical answer (with the vertical polarization): its part, and the two
+    /// polarizations' end springs summed
+    vertical: Option<(&'a Vertical, &'a [f64], f64, f64)>,
+    nh: usize,
     /// each grid's node 1, now
     u1: Vec<f64>,
 }
 
-impl Bridge {
-    pub fn new(m: &Model) -> Self {
+impl<'a> Bridge<'a> {
+    pub fn new(m: &'a Model) -> Self {
         let ns = m.grids();
         let nh = m.nh;
         let c: Vec<f64> = (0..ns)
@@ -248,12 +287,18 @@ impl Bridge {
         } else {
             (m.t_h.clone(), np_sum(&m.t_h))
         };
+        let vertical = match (&m.body.vertical, m.vertical) {
+            (Some(v), Some(_)) => Some((v, &m.t_h[..], np_sum(&m.t_h[..nh]), np_sum(&m.t_h[nh..]))),
+            _ => None,
+        };
         Bridge {
             c,
             ct_h,
             k_end,
             y0: m.body.y0,
             dp: m.body.dp,
+            vertical,
+            nh,
             u1: vec![0.0; ns],
         }
     }
@@ -264,6 +309,28 @@ impl Bridge {
         let w_free = body.rotate();
         for (s, u) in self.u1.iter_mut().enumerate() {
             *u = strings.zn[strings.base(s)];
+        }
+        if let Some((v, t_h, k_h, k_v)) = self.vertical {
+            // w+ = w_free + Y F, F = P - K w+  ->  (I + Y K) w+ = w_free + Y P
+            let nh = self.nh;
+            let p_h = dot(&t_h[..nh], &self.u1[..nh]);
+            let p_v = dot(&t_h[nh..], &self.u1[nh..]);
+            let wv_free = body.vertical_w(v);
+            let (m11, m12) = (1.0 + v.y_hh * k_h, v.y_hv * k_v);
+            let (m21, m22) = (v.y_vh * k_h, 1.0 + v.y_vv * k_v);
+            let r1 = w_free + v.y_hh * p_h + v.y_hv * p_v;
+            let r2 = wv_free + v.y_vh * p_h + v.y_vv * p_v;
+            let det = m11 * m22 - m12 * m21;
+            let w_next = (r1 * m22 - m12 * r2) / det;
+            let wv_next = (m11 * r2 - m21 * r1) / det;
+            let f_br = p_h - k_h * w_next;
+            let f_v = p_v - k_v * wv_next;
+            let p_out = body.push2(v, f_br, f_v);
+            for s in 0..self.c.len() {
+                let w = strings.grids.off[s];
+                strings.zn[w] = if s < nh { w_next } else { wv_next };
+            }
+            return (p_out + self.dp * f_br, f_br);
         }
         let pull = dot(&self.ct_h, &self.u1);
         let w_next = (w_free + self.y0 * pull) / (1.0 + self.y0 * self.k_end);
@@ -297,6 +364,8 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
         let pl = m.pluck.as_ref().expect("plucking controls need a Pluck");
         Plucks::new(pl, k, nh, vert, npk)
     });
+    let mut strikes = m.strike.as_ref().map(|st| Strikes::new(st, k, nh, vert));
+    let mut board = m.board.as_ref().map(|b| BoardState::new(b, k, nh));
     let (thermal, hair) = (bow.thermal(), bow.hair_waves());
     let per_string = |on: bool| if on { vec![0.0; n * nh] } else { Vec::new() };
     let mut o = Outputs {
@@ -315,6 +384,20 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
         pluck: vec![0.0; n * npk],
         releases: Vec::new(),
         normal: per_string(bounce.is_some()),
+        strike: if strikes.is_some() {
+            vec![0.0; n]
+        } else {
+            Vec::new()
+        },
+        strike_bow: match &m.strike {
+            Some(st) if matches!(st.striker, crate::strike::Striker::Bow(_)) => vec![0.0; n],
+            _ => Vec::new(),
+        },
+        board: if board.is_some() {
+            vec![0.0; n]
+        } else {
+            Vec::new()
+        },
     };
     let mut scales = m.scales.clone();
     scales.sort_by_key(|e| e.0); // a stable sort: the reference's order within a sample
@@ -419,6 +502,7 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
                     y: ctl.pluck_y[j],
                     press: ctl.pluck_press[j],
                     release: ctl.pluck_release[j],
+                    angle: (!ctl.pluck_angle.is_empty()).then(|| ctl.pluck_angle[j]),
                 };
                 let (f, released) = p.pluck(mp, &row, &mut strings);
                 o.pluck[j] = f;
@@ -427,6 +511,19 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
                     o.releases.push(mp as i64);
                 }
             }
+        }
+        // the struck sticks, then the fingerboard (after every other contact)
+        if let Some(st) = &mut strikes {
+            let r = st.step(i, &mut strings);
+            o.strike[i] = r.force;
+            if let Some(y) = r.travel {
+                o.strike_bow[i] = y;
+            }
+        }
+        if let Some(b) = &mut board
+            && let Some(f) = b.press(&fingers, &mut strings)
+        {
+            o.board[i] = f;
         }
         // the strings' pull on the bridge and the body's step together
         let (p, f_br) = bridge.step(&mut body, &mut strings);

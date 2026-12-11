@@ -525,15 +525,9 @@ def simulate(
     if engine == "rust":
         from tutti.strings.violin import engine_rust
 
-        if ctl.strikes:
-            raise NotImplementedError("struck sticks are in the Python reference only")
-        if board is not None or ctl.pluck_angle is not None:
-            raise NotImplementedError("the fingerboard and a pluck's own angle: Python only")
-        if vertical is not None and body.bv is not None:
-            raise NotImplementedError("the body's vertical drive is in the Python reference only")
         return engine_rust.simulate(
             grids, body, friction, finger, bow_width_m, ctl, probes, torsion, bow_model, pluck,
-            vertical, stick, bounce, hand,
+            vertical, stick, bounce, hand, strike, board,
         )  # fmt: skip
     if engine != "python":
         raise ValueError(f"engine {engine!r}: 'python' or 'rust'")

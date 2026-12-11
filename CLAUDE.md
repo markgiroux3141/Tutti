@@ -57,7 +57,7 @@ built there and imported; the instruments are maintained only here.
   (docs/strings/VIOLIN_HANDOFF.md). Session 25 (2026-12-09) carried over the cello's articulations
   and refitted each to the Philharmonia violinist: col legno battuto (the real bow, the body's
   vertical answer at McLennan's 150 kN/m), tratto (with the stick's grain), snap pizzicato (a
-  fingerboard contact, Python only), the harmonic glissando, the notated glissando's own time, and
+  fingerboard contact), the harmonic glissando, the notated glissando's own time, and
   `mvib` from violinists. Open: the battuto ring decays fast and clicks, the snap rings bright
   (VIOLIN_PLAN.md "Articulations, the cello's pass carried over").
   Tchaikovsky's concerto (2026-12-09, `scripts/strings/violin_tchaikovsky.py`, the solo part
@@ -146,7 +146,7 @@ built there and imported; the instruments are maintained only here.
     Philharmonia cellist's; A / B in articulations/pizz/ab/, the default 1 until heard.
   - D, col legno: tratto wood mixed with 0.8 of the rosin (`cello.tratto_friction`), fitted to his
     files. Battuto (2026-12-08/09, CELLO_PLAN.md "The bow strikes" to "The body's boom") is the real
-    bow striking: the 80 g FE beam (G12 replicated, `struck_bow.py`, `engine.StruckBow`, Python only)
+    bow striking: the 80 g FE beam (G12 replicated, `struck_bow.py`, `engine.StruckBow`; in Rust since SR3)
     on the string's vertical polarization. The body answers a push down per mode (`Body.bv` / `cv`:
     A0's breathing x 3, the rest solved to Paupy 2025's measured top, the bridge's bounce 2.5 kHz),
     the boom and touch heard and chosen (`CONTACT_SOFTNESS` 0.07). Mars's opening ostinato

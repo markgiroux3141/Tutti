@@ -596,7 +596,7 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
     """``mute_kg``: a mute on the bridge's top (0 none, ``MUTE_KG`` the fitted one); ``tratto``:
     col legno tratto (``cello.tratto_friction`` on the ribbon, the whole take); struck strokes
     (``ctl.strikes``, col legno battuto) and snap pizzicato (``ctl.pluck_angle``, over ``BOARD``)
-    run in the Python reference."""
+    on the vertical polarization."""
     struck = bool(ctl.strikes)
     snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
     b = body(unit, law, vertical=struck and ce.BATTUTO_BOW)
@@ -613,7 +613,7 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
             "ribbon" if tratto else BOW if bow is None else bow, ce.bowing_speed(ctl)
         ),
         pluck=PLUCK if ctl.pluck_string is not None else None,
-        engine="python" if struck or snapped else ENGINE if engine is None else engine,
+        engine=ENGINE if engine is None else engine,
         strike=(struck_bow() if ce.BATTUTO_BOW else ce.STRIKE) if struck else None,
         vertical=1.0 if (struck and ce.BATTUTO_BOW) or snapped else None,
         board=BOARD if snapped or (struck and BATTUTO_BOARD) else None,

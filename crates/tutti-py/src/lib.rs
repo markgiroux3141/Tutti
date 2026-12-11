@@ -294,9 +294,10 @@ fn deep_flow2d_run<'py>(
 /// The bowed strings' time loop (`tutti_strings::engine::run`; `tutti/strings/violin/engine_rust.py`
 /// builds `model`, an `engine::Model` as JSON, from `engine.simulate`'s arguments). The 2-D
 /// controls row-major (n x strings, n x fingers, n x rosin columns, n x plucks); the optional
-/// ones (noise, rosin, contact, the plucks') empty when off. Returns (radiated, bridge, slip,
-/// bow, probe, temperature, hair, stick, pluck, releases), the 2-D ones row-major, the absent
-/// ones empty. Releases the GIL.
+/// ones (noise, rosin, contact, the plucks', their angles) empty when off; the struck sticks'
+/// events are in the model. Returns (radiated, bridge, slip, bow, probe, temperature, hair,
+/// stick, pluck, releases, normal, (strike, strike_bow, board)), the 2-D ones row-major, the
+/// absent ones empty. Releases the GIL.
 #[pyfunction]
 #[allow(clippy::too_many_arguments)]
 fn bowed_run<'py>(
@@ -316,6 +317,7 @@ fn bowed_run<'py>(
     pluck_y: PyReadonlyArray1<'py, f64>,
     pluck_press: PyReadonlyArray1<'py, f64>,
     pluck_release: PyReadonlyArray1<'py, f64>,
+    pluck_angle: PyReadonlyArray1<'py, f64>,
 ) -> PyResult<Bound<'py, PyAny>> {
     let m: bowed::Model =
         serde_json::from_str(model).map_err(|e| invalid(format!("bowed_run: {e}")))?;
@@ -335,6 +337,7 @@ fn bowed_run<'py>(
         pluck_y: pluck_y.as_slice().map_err(invalid)?,
         pluck_press: pluck_press.as_slice().map_err(invalid)?,
         pluck_release: pluck_release.as_slice().map_err(invalid)?,
+        pluck_angle: pluck_angle.as_slice().map_err(invalid)?,
     };
     let n = ctl.check(&m).map_err(invalid)?;
     let o = py.detach(|| bowed::run(&m, &ctl, n));
@@ -350,6 +353,11 @@ fn bowed_run<'py>(
         o.pluck.into_pyarray(py),
         o.releases.into_pyarray(py),
         o.normal.into_pyarray(py),
+        (
+            o.strike.into_pyarray(py),
+            o.strike_bow.into_pyarray(py),
+            o.board.into_pyarray(py),
+        ),
     )
         .into_pyobject(py)?
         .into_any())

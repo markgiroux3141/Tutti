@@ -333,7 +333,13 @@ impl Contact {
     /// h J . v over the contact's nodes; `base` the grid's node 1 in `v`.
     #[inline]
     pub fn read(&self, h: f64, v: &[f64], base: usize) -> f64 {
-        h * dot(&self.j, &v[base + self.i0..base + self.i1])
+        h * self.dot(v, base)
+    }
+
+    /// J . v over the contact's nodes.
+    #[inline]
+    pub fn dot(&self, v: &[f64], base: usize) -> f64 {
+        dot(&self.j, &v[base + self.i0..base + self.i1])
     }
 
     /// h J . (a - b) (a velocity's numerator, a and b the state at two steps).

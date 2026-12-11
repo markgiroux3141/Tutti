@@ -748,8 +748,7 @@ def simulate(
         torsion=torsion_grids() if tor else None,
         bow_model=bow_model("ribbon" if tratto else BOW if bow is None else bow, bowing_speed(ctl)),
         pluck=PLUCK if ctl.pluck_string is not None else None,
-        # struck sticks are in the Python reference only (``engine.Strike``, ``StruckBow``)
-        engine="python" if ctl.strikes else ENGINE if engine is None else engine,
+        engine=ENGINE if engine is None else engine,
         strike=(struck_bow() if BATTUTO_BOW else STRIKE) if ctl.strikes else None,
         vertical=1.0 if struck_v else None,  # the body's own vertical drive (c unused)
     )

@@ -6,6 +6,7 @@
 
 use serde::Deserialize;
 
+use crate::finger::FingerRow;
 use crate::friction::{Friction, Thermal, coulomb, friction_force};
 use crate::grid::{Contact, Field, Geo};
 use crate::num::np_sum;
@@ -517,13 +518,6 @@ pub struct BounceState<'a> {
     v: Vec<f64>,
 }
 
-/// A sample's stopping fingers (string, distance from the bridge, press), each a row.
-pub struct FingerRow<'c> {
-    pub string: &'c [i64],
-    pub x: &'c [f64],
-    pub press: &'c [f64],
-}
-
 impl<'a> BounceState<'a> {
     pub fn new(bn: &'a Bounce, k: f64, nh: usize) -> Self {
         BounceState {
@@ -562,12 +556,7 @@ impl<'a> BounceState<'a> {
         let phi_free = cb.read(hs, &strings.zn, base);
         let phi_m = cb.read(hs, &strings.zp, base);
         // the string's static yield under the player's force
-        let mut xf = bn.length[s];
-        for ((&fs, &fp), &fx) in fingers.string.iter().zip(fingers.press).zip(fingers.x) {
-            if fs == s as i64 && fp > 0.5 && fx < xf {
-                xf = fx;
-            }
-        }
+        let xf = fingers.stop(s, bn.length[s]);
         let y_s = if x_bow < xf {
             fn_ * x_bow * (xf - x_bow) / (bn.tension[s] * xf)
         } else {

@@ -3,7 +3,9 @@
 //! implicitly (the sticking phase); when its force reaches the grip's limit the string slips off
 //! the skin, the contact fading over `slip_n` samples (the slipping phase), or leaving the pad's
 //! edge after `snap_n` (the snap); then the finger stays off until it is lifted and touches again.
-//! With the second polarization the pad pulls at an angle from the bowing plane.
+//! With the second polarization the pad pulls at an angle from the bowing plane: the `Pluck`'s,
+//! or each finger's own per sample (`Controls.pluck_angle`: a snap pizzicato pulls the string up
+//! off the board).
 
 use serde::Deserialize;
 
@@ -53,12 +55,15 @@ pub struct PluckRow {
     pub y: f64,
     pub press: f64,
     pub release: f64,
+    /// the finger's own pull direction from the bowing plane (rad; None: the `Pluck`'s)
+    pub angle: Option<f64>,
 }
 
 /// The plucking fingers as they run.
 pub struct Plucks<'a> {
     pl: &'a Pluck,
     k: f64,
+    nh: usize,
     vertical: bool,
     /// each polarization's block offset and its share of the pull
     pols: Vec<(usize, f64)>,
@@ -70,6 +75,7 @@ impl<'a> Plucks<'a> {
         Plucks {
             pl,
             k,
+            nh,
             vertical,
             pols: if vertical {
                 vec![(0, pl.cos_a), (nh, pl.sin_a)]
@@ -129,7 +135,15 @@ impl<'a> Plucks<'a> {
         let gg = bs * c_.jj;
         let mut f2 = 0.0;
         let mut f_pk = 0.0;
-        for &(off, share) in &self.pols {
+        let own;
+        let pols: &[(usize, f64)] = match row.angle {
+            Some(a) if self.vertical => {
+                own = [(0, a.cos()), (self.nh, a.sin())];
+                &own
+            }
+            _ => &self.pols,
+        };
+        for &(off, share) in pols {
             let base = strings.base(su + off);
             let (ym, yv) = (share * ym0, share * yv0);
             let phi_free = c_.read(hs, &strings.zn, base);

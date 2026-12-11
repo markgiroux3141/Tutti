@@ -10,7 +10,7 @@ a time" for these four: the user called the port of all four at once.
 
 ## Status
 
-Session 1 (2026-12-10); SR1 and the grid committed (bda079d), the body uncommitted:
+Session 1 (2026-12-10): SR1 and the grid (bda079d), the body (a52d1e7). Session 2 (2026-12-10): SR3.
 
 - **SR0 (this plan): done.** The audit below says what the four share.
 - **SR1 (the engine as components): done.** `crates/tutti-strings` is split into modules (`num`,
@@ -19,7 +19,8 @@ Session 1 (2026-12-10); SR1 and the grid committed (bda079d), the body uncommitt
   - `src/split_check.rs`: the components against a frozen copy of the monolith (`src/legacy.rs`,
     test-only) on 8 synthetic four-string instruments that between them take every branch, every
     output bit for bit. It caught one slip on its first run (the ribbon's hair compliance left out of
-    the contact's). Delete both files once SR3 has settled the engine's shape.
+    the contact's). It also held through SR3's changes to existing paths (the bridge, the pluck, the
+    bounce's stop), then both files were deleted (SR3 settled the engine's shape).
   - `tests/strings/test_bowed_rust.py` (the 15 agreement tests against the Python reference) pass.
   - A 2.95 s cello phrase through `bowed_run`: the same output digest from the old build (main's
     venv) and the new; 1.62 s vs 1.76 s (the contacts' reads no longer allocate).
@@ -40,8 +41,36 @@ Session 1 (2026-12-10); SR1 and the grid committed (bda079d), the body uncommitt
   balancing first (LAPACK's `dgebal`, powers of 2, done in `modal::balance`): without it the
   steps were off by 1e-7-2e-4; with it they are as close to the exact step as LAPACK's or closer.
   The time is numpy's (cello 766 states 0.42 s vs 0.49 s, bass 1176 1.21 s vs 1.39 s).
-  Next: SR3 (the Python-only branches), then the stacked model from a spec (SR4).
-- SR3-SR8: not started.
+- **SR3 (the Python-only branches): done.** Every articulation of the four now runs in Rust;
+  `engine.simulate(engine="rust")` refuses nothing the reference accepts (it refuses what the
+  reference refuses, with the same `ValueError`s). New components:
+  - `body::Vertical`: the body's own answer to a vertical force (`Body.bv` / `cv`) in the step's
+    eigenbasis, the bridge's two motions solved together (`engine::Bridge`; the pulls are T / h,
+    the coupling c unused, as in the reference). Python passes it, as it passes the body's step;
+    `modal::discretize` doesn't build it yet (SR4).
+  - `pluck.rs`: each finger's own pull direction per sample (`Controls.pluck_angle`, a new
+    control of `bowed_run`).
+  - `board.rs`: the fingerboard (`engine.Board`) under the vertical twins, its rest line kept per
+    stop to 0.1 mm as the reference's `round(xf, 4)`.
+  - `strike.rs`: the lumped stick (`engine.Strike`) and the struck bow (`engine.StruckBow`: the
+    beam's exact step, the Hertz contact bisected, the hold, the wood's slide, the winding's ridges
+    with Python's half-to-even `round`); the events ride in the model (`strike.events`).
+  - `finger::FingerRow::stop`: the stop (the finger pressed past half nearest the bridge), shared
+    by the bounce and the board.
+  - `bowed_run` returns a 12th element, (strike_n, strike_bow_m, board_n).
+  Checks (`tests/strings/test_bowed_rust.py`, 47 tests, ~2 min with the other two files):
+  - the body's vertical drive (c 1 and 0.3);
+  - snap pizzicato on stopped notes, the violin, viola and bass as they play it;
+  - battuto on all four as played (the violin's and viola's struck bow over the board, the
+    cello's struck bow and its lumped stick, the bass with and without its board);
+  - the struck bow's hold, slide and ridges.
+  The snap's slaps are chaotic: one ulp in the Python reference's own state grows ~100x per 5 ms
+  of slapping, the same growth as the engines' difference (window by window), so the snaps are
+  compared through 8 ms past the first slap (1e-9 of the peak there). `cello.py` and `bass.py` no
+  longer fall back to Python for battuto and snap. Rust vs Python: a second of cello battuto
+  1.4 s vs 11.1 s (8x), of violin snap 0.6 s vs 7.6 s (13x).
+  Next: SR4, the instrument specs (and the vertical drive in `modal::discretize`).
+- SR4-SR8: not started.
 
 The tone studies' caches (`scripts/strings/cello_tone.py`, `bass_tone.py`) hash the engines' sources,
 so they re-render once after this branch, as after any Rust change.

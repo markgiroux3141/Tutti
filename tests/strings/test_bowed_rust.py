@@ -2,9 +2,11 @@
 reference (``engine.simulate``), branch by branch: the cello as played (the ribbon, thermal
 friction, the rosin, stopping fingers with their pulp, torsion), the point bow with the stick's
 modes, the point's thermal laws, the hair waves with spiccato's landing and tilt, the rigid and the
-static ribbon, pizzicato with the second polarization. Short phrases (the loop is chaotic at the
-slips: rounding grows over seconds), agreement to rounding: numpy's dot products go through BLAS,
-whose order the port can't follow."""
+static ribbon, pizzicato with the second polarization, the body's own vertical drive, snap
+pizzicato over the fingerboard and col legno battuto (the struck bow with its hold, slide and
+ridges, the lumped stick) on each instrument as it plays them. Short phrases (the loop is chaotic at
+the slips: rounding grows over seconds), agreement to rounding: numpy's dot products go through
+BLAS, whose order the port can't follow."""
 
 from __future__ import annotations
 
@@ -13,6 +15,8 @@ import dataclasses
 import numpy as np
 import pytest
 
+from tutti.strings.bass import bass as bs
+from tutti.strings.viola import viola as va
 from tutti.strings.violin import cello as ce
 from tutti.strings.violin import engine as en
 from tutti.strings.violin import thermal as th
@@ -24,15 +28,20 @@ from tutti.woodwind.air import Event
 RTOL = 1e-6
 
 
-def _agree(run) -> None:
+def _agree(run, until=None) -> None:
+    """``until``: the samples compared, from the reference's outputs (None: all)."""
     py, rs = run("python"), run("rust")
     assert set(py) == set(rs)
+    n = None if until is None else until(py)
     for k, a in py.items():
         a, b = np.asarray(a), np.asarray(rs[k])
         assert a.shape == b.shape, k
         if k == "pluck_release":
+            if n is not None:
+                a, b = a[a[:, 0] < n], b[b[:, 0] < n]
             np.testing.assert_array_equal(a, b)
             continue
+        a, b = a[:n], b[:n]
         peak = float(np.max(np.abs(a))) if a.size else 0.0
         assert np.max(np.abs(a - b), initial=0.0) <= RTOL * max(peak, 1e-300), k
 
@@ -152,3 +161,98 @@ def test_the_bows_bounce(kind: str) -> None:
     nrm, force = run("rust")["normal_n"], ctl.bow_force_n
     assert np.any(nrm[force > 0] != force[force > 0])
     assert np.any(nrm[force > 0.05] == 0.0) == hop
+
+
+def _forced(monkeypatch: pytest.MonkeyPatch, simulate, ctl):
+    """An instrument's own ``simulate`` (its body, board, strike, hand as it plays them) with the
+    engine forced, whatever the instrument asks for."""
+    orig = en.simulate
+
+    def run(engine):
+        monkeypatch.setattr(en, "simulate", lambda *a, **kw: orig(*a, **{**kw, "engine": engine}))
+        try:
+            return simulate(ctl)
+        finally:
+            monkeypatch.setattr(en, "simulate", orig)
+
+    return run
+
+
+@pytest.mark.parametrize("c", [1.0, 0.3])
+def test_the_bodys_own_vertical_drive(c: float) -> None:
+    """``Body.bv`` / ``cv``: a pluck on the cello's body with its own answer to a vertical force,
+    the bridge's two motions solved together (the coupling c unused: the pulls are T / h)."""
+    ev = [Event(0.02, 48, True, 0.6), Event(0.25, 48, False)]
+    ctl = ce.perform(ev, 0.3, seed=7, pizz=[(0.0, 1.0)])
+    body = ce.body(vertical=True)
+    assert body.bv is not None
+    _agree(lambda engine: en.simulate(
+        ce.grids(), body, ce.FRICTION, (ce.FINGER,) * 4, 0.0, ctl, pluck=ce.PLUCK, vertical=c,
+        engine=engine,
+    ))  # fmt: skip
+
+
+# stopped notes (the board's rest line from the stop)
+_SNAP = {"violin": (vn, 64), "viola": (va, 57), "bass": (bs, 36)}
+# the slaps are chaotic: one ulp in the reference's state grows ~100x per 5 ms of slapping, as the
+# engines' difference does (the violin's: 1e-9 of the peak 6 ms in, 1e-4 at 25 ms, the same in
+# both), so the engines are compared to this far past the first slap
+SLAP_S = 0.008
+
+
+@pytest.mark.parametrize("inst", list(_SNAP))
+def test_snap_pizzicato_over_the_fingerboard(inst: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """``Controls.pluck_angle`` and ``engine.Board``: the snap pulls the string up off the board
+    and it slaps back (the violin and viola on their bodies' vertical answer, the bass by c)."""
+    m, note = _SNAP[inst]
+    ev = [Event(0.05, note, True, 0.7), Event(0.3, note, False)]
+    ctl = m.perform(ev, 0.12, seed=9, snap=[(0.0, 1.0)])
+    assert ctl.pluck_angle is not None and np.any(ctl.pluck_angle != 0.0)
+    assert np.any(ctl.finger_press[ctl.pluck_string.max(axis=1) >= 0] > 0.5)  # stopped
+
+    def first_slaps(py) -> int:
+        hit = np.flatnonzero(py["board_n"] > 0.0)
+        assert hit.size and hit[0] + SLAP_S * en.FS_SIM < py["board_n"].size  # it slapped
+        return int(hit[0] + SLAP_S * en.FS_SIM)
+
+    _agree(_forced(monkeypatch, m.simulate, ctl), until=first_slaps)
+
+
+_BATTUTO = {
+    "violin": (vn, 69, {}),
+    "viola": (va, 60, {}),
+    "cello": (ce, 50, {}),
+    "cello_stick": (ce, 50, {"BATTUTO_BOW": False}),  # the lumped stick (``engine.Strike``)
+    "bass": (bs, 40, {}),
+    "bass_board": (bs, 40, {"BATTUTO_BOARD": True}),
+}
+
+
+@pytest.mark.parametrize("inst", list(_BATTUTO))
+def test_col_legno_battuto(inst: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    """``Controls.strikes``: each instrument's struck bow (the violin's and viola's over the
+    fingerboard), the cello's lumped stick, the bass's over its board."""
+    m, note, patch = _BATTUTO[inst]
+    for name, value in patch.items():
+        monkeypatch.setattr(bs if name == "BATTUTO_BOARD" else ce, name, value)
+    ev = [Event(0.03, note, True, 0.5), Event(0.3, note, False)]
+    ctl = m.perform(ev, 0.15, seed=10, battuto=[(0.0, 1.0)])
+    assert ctl.strikes
+    run = _forced(monkeypatch, m.simulate, ctl)
+    _agree(run)
+    out = run("rust")
+    assert out["strike_n"].max() > 0.05
+    assert ("strike_bow_m" in out) == (inst != "cello_stick")
+
+
+def test_the_struck_bows_hold_slide_and_ridges(monkeypatch: pytest.MonkeyPatch) -> None:
+    """``StruckBow``'s options: the stick sliding across the string with the wood's friction,
+    riding the winding's turns (``cello.BATTUTO_SLIDE``), and the hand holding it down."""
+    monkeypatch.setattr(ce, "BATTUTO_SLIDE", True)
+    sb = ce.struck_bow()
+    assert sb.friction is not None and sb.ridge_depth > 0.0 and sb.skew_rad > 0.0
+    held = dataclasses.replace(sb, hold_n=0.5, hold_s=0.04)
+    monkeypatch.setattr(ce, "struck_bow", lambda: held)
+    ev = [Event(0.03, 50, True, 0.5), Event(0.3, 50, False)]
+    ctl = ce.perform(ev, 0.15, seed=11, battuto=[(0.0, 1.0)])
+    _agree(lambda engine: ce.simulate(ctl, engine=engine))

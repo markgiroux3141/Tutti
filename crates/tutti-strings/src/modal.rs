@@ -466,6 +466,7 @@ pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
         cp_im: Vec::with_capacity(n),
         dp: ss.dp,
         y0: 0.0,
+        vertical: None,
     };
     let mut y0 = 0.0;
     for j in 0..n {

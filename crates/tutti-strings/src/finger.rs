@@ -23,6 +23,27 @@ pub struct FingerSpec {
     pub pulp_width: f64,
 }
 
+/// A sample's stopping fingers (string, distance from the bridge, press), each a row.
+pub struct FingerRow<'c> {
+    pub string: &'c [i64],
+    pub x: &'c [f64],
+    pub press: &'c [f64],
+}
+
+impl FingerRow<'_> {
+    /// String `s`'s stop: the finger on it pressed past half nearest the bridge (`length`, the
+    /// open string's, if none).
+    pub fn stop(&self, s: usize, length: f64) -> f64 {
+        let mut xf = length;
+        for ((&fs, &fp), &fx) in self.string.iter().zip(self.press).zip(self.x) {
+            if fs == s as i64 && fp > 0.5 && fx < xf {
+                xf = fx;
+            }
+        }
+        xf
+    }
+}
+
 /// One finger's contacts: the stop, the pulp beside it, the stop's grip on the torsion.
 #[derive(Clone, Default)]
 struct Finger {

@@ -1,6 +1,7 @@
 //! The body seen from the bridge, as the loop steps it: a linear system diagonalized and stepped
 //! exactly over a sample with the strings' force held (`engine._discretize`): q+ = lam q + beta F,
-//! the bridge's displacement Re(cw . q), the sound Re(cp . q) + dp F.
+//! the bridge's displacement Re(cw . q), the sound Re(cp . q) + dp F. Optionally its own answer to
+//! a vertical force at the bridge's top (`Body.bv` / `cv`), in the same eigenbasis.
 
 use serde::Deserialize;
 
@@ -19,6 +20,26 @@ pub struct Body {
     pub dp: f64,
     /// the bridge's displacement per force held over a step, Re(cw . beta)
     pub y0: f64,
+    /// the body's own answer to a vertical force at the bridge's top (`Body.bv` / `cv`; None:
+    /// a vertical polarization drives the body as c times the horizontal)
+    #[serde(default)]
+    pub vertical: Option<Vertical>,
+}
+
+/// The body's answer to a vertical force at the bridge's top, in the step's eigenbasis: its drive
+/// (q+ = lam q + beta F + beta_v F_v), the top's vertical displacement Re(cwv . q), and the bridge's
+/// two displacements per the two forces held over a step (`y_hv`: the horizontal one per the
+/// vertical force, Re(cw . beta_v); `y_vh`: the vertical one per the horizontal, Re(cwv . beta)).
+#[derive(Deserialize, Clone, Debug)]
+pub struct Vertical {
+    pub beta_re: Vec<f64>,
+    pub beta_im: Vec<f64>,
+    pub cw_re: Vec<f64>,
+    pub cw_im: Vec<f64>,
+    pub y_hh: f64,
+    pub y_hv: f64,
+    pub y_vh: f64,
+    pub y_vv: f64,
 }
 
 impl Body {
@@ -28,7 +49,7 @@ impl Body {
 
     pub fn check(&self) -> Result<(), String> {
         let m = self.lam_re.len();
-        if [
+        let mut parts = vec![
             &self.lam_im,
             &self.beta_re,
             &self.beta_im,
@@ -36,10 +57,11 @@ impl Body {
             &self.cw_im,
             &self.cp_re,
             &self.cp_im,
-        ]
-        .iter()
-        .any(|v| v.len() != m)
-        {
+        ];
+        if let Some(v) = &self.vertical {
+            parts.extend([&v.beta_re, &v.beta_im, &v.cw_re, &v.cw_im]);
+        }
+        if parts.iter().any(|v| v.len() != m) {
             return Err("bowed: the body's parts differ in size".into());
         }
         Ok(())
@@ -88,6 +110,28 @@ impl<'a> BodyState<'a> {
             &mut self.q_re,
             &mut self.q_im,
         )
+    }
+
+    /// The top's vertical displacement now, Re(cwv . q).
+    pub fn vertical_w(&self, v: &Vertical) -> f64 {
+        let mut s = 0.0;
+        for b in 0..self.q_re.len() {
+            s += v.cw_re[b] * self.q_re[b] - v.cw_im[b] * self.q_im[b];
+        }
+        s
+    }
+
+    /// Both forces push the modes, q += (beta f + beta_v fv) (numpy sums the two products
+    /// first); returns Re(cp . q).
+    pub fn push2(&mut self, v: &Vertical, f: f64, fv: f64) -> f64 {
+        let b = self.body;
+        let mut s = 0.0;
+        for j in 0..self.q_re.len() {
+            self.q_re[j] += b.beta_re[j] * f + v.beta_re[j] * fv;
+            self.q_im[j] += b.beta_im[j] * f + v.beta_im[j] * fv;
+            s += b.cp_re[j] * self.q_re[j] - b.cp_im[j] * self.q_im[j];
+        }
+        s
     }
 }
 

@@ -57,8 +57,8 @@ def test_a_snap_slaps_the_board_after_the_pinch_opens():
     hit = np.flatnonzero(out["board_n"] > 0)
     assert hit.size and 0.1 < hit[0] / en.FS_SIM < 0.104  # within 4 ms of the release at 0.1 s
     assert np.isfinite(out["radiated"]).all() and np.abs(out["radiated"]).max() < 2.0
-    # the Rust engine refuses a pluck with its own direction
-    with pytest.raises(NotImplementedError):
+    # a pluck off the bowing plane needs the vertical polarization (in both engines)
+    with pytest.raises(ValueError, match="vertical polarization"):
         en.simulate(vn.grids(), vn.body(), vn.FRICTION, vn.fingers(), 0.0, ctl, engine="rust",
                     pluck=vn.PLUCK)  # fmt: skip
 
