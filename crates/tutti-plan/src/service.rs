@@ -9,14 +9,15 @@
 //!   (the reasons dropped). Asking first is not built.
 //! - **What runs:** the style's `planners` setting ("player": the player decides at render, as
 //!   today's defaults; a fingering or vibrato style's name; "plan" for the bowing), overridable
-//!   per call. The order: bowing (its strokes feed the rest), vibrato (its stopped open pitches
-//!   are kept by the fingering), fingering.
-//! - **Time:** the planners read seconds. Until the timing planner is ported, the notes are timed
+//!   per call. The order: timing (the seconds the rest read), bowing (its strokes feed the rest),
+//!   vibrato (its stopped open pitches are kept by the fingering), fingering.
+//! - **Time:** the planners read seconds: the timing planner's (`on_s` / `end_s` planned per
+//!   note), the score's own when every note pins them (a recording's), else the notes timed
 //!   nominally: the printed tempo, no rubato, no grace notes before the beat (`nominal_times`).
 
 use crate::bowing::{self, SNote};
 use crate::fingering::{self, NamedStyle, Note, SlideMark};
-use crate::vibrato;
+use crate::{timing, vibrato};
 use serde::Serialize;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -36,8 +37,20 @@ pub struct Options {
     pub slides: String,
     /// None: the player's own vibrato at render (its profile's rate and swing on every note)
     pub vibrato: Option<VibratoChoice>,
+    /// None: the notes at the printed tempo (the player's own timing at render)
+    pub timing: Option<TimingChoice>,
     /// plan and tell (true) or plan silently
     pub tell: bool,
+}
+
+/// The timing planner's style and its random part.
+#[derive(Clone, Debug)]
+pub struct TimingChoice {
+    pub style: timing::Style,
+    /// "style" (the style's random part), "white" or "none"
+    pub noise: String,
+    /// the take's seed (the random part's)
+    pub seed: u64,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -151,6 +164,11 @@ impl Writer<'_> {
             msg,
         ));
     }
+
+    fn part_finding(&mut self, level: &str, msg: String) {
+        self.findings
+            .push(Finding::new(level, &self.part, None, msg));
+    }
 }
 
 /// Run the planners on a filled part.
@@ -160,12 +178,47 @@ pub fn plan_part(
     opts: &Options,
     times: Option<Vec<(f64, f64)>>,
 ) -> Result<PlannedPart, String> {
+    let mut out = it.clone();
+    let mut findings = vec![];
+    let mut w = Writer {
+        tell: opts.tell,
+        findings: &mut findings,
+        part: it.part.clone(),
+    };
+    let pinned: Vec<Option<(f64, f64)>> = it
+        .notes
+        .iter()
+        .map(|n| match (pin(n, "on_s"), pin(n, "end_s")) {
+            (Some(a), Some(b)) => Some((a.as_f64()?, b.as_f64()?)),
+            _ => None,
+        })
+        .collect();
+    let all_pinned = !pinned.is_empty() && pinned.iter().all(Option::is_some);
     let (times, timing) = match times {
         Some(t) => (t, "given".to_string()),
-        None => (
-            nominal_times(it)?,
-            "nominal: the printed tempo, no rubato (until the timing planner is ported)".into(),
+        None if all_pinned => (
+            pinned.into_iter().flatten().collect(),
+            "the score's: every note's on_s / end_s (a recording's timing, kept)".into(),
         ),
+        None => match &opts.timing {
+            Some(_) if pinned.iter().any(Option::is_some) => {
+                w.part_finding(
+                    "warning",
+                    "some notes pin on_s / end_s, not all: not timed (pins are never written \
+                     over; pin every note or none), the printed tempo used"
+                        .into(),
+                );
+                (
+                    nominal_times(it)?,
+                    "nominal: some notes pin their seconds, not all".into(),
+                )
+            }
+            Some(tc) => plan_timing(it, tc, &mut out.notes, &mut w)?,
+            None => (
+                nominal_times(it)?,
+                "nominal: the printed tempo, no rubato (the player times it at render)".into(),
+            ),
+        },
     };
     if times.len() != it.notes.len() {
         return Err(format!(
@@ -174,13 +227,6 @@ pub fn plan_part(
             it.notes.len()
         ));
     }
-    let mut out = it.clone();
-    let mut findings = vec![];
-    let mut w = Writer {
-        tell: opts.tell,
-        findings: &mut findings,
-        part: it.part.clone(),
-    };
     // the strokes: slurs, then any division
     let mut stroke: Vec<i64> = vec![];
     for (i, n) in it.notes.iter().enumerate() {
@@ -227,6 +273,208 @@ pub fn plan_part(
         times_s: times,
         timing,
     })
+}
+
+/// A note's printed bar, the number the score's bar marks use (`phrase=`, `rall=`, `tonic=`);
+/// `INote.bar` counts the played bars from 1 (repeats unfolded, the old reader's numbering).
+pub fn printed_bar(n: &INote) -> i64 {
+    n.wbar
+}
+
+/// The part's notes as `timing_rules.notes_of` reads a Piece, and its tempo (quarters a
+/// minute). A rest joins the note before it (its IOI; the last note's to its bar's end); a
+/// chord is its highest pitch; the strokes are the slurs (before any division); a note's phrase
+/// is the first marked one holding its bar, its place there its middle's (bars from the meter);
+/// its tonic the `tonic=` edit in force, else the key signature's, else C (`notes_of`'s
+/// default). The rules read one tempo (`Piece.tempo_bpm`): a part that changes tempo is refused.
+pub fn timing_notes(it: &Interpreted) -> Result<(Vec<timing::Note>, f64), String> {
+    let Some(t0) = it.tempo.first() else {
+        return Err(
+            "no tempo: the timing rules need one (a metronome mark or `tempo_bpm=`)".into(),
+        );
+    };
+    if let Some(p) = it.tempo.iter().find(|p| p.value != t0.value) {
+        return Err(format!(
+            "the tempo changes ({} to {} at quarter {}): the timing rules read one tempo (not built)",
+            t0.value, p.value, p.at
+        ));
+    }
+    let bar_q = |wpos: f64| -> f64 {
+        it.meter
+            .iter()
+            .rev()
+            .find(|m| m.0 <= wpos + 1e-9)
+            .map_or(4.0, |m| m.1)
+    };
+    let tonic = |n: &INote| -> i64 {
+        let pb = printed_bar(n);
+        if let Some(t) = it.tonics.iter().rev().find(|t| t.bar <= pb) {
+            return t.tonic as i64;
+        }
+        let w = n.wpos.to_f64();
+        it.keys
+            .iter()
+            .rev()
+            .find(|k| k.at <= w + 1e-9)
+            .map_or(0, |k| k.tonic as i64)
+    };
+    let mut out: Vec<timing::Note> = vec![];
+    let mut index = 0;
+    let mut stroke = 0;
+    for (i, n) in it.notes.iter().enumerate() {
+        let on = n.onset.to_f64();
+        let beats = n.beats.to_f64();
+        let beat = n.wbeat.to_f64();
+        let bq = bar_q(n.wpos.to_f64());
+        let rest = match it.notes.get(i + 1) {
+            Some(nx) => nx.onset.to_f64() - (on + beats),
+            None => (on - beat + bq) - (on + beats),
+        };
+        let rest = if rest > 1e-9 { rest } else { 0.0 };
+        if i > 0 {
+            index = if n.wbar == it.notes[i - 1].wbar {
+                index + 1
+            } else {
+                0
+            };
+            if !n.slurred {
+                stroke += 1;
+            }
+        }
+        let pb = printed_bar(n);
+        let mid = pb as f64 + (beat + 0.5 * beats) / bq;
+        let (phrase, x) = it
+            .phrases
+            .iter()
+            .enumerate()
+            .find(|(_, p)| p.first <= pb && pb <= p.last)
+            .map_or((-1, 0.5), |(k, p)| {
+                (
+                    k as i64,
+                    (mid - p.first as f64) / (p.last - p.first + 1) as f64,
+                )
+            });
+        out.push(timing::Note {
+            bar: pb,
+            index,
+            beat,
+            beats: beats + rest,
+            midi: n.chord.iter().copied().max().unwrap_or(n.midi).max(n.midi) as i64,
+            stroke,
+            vel: n
+                .fields
+                .get("level")
+                .and_then(|r| r.value.as_f64())
+                .unwrap_or(0.5),
+            phrase,
+            x,
+            tonic: tonic(n),
+            shift_next: false,
+            rest_beats: rest,
+        });
+    }
+    Ok((out, t0.value))
+}
+
+/// The timing planner on the part: each note's onset and end (`on_s`, `end_s`) by the style's
+/// rules and its random part, from the first note's nominal onset; the reason each note's IOI
+/// ratio and the rules that made it. No hand shifts are read (the `shift` rule: the scripts pass
+/// none).
+fn plan_timing(
+    it: &Interpreted,
+    tc: &TimingChoice,
+    notes: &mut [INote],
+    w: &mut Writer,
+) -> Result<(Vec<(f64, f64)>, String), String> {
+    let (tn, bpm) = timing_notes(it)?;
+    let rall: Vec<i64> = it.ralls.iter().map(|r| r.bar).collect();
+    let st = &tc.style;
+    let t = timing::timing(&tn, bpm, &rall, st, tc.seed, &tc.noise)?;
+    let start = nominal_times(it)?.first().map_or(0.0, |x| x.0);
+    let times: Vec<(f64, f64)> = t
+        .times
+        .iter()
+        .map(|(a, b)| (a + start, b + start))
+        .collect();
+    let feat = |k: &str, i: usize| -> f64 {
+        t.features
+            .iter()
+            .find(|(n, _)| *n == k)
+            .map_or(0.0, |(_, v)| v[i])
+    };
+    for (i, &(a, b)) in times.iter().enumerate() {
+        let mut terms: BTreeMap<String, f64> = BTreeMap::new();
+        let mut parts = vec![];
+        let mut add = |k: &str, v: f64| {
+            let v = st.amount * v;
+            if v.abs() >= 5e-4 {
+                parts.push(format!("{k} {v:+.3}"));
+                terms.insert(k.to_string(), round3(v));
+            }
+        };
+        for (k, wt) in &st.weights.0 {
+            if k != "rall" && k != "final" {
+                add(k, wt * feat(k, i));
+            }
+        }
+        // the rall. and the final ritardando: the larger where both reach the note (`predict`)
+        let r = st
+            .weights
+            .get("rall")
+            .map_or(0.0, |wt| wt * feat("rall", i));
+        let f = st
+            .weights
+            .get("final")
+            .map_or(0.0, |wt| wt * feat("final", i));
+        if r != 0.0 && f != 0.0 {
+            if r.abs() >= f.abs() {
+                add("rall", r);
+            } else {
+                add("final", f);
+            }
+        } else {
+            add("rall", r);
+            add("final", f);
+        }
+        let rules = if parts.is_empty() {
+            "no rule reaches it".to_string()
+        } else {
+            parts.join(", ")
+        };
+        let rnd = t.random[i];
+        if rnd != 0.0 {
+            terms.insert("random".into(), round3(rnd));
+        }
+        terms.insert("keep".into(), round3(t.keep));
+        let ratio = (t.deviation[i] + rnd).exp() * t.keep;
+        let why = format!(
+            "{}: the IOI x {ratio:.3} (in log: {rules}; random {rnd:+.3}; the mean tempo kept x {:.3})",
+            st.name, t.keep
+        );
+        for (key, value) in [("on_s", a), ("end_s", b)] {
+            let from = planned(
+                w,
+                timing::PLANNER,
+                timing::VERSION,
+                &st.name,
+                why.clone(),
+                terms.clone(),
+                None,
+            );
+            notes[i].fields.insert(
+                key.into(),
+                Resolved {
+                    value: json!(value),
+                    from,
+                },
+            );
+        }
+    }
+    let label = format!(
+        "the timing rules: {} at {} (random part {}, seed {})",
+        st.name, st.amount, tc.noise, tc.seed
+    );
+    Ok((times, label))
 }
 
 fn planned(
@@ -658,7 +906,7 @@ fn plan_vibrato(
         .collect();
     let mut gaps = vec![];
     for p in &it.phrases {
-        if let Some(k) = it.notes.iter().position(|n| n.bar >= p.first)
+        if let Some(k) = it.notes.iter().position(|n| printed_bar(n) >= p.first)
             && k > 0
         {
             gaps.push(times[k].0);

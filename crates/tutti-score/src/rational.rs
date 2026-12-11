@@ -40,7 +40,15 @@ impl Q {
     pub fn int(n: i64) -> Q {
         Q { num: n, den: 1 }
     }
+}
 
+impl Default for Q {
+    fn default() -> Q {
+        Q::int(0)
+    }
+}
+
+impl Q {
     pub fn num(self) -> i64 {
         self.num
     }

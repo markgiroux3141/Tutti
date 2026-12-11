@@ -152,6 +152,12 @@ pub struct INote {
     /// the played bar (repeats unfolded, as `Played.bar`) and the quarters into it
     pub bar: i64,
     pub beat: Q,
+    /// the written place: the printed bar (the number the score's bar marks use: `phrase=`,
+    /// `rall=`, `tonic=`) and the quarters into it, by the meter (a bar of any length)
+    #[serde(default)]
+    pub wbar: i64,
+    #[serde(default)]
+    pub wbeat: Q,
     /// slurred to the note before (one bow stroke with it)
     pub slurred: bool,
     pub midi: i32,
@@ -188,7 +194,47 @@ pub struct Interpreted {
     /// the phrases marked (`B@0 phrase=LAST`: `Piece.phrases`), by printed bar, in bar order
     #[serde(default)]
     pub phrases: Vec<Phrase>,
+    /// the bars with a rall. (`B@0 rall=FACTOR`: `Piece.rall`), in bar order
+    #[serde(default)]
+    pub ralls: Vec<Rall>,
+    /// the key signatures, sounding (the timing rules' tonic where no `tonic=` edit holds)
+    #[serde(default)]
+    pub keys: Vec<KeyAt>,
+    /// the passage's tonic from a bar on (`B@0 tonic=d`: the harmony a key signature doesn't
+    /// show; the scripts' `KEYS` tables), in bar order
+    #[serde(default)]
+    pub tonics: Vec<TonicAt>,
+    /// the bar lengths: (written quarters from the start, the bar's length in quarters) from
+    /// each time signature on
+    #[serde(default)]
+    pub meter: Vec<(f64, f64)>,
     pub findings: Vec<Finding>,
+}
+
+/// A rall. through a bar (printed number), to `factor` x the tempo at its end.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Rall {
+    pub bar: i64,
+    pub factor: f64,
+    pub from: Provenance,
+}
+
+/// A key signature from a written position (quarters): its sounding tonic (a pitch class) and
+/// mode.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct KeyAt {
+    pub at: f64,
+    pub tonic: i32,
+    pub mode: String,
+    pub from: Provenance,
+}
+
+/// The passage's tonic (a sounding pitch class) from a bar (printed number) on.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct TonicAt {
+    pub bar: i64,
+    pub tonic: i32,
+    pub from: Provenance,
 }
 
 /// A phrase from its first bar to its last (both printed numbers, as `INote.bar`).
@@ -439,6 +485,62 @@ pub fn fill(
         }
     }
     phrases.sort_by_key(|p| (p.first, p.last));
+    let mut ralls = vec![];
+    let mut tonics = vec![];
+    for a in &mv.at_edits {
+        for f in &a.fields {
+            let from = Provenance::Edit {
+                origin: f.origin.clone(),
+            };
+            let v = f.attr.value.as_deref();
+            match f.attr.key.as_str() {
+                "rall" => match v.and_then(vocab::number) {
+                    Some(factor) if factor > 0.0 => ralls.push(Rall {
+                        bar: a.bar,
+                        factor,
+                        from,
+                    }),
+                    _ => warn(
+                        "warning",
+                        None,
+                        format!("bar {}: rall= wants the tempo factor at its end", a.bar),
+                    ),
+                },
+                "tonic" => match v.and_then(vocab::pitch) {
+                    Some(p) => tonics.push(TonicAt {
+                        bar: a.bar,
+                        tonic: (p.midi() + mv.transposition).rem_euclid(12),
+                        from,
+                    }),
+                    None => warn(
+                        "warning",
+                        None,
+                        format!("bar {}: tonic= wants a pitch name (d, fis, bes)", a.bar),
+                    ),
+                },
+                _ => {}
+            }
+        }
+    }
+    ralls.sort_by_key(|r| r.bar);
+    tonics.sort_by_key(|t| t.bar);
+    let keys: Vec<KeyAt> = mv
+        .keys
+        .iter()
+        .map(|(at, tonic, mode)| KeyAt {
+            at: at.to_f64(),
+            tonic: (tonic.midi() + mv.transposition).rem_euclid(12),
+            mode: mode.clone(),
+            from: Provenance::Written {
+                mark: format!("\\key {} \\{mode}", crate::format::pitch_ly(tonic)),
+            },
+        })
+        .collect();
+    let meter: Vec<(f64, f64)> = mv
+        .meter
+        .iter()
+        .map(|(at, len, _)| (at.to_f64(), len.to_f64()))
+        .collect();
     if let Some(r) = whole.get("tempo_bpm")
         && let Some(v) = r.value.as_f64()
     {
@@ -619,7 +721,10 @@ pub fn fill(
     }
     for (at, f) in level_edits {
         if let Some(v) = f.attr.value.as_deref().and_then(vocab::number) {
-            levels.retain(|p| (p.at - at).abs() > 1e-9);
+            // it replaces the written or default level there, not another edit: two edits at
+            // one place are a step (the ramp to the first, then the second: `np.interp`'s)
+            levels
+                .retain(|p| (p.at - at).abs() > 1e-9 || matches!(p.from, Provenance::Edit { .. }));
             levels.push(Point {
                 at,
                 value: v,
@@ -630,6 +735,22 @@ pub fn fill(
         }
     }
     levels.sort_by(|a, b| a.at.total_cmp(&b.at));
+    // an edit's level holds until the next written dynamic: the style's held points after it
+    // (held to the next dynamic, held to the end, a hairpin's start) take its level, as
+    // `score.velocity` holds a Piece's breakpoints (before: they kept the written level, so a
+    // part levelled by edits fell back to the style's first level at its end)
+    let mut held: Option<f64> = None;
+    for p in levels.iter_mut() {
+        match &p.from {
+            Provenance::Edit { .. } => held = Some(p.value),
+            Provenance::Default { rule, .. } if rule == "levels" || rule == "hairpin" => {
+                if let Some(v) = held {
+                    p.value = v;
+                }
+            }
+            _ => held = None,
+        }
+    }
 
     // ---- the notes ----
     let short_s = constants.and_then(|c| {
@@ -814,6 +935,12 @@ pub fn fill(
         for fl in &n.fields {
             apply_edit(fl, &mut f, &addr, &mut warn);
         }
+        let (wbar, wbeat) = if mv.meter.is_empty() {
+            (n.bar, n.beat)
+        } else {
+            let (b, q) = crate::unfold::place_in(&mv.meter, n.wpos);
+            (b + mv.bar_offset, q)
+        };
         notes.push(INote {
             address: addr,
             onset: n.onset,
@@ -821,6 +948,8 @@ pub fn fill(
             wpos: n.wpos,
             bar: n.bar,
             beat: n.beat,
+            wbar,
+            wbeat,
             slurred: n.slurred,
             midi: n.midi,
             chord: if n.chord.len() > 1 {
@@ -843,6 +972,10 @@ pub fn fill(
         tempo,
         whole_part: whole,
         phrases,
+        ralls,
+        keys,
+        tonics,
+        meter,
         findings,
     })
 }

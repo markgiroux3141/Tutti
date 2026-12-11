@@ -323,6 +323,163 @@ def test_the_planners_agree_on_every_piece(instrument):
     assert len(expect) > 500
 
 
+# the timing styles and random parts compared; the Méditation's keys (``violin_meditation.KEYS``)
+# on every piece besides C (the default), so the melodic charge reads a passage's tonic
+TIMING = (
+    ("elman_1919", None, "none"),
+    ("elman_1919", None, "style"),
+    ("kth_defaults", None, "none"),
+    ("kth_defaults", 0.5, "white"),
+    ("cnsm_soloist", None, "style"),
+)
+MEDITATION_KEYS = {0: 2, 15: 11, 16: 4, 17: 2, 18: 4, 20: 2}
+
+
+def tnote(nt) -> dict:
+    return {
+        "bar": int(nt.bar),
+        "index": int(nt.index),
+        "beat": float(nt.beat),
+        "beats": float(nt.beats),
+        "midi": int(nt.midi),
+        "stroke": int(nt.stroke),
+        "vel": float(nt.vel),
+        "phrase": int(nt.phrase),
+        "x": float(nt.x),
+        "tonic": int(nt.tonic),
+        "shift_next": bool(nt.shift_next),
+        "rest_beats": float(nt.rest_beats),
+    }
+
+
+def close(got, want, tol: float) -> bool:
+    if isinstance(want, dict):
+        return all(close(got[k], v, tol) for k, v in want.items())
+    if isinstance(want, list | tuple):
+        return len(got) == len(want) and all(
+            close(g, w, tol) for g, w in zip(got, want, strict=True)
+        )
+    return abs(float(got) - float(want)) <= tol
+
+
+def test_the_timing_rules_agree_on_every_piece():
+    """The rules bit for bit (the deviations, the features, the times without a random part);
+    the random part and the times with it to rounding (numpy's inverse FFT is pocketfft's, ours
+    is summed directly: decision 7)."""
+    from tutti.strings.violin import timing_rules as tr
+
+    expect, reqs = [], []
+    for name, pc in sorted(pieces().items()):
+        if not pc.score:
+            continue
+        bars = (pc.score[0][0], pc.score[-1][0])
+        for keys in (None, MEDITATION_KEYS):
+            notes = tr.notes_of(pc, bars, keys)
+            if not notes:
+                continue
+            # a sample of shifts (the player's plan's: every fifth note)
+            shifts = {(nt.bar, nt.index) for k, nt in enumerate(notes) if k % 5 == 2}
+            for style, amount, noise in TIMING:
+                for sh in (None, shifts) if noise == "none" else (None,):
+                    st = tr.load_style(style, amount)
+                    timed, info = tr.timing(pc, bars, st, keys, sh, seed=7, noise=noise)
+                    ns = tr.notes_of(pc, bars, keys)
+                    for nt in ns:
+                        nt.shift_next = bool(sh) and (nt.bar, nt.index) in sh
+                    expect.append(
+                        (name, f"{style} {amount} {noise} keys={keys is not None}", timed, info)
+                    )
+                    reqs.append(
+                        {
+                            "op": "timing",
+                            "rules": str(rplan.TIMING_RULES),
+                            "style": style,
+                            "amount": amount,
+                            "notes": [tnote(nt) for nt in ns],
+                            "tempo_bpm": float(pc.tempo_bpm),
+                            "rall": sorted(int(b) for b in pc.rall),
+                            "seed": 7,
+                            "noise": noise,
+                        }
+                    )
+    got = rplan.batch(reqs)
+    assert len(got) == len(expect) > 300
+    bad, worst = [], 0.0
+    for (name, what, timed, info), g in zip(expect, got, strict=True):
+        if "err" in g:
+            bad.append((name, what, g["err"]))
+            continue
+        out = g["ok"]
+        times = list(timed.values())
+        exact = what.endswith("none keys=False") or what.endswith("none keys=True")
+        rules = {"deviation": info["deviation"], "features": info["features"]}
+        if not same(out, rules):
+            bad.append((name, what, "rules"))
+        if exact:
+            if not same(out["times"], times) or not same(out["random"], info["random"]):
+                bad.append((name, what, "times"))
+            continue
+        for a, b in ((out["random"], info["random"]), (out["times"], times)):
+            flat_a = [x for v in a for x in (v if isinstance(v, list) else [v])]
+            flat_b = [x for v in b for x in (v if isinstance(v, list | tuple) else [v])]
+            worst = max([worst] + [abs(x - y) for x, y in zip(flat_a, flat_b, strict=True)])
+        if not close(out["random"], info["random"], 1e-12) or not close(out["times"], times, 1e-9):
+            bad.append((name, what, "random part"))
+    assert not bad, f"{len(bad)} of {len(expect)} differ; first: {bad[:3]}"
+    print(f"{len(expect)} timings; the random part's worst difference {worst:.1e}")
+
+
+# Pieces whose bars a Piece reads loosely: it places every note by ``beats_per_bar`` (a bar's
+# number plus its beat over the bar's length), the score by its meter. The score is right in
+# both; the rules read the places, so the timings differ.
+IRREGULAR_BARS = {
+    # a bar of 1.5 quarters in 4/4: the Piece's later levels shift by the missing 2.5
+    "violin_spiccato.take": "a short bar",
+    # an upbeat: the Piece puts it on its bar's beat 0 (a downbeat), the score on the bar's last
+    # beat
+    "violin_tchaikovsky.canzonetta[0]": "an upbeat",
+    # a bar of 9/8 in 4/4: the Piece's places in it (the phrase arch's x) by four beats
+    "violin_tchaikovsky.theme[0]": "a 9/8 bar",
+}
+
+
+def test_the_service_times_a_score_as_python_times_its_piece(tmp_path):
+    """Every flags Piece written as a score file (``flags.to_text``), filled and timed by the
+    service: the onsets and ends as ``timing_rules.timing`` gives the Piece (the score's notes
+    read back as ``notes_of`` reads the Piece: rests, slurs, phrases, rall. bars, the level)."""
+    from tutti.score import flags
+    from tutti.strings.violin import timing_rules as tr
+
+    bad, n_notes, recorded = [], 0, 0
+    for name, pc in sorted(pieces().items()):
+        if not pc.score or name in IRREGULAR_BARS:
+            continue
+        if pc.timing:  # a recording's seconds: pinned, the service keeps them
+            recorded += 1
+            continue
+        path = tmp_path / f"{name}.ly"
+        path.write_text(flags.to_text(pc), encoding="utf-8", newline="\n")
+        filled = tmp_path / f"{name}.json"
+        filled.write_text(json.dumps(score_fill(path, "vn", STYLE)), encoding="utf-8")
+        bars = (pc.score[0][0], pc.score[-1][0])
+        want = list(tr.timing(pc, bars, tr.load_style("elman_1919"), noise="none")[0].values())
+        out = rplan.part(filled, "violin", STYLE, timing="elman_1919", timing_noise="none")
+        got = out["times_s"]
+        assert out["timing"].startswith("the timing rules: elman_1919")
+        if len(got) != len(want):
+            bad.append((name, f"{len(got)} notes, Python {len(want)}"))
+            continue
+        t0 = got[0][0]
+        err = max(
+            abs(g - t0 - w) for gw in zip(got, want, strict=True) for g, w in zip(*gw, strict=True)
+        )
+        n_notes += len(got)
+        if err > 1e-9:
+            bad.append((name, f"{err:.2e} s"))
+    assert not bad, f"{len(bad)} pieces differ: {bad[:6]}"
+    assert n_notes > 1000
+
+
 @pytest.fixture(scope="module")
 def danse_vn(tmp_path_factory) -> Path:
     if not DANSE.exists():
@@ -388,6 +545,27 @@ def test_the_vibrato_planner_writes_each_note_s_rate_and_swing(danse_vn):
     d0 = rules["default_depth"]["elman_1919"]
     assert ratio and all(1.0 - 1e-12 <= r <= 1.0 / d0 + 1e-9 for r in ratio)
     assert any(r > 1.0 + 1e-6 for r in ratio)
+
+
+def test_the_timing_planner_writes_each_note_s_seconds_and_why(danse_vn):
+    out = rplan.part(danse_vn, "violin", STYLE, timing="elman_1919", seed=3, bowing="plan")
+    notes = out["part"]["notes"]
+    on = [n["fields"]["on_s"] for n in notes]
+    assert all(o["from"]["kind"] == "planned" and o["from"]["planner"] == "timing" for o in on)
+    assert [o["value"] for o in on] == [t[0] for t in out["times_s"]]
+    why = on[1]["from"]["why"]
+    assert why.startswith("elman_1919: the IOI x") and "the mean tempo kept" in why, why
+    assert "random" in on[1]["from"]["terms"]
+    # the planners after it read its seconds; another seed is another take, none is the rules
+    again = rplan.part(danse_vn, "violin", STYLE, timing="elman_1919", seed=3)
+    assert again["times_s"] == out["times_s"]
+    other = rplan.part(danse_vn, "violin", STYLE, timing="elman_1919", seed=4)
+    assert other["times_s"] != out["times_s"]
+    rules = rplan.part(danse_vn, "violin", STYLE, timing="elman_1919", timing_noise="none")
+    assert all("random" not in n["fields"]["on_s"]["from"]["terms"] for n in rules["part"]["notes"])
+    # the mean tempo kept: the last end where the nominal one is (both from the first onset)
+    nominal = rplan.part(danse_vn, "violin", STYLE)["times_s"]
+    assert abs(rules["times_s"][-1][1] - nominal[-1][1]) < 1e-9
 
 
 def test_the_style_says_the_player_decides(danse_vn):

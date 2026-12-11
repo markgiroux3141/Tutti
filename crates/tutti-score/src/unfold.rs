@@ -1033,6 +1033,7 @@ fn apply_edits(doc: &Doc, mv: &mut Movement) {
                 Target::At { bar, beat } => {
                     let inner = bar - mv.bar_offset;
                     let bar = &inner;
+                    let first_bar_at = mv.meter.get(1).map(|m| m.0);
                     let at = mv
                         .meter
                         .iter()
@@ -1040,7 +1041,10 @@ fn apply_edits(doc: &Doc, mv: &mut Movement) {
                         .find(|m| m.2 <= *bar)
                         .map(|&(s, l, b)| {
                             if b == 0 {
-                                s + *beat
+                                // the upbeat's beats count as its whole bar's (`place_in`):
+                                // it starts `l - end` into it
+                                let end = first_bar_at.unwrap_or(l);
+                                s + *beat - (l - end)
                             } else {
                                 s + l * Q::int(bar - b) + *beat
                             }

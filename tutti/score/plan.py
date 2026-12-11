@@ -17,6 +17,7 @@ VIBRATO_RULES = (
     REPO / "config" / "strings" / "violin" / "vibrato_rules.json",
     REPO / "config" / "strings" / "cello" / "vibrato_rules.json",
 )
+TIMING_RULES = REPO / "config" / "strings" / "violin" / "timing_rules.json"
 
 
 def profile(instrument: str) -> Path:
@@ -40,11 +41,16 @@ def part(
     silent: bool = False,
     vibrato: str | None = None,
     vibrato_depth: float | None = None,
+    timing: str | None = None,
+    timing_amount: float | None = None,
+    timing_noise: str | None = None,
+    seed: int | None = None,
 ) -> dict:
     """The planners on a filled part (``filled``: ``tutti-score fill``'s JSON in a file).
     ``fingering``: a style's name, "default" or "player"; ``bowing``: "plan" or "player";
-    ``vibrato``: a style's name (``vibrato_rules.style``'s) or "player"; unset: the style's
-    ``planners``. -> {"part", "times_s", "timing"}."""
+    ``vibrato``: a style's name (``vibrato_rules.style``'s) or "player"; ``timing``: a style of
+    ``timing_rules.json`` or "player" (``timing_noise``: "style", "white" or "none"; ``seed``
+    the random part's); unset: the style's ``planners``. -> {"part", "times_s", "timing"}."""
     args: list[str | Path] = [
         "part",
         filled,
@@ -54,6 +60,8 @@ def part(
         FINGERING_STYLES,
         "--vibrato-rules",
         ",".join(str(p) for p in VIBRATO_RULES),
+        "--timing-rules",
+        TIMING_RULES,
     ]
     for flag, v in (
         ("--style", style),
@@ -62,6 +70,10 @@ def part(
         ("--slides", slides),
         ("--vibrato", vibrato),
         ("--vibrato-depth", None if vibrato_depth is None else repr(vibrato_depth)),
+        ("--timing", timing),
+        ("--timing-amount", None if timing_amount is None else repr(timing_amount)),
+        ("--timing-noise", timing_noise),
+        ("--seed", None if seed is None else str(seed)),
     ):
         if v is not None:
             args += [flag, v]

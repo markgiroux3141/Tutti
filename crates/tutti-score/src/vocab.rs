@@ -171,6 +171,14 @@ pub const TERMS: &[Term] = &[
         None,
     ),
     t(
+        "tonic",
+        "any",
+        Extended,
+        Pitch,
+        "the passage's tonic from this bar on (the timing rules' melodic charge; where none, the key signature's)",
+        None,
+    ),
+    t(
         "rubato",
         "any",
         Extended,

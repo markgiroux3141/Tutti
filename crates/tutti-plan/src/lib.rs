@@ -5,13 +5,16 @@
 //! - [`bowing`]: the bow's direction per stroke and the slurs divided (`bowing.py`);
 //! - [`vibrato`]: each note's rate and swing by a player's rules, the open pitches stopped to
 //!   vibrate, the molto / non marks (`vibrato_rules.py`'s rules);
+//! - [`timing`]: each note's onset and end by a player's rubato rules and a random part
+//!   (`timing_rules.py`'s rules);
 //! - [`service`]: them over fill's interpreted part, writing `planned` fields.
 //!
-//! Timing follows. The crate stays out of `tutti_engines` (the user's call for the
+//! The crate stays out of `tutti_engines` (the user's call for the
 //! score crate, 2026-12-11), so its edits move no engine-hash cache; Python's agreement tests
 //! reach it through the `tutti-plan` command line.
 
 pub mod bowing;
 pub mod fingering;
 pub mod service;
+pub mod timing;
 pub mod vibrato;

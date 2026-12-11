@@ -306,7 +306,7 @@ viola on Rust).
       below G3). Places compared: violin 5 110, viola 5 630, cello 3 150, bass 1 635. Then the
       service on the Danse arabe's violin I: planned fields with reasons, the style's "player"
       planning nothing, pins kept and a costly one told. Rust's own tests: pins, hooks, reasons.
-  - **Vibrato: done 2026-12-11 (uncommitted), bit for bit.** `tutti-plan`'s `vibrato`:
+  - **Vibrato: done 2026-12-11 (098b656), bit for bit.** `tutti-plan`'s `vibrato`:
     `vibrato_rules`' planning half (the measurement half reads recordings and stays in Python):
     - the styles from both rule files (the violin's and the cello's), the depth given or each
       file's `default_depth`;
@@ -327,8 +327,39 @@ viola on Rust).
     - The test file is 12 tests now (~35 s with the crates built, ~2.5 min building them): the
       above, the table read per instrument, and the Danse arabe's violin I planned (every note
       molto: "dolente, molto vibrato" in the lexicon; the depth scales the swings above the level).
-  - **Next: the timing planner** (`timing_rules`' apply; its random part to rounding,
-    decision 7).
+  - **Timing: done 2026-12-11 (uncommitted).** `tutti-plan`'s `timing`: `timing_rules`'
+    planning half (the fitting stays in Python):
+    - the 18 features, `final_ritard`, `predict` (the weights summed in the file's order, the
+      rall. and the final ritardando the larger), `variation` / `onset_variation` (numpy's
+      generator, an inverse FFT summed directly), `timing` (the mean tempo kept);
+    - compared with Python on every flags Piece: 1 484 timings (three styles, an amount, the
+      three random parts, the default key and the Méditation's keys, a sample of shifts). The
+      rules bit for bit; the random part to 3e-14 (decision 7).
+    - In the service it runs first (the rest read its seconds): `on_s` / `end_s` planned per
+      note, the reason the IOI's ratio and each rule's share, the random part and the tempo
+      factor. A part whose every note pins `on_s` / `end_s` (a recording's) keeps them; one
+      that pins some is not timed (a finding). The rules read one tempo: a part that changes
+      tempo is refused (not built). No hand shifts are read (the scripts pass none).
+    - `timing_notes` reads the score as `notes_of` reads a Piece. Checked end to end: every flags
+      Piece written as a score, filled and timed by the service, equals Python's timing to 1e-9
+      s, except three whose bars the Piece reads loosely (an upbeat on beat 0, a 9/8 bar and a
+      1.5-quarter bar placed by four beats; the score's places are the right ones).
+    - The format gained: `INote.wbar` / `wbeat` (the printed bar and the quarters into it, by the
+      meter: `INote.bar` / `beat` are the old reader's played numbering, which the bar marks
+      don't use), `Interpreted.ralls`, `keys` (the key signatures, sounding), `tonics` (the
+      `tonic=` edit: the passage's harmony from a bar on, the scripts' `KEYS` tables; the key
+      signature where none holds, C where neither), `meter`.
+    - **Fixed on the way** (nothing plays fill's output yet, so no render moves):
+      - the vibrato planner found its phrase starts by the played bar (wrong for a part not
+        starting at bar 1);
+      - fill let the style's held level points (held to the next dynamic / to the end) keep the
+        written level after a level edit, so a part levelled by edits fell to the style's first
+        level at its end; an edit's level now holds until the next written dynamic;
+      - two level edits at one place (a step) kept only the second;
+      - a bar mark in an upbeat bar (`27@3.89 level=...`) landed a bar early: the upbeat's beats
+        now count as `place_in` counts them.
+    - The test file: 15 tests (~1 min with the crates built).
+  - **Next: SR8** (a Rust-only render reading the format).
 - SR8: not started. **A Rust-only render reading this format:** score text, then `tutti-score`
   (parse, unfold, fill), then the planners (SR7), then lowering to the player's `Request`, then
   Controls, the engine and a 48 kHz WAV, with no Python. Lowering maps the interpreted fields to
@@ -444,8 +475,8 @@ SR8).
   strokes and dynamics into Controls, `PlayerProfile` as data. Checked against `player.perform`'s
   Controls on test phrases (to rounding; the rng streams go through one seeded generator per item,
   ported exactly or the random draws passed in from Python first).
-- **SR7. The player, part 2**: articulations (done), then the planners (fingering, bowing and
-  vibrato done, `crates/tutti-plan`; timing next) as note-based services over the score format's
+- **SR7. The player, part 2**: articulations (done), then the planners (fingering, bowing,
+  vibrato and timing done, `crates/tutti-plan`) as note-based services over the score format's
   interpreted notes, with pins
   and reasons ([SCORE_FORMAT.md](../orchestration/SCORE_FORMAT.md) "Pins and planners").
 - **SR8. A Rust-only render reading the score format**: score text -> `tutti-score` (parse, fill)

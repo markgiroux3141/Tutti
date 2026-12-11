@@ -5,6 +5,8 @@
 //!     [--style STYLE.json] [--fingering NAME|default|player] [--bowing plan|player]
 //!     [--vibrato NAME|player --vibrato-rules R.json[,R.json]] [--vibrato-depth D]
 //!     [--slides style|all|none] [--silent]
+//!     [--timing NAME|player --timing-rules T.json] [--timing-amount A]
+//!     [--timing-noise style|white|none] [--seed N]
 //! tutti-plan batch < requests.json          the agreement tests' requests, one answer each
 //! ```
 //!
@@ -21,7 +23,10 @@
 //! - `vibrato`: `profile`, `rules` (paths), `style`, `depth` (null: the file's), `notes`, `gaps`
 //!   (phrase starts or null), `marks` and `articulations` ((t0, t1, kind) each) -> `{plan, stops,
 //!   marked}` (`plan(schedule_features(...))`, `stopped_open_notes` less the non-vibrato notes,
-//!   `apply_marks` at the style's level).
+//!   `apply_marks` at the style's level);
+//! - `timing`: `rules` (the path), `style`, `amount` (null: the file's), `notes` (`notes_of`'s),
+//!   `tempo_bpm`, `rall` (bars), `seed`, `noise` -> `{times, deviation, random, features}`
+//!   (`timing`'s times and info).
 
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -29,8 +34,8 @@ use std::io::Read;
 use std::process::ExitCode;
 use tutti_plan::bowing::{self, SNote};
 use tutti_plan::fingering::{self, Note, Styles};
-use tutti_plan::service::{self, Options, VibratoChoice};
-use tutti_plan::vibrato;
+use tutti_plan::service::{self, Options, TimingChoice, VibratoChoice};
+use tutti_plan::{timing, vibrato};
 use tutti_score::fill::Interpreted;
 use tutti_strings::player::hand::Place;
 use tutti_strings::player::profile::PlayerProfile;
@@ -50,9 +55,18 @@ struct Loaded {
     profiles: BTreeMap<String, PlayerProfile>,
     styles: BTreeMap<String, Styles>,
     vibrato: BTreeMap<Vec<String>, vibrato::Styles>,
+    timing: BTreeMap<String, timing::Styles>,
 }
 
 impl Loaded {
+    fn timing(&mut self, path: &str) -> Result<&timing::Styles, String> {
+        if !self.timing.contains_key(path) {
+            let s = timing::Styles::parse(&read(path)?).map_err(|e| format!("{path}: {e}"))?;
+            self.timing.insert(path.into(), s);
+        }
+        Ok(&self.timing[path])
+    }
+
     fn vibrato(&mut self, paths: &[String]) -> Result<&vibrato::Styles, String> {
         if !self.vibrato.contains_key(paths) {
             let mut s = vibrato::Styles::default();
@@ -171,6 +185,39 @@ fn answer(r: &Value, ld: &mut Loaded) -> Result<Value, String> {
             let marked = vibrato::apply_marks(&plan, &marks, Some(st.level_c), molto);
             Ok(json!({"plan": plan, "stops": stops, "marked": marked}))
         }
+        "timing_notes" => {
+            let it: Interpreted = field(r, "part")?;
+            let (notes, bpm) = service::timing_notes(&it)?;
+            Ok(json!({"notes": notes, "tempo_bpm": bpm}))
+        }
+        "timing" => {
+            let amount: Option<f64> = field(r, "amount")?;
+            let st = ld
+                .timing(&text(r, "rules")?)?
+                .get(&text(r, "style")?, amount)?;
+            let notes: Vec<timing::Note> = field(r, "notes")?;
+            let rall: Vec<i64> = field(r, "rall")?;
+            let seed: Option<u64> = field(r, "seed")?;
+            let t = timing::timing(
+                &notes,
+                field(r, "tempo_bpm")?,
+                &rall,
+                &st,
+                seed.unwrap_or(0),
+                &text(r, "noise")?,
+            )?;
+            let feats: serde_json::Map<String, Value> = t
+                .features
+                .iter()
+                .map(|(k, v)| (k.to_string(), json!(v)))
+                .collect();
+            Ok(json!({
+                "times": t.times,
+                "deviation": t.deviation,
+                "random": t.random,
+                "features": feats,
+            }))
+        }
         _ => Err(format!("no op {op:?}")),
     }
 }
@@ -204,6 +251,7 @@ fn part(args: &[String]) -> Result<String, String> {
     let mut fingering: String = "player".into();
     let mut bowing: String = "player".into();
     let mut vib: String = "player".into();
+    let mut tim: String = "player".into();
     if let Some(sp) = flag(args, "--style") {
         let s: Value = serde_json::from_str(&read(&sp)?).map_err(|e| format!("{sp}: {e}"))?;
         let pl = &s["planners"]["value"];
@@ -216,7 +264,31 @@ fn part(args: &[String]) -> Result<String, String> {
         if let Some(v) = pl["vibrato"].as_str() {
             vib = v.into();
         }
+        if let Some(t) = pl["timing"].as_str() {
+            tim = t.into();
+        }
     }
+    if let Some(t) = flag(args, "--timing") {
+        tim = t;
+    }
+    let number = |name: &str| -> Result<Option<f64>, String> {
+        flag(args, name)
+            .map(|d| d.parse::<f64>().map_err(|e| format!("{name}: {e}")))
+            .transpose()
+    };
+    let timing = match tim.as_str() {
+        "player" => None,
+        name => {
+            let path = flag(args, "--timing-rules").ok_or("a timing style needs --timing-rules")?;
+            let style = ld.timing(&path)?.get(name, number("--timing-amount")?)?;
+            let noise = flag(args, "--timing-noise").unwrap_or_else(|| "style".into());
+            let seed = flag(args, "--seed")
+                .map(|s| s.parse::<u64>().map_err(|e| format!("--seed: {e}")))
+                .transpose()?
+                .unwrap_or(0);
+            Some(TimingChoice { style, noise, seed })
+        }
+    };
     if let Some(f) = flag(args, "--fingering") {
         fingering = f;
     }
@@ -263,6 +335,7 @@ fn part(args: &[String]) -> Result<String, String> {
         bowing,
         slides,
         vibrato,
+        timing,
         tell: !args.iter().any(|a| a == "--silent"),
     };
     let prof = ld.profile(&pp)?;
