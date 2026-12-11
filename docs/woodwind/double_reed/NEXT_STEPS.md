@@ -13,6 +13,44 @@ was numerical (B-169), fixed by the reed's substeps**; on the fixed reed the tun
 close (B-170). Every deep-reed result before B-169 carries the crackle; the pp re-checked on the substepped reed is
 unchanged (B-171: pp re ff -6.5 dB, the onset inverse), so the pp's open items stand as written.
 
+## 2026-12-11: the damped lip near the tip (B-195 to B-204), where to pick up
+
+The user's idea of 2026-12-10 ("the lips will move as well to follow the reed, always touching it and damping it
+throughout it's entire motion") was built as a viscous pad on the blades with Gazengel's measured lip damping
+(`scripts/woodwind/bassoon_lip_follow.py`, a wrapper; no default changed). The state is in
+[reports/woodwind/bassoon/lip_follow/README.md](../../../reports/woodwind/bassoon/lip_follow/README.md) and
+[OPEN](OPEN.md) A12. In one line: **with the damped lip 3 mm behind the tip and a firmer embouchure, all five test
+notes play in tune with their 4-8 kHz within +8 dB of TinySOL's ff (from +12..+26), and five of five tongued pp
+notes hold; in the model, one run each, unheard.**
+
+**The user's call (2026-12-11):** "this is extremely promising, definitely the best result yet", and the order: "If we could get more notes sounding and even try to figure out how to get the proper ff formant back, that would be amazing". The steps, the leads already in the
+runs and a paste-ready prompt are in [BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md): the tool's gaps,
+the damped lip over the range (B♭1-F3, then to C#4; the tube's stuck notes on the tuned tube), then the ff's
+mids (the breath upward, a map over the pad's place, the damping, the lip's force and the breath on C3, G2,
+D3; the lip's shape only if no point meets the target).
+
+**The order proposed before that call** (2 and 3 are now the handoff's steps 1 and 2, the range first):
+
+1. **Listen** to `lip_follow/listen/<note>/` (-20 LUFS; 1 the old ff, 2 a firm lip without damping, 3 / 4 / 5 the
+   damped lip at 6 / 3 / 1.5 mm, 6 its pp, 7 / 8 TinySOL). The numbers say 4 and 6 are the nearest yet; the ear
+   decides whether they are a bassoon or "missing the nasally mids" again (B-050's verdict on a damped-mass lip).
+2. **If the ear says yes: an embouchure law per note** (the oboe's lip law is the model, O-141 to O-151): the
+   dynamic as the lip's place, force and the breath together, fitted per note on level and bands at pp and ff
+   against TinySOL, in tune. Start from B-203 / B-204's points. It needs the pad inside `ShellReed` (a new reed
+   build: `shell_reed.py`'s bytes key 1117 cached builds, so batch that edit) or the wrapper kept as the player's
+   reed. Then seeds, phrases, slurs, the notes above D3, the tuned instrument.
+3. **The loud end first if the mids sound thin:** find a loud note whose 1-2 kHz formant is an ff's with the top
+   still down (the pad further back with more damping, a 12 mm lip, unequal lips: B-118 to B-124 found unequal
+   forces shape the 2 kHz resonance).
+4. **A source for the pad** (the user may know one): a bassoonist's or oboist's lip impedance on the blade, the
+   lip's contact length and place by dynamic. Gazengel 2007 is a clarinettist's lip on a mouthpiece.
+
+**Run-time lessons** ([TOOLS](TOOLS.md) H): silent and near-threshold runs are ~3 x slower than sounding ones;
+pick breaths that speak; never compare tops across embouchures or levels.
+
+The proposals of 2026-12-10 below (the fable handoff on what limits the top above 4 kHz, the roll-off as a hack)
+stand as written, but the damped lip should be heard before either.
+
 ## 2026-12-10, end of session: where to pick up (the user paused to think)
 
 **The user's order** (2026-12-10): "try and hunt down a solution to this top end noise, now that we know this is
@@ -199,7 +237,9 @@ and that is worth knowing plainly before more reed search.
 ## What to stop
 
 - **More lip damping, mass or tissue passes as pp fixes.** There have been 15+ ([FAMILIES](FAMILIES.md) 1). The
-  exception is step 3's test, which asks for a lag, not damping.
+  exception is step 3's test, which asks for a lag, not damping. **Amended 2026-12-11:** this was written about
+  lumped lips and per-mode losses. The lip's damping as a pad on the blade near the tip, with the embouchure
+  retrimmed, is the one lip pass that moved the top (B-203); stop the *other* kinds, and stop lip *mass* (B-200).
 - **Lumped variants as the next step.** The user asked for the deep reed ([DECISIONS](DECISIONS.md)).
 - **Searches that recombine dimensions which each failed alone,** until the bench and the score are right.
 - **"A reed that lives nearly shut" as a target.** It came from a flow-law artifact ([OPEN](OPEN.md) C1).

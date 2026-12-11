@@ -48,7 +48,7 @@ a band. Iowa's pp -> ff is +10.5..+18.4 dB on eight notes, but -0.7 on C6, whose
 ff ([OBOE_DYNAMICS_PLAN.md](../OBOE_DYNAMICS_PLAN.md) D2 table). The oboe's mf tone is a 1.1-1.5 kHz formant
 with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/closing/README.md), the profile).
 
-## Where each instrument stands (2026-12-08 night; the bassoon kept current to 2026-12-10, B-194)
+## Where each instrument stands (2026-12-08 night; the bassoon kept current to 2026-12-11, B-204)
 
 **Oboe** (main; parked by the user for other instruments since 2026-12-06):
 
@@ -165,6 +165,23 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
     proposed and not chosen ([NEXT_STEPS](NEXT_STEPS.md), "2026-12-10"):
     - a `docs/fable/` handoff on what limits the pulse or the path above 4 kHz;
     - the user's roll-off as a labelled hack, then the notes' behaviour (C3, D3, G2 pp, the attacks).
+- **The lip that follows the reed, 2026-12-10 / 11 (B-195 to B-204; the user's idea).** The deep reed's lip was a
+  lossless spring glued to the blade; a measured human lip's damping is 20-100 x the reed's own loss (B-195).
+  - As a viscous pad on the blades it makes the reed two-rate (1.9-3.3 x, B-197: V8's verdict overturned), and at
+    the old embouchures it won't play (B-198).
+  - **A blind spot:** the top's hunt played every ff at Grothe's artificial-mouth lip forces (0.17-0.58 N on C2 /
+    E2). At a firm lip (3-4.7 N) the bare reed's 4-8 kHz excess is 4-13 dB smaller (B-202).
+  - **The lever:** the damped lip 3 mm behind the tip, embouchure retrimmed: 4-8 kHz +2.9 (C2), +7.9 (E2), +0.8
+    (G2), -0.1 (C3), +1.7 dB (D3) over TinySOL's ff, each within 15 c (B-203). Its place is a smooth control (E2:
+    +16 -> 0 dB from 6 to 1.5 mm, softer and darker as it nears the tip). Five of five tongued pp notes hold
+    (B-204), 8-40 dB darker than the seal's above 4 kHz.
+  - **Not shown:** a loud note with it (the good notes are soft to medium, their 1-2 kHz formant low), the
+    dynamic range (2-11 dB so far), 2-8 kHz at pp (+4..+22 dB), more than one run a note. The lip's inertia and a
+    lip that lets go are not levers (B-196, B-200). The onset from a gentle start still jumps (B-201).
+  - **In the model only, unheard**, a check script ([reports/woodwind/bassoon/lip_follow/README.md](../../../reports/woodwind/bassoon/lip_follow/README.md));
+    [OPEN](OPEN.md) A12, [NEXT_STEPS](NEXT_STEPS.md) "2026-12-11".
+  - **The user (2026-12-11):** "this is extremely promising, definitely the best result yet". Next, by the user's order: more notes sounding, then the ff's mids
+    ([BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md), with a paste-ready prompt).
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg
@@ -178,7 +195,8 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
 - **Awaiting the ear:**
   - run 1's D3 / G2 files, walk1's and walk2's best files;
   - the tuned instrument's renders (B-170, behind `main_bassoon(tuned=True)`);
-  - the magic squeeze (B-173).
+  - the magic squeeze (B-173);
+  - **the damped lip, `reports/woodwind/bassoon/lip_follow/listen/` (B-203, B-204): no per-file verdict recorded.**
 
 ## How to use this folder
 
@@ -189,7 +207,7 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
 | [FAMILIES.md](FAMILIES.md) | the rows grouped by idea: what was tried at which depth, and what is left inside each family. Read the family before proposing anything in it. |
 | [TOOLS.md](TOOLS.md) | each probe and measure: what it measures, how to run it, its known faults and fixed bugs, what to trust it for. |
 | [DECISIONS.md](DECISIONS.md) | the user's calls and ear verdicts, dated and quoted. They constrain what is worth trying. |
-| [NEXT_STEPS.md](NEXT_STEPS.md) | where to pick up (2026-12-10: the top's hunt paused, two proposals for the user); the recommended order of work (2026-12-09): settle the passive path above 1.4 kHz, a measured test bench, a physical lag, a human reference; what to stop; a paste-ready prompt. |
+| [NEXT_STEPS.md](NEXT_STEPS.md) | where to pick up (2026-12-11: the damped lip near the tip, the user's order and its handoff, [BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md); 2026-12-10: the top's hunt paused, two proposals for the user); the recommended order of work (2026-12-09): settle the passive path above 1.4 kHz, a measured test bench, a physical lag, a human reference; what to stop; a paste-ready prompt. |
 | [OPEN.md](OPEN.md) | the open questions ranked, each with its cheapest decisive test; the contradictions and stale claims found while reading; how this record was checked. |
 
 **Before proposing an experiment:** find its family in FAMILIES.md, read the rows' "retry only if", and check

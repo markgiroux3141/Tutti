@@ -2907,7 +2907,7 @@ marked *(proposed)* are the reader's, not the record's.
 - verdict: falsified
 - why: the lip body's spring sits in series behind the cushion.
 - retry only if: a lip model other than a lumped body behind a cushion (e.g. the plan's 3D soft-tissue lip, tier 1 "ideas"); record gives none for the lumped body.
-- invalidated later?: no.
+- invalidated later?: **yes, in part (B-197, 2026-12-10):** the "retry only if" was met by a lip laid on the blade (a viscous pad in parallel with the spring, Gazengel's damping): the shell is 1.9-3.3 x two-rate with it. V8's verdict holds for a lumped body behind a cushion only.
 - links: [reports/woodwind/bassoon/deep_reed/README.md](../../../reports/woodwind/bassoon/deep_reed/README.md) "V8"; [scripts/woodwind/bassoon_reed_player.py](../../../scripts/woodwind/bassoon_reed_player.py); [reports/woodwind/bassoon/deep_reed/player.json](../../../reports/woodwind/bassoon/deep_reed/player.json); commit c2825c4
 
 ### B-070 The seam on the tube (rig lip, player, lip place 7 / 12 mm); V9, V6
@@ -3429,7 +3429,7 @@ marked *(proposed)* are the reader's, not the record's.
 - verdict: falsified (as the fizz's fix)
 - why: B-135: the fizz is "not mainly the reed's resonance".
 - retry only if: record gives none.
-- invalidated later?: no. **Near-repeat (third time for lip damping)**: the pp lead 3's tight-lip damping to Q 0.65 (2026-12-06/07, pp/README.md: "leaves 2 kHz unchanged") and decision 12(c)'s human lip damping, falsified (2026-12-07, lip/README.md). hb section 10 does not cite either; it is aimed at the tone, the earlier ones at 2 kHz and the onset. Then a fourth time as a reed-walk dimension (`lip_loss` 0-3, B-142) and in run 5 (B-138).
+- invalidated later?: not as measured (1.4-4 kHz, the standard embouchure, the lip at 10.75 mm, a per-mode loss), but **the lip's damping as a pad on the blade near the tip, with the embouchure retrimmed, takes 4-8 kHz to the players' (B-199, B-203, 2026-12-11)**. **Near-repeat (third time for lip damping)**: the pp lead 3's tight-lip damping to Q 0.65 (2026-12-06/07, pp/README.md: "leaves 2 kHz unchanged") and decision 12(c)'s human lip damping, falsified (2026-12-07, lip/README.md). hb section 10 does not cite either; it is aimed at the tone, the earlier ones at 2 kHz and the onset. Then a fourth time as a reed-walk dimension (`lip_loss` 0-3, B-142) and in run 5 (B-138).
 - links: [reports/woodwind/bassoon/hb/README.md](../../../reports/woodwind/bassoon/hb/README.md) (10), [reports/woodwind/bassoon/pp/README.md](../../../reports/woodwind/bassoon/pp/README.md), [reports/woodwind/bassoon/lip/README.md](../../../reports/woodwind/bassoon/lip/README.md); commit 21ad914
 
 ### B-135 Where the fizz is made (`bassoon_fizz_split.py`, D2 ff)
@@ -4339,6 +4339,209 @@ marked *(proposed)* are the reader's, not the record's.
 - retry only if: n/a
 - invalidated later?: no
 - links: [scripts/woodwind/bassoon_path_top.py](../../../scripts/woodwind/bassoon_path_top.py); [reports/woodwind/bassoon/passive/closed/path_top.json](../../../reports/woodwind/bassoon/passive/closed/path_top.json); [reports/woodwind/bassoon/sphere/wall_vs_sphere.json](../../../reports/woodwind/bassoon/sphere/wall_vs_sphere.json); B-016; B-155; B-192; B-193
+
+### B-195 What the deep reed's lip is: it follows the blade all cycle, damps nothing, and pulls
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user: "when we have soft lips pushing on the reed, does the lip pressure persist and damp the reed through it's entire motion? I'm imagining if you have a soft body pushing against the reed, when the reed starts to close, the lips will move as well to follow the reed, always touching it and damping it throughout it's entire motion. There might even be some other interesting dynamics to do with the inertia of the lips and the interplay of that and the intertia of the reed.") First, what does the model's lip do today?
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); embouchure (FAMILIES 9); measures
+- depth: shell reed (substeps 2), a reading of the engine and a probe on played notes
+- method: `tutti/woodwind/depth/shell_reed.py` read (`_build`, `_step_once`); `scripts/woodwind/bassoon_lip_follow.py` (new): a wrapper that steps the same reduced reed with full matrices (`check`: the dense step equals the engine's; bare E2 ff re-rendered through it is within 0.4 dB of B-192's bare in every band) and logs what the lip sees (`TissueReed.stats`: the lip's force over the cycle, the pad's travel and speed, the blades' own loss and kinetic energy); `run --variants bare` on C2 E2 G2 C3 D3 pp / ff (`lip_follow/round2.json`).
+- result:
+  - **The lip is a Winkler spring glued to the blade's rest patch** (`Lip.k_pa_m`, SEAM's 1e9 Pa/m, one rig lip at 10.75 mm, rigid behind, linearised at the rest state). Its force follows the blade through the whole cycle, as the user pictures. **It has no damping** (`lip_loss` 0; `lip_loss` is a per-mode hysteretic loss with the modes' cross terms dropped, B-133) **and no inertia on the blade** (V8's lip mass sat behind the cushion, B-069).
+  - **Being glued, it pulls.** The lip's force over the cycle (rest, min, max, N): E2 pp 4.24, +3.75, +4.31; E2 ff 0.58, -0.43, +0.76; C2 ff 0.17, -0.65, +0.35; C3 ff 1.99, +1.12, +2.08; D3 ff 1.85, +0.78, +2.02; G2 ff 3.29, +2.70, +3.44. At ff on C2 and E2 the "lip" pulls the blade back with up to 3.8 x (C2) and 0.76 x (E2) its rest force: a real lip would have let go. Never flagged before.
+  - **How much the blade moves under the lip** (the pad 6-14 mm from the tip, peak to peak): E2 pp 20 um, ff 129 um; C2 ff 183 um; G2 ff 35 um; C3 ff 49 um; D3 ff 72 um.
+  - **How little damping would matter:** on E2 a viscous layer of ~3.0e3 Pa s/m over that pad dissipates as much as the blades' whole own loss, and ~0.8 kg/m^2 carried there holds as much kinetic energy as the blades. Gazengel et al. 2007's human lips (Table 1: damping 5.8-29 N s/m, mass 2.0-6.3 g, measured under a plate on a clarinet mouthpiece), spread over the pad's 95 mm^2, are 6.1e4-3.1e5 Pa s/m and 21-67 kg/m^2: **20-100 x and 25-85 x those.**
+- verdict: verified (a fact about the model). The user's picture is half in the model (the force persists) and half missing (the damping and the inertia), and the missing half is not small: a measured lip's damping is one to two orders above the reed's own.
+- why: the rig the reed was fitted to (Grothe's) used a silicone lip on a micrometer; the lip's loss was added only as a modal approximation, off by default.
+- retry only if: n/a
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_lip_follow.py](../../../scripts/woodwind/bassoon_lip_follow.py); [reports/woodwind/bassoon/lip_follow/round2.json](../../../reports/woodwind/bassoon/lip_follow/round2.json); B-069; B-133; B-134; X-203
+
+### B-196 A lip that can let go (one-way), E2: not the top
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: the glued lip's pull at ff (B-195) is unphysical; a lip that only pushes lets the blade fly free for part of the cycle and land on the lip again, which could change the closing's edge (the top) either way.
+- family: embouchure (FAMILIES 9); lip tissue (FAMILIES 1); contact (FAMILIES 5)
+- depth: shell reed (substeps 2), played closed loop, radiated abeam
+- method: `bassoon_lip_follow.py run --notes E2 --variants bare uni --out smoke` (`uni`: each static lip's spring pushes only, its patch growing where the blade comes out to meet the cylinder; an explicit correction to the glued spring, every Gauss point with rest compression > -1 mm); bands as B-191's (the sustain's partials re < 500 Hz, minus TinySOL).
+- result: E2 ff minus TinySOL, 1.4-2 / 2-4 / 4-8 / 8-16 kHz: one-way +5.8 / +5.9 / +25.7 / +16.7, glued +6.0 / +6.9 / +25.8 / +16.3. The one-way lip lets go completely for part of each cycle (let-go 1.00). E2 pp: glued plays the octave, one-way the note at +40 c (the pp regimes sit on an edge; one run each).
+- verdict: falsified (as the top's cause, on E2): letting go changes no band by more than 1 dB at ff. One note; C2, where the pull is largest, not run.
+- why: the lip's force at ff (under 1 N) is small beside the pressure's on the blade; whether it pushes or lets go barely moves the blade.
+- retry only if: a result on C2 hangs on it (the glued pull there is 3.8 x the rest force).
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_lip_follow.py](../../../scripts/woodwind/bassoon_lip_follow.py); [reports/woodwind/bassoon/lip_follow/smoke.json](../../../reports/woodwind/bassoon/lip_follow/smoke.json); B-195
+
+### B-197 The lip as a pad on the blade (damping, mass), small signal: a measured lip makes the shell two-rate
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: (the user's, B-195) tissue that moves with the blade damps it all cycle and adds its inertia. Put the lip's damping and mass on the blade itself (in parallel with the spring, as Avanzini & van Walstijn's bar does, X-203), not behind a cushion (V8, B-069), with the full damping matrix (a strong pad pins the blade locally; a per-mode loss, B-133, can't show that).
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); lag, two-rate (FAMILIES 4)
+- depth: shell reed, small signal (full reduced matrices); then lumped harmonic balance on the dumped response
+- method: `bassoon_lip_follow.py linear --note E2 --dyn ff|pp` (the slit area's response to pressure, dB re the bare reed at 100 Hz, and the padded reed's modes; `lip_follow/linear_E2_<dyn>.json`); pad 6-14 mm from the tip on both blades (place and length provisional: model knowledge); `c` in Pa s/m, `m` in kg/m^2 (Gazengel 2007 Table 1 over the pad: c 6.1e4-3.1e5, m 21-67). `dump` -> `lip_follow/lipD_<variant>_<note>_pp.npz` -> `bassoon_hb_thresholds.py NOTE=<npz>` and `bassoon_hb_kind.py NOTE 1 1 0.5 1.5 file:<npz>` (C2 E2 G2 C3 D3, the pp embouchure; printed, not saved).
+- result (E2, the ff embouchure; dB / degrees at 100, 300, 500, 1 k, 2 k, 3 k, 4 k Hz):
+  - bare: 0 / +0.4 / +1.3 / +2.7 (-42 deg) / -0.1 (-157) / -11.1 / -20.5; peak +9.7 dB at 1.4 kHz; modes from 855 Hz, zeta 0.12.
+  - **c 1e5: -1.3 / -4.2 (-15) / -6.3 (-18) / -8.3 (-16) / -7.3 (-26) / -6.1 (-66) / -10.0 (-102).** The 1.4-2 kHz resonance is gone; the low modes are overdamped relaxations (60, 72, 252, 778, 1499 Hz); **the reed is ~2.6 x stiffer for fast motion than for slow**, with a 10-18 deg lag from 200 Hz to 1.4 kHz. c 5e4: 1.9-2.1 x, lags 23-38 deg at 0.5-1.4 kHz; c 3e5: 3.3 x from 500 Hz, phase within +-10 deg; c 1e6: 3.8 x; c 1e7: 4.5 x (the pad nearly a clamp). The pp embouchure: 1.9 x (c 1e5), 2.5 x (c 3e5).
+  - **Above 3 kHz the padded response is larger than bare's** (c 1e5: +5.0 dB at 3 kHz, +10.5 at 4 kHz, +5.8 at 6 kHz): the tip ahead of the pad swings as a short cantilever on the held blade.
+  - Mass alone leaves lightly damped resonances low in the band: m 2 at 545 Hz (zeta 0.07), m 6 at 366 Hz, m 20 at 214 Hz, m 60 at 126 Hz (zeta 0.02): inside the notes' harmonics. With the damping they are gone (c 1e5 + m 6, c 3e5 + m 20: overdamped, the response within ~1-3 dB of the damping alone below 2 kHz).
+  - One blade only (c 3e5 on the lower): the 1-1.4 kHz peak stays (+3.4 dB), no shelf: both lips are needed.
+  - **Lumped HB, thresholds** (the pp embouchure): bare, the note's own threshold is the highest of its peaks on all five notes (C2: 66 Hz 2.184 kPa against 334 Hz 1.837); with c 1.4e5 the note is first on all five (C3 and D3 already at c 6e4); thresholds rise ~10-15 %.
+  - **Lumped HB, kind**: C3 c 6e4 margin +0.03, D(2 f1) 0.89 at -14 deg, direct and shallow (a / pm 1.52 at +60.7 % breath); C3 c 1.4e5 a slight fold (-0.7 % at a 0.66); E2 c 1.4e5 dips -2.1 %; E2 c 3e5 dips -6.1 %.
+- verdict: verified in the model (small signal): **a lip of Gazengel's measured damping, laid on the blade, makes the deep reed two-rate (1.9-3.3 x) with a small lag and no 2 kHz resonance**: the reed lab's unsourced design (B-046: 3 x, ~0.5 ms) and hb section 8's "small flat lag", from a sourced value. **It overturns V8's "no sourced lip makes the shell two-rate" (B-069)**: V8 failed for its series cushion, not the idea. In the lumped HB it puts the note first on all five notes and makes C3's onset direct. Whether the played shell follows: B-198, B-201.
+- why: the blade's own stiffness under the pad is soft (relaxation c / k at 60-250 Hz), so the layer holds the blade there for anything faster and only the parts off the pad move; the response drops to those parts' share.
+- retry only if: n/a (a measure); the pad's place and length are provisional and move the ratio.
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_lip_follow.py](../../../scripts/woodwind/bassoon_lip_follow.py); [reports/woodwind/bassoon/lip_follow/linear_E2_ff.json](../../../reports/woodwind/bassoon/lip_follow/linear_E2_ff.json); [linear_E2_pp.json](../../../reports/woodwind/bassoon/lip_follow/linear_E2_pp.json); B-046; B-069; B-122; B-126; B-133; X-203
+
+### B-198 The damped lip played at the old embouchures: silent at ff's, octaves at pp's, and the top like for like unchanged (E2)
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: B-197's pad, played: (a) the note speaks first and softly (the lumped HB's prediction); (b) the top above 4 kHz falls.
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); lag, two-rate (FAMILIES 4)
+- depth: shell reed (substeps 2), played closed loop, radiated abeam
+- method: `bassoon_lip_follow.py onset --note E2 --variants c6e4 c1.4e5 bare --lo 1.6 --hi 5.2 --n 7 --dur 1.5 --tongue` (the note's pp embouchure, 4.24 N; `bassoon_onset_bisect.run_one` with the reed wrapped; tongued; clips at -20 LUFS in `lip_follow/onset/E2/`, rows in `lip_follow/onset.json`); bands on whole notes re < 500 Hz. One run at the ff setting (0.58 N, 2.68 kPa, c 1.4e5).
+- result:
+  - **At the ff setting the padded reed is silent** (open_min 0.79): Grothe's artificial-mouth forces and Bn1's breaths don't fit a damped lip. Silent runs take ~3 x a sounding one (the seam band's contacts churn): a first batch of 100 runs was killed for it.
+  - Breath 1.6 / 2.2 / 2.8 / 3.4 / 4.0 / 4.6 / 5.2 kPa:
+    - bare: note +40 c / octave / twelfth / octave / note +17 c / note +2 c / octave;
+    - c 6e4: silent / octave / octave / octave / twelfth / twelfth / twelfth;
+    - c 1.4e5: silent / octave / octave / note +32 c / octave / twelfth / note +3 c.
+    Every sounding run beats (open_min 0.00-0.01, swing / breath 0.83-1.64).
+  - **The top, like for like** (whole notes, 4-8 / 8-16 kHz re < 500 Hz; TinySOL ff -51.1 / -57.2, pp -58.8 / -64.0): bare 4.0 kPa -36.6 / -43.7, 4.6 kPa -31.9 / -42.0; c 1.4e5 3.4 kPa -33.5 / -41.3, 5.2 kPa -35.5 / -57.7. The padded reed's 4-8 kHz sits inside the bare reed's range at this embouchure.
+- verdict: falsified on both counts at these settings: with a tongued start the padded reed still slams and jumps to the octave or twelfth (it finds E2 on 2 of 7 breaths, bare on 3), and at the pp embouchure its 4-8 kHz is the bare reed's. A side result worth more than it looks: **the tight embouchure alone darkens the bare reed's 4-8 kHz by 4-11 dB** against the ff embouchure's (-25.3 re < 500 Hz there, B-199), so comparisons across embouchures say nothing about the lip. The gentle start: B-201.
+- why: under a tight embouchure the blade's travel under the lip is small (20-27 um), and the pad's layer has less to hold.
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json); [scripts/woodwind/bassoon_lip_follow.py](../../../scripts/woodwind/bassoon_lip_follow.py); [scripts/woodwind/bassoon_onset_bisect.py](../../../scripts/woodwind/bassoon_onset_bisect.py); B-178; B-197
+
+### B-199 Weaker damping at the standard settings: the 4-8 kHz excess falls with the lip's damping, and the note goes flat
+- date: 2026-12-10   instrument: bassoon
+- hypothesis: where the bare settings still speak (pads under Gazengel's smallest), the top's excess falls steadily with the pad's damping at the same embouchure and breath.
+- family: lip damping, lip mass, lip tissue (FAMILIES 1)
+- depth: shell reed (substeps 2), played closed loop, radiated abeam
+- method: `bassoon_lip_follow.py run --variants bare c3e3 c1e4 c3e4 --out round2` (C2 E2 G2 C3 D3, pp / ff, the standard embouchures and breaths; 40 runs; clips at -20 LUFS in `lip_follow/round2/<note>/`); the bands minus TinySOL as B-191's.
+- result (ff; the 4-8 kHz excess over TinySOL, bare -> c 3e3 -> c 1e4 -> c 3e4; then c 3e4's pitch and level re bare):
+  - C2 +22.2 -> +20.5 -> +18.8 -> +14.6; -52 c (bare -1 c); -1.4 dB
+  - E2 +25.8 -> +24.4 -> +23.1 -> +20.1; -89 c (bare -17 c); -1.0 dB
+  - G2 +12.3 -> +10.8 -> +6.1 -> +1.6; the bare G2 plays its octave, c 3e4 the note at -58 c; +3.1 dB
+  - C3 +17.3 -> +15.0 -> +9.6 -> +3.1; -37 c (bare -2 c); +0.8 dB
+  - D3 +17.2 -> +16.1 -> +13.8 -> +17.2; -119 c (bare -85 c), its 0.5-1 kHz band lost (-36 dB): a different state.
+  - The medians over the five, ff minus TinySOL, 1.4-2 / 2-4 / 4-8 / 8-16 kHz: bare +4.3 / +11.4 / +19.8 / +15.2; c 3e3 +3.4 / +9.1 / +18.3 / +13.1; c 1e4 +3.0 / +7.8 / +16.3 / +10.6; c 3e4 +4.4 / +8.3 / +14.6 / +7.9. Whole notes at ff 4 / 5, 4 / 5, 4 / 5, 5 / 5.
+  - pp: 1 / 5 whole notes for bare, c 3e3 and c 1e4, 2 / 5 for c 3e4; pp re ff -8.4..-10.4 dB (medians): the pp is not helped.
+  - The pad's travel grows with its damping (C3 ff 49 -> 85 um, G2 ff 35 -> 64 um): the held blade bends more elsewhere.
+- verdict: verified in the model: **at half of Gazengel's smallest lip the 4-8 kHz excess is down 5-8 dB on C2 / E2 and 11-14 dB on G2 / C3 at the same loudness**, steadily with the damping (four of five notes); 1.4-4 kHz moves 0-5 dB. **The cost is pitch: 35-70 c flat**, as B-183's area lag was (-106..-121 c), but physical and smaller. Whether the gain survives the embouchure that brings the pitch back: B-200.
+- why: the layer slows the blade under the lip for anything fast (B-197); the phase lag it adds near f1 lowers the playing pitch.
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/round2.json](../../../reports/woodwind/bassoon/lip_follow/round2.json); [scripts/woodwind/bassoon_lip_follow.py](../../../scripts/woodwind/bassoon_lip_follow.py); B-183; B-191; B-197
+
+### B-200 A human lip's damping and mass with the embouchure retrimmed (E2, C3): C3's top lands on the players', E2's doesn't
+- date: 2026-12-10 / 11   instrument: bassoon
+- hypothesis: with Gazengel's damping (and mass) on the blade and a tighter embouchure to bring the pitch back, the note plays in tune with the top B-199 promised; the lip's inertia adds something of its own (the user's second thought).
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); embouchure (FAMILIES 9)
+- depth: shell reed (substeps 2), played closed loop, radiated abeam
+- method: `bassoon_lip_follow.py onset --note E2 --variants bare_F1.5 bare_F3 c3e4_F1.5 c3e4_F3 c1.4e5_F1.5 c1.4e5_F3 c1.4e5_m21_F1.5 c1.4e5_m21_F3 c6e4_m67_F1.5 c6e4_m67_F3 --lo 3 --hi 5 --n 3 --dur 1.5 --tongue` and the same on C3 with F3 / F4.5 (`F<n>`: the lip's force in N, in place of the note's table value; breaths 3 / 4 / 5 kPa; 60 runs; `c1.4e5_m21` is Gazengel's middle damping with his smallest mass, `c6e4_m67` his smallest damping with his largest mass). Whole notes' bands re < 500 Hz against TinySOL's ff (E2: 1.4-2 / 2-4 / 4-8 / 8-16 kHz -22.3 / -27.3 / -51.1 / -57.2; C3: -11.6 / -29.3 / -36.4 / -43.6).
+- result:
+  - **C3** (the bare reed at its standard ff: 2-4 / 4-8 / 8-16 kHz +15.8 / +17.3 / +11.8 over TinySOL):
+    - bare, F 3 N, 5 kPa (+37 c; its only whole note of 6): +13.2 / +12.2 / +10.4;
+    - c 3e4, F 3 N, 3 kPa (+4 c): +11.1 / +6.1 / +11.8;
+    - **c 1.4e5, F 3 N, 4 kPa (-2 c): +10.2 / +5.0 / -2.6**; 3 kPa (-30 c): +9.6 / +1.8 / -8.9; F 4.5 N, 3 kPa (+29 c): +8.1 / +2.3 / +2.2;
+    - c 1.4e5 + m 21, F 3 N, 4 kPa (-14 c): +9.4 / +6.3 / +0.4; F 4.5 N, 3 kPa (+23 c): +9.4 / +3.8 / +5.0;
+    - c 6e4 + m 67, F 3 N, 4 kPa (-54 c): +13.8 / +7.2 / +8.9.
+    - whole notes of 6: bare 1, c 3e4 1, c 1.4e5 3, c 1.4e5 + m 21 3, c 6e4 + m 67 1.
+  - **E2** (bare at its standard ff: +6.9 / +25.8 / +16.3):
+    - bare, F 1.5 N, 3 kPa (+13 c; its only whole note of 6): +9.1 / +26.9 / +18.4; bare at the pp embouchure (B-198): +4.0..+6.8 / +14.5..+19.2 / +13.5..+15.2;
+    - c 3e4, F 1.5 N, 3 / 4 kPa (-2 / +10 c): +7.2 / +20.7 / +10.3 and +7.8 / +21.7 / +20.0;
+    - c 1.4e5, F 3 N, 3 / 4 kPa (+7 / +5 c): +7.1 / +18.3 / +11.6 and +4.9 / +15.8 / +8.4;
+    - c 1.4e5 + m 21, F 3 N, 3 kPa (+1 c): +7.7 / +20.0 / +14.0;
+    - c 6e4 + m 67, F 3 N, 3 kPa (-6 c): +10.2 / +20.8 / +17.7; F 1.5 N: the note on all three breaths (-87, -39, -14 c).
+    - whole notes of 6: bare 1, c 3e4 3, c 1.4e5 3, c 1.4e5 + m 21 3, c 6e4 + m 67 5.
+  - The mass: with the damping, the lip's mass changes the bands by 1-3 dB and flattens the pitch 10-50 c more; Gazengel's largest mass on his smallest damping keeps the most notes on E2 (5 of 6) and the lip's force then swings widely (1.5 N at rest: -1.1..+2.5 N). No band falls for the mass alone.
+- verdict: verified in part, in the model. **C3 with Gazengel's middle damping and a 3 N embouchure plays in tune (-2 c) with 4-8 kHz +5 dB and 8-16 kHz -3 dB from TinySOL's ff** (bare +12..+17 / +10..+12): the first physical, sourced lever to bring a note's top above 4 kHz to the players'. Its 2-4 kHz stays +10 dB (B-193's side lead). **E2's 4-8 kHz stays +16..+21 dB**: the damped lip is worth 5-6 dB there at a loose embouchure and nothing at the tight one, where the bare reed is already as dark. The lip's inertia: falsified as a lever on the top (1-3 dB); it holds more notes on E2. The padded reed holds the note on more of the grid than the bare one (3 of 6 against 1 of 6 on both notes at c 1.4e5). Unheard.
+- why: our padded reed's 4-8 kHz band lands at about -29..-35 dB re < 500 Hz on both notes; TinySOL's C3 is at -36, its E2 at -51: what is left on the low notes is not the lip's.
+- retry only if: n/a; next the same embouchure on C2, G2, D3 (B-202), then a trim per note.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json) (keys `E2:<variant>`, `C3:<variant>`); clips in `reports/woodwind/bassoon/lip_follow/onset/<note>/`; [scripts/woodwind/bassoon_lip_follow.py](../../../scripts/woodwind/bassoon_lip_follow.py); B-193; B-197; B-198; B-199
+
+### B-201 The damped lip's onset from a gentle start (E2, C3): still a jump, but onto the note, and C3's lands at a pp's level
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: B-197's lumped HB has the padded reed's note first and C3's onset direct; B-198's tongued 0.6 kPa grid can't show it (B-178's lesson). From a gentle start on a 0.1 kPa grid the padded reed speaks its note first and softly.
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); lag, two-rate (FAMILIES 4); the onset
+- depth: shell reed (substeps 2), played closed loop from a gentle 30 ms rise, 3 s each
+- method: `bassoon_lip_follow.py onset --note E2 --variants c1.4e5 --lo 1.7 --hi 2.3 --n 7 --dur 3`; `--note C3 --variants c6e4 --lo 1.2 --hi 2.4 --n 7`; `--note C3 --variants c6e4 c1.4e5 bare --lo 0.9 --hi 1.3 --n 5` (each note's pp embouchure: E2 4.24 N, C3 6.02 N; the pad 6-14 mm). Bands against TinySOL's pp (C3: 0.5-1 / 1-1.4 / 1.4-2 / 2-4 / 4-8 / 8-16 kHz -9.6 / -25.5 / -36.0 / -47.2 / -55.3 / -61.0 re < 500 Hz).
+- result:
+  - **C3, bare:** silent at 0.9 kPa; 1.0 kPa swing 1.04 x the breath (the octave, then the note at +75 c); 1.1-1.3 kPa no clean regime ("none"). As B-178's main C3.
+  - **C3, c 6e4:** silent to 1.0 kPa; **1.1 and 1.2 kPa the note** (+41, +43 c; swing 0.93, 0.95; the reed doesn't shut, open_min 0.08; level -28.8, -27.4 dB); from 1.3 kPa the octave (swing 0.59-0.73, not shutting) up to 2.4 kPa.
+  - **C3, c 1.4e5:** silent to 1.1 kPa; **1.2 and 1.3 kPa the note** (+30, +35 c; swing 0.85, 0.87; open_min 0.09, 0.08; level -29.7, -28.7 dB). Bands minus TinySOL's pp at 1.2 kPa: +3.9 / +3.2 / -0.4 / +11.4 / +12.9 / +11.8; at 1.3 kPa +3.8 / +3.7 / +5.4 / +10.9 / +13.5 / +11.2. (The seal's C3 pp, B-191: +16.1 / +21.5 / +29.1 / +31.4 from 1.4-2 kHz up.) Against the same lip's tongued C3 at 3 N and 4 kPa (-16.5 dB, B-200): -13 dB.
+  - **E2, c 1.4e5:** silent to 1.9 kPa; 2.0 kPa the note from the run's second quarter (swing 1.35, beating, open_min 0.01); 2.1 kPa the note (+22 c, swing 1.32, level -18.2 dB; bands minus TinySOL's pp +2.2 / +13.1 / +21.3 / +25.4 / +25.9 / +24.5); 2.2-2.3 kPa the octave first, then the note.
+- verdict: verified in part. **The onset is still a jump on a 0.1 kPa grid** (silent, then a swing of 0.85-1.35 x the breath one step up): the HB's "direct" didn't carry, again. **What did carry, on C3: the note is held** (the bare C3 has it for one 0.1 kPa step, entered through the octave at +75 c, then no clean regime; the padded C3 holds it cleanly over its first 0.1-0.2 kPa). **C3 with the damped lip is the first sourced pp on the deep reed that is the right note, at a pp's level (-13 dB re its louder self; the target -11..-17), without the reed shutting, and within 4 dB of TinySOL's pp up to 2 kHz**; above 2 kHz it is +11..+13 dB (the seal: +21..+31). Its window is narrow (0.1-0.2 kPa before the octave with the smaller damping) and it is 30-43 c sharp. E2 is not a pp (beating, loud, bright).
+- why: the layer removes the reed's 2 kHz resonance and stiffens it for the octave's and twelfth's motion more than for the note's (B-197), which reorders what starts; the branch itself still folds.
+- retry only if: n/a; next the same with the lip nearer the tip (B-203, B-204) and a bisection (B-178's tool) for the fold's width.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json) (keys `C3:c6e4`, `C3:c1.4e5`, `C3:bare`, `E2:c1.4e5`); clips `lip_follow/onset/C3/c1.4e5_1.20kPa.wav`, `c6e4_1.10kPa.wav`; B-178; B-191; B-197; B-198
+
+### B-202 The same on C2, G2, D3, and the control that was missing all along: the embouchure's tightness moves the bare reed's top by 4-13 dB
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: B-200's gain on C3 holds on the other notes at a tighter embouchure.
+- family: embouchure (FAMILIES 9); lip damping, lip mass, lip tissue (FAMILIES 1)
+- depth: shell reed (substeps 2), played closed loop, radiated abeam
+- method: `bassoon_lip_follow.py onset --tongue --dur 1.5 --lo 3 --hi 5 --n 3` on C2 (`bare_F2 bare_F3 c1.4e5_F2 c1.4e5_F3`), G2 (`_F4`, `_F4.7`), D3 (`_F3`, `_F4`); the pad 6-14 mm. Bands minus TinySOL's ff, 2-4 / 4-8 / 8-16 kHz. The standard ff embouchures (Grothe's artificial-mouth forces, `bassoon_b3.lip_force_n`): C2 0.17 N, E2 0.58 N, G2 3.29 N, C3 1.99 N, D3 1.85 N.
+- result:
+  - **C2** (standard ff: +0.9 / +22.2 / +14.2). Bare, 2 N: 4 kPa (+17 c) -3.2 / +15.7 / +7.2; 5 kPa (+31 c) -1.7 / +14.5 / +6.7. Bare, 3 N: 3 kPa (+21 c) **-6.3 / +9.0 / +5.7**; 4 kPa (+40 c) -4.6 / +13.0 / +7.0; 5 kPa (+53 c) -0.5 / +14.5 / +8.2. c 1.4e5, 2 N, 3 kPa (-3 c): +4.0 / +17.9 / +8.0; 3 N, 3 kPa (+16 c): -3.7 / +10.6 / -1.0. Whole notes: bare 5 of 6, padded 2 of 6.
+  - **G2** (standard ff plays the octave: +5.7 / +12.3 / +10.3). Bare, 4 N, 5 kPa (-15 c): 0.0 / +4.0 / +3.5; **bare, 4.7 N, 4 kPa (-3 c): +2.9 / +1.4 / +1.3** (its 0.5-1 kHz band 9 dB under TinySOL's). Padded: the octave on all six (one shut).
+  - **D3** (standard ff, -85 c: +16.8 / +17.2 / +16.2). Bare, 3 N, 3 / 4 kPa (-62 / -45 c): +12.4 / +13.1 / +12.9 and +15.9 / +12.7 / +11.2; 4 N, 5 kPa (-74 c): +11.8 / +10.1 / +10.0. c 1.4e5, 4 N, 4 / 5 kPa (-35 / -15 c): +15.8 / +8.6 / +10.6 and **+13.6 / +6.5 / +9.8**; 3 N, 4 / 5 kPa (-85 / -58 c): +16.3 / +10.2 / +12.5 and +16.3 / +9.7 / +13.9. Three runs called "note" at -105..-118 c have lost their 0.5-1 kHz band (-41..-66 dB): another state, left out.
+  - With E2 (B-198: bare at 4.24 N +14.5..+19.2 at 4-8 kHz against +25.8 at 0.58 N) and C3 (B-200: bare at 3 N +12.2 against +17.3 at 1.99 N): **on every note the bare reed's 4-8 kHz excess falls 4-13 dB as the lip's force rises from Grothe's ff value to 3-4.7 N**, and the level with it (C2 -9.5 dB at 2 N -> -13.0 at 3 N).
+- verdict: verified (a control): **the top's hunt (B-186 to B-194) measured every ff at Grothe's artificial-mouth lip forces, which are very loose on the low notes (0.17-0.58 N); the excess it chased is 4-13 dB smaller at a firmer lip, and G2's reads +1.4 dB at 4.7 N, but the describer calls that G2 a run of squeaks and the firm-lip D3 "in-between" (`sound_describe.py lip_follow/listen/<note>`): the bare reed at a firm lip is darker but not a clean note on those two.** At a firm lip the pad at 6-14 mm adds little on C2 and nothing on G2 (it loses the note), 3-4 dB on D3, ~7-10 dB on C3. Like for like matters: a softer, tighter note is a darker note.
+- why: a firmer lip closes the slit's rest opening and shortens the blade's travel (the pad's travel 183 um at C2's ff, 42 um at 3 N): a smaller pulse with slower edges.
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json) (keys `C2:*`, `G2:*`, `D3:*`); B-191; B-198; B-200
+
+### B-203 Where the damped lip sits: 3 mm nearer the tip, every note's top above 4 kHz lands within +8 dB of TinySOL's ff, in tune
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: B-197's small signal has the tip ahead of the pad swinging as a short cantilever (the response above 3 kHz larger than the bare reed's): the free tip makes the top. A lip nearer the tip leaves less of it free. (Players' lore: less reed in the mouth is darker and softer.)
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); embouchure: place (FAMILIES 9)
+- depth: shell reed (substeps 2), small signal; then played closed loop, radiated abeam
+- method: `bassoon_lip_follow.py linear --note E2 --dyn ff --variants pad0-8_c1e5 ... pad9-17_c1e5` (`lip_follow/linear_E2_ff.json`); `onset --tongue --dur 1.5` with `pad<a>-<b>_c1.4e5_F<n>` (the viscous layer from a to b mm behind the tip on both blades, 8 mm long as before; the static lip, Grothe's cylinder at 10.75 mm, is not moved: only the damping's place changes): E2 pads 0-8, 1.5-9.5, 3-11, 4.5-12.5 (and 6-14 from B-200, 2-14 a 12 mm lip) at 3 N; C3 pads 1.5-9.5, 3-11, 4.5-12.5 at 4 N; C2, G2, D3 the pad 3-11 at two forces. Bands minus TinySOL's ff, 1.4-2 / 2-4 / 4-8 / 8-16 kHz; level in the runs' own dB.
+- result:
+  - **Small signal** (c 1e5; the response at 1 kHz / 4 kHz re the bare reed's static): pad 9-17 mm -2.7 / -15.7 dB; 6-14 -8.3 / -10.0; 4.5-12.5 -11.6 / -8.2; 3-11 -15.0 / -11.9; 1.5-9.5 -21.4 / -21.2; 0-8 -34.1 / -37.2 (bare +2.7 / -20.5). The nearer the tip, the stiffer the reed for anything fast (3-11 mm: 5.6 x); only from ~1.5 mm does the response above 4 kHz fall under the bare reed's.
+  - **E2 played, 3 N** (bare at its standard ff: +6.0 / +6.9 / +25.8 / +16.3):
+    - 6-14 mm, 4 kPa (+5 c, level -11.0): +2.6 / +4.9 / +15.8 / +8.4
+    - 4.5-12.5 mm, 3.5 kPa (+3 c, -14.5): +3.6 / +4.9 / +15.4 / +0.2
+    - **3-11 mm, 4 kPa (-3 c, -15.0): -2.9 / -1.0 / +7.9 / +3.4**; 3 kPa (-30 c): -2.9 / -2.7 / +8.4 / +5.7
+    - 1.5-9.5 mm, 3.5 kPa (-63 c, -19.8): -14.4 / -10.4 / -0.1 / +2.5; against TinySOL's **pp** it is +2.3 / +7.8 / +7.6 / +9.3 (the seal's E2 pp, B-191: +19.0 / +22.2 / +33.2 / +41.8)
+    - 0-8 mm: silent at 3.5 and 4.5 kPa. A 12 mm lip (2-14 mm), 4 kPa (-24 c): -10.3 / -9.4 / +10.3 / +6.2. The smaller damping (c 6e4) at 3-11 mm: no whole note at 3.5 / 4.5 kPa.
+  - **C3 played, 4 N** (bare standard ff: +2.7 / +15.8 / +17.3 / +11.8):
+    - 6-14 mm at 3 N, 4 kPa (-2 c, -16.5): -2.9 / +10.2 / +5.0 / -2.6
+    - 4.5-12.5 mm, 3 kPa (-5 c, -20.4): -9.9 / +1.7 / +1.1 / -10.2
+    - **3-11 mm, 4 kPa (-7 c, -21.1): -14.4 / -0.5 / -0.1 / -6.3**; at 4.5 N, 3 / 4 kPa (-13 / +19 c): -18.9 / +0.1 / -0.2 / -5.5 and -13.9 / +2.2 / +1.7 / -2.8
+    - 1.5-9.5 mm, 4 kPa (-51 c, -24.4): -19.5 / -2.5 / -7.1 / -6.9
+    - c 6e4 at 3-11 mm, 3 / 4 kPa (-3 / +12 c): -8.5 / +4.1 / +1.1 / -2.9 and -5.0 / +7.8 / +1.2 / -1.4
+  - **The pad 3-11 mm on the others:** C2, 3 N, 3 kPa (-6 c, -18.5): -4.6 / -8.8 / **+2.9** / -4.2 (bare standard ff +22.2 at 4-8 kHz; bare at 3 N +9.0); G2, 4.7 N, 4 kPa (-15 c, -19.7): -6.3 / -5.8 / **+0.8** / -10.8 (its 0.5-1 kHz 16 dB under TinySOL's); D3, 4 N, 5 kPa (-36 c): +0.8 / +6.7 / **+1.2** / +0.5; D3, 5 N, 4 kPa (-10 c, -23.4): -10.0 / +3.3 / **+1.7** / -8.0.
+  - The describer on the picked clips (`sound_describe.py reports/woodwind/bassoon/lip_follow/listen/<note> --midi <n>`; it calls every C2 / E2 clip "below", TinySOL's too, so it can't judge those two): the damped lip's G2, C3 and D3 are "note" (C3 speaking in 0.03-0.10 s; G2 at 3 mm late, 0.31 s; D3 at 3 mm, 5 N a warble for 0.44 s first), where the old ff's C3 squeaks for 0.34 s and the bare firm-lip C3 starts on its octave. E2 at 6 mm holds the octave for 0.34 s inside the note.
+  - The mids go with it: at 3-11 mm the 1-1.4 kHz band is +1.7 (E2), -1.1 (C2), -7.8 (C3), -10.2 (G2), -3.5..-8.7 dB (D3) from TinySOL's ff, and these notes are 5-13 dB softer than the bare reed's loud ones (-9..-11 dB).
+- verdict: verified in the model, unheard: **the lip's damping near the tip is the first physical lever that takes the top above 4 kHz to the players' on all five notes: 4-8 kHz +2.9 (C2), +7.9 (E2), +0.8 (G2), -0.1 (C3), +1.2..+1.7 dB (D3) from TinySOL's ff, each within 15 c (D3 -10 or -36 c), from +12..+26 dB.** The lip's place is a smooth control: from 6 mm to 1.5 mm behind the tip E2's 4-8 kHz excess goes +16, +15, +8, 0 dB and the note softens and darkens from an ff's spectrum to near a pp's; at the tip it is silent. **What it is not yet:** these are soft-to-medium notes (the 1-2 kHz formant under TinySOL's ff on C3, G2, D3), from one run each, on Gazengel's clarinet-lip values spread over a guessed pad; the loud end (the top with the lip far back and the mids of an ff) and the dynamic range are untested, and the ear hasn't heard any of it.
+- why: the top is made by the blade's free tip snapping shut (B-183's area edge); a lossy lip close to it holds the blade just behind the edge, so the tip closes at the pace the lip lets the blade move; the user's picture ("always touching it and damping it throughout it's entire motion") with the place as the control.
+- retry only if: n/a. Next: the ear on `lip_follow/listen/`; a dynamic ladder (place, force, breath) against TinySOL's pp-ff range; the static lip moved with the pad; a sourced pad (a bassoonist's lip on the blade: none found yet).
+- the user (2026-12-11, on B-195 to B-204; no per-file verdict on the clips recorded): "this is extremely promising, definitely the best result yet". The order: "If we could get more notes sounding and even try to figure out how to get the proper ff formant back, that would be amazing" ([BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md)).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json) (keys `<note>:pad...`); [reports/woodwind/bassoon/lip_follow/linear_E2_ff.json](../../../reports/woodwind/bassoon/lip_follow/linear_E2_ff.json); clips in `reports/woodwind/bassoon/lip_follow/onset/<note>/`, the picks in `lip_follow/listen/`; [scripts/woodwind/bassoon_lip_follow.py](../../../scripts/woodwind/bassoon_lip_follow.py); B-183; B-191; B-197; B-200; B-202
+
+### B-204 The damped lip near the tip at the pp embouchures: five of five tongued pp notes hold, 8-40 dB darker than the seal's above 4 kHz
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: B-203's lip (3-11 mm behind the tip) at each note's pp lip force and a low breath gives a tongued pp that holds its note, at a pp's level and nearer its tone than the soft seal's (B-181, B-191).
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); embouchure (FAMILIES 9); the pp
+- depth: shell reed (substeps 2), played closed loop, tongued, 1.5 s, radiated abeam
+- method: `bassoon_lip_follow.py onset --note <N> --variants pad3-11_c1.4e5 --tongue --dur 1.5 --n 3` with the note's pp lip force (C2 4.01, E2 4.24, G2 5.10, C3 6.02, D3 5.38 N) and breaths C2 2.4-3.2, E2 2.2-3.0, G2 1.6-2.4, C3 1.3-1.9, D3 1.3-1.9 kPa. Bands minus TinySOL's **pp**, 0.5-1 / 1-1.4 / 1.4-2 / 2-4 / 4-8 / 8-16 kHz; level in the runs' dB.
+- result (the lowest breath that speaks):
+  - C2 2.4 kPa (+5 c, level -22.1, beats): -1.1 / +5.5 / +4.0 / +4.4 / +14.1 / +1.6; the octave at 2.8 and 3.2 kPa.
+  - E2 2.2 kPa (-9 c, -20.7, beats): -4.4 / +4.7 / +9.1 / +13.6 / +17.9 / +12.1; the note also at 2.6 and 3.0 kPa (+3, +9 c).
+  - G2 2.0 kPa (-11 c, -21.2, open_min 0.03): -12.8 / +1.2 / +2.9 / +14.6 / +22.2 / +2.5; the note also at 2.4 kPa; silent at 1.6.
+  - **C3 1.6 kPa (+2 c, -31.9, the reed doesn't shut, open_min 0.09): -1.1 / -9.0 / +0.7 / +13.2 / +9.6 / -0.4**; the note also at 1.9 kPa (+21 c); silent at 1.3.
+  - D3 1.9 kPa (-86 c, -26.2, open_min 0.05): -7.2 / -15.1 / +2.1 / +13.0 / +10.6 / +3.4; silent at 1.3 and 1.6.
+  - Against the seal's pp (B-191; 1.4-2 / 2-4 / 4-8 / 8-16 kHz over TinySOL's pp: C2 +8.1 / +9.0 / +21.9 / +26.7; E2 +19.0 / +22.2 / +33.2 / +41.8; G2 +2.7 / +11.7 / +30.5 / +40.1; C3 +16.1 / +21.5 / +29.1 / +31.4; D3 +15.2 / +10.0 / +21.1 / +33.2): 4-8 kHz 8-20 dB lower, 8-16 kHz 25-38 dB lower, with no magic leak.
+  - Levels against the same notes played louder: re the bare reed's loud notes (B-200, B-202: C2 -9.5, E2 -9.3, G2 -10.5, C3 -15.2, D3 -11.2) -12.6, -11.4, -10.7, -16.7, -15.0 dB; re the damped lip's in-tune notes of B-203 (-18.5, -15.0, -19.7, -21.1, -23.4) only -3.6, -5.7, -1.5, -10.8, -2.8 dB.
+- verdict: verified in part, in the model, unheard: **every one of the five holds its note from a tongued start at its pp embouchure (the bare reed 1 of 5, B-199; the seal 4 of 5), four within 11 c**, with the bands within ~5 dB of TinySOL's pp to 2 kHz on C2 (on C3 too, but for its 1-1.4 kHz band at -9 dB) and the top above 8 kHz on it (E2 excepted). **Still open: 2-8 kHz stays +4..+22 dB over TinySOL's pp, mostly +10..+22** (where a real pp is mostly noise, B-189), E2 is bright throughout, D3 is -86 c, and the range from these to the damped lip's own louder notes is short (2-11 dB): the loud end with a damped lip is not built.
+- why: as B-203; at a pp's force and breath the held blade's tip moves less still (the pad's travel 17-53 um).
+- retry only if: n/a. Next: a dynamic ladder per note (the lip's place and force and the breath together) scored on level and bands at both ends.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json) (keys `<note>:pad3-11_c1.4e5`); `reports/woodwind/bassoon/lip_follow/listen/<note>/6_damped_lip_3mm_soft.wav`; B-181; B-189; B-191; B-199; B-203
 
 ---
 

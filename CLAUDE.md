@@ -229,6 +229,17 @@ built there and imported; the instruments are maintained only here.
   a human's sound power as dark as the front microphones; not the slit's viscous drag, the shut time or the
   measured wall loss. Paused for the user: double_reed/NEXT_STEPS.md "2026-12-10" (a fable handoff on what
   limits the top above 4 kHz, a labelled roll-off).
+  **The lip that follows the reed (2026-12-10/11, B-195-B-204, the user's idea;
+  reports/woodwind/bassoon/lip_follow/README.md, `scripts/woodwind/bassoon_lip_follow.py`, a wrapper, no
+  default changed):** the deep reed's lip was a lossless spring glued to the blade; Gazengel 2007's measured
+  lip damping as a viscous pad on the blades makes the reed two-rate (V8's verdict overturned). The hunt's ff
+  notes were all at Grothe's loose artificial-mouth lip forces (the bare reed's 4-8 kHz excess is 4-13 dB
+  smaller at a firm lip). With the damped lip 3 mm behind the tip and the embouchure retrimmed, C2 E2 G2 C3 D3
+  play in tune with 4-8 kHz within +8 dB of TinySOL's ff (from +12..+26), and five of five tongued pp notes
+  hold; soft-to-medium notes, one run each (lip_follow/listen/). The user (2026-12-11): "definitely the best
+  result yet"; the order: more notes sounding, then the ff's mids (1-2 kHz 8-14 dB low on C3, G2, D3):
+  docs/woodwind/BASSOON_LIP_HANDOFF.md. Open (OPEN A12): the loud end, the range, 2-8 kHz at pp; the lip's
+  inertia and a lip that lets go are not levers.
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch; `bassoon-passive` and `bassoon-tuning` on 2026-12-10).
   The full range Bb1-D5 is built (A3 up flat).

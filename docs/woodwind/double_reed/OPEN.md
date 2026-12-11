@@ -114,6 +114,11 @@ Row IDs point into the [LEDGER](LEDGER.md).
     - the reed's internal channel as a waveguide above ~3 kHz (a lumped volume today);
     - the 1D tube's limit (higher modes, non-planar radiation);
     - B-193's 2-4 kHz shut-share lead (C3 / D3).
+  - **2026-12-11: a physical lever found, in the model (B-195 to B-204; A12).** The hunt's ff notes were all at
+    Grothe's loose artificial-mouth lip forces; at a firm lip the bare reed's 4-8 kHz excess is 4-13 dB smaller
+    (B-202). With a measured lip's damping on the blade 3 mm behind the tip it is +2.9 (C2), +7.9 (E2), +0.8
+    (G2), -0.1 (C3), +1.7 dB (D3) over TinySOL's ff, in tune, on soft-to-medium notes (B-203). The suspects
+    above are not ruled out; they are no longer the only way forward.
 
     Proposed and the user's call ([NEXT_STEPS](NEXT_STEPS.md) "2026-12-10"): a `docs/fable/` handoff, and a
     labelled roll-off for listening while the notes' behaviour is worked on.
@@ -169,6 +174,11 @@ onset inverse): the crackle was not the pp's problem.
   on C3, D3, E2, G2.
 - If it meets conditions 1-2 and the branch is shallow (condition 3), it is the first physical candidate for the
   lag. If not, the lag family (FAMILIES 4) has no physical source left in the record.
+- **Answered 2026-12-10 with a better lip model (B-197, B-198, B-201).** The lip's damping as a viscous pad on the
+  blade (the full matrix; `lip_loss` drops the cross terms) gives the shape (flat, 10-38 deg lag, 1.9-3.3 x
+  two-rate). In the lumped HB it puts the note's threshold first on C2-D3 and makes C3's onset direct at Gazengel's
+  smallest damping. **On the shell, played from a gentle start on a 0.1 kPa grid, the onset still jumps** (E2, C3);
+  what carries is C3's note held at a pp's level without shutting. The HB's margins don't carry, a third time.
 
 ### A4. Is the oboe's remaining brightness (and E4-A5's h1 excess) partly passive too?
 
@@ -303,6 +313,34 @@ seal is near TinySOL below ~2-4 kHz and 15-36 dB over it above 4 kHz, harmonic a
 attack spike and the crackle belong to the poor pp notes (C3, D3, G2). **Open:** what rounds the area's edge without a
 lag; the reed's own closing mechanics at ff. Since then (B-191 to B-194): one slope from ~1.4 kHz; not the
 slit's viscous drag, the shut time or the wall loss; the hunt's state is under A1, "Where A1 stands".
+
+### A12. The damped lip near the tip (B-195 to B-204, 2026-12-11): is it the players' top, and the pp?
+
+The user's idea (the lip follows the blade and damps it all cycle), built as a viscous pad on both blades with
+Gazengel 2007's measured lip damping. In the model it is the first physical lever on the top above 4 kHz (all five
+test notes within +8 dB of TinySOL's ff at 4-8 kHz, in tune, from +12..+26) and it holds five of five tongued pp
+notes. Open, in the order that decides most:
+
+**The user (2026-12-11):** "this is extremely promising, definitely the best result yet". The order: more notes sounding (item 6's range), then the ff's mids
+(item 2): [BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md).
+
+1. **The ear** on `reports/woodwind/bassoon/lip_follow/listen/` (no per-file verdict is recorded).
+2. **The loud end.** The good notes are soft to medium, with the 1-2 kHz formant 8-14 dB under TinySOL's ff on
+   C3, G2, D3. Is there a loud note with a damped lip whose mids are an ff's and whose top stays down? (The lip
+   further back, a looser force, more breath: the top came back up as the pad moved back, B-203.)
+   Leads already in B-203's runs, untested as hypotheses: on C3 the weaker damping (c 6e4) brings 1.4-2 kHz
+   back 9 dB for 1 dB at 4-8 kHz (2-4 kHz rises 8 dB; on E2 that damping gave no whole note); on D3 a looser
+   lip with 1 kPa more breath brings 1-1.4 kHz back 13 dB with the top unmoved, but flat (main's tube plays D3
+   flat passively, so its firm lip is paying for the tube: judge it on the tuned tube).
+3. **The range.** pp re the damped lip's own louder notes is 2-11 dB so far (TinySOL 17.3). A ladder over the
+   lip's place, force and the breath per note, scored on level and bands at both ends.
+4. **2-8 kHz at pp** is still +4..+22 dB over TinySOL's pp, and E2's pp is bright throughout.
+5. **The values.** A clarinettist's lip on a mouthpiece (Gazengel), spread over a guessed 8 mm pad; only the
+   damping's place was moved, the static lip stayed at Grothe's 10.75 mm. A bassoonist's lip on a blade is
+   unmeasured as far as the record knows.
+6. **Robustness.** One run each; seeds, phrases, slurs, the notes above D3, the tuned instrument.
+7. **The onset** is still a jump from a gentle start (B-201); with B-178's implication (a real pp may beat, and
+   players tongue) this may not matter. C3's pp doesn't shut; C2's and E2's beat.
 
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 

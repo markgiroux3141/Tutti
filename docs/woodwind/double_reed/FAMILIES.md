@@ -21,12 +21,26 @@ Verdict shorthand: ✔ verified · ✘ falsified · ~ inconclusive · ★ adopte
 
 The most repeated idea in the record: **at least 15 passes over the two instruments.**
 
+**2026-12-10 / 11, the first pass that moved the top (B-195 to B-204; the user's "the lips will move as well to
+follow the reed, always touching it and damping it throughout it's entire motion").** The shell's lip had been a
+lossless spring glued to the blade (B-195). Gazengel's measured damping laid *on the blade* as a viscous pad (the
+full damping matrix, in parallel with the spring) makes the reed two-rate (B-197) and, **3 mm behind the tip**,
+takes every note's 4-8 kHz to within +8 dB of TinySOL's ff, in tune (B-203), and holds five of five tongued pp
+notes (B-204). In the model, one run each, unheard. **Why the 15 earlier passes missed it:**
+
+- the lumped and two-mode tries have no blade tip to hold;
+- V8 (B-069) put the lip's mass and loss *behind* a cushion, in series;
+- `lip_loss` (B-133, B-134) is a per-mode loss with the modes' cross terms dropped, at Grothe's 10.75 mm line, at
+  the standard embouchures, judged on 1.4-4 kHz (which it moves 1-2.5 dB; the pad moves those bands 0-5 dB too:
+  the gain is above 4 kHz and needs the embouchure retrimmed, B-198 to B-200);
+- every try before 2026-12-10 was aimed at the pp's onset or the 2 kHz fizz, not the band above 4 kHz.
+
 | depth | oboe | bassoon / shared |
 |---|---|---|
 | lumped | O-004 dark reed ★ (the damping is still in the default); O-008 soft embouchure ★ (later replaced by the lip law); O-026 step 0; O-035 t3 cushion and damping ("darken a few dB but silence notes"); O-036 S-A; O-061 edge `dm` x2-16 ✘ ("edge unchanged"); O-101 R1(a) `dm:x` ✘✋; O-116-O-119 the closing's heavy lips ○✋ (fundamental-heavy, no formant); O-129 R1 ✘; **O-146 the lips' damping x4 and resonance x0.85 rising with the pinch ★ (inside the lip law)** | B-018 pp lead 3, Q to 0.65 ✘; B-032 decision 12(c), Gazengel's lip on 60 notes ✘ (knew of lead 3); B-033 the crow's Q 1.5; B-043 the lipped resonance lowered ✘ |
 | two-mode | O-042 E0 + lips ✘; O-043 E1; O-044 E2 ✘ ("ruled out as built"); O-046 Gazengel's lip as a heavy clamp on a cane beam ✘; O-047 the 1050-contact sweep ✘ ("at kHz the contact is only damping") | X-203 Avanzini & van Walstijn's bar with a human lip's mass ✔ (on a clarinet reed: 1.4-3.4 x two-rate) |
 | two-rate | | B-049 the lips' numbers ~; B-050 the lip as a damped mass on the tube ○✋ ("missing the nasally mids") |
-| shell | | B-069 V8, lips as bodies ✘ (under 1.5 x); B-118 / B-121 / B-123 / B-124 lips tuned per note, place, unequal (small signal ✔ in model); B-119 / B-125 on the tube ✘ (still a jump); **B-133 `lip_loss` small signal ✔, B-134 on the tube ✘ (buys 1-2.5 dB of the fizz)**; B-138 run 5 (stopped) |
+| shell | | B-069 V8, lips as bodies ✘ (under 1.5 x); B-118 / B-121 / B-123 / B-124 lips tuned per note, place, unequal (small signal ✔ in model); B-119 / B-125 on the tube ✘ (still a jump); **B-133 `lip_loss` small signal ✔, B-134 on the tube ✘ (buys 1-2.5 dB of the fizz)**; B-138 run 5 (stopped); **B-195 the lip is a glued lossless spring ✔; B-196 a one-way lip ✘ (E2, 1 dB); B-197 a viscous pad on the blade: two-rate 1.9-3.3 x ✔ (small signal); B-198 at the old embouchures silent / octaves ✘; B-199 weak pads: 4-8 kHz -5..-14 dB at ff, 35-70 c flat ✔; B-200 retrimmed, with the lip's mass: C3's top on the players' ✔, E2's not, the mass 1-3 dB ✘; B-201 gentle onset still a jump ✘, C3's pp held ✔; B-203 the pad 3 mm behind the tip: all five notes' 4-8 kHz within +8 dB of TinySOL's ff ✔ (unheard); B-204 five of five tongued pp notes ✔ in part** |
 | HB | | B-117, B-120 graded branches with the lip's Q (lumped) ~ |
 | search | O-052 / O-064 frontier and settled (damping x2-6 as part of a moved set) ✔ on E4 | B-142 / B-145 the reed walk's `lip_loss` 0-3 |
 
@@ -48,6 +62,10 @@ The most repeated idea in the record: **at least 15 passes over the two instrume
     onset conditions (seconds; [OPEN.md](OPEN.md) A3).
   - L-B, the lip as a tissue impedance on the oboe. Its prior: damping, 2-3 dB.
   - A lip resonance that rises with tightness, as Grothe measured.
+  - **After B-203 / B-204 (the damped lip near the tip):** the ear on `lip_follow/listen/`; a loud note with a
+    damped lip (the mids of an ff); a dynamic ladder over the lip's place, force and the breath; the static lip
+    moved with the pad; seeds, phrases and slurs; a bassoonist's lip values (Gazengel's are a clarinettist's on a
+    mouthpiece); the same pad on the oboe's deep reed, which doesn't exist yet.
 
 ## 2. The reed's own loss
 
@@ -93,7 +111,7 @@ Three to five guises over both reeds.
 | lumped (oboe) | O-041 E0; O-061 a delayed drive ✘; O-112 C1's target; **O-128 R0: the real reed's apparent response, flat ~0.05 mm²/kPa to 1.7 kHz with a 15-35° lag** ✔ in part (self-consistent, F in ESTABLISHED); O-130-O-132 R2 / R2b, the Zener reed sized to that lag ✘ (E4-E5 jump octave / twelfth like the no-lag control); O-137 R3 at the corrected point ✘; **O-138 the lag in K. 314 ✘ by the in-tune screen (32/63 vs 55/63), never heard**; O-145 the lag hook in D1.2 ✘ |
 | two-rate | O-156 = X-202 the two-rate reed on the oboe ~ (leaning negative; run at the artifact operating point); B-046 / B-047 the design's two-rate reed (20 / 20 pp whole, "whole" = within 150 c); B-050-B-053 heard: **"struggling", a bandaid ✋** |
 | HB | B-116 the reed lab's cliff explained by D(f) ✔; B-117 a two-rate shelf ~; B-120 graded branches ~; **B-122 the onset's kind set by the response at 2 f1; B-126 short lags (0.25 ms, 24-27° at 2 f1) meet all three conditions on C3-D3 ✔ (lumped only)** |
-| shell | B-069 V8: no sourced lip makes the shell two-rate ✘; **B-127 the magic lag on the shell (`Lagged`) ✘** (the whole-band lag blew up the reed's 2 kHz resonance; the band-limited one is not clean); at ff silent or blows up (hb section 10) |
+| shell | B-069 V8: no sourced lip makes the shell two-rate ✘ (**overturned by B-197: Gazengel's damping as a pad on the blade makes it 1.9-3.3 x two-rate with a 10-38 deg lag; V8's cushion was in series**); B-198 / B-201 the played onset with it: still a jump ✘, the note held on C3 ✔; **B-127 the magic lag on the shell (`Lagged`) ✘** (the whole-band lag blew up the reed's 2 kHz resonance; the band-limited one is not clean); at ff silent or blows up (hb section 10) |
 
 - **Repeats:** each bassoon guise cites the one before, and the reed lab cites the oboe's R2. None cites the oboe's
   K. 314 lag render, whose listening files exist but whose verdict was never asked for.
@@ -101,7 +119,8 @@ Three to five guises over both reeds.
   is not a measured bassoon reed (ESTABLISHED F).
 - **Left untried:**
   - A physical source of a small lag with a flat magnitude on the shell. `lip_loss` 3 is the candidate
-    ([OPEN.md](OPEN.md) A3).
+    ([OPEN.md](OPEN.md) A3). **Found 2026-12-10: the lip's viscous pad (B-197), sourced; on the tube the onset
+    still jumps (B-201), so the lag family's promise for the onset is spent on the shell too.**
   - The oboe's lag files heard.
   - The lag at the oboe's corrected operating point (0.16-0.46 S0), in phrases.
 
@@ -194,10 +213,13 @@ Three to five guises over both reeds.
 | lumped (oboe) | O-005 the ff embouchure ★; O-009 one embouchure per note ★; O-020-O-025 the lip laws, **Option 1 per-note openings ★**, A#3 2.45 mm² ★; O-035-O-037 t3-t5 the opening, the only lever "of size" ✔; O-040 harmonicity gates playability; O-108 / O-109 the operating point; **O-141-O-151 the lip law (the dynamic as the reed's opening) ★**; X-101 both reeds lose the register at "the real reed's operating point" |
 | search (oboe) | O-052 the players' mf exists by continuation ✔; O-053 settled ✔ (approved, on hold); O-057 moved with the tongue ★ (for a build); O-064 the settled regime has the edge on E4 ✔, A#3 12 dB short; O-072 / O-073 settle in phrases: robust states for 11 of 32 notes, the candidate uses 9 ○ ("not a bad oboe") |
 | lumped (bassoon) | B-005 / B-006 Grothe's mean lips; **B-007 paired lips ★**; B-017 the embouchure at the playing dp ✘; B-040 nearly shut ✘; B-045 the plain reed's map; B-055 the wall's per-note table (magic); B-057 Grothe's lipped curves |
-| shell | B-063 V3 both blades under the lip ✔; B-070 lip place 7 / 12 mm, two lips, the seal; B-072 inverse at every embouchure ✘; **B-111 (= B-075) the overbite ✘; B-112 the corners ✘**; B-118 / B-121 / B-123 / B-124 lips per note, place, unequal (unequal forces shape the 2 kHz resonance: a tone lever, not the onset) |
+| shell | B-063 V3 both blades under the lip ✔; B-070 lip place 7 / 12 mm, two lips, the seal; B-072 inverse at every embouchure ✘; **B-111 (= B-075) the overbite ✘; B-112 the corners ✘**; B-118 / B-121 / B-123 / B-124 lips per note, place, unequal (unequal forces shape the 2 kHz resonance: a tone lever, not the onset); **B-202 the lip's force as the top's control: the bare reed's 4-8 kHz excess falls 4-13 dB from Grothe's ff forces to 3-4.7 N ✔; B-203 the damped lip's place: +16 -> 0 dB on E2 from 6 to 1.5 mm behind the tip ✔** |
 | search (bassoon) | **B-128 run 1: a human pp level on D3 and G2 (on the > 1 kHz measure only)**; B-136 / B-137 runs 3-4 0 / 34; B-142 / B-145 the reed walk's `x_lip_mm` |
 
-- **Repeats:** the lip place came at least five times on the bassoon: the deep reed 7 / 12 mm, hb section 6
+- **A blind spot found 2026-12-11 (B-202):** every ff in the top's hunt (B-186 to B-194) was played at Grothe's
+  artificial-mouth lip forces, 0.17-0.58 N on C2 / E2. Compare tops only at like embouchures and levels.
+- **Repeats:** the lip place came a sixth time in B-203, as the place of the lip's *damping* (the static lip not
+  moved), the first with a large effect. Before it the lip place came at least five times on the bassoon: the deep reed 7 / 12 mm, hb section 6
   (7 / 10.75 / 14), `lip_loss` at 7 mm, run 5, the reed walk. BASSOON_PLAN's decision 13(a) still says "not run".
 - **A gap:** the oboe's dynamics were cracked by the embouchure (the lip law: pinch the opening at constant
   breath). The bassoon's practising player searches the same lever, but no bassoon doc cites the oboe's lip law as

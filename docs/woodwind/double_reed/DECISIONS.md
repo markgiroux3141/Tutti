@@ -133,12 +133,14 @@ shouldn't come back without a reason that answers the verdict.
 | 2026-12-10 | Brown's IOA papers: "these pages don't exist anymore"; "is this statement 'our model is missing something above 1.4k' even true anymore?" | LEDGER B-191; [OPEN.md](OPEN.md) A1 |
 | 2026-12-10 | **the vowel matches: "both pp's make sort of an 'oooo' vowel, where ff makes as 'ahhhh' vowel. It's this sound that matches"** | LEDGER B-191 |
 | 2026-12-10 | the slit's viscosity ("would this smooth anything out?"); the shut time ("ya, let's do it"); after the wall loss (B-194) the user paused to think. The handoff and the roll-off are proposed, not chosen | LEDGER B-192 to B-194; NEXT_STEPS "2026-12-10" |
+| 2026-12-10 | **the lip that follows the reed: "when we have soft lips pushing on the reed, does the lip pressure persist and damp the reed through it's entire motion? ... the lips will move as well to follow the reed, always touching it and damping it throughout it's entire motion. There might even be some other interesting dynamics to do with the inertia of the lips and the interplay of that and the intertia of the reed. Work with this, see if there's anything there ... or at least falsify some more ideas."** | LEDGER B-195 to B-204; [NEXT_STEPS.md](NEXT_STEPS.md) "2026-12-11" |
+| 2026-12-11 | **on the damped lip's result: "this is extremely promising, definitely the best result yet"; the order: "If we could get more notes sounding and even try to figure out how to get the proper ff formant back, that would be amazing"** (no per-file verdict on `lip_follow/listen/` recorded) | [BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md); [NEXT_STEPS.md](NEXT_STEPS.md) "2026-12-11" |
 
 **Bassoon defaults today:**
 - B1's bore and key map; Grothe's lumped reed; paired lips; the Veq lump; the full range's fingerings.
 - **Nothing since 2026-12-06 has changed the instrument's default.** Off: chimneys, wall loss, `smooth_s`, the
   slit, the leak, `reed_track`, two-rate, the wall, the seam, the shell, `lip_loss`, `film_rows`, `Lagged`, the
-  tract, the soft seal.
+  tract, the soft seal, the lip's pad (`bassoon_lip_follow.py`, a check script only).
 - **The deep reed's own default:** `ShellReed.substeps` 2 (B-169, heard).
 - **The tuned instrument** (the deep reed, the chimneys, the tube fitted to played pitch) is behind
   `main_bassoon(tuned=True)`, off until the user's ear (B-170).
@@ -148,6 +150,7 @@ shouldn't come back without a reason that answers the verdict.
 - the whole sessions, `practice/live_<note>_s<seed>.wav`;
 - `reed_walk/walk1_best_*.wav`;
 - the tuned instrument's renders (`tuning/`, B-170);
-- the magic squeeze (B-173).
+- the magic squeeze (B-173);
+- the damped lip (B-202 to B-204): `reports/woodwind/bassoon/lip_follow/listen/` (the user on the result, 2026-12-11: "definitely the best result yet"; no per-file verdict recorded).
 
 **Oboe listening files never judged:** the lag in K. 314 (`reports/woodwind/oboe/reed_response/listen/`).
