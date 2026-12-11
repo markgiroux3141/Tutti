@@ -13,7 +13,11 @@
 //! - [`strike`]: struck sticks (col legno battuto); [`board`]: the fingerboard (snap pizzicato);
 //! - [`engine`]: the time loop over them (the port of `tutti/strings/violin/engine.py`'s
 //!   `simulate`, checked against it by `tests/strings/test_bowed_rust.py`);
-//! - [`spec`]: an instrument as data, and the engine's model built from it for a take.
+//! - [`spec`]: an instrument as data, and the engine's model built from it for a take;
+//! - [`random`]: numpy's `default_rng` (SeedSequence, PCG64, the ziggurat normal) ported
+//!   exactly, for the player's draws ([`ziggurat`]: numpy's tables).
+//! - [`player`]: the player (`player.perform` and the instruments' `perform_plan`), its
+//!   instrument as data (`config/strings/<instrument>/player.json`).
 
 pub mod board;
 pub mod body;
@@ -24,6 +28,9 @@ pub mod friction;
 pub mod grid;
 pub mod modal;
 pub mod num;
+pub mod player;
 pub mod pluck;
+pub mod random;
 pub mod spec;
 pub mod strike;
+pub mod ziggurat;

@@ -1,0 +1,365 @@
+"""SR6: the player in Rust (``tutti.strings.player_spec.perform``, the crate's ``player``) against
+Python's (``<instrument>.perform_plan``, the violin's ``violin.perform``), sample for sample: every
+control, the strikes and the plan, on phrases that walk ``perform``'s branches (legato and
+crossings with a swell, the articulations, chords, the plucked and struck notes, harmonics and the
+harmonic glissando, trills, slides and a planned fingering, per-note vibrato, col legno tratto, the
+release studies, the bass's extension) for the four instruments; and the frozen profile against the
+live one (docs/strings/STRINGS_RUST_PLAN.md, SR6)."""
+
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import pytest
+
+from tutti.strings import player_spec as ps
+from tutti.strings.violin import player
+from tutti.woodwind.air import Event
+
+INSTRUMENTS = ps.INSTRUMENTS
+
+FIELDS = ("bow_v_m_s", "bow_force_n", "bow_x_m", "finger_string", "finger_x_m", "finger_press",
+          "noise", "rosin", "pluck_string", "pluck_x_m", "pluck_y_m", "pluck_press",
+          "pluck_release_n", "pluck_angle")  # fmt: skip
+
+
+def _notes(seq) -> list[Event]:
+    """(onset, end, midi, vel) -> key events."""
+    ev = []
+    for t0, t1, m, v in seq:
+        ev += [Event(t0, m, True, v), Event(t1, m, False, v)]
+    return ev
+
+
+def _open(name: str) -> tuple[int, ...]:
+    return tuple(ps.build(name)["constants"]["OPEN_MIDI"])
+
+
+def _table(name: str) -> dict[int, int]:
+    return dict(ps.build(name)["hand"]["finger_table"])
+
+
+def legato(name):
+    om = _open(name)
+    seq = [
+        (0.10, 0.46, om[1] + 2, 0.5),
+        (0.45, 0.81, om[1] + 4, 0.55),
+        (0.80, 1.16, om[2] + 1, 0.6),
+        (1.15, 1.60, om[2] + 5, 0.75),
+        (1.70, 2.40, om[1] + 7, 0.45),
+        (1.95, 2.25, om[1] + 9, 0.5),
+        (2.50, 3.00, om[3] + 2, 0.3),
+        (2.99, 3.40, om[0] + 5, 0.85),
+    ]
+    sec = 3.8
+    t = np.arange(int(round(sec * 96000))) / 96000
+    dyn = np.where(t < 3.0, 0.35 + 0.4 * np.sin(np.pi * t / 3.0), 0.0)
+    kw = dict(
+        strokes=[(0.1, 0.8), (0.8, 1.6), (1.7, 2.45), (2.5, 3.0), (2.99, 3.4)],
+        bow_dirs=[(0.1, 1), (0.8, 1), (2.5, -1)],
+    )
+    return _notes(seq), sec, kw, dyn
+
+
+def articulations(name):
+    om = _open(name)
+    sul = ps.build(name)["constants"]["STRING_NAMES"][1]
+    kinds = ["staccato", "martele", "accent", "ponticello", "tasto", "flautando", f"sul_{sul}"]
+    seq, arts = [], []
+    t = 0.1
+    for k, kind in enumerate(kinds):
+        m = om[1] + 2 + k if kind != f"sul_{sul}" else om[2] + 4
+        seq.append((t, t + 0.3, m, 0.4 + 0.07 * k))
+        arts.append((t, t + 0.3, kind))
+        t += 0.35
+    # a portato: two dotted notes under one stroke, then a dotted note slurred on
+    t0 = t
+    for k in range(3):
+        seq.append((t, t + 0.26, om[2] + 2 + k, 0.55))
+        arts.append((t, t + 0.25, "staccato"))
+        t += 0.25
+    kw = dict(articulations=arts, strokes=[(0.1 + 0.35 * j, 0.4 + 0.35 * j) for j in range(7)]
+              + [(t0, t0 + 0.5), (t0 + 0.5, t)])  # fmt: skip
+    return _notes(seq), t + 0.4, kw, None
+
+
+def chords(name):
+    om = _open(name)
+    tab = _table(name)
+    f1 = min(d for d in tab if d > 0)
+    pair = (om[0] + 7, om[1] + 4)
+    triple = (om[0] + f1 + 1, om[1] + f1 + 1, om[2] + f1 + 2)
+    seq = [(0.2, 0.7, m, 0.6) for m in pair]
+    seq += [(0.7, 1.3, m, 0.7) for m in triple]
+    seq += [(1.3, 1.8, om[2] + 3, 0.5), (1.8, 2.3, om[1], 0.5), (2.3, 2.8, om[3] + 2, 0.5)]
+    kw = dict(chords=[(0.2, 0.7, tuple(sorted(pair))), (0.7, 1.3, tuple(sorted(triple)))])
+    return _notes(seq), 3.2, kw, None
+
+
+def plucked(name):
+    om = _open(name)
+    seq = [
+        (0.10, 0.38, om[1] + 2, 0.5),
+        (0.40, 0.80, om[1] + 4, 0.6),
+        (0.90, 1.15, om[1] + 7, 0.6),
+        (1.30, 1.50, om[2], 0.5),
+        (1.55, 1.75, om[2] + 2, 0.6),
+        (1.90, 2.10, om[1] + 3, 0.4),
+        (2.15, 2.35, om[2] + 1, 0.8),
+        (2.50, 2.70, om[2] + 2, 0.5),
+        (2.75, 2.95, om[3] + 1, 0.8),
+        (3.10, 3.50, om[1] + 5, 0.6),
+    ]
+    kw = dict(
+        pizz=[(0.0, 1.2)],
+        tremolo=[(0.4, 0.8, None)],
+        slides=[0.9],
+        gliss=[(0.9, 3.0)],
+        lh_pizz=[(1.2, 1.8)],
+        battuto=[(1.8, 2.4)],
+        snap=[(2.4, 3.0)],
+    )
+    return _notes(seq), 3.9, kw, None
+
+
+def harmonics(name):
+    om = _open(name)
+    seq = [
+        (0.1, 0.6, om[2] + 12, 0.5),
+        (0.7, 1.2, om[3] + 19, 0.6),
+        (1.3, 1.8, om[1] + 29, 0.6),
+        (1.9, 3.0, om[0] + 12, 0.5),
+        (3.1, 3.5, om[1] + 3, 0.5),
+    ]
+    kw = dict(
+        articulations=[(0.1, 0.6, "harmonic"), (0.7, 1.2, "harmonic"), (1.3, 1.8, "artificial")],
+        hgliss=[(1.9, 3.0, om[0] + 12, om[0] + 19)],
+    )
+    return _notes(seq), 3.9, kw, None
+
+
+def trills(name):
+    om = _open(name)
+    tab = _table(name)
+    fb = tab[3]
+    a = player.Place(1, 1, 2, 1)
+    b = player.Place(1, fb, 9, 6)
+    seq = [
+        (0.10, 0.90, om[2] + 2, 0.6),
+        (1.00, 1.80, om[2] + 4, 0.5),
+        (1.90, 2.61, om[1] + 2, 0.6),
+        (2.60, 3.40, om[1] + 9, 0.6),
+        (3.50, 3.90, om[0] + 5, 0.5),
+    ]
+    kw = dict(
+        trills=[(0.1, 0.9, om[2] + 4, None), (1.0, 1.8, om[2] + 5, 12.0, "upper")],
+        fingering=[(1.9, om[1] + 2, a), (2.6, om[1] + 9, b)],
+        slides=[2.6],
+        gliss=[(2.6, 7.0)],
+    )
+    return _notes(seq), 4.3, kw, None
+
+
+def vibrato(name):
+    om = _open(name)
+    seq = [
+        (0.10, 0.90, om[2] + 5, 0.6),
+        (0.95, 1.60, om[2] + 9, 0.5),
+        (1.70, 2.30, om[1] + 7, 0.4),
+        (2.40, 3.00, om[1] + 9, 0.6),
+    ]
+    kw = dict(
+        position=3,
+        vibrato_notes=[(0.1, 6.0, 25.0, 0.1, 0.9), (0.95, 5.5, 18.0, 0.1), (1.7, 6.4, 30.0, 0.05)],
+        tratto=[(2.4, 3.0)],
+        strokes=[(0.1, 1.6), (1.7, 2.3), (2.4, 3.0)],
+    )
+    return _notes(seq), 3.4, kw, None
+
+
+def crossings(name):
+    om = _open(name)
+    seq = [(0.1 + 0.125 * k, 0.1 + 0.125 * (k + 1) + 0.005, m, 0.6)
+           for k, m in enumerate([om[3], om[2] + 2, om[1] + 4] * 4)]  # fmt: skip
+    seq.append((1.8, 2.2, om[0], 0.5))
+    seq.append((2.3, 2.7, om[2], 0.5))
+    seq.append((2.8, 3.2, om[1] + 2, 0.5))
+    kw = dict(strokes=[(0.1, 0.6), (0.6, 1.1), (1.1, 1.6), (1.8, 2.2), (2.3, 2.7), (2.8, 3.2)])
+    return _notes(seq), 3.6, kw, None
+
+
+def extension(name):
+    om = _open(name)
+    seq = [(0.1, 0.6, om[0] - 4, 0.6), (0.7, 1.2, om[0] - 2, 0.6), (1.3, 1.8, om[0], 0.6),
+           (1.9, 2.4, om[0] + 3, 0.6), (2.5, 3.0, om[0] - 1, 0.6)]  # fmt: skip
+    return _notes(seq), 3.4, {}, None
+
+
+PHRASES = {
+    "legato": legato,
+    "articulations": articulations,
+    "chords": chords,
+    "plucked": plucked,
+    "harmonics": harmonics,
+    "trills": trills,
+    "vibrato": vibrato,
+    "crossings": crossings,
+}
+
+
+def python_take(name, ev, sec, dynamic=None, **kw):
+    """Python's route: ``<instrument>.perform_plan`` (the violin: ``violin.perform``'s call)."""
+    m = ps.instrument_module(name)
+    if dynamic is not None:
+        kw["dynamic"] = dynamic
+    if name == "violin":
+        kw.setdefault("tensions_n", tuple(m.tensions_n()))
+        kw.setdefault("pad_k_n_m", m.PLUCK.k_n_m)
+        kw.setdefault("natural", True)
+        kw.setdefault("vibrato", True)
+        return player.perform(ev, sec, (m.LENGTH_M,) * 4, **kw)
+    saved, m.PLAYER = m.PLAYER, "python"
+    try:
+        return m.perform_plan(ev, sec, **kw)
+    finally:
+        m.PLAYER = saved
+
+
+def assert_same(a, b, plan_a, plan_b) -> None:
+    for f in FIELDS:
+        x, y = getattr(a, f), getattr(b, f)
+        assert (x is None) == (y is None), f"{f}: {type(x)} vs {type(y)}"
+        if x is None:
+            continue
+        x, y = np.asarray(x), np.asarray(y)
+        assert x.shape == y.shape, f"{f}: {x.shape} vs {y.shape}"
+        same = x == y
+        if x.dtype.kind == "f":
+            same |= np.isnan(x) & np.isnan(y)
+        if not same.all():
+            i = np.flatnonzero(~same.reshape(-1))[0]
+            raise AssertionError(
+                f"{f}: {(~same).sum()} differ, first {np.unravel_index(i, x.shape)}: "
+                f"{x.reshape(-1)[i]!r} vs {y.reshape(-1)[i]!r}"
+            )
+    assert list(a.strikes or []) == list(b.strikes or [])
+    assert [tuple(q) for q in plan_a.notes] == [tuple(q) for q in plan_b.notes]
+    assert [(t, list(ps_)) for t, ps_ in plan_a.chords] == plan_b.chords
+    assert dict(plan_a.slides) == plan_b.slides
+
+
+def run(name, phrase, seed=1, **extra):
+    ev, sec, kw, dyn = PHRASES[phrase](name) if isinstance(phrase, str) else phrase(name)
+    kw = {**kw, **extra, "seed": seed}
+    a, pa = python_take(name, ev, sec, dynamic=dyn, **kw)
+    b, pb = ps.perform(name, ev, sec, dynamic=dyn, **kw)
+    assert_same(a, b, pa, pb)
+    return b, pb
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+@pytest.mark.parametrize("phrase", sorted(PHRASES))
+def test_phrase_bit_for_bit(name, phrase):
+    run(name, phrase, seed=1)
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_seeds_and_switches(name):
+    """Other seeds, the ideal player (no timing draws), the bare player and a caller's force."""
+    run(name, "legato", seed=5)
+    run(name, "plucked", seed=9)
+    run(name, "legato", seed=2, ideal=True, natural=False, vibrato=False)
+    run(name, "chords", seed=3, force_scale=(1.3, 1.1, 1.0, 0.9))
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_release_studies(name, monkeypatch):
+    """The bow released while it moves (``RELEASE_*``), the hand's damping, the détaché's
+    release, the left hand on the open strings (``DAMP_OPEN``), the bite attack, the slurred
+    crossing's force and speed, the portato's attack, the louré's slowing and the turn from rest."""
+    monkeypatch.setattr(player, "RELEASE_S", 0.06)
+    monkeypatch.setattr(player, "RELEASE_SPEED", 0.8)
+    monkeypatch.setattr(player, "DETACHE_SHARE", 0.7)
+    monkeypatch.setattr(player, "RELEASE_DAMP", "hand")
+    run(name, "articulations", seed=4)
+    run(name, "crossings", seed=4)
+    monkeypatch.setattr(player, "RELEASE_DAMP", "finger")
+    monkeypatch.setattr(player, "RELEASE_DAMP_S", 0.05)
+    run(name, "legato", seed=4)
+    monkeypatch.setattr(player, "RELEASE_S", None)
+    monkeypatch.setattr(player, "DAMP_OPEN", 0.3)
+    monkeypatch.setattr(player, "ATTACK", "bite")
+    monkeypatch.setattr(player, "BITE", 1.4)
+    monkeypatch.setattr(player, "PORTATO_ATTACK", True)
+    monkeypatch.setattr(player, "LOURE_LAST_SLOWS", True)
+    monkeypatch.setattr(player, "REST_TURN_ATTACK", True)
+    monkeypatch.setattr(player, "CROSS_FORCE", 1.2)
+    run(name, "crossings", seed=6)
+    run(name, "chords", seed=6)
+    run(name, "articulations", seed=6)
+
+
+def test_bass_extension():
+    """The C extension's notes (the gate and keys as finger columns, ``bass.gate``)."""
+    ctl, plan = run("bass", extension)
+    assert any(q.offset < 0 for _t, _m, q, _l in plan.notes)
+    assert ctl.finger_string.shape[1] > player.N_FINGERS + 1
+
+
+def test_refuses_what_it_does_not_play():
+    ev = _notes([(0.1, 0.5, 69, 0.6)])
+    with pytest.raises(ps.Unplayable, match="spiccato"):
+        ps.perform("violin", ev, 0.8, articulations=[(0.1, 0.5, "spiccato")])
+    with pytest.raises(ps.Unplayable, match="tremolo"):
+        ps.perform("violin", ev, 0.8, tremolo=[(0.1, 0.5, None)])
+
+
+def test_ported_sources_are_current():
+    """``player.py`` and the wrappers are the Python the Rust player ports: after a change, bring
+    the Rust level, pass this file's tests and set ``player_spec.PORTED_SHA256`` to this."""
+    assert ps.ported_sources() == ps.PORTED_SHA256
+
+
+def _public(name, ev, sec, **kw):
+    """The instrument's own ``perform`` route: (Controls, Plan; the violin's an empty one)."""
+    m = ps.instrument_module(name)
+    if name == "violin":
+        return m.perform(ev, sec, **kw), player.Plan([], [])
+    return m.perform_plan(ev, sec, **kw)
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_instruments_play_rust(name, monkeypatch):
+    """``<instrument>.PLAYER`` "rust" takes the Rust route, the same take as "python"."""
+    ev, sec, kw, dyn = PHRASES["legato"](name)
+    calls = []
+    real = ps.perform
+    monkeypatch.setattr(ps, "perform", lambda *a, **k: calls.append(1) or real(*a, **k))
+    m = ps.instrument_module(name)
+    monkeypatch.setattr(m, "PLAYER", "rust")
+    b, pb = _public(name, ev, sec, seed=3, dynamic=dyn, **kw)
+    assert calls == [1]
+    monkeypatch.setattr(m, "PLAYER", "python")
+    a, pa = _public(name, ev, sec, seed=3, dynamic=dyn, **kw)
+    assert_same(a, b, pa, pb)
+
+
+def test_falls_back_to_python(monkeypatch):
+    """A spiccato (SR7) and a patched player function play in Python."""
+    ev = _notes([(0.1, 0.3, 50, 0.6), (0.3, 0.5, 52, 0.6)])
+    kw = {"articulations": [(0.1, 0.5, "spiccato")], "seed": 2}
+    assert ps.take("cello", ev, 0.8, **kw) is None
+    name = next(k for k in ps._FUNCTIONS if k not in ps._OWN)
+    monkeypatch.setattr(player, name, lambda *a, **k: None)
+    monkeypatch.setattr(ps, "_warned", set())
+    with pytest.warns(UserWarning, match=f"player.{name} is patched"):
+        assert ps.take("cello", ev, 0.8, seed=2) is None
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_frozen_profile_is_the_live_one(name):
+    """``config/strings/<instrument>/player.json`` (``--freeze``) is today's modules' profile."""
+    path = ps.frozen_path(name)
+    assert path.exists(), f"freeze it: python -m tutti.strings.player_spec --freeze {name}"
+    assert json.loads(path.read_text(encoding="utf-8")) == json.loads(json.dumps(ps.build(name)))

@@ -13,6 +13,7 @@ use tutti_strings::body::Body as StepBody;
 use tutti_strings::engine as bowed;
 use tutti_strings::grid as string_grid;
 use tutti_strings::modal;
+use tutti_strings::random;
 use tutti_strings::spec as instrument;
 
 /// The bowed engine's controls from the binding's arrays of the same names.
@@ -633,6 +634,145 @@ fn strings_body_step<'py>(py: Python<'py>, spec: &str, k: f64) -> PyResult<Bound
         .into_any())
 }
 
+/// The generator `np.random.default_rng(ints)` ported to Rust (`tutti_strings::random`), or the
+/// player's `player.rng(ints[0], name)` when `name` is given. For the agreement tests.
+fn rng_of(ints: &[u64], name: Option<&str>) -> PyResult<random::Generator> {
+    match name {
+        Some(n) => match ints {
+            [seed] => Ok(random::player_rng(*seed, n)),
+            _ => Err(invalid("strings_rng: a name takes one seed")),
+        },
+        None => Ok(random::Generator::default_rng(ints)),
+    }
+}
+
+/// `SeedSequence(ints)`'s pool and PCG64's (state, inc) as four u64 words each (high, low)
+/// after seeding, from the Rust port. For the agreement tests.
+#[pyfunction]
+fn strings_rng_seed(ints: Vec<u64>) -> (Vec<u32>, Vec<u64>, [u64; 4]) {
+    let ss = random::SeedSequence::from_ints(&ints);
+    let g = random::Pcg64::from_seed_sequence(&ss);
+    let words = ss.generate_state_u64(4);
+    let s = [
+        (g.state >> 64) as u64,
+        g.state as u64,
+        (g.inc >> 64) as u64,
+        g.inc as u64,
+    ];
+    (ss.pool.to_vec(), words, s)
+}
+
+/// `n` raw u64s of the generator (`bit_generator.random_raw(n)`). For the agreement tests.
+#[pyfunction]
+#[pyo3(signature = (ints, n, name=None))]
+fn strings_rng_u64<'py>(
+    py: Python<'py>,
+    ints: Vec<u64>,
+    n: usize,
+    name: Option<&str>,
+) -> PyResult<Bound<'py, numpy::PyArray1<u64>>> {
+    let mut g = rng_of(&ints, name)?;
+    Ok((0..n)
+        .map(|_| g.bitgen.next_u64())
+        .collect::<Vec<_>>()
+        .into_pyarray(py))
+}
+
+/// Draws from one generator in order, concatenated: `ops` a list of (kind, n, low, high), kind
+/// "double" (`random()`), "normal" (`standard_normal(n)`) or "uniform" (`uniform(low, high, n)`).
+/// For the agreement tests.
+#[pyfunction]
+#[pyo3(signature = (ints, ops, name=None))]
+fn strings_rng_draws<'py>(
+    py: Python<'py>,
+    ints: Vec<u64>,
+    ops: Vec<(String, usize, f64, f64)>,
+    name: Option<&str>,
+) -> PyResult<Bound<'py, numpy::PyArray1<f64>>> {
+    let mut g = rng_of(&ints, name)?;
+    let mut out = Vec::new();
+    for (kind, n, low, high) in ops {
+        match kind.as_str() {
+            "double" => out.extend((0..n).map(|_| g.bitgen.next_double())),
+            "normal" => out.extend(g.standard_normals(n)),
+            "uniform" => out.extend(g.uniforms(low, high, n).map_err(invalid)?),
+            k => return Err(invalid(format!("strings_rng_draws: no kind {k:?}"))),
+        }
+    }
+    Ok(out.into_pyarray(py))
+}
+
+/// Columns (each n long) as one row-major (n, k) buffer.
+fn rows(cols: &[Vec<f64>], n: usize) -> Vec<f64> {
+    let k = cols.len();
+    let mut out = vec![0.0; n * k];
+    for (j, c) in cols.iter().enumerate() {
+        for (i, v) in c.iter().enumerate() {
+            out[i * k + j] = *v;
+        }
+    }
+    out
+}
+
+/// The player (`<instrument>.perform_plan`, or `player.perform` with the request's `wrapper`
+/// false) from the instrument's resolved player profile (`tutti.strings.player_spec`) and a take's
+/// request, both JSON; `dynamic` a velocity per sample. Returns a dict: `n`; the controls as flat
+/// row-major buffers (`bow_force_n` (n, 4); `finger_*`, `pluck_*` (n, k) with k in `fingers` /
+/// `plucks`; `rosin` (n, `rosin_points`)), None where Python's is None; `strikes`; `plan` (JSON).
+#[pyfunction]
+#[pyo3(signature = (profile_json, request_json, dynamic=None))]
+fn strings_perform<'py>(
+    py: Python<'py>,
+    profile_json: &str,
+    request_json: &str,
+    dynamic: Option<PyReadonlyArray1<'py, f64>>,
+) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+    use tutti_strings::player::perform::{Request, perform};
+    use tutti_strings::player::profile::PlayerProfile;
+    let p: PlayerProfile = serde_json::from_str(profile_json).map_err(invalid)?;
+    let r: Request = serde_json::from_str(request_json).map_err(invalid)?;
+    let d: Option<Vec<f64>> = dynamic
+        .map(|a| a.as_slice().map(|s| s.to_vec()))
+        .transpose()?;
+    let o = py
+        .detach(|| perform(&p, &r, d.as_deref()))
+        .map_err(invalid)?;
+    let n = o.n;
+    let out = pyo3::types::PyDict::new(py);
+    out.set_item("n", n)?;
+    out.set_item("bow_v_m_s", o.bow_v_m_s.into_pyarray(py))?;
+    out.set_item("bow_force_n", o.bow_force_n.into_pyarray(py))?;
+    out.set_item("bow_x_m", o.bow_x_m.into_pyarray(py))?;
+    out.set_item("fingers", o.finger_string.len())?;
+    out.set_item("finger_string", rows(&o.finger_string, n).into_pyarray(py))?;
+    out.set_item("finger_x_m", rows(&o.finger_x_m, n).into_pyarray(py))?;
+    out.set_item("finger_press", rows(&o.finger_press, n).into_pyarray(py))?;
+    out.set_item("noise", o.noise.into_pyarray(py))?;
+    out.set_item("rosin_points", p.constants.rosin_points)?;
+    match o.rosin {
+        Some(r) => out.set_item("rosin", r.into_pyarray(py))?,
+        None => out.set_item("rosin", py.None())?,
+    }
+    match &o.pluck {
+        Some(k) => {
+            out.set_item("plucks", k.string.len())?;
+            out.set_item("pluck_string", rows(&k.string, n).into_pyarray(py))?;
+            out.set_item("pluck_x_m", rows(&k.x_m, n).into_pyarray(py))?;
+            out.set_item("pluck_y_m", rows(&k.y_m, n).into_pyarray(py))?;
+            out.set_item("pluck_press", rows(&k.press, n).into_pyarray(py))?;
+            out.set_item("pluck_release_n", rows(&k.release_n, n).into_pyarray(py))?;
+            match &k.angle {
+                Some(a) => out.set_item("pluck_angle", rows(a, n).into_pyarray(py))?,
+                None => out.set_item("pluck_angle", py.None())?,
+            }
+        }
+        None => out.set_item("plucks", py.None())?,
+    }
+    out.set_item("strikes", o.strikes)?;
+    out.set_item("plan", serde_json::to_string(&o.plan).map_err(invalid)?)?;
+    Ok(out)
+}
+
 #[pymodule]
 fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
@@ -650,5 +790,9 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(strings_grid, m)?)?;
     m.add_function(wrap_pyfunction!(strings_body_state_space, m)?)?;
     m.add_function(wrap_pyfunction!(strings_body_step, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_rng_seed, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_rng_u64, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_rng_draws, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_perform, m)?)?;
     Ok(())
 }

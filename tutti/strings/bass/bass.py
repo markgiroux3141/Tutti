@@ -435,6 +435,8 @@ PLUCK = en.Pluck(k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.016, 
 # The engine, as ``cello.ENGINE``: "rust" (the take built in Rust from the bass's spec as it stands,
 # ``tutti.strings.spec.play``), "rust-direct" (``engine_rust``) or "python" (the reference).
 ENGINE = "rust"
+# The player, as ``violin.PLAYER``: "rust" or "python" (the reference).
+PLAYER = "rust"
 
 # The user's bowed-tone picks (docs/fable/BASS_TONE_FABLE.md rounds 3-11; ``ode11_7``, "we should
 # adopt it"), the bass's defaults since 2026-12-10 (scripts/strings/bass_picks_proof.py: the
@@ -943,6 +945,14 @@ def perform(events: list[Event], seconds: float, seed: int = 1, natural: bool = 
 
 
 def perform_plan(events, seconds, seed=1, natural=True, vibrato=True, **kw):
+    if PLAYER == "rust":
+        from tutti.strings import player_spec
+
+        out = player_spec.take(
+            "bass", events, seconds, seed=seed, natural=natural, vibrato=vibrato, **kw
+        )
+        if out is not None:
+            return out
     kw.setdefault("tensions_n", tuple(tensions_n()))
     kw.setdefault("pad_k_n_m", PLUCK.k_n_m)
     by_dynamic = "force_scale" not in kw

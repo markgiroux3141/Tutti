@@ -173,8 +173,63 @@ viola on Rust).
       `violin_anchor.py`'s ladder (only with `VIOLIN_REUSE=1`).
     - `viola_tuning.py` (re-tune after any change to the bow) was fitted on Python; Rust agrees to
       rounding, so the tuning holds.
-- SR6-SR8: not started. SR6's random draws: numpy's PCG64 ported exactly (decision 2, taken by the
-  user 2026-12-11). Open (the user's): SR8's home.
+- **SR6 (the player in Rust, part 1): started 2026-12-11.**
+  - **numpy's generator, exactly (decision 2): done.** `random.rs`: `SeedSequence` from a list of
+    ints (`_coerce_to_uint32_array`, `mix_entropy`, `generate_state`), `Pcg64` (the 128-bit LCG,
+    XSL-RR, `uint64_to_double`), `Generator::standard_normal` (numpy's ziggurat; `ziggurat.rs` holds
+    numpy v2.5.4's `ki` / `wi` / `fi` tables, copied literal for literal from
+    `ziggurat_constants.h`), `uniform` (`low + (high - low) * u`, numpy's refusals), zlib's `crc32`,
+    `player_rng(seed, name)`; each followed from numpy v2.5.4's source. Exposed for the tests as
+    `strings_rng_seed` / `strings_rng_u64` / `strings_rng_draws`.
+    `tests/strings/test_strings_rust_random.py` (158 tests, ~7 s): over 53 entropy lists (the
+    player's ten stream names x 4 seeds, 13 single seeds to 2^64 - 1, lists from empty to 10 ints)
+    the pool, the state words and PCG64's seeded state; 2 000 raw u64s, 1 000 doubles, 20 001
+    normals each; 4 M normals over 40 streams (every layer, the wedges, > 500 tail draws); the
+    player's streams drawn as the player interleaves them (uniforms, scalar and array normals,
+    doubles); all bit for bit, first run. Checked on the way: numpy's float64 `sin`, `cos`, `exp`,
+    `log`, `log2`, `tan` here are the C runtime's bit for bit (1.7 M values; numpy dispatches AVX2
+    on this CPU; on an AVX-512 machine its own SIMD `exp` / `log` would differ from libm).
+  - **The player's slicing, scope and profile: taken by the user 2026-12-11** (decisions 4-6;
+    "SR6's slicing" below).
+  - **The player in Rust: done 2026-12-11, bit for bit.** `crates/tutti-strings/src/player/`:
+    `profile` (the resolved profile as data), `npy` (numpy's `interp`, pairwise mean / std,
+    `linspace`, `clip`, Python's `round`, C's `pow`), `track`, `hand`, `dynamics`, `noise` (the
+    tremor, rosin, wander, both vibratos), `perform` (`mod`: the request, the event loop, the
+    assembly; `left`, `bow`, `pluck`; `after`: `damp_open`, `_force_by_dynamic`, the bass's `gate`).
+    `perform(profile, request, dynamic)` is `<instrument>.perform_plan` (the request's `wrapper`
+    false: `player.perform` alone). Refused (SR7): spiccato, ricochet, a bowed tremolo (a pizzicato
+    tremolo plays), the stick's and hair's noise. Python: `tutti/strings/player_spec.py` builds an
+    instrument's profile live from the modules (`player.py`'s constants under its `playing()`, each
+    key's source `player.KEY` or `<module>.PROFILE`; the hand's table, the bow's knee and the stop's
+    lean as numbers, checked to be the functions `PROFILE` installs; the strings as the player reads
+    them; the wrapper's after-steps; the noises' `butter` SOS), so a study's patch plays as in
+    Python; `--freeze <instrument>|all` writes `config/strings/<instrument>/player.json` (BLAS
+    pinned: the cello's and bass's tensions come from a solve whose last bits move with the thread
+    count, a property of the Python instruments, found here). `player_spec.perform(instrument,
+    events, seconds, **kw)` returns `(Controls, Plan)` through the binding `strings_perform`.
+    `tests/strings/test_strings_rust_player.py` (46 tests then, ~2 min): eight phrases per instrument
+    (legato and crossings under a swell with hooks, every articulation and `sul_`, portato, double
+    and triple stops, pizzicato with its tremolo and glissando, left-hand pizzicato, battuto, snap,
+    natural / artificial harmonics and the harmonic glissando, trills (upper too), a planned
+    fingering with a slide and a glissando, per-note vibrato, position, tratto), other seeds, the
+    ideal player, a caller's force; the release studies (`RELEASE_*`, the hand's and the finger's
+    damping, détaché), `DAMP_OPEN`, the bite attack, the crossing's force, portato / louré / the turn
+    from rest; the bass's extension; the refusals; frozen = live. Every control, the strikes and the
+    plan equal to Python's sample for sample. The one difference met on the way: LLVM rewrites
+    `2.0f64.powf(y)` as `exp2(y)`, one ulp off C's `pow` at a tritone's stop; powers go through
+    `npy::cpow` (an opaque base).
+  - **The instruments play the Rust player: the user's call, 2026-12-11.** `<instrument>.PLAYER`
+    "rust" (each module's, as `ENGINE`; "python" the reference): `violin.perform` and the others'
+    `perform_plan` go through `player_spec.take`, which plays in Python (returns None) what the
+    Rust player doesn't play yet (its refusals, `player_spec.Unplayable`), a study's patched
+    `player` function (warned), and any change to the Python it ports: `PORTED_SHA256` over
+    `player.py` and the wrappers' sources (`perform_plan`, `playing`, `_force_by_dynamic`,
+    `_bow_length`, `_stop_force`, the cello's `_stop_lean`, the bass's `gate` and `place`; warned).
+    After editing those: bring the Rust level, pass the player's tests, set the hash
+    (`test_ported_sources_are_current` prints it). The takes are the same sample for sample, so no
+    render moves; caches keyed on the instruments' modules' bytes miss once. The tests (52, ~1
+    min): the four instruments' own routes on "rust" equal "python", the fallbacks.
+- SR7-SR8: not started. Open (the user's): SR8's home.
 
 The tone studies' caches (`scripts/strings/cello_tone.py`, `bass_tone.py`) hash the engines' sources,
 so they re-render once after this branch, as after any Rust change.
@@ -281,13 +336,48 @@ SR8).
   it. Check: the built model's run against `<instrument>.simulate` on the same controls.
 - **SR5. Every instrument on Rust.** `ENGINE = "rust"` for violin and viola too (agreement tests per
   instrument), the Python bridge reading the frozen spec.
-- **SR6. The player in Rust, part 1**: the plan (fingering, string choice, bow plan), the bow's
+- **SR6. The player in Rust, part 1** (done, see Status; its scope as decision 5 took it): the plan (fingering, string choice, bow plan), the bow's
   strokes and dynamics into Controls, `PlayerProfile` as data. Checked against `player.perform`'s
   Controls on test phrases (to rounding; the rng streams go through one seeded generator per item,
   ported exactly or the random draws passed in from Python first).
 - **SR7. The player, part 2**: articulations, vibrato and timing rules, the score reader.
 - **SR8. A Rust-only render**: score -> Controls -> engine -> 48 kHz WAV, no Python, for each of the
   four. The ear checks one phrase per instrument against today's renders.
+
+## SR6's slicing (proposed and taken 2026-12-11)
+
+Measured on `player.py` (2 695 lines; an AST pass): 185 module constants (151 scalars, 18 tables,
+8 switches that may be None, 5 strings), 42 top-level functions, and `perform`, one function of
+1 176 lines with 27 closures sharing ~40 locals (134 constants read). The instruments override 65
+keys between them (cello 45, viola 47, bass 62) plus three of the violin module's functions the
+player calls (`tensions_n`, `force_scale`, `stop_correction_m`). The overridden functions reduce
+to data: `finger_of` is a table on offset - base for all three hands; `place` differs by the
+unison played open (a fifth, a fourth) and the bass's extension; `_bow_length` and `STOP_FORCE` are
+the cellist's knee (`BOW_KNEE_M`) and lean ramp with their numbers. After `perform` the cello,
+viola and bass lean the force by dynamic (`_force_by_dynamic`) and the bass writes its extension's
+keys (`gate`). Time: `violin.perform` 1.9 s, `cello.perform_plan` 2.5 s for 7.9 s of music
+(loaded machine); the engine takes 13-16x real time, so the player is ~2 % of a take.
+
+Rust modules (`crates/tutti-strings/src/player/`), with the Python each replaces:
+
+| module | Python (lines) | draws |
+|---|---|---|
+| `profile` + `config/strings/<i>/player.json` | the constants block (~470), PROFILE / VIOLIN_PROFILE, the overrides as data | none |
+| `npy` | `np.interp`, mean / var (pairwise), cumsum, linspace, sosfilt (SR4's), C's `pow`, Python's `round` | none |
+| `hand` | `Place`, `finger_of`, `place`, `chord_places`, `choose`, trills, harmonics, `touch_press` (145) | none |
+| `dynamics` | `dynamics`, `_dynamic_ratios`, `attack_accel`, `pizz_force`, `_bow_length`, `STOP_FORCE`, `sounding_end` (84) | none |
+| `track` | `_Track` (30) | none |
+| `perform::left` | `x_of`, timing, lift, put, slides, `left_hand`, `chord_hand`, `harmonic_hand`, `new_note`, `_hand_vibrato`, `trill` (331) | "violin fingers" (4 uniforms, 2 normals a move), "violin intonation" (1 a note) |
+| `perform::bow` | `articulation_at`, `stroke_at`, `bow_to`, `release`, `damp_released`, `crossing`, `start`, `attack_force`, `bow_change` (210) | none |
+| `perform::pluck` | `pluck`, `damp` (76) | none |
+| `perform` | the request, `Plan`, set-up (80), the event loop (213), the assembly into Controls (135) | "violin bow" (n normals) |
+| `perform::after` | `damp_open` (59), `_force_by_dynamic`, the bass's `gate` | none |
+| `noise` | `rosin_noise`, `_wander`, `_vibrato` (stick / hair noise off: refused) (105) | "{name} {m}" per point, "violin bow speed / force / place", "violin vibrato", "violin vibrato cycles" |
+
+Later (SR7): spiccato and ricochet (306), bowed tremolo (50), and the plans read from a score:
+`fingering.py` (455, a Viterbi), `bowing.py` (161), `vibrato_rules`' plan (~250 of 512),
+`timing_rules`' apply (~200 of 441; its random part is numpy's `irfft`, a pocketfft port or a
+decision), `score.py` (387).
 
 ## Decisions (the user's; recommended defaults first)
 
@@ -299,3 +389,15 @@ SR8).
    Python player re-seeded from it to compare). Recommended: exact first, while the two coexist.
 3. **Where the Rust-only render lives** (SR8): a `tutti-strings` binary / library call here, or the
    native app (NATIVE_APP_PLAN.md).
+4. **SR6's slicing** (taken by the user 2026-12-11: as proposed, "SR6's slicing" above).
+5. **SR6's scope** (taken by the user 2026-12-11: `perform` whole). Recommended: `perform` whole (its event loop's own articulations:
+   pizzicato, battuto, snap, harmonics, chords, trills, staccato / martelé, slides, gliss, which
+   live inside its closures) plus vibrato and the noises, so SR6 plays the instruments' default
+   `perform` (natural, vibrato) bit for bit; SR7 the separate stroke generators and the plans from a
+   score. Alternative: the plan's literal split (no articulations or vibrato in SR6; checked with
+   `vibrato=False`, the loop's articulation branches written twice).
+6. **PlayerProfile as data** (taken by the user 2026-12-11: one resolved file per instrument). Recommended: one resolved `player.json` per instrument (the
+   violinist's defaults with the instrument's overrides applied, each key's `source` the Python
+   symbol, marked default or override), built live from the modules for Python's route (a study's
+   patched constants play, as `spec.play`) and frozen by `--freeze` for SR8. Alternative: the
+   violinist's file plus per-instrument override files.

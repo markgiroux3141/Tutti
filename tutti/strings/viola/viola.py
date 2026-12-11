@@ -352,6 +352,8 @@ PLUCK = en.Pluck(
 # (``engine_rust``) or "python" (the reference). The user's call, 2026-12-10
 # (docs/strings/STRINGS_RUST_PLAN.md SR5); "python" before.
 ENGINE = "rust"
+# The player, as ``violin.PLAYER``: "rust" or "python" (the reference).
+PLAYER = "rust"
 
 
 def bow_model(kind: str = BOW, speed_m_s: float | None = None) -> en.BowModel | None:
@@ -885,6 +887,14 @@ def perform(events: list[Event], seconds: float, seed: int = 1, natural: bool = 
 
 
 def perform_plan(events, seconds, seed=1, natural=True, vibrato=True, **kw):
+    if PLAYER == "rust":
+        from tutti.strings import player_spec
+
+        out = player_spec.take(
+            "viola", events, seconds, seed=seed, natural=natural, vibrato=vibrato, **kw
+        )
+        if out is not None:
+            return out
     kw.setdefault("tensions_n", tuple(tensions_n()))
     kw.setdefault("pad_k_n_m", PLUCK.k_n_m)
     by_dynamic = "force_scale" not in kw

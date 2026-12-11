@@ -488,6 +488,11 @@ def body(
 # tests/strings/test_bowed_rust.py). The user's call, 2026-12-10 (docs/strings/STRINGS_RUST_PLAN.md
 # SR5); the reference before.
 ENGINE = "rust"
+# The player (``perform``), each instrument's own as ``ENGINE``: "rust" (``player_spec.take``, bit
+# for bit with Python's, tests/strings/test_strings_rust_player.py; what it doesn't play yet, a
+# study's patched player function and any change to the Python it ports play in Python) or "python"
+# (the reference). The user's call, 2026-12-11 (docs/strings/STRINGS_RUST_PLAN.md SR6).
+PLAYER = "rust"
 
 
 def simulate(
@@ -549,7 +554,15 @@ def perform(
     **kw,
 ) -> en.Controls:
     """The instrument as played: with a human's variation and vibrato by default
-    (``player.perform``'s studies default to neither)."""
+    (``player.perform``'s studies default to neither). ``PLAYER`` plays it."""
+    if PLAYER == "rust":
+        from tutti.strings import player_spec
+
+        out = player_spec.take(
+            "violin", events, seconds, seed=seed, natural=natural, vibrato=vibrato, **kw
+        )
+        if out is not None:
+            return out[0]
     kw.setdefault("tensions_n", tuple(tensions_n()))
     kw.setdefault("pad_k_n_m", PLUCK.k_n_m)
     ctl, _ = player.perform(

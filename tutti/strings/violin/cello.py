@@ -714,6 +714,8 @@ def bowing_speed(ctl: en.Controls) -> float:
 # rounding, tests/strings/test_bowed_rust.py). The cello's (the user's call, 2026-12-07: the body
 # search's hundreds of renders; the spec's route 2026-12-10, docs/strings/STRINGS_RUST_PLAN.md SR5).
 ENGINE = "rust"
+# The player, as ``violin.PLAYER``: "rust" or "python" (the reference).
+PLAYER = "rust"
 
 # The mute (docs/strings/CELLO_PLAN.md "The mute"): the violin's model (a mass on a compliant clip,
 # ``body.with_mute``), fitted through this body to the Philharmonia cellist's con sordino notes re his
@@ -1169,7 +1171,15 @@ def perform(
 
 
 def perform_plan(events, seconds, seed=1, natural=True, vibrato=True, **kw):
-    """``perform`` with the player's ``Plan`` (where each note was played)."""
+    """``perform`` with the player's ``Plan`` (where each note was played). ``PLAYER`` plays it."""
+    if PLAYER == "rust":
+        from tutti.strings import player_spec
+
+        out = player_spec.take(
+            "cello", events, seconds, seed=seed, natural=natural, vibrato=vibrato, **kw
+        )
+        if out is not None:
+            return out
     kw.setdefault("tensions_n", tuple(tensions_n()))
     kw.setdefault("pad_k_n_m", PLUCK.k_n_m)
     # the per-string force: the player's "z0" renormalized to the A, here from the cello's strings,
