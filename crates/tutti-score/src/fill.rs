@@ -185,7 +185,18 @@ pub struct Interpreted {
     /// the tempo, quarters a minute, from each mark on
     pub tempo: Vec<Point>,
     pub whole_part: BTreeMap<String, Resolved>,
+    /// the phrases marked (`B@0 phrase=LAST`: `Piece.phrases`), by printed bar, in bar order
+    #[serde(default)]
+    pub phrases: Vec<Phrase>,
     pub findings: Vec<Finding>,
+}
+
+/// A phrase from its first bar to its last (both printed numbers, as `INote.bar`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Phrase {
+    pub first: i64,
+    pub last: i64,
+    pub from: Provenance,
 }
 
 const MAJOR: [i32; 7] = [0, 2, 4, 5, 7, 9, 11];
@@ -405,6 +416,29 @@ pub fn fill(
             }
         }
     }
+    let mut phrases = vec![];
+    for a in &mv.at_edits {
+        for f in a.fields.iter().filter(|f| f.attr.key == "phrase") {
+            match f.attr.value.as_deref().and_then(vocab::number) {
+                Some(v) if v.fract() == 0.0 && v as i64 >= a.bar => phrases.push(Phrase {
+                    first: a.bar,
+                    last: v as i64,
+                    from: Provenance::Edit {
+                        origin: f.origin.clone(),
+                    },
+                }),
+                _ => warn(
+                    "warning",
+                    None,
+                    format!(
+                        "bar {}: phrase= wants its last bar, from this one on",
+                        a.bar
+                    ),
+                ),
+            }
+        }
+    }
+    phrases.sort_by_key(|p| (p.first, p.last));
     if let Some(r) = whole.get("tempo_bpm")
         && let Some(v) = r.value.as_f64()
     {
@@ -808,6 +842,7 @@ pub fn fill(
         levels,
         tempo,
         whole_part: whole,
+        phrases,
         findings,
     })
 }

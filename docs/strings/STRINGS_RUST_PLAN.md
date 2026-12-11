@@ -266,7 +266,7 @@ viola on Rust).
     - plan and tell: every planned field and its reason in the take's JSON.
 
     Checked bit for bit against Python on the flags Pieces (now readable as scores), as SR6 was.
-  - **Fingering and bowing: done 2026-12-11 (uncommitted), bit for bit.** A new crate,
+  - **Fingering and bowing: done 2026-12-11 (f406e84), bit for bit.** A new crate,
     `crates/tutti-plan`, out of `tutti_engines` like the score crate (no engine-hash cache moves),
     reached from Python by its command line (`tutti.score.plan`).
     - `fingering`: `fingering.py` whole (the candidates, both cost forms: the Viterbi's vectorized
@@ -290,10 +290,14 @@ viola on Rust).
     - **A Python fault found:** `fingering.py` binds the violin's `finger_of` at import, so under
       `cello.playing()` it plans the cello with the violin's finger table (`bass.playing()` patches
       it; the viola's hand is the violin's). On the flags Pieces it places 617 of 630 cello notes
-      differently from the cello's own table. Rust uses each instrument's table; the agreement
-      test gives Python the same. Python is not changed (the user's call: it moves any cello take
-      planned with a fingering style or repaired for a `port` mark).
-    - `tests/strings/test_strings_rust_plan.py` (7 tests, ~4 min): every flags Piece scheduled
+      differently from the cello's own table. Rust uses each instrument's table. **Fixed in
+      Python (2026-12-11, uncommitted, the user's go-ahead):** `fingering.finger_of` reads
+      `player.finger_of` at the call, so each instrument's `playing()` table is the one used
+      (`bass.playing()`'s patch is now redundant, harmless). What it moves: of the takes on disk,
+      only `cello_articulations`' slides take (its repaired C3 and G3 go from finger 3 to 4, the
+      same strings, positions and slide onsets); no cache keys on `fingering.py`, and
+      `PORTED_SHA256` doesn't cover it. A test per instrument checks the table read.
+    - `tests/strings/test_strings_rust_plan.py` (7 tests at f406e84): every flags Piece scheduled
       and planned both ways on each instrument's hand, all equal first run: the divisions (the
       pieces' own limit, which cuts none, and a quarter of the bow: 5 cuts an instrument, the
       spans too), the strokes and directions, four
@@ -302,8 +306,29 @@ viola on Rust).
       below G3). Places compared: violin 5 110, viola 5 630, cello 3 150, bass 1 635. Then the
       service on the Danse arabe's violin I: planned fields with reasons, the style's "player"
       planning nothing, pins kept and a costly one told. Rust's own tests: pins, hooks, reasons.
-  - **Next: the vibrato planner, then timing** (`vibrato_rules`' plan, `timing_rules`' apply;
-    its random part to rounding, decision 7).
+  - **Vibrato: done 2026-12-11 (uncommitted), bit for bit.** `tutti-plan`'s `vibrato`:
+    `vibrato_rules`' planning half (the measurement half reads recordings and stays in Python):
+    - the styles from both rule files (the violin's and the cello's), the depth given or each
+      file's `default_depth`;
+    - `schedule_features` (phrases at the marked starts or at gaps of 0.25 s, the local note
+      rate), `plan` with each note's rule and factors, `stopped_open_notes` (the open pitches a
+      player stops to vibrate, held 0.8 s or slurred up from the string below: the table built
+      from the profile's open strings), `apply_marks` with `MOLTO` per instrument (the viola's as
+      `viola.py` registers it);
+    - in the service, run between the bowing (it reads the strokes) and the fingering (the stops
+      become the fingering's `only` on those notes): `vib_hz` and `vib_cents` planned per note,
+      the reason the rule's factors (a molto or non note tells the mark, then the unmarked
+      rule's reason); a stopped note's `string` is written only when no fingering is planned.
+    - The score crate's `Interpreted.phrases` (from `phrase` edits), the phrase starts the rules
+      read.
+    - Compared with Python on every flags Piece, as `violin_meditation.py` runs it (the plan, the
+      stops, the marked plan): 848 plans, 13 760 notes (violin 5 160 in three styles, viola 3 440,
+      cello 3 440, bass 1 720), 160 of them moved by a molto / non mark, 456 stops; all equal.
+    - The test file is 12 tests now (~35 s with the crates built, ~2.5 min building them): the
+      above, the table read per instrument, and the Danse arabe's violin I planned (every note
+      molto: "dolente, molto vibrato" in the lexicon; the depth scales the swings above the level).
+  - **Next: the timing planner** (`timing_rules`' apply; its random part to rounding,
+    decision 7).
 - SR8: not started. **A Rust-only render reading this format:** score text, then `tutti-score`
   (parse, unfold, fill), then the planners (SR7), then lowering to the player's `Request`, then
   Controls, the engine and a 48 kHz WAV, with no Python. Lowering maps the interpreted fields to
@@ -419,8 +444,9 @@ SR8).
   strokes and dynamics into Controls, `PlayerProfile` as data. Checked against `player.perform`'s
   Controls on test phrases (to rounding; the rng streams go through one seeded generator per item,
   ported exactly or the random draws passed in from Python first).
-- **SR7. The player, part 2**: articulations (done), then the planners (fingering and bowing
-  done, `crates/tutti-plan`; vibrato, timing next) as note-based services over the score format's interpreted notes, with pins
+- **SR7. The player, part 2**: articulations (done), then the planners (fingering, bowing and
+  vibrato done, `crates/tutti-plan`; timing next) as note-based services over the score format's
+  interpreted notes, with pins
   and reasons ([SCORE_FORMAT.md](../orchestration/SCORE_FORMAT.md) "Pins and planners").
 - **SR8. A Rust-only render reading the score format**: score text -> `tutti-score` (parse, fill)
   -> planners -> lowering to `Request` -> Controls -> engine -> 48 kHz WAV, no Python, for each of

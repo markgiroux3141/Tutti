@@ -3,19 +3,25 @@
 //! ```text
 //! tutti-plan part FILLED.json --profile PLAYER.json --fingering-styles F.json
 //!     [--style STYLE.json] [--fingering NAME|default|player] [--bowing plan|player]
+//!     [--vibrato NAME|player --vibrato-rules R.json[,R.json]] [--vibrato-depth D]
 //!     [--slides style|all|none] [--silent]
 //! tutti-plan batch < requests.json          the agreement tests' requests, one answer each
 //! ```
 //!
 //! `FILLED.json` is `tutti-score fill`'s output. The planners to run default to the style's
-//! `planners` setting ("player": nothing planned here, the player decides at render).
+//! `planners` setting ("player": nothing planned here, the player decides at render). The vibrato
+//! rules files are searched in order for the style's name (the violin's, then the cellists').
 //!
 //! A batch request is `{"op": ..., ...}`; each answer `{"ok": ...}` or `{"err": "..."}`:
 //! - `fingering`: `profile`, `styles`, `style` (null: the file's default), `mode`, `notes`,
 //!   `start` -> `{places, slides}` (`fingering.for_schedule`'s plan and slides);
 //! - `repair`: `profile`, `styles`, `style`, `notes`, `places`, `k` -> a pair of places or null;
 //! - `divide`: `profile`, `notes` (stroke notes), `need` -> `bowing.divide_slurs`';
-//! - `bowing`: `notes` -> `{strokes, of_note, dirs}` (`schedule_strokes`, then `plan`).
+//! - `bowing`: `notes` -> `{strokes, of_note, dirs}` (`schedule_strokes`, then `plan`);
+//! - `vibrato`: `profile`, `rules` (paths), `style`, `depth` (null: the file's), `notes`, `gaps`
+//!   (phrase starts or null), `marks` and `articulations` ((t0, t1, kind) each) -> `{plan, stops,
+//!   marked}` (`plan(schedule_features(...))`, `stopped_open_notes` less the non-vibrato notes,
+//!   `apply_marks` at the style's level).
 
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -23,7 +29,8 @@ use std::io::Read;
 use std::process::ExitCode;
 use tutti_plan::bowing::{self, SNote};
 use tutti_plan::fingering::{self, Note, Styles};
-use tutti_plan::service::{self, Options};
+use tutti_plan::service::{self, Options, VibratoChoice};
+use tutti_plan::vibrato;
 use tutti_score::fill::Interpreted;
 use tutti_strings::player::hand::Place;
 use tutti_strings::player::profile::PlayerProfile;
@@ -42,9 +49,21 @@ fn flag(args: &[String], name: &str) -> Option<String> {
 struct Loaded {
     profiles: BTreeMap<String, PlayerProfile>,
     styles: BTreeMap<String, Styles>,
+    vibrato: BTreeMap<Vec<String>, vibrato::Styles>,
 }
 
 impl Loaded {
+    fn vibrato(&mut self, paths: &[String]) -> Result<&vibrato::Styles, String> {
+        if !self.vibrato.contains_key(paths) {
+            let mut s = vibrato::Styles::default();
+            for p in paths {
+                s.add(&read(p)?).map_err(|e| format!("{p}: {e}"))?;
+            }
+            self.vibrato.insert(paths.to_vec(), s);
+        }
+        Ok(&self.vibrato[paths])
+    }
+
     fn profile(&mut self, path: &str) -> Result<&PlayerProfile, String> {
         if !self.profiles.contains_key(path) {
             let p: PlayerProfile =
@@ -120,6 +139,38 @@ fn answer(r: &Value, ld: &mut Loaded) -> Result<Value, String> {
             let dirs = bowing::plan(&strokes);
             Ok(json!({"strokes": strokes, "of_note": of_note, "dirs": dirs}))
         }
+        "vibrato" => {
+            let rules: Vec<String> = field(r, "rules")?;
+            let depth: Option<f64> = field(r, "depth")?;
+            let (st, _) = ld.vibrato(&rules)?.get(&text(r, "style")?, depth)?;
+            let notes: Vec<vibrato::Note> = field(r, "notes")?;
+            let gaps: Option<Vec<f64>> = field(r, "gaps")?;
+            let marks: Vec<(f64, f64, String)> = field(r, "marks")?;
+            let arts: Vec<(f64, f64, String)> = field(r, "articulations")?;
+            let prof = ld.profile(&text(r, "profile")?)?;
+            let plan = vibrato::plan(&notes, gaps.as_deref(), &st);
+            let lower = vibrato::lower_of(prof);
+            let non: Vec<u64> = marks
+                .iter()
+                .filter(|m| m.2 == "non")
+                .map(|m| {
+                    tutti_strings::player::npy::fkey(tutti_strings::player::npy::py_round(m.0, 6))
+                })
+                .collect();
+            let stops: Vec<(f64, f64, String)> =
+                vibrato::stopped_open_notes(&notes, vibrato::OPEN_STOP_S, &arts, &lower)
+                    .into_iter()
+                    .filter(|s| {
+                        let k = tutti_strings::player::npy::fkey(
+                            tutti_strings::player::npy::py_round(s.0, 6),
+                        );
+                        !non.contains(&k)
+                    })
+                    .collect();
+            let molto = vibrato::molto(&prof.instrument).ok_or("no molto for the instrument")?;
+            let marked = vibrato::apply_marks(&plan, &marks, Some(st.level_c), molto);
+            Ok(json!({"plan": plan, "stops": stops, "marked": marked}))
+        }
         _ => Err(format!("no op {op:?}")),
     }
 }
@@ -152,6 +203,7 @@ fn part(args: &[String]) -> Result<String, String> {
     // the style's planners setting, overridden by the flags
     let mut fingering: String = "player".into();
     let mut bowing: String = "player".into();
+    let mut vib: String = "player".into();
     if let Some(sp) = flag(args, "--style") {
         let s: Value = serde_json::from_str(&read(&sp)?).map_err(|e| format!("{sp}: {e}"))?;
         let pl = &s["planners"]["value"];
@@ -161,6 +213,9 @@ fn part(args: &[String]) -> Result<String, String> {
         if let Some(b) = pl["bowing"].as_str() {
             bowing = b.into();
         }
+        if let Some(v) = pl["vibrato"].as_str() {
+            vib = v.into();
+        }
     }
     if let Some(f) = flag(args, "--fingering") {
         fingering = f;
@@ -168,6 +223,27 @@ fn part(args: &[String]) -> Result<String, String> {
     if let Some(b) = flag(args, "--bowing") {
         bowing = b;
     }
+    if let Some(v) = flag(args, "--vibrato") {
+        vib = v;
+    }
+    let vibrato = match vib.as_str() {
+        "player" => None,
+        name => {
+            let paths: Vec<String> = flag(args, "--vibrato-rules")
+                .ok_or("a vibrato style needs --vibrato-rules")?
+                .split(',')
+                .map(str::to_string)
+                .collect();
+            let depth = flag(args, "--vibrato-depth")
+                .map(|d| {
+                    d.parse::<f64>()
+                        .map_err(|e| format!("--vibrato-depth: {e}"))
+                })
+                .transpose()?;
+            let (style, source) = ld.vibrato(&paths)?.get(name, depth)?;
+            Some(VibratoChoice { style, source })
+        }
+    };
     let fingering = match fingering.as_str() {
         "player" => None,
         "default" => Some(ld.styles(&fs)?.get(None)?),
@@ -186,6 +262,7 @@ fn part(args: &[String]) -> Result<String, String> {
         fingering,
         bowing,
         slides,
+        vibrato,
         tell: !args.iter().any(|a| a == "--silent"),
     };
     let prof = ld.profile(&pp)?;

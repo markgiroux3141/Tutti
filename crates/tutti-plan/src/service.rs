@@ -8,12 +8,15 @@
 //! - **The stance:** plan and tell (the default: every planned field says why), or plan silently
 //!   (the reasons dropped). Asking first is not built.
 //! - **What runs:** the style's `planners` setting ("player": the player decides at render, as
-//!   today's defaults; a fingering style's name; "plan" for the bowing), overridable per call.
+//!   today's defaults; a fingering or vibrato style's name; "plan" for the bowing), overridable
+//!   per call. The order: bowing (its strokes feed the rest), vibrato (its stopped open pitches
+//!   are kept by the fingering), fingering.
 //! - **Time:** the planners read seconds. Until the timing planner is ported, the notes are timed
 //!   nominally: the printed tempo, no rubato, no grace notes before the beat (`nominal_times`).
 
 use crate::bowing::{self, SNote};
 use crate::fingering::{self, NamedStyle, Note, SlideMark};
+use crate::vibrato;
 use serde::Serialize;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
@@ -31,6 +34,8 @@ pub struct Options {
     pub bowing: bool,
     /// the slides: "style", "all" or "none" (`fingering.SLIDE_MODES`)
     pub slides: String,
+    /// None: the player's own vibrato at render (its profile's rate and swing on every note)
+    pub vibrato: Option<VibratoChoice>,
     /// plan and tell (true) or plan silently
     pub tell: bool,
 }
@@ -189,6 +194,20 @@ pub fn plan_part(
     if opts.bowing {
         plan_bowing(it, prof, &times, &mut stroke, &mut out.notes, &mut w);
     }
+    let mut stops = BTreeMap::new();
+    if let Some(v) = &opts.vibrato {
+        let write_strings = opts.fingering.is_none();
+        stops = plan_vibrato(
+            it,
+            prof,
+            v,
+            &times,
+            &stroke,
+            write_strings,
+            &mut out.notes,
+            &mut w,
+        );
+    }
     if let Some(st) = &opts.fingering {
         plan_fingering(
             it,
@@ -197,6 +216,7 @@ pub fn plan_part(
             &opts.slides,
             &times,
             &stroke,
+            &stops,
             &mut out.notes,
             &mut w,
         );
@@ -356,14 +376,16 @@ fn plan_fingering(
     mode: &str,
     times: &[(f64, f64)],
     stroke: &[i64],
+    stops: &BTreeMap<usize, i32>,
     notes: &mut [INote],
     w: &mut Writer,
 ) {
     let rule = st.name.clone().unwrap_or_else(|| "provisional".into());
     let mut fnotes = vec![];
-    for ((n, t), s) in it.notes.iter().zip(times).zip(stroke) {
+    for (i, ((n, t), s)) in it.notes.iter().zip(times).zip(stroke).enumerate() {
         let only = match pin(n, "string") {
-            None => None,
+            // the vibrato planner's stopped open pitch: the string below, kept
+            None => stops.get(&i).copied(),
             Some(v) => match v.as_str().and_then(|x| string_index(prof, x)) {
                 Some(s) => Some(s),
                 None => {
@@ -578,4 +600,192 @@ fn plan_fingering(
             },
         );
     }
+}
+
+/// The vibrato planner's style.
+#[derive(Clone, Debug)]
+pub struct VibratoChoice {
+    pub style: vibrato::Style,
+    /// the rules file's source
+    pub source: String,
+}
+
+fn factors_text(f: &BTreeMap<String, f64>) -> String {
+    let mut parts = vec![];
+    if let Some(l) = f.get("level_c") {
+        parts.push(format!("level {l:.2} c"));
+    }
+    for (k, v) in f.iter().filter(|(k, _)| *k != "level_c") {
+        parts.push(format!("{k} x {v:.3}"));
+    }
+    parts.join(", ")
+}
+
+/// The vibrato planner on the part: each note's rate and half swing (`vib_hz`, `vib_cents`) by
+/// the style's rules, the score's molto / non marks applied, and the open pitches a player stops
+/// to vibrate (the string below) returned for the fingering (and written as `string` when no
+/// fingering is planned). As `violin_meditation.py` runs them: the phrases' starts from the
+/// marked phrases, the level at each onset (0.5 where none), the stops left off a note marked
+/// non vibrato or with a string of its own.
+#[allow(clippy::too_many_arguments)]
+fn plan_vibrato(
+    it: &Interpreted,
+    prof: &PlayerProfile,
+    v: &VibratoChoice,
+    times: &[(f64, f64)],
+    stroke: &[i64],
+    write_strings: bool,
+    notes: &mut [INote],
+    w: &mut Writer,
+) -> BTreeMap<usize, i32> {
+    let st = &v.style;
+    let vnotes: Vec<vibrato::Note> = it
+        .notes
+        .iter()
+        .zip(times)
+        .zip(stroke)
+        .map(|((n, t), s)| vibrato::Note {
+            t0: t.0,
+            t1: t.1,
+            midi: n.midi,
+            velocity: n
+                .fields
+                .get("level")
+                .and_then(|r| r.value.as_f64())
+                .unwrap_or(0.5),
+            stroke: Some(*s),
+        })
+        .collect();
+    let mut gaps = vec![];
+    for p in &it.phrases {
+        if let Some(k) = it.notes.iter().position(|n| n.bar >= p.first)
+            && k > 0
+        {
+            gaps.push(times[k].0);
+        }
+    }
+    let plan = vibrato::plan_explained(&vnotes, (!gaps.is_empty()).then_some(&gaps[..]), st);
+    let mut marks = vec![];
+    let mut kind_at = vec![None; it.notes.len()];
+    for (i, n) in it.notes.iter().enumerate() {
+        if let Some(k) = pin(n, "vib").and_then(Value::as_str)
+            && (k == "molto" || k == "non")
+        {
+            marks.push((times[i].0, times[i].1, k.to_string()));
+            kind_at[i] = Some(k.to_string());
+        }
+    }
+    let molto = vibrato::molto(&prof.instrument);
+    if molto.is_none() && !marks.is_empty() {
+        w.finding(
+            "warning",
+            &it.notes[0],
+            format!(
+                "no molto vibrato measured for the {}: its marks are not applied",
+                prof.instrument
+            ),
+        );
+    }
+    let vib: Vec<vibrato::VNote> = plan.iter().map(|x| x.0).collect();
+    let marked = match molto {
+        Some(m) => vibrato::apply_marks(&vib, &marks, Some(st.level_c), m),
+        None => vib,
+    };
+    let rule = st.name.clone();
+    for (i, ((_, r), m)) in plan.iter().zip(&marked).enumerate() {
+        let rule_why = if r.rule == "passagework" {
+            format!(
+                "passagework: none (shorter than {} s at {} notes a second or more)",
+                st.fast_none_s, st.fast_none_hz
+            )
+        } else {
+            format!("{}: {}", st.name, factors_text(&r.factors))
+        };
+        let why = match kind_at[i].as_deref() {
+            Some("non") => format!("senza vibrato, as marked (unmarked, {rule_why})"),
+            Some("molto") => {
+                let (sx, rx) = molto.unwrap_or((1.0, 1.0));
+                format!(
+                    "molto vibrato, as marked: the swing x {sx} (from at least the style's level), the rate x {rx}; unmarked, {rule_why}"
+                )
+            }
+            _ => rule_why,
+        };
+        let terms: BTreeMap<String, f64> = r
+            .factors
+            .iter()
+            .map(|(k, v)| (k.clone(), round3(*v)))
+            .collect();
+        for (key, value) in [("vib_hz", m.1), ("vib_cents", m.2)] {
+            if pin(&it.notes[i], key).is_some() {
+                continue;
+            }
+            let from = planned(
+                w,
+                vibrato::PLANNER,
+                vibrato::VERSION,
+                &rule,
+                why.clone(),
+                terms.clone(),
+                None,
+            );
+            notes[i].fields.insert(
+                key.into(),
+                Resolved {
+                    value: json!(value),
+                    from,
+                },
+            );
+        }
+    }
+    // the open pitches stopped to vibrate
+    let lower = vibrato::lower_of(prof);
+    let marked_strings: Vec<(f64, f64, String)> = it
+        .notes
+        .iter()
+        .enumerate()
+        .filter(|(_, n)| pin(n, "string").is_some())
+        .map(|(i, _)| (times[i].0, times[i].1, "sul_".to_string()))
+        .collect();
+    let stops = vibrato::stopped_open_notes(&vnotes, vibrato::OPEN_STOP_S, &marked_strings, &lower);
+    let mut out = BTreeMap::new();
+    for (a, b, sul) in stops {
+        let Some(i) = vnotes
+            .iter()
+            .position(|n| n.t0 == a && n.t1 == b && lower.contains_key(&n.midi))
+        else {
+            continue;
+        };
+        if kind_at[i].as_deref() == Some("non") {
+            continue; // nothing to vibrate for: it stays open
+        }
+        let name = sul.trim_start_matches("sul_");
+        let Some(s) = string_index(prof, name) else {
+            continue;
+        };
+        out.insert(i, s);
+        if write_strings {
+            let why = format!(
+                "an open string's pitch held {:.2} s (or slurred from the string below): stopped on the {name} string to vibrate",
+                b - a
+            );
+            let from = planned(
+                w,
+                vibrato::PLANNER,
+                vibrato::VERSION,
+                "open_stop",
+                why,
+                BTreeMap::new(),
+                None,
+            );
+            notes[i].fields.insert(
+                "string".into(),
+                Resolved {
+                    value: json!(name),
+                    from,
+                },
+            );
+        }
+    }
+    out
 }

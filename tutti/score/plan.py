@@ -12,6 +12,11 @@ from pathlib import Path
 from tutti.score import REPO, run
 
 FINGERING_STYLES = REPO / "config" / "strings" / "violin" / "fingering.json"
+# the vibrato styles: the violinists', then the cellists' (``vibrato_rules.style``'s order)
+VIBRATO_RULES = (
+    REPO / "config" / "strings" / "violin" / "vibrato_rules.json",
+    REPO / "config" / "strings" / "cello" / "vibrato_rules.json",
+)
 
 
 def profile(instrument: str) -> Path:
@@ -33,10 +38,13 @@ def part(
     bowing: str | None = None,
     slides: str | None = None,
     silent: bool = False,
+    vibrato: str | None = None,
+    vibrato_depth: float | None = None,
 ) -> dict:
     """The planners on a filled part (``filled``: ``tutti-score fill``'s JSON in a file).
-    ``fingering``: a style's name, "default" or "player"; ``bowing``: "plan" or "player"; unset:
-    the style's ``planners``. -> {"part", "times_s", "timing"}."""
+    ``fingering``: a style's name, "default" or "player"; ``bowing``: "plan" or "player";
+    ``vibrato``: a style's name (``vibrato_rules.style``'s) or "player"; unset: the style's
+    ``planners``. -> {"part", "times_s", "timing"}."""
     args: list[str | Path] = [
         "part",
         filled,
@@ -44,12 +52,16 @@ def part(
         profile(instrument),
         "--fingering-styles",
         FINGERING_STYLES,
+        "--vibrato-rules",
+        ",".join(str(p) for p in VIBRATO_RULES),
     ]
     for flag, v in (
         ("--style", style),
         ("--fingering", fingering),
         ("--bowing", bowing),
         ("--slides", slides),
+        ("--vibrato", vibrato),
+        ("--vibrato-depth", None if vibrato_depth is None else repr(vibrato_depth)),
     ):
         if v is not None:
             args += [flag, v]

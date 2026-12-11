@@ -34,7 +34,18 @@ from pathlib import Path
 import numpy as np
 
 from tutti.strings.violin import player
-from tutti.strings.violin.player import Place, finger_of, trill_finger
+from tutti.strings.violin.player import Place, trill_finger
+
+
+def finger_of(offset: int, base: int) -> int | None:
+    """The playing instrument's finger table (``player.finger_of``, read at the call: under
+    ``cello.playing()`` the cello's). Until 2026-12-11 the violin's was bound here at import, so
+    the cello was planned and repaired with the violin's table (on the scripts' Pieces 617 of
+    630 cello notes placed otherwise; the cello's slides take's repaired C3 and G3 took finger 3
+    for the cello's 4: docs/strings/STRINGS_RUST_PLAN.md SR7). ``bass.playing()`` still sets this
+    name to its own, the same function."""
+    return player.finger_of(offset, base)
+
 
 ROOT = Path(__file__).resolve().parents[3]
 STYLES_PATH = ROOT / "config" / "strings" / "violin" / "fingering.json"

@@ -675,12 +675,15 @@ Decided by default in this spec (say if not):
 
 In the `strings-rust` worktree, committed 2d8fd4f. Nothing plays it yet and no default moved.
 
-**Since (2026-12-11, uncommitted): the planners' first two services**, `crates/tutti-plan`
-(fingering and bowing, bit for bit with Python; STRINGS_RUST_PLAN.md SR7). For them the format
+**Since (2026-12-11, f406e84 and uncommitted): the planners' services**, `crates/tutti-plan`
+(fingering, bowing and vibrato, bit for bit with Python; STRINGS_RUST_PLAN.md SR7). For them the format
 gained: an interpreted note's played `bar`, `beat` and `slurred` (one bow stroke with the note
 before); the `planned` provenance (`Provenance::Planned`: the planner, its version, the rule
 (its style), why, the costs weighed and the next best value with its extra cost); and the
-`divide` term (a new bow stroke inside a slur). `tutti-plan part FILLED.json ...` takes
+`divide` term (a new bow stroke inside a slur); then, for the vibrato, `Interpreted.phrases`
+(the phrases marked by `phrase` edits, first and last note, whose starts the vibrato rules
+read). The vibrato planner writes `vib_hz` and `vib_cents` (a `vib` mark of molto / non scales
+or stops them, as the player does today). `tutti-plan part FILLED.json ...` takes
 `tutti-score fill`'s output and returns the part with the planned fields; the style's
 `planners` ("player" in `strings.default`: nothing planned, as today) or the call's flags say
 what runs.
