@@ -10,7 +10,7 @@ a time" for these four: the user called the port of all four at once.
 
 ## Status
 
-Session 1 (2026-12-10), uncommitted in the worktree:
+Session 1 (2026-12-10); SR1 and the grid committed (bda079d), the body uncommitted:
 
 - **SR0 (this plan): done.** The audit below says what the four share.
 - **SR1 (the engine as components): done.** `crates/tutti-strings` is split into modules (`num`,
@@ -23,13 +23,24 @@ Session 1 (2026-12-10), uncommitted in the worktree:
   - `tests/strings/test_bowed_rust.py` (the 15 agreement tests against the Python reference) pass.
   - A 2.95 s cello phrase through `bowed_run`: the same output digest from the old build (main's
     venv) and the new; 1.62 s vs 1.76 s (the contacts' reads no longer allocate).
-- **SR2 (the builders): started.** `grid::build` (Bilbao's operators, `fd.build`'s port) and
+- **SR2 (the builders): done.** `grid::build` (Bilbao's operators, `fd.build`'s port) and
   `Grids::stack` are in Rust, exposed as `tutti_engines.strings_grid` for the tests.
   `tests/strings/test_strings_rust_build.py`: bit for bit with `fd.build` on all 24 grids of the four
   instruments as built today (strings, the violin's and cello's torsion, the bass's C extension).
   Two things had to follow Python exactly: scipy divides a sparse matrix by a scalar as a product with
   the reciprocal, and Python's `x ** 4` is the C library's `pow`, not repeated squaring (`powi`).
-  Next: the body's state space and its diagonal step (decision 1 below), then the stacked model.
+  The body (`modal.rs`; faer 0.24, decision 1 taken by the user): `BodySpec` (modes, the rocking
+  bridge or none, the vertical answer, the mute) builds the continuous system as `bd.state_space` /
+  `direct_state_space` / `with_top_mass` / `with_mute` do, and discretizes it exactly (ZOH on the
+  eigenbasis) into the engine's `Body`. Exposed as `strings_body_state_space` / `strings_body_step`.
+  `tests/strings/test_strings_rust_body.py` on 10 bodies (violin, viola, cello, bass; vertical,
+  rigid and fitted mutes): the continuous system bit for bit without a mute (the mute's sums to
+  rounding), the step's transfer functions within 1e-8 of numpy's, both within 1e-10 of the exact
+  `expm` step, and a cello phrase on the Rust body within 1e-6 of today's. faer's eig needed
+  balancing first (LAPACK's `dgebal`, powers of 2, done in `modal::balance`): without it the
+  steps were off by 1e-7-2e-4; with it they are as close to the exact step as LAPACK's or closer.
+  The time is numpy's (cello 766 states 0.42 s vs 0.49 s, bass 1176 1.21 s vs 1.39 s).
+  Next: SR3 (the Python-only branches), then the stacked model from a spec (SR4).
 - SR3-SR8: not started.
 
 The tone studies' caches (`scripts/strings/cello_tone.py`, `bass_tone.py`) hash the engines' sources,
@@ -124,7 +135,7 @@ Each ends with its check passing; the user's ear where the sound could change (i
 SR8).
 
 - **SR1. The engine as components** (done, see Status). No behaviour change.
-- **SR2. The builders in Rust.** `grid::build` (Bilbao's operators, as `fd.build`), the body's state
+- **SR2. The builders in Rust** (done, see Status). `grid::build` (Bilbao's operators, as `fd.build`), the body's state
   space (`state_space`, `direct_state_space`, `with_mute`, the vertical answer) and its diagonal step
   (`faer`'s general eigendecomposition; a new dependency, pure Rust). Checked against the Python
   builders (operators to 1e-12, the body's admittance to 1e-9 on a frequency grid; the eig itself
@@ -147,7 +158,7 @@ SR8).
 
 ## Decisions (the user's; recommended defaults first)
 
-1. **faer for the body's eigendecomposition** (SR2): the one new dependency (pure Rust; nalgebra has
+1. **faer for the body's eigendecomposition** (SR2; taken by the user 2026-12-10, built): the one new dependency (pure Rust; nalgebra has
    no general eigenvectors). Alternative: freeze the discretized body as data (no mute or body
    variants built in Rust).
 2. **The player's random draws** (SR6): port numpy's PCG64 and its distributions exactly (renders

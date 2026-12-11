@@ -10,6 +10,7 @@ use tutti_brass::brass;
 use tutti_deep::flow2d;
 use tutti_strings::engine as bowed;
 use tutti_strings::grid as string_grid;
+use tutti_strings::modal;
 use tutti_woodwind::{flute, reeds};
 
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
@@ -370,6 +371,59 @@ fn strings_grid(spec: &str, fs: f64, h_scale: f64) -> PyResult<String> {
     serde_json::to_string(&string_grid::build(&s, fs, h_scale)).map_err(invalid)
 }
 
+fn body_spec(spec: &str, who: &str) -> PyResult<modal::BodySpec> {
+    let s: modal::BodySpec =
+        serde_json::from_str(spec).map_err(|e| invalid(format!("{who}: {e}")))?;
+    s.check().map_err(invalid)?;
+    Ok(s)
+}
+
+/// A body's continuous system built in Rust (`tutti_strings::modal`, the port of `body.py`'s
+/// `state_space` / `direct_state_space` / `with_mute`): `spec` a `BodySpec` as JSON. Returns (A
+/// flat row-major, dim, b, cw, cp, dp, bv, cv), bv / cv empty without the vertical answer.
+#[pyfunction]
+fn strings_body_state_space<'py>(py: Python<'py>, spec: &str) -> PyResult<Bound<'py, PyAny>> {
+    let ss = body_spec(spec, "strings_body_state_space")?.state_space();
+    Ok((
+        ss.a.into_pyarray(py),
+        ss.dim,
+        ss.b.into_pyarray(py),
+        ss.cw.into_pyarray(py),
+        ss.cp.into_pyarray(py),
+        ss.dp,
+        ss.bv.into_pyarray(py),
+        ss.cv.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// A body's exact step over `k` seconds built in Rust (`modal::BodySpec::step`, faer's
+/// eigendecomposition; `engine._discretize`'s port). Returns (lam_re, lam_im, beta_re, beta_im,
+/// cw_re, cw_im, cp_re, cp_im, dp, y0), the engine model's `body`. Releases the GIL.
+#[pyfunction]
+fn strings_body_step<'py>(py: Python<'py>, spec: &str, k: f64) -> PyResult<Bound<'py, PyAny>> {
+    let s = body_spec(spec, "strings_body_step")?;
+    if k.is_nan() || k <= 0.0 {
+        return Err(invalid("strings_body_step: the step <= 0"));
+    }
+    let b = py.detach(|| s.step(k)).map_err(invalid)?;
+    Ok((
+        b.lam_re.into_pyarray(py),
+        b.lam_im.into_pyarray(py),
+        b.beta_re.into_pyarray(py),
+        b.beta_im.into_pyarray(py),
+        b.cw_re.into_pyarray(py),
+        b.cw_im.into_pyarray(py),
+        b.cp_re.into_pyarray(py),
+        b.cp_im.into_pyarray(py),
+        b.dp,
+        b.y0,
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
 #[pymodule]
 fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
@@ -382,5 +436,7 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(deep_flow2d_run, m)?)?;
     m.add_function(wrap_pyfunction!(bowed_run, m)?)?;
     m.add_function(wrap_pyfunction!(strings_grid, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_body_state_space, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_body_step, m)?)?;
     Ok(())
 }

@@ -5,7 +5,8 @@
 //!
 //! - [`num`]: numpy's summation order, sparse operators;
 //! - [`grid`]: the stiff lossy string's grid (Bilbao), its state, the contacts' spreading vectors;
-//! - [`body`]: the body's exact diagonal step;
+//! - [`body`]: the body's exact diagonal step; [`modal`]: the body built from its modes and
+//!   diagonalized (faer);
 //! - [`friction`]: the rosin's curve, Coulomb's, the thermal law;
 //! - [`bow`]: the point bow, the ribbon, the bow's bounce, inertia and modes;
 //! - [`finger`]: the stopping fingers; [`pluck`]: the plucking fingers;
@@ -18,6 +19,7 @@ pub mod engine;
 pub mod finger;
 pub mod friction;
 pub mod grid;
+pub mod modal;
 pub mod num;
 pub mod pluck;
 
