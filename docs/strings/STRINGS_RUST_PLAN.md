@@ -242,9 +242,35 @@ viola on Rust).
     (re-frozen). Tests: a "strokes" phrase per instrument (four spiccato notes, two under one
     slur; two ricochet groups; an unmeasured and a measured tremolo) and the study switches, all
     first run; 60 tests.
-  - Next: the plans read from a score (`fingering.py`, `bowing.py`, `vibrato_rules`' plan,
-    `timing_rules`' apply, `score.py`).
-- SR8: not started. Open (the user's): SR8's home.
+  - **The score format first (2026-12-11):** the user asked for one standard format before any
+    score reading is ported.
+    - The spec: [SCORE_FORMAT.md](../orchestration/SCORE_FORMAT.md). The user took its four
+      recommendations: the LilyPond subset plus our layer, plan and tell, a Rust crate read by
+      Python, the four strings first.
+    - Built (uncommitted): `crates/tutti-score` (the model, the text form, the played view with
+      addresses and edits, the vocabulary, the manifests, fill, print), `tutti/score/` (through the
+      crate's command line), `config/styles/strings/default.json`, and the four manifests.
+    - Proven:
+      - every score in `data/scores/` and the flute's Partita read note for note as
+        `tutti.performance.score`;
+      - 106 of the scripts' Pieces go to the format and back with the same `score.schedule`.
+    - Kept separate (the user, 2026-12-11): the score crate is never bound into
+      `tutti_engines`, so score edits never move the four engine-hash caches. Python uses the
+      command line; a separate `tutti_score` module only if a hot loop needs it; SR8 links the
+      crate in Rust directly. SCORE_FORMAT.md "Built" has the rest.
+  - **Next (SR7's remainder): the planners as note-based services.** Each of `fingering.py`,
+    `bowing.py`, `vibrato_rules`' plan and `timing_rules`' apply is ported to Rust as a function:
+    - in: fill's interpreted notes (`tutti_score::fill::Interpreted`);
+    - out: per-note fields with a reason (`planned`, the rule and what it read);
+    - pins (a field from the score or an edit) are kept, never overridden;
+    - plan and tell: every planned field and its reason in the take's JSON.
+
+    Checked bit for bit against Python on the flags Pieces (now readable as scores), as SR6 was.
+- SR8: not started. **A Rust-only render reading this format:** score text, then `tutti-score`
+  (parse, unfold, fill), then the planners (SR7), then lowering to the player's `Request`, then
+  Controls, the engine and a 48 kHz WAV, with no Python. Lowering maps the interpreted fields to
+  the `Request` (SCORE_FORMAT.md "Lower") and is new code. The ear checks one phrase per instrument
+  against today's renders. Open (the user's): SR8's home.
 
 The tone studies' caches (`scripts/strings/cello_tone.py`, `bass_tone.py`) hash the engines' sources,
 so they re-render once after this branch, as after any Rust change.
@@ -355,9 +381,12 @@ SR8).
   strokes and dynamics into Controls, `PlayerProfile` as data. Checked against `player.perform`'s
   Controls on test phrases (to rounding; the rng streams go through one seeded generator per item,
   ported exactly or the random draws passed in from Python first).
-- **SR7. The player, part 2**: articulations, vibrato and timing rules, the score reader.
-- **SR8. A Rust-only render**: score -> Controls -> engine -> 48 kHz WAV, no Python, for each of the
-  four. The ear checks one phrase per instrument against today's renders.
+- **SR7. The player, part 2**: articulations (done), then the planners (fingering, bowing,
+  vibrato, timing) as note-based services over the score format's interpreted notes, with pins
+  and reasons ([SCORE_FORMAT.md](../orchestration/SCORE_FORMAT.md) "Pins and planners").
+- **SR8. A Rust-only render reading the score format**: score text -> `tutti-score` (parse, fill)
+  -> planners -> lowering to `Request` -> Controls -> engine -> 48 kHz WAV, no Python, for each of
+  the four. The ear checks one phrase per instrument against today's renders.
 
 ## SR6's slicing (proposed and taken 2026-12-11)
 

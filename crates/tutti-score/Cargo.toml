@@ -1,0 +1,11 @@
+[package]
+name = "tutti-score"
+version = "0.1.0"
+description = "Tutti's score format (docs/orchestration/SCORE_FORMAT.md): the model, its text form (a LilyPond subset plus the extended layer), the defaults step, the printable projection and the instruments' manifests"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

@@ -828,6 +828,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "tutti-score"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "tutti-strings"
 version = "0.1.0"
 dependencies = [

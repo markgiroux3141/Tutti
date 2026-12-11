@@ -9,7 +9,9 @@ with its auxiliary note and ending, a section of eight violins changing bow at d
 Work the milestones in order, each ending with its "done when" met and covered by tests.
 
 **Status (2026-12-01): brainstormed, mockups made, nothing built.** The decisions marked
-"proposed" are the user's to confirm.
+"proposed" are the user's to confirm. 2026-12-11: OR0-OR1's model, vocabulary and text form
+specified in [SCORE_FORMAT.md](SCORE_FORMAT.md), which puts open decisions 2, 3, 4 and 7 to the
+user again with the strings' Rust player in view.
 
 ## The user's decisions (2026-12-01)
 
