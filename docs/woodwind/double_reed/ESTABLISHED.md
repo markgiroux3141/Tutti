@@ -83,6 +83,18 @@ it cannot make the dynamic's tilt.**
   - The two sets differ 7-20 dB in the top: the target is a band.
 - Date: 2026-12-01 / 04.
 
+**A9. Bassoon: a human's sound power is as dark as the front microphones, and carries little above 4 kHz.**
+- Evidence:
+  - TU Berlin's anechoic 32-capsule sphere (Weinzierl et al. 2017): the sound power is within 1-3 dB of the
+    front capsules in every band, 0.5-16 kHz, on A#1 C2 E2 C3 D3 F3 (B-190).
+  - The anechoic player agrees with TinySOL / Iowa within ~6 dB per band.
+  - Band shares re the note, four sets (B-189): 4-8 kHz pp -50..-56, ff -35..-43 dB; 8-24 kHz pp -55..-64,
+    ff -42..-47 dB. At pp much of it is noise (partials' share 0.24-0.56).
+- Limits:
+  - One player on the sphere.
+  - TinySOL's C2 ff is bright at 1.4-4 kHz (+7 / +14 dB over the sphere, B-191).
+- Date: 2026-12-10.
+
 ## B. The passive path (bore, holes, radiation, room)
 
 **B1. Oboe: Bb3's tube is right, up to ~1.9 kHz.**
@@ -362,6 +374,21 @@ mouthpiece.**
   dB) or the 1.4-2 kHz band. An artificially blown reed (Ishibashi & Idogawa 1985, C2 / E2) is not darker than
   ours above 1.4 kHz (B-161), so the edge is not shown to be the source's.
 
+**D11. Bassoon: today's deep reed has the players' formants, and one slope too many above ~1.4 kHz.**
+- Evidence: the deep reed (substepped, bare or with the soft seal) against TinySOL and the sphere (B-191):
+  - below 1.4 kHz matched;
+  - from ~1.4 kHz a steady rise (C2 ff re the sphere -3, +5, +13, +19, +23 dB from 1-1.4 to 8-16 kHz);
+  - above 4 kHz +10..+42 dB on every note and dynamic, harmonic at ff (the area's edge, B-183).
+- The ear agrees on the vowel (E, 2026-12-10).
+- Not the cause, measured (B-192 to B-194):
+  - the slit's viscous drag at air's viscosity (1-3 dB);
+  - the shut time and the closings (the edges match Ishibashi's G2);
+  - Grothe's measured wall loss (1-2 dB, and it costs notes).
+- Limits:
+  - Five notes (C2 E2 G2 C3 D3), abeam radiated.
+  - Our path is checked only to 1.4 kHz (B6).
+- Date: 2026-12-10.
+
 ## E. The ear (verified only on the files heard)
 
 The verdicts are quoted in [DECISIONS.md](DECISIONS.md). The ones that act as facts:
@@ -373,7 +400,14 @@ The verdicts are quoted in [DECISIONS.md](DECISIONS.md). The ones that act as fa
 - **Today's bassoon reed is "full and gritty and real" but too bright.** The two-rate reeds "sound like they're
   struggling"; the dark lip reed is "a bassoon that's missing the nasally mids"; the magic wall is "pretty close
   in tone", then "in the ballpark" (2026-12-07).
-- **The closed chimneys sound worse:** "no chim is better for sure" (2026-12-06). Band-matching is not the ear.
+- **The closed chimneys sound worse on the lumped reed:** "no chim is better for sure" (2026-12-06).
+  Band-matching is not the ear.
+- **On the deep reed the chimneys are chosen:** "it does have a bit of the bassoon's nasal tone" (B-162,
+  2026-12-09).
+- **The deep reed's crackle was numerical:** substepped, "much cleaner, that seemed to work" (B-169, 2026-12-09).
+- **Cut at 4 kHz, the soft seal's C2 sounds close to TinySOL's pp and ff** (B-188, B-189, 2026-12-10).
+- **The vowel matches:** "both pp's make sort of an 'oooo' vowel, where ff makes as 'ahhhh' vowel. It's this
+  sound that matches" (B-191, 2026-12-10). The fault is the top, not the formants.
 - **The god files with the swapped closing edge are "not kazoo like at all any more"** (oboe, 2026-12-04).
 
 ## F. Often stated as established, but only self-consistent

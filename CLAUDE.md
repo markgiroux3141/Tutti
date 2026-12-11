@@ -213,7 +213,12 @@ built there and imported; the instruments are maintained only here.
   contact softness, a 27 x 31 mesh and a lopsided blade don't round the edge. A real oboe reed's frames
   (X-204) open twisted and lopsided. A twisted pair (`reed_shell.unequal_pair`, B-187) cancels in the slit. The excess vs TinySOL is
   mostly 4-24 kHz (B-186; band files in reports/woodwind/bassoon/soft_seal/listen/bands/ await the ear).
-  Open (OPEN A11): what rounds the edge without a lag.
+  Open (OPEN A11): what rounds the edge without a lag. The top's hunt (2026-12-10, B-188-B-194, the user's
+  order: the top's physical source first, then every note and attack behaving, a roll-off only as a hack): one
+  slope from ~1.4 kHz, worst above 4 kHz (+10..+42 dB over TinySOL); the vowel right by ear ("oooo" / "ahhhh");
+  a human's sound power as dark as the front microphones; not the slit's viscous drag, the shut time or the
+  measured wall loss. Paused for the user: double_reed/NEXT_STEPS.md "2026-12-10" (a fable handoff on what
+  limits the top above 4 kHz, a labelled roll-off).
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch). The full range Bb1-D5 is built (A3 up flat).
   The practising player and the reed walk find the pp's level but never its tone. The ff fizz above

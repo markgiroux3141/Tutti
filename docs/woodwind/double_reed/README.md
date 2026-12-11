@@ -48,7 +48,7 @@ a band. Iowa's pp -> ff is +10.5..+18.4 dB on eight notes, but -0.7 on C6, whose
 ff ([OBOE_DYNAMICS_PLAN.md](../OBOE_DYNAMICS_PLAN.md) D2 table). The oboe's mf tone is a 1.1-1.5 kHz formant
 with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/closing/README.md), the profile).
 
-## Where each instrument stands (2026-12-08 night)
+## Where each instrument stands (2026-12-08 night; the bassoon kept current to 2026-12-10, B-194)
 
 **Oboe** (main; parked by the user for other instruments since 2026-12-06):
 
@@ -144,14 +144,41 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   cancels part of it; contact softness, a finer mesh and a lopsided blade don't round the edge. A real oboe
   reed's stroboscopic frames (X-204) show a twisted, lopsided, non-self-similar opening. A twisted pair
 (B-187) cancels in the slit. The excess is mostly 4-24 kHz (B-186: harmonic at ff, the leak's noise at
-the seal's pp); band files await the ear.
+the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
+- **The top's hunt, 2026-12-10 (B-188 to B-194).** The user's order: "try and hunt down a solution to this
+  top end noise ... and after that see if we can find a way to make all of our notes behave well (including
+  their attacks). If we really can't find a solution a top rolloff could work as a hack ... but it would be
+  good to pin this down to a real physics source."
+  - **What the top is.** Neither the attack nor the noise skews it (B-188). Real bassoons carry little
+    above 4 kHz, at pp mostly noise (B-189). A human's sound power (TU Berlin's anechoic sphere) is as dark
+    as its front microphones, so it is not the microphone (B-190). Today's reed against them (B-191): **one
+    slope rising from ~1.4 kHz, worst above 4 kHz** (+10..+42 dB on every note and dynamic, harmonic at
+    ff: the pulse's edge, B-183).
+  - **The ear: the vowel matches** ("both pp's make sort of an 'oooo' vowel, where ff makes as 'ahhhh'
+    vowel. It's this sound that matches"). The formants are right; the slope above them is wrong.
+  - **Falsified as the lever:** the slit's viscous drag at air's viscosity (B-192, 1-3 dB); the shut time
+    and extra closings (B-193: the edges match Ishibashi's G2, and the excess doesn't track them);
+    Grothe's measured wall loss (B-194: 1-2 dB above 4 kHz, and it costs C3 ff and every sealed pp).
+  - **Where it stopped (the user paused to think, 2026-12-10).** The reed's opening matches the one
+    measured reed wherever he measured it (to ~4 kHz). Nothing above ~4 kHz is measured inside a bassoon,
+    and our path is checked only to 1.4 kHz (B-026). The cheap probes are spent. Two ways forward were
+    proposed and not chosen ([NEXT_STEPS](NEXT_STEPS.md), "2026-12-10"):
+    - a `docs/fable/` handoff on what limits the pulse or the path above 4 kHz;
+    - the user's roll-off as a labelled hack, then the notes' behaviour (C3, D3, G2 pp, the attacks).
 - **Since the record was written (2026-12-08, late; B-144, B-147-B-149):** the upper-notes practice ended 0 / 6,
   but **G3 held the darkest pp yet** (-14.5 dB re ff, bands within 0-7 dB of the players'); our lattice cutoff
   is 330-530 Hz (not too high); a blind LLM's map found no missed textbook lead but two new things, Szwarcberg
   et al. 2024's **localized nonlinear losses** (absent from our tube: [OPEN](OPEN.md) A9) and **writing to the
   experts** ([expert_emails/](../expert_emails/README.md), drafts for the user to send).
-- **Awaiting the ear:** run 1's D3 / G2 files, walk1's and walk2's best files. **No ear verdict has been recorded on the
-  bassoon since 2026-12-07.**
+- **The ear since 2026-12-07:**
+  - the closed chimneys on the deep reed, chosen for the tuned instrument (B-162);
+  - the substepped reed, "much cleaner" (B-169);
+  - the soft seal's files, the band files and the 4 kHz cut (B-186 to B-189);
+  - the vowel (B-191).
+- **Awaiting the ear:**
+  - run 1's D3 / G2 files, walk1's and walk2's best files;
+  - the tuned instrument's renders (B-170, behind `main_bassoon(tuned=True)`);
+  - the magic squeeze (B-173).
 
 ## How to use this folder
 
@@ -162,7 +189,7 @@ the seal's pp); band files await the ear.
 | [FAMILIES.md](FAMILIES.md) | the rows grouped by idea: what was tried at which depth, and what is left inside each family. Read the family before proposing anything in it. |
 | [TOOLS.md](TOOLS.md) | each probe and measure: what it measures, how to run it, its known faults and fixed bugs, what to trust it for. |
 | [DECISIONS.md](DECISIONS.md) | the user's calls and ear verdicts, dated and quoted. They constrain what is worth trying. |
-| [NEXT_STEPS.md](NEXT_STEPS.md) | the recommended order of work (2026-12-09): settle the passive path above 1.4 kHz, a measured test bench, a physical lag, a human reference; what to stop; a paste-ready prompt. |
+| [NEXT_STEPS.md](NEXT_STEPS.md) | where to pick up (2026-12-10: the top's hunt paused, two proposals for the user); the recommended order of work (2026-12-09): settle the passive path above 1.4 kHz, a measured test bench, a physical lag, a human reference; what to stop; a paste-ready prompt. |
 | [OPEN.md](OPEN.md) | the open questions ranked, each with its cheapest decisive test; the contradictions and stale claims found while reading; how this record was checked. |
 
 **Before proposing an experiment:** find its family in FAMILIES.md, read the rows' "retry only if", and check

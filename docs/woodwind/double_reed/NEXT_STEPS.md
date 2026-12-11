@@ -13,6 +13,53 @@ was numerical (B-169), fixed by the reed's substeps**; on the fixed reed the tun
 close (B-170). Every deep-reed result before B-169 carries the crackle; the pp re-checked on the substepped reed is
 unchanged (B-171: pp re ff -6.5 dB, the onset inverse), so the pp's open items stand as written.
 
+## 2026-12-10, end of session: where to pick up (the user paused to think)
+
+**The user's order** (2026-12-10): "try and hunt down a solution to this top end noise, now that we know this is
+the problem, and after that see if we can find a way to make all of our notes behave well (including their
+attacks). If we really can't find a solution a top rolloff could work as a hack until we do find a problem, but
+it would be good to pin this down to a real physics source."
+
+**What the top is now** (B-186 to B-191; the frame below, "two problems", predates it):
+- one slope rising from ~1.4 kHz, worst above 4 kHz;
+- +10..+42 dB over TinySOL on every note and dynamic;
+- harmonic at ff (the jet's area edge, B-183);
+- at the seal's pp, the leak's crackle on top.
+
+The formants and vowel match by ear (B-191). The players' single microphones are not the cause (B-190).
+
+**Spent on it, all negative:**
+
+| family | rows |
+|---|---|
+| the contact and the shell | soft contact, finer mesh, a lopsided or twisted pair (B-183 to B-187) |
+| the slit's flow | viscous drag (B-192) |
+| the reed's motion | shut time and closings (B-193) |
+| the tube | the measured wall loss (B-194); earlier the chimneys and the holes' jet loss (B-155 to B-159) |
+
+**Why the cheap probes are spent.** The reed's opening matches the only measured one (Ishibashi 1985) wherever
+he measured it: the closing and reopening speeds, and the spectrum to ~4 kHz on E2. No source measures a
+bassoon above ~4 kHz inside the instrument, and our path (mouthpiece to radiated) is checked only to 1.4 kHz
+(B-026). The excess sits exactly in the unmeasured range.
+
+**Proposed, not chosen (the user's call):**
+1. **A `docs/fable/` handoff** with a paste-ready prompt. The question: what physically limits a real reed's
+   pulse, or the tube's radiation, above 4 kHz? Suspects not yet tried:
+   - the jet's own formation (a free jet needs time and distance to form; our flow law is quasi-static);
+   - the reed's ~25 mm internal channel as a waveguide (today a lumped volume, a low-frequency
+     approximation);
+   - the 1D tube's limit (higher modes in the bocal and the wide bore, which make the radiation
+     non-planar);
+   - the side lead from B-193: the 2-4 kHz excess at ff rising with the share of the period shut (C3 / D3).
+2. **The user's fallback:** a gentle roll-off above ~4 kHz, labelled as a hack and off by default, for
+   listening only. It lets the second goal start: every note and its attack behaving. That work is separate
+   from the top and open now:
+   - C3, D3 and G2's poor pp (attack spike, crackle, B-188);
+   - octave and twelfth jumps;
+   - the tuning's D4-D5 (B-170).
+
+The recommendation given: do both, the handoff first, then the roll-off for listening and the notes' behaviour.
+
 ## The read: two problems, scored as one
 
 1. **The tone: the fizz above 1.4 kHz.**

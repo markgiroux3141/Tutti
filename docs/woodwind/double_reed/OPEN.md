@@ -107,11 +107,22 @@ Row IDs point into the [LEDGER](LEDGER.md).
     regimes. Side lead: the 2-4 kHz excess at ff rises with the share of the period shut (C3 / D3).
   - **B-194: not the wall loss.** Grothe's measured wall takes 1-2 dB off 4-8 kHz at ff and costs C3 ff
     and every sealed pp.
+  - **Where A1 stands (2026-12-10, end of session).** The reed's motion matches the one measured reed to
+    ~4 kHz. The excess lives above that, where nothing inside a bassoon is measured and our path is
+    unchecked (B-026: to 1.4 kHz). The cheap probes are spent. Untried suspects:
+    - the jet's formation (the flow law is quasi-static);
+    - the reed's internal channel as a waveguide above ~3 kHz (a lumped volume today);
+    - the 1D tube's limit (higher modes, non-planar radiation);
+    - B-193's 2-4 kHz shut-share lead (C3 / D3).
+
+    Proposed and the user's call ([NEXT_STEPS](NEXT_STEPS.md) "2026-12-10"): a `docs/fable/` handoff, and a
+    labelled roll-off for listening while the notes' behaviour is worked on.
 
 **Cheapest decisive tests now:**
 - Ask Grothe for a human mouthpiece spectrum above 1.4 kHz (Bb1 / F3; his ys,mus).
 - ~~Fetch Brown's IOA papers~~ (the user, 2026-12-10: the pages no longer exist).
-- Hear the chimneys on the deep reed (`passive/listen/`).
+- ~~Hear the chimneys on the deep reed (`passive/listen/`)~~ (heard 2026-12-09, chosen for the tuned
+  instrument: B-162).
 - Score bands by the sound power, not the abeam point (the user's call).
 
 **The earlier tests (1-2 done 2026-12-09, above; 3 still open):**
@@ -290,7 +301,8 @@ noise at the seal's pp (the leak's crackle); 1-4 kHz is within -3..+13 dB at ff.
 the band files decides which band is "the top". Without the attack and the noise (B-188) the excess stays: on C2 / E2 the
 seal is near TinySOL below ~2-4 kHz and 15-36 dB over it above 4 kHz, harmonic and steady; the
 attack spike and the crackle belong to the poor pp notes (C3, D3, G2). **Open:** what rounds the area's edge without a
-lag; the reed's own closing mechanics at ff.
+lag; the reed's own closing mechanics at ff. Since then (B-191 to B-194): one slope from ~1.4 kHz; not the
+slit's viscous drag, the shut time or the wall loss; the hunt's state is under A1, "Where A1 stands".
 
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 

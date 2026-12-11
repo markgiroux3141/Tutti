@@ -375,3 +375,28 @@ measured in the record; estimate before you run, and pin BLAS to one thread when
 
 ### `scripts/woodwind/bassoon_practice.py` (untracked)
 - An offline ES with the lip place and overbite as DOFs. Never run; the live player dropped those two DOFs.
+
+## G. Added 2026-12-09 / 10 (B-162 to B-194)
+
+Each tool's run, faults and numbers are in its LEDGER row and its docstring; this is the index. Under
+`scripts/woodwind/` unless named.
+
+| tool | measures / does | rows | trust / faults |
+|---|---|---|---|
+| `bassoon_tuning.py`, `bassoon_tune.py`, `bassoon_perform.py`, `bassoon_slurs.py`, `bassoon_listen.py`, `bassoon_legato_ref.py`; `tutti/woodwind/bassoon_tuned.py` | the tuning detour: the chosen instrument pinned, the tube fitted to played pitch, moving fingers and chimneys, slurs vs Philharmonia's legato glides | B-163 to B-167, B-170; [tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) | judged against the pitch bar, not tone; D4-D5 open |
+| `bassoon_crackle.py`, `bassoon_contact_log.py` | the fizz split into what repeats each cycle and what doesn't; the crackle against the contact's events | B-168, B-169 | showed the crackle numerical; every deep-reed run before B-169 carries it |
+| `bassoon_film_response.py`, `bassoon_squeeze_probe.py` | the squeeze film's small-signal lag; the magic x1000 squeeze played | B-172, B-173 | magic (x1000 air's viscosity) |
+| `bassoon_atlas.py` | threshold order over a human's space at once (tract, absorber), linear | B-174, B-177 | linear only: it predicts order, not the played onset |
+| `bassoon_test_tubes.py` | the deep reed on tubes built with the note's peak first, a ladder to the bassoon | B-175 | |
+| `bassoon_governor.py`, `bassoon_absorber.py` | amplitude-dependent loss at the openings (Szwarcberg 2024); a hand-of-God absorber bank at 2-6 f1 | B-176, B-177 | the absorber is magic |
+| `bassoon_onset_bisect.py` (+ `_chain.sh`), `bassoon_onset_listen.py` | the onset's boundary by k-section to ~10 Pa from a gentle start; soft or jump | B-178 | its "SOFT" flag is a false positive at the critical point (B-178, designed bocal) |
+| `bassoon_bore_sensitivity.py`, `bassoon_bore_design.py`, `bassoon_bend.py` | where the bore makes the octave's peak; a bore designed to put it under the note; the fold | B-179 | passive peaks only |
+| `bassoon_soft_seal.py` (`run`, `listen`; variants incl. the film, the wall) | the soft seal (a magic leak that irons out), the top's attribution (area / pump low-passes, contact softness), and the listening clips everything since B-181 is measured on | B-181 to B-183, B-192, B-194 | the seal is magic; clips abeam radiated, -20 LUFS |
+| `bassoon_mesh.py`, `bassoon_asym.py`, `bassoon_twist.py`; `reed_shell.unequal_pair` | the finer mesh (27 x 31) refitted and played; lopsided blades; the twisted pair | B-184, B-185, B-187 | `mesh/profile_*.npz` (the tip's gaps) feed `bassoon_shut_time.py` |
+| `oboe_reed_frames.py`, `reed_trace_tool.py` / `.html` | the user's hand traces of Fuks & Sarvat's stroboscopic oboe frames | X-204 | one note, no lips, hand-traced |
+| `bassoon_band_listen.py` | band-split listening files and each band's share (harmonic share per band) | B-186 | FFT masks, 1/6-octave edges |
+| `bassoon_seal_sustain.py` | the clips' bands on the sustain, with and without the noise; `shares` for the players | B-188, B-189 | sustain 0.4 s to end - 0.1 s |
+| `bassoon_sphere.py` | TU Berlin's anechoic sphere: a human bassoon's sound power vs its capsules, re < 500 Hz (`bands`) | B-190 | one player; the reference for D11 |
+| `bassoon_seal_vs_sphere.py --listen DIR --clips name=tag ... --out JSON` | any listening folder's clips against the sphere and TinySOL, per band | B-191, B-192, B-194 | seconds |
+| `bassoon_shut_time.py` | the slit's area from the tip profiles: edges, shut share, closings a period, vs Ishibashi's G2 | B-193 | the profiles' last 0.8 s |
+| `bassoon_path_top.py` | the path's tilt (radiated minus mouthpiece) above 4 kHz on B-155's closed-loop runs | B-194 | our path, no measurement above 1.4 kHz |
