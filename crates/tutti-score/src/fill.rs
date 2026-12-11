@@ -114,6 +114,25 @@ pub enum Provenance {
     },
     /// the user's
     Edit { origin: Origin },
+    /// a planner's, inside the pins (`tutti-plan`): the rule (its style), why, the costs it
+    /// weighed and the next best choice; never stored unless accepted (then an edit)
+    Planned {
+        planner: String,
+        version: String,
+        rule: String,
+        why: String,
+        #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+        terms: BTreeMap<String, f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        alternative: Option<Alternative>,
+    },
+}
+
+/// A planner's next best choice for a field, and what it would cost over the plan's.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Alternative {
+    pub value: Value,
+    pub extra_cost: f64,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -130,6 +149,11 @@ pub struct INote {
     pub beats: Q,
     /// written quarters from the start
     pub wpos: Q,
+    /// the played bar (repeats unfolded, as `Played.bar`) and the quarters into it
+    pub bar: i64,
+    pub beat: Q,
+    /// slurred to the note before (one bow stroke with it)
+    pub slurred: bool,
     pub midi: i32,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub chord: Vec<i32>,
@@ -761,6 +785,9 @@ pub fn fill(
             onset: n.onset,
             beats: n.beats,
             wpos: n.wpos,
+            bar: n.bar,
+            beat: n.beat,
+            slurred: n.slurred,
             midi: n.midi,
             chord: if n.chord.len() > 1 {
                 n.chord.clone()

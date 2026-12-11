@@ -321,6 +321,14 @@ pub const TERMS: &[Term] = &[
         Some("the down-bow / up-bow sign"),
     ),
     t(
+        "divide",
+        "strings",
+        Extended,
+        Flag,
+        "a new bow stroke from this note inside its slur (a slur longer than the bow, divided)",
+        None,
+    ),
+    t(
         "bow_at",
         "strings",
         Extended,

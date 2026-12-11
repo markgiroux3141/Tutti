@@ -1,0 +1,581 @@
+//! The planners as a service over the score format (docs/orchestration/SCORE_FORMAT.md "Pins and
+//! planners"): fill's interpreted part in, the same part with the planners' fields out, each with
+//! its provenance (`planned`: the planner, its version, its style, why, the costs, the next best).
+//!
+//! - **Pins:** a field the score or an edit set (`string`, `finger`, `position`, `bow`, `slide`,
+//!   `divide`) is a constraint; the planners plan around it and never write over it. A style's
+//!   constant (a `default` that read no mark) is not a pin.
+//! - **The stance:** plan and tell (the default: every planned field says why), or plan silently
+//!   (the reasons dropped). Asking first is not built.
+//! - **What runs:** the style's `planners` setting ("player": the player decides at render, as
+//!   today's defaults; a fingering style's name; "plan" for the bowing), overridable per call.
+//! - **Time:** the planners read seconds. Until the timing planner is ported, the notes are timed
+//!   nominally: the printed tempo, no rubato, no grace notes before the beat (`nominal_times`).
+
+use crate::bowing::{self, SNote};
+use crate::fingering::{self, NamedStyle, Note, SlideMark};
+use serde::Serialize;
+use serde_json::{Value, json};
+use std::collections::BTreeMap;
+use tutti_score::fill::{Alternative, INote, Interpreted, Provenance, Resolved};
+use tutti_score::unfold::Finding;
+use tutti_strings::player::hand::Place;
+use tutti_strings::player::profile::PlayerProfile;
+
+/// What to plan.
+#[derive(Clone, Debug)]
+pub struct Options {
+    /// None: the player's own fingering at render (nothing planned here)
+    pub fingering: Option<NamedStyle>,
+    /// plan the bow's directions and divide slurs longer than the bow
+    pub bowing: bool,
+    /// the slides: "style", "all" or "none" (`fingering.SLIDE_MODES`)
+    pub slides: String,
+    /// plan and tell (true) or plan silently
+    pub tell: bool,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct PlannedPart {
+    /// the part, its notes' fields with the planned ones in
+    pub part: Interpreted,
+    /// the seconds the planners read, per note
+    pub times_s: Vec<(f64, f64)>,
+    /// how they were timed
+    pub timing: String,
+}
+
+/// The notes timed at the printed tempo (each note at the tempo in force at its written
+/// position), from the first onset; an error when the part has no tempo.
+pub fn nominal_times(it: &Interpreted) -> Result<Vec<(f64, f64)>, String> {
+    if it.tempo.is_empty() {
+        return Err(
+            "no tempo: the planners need seconds (print a metronome mark, or an edit `tempo_bpm=`)"
+                .into(),
+        );
+    }
+    let bpm = |wpos: f64| -> f64 {
+        it.tempo
+            .iter()
+            .rev()
+            .find(|p| p.at <= wpos + 1e-9)
+            .unwrap_or(&it.tempo[0])
+            .value
+    };
+    let mut out = vec![];
+    let mut t = 0.0;
+    let mut last: Option<(f64, f64)> = None; // (onset, its bpm)
+    for n in &it.notes {
+        let on = n.onset.to_f64();
+        let b = bpm(n.wpos.to_f64());
+        if let Some((o, ob)) = last {
+            t += (on - o) * 60.0 / ob;
+        } else {
+            t = on * 60.0 / b;
+        }
+        out.push((t, t + n.beats.to_f64() * 60.0 / b));
+        last = Some((on, b));
+    }
+    Ok(out)
+}
+
+/// A field the planners must keep: anything but a style's constant or a planner's own.
+fn pin<'a>(n: &'a INote, key: &str) -> Option<&'a Value> {
+    let r = n.fields.get(key)?;
+    match &r.from {
+        Provenance::Planned { .. } => None,
+        Provenance::Default { read, .. } if read.is_empty() => None,
+        _ => Some(&r.value),
+    }
+}
+
+fn as_int(v: &Value) -> Option<i64> {
+    v.as_i64()
+        .or_else(|| v.as_f64().filter(|f| f.fract() == 0.0).map(|f| f as i64))
+        .or_else(|| v.as_str().and_then(|s| s.trim().parse().ok()))
+}
+
+fn string_index(prof: &PlayerProfile, name: &str) -> Option<i32> {
+    let name = name.trim();
+    let name = name.strip_prefix("sul ").unwrap_or(name).trim();
+    prof.constants
+        .string_names
+        .chars()
+        .position(|c| c.to_string().eq_ignore_ascii_case(name))
+        .map(|i| i as i32)
+}
+
+fn string_name(prof: &PlayerProfile, s: i32) -> String {
+    prof.constants
+        .string_names
+        .chars()
+        .nth(s as usize)
+        .map(String::from)
+        .unwrap_or_else(|| s.to_string())
+}
+
+fn describe(prof: &PlayerProfile, p: &Place) -> String {
+    if p.finger == 0 {
+        format!("the open {}", string_name(prof, p.string))
+    } else {
+        format!(
+            "{} string, finger {}, hand at {}",
+            string_name(prof, p.string),
+            p.finger,
+            p.position
+        )
+    }
+}
+
+fn round3(x: f64) -> f64 {
+    (x * 1000.0).round() / 1000.0
+}
+
+struct Writer<'a> {
+    tell: bool,
+    findings: &'a mut Vec<Finding>,
+    part: String,
+}
+
+impl Writer<'_> {
+    fn finding(&mut self, level: &str, n: &INote, msg: String) {
+        self.findings.push(Finding::new(
+            level,
+            &self.part,
+            Some(n.address.clone()),
+            msg,
+        ));
+    }
+}
+
+/// Run the planners on a filled part.
+pub fn plan_part(
+    it: &Interpreted,
+    prof: &PlayerProfile,
+    opts: &Options,
+    times: Option<Vec<(f64, f64)>>,
+) -> Result<PlannedPart, String> {
+    let (times, timing) = match times {
+        Some(t) => (t, "given".to_string()),
+        None => (
+            nominal_times(it)?,
+            "nominal: the printed tempo, no rubato (until the timing planner is ported)".into(),
+        ),
+    };
+    if times.len() != it.notes.len() {
+        return Err(format!(
+            "{} times for {} notes",
+            times.len(),
+            it.notes.len()
+        ));
+    }
+    let mut out = it.clone();
+    let mut findings = vec![];
+    let mut w = Writer {
+        tell: opts.tell,
+        findings: &mut findings,
+        part: it.part.clone(),
+    };
+    // the strokes: slurs, then any division
+    let mut stroke: Vec<i64> = vec![];
+    for (i, n) in it.notes.iter().enumerate() {
+        let s = match stroke.last() {
+            Some(&s) if i > 0 && !n.slurred => s + 1,
+            Some(&s) => s,
+            None => 0,
+        };
+        stroke.push(s);
+    }
+    if opts.bowing {
+        plan_bowing(it, prof, &times, &mut stroke, &mut out.notes, &mut w);
+    }
+    if let Some(st) = &opts.fingering {
+        plan_fingering(
+            it,
+            prof,
+            st,
+            &opts.slides,
+            &times,
+            &stroke,
+            &mut out.notes,
+            &mut w,
+        );
+    }
+    out.findings.extend(findings);
+    Ok(PlannedPart {
+        part: out,
+        times_s: times,
+        timing,
+    })
+}
+
+fn planned(
+    w: &Writer,
+    planner: &str,
+    version: &str,
+    rule: &str,
+    why: String,
+    terms: BTreeMap<String, f64>,
+    alternative: Option<Alternative>,
+) -> Provenance {
+    if w.tell {
+        Provenance::Planned {
+            planner: planner.into(),
+            version: version.into(),
+            rule: rule.into(),
+            why,
+            terms,
+            alternative,
+        }
+    } else {
+        Provenance::Planned {
+            planner: planner.into(),
+            version: version.into(),
+            rule: rule.into(),
+            why: String::new(),
+            terms: BTreeMap::new(),
+            alternative: None,
+        }
+    }
+}
+
+fn plan_bowing(
+    it: &Interpreted,
+    prof: &PlayerProfile,
+    times: &[(f64, f64)],
+    stroke: &mut [i64],
+    notes: &mut [INote],
+    w: &mut Writer,
+) {
+    let sn: Vec<SNote> = it
+        .notes
+        .iter()
+        .zip(times)
+        .zip(stroke.iter())
+        .map(|((n, t), s)| SNote {
+            t0: t.0,
+            t1: t.1,
+            bar: n.bar,
+            beat: n.beat.to_f64(),
+            stroke: *s,
+            vel: n.fields.get("level").and_then(|r| r.value.as_f64()),
+            divide: pin(n, "divide").is_some_and(|v| v.as_bool().unwrap_or(true)),
+        })
+        .collect();
+    let div = bowing::divide_slurs(prof, &sn, bowing::DIVIDE_NEED);
+    stroke.copy_from_slice(&div.strokes);
+    for (i, why) in &div.why {
+        if pin(&it.notes[*i], "divide").is_none() {
+            let from = planned(
+                w,
+                bowing::PLANNER,
+                bowing::VERSION,
+                "divide_slurs",
+                why.clone(),
+                BTreeMap::new(),
+                None,
+            );
+            notes[*i].fields.insert(
+                "divide".into(),
+                Resolved {
+                    value: json!(true),
+                    from,
+                },
+            );
+        }
+    }
+    let sn: Vec<SNote> = sn
+        .into_iter()
+        .zip(stroke.iter())
+        .map(|(n, s)| SNote { stroke: *s, ..n })
+        .collect();
+    let (strokes, of_note) = bowing::schedule_strokes(&sn);
+    // the pins: the first marked note of each stroke; a stroke marked both ways is a finding
+    let mut pins: Vec<Option<i32>> = vec![None; strokes.len()];
+    let mut first: Vec<Option<usize>> = vec![None; strokes.len()];
+    for (i, n) in it.notes.iter().enumerate() {
+        let k = of_note[i];
+        first[k].get_or_insert(i);
+        let Some(v) = pin(n, "bow") else { continue };
+        let d = match v.as_str() {
+            Some("down") => 1,
+            Some("up") => -1,
+            _ => {
+                w.finding("warning", n, format!("bow={v}: not a direction (down, up)"));
+                continue;
+            }
+        };
+        match pins[k] {
+            Some(p) if p != d => w.finding(
+                "error",
+                n,
+                "a stroke marked both down-bow and up-bow: the first mark kept".into(),
+            ),
+            Some(_) => {}
+            None => pins[k] = Some(d),
+        }
+    }
+    let plan = bowing::plan_explained(&strokes, &pins);
+    for (k, (d, r)) in plan.into_iter().enumerate() {
+        let Some(i) = first[k] else { continue };
+        if pins[k].is_some() {
+            continue;
+        }
+        let alt = r.other_extra.is_finite().then(|| Alternative {
+            value: json!(if d > 0 { "up" } else { "down" }),
+            extra_cost: round3(r.other_extra),
+        });
+        let mut terms = BTreeMap::new();
+        if r.cost != 0.0 {
+            terms.insert(r.rule.clone(), r.cost);
+        }
+        let from = planned(
+            w,
+            bowing::PLANNER,
+            bowing::VERSION,
+            &r.rule,
+            r.why,
+            terms,
+            alt,
+        );
+        notes[i].fields.insert(
+            "bow".into(),
+            Resolved {
+                value: json!(if d > 0 { "down" } else { "up" }),
+                from,
+            },
+        );
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn plan_fingering(
+    it: &Interpreted,
+    prof: &PlayerProfile,
+    st: &NamedStyle,
+    mode: &str,
+    times: &[(f64, f64)],
+    stroke: &[i64],
+    notes: &mut [INote],
+    w: &mut Writer,
+) {
+    let rule = st.name.clone().unwrap_or_else(|| "provisional".into());
+    let mut fnotes = vec![];
+    for ((n, t), s) in it.notes.iter().zip(times).zip(stroke) {
+        let only = match pin(n, "string") {
+            None => None,
+            Some(v) => match v.as_str().and_then(|x| string_index(prof, x)) {
+                Some(s) => Some(s),
+                None => {
+                    w.finding(
+                        "error",
+                        n,
+                        format!(
+                            "string={v}: not one of the {}'s strings ({})",
+                            prof.instrument, prof.constants.string_names
+                        ),
+                    );
+                    None
+                }
+            },
+        };
+        let finger = match pin(n, "finger") {
+            None => None,
+            Some(v) => match as_int(v) {
+                Some(f) if (0..=4).contains(&f) => Some(f as i32),
+                _ => {
+                    w.finding(
+                        "warning",
+                        n,
+                        format!(
+                            "finger={v}: not planned around yet (0-4 only); left to the planner"
+                        ),
+                    );
+                    None
+                }
+            },
+        };
+        let position = pin(n, "position").and_then(as_int).map(|b| b as i32);
+        let slide = pin(n, "slide").and_then(|v| match v.as_str() {
+            Some("port" | "B" | "L") => Some(SlideMark::Flag(true)),
+            Some("none" | "plain") => Some(SlideMark::Flag(false)),
+            Some("auto") => Some(SlideMark::Word("auto".into())),
+            _ => None,
+        });
+        fnotes.push(Note {
+            midi: n.midi,
+            t0: t.0,
+            t1: t.1,
+            stroke: Some(*s),
+            only,
+            aux: n
+                .fields
+                .get("trill_aux")
+                .and_then(|r| as_int(&r.value))
+                .map(|a| a as i32),
+            free: !n.chord.is_empty() || n.fields.contains_key("harmonic"),
+            slide,
+            finger,
+            position,
+        });
+    }
+    let plan = match fingering::plan_explained(prof, &fnotes, &st.style, None) {
+        Ok(p) => p,
+        Err(e) => {
+            let at = e
+                .strip_prefix("note ")
+                .and_then(|x| x.split(' ').next())
+                .and_then(|x| x.parse::<usize>().ok());
+            let n = &it.notes[at.unwrap_or(0)];
+            w.finding(
+                "error",
+                n,
+                format!("fingering: {e} (under its pins): the part is not fingered"),
+            );
+            return;
+        }
+    };
+    // a costly pin: the plan without the score's places, compared
+    let pinned = fnotes
+        .iter()
+        .any(|n| n.only.is_some() || n.finger.is_some() || n.position.is_some());
+    if pinned {
+        let free: Vec<Note> = fnotes
+            .iter()
+            .map(|n| Note {
+                only: None,
+                finger: None,
+                position: None,
+                ..n.clone()
+            })
+            .collect();
+        if let Ok(fp) = fingering::plan_explained(prof, &free, &st.style, None) {
+            let cost = |p: &[Option<(Place, fingering::Reason)>]| -> f64 {
+                p.iter()
+                    .flatten()
+                    .map(|(_, r)| r.terms.values().sum::<f64>())
+                    .sum()
+            };
+            let extra = cost(&plan) - cost(&fp);
+            if extra > 1e-9 {
+                for (i, n) in fnotes.iter().enumerate() {
+                    let pinned_here =
+                        n.only.is_some() || n.finger.is_some() || n.position.is_some();
+                    if let (true, Some((a, _)), Some((b, _))) = (pinned_here, &plan[i], &fp[i])
+                        && a != b
+                    {
+                        w.finding(
+                            "info",
+                            &it.notes[i],
+                            format!(
+                                "the score's places cost the phrase {:.2} more than the planner's own, which plays this note on {}",
+                                extra,
+                                describe(prof, b)
+                            ),
+                        );
+                    }
+                }
+            }
+        }
+    }
+    let places: Vec<Option<Place>> = plan.iter().map(|x| x.as_ref().map(|(p, _)| *p)).collect();
+    for (i, x) in plan.into_iter().enumerate() {
+        let Some((p, r)) = x else { continue };
+        let n = &it.notes[i];
+        if r.terms
+            .get("port")
+            .is_some_and(|c| *c >= fingering::FORCE_SLIDE)
+        {
+            w.finding(
+                "warning",
+                n,
+                "a marked slide the hand can't make by a shift on one string".into(),
+            );
+        }
+        let alt = r.alternative.map(|(a, extra)| Alternative {
+            value: json!(describe(prof, &a)),
+            extra_cost: round3(extra),
+        });
+        let paid: Vec<String> = r
+            .terms
+            .iter()
+            .map(|(k, v)| format!("{k} {:.2}", v))
+            .collect();
+        let why = format!(
+            "{}: {}{}",
+            describe(prof, &p),
+            if paid.is_empty() {
+                "costs nothing".to_string()
+            } else {
+                paid.join(" + ")
+            },
+            match &alt {
+                Some(a) => format!(
+                    "; next best {} at +{:.2}",
+                    a.value.as_str().unwrap_or(""),
+                    a.extra_cost
+                ),
+                None => String::new(),
+            }
+        );
+        let terms: BTreeMap<String, f64> = r
+            .terms
+            .iter()
+            .map(|(k, v)| (k.clone(), round3(*v)))
+            .collect();
+        let fields = [
+            ("string", json!(string_name(prof, p.string))),
+            ("finger", json!(p.finger.to_string())),
+            ("position", json!(p.position)),
+        ];
+        for (k, (key, value)) in fields.into_iter().enumerate() {
+            if pin(n, key).is_some() {
+                continue;
+            }
+            // the reason once, on the string; the finger and the position point to it
+            let (why, terms, alt) = if k == 0 {
+                (why.clone(), terms.clone(), alt.clone())
+            } else {
+                ("as the string's plan".to_string(), BTreeMap::new(), None)
+            };
+            let from = planned(
+                w,
+                fingering::PLANNER,
+                fingering::VERSION,
+                &rule,
+                why,
+                terms,
+                alt,
+            );
+            notes[i].fields.insert(key.into(), Resolved { value, from });
+        }
+    }
+    for i in fingering::slide_indices(&fnotes, &places, st.slides, mode) {
+        if pin(&it.notes[i], "slide").is_some() {
+            continue;
+        }
+        let why = if fnotes[i].auto() {
+            "an expressive slide: a shift a leap apart on one string, in a passage marked for them"
+        } else if mode == "all" {
+            "an expressive slide: every shift a leap apart on one string (mode all)"
+        } else {
+            "an expressive slide: the style slides at its shifts a leap apart on one string"
+        };
+        let from = planned(
+            w,
+            fingering::PLANNER,
+            fingering::VERSION,
+            &rule,
+            why.into(),
+            BTreeMap::new(),
+            None,
+        );
+        notes[i].fields.insert(
+            "slide".into(),
+            Resolved {
+                value: json!("port"),
+                from,
+            },
+        );
+    }
+}

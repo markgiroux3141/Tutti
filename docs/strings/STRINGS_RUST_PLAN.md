@@ -247,7 +247,7 @@ viola on Rust).
     - The spec: [SCORE_FORMAT.md](../orchestration/SCORE_FORMAT.md). The user took its four
       recommendations: the LilyPond subset plus our layer, plan and tell, a Rust crate read by
       Python, the four strings first.
-    - Built (uncommitted): `crates/tutti-score` (the model, the text form, the played view with
+    - Built (committed 2d8fd4f): `crates/tutti-score` (the model, the text form, the played view with
       addresses and edits, the vocabulary, the manifests, fill, print), `tutti/score/` (through the
       crate's command line), `config/styles/strings/default.json`, and the four manifests.
     - Proven:
@@ -258,7 +258,7 @@ viola on Rust).
       `tutti_engines`, so score edits never move the four engine-hash caches. Python uses the
       command line; a separate `tutti_score` module only if a hot loop needs it; SR8 links the
       crate in Rust directly. SCORE_FORMAT.md "Built" has the rest.
-  - **Next (SR7's remainder): the planners as note-based services.** Each of `fingering.py`,
+  - **SR7's remainder: the planners as note-based services.** Each of `fingering.py`,
     `bowing.py`, `vibrato_rules`' plan and `timing_rules`' apply is ported to Rust as a function:
     - in: fill's interpreted notes (`tutti_score::fill::Interpreted`);
     - out: per-note fields with a reason (`planned`, the rule and what it read);
@@ -266,6 +266,44 @@ viola on Rust).
     - plan and tell: every planned field and its reason in the take's JSON.
 
     Checked bit for bit against Python on the flags Pieces (now readable as scores), as SR6 was.
+  - **Fingering and bowing: done 2026-12-11 (uncommitted), bit for bit.** A new crate,
+    `crates/tutti-plan`, out of `tutti_engines` like the score crate (no engine-hash cache moves),
+    reached from Python by its command line (`tutti.score.plan`).
+    - `fingering`: `fingering.py` whole (the candidates, both cost forms: the Viterbi's vectorized
+      and the repair's scalar, which differ in the leap slide's direction test; the segments at
+      chords and harmonics; `start`; the slides and `wants_slide`; `repair`; `greedy` over a
+      closure that plays, for SR8). Added: pins on `finger` and `position` as on the string
+      (none satisfiable: an error at the note), and each place's reason (the costs paid there and
+      the next best place with its extra cost over the whole plan: a backward pass's
+      min-marginals).
+    - `bowing`: `plan` (direction pins, each stroke's rule: first, alternate, hook, pinned, and
+      the other direction's extra cost), `divide_slurs` (pinned divisions made first),
+      `schedule_strokes`.
+    - `service::plan_part`: fill's part in, the part with `planned` fields out (`string`,
+      `finger`, `position`, `slide`, `bow`, `divide`), the pins kept (anything but a style's
+      constant), findings for an impossible or a costly pin and a marked slide the hand can't
+      make. The style's `planners` ("player": nothing planned, the player decides at render, as
+      today) or the call's flags pick what runs. Times are nominal (the printed tempo, no
+      rubato) until the timing planner is ported.
+    - The score crate gained `INote.bar` / `beat` / `slurred`, the `planned` provenance
+      (`Provenance::Planned`, `Alternative`) and the `divide` term.
+    - **A Python fault found:** `fingering.py` binds the violin's `finger_of` at import, so under
+      `cello.playing()` it plans the cello with the violin's finger table (`bass.playing()` patches
+      it; the viola's hand is the violin's). On the flags Pieces it places 617 of 630 cello notes
+      differently from the cello's own table. Rust uses each instrument's table; the agreement
+      test gives Python the same. Python is not changed (the user's call: it moves any cello take
+      planned with a fingering style or repaired for a `port` mark).
+    - `tests/strings/test_strings_rust_plan.py` (7 tests, ~4 min): every flags Piece scheduled
+      and planned both ways on each instrument's hand, all equal first run: the divisions (the
+      pieces' own limit, which cuts none, and a quarter of the bow: 5 cuts an instrument, the
+      spans too), the strokes and directions, four
+      fingering styles / slide modes, `repair` at the ports and a sample, a plan from a hand
+      (`start`); refusals compared (the violin refuses the cello's, viola's and bass's pieces
+      below G3). Places compared: violin 5 110, viola 5 630, cello 3 150, bass 1 635. Then the
+      service on the Danse arabe's violin I: planned fields with reasons, the style's "player"
+      planning nothing, pins kept and a costly one told. Rust's own tests: pins, hooks, reasons.
+  - **Next: the vibrato planner, then timing** (`vibrato_rules`' plan, `timing_rules`' apply;
+    its random part to rounding, decision 7).
 - SR8: not started. **A Rust-only render reading this format:** score text, then `tutti-score`
   (parse, unfold, fill), then the planners (SR7), then lowering to the player's `Request`, then
   Controls, the engine and a 48 kHz WAV, with no Python. Lowering maps the interpreted fields to
@@ -381,8 +419,8 @@ SR8).
   strokes and dynamics into Controls, `PlayerProfile` as data. Checked against `player.perform`'s
   Controls on test phrases (to rounding; the rng streams go through one seeded generator per item,
   ported exactly or the random draws passed in from Python first).
-- **SR7. The player, part 2**: articulations (done), then the planners (fingering, bowing,
-  vibrato, timing) as note-based services over the score format's interpreted notes, with pins
+- **SR7. The player, part 2**: articulations (done), then the planners (fingering and bowing
+  done, `crates/tutti-plan`; vibrato, timing next) as note-based services over the score format's interpreted notes, with pins
   and reasons ([SCORE_FORMAT.md](../orchestration/SCORE_FORMAT.md) "Pins and planners").
 - **SR8. A Rust-only render reading the score format**: score text -> `tutti-score` (parse, fill)
   -> planners -> lowering to `Request` -> Controls -> engine -> 48 kHz WAV, no Python, for each of

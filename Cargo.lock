@@ -815,6 +815,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tutti-plan"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tutti-score",
+ "tutti-strings",
+]
+
+[[package]]
 name = "tutti-py"
 version = "0.1.0"
 dependencies = [

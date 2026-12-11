@@ -1,0 +1,13 @@
+[package]
+name = "tutti-plan"
+version = "0.1.0"
+description = "The players' planners as note-based services over the score format (fingering, bowing; later vibrato, timing): pins kept, every planned field with its reason"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+tutti-score = { path = "../tutti-score" }
+tutti-strings = { path = "../tutti-strings" }

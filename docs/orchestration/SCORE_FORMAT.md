@@ -673,7 +673,17 @@ Decided by default in this spec (say if not):
 
 ## Built (2026-12-11, step 2)
 
-In the `strings-rust` worktree, uncommitted. Nothing plays it yet and no default moved.
+In the `strings-rust` worktree, committed 2d8fd4f. Nothing plays it yet and no default moved.
+
+**Since (2026-12-11, uncommitted): the planners' first two services**, `crates/tutti-plan`
+(fingering and bowing, bit for bit with Python; STRINGS_RUST_PLAN.md SR7). For them the format
+gained: an interpreted note's played `bar`, `beat` and `slurred` (one bow stroke with the note
+before); the `planned` provenance (`Provenance::Planned`: the planner, its version, the rule
+(its style), why, the costs weighed and the next best value with its extra cost); and the
+`divide` term (a new bow stroke inside a slur). `tutti-plan part FILLED.json ...` takes
+`tutti-score fill`'s output and returns the part with the planned fields; the style's
+`planners` ("player" in `strings.default`: nothing planned, as today) or the call's flags say
+what runs.
 
 **The crate, `crates/tutti-score`** (serde and serde_json only; 14 unit tests, clippy clean):
 
