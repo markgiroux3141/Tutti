@@ -78,6 +78,9 @@ are Fable's answers.
 - [VIOLIN_COMPOSER.md](orchestration/VIOLIN_COMPOSER.md): the violin composer (places, double
   stops, slides, crossings, techniques per note); [mockups](orchestration/mockups/violin/index.html).
 - [COMPOSER_SCOPE.md](orchestration/COMPOSER_SCOPE.md): the same composer for every family (scope only).
+- [COMPOSER_APP.md](orchestration/COMPOSER_APP.md): the app to place notes, shape the phrase,
+  render and listen: what exists, what is missing, the steps, the open decisions (a first
+  design, nothing built).
 - [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
 - [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
 - [DANSE_ARABE_STRINGS_HANDOFF.md](orchestration/DANSE_ARABE_STRINGS_HANDOFF.md): the Danse
