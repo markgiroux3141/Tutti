@@ -5,6 +5,13 @@ For the next session on the bassoon's reed. It continues LEDGER B-195 to B-204
 [reports/woodwind/bassoon/lip_follow/README.md](../../reports/woodwind/bassoon/lip_follow/README.md), the open
 item is [double_reed/OPEN.md](double_reed/OPEN.md) A12.
 
+> **Status, 2026-12-11 (the second session): steps 0-3 are done.** Results: LEDGER B-205 to B-214, the
+> study's README "The second session", OPEN A12 "After the second session". Pick up from
+> [double_reed/NEXT_STEPS.md](double_reed/NEXT_STEPS.md) "2026-12-11, the second session", not from this page.
+> In short: every note B♭1-C#4 plays with the damped lip; the tube tunes it, not the lip (the tube refitted
+> to the damped lip, `lip-s2`: 23 of 28 within 15 c); D3 meets the ff target, C3 and G2 are 2-3 dB off on one
+> band; the listening set is reports/woodwind/bassoon/lip_follow/listen_range/ and awaits the ear.
+
 ## The user's order
 
 2026-12-11, on the damped lip's result: "this is extremely promising, definitely the best result yet ... If we

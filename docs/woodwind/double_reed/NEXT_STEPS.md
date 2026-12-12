@@ -13,6 +13,79 @@ was numerical (B-169), fixed by the reed's substeps**; on the fixed reed the tun
 close (B-170). Every deep-reed result before B-169 carries the crackle; the pp re-checked on the substepped reed is
 unchanged (B-171: pp re ff -6.5 dB, the onset inverse), so the pp's open items stand as written.
 
+## 2026-12-11, after the Rust port (B-215): where to go for the notes and the dynamics
+
+**Done:** the deep reed's loop with the pad and the tube in Rust (`bassoon_lip_follow.py --engine rust`, the
+default; the Python loop is the reference). The same notes ~15 x faster: a 1.5 s point costs 1.3-1.8 s in
+batches of 8 (20-25 s before), 8.4 s alone, +12.5 s when its lip force needs a new reed build. **And a fact the
+speed exposed: a tongued run is one draw.** Round-off decides the start, so a point with two states lands in
+either (one stored point in five; the reference does it too). `steady` draws a point several times; the
+listening set's points pass (40 of 41).
+
+A recommendation, in the order that decides most (the user picks):
+
+1. **The ear on `lip_follow/listen_range/`**, unchanged and now known to be steady points. Its three
+   questions (is the medium note a bassoon; is the loosened tube's loud note too dull; is the pp a pp) set
+   which tube the rest is done on.
+2. **The dynamics: map lip x breath per note, with draws** (step 4 below, now affordable). Per note ~6 lip
+   forces x ~8 breaths x 3 draws on one tube: 28 notes ~4000 runs, about 2 h with the builds. Read off it,
+   per note: the line where the pitch stays within 15 c from the softest steady note to the loudest (lip
+   loosening as the breath rises), its range in dB and its bands against TinySOL's pp and ff. That is the
+   embouchure law (the oboe's lip law, for the bassoon) and the honest number for the range (today 8-12 dB on
+   three notes, one draw each; TinySOL 17.3). If the in-tune line stops short of the loud end on most notes,
+   the levers after it are the pad's place and damping per dynamic (B-212) and then the reed (scraping).
+3. **The notes: the loosened tube's lost top** (step 2 below): refits with the chimneys held / only the radii
+   free, each replayed in ~1 min instead of ~10. Aim: `lip-s2`'s tuning with the tuned tube's tone. With it
+   the stragglers on the same map: G#3, B3, C4, C#4 between grid points, C#2's two pitches, B1 and C2's narrow
+   windows (with draws), then D4 up. A#1 needs the bore's length (a lever to add to `bassoon_tune.py`).
+4. **The engine's next step: the lip's force at run time.** Today a force is a build, so nothing can change
+   inside a note. A crescendo in tune, a slur and a phrase all need it; it is also what makes the map in 2
+   continuous. A sketch (unbuilt, to validate against true builds at several forces): the lip as the one-way
+   contact the engine already has (`uni`) with its rest height an input, the reduced basis enriched with the
+   lip-load shape. Then the pad in the reed itself and the instrument (`main_bassoon`), which is when a
+   default can change.
+5. In reserve, the user's order: looser geometry, then scraping, then per-note reeds as the last resort.
+
+## 2026-12-11, the second session: the damped lip over the range and its loud end (B-205 to B-214)
+
+[BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md)'s steps 0-3 are done; the state is in [OPEN](OPEN.md) A12
+("After the second session") and
+[reports/woodwind/bassoon/lip_follow/README.md](../../../reports/woodwind/bassoon/lip_follow/README.md). In one
+line: **the damped lip plays all 28 notes B♭1-C#4, 23 within 15 c on a tube refitted to it past the replica's
+bounds, with a loud note that has the players' ff bands on D3 (within 2-3 dB on C3 and G2) and a pp in tune;
+the refitted tube that tunes best is 6-10 dB darker at 4-8 kHz; in the model, one run a point, unheard.**
+
+**The user's calls during it (2026-12-11):** the tube's refit to the damped lip ("yes, let's do that"); the
+order if tuning at every dynamic stays hard: a faster engine, then loosened constraints ("we can deviate from
+any aspect of the bassoons shape and geometry as long as it still sounds like the samples"), and only as a
+last resort things impossible on a real instrument (a reed or parameters per note, interpolated while
+playing); reed scraping (the blade's thickness by zone) as another dial ([DECISIONS.md](DECISIONS.md)).
+
+Where to pick up, in order:
+
+1. **The ear** on `lip_follow/listen_range/` (README.txt lists each clip's source and screen): per note
+   1 TinySOL ff, 2 the damped lip's medium note on the loosened tube (`lip-s2`), 3 TinySOL pp; on C3, G2, D3
+   also 4 the old ff, 5 the loud note on the tuned (C3: main's) tube, 6 the loud note on `lip-s2`, 7 the pp,
+   8 (D3) the same lip without the pad, 9 the medium note on the in-bounds tube (`lip-r1`). The questions:
+   is 2 a bassoon; is 6 too dull against 5 (the loosened tube's top); is 7 a pp.
+2. **Separate the loosened tube's lost top** (B-214): refit with the chimneys' lengths held, then with only
+   the measured holes' radii free (`bassoon_lip_tune.py`; a fit is minutes, a replay ~10 min), and compare
+   4-8 kHz at the same embouchures. The aim: `lip-s2`'s tuning with the tuned tube's tone.
+3. **The faster engine: done (B-215, ~15 x; see the section above).** As written before it: (the user's
+   first escalation; a Rust port of the reduced reed step with the pad and
+   the tube loop, the reed builds staying in Python): a run is ~4 min today. Before B-205's fixes the reed's
+   step was 56 % of a run, the pad's log 37 %, the tube's own loop 6 %; the log is now an eighth of that, so
+   the reed's step dominates (not re-profiled). The expected gain is an estimate, not a measurement. It makes
+   the per-note lip-and-breath path (the dynamics in tune) and a scrape search affordable; after it each new
+   lip force's reed build (minutes) is the limit. A port is the user's call per instrument.
+4. **The lip-and-breath path per note** (the embouchure law, as the oboe's lip law): pp to loud in tune. The
+   pitch moves 40-50 c per kPa from C3 up and 30-80 c per 0.1 of lip force, in opposite senses; the padded
+   reed is blown shut one step above its loud note (a looser lip moves that ceiling).
+5. **A#1** (the bore's length: `bassoon_tune.py` has no lever for it), B1 and C2's narrow windows (the octave
+   0.5 kPa above): the bore, or the blade's thickness by zone (untried: FAMILIES 3).
+6. The lip's shape (a graded pad, two lips) only if the ear finds C3's 2-4 kHz or G2's 1-1.4 kHz wrong.
+7. Slurs, phrases, moving fingers, D4 up; the pad inside the instrument (today a wrapper script).
+
 ## 2026-12-11: the damped lip near the tip (B-195 to B-204), where to pick up
 
 The user's idea of 2026-12-10 ("the lips will move as well to follow the reed, always touching it and damping it

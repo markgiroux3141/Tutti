@@ -48,7 +48,7 @@ a band. Iowa's pp -> ff is +10.5..+18.4 dB on eight notes, but -0.7 on C6, whose
 ff ([OBOE_DYNAMICS_PLAN.md](../OBOE_DYNAMICS_PLAN.md) D2 table). The oboe's mf tone is a 1.1-1.5 kHz formant
 with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/closing/README.md), the profile).
 
-## Where each instrument stands (2026-12-08 night; the bassoon kept current to 2026-12-11, B-204)
+## Where each instrument stands (2026-12-08 night; the bassoon kept current to 2026-12-11, B-215)
 
 **Oboe** (main; parked by the user for other instruments since 2026-12-06):
 
@@ -178,6 +178,27 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
   - **Not shown:** a loud note with it (the good notes are soft to medium, their 1-2 kHz formant low), the
     dynamic range (2-11 dB so far), 2-8 kHz at pp (+4..+22 dB), more than one run a note. The lip's inertia and a
     lip that lets go are not levers (B-196, B-200). The onset from a gentle start still jumps (B-201).
+  - **The second session (2026-12-11, B-205 to B-214; the handoff's steps 0-3), in the model, one run a
+    point, unheard:**
+    - the damped lip plays every note B♭1-C#4 as a whole note under one rule for the lip (B-206, B-208,
+      B-210); on E2-C#3 the bare reed at the same lip plays the octave or higher;
+    - the lip's force and the pad's damping are not pitch trims (B-207); the pitch follows the tube: the
+      pull changes by a median 4 c from tube to tube (B-209), so the tube's fit to played pitch converges
+      in one round (B-213: 12 of 20 in tune at one embouchure each, inside the replica's bounds);
+    - with Petersen's measured holes freed (B-214; design: optimized, the user's call) 23 of 28 notes are
+      within 15 c on one tube and the pp of C3, D3, G2 is in tune, but that tube is 6-10 dB darker at
+      4-8 kHz; A#1 stays 23-30 c flat;
+    - **a loud end exists**: D3 meets the ff target on the tuned tube at five points (mids within 4 dB,
+      2-8 kHz under +6 dB, in tune, 7-10 dB over its pp); C3 2.2 dB off on one band, G2 3.2 dB (B-211,
+      B-212). The pad's place and damping are one tone dial (they rotate the spectrum about ~2 kHz).
+    - Not shown: the ear; a tube with both the tuning and the tone; more than 8-12 dB of range in tune;
+      slurs and phrases; D4 up. The pad still lives in a wrapper script.
+  - **The loop in Rust (B-215, 2026-12-11, the user's first escalation):** the reduced reed with the pad and
+    the tube's loop, ~15 x faster (a 1.5 s point 1.3-1.8 s in batches), the Python loop kept as the reference
+    (`tests/woodwind/test_shell_rust.py`); no default changed. **A tongued run is one draw:** round-off
+    decides the start, and one stored point in five lands in more than one state, in the reference too. Of
+    100 stored runs 79 are one state in three Rust draws, all 79 Python's; the listening set's points are
+    steady (40 of 41 in eight draws). `bassoon_lip_follow.py steady` before any point is called a note.
   - **In the model only, unheard**, a check script ([reports/woodwind/bassoon/lip_follow/README.md](../../../reports/woodwind/bassoon/lip_follow/README.md));
     [OPEN](OPEN.md) A12, [NEXT_STEPS](NEXT_STEPS.md) "2026-12-11".
   - **The user (2026-12-11):** "this is extremely promising, definitely the best result yet". Next, by the user's order: more notes sounding, then the ff's mids
@@ -197,6 +218,9 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
   - the tuned instrument's renders (B-170, behind `main_bassoon(tuned=True)`);
   - the magic squeeze (B-173);
   - **the damped lip, `reports/woodwind/bassoon/lip_follow/listen/` (B-203, B-204): no per-file verdict recorded.**
+  - **the damped lip over the range, `reports/woodwind/bassoon/lip_follow/listen_range/` (B-211 to B-214):
+    28 notes B♭1-C#4 on the loosened tube beside TinySOL's ff and pp; C3, G2, D3 with the loud note, the pp,
+    the old ff and the in-bounds tube.**
 
 ## How to use this folder
 

@@ -62,6 +62,10 @@ notes (B-204). In the model, one run each, unheard. **Why the 15 earlier passes 
     onset conditions (seconds; [OPEN.md](OPEN.md) A3).
   - L-B, the lip as a tissue impedance on the oboe. Its prior: damping, 2-3 dB.
   - A lip resonance that rises with tightness, as Grothe measured.
+  - **Done 2026-12-11 (B-205 to B-214):** the damped lip over B♭1-C#4 (every note a whole note), a loud note
+    with an ff's mids (D3; C3 and G2 within 2-3 dB on one band), the pp in tune on a refitted tube. Still
+    untried from the line below: the static lip moved with the pad, seeds, phrases and slurs, a bassoonist's
+    lip values, the oboe.
   - **After B-203 / B-204 (the damped lip near the tip):** the ear on `lip_follow/listen/`; a loud note with a
     damped lip (the mids of an ff); a dynamic ladder over the lip's place, force and the breath; the static lip
     moved with the pad; seeds, phrases and slurs; a bassoonist's lip values (Gazengel's are a clarinettist's on a
@@ -95,7 +99,10 @@ notes (B-204). In the model, one run each, unheard. **Why the 15 earlier passes 
   (Ukshini & Dirckx 2020: wet 3.1 ± 0.4, dry 5.0 GPa) from H4's Obataya 5.82 GPa, and neither mentions the
   other.
 - **Left untried:**
-  - A thickness profile on the shell (the deep-reed plan's idea 1).
+  - A thickness profile on the shell (the deep-reed plan's idea 1). **The user's "reed scraping"
+    (2026-12-11): the blade's thickness by zone as a dial for notes that never resolve (the low notes'
+    octave, A#1); one reed for all notes, each scrape a new build, the directions best taken from how
+    Ewell's measured reeds differ. Not run.**
   - A rate-dependent modulus (idea 4).
   - The oboe's deep reed: "it needs its own reed's geometry (no thickness field ...)"
     ([REED_LAB_DESIGN.md](../../fable/REED_LAB_DESIGN.md)).
@@ -216,6 +223,11 @@ Three to five guises over both reeds.
 | shell | B-063 V3 both blades under the lip ✔; B-070 lip place 7 / 12 mm, two lips, the seal; B-072 inverse at every embouchure ✘; **B-111 (= B-075) the overbite ✘; B-112 the corners ✘**; B-118 / B-121 / B-123 / B-124 lips per note, place, unequal (unequal forces shape the 2 kHz resonance: a tone lever, not the onset); **B-202 the lip's force as the top's control: the bare reed's 4-8 kHz excess falls 4-13 dB from Grothe's ff forces to 3-4.7 N ✔; B-203 the damped lip's place: +16 -> 0 dB on E2 from 6 to 1.5 mm behind the tip ✔** |
 | search (bassoon) | **B-128 run 1: a human pp level on D3 and G2 (on the > 1 kHz measure only)**; B-136 / B-137 runs 3-4 0 / 34; B-142 / B-145 the reed walk's `x_lip_mm` |
 
+- **Under the damped lip (2026-12-11, B-206 to B-214):** the lip's force is no longer a pitch trim (B-207: a
+  little firmer than a flat note is the octave on A#1-C#2 and the reed held shut on C#3-E3), so the tube
+  carries the pitch (B-209, B-213, B-214). The force and the breath together set the dynamic: a looser lip
+  with more breath is the loud note (B-211), and the pad's place and damping are one dial for its tone
+  (B-212). The breath has a ceiling one step above the loud note (the reed blown shut).
 - **A blind spot found 2026-12-11 (B-202):** every ff in the top's hunt (B-186 to B-194) was played at Grothe's
   artificial-mouth lip forces, 0.17-0.58 N on C2 / E2. Compare tops only at like embouchures and levels.
 - **Repeats:** the lip place came a sixth time in B-203, as the place of the lip's *damping* (the static lip not

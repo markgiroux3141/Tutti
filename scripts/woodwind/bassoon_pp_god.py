@@ -60,10 +60,27 @@ def harmonics(x: np.ndarray, fs: float, f0: float, n: int) -> np.ndarray:
 def refine_f0(x: np.ndarray, fs: float, f0: float, span_c: float = 30.0) -> float:
     """f0 within +-span_c cents maximizing the first ten harmonics' energy."""
     best = f0
+    # ``harmonics``' projection with each harmonic's phasor the last one's times the first's
+    # (one exp per candidate, not ten; equal to round-off): it was half a Rust-engine run
+    t = np.arange(x.size) / fs
+    w = np.hanning(x.size)
+    y = w * (x - x.mean())
+    scale = 2 / w.sum()
+
+    def energy(f: float) -> float:
+        z = np.exp(-2j * np.pi * f * t)
+        zk = z.copy()
+        e = 0.0
+        for k in range(10):
+            if k:
+                zk *= z
+            e += abs(scale * (zk @ y)) ** 2
+        return e
+
     for span, step in ((span_c, 1.0), (1.0, 0.05)):
         cs = np.arange(-span, span + step / 2, step)
         fs_ = best * 2 ** (cs / 1200)
-        e = [np.sum(np.abs(harmonics(x, fs, f, 10)) ** 2) for f in fs_]
+        e = [energy(f) for f in fs_]
         best = float(fs_[int(np.argmax(e))])
     return best
 

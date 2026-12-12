@@ -238,8 +238,31 @@ built there and imported; the instruments are maintained only here.
   play in tune with 4-8 kHz within +8 dB of TinySOL's ff (from +12..+26), and five of five tongued pp notes
   hold; soft-to-medium notes, one run each (lip_follow/listen/). The user (2026-12-11): "definitely the best
   result yet"; the order: more notes sounding, then the ff's mids (1-2 kHz 8-14 dB low on C3, G2, D3):
-  docs/woodwind/BASSOON_LIP_HANDOFF.md. Open (OPEN A12): the loud end, the range, 2-8 kHz at pp; the lip's
-  inertia and a lip that lets go are not levers.
+  docs/woodwind/BASSOON_LIP_HANDOFF.md. The lip's inertia and a lip that lets go are not levers.
+  **The second session (2026-12-11, B-205-B-214, the README's "The second session"; one run a point, unheard,
+  nothing a default):** every note B♭1-C#4 plays a whole note with the damped lip (0.7-0.9 of the note's pp
+  lip force, 3-4 kPa). The lip's force and the damping are not tuning trims; the pitch follows the tube's
+  peak (the pull changes by a median 4 c between tubes), so the tube is refitted to the damped lip
+  (`scripts/woodwind/bassoon_lip_tune.py`, tubes in lip_follow/tubes/): inside the replica's bounds `lip-r1`
+  12 of 20; with Petersen's measured holes freed `lip-s2` (design: optimized) 23 of 28 within 15 c, pp in
+  tune, but 6-10 dB darker at 4-8 kHz. The loud end is more breath under a looser lip: D3 meets the ff
+  target on the tuned tube, C3 and G2 are 2-3 dB off on one band; pp to loud 8-12 dB (TinySOL 17.3). A#1
+  stays 23-30 c flat (the bore's length). Listening: lip_follow/listen_range/ awaits the ear (is the medium
+  note a bassoon, `lip-s2`'s loud note against the tuned tube's, the pp). The user's escalation order if
+  notes won't behave: a faster engine, then any geometry that still sounds like the samples, per-note reeds
+  with interpolation only as a last resort (double_reed/DECISIONS.md). Open (OPEN A12 "After the second
+  session"): which freed hole costs the top, D4 up, slurs and phrases (a runtime lip force), the pad in the
+  reed itself, reed scraping untried.
+  **The loop in Rust (2026-12-11, B-215, the user's call):** `crates/tutti-woodwind/src/shell.rs` through
+  `tutti/woodwind/depth/shell_rust.py` steps the reduced reed with the pad and the tube, ~15 x faster (a
+  1.5 s point 1.3-1.8 s in batches of 8; a new lip force adds a 12.5 s reed build); `bassoon_lip_follow.py
+  --engine rust` is the default, the Python loop the reference (`tests/woodwind/test_shell_rust.py`: round-off
+  per step, not bit for bit). **A tongued run is one draw:** round-off decides the start (in the reference
+  too), so one stored point in five lands in more than one state; `bassoon_lip_follow.py steady` draws a
+  point several times (the listening set's points: 40 of 41 steady), `agree` holds Rust against the stored
+  Python rows (79 of 100 steady, all 79 Python's). Next (NEXT_STEPS "after the Rust port", the user's pick):
+  the ear, the lip x breath map per note with draws (the dynamics in tune), the loosened tube's lost top,
+  the lip's force at run time.
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch; `bassoon-passive` and `bassoon-tuning` on 2026-12-10).
   The full range Bb1-D5 is built (A3 up flat).

@@ -4543,6 +4543,230 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json) (keys `<note>:pad3-11_c1.4e5`); `reports/woodwind/bassoon/lip_follow/listen/<note>/6_damped_lip_3mm_soft.wav`; B-181; B-189; B-191; B-199; B-203
 
+### B-205 The lip tool's gaps closed: a reference for any note, several notes a call, the tuned tube, the listening set as a command
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: none (tooling, [BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md) step 0): the damped lip could only be measured on five notes, one note a call, on main's tube, and its listening set was made by hand.
+- family: measures; lip damping, lip mass, lip tissue (FAMILIES 1)
+- depth: measure-tool
+- method: `scripts/woodwind/bassoon_lip_follow.py` (the wrapper `TissueReed` untouched; `check` after the edits) and one new case in `scripts/woodwind/bassoon_onset_bisect.py run_one`:
+  - `tinysol_ref(note, dyn)`: TinySOL's note for any note, 2 s from its onset at -20 LUFS in `lip_follow/refs/<note>/` (`bassoon_reed_dyn_listen._tinysol`, the as-recorded file or the retuned one), measured by `bassoon_seal_vs_sphere.clip_bands`, as the first five were;
+  - `onset --notes ... --breaths ...`: every note x variant x breath in one pool, a line a run as it lands, `onset.json` merged under a lock file every 14 runs; `Fx<k>` in a variant's name sets the lip's force to k x the note's pp force (Grothe's paired, to 0.01 N); every sounding run is screened by `tutti.woodwind.describe`;
+  - `--tube tuned`: the tuned instrument's passive side (`config/woodwind/bassoon_tuned.json`: its tube, key map, fingerings and covers, its reed seat's Veq, the closed chimneys it was fitted with), the reed and embouchure the caller's; keys `<note>@tuned:<variant>`, clips in `onset/<note>_tuned/`;
+  - `table`, `summary` (per note the grid, the pick and its bare control at the same lip force and breath), `harmonics` (a clip's harmonics one by one against a reference clip), `listen --picks FILE --out NAME` (ours without their first 60 ms, a 20 ms fade-in, -20 LUFS; TinySOL untouched; each clip screened);
+  - `onset --points NOTE:VARIANT:KPA ...` (single runs in place of the product) and `--controls` (each padded run's bare control at the same lip force and breath, unless stored); `map` (a note's whole notes ranked on the loud end's target: the mids within 4 dB, the top no more than +6 dB, 15 c, 6 dB over its pp);
+  - the wrapper's speed, the physics untouched: the pad's log every 8th step (`LOG_EVERY`; the pad's travel and force are statistics over the sustain) and SciPy's LU without its input validation (`check_finite=False`).
+- result:
+  - The speed edits: the same 0.4 s run 333 s -> 182 s on a loaded machine (1.83 x), the radiated audio identical sample for sample (max |diff| 0.0). The profile before them: the pad's log 37 % of a run, the reed's step 56 % (a sixth of it SciPy's input validation), the tube's own loop 6 %. After them a round of 14 runs on cached builds takes ~4.7 min.
+  - `check`: the dense step with no pad against the engine's over 6000 steps, max |diff| 6.67e-13.
+  - The new reference reproduces the five stored ones (`onset.json` `_tinysol`, C2 E2 G2 C3 D3, pp and ff) to 0.0 dB in every band; all 28 notes B♭1-C#4 have a pp and an ff reference.
+  - C3 `pad3-11_c1.4e5_F4` at 4 kPa re-run through the reworked `onset`: -7 c, level -21.1 dB, the bands as stored (B-203's adopted point, reproduced).
+  - The tuned case on D3 (`pad3-11_c1.4e5_F5`, 4 kPa): +50 c, where main's tube gives -10 c at the same embouchure.
+  - Run times re-measured: a round of 14 runs takes ~12 min when each needs a new reed build (every lip force is a build), ~4 min a run alone on a cached build.
+  - A caution for the band measure, from `harmonics` on C3: TinySOL's ff has h1 and h2 at -27 / -17 dB re its partials under 500 Hz (its low end is h3), ours -4 / -5 dB in every variant, the bare reed's too. "re < 500 Hz" compares our h1-h3 with their h3.
+- verdict: verified (tools). The per-note references are single notes of one player: neighbouring notes' bands differ by up to 16 dB (1-1.4 kHz: D3 -4.1, D#3 -20.3, E3 -20.5, F3 +0.6 dB re < 500 Hz at ff), so a single note's gap to TinySOL carries that scatter.
+- why: n/a
+- retry only if: n/a
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_lip_follow.py](../../../scripts/woodwind/bassoon_lip_follow.py); [scripts/woodwind/bassoon_onset_bisect.py](../../../scripts/woodwind/bassoon_onset_bisect.py); `reports/woodwind/bassoon/lip_follow/refs/`; B-164; B-170; B-203
+
+### B-206 The damped lip over B♭1-F3, a first grid on main's tube: 19 of 20 notes play, 7 in tune, every top within +10 dB of TinySOL's ff
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: B-203's lip (the pad 3-11 mm behind the tip, Gazengel's 1.4e5 Pa s/m) plays every note of the low range, not only the five it was found on, with the top above 4 kHz down ([BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md) step 1).
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); embouchure (FAMILIES 9); the range
+- depth: shell reed (substeps 2), played closed loop, tongued, 1.5 s, radiated abeam; one run a point
+- method: `bassoon_lip_follow.py onset --notes A#1 ... F3 --variants pad3-11_c1.4e5_Fx0.7 pad3-11_c1.4e5_Fx0.8 pad3-11_c1.4e5_Fx0.9 --breaths 3 4 --dur 1.5 --tongue` (the lip's force 0.7 / 0.8 / 0.9 of each note's pp force, Grothe's paired: where the five notes' in-tune points sat, B-203), then the same with `bare_Fx...` (no pad, the same lip force and breath: the control). 240 runs. `summary --like pad3-11_c1.4e5_Fx` picks per note the whole note nearest in tune. Bands: the sustain's partials re those under 500 Hz, ours minus TinySOL's ff, 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz; level in the runs' dB.
+- result (the pick per note: lip N, kPa, cents, level; the four bands; the bare control):
+  - A#1 2.84 N, 4 kPa, -35 c, -20.2: -5.6 / -8.3 / -3.4 / -2.0; bare: the note +30 c, -14.6 dB, 4-8 kHz +16.3.
+  - B1 3.24, 3, -20, -23.0: -1.5 / -3.3 / -2.3 / -9.4; bare +31 c, -13.5, +11.8. The octave at 4 kPa.
+  - C2 3.21, 3, -1, -19.0: -1.4 / -5.9 / -8.2 / +3.5; bare +28 c, -13.4, +10.6. The octave at 4 kPa.
+  - C#2 3.43, 3, -25, -20.7: +0.1 / -12.5 / -10.3 / +4.5; bare +16 c, -14.2, +18.0. The octave at 4 kPa.
+  - D2 2.58, 4, +1, -15.9: +0.6 / -2.5 / -6.2 / +6.3; bare +20 c, -11.2, +24.7.
+  - D#2 2.83, 4, -24, -16.9: -8.1 / +0.6 / +3.1 / +4.1; bare +10 c, -10.1, +20.3.
+  - E2 3.82, 3, +1, -18.0: -0.5 / -1.8 / -3.6 / +9.6; bare: two octaves up.
+  - F2 3.37, 4, -18, -14.6: -4.5 / -3.6 / -0.5 / +0.5; bare: the twelfth.
+  - F#2 4.60, 4, -30, -22.0: -5.8 / -17.4 / -7.5 / -3.5; bare: two octaves up.
+  - G2 4.09, 3, -17, -16.5: -8.0 / -2.5 / -4.5 / -0.3; bare: the octave.
+  - G#2 4.81, 4, -30, -22.4: -10.8 / -11.5 / -12.7 / -5.2 (a 0.33 s squeak at the start); bare: two octaves up.
+  - A2: no note (the nearest state 130-147 c flat with its 1-1.4 kHz band 73 dB down, or the octave); bare: the octave. One of the tube's stuck notes (B-208).
+  - A#2 4.83, 3, +1, -21.8: -4.4 / -9.2 / -5.3 / +2.2; bare: the octave.
+  - B2 4.35, 3, -6, -20.0: -14.5 / -17.6 / -2.8 / -4.9; bare: the octave.
+  - C3 4.21, 4, +5, -22.2: -7.7 / -12.7 / -0.2 / -0.6; bare: the octave.
+  - C#3 4.36, 4, -32, -20.2: -14.9 / -16.1 / -10.9 / -3.6; bare: the octave.
+  - D3 4.85, 4, -19, -21.9: -5.4 / -3.5 / +3.8 / +3.4 (a 0.28 s squeak at the start); bare: the note -64 c, -15.7, +4.2.
+  - D#3 4.78, 4, -17, -20.5: -2.4 / -19.7 / -5.5 / -3.9; bare +30 c, -15.1, -7.4.
+  - E3 4.96, 4, -55, -17.6: -11.3 / -19.1 / -8.9 / -6.8; bare -28 c, -14.7, -7.6.
+  - F3 4.71, 3, +11, -21.3: -11.9 / -4.9 / -9.2 / -4.7; bare +84 c, -18.8, +1.7.
+  - The pitch against the lip's force: A#1 doesn't move (-39 / -36 / -35 c at 0.7 / 0.8 / 0.9, 4 kPa); C#3, D3, D#3, E3 rise 28-39 c per 0.1 of the force's share and are still flat at 0.9 (the trims, B-207).
+  - The describer reads the picks from G2 up as the note; everything under G2 as "below", as it reads TinySOL's own notes there.
+- verdict: verified in part, in the model, one run each, unheard. **19 of 20 notes hold a whole note from a tongued start with the damped lip, A2 excepted; 7 within 15 c (C2, D2, E2, A#2, B2, C3, F3), 11 more 17-35 c flat, E3 -55 c.** Every pick's 4-8 kHz is -9..+10 dB re TinySOL's ff (17 of 19 at +5 or under). **What the pad does differs by register:** on A#1-D#2 the bare reed plays the same note 10-31 c sharp, 5-10 dB louder, with 4-8 kHz at +11..+25 dB, and the pad takes 7-21 dB off it; on E2-C#3 the bare reed at the same lip and breath doesn't play the note at all (the octave, the twelfth or two octaves up), so the pad is what holds the note; on D3-F3 the bare reed at these firm lips already has the top down (-8..+4 dB) and the pad changes it by under 7 dB either way. The mids are low on most picks (1-1.4 kHz to -15 dB, 1.4-2 kHz to -20 dB; within 6 dB on B1, C2, D2, E2, F2, D3): these are medium notes, as B-203's.
+- why: as B-203 (the pad holds the blade's tip through the fast part of the closing; the slow opening under the lip is unchanged).
+- retry only if: n/a. Next: the flat notes' trims (B-207), the stuck notes on the tuned tube (B-208), F#3-C#4 (B-209).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json) (keys `<note>:pad3-11_c1.4e5_Fx<k>`, `<note>:bare_Fx<k>`); `reports/woodwind/bassoon/lip_follow/logs/s1_range_damped.log`, `s1_range_bare.log`; clips in `lip_follow/onset/<note>/`; B-203; B-205
+
+### B-207 The flat notes trimmed by the lip's force: only F2 and D#3 come into tune; a firmer lip gives the octave (low notes) or silence (D3-E3)
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: B-206's 12 flat notes come within 15 c with a firmer damped lip (the pitch rose 28-39 c per 0.1 of the force's share on C#3-E3), as the five notes of B-203 did.
+- family: embouchure (FAMILIES 9); lip damping, lip mass, lip tissue (FAMILIES 1); the range
+- depth: shell reed (substeps 2), played closed loop, tongued, 1.5 s, radiated abeam; one run a point
+- method: `bassoon_lip_follow.py onset --points NOTE:pad3-11_c1.4e5_Fx<k>:<kPa> ...`, 42 points on main's tube: the lip at 0.85-1.1 of the note's pp force (0.6-0.7 on B1), the breath 2.5-5 kPa around B-206's picks.
+- result:
+  - **F2**: Fx1.0 (4.22 N), 3 kPa: -12 c, level -17.6; 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz -8.2 / -6.4 / -3.2 / +0.9; also Fx0.9 at 3.5 kPa, -14 c.
+  - **D#3**: Fx0.95 (5.05 N), 4 kPa: +3 c, -22.6; -12.6 / -18.5 / -5.3 / -9.3; a 0.38 s squeak at the start. Silent at Fx1.0.
+  - D#2: Fx1.0, 3 kPa -18 c (from -24); F#2: Fx1.0, 3 kPa -26 c (from -30); G#2: Fx1.0, 3 kPa -29 c (from -30): the pitch barely moves with the force.
+  - G2: Fx0.85 -25 / -26 c at 3 / 4 kPa (Fx0.8: -17 / -18 c): not monotonic.
+  - A#1: the octave at Fx1.0 and 1.1; the note and the octave mixed at Fx0.9, 5 kPa. B1: the octave at 3.5 kPa, decaying at Fx0.6. C#2: the octave at every point (Fx0.9-1.1, 3-3.5 kPa).
+  - C#3: Fx1.0, 4 kPa reaches -8 c only after 0.6 s of warble (not a whole note); silent at Fx1.05 and at 4.5 kPa. D3: silent at Fx0.95 and 1.0. E3: silent at all five points (Fx0.9-1.1, 4-5 kPa).
+  - The pad's damping as the trim (`pad3-11_c6.1e4_Fx<k>`, Gazengel's lower value, at the flat notes' picks, 14 points): D3 -14 c (from -19; a clean start), C#3 -20 c (from -32), E3 -50 c (from -55), G#2 -6 c but decaying; the octave on A#1, B1, C#2, F#2, G2, the note and the octave mixed on D#2, A2 -123 c. The weaker pad lets the octave back in.
+- verdict: falsified for 10 of 12: neither the lip's force nor the pad's damping is a general trim under the damped lip. The force's window is narrow: a little firmer than the flat note is the octave on A#1-C#2 and the reed held shut on C#3-E3. In tune now on main's tube: 10 of 20 (C2, D2, E2, F2, A#2, B2, C3, D3 with the weaker pad, D#3, F3); 17-35 c flat: A#1, B1, C#2, D#2, F#2, G2, G#2, C#3; E3 -50 c; A2 no note.
+- why: the pad itself flattens. Where the bare reed plays the same note at the same lip and breath (B-206), the padded one is 27-73 c lower on 8 of 9 notes (A#1 65, B1 51, C#2 41, D#2 34, D#3 47, E3 27, F3 73; D3 the exception, 45 c higher): a damped reed lags the pressure. Main's tube was fitted to Petersen 2021's measured impedances, not to a damped reed's played pitch.
+- retry only if: a different trim: the tuned tube (B-208), or the tube refitted to the damped lip's played pitch (B-209: the flat notes sit on flat peaks).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json); `reports/woodwind/bassoon/lip_follow/logs/s1_trim.log`, `s1_damping_trim.log`; B-203; B-206
+
+### B-208 The damped lip on the tuned tube, B♭1-F3: 20 of 20 play, 11 in tune; A2 is 86 c flat on both tubes
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: the tube's stuck notes (A2, A#2, D3, D#3, F3) and B-207's flat ones play in tune with the damped lip on the tube fitted to played pitch (`config/woodwind/bassoon_tuned.json`, fitted with the bare deep reed at ff, B-164 to B-170).
+- family: the tube; embouchure (FAMILIES 9); lip damping, lip mass, lip tissue (FAMILIES 1); the range
+- depth: shell reed (substeps 2), played closed loop, tongued, 1.5 s, radiated abeam; one run a point
+- method: `bassoon_lip_follow.py onset --tube tuned` (its tube, key map, fingerings, covers, Veq 1.74 cm^3 and closed chimneys; the reed and lip ours): the stuck five at Fx0.6 / 0.75 / 0.9, the other 15 at Fx0.7 / 0.8 / 0.9, 3 and 4 kPa, `pad3-11_c1.4e5`. 120 runs. `summary --tube tuned`. Bands as B-206.
+- result (the pick: lip N, kPa, cents, level; 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz minus TinySOL's ff):
+  - in tune (11): C2 3.61, 3, +3 c, -21.3: -4.3 / -10.7 / -16.7 / -3.1 · D2 2.95, 4, +0, -15.4: -3.7 / -8.9 / -14.5 / -0.2 · E2 2.97, 4, -1, -14.3: +2.4 / -0.8 / -7.3 / +2.5 · F#2 4.60, 3, -12, -20.5: -3.1 / -14.8 / -13.6 / -7.9 · G2 3.58, 3, +7, -15.8: -9.9 / -1.5 / -11.2 / -5.0 · A#2 4.53, 3, +13, -19.6: -1.6 / -3.3 / -12.2 / +0.3 · B2 4.35, 3, +2, -20.9: -15.0 / -15.9 / -11.3 / -8.7 · C3 4.82, 4, +11, -26.1: -14.6 / -24.9 / -8.4 / -10.5 · C#3 4.36, 4, +6, -21.1: -17.9 / -21.1 / -24.5 / -8.5 · D3 4.85, 3, -4, -22.1: -2.5 / -7.0 / -1.2 / -0.2 (a clean start) · D#3 4.78, 4, +7, -18.8: -9.0 / -17.7 / -15.9 / -11.8 (0.3 s of warble first).
+  - close: F2 -16 c, E3 -20 c, C#2 -22 c, D#2 -25 c, A#1 -26 c.
+  - off: B1 -37 c (the octave at every firmer or louder point), F3 +36 c (-76 c at 3 kPa and +36 c at 4 kPa on the same lip: in tune lies between), G#2 -45 c, **A2 -86 c at best** (-130 c on main's tube).
+  - The describer reads G2-F3 as the note (F3 "in-between"), the notes under G2 as "below" (as TinySOL's).
+- verdict: verified in part, in the model, one run each, unheard. Every note plays a whole note; 11 of 20 within 15 c (10 on main's tube, B-207), and they are different notes: D3, D#3, A#2, C#3, G2, F#2 came in, F2 and F3 went out. Across the two tubes 15 of 20 have an in-tune point; A#1, B1, C#2, D#2 (17-35 c flat on both), G#2 and A2 have none. With the chimneys on the 2-4 kHz band sits 7-25 dB under TinySOL's ff on most notes (the chimneys took 5.5 dB off 2-4 kHz with the bare reed, B-155 to B-161; here with the pad as well): the tuned tube's medium notes are duller than main's.
+- why: B-209: the damped lip plays a few cents under its tube peak on A#1 and B1 and 20-70 c under it from A#2 up, by nearly the same amount on both tubes; the notes off pitch are the ones whose peak is off.
+- retry only if: n/a. Next: the tube refitted to the damped lip (B-209's check says the loop should converge).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json) (keys `<note>@tuned:pad3-11_c1.4e5_Fx<k>`); `reports/woodwind/bassoon/lip_follow/logs/s1_stuck_tuned.log`, `s1_low_tuned.log`; clips in `lip_follow/onset/<note>_tuned/`; B-164; B-170; B-206; B-207
+
+### B-209 The damped lip's pull barely changes from tube to tube (median 4 c over 68 pairs; the bare reed's moved 40 c): the maker's loop should converge with it
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: the tube's fit to played pitch oscillated because the bare deep reed's pull (played pitch minus the tube's passive peak) moved +-40 c from tube to tube (B-164, tuning/README.md T2); the damped lip's medium notes barely shut, so their pitch follows the nearest peak and the pull stays put.
+- family: the tube; measures; lip damping, lip mass, lip tissue (FAMILIES 1)
+- depth: measure-tool (reads B-206 to B-208's runs; plays nothing)
+- method: `scripts/woodwind/bassoon_lip_pull.py --save`: each note's passive peak at the reed's tip on each tube as the runs play it (`bassoon_tune.impedance`: main's with Grothe's Veq 1.9 cm^3 and the chimneys off, the tuned one's with its 1.74 cm^3 and the chimneys on; the pumping volumes of tuning/pumps.json), the pull of every whole note within 150 c, and its change between the tubes for the same note, lip force and breath (`pad3-11_c1.4e5_Fx<k>`).
+- result:
+  - **68 pairs over 20 notes: the pull's change mean -2.4 c, std 7.9 c, median |change| 3.8 c**; under 8 c on A#1-G#2 (but F#2 once +13), -4..-17 c on C3, C#3, D3, D#3, E3, F3 (-20 once); one outlier, B2 -36 c at Fx0.9, 3 kPa.
+  - The pull itself (main's tube): -1..-9 c on A#1 and B1, -25 c on C2, -21..-73 c on A#2-F3, and it moves with the embouchure (D3 Fx0.9: -56 c at 3 kPa, -21 c at 4 kPa).
+  - The notes off pitch sit on peaks that are off: A#1's peak -34 c (main) / -32 c (tuned), played -35..-39 / -26..-36 c; A2's peak -104 / -60 c, played -130 / -86 c.
+- verdict: verified (a check on stored runs, two tubes). The pull is a property of the embouchure, not of the tube, to ~8 c: a fit that moves each note's peak to its nominal less the pull at a fixed embouchure should land where it aims. (Bare reed for comparison: B2's pull -50, -21, -71 c over three tubes.)
+- why: a reed that barely shuts drives the tube near one frequency; the hard-beating bare reed's pitch also followed its upper peaks.
+- retry only if: n/a. Next: `bassoon_tune.fit_tube` on the damped lip's pulls (the user, 2026-12-11: "yes, let's do that"), a new tube variant behind a switch.
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_lip_pull.py](../../../scripts/woodwind/bassoon_lip_pull.py); [reports/woodwind/bassoon/lip_follow/pull.json](../../../reports/woodwind/bassoon/lip_follow/pull.json); [reports/woodwind/bassoon/tuning/README.md](../../../reports/woodwind/bassoon/tuning/README.md) T2; B-164; B-206; B-208
+
+### B-210 The damped lip on F#3-C#4 (the tuned tube): 8 of 8 play, 4 in tune on the first grid
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: the damped lip plays the notes above F3, which the bare deep reed played only with a per-note embouchure (B-164 / B-165: the ff lips sounded them 9-21 semitones low).
+- family: the range; lip damping, lip mass, lip tissue (FAMILIES 1); embouchure (FAMILIES 9)
+- depth: shell reed (substeps 2), played closed loop, tongued, 1.5 s, radiated abeam; one run a point
+- method: `bassoon_lip_follow.py onset --tube tuned --notes F#3 G3 G#3 A3 A#3 B3 C4 C#4 --variants pad3-11_c1.4e5_Fx0.7 ..._Fx0.8 ..._Fx0.9 --breaths 4 5.5 --dur 1.5 --tongue`: 48 runs (the lip's force a share of each note's pp force, as B-206). Bands as B-206.
+- result (the pick: lip N, kPa, cents, level; 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz minus TinySOL's ff):
+  - in tune: F#3 3.58, 4, -5 c, -16.0: +0.7 / -12.6 / -4.5 / -7.5 · G#3 4.82, 4, -6, -20.7: -14.5 / -9.1 / -16.2 / -16.5 · C4 4.54, 4, -3, -23.7: -26.3 / -39.8 / -19.1 / -18.0 · C#4 4.74, 4, -8, -23.8: -17.6 / -19.7 / -14.9 / -14.5.
+  - between two points: A#3 +16 c at Fx0.8 (-43 c at 0.7); B3 -31 c at Fx0.7, +41 c at 0.8; A3 -47 c at Fx0.8 (-101 c at 0.7, silent at 0.9); G3 +45..+59 c (a note 42 c flat that doesn't hold at Fx0.7, 4 kPa).
+  - The describer reads all eight picks as the note. At 5.5 kPa 20 of 24 points are silent (the reed held shut); the pitch rises 60-80 c per 0.1 of the force's share on A3-C#4.
+- verdict: verified in part, in the model, one run each, unheard. All eight hold their own note from a tongued start with one rule for the lip (0.7-0.9 of the pp force, 4 kPa), no low mode. Their window is narrow (one force step from flat to silent on A3-C4) and they are dull against TinySOL's ff (C4's 1-2 kHz 26-40 dB down): soft notes.
+- why: as B-203; the pad keeps the reed on the note's own peak where the bare reed fell to a lower mode.
+- retry only if: n/a. Next: the between-points trims; D4 up was not tried (the bare reed's register doesn't stand there, B-164).
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json) (keys `<note>@tuned:pad3-11_c1.4e5_Fx<k>`); `reports/woodwind/bassoon/lip_follow/logs/s1_upper_tuned.log`; B-164; B-165; B-208
+
+### B-211 The loud end, the breath upward under a looser damped lip: D3 meets the ff target on the tuned tube; G2 within 2 dB but flat; C3's 1.4-2 kHz stays 12 dB low
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: the damped lip's missing mids (1-2 kHz 8-14 dB under TinySOL's ff on C3, G2, D3; B-203) come back with more breath, as B-203's one louder D3 suggested (-36 c at 5 kPa, the mids within 4 dB) ([BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md) step 2.1).
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); embouchure (FAMILIES 9); breath; the ff
+- depth: shell reed (substeps 2), played closed loop, tongued, 1.5 s, radiated abeam; one run a point, each with its bare control (the same lip force and breath, no pad)
+- method: `bassoon_lip_follow.py onset --controls --points ...`: `pad3-11_c1.4e5` at 3-4 N (F3, F3.5, F4, Fx0.8) and 4-7 kPa on C3, G2, D3 (main's tube), and D3 on the tuned tube at Fx0.6 / Fx0.75 (3.23 / 4.04 N), 5-7 kPa. 58 runs. `map` ranks a note's whole notes on the target (1-1.4 and 1.4-2 kHz within 4 dB of TinySOL's ff, 2-4 and 4-8 kHz no more than +6 dB, 15 c, 6 dB over the damped lip's pp of B-204); its `shut` column is the share of the period the reed is shut.
+- result (cents, level, dB over its pp; 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz minus TinySOL's ff; shut share):
+  - **D3, the tuned tube**: Fx0.75, 4 kPa: -12 c, -19.1, +7.1; -1.2 / -1.9 / +4.4 / -3.2; shut 0.05: **all four checks met**. Fx0.6, 6 kPa: +2 c, -16.4, +9.8; -2.3 / -4.1 / +3.6 / -3.4; shut 0.16 (the 1.4-2 kHz band 0.1 dB past the mark). Fx0.6, 5 kPa: -27 c with the bands met. Both start clean (the describer: the note for 1.34-1.40 s). Its bare control at Fx0.6, 6 kPa: -40 c, -10.9 dB, 2-4 / 4-8 / 8-16 kHz +12.3 / +8.9 / +15.8 (the pad: +3.6 / -3.4 / +2.2).
+  - D3, main's tube: F4, 5 kPa -36 c with the bands 0.7 dB from the mark (B-203); silent at 6 and 7 kPa, F3.5 at 5 kPa -62 c.
+  - **G2, main's tube**: F3, 5 kPa: -33 c, -12.7, +8.5; -5.8 / +3.0 / -1.7 / -2.2; shut 0.12 (1.8 dB from the mark); F3.5, 4 kPa: -33 c, -13.9, +7.3; -5.9 / +1.1 / -3.2 / -0.8. In tune only at the firmer medium lips (Fx0.8, -17 c). Bare at the same points: the octave (the note at F3.5, 6 kPa: -19 c, -8.8 dB, 4-8 kHz +6.1).
+  - **C3, main's tube**: F3, 6 kPa: -8 c, -18.2, +13.7; -4.9 / -12.3 / +0.3 / -2.1; shut 0.25. F3.5, 5 kPa: -6 c, -19.6, +12.3; -5.4 / -12.7 / -0.6 / -1.2; shut 0.15. In tune and 12-14 dB over its pp, the top down, 1-1.4 kHz 1 dB from the mark, **1.4-2 kHz 12 dB low whether the reed shuts or not**. Bare at the same points: the octave or the twelfth.
+  - The breath's ceiling: every padded note is silent or unpitched one step up (C3 F3.5 from 6 kPa, F4 from 6; G2 Fx0.8 and F3.5 from 6; D3 from 6-7): the reed is blown shut. A looser lip moves the ceiling up.
+- verdict: verified in part, in the model, one run each, unheard. **The damped lip has a loud note with the players' ff bands on D3** (two embouchures on the tuned tube, a neighbour at 5 kPa with the same bands), 7-10 dB over its pp and 5.5 dB under the bare reed's loud note. G2 has the bands at a loose lip but sits 33 c flat on main's tube (the tube, B-209). **C3 is the hold-out: its 1.4-2 kHz band doesn't come back with breath or with beating** at this pad (B-212's map moves the pad). Corrects this session's first reading of B-203's rows ("the mids come with the reed shutting"): C3 shuts for 15-25 % of the period here with 1.4-2 kHz still 12 dB down.
+- why: more breath at a looser lip makes the reed beat (shut 5-25 %), which fills 1-1.4 kHz everywhere; C3's 1.4-2 kHz dip is two notched harmonics (h12, h13 at -18 / -33 dB in B-205's `harmonics`), a property of the pulse's shape under this pad, not of its level.
+- retry only if: n/a
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json); `reports/woodwind/bassoon/lip_follow/logs/s2_breath_main.log`, `s2_breath_tuned.log`; B-203; B-204; B-209
+
+### B-212 The loud end's map (the pad's place x its damping x the lip's force x the breath): D3 confirmed at five points; C3 within 2.2 dB, G2 within 3.2 dB, each on one band, in tune
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: some point of the pad's place (3-11, 4.5-12.5, 6-14 mm behind the tip), its damping (Gazengel 2007's 6.1e4 / 1.4e5 / 3.1e5 Pa s/m), the lip's force and the breath gives a loud note with the mids within 4 dB of TinySOL's ff and 2-8 kHz no more than +6 dB, in tune, 6 dB over the damped lip's pp ([BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md) step 2.2-2.3).
+- family: lip damping, lip mass, lip tissue (FAMILIES 1); lag, two-rate (FAMILIES 4); embouchure: force, place (FAMILIES 9); the ff
+- depth: shell reed (substeps 2), played closed loop, tongued, 1.5 s, radiated abeam; one run a point, bare controls at each lip force and breath
+- method: `bassoon_lip_follow.py onset --controls`: C3 in full on main's tube (3 places x 3 dampings x F3 / F3.5 / F4 x 4 / 5 / 6 kPa, 81 runs); G2 on main's tube (3 x 3 at F3, 5 kPa and F3.5, 4 kPa) and on the tuned tube (`pad3-11_c1.4e5` at F3 / F3.5 / Fx0.7, 4-5 kPa); D3 on the tuned tube: second runs at neighbouring breaths around B-211's two points, and the place x damping at Fx0.6, 6 kPa. ~150 runs with the controls. `map --like pad _F` (the `miss` column: the worst band's distance past the mark, dB).
+- result (cents, level, dB over its pp; 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz minus TinySOL's ff; shut share):
+  - **D3 (the tuned tube), `pad3-11_c1.4e5`: five points within 15 c and 0.8 dB of the mark.** Fx0.75 at 3.75 / 4.0 / 4.25 kPa: -22 / -12 / -2 c, miss 0.0 / 0.0 / 0.6 dB (+6.6..+7.3 dB over pp); Fx0.6 at 5.0 / 5.5 / 6.0 kPa: -27 / -12 / +2 c, miss 0.0 / 0.4 / 0.1 (+9.1..+9.8); Fx0.65 at 5.5 kPa: +5 c, 0.8. Every one a clean start. The pad further back or weaker (4.5-12.5, 6-14; 6.1e4) at Fx0.6, 6 kPa: 2 dB louder, 16-25 c sharp, 4-8 kHz up to +2..+5 and 8-16 kHz to +12..+15 on the 6-14 pads; the stronger pad (3.1e5) at 3-11: 8 dB quieter, the mids 15-18 dB down.
+  - **C3 (main's tube): no point meets it; the nearest is `pad6-14_c3.1e5_F3`, 5 kPa: +1 c, -17.4 dB, +14.5 over pp; -3.1 / -3.7 / +8.2 / +1.0; shut 0.21** (the 2-4 kHz band 2.2 dB past the mark); at 4 kPa -12 c, -4.2 / -7.9 / +5.1 / +0.7. Its bare control (F3, 5 kPa): +37 c, -15.2 dB, -1.8 / -4.3 / +13.2 / +12.2 and 8-16 kHz +10.4: the pad keeps the bare reed's mids and takes 5 / 11 / 8 dB off 2-4 / 4-8 / 8-16 kHz for 2 dB of level.
+  - C3's trade: over the 38 whole notes the 1.4-2 kHz and 2-4 kHz bands move against each other along one line, whatever makes the pad grip the tip less (further back, weaker, a looser lip, more breath): (-3.7, +8.2), (-5.1, +7.6), (-6.5, +6.8), (-7.4, +4.2), (-9.9, +1.7), (-12.3, +0.3), (-18.7, +0.1). No point has 1.4-2 kHz above -6 dB with 2-4 kHz under +6.
+  - **G2**: the tuned tube, `pad3-11_c1.4e5_F3`, 5 kPa: +2 c, -13.4, +7.8 over pp; -7.2 / +0.0 / -8.5 / -7.5 (1-1.4 kHz 3.2 dB past the mark), a 0.33 s squeak at the start; at 4 kPa +5 c, -9.0 / -0.3. Main's tube: the same lip 1.8 dB from the mark (-5.8 / +3.0 / -1.7 / -2.2) but 33 c flat; the other places and dampings don't lift 1-1.4 kHz (-6.0 at best).
+- verdict: verified in part, in the model, unheard. **The damped lip has a loud end: in tune, 8-15 dB over its pp, with the players' ff bands on D3 (five points) and within 2-3 dB on one band on C3 (2-4 kHz +8) and G2 (1-1.4 kHz -7)**; the session began with 1-2 kHz 8-14 dB low on all three. The pad's place and damping are one dial for tone, not two: they rotate the spectrum about ~2 kHz (C3's line). The range pp to loud: C3 14.5 dB, D3 9.8 dB, G2 7.8 dB (TinySOL 17.3). The lip's shape (step 2.4: a graded pad, two lips) was not built: what is left is 2-3 dB on one band a note, inside the single-note references' scatter (B-205); the ear first.
+- why: the pad's grip on the tip sets how sharply the slit shuts: a firm grip near the tip rounds the closing (the top and the upper mids go together), a loose one lets the reed beat (both come back). D3 on the tuned tube sits where a moderate grip gives both.
+- retry only if: the ear finds C3's 2-4 kHz or G2's 1-1.4 kHz wrong: then the lip's shape, on these three notes' best points.
+- invalidated later?: no
+- links: [reports/woodwind/bassoon/lip_follow/onset.json](../../../reports/woodwind/bassoon/lip_follow/onset.json); `reports/woodwind/bassoon/lip_follow/logs/s2_map_C3.log`, `s2_map_G2.log`, `s2_map_tuned.log`; B-203; B-205; B-211
+
+### B-213 The tube refitted to the damped lip inside the replica's bounds: the loop converges in one round, 12 of 20 in tune at one embouchure each; five notes are beyond the levers
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: with the damped lip's steady pull (B-209) the maker's loop (`bassoon_tune.fit_tube`: the bocal, the reed seat, the provisional holes' radius and chimney within 0.6-1.6 x) lands each note in tune at one fixed embouchure, where it oscillated with the bare reed (B-164). The user (2026-12-11): "yes, let's do that".
+- family: the tube; lip damping, lip mass, lip tissue (FAMILIES 1); embouchure (FAMILIES 9)
+- depth: shell reed (substeps 2), played closed loop, tongued, 1.5 s; one run a note a round
+- method: `scripts/woodwind/bassoon_lip_tune.py loop --start tuned --name r --rounds 3`. Each note's embouchure is the point of B-208's grid on the tuned tube that holds its note best (the most whole-note neighbours, a clean screen, the force nearest 0.8 of the pp force), whatever its pitch: `pad3-11_c1.4e5` at Fx0.7-0.8, 3-4 kPa. Each round: the pull at that embouchure, the tube fitted so each peak sits at its nominal less the pull (32 parameters; Petersen's peaks at 0.3 weight), the 20 notes replayed (`onset --tube lip-r<k>`). Tubes in `reports/woodwind/bassoon/lip_follow/tubes/lip-r<k>.json`.
+- result:
+  - The start (the tuned tube, these embouchures): 20 of 20 whole notes, 5 within 15 c, rms 37.5 c.
+  - **Round 1: 12 within 15 c** (B1 -6, C2 -2, C#2 -4, D2 +3, D#2 -1, F2 -13, F#2 -2, G2 +1, B2 +12, C3 +9, C#3 -7, D3 +3), A#2 +16, G#2 -16 (a squeaky start), rms 32 c. Rounds 2 and 3: 11 within 15 c, the same notes within 4 c of round 1 (B2 +16): nothing left to converge. The pulls moved by 0-11 c from the tuned tube to round 1 (B1 -9 to -5, D3 -78 to -89).
+  - **Beyond the levers** (the fit's peaks short of their targets by the same amounts as the notes play off): A2 -94 c, D#3 -64 c, E3 -44 c, F3 +51 c, A#1 -32 c. A2, D#3 and F3 are set by Petersen's measured holes (Table II), which this fit holds; A#1 has only the bocal, at its bound (-14.8 of -15 mm).
+  - E2 lost its whole note at its embouchure (Fx0.8, 4 kPa: squeaks and the octave mixed; +6 c on the tuned tube).
+- verdict: verified in part, in the model, one run a note, unheard. **The loop does what B-209 predicted: every note the levers reach is in tune after one fit**, at an embouchure chosen for stability, not pitch (12 of 20 from 5). What is left is the provisional tube's own stuck set (B-208's, B-164's), not the reed.
+- why: B-209.
+- retry only if: the fit's bounds are loosened (B-214: the measured holes freed), or the five get a per-note lip (D#3, E3, F3 move 30-80 c per 0.1 of lip force; A#1 and A2 don't).
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_lip_tune.py](../../../scripts/woodwind/bassoon_lip_tune.py); `reports/woodwind/bassoon/lip_follow/tubes/lip-r1.json` to `lip-r3.json`, `loop_r.json`; `reports/woodwind/bassoon/lip_follow/logs/s3_refit_r.log`; B-164; B-208; B-209
+
+### B-214 The tube refitted past the replica's bounds (Petersen's measured holes freed): 23 of 28 notes B♭1-C#4 in tune with the damped lip, the pp in tune too; the tube is 6-10 dB darker at 4-8 kHz
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: B-213's five stuck notes come in when the fit may move the measured holes and the bounds widen. The user (2026-12-11): "we can deviate from any aspect of the bassoons shape and geometry as long as it still sounds like the samples".
+- family: the tube; lip damping, lip mass, lip tissue (FAMILIES 1); embouchure (FAMILIES 9); the range; the pp; the ff
+- depth: shell reed (substeps 2), played closed loop, tongued, 1.5 s, radiated abeam; one run a point
+- method: `bassoon_lip_tune.py loop --start lip-r1 --emb-from tuned --name s --rounds 2 --all-holes --hole-x 1.5 --bocal -45 15` (every hole the 20 notes open is free, 0.4-2.4 x its start; 44 parameters; B-213's embouchures and loop). Then on `lip-s2`: each in-tune note 0.5 kPa either side, other lips for the three left out, F#3-C#4 at Fx0.7 / 0.8 / 0.9 and 4 kPa, the pp of C3, D3, G2 (`pad3-11_c1.4e5` at the pp force), the loud points of B-212 with bare controls (`s4_final_s2*.log`, ~95 runs). **design: optimized, not a replica**: six of Petersen's Table II holes moved (hole 16 at 1121 mm to its bounds, radius x 2.4, chimney x 0.5; holes 6, 7, 15, 24 by 0.55-0.83 x), the bocal -7.9 mm, Veq 1.52 cm^3.
+- result:
+  - The fit: the peaks' rms miss 7-9 c (31 c in bounds), short only on A#1 (-27 c) and A2 (-22 c); Petersen's measured peaks 34-35 c rms (52 c in bounds, 46 c the replica).
+  - **At B-213's fixed embouchures: 14 of 20 within 15 c after round 1, 17 of 20 after round 2, rms 7.4 c** (B1 -4, C2 +2, C#2 -4, D2 -14, D#2 -1, F2 -7, F#2 -2, G2 -3, G#2 -5, A#2 -2, B2 +2, C3 +4, C#3 -3, D3 +2, D#3 +3, E3 -11, F3 +3).
+  - The three left: **E2** -10 c at Fx0.9, 3 kPa (its first embouchure gives the octave on this tube); **A2 -13 c** at Fx0.9, 4 kPa, a clean start (130 c flat on main's tube); **A#1 -23..-30 c at all five points**: out.
+  - 0.5 kPa either side: every note but B1 and C2 keeps a whole note on at least one side; the pitch moves 15 c or less per 0.5 kPa up to B2 (D2 excepted: +17 / -14 / +6 c at 3.5 / 4 / 4.5 kPa) and 20-27 c from C3 up (C3 -20 / +5, D3 -23 / +21, D#3 -22 / +29, F3 -26 / +18); **B1 and C2 have one in-tune point only** (silent 0.5 kPa below, the octave 0.5 kPa above); C#2 and F2 are silent 0.5 kPa below.
+  - **F#3-C#4 on the same tube, 4 kPa**: F#3 -8 c, G3 -11 / +5 c, A3 +8 c, A#3 +14 c within 15 c; G#3 -17, C4 -17, B3 +20, C#4 +20 c, each between two grid points 60-80 c apart. All eight whole notes.
+  - **The pp in tune**: C3 1.6 kPa -2 c, -30.8 dB; D3 2.2 kPa +0 c, -25.7 dB (-30 c at 1.9); G2 2.0 kPa +5 c, -21.3 dB. Minus TinySOL's **pp**, 1-1.4 / 1.4-2 / 2-4 / 4-8 / 8-16 kHz: C3 -8.1 / -3.2 / +4.7 / +4.9 / +1.2; D3 -6.1 / +0.7 / +10.3 / -2.1 / +6.9; G2 -0.5 / +2.4 / +10.3 / +11.4 / +5.1 (B-204 on main's tube: C3's 2-4 / 4-8 kHz +13.2 / +9.6, D3 86 c flat).
+  - **The tone moved with the tube.** The same embouchures on the tuned tube, `lip-r1` and `lip-s2`, 4-8 kHz minus TinySOL's ff: D3 -3.2 / -0.4 / -11.8; G2 -4.3 / -5.8 / -11.3; C3 -5.0 / -9.9 / -12.3; F2 -4.7 / -5.1 / -11.0; A#2 +0.3 / -0.7 / -4.9. D3's 1-1.4 kHz -1.2 / -3.0 / -8.3. The loud points on `lip-s2`: D3 Fx0.6, 5.5 kPa: -0 c, -16.4 dB, -8.2 / -4.6 / +3.6 / -14.2 (4.2 dB from the mark; 0.1 dB on the tuned tube); G2 F3, 5 kPa: -17 c, -13.2 dB, -5.5 / +1.3 / -3.1 / -11.3 (1.5 dB); C3 `pad6-14_c3.1e5_F3.5`, 4 kPa: +2 c, -18.4 dB, -8.0 / -11.3 / -1.3 / -11.6 (0.4 s of warble first).
+  - The range pp to loud on `lip-s2`: C3 12.4 dB, D3 9.3 dB, G2 8.1 dB (17 c flat at the loud end).
+- verdict: verified in part, in the model, one run a point, unheard. **With the measured holes freed, 23 of 28 notes B♭1-C#4 play within 15 c with the damped lip on one tube** (19 of 20 in the low range, 4 of 8 above on a coarse grid with the other four within 20 c), and three pp notes are in tune at a pp's level, 2-8 kHz within 5-11 dB of TinySOL's pp. **The cost is the tone: this tube radiates 6-10 dB less at 4-8 kHz than the tuned one at the same embouchure, D3 loses the ff bands it had there, and the top is now 11-14 dB under TinySOL's ff where the target only asked for no more than +6.** `lip-r1` (in bounds) keeps the tuned tube's tone within 2-5 dB with 12 of 20 in tune. Which one sounds like the samples is the ear's: `lip_follow/listen_range/` has both on C3, G2, D3.
+- why: the pull is the embouchure's (B-209), so the tube lands where the fit aims. The darker top is unexplained: the reed and lip are the same; what changed is the holes (the closed chimneys' lengths among them), the bocal and the reed seat. Not separated here.
+- retry only if: n/a. Next: which of the loosened levers costs the top (refit with the chimneys held, or with only the radii free); A#1 needs the bore's length (no lever for it in `bassoon_tune.py`); the lip's force between grid points for G#3, B3, C4, C#4.
+- invalidated later?: no
+- links: `reports/woodwind/bassoon/lip_follow/tubes/lip-s1.json`, `lip-s2.json`, `loop_s.json`; `reports/woodwind/bassoon/lip_follow/logs/s3_refit_s.log`, `s4_final_s2.log`, `s4_final_s2_loud.log`; `reports/woodwind/bassoon/lip_follow/picks_lip-s2.json`; `reports/woodwind/bassoon/lip_follow/listen_range/` (README.txt: each clip's source and screen); B-204; B-209; B-212; B-213
+
+---
+
+### B-215 The deep reed's time loop in Rust: the same notes ~15 x faster; a tongued start amplifies round-off, so one stored point in five is a draw from two or more states (in either engine)
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: the user's first escalation (2026-12-11): "let's do the rust port at least to the state where our experimentation gets cheaper". The reed's reduced step with the pad and the tube's loop in Rust, the reed builds staying in Python, gives the same results an order faster.
+- family: tools / the engine; lip damping, lip mass, lip tissue (FAMILIES 1); embouchure (FAMILIES 9)
+- depth: shell reed (substeps 2) with the pad, played closed loop; engine against engine, no new physics, no default changed
+- method: `crates/tutti-woodwind/src/shell.rs` (the reduced reed's Newmark step on the stepped modes only, the massless ones folded into the matrices; the penalty contacts' active-set solve with a cache of 64 LU factors; the pad's damping and mass, the one-way lips `uni`, one side `one`; the pad's log; `bassoon_reed.simulate`'s tube loop: bore losses, holes with their viscous loss, closed chimneys as branches, moving chimneys, the flow law with leak / slit / smoothing / recovery, a probe), bound as `tutti_engines.shell_reed_run` / `bassoon_shell_run`, driven by `tutti/woodwind/depth/shell_rust.py` (packs a built `TissueReed`; the radiation stays `reed_rust._radiate`). `bassoon_lip_follow.py --engine rust` (the default; `python` is the reference). Not ported: the lip as a body, the film, the wall shunt, leak with slit (refused), the soft-seal `run` path (stays Python). Checks: `tests/woodwind/test_shell_rust.py` (17 tests on a small seam reed); `bassoon_lip_follow.py check`; `agree --sample 100 --draws 3` (a seeded sample of onset.json's 1005 stored 1.5 s Python rows, each run three times in Rust, the k-th's breath x (1 + k e-13)); the 16 rows whose first Rust draw differed re-run in today's Python and in Python with its breath x (1 + 1e-13); `steady --picks picks_listen_range.json --draws 8` (new: any point drawn several times).
+- result:
+  - **Step for step the engines agree to round-off** (not bit for bit: the reference's products go through BLAS). From the reference's own state, eight tube steps at a time: area, pumped flow and state within 1e-9 on all five variants (bare, pad, pad with mass, `uni`, `one`), the contacts' sets equal. On the real reed, open loop, 6000 steps: max difference 7.9e-13 of S0 bare, 2.4e-13 padded; the reference against itself with its drive x (1 + 1e-13): 7.4e-13, 1.6e-13.
+  - **Whole notes: 79 of 100 sampled rows come out in one state in all three Rust draws, and all 79 are in Python's stored state.** Over those: the pitch (52 whole notes) differs by a median 2e-4 c (95 % 0.8 c, max 5.6 c), the level by 0.002 dB (95 % 1.4 dB), the worst band by 0.0 dB (95 % 1.5 dB, max 7.5 dB), the shut share by 0 (max 0.012).
+  - **The other 21 rows are in more than one state within Rust's own three draws** (note / octave / twelfth / silent, or a note that grows in one draw and settles in another): 9 of the sample's 18 bare rows, 9 of its 77 padded rows, 3 of its 5 whole-lip-damping rows. Of Python's 57 whole notes 52 are steady (padded: 45 of 47). Rust's first draw alone matches Python on 84 of 100.
+  - **It is the reference's own behaviour.** The 16 first-draw mismatches re-run in today's Python reproduce the stored rows to every printed digit; Python with its breath x (1 + 1e-13) lands in another state than Python on 7 of the 16 (C3 bare F4 6 kPa: twelfth / octave; G2 `pad3-11_c1.4e5_Fx0.9` 4 kPa: octave / octave then note, decaying; D#3 bare: no whole note / a note 70 c flat), and nudged Rust lands on Python's state on 8. In every pair (Python / nudged Python, Rust / nudged Rust, Python / Rust) the radiated waves agree to under 1e-12 of the peak until the tongue lets go (6-15 ms), pass 1e-3 within 0.5-3 ms and reach order one by ~20 ms, at the same instants in all pairs. A padded note with one state converges again (the measures to 1e-5 c); a point with two keeps whichever the start threw it into.
+  - **The listening set stands**: of `listen_range/`'s 41 clips' points, 40 are a whole note in all eight draws, 38 with the pitch equal to 0.1 c (A#1 -24.4..-23.5 c). Two to know: **C#2**'s pick (`lip-s2`, Fx0.8, 3.5 kPa) is a whole note every time but at -35.6..+3.4 c; **C3's loud note on main's tube** (`pad6-14_c3.1e5_F3`, 5 kPa) breaks to the octave in 1 draw of 8. The stored grid has more (D3 `pad6-14_c3.1e5_Fx0.6` at 6 kPa on the tuned tube: octave in 1 of 3; G2, B1, F#2 at Fx0.9, 4 kPa).
+  - **Speed (8 cores, measured):** the reference 148 s for a 1.5 s note alone and ~200 s each with 8 at once; Rust 8.4 s alone on a cached reed (the loop 5-7 s; ~3 s of Python around it), 21 s when the lip force needs a new reed build (~12.5 s); in batches 1.3 s a run (300 runs, 389 s) to 1.8 s (328 sounding runs, 590 s) against ~20-25 s a run before: **11-18 x the throughput, ~18 x alone**. Contact work dominates the reed's step (every reed step has contact, 19-30 vertices; a new LU on 5-20 % of them). `refine_f0` (14.6 s of every run) now steps one phasor per candidate (equal to round-off).
+- verdict: verified (a tool). **The Rust loop is the reference's reed and tube; use it for every damped-lip study.** New fact for every earlier row: **a tongued run is one draw.** B-205 to B-214's "one run a point" tables are right where the point is steady (four in five of the grid, 45 of 47 padded whole notes, 40 of 41 listening picks), and a mapped boundary (a note's window, the octave 0.5 kPa above) is where they are not.
+- why: the contacts' active set changes in whole steps, so a change in the last digit moves an event by a step at the tongue's release (many contacts letting go at once); after it the two runs are different starts of the same instrument. Not separated: how much of the spread a real start has (a player's tongue is not repeatable to 1e-13 either).
+- retry only if: n/a. Next (the engine): the lip's force as a run-time input (today each force to 0.01 N is a reed build; a crescendo inside a note, slurs and phrases need it), validated against true builds; the ~3 s of Python around a run. Next (the use): `steady` on any point before it is called a note; several draws in every grid.
+- invalidated later?: no
+- links: `crates/tutti-woodwind/src/shell.rs`; `crates/tutti-py/src/lib.rs` (`shell_reed_run`, `bassoon_shell_run`); `tutti/woodwind/depth/shell_rust.py`; `tests/woodwind/test_shell_rust.py`; `scripts/woodwind/bassoon_lip_follow.py` (`--engine`, `agree`, `steady`, `NUDGE`); `reports/woodwind/bassoon/lip_follow/agree.json`, `steady.json`; B-205 (the wrapper's first speed-up); B-157 (the deep reed not reproducible run to run: ARPACK's start, another cause, fixed then); B-213, B-214
+
 ---
 
 

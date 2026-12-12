@@ -93,7 +93,145 @@ C2 / E2, where it calls TinySOL "below" too):
 - D3: `2` is "in-between"; `4` warbles for 0.44 s, then the note; `3` and `6` are the note.
 - E2: `3` holds the octave for 0.34 s inside the note.
 
+## The second session (2026-12-11, B-205 to B-214): the range, the loud end, the tube
+
+docs/woodwind/BASSOON_LIP_HANDOFF.md's steps 0-3. In the model, one run a point (tongued, 1.5 s),
+unheard; nothing is a default. The pad is B-203's (3-11 mm behind the tip, Gazengel's 1.4e5 Pa s/m)
+unless named; `Fx<k>` is the lip's force as a share of the note's pp force.
+
+**What plays.** Every note B♭1-C#4 holds a whole note with the damped lip at Fx0.7-0.9 and 3-4 kPa
+(B-206, B-208, B-210). On E2-C#3 the bare reed at the same lip and breath plays the octave or
+higher: the pad holds the note. On A#1-D#2 the bare reed plays the note 10-31 c sharp with 4-8 kHz
+at +11..+25 dB over TinySOL's ff, and the pad takes 7-21 dB off it.
+
+**What tunes it.** Not the lip's force or the pad's damping (B-207: a little firmer is the octave
+or the reed held shut). The pitch follows the tube's peak: the pull (played minus peak) changes by
+a median 4 c between tubes (B-209; the bare reed's moved 40 c), so the tube's fit to played pitch
+(`scripts/woodwind/bassoon_lip_tune.py`) converges in one round.
+
+| tube | what it is | in tune (15 c) | tone |
+|---|---|---|---|
+| main | the Petersen fit | 10 of 20 (the best embouchure a note) | the reference of B-203 |
+| tuned | `config/woodwind/bassoon_tuned.json` (fitted to the bare reed at ff) | 11 of 20; D3's loud note meets the ff target | chimneys on: 2-4 kHz 7-25 dB under TinySOL's ff at medium |
+| `lip-r1` | refitted to the damped lip inside the replica's bounds (B-213) | 12 of 20 at one embouchure each | within 2-5 dB of the tuned tube's |
+| `lip-s2` | the same with Petersen's measured holes freed (B-214; design: optimized) | **23 of 28** (19 of 20 low, 4 of 8 above on a coarse grid) | 6-10 dB darker at 4-8 kHz |
+
+**The table on `lip-s2`** (the pick: lip force share, kPa, cents; level in the runs' dB):
+
+| note | lip, kPa | cents | level | note | lip, kPa | cents | level |
+|---|---|---|---|---|---|---|---|
+| A#1 | Fx0.9, 4 | **-23** | -20.1 | C3 | Fx0.8, 3 | +4 | -23.3 |
+| B1 | Fx0.7, 3 | -4 | -22.5 | C#3 | Fx0.8, 4 | -3 | -15.7 |
+| C2 | Fx0.8, 3 | +2 | -19.5 | D3 | Fx0.75, 4 | +2 | -19.1 |
+| C#2 | Fx0.8, 3.5 | +3 | -18.1 | D#3 | Fx0.75, 4 | +3 | -14.7 |
+| D2 | Fx0.8, 4.5 | +6 | -15.0 | E3 | Fx0.8, 4.5 | +4 | -19.6 |
+| D#2 | Fx0.8, 4 | -1 | -16.3 | F3 | Fx0.75, 4 | +3 | -16.3 |
+| E2 | Fx0.9, 3 | -10 | -19.1 | F#3 | Fx0.7, 4 | -8 | -17.8 |
+| F2 | Fx0.8, 3.5 | +1 | -16.0 | G3 | Fx0.7, 4 | -11 | -16.9 |
+| F#2 | Fx0.8, 3 | -2 | -19.3 | G#3 | Fx0.8, 4 | **-17** | -21.5 |
+| G2 | Fx0.8, 3 | -3 | -16.3 | A3 | Fx0.8, 4 | +8 | -22.5 |
+| G#2 | Fx0.8, 4 | -5 | -20.4 | A#3 | Fx0.8, 4 | +14 | -19.9 |
+| A2 | Fx0.9, 4 | -13 | -20.4 | B3 | Fx0.8, 4 | **+20** | -27.3 |
+| A#2 | Fx0.75, 3 | -2 | -17.9 | C4 | Fx0.8, 4 | **-17** | -23.8 |
+| B2 | Fx0.8, 3.5 | -1 | -24.1 | C#4 | Fx0.9, 4 | **+20** | -23.7 |
+
+**What doesn't, and why.**
+
+- **A#1**: 23-30 c flat at every lip and breath on every tube. Its peak is that flat; all holes are
+  closed, so only the bore's length moves it, and the fit has no lever for that.
+- **G#3, B3, C4, C#4**: 17-20 c off, each between two grid points 60-80 c apart (0.1 of lip force).
+  Not trimmed.
+- **B1, C2**: one in-tune point each; 0.5 kPa more is the octave, 0.5 kPa less silence.
+- **G#2**: a 0.2-0.4 s squeak before the note at every breath tried.
+- From C3 up the pitch moves 40-50 c per kPa of breath, so a note is in tune only where lip and
+  breath move together.
+
+**The loud end** (the target: 1-1.4 and 1.4-2 kHz within 4 dB of TinySOL's ff, 2-4 and 4-8 kHz no
+more than +6 dB, 15 c, 6 dB over the damped lip's pp). More breath under a looser lip (B-211), then
+the pad's place x damping x force x breath (B-212):
+
+- **D3 (the tuned tube) meets it at five points**: Fx0.75 at 4-4.25 kPa and Fx0.6 at 5.5-6 kPa, -12
+  to +5 c, 7-10 dB over its pp. Its bare control at Fx0.6, 6 kPa is 40 c flat with 2-4 / 4-8 / 8-16
+  kHz at +12 / +9 / +16 dB.
+- **C3 (main's tube)**: `pad6-14_c3.1e5_F3` at 5 kPa, +1 c, 14.5 dB over its pp, the mids -3.1 /
+  -3.7 dB, 2-4 kHz +8.2 dB (2.2 dB past the mark). The pad keeps the bare reed's mids and takes
+  5 / 11 / 8 dB off 2-4 / 4-8 / 8-16 kHz. Over its 38 whole notes 1.4-2 kHz and 2-4 kHz trade along
+  one line: the pad's place and damping are one dial.
+- **G2 (the tuned tube)**: F3 at 5 kPa, +2 c, 7.8 dB over its pp, 1-1.4 kHz -7.2 dB (3.2 dB past
+  the mark).
+- On `lip-s2` the same embouchures are darker: D3's loud note is 4.2 dB from the mark (1-1.4 kHz
+  -8.2, 4-8 kHz -14.2 dB).
+- The breath has a ceiling: one step above the loud note the padded reed is blown shut.
+
+**The pp on `lip-s2`**: C3 1.6 kPa -2 c, D3 2.2 kPa +0 c, G2 2.0 kPa +5 c, at -30.8 / -25.7 / -21.3
+dB; 2-8 kHz +5 / +10 / +11 dB over TinySOL's pp at worst (B-204: +13..+22). pp to loud in tune:
+C3 12.4, D3 9.3, G2 8.1 dB (TinySOL 17.3).
+
+**Listening** (`listen_range/<note>/`, -20 LUFS, ours without the first 60 ms; README.txt there
+lists each clip's source and describer screen):
+
+- every note: `1_TinySOL_ff`, `2_damped_lip_medium` (on `lip-s2`, the table above), `3_TinySOL_pp`;
+- C3, G2, D3 also: `4_old_ff` (B-203's), `5_damped_lip_loud_tuned_tube` (C3: `_main_tube`),
+  `6_damped_lip_loud` (on `lip-s2`), `7_damped_lip_pp`, `8_no_damping_same_lip_as_6` (D3 only),
+  `9_damped_lip_medium_inbounds_tube` (`lip-r1`).
+- The describer reads G2 and up as the note; everything under G2 as "below", TinySOL's included.
+  G#2's clip starts with a 0.38 s squeak; C3's `6` with 0.4 s of warble; D3's `8` is "in-between".
+
+**Speed.** A run is ~4 min alone; a round of 14 on 8 cores ~4.7 min on cached reed builds, 10-12
+min when each lip force needs a new build. B-205 made the wrapper 1.8 x faster with identical
+audio (the pad's log every 8th step, SciPy's LU without input checks). (The Python loop's times:
+see the next section.)
+
+## The loop in Rust (2026-12-11, B-215): the same notes ~15 x faster, and a run is one draw
+
+The user: "let's do the rust port at least to the state where our experimentation gets cheaper".
+`crates/tutti-woodwind/src/shell.rs` steps the reduced reed with the pad and the tube
+(`tutti/woodwind/depth/shell_rust.py` packs a built reed; the builds stay in Python);
+`bassoon_lip_follow.py --engine rust` is the default, `--engine python` the reference. No physics
+and no default changed.
+
+| a 1.5 s tongued note, 8 cores | Python loop | Rust loop |
+|---|---|---|
+| alone, reed cached | 148 s | 8.4 s (the loop 5-7 s) |
+| alone, a new lip force (a reed build, ~12.5 s) | 148 s + the build | 21 s |
+| in a batch of 8, per run | 20-25 s | 1.3-1.8 s |
+
+**Agreement.** Step for step to round-off (1e-9 from the reference's state; 8e-13 over 6000 steps
+on the real reed). Whole notes: a seeded sample of 100 of the 1005 stored Python runs, each run
+three times in Rust (`agree --sample 100 --draws 3`, `agree.json`):
+
+- 79 rows are one state in all three draws, and all 79 are Python's state; over them the pitch
+  differs by a median 2e-4 c (95 % 0.8 c), the level by 0.002 dB, the worst band by 0.0 dB (95 %
+  1.5 dB);
+- 21 rows are in more than one state within Rust's own draws (9 of 18 bare rows, 9 of 77 padded,
+  3 of 5 with the whole lip damped).
+
+**A tongued run is one draw.** The k-th draw's breath is x (1 + k e-13), what round-off does. Two
+runs of one engine (Python against Python too) agree to 1e-12 until the tongue lets go, differ by
+1e-3 within 0.5-3 ms and by order one at ~20 ms: the start is thrown differently, and a point
+with two states (note / octave / silent) keeps the one it lands in. A steady padded note comes
+back to the same pitch to 1e-5 c. So the tables above, one run a point, hold where the point is
+steady, and every boundary in them (a note's window, the octave 0.5 kPa above) is where it is
+not. `steady` draws any point several times (`steady.json`):
+
+- `listen_range/`'s 41 points, eight draws each: 40 a whole note every time, 38 at one pitch to
+  0.1 c. C#2's pick is a whole note at -35.6..+3.4 c (two pitches); C3's loud note on main's tube
+  (`5_...`) breaks to the octave once in eight.
+- In the stored grid: D3 `pad6-14_c3.1e5_Fx0.6` at 6 kPa on the tuned tube (the octave in 1 of
+  3), G2, B1, F#2 at Fx0.9 and 4 kPa.
+
+Not ported: the lip as a body, the film, the wall shunt (refused), the soft-seal `run` path
+(Python). Not built: the lip's force as a run-time input (a force is a reed build), so still no
+crescendo inside a note, slur or phrase.
+
 ## Files
+
+- the Rust loop (B-215): `agree.json` (the sample's rows, Python's state and each Rust draw's),
+  `steady.json` (points drawn several times, keys `<note>[@<tube>]:<variant>@<breath Pa>`).
+- second session: `tubes/lip-*.json` (the refitted tubes: spec, embouchures, fit), `tubes/loop_*.json`,
+  `pull.json` (B-209), `picks_lip-s2.json`, `picks_listen_range.json`, `refs/<note>/TinySOL_*.wav`,
+  `listen_range/`, `logs/s*.log`; `onset.json` keys `<note>[@<tube>]:<variant>`, clips in
+  `onset/<note>[_<tube>]/`.
 
 - `linear_E2_ff.json`, `linear_E2_pp.json`: the small-signal response and modes per variant.
 - `lipD_<variant>_<note>_pp.npz`: the response for the HB tools.

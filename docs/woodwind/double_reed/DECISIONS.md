@@ -32,6 +32,13 @@ shouldn't come back without a reason that answers the verdict.
   can accomplish it with a real reed, we just need to find the lever." On cane: "a reed is also non homogenous
   and probably has grain".
 - **Never retry a prescribed-opening instrument** (after the behavioural reed; memory `oboe-behaviour.md`).
+- **The order when the bassoon won't tune at every dynamic** (2026-12-11, in the session of B-205 to B-214;
+  memory `bassoon-tuning-escalation.md`): first "the faster engine"; then loosen the constraints: "we can
+  deviate from any aspect of the bassoons shape and geometry as long as it still sounds like the samples";
+  and "as a last ditch effort if all else fails, we can try things that would be impossible on a real
+  instrument like a special reed for individual notes, or other changed params to allow tuning, and dynamic
+  range. There would have to be some interpolation of values that happens as the instrument is playing to
+  avoid weird changes being audible. Again, this would be a last resort."
 - **Instrument before player** (the oboe's rule, memory `oboe-depth.md`). On the bassoon (2026-12-08) the user
   asked for a practising player alongside the physics.
 
@@ -135,6 +142,8 @@ shouldn't come back without a reason that answers the verdict.
 | 2026-12-10 | the slit's viscosity ("would this smooth anything out?"); the shut time ("ya, let's do it"); after the wall loss (B-194) the user paused to think. The handoff and the roll-off are proposed, not chosen | LEDGER B-192 to B-194; NEXT_STEPS "2026-12-10" |
 | 2026-12-10 | **the lip that follows the reed: "when we have soft lips pushing on the reed, does the lip pressure persist and damp the reed through it's entire motion? ... the lips will move as well to follow the reed, always touching it and damping it throughout it's entire motion. There might even be some other interesting dynamics to do with the inertia of the lips and the interplay of that and the intertia of the reed. Work with this, see if there's anything there ... or at least falsify some more ideas."** | LEDGER B-195 to B-204; [NEXT_STEPS.md](NEXT_STEPS.md) "2026-12-11" |
 | 2026-12-11 | **on the damped lip's result: "this is extremely promising, definitely the best result yet"; the order: "If we could get more notes sounding and even try to figure out how to get the proper ff formant back, that would be amazing"** (no per-file verdict on `lip_follow/listen/` recorded) | [BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md); [NEXT_STEPS.md](NEXT_STEPS.md) "2026-12-11" |
+| 2026-12-11 | **the tube refitted to the damped lip's played pitch: "yes, let's do that"** (asked after the idea of "some optimization algorithm that we could run to tune the instrument"); **reed scraping as another dial "if we hit notes that never resolve or behave"** (not run); on a Rust port for the long runs: "let me know" (a recommendation, no port made) | LEDGER B-209, B-213, B-214; FAMILIES 3; [NEXT_STEPS.md](NEXT_STEPS.md) "the second session" |
+| 2026-12-11 | **the Rust port of the deep reed's loop: "ok, this is sounding promising. let's do the rust port at least to the state where our experimentation gets cheaper. Once this is done, you can inform me where we shold go from here to improve note and dynamics"** (done: the loop with the pad and the tube, the Python loop kept as the reference; the recommendation written, the user's pick open) | LEDGER B-215; [NEXT_STEPS.md](NEXT_STEPS.md) "after the Rust port" |
 
 **Bassoon defaults today:**
 - B1's bore and key map; Grothe's lumped reed; paired lips; the Veq lump; the full range's fingerings.
@@ -151,6 +160,7 @@ shouldn't come back without a reason that answers the verdict.
 - `reed_walk/walk1_best_*.wav`;
 - the tuned instrument's renders (`tuning/`, B-170);
 - the magic squeeze (B-173);
+- the damped lip over the range, its loud note and pp, two refitted tubes (B-211 to B-214): `reports/woodwind/bassoon/lip_follow/listen_range/` (unheard).
 - the damped lip (B-202 to B-204): `reports/woodwind/bassoon/lip_follow/listen/` (the user on the result, 2026-12-11: "definitely the best result yet"; no per-file verdict recorded).
 
 **Oboe listening files never judged:** the lag in K. 314 (`reports/woodwind/oboe/reed_response/listen/`).

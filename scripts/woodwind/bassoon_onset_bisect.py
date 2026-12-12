@@ -93,12 +93,43 @@ def run_one(args: tuple) -> dict:
     def mouth(t: np.ndarray) -> np.ndarray:
         return np.clip(t / b3.RISE_S, 0.0, 1.0) * np.interp(t, ts_, ps_)
 
+    from tutti.woodwind import bassoon_reed as br
+
     saved = (b3.main_bassoon, bn.hole_fractions, b3.breath_pa, b3.play, b3.attack)
+    saved_veq = br.GROTHE_VEQ_M3
+    play_kw = {}
     if tube.startswith("design-"):  # a designed bore (bassoon_bore_design.py), main's holes
         import bassoon_bore_design as bd
 
         designed = bd.designed_body(tube[len("design-") :])
         b3.main_bassoon = lambda: designed
+    elif tube == "tuned" or tube.startswith("lip-"):
+        # the tuned instrument's passive side (config/woodwind/bassoon_tuned.json, B-164 / B-170):
+        # its tube, key map, fingerings and covers, its reed seat (Veq) and the closed chimneys it
+        # was fitted with. The reed and the embouchure stay the caller's. 'lip-<name>': the same
+        # with the spec of reports/woodwind/bassoon/lip_follow/tubes/lip-<name>.json (the tube
+        # refitted to the damped lip's played pitch, bassoon_lip_tune.py).
+        from tutti.woodwind import bassoon_tuned as btd
+
+        if tube == "tuned":
+            spec = btd.load()["spec"]
+        else:
+            path = ROOT / "reports/woodwind/bassoon/lip_follow/tubes" / f"{tube}.json"
+            spec = json.loads(path.read_text(encoding="utf-8"))["spec"]
+        tuned = btd.body_from_spec(spec)
+        b3.main_bassoon = lambda: tuned
+
+        def tuned_fractions(n, *_a, **_k):
+            bn.hole_fractions = saved[1]  # btd.fractions calls it for an unchanged fingering
+            try:
+                return btd.fractions(n, spec)
+            finally:
+                bn.hole_fractions = tuned_fractions
+
+        bn.hole_fractions = tuned_fractions
+        if tuned.veq_m3 is not None:
+            br.GROTHE_VEQ_M3 = tuned.veq_m3  # sp.one's lump reads it (this worker, restored below)
+        play_kw["chimneys"] = True
     elif tube != "main":
         import bassoon_test_tubes as tt
 
@@ -118,7 +149,7 @@ def run_one(args: tuple) -> dict:
     orig_play = saved[3]
 
     def play(*a, **k):
-        k.update(dur_s=dur_s)
+        k.update(dur_s=dur_s, **play_kw)
         got["r"] = orig_play(*a, **k)
         return got["r"]
 
@@ -132,6 +163,7 @@ def run_one(args: tuple) -> dict:
         err = repr(exc)
     finally:
         b3.main_bassoon, bn.hole_fractions, b3.breath_pa, b3.play, b3.attack = saved
+        br.GROTHE_VEQ_M3 = saved_veq
     out = {"kind": kind, "case": case, "pm_pa": pm_pa, "dur_s": dur_s,
            "elapsed_s": time.perf_counter() - t0}  # fmt: skip
     if kind == "ramp":
@@ -223,7 +255,7 @@ def show_ramp(r: dict) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--case", required=True,
-                    help="tube:note, tube a test tube's spec, main or design-<name>")  # fmt: skip
+                    help="tube:note; tube: a test tube, main, tuned or design-<name>")  # fmt: skip
     ap.add_argument("--lo", type=float, required=True, help="kPa, below the threshold")
     ap.add_argument("--hi", type=float, required=True, help="kPa, above it")
     ap.add_argument("--n", type=int, default=13, help="breaths per round")

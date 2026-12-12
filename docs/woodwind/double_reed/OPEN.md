@@ -342,6 +342,48 @@ notes. Open, in the order that decides most:
 7. **The onset** is still a jump from a gentle start (B-201); with B-178's implication (a real pp may beat, and
    players tongue) this may not matter. C3's pp doesn't shut; C2's and E2's beat.
 
+**After the second session (2026-12-11, B-205 to B-214; [BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md)'s
+steps 0-3).** Answered, in the model, one run a point, unheard:
+
+- *The range (items 3, 6).* The damped lip plays every note B♭1-C#4 as a whole note from a tongued start under
+  one rule for the lip (0.7-0.9 of the note's pp force, 3-4 kPa; B-206, B-208, B-210). The bare reed at the same
+  lip plays the octave or higher on E2-C#3: there the pad is what holds the note.
+- *Tuning.* The lip's force and the pad's damping are not trims (B-207: a little firmer is the octave or the
+  reed held shut). The pitch follows the tube: the damped lip's pull changes by a median 4 c from tube to tube
+  (B-209), so the maker's loop converges in one round (B-213: 12 of 20 inside the replica's bounds). With
+  Petersen's measured holes freed (B-214, design: optimized; the user's "we can deviate from any aspect ... as
+  long as it still sounds like the samples") 23 of 28 notes are within 15 c on one tube, and the pp of C3, D3,
+  G2 is in tune.
+- *The loud end (item 2).* On the tuned tube D3 meets the ff target at five points (mids within 4 dB, 2-8 kHz
+  under +6 dB, in tune, 7-10 dB over its pp); C3 is 2.2 dB off on one band (2-4 kHz), G2 3.2 dB (1-1.4 kHz)
+  (B-211, B-212). The pad's place and damping are one tone dial: they rotate the spectrum about ~2 kHz.
+
+Open now, in the order that decides most:
+
+1. **The ear** on `reports/woodwind/bassoon/lip_follow/listen_range/` (28 notes; C3, G2, D3 with the loud note,
+   the pp and both refitted tubes). Nothing here has been heard.
+2. **Tuning against tone between the tubes.** The loosened tube (`lip-s2`) is 6-10 dB darker at 4-8 kHz than the
+   tuned one at the same embouchure and loses D3's ff bands; the in-bounds one (`lip-r1`) keeps the tone with 12
+   of 20 in tune. Which loosened lever costs the top is not separated (the chimneys' lengths, the radii, the
+   bocal, the reed seat).
+3. **A#1** (23-30 c flat on every tube and lip: the bore's length, for which the fit has no lever) and the
+   narrow low notes (B1, C2: one in-tune point, the octave 0.5 kPa above).
+4. **The range of dynamics**: 8-12 dB pp to loud in tune (TinySOL 17.3); the padded reed is blown shut one
+   breath step above its loud note, and from C3 up the pitch moves 40-50 c per kPa, so lip and breath must move
+   together.
+5. **Robustness**: single tongued notes; no slurs, phrases or moving fingers; D4 up untried. The pad lives in
+   a wrapper script, not in the instrument. **One run a point was one draw (B-215):** a tongued start amplifies
+   round-off, and one stored point in five lands in more than one state (9 of 18 bare rows, 9 of 77 padded
+   ones in a sample of 100). The listening set's points are steady (40 of 41 in eight draws; C#2's pick has two
+   pitches, -36 and +3 c; C3's loud note on main's tube breaks to the octave once in eight). Every boundary
+   read off a one-run grid (a note's window, "the octave 0.5 kPa above") wants draws:
+   `bassoon_lip_follow.py steady`.
+6. **Untried dials**: the blade's thickness by zone (the user's "reed scraping"; FAMILIES 3), the lip's shape
+   (a graded pad, two lips). **The faster engine exists (B-215: the loop in Rust, ~15 x; a 1.5 s point 1.3-1.8 s
+   in batches)**, so the per-note lip-and-breath map is affordable; what it lacks is the lip's force as a
+   run-time input (each force is a 12.5 s reed build; no crescendo inside a note, no slur).
+7. Items 4-5 and 7 of the first list stand (2-8 kHz at pp is nearer on the loosened tube; the lip's values).
+
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 
 From [DOUBLE_REED_RECORD_HANDOFF.md](../DOUBLE_REED_RECORD_HANDOFF.md):
