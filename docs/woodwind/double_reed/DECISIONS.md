@@ -144,6 +144,7 @@ shouldn't come back without a reason that answers the verdict.
 | 2026-12-11 | **on the damped lip's result: "this is extremely promising, definitely the best result yet"; the order: "If we could get more notes sounding and even try to figure out how to get the proper ff formant back, that would be amazing"** (no per-file verdict on `lip_follow/listen/` recorded) | [BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md); [NEXT_STEPS.md](NEXT_STEPS.md) "2026-12-11" |
 | 2026-12-11 | **the tube refitted to the damped lip's played pitch: "yes, let's do that"** (asked after the idea of "some optimization algorithm that we could run to tune the instrument"); **reed scraping as another dial "if we hit notes that never resolve or behave"** (not run); on a Rust port for the long runs: "let me know" (a recommendation, no port made) | LEDGER B-209, B-213, B-214; FAMILIES 3; [NEXT_STEPS.md](NEXT_STEPS.md) "the second session" |
 | 2026-12-11 | **the Rust port of the deep reed's loop: "ok, this is sounding promising. let's do the rust port at least to the state where our experimentation gets cheaper. Once this is done, you can inform me where we shold go from here to improve note and dynamics"** (done: the loop with the pad and the tube, the Python loop kept as the reference; the recommendation written, the user's pick open) | LEDGER B-215; [NEXT_STEPS.md](NEXT_STEPS.md) "after the Rust port" |
+| 2026-12-11 | **after the Rust port's report (the ear, the lip x breath map with draws, the loosened tube's lost top, the lip at run time): "commit and go ahead with 2 and 3"** | committed f975764; the map with draws and the top's recovery run (B-216 to B-220): `lip-t2` / `lip-u1`, an in-tune line on 28 of 28 notes (a median 10.4 dB), the lip's place as the loud end's dial; `lip_follow/listen_line/` awaits the ear; no default changed |
 
 **Bassoon defaults today:**
 - B1's bore and key map; Grothe's lumped reed; paired lips; the Veq lump; the full range's fingerings.
@@ -160,6 +161,7 @@ shouldn't come back without a reason that answers the verdict.
 - `reed_walk/walk1_best_*.wav`;
 - the tuned instrument's renders (`tuning/`, B-170);
 - the magic squeeze (B-173);
+- the damped lip's dynamics on `lip-u1` (B-218 to B-220): `reports/woodwind/bassoon/lip_follow/listen_line/` (soft / medium / loud per note, the loud note with the lip further back on 8 notes; unheard).
 - the damped lip over the range, its loud note and pp, two refitted tubes (B-211 to B-214): `reports/woodwind/bassoon/lip_follow/listen_range/` (unheard).
 - the damped lip (B-202 to B-204): `reports/woodwind/bassoon/lip_follow/listen/` (the user on the result, 2026-12-11: "definitely the best result yet"; no per-file verdict recorded).
 

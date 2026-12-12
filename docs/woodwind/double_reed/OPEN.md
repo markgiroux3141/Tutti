@@ -378,6 +378,37 @@ Open now, in the order that decides most:
    pitches, -36 and +3 c; C3's loud note on main's tube breaks to the octave once in eight). Every boundary
    read off a one-run grid (a note's window, "the octave 0.5 kPa above") wants draws:
    `bassoon_lip_follow.py steady`.
+
+**After the third session (2026-12-11, B-216 to B-220; the user: "go ahead with 2 and 3").** Answered, in
+the model, three draws a point, unheard:
+
+- *Item 2 above (tuning against tone).* The measured holes' closed chimneys carried the top, alone (B-216);
+  refitted with them held, `lip-t2` has `lip-s2`'s tuning and the tuned tube's 4-8 kHz (B-217).
+- *Item 3 (A#1, the narrow low notes).* The bell 30 mm shorter (`lip-u1`) puts A#1 in tune (B-220). C2
+  and C#2 have lines of 10.5 and 10.7 dB; B1's is still narrow (4 points, 4.8 dB, one diagonal).
+- *Item 4 (the range).* With draws, on every note: an in-tune line from soft to loud, a median 10.4 dB
+  (4.8-17.7; TinySOL 17.3), under one law (breath kPa = 8.4 - 5.8 x the lip's share of the pp force). The
+  soft end is a pp; **the loud end is 7 dB short and 4-8 dB dark of an ff** (B-218). The lip's place is
+  the lever for it (B-219, a pilot: 8 of 14 low notes louder in tune with an ff's bands, less steadily).
+
+Open now, in the order that decides most:
+
+1. **The ear** on `reports/woodwind/bassoon/lip_follow/listen_line/` (28 notes on `lip-u1`: soft, medium,
+   loud beside TinySOL's pp and ff, the three in a row at their played levels, and on 8 notes the loud
+   note with the lip further back). Is it a bassoon at each dynamic; is the crescendo a crescendo; is the
+   further-back loud note the ff. `listen/` and `listen_range/` are still unheard too.
+2. **The loud end as a three-dial line.** The lip's place only at two values, on the low half, at twelve
+   lip x breath points: the place as a continuous dial (3 to 6 mm) on all 28 notes with draws, the damping
+   with it (B-212's one tone dial), and whether the lost steadiness (one point in four mixed at 4.5 mm,
+   one in two at 6 mm) is the place itself or the coarse grid's edge. The target: 17 dB in tune with an
+   ff's bands at the top of it, steady in every draw.
+3. **The lip at run time.** The line is 392 separate tongued notes; a crescendo, a slur and a phrase need
+   the lip's force (and now its place) to move inside a note: the engine's next step (NEXT_STEPS).
+4. **Notes still short:** B1 (4.8 dB), D2 (5.7 dB: its firm-lip points 11-32 c sharp), G#3, G3 (7.5-7.9
+   dB), A2 (its peak 24 c short: in tune only on firm lips, all soft). D4 up untried.
+5. **Longer notes.** The lines are 1.5 s notes; replayed at 2.5 s for the listening set four of 92 points
+   sit 16-22 c out (A#1, G2, A#2 loud; G#3 medium) and three have a fault word at the start. Very quiet
+   settled states exist past a level gap (A3 at -52.6 dB): not counted, not understood.
 6. **Untried dials**: the blade's thickness by zone (the user's "reed scraping"; FAMILIES 3), the lip's shape
    (a graded pad, two lips). **The faster engine exists (B-215: the loop in Rust, ~15 x; a 1.5 s point 1.3-1.8 s
    in batches)**, so the per-note lip-and-breath map is affordable; what it lacks is the lip's force as a

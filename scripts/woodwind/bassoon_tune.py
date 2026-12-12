@@ -107,6 +107,9 @@ PLAY_SCALE_C = 5.0  # a played target's residual unit (cents)
 PETERSEN_W = 0.3  # the weak term keeping Petersen's measured peaks near (x bassoon_design's)
 BOCAL_DL_MM = (-15.0, 15.0)  # provisional: model knowledge (Heckel bocal numbers a few mm apart)
 BOCAL_PRIOR_MM = 10.0
+# the bell's length (the bore past the last hole; bassoon_tuned's ``bell_dl_m``): only the 'bell'
+# tier frees it. design: optimized (the low B flat has no other lever; LEDGER B-219)
+BELL_DL_MM = (-80.0, 20.0)
 
 
 def petersen_resid(body: bn.Body, spec: dict | None = None) -> tuple[np.ndarray, np.ndarray]:
@@ -172,6 +175,8 @@ def free_params(tier: str, notes_used: list[str], spec0: dict | None = None,
 
     if tier == "upper":
         return upper_params(notes_used, holes)
+    if tier == "bell":
+        return [Param("bell_dl", *BELL_DL_MM, 0.0)]
     out = [Param("bocal_dl", *BOCAL_DL_MM, 1.0 / BOCAL_PRIOR_MM)]
     out.append(Param("veq", 1.5, br.GROTHE_VEQ_M3 * 1e6, 0.0))
     if tier == "global":
@@ -229,6 +234,8 @@ def spec_from(p: np.ndarray, params: list[Param], base: dict | None = None) -> d
             spec["bocal_dl_m"] = float(v) * 1e-3
         elif q.name == "veq":
             spec["veq_m3"] = float(v) * 1e-6
+        elif q.name == "bell_dl":
+            spec["bell_dl_m"] = float(v) * 1e-3
         elif q.name == "wx":
             wh[0] = h0.x_m * 1e3 + float(v)
             spec["whisper"] = wh
@@ -261,6 +268,8 @@ def p_from(spec: dict | None, params: list[Param]) -> np.ndarray:
             v = spec.get("bocal_dl_m", 0.0) * 1e3
         elif q.name == "veq":
             v = (spec.get("veq_m3") or br.GROTHE_VEQ_M3) * 1e6
+        elif q.name == "bell_dl":
+            v = spec.get("bell_dl_m", 0.0) * 1e3
         elif q.name == "wx":
             v = wh[0] - h0.x_m * 1e3
         elif q.name in ("wb", "wt"):

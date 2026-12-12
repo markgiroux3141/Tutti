@@ -48,7 +48,7 @@ a band. Iowa's pp -> ff is +10.5..+18.4 dB on eight notes, but -0.7 on C6, whose
 ff ([OBOE_DYNAMICS_PLAN.md](../OBOE_DYNAMICS_PLAN.md) D2 table). The oboe's mf tone is a 1.1-1.5 kHz formant
 with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/closing/README.md), the profile).
 
-## Where each instrument stands (2026-12-08 night; the bassoon kept current to 2026-12-11, B-215)
+## Where each instrument stands (2026-12-08 night; the bassoon kept current to 2026-12-11, B-220)
 
 **Oboe** (main; parked by the user for other instruments since 2026-12-06):
 
@@ -199,6 +199,14 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
     decides the start, and one stored point in five lands in more than one state, in the reference too. Of
     100 stored runs 79 are one state in three Rust draws, all 79 Python's; the listening set's points are
     steady (40 of 41 in eight draws). `bassoon_lip_follow.py steady` before any point is called a note.
+  - **The map (B-216 to B-220, 2026-12-11; three draws a point):** the loosened tube's lost top was the
+    measured holes' shortened chimneys, alone; refitted with them held (`lip-t2`) and the bell 30 mm
+    shorter for A#1 (`lip-u1`) the tube tunes as well and keeps 4-8 kHz. On it **every note B♭1-C#4 has an
+    in-tune line from soft to loud, a median 10.4 dB (4.8-17.7; TinySOL 17.3), under one law: breath kPa =
+    8.4 - 5.8 x the lip's share of the note's pp force.** The soft end is a pp by level and bands; the loud
+    end is 7 dB short and 4-8 dB dark of an ff. The lip's place is the third dial: further back it is
+    louder, in tune and as bright as an ff on 8 of 14 low notes, less steadily (a pilot).
+    `scripts/woodwind/bassoon_lip_map.py`; `lip_follow/listen_line/` awaits the ear.
   - **In the model only, unheard**, a check script ([reports/woodwind/bassoon/lip_follow/README.md](../../../reports/woodwind/bassoon/lip_follow/README.md));
     [OPEN](OPEN.md) A12, [NEXT_STEPS](NEXT_STEPS.md) "2026-12-11".
   - **The user (2026-12-11):** "this is extremely promising, definitely the best result yet". Next, by the user's order: more notes sounding, then the ff's mids
@@ -221,6 +229,9 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
   - **the damped lip over the range, `reports/woodwind/bassoon/lip_follow/listen_range/` (B-211 to B-214):
     28 notes B♭1-C#4 on the loosened tube beside TinySOL's ff and pp; C3, G2, D3 with the loud note, the pp,
     the old ff and the in-bounds tube.**
+  - **the damped lip's dynamics, `reports/woodwind/bassoon/lip_follow/listen_line/` (B-218 to B-220): 28
+    notes on `lip-u1`, soft / medium / loud beside TinySOL's pp and ff, the three in a row at their played
+    levels, and on 8 low notes the loud note with the lip further back.**
 
 ## How to use this folder
 

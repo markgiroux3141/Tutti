@@ -62,6 +62,11 @@ notes (B-204). In the model, one run each, unheard. **Why the 15 earlier passes 
     onset conditions (seconds; [OPEN.md](OPEN.md) A3).
   - L-B, the lip as a tissue impedance on the oboe. Its prior: damping, 2-3 dB.
   - A lip resonance that rises with tightness, as Grothe measured.
+  - **Done 2026-12-11 (B-216 to B-220), three draws a point:** the damped lip's map over lip force and
+    breath on all 28 notes (B-218: an in-tune line on every note, a median 10.4 dB of it); the pad's place
+    as the loud end's dial (B-219, a pilot on the low half: louder, brighter, in tune, less steady). Still
+    untried: the place as a continuous dial on every note, the static lip moved with the pad, phrases and
+    slurs, a bassoonist's lip values, the oboe.
   - **Done 2026-12-11 (B-205 to B-214):** the damped lip over B♭1-C#4 (every note a whole note), a loud note
     with an ff's mids (D3; C3 and G2 within 2-3 dB on one band), the pp in tune on a refitted tube. Still
     untried from the line below: the static lip moved with the pad, seeds, phrases and slurs, a bassoonist's
@@ -228,6 +233,16 @@ Three to five guises over both reeds.
   carries the pitch (B-209, B-213, B-214). The force and the breath together set the dynamic: a looser lip
   with more breath is the loud note (B-211), and the pad's place and damping are one dial for its tone
   (B-212). The breath has a ceiling one step above the loud note (the reed blown shut).
+- **The embouchure law under the damped lip (2026-12-11, B-218, B-219; three draws a point, unheard):** on
+  the refitted tube every note B♭1-C#4 has a line in (lip force, breath) that stays within 15 c from soft to
+  loud, and one law fits all 28: breath kPa = 8.4 - 5.8 x (lip force / the note's pp force), rms 0.7 kPa.
+  The lip sets the level (-1.4 to -1.8 dB per +0.1 of the share), the breath barely; from C3 up both move
+  the pitch ~46 c per 0.1 and ~48 c per kPa, so they must move together. The line's range is a median
+  10.4 dB (4.8-17.7; TinySOL 17.3): its soft end is a pp by level and bands, its loud end 4-8 dB dark of an
+  ff. **The lip's place is the third dial** (B-219): the pad 1.5-3 mm further back is 20-50 c sharper,
+  2-5 dB louder and as bright as an ff, and 8 of 14 low notes gain a louder in-tune note (the low half's
+  median 10.0 -> 13.9 dB); the further back the less steady (the octave competes). This is the oboe's lip
+  law's counterpart: there the opening pinched at constant breath, here force, breath and place together.
 - **A blind spot found 2026-12-11 (B-202):** every ff in the top's hunt (B-186 to B-194) was played at Grothe's
   artificial-mouth lip forces, 0.17-0.58 N on C2 / E2. Compare tops only at like embouchures and levels.
 - **Repeats:** the lip place came a sixth time in B-203, as the place of the lip's *damping* (the static lip not
@@ -319,6 +334,15 @@ Three to five guises over both reeds.
   - **B-161 ✔:** the one measured bassoon source above 1.4 kHz (Ishibashi & Idogawa 1985, an artificial mouth)
     is not darker than ours: E2's opening equal to 4 kHz, the pressure inside 4-6 dB darker at 1.4-2 kHz. So the
     missing edge is a human source unlike an artificial mouth's, or the path above 1.4 kHz.
+- **Added 2026-12-11 (B-216, B-217, B-220; the damped lip played closed loop, three draws):**
+  - **B-216 ✔ the closed chimneys of Petersen's six measured holes carry the played top.** B-214's loosened
+    tube shortened holes 6 and 7's 31 mm chimneys to 17-18 mm; put back alone they return 4-8 kHz from
+    -10.3 to -4.4 dB re TinySOL's ff (the tuned tube -3.4). The radii, the provisional holes, the bocal
+    and the reed seat cost nothing there. (B-155: the chimneys act at 2-4 kHz in sound power; here they
+    are the quarter-wave branches whose notch the fit moved up into 4-8 kHz.) The reed-seat lump is zero
+    on the deep reed with the pad (the channel and the blades' pumping exceed it): not a lever.
+  - **B-217 ✔ `lip-t2`**: refitted with those chimneys held, 17 of 20 in tune with the top kept.
+  - **B-220 ✔ the bell's length** (`lip-u1`, -30 mm): A#1 in tune, nothing else moved.
 - **Left untried:**
   - **Localized nonlinear losses at the bell** (vortex shedding, p = rho C_nl v|v|; B-149, OPEN A9), and A9's
     onset question at the holes (the shallow branch at pp). The holes' loss at ff is done (B-159).
@@ -360,6 +384,12 @@ Three to five guises over both reeds.
 | oboe | O-001-O-003 the designed oboe ★; O-019 / O-021 / O-040 / O-065 harmonicity; O-024 / O-025 Option 1 ★; O-148 the ff cell above mf ★; O-150 the half-hole ★ |
 | bassoon | B-001 / B-002 the key map and bore fitted to Petersen ★ (46 c rms; A2, A#2, D3, D#3, F3 stuck); B-011 G2's flat pitch and 4 Hz beat ~; B-139 the full range (A3-E4 a semitone or more flat on the lumped reed); B-143 the shell's ff up the range; **B-163 to B-165 the tuning on the shell with chimneys (B♭1-C#4 27 / 28 pass, D4-D5 open) ★ (a switch, awaiting the ear)**; B-166 the moving chimneys ★; B-167 the slurs (whole, glides a player's, clicks +9 dB) ○ |
 
+- **The tube refitted to the damped lip (2026-12-11; B-209, B-213, B-214, B-216, B-217, B-220):** the pitch
+  follows the tube's peak, so the maker's loop converges in a round. `lip-r1` (inside the replica's bounds)
+  12 of 20; `lip-s2` (the measured holes freed) 17 of 20 but dark at 4-8 kHz; **`lip-t2`** (the measured
+  chimneys held, `--hold-chimneys measured`) 17 of 20 with the top; **`lip-u1`** (+ the bell 30 mm shorter,
+  tier `bell`) A#1 too: on it 28 of 28 notes have an in-tune line over the dynamics (B-218). All design:
+  optimized, check scripts only, unheard. Stuck: A2's peak 24 c short (in tune only on firm lips).
 - **A tuning thread that touches the reed:** B1's stuck fingerings (A2, D3, D#3, F3) reappear as problem notes on
   every reed. Their second peak is 40-90 c flatter than Petersen's from A#2 up, which is blamed for the wall's
   octaves.

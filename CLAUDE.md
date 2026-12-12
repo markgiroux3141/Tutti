@@ -263,6 +263,20 @@ built there and imported; the instruments are maintained only here.
   Python rows (79 of 100 steady, all 79 Python's). Next (NEXT_STEPS "after the Rust port", the user's pick):
   the ear, the lip x breath map per note with draws (the dynamics in tune), the loosened tube's lost top,
   the lip's force at run time.
+  **The map (2026-12-11, B-216 to B-220, the user: "go ahead with 2 and 3"; the README's "The third
+  session", `scripts/woodwind/bassoon_lip_map.py`; three draws a point, unheard, nothing a default):** the
+  loosened tube's lost top was the measured holes' shortened chimneys, alone; refitted with them held
+  (`bassoon_lip_tune.py --hold-chimneys measured`: `lip-t2`, 17 of 20 at one embouchure a note, 4-8 kHz back)
+  and the bell 30 mm shorter for A#1 (`--tier bell`, `bassoon_tuned`'s optional `bell_dl_m`: **`lip-u1`, the
+  tube to go on with**). On it every note B♭1-C#4 has an in-tune line from soft to loud over lip force and
+  breath: a median 10.4 dB (4.8-17.7; TinySOL 17.3), one law for all notes (breath kPa = 8.4 - 5.8 x the
+  lip's share of the note's pp force; the lip sets the level, from C3 up lip and breath both move the pitch
+  ~46 c per 0.1 / ~48 c per kPa). The soft end is a pp; the loud end is 7 dB short and 4-8 dB dark of an ff.
+  The lip's place is the third dial (a pilot on A#1-B2): the pad 1.5-3 mm further back is louder, in tune and
+  as bright as an ff on 8 of 14 notes, but less steady. The describer's "in-between" is not a bassoon fault
+  (TinySOL's h1 is 14-23 dB under h2 on F#3-A3). Listening: lip_follow/listen_line/ awaits the ear. Next
+  (NEXT_STEPS "after the map"): the ear, the place as a dial on every note, the lip at run time; short lines
+  on B1, D2, G3, G#3, A2.
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch; `bassoon-passive` and `bassoon-tuning` on 2026-12-10).
   The full range Bb1-D5 is built (A3 up flat).

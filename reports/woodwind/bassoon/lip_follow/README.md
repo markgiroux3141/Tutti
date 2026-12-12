@@ -6,7 +6,7 @@ touching it and damping it throughout it's entire motion. There might even be so
 dynamics to do with the inertia of the lips and the interplay of that and the intertia of the reed."
 
 The record is [docs/woodwind/double_reed/LEDGER.md](../../../../docs/woodwind/double_reed/LEDGER.md),
-rows B-195 to B-204. The tool is
+rows B-195 to B-220 (the first session's B-195 to B-204 first; later sessions below). The tool is
 [scripts/woodwind/bassoon_lip_follow.py](../../../../scripts/woodwind/bassoon_lip_follow.py) (a
 wrapper; the deep reed's engine is untouched). Nothing here is a default.
 
@@ -224,8 +224,116 @@ Not ported: the lip as a body, the film, the wall shunt (refused), the soft-seal
 (Python). Not built: the lip's force as a run-time input (a force is a reed build), so still no
 crescendo inside a note, slur or phrase.
 
+## The third session (2026-12-11, B-216 to B-220): the top back, the map with draws, the dynamics in tune
+
+The user: "commit and go ahead with 2 and 3" (the map of lip x breath per note with draws; the
+loosened tube's lost top). The tool is
+[scripts/woodwind/bassoon_lip_map.py](../../../../scripts/woodwind/bassoon_lip_map.py); every point
+counted below is three tongued draws in Rust. In the model, unheard, nothing a default.
+
+### What cost the top (B-216), and the tubes that keep it (B-217, B-220)
+
+`lip-s2` with one group of its changes put back to `lip-r1`'s (`tubes/lip-h1..h8.json`), five notes
+(D3, G2, C3, F2, A#2) at one embouchure each, the mean of ours minus TinySOL's ff:
+
+| tube | 1-1.4 k | 1.4-2 k | 2-4 k | 4-8 k | 8-16 k |
+|---|---|---|---|---|---|
+| tuned (main's bounds) | -6.8 | -6.5 | -7.5 | **-3.4** | -9.1 |
+| `lip-r1` | -7.5 | -7.9 | -7.0 | **-4.4** | -9.6 |
+| `lip-s2` (the measured holes freed) | -8.8 | -10.2 | -5.1 | **-10.3** | -1.5 |
+| `lip-s2`, the measured holes' chimneys put back (h7) | | | | **-4.4** | |
+| `lip-t2` (refitted, those chimneys held) | -9.2 | -11.6 | -6.5 | **-3.7** | -1.1 |
+
+Only the measured holes' chimneys matter: the fit had shortened holes 6 and 7's 31 mm closed chimneys
+to 17-18 mm. Putting back the radii, the provisional holes, the bocal or the reed seat alone leaves
+4-8 kHz at -9.4..-12.6 dB. The reed-seat volume is not a lever at all on this reed (its lump is zero:
+the channel and the blades' pumping exceed it).
+
+- **`lip-t2`** (`bassoon_lip_tune.py loop --start lip-r1 ... --hold-chimneys measured`, 38 parameters):
+  17 of 20 notes within 15 c at B-213's fixed embouchures (rms 10.0 c), 4-8 kHz back. Out: A#1 -30 c,
+  A2 -24 c, E2 (the octave at that embouchure).
+- **`lip-u1`** = `lip-t2` with the bell 29.9 mm shorter (a new one-parameter tier, `--tier bell`;
+  `bassoon_tuned`'s optional `bell_dl_m`): A#1's peak -27 -> -3 c, played -6..+8 c; nothing else moves.
+
+Both are design: optimized, not replicas.
+
+### The map (B-218)
+
+28 notes x the lip force at 0.4-1.4 of the note's pp force x the breath in 0.5 kPa steps, then every
+sounding point twice more, then the points where the pitch crosses zero: 5,190 runs, 2,474 points
+(`map/lip-t2.json`). Of 1,198 points drawn three times 1,133 are a whole note at one pitch every
+time, 22 land on more than one pitch, 43 are whole in some draws only.
+
+- The lip sets the level (-1.4 to -1.8 dB per +0.1 of the pp force), the breath barely.
+- The pitch: below C3 +11 c per +0.1 of lip force, +9 c per kPa; from C3 up +46 c and +48 c.
+- A point is **on the line** if its three draws are whole notes at one pitch within 15 c, with no
+  fault word and none decaying. **Every note has a line** (392 points, a median 13.5 a note).
+
+The line's range, dB (the widest stretch with no step over 6 dB; TinySOL's pp to ff is 17.3):
+
+| | | | | | | | |
+|---|---|---|---|---|---|---|---|
+| A#1 9.3 | B1 4.8 | C2 10.5 | C#2 10.7 | D2 5.7 | D#2 9.5 | E2 14.4 | F2 9.5 |
+| F#2 10.5 | G2 14.8 | G#2 9.4 | A2 9.0 | A#2 15.0 | B2 11.0 | C3 11.4 | C#3 13.2 |
+| D3 15.0 | D#3 12.2 | E3 13.3 | F3 9.9 | F#3 10.4 | G3 7.9 | G#3 7.5 | A3 8.7 |
+| A#3 17.7 | B3 9.5 | C4 9.5 | C#4 13.7 | | | | |
+
+**A median 10.4 dB; 22 notes 9 dB or more, 9 notes 12 dB or more.**
+
+- **The law** (392 points, all notes): breath kPa = 8.39 - 5.77 x (lip force / the note's pp force),
+  rms 0.72 kPa; level re the note's loudest = 7.03 - 14.21 x the same share, rms 2.1 dB. Soft is a
+  firm lip (x 1.0-1.3) at 1.5-2.5 kPa, loud a loose one (x 0.4-0.6) at 4.5-7 kPa.
+- **The soft end is a pp**: minus TinySOL's pp at 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz a median -4.2 / -2.6 /
+  +1.5 / +5.2 dB. **The loud end is not an ff**: minus TinySOL's ff -3.9 / -8.4 / -7.3 / -7.1 dB, and
+  the line is about 7 dB short.
+- Short lines: B1 (one diagonal, 4 points), D2 (firm-lip points 11-32 c sharp), G3, G#3, A2 (in tune
+  only on firm lips: its peak is 24 c short).
+- The describer's "in-between" (h1 10 dB under h2) is not a fault on a bassoon: TinySOL's F#3-A3 have
+  h1 14-23 dB under h2. The line's test uses the fault words only.
+
+### The lip's place, the loud end's dial (B-219, a pilot)
+
+The pad's front edge 4.5 and 6 mm behind the tip (3 mm is the standard), on A#1-B2, the lip at 0.4-0.6
+of the pp force, 4-7 kPa, three draws: 20-50 c sharper and 2-5 dB louder at the same lip and breath.
+The standard pad's loud points sit 8-15 c flat, so these land in tune.
+
+| note | range, standard -> with the place | the loud note minus TinySOL's ff, 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz |
+|---|---|---|
+| A#1 (`lip-u1`) | 9.3 -> 11.5 | -0.8 / -2.0 / +1.9 / -4.1 |
+| C2 | 10.5 -> 12.8 | +5.1 / +2.3 / -1.2 / +10.3 |
+| C#2 | 10.7 -> 15.9 | +7.7 / -6.9 / -1.1 / +10.5 |
+| D2 | 5.7 -> 8.2 | +2.5 / +6.4 / -1.9 / +11.0 |
+| D#2 | 9.5 -> 13.5 | -1.5 / +7.0 / +9.6 / +7.2 |
+| F2 | 9.5 -> 11.7 | -5.4 / +5.6 / +6.1 / +6.2 |
+| F#2 | 10.5 -> 14.7 | +4.1 / +1.0 / +5.6 / +3.0 |
+| G#2 | 9.4 -> 17.9 | -1.6 / +1.1 / -1.0 / -2.8 |
+
+The low half's median 10.0 -> 13.9 dB. No gain on B1, E2, G2, A2, A#2, B2. **It is less steady**: of
+the points drawn three times at 4.5 mm 68 of 95 are one whole note every time, at 6 mm 35 of 65
+(standard: 1,133 of 1,198). Several loud notes overshoot at 4-8 kHz: the place wants to be a
+continuous dial, not two values.
+
+### Listening (`listen_line/<note>/`, on `lip-u1`, 2.5 s replays, -20 LUFS)
+
+`1_TinySOL_pp`, `2_ours_soft`, `3_ours_medium`, `4_ours_loud`, `5_TinySOL_ff`,
+`6_ours_soft_to_loud_true_levels` (2, 3, 4 in a row at their played levels), and on the eight notes
+above `7_ours_loud_lip_further_back`. `README.txt` lists each clip's point and screen. All 92 points
+are whole notes at 2.5 s; outside 15 c there: A#1 loud -22, G2 loud -16, A#2 loud -16, G#3 medium +17.
+A fault word in the screen: F#2 soft (a squeak flickers), G#2 medium (a 0.15 s squeak at the start),
+A2 soft (a 0.17 s warble). Unheard.
+
+### Not shown
+
+The ear; a crescendo inside a note, a slur or a phrase (the lip's force is still a reed build); the
+place on the upper half or as a dial; why the further-back pad is less steady; D4 up; notes longer
+than 2.5 s. Very quiet steady states exist past a level gap (A3 at -52.6 dB): not counted.
+
 ## Files
 
+- third session (B-216 to B-220): `map/<tube>.json` (every draw's numbers, no clips), `map/line_*.json`
+  (the lines; `line_lip-u1.json` is the final one), `map/plan*.json` (the planned points),
+  `map/picks_listen_line.json`, `tubes/lip-h1..h8.json` (B-216's test tubes), `tubes/lip-t1.json`,
+  `lip-t2.json`, `lip-u1.json`, `loop_t.json`, `loop_u.json`, `listen_line/`, `logs/s5_*.log`.
 - the Rust loop (B-215): `agree.json` (the sample's rows, Python's state and each Rust draw's),
   `steady.json` (points drawn several times, keys `<note>[@<tube>]:<variant>@<breath Pa>`).
 - second session: `tubes/lip-*.json` (the refitted tubes: spec, embouchures, fit), `tubes/loop_*.json`,

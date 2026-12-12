@@ -4767,6 +4767,93 @@ marked *(proposed)* are the reader's, not the record's.
 - invalidated later?: no
 - links: `crates/tutti-woodwind/src/shell.rs`; `crates/tutti-py/src/lib.rs` (`shell_reed_run`, `bassoon_shell_run`); `tutti/woodwind/depth/shell_rust.py`; `tests/woodwind/test_shell_rust.py`; `scripts/woodwind/bassoon_lip_follow.py` (`--engine`, `agree`, `steady`, `NUDGE`); `reports/woodwind/bassoon/lip_follow/agree.json`, `steady.json`; B-205 (the wrapper's first speed-up); B-157 (the deep reed not reproducible run to run: ARPACK's start, another cause, fixed then); B-213, B-214
 
+### B-216 Which of the loosened tube's changes cost its top: the measured holes' shortened chimneys, alone (each change put back in turn, three draws a point)
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: B-214's open question. `lip-s2` (Petersen's measured holes freed) plays 6-10 dB darker at 4-8 kHz than `lip-r1` (in bounds) at the same embouchures; one of what the loosened fit moved (the reed seat's volume, the bocal, the measured holes' radii, their chimneys, hole 16 at its bounds) is the cause. The user (2026-12-11): "commit and go ahead with 2 and 3".
+- family: the tube; closed chimneys (FAMILIES: the passive path); lip damping (FAMILIES 1)
+- depth: shell reed (substeps 2) with the pad, the Rust loop (B-215), played closed loop, tongued, 1.5 s, radiated abeam; three draws a point (the breath x (1 + k e-13)), every point but one the same note in all three
+- method: `scripts/woodwind/bassoon_lip_map.py hybrid` writes eight test tubes `tubes/lip-h1..h8.json`: `lip-s2` with one group of its changes put back to `lip-r1`'s. `run --tubes ... --emb lip-s2 --notes D3 G2 C3 F2 A#2 --draws 3` plays B-213's fixed embouchures (`pad3-11_c1.4e5` at Fx0.75-0.8, 3-4 kPa) on each; `tone` prints the bands minus TinySOL's ff. 165 runs, ~6 min. The measure is B-214's (the sustain's partials per band re < 500 Hz).
+- result (the mean of the five notes, ours minus TinySOL's ff, 1-1.4 / 1.4-2 / 2-4 / 4-8 / 8-16 kHz):
+  - the tuned tube -6.8 / -6.5 / -7.5 / **-3.4** / -9.1; `lip-r1` -7.5 / -7.9 / -7.0 / **-4.4** / -9.6; `lip-s2` -8.8 / -10.2 / -5.1 / **-10.3** / -1.5.
+  - **The measured holes' chimneys back at Table II's lengths (`lip-h7`): -8.5 / -10.9 / -6.2 / -4.4 / -1.8: the whole 4-8 kHz loss comes back** (per note, `lip-s2` -> `lip-h7`: D3 -11.8 -> -3.2, G2 -11.3 -> -5.7, C3 -12.3 -> -8.3, F2 -11.0 -> -4.7, A#2 -4.9 -> +0.1). The measured holes back whole (`lip-h3`): -4.4; every chimney back to `lip-r1`'s (`lip-h4`): -5.0.
+  - Not the cause (4-8 kHz): the measured holes' radii back (`lip-h8`) -9.6; every radius (`lip-h5`) -9.4; the bocal (`lip-h2`) -9.8; hole 16 alone (`lip-h6`) -12.6; the reed seat's volume (`lip-h1`) is `lip-s2` to every printed digit (the lump is zero at both volumes: the channel and the blades' pumping already exceed them, so Veq is not a lever of the played instrument here).
+  - 2-4 kHz moves the other way: `lip-s2` is 2 dB over `lip-r1`, and `lip-h7` gives 1 dB of it back.
+  - The pitch moves with every change (`lip-h7`: D3 -8, G2 -8, C3 -9, F2 -12, A#2 -31 c): a hybrid is a test tube, not an instrument.
+- verdict: verified, in the model (three draws a point), unheard. **`lip-s2`'s darker top is the closed-chimney notch moved into the band.** The fit shortened holes 6 and 7's measured 31 mm chimneys to 17-18 mm (x 0.60, x 0.55; hole 16's 24.7 mm x 0.5); a closed chimney is a side branch with its quarter wave near c / 4 (t + ~0.8 b): ~2.5-3.3 kHz at Table II's lengths, ~4-5.7 kHz shortened (an estimate, not computed on the tube). The provisional hole 8's chimney is as short on `lip-r1` as on `lip-s2` and costs nothing there.
+- why: the long wing-joint chimneys are the bassoon's own filter (B-162: the user chose the chimneys by ear); moving them moves the filter.
+- retry only if: n/a. Next: the refit with those chimneys held (B-217).
+- invalidated later?: no
+- links: [scripts/woodwind/bassoon_lip_map.py](../../../scripts/woodwind/bassoon_lip_map.py) (`hybrid`, `run`, `tone`); `reports/woodwind/bassoon/lip_follow/tubes/lip-h1.json` to `lip-h8.json`; `reports/woodwind/bassoon/lip_follow/map/<tube>.json`; B-162; B-214; B-215
+
+### B-217 The tube refitted with the measured chimneys held (`lip-t2`): `lip-s2`'s tuning with the tuned tube's top
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: the measured holes' radii, the provisional holes, the bocal and the reed seat tune the damped lip as well as B-214's fit did without touching the measured chimneys (B-216), so the top stays.
+- family: the tube; lip damping (FAMILIES 1); embouchure (FAMILIES 9)
+- depth: shell reed (substeps 2) with the pad, the Rust loop, played closed loop, tongued, 1.5 s; one run a note a round in the loop, then three draws on five notes
+- method: `bassoon_lip_tune.py loop --start lip-r1 --emb-from tuned --name t --rounds 2 --all-holes --hole-x 1.5 --bocal -45 15 --hold-chimneys measured` (B-214's command with the new `--hold-chimneys`: 38 parameters in place of 44; B-213's embouchures). A fit 11-13 min, a replay of 20 notes ~1 min in Rust. Then B-216's five notes on `lip-t2`, three draws. **design: optimized, not a replica**: Petersen's Table II holes keep their chimneys; their radii move (hole 6 x 0.80, 7 x 1.22, 12 x 0.94, 15 x 0.82, 24 x 0.74, hole 16 x 2.40 at its bound), the bocal -18.5 mm, the provisional hole 17's radius x 1.87.
+- result:
+  - The fit: the peaks' rms miss 9.1 c (round 1) and 9.8 c (round 2) (`lip-s2`: 8.9 c), short on A#1 (-30 c) and A2 (-24 c) as before; Petersen's measured peaks 39.6 c rms (`lip-s2` 35 c, the replica 46 c).
+  - **Played at B-213's fixed embouchures: 16 of 20 within 15 c after round 1, 17 of 20 after round 2, rms 10.0 c** (`lip-s2`: 17 of 20, 7.4 c): B1 -3, C2 +0, C#2 -5, D2 +3, D#2 -1, F2 -10, F#2 -2, G2 -4, G#2 -5, A#2 -4, B2 +7, C3 +8, C#3 -2, D3 +3, D#3 +5, E3 -7, F3 +1 c. Out: A#1 -30 c (the bore's length), A2 -24 c (a 0.43 s squeak first), E2 (the octave at this embouchure, as on `lip-s2`). F3's screen reads "in-between".
+  - **The top is back**: the five notes' mean, ours minus TinySOL's ff, 1-1.4 / 1.4-2 / 2-4 / 4-8 / 8-16 kHz: -9.2 / -11.6 / -6.5 / **-3.7** / -1.1 (`lip-s2` -10.3 at 4-8 kHz, the tuned tube -3.4); per note at 4-8 kHz D3 -1.3, G2 -4.7, C3 -7.7, F2 -5.2, A#2 +0.4. The mids at these medium embouchures are `lip-s2`'s, 2-4 dB under the tuned tube's and `lip-r1`'s (C3's medium note is the low one on every tube: -15..-19 / -20..-30).
+- verdict: verified in part, in the model, unheard. **`lip-t2` is the tube to go on with: `lip-s2`'s tuning (17 of 20 at one embouchure a note) and the tuned tube's 4-8 kHz.** B-214's trade (in tune or bright) was the fit's choice of lever, not the tube's limit.
+- why: B-216: only the measured chimneys carried the top; the radii carry the pitch about as well.
+- retry only if: n/a. Next: the lip x breath map on `lip-t2` (B-218); A#1 still needs the bore's length; the mids at medium are open (the ear first).
+- invalidated later?: no
+- links: `reports/woodwind/bassoon/lip_follow/tubes/lip-t1.json`, `lip-t2.json`, `loop_t.json`; `reports/woodwind/bassoon/lip_follow/logs/s5_refit_t.log`; [scripts/woodwind/bassoon_lip_tune.py](../../../scripts/woodwind/bassoon_lip_tune.py) (`--hold-chimneys`); B-213; B-214; B-216
+
+### B-218 The lip x breath map with draws on `lip-t2`: every note has an in-tune line from soft to loud, a median 10.4 dB of it (TinySOL 17.3); one law for the lip and the breath
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: per note there is a line in (lip force, breath) on which the pitch stays within 15 c from the softest steady note to the loudest, the lip loosening as the breath rises; its length in dB is the honest dynamic range and its shape an embouchure law (the oboe's lip law, for the bassoon).
+- family: embouchure (FAMILIES 9); lip damping (FAMILIES 1)
+- depth: shell reed (substeps 2) with the pad `pad3-11_c1.4e5`, the Rust loop, played closed loop on `lip-t2` (A#1 on `lip-u1`, B-220), tongued, 1.5 s; **every point counted is three draws** (B-215)
+- method: [scripts/woodwind/bassoon_lip_map.py](../../../scripts/woodwind/bassoon_lip_map.py) (new; rows hold numbers only). `run --tube lip-t2 --band --draws 1`: 28 notes x the lip force at 0.4-1.2 of the note's pp force x the breath in 0.5 kPa steps inside a band per force (`BAND`, design: optimized from a five-note pilot on `lip-s2`: firmer lips at less breath), 1,873 points (39 min); `run --whole-only --draws 3` on every sounding point (2,016 runs, 54 min); then `line --plan` four times: the points where the pitch crosses zero, by a secant along the lip at a fixed breath (91 points, new reed builds) and along the breath at a fixed lip (58 + 15 points, no builds), each run three times; firm rows (x 1.3, x 1.4) on A#1-A2. 5,190 runs, 2,474 points. A point is on the line if all three draws are whole notes at one pitch (3 c), within 15 c, with none of the screen's fault words (squeak, warble, octave, twelfth, double, off-pitch) and none decaying; the range is the widest stretch of the line with no level step over 6 dB (`GAP_DB`, design: so a far, very quiet state isn't counted).
+- result:
+  - **Draws.** Of 1,198 standard-pad points drawn three times 1,155 are a whole note in all three, 1,133 of them at one pitch; 22 land on more than one pitch, 43 are whole in some draws only (5 % unsteady, against one stored point in five in B-215's sample: the map's band avoids the edges).
+  - **The map's shape.** The level is set by the lip, barely by the breath: -1.4 dB (A#1-B2) and -1.8 dB (C3-C#4) per +0.1 of lip force at a fixed breath. The pitch: below C3 +11 c per +0.1 of lip force and +9 c per kPa; from C3 up +46 c per +0.1 and +48 c per kPa (medians; quartiles +35..+63 and +32..+73). Firmer than the band: silence or the octave; over it the reed blown shut (C3 up) or the octave (the lowest notes).
+  - **The line: 28 of 28 notes have one, 392 points (a median 13.5 a note). Its range: a median 10.4 dB, 4.8 to 17.7 (TinySOL's pp to ff 17.3); 22 notes 9 dB or more, 9 notes 12 dB or more; A#1-B2 a median 10.0, C3-C#4 10.9.** Per note, dB: A#1 9.3 (on `lip-u1`), B1 4.8, C2 10.5, C#2 10.7, D2 5.7, D#2 9.5, E2 14.4, F2 9.5, F#2 10.5, G2 14.8, G#2 9.4, A2 9.0, A#2 15.0, B2 11.0, C3 11.4, C#3 13.2, D3 15.0, D#3 12.2, E3 13.3, F3 9.9, F#3 10.4, G3 7.9, G#3 7.5, A3 8.7, A#3 17.7, B3 9.5, C4 9.5, C#4 13.7.
+  - **The law** over the lines' 392 points: breath kPa = 8.39 - 5.77 x (lip force / the note's pp force), rms 0.72 kPa; level re the note's loudest = 7.03 - 14.21 x the same share, rms 2.1 dB. One line for all 28 notes (an octave term adds 0.08 kPa an octave: nothing). The share runs from ~1.0-1.3 at 1.5-2.5 kPa (soft) to 0.4-0.6 at 4.5-7 kPa (loud).
+  - **The ends' tone** (medians over 28 notes, 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz): the soft end minus TinySOL's pp -4.2 / -2.6 / +1.5 / +5.2 (a pp by level and by bands; quartiles -9..+3, -5..+3, 0..+5, +1..+9); **the loud end minus TinySOL's ff -3.9 / -8.4 / -7.3 / -7.1: not an ff**, 4-8 dB dark from 1.4 kHz up.
+  - **The stragglers.** G#3, B3, C4, C#4 have lines (7.5-13.7 dB; they sat between B-208's grid points). C#2 (two pitches at B-215's pick) has a line of 10.7 dB, every point one pitch in three draws. B1's note lives on one diagonal (4 points, 4.8 dB); D2's firm-lip points are 11-32 c sharp (its soft end is short: 5.7 dB); A2 is in tune only on firm lips (its peak is 24 c short: 9.0 dB, all soft). Steady, in-tune, very quiet states exist past a gap (A3 at -52.6 dB, three draws alike): not counted.
+  - The screen's "in-between" word (h1 10 dB or more under h2, the oboe's mark) is not a fault here: TinySOL's bassoon has h1 - h2 at -14..-23 dB on F#3-A3 (F3 -7, E3's ff -10, C4's ff -14 dB); the line's test uses the fault words only.
+- verdict: verified in the model, unheard. **The dynamics in tune exist on every note as one embouchure law, lip and breath moving together; the honest range is ~10 dB, about 7 dB short of the players', and the missing part is the loud end (level and tone).**
+- why: the lip's force sets how far the blades swing before the pad and the closing stop them; the breath retunes (from C3 up strongly), so a crescendo in tune is a diagonal, and it ends where the reed is blown shut or the octave takes over.
+- retry only if: the pad (place, damping), the reed or the tube changes; more than three draws on the lines' ends; longer notes (the listening replays at 2.5 s moved four points past 15 c).
+- invalidated later?: no
+- links: `reports/woodwind/bassoon/lip_follow/map/lip-t2.json`, `lip-u1.json`, `line_lip-u1.json` (the lines), `plan1..4.json`; `reports/woodwind/bassoon/lip_follow/logs/s5_map_pilot.log`, `s5_map_t2_pass1..4.log`; `reports/woodwind/bassoon/lip_follow/listen_line/` (soft, medium, loud per note beside TinySOL's pp and ff; unheard); B-211; B-215; B-217; B-219; B-220
+
+### B-219 The lip's place as the loud end's dial (a pilot): the pad 1.5-3 mm further back plays 20-50 c sharper, 2-5 dB louder and as bright as an ff, less steadily
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: B-218's line stops 7 dB short at the loud end with a dark top. The pad further back (B-203: the top comes back as the pad moves back; B-212: place and damping are one tone dial) extends the line upward in tune.
+- family: embouchure (FAMILIES 9); lip damping (FAMILIES 1)
+- depth: as B-218; `lip-t2`, A#1-B2 (14 notes); A#1 and B1 again on `lip-u1`; three draws on every sounding point
+- method: `bassoon_lip_map.py run --pad pad4.5-12.5_c1.4e5` and `pad6-14_c1.4e5` (the 8 mm pad's front edge 4.5 and 6 mm behind the tip instead of 3; the damping unchanged; the static lip not moved) at 0.4 / 0.5 / 0.6 of the pp force x 4, 5, 6, 7 kPa (A#1, B1 on `lip-u1` also 0.7 / 0.8); `back` reads each pad's loudest point on the line (B-218's test) and the range from the standard pad's softest note to the loudest of any pad.
+- result:
+  - At the same lip force and breath the pad further back plays **20-50 c sharper and 2-5 dB louder**; the standard pad's loud points are mostly 8-15 c flat (the line's lower edge), so the further-back points land in tune.
+  - **8 of 14 low notes get a louder in-tune note**: range, dB, standard -> with the place: A#1 9.3 -> 11.5 (`lip-u1`), C2 10.5 -> 12.8, C#2 10.7 -> 15.9, D2 5.7 -> 8.2, D#2 9.5 -> 13.5, F2 9.5 -> 11.7, F#2 10.5 -> 14.7, G#2 9.4 -> 17.9. The 14 low notes' median 10.0 -> 13.9 dB; with the 14 upper notes unchanged (not run) all 28: a median 12.5 dB, 7.5 to 17.9.
+  - **The loud note's bands reach an ff's**: ours minus TinySOL's ff at 1-1.4 / 1.4-2 / 2-4 / 4-8 kHz, the standard pad's loudest -> the further-back one: G#2 -8.2 / -8.9 / -14.0 / -10.7 -> -1.6 / +1.1 / -1.0 / -2.8; F#2 -3.0 / -12.3 / -7.8 / -11.3 -> +4.1 / +1.0 / +5.6 / +3.0; A#1 (`lip-u1`) -3.7 / -7.9 / -8.8 / -14.4 -> -0.8 / -2.0 / +1.9 / -4.1. On C2, C#2, D2, D#2 the 4-8 kHz band goes over (+7..+11 dB): too far back for those notes.
+  - **Less steady**: of the points drawn three times, `pad4.5-12.5` 95: 68 whole at one pitch, 8 at more than one, 19 whole in some draws only; `pad6-14` 65: 35, 10, 20 (the standard pad: 1,198: 1,133, 22, 43). The octave competes.
+  - No gain: E2, G2, A2, A#2, B2 (no further-back point on the line); B1's further-back point on `lip-t2` (+3.9 dB) is not a whole note on `lip-u1` at 2.5 s.
+- verdict: partial, a pilot, unheard. **The lip's place is the third dial of the dynamic: it is how the loud end gets its level and its top in tune.** Two places only, the low half only, and the further back the less steady.
+- why: the pad near the tip damps the tip's fast motion (the top) and limits the swing; further back it holds less of the tip, so the blades swing wider and close harder (louder, brighter, sharper), nearer the bare reed, which plays the octave or higher on E2-C#3 (B-206).
+- retry only if: n/a; the next step is the place as a continuous dial on all 28 notes with the lip force and breath (a three-dial line), and whether its lost steadiness is the place itself or the grid's edge.
+- invalidated later?: no
+- links: `reports/woodwind/bassoon/lip_follow/map/lip-t2.json`, `lip-u1.json` (the `pad4.5-12.5` / `pad6-14` rows); `listen_line/<note>/7_ours_loud_lip_further_back.wav` (8 notes); B-203; B-212; B-218
+
+### B-220 A lever for the bore's length: the bell 30 mm shorter (`lip-u1`) brings A#1 into tune and moves nothing else
+- date: 2026-12-11   instrument: bassoon
+- hypothesis: A#1 is 23-30 c flat on every tube and lip because the fit has no lever on the length past the last hole (B-214, B-217); a bell length would fix A#1 alone.
+- family: tuning and design (FAMILIES 13); the tube (FAMILIES 11)
+- depth: the tube's peaks (the fit), then the shell reed with the pad played closed loop (Rust), 20 notes, and A#1 / B1's map with three draws
+- method: `tutti/woodwind/bassoon_tuned.py`: the spec's optional `bell_dl_m` stretches the bore past the last hole + 20 mm (`BELL_CLEAR_M`), the exit radius kept (absent: the body unchanged bit for bit; `tests/woodwind/test_bassoon_tuned.py::test_bell_moves_only_the_end`). `bassoon_tune.py`: tier `bell`, one parameter, bounds -80..+20 mm (design: optimized). `bassoon_lip_tune.py loop --start lip-t2 --emb-from tuned --name u --rounds 1 --tier bell` (23 evaluations, 76 s). Then B-218's map for A#1 and B1 on `lip-u1`. **design: optimized, not a replica** (the replica's bell is provisional: Petersen's anchors end before it).
+- result:
+  - **The bell -29.9 mm** (of 205 mm past the last hole): A#1's peak -27 -> -3 c, every other note's peak unchanged (the fit's rms miss 9.8 -> 7.2 c).
+  - Played: A#1 -6..+8 c at 0.7-1.2 of the pp force (-30 c on `lip-t2`), its line 19 points and 9.3 dB; B1 within 2 c of `lip-t2`'s. The 20-note replay at B-213's embouchures: 17 within 15 c, rms 7.5 c (`lip-t2` 10.0 c); A#1 at its old embouchure is -7 c but starts late (not a whole note at 1.5 s there; its line's points are).
+- verdict: verified in the model, unheard. **`lip-u1` (= `lip-t2` + the shorter bell) is the tube to go on with.**
+- why: only the lowest note's standing wave reaches the bell; every other note vents above it.
+- retry only if: a measured Heckel bell replaces the provisional one.
+- invalidated later?: no
+- links: `reports/woodwind/bassoon/lip_follow/tubes/lip-u1.json`, `loop_u.json`; `reports/woodwind/bassoon/lip_follow/logs/s5_refit_u_bell.log`, `s5_map_u1_Bb.log`; [tutti/woodwind/bassoon_tuned.py](../../../tutti/woodwind/bassoon_tuned.py); [scripts/woodwind/bassoon_tune.py](../../../scripts/woodwind/bassoon_tune.py); B-214; B-217
+
 ---
 
 

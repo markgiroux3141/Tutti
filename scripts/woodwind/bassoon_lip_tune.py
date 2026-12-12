@@ -43,7 +43,9 @@ LIKE = "pad3-11_c1.4e5_Fx"  # B-203's pad at a share of the note's pp lip force
 MAX_CENTS = 150.0  # a whole note further than this from its nominal is another state
 FX_CENTRE = 0.8  # the middle of the lip forces the grids ran (B-206, B-208)
 # the loosened fit (--all-holes, --hole-x, --bocal): design: optimized, past the replica's bounds
-LOOSE = {"all_holes": False, "hole_x": 1.0}
+# hold_ht: the chimneys held at their start ("measured": Petersen's Table II holes', whose
+# shortening cost lip-s2 its 4-8 kHz, B-216; "all": every hole's)
+LOOSE = {"all_holes": False, "hole_x": 1.0, "hold_ht": None}
 SOURCE = ("design: optimized (played pitch with the damped lip, bassoon_lip_follow.py's pad 3-11 "
           "mm behind the tip at Gazengel 2007's 1.4e5 Pa s/m, one embouchure a note; the maker's "
           "loop of scripts/woodwind/bassoon_tune.py on the tuned instrument's bocal, reed seat and "
@@ -206,12 +208,22 @@ def fit_step(tube: str, new: str, pulls: dict[str, float], emb: dict, tier: str)
         w = float(np.log(LOOSE["hole_x"]))
         params = [replace(q, lo=q.lo - w, hi=q.hi + w) if q.name[:2] in ("hb", "ht") else q
                   for q in params]  # fmt: skip
+    if LOOSE["hold_ht"]:
+
+        def held(q) -> bool:
+            if not q.name.startswith("ht:"):
+                return False
+            src = bt.bn.HOLES[int(q.name[3:])].source
+            return LOOSE["hold_ht"] == "all" or src.startswith("Petersen 2021 Table II")
+
+        params = [q for q in params if not held(q)]
     fit = bt.fit_tube(targets, pumps, params, spec0)
     print(f"\n{new} ({tier}, {len(params)} parameters): the peaks' rms miss "
           f"{fit['play_rms_c']:.1f} c, Petersen {fit['petersen_rms_c']:.1f} c, "
           f"{fit['nfev']} evaluations, {fit['elapsed_s']:.0f} s; bocal "
           f"{fit['spec'].get('bocal_dl_m', 0) * 1e3:+.1f} mm, Veq "
-          f"{fit['spec'].get('veq_m3', float('nan')) * 1e6:.2f} cm3", flush=True)  # fmt: skip
+          f"{fit['spec'].get('veq_m3', float('nan')) * 1e6:.2f} cm3, bell "
+          f"{fit['spec'].get('bell_dl_m', 0) * 1e3:+.1f} mm", flush=True)  # fmt: skip
     worst = sorted(fit["play_resid_c"].items(), key=lambda kv: -abs(kv[1]))[:6]
     print("  the peaks furthest from their targets: "
           + ", ".join(f"{n} {c:+.0f} c" for n, c in worst), flush=True)  # fmt: skip
@@ -266,7 +278,8 @@ def main() -> None:
     ap.add_argument("--start", default="tuned", help="loop: the tube it starts from")
     ap.add_argument("--name", default="r", help="loop: round k is tubes/lip-<name><k>.json")
     ap.add_argument("--rounds", type=int, default=3)
-    ap.add_argument("--tier", default="holes", choices=["global", "holes"])
+    ap.add_argument("--tier", default="holes", choices=["global", "holes", "bell"],
+                    help="bell: only the bore's length past the last hole")  # fmt: skip
     ap.add_argument("--notes", nargs="+", default=LOW)
     ap.add_argument("--emb-from", default=None,
                     help="report / replay: the tube whose grid chose the embouchures (default: "
@@ -278,8 +291,10 @@ def main() -> None:
                     help="fit / loop: the holes' bounds wider by this factor")  # fmt: skip
     ap.add_argument("--bocal", type=float, nargs=2, default=None, metavar=("LO_MM", "HI_MM"),
                     help="fit / loop: the bocal's change allowed (default -15 15)")  # fmt: skip
+    ap.add_argument("--hold-chimneys", choices=["measured", "all"], default=None,
+                    help="fit / loop: chimneys the fit may not move")  # fmt: skip
     a = ap.parse_args()
-    LOOSE.update(all_holes=a.all_holes, hole_x=a.hole_x)
+    LOOSE.update(all_holes=a.all_holes, hole_x=a.hole_x, hold_ht=a.hold_chimneys)
     if a.bocal:
         bt.BOCAL_DL_MM = tuple(a.bocal)
     if a.cmd in ("loop", "fit"):

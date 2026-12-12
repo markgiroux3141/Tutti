@@ -40,6 +40,20 @@ def test_bocal_moves_the_bore_and_holes():
             assert h1.x_m == pytest.approx(h0.x_m * (bt.BOCAL_END_M - 0.01) / bt.BOCAL_END_M)
 
 
+def test_bell_moves_only_the_end():
+    base = main_bassoon()
+    b = bt.body_from_spec({"bell_dl_m": -0.03})
+    assert b.length_m == pytest.approx(base.length_m - 0.03)
+    assert b.profile_x_m[-1] == pytest.approx(b.length_m)
+    assert b.profile_r_m == base.profile_r_m
+    assert [h.x_m for h in b.holes] == [h.x_m for h in base.holes]
+    # the bore up to the last hole stays where it was
+    x_last = max(h.x_m for h in base.holes)
+    for x0, x1 in zip(base.profile_x_m, b.profile_x_m, strict=True):
+        if x0 <= x_last:
+            assert x1 == x0
+
+
 def test_covers_and_fingerings():
     fr = bt.fractions("G4", {"covers": {"G4": {"L1": 0.3}}})
     ref = bn.hole_fractions("G4")

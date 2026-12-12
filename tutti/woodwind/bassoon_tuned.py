@@ -19,6 +19,8 @@ reference.
 - ``fingerings``: {note: chart string} in place of bassoon.fingering(note) (WFG's alternates).
 - ``covers``: {note: {finger: cover}}: a half-holed finger's cover in place of WFG's word.
 - ``whisper``: [x mm, radius m, chimney m] for the whisper pip (hole 0) moved / resized.
+- ``bell_dl_m``: the bore past the last hole longer by this (the bell's end moved, its exit radius
+  kept): the low B flat's own length, which no hole reaches (design: optimized; LEDGER B-219).
 """
 
 from __future__ import annotations
@@ -35,6 +37,7 @@ from tutti.woodwind import bassoon as bn
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config/woodwind/bassoon_tuned.json"
 BOCAL_END_M = 0.328  # bassoon.PROFILE_X_M's bocal (Grothe's straight bocal, 328 mm)
+BELL_CLEAR_M = 0.02  # ``bell_dl_m`` moves the bore from this far past the last hole on
 
 
 @dataclass
@@ -66,6 +69,12 @@ def body_from_spec(spec: dict | None) -> TunedBody:
         px = [mv(x) for x in px]
         holes = [replace(h, x_m=mv(h.x_m)) for h in holes]
         length += dl
+    bell = float(spec.get("bell_dl_m", 0.0))
+    if bell:
+        x0 = max(h.x_m for h in holes) + BELL_CLEAR_M
+        k = (length + bell - x0) / (length - x0)
+        px = [x if x <= x0 else x0 + (x - x0) * k for x in px]
+        length += bell
     return TunedBody(profile_x_m=tuple(px), profile_r_m=tuple(pr), length_m=length,
                      holes=tuple(holes), veq_m3=spec.get("veq_m3"))  # fmt: skip
 

@@ -13,7 +13,37 @@ was numerical (B-169), fixed by the reed's substeps**; on the fixed reed the tun
 close (B-170). Every deep-reed result before B-169 carries the crackle; the pp re-checked on the substepped reed is
 unchanged (B-171: pp re ff -6.5 dB, the onset inverse), so the pp's open items stand as written.
 
+## 2026-12-11, after the map (B-216 to B-220): the loud end, then the lip at run time
+
+The user's "go ahead with 2 and 3" of the list below is done; the state is in [OPEN](OPEN.md) A12 ("After
+the third session") and
+[reports/woodwind/bassoon/lip_follow/README.md](../../../reports/woodwind/bassoon/lip_follow/README.md)
+("The third session"). In one line: **on a tube that keeps the top (`lip-u1`) every note B♭1-C#4 has an
+in-tune line from a pp to a loud note under one law for the lip and the breath, a median 10.4 dB of it
+(TinySOL 17.3), every point three draws; the missing 7 dB and the ff's brightness are at the loud end, and
+the lip placed further back supplies both on the notes tried. In the model, unheard, no default changed.**
+
+A recommendation (the user picks):
+
+1. **The ear on `lip_follow/listen_line/`** (README.txt lists each clip): per note 1 TinySOL pp, 2 ours
+   soft, 3 medium, 4 loud, 5 TinySOL ff, 6 ours soft-medium-loud in a row at their played levels, and on
+   A#1, C2, C#2, D2, D#2, F2, F#2, G#2 7 the loud note with the lip further back. The questions: is each a
+   bassoon; is 6 a crescendo; is 7 the ff that 4 isn't.
+2. **The loud end: the lip's place as a dial on every note** (OPEN A12 item 2). Per note the place at
+   3 / 3.75 / 4.5 / 5.25 / 6 mm x ~4 lip forces x ~4 breaths x 3 draws: 28 notes ~6,700 runs with ~560
+   reed builds, about 3-4 h at the map's measured rate (5,190 runs in ~2.5 h). Read off: the three-dial
+   line per note, its range against 17.3 dB, the loud end's bands against TinySOL's ff, the share of
+   steady points per place. If the place loses its steadiness everywhere, the damping per dynamic (B-212)
+   and then the reed (scraping) are next, in the user's order.
+3. **The lip at run time** (step 4 below, unchanged, now with two inputs: the force and the place). It
+   turns the 392 tongued points into crescendos, slurs and phrases, and is the gate to the pad in the
+   reed itself and `main_bassoon`.
+4. **The short notes** (B1, D2, G3, G#3, A2) on the same map once the place is a dial; A2 wants its own
+   peak moved (a refit weighted on it); then D4 up.
+
 ## 2026-12-11, after the Rust port (B-215): where to go for the notes and the dynamics
+
+**Steps 2 and 3 below were run the same day (B-216 to B-220): see the section above.**
 
 **Done:** the deep reed's loop with the pad and the tube in Rust (`bassoon_lip_follow.py --engine rust`, the
 default; the Python loop is the reference). The same notes ~15 x faster: a 1.5 s point costs 1.3-1.8 s in
