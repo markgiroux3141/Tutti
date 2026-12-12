@@ -335,7 +335,8 @@ built there and imported; the instruments are maintained only here.
   0.1). Open: our ordinary vibrato twice his swing; battuto sounds gentle at any force (parked
   until Holst's Mars).
 - **Planned, nothing built:** the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md),
-  the English horn (docs/woodwind/ENGLISH_HORN_PLAN.md), the orchestration suite,
+  the English horn (docs/woodwind/ENGLISH_HORN_PLAN.md), the violin's directivity (a direction per
+  body mode, docs/strings/VIOLIN_DIRECTIVITY_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
 
 ## Commands

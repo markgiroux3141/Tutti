@@ -57,6 +57,9 @@ are Fable's answers.
   [soft playing](strings/VIOLIN_SOFT_HANDOFF.md)).
 - [VIOLIN_BODY_SPREAD_PLAN.md](strings/VIOLIN_BODY_SPREAD_PLAN.md): violin bodies drawn from a
   seed around the measured Stoppani, judged by ear (BS0-BS5, nothing built).
+- [VIOLIN_DIRECTIVITY_PLAN.md](strings/VIOLIN_DIRECTIVITY_PLAN.md): the violin heard from every
+  side: a direction per body mode, four channels from one take, checked against Weinreich and
+  Bissinger (DM0-DM6, nothing built).
 - [STRING_SECTION_PLAN.md](strings/STRING_SECTION_PLAN.md): violins in ensemble, several parts
   and sections (first takes rendered, awaiting the ear).
 - [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass.
