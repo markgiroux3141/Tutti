@@ -174,8 +174,14 @@ def save(result: dict) -> None:
     CONFIG.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
-def main_bassoon() -> bn.Body:
-    """The fitted body (config/woodwind/bassoon.json), or the provisional one if no fit is saved."""
+def main_bassoon(tuned: bool = False) -> bn.Body:
+    """The fitted body (config/woodwind/bassoon.json), or the provisional one if no fit is saved.
+    ``tuned``: the tuned variant instead (bassoon_tuned: config/woodwind/bassoon_tuned.json, fitted
+    to played pitch on the deep reed; a switch, off by default: the replica stays the reference)."""
+    if tuned:
+        from tutti.woodwind import bassoon_tuned
+
+        return bassoon_tuned.tuned_body()
     if not CONFIG.exists():
         return bn.Body()
     return body_from(np.asarray(json.loads(CONFIG.read_text(encoding="utf-8"))["p"]))

@@ -21,12 +21,26 @@ Verdict shorthand: ✔ verified · ✘ falsified · ~ inconclusive · ★ adopte
 
 The most repeated idea in the record: **at least 15 passes over the two instruments.**
 
+**2026-12-10 / 11, the first pass that moved the top (B-195 to B-204; the user's "the lips will move as well to
+follow the reed, always touching it and damping it throughout it's entire motion").** The shell's lip had been a
+lossless spring glued to the blade (B-195). Gazengel's measured damping laid *on the blade* as a viscous pad (the
+full damping matrix, in parallel with the spring) makes the reed two-rate (B-197) and, **3 mm behind the tip**,
+takes every note's 4-8 kHz to within +8 dB of TinySOL's ff, in tune (B-203), and holds five of five tongued pp
+notes (B-204). In the model, one run each, unheard. **Why the 15 earlier passes missed it:**
+
+- the lumped and two-mode tries have no blade tip to hold;
+- V8 (B-069) put the lip's mass and loss *behind* a cushion, in series;
+- `lip_loss` (B-133, B-134) is a per-mode loss with the modes' cross terms dropped, at Grothe's 10.75 mm line, at
+  the standard embouchures, judged on 1.4-4 kHz (which it moves 1-2.5 dB; the pad moves those bands 0-5 dB too:
+  the gain is above 4 kHz and needs the embouchure retrimmed, B-198 to B-200);
+- every try before 2026-12-10 was aimed at the pp's onset or the 2 kHz fizz, not the band above 4 kHz.
+
 | depth | oboe | bassoon / shared |
 |---|---|---|
 | lumped | O-004 dark reed ★ (the damping is still in the default); O-008 soft embouchure ★ (later replaced by the lip law); O-026 step 0; O-035 t3 cushion and damping ("darken a few dB but silence notes"); O-036 S-A; O-061 edge `dm` x2-16 ✘ ("edge unchanged"); O-101 R1(a) `dm:x` ✘✋; O-116-O-119 the closing's heavy lips ○✋ (fundamental-heavy, no formant); O-129 R1 ✘; **O-146 the lips' damping x4 and resonance x0.85 rising with the pinch ★ (inside the lip law)** | B-018 pp lead 3, Q to 0.65 ✘; B-032 decision 12(c), Gazengel's lip on 60 notes ✘ (knew of lead 3); B-033 the crow's Q 1.5; B-043 the lipped resonance lowered ✘ |
 | two-mode | O-042 E0 + lips ✘; O-043 E1; O-044 E2 ✘ ("ruled out as built"); O-046 Gazengel's lip as a heavy clamp on a cane beam ✘; O-047 the 1050-contact sweep ✘ ("at kHz the contact is only damping") | X-203 Avanzini & van Walstijn's bar with a human lip's mass ✔ (on a clarinet reed: 1.4-3.4 x two-rate) |
 | two-rate | | B-049 the lips' numbers ~; B-050 the lip as a damped mass on the tube ○✋ ("missing the nasally mids") |
-| shell | | B-069 V8, lips as bodies ✘ (under 1.5 x); B-118 / B-121 / B-123 / B-124 lips tuned per note, place, unequal (small signal ✔ in model); B-119 / B-125 on the tube ✘ (still a jump); **B-133 `lip_loss` small signal ✔, B-134 on the tube ✘ (buys 1-2.5 dB of the fizz)**; B-138 run 5 (stopped) |
+| shell | | B-069 V8, lips as bodies ✘ (under 1.5 x); B-118 / B-121 / B-123 / B-124 lips tuned per note, place, unequal (small signal ✔ in model); B-119 / B-125 on the tube ✘ (still a jump); **B-133 `lip_loss` small signal ✔, B-134 on the tube ✘ (buys 1-2.5 dB of the fizz)**; B-138 run 5 (stopped); **B-195 the lip is a glued lossless spring ✔; B-196 a one-way lip ✘ (E2, 1 dB); B-197 a viscous pad on the blade: two-rate 1.9-3.3 x ✔ (small signal); B-198 at the old embouchures silent / octaves ✘; B-199 weak pads: 4-8 kHz -5..-14 dB at ff, 35-70 c flat ✔; B-200 retrimmed, with the lip's mass: C3's top on the players' ✔, E2's not, the mass 1-3 dB ✘; B-201 gentle onset still a jump ✘, C3's pp held ✔; B-203 the pad 3 mm behind the tip: all five notes' 4-8 kHz within +8 dB of TinySOL's ff ✔ (unheard); B-204 five of five tongued pp notes ✔ in part** |
 | HB | | B-117, B-120 graded branches with the lip's Q (lumped) ~ |
 | search | O-052 / O-064 frontier and settled (damping x2-6 as part of a moved set) ✔ on E4 | B-142 / B-145 the reed walk's `lip_loss` 0-3 |
 
@@ -48,6 +62,19 @@ The most repeated idea in the record: **at least 15 passes over the two instrume
     onset conditions (seconds; [OPEN.md](OPEN.md) A3).
   - L-B, the lip as a tissue impedance on the oboe. Its prior: damping, 2-3 dB.
   - A lip resonance that rises with tightness, as Grothe measured.
+  - **Done 2026-12-11 (B-216 to B-220), three draws a point:** the damped lip's map over lip force and
+    breath on all 28 notes (B-218: an in-tune line on every note, a median 10.4 dB of it); the pad's place
+    as the loud end's dial (B-219, a pilot on the low half: louder, brighter, in tune, less steady). Still
+    untried: the place as a continuous dial on every note, the static lip moved with the pad, phrases and
+    slurs, a bassoonist's lip values, the oboe.
+  - **Done 2026-12-11 (B-205 to B-214):** the damped lip over B♭1-C#4 (every note a whole note), a loud note
+    with an ff's mids (D3; C3 and G2 within 2-3 dB on one band), the pp in tune on a refitted tube. Still
+    untried from the line below: the static lip moved with the pad, seeds, phrases and slurs, a bassoonist's
+    lip values, the oboe.
+  - **After B-203 / B-204 (the damped lip near the tip):** the ear on `lip_follow/listen/`; a loud note with a
+    damped lip (the mids of an ff); a dynamic ladder over the lip's place, force and the breath; the static lip
+    moved with the pad; seeds, phrases and slurs; a bassoonist's lip values (Gazengel's are a clarinettist's on a
+    mouthpiece); the same pad on the oboe's deep reed, which doesn't exist yet.
 
 ## 2. The reed's own loss
 
@@ -77,7 +104,10 @@ The most repeated idea in the record: **at least 15 passes over the two instrume
   (Ukshini & Dirckx 2020: wet 3.1 ± 0.4, dry 5.0 GPa) from H4's Obataya 5.82 GPa, and neither mentions the
   other.
 - **Left untried:**
-  - A thickness profile on the shell (the deep-reed plan's idea 1).
+  - A thickness profile on the shell (the deep-reed plan's idea 1). **The user's "reed scraping"
+    (2026-12-11): the blade's thickness by zone as a dial for notes that never resolve (the low notes'
+    octave, A#1); one reed for all notes, each scrape a new build, the directions best taken from how
+    Ewell's measured reeds differ. Not run.**
   - A rate-dependent modulus (idea 4).
   - The oboe's deep reed: "it needs its own reed's geometry (no thickness field ...)"
     ([REED_LAB_DESIGN.md](../../fable/REED_LAB_DESIGN.md)).
@@ -93,7 +123,7 @@ Three to five guises over both reeds.
 | lumped (oboe) | O-041 E0; O-061 a delayed drive ✘; O-112 C1's target; **O-128 R0: the real reed's apparent response, flat ~0.05 mm²/kPa to 1.7 kHz with a 15-35° lag** ✔ in part (self-consistent, F in ESTABLISHED); O-130-O-132 R2 / R2b, the Zener reed sized to that lag ✘ (E4-E5 jump octave / twelfth like the no-lag control); O-137 R3 at the corrected point ✘; **O-138 the lag in K. 314 ✘ by the in-tune screen (32/63 vs 55/63), never heard**; O-145 the lag hook in D1.2 ✘ |
 | two-rate | O-156 = X-202 the two-rate reed on the oboe ~ (leaning negative; run at the artifact operating point); B-046 / B-047 the design's two-rate reed (20 / 20 pp whole, "whole" = within 150 c); B-050-B-053 heard: **"struggling", a bandaid ✋** |
 | HB | B-116 the reed lab's cliff explained by D(f) ✔; B-117 a two-rate shelf ~; B-120 graded branches ~; **B-122 the onset's kind set by the response at 2 f1; B-126 short lags (0.25 ms, 24-27° at 2 f1) meet all three conditions on C3-D3 ✔ (lumped only)** |
-| shell | B-069 V8: no sourced lip makes the shell two-rate ✘; **B-127 the magic lag on the shell (`Lagged`) ✘** (the whole-band lag blew up the reed's 2 kHz resonance; the band-limited one is not clean); at ff silent or blows up (hb section 10) |
+| shell | B-069 V8: no sourced lip makes the shell two-rate ✘ (**overturned by B-197: Gazengel's damping as a pad on the blade makes it 1.9-3.3 x two-rate with a 10-38 deg lag; V8's cushion was in series**); B-198 / B-201 the played onset with it: still a jump ✘, the note held on C3 ✔; **B-127 the magic lag on the shell (`Lagged`) ✘** (the whole-band lag blew up the reed's 2 kHz resonance; the band-limited one is not clean); at ff silent or blows up (hb section 10) |
 
 - **Repeats:** each bassoon guise cites the one before, and the reed lab cites the oboe's R2. None cites the oboe's
   K. 314 lag render, whose listening files exist but whose verdict was never asked for.
@@ -101,7 +131,8 @@ Three to five guises over both reeds.
   is not a measured bassoon reed (ESTABLISHED F).
 - **Left untried:**
   - A physical source of a small lag with a flat magnitude on the shell. `lip_loss` 3 is the candidate
-    ([OPEN.md](OPEN.md) A3).
+    ([OPEN.md](OPEN.md) A3). **Found 2026-12-10: the lip's viscous pad (B-197), sourced; on the tube the onset
+    still jumps (B-201), so the lag family's promise for the onset is spent on the shell too.**
   - The oboe's lag files heard.
   - The lag at the oboe's corrected operating point (0.16-0.46 S0), in phrases.
 
@@ -111,9 +142,12 @@ Three to five guises over both reeds.
 |---|---|
 | lumped (oboe) | O-004 closure smoothing ★; O-026 / O-027 the measured closure `SIDE_SHARE` ✋ ("I hear some bad notes"); O-029 a played reed's motion; O-041 E0; O-058 the body inverted: the real flow closes over 0.2-0.4 ms ✔ (through our body); O-060 the fold (zeta_eff) ✔ as analysis; O-061 soft contact, squeeze film ✘; O-070 the slit shuts at the real reed's pace ✔; O-106 L2; O-112-O-120 the closing with real physics: kappa 1.5 + per-note heavy lips ○✋ |
 | magic (oboe) | O-059 the swapped edge ✔ (by ear); O-102 R1(b) a depth limiter ✋ |
+| magic (bassoon, shell) | **B-181 the soft seal (a leak through +-d of imperfections, ironed out by the clamp): pp whole 4 / 5 (bare 1 / 5), pp level near TinySOL's, but > 2 kHz 15-25 dB bright** ○; **B-183 the attribution: the jet's area edge makes the top (the area low-pass: E2 ff > 2 kHz +12.4 -> +3.6, but -121 c and notes lost, as O-062), the pumped flow cancels part of it** ✔ (as attribution) |
 | 2D flow | O-068 a lip-flattened tip moves the fold (zeta_eff 3.0-3.8) ✘ ("The answer: no") |
 | lumped (bassoon) | B-003 / B-004 Grothe's quasi-static law; B-022-B-024 the corners and `smooth_s` ✘ (≤ 2.6 dB, loses G2); B-023 the edges match Ishibashi ✔ (artificial mouth); B-040 a nearly-shut operating point ✘ ("can't hold the state"); B-047 a mass on the slit's height; B-048 a static strip ✘; B-056 the inverse; B-057 the lipped curves and hysteresis; **B-059 the hysteresis as friction ✘** |
-| shell | B-061 D2: the closing from the corners inward ✔; B-063 V3 ✔; B-064 ✘; B-065 (invalid: reduction bug); B-066 / B-067 **the seam band** ✔ (fitted); B-068 `quasi_static_hz` (every earlier band-contact run is invalid); B-070 V9 ✔; B-071, B-072 inverse at every embouchure ✘; B-112 (= B-075) the lips' corners squeezing the sides ✘ |
+| shell | B-061 D2: the closing from the corners inward ✔; B-063 V3 ✔; B-064 ✘; B-065 (invalid: reduction bug); B-066 / B-067 **the seam band** ✔ (fitted); B-068 `quasi_static_hz` (every earlier band-contact run is invalid); B-070 V9 ✔; B-071, B-072 inverse at every embouchure ✘; B-112 (= B-075) the lips' corners squeezing the sides ✘; **B-182 the tip closes all at once (self-similar to the rest lens; the corners shut all cycle at pp)**; B-183 contact softness (the tip's or every contact's, to 1 mm of give) doesn't move the flow's top ✘; B-184 the finer mesh (27 x 31): the same reed, the same closing ✘; **B-185 the lopsided blade (Ewell's odd part x 0-2.5): a zipper, 0.2-0.4 ms at pp, ~0.08 at ff, 1.5-3 dB above 2 kHz** ✘; **B-187 the twisted pair (unequal blades, `unequal_pair`): no zipper (the slit is the blades' sum, the twist cancels), within ~1.5 dB of the symmetric blade** ✘ |
+| renders (bands) | B-186 where ours and TinySOL differ: 4-24 kHz +18..+31 dB at ff (harmonic: the reed's pulse), +26..+48 at the seal's pp (noise: the leak's crackle); 1-4 kHz -3..+13 at ff; band files for the ear ✔ (diagnosis); B-193 the shut time and closings against Ishibashi's G2: edges alike, shut 1.2-2 x his but alike on every note, not tracking the 4-8 kHz excess ✘ (as the top's cause) |
+| measured (oboe, images) | X-204 Fuks & Sarvat's stroboscopic frames traced: a ~3 deg twist (built in, in the shut frame too), a lopsided opening, near-shut a thin slit over much of the width, wide a centred lens ✔ (shapes; no timing) |
 
 - **Repeats:** the oboe's reed-deep spike found "the lever is the reed's area law (stiffening as it closes from
   the sides), not the flow" (2026-12-05). The bassoon's seam band found the same thing two days later without
@@ -137,15 +171,15 @@ Three to five guises over both reeds.
 | lumped (oboe) | O-017 turbulence at the slit, a 3 % stand-in ○; O-020 the law against Almeida 2007 ✔; O-028 unsteady Bernoulli, the slit's inertia ✘; O-035 the slit's viscosity; O-062 slit viscosity, jet inertia ✘; O-067 the water film ✘; **O-071 the leak ✋ ("no leak")**; O-114 where the closing force acts ✘; O-115 the viscous tip ✘; O-136 **the re-inversion with a viscous slit: the real reed never shut, 0.16-0.46 S0** ✔ (as a re-analysis); O-137 R3 with the viscous slit in the engine ✘; O-145 Psi, the viscous slit ✘; X-003 the lipped recovery ~ |
 | 2D Navier-Stokes | O-066 the solver validated (Cd 0.69-0.73 vs ~0.62-0.65); O-068 the discharge map and the fold ✘; O-069 the unsteady closing ✘. Verdict: "resolved flow doesn't taper" |
 | lumped (bassoon) | B-013 the flow parameter (below 0.8 softens but loses the register); B-037 ✘; **B-041 the viscous slit `vs1`: the best pp so far, but falsified by Grothe's Fig. 4.16 (B-042)**; B-058 Grothe's residual flow ✘ |
-| shell | B-073 V2 and the lateral gaps' flow `side_leak` ✘ (as a pp lever); **B-113 (= B-074) the gap's viscous film `film_rows`: at real viscosity "the reed stops shutting (open_min 0.04-0.11) but the onset still jumps and the low notes stay +11..+18 dB too bright"; x10-1000 numerically unstable (NaN)** |
+| shell | B-073 V2 and the lateral gaps' flow `side_leak` ✘ (as a pp lever); **B-113 (= B-074) the gap's viscous film `film_rows`: at real viscosity "the reed stops shutting (open_min 0.04-0.11) but the onset still jumps and the low notes stay +11..+18 dB too bright"; x10-1000 numerically unstable (NaN)**; **B-172 the squeeze's lag read without playing: at air's and a saliva-filled gap's viscosity no more than H4's loss x 4 (2-7 deg at 2 f1); the onset's 24-27 deg only at ~x1000 near closure**; **B-173 that magic x1000 squeeze played (a pure squeeze, shut strips sealed): the onset still jumps at 0.05 kPa steps (smallest C3 pr/pm 0.61), range 1-8 dB, but the source 5-9 dB darker above 1 kHz, 10-13 above 2 kHz** ✘; **B-192 the drag alone (`film_rows` 4, air, no squeeze) against the top: ff within 1-3 dB of bare below 8 kHz** ✘ (the squeeze unplayable on the substepped reed) |
 
 - **Repeats:** the viscous slit came three times, as the oboe's `vs` / `visc` (12-04, 12-06), the bassoon's lumped
   `vs1` (12-07) and the shell's film (12-08). Each knew the one before.
-- **Contradiction:** CLAUDE.md, human/README.md's last section and the bassoon memory note still call the film
-  "the untried sourced lever". It was run (e762b42), and hb section 2 lists it among the failed static levers.
+- ~~**Contradiction:** CLAUDE.md, human/README.md's last section and the bassoon memory note still call the film
+  "the untried sourced lever".~~ Corrected 2026-12-09 (it misled once more first: OPEN C4).
 - **Left untried:**
   - Head loss and pressure recovery in the channel (deep-reed candidate (a)).
-  - A stable solver for the exaggerated film.
+  - ~~A stable solver for the exaggerated film.~~ Answered without one (B-172): no lag at a physical viscosity; the magic one played (B-173): onset still inverse.
   - Slit turbulence as physics.
   - 3D side-edge flow.
   - A resolved flow coupled to the shell (tier 2, LBM on the GPU; warp-lang pending the user).
@@ -155,6 +189,7 @@ Three to five guises over both reeds.
 | depth | rows |
 |---|---|
 | lumped | O-001 the first oboe's 0.264 cm³ lump at the staple (bands 7.3 dB vs Iowa mf: the best tone on the old measure) ↷; O-002 the channel ★; O-028 the lump is "today's darkener" ✘ for physical additions; O-063 the channel duct, reed volume ✘; **B-008 the Veq lump to Grothe's 1.9 cm³ ★ (default)**; B-009 Sr x2 ○; B-052 the retune: lump off, 59 / 60 whole |
+| shell | B-164 the channel volume as the shell's tuning lever: none below ~1.65 cm³ (the shell's own pumping) ✘; the tube fit kept 1.74 cm³ |
 
 - **A standing inconsistency:**
   - The Veq lump is the bassoon's default, and the crow supports it.
@@ -162,8 +197,8 @@ Three to five guises over both reeds.
   - The seam's tuning is off because the lump and channel were fitted to today's reed. Every candidate is compared
     with a baseline carrying a lump the candidate does without.
 - **Left untried:**
-  - Refitting the channel and lump to the shell. That is required before the shell is heard (+30-40 c /
-    -70..-130 c).
+  - ~~Refitting the channel and lump to the shell.~~ Tried 2026-12-09 (B-164): the lump acts only above
+    ~1.65 cm³ (the shell pumps 0.77-0.87 cm³ itself); the shell was tuned by the tube and the lips instead.
   - What the oboe's 0.264 cm³ lump stood for physically.
 
 ## 8. Breath, vocal tract, player loops
@@ -173,6 +208,7 @@ Three to five guises over both reeds.
 | lumped (oboe) | O-006 vibrato ★; O-007 / O-008 dynamics within a note; O-015 LipListener ~; O-034 t2 the breath swept ✘ (no recolour); O-039 the airway ✘; O-110 a breath governor holding Iowa's swing ✘; O-135 the airway again (overnight) ✘; O-142 D0 the breath alone ✔ (not the lever) |
 | lumped (bassoon) | B-014 the breath ramps; B-034 the player's waver on the crow ★ ("much more natural", back pocket); B-035 / B-036 the pp regime ramp and hold (228 runs) ✘; B-039 the waver on the instrument ✘ for pp (it flips borderline regimes) |
 | shell | B-103 H1 the hysteresis ✘; B-104 H2 the player as a closed loop ✘ (latency x growth 1-20 e-folds); B-105 growth rates; **B-106 a gentler regime at low breath on D3 and F3 (kept, unexplained)**; B-107 H3 lungs, glottis, tract ✘ |
+| harmonic balance (linear) | **B-174 the threshold-order atlas, A1: Story's whole tract space (297 shapes x glottis 5 / 15 / 50 mm^2) on 20 notes: the note never goes first where it isn't bare (the margin moved <= 0.02 kPa); A1b a hand-of-God mouth resonance at f or 2 f, 1-50 MPa s m^-3: at 2 f worse, at f the note first only on D3 at >= 20 (bore-sized)** ✘ |
 
 - **Repeats:** the airway twice on the oboe (12-04, 12-06), then the tract on the bassoon (H3). The hysteresis on
   today's reed, then on the seam (H1). H1 knew of the earlier.
@@ -180,6 +216,7 @@ Three to five guises over both reeds.
 - **Left untried:**
   - The waver folded in, on both reeds (the user's back pocket).
   - A measured human internal pp pressure. No source exists.
+  - ~~A tract tuned against 2 f~~ (the user's brainstorm, 2026-12-09): answered by B-174 A1b, no.
 
 ## 9. Embouchure: force, place, overbite, two lips, the opening
 
@@ -188,10 +225,28 @@ Three to five guises over both reeds.
 | lumped (oboe) | O-005 the ff embouchure ★; O-009 one embouchure per note ★; O-020-O-025 the lip laws, **Option 1 per-note openings ★**, A#3 2.45 mm² ★; O-035-O-037 t3-t5 the opening, the only lever "of size" ✔; O-040 harmonicity gates playability; O-108 / O-109 the operating point; **O-141-O-151 the lip law (the dynamic as the reed's opening) ★**; X-101 both reeds lose the register at "the real reed's operating point" |
 | search (oboe) | O-052 the players' mf exists by continuation ✔; O-053 settled ✔ (approved, on hold); O-057 moved with the tongue ★ (for a build); O-064 the settled regime has the edge on E4 ✔, A#3 12 dB short; O-072 / O-073 settle in phrases: robust states for 11 of 32 notes, the candidate uses 9 ○ ("not a bad oboe") |
 | lumped (bassoon) | B-005 / B-006 Grothe's mean lips; **B-007 paired lips ★**; B-017 the embouchure at the playing dp ✘; B-040 nearly shut ✘; B-045 the plain reed's map; B-055 the wall's per-note table (magic); B-057 Grothe's lipped curves |
-| shell | B-063 V3 both blades under the lip ✔; B-070 lip place 7 / 12 mm, two lips, the seal; B-072 inverse at every embouchure ✘; **B-111 (= B-075) the overbite ✘; B-112 the corners ✘**; B-118 / B-121 / B-123 / B-124 lips per note, place, unequal (unequal forces shape the 2 kHz resonance: a tone lever, not the onset) |
+| shell | B-063 V3 both blades under the lip ✔; B-070 lip place 7 / 12 mm, two lips, the seal; B-072 inverse at every embouchure ✘; **B-111 (= B-075) the overbite ✘; B-112 the corners ✘**; B-118 / B-121 / B-123 / B-124 lips per note, place, unequal (unequal forces shape the 2 kHz resonance: a tone lever, not the onset); **B-202 the lip's force as the top's control: the bare reed's 4-8 kHz excess falls 4-13 dB from Grothe's ff forces to 3-4.7 N ✔; B-203 the damped lip's place: +16 -> 0 dB on E2 from 6 to 1.5 mm behind the tip ✔** |
 | search (bassoon) | **B-128 run 1: a human pp level on D3 and G2 (on the > 1 kHz measure only)**; B-136 / B-137 runs 3-4 0 / 34; B-142 / B-145 the reed walk's `x_lip_mm` |
 
-- **Repeats:** the lip place came at least five times on the bassoon: the deep reed 7 / 12 mm, hb section 6
+- **Under the damped lip (2026-12-11, B-206 to B-214):** the lip's force is no longer a pitch trim (B-207: a
+  little firmer than a flat note is the octave on A#1-C#2 and the reed held shut on C#3-E3), so the tube
+  carries the pitch (B-209, B-213, B-214). The force and the breath together set the dynamic: a looser lip
+  with more breath is the loud note (B-211), and the pad's place and damping are one dial for its tone
+  (B-212). The breath has a ceiling one step above the loud note (the reed blown shut).
+- **The embouchure law under the damped lip (2026-12-11, B-218, B-219; three draws a point, unheard):** on
+  the refitted tube every note B♭1-C#4 has a line in (lip force, breath) that stays within 15 c from soft to
+  loud, and one law fits all 28: breath kPa = 8.4 - 5.8 x (lip force / the note's pp force), rms 0.7 kPa.
+  The lip sets the level (-1.4 to -1.8 dB per +0.1 of the share), the breath barely; from C3 up both move
+  the pitch ~46 c per 0.1 and ~48 c per kPa, so they must move together. The line's range is a median
+  10.4 dB (4.8-17.7; TinySOL 17.3): its soft end is a pp by level and bands, its loud end 4-8 dB dark of an
+  ff. **The lip's place is the third dial** (B-219): the pad 1.5-3 mm further back is 20-50 c sharper,
+  2-5 dB louder and as bright as an ff, and 8 of 14 low notes gain a louder in-tune note (the low half's
+  median 10.0 -> 13.9 dB); the further back the less steady (the octave competes). This is the oboe's lip
+  law's counterpart: there the opening pinched at constant breath, here force, breath and place together.
+- **A blind spot found 2026-12-11 (B-202):** every ff in the top's hunt (B-186 to B-194) was played at Grothe's
+  artificial-mouth lip forces, 0.17-0.58 N on C2 / E2. Compare tops only at like embouchures and levels.
+- **Repeats:** the lip place came a sixth time in B-203, as the place of the lip's *damping* (the static lip not
+  moved), the first with a large effect. Before it the lip place came at least five times on the bassoon: the deep reed 7 / 12 mm, hb section 6
   (7 / 10.75 / 14), `lip_loss` at 7 mm, run 5, the reed walk. BASSOON_PLAN's decision 13(a) still says "not run".
 - **A gap:** the oboe's dynamics were cracked by the embouchure (the lip law: pinch the opening at constant
   breath). The bassoon's practising player searches the same lever, but no bassoon doc cites the oboe's lip law as
@@ -228,8 +283,15 @@ Three to five guises over both reeds.
 
 | depth | rows |
 |---|---|
+| onset bisected (shell on tube) | **B-178 the breath split to ~10 Pa with a gentle start: the deep reed's onset is direct on C3 t0 / t25 (the octave -10 / -7 dB re the note; a swing from 0.11, never shut) and a jump from -4 dB up (t50, t75, a designed bocal, main; E2 t25 / t50 / main), 120-750 Pa of hysteresis; B-175's "still jumps" was the grid and the tongue** ✔ (as a fact; no bassoon gets there) |
+| geometry (linear, then shell on tube) | **B-179 holes x 0.5-2 (+-0.5 dB), a local bump anywhere (<= 0.6 dB), a designed bocal (octave -3 dB, still jumps), the boot's bend (<= 0.4 dB): no geometry nears -7 dB; a measured bassoon's octave peak is +6.3 dB (Grothe Fig. 2.14; the "Strasser 4-5 dB" was an oboe's)** ✘ |
+| players' pitch (recordings) | B-180 pp - ff pitch: TinySOL / RWC / Philharmonia within +-1 c median, Iowa +12 c everywhere; no detour around the octave ✔ |
+| absorber (HB, shell on tube) | **B-177 a hand-of-God absorber at the reed: a passive bank at 2-6 f1 puts the note first on all 20 notes (the Butterworth's Re < 0 makes it worse: absorbers must be positive-real); played, the note holds (30 / 60 whole vs 26) and starts 4-13 dB quieter, but still jumps, the range 2-7 dB, flat 30-130 c, and the 0.5-1 kHz mids 6-17 dB under TinySOL's with the top still 15-30 dB bright: the peaks that order the onset are the ones that make the mids** ✘ |
+| governor (shell on tube) | **B-176 the openings' v\|v\| loss made strong (holes x 10-100, bell C_nl 7-70): on main quieter but the twelfth / octave and no ff; on note-first tubes the onset still jumps** ✘ |
+| test tubes (shell on tube) | **B-175 tubes cut to the note, a cylinder to the bassoon's bore (the 2nd peak -10 to +5 dB re the 1st): the note's peak leading shrinks the first swing (C3 1.22 -> 0.56 pm) and takes the slam out of the threshold, C3 t25 grows +15 dB above 1 kHz pp -> ff as a human's; but the onset still jumps (condition 3 is the deep reed's own)** ~ |
 | oboe | O-011 / X-002 the holes' viscous loss ★; O-029-O-031 radiation: the path is linear and right as physics (self-consistent); Iowa through it asks for a source 5-15 dB darker > 2.5 kHz ✘ (radiation not the darkener); O-038 directivity, losses ✘; O-049 the room explains ~3-5 dB; O-055 Fig. 7 the tube vs YOB-441 (peaks 1.5-2.6 kHz 5-9 dB over) ~; O-074 the EQ (the gap is the source) ✔; O-075-O-078 low body: **Bb3 right to 1.9 kHz ✔**, Plitnik & Strong ~, loss is not the darkener ✘; **O-133 open holes +7 dB at 2-3 kHz ✔ (measured, never fixed)**; O-134 the upper peaks lowered in the loop ✘; O-140 the radiation transfer ~ (no reference); O-150 the half-hole 0.5 mm ★; O-154 Almeida 2004 has no spectra |
-| bassoon | B-010 the resonant closed chimneys ✋ ("no chim is better for sure"); B-012 the mf / ff excess: source or tube? ~; B-016 the wall loss fitted to Grothe ✔ (off: costs 10 whole notes); B-025 "the brightness is made between the reed and the microphone" ↷; **B-026 the reed-to-room transfer ✔ Bb1 0.1-1.4 kHz, nothing above**; B-027 the impedance to 2.5 kHz ✔; B-028 / B-029 vs Fig. 5.17 and TinySOL; B-030 directivity ✔ (±3 dB); B-031 DAGA ✔ (one note); B-038 DGK's criterion ~; B-115 the higher resonances first (HB); B-132 the deep reed's ff vs the players; **B-135 the fizz split** ~; B-139 the full range's passive peaks |
+| sphere (human, recordings) | B-190 a human bassoon's sound power (TU Berlin, 32 capsules, anechoic) is as dark as its front capsules (1-3 dB) and the studio sets: directivity is not the missing edge; ours +5..+12 dB over it at 1.4-2 kHz, +7..+17 above ✔; B-191 today's seal the same at ff; vs TinySOL matched below 4 kHz on C2 only, one slope from ~1.4 kHz, +10..+42 above 4 kHz ✔ |
+| bassoon | B-010 the resonant closed chimneys ✋ ("no chim is better for sure"); B-012 the mf / ff excess: source or tube? ~; B-016 the wall loss fitted to Grothe ✔ (off: costs 10 whole notes; B-194 on today's reed: 1-2 dB off 4-8 kHz at ff, costs notes ✘ as the top's lever); B-025 "the brightness is made between the reed and the microphone" ↷; **B-026 the reed-to-room transfer ✔ Bb1 0.1-1.4 kHz, nothing above**; B-027 the impedance to 2.5 kHz ✔; B-028 / B-029 vs Fig. 5.17 and TinySOL; B-030 directivity ✔ (±3 dB); B-031 DAGA ✔ (one note); B-038 DGK's criterion ~; B-115 the higher resonances first (HB); B-132 the deep reed's ff vs the players; **B-135 the fizz split** ~; B-139 the full range's passive peaks; **B-150 the split on D3 / C2 / G3 ✔ (D3's excess in the path); B-151 the variants on the played spectra ✘; B-152 no reference above 1.5 kHz ~; B-153 the listener's place ✔; B-154 the players' edge above 1.4 kHz ✔; B-155 the variants played closed loop, 23 notes ✘ (chim -5.5 dB at 2-4 kHz only); B-156 the implied source ✔ (ours to 1.4 kHz, 8-11 dB darker above); B-158 Fig. 5.17 above 1.4 kHz ~ (no data); B-159 the holes' jet loss x 0 / x 2 ✘; B-160 the holes' size ~ (retunes); B-161 the source vs Ishibashi's measured one ✔ (not darker than ours above 1.4 kHz)** |
 
 - **Repeats on the oboe:**
   - Extra wall loss x1.5 / x2, three times: 2026-11-29 ("they silence the low notes"), 12-04, and low_body
@@ -239,7 +301,8 @@ Three to five guises over both reeds.
   path -> reed_to_room the source / artificial mouth -> deep_reed "~8 dB dynamic-dependent" with the path as
   candidate (d)). The earlier conclusions were never amended.
 - **The biggest gap in the record: nothing above 1.4 kHz on the bassoon's passive path has been split from the
-  source**, yet the fizz lives at 1.4-4 kHz:
+  source**, yet the fizz lives at 1.4-4 kHz (worked 2026-12-09, B-150 to B-154: split inside the model, still
+  unmeasured):
   - The ff's +16 dB at 4 kHz is "the known chimney region".
   - The closed chimneys cut our own Bb1 transfer by 9.2 dB at 2-4 kHz in the untracked
     `reed_to_room/*.npz`. That was read for this record, and is in no report.
@@ -248,16 +311,53 @@ Three to five guises over both reeds.
   - See [OPEN.md](OPEN.md) A1.
 - **Added 2026-12-08, late:** B-147 the lattice cutoff by Wolfe's formula, 330-530 Hz (not too high ✘);
   B-149 localized nonlinear losses (Szwarcberg et al. 2024), absent from our tube.
+- **Added 2026-12-09 (the passive-path handoff):**
+  - **B-150 the fizz split on D3 / C2 / G3 ✔:** D3's excess appears between the mouthpiece and the room.
+  - **B-151 the four variants on the played spectra ✘** (the decision rule: none within 3 dB; nothing acts at
+    1.4-2 kHz).
+  - **B-152 no reference above ~1.5 kHz** ~.
+  - **B-153 the listener ✔:** one abeam point on the unfolded line swings multi-opening notes by up to ±10 dB
+    per band. In sound power the fizz is on every note.
+  - **B-154 the players' edge ✔:** they fall 4-30 dB from 1-1.4 to 1.4-2 kHz; ours doesn't, at the mouthpiece
+    either.
+  - So the fizz has a common part (source-like, unproven) and a note-dependent part made in the path (D3).
+- **Added 2026-12-09, overnight (closed loop, 23 notes; passive/README.md section 5):**
+  - **B-155 the variants played ✘:** the reed doesn't answer them (mouthpiece < 0.5 dB); the chimneys -5.5 dB at
+    2-4 kHz in sound power and nothing at 1.4-2 kHz; the wall nothing. The excess stays +8 / +11 dB (1.4-2 / 2-4
+    kHz, base) or +8 / +6 (chim).
+  - **B-156 the implied source ✔:** the players through our path need our mouthpiece to 1.4 kHz (within 1.4 dB)
+    and 8-11 dB less above, on every note.
+  - **B-158 ~:** Fig. 5.17's reed pressure ends at -24 dB by harmonic 4-5: no path data above 1.4 kHz.
+  - **B-159 ✘:** the time-domain tube has the holes' jet loss already (`HOLE_LOSS` 1.0); x 2 lowers the ff 1.5-2.7
+    dB and flattens 9-18 c, the top not darker.
+  - **B-160 ~:** the provisional holes x 0.8 / x 1.25 retune the tube; unreadable open loop.
+  - **B-161 ✔:** the one measured bassoon source above 1.4 kHz (Ishibashi & Idogawa 1985, an artificial mouth)
+    is not darker than ours: E2's opening equal to 4 kHz, the pressure inside 4-6 dB darker at 1.4-2 kHz. So the
+    missing edge is a human source unlike an artificial mouth's, or the path above 1.4 kHz.
+- **Added 2026-12-11 (B-216, B-217, B-220; the damped lip played closed loop, three draws):**
+  - **B-216 ✔ the closed chimneys of Petersen's six measured holes carry the played top.** B-214's loosened
+    tube shortened holes 6 and 7's 31 mm chimneys to 17-18 mm; put back alone they return 4-8 kHz from
+    -10.3 to -4.4 dB re TinySOL's ff (the tuned tube -3.4). The radii, the provisional holes, the bocal
+    and the reed seat cost nothing there. (B-155: the chimneys act at 2-4 kHz in sound power; here they
+    are the quarter-wave branches whose notch the fit moved up into 4-8 kHz.) The reed-seat lump is zero
+    on the deep reed with the pad (the channel and the blades' pumping exceed it): not a lever.
+  - **B-217 ✔ `lip-t2`**: refitted with those chimneys held, 17 of 20 in tune with the top kept.
+  - **B-220 ✔ the bell's length** (`lip-u1`, -30 mm): A#1 in tune, nothing else moved.
 - **Left untried:**
-  - **Localized nonlinear losses at the holes and the bell** (vortex shedding, p = rho C_nl v|v|; B-149, OPEN A9):
-    sourced for the shallow branch at the threshold; in no family before.
+  - **Localized nonlinear losses at the bell** (vortex shedding, p = rho C_nl v|v|; B-149, OPEN A9), and A9's
+    onset question at the holes (the shallow branch at pp). The holes' loss at ff is done (B-159).
   - The holes' external interaction (Lefebvre, Scavone & Kergomard 2013): "the next probe if the user wants the
     upper peaks pursued".
   - Distributed oblique chimneys (bassoon decision 6(b), "cheap, never run").
+  - The chimneys on the deep reed by ear (B-155 played them; `passive/listen/`, unheard).
+  - The bands scored by the sound power instead of the one abeam point (B-153; `closed.json` keeps each note's
+    power - abeam); a folded bassoon's opening positions.
+  - The holes' sizes with B1 refit around them, then played (B-160 open loop is unreadable).
   - Refitting the oboe's tube into the harmonicity window. It was proposed four times (Fable R1, Options 1 / 1b,
     t7, edge option 2) and never done; the windows' bounds disagree (2.007-2.03, ≥ 2.009, < 2.02, 2.013), and the
     measured Strasser (2.05-2.10) lies outside all of them.
-  - A reference for the oboe's radiation transfer (simultaneous mouthpiece + external spectra).
+  - A reference for the oboe's radiation transfer (simultaneous mouthpiece + external spectra). The bassoon's
+    equivalent exists in Grothe's hands (a bassoonist's mouthpiece + room pressure, 2019 / DAGA 2021; B-152).
 
 ## 12. Players and searches
 
@@ -267,7 +367,7 @@ Three to five guises over both reeds.
 | oboe searches | O-072 / O-073 settle; O-139 the 981-run census ✘ (no reed-side lever moves E4-A5's h1 while holding the register); O-155 = X-201 the listening player at the nearly-shut point ✘ |
 | behavioural | O-122 the B0 spec; O-125 smooth rules ✋; O-126 the PLL reed; **O-127 K. 314 on the behavioural reed ✋ ("incredibly fake and synthesized")** |
 | bassoon practising player | B-128 run 1 (2 / 8 sessions; D3 -16.8, G2 -17.3 dB re ff; passed on > 1 kHz only); B-129 the replay; B-130 run 2 and the ear's faults (6.7 Hz peak-bin f0 -> `comb_f0`); B-131 the ff refs re-measured; B-136 run 3 ✘; **B-137 run 4: 0 / 34**; B-138 run 5 stopped; B-144 the upper notes (running; 0 / 2 so far); B-146 the offline player (never run) |
-| reed walk | B-141 smoke; B-142 walk1 (gen 1 only, biased: no ff ladder); B-145 walk2 ✘ (stopped at gen 4, plateau 28.2 vs today's 32.6; the check it gave: D3's ff fizz +11..+21 dB at 1.4-2 kHz over 13 reeds, C2 / G3 near the players: the fizz is note-specific, not the reed's build) |
+| reed walk | B-141 smoke; B-142 walk1 (gen 1 only, biased: no ff ladder); B-145 walk2 ✘ (stopped at gen 4, plateau 28.2 vs today's 32.6; the check it gave: D3's ff fizz +11..+21 dB at 1.4-2 kHz over 13 reeds, C2 / G3 near the players: the fizz is note-specific, not the reed's build; **qualified by B-153:** partly the abeam listener's place, and in sound power the fizz is on every note) |
 
 - **The main session's own assessment:** runs 3-4 and the reed walk are searches, not hypothesis tests, a sign
   the hypotheses ran out. The walk recombines dimensions that each failed alone (the loss, cane, lip damping, the
@@ -282,8 +382,14 @@ Three to five guises over both reeds.
 | instrument | rows |
 |---|---|
 | oboe | O-001-O-003 the designed oboe ★; O-019 / O-021 / O-040 / O-065 harmonicity; O-024 / O-025 Option 1 ★; O-148 the ff cell above mf ★; O-150 the half-hole ★ |
-| bassoon | B-001 / B-002 the key map and bore fitted to Petersen ★ (46 c rms; A2, A#2, D3, D#3, F3 stuck); B-011 G2's flat pitch and 4 Hz beat ~; B-139 the full range (A3-E4 a semitone or more flat on the lumped reed); B-143 the shell's ff up the range |
+| bassoon | B-001 / B-002 the key map and bore fitted to Petersen ★ (46 c rms; A2, A#2, D3, D#3, F3 stuck); B-011 G2's flat pitch and 4 Hz beat ~; B-139 the full range (A3-E4 a semitone or more flat on the lumped reed); B-143 the shell's ff up the range; **B-163 to B-165 the tuning on the shell with chimneys (B♭1-C#4 27 / 28 pass, D4-D5 open) ★ (a switch, awaiting the ear)**; B-166 the moving chimneys ★; B-167 the slurs (whole, glides a player's, clicks +9 dB) ○ |
 
+- **The tube refitted to the damped lip (2026-12-11; B-209, B-213, B-214, B-216, B-217, B-220):** the pitch
+  follows the tube's peak, so the maker's loop converges in a round. `lip-r1` (inside the replica's bounds)
+  12 of 20; `lip-s2` (the measured holes freed) 17 of 20 but dark at 4-8 kHz; **`lip-t2`** (the measured
+  chimneys held, `--hold-chimneys measured`) 17 of 20 with the top; **`lip-u1`** (+ the bell 30 mm shorter,
+  tier `bell`) A#1 too: on it 28 of 28 notes have an in-tune line over the dynamics (B-218). All design:
+  optimized, check scripts only, unheard. Stuck: A2's peak 24 c short (in tune only on firm lips).
 - **A tuning thread that touches the reed:** B1's stuck fingerings (A2, D3, D#3, F3) reappear as problem notes on
   every reed. Their second peak is 40-90 c flatter than Petersen's from A#2 up, which is blamed for the wall's
   octaves.

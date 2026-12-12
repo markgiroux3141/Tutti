@@ -1,0 +1,27 @@
+
+D3: 'W 12-|---', 11 open
+   8 x  668.2 mm  r 2.27 mm  t 36.8 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a wing finger hole like Table II's)
+  12 x  832.0 mm  r 2.10 mm  t 15.6 mm  open 1.00  Petersen 2021 Table II
+  14 x  904.8 mm  r 3.96 mm  t 17.8 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a boot finger hole like Table II's)
+  16 x 1121.0 mm  r 1.40 mm  t 19.6 mm  open 1.00  Petersen 2021 Table II
+  17 x 1238.4 mm  r 3.96 mm  t 18.1 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a boot hole)
+  20 x 1321.0 mm  r 6.04 mm  t 11.9 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a large boot key hole)
+  25 x 1505.4 mm  r 4.90 mm  t 13.2 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a large hole, Graz's boot 14.6 mm)
+  26 x 1629.5 mm  r 8.09 mm  t  8.0 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a long-joint hole, Graz 13-17.7 mm)
+  28 x 1847.2 mm  r 8.02 mm  t  7.2 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a long-joint hole)
+  30 x 2130.6 mm  r 9.32 mm  t  6.5 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a long-joint hole)
+  31 x 2279.3 mm  r 7.47 mm  t  6.2 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (the bell's hole, Graz 14.8 mm)
+
+C2: 'C D 123|E 123F', 2 open
+  30 x 2130.6 mm  r 9.32 mm  t  6.5 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a long-joint hole)
+  31 x 2279.3 mm  r 7.47 mm  t  6.2 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (the bell's hole, Graz 14.8 mm)
+
+G3: 'W ½23Eb|123', 8 open
+   6 x  552.0 mm  r 3.50 mm  t 32.8 mm  open 0.50  Petersen 2021 Table II
+  20 x 1321.0 mm  r 6.04 mm  t 11.9 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a large boot key hole)
+  25 x 1505.4 mm  r 4.90 mm  t 13.2 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a large hole, Graz's boot 14.6 mm)
+  26 x 1629.5 mm  r 8.09 mm  t  8.0 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a long-joint hole, Graz 13-17.7 mm)
+  27 x 1743.3 mm  r 5.79 mm  t  9.3 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a long-joint hole)
+  28 x 1847.2 mm  r 8.02 mm  t  7.2 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a long-joint hole)
+  30 x 2130.6 mm  r 9.32 mm  t  6.5 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (a long-joint hole)
+  31 x 2279.3 mm  r 7.47 mm  t  6.2 mm  open 1.00  x: Petersen 2021 Fig. 7; provisional: model knowledge (the bell's hole, Graz 14.8 mm)

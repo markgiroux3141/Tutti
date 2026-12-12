@@ -1,0 +1,3 @@
+A#1: {'kind': 'ff', 'samples': 72000, 'identical': True, 'max_abs_diff': 0.0, 'rms_ref': 0.15651628375053406, 'cents': 1.385, 'regimes': ['note', 'note', 'note', 'note'], 'elapsed_s': 84.9}
+D3: {'kind': 'ff_mf', 'samples': 72000, 'identical': True, 'max_abs_diff': 0.0, 'rms_ref': 0.18699665367603302, 'cents': -52.36, 'regimes': ['note', 'note', 'note', 'note'], 'elapsed_s': 142.1}
+G3: {'kind': 'ff', 'samples': 72000, 'identical': True, 'max_abs_diff': 0.0, 'rms_ref': 0.28647974133491516, 'cents': -51.980000000000004, 'regimes': ['note', 'note', 'note', 'note'], 'elapsed_s': 136.8}

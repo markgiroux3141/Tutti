@@ -1355,6 +1355,11 @@ x2, C4, A4) and 1 at mf (D5); the Arioso 4 / 310 soft (E4, B3, C4 x2), 0 at mf. 
 renders read the Air soft 97 % and the Arioso soft 99 % steady: those are the low register's
 intermittent doubling at soft, not this fault's (open).
 
+### Legato (2026-12-11, planned)
+
+The user: the note changes cut off instead of joining. The hole is the player's 30 ms seal, which
+hides noisy slurred valve changes. The plan: TRUMPET_LEGATO_PLAN.md (nothing run).
+
 ### If stuck
 
 A Fable 5.2 handoff in `docs/fable/` (the flute's pattern): the faults measured, what was tried,

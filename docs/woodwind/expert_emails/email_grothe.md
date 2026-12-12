@@ -32,7 +32,11 @@ Where it falls short is a human player's pianissimo, and I'd be grateful for you
    measurement ends at 1.4 kHz, so I can't tell whether the excess is made by the reed or added by the
    tube and radiation (tone-hole radiation, wall losses, or something nonlinear at the holes). Do you know
    of measured bassoon transfer functions or input impedances above 1.4 kHz, or have you seen where
-   that energy goes in a real instrument?
+   that energy goes in a real instrument? In your 2019 and DAGA 2021 work you recorded a bassoonist's
+   mouthpiece pressure together with the room sound. Would you share a spectrum, or a few seconds, of that
+   mouthpiece pressure for one or two notes? Our reed matches an artificially blown one above 1.4 kHz
+   (Ishibashi & Idogawa 1985), so a player's would show whether a human reed is darker up there, or
+   whether the excess is in the instrument.
 
 Any pointer would help, even a one-line answer. Thank you for publishing so much of this in usable form.
 

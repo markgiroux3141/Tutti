@@ -37,11 +37,15 @@ are Fable's answers.
 - [FLUTE_PLAN.md](woodwind/FLUTE_PLAN.md): the Pearl PF-661 and its jet, the measured player.
 - [BASSOON_PLAN.md](woodwind/BASSOON_PLAN.md): a Heckel-system bassoon on the oboe's engine, with the
   oboe's lessons applied from the start (B0-B7; 2026-12-06: B1 the tube and B2 the reed built).
+- [ENGLISH_HORN_PLAN.md](woodwind/ENGLISH_HORN_PLAN.md): the cor anglais from the designed oboe (the bocal,
+  the bulb bell, the transposition); what recordings and physics exist (EH0-EH6, nothing built).
 
 ## Brass
 
 - [TRUMPET_PLAN.md](brass/TRUMPET_PLAN.md) (+ [handoff](brass/TRUMPET_HANDOFF.md)): the
   trumpet's lips, bell BEM, player and slurs.
+- [TRUMPET_LEGATO_PLAN.md](brass/TRUMPET_LEGATO_PLAN.md): the note changes' hole (the tongue's
+  seal hides noisy valve changes); valves, fingers and the legato tongue (L0-L6, nothing run).
 - [BRASS_PLAN.md](brass/BRASS_PLAN.md): what the brass still lacks (BR0-BR9); the tuba is in
   WOODWIND_PLAN.md's "The tuba".
 - [TROMBONE_HORN_PLAN.md](brass/TROMBONE_HORN_PLAN.md): the trombone (the moving slide) and the
@@ -53,12 +57,15 @@ are Fable's answers.
   [soft playing](strings/VIOLIN_SOFT_HANDOFF.md)).
 - [VIOLIN_BODY_SPREAD_PLAN.md](strings/VIOLIN_BODY_SPREAD_PLAN.md): violin bodies drawn from a
   seed around the measured Stoppani, judged by ear (BS0-BS5, nothing built).
+- [VIOLIN_DIRECTIVITY_PLAN.md](strings/VIOLIN_DIRECTIVITY_PLAN.md): the violin heard from every
+  side: a direction per body mode, four channels from one take, checked against Weinreich and
+  Bissinger (DM0-DM6, nothing built).
 - [STRING_SECTION_PLAN.md](strings/STRING_SECTION_PLAN.md): violins in ensemble, several parts
   and sections (first takes rendered, awaiting the ear).
 - [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass.
 - [STRINGS_RUST_PLAN.md](strings/STRINGS_RUST_PLAN.md): the four bowed strings in Rust, organised by
-  component with the instruments as data (SR1-SR8), begun 2026-12-10 in the worktree
-  `../Tutti-strings-rust`.
+  component with the instruments as data (SR1-SR8); SR1-SR7, the finger as a body and the
+  gestures merged into main 2026-12-12.
 - [CELLO_PLAN.md](strings/CELLO_PLAN.md): the cello (CE1-CE6), begun 2026-12-06 in the worktree
   `../Tutti-cello`: strings, body, tuning, the player's profile, radiation fitted to Iowa.
 - [HARP_PLAN.md](strings/HARP_PLAN.md): the concert pedal harp (built; merged into main
@@ -80,7 +87,8 @@ are Fable's answers.
 - [COMPOSER_SCOPE.md](orchestration/COMPOSER_SCOPE.md): the same composer for every family (scope only).
 - [COMPOSER_APP.md](orchestration/COMPOSER_APP.md): the app to place notes, shape the phrase,
   render and listen: what exists, what is missing, the steps, the open decisions (a first
-  design, nothing built).
+  design, nothing built). [COMPOSER_APP_HANDOFF.md](orchestration/COMPOSER_APP_HANDOFF.md):
+  where it stands, what to ask first, the prompt for its first build session.
 - [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
 - [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
 - [DANSE_ARABE_STRINGS_HANDOFF.md](orchestration/DANSE_ARABE_STRINGS_HANDOFF.md): the Danse

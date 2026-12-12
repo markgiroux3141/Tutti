@@ -1,0 +1,206 @@
+{
+ "A#1": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/As1_lip-u1/pad3-11_c1.4e5_Fx1.2_2.50kPa_t.wav",
+  "3_ours_medium": "onset/As1_lip-u1/pad3-11_c1.4e5_Fx0.9_3.50kPa_t.wav",
+  "4_ours_loud": "onset/As1_lip-u1/pad3-11_c1.4e5_Fx0.5_6.00kPa_t.wav",
+  "7_ours_loud_lip_further_back": "onset/As1_lip-u1/pad4.5-12.5_c1.4e5_Fx0.4_6.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "B1": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/B1_lip-u1/pad3-11_c1.4e5_Fx0.9_2.50kPa_t.wav",
+  "3_ours_medium": "onset/B1_lip-u1/pad3-11_c1.4e5_Fx0.7_3.00kPa_t.wav",
+  "4_ours_loud": "onset/B1_lip-u1/pad3-11_c1.4e5_Fx0.6_3.50kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "C2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/C2_lip-u1/pad3-11_c1.4e5_Fx1.2_2.00kPa_t.wav",
+  "3_ours_medium": "onset/C2_lip-u1/pad3-11_c1.4e5_Fx0.9_2.86kPa_t.wav",
+  "4_ours_loud": "onset/C2_lip-u1/pad3-11_c1.4e5_Fx0.5_4.00kPa_t.wav",
+  "7_ours_loud_lip_further_back": "onset/C2_lip-u1/pad4.5-12.5_c1.4e5_Fx0.4_4.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "C#2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/Cs2_lip-u1/pad3-11_c1.4e5_Fx1.3_2.00kPa_t.wav",
+  "3_ours_medium": "onset/Cs2_lip-u1/pad3-11_c1.4e5_Fx1_2.50kPa_t.wav",
+  "4_ours_loud": "onset/Cs2_lip-u1/pad3-11_c1.4e5_Fx0.5_4.50kPa_t.wav",
+  "7_ours_loud_lip_further_back": "onset/Cs2_lip-u1/pad6-14_c1.4e5_Fx0.5_4.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "D2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/D2_lip-u1/pad3-11_c1.4e5_Fx0.8_3.00kPa_t.wav",
+  "3_ours_medium": "onset/D2_lip-u1/pad3-11_c1.4e5_Fx0.8_4.50kPa_t.wav",
+  "4_ours_loud": "onset/D2_lip-u1/pad3-11_c1.4e5_Fx0.4_6.67kPa_t.wav",
+  "7_ours_loud_lip_further_back": "onset/D2_lip-u1/pad4.5-12.5_c1.4e5_Fx0.4_6.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "D#2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/Ds2_lip-u1/pad3-11_c1.4e5_Fx1.3_2.00kPa_t.wav",
+  "3_ours_medium": "onset/Ds2_lip-u1/pad3-11_c1.4e5_Fx1_3.27kPa_t.wav",
+  "4_ours_loud": "onset/Ds2_lip-u1/pad3-11_c1.4e5_Fx0.5_6.00kPa_t.wav",
+  "7_ours_loud_lip_further_back": "onset/Ds2_lip-u1/pad6-14_c1.4e5_Fx0.5_5.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "E2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/E2_lip-u1/pad3-11_c1.4e5_Fx1.4_1.50kPa_t.wav",
+  "3_ours_medium": "onset/E2_lip-u1/pad3-11_c1.4e5_Fx1.1_2.00kPa_t.wav",
+  "4_ours_loud": "onset/E2_lip-u1/pad3-11_c1.4e5_Fx0.7_4.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "F2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/F2_lip-u1/pad3-11_c1.4e5_Fx1.1_2.00kPa_t.wav",
+  "3_ours_medium": "onset/F2_lip-u1/pad3-11_c1.4e5_Fx0.8_5.50kPa_t.wav",
+  "4_ours_loud": "onset/F2_lip-u1/pad3-11_c1.4e5_Fx0.5_5.50kPa_t.wav",
+  "7_ours_loud_lip_further_back": "onset/F2_lip-u1/pad6-14_c1.4e5_Fx0.4_4.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "F#2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/Fs2_lip-u1/pad3-11_c1.4e5_Fx1.1_2.00kPa_t.wav",
+  "3_ours_medium": "onset/Fs2_lip-u1/pad3-11_c1.4e5_Fx0.9_2.25kPa_t.wav",
+  "4_ours_loud": "onset/Fs2_lip-u1/pad3-11_c1.4e5_Fx0.6_4.50kPa_t.wav",
+  "7_ours_loud_lip_further_back": "onset/Fs2_lip-u1/pad6-14_c1.4e5_Fx0.4_4.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "G2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/G2_lip-u1/pad3-11_c1.4e5_Fx1.2_1.50kPa_t.wav",
+  "3_ours_medium": "onset/G2_lip-u1/pad3-11_c1.4e5_Fx1_2.00kPa_t.wav",
+  "4_ours_loud": "onset/G2_lip-u1/pad3-11_c1.4e5_Fx0.7_4.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "G#2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/Gs2_lip-u1/pad3-11_c1.4e5_Fx1.1_1.50kPa_t.wav",
+  "3_ours_medium": "onset/Gs2_lip-u1/pad3-11_c1.4e5_Fx1_2.50kPa_t.wav",
+  "4_ours_loud": "onset/Gs2_lip-u1/pad3-11_c1.4e5_Fx0.8_3.00kPa_t.wav",
+  "7_ours_loud_lip_further_back": "onset/Gs2_lip-u1/pad4.5-12.5_c1.4e5_Fx0.4_5.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "A2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/A2_lip-u1/pad3-11_c1.4e5_Fx1.2_2.00kPa_t.wav",
+  "3_ours_medium": "onset/A2_lip-u1/pad3-11_c1.4e5_Fx1.1_2.00kPa_t.wav",
+  "4_ours_loud": "onset/A2_lip-u1/pad3-11_c1.4e5_Fx1_2.50kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "A#2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/As2_lip-u1/pad3-11_c1.4e5_Fx1_1.50kPa_t.wav",
+  "3_ours_medium": "onset/As2_lip-u1/pad3-11_c1.4e5_F5.22_2.00kPa_t.wav",
+  "4_ours_loud": "onset/As2_lip-u1/pad3-11_c1.4e5_Fx0.6_4.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "B2": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/B2_lip-u1/pad3-11_c1.4e5_Fx1_1.50kPa_t.wav",
+  "3_ours_medium": "onset/B2_lip-u1/pad3-11_c1.4e5_Fx0.9_2.00kPa_t.wav",
+  "4_ours_loud": "onset/B2_lip-u1/pad3-11_c1.4e5_Fx0.7_3.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "C3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/C3_lip-u1/pad3-11_c1.4e5_Fx1_1.50kPa_t.wav",
+  "3_ours_medium": "onset/C3_lip-u1/pad3-11_c1.4e5_Fx0.9_2.00kPa_t.wav",
+  "4_ours_loud": "onset/C3_lip-u1/pad3-11_c1.4e5_Fx0.7_4.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "C#3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/Cs3_lip-u1/pad3-11_c1.4e5_Fx1.2_1.68kPa_t.wav",
+  "3_ours_medium": "onset/Cs3_lip-u1/pad3-11_c1.4e5_F4.97_2.50kPa_t.wav",
+  "4_ours_loud": "onset/Cs3_lip-u1/pad3-11_c1.4e5_Fx0.7_5.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "D3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/D3_lip-u1/pad3-11_c1.4e5_Fx1.1_1.73kPa_t.wav",
+  "3_ours_medium": "onset/D3_lip-u1/pad3-11_c1.4e5_F4.69_3.00kPa_t.wav",
+  "4_ours_loud": "onset/D3_lip-u1/pad3-11_c1.4e5_Fx0.5_6.50kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "D#3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/Ds3_lip-u1/pad3-11_c1.4e5_F5.46_2.00kPa_t.wav",
+  "3_ours_medium": "onset/Ds3_lip-u1/pad3-11_c1.4e5_Fx0.8_3.50kPa_t.wav",
+  "4_ours_loud": "onset/Ds3_lip-u1/pad3-11_c1.4e5_Fx0.4_7.57kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "E3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/E3_lip-u1/pad3-11_c1.4e5_Fx1.1_1.88kPa_t.wav",
+  "3_ours_medium": "onset/E3_lip-u1/pad3-11_c1.4e5_Fx0.9_3.00kPa_t.wav",
+  "4_ours_loud": "onset/E3_lip-u1/pad3-11_c1.4e5_Fx0.6_6.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "F3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/F3_lip-u1/pad3-11_c1.4e5_F5.62_2.00kPa_t.wav",
+  "3_ours_medium": "onset/F3_lip-u1/pad3-11_c1.4e5_Fx0.9_2.93kPa_t.wav",
+  "4_ours_loud": "onset/F3_lip-u1/pad3-11_c1.4e5_Fx0.6_5.50kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "F#3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/Fs3_lip-u1/pad3-11_c1.4e5_F4.78_2.50kPa_t.wav",
+  "3_ours_medium": "onset/Fs3_lip-u1/pad3-11_c1.4e5_F3.88_3.50kPa_t.wav",
+  "4_ours_loud": "onset/Fs3_lip-u1/pad3-11_c1.4e5_Fx0.4_6.50kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "G3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/G3_lip-u1/pad3-11_c1.4e5_F4.94_2.50kPa_t.wav",
+  "3_ours_medium": "onset/G3_lip-u1/pad3-11_c1.4e5_F4.06_3.50kPa_t.wav",
+  "4_ours_loud": "onset/G3_lip-u1/pad3-11_c1.4e5_Fx0.5_7.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "G#3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/Gs3_lip-u1/pad3-11_c1.4e5_F5.1_2.50kPa_t.wav",
+  "3_ours_medium": "onset/Gs3_lip-u1/pad3-11_c1.4e5_Fx0.8_4.00kPa_t.wav",
+  "4_ours_loud": "onset/Gs3_lip-u1/pad3-11_c1.4e5_F3.12_6.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "A3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/A3_lip-u1/pad3-11_c1.4e5_Fx0.9_3.00kPa_t.wav",
+  "3_ours_medium": "onset/A3_lip-u1/pad3-11_c1.4e5_F4.25_4.00kPa_t.wav",
+  "4_ours_loud": "onset/A3_lip-u1/pad3-11_c1.4e5_Fx0.6_5.50kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "A#3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/As3_lip-u1/pad3-11_c1.4e5_F5.34_2.50kPa_t.wav",
+  "3_ours_medium": "onset/As3_lip-u1/pad3-11_c1.4e5_F4.58_3.50kPa_t.wav",
+  "4_ours_loud": "onset/As3_lip-u1/pad3-11_c1.4e5_Fx0.5_6.50kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "B3": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/B3_lip-u1/pad3-11_c1.4e5_F5.54_2.50kPa_t.wav",
+  "3_ours_medium": "onset/B3_lip-u1/pad3-11_c1.4e5_Fx0.8_3.50kPa_t.wav",
+  "4_ours_loud": "onset/B3_lip-u1/pad3-11_c1.4e5_Fx0.6_5.50kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "C4": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/C4_lip-u1/pad3-11_c1.4e5_Fx1_2.50kPa_t.wav",
+  "3_ours_medium": "onset/C4_lip-u1/pad3-11_c1.4e5_Fx0.9_3.27kPa_t.wav",
+  "4_ours_loud": "onset/C4_lip-u1/pad3-11_c1.4e5_Fx0.7_5.00kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ },
+ "C#4": {
+  "1_TinySOL_pp": "tinysol:pp",
+  "2_ours_soft": "onset/Cs4_lip-u1/pad3-11_c1.4e5_Fx1.1_2.50kPa_t.wav",
+  "3_ours_medium": "onset/Cs4_lip-u1/pad3-11_c1.4e5_Fx1_3.00kPa_t.wav",
+  "4_ours_loud": "onset/Cs4_lip-u1/pad3-11_c1.4e5_F3.61_5.50kPa_t.wav",
+  "5_TinySOL_ff": "tinysol:ff"
+ }
+}

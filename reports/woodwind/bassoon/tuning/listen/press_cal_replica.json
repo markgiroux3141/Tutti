@@ -1,0 +1,795 @@
+{
+ "_key": "{\"embs\": null, \"spec\": null, \"targets\": {\"A#1\": 1.385, \"A#3\": -32.599999999999994, \"A3\": -132.48, \"B1\": 3.875, \"B2\": 15.805, \"B3\": -25.67, \"C#2\": -19.55, \"C#3\": -46.46, \"C2\": -4.895, \"C3\": 27.495, \"C4\": -40.375, \"D#2\": -3.255, \"D2\": -51.269999999999996, \"D3\": -52.36, \"E2\": -27.77, \"E3\": -81.125, \"F#3\": -71.895, \"F2\": -20.895, \"F3\": 22.795, \"G#2\": -0.16499999999999998, \"G2\": -74.85499999999999, \"G3\": -51.980000000000004}}",
+ "A#2|A#2": {
+  "press_um": 0.0,
+  "cents": null,
+  "plays": 0
+ },
+ "A#2|B2": {
+  "press_um": -336.61909090909097,
+  "cents": -7.350000000000001,
+  "target_c": 15.805,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -673.2381818181819,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -336.61909090909097,
+    "cents": -7.35,
+    "whole": true
+   },
+   {
+    "press_um": -105.06909090909096,
+    "cents": 39.74,
+    "whole": false
+   }
+  ]
+ },
+ "A#2|C#3": {
+  "press_um": -299.97764090909106,
+  "cents": -41.519999999999996,
+  "target_c": -46.46,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -833.5552818181822,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -416.7776409090911,
+    "cents": -58.14,
+    "whole": true
+   },
+   {
+    "press_um": -299.97764090909106,
+    "cents": -41.519999999999996,
+    "whole": true
+   }
+  ]
+ },
+ "A#2|C3": {
+  "press_um": -132.86363636363674,
+  "cents": 25.61,
+  "target_c": 27.495,
+  "plays": 2,
+  "tried": [
+   {
+    "press_um": -304.21363636363674,
+    "cents": 10.36,
+    "whole": true
+   },
+   {
+    "press_um": -132.86363636363674,
+    "cents": 25.61,
+    "whole": true
+   }
+  ]
+ },
+ "A#2|D#3": {
+  "press_um": -333.00931818181823,
+  "cents": -123.14,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -1332.037272727273,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -666.0186363636365,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -333.00931818181823,
+    "cents": -123.14,
+    "whole": true
+   }
+  ]
+ },
+ "A#2|D3": {
+  "press_um": -76.26181818181846,
+  "cents": -48.76,
+  "target_c": -52.36,
+  "plays": 2,
+  "tried": [
+   {
+    "press_um": -479.01181818181834,
+    "cents": -92.63499999999999,
+    "whole": true
+   },
+   {
+    "press_um": -76.26181818181846,
+    "cents": -48.76,
+    "whole": true
+   }
+  ]
+ },
+ "A#3|A#3": {
+  "press_um": 0.0,
+  "cents": null,
+  "plays": 0
+ },
+ "A#3|B3": {
+  "press_um": -148.1009090909089,
+  "cents": -50.47,
+  "target_c": -25.67,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -148.1009090909089,
+    "cents": -50.47,
+    "whole": true
+   },
+   {
+    "press_um": 99.89909090909106,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": 99.89909090909106,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "A#3|C#4": {
+  "press_um": -975.2294545454546,
+  "cents": null,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -975.2294545454546,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -487.6147272727273,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -243.80736363636365,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "A#3|C4": {
+  "press_um": -112.31272727272716,
+  "cents": -56.5,
+  "target_c": -40.375,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -112.31272727272716,
+    "cents": -56.5,
+    "whole": true
+   },
+   {
+    "press_um": 48.93727272727284,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": 48.93727272727284,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "A#3|D#4": {
+  "press_um": -214.29409090909093,
+  "cents": -104.405,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -857.1763636363637,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -428.58818181818185,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -214.29409090909093,
+    "cents": -104.405,
+    "whole": true
+   }
+  ]
+ },
+ "A#3|D4": {
+  "press_um": -138.22749999999994,
+  "cents": -136.685,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -552.9099999999997,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -276.45499999999987,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -138.22749999999994,
+    "cents": -136.685,
+    "whole": true
+   }
+  ]
+ },
+ "C#5|A#4": {
+  "press_um": -204.4947272727272,
+  "cents": null,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -204.4947272727272,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -102.2473636363636,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -51.1236818181818,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "C#5|B4": {
+  "press_um": -608.1549090909091,
+  "cents": null,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -608.1549090909091,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -304.07745454545454,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -152.03872727272727,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "C#5|C#5": {
+  "press_um": 0.0,
+  "cents": null,
+  "plays": 0
+ },
+ "C#5|C5": {
+  "press_um": -118.05432727272716,
+  "cents": null,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -118.05432727272716,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -59.02716363636358,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -29.51358181818179,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "C#5|D5": {
+  "press_um": -182.02863636363637,
+  "cents": null,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -182.02863636363637,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -91.01431818181818,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -45.50715909090909,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "D#2|A#1": {
+  "press_um": -112.94190909090914,
+  "cents": -1.8399999999999996,
+  "target_c": 1.385,
+  "plays": 2,
+  "tried": [
+   {
+    "press_um": -192.34190909090913,
+    "cents": -6.555,
+    "whole": true
+   },
+   {
+    "press_um": -112.94190909090914,
+    "cents": -1.8399999999999999,
+    "whole": true
+   }
+  ]
+ },
+ "D#2|B1": {
+  "press_um": -114.44722727272723,
+  "cents": 2.22,
+  "target_c": 3.875,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -415.49445454545446,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -207.74722727272723,
+    "cents": -5.455,
+    "whole": true
+   },
+   {
+    "press_um": -114.44722727272723,
+    "cents": 2.22,
+    "whole": true
+   }
+  ]
+ },
+ "D#2|C#2": {
+  "press_um": -164.52554545454544,
+  "cents": -21.515,
+  "target_c": -19.55,
+  "plays": 2,
+  "tried": [
+   {
+    "press_um": -329.0510909090909,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -164.52554545454544,
+    "cents": -21.515,
+    "whole": true
+   }
+  ]
+ },
+ "D#2|C2": {
+  "press_um": -231.53982386363637,
+  "cents": 8.08,
+  "target_c": -4.895,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -926.1592954545455,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -463.07964772727274,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -231.53982386363637,
+    "cents": 8.08,
+    "whole": true
+   }
+  ]
+ },
+ "D#2|D#2": {
+  "press_um": 0.0,
+  "cents": null,
+  "plays": 0
+ },
+ "D#2|D2": {
+  "press_um": -144.71528636363635,
+  "cents": -28.009999999999998,
+  "target_c": -51.269999999999996,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -578.8611454545454,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -289.4305727272727,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -144.71528636363635,
+    "cents": -28.009999999999998,
+    "whole": true
+   }
+  ]
+ },
+ "E3|A3": {
+  "press_um": -178.22045454545452,
+  "cents": -113.235,
+  "target_c": -132.48,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -712.8818181818181,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -356.44090909090903,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -178.22045454545452,
+    "cents": -113.235,
+    "whole": true
+   }
+  ]
+ },
+ "E3|E3": {
+  "press_um": 0.0,
+  "cents": null,
+  "plays": 0
+ },
+ "E3|F#3": {
+  "press_um": -527.8059090909092,
+  "cents": -89.155,
+  "target_c": -71.895,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -1055.6118181818183,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -527.8059090909092,
+    "cents": -89.155,
+    "whole": true
+   },
+   {
+    "press_um": -355.20590909090913,
+    "cents": -48.67,
+    "whole": true
+   }
+  ]
+ },
+ "E3|F3": {
+  "press_um": 97.15818181818165,
+  "cents": 16.744999999999997,
+  "target_c": 22.795,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -194.9918181818184,
+    "cents": -6.42,
+    "whole": true
+   },
+   {
+    "press_um": 97.15818181818165,
+    "cents": 16.744999999999997,
+    "whole": true
+   },
+   {
+    "press_um": 173.45895885250073,
+    "cents": 47.19,
+    "whole": false
+   }
+  ]
+ },
+ "E3|G#3": {
+  "press_um": 121.39409090909095,
+  "cents": 8.24,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -595.211818181818,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -297.605909090909,
+    "cents": -41.9,
+    "whole": true
+   },
+   {
+    "press_um": 121.39409090909095,
+    "cents": 8.24,
+    "whole": true
+   }
+  ]
+ },
+ "E3|G3": {
+  "press_um": -232.86704545454543,
+  "cents": -22.365000000000002,
+  "target_c": -51.980000000000004,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -931.4681818181817,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -465.73409090909087,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -232.86704545454543,
+    "cents": -22.365000000000002,
+    "whole": true
+   }
+  ]
+ },
+ "F#4|A4": {
+  "press_um": -1751.363,
+  "cents": null,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -1751.363,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -875.6815,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -437.84075,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "F#4|E4": {
+  "press_um": -308.3656818181819,
+  "cents": -125.83000000000001,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -1233.4627272727275,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -616.7313636363638,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -308.3656818181819,
+    "cents": -125.83000000000001,
+    "whole": true
+   }
+  ]
+ },
+ "F#4|F#4": {
+  "press_um": 0.0,
+  "cents": null,
+  "plays": 0
+ },
+ "F#4|F4": {
+  "press_um": -1105.8909090909094,
+  "cents": null,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -1105.8909090909094,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -552.9454545454547,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -276.47272727272735,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "F#4|G#4": {
+  "press_um": -389.9537954545455,
+  "cents": -56.155,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -1559.815181818182,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -779.907590909091,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -389.9537954545455,
+    "cents": -56.155,
+    "whole": true
+   }
+  ]
+ },
+ "F#4|G4": {
+  "press_um": -1396.067272727273,
+  "cents": null,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -1396.067272727273,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -698.0336363636364,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -349.0168181818182,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "G#2|A2": {
+  "press_um": -252.8854545454545,
+  "cents": null,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -252.8854545454545,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -126.44272727272725,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -63.22136363636363,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "G#2|E2": {
+  "press_um": -479.3504386363636,
+  "cents": 6.984999999999996,
+  "target_c": -27.77,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -1917.4017545454544,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -958.7008772727272,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -479.3504386363636,
+    "cents": 6.984999999999999,
+    "whole": true
+   }
+  ]
+ },
+ "G#2|F#2": {
+  "press_um": -703.761818181818,
+  "cents": -82.08500000000001,
+  "target_c": 0.0,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -703.761818181818,
+    "cents": -82.08500000000001,
+    "whole": true
+   },
+   {
+    "press_um": 117.08818181818208,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": 117.08818181818208,
+    "cents": null,
+    "whole": false
+   }
+  ]
+ },
+ "G#2|F2": {
+  "press_um": -526.1814545454546,
+  "cents": -20.265,
+  "target_c": -20.895,
+  "plays": 3,
+  "tried": [
+   {
+    "press_um": -1297.062909090909,
+    "cents": null,
+    "whole": false
+   },
+   {
+    "press_um": -648.5314545454545,
+    "cents": -33.129999999999995,
+    "whole": true
+   },
+   {
+    "press_um": -526.1814545454546,
+    "cents": -20.265,
+    "whole": true
+   }
+  ]
+ },
+ "G#2|G#2": {
+  "press_um": 0.0,
+  "cents": null,
+  "plays": 0
+ },
+ "G#2|G2": {
+  "press_um": -622.7645454545454,
+  "cents": -73.01499999999999,
+  "target_c": -74.85499999999999,
+  "plays": 2,
+  "tried": [
+   {
+    "press_um": -682.8145454545455,
+    "cents": -80.86,
+    "whole": true
+   },
+   {
+    "press_um": -622.7645454545454,
+    "cents": -73.01499999999999,
+    "whole": true
+   }
+  ]
+ }
+}

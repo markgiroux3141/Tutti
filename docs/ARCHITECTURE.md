@@ -36,7 +36,8 @@ tutti/                      Python: research and the reference implementations
   voice/                    the singing voice (parked 2026-11-30)
   performance/              score reader, alignment, measured interpretation rules, MIDI
 crates/                     Rust: the product, ported engine by engine
-  tutti-woodwind/           reeds.rs (single + double reed loops), flute.rs (the jet)
+  tutti-woodwind/           reeds.rs (single + double reed loops), flute.rs (the jet),
+                            shell.rs (the bassoon's deep reed on its tube: a study engine)
   tutti-brass/              brass.rs (lips + valves loop, steepening tube)
   tutti-strings/            the bowed strings as components (grid, body, bow, finger, pluck) and
                             engine.rs, their loop (docs/strings/STRINGS_RUST_PLAN.md)

@@ -6,6 +6,7 @@
 use numpy::{IntoPyArray, PyReadonlyArray1};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use pyo3::types::PyDict;
 use std::sync::{Mutex, MutexGuard};
 use tutti_brass::brass;
 use tutti_deep::flow2d;
@@ -27,7 +28,7 @@ macro_rules! controls {
         }
     };
 }
-use tutti_woodwind::{flute, reeds};
+use tutti_woodwind::{flute, reeds, shell};
 
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
 const SOURCE_HASH: &str = env!("TUTTI_SOURCE_HASH");
@@ -897,6 +898,219 @@ fn strings_perform<'py>(
     Ok(out)
 }
 
+fn dict_item<'py>(d: &Bound<'py, PyDict>, key: &str) -> PyResult<Bound<'py, PyAny>> {
+    d.get_item(key)?
+        .ok_or_else(|| invalid(format!("shell reed: '{key}' is missing")))
+}
+
+fn dict_arr(d: &Bound<'_, PyDict>, key: &str) -> PyResult<Vec<f64>> {
+    let item = dict_item(d, key)?;
+    let a: PyReadonlyArray1<f64> = item
+        .extract()
+        .map_err(|_| invalid(format!("shell reed: '{key}' is not a float64 vector")))?;
+    Ok(a.as_slice().map_err(invalid)?.to_vec())
+}
+
+fn dict_num(d: &Bound<'_, PyDict>, key: &str) -> PyResult<f64> {
+    dict_item(d, key)?
+        .extract::<f64>()
+        .map_err(|_| invalid(format!("shell reed: '{key}' is not a number")))
+}
+
+fn dict_idx(d: &Bound<'_, PyDict>, key: &str) -> PyResult<Vec<usize>> {
+    Ok(dict_arr(d, key)?.iter().map(|&v| v as usize).collect())
+}
+
+/// Lips stacked under `<name>_n` (each lip's points), `_b` (points x nr), `_c0`, `_kw` and, with
+/// `on`, `_on` (else all ones).
+fn dict_lips(d: &Bound<'_, PyDict>, name: &str, nr: usize, on: bool) -> PyResult<Vec<shell::Lip>> {
+    let sizes = dict_idx(d, &format!("{name}_n"))?;
+    let b = dict_arr(d, &format!("{name}_b"))?;
+    let c0 = dict_arr(d, &format!("{name}_c0"))?;
+    let kw = dict_arr(d, &format!("{name}_kw"))?;
+    let ons = if on {
+        dict_arr(d, &format!("{name}_on"))?
+    } else {
+        vec![1.0; c0.len()]
+    };
+    let total: usize = sizes.iter().sum();
+    if b.len() != total * nr || c0.len() != total || kw.len() != total || ons.len() != total {
+        return Err(invalid(format!(
+            "shell reed: '{name}' lips don't match their sizes"
+        )));
+    }
+    let mut lips = Vec::with_capacity(sizes.len());
+    let mut at = 0;
+    for g in sizes {
+        lips.push(shell::Lip {
+            b: b[at * nr..(at + g) * nr].to_vec(),
+            c0: c0[at..at + g].to_vec(),
+            kw: kw[at..at + g].to_vec(),
+            on: ons[at..at + g].to_vec(),
+        });
+        at += g;
+    }
+    Ok(lips)
+}
+
+/// The reed from `tutti/woodwind/depth/shell_rust.py`'s arrays (its doc lists the keys).
+fn shell_from(d: &Bound<'_, PyDict>) -> PyResult<shell::Shell> {
+    let nr = dict_num(d, "nr")? as usize;
+    let leak = dict_arr(d, "side_leak")?;
+    let uni_lips = dict_lips(d, "uni", nr, true)?;
+    let log_every = dict_num(d, "log_every")? as usize;
+    let model = shell::ShellModel {
+        nr,
+        nc: dict_num(d, "nc")? as usize,
+        nt: dict_num(d, "nt")? as usize,
+        sub: dict_num(d, "sub")? as usize,
+        h: dict_num(d, "h")?,
+        dyn_idx: dict_idx(d, "dyn_idx")?,
+        gcat: dict_arr(d, "gcat")?,
+        fp_k: dict_arr(d, "fp_k")?,
+        tg_k: dict_arr(d, "tg_k")?,
+        lam0_k: dict_arr(d, "lam0_k")?,
+        out: dict_arr(d, "out")?,
+        kp: dict_arr(d, "kp")?,
+        rest_c: dict_arr(d, "rest_c")?,
+        kappa: dict_arr(d, "kappa")?,
+        c_contact: dict_arr(d, "c_contact")?,
+        near: dict_num(d, "near")?,
+        tip_rest: dict_arr(d, "tip_rest")?,
+        tip_w: dict_arr(d, "tip_w")?,
+        side_leak: (leak.len() == 2).then(|| (leak[0], leak[1])),
+        margin: dict_lips(d, "margin", nr, false)?,
+        uni: if uni_lips.is_empty() {
+            None
+        } else {
+            Some(shell::Uni {
+                kinv: dict_arr(d, "uni_kinv")?,
+                lips: uni_lips,
+            })
+        },
+        log: if log_every == 0 {
+            None
+        } else {
+            let mut lip = dict_lips(d, "log", nr, true)?;
+            if lip.len() != 1 {
+                return Err(invalid("shell reed: the log needs one lip"));
+            }
+            Some(shell::Log {
+                every: log_every,
+                lip: lip.remove(0),
+                pad_p2: dict_arr(d, "pad_p2")?,
+                pad_wq: dict_arr(d, "pad_wq")?,
+                c_d: dict_arr(d, "c_d")?,
+            })
+        },
+    };
+    let state = shell::ShellState {
+        q: dict_arr(d, "q")?,
+        v: dict_arr(d, "v")?,
+        acc: dict_arr(d, "acc")?,
+        active: dict_arr(d, "active")?.iter().map(|&a| a != 0.0).collect(),
+        vol: dict_num(d, "vol")?,
+        steps: dict_num(d, "steps")? as u64,
+        n_step: dict_num(d, "n_step")? as u64,
+        lip_lost: dict_num(d, "lip_lost")?,
+        tip_gap: Vec::new(),
+    };
+    shell::Shell::new(model, &state).map_err(invalid)
+}
+
+/// The reed's state after a run and what the lip saw, as a dict of arrays and numbers.
+fn shell_state<'py>(py: Python<'py>, sh: shell::Shell) -> PyResult<Bound<'py, PyDict>> {
+    let st = sh.state();
+    let d = PyDict::new(py);
+    d.set_item("q", st.q.into_pyarray(py))?;
+    d.set_item("v", st.v.into_pyarray(py))?;
+    d.set_item("acc", st.acc.into_pyarray(py))?;
+    d.set_item("active", st.active.into_pyarray(py))?;
+    d.set_item("tip_gap", st.tip_gap.into_pyarray(py))?;
+    d.set_item("vol", st.vol)?;
+    d.set_item("steps", st.steps)?;
+    d.set_item("n_step", st.n_step)?;
+    d.set_item("lip_lost", st.lip_lost)?;
+    d.set_item("contact_stats", sh.stats.to_vec())?;
+    let lg = sh.log;
+    d.set_item("log_f_lip", lg.f_lip.into_pyarray(py))?;
+    d.set_item("log_letgo", lg.letgo.into_pyarray(py))?;
+    d.set_item("log_pad_v2", lg.pad_v2.into_pyarray(py))?;
+    d.set_item("log_pad_w", lg.pad_w.into_pyarray(py))?;
+    d.set_item("log_mode_p", lg.mode_p.into_pyarray(py))?;
+    d.set_item("log_mode_t", lg.mode_t.into_pyarray(py))?;
+    d.set_item("log_area", lg.area.into_pyarray(py))?;
+    Ok(d)
+}
+
+/// The deep reed alone (`shell.rs`'s `run_reed`): the reed of `reed` (the arrays of
+/// `tutti/woodwind/depth/shell_rust.py`) under the pressure difference `dp` per tube step.
+/// Returns (area, pumped flow, state). Releases the GIL.
+#[pyfunction]
+fn shell_reed_run<'py>(
+    py: Python<'py>,
+    reed: &Bound<'py, PyDict>,
+    dp: PyReadonlyArray1<'py, f64>,
+    tongue: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let mut sh = shell_from(reed)?;
+    let (dp, tg) = (
+        dp.as_slice().map_err(invalid)?,
+        tongue.as_slice().map_err(invalid)?,
+    );
+    if tg.len() != dp.len() {
+        return Err(invalid("shell_reed_run: inputs don't match"));
+    }
+    let (area, swept) = py.detach(|| shell::run_reed(&mut sh, dp, tg));
+    Ok((
+        area.into_pyarray(py),
+        swept.into_pyarray(py),
+        shell_state(py, sh)?,
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// The bassoon with the deep reed (`shell.rs`'s `run`): `model` a `shell::Bassoon` as JSON
+/// and `reed` the reed's arrays, both built by `tutti/woodwind/depth/shell_rust.py`; `area` the
+/// holes' open areas, nh (held) or n x nh row-major. Returns (holes n x nh, bell, mouthpiece,
+/// flow area, flow, probe (empty without one), state). Releases the GIL.
+#[pyfunction]
+fn bassoon_shell_run<'py>(
+    py: Python<'py>,
+    model: &str,
+    reed: &Bound<'py, PyDict>,
+    mouth: PyReadonlyArray1<'py, f64>,
+    tongue: PyReadonlyArray1<'py, f64>,
+    area: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let b: shell::Bassoon =
+        serde_json::from_str(model).map_err(|e| invalid(format!("bassoon_shell_run: {e}")))?;
+    b.check().map_err(invalid)?;
+    let mut sh = shell_from(reed)?;
+    let (mo, tg, ar) = (
+        mouth.as_slice().map_err(invalid)?,
+        tongue.as_slice().map_err(invalid)?,
+        area.as_slice().map_err(invalid)?,
+    );
+    let nh = b.tube.nh;
+    if tg.len() != mo.len() || !(ar.len() == nh || ar.len() == mo.len() * nh) {
+        return Err(invalid("bassoon_shell_run: inputs don't match"));
+    }
+    let o = py.detach(|| shell::run(&b, &mut sh, mo, tg, ar));
+    Ok((
+        o.holes.into_pyarray(py),
+        o.bell.into_pyarray(py),
+        o.mouthpiece.into_pyarray(py),
+        o.reed.into_pyarray(py),
+        o.flow.into_pyarray(py),
+        o.probe.into_pyarray(py),
+        shell_state(py, sh)?,
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
 #[pymodule]
 fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
@@ -919,5 +1133,7 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(strings_rng_u64, m)?)?;
     m.add_function(wrap_pyfunction!(strings_rng_draws, m)?)?;
     m.add_function(wrap_pyfunction!(strings_perform, m)?)?;
+    m.add_function(wrap_pyfunction!(shell_reed_run, m)?)?;
+    m.add_function(wrap_pyfunction!(bassoon_shell_run, m)?)?;
     Ok(())
 }

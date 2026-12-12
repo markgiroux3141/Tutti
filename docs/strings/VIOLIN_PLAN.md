@@ -581,6 +581,9 @@ first:
 
 Suggested: L1 first; L2 if L1 sounds right; L3 only on the user's go.
 
+2026-12-12: the user's go for L3, at first order (a direction per mode, four channels), with L2's
+data as its check: VIOLIN_DIRECTIVITY_PLAN.md (planned, nothing built).
+
 **Open (soft playing):** the 5 kHz band at pp (+5-6 dB over Iowa's pp in the Méditation, +6 on held
 notes); the strings' brightness contrast (the model's E darker and A / D brighter than Iowa's);
 the absolute level (the fit fixes the radiation's shape, the level follows provisional areas;

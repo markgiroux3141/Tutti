@@ -75,11 +75,16 @@ def input_impedance(
     reed_volume_m3: float = 0.0,
     hole_viscous: float | None = None,
     wall: WallLoss | None = None,
+    chimneys: bool = False,
 ) -> np.ndarray:
     """The input impedance at x = 0 (Pa s / m^3; fingerings x freqs). ``hole_area_m2``: each
     fingering's open area per hole (fingerings x holes; 0 = shut, its chimney a volume on the bore).
     ``hole_viscous``: the open holes' chimney loss factor (None: ``double_reed.HOLE_VISCOUS``).
-    ``wall``: the wall loss (None: the engine's, ``WallLoss()``)."""
+    ``wall``: the wall loss (None: the engine's, ``WallLoss()``). ``reed_volume_m3``: a volume at
+    the first node, one for all or one per fingering. ``chimneys``: the shut holes'
+    chimneys resonate as ``bassoon_reed.simulate(chimneys=True)`` has them (CHIMNEY_BRANCH of the
+    volume a series mass-volume branch at pi c / (2 t_e), the rest on the bore; the same
+    weights)."""
     area = np.atleast_2d(np.asarray(hole_area_m2, float))
     dt = 1.0 / FS_SIM
     dx = C * dt / dr.COURANT
@@ -93,7 +98,9 @@ def input_impedance(
     vol = s_node * dx
     vol[0] /= 2
     vol[-1] /= 2
-    vol[0] += reed_volume_m3
+    reed_each = np.ndim(reed_volume_m3) > 0  # one reed volume per fingering
+    if not reed_each:
+        vol[0] += reed_volume_m3
     b = np.asarray(bore.hole_b_m, float)
     t = np.asarray(bore.hole_t_m, float)
     hole_s = math.pi * b * b
@@ -132,6 +139,9 @@ def input_impedance(
     nfing = area.shape[0]
     d = np.broadcast_to(diag, (nfing,) + diag.shape).copy()
     o = np.broadcast_to(off, (nfing,) + off.shape).copy()
+    if reed_each:
+        rv = np.broadcast_to(np.asarray(reed_volume_m3, float), (nfing,))
+        d[:, 0] += 1j * w[0][None, :] * (rv / (RHO * C * C))[:, None]
     l_in = RHO * (t + dr.HOLE_INNER_CORR * b) / hole_s
     visc = dr.HOLE_VISCOUS if hole_viscous is None else hole_viscous
     if visc:
@@ -154,6 +164,25 @@ def input_impedance(
         d[open_, jj] += (1 - aa) ** 2 * y_h
         d[open_, jj + 1] += aa * aa * y_h
         o[open_, jj] += (1 - aa) * aa * y_h
+    if chimneys:
+        from tutti.woodwind import bassoon_reed as br
+
+        f_chim = C / (4 * (t + dr.HOLE_INNER_CORR * b))
+        for h in range(b.size):
+            shut = area[:, h] <= br.CLOSED_AREA_M2
+            if not shut.any() or f_chim[h] >= br.CHIMNEY_MAX_HZ:
+                continue
+            v_h = hole_s[h] * t[h]
+            c_br = br.CHIMNEY_BRANCH * v_h / (RHO * C * C)
+            w0 = math.pi * C / (2 * (t[h] + dr.HOLE_INNER_CORR * b[h]))
+            m_br = 1 / (w0**2 * c_br)
+            r_br = 2 * br.WALL_ALPHA * math.sqrt(w0 / (2 * math.pi)) / b[h] * C * m_br
+            y_br = 1 / (1j * w[0] * m_br + r_br + 1 / (1j * w[0] * c_br))
+            y_v = -1j * w[0] * c_br  # the branch's share of the volume leaves the bore
+            jj, aa = j[h], a[h]
+            d[shut, jj] += (1 - aa) * y_v + (1 - aa) ** 2 * y_br
+            d[shut, jj + 1] += aa * y_v + aa * aa * y_br
+            o[shut, jj] += (1 - aa) * aa * y_br
     eff = d[:, -1]
     for k in range(nn - 2, -1, -1):
         eff = d[:, k] - o[:, k] ** 2 / eff

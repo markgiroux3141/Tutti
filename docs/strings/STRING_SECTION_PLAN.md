@@ -1,5 +1,15 @@
 # Violin ensembles: several parts, and sections playing one part
 
+**2026-12-10/11, the user on `telemann_4parts`: "nasally", the scratch doesn't smooth out,
+resonances build up.** Diagnostics, no rendering: `scripts/strings/section_texture.py`,
+reports/strings/section/texture/README.md. Our long-term spectrum's 0.8-1.7 kHz hump over 2-4 kHz
+is +8.9 dB, real violins playing pieces +5.7..+7.4 (URMP, CNSM's real players on our three
+violins): 2-3 dB over, inside the real spread, so the average tone doesn't explain it. Remixes of
+the existing takes await the ear: a diagnostic EQ toward URMP (`mono_match`, `mono_cut`), the
+players seated in stereo (`seated`, `seated_match`). The user's direction for later (2026-12-10):
+a pool of generated bodies (VIOLIN_BODY_SPREAD_PLAN.md), the soloist on the main violin, the
+section players each drawing their own.
+
 **Status (2026-12-05): first takes rendered, awaiting the user's ear.** In
 `reports/strings/section/` (listen to the `*_plate_lufs20.wav`: -20 LUFS, the plate): Telemann TWV
 40:201's Adagio, four parts one player each (`telemann_4parts`; every note Helmholtz); the Air's
@@ -112,6 +122,63 @@ Each take today is one violin from one `score.Piece` (`violin_meditation.play`).
    louder than a soloist; keep that in the takes. The listening copies go to -20 LUFS for every
    comparison.
 
+## Why stacked violins sound nasal, and what a section player needs (2026-12-10/11)
+
+The user: four violins stacked (`telemann_4parts`) give "a weird nasally unpleasant texture", the
+scratch doesn't smooth out, resonances build up. The diagnostics
+(`scripts/strings/section_texture.py`, reports/strings/section/texture/README.md, no rendering)
+and the reasoning behind the ideas below:
+
+- **The average tone is near real.** The long-term spectrum's 0.8-1.7 kHz over 2-4 kHz is +8.9 dB
+  on our takes, +5.7..+7.4 on real players playing our three measured violins (CNSM) and +7.0 on
+  URMP's 21 violin stems (pieces; spread -2..+12). From 400 Hz to 6 kHz ours follows the real
+  Stoppani within ~3 dB, except a 4-5 dB plateau at 1.3-1.7 kHz. (Iowa's scales and
+  Philharmonia's single notes read +2..+3 dB: their note content weighs the top register evenly.
+  Compare pieces with pieces.)
+- **Stacking doesn't change the average spectrum, but it exposes the body.** Different notes summed
+  through one body have that body's long-term spectrum, at any resolution. But four lines sample
+  the same fixed resonances densely at once, so they read as a vowel. A solo line with vibrato
+  samples them sparsely, and the ear follows the line. Every player today has the Stoppani with
+  the same `unit` (the same radiating areas and modes above 6 kHz), heard from the same direction.
+- **The scratch can't average out.** Independent bows' noise adds in power, and so do their
+  harmonics, so four players have one player's noise-to-tone ratio. In a real section the noise is
+  buried by the players' pitch scatter (each harmonic smeared into a band, masking the noise
+  between harmonics), by distance and by the room. Our mix is mono, dry, every player at 1 m.
+- **Listening (awaits the user's ear):** `mono` (the original), `mono_match` / `mono_cut` (a
+  diagnostic EQ toward URMP's violins, not a fix), `seated` / `seated_match` (stereo: an arc and an
+  ORTF pair). An EQ that fixes it points at the violin's tone (sourced options before any model
+  change); `seated` points at presentation (this layer and the room); neither points at the shared
+  body or the players' sameness.
+
+**The section layer's design** (the user's direction, 2026-12-10; to build later, nothing exists):
+
+1. **A pool of generated bodies.** VIOLIN_BODY_SPREAD_PLAN.md (BS0-BS5): variants of the
+   measured Stoppani drawn from a seed within real violins' spread (Bissinger, JASA 2008, 17
+   violins). The soloist plays the main violin (Stoppani); section players draw from the pool.
+   Klimke and Levaggi are real members of the pool and the anchors that check the generated ones.
+2. **Sized for every violin on stage at once**, not the largest section: violins I and II play
+   together, so a full orchestra needs ~16 + 14 = 30 distinct violins.
+3. **Seeds, not bodies, are the pool.** A body is its modes, rebuilt from its seed in
+   milliseconds. Cache only what's expensive per body: its radiation fit (the open call below), any
+   re-tuning, and the machine screen plus the ear's verdict ("still a good violin?").
+4. **A chair owns its body.** Desk 1 outside is always pool violin 1, so a re-render keeps the same
+   instruments, and a part's players are reproducible from (piece, part, chair).
+5. **Facing, not only the body.** Above ~1 kHz a violin's radiation changes strongly with
+   direction (Weinreich's "directional tone colour"), and every player points their violin
+   differently relative to the listener: possibly the strongest decorrelator. It's cheap if each
+   take saves the bridge force (today `_signals.npz` keeps only `radiated` and `bow_v`): one string
+   simulation, then the radiation redone per player and direction afterwards (and a different
+   `unit` per player, free). Changing the body's mode frequencies puts them in the string's loop,
+   so that needs a real render. Small shifts could be applied afterwards as an approximation,
+   checked once against a render (not near the wolf).
+6. **A player's habits.** Their own seed already gives intonation, vibrato cycles, bow wander and
+   onsets. Still to source: the pitch scatter between section players, a section's vibrato depth,
+   each player's own bow place and force inside the shared bowing plan.
+7. **Seating and the room.** A stage layout per desk (distance, angle) into a stereo pair, then the
+   room from VST Experiments when it's ported (OS2-OS3). `seated` is the first provisional layout.
+8. **Cost.** A take is ~13-16x real time in Python per player: 30 violins on a 2-minute piece is
+   ~15 CPU-hours, ~1 hour on 15 cores. The strings' Rust port (STRINGS_RUST_PLAN.md) matters here.
+
 ## Checks against reality
 
 - **One player in an orchestral part:** the Aalto anechoic orchestra recordings (PHENICX-Anechoic,
@@ -135,6 +202,10 @@ Each take today is one violin from one `score.Piece` (`violin_meditation.play`).
 - The viola lines (the Air, Winter) on a violin until the viola exists, or left out.
 - Fetching PHENICX's violin parts (736 MB, academic use only).
 - Later: the section's vibrato depth and the stage layout, once sourced options are on the table.
+- The texture diagnostics' verdict: which of `mono_match`, `mono_cut`, `seated` helps (it decides
+  whether the violin's tone, the presentation or the shared body comes first).
+- Saving the bridge force in every take (a small change to the violin's take output) so facing and
+  radiation can vary per player without re-rendering.
 
 ## Where the work happens
 

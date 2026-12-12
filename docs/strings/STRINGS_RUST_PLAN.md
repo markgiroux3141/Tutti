@@ -3,7 +3,8 @@
 Started 2026-12-10 (the user: "our first port of instruments to Rust ... much more structured, so we
 can scale this cleanly. The first clean set: the strings, so violin, viola, cello and bass. Determine
 what these instruments share so we can make code reusable"). Worktree `../Tutti-strings-rust`, branch
-`strings-rust` off main 73ba8c6.
+`strings-rust` off main 73ba8c6. **Merged into main 2026-12-12** (SR1-SR7, the finger as a body,
+the gestures); SR8 goes on with the composer app (docs/orchestration/COMPOSER_APP_HANDOFF.md).
 
 This supersedes the "no Rust for the viola" of VIOLA_PLAN.md and the "ports are the user's call one at
 a time" for these four: the user called the port of all four at once.

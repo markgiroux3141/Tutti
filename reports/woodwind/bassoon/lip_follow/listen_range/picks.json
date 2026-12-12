@@ -1,0 +1,158 @@
+{
+ "A#1": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/As1_lip-s2/pad3-11_c1.4e5_Fx0.9_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "B1": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/B1_lip-s2/pad3-11_c1.4e5_Fx0.7_3.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "C2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/C2_lip-s2/pad3-11_c1.4e5_Fx0.8_3.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "C#2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/Cs2_lip-s2/pad3-11_c1.4e5_Fx0.8_3.50kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "D2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/D2_lip-s2/pad3-11_c1.4e5_Fx0.8_4.50kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "D#2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/Ds2_lip-s2/pad3-11_c1.4e5_Fx0.8_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "E2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/E2_lip-s2/pad3-11_c1.4e5_Fx0.9_3.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "F2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/F2_lip-s2/pad3-11_c1.4e5_Fx0.8_3.50kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "F#2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/Fs2_lip-s2/pad3-11_c1.4e5_Fx0.8_3.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "G2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/G2_lip-s2/pad3-11_c1.4e5_Fx0.8_3.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp",
+  "4_old_ff": "listen/G2/1_old_ff.wav",
+  "5_damped_lip_loud_tuned_tube": "onset/G2_tuned/pad3-11_c1.4e5_F3_5.00kPa_t.wav",
+  "6_damped_lip_loud": "onset/G2_lip-s2/pad3-11_c1.4e5_F3_5.00kPa_t.wav",
+  "7_damped_lip_pp": "onset/G2_lip-s2/pad3-11_c1.4e5_2.00kPa_t.wav",
+  "9_damped_lip_medium_inbounds_tube": "onset/G2_lip-r1/pad3-11_c1.4e5_Fx0.8_3.00kPa_t.wav"
+ },
+ "G#2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/Gs2_lip-s2/pad3-11_c1.4e5_Fx0.8_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "A2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/A2_lip-s2/pad3-11_c1.4e5_Fx0.9_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "A#2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/As2_lip-s2/pad3-11_c1.4e5_Fx0.75_3.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "B2": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/B2_lip-s2/pad3-11_c1.4e5_Fx0.8_3.50kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "C3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/C3_lip-s2/pad3-11_c1.4e5_Fx0.8_3.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp",
+  "4_old_ff": "listen/C3/1_old_ff.wav",
+  "5_damped_lip_loud_main_tube": "onset/C3/pad6-14_c3.1e5_F3_5.00kPa_t.wav",
+  "6_damped_lip_loud": "onset/C3_lip-s2/pad6-14_c3.1e5_F3.5_4.00kPa_t.wav",
+  "7_damped_lip_pp": "onset/C3_lip-s2/pad3-11_c1.4e5_1.60kPa_t.wav",
+  "9_damped_lip_medium_inbounds_tube": "onset/C3_lip-r1/pad3-11_c1.4e5_Fx0.8_3.00kPa_t.wav"
+ },
+ "C#3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/Cs3_lip-s2/pad3-11_c1.4e5_Fx0.8_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "D3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/D3_lip-s2/pad3-11_c1.4e5_Fx0.75_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp",
+  "4_old_ff": "listen/D3/1_old_ff.wav",
+  "5_damped_lip_loud_tuned_tube": "onset/D3_tuned/pad3-11_c1.4e5_Fx0.6_6.00kPa_t.wav",
+  "6_damped_lip_loud": "onset/D3_lip-s2/pad3-11_c1.4e5_Fx0.6_5.50kPa_t.wav",
+  "7_damped_lip_pp": "onset/D3_lip-s2/pad3-11_c1.4e5_2.20kPa_t.wav",
+  "8_no_damping_same_lip_as_6": "onset/D3_lip-s2/bare_Fx0.6_5.50kPa_t.wav",
+  "9_damped_lip_medium_inbounds_tube": "onset/D3_lip-r1/pad3-11_c1.4e5_Fx0.75_4.00kPa_t.wav"
+ },
+ "D#3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/Ds3_lip-s2/pad3-11_c1.4e5_Fx0.75_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "E3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/E3_lip-s2/pad3-11_c1.4e5_Fx0.8_4.50kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "F3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/F3_lip-s2/pad3-11_c1.4e5_Fx0.75_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "F#3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/Fs3_lip-s2/pad3-11_c1.4e5_Fx0.7_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "G3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/G3_lip-s2/pad3-11_c1.4e5_Fx0.7_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "G#3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/Gs3_lip-s2/pad3-11_c1.4e5_Fx0.8_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "A3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/A3_lip-s2/pad3-11_c1.4e5_Fx0.8_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "A#3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/As3_lip-s2/pad3-11_c1.4e5_Fx0.8_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "B3": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/B3_lip-s2/pad3-11_c1.4e5_Fx0.8_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "C4": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/C4_lip-s2/pad3-11_c1.4e5_Fx0.8_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ },
+ "C#4": {
+  "1_TinySOL_ff": "tinysol:ff",
+  "2_damped_lip_medium": "onset/Cs4_lip-s2/pad3-11_c1.4e5_Fx0.9_4.00kPa_t.wav",
+  "3_TinySOL_pp": "tinysol:pp"
+ }
+}

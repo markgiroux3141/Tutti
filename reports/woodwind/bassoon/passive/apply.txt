@@ -1,0 +1,132 @@
+
+A#1 (fizz_A#1_ff_0_harm.npz): harmonic power per band re 50-500 Hz (dB)
+                            0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k
+mouthpiece                   -15.3   -28.6   -33.5   -35.8   -40.4
+radiated (played)             -5.0   -14.2   -15.3   -18.3   -24.8
+est base                      -5.0   -14.2   -15.3   -18.3   -24.8
+path base                    +10.3   +14.4   +18.2   +17.5   +15.5
+est chim                      -5.0   -14.4   -14.9   -22.8   -31.6
+path chim                    +10.4   +14.2   +18.6   +13.0    +8.7
+est wall                      -4.9   -14.1   -15.4   -18.5   -25.4
+path wall                    +10.4   +14.5   +18.1   +17.3   +15.0
+est chim_wall                 -4.9   -14.2   -15.3   -23.6   -32.2
+path chim_wall               +10.4   +14.4   +18.2   +12.2    +8.1
+TinySOL ff                    -1.3   -16.0   -21.1   -28.4   -50.9
+Iowa ff                       -3.8   -14.5   -26.1   -30.4   -42.7
+Philharmonia ff               -3.9   -13.9   -20.0   -24.1   -32.4
+DAGA 2021 bassoonist          -1.0   -20.0   -27.5   -31.9   -50.6
+est base - players            -2.5    +1.1    +8.4   +11.0   +21.9
+est chim - players            -2.4    +0.9    +8.8    +6.6   +15.1
+est wall - players            -2.4    +1.2    +8.3   +10.9   +21.4
+est chim_wall - players       -2.4    +1.1    +8.4    +5.8   +14.5
+played - players              -2.5    +1.1    +8.4   +11.1   +21.9
+est base - DAGA               -4.0    +5.8   +12.3   +13.6   +25.8
+est chim - DAGA               -4.0    +5.6   +12.7    +9.1   +19.0
+est wall - DAGA               -3.9    +5.9   +12.2   +13.4   +25.3
+est chim_wall - DAGA          -3.9    +5.8   +12.3    +8.3   +18.4
+
+F3 (fizz_F3_ff_mf_0_harm.npz): harmonic power per band re 50-500 Hz (dB)
+                            0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k
+mouthpiece                   -17.3   -30.3   -36.3   -38.7   -47.7
+radiated (played)             -0.2   -12.9   -10.7   -15.6   -27.8
+est base                      +0.5   -12.9   -10.7   -15.8   -28.0
+path base                    +17.8   +17.4   +25.6   +22.9   +19.7
+est chim                      +0.5   -12.8   -10.6   -17.0   -35.1
+path chim                    +17.8   +17.4   +25.7   +21.7   +12.6
+est wall                      -1.2   -13.4   -12.0   -17.2   -29.6
+path wall                    +16.1   +16.8   +24.3   +21.5   +18.2
+est chim_wall                 -1.2   -13.4   -11.9   -18.3   -36.6
+path chim_wall               +16.1   +16.9   +24.4   +20.4   +11.1
+TinySOL ff                    +2.2    -4.3   -16.5   -24.8   -39.7
+Iowa ff                      +10.7    -9.3   -15.2   -22.6   -33.1
+Philharmonia ff               -2.5    -7.5   -27.5   -27.1   -42.1
+est base - players            -5.9    -6.1    +5.1    +7.9    +8.4
+est chim - players            -5.9    -6.0    +5.2    +6.6    +1.3
+est wall - players            -7.6    -6.6    +3.9    +6.4    +6.8
+est chim_wall - players       -7.6    -6.6    +4.0    +5.4    -0.2
+played - players              -6.7    -6.1    +5.2    +8.0    +8.6
+
+D3 (fizz_D3_ff_mf_0_harm.npz): harmonic power per band re 50-500 Hz (dB)
+                            0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k
+mouthpiece                   -15.4   -31.1   -35.4   -39.3   -46.9
+radiated (played)             -4.5   -24.3   -14.9   -22.2   -31.2
+est base                      -3.8   -24.6   -15.0   -22.4   -31.4
+path base                    +11.6    +6.5   +20.4   +16.9   +15.4
+est chim                      -3.9   -24.5   -15.2   -25.2   -35.3
+path chim                    +11.5    +6.6   +20.3   +14.1   +11.6
+est wall                      -5.3   -25.1   -16.7   -23.8   -33.2
+path wall                    +10.1    +6.0   +18.8   +15.5   +13.6
+est chim_wall                 -5.4   -25.0   -17.0   -27.4   -37.1
+path chim_wall               +10.0    +6.1   +18.5   +11.9    +9.8
+TinySOL ff                    +2.3    -6.3   -25.8   -37.4   -46.5
+Iowa ff                       -1.7   -15.9   -28.8   -31.8   -51.2
+Philharmonia ff               -6.1   -11.7   -41.2   -33.3   -47.4
+est base - players            -4.1   -13.5   +12.3   +12.2   +17.4
+est chim - players            -4.2   -13.3   +12.1    +9.4   +13.5
+est wall - players            -5.6   -14.0   +10.6   +10.8   +15.6
+est chim_wall - players       -5.7   -13.8   +10.3    +7.2   +11.8
+played - players              -4.8   -13.2   +12.3   +12.4   +17.6
+
+C2 (fizz_C2_ff_0_harm.npz): harmonic power per band re 50-500 Hz (dB)
+                            0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k
+mouthpiece                    -9.3   -23.4   -27.5   -32.3   -40.1
+radiated (played)             -0.5    -7.6   -13.8   -17.5   -26.4
+est base                      +1.3    -8.9   -15.2   -18.8   -27.9
+path base                    +10.6   +14.5   +12.4   +13.5   +12.2
+est chim                      +1.3    -9.4   -15.5   -25.0   -34.2
+path chim                    +10.6   +14.0   +12.1    +7.3    +5.8
+est wall                      +0.7    -8.8   -15.0   -19.0   -28.6
+path wall                    +10.1   +14.6   +12.6   +13.3   +11.4
+est chim_wall                 +0.8    -9.2   -15.2   -25.7   -35.0
+path chim_wall               +10.1   +14.2   +12.3    +6.6    +5.1
+TinySOL ff                    -1.5   -13.4   -17.7   -21.2   -52.3
+Iowa ff                       -3.3   -14.0   -21.7   -32.0   -46.7
+Philharmonia ff               -6.6   -14.8   -24.7   -33.2   -51.2
+est base - players            +3.7    +4.8    +4.5    +7.8   +21.6
+est chim - players            +3.7    +4.3    +4.3    +1.6   +15.3
+est wall - players            +3.2    +4.9    +4.7    +7.6   +20.9
+est chim_wall - players       +3.2    +4.5    +4.5    +1.0   +14.5
+played - players              +1.9    +6.1    +5.9    +9.2   +23.1
+
+G3 (fizz_G3_ff_0_harm.npz): harmonic power per band re 50-500 Hz (dB)
+                            0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k
+mouthpiece                    -9.3   -23.4   -30.7   -32.9   -41.2
+radiated (played)             -5.1   -12.6   -21.9   -15.0   -33.0
+est base                      -2.6   -13.1   -23.0   -16.0   -34.4
+path base                     +6.7   +10.4    +7.7   +16.9    +6.8
+est chim                      -2.6   -13.9   -24.2   -19.9   -39.8
+path chim                     +6.7    +9.6    +6.5   +13.1    +1.4
+est wall                      -4.6   -14.2   -24.2   -17.3   -35.5
+path wall                     +4.7    +9.2    +6.5   +15.6    +5.7
+est chim_wall                 -4.6   -14.9   -25.0   -20.9   -40.7
+path chim_wall                +4.7    +8.6    +5.7   +12.0    +0.4
+TinySOL ff                    +3.3    -9.7   -24.0   -22.9   -45.7
+Iowa ff                       +0.5   -12.2   -27.2   -34.1   -42.8
+Philharmonia ff               -8.2   -21.2   -36.9   -30.4   -43.5
+est base - players            -4.5    -2.1    +2.6   +12.4    +9.8
+est chim - players            -4.5    -2.9    +1.4    +8.6    +4.4
+est wall - players            -6.5    -3.3    +1.4   +11.1    +8.7
+est chim_wall - players       -6.5    -3.9    +0.6    +7.5    +3.5
+played - players              -7.0    -1.6    +3.7   +13.4   +11.3
+
+D2 (fizz_D2_ff_0_harm.npz): harmonic power per band re 50-500 Hz (dB)
+                            0.5-1k  1-1.4k  1.4-2k    2-4k    4-5k
+mouthpiece                   -10.8   -27.6   -30.6   -34.7   -41.7
+radiated (played)             +1.6    -9.6   -15.6   -17.5   -28.2
+est base                      +2.6   -10.5   -16.5   -18.6   -29.3
+path base                    +13.4   +17.1   +14.1   +16.1   +12.4
+est chim                      +2.5   -10.7   -17.3   -25.7   -34.4
+path chim                    +13.4   +16.9   +13.2    +9.1    +7.3
+est wall                      +1.5   -11.5   -17.3   -19.9   -30.8
+path wall                    +12.3   +16.1   +13.2   +14.8   +10.9
+est chim_wall                 +1.4   -11.7   -18.0   -27.2   -35.8
+path chim_wall               +12.3   +15.9   +12.5    +7.6    +5.8
+TinySOL ff                   -11.5   -16.3   -28.0   -29.0   -59.0
+Iowa ff                       -5.5   -23.8   -33.4   -41.0   -52.9
+Philharmonia ff               -9.9   -26.8   -31.7   -43.3   -61.7
+est base - players           +11.0    +9.5   +14.2   +16.4   +26.6
+est chim - players           +11.0    +9.3   +13.4    +9.3   +21.5
+est wall - players            +9.9    +8.5   +13.4   +15.1   +25.1
+est chim_wall - players       +9.9    +8.3   +12.7    +7.8   +20.1
+played - players             +10.0   +10.4   +15.1   +17.5   +27.7
+-> reports\woodwind\bassoon\reed_to_room\apply_A#1_F3_D3_C2_G3_D2.json

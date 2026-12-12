@@ -1,0 +1,1086 @@
+{
+ "start": "tuned",
+ "tier": "holes",
+ "rounds": [
+  {
+   "tube": "tuned",
+   "stats": {
+    "whole": 20,
+    "in_tune": 5,
+    "rms_c": 37.52167072818045
+   },
+   "measured": {
+    "A#1": {
+     "played_c": -34.44196813633573,
+     "peak_c": -32.122403024548156,
+     "pull_c": -2.3195651117875755,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.362548498638134,
+     "screen": "below (1.42 s)"
+    },
+    "B1": {
+     "played_c": -36.6741090113729,
+     "peak_c": -27.828233485352445,
+     "pull_c": -8.845875526020453,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -24.864639555530452,
+     "screen": "below (1.41 s)"
+    },
+    "C2": {
+     "played_c": -5.058005573041915,
+     "peak_c": 10.545686313538706,
+     "pull_c": -15.60369188658062,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.89038135927221,
+     "screen": "below (1.41 s)"
+    },
+    "C#2": {
+     "played_c": -27.797036619269498,
+     "peak_c": -0.976785335318046,
+     "pull_c": -26.820251283951453,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.87970581711332,
+     "screen": "below (1.41 s)"
+    },
+    "D2": {
+     "played_c": 0.17843725332795818,
+     "peak_c": 42.930247022067654,
+     "pull_c": -42.7518097687397,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -15.406332454781326,
+     "screen": "below (1.43 s)"
+    },
+    "D#2": {
+     "played_c": -24.917452419109438,
+     "peak_c": 5.785810658571432,
+     "pull_c": -30.70326307768087,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -16.29499152414438,
+     "screen": "below (1.42 s)"
+    },
+    "E2": {
+     "played_c": 5.807208901990117,
+     "peak_c": 24.24645897444006,
+     "pull_c": -18.439250072449944,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -16.005460113523135,
+     "screen": "below (1.42 s)"
+    },
+    "F2": {
+     "played_c": -34.669944255934254,
+     "peak_c": 11.155012875522477,
+     "pull_c": -45.82495713145673,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -15.151681887710787,
+     "screen": "below (1.41 s)"
+    },
+    "F#2": {
+     "played_c": -20.45456527573573,
+     "peak_c": 11.861366550186736,
+     "pull_c": -32.31593182592247,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -18.40071861601942,
+     "screen": "below (1.44 s)"
+    },
+    "G2": {
+     "played_c": 18.75840116077825,
+     "peak_c": 40.78427746301694,
+     "pull_c": -22.025876302238693,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -17.997389066777036,
+     "screen": "note (1.35 s)"
+    },
+    "G#2": {
+     "played_c": -53.546063347071566,
+     "peak_c": -24.749414968955065,
+     "pull_c": -28.7966483781165,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -20.41610743188037,
+     "screen": "note (1.06 s)"
+    },
+    "A2": {
+     "played_c": -94.50309467081797,
+     "peak_c": -60.22743122976297,
+     "pull_c": -34.275663441055,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -18.129324188819517,
+     "screen": "note (1.16 s)"
+    },
+    "A#2": {
+     "played_c": 13.390160518616838,
+     "peak_c": 53.420511526809705,
+     "pull_c": -40.030351008192866,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.618836090979975,
+     "screen": "note (1.26 s)"
+    },
+    "B2": {
+     "played_c": 36.63103639346801,
+     "peak_c": 73.96130822577126,
+     "pull_c": -37.330271832303254,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -24.034584483784975,
+     "screen": "warble (0.23 s), note (1.21 s)"
+    },
+    "C3": {
+     "played_c": 18.583098479675122,
+     "peak_c": 69.74827738790988,
+     "pull_c": -51.16517890823476,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -25.34880832530491,
+     "screen": "note (1.40 s)"
+    },
+    "C#3": {
+     "played_c": -21.52819359329547,
+     "peak_c": 53.06625153892756,
+     "pull_c": -74.59444513222303,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.78817805638917,
+     "screen": "note (1.40 s)"
+    },
+    "D3": {
+     "played_c": -11.78846206252186,
+     "peak_c": 66.55484715269286,
+     "pull_c": -78.34330921521472,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.057964747470173,
+     "screen": "note (1.39 s)"
+    },
+    "D#3": {
+     "played_c": -59.28469662915807,
+     "peak_c": 43.28175355907498,
+     "pull_c": -102.56645018823305,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -17.430093826275645,
+     "screen": "note (1.38 s)"
+    },
+    "E3": {
+     "played_c": -55.700765008621474,
+     "peak_c": 6.575375940055517,
+     "pull_c": -62.27614094867699,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -15.344514958222895,
+     "screen": "note (1.36 s)"
+    },
+    "F3": {
+     "played_c": 36.28984055448982,
+     "peak_c": 105.00176271083951,
+     "pull_c": -68.71192215634969,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -16.285365712807153,
+     "screen": "in-between (1.40 s)"
+    }
+   }
+  },
+  {
+   "tube": "lip-r1",
+   "stats": {
+    "whole": 19,
+    "in_tune": 12,
+    "rms_c": 32.11182896506824
+   },
+   "measured": {
+    "A#1": {
+     "played_c": -31.91791384732399,
+     "peak_c": -29.18889878853746,
+     "pull_c": -2.72901505878653,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.33195268182301,
+     "screen": "below (1.43 s)"
+    },
+    "B1": {
+     "played_c": -6.072505601595706,
+     "peak_c": -0.8748843951236495,
+     "pull_c": -5.197621206472057,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -22.90127838549349,
+     "screen": "below (1.41 s)"
+    },
+    "C2": {
+     "played_c": -2.4626944492779663,
+     "peak_c": 10.100837301247518,
+     "pull_c": -12.563531750525485,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.704220699288555,
+     "screen": "below (1.41 s)"
+    },
+    "C#2": {
+     "played_c": -4.2141538060583965,
+     "peak_c": 19.073067104430205,
+     "pull_c": -23.2872209104886,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -18.548758215445456,
+     "screen": "below (1.41 s)"
+    },
+    "D2": {
+     "played_c": 3.0102670591234175,
+     "peak_c": 43.17759953060195,
+     "pull_c": -40.16733247147854,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -15.514342763577432,
+     "screen": "below (1.43 s)"
+    },
+    "D#2": {
+     "played_c": -1.3605929015188036,
+     "peak_c": 26.32988527122255,
+     "pull_c": -27.690478172741354,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -16.320934482004542,
+     "screen": "below (1.42 s)"
+    },
+    "E2": {
+     "played_c": null,
+     "peak_c": 16.342618298151436,
+     "pull_c": null,
+     "regimes": [
+      "octave",
+      "octave",
+      "octave",
+      "octave"
+     ],
+     "level_db": -15.189156658372639,
+     "screen": "squeak [below] (0.22 s), squeak [octave] (0.05 s), below (0.47 s), octave (0.68 s)"
+    },
+    "F2": {
+     "played_c": -13.199914529120823,
+     "peak_c": 31.96989574034639,
+     "pull_c": -45.16981026946721,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -15.91435327654214,
+     "screen": "below (1.41 s)"
+    },
+    "F#2": {
+     "played_c": -2.377174689825874,
+     "peak_c": 28.657075918463345,
+     "pull_c": -31.03425060828922,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.543993095739868,
+     "screen": "below (1.44 s)"
+    },
+    "G2": {
+     "played_c": 1.4683778188846865,
+     "peak_c": 32.338655992294164,
+     "pull_c": -30.870278173409478,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -16.285020104101555,
+     "screen": "note (1.34 s)"
+    },
+    "G#2": {
+     "played_c": -15.69407300797988,
+     "peak_c": 10.91255113806043,
+     "pull_c": -26.60662414604031,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -20.88068414273037,
+     "screen": "squeak [octave] (0.14 s), in-between (0.19 s), squeak [below] (0.08 s), note (0.86 s)"
+    },
+    "A2": {
+     "played_c": -94.22240897179736,
+     "peak_c": -58.957359065751454,
+     "pull_c": -35.26504990604591,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.212245096430813,
+     "screen": "squeak [onset] (0.33 s), note (1.11 s)"
+    },
+    "A#2": {
+     "played_c": 16.129055589087187,
+     "peak_c": 55.77728910063723,
+     "pull_c": -39.648233511550046,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.421208597529407,
+     "screen": "note (1.36 s)"
+    },
+    "B2": {
+     "played_c": 12.267301003845763,
+     "peak_c": 53.27169493607642,
+     "pull_c": -41.004393932230656,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -25.216621613080466,
+     "screen": "note (1.37 s)"
+    },
+    "C3": {
+     "played_c": 8.728932289524002,
+     "peak_c": 61.92890928618874,
+     "pull_c": -53.19997699666474,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -26.506219469961017,
+     "screen": "note (1.40 s)"
+    },
+    "C#3": {
+     "played_c": -7.195936744505897,
+     "peak_c": 72.23116274603794,
+     "pull_c": -79.42709949054384,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.439945198520764,
+     "screen": "note (1.38 s)"
+    },
+    "D3": {
+     "played_c": 3.1115337197712947,
+     "peak_c": 92.49289898399174,
+     "pull_c": -89.38136526422045,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.810225734533358,
+     "screen": "note (1.39 s)"
+    },
+    "D#3": {
+     "played_c": -64.21371413254666,
+     "peak_c": 42.502913863494854,
+     "pull_c": -106.71662799604151,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -18.4210961891518,
+     "screen": "note (1.40 s)"
+    },
+    "E3": {
+     "played_c": -44.24669174570314,
+     "peak_c": 17.970239832502653,
+     "pull_c": -62.21693157820579,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -14.90336757069988,
+     "screen": "note (1.40 s)"
+    },
+    "F3": {
+     "played_c": 50.65751434910409,
+     "peak_c": 110.04193558515438,
+     "pull_c": -59.38442123605029,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.374921267136433,
+     "screen": "note (1.40 s)"
+    }
+   }
+  },
+  {
+   "tube": "lip-r2",
+   "stats": {
+    "whole": 19,
+    "in_tune": 11,
+    "rms_c": 32.02163346185376
+   },
+   "measured": {
+    "A#1": {
+     "played_c": -31.903839337354064,
+     "peak_c": -29.308928524976306,
+     "pull_c": -2.5949108123777584,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.252759322855088,
+     "screen": "below (1.43 s)"
+    },
+    "B1": {
+     "played_c": -6.1603820953005854,
+     "peak_c": -1.0165018352187747,
+     "pull_c": -5.1438802600818105,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -22.8977956634662,
+     "screen": "below (1.41 s)"
+    },
+    "C2": {
+     "played_c": -2.576222388053261,
+     "peak_c": 9.936279195244646,
+     "pull_c": -12.512501583297908,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.698266716979845,
+     "screen": "below (1.41 s)"
+    },
+    "C#2": {
+     "played_c": -4.585726932516313,
+     "peak_c": 18.723939060190865,
+     "pull_c": -23.309665992707178,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -18.56718542142058,
+     "screen": "below (1.41 s)"
+    },
+    "D2": {
+     "played_c": 2.9242874101985135,
+     "peak_c": 43.00504964457846,
+     "pull_c": -40.08076223437995,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -15.510014534698389,
+     "screen": "below (1.43 s)"
+    },
+    "D#2": {
+     "played_c": -1.739663908016297,
+     "peak_c": 25.985545694986218,
+     "pull_c": -27.725209603002515,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -16.333330184939292,
+     "screen": "below (1.41 s)"
+    },
+    "E2": {
+     "played_c": null,
+     "peak_c": 16.291591905910966,
+     "pull_c": null,
+     "regimes": [
+      "note",
+      "octave",
+      "octave",
+      "octave"
+     ],
+     "level_db": -15.479048601426655,
+     "screen": "squeak [below] (0.22 s), below (0.41 s), squeak [octave] (0.06 s), below (0.48 s), squeak [octave] (0.22 s)"
+    },
+    "F2": {
+     "played_c": -13.485420542671353,
+     "peak_c": 31.689107743837113,
+     "pull_c": -45.17452828650846,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -15.888491885554574,
+     "screen": "below (1.42 s)"
+    },
+    "F#2": {
+     "played_c": -2.8689139015313083,
+     "peak_c": 28.209717088361185,
+     "pull_c": -31.078630989892492,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.553929902844274,
+     "screen": "below (1.44 s)"
+    },
+    "G2": {
+     "played_c": 2.3000819855985655,
+     "peak_c": 33.151371156179636,
+     "pull_c": -30.85128917058107,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -16.22357938534759,
+     "screen": "note (1.34 s)"
+    },
+    "G#2": {
+     "played_c": -15.500266236071012,
+     "peak_c": 11.017554829030917,
+     "pull_c": -26.517821065101927,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -20.877592361188015,
+     "screen": "in-between (0.12 s), squeak [below] (0.09 s), note (1.01 s)"
+    },
+    "A2": {
+     "played_c": -94.19819422118174,
+     "peak_c": -58.97732596752157,
+     "pull_c": -35.220868253660164,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.24136598476555,
+     "screen": "squeak [onset] (0.33 s), note (1.11 s)"
+    },
+    "A#2": {
+     "played_c": 15.980924119928154,
+     "peak_c": 55.689191423022,
+     "pull_c": -39.70826730309385,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.43501542475233,
+     "screen": "note (1.38 s)"
+    },
+    "B2": {
+     "played_c": 16.224804421763874,
+     "peak_c": 56.89289475047978,
+     "pull_c": -40.668090328715905,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -25.110668166479467,
+     "screen": "note (1.38 s)"
+    },
+    "C3": {
+     "played_c": 10.532287086784043,
+     "peak_c": 63.49017335556642,
+     "pull_c": -52.957886268782374,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -26.402833958894526,
+     "screen": "note (1.39 s)"
+    },
+    "C#3": {
+     "played_c": -4.322566473745738,
+     "peak_c": 74.76289170932462,
+     "pull_c": -79.08545818307036,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.375292822466502,
+     "screen": "note (1.40 s)"
+    },
+    "D3": {
+     "played_c": 9.854291143136646,
+     "peak_c": 100.22520304670901,
+     "pull_c": -90.37091190357236,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -20.012313033314516,
+     "screen": "note (1.39 s)"
+    },
+    "D#3": {
+     "played_c": -63.36576160389846,
+     "peak_c": 42.986245992944156,
+     "pull_c": -106.35200759684261,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -18.435232935221045,
+     "screen": "note (1.40 s)"
+    },
+    "E3": {
+     "played_c": -40.956414108916775,
+     "peak_c": 21.008645703252817,
+     "pull_c": -61.96505981216959,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -14.785173869716175,
+     "screen": "squeak [onset] (0.08 s), note (1.36 s)"
+    },
+    "F3": {
+     "played_c": 51.38412234455048,
+     "peak_c": 110.7677725793459,
+     "pull_c": -59.383650234795425,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.158388402594998,
+     "screen": "note (1.39 s)"
+    }
+   }
+  },
+  {
+   "tube": "lip-r3",
+   "stats": {
+    "whole": 19,
+    "in_tune": 11,
+    "rms_c": 32.02151435993946
+   },
+   "measured": {
+    "A#1": {
+     "played_c": -31.903726725160205,
+     "peak_c": -29.30892852487015,
+     "pull_c": -2.594798200290054,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.252961914714678,
+     "screen": "below (1.43 s)"
+    },
+    "B1": {
+     "played_c": -6.1592361303786864,
+     "peak_c": -1.0165018352416606,
+     "pull_c": -5.142734295137026,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -22.89855078247112,
+     "screen": "below (1.41 s)"
+    },
+    "C2": {
+     "played_c": -2.573954607593282,
+     "peak_c": 9.936279195238146,
+     "pull_c": -12.51023380283143,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.699209704043007,
+     "screen": "below (1.41 s)"
+    },
+    "C#2": {
+     "played_c": -4.586767412418386,
+     "peak_c": 18.723939060304566,
+     "pull_c": -23.310706472722952,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -18.561114150571402,
+     "screen": "below (1.41 s)"
+    },
+    "D2": {
+     "played_c": 2.9190021264219532,
+     "peak_c": 43.005049644516596,
+     "pull_c": -40.086047518094645,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -15.511121924169853,
+     "screen": "below (1.43 s)"
+    },
+    "D#2": {
+     "played_c": -1.7401563242809475,
+     "peak_c": 25.985545695032037,
+     "pull_c": -27.725702019312983,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -16.339643845330535,
+     "screen": "below (1.42 s)"
+    },
+    "E2": {
+     "played_c": null,
+     "peak_c": 16.291591906098706,
+     "pull_c": null,
+     "regimes": [
+      "note",
+      "octave",
+      "octave",
+      "octave"
+     ],
+     "level_db": -15.32238230883491,
+     "screen": "below (0.34 s), squeak [octave] (0.05 s), below (0.46 s), squeak [octave] (0.16 s), squeak [below] (0.28 s), squeak [octave] (0.13 s)"
+    },
+    "F2": {
+     "played_c": -13.485593934181917,
+     "peak_c": 31.689107744009597,
+     "pull_c": -45.17470167819151,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -15.894158465255233,
+     "screen": "below (1.41 s)"
+    },
+    "F#2": {
+     "played_c": -2.8685875947467903,
+     "peak_c": 28.20971708838879,
+     "pull_c": -31.078304683135578,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.554866721865444,
+     "screen": "below (1.44 s)"
+    },
+    "G2": {
+     "played_c": 2.300036449828191,
+     "peak_c": 33.151371156179636,
+     "pull_c": -30.851334706351444,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -16.222645746194196,
+     "screen": "note (1.34 s)"
+    },
+    "G#2": {
+     "played_c": -15.500385899272265,
+     "peak_c": 11.017554829030917,
+     "pull_c": -26.51794072830318,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -20.875144128465305,
+     "screen": "squeak [onset] (0.05 s), squeak [octave] (0.05 s), squeak [onset] (0.33 s), note (1.01 s)"
+    },
+    "A2": {
+     "played_c": -94.19790197469885,
+     "peak_c": -58.97732596901764,
+     "pull_c": -35.22057600568121,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.245791677615077,
+     "screen": "squeak [onset] (0.33 s), note (1.11 s)"
+    },
+    "A#2": {
+     "played_c": 15.980840832997009,
+     "peak_c": 55.68919142260807,
+     "pull_c": -39.70835058961106,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.436431806911422,
+     "screen": "note (1.33 s)"
+    },
+    "B2": {
+     "played_c": 16.224797221220307,
+     "peak_c": 56.89289475038753,
+     "pull_c": -40.66809752916723,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -25.110359833314085,
+     "screen": "note (1.39 s)"
+    },
+    "C3": {
+     "played_c": 10.531978877577679,
+     "peak_c": 63.49017335539596,
+     "pull_c": -52.95819447781828,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -26.398215721511008,
+     "screen": "note (1.37 s)"
+    },
+    "C#3": {
+     "played_c": -4.3224891254168085,
+     "peak_c": 74.76289170934746,
+     "pull_c": -79.08538083476427,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.375016633401327,
+     "screen": "note (1.38 s)"
+    },
+    "D3": {
+     "played_c": 9.854143937823746,
+     "peak_c": 100.22520304661687,
+     "pull_c": -90.37105910879312,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -20.009970146187396,
+     "screen": "note (1.39 s)"
+    },
+    "D#3": {
+     "played_c": -63.36562977446407,
+     "peak_c": 42.98624599288454,
+     "pull_c": -106.35187576734862,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -18.435696296207475,
+     "screen": "note (1.40 s)"
+    },
+    "E3": {
+     "played_c": -40.9563688957097,
+     "peak_c": 21.008645703140786,
+     "pull_c": -61.96501459885049,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -14.782275589931553,
+     "screen": "note (1.36 s)"
+    },
+    "F3": {
+     "played_c": 51.38402314208615,
+     "peak_c": 110.7677725793459,
+     "pull_c": -59.38374943725975,
+     "regimes": [
+      "note",
+      "note",
+      "note",
+      "note"
+     ],
+     "level_db": -19.159850899142203,
+     "screen": "note (1.40 s)"
+    }
+   }
+  }
+ ]
+}

@@ -10,6 +10,16 @@ from tutti.woodwind.depth.reed_shell import Blade, Shell
 A_M, B_M, T_M, E_PA, NU, RHO = 0.03, 0.015, 0.5e-3, 5e9, 0.3, 1000.0
 
 
+@pytest.fixture(autouse=True)
+def _keep_bassoon_simulate(monkeypatch):
+    """Importing scripts/woodwind/bassoon_shell_play (two tests here) installs the deep reed's
+    simulate in bassoon_reed for the whole process: today's is put back after each test (2026-12-09:
+    test_bassoon_reed.py run after this file failed 4 tests on the copy)."""
+    from tutti.woodwind import bassoon_reed as br
+
+    monkeypatch.setattr(br, "simulate", br.simulate)
+
+
 def _plate(**kw) -> Blade:
     return Blade(
         length_m=A_M,
@@ -244,6 +254,48 @@ def test_quasi_static_modes_keep_the_statics_and_stop_the_chatter():
     assert churn["qs"] < 0.1 * max(churn["full"], 1e-9) or churn["qs"] < 0.01
 
 
+def test_unequal_pair_of_equal_blades_is_the_pair(pair):
+    """reed_shell.unequal_pair with both blades the same is today's Pair: the rest under a lip and
+    the played reed's modes, exactly."""
+    from tutti.woodwind.depth.reed_shell import Lip, unequal_pair
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    bl = pair.sym.blade
+    eq = unequal_pair(bl, bl, 11, 7, rails_tie=False)
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    f0 = np.zeros(pair.sym.ndof)
+    a, b = pair.solve(f0, [(lip, z)]), eq.solve(f0, [(lip, z)])
+    assert a["h_m"] == b["h_m"] and np.array_equal(a["da"], b["da"])
+    kw = {"eta": 1 / 4.3, "n_modes": 12}
+    ra, rb = (ShellReed(p, [(lip, z)], 1 / 96000, **kw) for p in (pair, eq))
+    assert np.array_equal(ra.omega, rb.omega)
+
+
+def test_twisted_pair_is_both_blades_energies():
+    """A twisted pair (the lower blade the upper one mirrored, Ewell's lopsided field): Pair's
+    half energy in (d_sym, d_anti) is half the two blades' own energies at w_L = d_s + d_a,
+    w_U = d_s - d_a, and the mirror reads the field at -y."""
+    import dataclasses
+
+    from tutti.woodwind.depth.reed_shell import unequal_pair
+
+    up = _selmer()
+    lo = dataclasses.replace(up, mirror=True)
+    x, y = np.full(3, 2e-3), np.array([-5e-3, 0.0, 4e-3])
+    assert np.allclose(lo.thickness(x, y), up.thickness(x, -y), rtol=1e-12)
+    assert abs(up.thickness(x[:1], y[:1])[0] - up.thickness(x[:1], -y[:1])[0]) > 1e-6
+    tw = unequal_pair(lo, up, 11, 7, rails_tie=False)
+    s_l, s_u = Shell(lo, 11, 7), Shell(up, 11, 7)
+    assert abs(tw.k_sa).max() > 1e-3 * abs(tw.sym.K).max()
+    rng = np.random.default_rng(1)
+    ds, da = (1e-5 * rng.standard_normal(tw.sym.ndof) for _ in range(2))
+    for k, kl, ku, ksa in ((tw.sym.K, s_l.K, s_u.K, tw.k_sa), (tw.sym.M, s_l.M, s_u.M, tw.m_sa)):
+        half = 0.5 * (ds @ (k @ ds) + da @ (k @ da)) + ds @ (ksa @ da)
+        blades = 0.25 * ((ds + da) @ (kl @ (ds + da)) + (ds - da) @ (ku @ (ds - da)))
+        assert half == pytest.approx(blades, rel=1e-10)
+
+
 def test_lip_force_balances_the_blades(pair):
     """A lip pressed on one blade, no pressure: its force is what the blades push back (the sym
     part's reactions at the wire and the rails, summed over w at the vertices = the lip's force
@@ -306,6 +358,41 @@ def test_shell_reed_static_limit_and_pumping(pair):
     assert vol == pytest.approx(v_static, rel=2e-2)
     assert sr.vol_compliance_m3_pa * dp == pytest.approx(vol, rel=1e-3)
     assert sr.lip_margin() == 0.0
+
+
+def test_substeps_are_the_reed_at_a_finer_step(pair):
+    """ShellReed.substeps n at dt is the reed at dt / n stepped n times per dt with dp held: the
+    same last area and the mean pumped flow, bit for bit (LEDGER B-169: the contact needs it)."""
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    kw = {"eta": 1 / 4.3, "n_modes": 12}
+    two = ShellReed(pair, [(lip, z)], 1 / 48000, substeps=2, **kw)
+    fine = ShellReed(pair, [(lip, z)], 1 / 96000, **kw)
+    assert two.h == fine.dt
+    rng = np.random.default_rng(3)
+    for dp in 3000.0 * rng.random(400):  # into contact and out
+        a2, s2 = two.step(dp)
+        _, sa = fine.step(dp)
+        af, sb = fine.step(dp)
+        assert a2 == af and s2 == 0.5 * (sa + sb)
+
+
+def test_shell_reed_builds_the_same_reed_every_time(pair, plate):
+    """ARPACK's start vector is fixed (its default is random): the reduced basis, and so a played
+    note, is the same bit for bit build after build (2026-12-09: unfixed, the same D3 ff run twice
+    gave a shut share 0.061 / 0.057, and G2 played in another state)."""
+    from tutti.woodwind.depth.reed_shell import Lip
+    from tutti.woodwind.depth.shell_reed import ShellReed
+
+    lip = Lip(10.75e-3, 6.5e-3, 1e8)
+    z = pair.sym.lip_touch(lip) - 0.2e-3
+    a, b = (ShellReed(pair, [(lip, z)], 1 / 96000, eta=1 / 4.3, n_modes=12) for _ in range(2))
+    assert np.array_equal(a.phi_s, b.phi_s) and np.array_equal(a.omega, b.omega)
+    (fa, va), (fb, vb) = plate.modes(4), plate.modes(4)
+    assert np.array_equal(fa, fb) and np.array_equal(va, vb)
 
 
 def test_lip_body_static_is_the_lip_on_its_spring(pair):

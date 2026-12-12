@@ -1,0 +1,155 @@
+note,midi,fingering,description,page
+A#1,34,Bb B C D 123|E 123F,Basic.,wfg_basn_bas_1.html
+B1,35,B C D 123|E 123F,Basic.,wfg_basn_bas_1.html
+C2,36,C D 123|E 123F,Basic.,wfg_basn_bas_1.html
+C#2,37,C D 123C#|E 123F,Basic.,wfg_basn_bas_1.html
+D2,38,D 123|E 123F,Basic.,wfg_basn_bas_1.html
+D#2,39,D 123Eb|E 123F,Basic.,wfg_basn_bas_1.html
+E2,40,W 123C#|E 123F,"Lowers pitch, improves tone to match D2 and F2.",wfg_basn_alt_1.html
+E2,40,W 123|E 123F,Basic.,wfg_basn_bas_1.html
+F2,41,W 123|123F,Basic.,wfg_basn_bas_1.html
+F#2,42,W 123|123F#,,wfg_basn_alt_1.html
+F#2,42,123|123F F#,,wfg_basn_alt_1.html
+F#2,42,W 123|F# 123F,Basic.,wfg_basn_bas_1.html
+F#2,42,W 123|123F F#,Use in combination with fingerings using the right thumb.,wfg_basn_bas_1.html
+G2,43,W 123|123,Basic.,wfg_basn_bas_1.html
+G#2,44,W 123|123G#,Basic.,wfg_basn_bas_1.html
+G#2,44,W 123|G# 123,Use in combination with fingerings using the right little finger.,wfg_basn_bas_1.html
+A2,45,W 123|12-,Basic.,wfg_basn_bas_1.html
+A#2,46,W 123|Bb 12-,Basic.,wfg_basn_bas_1.html
+A#2,46,W 123|12Bb-,Use in combination with fingerings not using RH 3.,wfg_basn_bas_1.html
+B2,47,W 123|1--,Basic.,wfg_basn_bas_1.html
+C3,48,W 123|---,Basic.,wfg_basn_bas_1.html
+C#3,49,W 123|E C#---F,,wfg_basn_alt_1.html
+C#3,49,W 123|Bb C#---,,wfg_basn_alt_1.html
+C#3,49,D C# W 123|---,Basic.,wfg_basn_bas_1.html
+D3,50,W 12-|---,Basic.,wfg_basn_bas_1.html
+D#3,51,W 1-3Eb| ---,,wfg_basn_alt_1.html
+D#3,51,W 1-3|---,Basic. Use in combination with E3.,wfg_basn_bas_1.html
+D#3,51,W 1-3|Bb -2-,Basic. Great for pp.,wfg_basn_bas_1.html
+D#3,51,W 1-3Eb|Bb -2-,,wfg_basn_bas_1.html
+D#3,51,C# W 12-|---,Trill fingering with D3.,wfg_basn_bas_1.html
+E3,52,W 1--|E --3F,Great for pp.,wfg_basn_alt_1.html
+E3,52,W 1--|---,Basic.,wfg_basn_bas_1.html
+F3,53,Bb B C D ---|E 1-3,Great for pp.,wfg_basn_alt_1.html
+F3,53,W ---|---,Basic.,wfg_basn_bas_1.html
+F#3,54,W ¼23|123F#,Use in combination with fingerings using the right thumb.,wfg_basn_alt_2.html
+F#3,54,W ¼23|E F# 123F,,wfg_basn_alt_2.html
+F#3,54,¼23|F# 123,,wfg_basn_alt_2.html
+F#3,54,¼23|123F#,,wfg_basn_alt_2.html
+F#3,54,¼23|E F# 123F,,wfg_basn_alt_2.html
+F#3,54,¼23|123F F#,,wfg_basn_alt_2.html
+F#3,54,W ¼23|F# 123F,Basic. Leave more than half of LH 1 hole open.,wfg_basn_bas_2.html
+F#3,54,W ¼23|123F F#,Basic. Use in combination with fingerings using the right thumb.,wfg_basn_bas_2.html
+G3,55,W ½23|123G#,,wfg_basn_alt_2.html
+G3,55,½23|123G#,,wfg_basn_alt_2.html
+G3,55,W ½23Eb|123,Basic. Cover about half of LH 1 hole.,wfg_basn_bas_2.html
+G#3,56,¾23|123G#,,wfg_basn_alt_2.html
+G#3,56,¾23|G# 123,,wfg_basn_alt_2.html
+G#3,56,W ¾23|123G#,Basic. Cover more than half of LH 1 hole.,wfg_basn_bas_2.html
+G#3,56,W ¾23|G# 123,Basic. Use in combination with fingerings using the right little finger.,wfg_basn_bas_2.html
+A3,57,123|12-,Basic.,wfg_basn_bas_2.html
+A3,57,a 123|12-,Flick fingering for slurs.,wfg_basn_bas_2.html
+A#3,58,123|Bb 12-,Basic.,wfg_basn_bas_2.html
+A#3,58,a 123|Bb 12-,Flick fingering for slurs.,wfg_basn_bas_2.html
+A#3,58,b 123|Bb 12-,Flick fingering for slurs.,wfg_basn_bas_2.html
+A#3,58,123|12Bb-,Use in combination with fingerings not using RH 3.,wfg_basn_bas_2.html
+A#3,58,a 123|12Bb-,"Use in combination with fingerings not using RH 3, flick fingering for slurs.",wfg_basn_bas_2.html
+A#3,58,b 123|12Bb-,"Use in combination with fingerings not using RH 3, flick fingering for slurs.",wfg_basn_bas_2.html
+B3,59,123|1--,Basic.,wfg_basn_bas_2.html
+B3,59,b 123|1--,Flick fingering for slurs.,wfg_basn_bas_2.html
+C4,60,123|---,Basic.,wfg_basn_bas_2.html
+C4,60,b 123|---,Flick fingering for slurs.,wfg_basn_bas_2.html
+C#4,61,C# 123|Bb 123F,,wfg_basn_alt_2.html
+C#4,61,12–|1––,"Use in combination with D4 for a fast alternate, trill, or turn.",wfg_basn_alt_2.html
+C#4,61,D C# 123|---,Basic.,wfg_basn_bas_2.html
+C#4,61,C# 123|-23F,For slurs.,wfg_basn_bas_2.html
+D4,62,12-|-23F,Great for pp.,wfg_basn_alt_2.html
+D4,62,12-|---,Basic.,wfg_basn_bas_2.html
+D4,62,d 12-|---,Flick fingering for slurs.,wfg_basn_bas_2.html
+D4,62,b 12-|---,Flick fingering for slurs.,wfg_basn_bas_2.html
+D#4,63,12-|1-3,"Great for slurs from Ab4, excellent response.",wfg_basn_alt_2.html
+D#4,63,12-|-23,,wfg_basn_alt_2.html
+D#4,63,12-|--3,,wfg_basn_alt_2.html
+D#4,63,C# 12-|---,,wfg_basn_alt_2.html
+D#4,63,12-Eb|123,,wfg_basn_alt_2.html
+D#4,63,1-3Eb|---,,wfg_basn_alt_2.html
+D#4,63,12-|123,Basic.,wfg_basn_bas_2.html
+E4,64,1-3Eb|-23,,wfg_basn_alt_2.html
+E4,64,1--Eb|---,,wfg_basn_alt_2.html
+E4,64,1--|---,,wfg_basn_alt_2.html
+E4,64,1-3Eb|123,Basic.,wfg_basn_bas_2.html
+F4,65,1-3|12-,,wfg_basn_alt_2.html
+F4,65,-23Eb|12-,,wfg_basn_alt_2.html
+F4,65,-23|12-,,wfg_basn_alt_2.html
+F4,65,1--|12-,,wfg_basn_alt_2.html
+F4,65,1-3Eb|12-,Basic.,wfg_basn_bas_2.html
+F#4,66,W ½23|1--,,wfg_basn_alt_3.html
+F#4,66,½23Eb|1--,,wfg_basn_alt_3.html
+F#4,66,W ½23Eb|1--,,wfg_basn_alt_3.html
+F#4,66,-2-Eb|Bb 12-,,wfg_basn_alt_3.html
+F#4,66,1-3Eb|Bb 12-,,wfg_basn_alt_3.html
+F#4,66,1-3|Bb 12-,,wfg_basn_alt_3.html
+F#4,66,-2-Eb|12-F,,wfg_basn_alt_3.html
+F#4,66,-2-|1--,,wfg_basn_alt_3.html
+F#4,66,---Eb|G# 12-,,wfg_basn_alt_3.html
+F#4,66,---Eb|G# -2-,,wfg_basn_alt_3.html
+F#4,66,-23Eb|Bb 12-,Basic.,wfg_basn_bas_3.html
+F#4,66,-23Eb|12-F,Basic.,wfg_basn_bas_3.html
+G4,67,W ½23|1--F,,wfg_basn_alt_3.html
+G4,67,W ½23Eb|---G#,,wfg_basn_alt_3.html
+G4,67,W ½23|---G#,,wfg_basn_alt_3.html
+G4,67,W ½23Eb|---,,wfg_basn_alt_3.html
+G4,67,W ½23|---,,wfg_basn_alt_3.html
+G4,67,W ½23Eb|1--F,Basic.,wfg_basn_bas_3.html
+G#4,68,W ½23Eb|--3,,wfg_basn_alt_3.html
+G#4,68,W ½23Eb|Bb ---F,,wfg_basn_alt_3.html
+G#4,68,W ½23Eb|Bb -23,,wfg_basn_alt_3.html
+G#4,68,W ½23|--3,,wfg_basn_alt_3.html
+G#4,68,W ½23|Bb ---F,,wfg_basn_alt_3.html
+G#4,68,W ½23|Bb -23,,wfg_basn_alt_3.html
+G#4,68,W ¾23Eb|--3,Basic.,wfg_basn_bas_3.html
+A4,69,a C# 123Eb|---F,,wfg_basn_alt_3.html
+A4,69,a C# 123Eb|Bb -23,,wfg_basn_alt_3.html
+A4,69,a C# 123|--3,,wfg_basn_alt_3.html
+A4,69,a C# 123|---F,,wfg_basn_alt_3.html
+A4,69,a C# ½23Eb|--3,,wfg_basn_alt_3.html
+A4,69,a C# 123Eb|--3,Basic.,wfg_basn_bas_3.html
+A#4,70,a C# 123|12-F,,wfg_basn_alt_3.html
+A#4,70,C# W 123Eb|-2-F,,wfg_basn_alt_3.html
+A#4,70,C# W 123Eb|E 12-F,,wfg_basn_alt_3.html
+A#4,70,C# W 123Eb|E -2-F,,wfg_basn_alt_3.html
+A#4,70,a C# ½23Eb|12-F,,wfg_basn_alt_3.html
+A#4,70,a C# 123Eb|12-F,Basic.,wfg_basn_bas_3.html
+B4,71,b 12-Eb|Bb 12-F,,wfg_basn_alt_3.html
+B4,71,b 12-Eb|Bb 1--F,,wfg_basn_alt_3.html
+C5,72,b 1--Eb|Bb 12-F,,wfg_basn_alt_3.html
+C5,72,b 1--Eb|Bb 1--F,,wfg_basn_alt_3.html
+C#5,73,d b 1-3Eb|1-3,,wfg_basn_alt_3.html
+C#5,73,d 1-3Eb|1-3,,wfg_basn_alt_3.html
+C#5,73,d 1-3Eb|E 1-3G#,,wfg_basn_alt_3.html
+C#5,73,d 1-3Eb|1-3G#,,wfg_basn_alt_3.html
+C#5,73,d 1-3Eb|E 1-3,,wfg_basn_alt_3.html
+D5,74,d -½3Eb|Bb --3F,,wfg_basn_alt_3.html
+D5,74,d -23Eb|Bb --3G#,,wfg_basn_alt_3.html
+D5,74,b -23Eb|Bb --3G#,,wfg_basn_alt_3.html
+D5,74,d -½3Eb|Bb --3G#,,wfg_basn_alt_3.html
+D5,74,d --3Eb|--3G#,,wfg_basn_alt_3.html
+D5,74,--3Eb|--3F,,wfg_basn_alt_3.html
+D#5,75,d -eb-3Eb|Bb --3G#,,wfg_basn_alt_3.html
+D#5,75,d -eb-3|Bb --3G#,,wfg_basn_alt_3.html
+D#5,75,d -eb-3Eb|Bb ---G#,,wfg_basn_alt_3.html
+D#5,75,d -eb-3|Bb ---G#,,wfg_basn_alt_3.html
+D#5,75,C# ½23|C#---G#,,wfg_basn_alt_3.html
+D#5,75,C# ½23|---G#,,wfg_basn_alt_3.html
+D#5,75,C# –23|–2–F#,Flat.,wfg_basn_alt_3.html
+D#5,75,C# –23Eb|–2–F#,Less flat than previous fingering.,wfg_basn_alt_3.html
+E5,76,C# ½23|G# 123F,,wfg_basn_alt_3.html
+E5,76,C# –eb23|–2–F#,Flat.,wfg_basn_alt_3.html
+E5,76,C# –eb23Eb|–2–F#,Less flat than previous fingering.,wfg_basn_alt_3.html
+F5,77,C# 12-|F# 123G#,Bright and full of overtones.,wfg_basn_alt_3.html
+F5,77,C# 12-|F# 123F,Bright and full of overtones.,wfg_basn_alt_3.html
+F5,77,C# 123|F# 123G#,Bright and full of overtones.,wfg_basn_alt_3.html
+F5,77,C# 123|F# 123F,Bright and full of overtones.,wfg_basn_alt_3.html
+F#5,78,a 1––|–––,Requires a tight embouchure.,wfg_basn_alt_3.html
+G5,79,a 12–|1––,Requires a tight embouchure.,wfg_basn_alt_3.html

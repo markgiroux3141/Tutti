@@ -1,0 +1,641 @@
+{
+ "source": "design: optimized (played pitch at ff on the deep shell reed with the closed chimneys, Bn1's ff breath; the maker's loop on the Petersen fit's bocal, reed seat and provisional holes (T2), the whisper pip, flick holes and half-hole covers (T3); scripts/woodwind/bassoon_tuning.py, reports/woodwind/bassoon/tuning/)",
+ "petersen_rms_c": 46.52855417697269,
+ "petersen_rms_c_replica": 45.7902922812552,
+ "bar": {
+  "n_notes": 41,
+  "replica_pass": 10,
+  "pass": 28,
+  "close": 3,
+  "robust": 22,
+  "rms_c": 27.2761903151468
+ },
+ "spec": {
+  "bocal_dl_m": -0.013932951776179174,
+  "veq_m3": 1.7400207769925414e-06,
+  "holes": {
+   "1": [
+    1.2018146626808721,
+    1.0974434694070816
+   ],
+   "2": [
+    1.0976260305727323,
+    1.0481123520767193
+   ],
+   "3": [
+    1.0310796706967418,
+    1.015448372299658
+   ],
+   "4": [
+    1.086452209205164,
+    1.0420732514015856
+   ],
+   "8": [
+    1.061092144808733,
+    0.8070736116332917
+   ],
+   "10": [
+    1.1306427287253704,
+    0.8626004871598769
+   ],
+   "14": [
+    0.8760617704964204,
+    0.8819028700510873
+   ],
+   "17": [
+    1.413367335836124,
+    0.6612915960858228
+   ],
+   "18": [
+    0.6152297657060447,
+    1.3453190890263362
+   ],
+   "20": [
+    1.2955126478716683,
+    0.846495963859098
+   ],
+   "21": [
+    1.1030178725614181,
+    1.053392702613326
+   ],
+   "23": [
+    1.0073624034299422,
+    1.1183388991373404
+   ],
+   "25": [
+    0.9958380429708378,
+    1.1323447948458878
+   ],
+   "26": [
+    0.9752929937909419,
+    1.2096237643409125
+   ],
+   "27": [
+    0.8808251057618174,
+    1.0936485512567091
+   ],
+   "28": [
+    1.1792438508953342,
+    0.8724825779085474
+   ],
+   "29": [
+    1.0170211019145576,
+    1.0646651655418127
+   ],
+   "30": [
+    0.9292003459115098,
+    1.100831096145336
+   ],
+   "31": [
+    0.7585722886407672,
+    1.1772599323563346
+   ]
+  },
+  "whisper": [
+   320.4999999999964,
+   0.0006341982697327952,
+   0.0018522572433140444
+  ],
+  "covers": {
+   "F#3": {
+    "L1": 0.2556254465289741
+   },
+   "G3": {
+    "L1": 0.49612656265137767
+   },
+   "G#3": {
+    "L1": 0.7528648808911877
+   }
+  },
+  "fingerings": {
+   "D4": "b 12-|---",
+   "F4": "1--|12-",
+   "F#4": "---Eb|Gs 12-",
+   "C#5": "d 1-3Eb|1-3Gs"
+  }
+ },
+ "embouchure_source": "design: optimized (T4: each note's lips' force (Grothe 2015's paired ff or mean, thesis Fig. 5.27), both lips' press (provisional, -400..+500 um) and Bn1's ff breath x0.85-1.15 (Fuks & Sundberg 1999), trimmed to 0 c on the tuned tube)",
+ "embouchure": {
+  "A#1": {
+   "lips": "ff",
+   "pm_pa": 2402.62925,
+   "press_lo_um": -150.0,
+   "press_up_um": -150.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "B1": {
+   "lips": "ff",
+   "pm_pa": 2439.4041875000003,
+   "press_lo_um": 0.0,
+   "press_up_um": 0.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "C2": {
+   "lips": "ff",
+   "pm_pa": 2476.179125,
+   "press_lo_um": 203.29999999999998,
+   "press_up_um": 203.29999999999998,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "C#2": {
+   "lips": "ff",
+   "pm_pa": 2512.9540625,
+   "press_lo_um": 116.29999999999998,
+   "press_up_um": 116.29999999999998,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "D2": {
+   "lips": "ff",
+   "pm_pa": 2549.7290000000003,
+   "press_lo_um": 16.3965894313518,
+   "press_up_um": 16.3965894313518,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "D#2": {
+   "lips": "mf",
+   "pm_pa": 2615.106666666667,
+   "press_lo_um": -91.75,
+   "press_up_um": -91.75,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "E2": {
+   "lips": "ff",
+   "pm_pa": 2680.4843333333333,
+   "press_lo_um": 62.08700592885376,
+   "press_up_um": 62.08700592885376,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "F2": {
+   "lips": "ff",
+   "pm_pa": 2745.862,
+   "press_lo_um": 68.07623407643311,
+   "press_up_um": 68.07623407643311,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "F#2": {
+   "lips": "ff",
+   "pm_pa": 2853.7351500000004,
+   "press_lo_um": 193.75,
+   "press_up_um": 193.75,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "G2": {
+   "lips": "ff",
+   "pm_pa": 2961.6083,
+   "press_lo_um": -321.48538963391667,
+   "press_up_um": -321.48538963391667,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "G#2": {
+   "lips": "mf",
+   "pm_pa": 3069.48145,
+   "press_lo_um": -69.0,
+   "press_up_um": -69.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "A2": {
+   "lips": "mf",
+   "pm_pa": 3177.3546,
+   "press_lo_um": 142.97499999999997,
+   "press_up_um": 142.97499999999997,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "A#2": {
+   "lips": "ff",
+   "pm_pa": 3285.22775,
+   "press_lo_um": -150.0,
+   "press_up_um": -150.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "B2": {
+   "lips": "ff",
+   "pm_pa": 3322.0026875000003,
+   "press_lo_um": -22.795593330446078,
+   "press_up_um": -22.795593330446078,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "C3": {
+   "lips": "mf",
+   "pm_pa": 2888.128910296875,
+   "press_lo_um": -244.1062633513268,
+   "press_up_um": -244.1062633513268,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "C#3": {
+   "lips": "ff",
+   "pm_pa": 3395.5525625,
+   "press_lo_um": 0.0,
+   "press_up_um": 0.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "D3": {
+   "lips": "mf",
+   "pm_pa": 3432.3275000000003,
+   "press_lo_um": -119.58415029735086,
+   "press_up_um": -119.58415029735086,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "D#3": {
+   "lips": "ff",
+   "pm_pa": 3497.7051666666666,
+   "press_lo_um": 500.0,
+   "press_up_um": 500.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "E3": {
+   "lips": "mf",
+   "pm_pa": 3563.082833333334,
+   "press_lo_um": 114.975,
+   "press_up_um": 114.975,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "F3": {
+   "lips": "mf",
+   "pm_pa": 3628.4605,
+   "press_lo_um": -235.3300662364698,
+   "press_up_um": -235.3300662364698,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "F#3": {
+   "lips": "ff",
+   "pm_pa": 3932.4666500000003,
+   "press_lo_um": 0.0,
+   "press_up_um": 0.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "G3": {
+   "lips": "ff",
+   "pm_pa": 4236.4728000000005,
+   "press_lo_um": 0.0,
+   "press_up_um": 0.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "G#3": {
+   "lips": "ff",
+   "pm_pa": 4540.47895,
+   "press_lo_um": 98.55,
+   "press_up_um": 98.55,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "A3": {
+   "lips": "mf",
+   "pm_pa": 5503.577297855,
+   "press_lo_um": -150.0,
+   "press_up_um": -150.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "A#3": {
+   "lips": "mf",
+   "pm_pa": 5148.49125,
+   "press_lo_um": -100.07035309056134,
+   "press_up_um": -100.07035309056134,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "B3": {
+   "lips": "mf",
+   "pm_pa": 5344.62425,
+   "press_lo_um": -35.65683537191512,
+   "press_up_um": -35.65683537191512,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "C4": {
+   "lips": "mf",
+   "pm_pa": 5540.757250000001,
+   "press_lo_um": -105.3998380841009,
+   "press_up_um": -105.3998380841009,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "C#4": {
+   "lips": "ff",
+   "pm_pa": 6594.752615550893,
+   "press_lo_um": 325.0,
+   "press_up_um": 325.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "D4": {
+   "lips": "ff",
+   "pm_pa": 5933.02325,
+   "press_lo_um": 163.14999999999998,
+   "press_up_um": 163.14999999999998,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "D#4": {
+   "lips": "mf",
+   "pm_pa": 5965.712083333334,
+   "press_lo_um": -94.6043766122098,
+   "press_up_um": -94.6043766122098,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "E4": {
+   "lips": "ff",
+   "pm_pa": 6898.161054166666,
+   "press_lo_um": 150.0,
+   "press_up_um": 150.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "F4": {
+   "lips": "ff",
+   "pm_pa": 6935.7532125,
+   "press_lo_um": 150.0,
+   "press_up_um": 150.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "F#4": {
+   "lips": "ff",
+   "pm_pa": 6811.699089999999,
+   "press_lo_um": -300.0,
+   "press_up_um": -300.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "G#4": {
+   "lips": "mf",
+   "pm_pa": 5707.470300000001,
+   "press_lo_um": -56.99725794530673,
+   "press_up_um": -56.99725794530673,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "A#4": {
+   "lips": "mf",
+   "pm_pa": 7262.804989999999,
+   "press_lo_um": -300.0,
+   "press_up_um": -300.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "B4": {
+   "lips": "ff",
+   "pm_pa": 6075.900779866789,
+   "press_lo_um": 500.0,
+   "press_up_um": 500.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  },
+  "C5": {
+   "lips": "mf",
+   "pm_pa": 6023.022658871229,
+   "press_lo_um": 150.0,
+   "press_up_um": 150.0,
+   "k_lip_n_m": null,
+   "c_lip_ns_m": null
+  }
+ },
+ "fingerings_source": "WFG's Heckel alternates (data/datasheets/wfg_bassoon_alternates.csv) where one tuned better than the chart",
+ "chosen": {
+  "A#1": {
+   "cents": 7.880000000000001,
+   "bar": "pass",
+   "fingering": "Bb B C D 123|E 123F",
+   "fingering_source": "chart"
+  },
+  "B1": {
+   "cents": -0.765,
+   "bar": "pass",
+   "fingering": "B C D 123|E 123F",
+   "fingering_source": "chart"
+  },
+  "C2": {
+   "cents": -3.175,
+   "bar": "pass",
+   "fingering": "C D 123|E 123F",
+   "fingering_source": "chart"
+  },
+  "C#2": {
+   "cents": -1.55,
+   "bar": "pass",
+   "fingering": "C D Cs 123|E 123F",
+   "fingering_source": "chart"
+  },
+  "D2": {
+   "cents": -7.859999999999999,
+   "bar": "pass",
+   "fingering": "D 123|E 123F",
+   "fingering_source": "chart"
+  },
+  "D#2": {
+   "cents": 0.8300000000000001,
+   "bar": "pass",
+   "fingering": "D Eb 123|E 123F",
+   "fingering_source": "chart"
+  },
+  "E2": {
+   "cents": 0.72,
+   "bar": "pass",
+   "fingering": "W 123|E 123F",
+   "fingering_source": "chart"
+  },
+  "F2": {
+   "cents": 0.08,
+   "bar": "pass",
+   "fingering": "W 123|123F",
+   "fingering_source": "chart"
+  },
+  "F#2": {
+   "cents": 1.6949999999999998,
+   "bar": "pass",
+   "fingering": "W 123|Fs 123F",
+   "fingering_source": "chart"
+  },
+  "G2": {
+   "cents": 0.625,
+   "bar": "pass",
+   "fingering": "W 123|123",
+   "fingering_source": "chart"
+  },
+  "G#2": {
+   "cents": 2.05,
+   "bar": "pass",
+   "fingering": "W 123|123Gs",
+   "fingering_source": "chart"
+  },
+  "A2": {
+   "cents": -16.09,
+   "bar": "pass",
+   "fingering": "W 123|12-",
+   "fingering_source": "chart"
+  },
+  "A#2": {
+   "cents": -18.83,
+   "bar": "pass",
+   "fingering": "W 123|Bbt 12-",
+   "fingering_source": "chart"
+  },
+  "B2": {
+   "cents": -0.005,
+   "bar": "pass",
+   "fingering": "W 123|1--",
+   "fingering_source": "chart"
+  },
+  "C3": {
+   "cents": 21.205,
+   "bar": "close",
+   "fingering": "W 123|---",
+   "fingering_source": "chart"
+  },
+  "C#3": {
+   "cents": 1.54,
+   "bar": "pass",
+   "fingering": "D Ct W 123|---",
+   "fingering_source": "chart"
+  },
+  "D3": {
+   "cents": -2.47,
+   "bar": "pass",
+   "fingering": "W 12-|---",
+   "fingering_source": "chart"
+  },
+  "D#3": {
+   "cents": -11.265,
+   "bar": "pass",
+   "fingering": "W 1-3|---",
+   "fingering_source": "chart"
+  },
+  "E3": {
+   "cents": -10.645,
+   "bar": "pass",
+   "fingering": "W 1--|---",
+   "fingering_source": "chart"
+  },
+  "F3": {
+   "cents": 13.68,
+   "bar": "pass",
+   "fingering": "W ---|---",
+   "fingering_source": "chart"
+  },
+  "F#3": {
+   "cents": 2.87,
+   "bar": "pass",
+   "fingering": "W \u00bc23|Fs 123F",
+   "fingering_source": "chart"
+  },
+  "G3": {
+   "cents": 3.42,
+   "bar": "pass",
+   "fingering": "W \u00bd23Eb|123",
+   "fingering_source": "chart"
+  },
+  "G#3": {
+   "cents": 1.1549999999999998,
+   "bar": "pass",
+   "fingering": "W \u00be23|123Gs",
+   "fingering_source": "chart"
+  },
+  "A3": {
+   "cents": -20.22,
+   "bar": "close",
+   "fingering": "123|12-",
+   "fingering_source": "chart"
+  },
+  "A#3": {
+   "cents": -6.55,
+   "bar": "pass",
+   "fingering": "123|Bbt 12-",
+   "fingering_source": "chart"
+  },
+  "B3": {
+   "cents": -3.18,
+   "bar": "pass",
+   "fingering": "123|1--",
+   "fingering_source": "chart"
+  },
+  "C4": {
+   "cents": -4.54,
+   "bar": "pass",
+   "fingering": "123|---",
+   "fingering_source": "chart"
+  },
+  "C#4": {
+   "cents": -15.77,
+   "bar": "pass",
+   "fingering": "D Ct 123|---",
+   "fingering_source": "chart"
+  },
+  "D4": {
+   "cents": -49.405,
+   "bar": "off",
+   "fingering": "b 12-|---",
+   "fingering_source": "WFG alternate"
+  },
+  "D#4": {
+   "cents": -2.64,
+   "bar": "pass",
+   "fingering": "12-|123",
+   "fingering_source": "chart"
+  },
+  "E4": {
+   "cents": -75.05,
+   "bar": "off",
+   "fingering": "1-3Eb|123",
+   "fingering_source": "chart"
+  },
+  "F4": {
+   "cents": -47.085,
+   "bar": "off",
+   "fingering": "1--|12-",
+   "fingering_source": "WFG alternate"
+  },
+  "F#4": {
+   "cents": -52.325,
+   "bar": "off",
+   "fingering": "---Eb|Gs 12-",
+   "fingering_source": "WFG alternate"
+  },
+  "G#4": {
+   "cents": -3.6950000000000003,
+   "bar": "pass",
+   "fingering": "W \u00be23Eb|--3",
+   "fingering_source": "chart"
+  },
+  "A#4": {
+   "cents": -74.47999999999999,
+   "bar": "off",
+   "fingering": "a Ct 123Eb|12-F",
+   "fingering_source": "chart"
+  },
+  "B4": {
+   "cents": -73.05000000000001,
+   "bar": "off",
+   "fingering": "b 12-Eb|Bbt 12-F",
+   "fingering_source": "chart"
+  },
+  "C5": {
+   "cents": 34.614999999999995,
+   "bar": "close",
+   "fingering": "b 1--Eb|Bbt 12-F",
+   "fingering_source": "chart"
+  }
+ }
+}

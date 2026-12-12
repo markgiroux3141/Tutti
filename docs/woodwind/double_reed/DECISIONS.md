@@ -32,6 +32,13 @@ shouldn't come back without a reason that answers the verdict.
   can accomplish it with a real reed, we just need to find the lever." On cane: "a reed is also non homogenous
   and probably has grain".
 - **Never retry a prescribed-opening instrument** (after the behavioural reed; memory `oboe-behaviour.md`).
+- **The order when the bassoon won't tune at every dynamic** (2026-12-11, in the session of B-205 to B-214;
+  memory `bassoon-tuning-escalation.md`): first "the faster engine"; then loosen the constraints: "we can
+  deviate from any aspect of the bassoons shape and geometry as long as it still sounds like the samples";
+  and "as a last ditch effort if all else fails, we can try things that would be impossible on a real
+  instrument like a special reed for individual notes, or other changed params to allow tuning, and dynamic
+  range. There would have to be some interpolation of values that happens as the instrument is playing to
+  avoid weird changes being audible. Again, this would be a last resort."
 - **Instrument before player** (the oboe's rule, memory `oboe-depth.md`). On the bassoon (2026-12-08) the user
   asked for a practising player alongside the physics.
 
@@ -121,15 +128,41 @@ shouldn't come back without a reason that answers the verdict.
 | 2026-12-08 | "keep experimenting, all notes + the tone"; mid-run "how many notes hit pp" (memory only) | memory |
 | 2026-12-08 | "extend the instrument to its full range so we can test those notes" | [range/README.md](../../../reports/woodwind/bassoon/range/README.md) |
 | 2026-12-08 | the reed walk: "the user's idea" | hb/README.md section 10; `bassoon_reed_walk.py` |
+| 2026-12-09 | walk2 stopped at gen 4 (on the main session's advice) | LEDGER B-145 |
+| 2026-12-09 | **the closed chimneys on the deep reed: "doesn't sound too bad, it does have a bit of the bassoon's nasal tone"; "some crackle and fizz"; use the deep reed with the chimneys for the tuned instrument** | LEDGER B-162 |
+| 2026-12-09 | the detour: tune B♭1-D5 at ff before more reed work (tone out of scope) | [BASSOON_TUNING_HANDOFF.md](../BASSOON_TUNING_HANDOFF.md) |
+| 2026-12-09 | the fizz is "almost like pop rocks crackling in someone's mouth ... very irregular"; the fix "we can step the reed twice per tube step"; **heard: "much cleaner, that seemed to work"** (`ShellReed.substeps` 2) | LEDGER B-168, B-169 |
+| 2026-12-09 | the magic squeeze "for completeness"; "can we be confident that ruling out things one by one means that they couldn't work in some combination?"; the tailor-made test tubes; the governor ("almost like a steam governor") | LEDGER B-173 to B-176 |
+| 2026-12-10 | the absorber bank; the onset bisected ("keep splitting the difference until you get something soft"); a geometry that puts the octave under the note; the players' pp pitch | LEDGER B-177 to B-180 |
+| 2026-12-10 | the soft seal ("Maybe this is our God force"); where the top comes from; the finer mesh; the lopsided reed (after the user traced Fuks & Sarvat's oboe frames, X-204); the twisted pair "for completeness" | LEDGER B-181 to B-185, B-187 |
+| 2026-12-10 | **on the soft seal's files: "if you take out the messiness at the top, our soft seal is closer in tone to pp and ff tinySOL than I thought"**; the 4 kHz cut sounded close to TinySOL's pp and ff | LEDGER B-186, B-188, B-189 |
+| 2026-12-10 | **the order: "hunt down a solution to this top end noise ... after that see if we can find a way to make all of our notes behave well (including their attacks)"; a top roll-off only as a hack "until we do find a problem", the aim a real physics source** | [NEXT_STEPS.md](NEXT_STEPS.md) "2026-12-10" |
+| 2026-12-10 | Brown's IOA papers: "these pages don't exist anymore"; "is this statement 'our model is missing something above 1.4k' even true anymore?" | LEDGER B-191; [OPEN.md](OPEN.md) A1 |
+| 2026-12-10 | **the vowel matches: "both pp's make sort of an 'oooo' vowel, where ff makes as 'ahhhh' vowel. It's this sound that matches"** | LEDGER B-191 |
+| 2026-12-10 | the slit's viscosity ("would this smooth anything out?"); the shut time ("ya, let's do it"); after the wall loss (B-194) the user paused to think. The handoff and the roll-off are proposed, not chosen | LEDGER B-192 to B-194; NEXT_STEPS "2026-12-10" |
+| 2026-12-10 | **the lip that follows the reed: "when we have soft lips pushing on the reed, does the lip pressure persist and damp the reed through it's entire motion? ... the lips will move as well to follow the reed, always touching it and damping it throughout it's entire motion. There might even be some other interesting dynamics to do with the inertia of the lips and the interplay of that and the intertia of the reed. Work with this, see if there's anything there ... or at least falsify some more ideas."** | LEDGER B-195 to B-204; [NEXT_STEPS.md](NEXT_STEPS.md) "2026-12-11" |
+| 2026-12-11 | **on the damped lip's result: "this is extremely promising, definitely the best result yet"; the order: "If we could get more notes sounding and even try to figure out how to get the proper ff formant back, that would be amazing"** (no per-file verdict on `lip_follow/listen/` recorded) | [BASSOON_LIP_HANDOFF.md](../BASSOON_LIP_HANDOFF.md); [NEXT_STEPS.md](NEXT_STEPS.md) "2026-12-11" |
+| 2026-12-11 | **the tube refitted to the damped lip's played pitch: "yes, let's do that"** (asked after the idea of "some optimization algorithm that we could run to tune the instrument"); **reed scraping as another dial "if we hit notes that never resolve or behave"** (not run); on a Rust port for the long runs: "let me know" (a recommendation, no port made) | LEDGER B-209, B-213, B-214; FAMILIES 3; [NEXT_STEPS.md](NEXT_STEPS.md) "the second session" |
+| 2026-12-11 | **the Rust port of the deep reed's loop: "ok, this is sounding promising. let's do the rust port at least to the state where our experimentation gets cheaper. Once this is done, you can inform me where we shold go from here to improve note and dynamics"** (done: the loop with the pad and the tube, the Python loop kept as the reference; the recommendation written, the user's pick open) | LEDGER B-215; [NEXT_STEPS.md](NEXT_STEPS.md) "after the Rust port" |
+| 2026-12-11 | **after the Rust port's report (the ear, the lip x breath map with draws, the loosened tube's lost top, the lip at run time): "commit and go ahead with 2 and 3"** | committed f975764; the map with draws and the top's recovery run (B-216 to B-220): `lip-t2` / `lip-u1`, an in-tune line on 28 of 28 notes (a median 10.4 dB), the lip's place as the loud end's dial; `lip_follow/listen_line/` awaits the ear; no default changed |
 
 **Bassoon defaults today:**
 - B1's bore and key map; Grothe's lumped reed; paired lips; the Veq lump; the full range's fingerings.
-- **Nothing since 2026-12-06 has changed a default.** Off: chimneys, wall loss, `smooth_s`, the slit, the leak,
-  `reed_track`, two-rate, the wall, the seam, the shell, `lip_loss`, `film_rows`, `Lagged`, the tract.
+- **Nothing since 2026-12-06 has changed the instrument's default.** Off: chimneys, wall loss, `smooth_s`, the
+  slit, the leak, `reed_track`, two-rate, the wall, the seam, the shell, `lip_loss`, `film_rows`, `Lagged`, the
+  tract, the soft seal, the lip's pad (`bassoon_lip_follow.py`, a check script only).
+- **The deep reed's own default:** `ShellReed.substeps` 2 (B-169, heard).
+- **The tuned instrument** (the deep reed, the chimneys, the tube fitted to played pitch) is behind
+  `main_bassoon(tuned=True)`, off until the user's ear (B-170).
 
-**Bassoon listening files awaiting the ear** (no bassoon verdict since 2026-12-07):
+**Bassoon listening files awaiting the ear:**
 - `practice/listen/D3_*.wav` and `G2_*.wav`;
 - the whole sessions, `practice/live_<note>_s<seed>.wav`;
-- `reed_walk/walk1_best_*.wav`.
+- `reed_walk/walk1_best_*.wav`;
+- the tuned instrument's renders (`tuning/`, B-170);
+- the magic squeeze (B-173);
+- the damped lip's dynamics on `lip-u1` (B-218 to B-220): `reports/woodwind/bassoon/lip_follow/listen_line/` (soft / medium / loud per note, the loud note with the lip further back on 8 notes; unheard).
+- the damped lip over the range, its loud note and pp, two refitted tubes (B-211 to B-214): `reports/woodwind/bassoon/lip_follow/listen_range/` (unheard).
+- the damped lip (B-202 to B-204): `reports/woodwind/bassoon/lip_follow/listen/` (the user on the result, 2026-12-11: "definitely the best result yet"; no per-file verdict recorded).
 
 **Oboe listening files never judged:** the lag in K. 314 (`reports/woodwind/oboe/reed_response/listen/`).

@@ -14,8 +14,12 @@ the third-octave band powers, ours minus theirs, less its median. The passive-pa
 
     uv run python scripts/woodwind/bassoon_reed_to_room.py run [--variants base chim ...]
     uv run python scripts/woodwind/bassoon_reed_to_room.py show
+    uv run python scripts/woodwind/bassoon_reed_to_room.py run --notes D3 C2 G3   # ours only
+    uv run python scripts/woodwind/bassoon_reed_to_room.py apply --notes Bb1 F3 D3 C2 G3
 
-Writes reports/woodwind/bassoon/reed_to_room/{variant}.npz and a summary (git-ignored plots).
+Writes reports/woodwind/bassoon/reed_to_room/{variant}_{note}.npz and a summary (git-ignored
+plots). ``apply``: the transfers on the deep reed's ff mouthpiece harmonics
+(``bassoon_fizz_split.py``'s ``*_harm.npz``) against the players' ff, to 5 kHz.
 """
 
 from __future__ import annotations
@@ -58,19 +62,34 @@ PULSE_T0_S = 0.001
 F_LO_HZ, F_HI_HZ = 50.0, 1400.0  # the figure's range, less its first 10 Hz
 
 
-def run_one(args: tuple[str, str]) -> tuple[str, str, dict]:
-    note, variant = args
+def note_map(names: list[str] | None) -> dict[str, str]:
+    """--notes: the file's name -> ours. The paper's notes keep their names (Bb1 -> A#1); any other
+    note of ours (D3, C2, G3: no measurement, compared with each other and the players) its own."""
+    if not names:
+        return dict(NOTES)
+    back = {v: k for k, v in NOTES.items()}
+    out = {}
+    for n in names:
+        key = n if n in NOTES else back.get(n, n)
+        out[key] = NOTES.get(key, n)
+    return out
+
+
+def run_one(args: tuple[str, str, str]) -> tuple[str, str, dict]:
+    note, ours, variant = args
     v = VARIANTS[variant]
     body = main_bassoon()
     bore = body.bore(reed=True)
     area = np.zeros((1, len(body.holes)))
-    for h in bn.open_holes(NOTES[note]):
-        area[0, h] = math.pi * body.holes[h].b_m ** 2
+    # the played fingering, half-holes as played (bassoon_b3.play's; on Bb1 and F3 the same as
+    # every open hole full, the 2026-12-07 files)
+    for h, share in bn.hole_fractions(ours).items():
+        area[0, h] = share * math.pi * body.holes[h].b_m ** 2
     n = int(DUR_S * FS_SIM)
     t = np.arange(n) / FS_SIM
     ctl = Controls(np.zeros(n), np.zeros(n), hole_area_m2=area)
     # the played mf reed: its volume sits at the driven node (h_s,r doesn't see it, h_s does)
-    lip = b3.lip_force_n(b3.midi(NOTES[note]), "mf", "paired")
+    lip = b3.lip_force_n(b3.midi(ours), "mf", "paired")
     reed = br.with_grothe_veq(br.embouchure(lip), body.reed_channel_m3())
     drive = PULSE_PEAK_M3S * np.exp(-0.5 * ((t - PULSE_T0_S) / PULSE_SIGMA_S) ** 2)
     out = br.simulate(
@@ -101,9 +120,9 @@ def run_one(args: tuple[str, str]) -> tuple[str, str, dict]:
     )
 
 
-def run(variants: list[str], jobs: int) -> None:
+def run(variants: list[str], jobs: int, notes: dict[str, str]) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    tasks = [(n, v) for v in variants for n in NOTES]
+    tasks = [(n, o, v) for v in variants for n, o in notes.items()]
     with ProcessPoolExecutor(jobs) as ex:
         for note, variant, r in ex.map(run_one, tasks):
             np.savez(OUT / f"{variant}_{note}.npz", **r)
@@ -137,6 +156,7 @@ def resonances(f: np.ndarray, db_adm: np.ndarray, n: int = 8) -> list[float]:
 
 
 def show(variants: list[str]) -> dict:
+    """Against the measured h_s,r: the paper's notes only (Bb1, F3)."""
     meas = g19.load()
     fc = third_octaves()
     summary: dict = {"bands_hz": fc.round(0).tolist()}
@@ -483,12 +503,126 @@ def daga(jobs: int) -> None:
     (OUT / "daga.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
 
 
+APPLY_BANDS = ((500, 1000), (1000, 1400), (1400, 2000), (2000, 4000), (4000, 5000))
+HB = ROOT / "reports/woodwind/bassoon/hb"
+
+
+def players_ff(notes: list[str]) -> dict:
+    """The players' ff harmonics per APPLY_BANDS re REF_BAND (dB), per set (TinySOL, Iowa,
+    Philharmonia), on the human target's sustains (bassoon_human.measures, widened to 5 kHz)."""
+    import bassoon_human as bh
+
+    inner = bh.measures
+
+    def measures(x, fs, note):
+        m = inner(x, fs, note)
+        if m is not None:
+            fk, pk = harmonic_powers(x, fs, f0_of(x, fs, b3.hz(b3.midi(note))), 5000.0)
+            m["ext"] = bands_re(fk, pk)
+        return m
+
+    bh.measures = measures
+    try:
+        sets = {"TinySOL": bh.tinysol(), "Iowa": bh.iowa(), "Philharmonia": bh.philharmonia()}
+    finally:
+        bh.measures = inner
+    return {n: {s: d[(n, "ff")]["ext"] for s, d in sets.items() if (n, "ff") in d} for n in notes}
+
+
+def bands_re(fk: np.ndarray, pk: np.ndarray) -> list[float]:
+    """Harmonic power per APPLY_BANDS, dB re REF_BAND's."""
+    ref = float(np.sum(pk[(fk >= REF_BAND[0]) & (fk < REF_BAND[1])]))
+    return [
+        10 * math.log10(float(np.sum(pk[(fk >= lo) & (fk < hi)])) / ref + 1e-30)
+        for lo, hi in APPLY_BANDS
+    ]
+
+
+def fizz_file(note: str) -> Path | None:
+    """The fizz split's harmonics for this note, played as its ff reference (live_ff.json's kind:
+    'ff', or 'ff_mf' where the ff lips don't start it), today's reed (tag 0)."""
+    refs = json.loads((ROOT / "reports/woodwind/bassoon/practice/live_ff.json").read_text(
+        encoding="utf-8"))  # fmt: skip
+    kind = refs.get(f"{note} x10.75", {}).get("kind", "ff")
+    for k in (kind, "ff", "ff_mf"):
+        p = HB / f"fizz_{note}_{k}_0_harm.npz"
+        if p.exists():
+            return p
+    return None
+
+
+def apply(variants: list[str], notes: dict[str, str]) -> None:
+    """Each variant's h_s,r applied to the deep reed's ff mouthpiece harmonics (the fizz split's),
+    open loop (the variant's change to the input impedance, and so to the reed's answer, is not
+    in it): the radiated bands re 50-500 Hz against the players' ff. 'radiated' is the played
+    note's own (base path), the check that 'base' reproduces it."""
+    ours = list(notes.values())
+    play = players_ff(ours)
+    hdr = " ".join(f"{lo / 1000:g}-{hi / 1000:g}k".rjust(7) for lo, hi in APPLY_BANDS)
+    out: dict = {"bands_hz": APPLY_BANDS, "notes": {}}
+    for key, note in notes.items():
+        path = fizz_file(note)
+        if path is None:
+            print(f"{note}: no fizz split harmonics (run bassoon_fizz_split.py {note})")
+            continue
+        h = np.load(path)
+        fk, mp, rad = h["fk"], h["mouthpiece"] ** 2, h["radiated"] ** 2
+        rows = {"mouthpiece": bands_re(fk, mp), "radiated (played)": bands_re(fk, rad)}
+        for v in variants:
+            p = OUT / f"{v}_{key}.npz"
+            if not p.exists():
+                continue
+            d = np.load(p)
+            g = np.interp(fk, d["f"], np.abs(d["hsr"]) ** 2, right=np.nan)
+            ok = np.isfinite(g)
+            rows[f"est {v}"] = bands_re(fk[ok], mp[ok] * g[ok])
+            rows[f"path {v}"] = list(np.subtract(rows[f"est {v}"], rows["mouthpiece"]))
+        for s, b in play.get(note, {}).items():
+            rows[f"{s} ff"] = b
+        if note == "A#1":  # a bassoonist on Grothe's bassoon, a room, dynamic unstated (B-031)
+            import digitize_grothe_2021 as g21
+
+            _, fd, db = g21.load()
+            rows["DAGA 2021 bassoonist"] = bands_re(np.asarray(fd), 10 ** (np.asarray(db) / 10))
+        ref = [play[note][s] for s in ("TinySOL", "Iowa") if s in play.get(note, {})]
+        mean = np.mean(ref, axis=0) if ref else None
+        if mean is not None:
+            for v in variants:
+                if f"est {v}" in rows:
+                    rows[f"est {v} - players"] = list(np.subtract(rows[f"est {v}"], mean))
+            rows["played - players"] = list(np.subtract(rows["radiated (played)"], mean))
+        if "DAGA 2021 bassoonist" in rows:
+            for v in variants:
+                if f"est {v}" in rows:
+                    rows[f"est {v} - DAGA"] = list(
+                        np.subtract(rows[f"est {v}"], rows["DAGA 2021 bassoonist"])
+                    )
+        print(f"\n{note} ({path.name}): harmonic power per band re 50-500 Hz (dB)\n{'':26} {hdr}")
+        for k, b in rows.items():
+            print(f"{k:26} " + " ".join(f"{x:+7.1f}" for x in b))
+        out["notes"][note] = {k: [round(float(x), 2) for x in b] for k, b in rows.items()}
+        out["notes"][note]["file"] = path.name
+    name = "apply.json" if set(notes) == set(NOTES) else f"apply_{'_'.join(ours)}.json"
+    (OUT / name).write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
+    print(f"-> {(OUT / name).relative_to(ROOT)}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=("run", "show", "split", "g517", "daga"))
+    ap.add_argument("cmd", choices=("run", "show", "split", "g517", "daga", "apply"))
     ap.add_argument("--variants", nargs="+", default=list(VARIANTS))
     ap.add_argument("--jobs", type=int, default=8)
+    ap.add_argument(
+        "--notes",
+        nargs="+",
+        default=None,
+        help="run / apply: notes beyond the paper's Bb1 and F3 (the default), e.g. D3 C2 G3",
+    )
     a = ap.parse_args()
+    notes = note_map(a.notes)
+    if a.cmd == "apply":
+        apply(a.variants, notes)
+        return
     if a.cmd == "g517":
         g517(a.jobs)
         return
@@ -499,7 +633,7 @@ def main() -> None:
         split(a.jobs)
         return
     if a.cmd == "run":
-        run(a.variants, a.jobs)
+        run(a.variants, a.jobs, notes)
     show(a.variants)
     plot(a.variants)
 

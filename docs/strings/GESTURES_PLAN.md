@@ -141,7 +141,7 @@ The fields (G1):
   pad's phrase at 8 / 100 / 250 / 500 ms: 100 ms at most** ("things start to fall apart after
   that"), held by the player (`player.FINGER_CLOSE_MAX_S`, Python and Rust) as
   `ATTACK_X_RANGE` holds the attack's.
-- **G4, the landing: built 2026-12-12 (uncommitted), awaiting the ear**
+- **G4, the landing: built 2026-12-12, awaiting the ear**
   (reports/strings/gestures/landing/README.md). The user: "we could have finger landing be one
   of the randomness knobs that have some spread. We don't need to have real data on this to
   start."

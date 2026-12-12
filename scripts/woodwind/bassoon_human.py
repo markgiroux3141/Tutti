@@ -379,14 +379,18 @@ def _fmt(s: dict | None) -> str:
     return f"{s['median']:+.1f} [{s['q25']:+.1f}, {s['q75']:+.1f}] n{s['n']}"
 
 
-def target(seam_variant: str) -> None:
+def target(seam_variants: list[str], out_name: str = "target") -> None:
     sets = {
         "TinySOL": tinysol(),
         "Iowa": iowa(),
         "RWC": rwc(),
         "Philharmonia": philharmonia(),
     }
-    ours = {"default": ours_default(), "seam": ours_seam(seam_variant)}
+    ours = {"default": ours_default()}
+    if seam_variants == ["rig_qs"]:
+        ours["seam"] = ours_seam("rig_qs")  # the H0 table's name for it
+    else:
+        ours.update({v: ours_seam(v) for v in seam_variants})
     ts = sets["TinySOL"]
     summ = {k: summarize(v, ts) for k, v in {**sets, **ours}.items()}
     # across the human sets: the per-note values pooled
@@ -423,7 +427,7 @@ def target(seam_variant: str) -> None:
         name: {f"{n} {d}": v for (n, d), v in dd.items()} for name, dd in {**sets, **ours}.items()
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "target.json").write_text(
+    (OUT / f"{out_name}.json").write_text(
         json.dumps({"summary": summ, "per_note": per_note}, indent=1, default=float),
         encoding="utf-8",
         newline="\n",
@@ -606,7 +610,9 @@ def ramp_report(tag: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["target", "ramp", "ramp-report"])
-    ap.add_argument("--seam", default="rig_qs", help="the seam's variant in deep_reed/play.json")
+    ap.add_argument("--seam", nargs="+", default=["rig_qs"],
+                    help="the seam's variants in deep_reed/play.json")  # fmt: skip
+    ap.add_argument("--name", default="target", help="the summary's file (target: H0's)")
     ap.add_argument("--notes", nargs="+", default=list(NOTES))
     ap.add_argument("--lips", nargs="+", default=["mf", "pp"], help="the lip force's dynamic")
     ap.add_argument("--fall-s", type=float, default=4.0)
@@ -615,7 +621,7 @@ def main() -> None:
     ap.add_argument("--tag", default="mf_fall4")
     a = ap.parse_args()
     if a.cmd == "target":
-        target(a.seam)
+        target(a.seam, a.name)
     elif a.cmd == "ramp":
         ramp(a.notes, a.lips, a.fall_s, a.end_frac, a.jobs, a.tag)
     else:

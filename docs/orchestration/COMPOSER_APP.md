@@ -5,7 +5,10 @@ on our mockups. I would like to eventually be able to place notes, and utilize a
 built to modify the phrase, and then render audio to listen. Let's start fleshing this out. If
 there's anything that needs to be done or finished up before this, we can do that first."
 
-**Status (2026-12-11): a first design, nothing built.** The choices at the end are the user's.
+**Status (2026-12-12): a first design, nothing built.** The user's answers so far: the window is
+HTML in the browser (decision 1, A), and `strings-rust` was merged first (decision 6, done
+2026-12-12). The other choices at the end are the user's. The next session starts from
+[COMPOSER_APP_HANDOFF.md](COMPOSER_APP_HANDOFF.md).
 Earlier rounds this builds on: [ORCHESTRATION_PLAN.md](ORCHESTRATION_PLAN.md) (the three layers,
 OR0-OR9, the first mockups), [VIOLIN_COMPOSER.md](VIOLIN_COMPOSER.md) (the four violin views, live
 mockups in [mockups/violin/](mockups/violin/index.html)), [COMPOSER_SCOPE.md](COMPOSER_SCOPE.md)
@@ -48,7 +51,7 @@ the other families.
 | the engine | `crates/tutti-strings` (the specs in `config/strings/*/instrument.json`) | built, Rust: about 1-1.5 s per second of music a part with the finger as a body |
 | the views | `mockups/violin/*.html`, `violin_core.js` | live mockups in HTML and SVG; their logic is a JavaScript stand-in for the player's own answers; nothing plays |
 
-All of it is in the `strings-rust` worktree; main has the mockups and the plans only.
+All of it is on main since 2026-12-12 (the `strings-rust` branch merged).
 
 ## What is missing (to do first)
 
@@ -76,8 +79,8 @@ All of it is in the `strings-rust` worktree; main has the mockups and the plans 
    where the instrument is silent (rests, the ring died), each piece keyed on what it plays
    (notes, fields, seed, style, the engine's hash) and reused.
 6. **Housekeeping before any of it:** the worktree's finished work committed and merged (the
-   finger as a body, the landing's cap and gesture, all uncommitted on 2026-12-11), so the app
-   starts from one tree. The manifests lack the vocabulary's `divide` and `tonic`; four stale
+   finger as a body, the landing's cap and gesture: done 2026-12-12), so the app
+   starts from one tree. Still to do: the manifests lack the vocabulary's `divide` and `tonic`; four stale
    lines (the "13-16 x real time" of the Python engine, SCORE_FORMAT.md's "not built yet" list,
    CLAUDE.md's "the orchestration suite ... nothing built", the missing NATIVE_APP_PLAN.md).
 
@@ -117,8 +120,8 @@ nothing in A is thrown away but the thin server.
 
 ## Steps
 
-- **C0, housekeeping:** commit and merge `strings-rust` (the user's word), fix the stale lines,
-  add `divide` and `tonic` to the manifests.
+- **C0, housekeeping:** commit and merge `strings-rust` (done 2026-12-12); still to do: fix the
+  stale lines, add `divide` and `tonic` to the manifests.
 - **C1, the lowering and the render (SR8):** `tutti-session`'s `render` for one part; every built
   term reaches the player; checked term by term against the player's `Request` from today's
   Python paths on the pieces we have (the Danse arabe's parts, the articulation sets), and by ear
@@ -139,7 +142,8 @@ one command).
 ## Open decisions (the user's)
 
 1. **The window:** A (the mockups made real in the browser over a local server), B (egui from the
-   start), or A then B (recommended).
+   start), or A then B (recommended). **The user (2026-12-12): A, "the html version of the UI".**
+   A native window later is not decided.
 2. **The first screen:** the grid with the inspector (recommended: it is the user's sentence,
    "place notes ... modify the phrase ... render"), or the lanes first (VIOLIN_COMPOSER.md's main
    view; better for strings' choices, more to build before the first sound).
@@ -152,4 +156,5 @@ one command).
    (proposed), or inside `tutti-strings` (STRINGS_RUST_PLAN.md decision 3's other option; it
    would tie the session to one family).
 6. **Merging first:** commit and merge `strings-rust` to main before C1 (recommended), or build
-   C1 on the branch and merge later.
+   C1 on the branch and merge later. **The user (2026-12-12): merge first, then a new worktree
+   for the app.** Done.
