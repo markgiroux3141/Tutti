@@ -103,23 +103,32 @@ And one this page adds:
 
 ## The prompt
 
-```
-Read CLAUDE.md, then docs/orchestration/COMPOSER_APP_HANDOFF.md and
-docs/orchestration/COMPOSER_APP.md, and what they point to as you need it (the live mockups in
-docs/orchestration/mockups/violin/, VIOLIN_COMPOSER.md, SCORE_FORMAT.md,
-docs/strings/STRINGS_RUST_PLAN.md "SR8", scripts/strings/landing_listen.py for today's path from
-a score to sound).
+The session may be opened in main's folder, where this page does not exist until main is moved
+up: so the prompt sets the worktree up first and reads there.
 
+```
 We are starting the composer app: the HTML UI I will use to compose. I want to place notes, shape
 the phrase with every option the instrument plays, render, and listen. Strings first (the violin,
 then the viola, cello and bass from the same code). The window is HTML in the browser over a
 local server; the music lives in Rust behind it.
 
-Set up first: make a new worktree for this, ../Tutti-composer on a new branch composer, and
-build its own .venv. Start it from main if main already contains the strings-rust merge
-(git merge-base --is-ancestor strings-rust main), otherwise from the branch strings-rust; the
-handoff's "Setting up" has the commands and the machine's quirks. Do not touch main's working
-tree (no checkout, stash, merge or uv sync there): another session is working in it.
+Set up first, before reading anything. This folder (main) has another session working in it with
+uncommitted changes: do not touch its working tree (no checkout, stash, merge, uv sync or file
+edits here). The work this builds on is merged on the branch strings-rust and may not be in main
+yet, so the plans you need may not be in this folder. Make a new worktree beside it:
+
+  git merge-base --is-ancestor strings-rust main   (exit 0: start from main; otherwise from strings-rust)
+  git worktree add "../Tutti-composer" -b composer <main or strings-rust>
+
+then EnterWorktree with path "D:/Claude Code Projects/Tutti-composer" (by path; by name it
+refuses on this machine), and build its own .venv there: CARGO_BUILD_JOBS=6 uv sync --extra
+digitize (about 5 minutes).
+
+Then, in the worktree, read its CLAUDE.md (it differs from the one loaded here), then
+docs/orchestration/COMPOSER_APP_HANDOFF.md and docs/orchestration/COMPOSER_APP.md, and what they
+point to as you need it (the live mockups in docs/orchestration/mockups/violin/,
+VIOLIN_COMPOSER.md, SCORE_FORMAT.md, docs/strings/STRINGS_RUST_PLAN.md "SR8",
+scripts/strings/landing_listen.py for today's path from a score to sound).
 
 Before building anything, put the handoff's open decisions to me in one round, each with your
 recommendation (the first screen, the inspector's scope, when to render, where the session
