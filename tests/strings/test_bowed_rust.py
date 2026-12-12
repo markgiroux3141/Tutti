@@ -19,6 +19,7 @@ from tutti.strings.bass import bass as bs
 from tutti.strings.viola import viola as va
 from tutti.strings.violin import cello as ce
 from tutti.strings.violin import engine as en
+from tutti.strings.violin import pad as pd
 from tutti.strings.violin import thermal as th
 from tutti.strings.violin import violin as vn
 from tutti.woodwind.air import Event
@@ -300,3 +301,98 @@ def test_the_violin_and_viola_as_played(inst: str, take: str) -> None:
         return int(np.flatnonzero(np.abs(py["radiated"]) > 0.0)[0] + until_s * en.FS_SIM)
 
     _agree(run, None if until_s is None else until)
+
+
+# ---- the stopping finger as a body, and the strings' stretch (docs/strings/FINGER_PLAN.md)
+
+
+def _pad_world(ctl, **kw):
+    """``engine.simulate`` in the pad's world (``pad.world``: the grids with room, the stretch, the
+    vertical polarization)."""
+
+    def run(engine):
+        w = pd.world(vn)
+        return en.simulate(
+            w.pop("grids"), w.pop("body"), vn.FRICTION, vn.fingers(), vn.BOW_WIDTH_M, ctl,
+            engine=engine, **w, **kw,
+        )  # fmt: skip
+
+    return run
+
+
+def test_the_strings_stretch() -> None:
+    """``simulate(stretch=)`` alone: a hard pizzicato on the E, today's finger."""
+    ev = [Event(0.02, 77, True, 0.9), Event(0.25, 77, False)]
+    ctl = vn.perform(ev, 0.3, seed=6, pizz=[(0.0, 1.0)])
+    run = _pad_world(ctl, pluck=vn.PLUCK)
+    assert run("python")["tension_n"][:, 3].max() > 0.05
+    _agree(run)
+
+
+@pytest.mark.parametrize("body", [False, True])
+@pytest.mark.parametrize("close_s", [0.008, 0.06])
+def test_the_finger_as_a_pad(body: bool, close_s: float, monkeypatch: pytest.MonkeyPatch) -> None:
+    """``engine.Pad``: a slurred landing and lift under the bow (a quick finger, and a slow one
+    whose string slides under the skin before the board), the vertical polarization private and
+    on the body's own answer."""
+    from tutti.strings.violin import player
+
+    monkeypatch.setattr(pd, "VERTICAL_BODY", body)
+    monkeypatch.setattr(player, "FINGER_CLOSE_S", close_s)
+    ev = [Event(0.02, 62, True, 0.6), Event(0.11, 62, False), Event(0.1, 64, True, 0.6),
+          Event(0.2, 64, False), Event(0.19, 62, True, 0.6), Event(0.28, 62, False)]  # fmt: skip
+    ev.sort(key=lambda e: (e.t_s, e.on))
+    ctl = pd.forces(vn, vn.perform(ev, 0.3, seed=5, strokes=[(0.02, 0.28)]))
+    run = _pad_world(ctl, bow_model=vn.bow_model("full", vn.bowing_speed(ctl)), pad=pd.pad(vn))
+    py = run("python")
+    fn = py["finger_n"]
+    assert fn[..., 1].max() > 1.0  # the string reached the board
+    assert np.any((fn[..., 0] > 0.0) & (np.abs(fn[..., 2]) >= pd.PAD_MU * fn[..., 0] * 0.999))
+    _agree(run)
+
+
+def test_the_pad_under_a_pizzicato(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A stopped note plucked on the pad, through ``violin.simulate`` (``FINGER_MODEL``): the
+    reference against the spec's route (the forces read in Rust) and the direct path."""
+    assert vn.FINGER_MODEL == "pad"
+    ev = [Event(0.05, 66, True, 0.6), Event(0.25, 66, False)]
+    ctl = vn.perform(ev, 0.3, seed=7, pizz=[(0.0, 1.0)])
+    assert "finger_n" in vn.simulate(ctl, engine="python")
+    _agree(lambda engine: vn.simulate(ctl, engine=engine))
+    _agree(lambda engine: vn.simulate(ctl, engine="rust-direct" if engine == "rust" else engine))
+
+
+def test_the_pad_under_a_snap(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A stopped snap pizzicato on the pad: the board's barrier beside the pad's own board (the
+    finger's footprint left to it), on the body's vertical answer; compared as the snaps are."""
+    assert vn.FINGER_MODEL == "pad"
+    ev = [Event(0.05, 69, True, 0.7), Event(0.3, 69, False)]
+    ctl = vn.perform(ev, 0.12, seed=9, snap=[(0.0, 1.0)])
+
+    def first_slaps(py) -> int:
+        hit = np.flatnonzero(py["board_n"] > 0.0)
+        assert hit.size and hit[0] + SLAP_S * en.FS_SIM < py["board_n"].size  # it slapped
+        return int(hit[0] + SLAP_S * en.FS_SIM)
+
+    # (``violin.simulate`` plays the clamp under a snap: the pad's own route here)
+    run = lambda engine: pd.simulate(vn, ctl, None, None, 0.0, False, engine=engine)  # noqa: E731
+    assert "finger_n" in run("rust") and "finger_n" not in vn.simulate(ctl)
+    _agree(run, until=first_slaps)
+
+
+def test_the_extensions_clamps_beside_the_pads() -> None:
+    """The bass's C extension with the pad (``pad.clamps_past``): the gate a clamp at the nut
+    while a fingertip stops the same string (F#1), then a key's note behind the nut (D1), the
+    fingers' forces NaN on the gate's and the keys' columns."""
+    assert bs.EXTENSION and bs.FINGER_MODEL == "pad"
+    ev = [Event(0.02, 30, True, 0.6), Event(0.13, 30, False), Event(0.13, 26, True, 0.6),
+          Event(0.24, 26, False)]  # fmt: skip
+    ev.sort(key=lambda e: (e.t_s, e.on))
+    ctl = bs.perform(ev, 0.25, seed=4)
+    f = pd.forces(bs, ctl).finger_force_n
+    clamps = np.isnan(f).any(axis=0)
+    assert clamps[-5:].sum() >= 3 and not clamps[:-5].any()  # the gate, D1's key, the touch
+    assert np.nanmax(f[:, :-5]) > pd.hold_force_n(bs)  # the fingertip on F#1
+    py = bs.simulate(ctl, engine="python")
+    assert py["finger_n"][..., 1].max() > 1.0  # the string reached the board under the finger
+    _agree(lambda engine: py if engine == "python" else bs.simulate(ctl, engine=engine))

@@ -437,6 +437,12 @@ PLUCK = en.Pluck(k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.016, 
 ENGINE = "rust"
 # The player, as ``violin.PLAYER``: "rust" or "python" (the reference).
 PLAYER = "rust"
+# The stopping finger, as ``violin.FINGER_MODEL``: "pad" (the fingertip as a body and the board
+# under it, ``tutti.strings.violin.pad``, docs/strings/FINGER_PLAN.md F5; the default since the
+# user's ear, 2026-12-11; the steel strings' stretch is off, ``pad.STRETCH_ON``; the extension's
+# gate and keys stay clamps beside the fingertips, ``pad.clamps_past``) or "press" (``FINGER``
+# alone on the player's press ramp).
+FINGER_MODEL = "pad"
 
 # The user's bowed-tone picks (docs/fable/BASS_TONE_FABLE.md rounds 3-11; ``ode11_7``, "we should
 # adopt it"), the bass's defaults since 2026-12-10 (scripts/strings/bass_picks_proof.py: the
@@ -614,8 +620,16 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
     b = body(unit, law, vertical=struck and ce.BATTUTO_BOW)
     if mute_kg:
         b = bd.with_mute(b, mute_kg, MUTE_F_HZ, MUTE_Q)
+    own_v = (struck and ce.BATTUTO_BOW) or snapped  # on the body's own vertical answer
+    extra: dict = {}
+    if FINGER_MODEL == "pad" and not own_v:  # (struck, snapped: as ``violin.simulate``)
+        import sys
+
+        from tutti.strings.violin import pad as _pad
+
+        ctl, extra = _pad.extras(sys.modules[__name__], ctl, own_v)
     return en.simulate(
-        grids(),
+        extra.pop("grids", None) or grids(),
         b,
         ce.tratto_friction() if tratto else FRICTION,
         (FINGER,) * 4,
@@ -627,9 +641,10 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
         pluck=PLUCK if ctl.pluck_string is not None else None,
         engine="rust" if engine == "rust-direct" else engine,
         strike=(struck_bow() if ce.BATTUTO_BOW else ce.STRIKE) if struck else None,
-        vertical=1.0 if (struck and ce.BATTUTO_BOW) or snapped else None,
+        vertical=extra.pop("vertical", 1.0 if own_v else None),
         board=BOARD if snapped or (struck and BATTUTO_BOARD) else None,
         hand=HAND,
+        **extra,
     )
 
 

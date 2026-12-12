@@ -1,0 +1,128 @@
+[
+ {
+  "instrument": "viola",
+  "model": "press",
+  "finite": true,
+  "landings": [
+   {
+    "t_s": 0.6,
+    "held_ms": 18,
+    "dip_db": -0.5,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 0.9,
+    "held_ms": 22,
+    "dip_db": -1.2,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 1.2,
+    "held_ms": 14,
+    "dip_db": -3.2,
+    "dip_ms": 2
+   },
+   {
+    "t_s": 1.5,
+    "held_ms": 42,
+    "dip_db": -3.4,
+    "dip_ms": 2
+   },
+   {
+    "t_s": 3.8,
+    "held_ms": 22,
+    "dip_db": 0.0,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 4.1,
+    "held_ms": 20,
+    "dip_db": -1.7,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 4.4,
+    "held_ms": 18,
+    "dip_db": -3.0,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 4.7,
+    "held_ms": 112,
+    "dip_db": -3.5,
+    "dip_ms": 4
+   },
+   {
+    "t_s": 6.5,
+    "held_ms": 26,
+    "dip_db": -2.4,
+    "dip_ms": 0
+   }
+  ],
+  "engine_s_per_s": 0.4
+ },
+ {
+  "instrument": "viola",
+  "model": "pad",
+  "finite": true,
+  "landings": [
+   {
+    "t_s": 0.6,
+    "held_ms": 24,
+    "dip_db": -4.7,
+    "dip_ms": 8
+   },
+   {
+    "t_s": 0.9,
+    "held_ms": 26,
+    "dip_db": -4.1,
+    "dip_ms": 3
+   },
+   {
+    "t_s": 1.2,
+    "held_ms": 20,
+    "dip_db": -3.3,
+    "dip_ms": 1
+   },
+   {
+    "t_s": 1.5,
+    "held_ms": 54,
+    "dip_db": -4.6,
+    "dip_ms": 28
+   },
+   {
+    "t_s": 3.8,
+    "held_ms": 28,
+    "dip_db": -2.3,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 4.1,
+    "held_ms": 38,
+    "dip_db": -4.8,
+    "dip_ms": 9
+   },
+   {
+    "t_s": 4.4,
+    "held_ms": 26,
+    "dip_db": -2.6,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 4.7,
+    "held_ms": 102,
+    "dip_db": -3.3,
+    "dip_ms": 1
+   },
+   {
+    "t_s": 6.5,
+    "held_ms": 32,
+    "dip_db": -4.0,
+    "dip_ms": 5
+   }
+  ],
+  "engine_s_per_s": 0.9,
+  "board_n_max": 19.8,
+  "tension_rise_max_pct": 0.2
+ }
+]

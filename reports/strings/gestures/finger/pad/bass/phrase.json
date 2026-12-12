@@ -1,0 +1,127 @@
+[
+ {
+  "instrument": "bass",
+  "model": "press",
+  "finite": true,
+  "landings": [
+   {
+    "t_s": 0.75,
+    "held_ms": 23,
+    "dip_db": -7.0,
+    "dip_ms": 9
+   },
+   {
+    "t_s": 1.2,
+    "held_ms": 84,
+    "dip_db": -3.7,
+    "dip_ms": 9
+   },
+   {
+    "t_s": 1.65,
+    "held_ms": 142,
+    "dip_db": -15.5,
+    "dip_ms": 60
+   },
+   {
+    "t_s": 2.1,
+    "held_ms": 16,
+    "dip_db": -6.4,
+    "dip_ms": 51
+   },
+   {
+    "t_s": 5.3,
+    "held_ms": 55,
+    "dip_db": -1.8,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 5.75,
+    "held_ms": 36,
+    "dip_db": -3.4,
+    "dip_ms": 2
+   },
+   {
+    "t_s": 6.2,
+    "held_ms": 78,
+    "dip_db": -2.5,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 6.65,
+    "held_ms": 14,
+    "dip_db": -2.8,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 8.6,
+    "held_ms": 62,
+    "dip_db": -2.3,
+    "dip_ms": 0
+   }
+  ],
+  "engine_s_per_s": 0.9
+ },
+ {
+  "instrument": "bass",
+  "model": "pad",
+  "finite": true,
+  "landings": [
+   {
+    "t_s": 0.75,
+    "held_ms": 23,
+    "dip_db": -7.0,
+    "dip_ms": 9
+   },
+   {
+    "t_s": 1.2,
+    "held_ms": 86,
+    "dip_db": -3.6,
+    "dip_ms": 8
+   },
+   {
+    "t_s": 1.65,
+    "held_ms": 182,
+    "dip_db": -17.3,
+    "dip_ms": 60
+   },
+   {
+    "t_s": 2.1,
+    "held_ms": 24,
+    "dip_db": -6.0,
+    "dip_ms": 28
+   },
+   {
+    "t_s": 5.3,
+    "held_ms": 55,
+    "dip_db": -1.9,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 5.75,
+    "held_ms": 36,
+    "dip_db": -0.4,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 6.2,
+    "held_ms": 88,
+    "dip_db": -2.9,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 6.65,
+    "held_ms": 20,
+    "dip_db": -4.2,
+    "dip_ms": 11
+   },
+   {
+    "t_s": 8.6,
+    "held_ms": 60,
+    "dip_db": -2.3,
+    "dip_ms": 0
+   }
+  ],
+  "engine_s_per_s": 1.4,
+  "board_n_max": 90.8
+ }
+]

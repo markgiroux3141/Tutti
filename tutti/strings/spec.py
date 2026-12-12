@@ -3,9 +3,10 @@
 ``freeze(name)`` writes config/strings/<name>/instrument.json: the instrument as its module plays it
 today, each part as the module's own builders make it (the strings' ``fd.build`` arguments, the
 body's modes from its construction call, the contacts, each bow, the struck bow's step, the board,
-the mute, the output stage), each section with its ``source``: the Python symbol it came from,
-whose comments carry the citations. The one fit made per take, the bow's thermal kernel (an NNLS fit
-at the take's bowing speed), is frozen as a table by speed. Rust (crates/tutti-strings ``spec``)
+the mute, the stopping finger as a body, the output stage), each section with its ``source``: the
+Python symbol it came from, whose comments carry the citations. The one fit made per take, the
+bow's thermal kernel (an NNLS fit at the take's bowing speed), is frozen as a table by speed. Rust
+(crates/tutti-strings ``spec``)
 builds the engine's model from the spec and a take's options; ``simulate`` runs a take of the
 frozen spec through it (``tutti_engines.strings_run``, the body's step faer's, cached per process)
 with ``<instrument>.simulate``'s arguments and outputs.
@@ -246,6 +247,8 @@ def _build(name: str, thermal: dict | None = None, fit: bool = True) -> tuple[di
     """``spec``'s, and the instrument's bodies as it plays them ({vertical answer: en.Body});
     ``fit`` False: the bows' thermal kernels recorded but not fitted (``play``)."""
     from tutti.strings.violin import cello as ce
+    from tutti.strings.violin import engine_rust
+    from tutti.strings.violin import pad as pd
     from tutti.strings.violin import violin as vn
 
     m = _module(name)
@@ -253,6 +256,22 @@ def _build(name: str, thermal: dict | None = None, fit: bool = True) -> tuple[di
     violin = name == "violin"
     fingers = vn.fingers() if violin else (m.FINGER,) * 4
     strings = _grids(m.grids)
+    # the stopping finger as a body: the fingertip, the press tracks read as its force, the
+    # strings' stretch (their grids then built with room for the tension to rise). A take with
+    # torsion, or with struck or snapped notes on the body's vertical answer, plays without it
+    # (the clamp: ``spec::pad_for``, as the instruments' own ``simulate``).
+    pad = None
+    if m.FINGER_MODEL == "pad":
+        if pd.VERTICAL_BODY:
+            raise Unrepresentable("pad.VERTICAL_BODY: a study's setting isn't in the spec")
+        pad = {
+            "tip": engine_rust.pad_model(pd.pad(m)),
+            "touch": pd.touch(m),
+            "stretch": None,
+            "room": math.sqrt(1 + pd.STRETCH_ROOM),  # (``pad.grids``')
+        }
+        if pd.STRETCH_ON[name]:
+            pad["stretch"] = [[float(ea), float(cap)] for ea, cap in pd.stretch(m, pd.grids(m))]
     torsion = _grids(m.torsion_grids) if hasattr(m, "torsion_grids") else None
     if name == "viola":
         m._BODY_CACHE.clear()  # its construction call is what's captured
@@ -332,6 +351,7 @@ def _build(name: str, thermal: dict | None = None, fit: bool = True) -> tuple[di
             }
             for f in fingers
         ],  # fmt: skip
+        "pad": pad,
         "bow_width": float(vn.BOW_WIDTH_M if violin else 0.0),
         "bow": {"default": m.BOW, "kinds": kinds},
         "speed_when_still": float(still),
@@ -358,6 +378,7 @@ def _build(name: str, thermal: dict | None = None, fit: bool = True) -> tuple[di
             "k": float(board.k_n_m2),
             "r": float(board.r_n_s_m2),
         },
+        # (the pad's takes: the vertical polarization private to the finger, spec::build's)
         "vertical_c": vn.VERTICAL_C if violin else None,
         "struck": struck,
         "snap": snap,
@@ -372,6 +393,8 @@ def _build(name: str, thermal: dict | None = None, fit: bool = True) -> tuple[di
         "tratto_friction": f"{mod}.tratto_friction" if hasattr(m, "tratto_friction")
         else "tutti.strings.violin.cello.tratto_friction",
         "fingers": "tutti.strings.violin.violin.fingers" if violin else f"{mod}.FINGER",
+        "pad": None if pad is None
+        else f"tutti.strings.violin.pad (pad, touch, stretch) on {mod}.FINGER_MODEL",
         "bow": f"{mod}.bow_model, {mod}.BOW",
         "speed_when_still": f"{(vn if violin else ce).__name__}.bowing_speed",
         "pluck": f"{mod}.PLUCK",
@@ -452,7 +475,9 @@ def simulate(
     from tutti.strings.violin import engine_rust
 
     take = _take(ctl, torsion, bow, mute_kg, tratto, probes)
-    out = _engines().strings_run(text(name), take, *engine_rust.controls(ctl, NH))
+    out = _engines().strings_run(
+        text(name), take, *engine_rust.controls(ctl, NH), **engine_rust.pad_controls(ctl)
+    )
     npk = 0 if ctl.pluck_string is None else ctl.pluck_string.shape[1]
     return engine_rust.outputs(out, ctl.bow_v_m_s.size, NH, len(probes), npk)
 
@@ -470,7 +495,11 @@ def model(
     from tutti.strings.violin import engine_rust
 
     take = _take(ctl, torsion, bow, mute_kg, tratto, probes)
-    return json.loads(_engines().strings_model(text(name), take, *engine_rust.controls(ctl, NH)))
+    return json.loads(
+        _engines().strings_model(
+            text(name), take, *engine_rust.controls(ctl, NH), **engine_rust.pad_controls(ctl)
+        )
+    )
 
 
 # -- the instruments' route (SR5): ``<instrument>.simulate`` with ``ENGINE`` "rust" plays through
@@ -558,7 +587,9 @@ def play(
     from tutti.strings.violin import engine_rust
 
     s, take, body = _play(name, ctl, torsion, bow, mute_kg, tratto, probes)
-    out = _engines().strings_run(s, take, *engine_rust.controls(ctl, NH), body=body)
+    out = _engines().strings_run(
+        s, take, *engine_rust.controls(ctl, NH), body=body, **engine_rust.pad_controls(ctl)
+    )
     npk = 0 if ctl.pluck_string is None else ctl.pluck_string.shape[1]
     return engine_rust.outputs(out, ctl.bow_v_m_s.size, NH, len(probes), npk)
 
@@ -576,7 +607,36 @@ def play_model(
     from tutti.strings.violin import engine_rust
 
     s, take, body = _play(name, ctl, torsion, bow, mute_kg, tratto, probes)
-    return json.loads(_engines().strings_model(s, take, *engine_rust.controls(ctl, NH), body=body))
+    return json.loads(
+        _engines().strings_model(
+            s, take, *engine_rust.controls(ctl, NH), body=body, **engine_rust.pad_controls(ctl)
+        )
+    )
+
+
+def pad_forces(name: str, ctl: en.Controls) -> en.Controls:
+    """``ctl`` with the fingers' forces as Rust reads them from the press tracks (``pad::forces``
+    on the live spec's pad: what ``play`` runs when ``ctl`` has none)."""
+    import dataclasses
+
+    from tutti.strings.violin import engine_rust
+
+    s = _build(name, fit=False)[0]
+    s["thermal"] = None
+    n, nf = ctl.finger_x_m.shape
+    x, f, v = _engines().strings_pad_forces(
+        json.dumps(s),
+        nf,
+        engine_rust._flat(ctl.finger_string, n, nf, np.int64),
+        engine_rust._flat(ctl.finger_x_m, n, nf),
+        engine_rust._flat(ctl.finger_press, n, nf),
+    )
+    return dataclasses.replace(
+        ctl,
+        finger_x_m=x.reshape(n, nf),
+        finger_force_n=f.reshape(n, nf),
+        finger_v_m_s=v.reshape(n, nf),
+    )
 
 
 def main() -> None:

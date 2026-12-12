@@ -1,0 +1,296 @@
+[
+ {
+  "midi": 56,
+  "model": "press",
+  "string": "G",
+  "cents": -8.75,
+  "spread_cents": 0.33
+ },
+ {
+  "midi": 56,
+  "model": "pad",
+  "string": "G",
+  "cents": -8.15,
+  "spread_cents": 0.29
+ },
+ {
+  "midi": 57,
+  "model": "press",
+  "string": "G",
+  "cents": -8.21,
+  "spread_cents": 0.54
+ },
+ {
+  "midi": 57,
+  "model": "pad",
+  "string": "G",
+  "cents": -8.87,
+  "spread_cents": 0.43
+ },
+ {
+  "midi": 59,
+  "model": "press",
+  "string": "G",
+  "cents": -9.49,
+  "spread_cents": 0.36
+ },
+ {
+  "midi": 59,
+  "model": "pad",
+  "string": "G",
+  "cents": -8.84,
+  "spread_cents": 0.38
+ },
+ {
+  "midi": 61,
+  "model": "press",
+  "string": "G",
+  "cents": -6.42,
+  "spread_cents": 0.35
+ },
+ {
+  "midi": 61,
+  "model": "pad",
+  "string": "G",
+  "cents": -6.13,
+  "spread_cents": 0.3
+ },
+ {
+  "midi": 63,
+  "model": "press",
+  "string": "D",
+  "cents": -8.78,
+  "spread_cents": 0.32
+ },
+ {
+  "midi": 63,
+  "model": "pad",
+  "string": "D",
+  "cents": -7.93,
+  "spread_cents": 0.25
+ },
+ {
+  "midi": 64,
+  "model": "press",
+  "string": "D",
+  "cents": -9.33,
+  "spread_cents": 0.35
+ },
+ {
+  "midi": 64,
+  "model": "pad",
+  "string": "D",
+  "cents": -8.63,
+  "spread_cents": 0.35
+ },
+ {
+  "midi": 66,
+  "model": "press",
+  "string": "D",
+  "cents": -9.33,
+  "spread_cents": 0.31
+ },
+ {
+  "midi": 66,
+  "model": "pad",
+  "string": "D",
+  "cents": -9.38,
+  "spread_cents": 0.31
+ },
+ {
+  "midi": 68,
+  "model": "press",
+  "string": "D",
+  "cents": -12.07,
+  "spread_cents": 0.37
+ },
+ {
+  "midi": 68,
+  "model": "pad",
+  "string": "D",
+  "cents": -10.92,
+  "spread_cents": 0.34
+ },
+ {
+  "midi": 70,
+  "model": "press",
+  "string": "A",
+  "cents": -12.41,
+  "spread_cents": 0.47
+ },
+ {
+  "midi": 70,
+  "model": "pad",
+  "string": "A",
+  "cents": -9.84,
+  "spread_cents": 0.34
+ },
+ {
+  "midi": 71,
+  "model": "press",
+  "string": "A",
+  "cents": -9.1,
+  "spread_cents": 0.36
+ },
+ {
+  "midi": 71,
+  "model": "pad",
+  "string": "A",
+  "cents": -10.0,
+  "spread_cents": 0.47
+ },
+ {
+  "midi": 73,
+  "model": "press",
+  "string": "A",
+  "cents": -7.57,
+  "spread_cents": 0.31
+ },
+ {
+  "midi": 73,
+  "model": "pad",
+  "string": "A",
+  "cents": -5.18,
+  "spread_cents": 0.29
+ },
+ {
+  "midi": 75,
+  "model": "press",
+  "string": "A",
+  "cents": -9.32,
+  "spread_cents": 0.4
+ },
+ {
+  "midi": 75,
+  "model": "pad",
+  "string": "A",
+  "cents": -7.49,
+  "spread_cents": 0.33
+ },
+ {
+  "midi": 77,
+  "model": "press",
+  "string": "E",
+  "cents": -9.54,
+  "spread_cents": 0.47
+ },
+ {
+  "midi": 77,
+  "model": "pad",
+  "string": "E",
+  "cents": -7.41,
+  "spread_cents": 0.48
+ },
+ {
+  "midi": 78,
+  "model": "press",
+  "string": "E",
+  "cents": -7.31,
+  "spread_cents": 0.44
+ },
+ {
+  "midi": 78,
+  "model": "pad",
+  "string": "E",
+  "cents": -9.86,
+  "spread_cents": 0.2
+ },
+ {
+  "midi": 81,
+  "model": "press",
+  "string": "E",
+  "cents": -10.86,
+  "spread_cents": 0.47
+ },
+ {
+  "midi": 81,
+  "model": "pad",
+  "string": "E",
+  "cents": 0.1,
+  "spread_cents": 0.41
+ },
+ {
+  "midi": 84,
+  "model": "press",
+  "string": "E",
+  "cents": -1.14,
+  "spread_cents": 0.34
+ },
+ {
+  "midi": 84,
+  "model": "pad",
+  "string": "E",
+  "cents": -1.02,
+  "spread_cents": 0.4
+ },
+ {
+  "midi": 88,
+  "model": "press",
+  "string": "E",
+  "cents": 3.5,
+  "spread_cents": 0.98
+ },
+ {
+  "midi": 88,
+  "model": "pad",
+  "string": "E",
+  "cents": -8.06,
+  "spread_cents": 0.33
+ },
+ {
+  "midi": 92,
+  "model": "press",
+  "string": "E",
+  "cents": 6.52,
+  "spread_cents": 0.33
+ },
+ {
+  "midi": 92,
+  "model": "pad",
+  "string": "E",
+  "cents": -9.26,
+  "spread_cents": 0.22
+ },
+ {
+  "midi": 93,
+  "model": "press",
+  "string": "E",
+  "cents": -16.76,
+  "spread_cents": 0.38
+ },
+ {
+  "midi": 93,
+  "model": "pad",
+  "string": "E",
+  "cents": 8.44,
+  "spread_cents": 0.36
+ },
+ {
+  "midi": 94,
+  "model": "press",
+  "string": "E",
+  "cents": 7.75,
+  "spread_cents": 0.47
+ },
+ {
+  "midi": 94,
+  "model": "pad",
+  "string": "E",
+  "cents": -13.91,
+  "spread_cents": 0.39
+ },
+ {
+  "midi": 97,
+  "model": "press",
+  "string": "E",
+  "cents": 7.54,
+  "spread_cents": 0.29
+ },
+ {
+  "midi": 97,
+  "model": "pad",
+  "string": "E",
+  "cents": 6.3,
+  "spread_cents": 0.29
+ }
+]

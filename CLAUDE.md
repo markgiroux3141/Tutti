@@ -68,6 +68,31 @@ built there and imported; the instruments are maintained only here.
   Ensembles (`scripts/strings/violin_ensemble.py`, docs/strings/STRING_SECTION_PLAN.md): first
   takes (Telemann's 4 parts, the Air's violin I at 1 / 4 / 8, Winter's sections) await the ear;
   a take is ~13-16x real time, render only on an idle machine.
+  **The stopping finger is a body on all four bowed strings (2026-12-11, adopted by ear;
+  docs/strings/FINGER_PLAN.md, reports/strings/gestures/finger/pad/README.md):**
+  `FINGER_MODEL = "pad"` (`tutti/strings/violin/pad.py`; Rust `crates/tutti-strings/src/pad.rs`,
+  in each instrument's spec): a fingertip under the player's force, its pulp, the board under it,
+  the grip seating into the instrument's fitted `FINGER`; the strings stretch when pressed on the
+  violin and the viola (off on the steel-strung cello and bass: bowed loud they went far sharp,
+  open). The bass's extension gate and keys stay clamps beside the fingertips; takes with torsion,
+  col legno battuto or snap pizzicato still play the clamp (`FINGER_MODEL` "press": the landing's
+  knock would sound there, unheard). A slow finger now muffles, glides and then stops the note; at
+  the player's 8 ms it sounds as before. A finger landing on a sounding string seats it where
+  it lies; held there, its lift plucked the string below (the user: "very noticable", the
+  cello's 1.5 dB under the last note), so the held string returns to its line in 20 ms
+  (`pad.PAD_RETURN_S`, design; the tail back at the old finger's level, A / B in
+  reports/strings/gestures/landing/lift/ awaits the ear). The player reads joined notes from
+  keys that overlap (the score route's 10 ms): a key up exactly as the next goes down lifts a
+  falling note's finger 0.23 s late (two listening scripts did; the lowering must not). A
+  landing takes 100 ms at most (`player.FINGER_CLOSE_MAX_S`, the user's ear: slower "falls
+  apart"); the landing's time per note is a gesture (`landing_x`:
+  the planner's drift, a design spread, and a per-note override; Python and Rust players;
+  reports/strings/gestures/landing/ awaits the ear). Costs ~1.5-2.3 x the time per take. Open:
+  the pad under battuto and snap, the player giving forces itself (F3).
+  **The composer app (2026-12-12, a first design, nothing built;
+  docs/orchestration/COMPOSER_APP.md):** place notes, shape the phrase with every built term,
+  render, listen. First the lowering and a Rust-only render (SR8), a session crate, cached
+  takes; the window's kind and the first screen are the user's calls.
 - **Voice**: parked by the user (docs/voice/VOICE_PLAN.md).
 - **Harp** (`tutti/strings/harp/`, `config/strings/harp/`): the concert pedal harp (a Camac
   replica): coupled strings and body, BEM radiation, a contact-simulated fingertip, the loud

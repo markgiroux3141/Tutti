@@ -39,7 +39,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # ``player.py``'s module constants the Rust player reads (``profile.rs``'s ``Constants``)
 CONSTANTS = (
-    "OPEN_MIDI STRING_NAMES N_FINGERS FINGER_CLOSE_S FINGER_OPEN_S FINGER_BIAS_S FINGER_JITTER_S "
+    "OPEN_MIDI STRING_NAMES N_FINGERS FINGER_CLOSE_S FINGER_CLOSE_MAX_S FINGER_OPEN_S "
+    "FINGER_BIAS_S FINGER_JITTER_S "
     "LIFT_TOUCH_PRESS LIFT_TOUCH_S FINGER_SPEED_SPREAD FINGER_HOLD_S SHIFT_S SHIFT_PRESS SLIDE_S "
     "SLIDE_LEAD SLIDE_MAX_PREV SLIDE_PRESS GLISS_S0 GLISS_S_PER_SEMITONE BOW_LENGTH_M CROSS_S "
     "CROSS_LEAD_S CROSS_FIT CROSS_FORCE CROSS_SPEED CROSS_EASE_S ATTACK_S ATTACK SETTLE_S "
@@ -85,7 +86,7 @@ _FUNCTIONS = {k: v for k, v in vars(player).items() if inspect.isfunction(v)}
 # The Python the Rust player ports: ``player.py`` and the instruments' wrapper functions
 # (``ported_sources``). When it changes the instruments play in Python, with a warning, until the
 # Rust is brought level, tests/strings/test_strings_rust_player.py passes and this is updated.
-PORTED_SHA256 = "4e8b5fcaadd8cdd55a14620cbc77c1ab8f161bf880c7da85dd678cff5c24cddd"
+PORTED_SHA256 = "421569c66409d7a882720ed9cb69442c4d21e813fd28ac67c7a6c8e737e328b7"
 _WRAPPERS = {
     "violin": ("perform",),
     "viola": ("perform_plan", "playing", "_force_by_dynamic", "_bow_length", "_stop_force"),
@@ -380,6 +381,9 @@ def request(events, seconds: float, **kw) -> dict:
     if kw.get("gestures"):
         r["gestures"] = [[float(t), float(x)] for t, x in kw.pop("gestures")]
     kw.pop("gestures", None)
+    if kw.get("landings"):
+        r["landings"] = [[float(t), float(x)] for t, x in kw.pop("landings")]
+    kw.pop("landings", None)
     if kw:
         raise TypeError(f"the Rust player takes no {sorted(kw)}")
     return r

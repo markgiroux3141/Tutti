@@ -1,0 +1,190 @@
+[
+ {
+  "instrument": "cello",
+  "string": "C",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -4.0,
+    "cents": 2.1,
+    "level_db": -14.5
+   },
+   "+3": {
+    "decay_db_s": -18.8,
+    "cents": 6.1,
+    "level_db": -12.0
+   },
+   "+7": {
+    "decay_db_s": -11.3,
+    "cents": 9.0,
+    "level_db": -11.3
+   }
+  }
+ },
+ {
+  "instrument": "cello",
+  "string": "C",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -4.0,
+    "cents": 2.1,
+    "level_db": -14.5
+   },
+   "+3": {
+    "decay_db_s": -18.7,
+    "cents": 6.1,
+    "level_db": -12.1
+   },
+   "+7": {
+    "decay_db_s": -11.3,
+    "cents": 9.0,
+    "level_db": -11.4
+   }
+  },
+  "board_n_max": 36.3
+ },
+ {
+  "instrument": "cello",
+  "string": "G",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -9.3,
+    "cents": 5.2,
+    "level_db": -8.7
+   },
+   "+3": {
+    "decay_db_s": -17.8,
+    "cents": 8.9,
+    "level_db": -17.1
+   },
+   "+7": {
+    "decay_db_s": -17.0,
+    "cents": 8.7,
+    "level_db": -10.0
+   }
+  }
+ },
+ {
+  "instrument": "cello",
+  "string": "G",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -9.3,
+    "cents": 5.2,
+    "level_db": -8.7
+   },
+   "+3": {
+    "decay_db_s": -17.6,
+    "cents": 8.9,
+    "level_db": -17.4
+   },
+   "+7": {
+    "decay_db_s": -17.0,
+    "cents": 8.6,
+    "level_db": -10.0
+   }
+  },
+  "board_n_max": 26.9
+ },
+ {
+  "instrument": "cello",
+  "string": "D",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -7.1,
+    "cents": 9.4,
+    "level_db": -7.7
+   },
+   "+3": {
+    "decay_db_s": -20.3,
+    "cents": 2.5,
+    "level_db": -8.5
+   },
+   "+7": {
+    "decay_db_s": -16.7,
+    "cents": 14.3,
+    "level_db": -16.2
+   }
+  }
+ },
+ {
+  "instrument": "cello",
+  "string": "D",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -7.1,
+    "cents": 9.4,
+    "level_db": -7.7
+   },
+   "+3": {
+    "decay_db_s": -20.2,
+    "cents": 2.0,
+    "level_db": -8.6
+   },
+   "+7": {
+    "decay_db_s": -16.6,
+    "cents": 14.5,
+    "level_db": -16.2
+   }
+  },
+  "board_n_max": 20.4
+ },
+ {
+  "instrument": "cello",
+  "string": "A",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -13.3,
+    "cents": 10.2,
+    "level_db": -14.0
+   },
+   "+3": {
+    "decay_db_s": -17.3,
+    "cents": 2.4,
+    "level_db": -22.7
+   },
+   "+7": {
+    "decay_db_s": -24.6,
+    "cents": 11.7,
+    "level_db": -13.6
+   }
+  }
+ },
+ {
+  "instrument": "cello",
+  "string": "A",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -13.3,
+    "cents": 10.2,
+    "level_db": -14.0
+   },
+   "+3": {
+    "decay_db_s": -17.3,
+    "cents": 2.2,
+    "level_db": -22.7
+   },
+   "+7": {
+    "decay_db_s": -24.5,
+    "cents": 11.7,
+    "level_db": -13.6
+   }
+  },
+  "board_n_max": 19.1
+ }
+]

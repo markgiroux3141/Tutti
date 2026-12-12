@@ -49,7 +49,15 @@ impl Performer<'_> {
             c.finger_open_s
         };
         let spread = py_max(0.3, 1.0 + c.finger_speed_spread * self.g.standard_normal());
-        (delay, base * spread)
+        let dur = base * spread;
+        (
+            delay,
+            if press {
+                py_min(dur * self.landing_x, c.finger_close_max_s)
+            } else {
+                dur
+            },
+        )
     }
 
     /// `lift(t, k, gentle)`: the finger off its string; returns when it is off.
@@ -494,7 +502,8 @@ impl Performer<'_> {
         let mut j: i32 = if upper { 0 } else { 1 };
         while t0 + (j + 1) as f64 * dt <= t1 - c.trill_end_s + 1e-9 {
             let tc = t0 + j as f64 * dt;
-            self.put4(py_max(tc - c.finger_close_s, t0), k, p.string, x, false);
+            let lead = py_min(c.finger_close_s, c.finger_close_max_s);
+            self.put4(py_max(tc - lead, t0), k, p.string, x, false);
             self.lift(tc + dt - 0.5 * c.finger_open_s, k, false);
             j += 2;
         }

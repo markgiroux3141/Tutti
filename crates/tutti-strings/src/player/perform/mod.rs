@@ -111,6 +111,10 @@ pub struct Request {
     /// (onset, attack_x): a note's factor on its start's acceleration (`perform(gestures=)`)
     #[serde(default)]
     pub gestures: Vec<(f64, f64)>,
+    /// (onset, landing_x): a bowed note's factor on its fingers' landing time
+    /// (`perform(landings=)`)
+    #[serde(default)]
+    pub landings: Vec<(f64, f64)>,
     /// each string's length (default: the instrument's, as its `perform_plan` passes them)
     #[serde(default)]
     pub lengths_m: Option<[f64; 4]>,
@@ -208,6 +212,9 @@ pub(crate) struct Performer<'a> {
     pub(crate) planned: HashMap<(u64, i32), Place>,
     pub(crate) dir_at: HashMap<u64, f64>,
     pub(crate) attack_x_at: HashMap<u64, f64>,
+    pub(crate) landing_x_at: HashMap<u64, f64>,
+    /// the factor on the landings of the note being placed (`state["landing_x"]`)
+    pub(crate) landing_x: f64,
     pub(crate) slide_at: HashSet<u64>,
     pub(crate) slide_len: HashMap<u64, f64>,
     pub(crate) g: Generator,
@@ -274,13 +281,16 @@ pub(crate) struct Performer<'a> {
     pub(crate) has_dynamic: bool,
 }
 
-/// Refuses a take with no samples, or a note's attack_x not above 0.
+/// Refuses a take with no samples, or a note's attack_x or landing_x not above 0.
 fn refuse(_p: &PlayerProfile, r: &Request) -> Result<(), String> {
     if r.events.is_empty() && r.seconds <= 0.0 {
         return Err("perform: no samples".into());
     }
     if r.gestures.iter().any(|&(_, x)| x.is_nan() || x <= 0.0) {
         return Err("an attack_x must be above 0".into());
+    }
+    if r.landings.iter().any(|&(_, x)| x.is_nan() || x <= 0.0) {
+        return Err("a landing_x must be above 0".into());
     }
     Ok(())
 }
@@ -382,6 +392,12 @@ impl<'a> Performer<'a> {
                 .iter()
                 .map(|&(t, x)| (fkey(py_round(t, 6)), x))
                 .collect(),
+            landing_x_at: r
+                .landings
+                .iter()
+                .map(|&(t, x)| (fkey(py_round(t, 6)), x))
+                .collect(),
+            landing_x: 1.0,
             slide_at: r.slides.iter().map(|&t| fkey(py_round(t, 6))).collect(),
             slide_len: r
                 .gliss
@@ -694,7 +710,13 @@ impl<'a> Performer<'a> {
             self.sounding = true;
             return Ok(());
         }
+        self.landing_x = self
+            .landing_x_at
+            .get(&fkey(py_round(e.t_s, 6)))
+            .copied()
+            .unwrap_or(1.0);
         self.left_hand(e.t_s, &p, prev);
+        self.landing_x = 1.0;
         self.last_on = Some(e.t_s);
         self.bow_to(e.t_s, e.vel, p.string as f64, self.sounding);
         let (kinds_now, t_end_now) = self.articulation_at(e.t_s);

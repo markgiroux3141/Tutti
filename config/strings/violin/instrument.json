@@ -1361,6 +1361,80 @@
    "pulp_width": 0.006
   }
  ],
+ "pad": {
+  "tip": {
+   "mass": 0.006,
+   "hand_r": 3.0,
+   "pulp_b": 190.0,
+   "pulp_m": 2100.0,
+   "pulp_tau": 0.0013333333333333333,
+   "shear_ratio": 0.3,
+   "mu": 0.8,
+   "seat": 0.5,
+   "end": 0.058,
+   "end_height": [
+    0.0055,
+    0.005,
+    0.0045,
+    0.0035
+   ],
+   "nut_height": [
+    0.0006,
+    0.0005,
+    0.0004,
+    0.0003
+   ],
+   "length": [
+    0.328,
+    0.328,
+    0.328,
+    0.328
+   ],
+   "board_k": 8000000.0,
+   "board_r": 0.4,
+   "return_s": 0.02
+  },
+  "touch": {
+   "hold": 2.7,
+   "press_seat": 0.3,
+   "touch_exp": 1.2,
+   "tap": 0.004,
+   "tap_min_s": 0.008,
+   "jump": 0.008,
+   "tension": [
+    46.12261387397942,
+    59.74990871986704,
+    59.985395712000006,
+    76.68290377003143
+   ],
+   "ea": [
+    679.521582232951,
+    693.3620650178818,
+    1378.3737767625216,
+    10618.583169133499
+   ],
+   "clamps": null
+  },
+  "stretch": [
+   [
+    679.521582232951,
+    3.9193432085249205
+   ],
+   [
+    693.3620650178818,
+    4.06421352369746
+   ],
+   [
+    1378.3737767625216,
+    4.132460503249801
+   ],
+   [
+    10618.583169133499,
+    6.248803473689205
+   ]
+  ],
+  "room": 1.02469507659596
+ },
  "bow_width": 0.0,
  "bow": {
   "default": "full",
@@ -9410,6 +9484,7 @@
   "friction": "tutti.strings.violin.violin.FRICTION",
   "tratto_friction": "tutti.strings.violin.violin.tratto_friction",
   "fingers": "tutti.strings.violin.violin.fingers",
+  "pad": "tutti.strings.violin.pad (pad, touch, stretch) on tutti.strings.violin.violin.FINGER_MODEL",
   "bow": "tutti.strings.violin.violin.bow_model, tutti.strings.violin.violin.BOW",
   "speed_when_still": "tutti.strings.violin.violin.bowing_speed",
   "pluck": "tutti.strings.violin.violin.PLUCK",

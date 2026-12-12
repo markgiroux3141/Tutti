@@ -251,7 +251,7 @@ pub fn plan_part(
         plan_bowing(it, prof, &times, &mut stroke, &mut out.notes, &mut w);
     }
     if let Some(g) = &opts.gestures {
-        plan_gestures(it, g, &times, &stroke, &mut out.notes, &mut w);
+        plan_gestures(it, prof, g, &times, &stroke, &mut out.notes, &mut w);
     }
     let mut stops = BTreeMap::new();
     if let Some(v) = &opts.vibrato {
@@ -494,15 +494,24 @@ fn plan_timing(
 /// tremolo'd (those have their own models).
 const BOWLESS: [&str; 6] = ["pizz", "lh_pizz", "snap", "battuto", "spiccato", "ricochet"];
 
+/// What a finger doesn't land for as an ordinary bowed note does (`landing_x`): the plucked
+/// and struck strokes (the hand is down before the pluck), and notes carrying these (a
+/// trill's and a fingered tremolo's alternation, a harmonic's touch, a chord's hand).
+const UNLANDED_STROKES: [&str; 4] = ["pizz", "lh_pizz", "snap", "battuto"];
+const UNLANDED_FIELDS: [&str; 5] = ["trill_aux", "ftrem", "harmonic", "hgliss", "chord"];
+
 fn stroke_word(n: &INote) -> Option<&str> {
     n.fields.get("stroke").and_then(|r| r.value.as_str())
 }
 
-/// The gestures planner on the part: each bow start's `attack_x` (the first note of each stroke,
+/// The gestures planner on the part: each note's `landing_x` (how long its fingers take to land:
+/// a drift around the player's own time, held under the player's longest landing and a share
+/// of the note's length), and each bow start's `attack_x` (the first note of each stroke,
 /// after the bowing's divisions), a start from rest (the take's first, after a gap, a stopped or
 /// lifted stroke) or a bow change (the bow moving), with that start's measured spread; pins kept.
 fn plan_gestures(
     it: &Interpreted,
+    prof: &PlayerProfile,
     g: &GestureChoice,
     times: &[(f64, f64)],
     stroke: &[i64],
@@ -511,6 +520,64 @@ fn plan_gestures(
 ) {
     let st = &g.style;
     for (i, n) in it.notes.iter().enumerate() {
+        let lands = !stroke_word(n).is_some_and(|s| UNLANDED_STROKES.contains(&s))
+            && !UNLANDED_FIELDS.iter().any(|k| n.fields.contains_key(*k))
+            && pin(n, "finger").and_then(as_int) != Some(0)
+            && pin(n, "landing_x").is_none();
+        if lands {
+            let z = gestures::draw_landing(g.seed, &n.address);
+            let (drawn, sd, zc, degree) = gestures::landing(st, z);
+            // the landing's time: the player's x the factor, at most the player's longest
+            // and a share of the note (never under the player's own)
+            let own = prof.constants.finger_close_s;
+            let len = times[i].1 - times[i].0;
+            let most_s = prof
+                .constants
+                .finger_close_max_s
+                .min(st.landing_note_share * len)
+                .max(own);
+            let x = drawn.min(most_s / own);
+            let held = if x < drawn {
+                format!(
+                    ", held to {:.0} ms (the player's longest {:.0} ms, {} of the note)",
+                    1e3 * most_s,
+                    1e3 * prof.constants.finger_close_max_s,
+                    st.landing_note_share
+                )
+            } else {
+                String::new()
+            };
+            let why = format!(
+                "the fingers' landing: the player's {:.0} ms x {x:.3} ({} at degree {degree}: \
+                 {sd} sd in log x z {zc:+.2}){held}",
+                1e3 * own,
+                st.name
+            );
+            let terms: BTreeMap<String, f64> = [
+                ("z".to_string(), round3(zc)),
+                ("sd".to_string(), sd),
+                ("degree".to_string(), degree),
+                ("landing_s".to_string(), round3(own * x)),
+            ]
+            .into_iter()
+            .collect();
+            let from = planned(
+                w,
+                gestures::PLANNER,
+                gestures::VERSION,
+                &st.name,
+                why,
+                terms,
+                None,
+            );
+            notes[i].fields.insert(
+                "landing_x".into(),
+                Resolved {
+                    value: json!(x),
+                    from,
+                },
+            );
+        }
         if i > 0 && stroke[i] == stroke[i - 1] {
             continue; // slurred: no start of its own
         }

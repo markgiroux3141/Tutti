@@ -1,0 +1,127 @@
+[
+ {
+  "instrument": "cello",
+  "model": "press",
+  "finite": true,
+  "landings": [
+   {
+    "t_s": 0.66,
+    "held_ms": 295,
+    "dip_db": -6.3,
+    "dip_ms": 48
+   },
+   {
+    "t_s": 1.02,
+    "held_ms": 174,
+    "dip_db": -2.1,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 1.38,
+    "held_ms": 54,
+    "dip_db": -3.6,
+    "dip_ms": 2
+   },
+   {
+    "t_s": 1.74,
+    "held_ms": 55,
+    "dip_db": -1.6,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 4.4,
+    "held_ms": 255,
+    "dip_db": -5.5,
+    "dip_ms": 28
+   },
+   {
+    "t_s": 4.76,
+    "held_ms": 210,
+    "dip_db": -2.8,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 5.12,
+    "held_ms": 6,
+    "dip_db": -1.2,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 5.48,
+    "held_ms": 45,
+    "dip_db": -2.0,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 7.34,
+    "held_ms": 74,
+    "dip_db": -3.1,
+    "dip_ms": 0
+   }
+  ],
+  "engine_s_per_s": 0.6
+ },
+ {
+  "instrument": "cello",
+  "model": "pad",
+  "finite": true,
+  "landings": [
+   {
+    "t_s": 0.66,
+    "held_ms": 305,
+    "dip_db": -5.6,
+    "dip_ms": 36
+   },
+   {
+    "t_s": 1.02,
+    "held_ms": 148,
+    "dip_db": -2.5,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 1.38,
+    "held_ms": 48,
+    "dip_db": -3.1,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 1.74,
+    "held_ms": 53,
+    "dip_db": -3.7,
+    "dip_ms": 2
+   },
+   {
+    "t_s": 4.4,
+    "held_ms": 263,
+    "dip_db": -6.0,
+    "dip_ms": 19
+   },
+   {
+    "t_s": 4.76,
+    "held_ms": 184,
+    "dip_db": -2.5,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 5.12,
+    "held_ms": 16,
+    "dip_db": -1.7,
+    "dip_ms": 0
+   },
+   {
+    "t_s": 5.48,
+    "held_ms": 35,
+    "dip_db": -4.0,
+    "dip_ms": 4
+   },
+   {
+    "t_s": 7.34,
+    "held_ms": 84,
+    "dip_db": -3.7,
+    "dip_ms": 2
+   }
+  ],
+  "engine_s_per_s": 1.1,
+  "board_n_max": 45.1
+ }
+]

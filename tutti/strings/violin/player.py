@@ -52,6 +52,11 @@ N_FINGERS = 4
 # -- the left hand: provisional, model knowledge (the woodwind fingers' order of magnitude,
 # Almeida et al., JASA 126, 2009; see docs/strings/VIOLIN_PLAN.md "Sources")
 FINGER_CLOSE_S = 0.008
+# The slowest landing a take can ask for; a slower one plays this. The user's ear on the
+# phrase at 8 / 100 / 250 / 500 ms with the finger as a body (2026-12-11,
+# reports/strings/gestures/finger/pad/README.md): "100ms is a good max length for the
+# finger placement, things start to fall apart after that".
+FINGER_CLOSE_MAX_S = 0.100
 FINGER_OPEN_S = 0.010
 FINGER_BIAS_S = 0.008
 FINGER_JITTER_S = 0.003
@@ -865,6 +870,7 @@ def perform(
     bow_dirs: list[tuple[float, int]] | None = None,
     gliss: list[tuple[float, float]] | None = None,
     gestures: list[tuple[float, float]] | None = None,
+    landings: list[tuple[float, float]] | None = None,
 ) -> tuple[Controls, Plan]:
     """The controls for the key events (monophonic, last-note priority). ``ideal``: fingers
     move at once (0.3 ms) and the bow crosses in 1 ms (the control). ``stops``: (string,
@@ -924,12 +930,20 @@ def perform(
     takes ``GLISS_S0 + GLISS_S_PER_SEMITONE * |semitones|`` in place of ``SLIDE_S``.
     ``gestures``: (onset, attack_x) of notes whose bow comes in faster or slower than the rule's
     (the gestures planner's drift, or a factor set on the note): a start from rest or a bow change
-    at that onset takes its acceleration x the factor, inside the string's ``ATTACK_X_RANGE``."""
+    at that onset takes its acceleration x the factor, inside the string's ``ATTACK_X_RANGE``.
+    ``landings``: (onset, landing_x) of bowed notes whose fingers land slower or faster than
+    the rule's ``FINGER_CLOSE_S`` (the gestures planner's drift, or a factor set on the note):
+    the fingers placed for that note take their landing time x the factor, at most
+    ``FINGER_CLOSE_MAX_S``. Plucked and struck notes, harmonics, chords and a trill's
+    alternation keep the rule's."""
     planned = {(round(t, 6), m): q for t, m, q in fingering or ()}
     dir_at = {round(t, 6): float(d) for t, d in bow_dirs or ()}
     attack_x_at = {round(t, 6): float(x) for t, x in gestures or ()}
     if any(not x > 0.0 for x in attack_x_at.values()):
         raise ValueError("an attack_x must be above 0")
+    landing_x_at = {round(t, 6): float(x) for t, x in landings or ()}
+    if any(not x > 0.0 for x in landing_x_at.values()):
+        raise ValueError("a landing_x must be above 0")
     slide_at = {round(t, 6) for t in slides or ()}
     slide_len = {round(t, 6): GLISS_S0 + GLISS_S_PER_SEMITONE * abs(iv) for t, iv in gliss or ()}
     n = int(round(seconds * FS_SIM))
@@ -1062,7 +1076,10 @@ def perform(
         kb = state.get("flat_of", 0) if k >= N_FINGERS else k  # the flat slot: its finger's
         delay = max(0.0, bias[kb] + FINGER_JITTER_S * g.standard_normal())
         base = FINGER_CLOSE_S if press else FINGER_OPEN_S
-        return delay, base * max(0.3, 1 + FINGER_SPEED_SPREAD * g.standard_normal())
+        dur = base * max(0.3, 1 + FINGER_SPEED_SPREAD * g.standard_normal())
+        if press:  # the note's own factor (``landings``), inside the longest landing
+            dur = min(dur * state.get("landing_x", 1.0), FINGER_CLOSE_MAX_S)
+        return delay, dur
 
     def lift(t: float, k: int, gentle: bool = False) -> float:
         """The finger off its string; ``gentle`` (a string the bow has left): through a light
@@ -1397,7 +1414,7 @@ def perform(
         while t0 + (j + 1) * dt <= t1 - TRILL_END_S + 1e-9:
             tc = t0 + j * dt  # the auxiliary sounds from here ...
             # (an upper-note start lands with the note: the hand can't be there before it)
-            put(max(tc - FINGER_CLOSE_S, t0), k, p.string, x, False)
+            put(max(tc - min(FINGER_CLOSE_S, FINGER_CLOSE_MAX_S), t0), k, p.string, x, False)
             lift(tc + dt - 0.5 * FINGER_OPEN_S, k)  # ... and the main note again from here
             j += 2
 
@@ -1817,7 +1834,9 @@ def perform(
                 state["place"] = p
                 sounding = True
                 continue
+            state["landing_x"] = landing_x_at.get(round(e.t_s, 6), 1.0)
             left_hand(e.t_s, p, prev)
+            state["landing_x"] = 1.0
             last_on["t"] = e.t_s
             bow_to(e.t_s, e.vel, p.string, legato=sounding)
             kinds_now, t_end_now = articulation_at(e.t_s)

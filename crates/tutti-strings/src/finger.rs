@@ -28,6 +28,8 @@ pub struct FingerRow<'c> {
     pub string: &'c [i64],
     pub x: &'c [f64],
     pub press: &'c [f64],
+    /// the pads' forces (empty: no pads, every finger a clamp); NaN: a clamp beside the pads
+    pub force: &'c [f64],
 }
 
 impl FingerRow<'_> {
@@ -37,6 +39,19 @@ impl FingerRow<'_> {
         let mut xf = length;
         for ((&fs, &fp), &fx) in self.string.iter().zip(self.press).zip(self.x) {
             if fs == s as i64 && fp > 0.5 && fx < xf {
+                xf = fx;
+            }
+        }
+        xf
+    }
+
+    /// String `s`'s stop for the fingerboard: `stop`'s, the clamps only (a pad pushes the string
+    /// down itself: under the pads the board's line is the open string's).
+    pub fn clamp_stop(&self, s: usize, length: f64) -> f64 {
+        let mut xf = length;
+        for (m, ((&fs, &fp), &fx)) in self.string.iter().zip(self.press).zip(self.x).enumerate() {
+            let clamp = self.force.is_empty() || self.force[m].is_nan();
+            if clamp && fs == s as i64 && fp > 0.5 && fx < xf {
                 xf = fx;
             }
         }

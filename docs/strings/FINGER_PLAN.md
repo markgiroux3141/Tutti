@@ -146,6 +146,117 @@ Feasibility, to measure in F1:
 
 - 2026-12-11: the probe done (reports/strings/gestures/finger/listen/), the sources found, this plan
   written; nothing built. G2 (the attack's drift in the players) committed alongside.
+- 2026-12-11, the first build (violin; reports/strings/gestures/finger/pad/README.md): **F0, F1, F2
+  and F4's port done; off** (`violin.FINGER_MODEL = "press"`), no default moved, the listening set
+  awaits the ear.
+  - Built: the strings' stretch (`engine.simulate(stretch=)`), the fingertip as a body with the
+    board under it (`engine.Pad`), the violin's values and the player's force
+    (`tutti/strings/violin/pad.py`); in Rust `crates/tutti-strings/src/pad.rs`, five agreement tests
+    in `tests/strings/test_bowed_rust.py`.
+  - Checked (`scripts/strings/finger_pad_check.py`): S08's stopped / open decay 0.656 (today 0.655,
+    S08 0.661); bowed and plucked stops within 0.1-2.6 c of today's finger on G, D, A; a steady
+    touch muffles, a firmer one is a soft stop under the note, the board holds it from 2.5 N.
+  - Heard next (`scripts/strings/finger_pad_listen.py`): the slow press alone (muffled, the glide,
+    the note) and the probe's phrase at 8 / 100 / 250 / 500 ms. At 8 ms the pad and today's finger
+    agree.
+  - Every other left-hand technique checked against today's finger
+    (`scripts/strings/finger_pad_arts.py`): slides, harmonics, trills, both pizzicatos, double
+    stops, vibrato, the lift agree; three faults fixed in how `pad.forces` reads the press (a
+    slide left the board, full-press arrivals hit it at 4 m/s, the hand's jump at a shift).
+    Different still: artificial harmonics 4.6 dB quieter, trills 4 c flatter.
+  - Not done: F3 (the player giving forces itself, by tempo and dynamic; `pad.forces` reads
+    today's press track meanwhile), the pad through the frozen spec (`spec.play`).
+  - Found: the body's vertical answer on every note changes the plucked decays (so the landing's
+    tap stays unheard, `pad.VERTICAL_BODY` False); the E string's stops scatter +-12 c by position
+    with either finger; pressing sharpens the steel E 3-30 c (placed for).
+- 2026-12-11, **F5: the viola, the cello and the bass** (README "The other strings"): the switch
+  in each (`viola.FINGER_MODEL`, `cello.FINGER_MODEL`, `bass.FINGER_MODEL`, off), `pad.py` taking
+  any of the four (`pad.extras`; the hand's forces scaled by the strings' mean tension, the
+  cello's board new and provisional), no Rust changed; `tests/strings/test_pad_strings.py`.
+  - Nothing breaks: bowed stops, plucked decays and every left-hand technique within a few cents
+    and tenths of a dB of today's finger (`scripts/strings/finger_pad_strings.py`,
+    `finger_pad_arts.py --instrument`). Different: trills flatter (viola and bass 4-5 c, cello
+    12-13 c), the harmonic glissando louder (viola +6.4 dB, the others +2 dB), the viola's top
+    string +-10 c by position (the violin's E again). Listening sets under pad/viola, cello, bass.
+  - **The stretch is off on the cello and the bass** (`pad.STRETCH_ON`). On, plucked open
+    strings glide as Iowa's do at mf, but bowed ones go far sharp when loud (cello C +15 / +63 c
+    at mf / ff, bass E +28 / +91 c) where Iowa's players stay within 3 c: the low strings' swing
+    at the player's speeds, the cores' stiffness, or both. Open.
+  - Not built then: the bass's C extension with the pad (built at the adoption, below). Found: the landing's knock on the board grows to 180 N on
+    the bass (the fingertip's 6 g falls freely; unheard while the vertical polarization is
+    private).
+- 2026-12-11: a study of more variation on a held note (after the slow press's still note) was
+  heard and scrapped by the user; the player's variation stays as it is.
+- 2026-12-11, **adopted: the pad is the default on the violin, the viola, the cello and the
+  bass** (`FINGER_MODEL = "pad"`; the user on the listening sets: "everything sounds fine to me.
+  I think we can adopt this and get it into the rust engine"). "press" stays as the clamp alone:
+  the stop the pad seats the string into, the reference its fits were made on, and what three
+  kinds of take still play: with torsion (the pad with torsion isn't built), and col legno
+  battuto and snap pizzicato, whose vertical polarization drives the body, so the landing's
+  knock would sound there, unheard by anyone (`spec.rs` `pad_for`).
+  - **In Rust end to end.** The engine's branch was (`pad.rs`). New: the instrument's spec holds
+    the pad (`spec.py` "pad": the fingertip, the press tracks' reading, the stretch and the grids'
+    room; `spec.rs` `PadSpec`), so the default route (`ENGINE = "rust"`, `spec.play`) plays it;
+    `pad::forces` is the port of `pad.forces` (the press tracks read as forces, places and landing
+    speeds), run by a take that brings none (`strings_run`; `spec.pad_forces` for the tests). The
+    frozen specs re-frozen. Python stays the reference (`engine.py`, `pad.forces`).
+  - **The bass's C extension plays beside the pads**: its gate, keys and damping touch are clamps
+    in the same take (a NaN force in `Controls.finger_force_n`: the engine's press branch;
+    `pad.clamps_past`, from a quarter tone under the nut on the E string), and the board's line
+    under the pads ends at the gate (`Pad.length_m`), not at the extended string's end.
+  - Tests: `tests/strings/test_pad_strings.py` (the default, the extension's clamps, Rust's forces
+    against the reference's bit for bit on the four instruments, a take through the spec against
+    the direct path, torsion's fallback), `test_bowed_rust.py` (the extension's clamps beside a
+    fingertip on the same string, Python against Rust), `test_strings_rust_spec.py` (the model
+    and the takes with the pad in them). The strings' suites on the final build: 390 passed, 3
+    skipped (the CNSM dataset).
+  - **A fault found at the adoption: every re-placed finger let go for one sample.** `pad.forces`
+    called any move faster than 5 m/s a jump (a lift and a landing): 52 um in one sample at
+    96 kHz, so every intonation re-placement (0.2-6 mm at a note's start) lifted the finger.
+    `test_violin_pizz.py` found it (the pizzicato 6 dB quiet, a pull-off as loud as the pluck at
+    the lift). A jump is now a step past the fingertip's width (`pad.jump_m`), in Python and
+    Rust. The listening files the user approved had the fault; re-rendered: the plain takes and
+    every technique's numbers are unchanged, the phrases with the player's variation moved by a
+    median 0.1-0.5 dB, most at their last lift (the cello's had a pull-off as loud as the notes).
+  - **The fingertip seats the string where it is.** A finger landing on a sounding string (a
+    slur, or a pizzicato whose pull has begun: the player lands the left finger 3-12 ms after
+    it) takes it at that instant's displacement (0.16 mm aside on the violin's D, held with
+    0.3 N), and the lift plucks the open string: 17-20 dB under a bowed note where the clamp
+    gave 41 dB. `test_violin_pizz.py`'s damped-pizzicato bound went from 10 dB to 6 dB for it
+    (8 dB measured, the clamp 14 dB). Plausible for a real finger; its size unchecked against a
+    player.
+  - **2026-12-12: that pull-off heard as a fault and removed.** The user on the landing takes:
+    "a pulling off, almost pluck sound of the finger as it releases ... very noticable". It is
+    the tail after a phrase's last lift: 19-21 dB under the last note on the violin, 1.5-11 dB
+    on the cello (the old finger's clamp 40-44 and 12.5-13 dB). The holds now return to the
+    string's rest line in 20 ms (`pad.PAD_RETURN_S`, `engine.Pad.return_s`, in Rust and the
+    four specs; design, no source): the tail at or under the clamp's on all four instruments,
+    the damped pizzicato's residual back at 14 dB (its test's bound back at 10 dB), the stop's
+    decay and tuning unchanged. A / B for the ear in reports/strings/gestures/landing/lift/;
+    README "The lift's pull-off". The landing takes also had a fault of their script's: keys
+    that didn't overlap, so every slurred falling note's finger came off 0.23 s late through
+    its damping touch (fixed in `landing_listen.py`; the player's reading of such keys is open).
+  - **The landing's longest time is 100 ms** (the user on the 8 / 100 / 250 / 500 ms phrase:
+    "100ms is a good max length for the finger placement, things start to fall apart after
+    that"): `player.FINGER_CLOSE_MAX_S`, in the Python player and the Rust one
+    (`Constants.finger_close_max_s`, `left.rs`), the four `player.json` re-frozen,
+    `PORTED_SHA256` moved; with today's 8 ms every take is bit for bit what it was
+    (`test_strings_rust_player.py` `test_the_landing_is_capped`). It bounds F3's and the
+    gestures' landing time when they are built.
+  - 2026-12-12: the landing's time per note is a gesture (`landing_x`, a drift with a spread
+    and a per-note override; GESTURES_PLAN.md G4, reports/strings/gestures/landing/), built in
+    the planner and both players, awaiting the ear.
+  - The tap study (`pad.VERTICAL_BODY`) heard by the user: "a pluck twang thing at the end of
+    the notes", the open string springing off the board at the lift; its renders deleted
+    (README "Listening").
+  - What moved audibly with the adoption (measured, README): trills 4-13 c flatter, the harmonic
+    glissando 2-6 dB louder, the violin's artificial harmonics 4.6 dB quieter, the lift's ring;
+    a take costs ~1.5-2.3 x the clamp's time (the second polarization).
+  - Still open: the ear on the string's return (landing/lift/); the pad under battuto and snap (the
+    landing's knock needs the arm's inertia, then the ear; `pad.VERTICAL_BODY` stays a study
+    switch outside the spec); the left finger landing before a pizzicato's pull (a change to
+    `player.py` and its re-port, the user's call); F3 (the player giving forces itself); the
+    steel strings' stretch (off); the cello's board heights provisional.
 
 ## A prompt for a fresh session
 

@@ -3237,6 +3237,58 @@
    "pulp_width": 0.006
   }
  ],
+ "pad": {
+  "tip": {
+   "mass": 0.006,
+   "hand_r": 3.0,
+   "pulp_b": 190.0,
+   "pulp_m": 2100.0,
+   "pulp_tau": 0.0013333333333333333,
+   "shear_ratio": 0.3,
+   "mu": 0.8,
+   "seat": 1.1920175642148534,
+   "end": 0.11,
+   "end_height": [
+    0.008,
+    0.0072,
+    0.0063,
+    0.0055
+   ],
+   "nut_height": [
+    0.0009,
+    0.0008,
+    0.0007,
+    0.0006
+   ],
+   "length": [
+    0.69,
+    0.69,
+    0.69,
+    0.69
+   ],
+   "board_k": 10000000.0,
+   "board_r": 0.5,
+   "return_s": 0.02
+  },
+  "touch": {
+   "hold": 6.436894846760208,
+   "press_seat": 0.3,
+   "touch_exp": 1.2,
+   "tap": 0.004,
+   "tap_min_s": 0.008,
+   "jump": 0.01,
+   "tension": [
+    132.09969247556958,
+    136.21996485141966,
+    137.36725089363122,
+    172.5389316864917
+   ],
+   "ea": null,
+   "clamps": null
+  },
+  "stretch": null,
+  "room": 1.02469507659596
+ },
  "bow_width": 0.0,
  "bow": {
   "default": "full",
@@ -11064,6 +11116,7 @@
   "friction": "tutti.strings.violin.cello.FRICTION",
   "tratto_friction": "tutti.strings.violin.cello.tratto_friction",
   "fingers": "tutti.strings.violin.cello.FINGER",
+  "pad": "tutti.strings.violin.pad (pad, touch, stretch) on tutti.strings.violin.cello.FINGER_MODEL",
   "bow": "tutti.strings.violin.cello.bow_model, tutti.strings.violin.cello.BOW",
   "speed_when_still": "tutti.strings.violin.cello.bowing_speed",
   "pluck": "tutti.strings.violin.cello.PLUCK",

@@ -98,12 +98,19 @@ impl<'a> BoardState<'a> {
 
     /// The board's pushes onto the next step; returns its force on the strings (None if it
     /// touched none).
-    pub fn press(&mut self, fingers: &FingerRow, strings: &mut Field) -> Option<f64> {
+    /// `pads`: the fingers are bodies (they push the string down themselves, so its rest line is
+    /// the open string's), their footprints per string (interior node ranges) the pads' own board.
+    pub fn press(
+        &mut self,
+        fingers: &FingerRow,
+        strings: &mut Field,
+        pads: Option<&[Vec<(usize, usize)>]>,
+    ) -> Option<f64> {
         let (b, k2, nh) = (self.b, 2.0 * self.k, self.nh);
         let mut total = 0.0;
         let mut any = false;
         for s in 0..nh {
-            let xf = fingers.stop(s, b.length[s]);
+            let xf = fingers.clamp_stop(s, b.length[s]);
             if xf.to_bits() != self.last[s].to_bits() {
                 self.last[s] = xf;
                 let key = format!("{xf:.4}");
@@ -120,8 +127,16 @@ impl<'a> BoardState<'a> {
             let (kb, rb) = (b.k * hs, b.r * hs);
             let den = 1.0 + 0.5 * ggb * kb + ggb * rb / k2;
             self.fb.clear();
+            let base_v = strings.base(s + nh);
             for (&node, &hp) in self.idx[s].iter().zip(&self.h[s]) {
                 let uf = strings.zn[node];
+                if let Some(fp) = pads
+                    && fp[s]
+                        .iter()
+                        .any(|&(i0, i1)| (i0..i1).contains(&(node - base_v)))
+                {
+                    continue;
+                }
                 if uf < -hp {
                     let d_f = -hp - uf;
                     let d_m = -hp - strings.zp[node];

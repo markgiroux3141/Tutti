@@ -10,6 +10,8 @@
 //! - [`friction`]: the rosin's curve, Coulomb's, the thermal law;
 //! - [`bow`]: the point bow, the ribbon, the bow's bounce, inertia and modes;
 //! - [`finger`]: the stopping fingers; [`pluck`]: the plucking fingers;
+//! - [`pad`]: the stopping finger as a body (the pulp, the board under it, the grip) and the
+//!   strings' stretch (docs/strings/FINGER_PLAN.md);
 //! - [`strike`]: struck sticks (col legno battuto); [`board`]: the fingerboard (snap pizzicato);
 //! - [`engine`]: the time loop over them (the port of `tutti/strings/violin/engine.py`'s
 //!   `simulate`, checked against it by `tests/strings/test_bowed_rust.py`);
@@ -28,6 +30,7 @@ pub mod friction;
 pub mod grid;
 pub mod modal;
 pub mod num;
+pub mod pad;
 pub mod player;
 pub mod pluck;
 pub mod random;

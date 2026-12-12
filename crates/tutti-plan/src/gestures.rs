@@ -1,4 +1,5 @@
-//! The gestures planner (docs/strings/GESTURES_PLAN.md): each bow start's `attack_x`, a factor on
+//! The gestures planner (docs/strings/GESTURES_PLAN.md): each note's `landing_x` (a factor on
+//! how long its fingers take to land; below) and each bow start's `attack_x`, a factor on
 //! the player's own rule for how fast the bow comes into the note (the acceleration of a start
 //! from rest or of a bow change), drawn per note around 1 with a spread measured on players
 //! (`config/strings/violin/gestures.json`, each value's source there) times the style's degree.
@@ -7,6 +8,10 @@
 //! clamps the factor to each string's speaking limits); the planner owns the drift and the reasons.
 //! Each note's draw is its own (`rng(seed, "gesture attack " + address)`), so an edit to one note
 //! never reshuffles the rest.
+//!
+//! The landing: no measured landing time exists, so its spread is a design value (the user,
+//! 2026-12-11: "We don't need to have real data on this to start"); its own draw
+//! (`"gesture landing " + address`) and, if set, its own degree.
 
 use serde::Deserialize;
 use std::collections::BTreeMap;
@@ -23,6 +28,13 @@ pub struct Style {
     pub degree: f64,
     pub attack_rest_sd: f64,
     pub attack_change_sd: f64,
+    /// the finger's landing: the sd of its factor's log
+    pub landing_sd: f64,
+    /// the landing's own degree (None: the style's)
+    #[serde(default)]
+    pub landing_degree: Option<f64>,
+    /// the longest drawn landing as a share of the note's length
+    pub landing_note_share: f64,
     pub z_clip: f64,
 }
 
@@ -110,6 +122,25 @@ pub fn factor(st: &Style, start: Start, z: f64) -> (f64, f64, f64) {
     ((st.degree * sd * zc).exp(), sd, zc)
 }
 
+/// A note's landing draw: a standard normal of its own (`rng(seed, "gesture landing " +
+/// address)`).
+pub fn draw_landing(seed: u64, address: &str) -> f64 {
+    player_rng(seed, &format!("gesture landing {address}")).standard_normal()
+}
+
+/// The landing's factor: exp(degree x sd x z), z clipped to the style's limit; and the sd,
+/// the z used and the degree (the landing's own, else the style's).
+pub fn landing(st: &Style, z: f64) -> (f64, f64, f64, f64) {
+    let degree = st.landing_degree.unwrap_or(st.degree);
+    let zc = z.clamp(-st.z_clip, st.z_clip);
+    (
+        (degree * st.landing_sd * zc).exp(),
+        st.landing_sd,
+        zc,
+        degree,
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -120,8 +151,24 @@ mod tests {
             degree,
             attack_rest_sd: 0.3,
             attack_change_sd: 0.77,
+            landing_sd: 1.0,
+            landing_degree: None,
+            landing_note_share: 0.33,
             z_clip: 2.5,
         }
+    }
+
+    #[test]
+    fn the_landing_draws_its_own_and_takes_its_own_degree() {
+        let z = draw_landing(1, "5.2");
+        assert_ne!(z, draw(1, "5.2"));
+        assert_ne!(z, draw_landing(1, "5.3"));
+        assert_eq!(landing(&style(0.0), z).0, 1.0);
+        let mut st = style(0.0);
+        st.landing_degree = Some(1.0);
+        let (x, sd, zc, degree) = landing(&st, 10.0);
+        assert_eq!((sd, zc, degree), (1.0, 2.5, 1.0));
+        assert!((x.ln() - 2.5).abs() < 1e-12);
     }
 
     #[test]

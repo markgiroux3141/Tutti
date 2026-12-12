@@ -1,0 +1,194 @@
+[
+ {
+  "instrument": "viola",
+  "string": "C",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -13.0,
+    "cents": 3.9,
+    "level_db": -29.6
+   },
+   "+3": {
+    "decay_db_s": -41.2,
+    "cents": 10.1,
+    "level_db": -36.5
+   },
+   "+7": {
+    "decay_db_s": -18.7,
+    "cents": 8.1,
+    "level_db": -40.8
+   }
+  }
+ },
+ {
+  "instrument": "viola",
+  "string": "C",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -13.0,
+    "cents": 5.0,
+    "level_db": -29.7
+   },
+   "+3": {
+    "decay_db_s": -41.3,
+    "cents": 10.6,
+    "level_db": -36.6
+   },
+   "+7": {
+    "decay_db_s": -18.8,
+    "cents": 8.3,
+    "level_db": -40.9
+   }
+  },
+  "board_n_max": 6.9,
+  "tension_rise_max_pct": 0.67
+ },
+ {
+  "instrument": "viola",
+  "string": "G",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -16.8,
+    "cents": 5.2,
+    "level_db": -37.0
+   },
+   "+3": {
+    "decay_db_s": -45.0,
+    "cents": 9.6,
+    "level_db": -32.2
+   },
+   "+7": {
+    "decay_db_s": -31.6,
+    "cents": 3.6,
+    "level_db": -37.6
+   }
+  }
+ },
+ {
+  "instrument": "viola",
+  "string": "G",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -16.2,
+    "cents": 5.7,
+    "level_db": -37.3
+   },
+   "+3": {
+    "decay_db_s": -45.1,
+    "cents": 9.8,
+    "level_db": -32.2
+   },
+   "+7": {
+    "decay_db_s": -31.5,
+    "cents": 3.6,
+    "level_db": -37.8
+   }
+  },
+  "board_n_max": 5.7,
+  "tension_rise_max_pct": 0.65
+ },
+ {
+  "instrument": "viola",
+  "string": "D",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -28.1,
+    "cents": 5.0,
+    "level_db": -35.2
+   },
+   "+3": {
+    "decay_db_s": -71.3,
+    "cents": 9.8,
+    "level_db": -32.1
+   },
+   "+7": {
+    "decay_db_s": -43.5,
+    "cents": 8.9,
+    "level_db": -33.5
+   }
+  }
+ },
+ {
+  "instrument": "viola",
+  "string": "D",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -28.0,
+    "cents": 5.4,
+    "level_db": -35.4
+   },
+   "+3": {
+    "decay_db_s": -71.6,
+    "cents": 10.9,
+    "level_db": -32.1
+   },
+   "+7": {
+    "decay_db_s": -43.8,
+    "cents": 9.0,
+    "level_db": -33.7
+   }
+  },
+  "board_n_max": 5.4,
+  "tension_rise_max_pct": 0.46
+ },
+ {
+  "instrument": "viola",
+  "string": "A",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -39.3,
+    "cents": 6.9,
+    "level_db": -29.7
+   },
+   "+3": {
+    "decay_db_s": -35.7,
+    "cents": 9.9,
+    "level_db": -35.7
+   },
+   "+7": {
+    "decay_db_s": -71.4,
+    "cents": 11.7,
+    "level_db": -31.6
+   }
+  }
+ },
+ {
+  "instrument": "viola",
+  "string": "A",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -38.7,
+    "cents": 6.9,
+    "level_db": -29.9
+   },
+   "+3": {
+    "decay_db_s": -37.6,
+    "cents": 13.0,
+    "level_db": -35.7
+   },
+   "+7": {
+    "decay_db_s": -68.8,
+    "cents": 9.7,
+    "level_db": -31.7
+   }
+  },
+  "board_n_max": 5.1,
+  "tension_rise_max_pct": 0.65
+ }
+]

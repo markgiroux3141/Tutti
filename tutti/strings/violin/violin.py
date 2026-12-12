@@ -493,6 +493,13 @@ ENGINE = "rust"
 # study's patched player function and any change to the Python it ports play in Python) or "python"
 # (the reference). The user's call, 2026-12-11 (docs/strings/STRINGS_RUST_PLAN.md SR6).
 PLAYER = "rust"
+# The stopping finger: "pad" (the fingertip as a body, the board under it and the strings'
+# stretch: ``tutti.strings.violin.pad``, in Rust with its Python reference,
+# docs/strings/FINGER_PLAN.md; the default since the user's ear, 2026-12-11: "everything sounds
+# fine to me. I think we can adopt this") or "press" (``FINGER`` alone on the player's press
+# ramp: the stop the pad seats the string into, the reference its fits were made on, and what a
+# take with torsion plays).
+FINGER_MODEL = "pad"
 
 
 def simulate(
@@ -523,6 +530,19 @@ def simulate(
     tor = TORSION_ON if torsion is None else torsion
     snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
     struck = bool(ctl.strikes) or snapped
+    # the pad where the vertical polarization is the finger's own. The clamp plays with torsion
+    # (not built), and in a take with struck or snapped notes: there the vertical polarization
+    # drives the body, and the fingertip's landing would knock through it (unheard, and the
+    # landing needs the arm's inertia first: docs/strings/FINGER_PLAN.md "Status")
+    if FINGER_MODEL == "pad" and not tor and not struck:
+        import sys
+
+        from tutti.strings.violin import pad as _pad
+
+        return _pad.simulate(
+            sys.modules[__name__], ctl, unit, bow, mute_kg, tratto,
+            engine="python" if engine == "python" else "rust",
+        )  # fmt: skip
     if struck:
         # the body's own vertical drive (c unused), the board under the strings
         vert = {"vertical": 1.0, "board": BOARD}

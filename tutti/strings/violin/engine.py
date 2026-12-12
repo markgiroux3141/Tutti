@@ -259,6 +259,59 @@ def board_heights(
     return np.where(x_m >= board.end_m, h, np.nan)
 
 
+@dataclass(frozen=True)
+class Pad:
+    """The stopping finger as a body (docs/strings/FINGER_PLAN.md; ``simulate(pad=)``, with the
+    vertical polarization): the fingertip a mass ``mass_kg`` under the player's force
+    (``Controls.finger_force_n``, toward the board; the hand's own damping ``hand_r_n_s_m``),
+    arriving at the string with a speed (``Controls.finger_v_m_s``, read at the landing: the tap).
+
+    - **The pulp** between the fingertip and the string, normal to the board, pushing only: the
+      elastic force of its compression c, N = (b / m)(exp(m c) - 1) (``pulp_b_n_m``,
+      ``pulp_m_per_m``: Pawluk & Howe's fingerpad), its tangent stiffness k_n = m N + b, with a
+      damping ``pulp_tau_s`` x k_n on the compression's rate.
+    - **The board** under the finger (``board``: the strings' heights; the string's rest line is
+      the open string's): a one-sided spring and damper (``board_k_n_m``, ``board_r_n_s_m``) on
+      the string's displacement there, through the finger's own spreading vector (the stop glides
+      between the nodes as the finger does).
+    - **The grip** on the string's motion across the board (the bowed polarization): the pulp in
+      shear, a spring ``shear_ratio`` x k_n with the pulp's damping (``pulp_tau_s`` x it), and,
+      as the board takes the finger's force, the clamp: the string seated between the pulp and the
+      board, the string's ``Finger`` (its fitted ``k_n_m`` and ``r_n_s_m``) reached when the board's
+      force is ``seat_n``. The whole grip holds at most ``mu`` x the pulp's force (the skin's
+      friction): past it the string slides under the finger (a light touch damps by friction).
+      The skin and the clamp hold the string where it lay as they took it; those offsets from the
+      string's rest line decay in ``return_s`` (0: they stay, and a string caught aside is let go
+      at the lift, a pull-off).
+
+    A finger whose force is NaN is not a fingertip but a clamp (the bass's C extension: its gate
+    and keys): it stops the string as ``Finger`` does, on its press track, both polarizations.
+    ``length_m``: per string, where the board's line ends (the nut; None: the grid's end. The
+    bass's extended E string runs past its nut, the gate)."""
+
+    mass_kg: float
+    hand_r_n_s_m: float
+    pulp_b_n_m: float
+    pulp_m_per_m: float
+    pulp_tau_s: float
+    shear_ratio: float
+    mu: float
+    seat_n: float
+    board: Board
+    board_k_n_m: float
+    board_r_n_s_m: float
+    length_m: tuple | None = None
+    return_s: float = 0.0
+
+
+def open_height(board: Board, s: int, x_m, length_m: float):
+    """The open string's height over the board's plane at ``x_m`` from the bridge (the line from
+    the bridge through the board's end to the nut; also short of the board's end)."""
+    he, hn = board.end_height_m[s], board.nut_height_m[s]
+    hb = (he - hn * board.end_m / length_m) / (1.0 - board.end_m / length_m)
+    return hb + (hn - hb) * x_m / length_m
+
+
 def ridge_height(u_m: float, pitch_m: float, wire_r_m: float, stick_r_m: float) -> float:
     """The stick's height over a wound string's surface (<= 0, 0 on a crown) at u along the
     string: a cylinder of ``stick_r_m`` resting on round wires of ``wire_r_m`` every
@@ -412,6 +465,12 @@ class Controls:
     # ``Pluck``'s ``angle_rad`` for all): a snap pizzicato pulls the string up off the board
     # (pi / 2)
     pluck_angle: np.ndarray | None = None
+    # the stopping fingers as bodies (``Pad``, ``simulate(pad=)``): (n, fingers) the player's force
+    # on each fingertip toward the board (N; a finger is on its string while its force is above
+    # 0), and its speed toward the board as it reaches the string (m/s, read at the landing; None:
+    # 0)
+    finger_force_n: np.ndarray | None = None
+    finger_v_m_s: np.ndarray | None = None
 
 
 @dataclass
@@ -509,6 +568,8 @@ def simulate(
     board: Board | None = None,
     bounce: Bounce | None = None,
     hand: Hand | None = None,
+    pad: Pad | None = None,
+    stretch: tuple | None = None,
 ) -> dict[str, np.ndarray]:
     """The sound (``radiated``, Pa at 1 m), the bridge's horizontal force (``bridge_n``), the
     bow's relative slip per string (``slip``, n x strings; with a ``bow_model`` its points'
@@ -520,6 +581,12 @@ def simulate(
     (``strike_bow_m``, n, along the strike, re its start); with a fingerboard (``board``, the
     vertical polarization's barrier) its force on the strings (``board_n``, n); with a bouncing
     bow (``bounce``) the hair's normal force per string (``normal_n``, n x strings).
+    ``stretch`` (docs/strings/FINGER_PLAN.md "The stretch"): per string (E A in N, the largest
+    tension rise the grid holds in N): Kirchhoff-Carrier's tension, T = T0 + (E A / 2 L) x the
+    integral of u_x^2 over the string's two polarizations, each sample from the string as it lies
+    (capped at the grid's stability bound); returns ``tension_n`` (n x strings, the rise).
+    ``pad``: the stopping fingers as bodies (``Pad``, with ``vertical``); returns ``finger_n``
+    (n x fingers x 3: the pulp's force, the board's, the grip's force across).
     ``engine``: "python" (this loop, the reference) or "rust" (``engine_rust``, the same to
     rounding)."""
     if engine == "rust":
@@ -527,7 +594,7 @@ def simulate(
 
         return engine_rust.simulate(
             grids, body, friction, finger, bow_width_m, ctl, probes, torsion, bow_model, pluck,
-            vertical, stick, bounce, hand, strike, board,
+            vertical, stick, bounce, hand, strike, board, pad, stretch,
         )  # fmt: skip
     if engine != "python":
         raise ValueError(f"engine {engine!r}: 'python' or 'rust'")
@@ -700,12 +767,41 @@ def simulate(
         brd_key = [None] * nh
         brd_idx: list[np.ndarray] = [np.zeros(0, int)] * nh
         brd_h: list[np.ndarray] = [np.zeros(0)] * nh
+        brd_ok: list[np.ndarray] = [np.zeros(0, int)] * nh
         out_brd = np.zeros(n)
     scales: dict[int, list[tuple[int, float]]] = {}
     for i_, s_, f_ in ctl.state_scale or ():
         scales.setdefault(int(i_), []).append((int(s_), float(f_)))
         if vert:
             scales[int(i_)].append((int(s_) + nh, float(f_)))
+    strch = stretch is not None
+    if strch:
+        t_h0 = t_h.copy()
+        st_ea = [float(e_) for e_, _ in stretch]
+        st_cap = [float(c_) for _, c_ in stretch]
+        st_len = [grids[s].length_m for s in range(nh)]
+        out_tension = np.zeros((n, nh))
+    padm = pad is not None
+    if padm:
+        if not vert:
+            raise ValueError("the pad needs the vertical polarization")
+        if tor:
+            raise ValueError("the pad with torsion isn't built")
+        if ctl.finger_force_n is None:
+            raise ValueError("the pad needs Controls.finger_force_n")
+        pd_f, pd_vl = ctl.finger_force_n, ctl.finger_v_m_s
+        pd_q = [0.0] * nf  # the pulp's free surface, its depth under the string's rest line (m)
+        pd_v = [0.0] * nf  # its speed toward the board, half a step behind
+        pd_as = [0.0] * nf  # where the skin holds the string across the board
+        pd_ac = [0.0] * nf  # where the clamp holds it
+        pd_b, pd_m, pd_tau = pad.pulp_b_n_m, pad.pulp_m_per_m, pad.pulp_tau_s
+        pd_kb, pd_rb = pad.board_k_n_m, pad.board_r_n_s_m
+        pd_a = k * pad.hand_r_n_s_m / (2 * pad.mass_kg)
+        # (a step's share of the holds' offsets kept: no exp, the same bits in Rust)
+        pd_ret = 1.0 / (1.0 + k / pad.return_s) if pad.return_s > 0.0 else 1.0
+        pd_fp: list[list[tuple[int, int]]] = [[] for _ in range(nh)]  # footprints per string
+        pd_len = [g_.length_m for g_ in grids[:nh]] if pad.length_m is None else pad.length_m
+        out_pad = np.zeros((n, nf, 3))
     for i in range(n):
         for s_, f_ in scales.get(i, ()):
             zs_ = slice(zoff[s_] + 1, zoff[s_ + 1])
@@ -718,6 +814,29 @@ def simulate(
         zn.fill(0.0)
         _csr_matvec(*mv1, z, zn)
         _csr_matvec(*mv0, zp, zn)  # every interior node, free of the contacts
+        if strch:
+            # the tension's rise from the string as it lies (both polarizations): its part of
+            # the step, b dT Dxx u, and of the pull on the bridge
+            for s in range(nh):
+                pols_ = (s, s + nh) if vert else (s,)
+                e_ = 0.0
+                for sp in pols_:
+                    u_ = z[zoff[sp] : zoff[sp + 1]]
+                    du_ = u_[1:] - u_[:-1]
+                    e_ += float(du_ @ du_) + float(u_[-1]) ** 2
+                dt_ = min(st_ea[s] / (2.0 * st_len[s] * hk[s]) * e_, st_cap[s])
+                out_tension[i, s] = dt_
+                cf_ = bk[s] * dt_ / (hk[s] * hk[s])
+                for sp in pols_:
+                    a_, b_ = zoff[sp], zoff[sp + 1]
+                    u_ = z[a_:b_]
+                    zn[a_ + 1 : b_ - 1] += cf_ * (u_[:-2] - 2.0 * u_[1:-1] + u_[2:])
+                    zn[b_ - 1] += cf_ * (u_[-2] - 2.0 * u_[-1])
+                    t_h[sp] = t_h0[sp] + dt_ / hk[sp]
+            k_end = float(t_h.sum())
+            if vert:
+                ct_h = cvec * t_h
+                k_end_c = float(np.sum(cvec * ct_h))
         if tor:
             yn_t.fill(0.0)
             _csr_matvec(*tv1, y_t, yn_t)
@@ -912,8 +1031,78 @@ def simulate(
             ff = bow_v[i + 1] - vp if i + 1 < n else 0.0
             hd_v += ff + k * (hand.k_n_m * hd_x + hand.r_n_s_m * (vp - hd_v) - f_tot) / hand.mass_kg
         # the fingers
+        if padm:
+            for fp_ in pd_fp:
+                fp_.clear()
         for m in range(nf):
             s = int(f_s[i, m])
+            # the finger as a body: the pulp and the board, then the grip (a NaN force: a
+            # clamp, the press branch below)
+            if padm and not math.isnan(pd_f[i, m]):
+                fo = float(pd_f[i, m])
+                if s < 0 or fo <= 0.0:
+                    fing_string[m] = -1
+                    continue
+                g = grids[s]
+                fg = fingers[s]
+                landing = fing_string[m] != s
+                if landing:
+                    fing[m] = _Contact()
+                    fing_string[m] = s
+                c_ = fing[m] = _place(fing[m], g, f_x[i, m], fg.width_m, 0.002 * hk[s])
+                zv = slice(zoff[s + nh] + 1 + c_.i0, zoff[s + nh] + 1 + c_.i1)
+                zs = slice(zoff[s] + 1 + c_.i0, zoff[s] + 1 + c_.i1)
+                pd_fp[s].append((c_.i0, c_.i1))
+                if landing:  # the pulp on the string as it lies, arriving at its speed
+                    pd_q[m] = -hk[s] * float(c_.j @ z[zv])
+                    pd_v[m] = 0.0 if pd_vl is None else float(pd_vl[i, m])
+                    pd_as[m] = pd_ac[m] = hk[s] * float(c_.j @ z[zs])
+                gg = bk[s] * c_.jj
+                s_free = -hk[s] * float(c_.j @ zn[zv])
+                s_m = -hk[s] * float(c_.j @ zp[zv])
+                hgt = float(open_height(pad.board, s, f_x[i, m], pd_len[s]))
+                s_n, n_p, n_b = _pad_normal(
+                    s_free, s_m, gg, pd_q[m], pd_v[m], hgt, pd_b, pd_m, pd_tau, pd_kb, pd_rb, k2
+                )
+                zn[zv] += ((s_free - s_n) / c_.jj) * c_.j
+                vq = ((1 - pd_a) * pd_v[m] + k * (fo - n_p) / pad.mass_kg) / (1 + pd_a)
+                pd_v[m] = vq
+                pd_q[m] += k * vq
+                phi_free = hk[s] * float(c_.j @ zn[zs])
+                phi_m = hk[s] * float(c_.j @ zp[zs])
+                f_h = 0.0
+                if n_p > 0.0:
+                    ks = pad.shear_ratio * (pd_m * n_p + pd_b)
+                    rs = pd_tau * ks
+                    gs = _smooth(n_b / pad.seat_n)
+                    kc = max(fg.k_n_m - ks, 0.0) * gs
+                    rc = max(fg.r_n_s_m - rs, 0.0) * gs
+                    kt, rt = ks + kc, rs + rc
+                    a_s, a_c = pd_as[m], pd_ac[m]
+                    # F = -ks (phi - a_s) - kc (phi - a_c) - rt phi', phi+ = phi_free + gg F
+                    num = phi_free + gg * (-kt * phi_m / 2 + ks * a_s + kc * a_c + rt * phi_m / k2)
+                    phi_n = num / (1 + gg * kt / 2 + gg * rt / k2)
+                    f_h = (phi_n - phi_free) / gg
+                    lim = pad.mu * n_p
+                    if abs(f_h) > lim:  # the string slides under the skin: the holds move with it
+                        f_h = math.copysign(lim, f_h)
+                        phi_n = phi_free + gg * f_h
+                        avg = 0.5 * (phi_n + phi_m)
+                        f_lin = -ks * (avg - a_s) - kc * (avg - a_c) - rt * (phi_n - phi_m) / k2
+                        d_ = (f_h - f_lin) / kt
+                        pd_as[m] = a_s + d_
+                        pd_ac[m] = a_c + d_
+                    zn[zs] += ((phi_n - phi_free) / c_.jj) * c_.j
+                    if gs <= 0.0:  # not on the board yet: the clamp will take the string as it lies
+                        pd_ac[m] = 0.5 * (phi_n + phi_m)
+                else:
+                    pd_as[m] = pd_ac[m] = 0.5 * (phi_free + phi_m)
+                pd_as[m] *= pd_ret
+                pd_ac[m] *= pd_ret
+                out_pad[i, m, 0] = n_p
+                out_pad[i, m, 1] = n_b
+                out_pad[i, m, 2] = f_h
+                continue
             p = f_p[i, m]
             if s < 0 or p <= 0.0:
                 fing_string[m] = -1
@@ -1140,7 +1329,9 @@ def simulate(
         if brd:
             for s in range(nh):
                 xf = brd_len[s]  # the stop: the pressed finger on s nearest the bridge
-                for m in range(nf):
+                for m in range(nf):  # (a pad pushes the string down itself: clamps only)
+                    if padm and not math.isnan(pd_f[i, m]):
+                        continue
                     if int(f_s[i, m]) == s and f_p[i, m] > 0.5 and f_x[i, m] < xf:
                         xf = float(f_x[i, m])
                 key = round(xf, 4)
@@ -1150,9 +1341,13 @@ def simulate(
                     brd_idx[s] = zoff[s + nh] + 1 + ok
                     brd_h[s] = hgt[ok]
                     brd_key[s] = key
+                    brd_ok[s] = ok
                 idx = brd_idx[s]
                 uf = zn[idx]
                 pen = uf < -brd_h[s]
+                if padm:  # under a finger the board is the pad's own
+                    for i0_, i1_ in pd_fp[s]:
+                        pen &= (brd_ok[s] < i0_) | (brd_ok[s] >= i1_)
                 if pen.any():
                     ii = idx[pen]
                     hp = brd_h[s][pen]
@@ -1236,7 +1431,77 @@ def simulate(
         out["board_n"] = out_brd
     if bnc:
         out["normal_n"] = out_nrm
+    if strch:
+        out["tension_n"] = out_tension
+    if padm:
+        out["finger_n"] = out_pad
     return out
+
+
+def _pad_normal(
+    s_free: float,
+    s_m: float,
+    gg: float,
+    q: float,
+    vq: float,
+    hgt: float,
+    b: float,
+    m: float,
+    tau: float,
+    kb: float,
+    rb: float,
+    k2: float,
+) -> tuple[float, float, float]:
+    """A pad's step normal to the board (``Pad``; depths under the string's rest line): the
+    string's depth under the finger after the step, s+ = s_free + gg (N_pulp - N_board), with the
+    pulp's force on its compression q - (s+ + s-) / 2 and the compression's rate, and the board's
+    on the string's depth past ``hgt``; both push only. One root (the forces are monotone in s+):
+    Newton's steps kept inside a bracket. Returns (s+, N_pulp, N_board)."""
+
+    def forces(sp: float) -> tuple[float, float, float, float]:
+        mid = 0.5 * (sp + s_m)
+        rate = (sp - s_m) / k2
+        n_p = dn_p = 0.0
+        c = q - mid
+        if c > 0.0:
+            ex = math.exp(m * min(c, 0.01))
+            el = b * (ex - 1.0) / m
+            damp = 1.0 + tau * m * (vq - rate)
+            if damp > 0.0:
+                n_p = el * damp
+                dn_p = -0.5 * b * ex * damp - el * tau * m / k2
+        n_b = dn_b = 0.0
+        e = mid - hgt
+        if e > 0.0:
+            n_b = kb * e + rb * rate
+            if n_b > 0.0:
+                dn_b = 0.5 * kb + rb / k2
+            else:
+                n_b = 0.0
+        return n_p, n_b, dn_p, dn_b
+
+    n_p, n_b, dn_p, dn_b = forces(s_free)
+    if n_p == 0.0 and n_b == 0.0:
+        return s_free, 0.0, 0.0
+    lo, hi = s_free - gg * n_b, s_free + gg * n_p
+    sp = s_free
+    for _ in range(100):
+        f = sp - s_free - gg * (n_p - n_b)
+        if f > 0.0:
+            hi = sp
+        elif f < 0.0:
+            lo = sp
+        else:
+            break
+        new = sp - f / (1.0 - gg * (dn_p - dn_b))
+        if not lo < new < hi:
+            new = 0.5 * (lo + hi)
+        done = abs(new - sp) < 1e-15
+        sp = new
+        n_p, n_b, dn_p, dn_b = forces(sp)
+        if done:
+            break
+    return sp, n_p, n_b
 
 
 class _Points:

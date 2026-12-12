@@ -108,9 +108,9 @@ def _python_model(monkeypatch: pytest.MonkeyPatch, name: str, ctl, **kw) -> dict
     got = {}
     real = tutti_engines.bowed_run
 
-    def grab(*a):
+    def grab(*a, **k):
         got["model"] = json.loads(a[0])
-        return real(*a)
+        return real(*a, **k)
 
     monkeypatch.setattr(tutti_engines, "bowed_run", grab)
     try:

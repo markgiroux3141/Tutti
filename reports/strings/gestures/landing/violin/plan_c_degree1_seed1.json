@@ -1,0 +1,903 @@
+{
+ "landings": [
+  [
+   0.3,
+   2.132485926535968
+  ],
+  [
+   1.05,
+   2.585456539631335
+  ],
+  [
+   1.8,
+   12.182493960703473
+  ],
+  [
+   2.55,
+   0.31468212299503856
+  ],
+  [
+   3.3,
+   1.211500672616277
+  ],
+  [
+   4.8,
+   0.870902234337013
+  ],
+  [
+   5.55,
+   0.5613310238401716
+  ],
+  [
+   6.3,
+   1.6314163438121467
+  ],
+  [
+   6.675,
+   2.653207494755273
+  ],
+  [
+   7.05,
+   0.12363563285910924
+  ],
+  [
+   7.425,
+   0.5516956324891474
+  ],
+  [
+   7.8,
+   0.713502422995088
+  ],
+  [
+   8.175,
+   1.5204474112616406
+  ],
+  [
+   8.55,
+   1.9706681436290516
+  ],
+  [
+   8.925,
+   0.4910361130337287
+  ],
+  [
+   9.3,
+   1.394007065800501
+  ]
+ ],
+ "notes": [
+  {
+   "address": "1.1",
+   "onset": "0",
+   "beats": "1",
+   "wpos": "0",
+   "bar": 1,
+   "beat": "0",
+   "wbar": 1,
+   "wbeat": "0",
+   "slurred": false,
+   "midi": 64,
+   "marks": [
+    "dyn:mf",
+    "tempo:1=80"
+   ],
+   "fields": {
+    "attack_x": {
+     "value": 1.0,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a start from rest: the player's acceleration x 1.000 (measured at degree 0: 0.3 sd in log x z -0.11)",
+      "terms": {
+       "degree": 0.0,
+       "sd": 0.3,
+       "z": -0.114
+      }
+     }
+    },
+    "landing_x": {
+     "value": 2.132485926535968,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 2.132 (measured at degree 1: 1 sd in log x z +0.76)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.017,
+       "sd": 1.0,
+       "z": 0.757
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "1.2",
+   "onset": "1",
+   "beats": "1",
+   "wpos": "1",
+   "bar": 1,
+   "beat": "1",
+   "wbar": 1,
+   "wbeat": "1",
+   "slurred": true,
+   "midi": 66,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 2.585456539631335,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 2.585 (measured at degree 1: 1 sd in log x z +0.95)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.021,
+       "sd": 1.0,
+       "z": 0.95
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "1.3",
+   "onset": "2",
+   "beats": "1",
+   "wpos": "2",
+   "bar": 1,
+   "beat": "2",
+   "wbar": 1,
+   "wbeat": "2",
+   "slurred": true,
+   "midi": 67,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 12.182493960703473,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 12.182 (measured at degree 1: 1 sd in log x z +2.50)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.097,
+       "sd": 1.0,
+       "z": 2.5
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "1.4",
+   "onset": "3",
+   "beats": "1",
+   "wpos": "3",
+   "bar": 1,
+   "beat": "3",
+   "wbar": 1,
+   "wbeat": "3",
+   "slurred": true,
+   "midi": 69,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 0.31468212299503856,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 0.315 (measured at degree 1: 1 sd in log x z -1.16)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.003,
+       "sd": 1.0,
+       "z": -1.156
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "2.1",
+   "onset": "4",
+   "beats": "2",
+   "wpos": "4",
+   "bar": 2,
+   "beat": "0",
+   "wbar": 2,
+   "wbeat": "0",
+   "slurred": false,
+   "midi": 71,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 1.0,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 1.000 (measured at degree 0: 0.77 sd in log x z +0.65)",
+      "terms": {
+       "degree": 0.0,
+       "sd": 0.77,
+       "z": 0.648
+      }
+     }
+    },
+    "landing_x": {
+     "value": 1.211500672616277,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 1.212 (measured at degree 1: 1 sd in log x z +0.19)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.01,
+       "sd": 1.0,
+       "z": 0.192
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "2.2",
+   "onset": "6",
+   "beats": "1",
+   "wpos": "6",
+   "bar": 2,
+   "beat": "2",
+   "wbar": 2,
+   "wbeat": "2",
+   "slurred": true,
+   "midi": 69,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 0.870902234337013,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 0.871 (measured at degree 1: 1 sd in log x z -0.14)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.007,
+       "sd": 1.0,
+       "z": -0.138
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "2.3",
+   "onset": "7",
+   "beats": "1",
+   "wpos": "7",
+   "bar": 2,
+   "beat": "3",
+   "wbar": 2,
+   "wbeat": "3",
+   "slurred": true,
+   "midi": 67,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 0.5613310238401716,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 0.561 (measured at degree 1: 1 sd in log x z -0.58)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.004,
+       "sd": 1.0,
+       "z": -0.577
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.1",
+   "onset": "8",
+   "beats": "1/2",
+   "wpos": "8",
+   "bar": 3,
+   "beat": "0",
+   "wbar": 3,
+   "wbeat": "0",
+   "slurred": false,
+   "midi": 66,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 1.0,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 1.000 (measured at degree 0: 0.77 sd in log x z +0.44)",
+      "terms": {
+       "degree": 0.0,
+       "sd": 0.77,
+       "z": 0.438
+      }
+     }
+    },
+    "landing_x": {
+     "value": 1.6314163438121467,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 1.631 (measured at degree 1: 1 sd in log x z +0.49)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.013,
+       "sd": 1.0,
+       "z": 0.489
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.2",
+   "onset": "17/2",
+   "beats": "1/2",
+   "wpos": "17/2",
+   "bar": 3,
+   "beat": "1/2",
+   "wbar": 3,
+   "wbeat": "1/2",
+   "slurred": true,
+   "midi": 67,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 2.653207494755273,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 2.653 (measured at degree 1: 1 sd in log x z +0.98)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.021,
+       "sd": 1.0,
+       "z": 0.976
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.3",
+   "onset": "9",
+   "beats": "1/2",
+   "wpos": "9",
+   "bar": 3,
+   "beat": "1",
+   "wbar": 3,
+   "wbeat": "1",
+   "slurred": true,
+   "midi": 69,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 0.12363563285910924,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 0.124 (measured at degree 1: 1 sd in log x z -2.09)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.001,
+       "sd": 1.0,
+       "z": -2.09
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.4",
+   "onset": "19/2",
+   "beats": "1/2",
+   "wpos": "19/2",
+   "bar": 3,
+   "beat": "3/2",
+   "wbar": 3,
+   "wbeat": "3/2",
+   "slurred": true,
+   "midi": 71,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 0.5516956324891474,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 0.552 (measured at degree 1: 1 sd in log x z -0.59)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.004,
+       "sd": 1.0,
+       "z": -0.595
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.5",
+   "onset": "10",
+   "beats": "1/2",
+   "wpos": "10",
+   "bar": 3,
+   "beat": "2",
+   "wbar": 3,
+   "wbeat": "2",
+   "slurred": true,
+   "midi": 69,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 0.713502422995088,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 0.714 (measured at degree 1: 1 sd in log x z -0.34)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.006,
+       "sd": 1.0,
+       "z": -0.338
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.6",
+   "onset": "21/2",
+   "beats": "1/2",
+   "wpos": "21/2",
+   "bar": 3,
+   "beat": "5/2",
+   "wbar": 3,
+   "wbeat": "5/2",
+   "slurred": true,
+   "midi": 67,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 1.5204474112616406,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 1.520 (measured at degree 1: 1 sd in log x z +0.42)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.012,
+       "sd": 1.0,
+       "z": 0.419
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.7",
+   "onset": "11",
+   "beats": "1/2",
+   "wpos": "11",
+   "bar": 3,
+   "beat": "3",
+   "wbar": 3,
+   "wbeat": "3",
+   "slurred": true,
+   "midi": 66,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 1.9706681436290516,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 1.971 (measured at degree 1: 1 sd in log x z +0.68)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.016,
+       "sd": 1.0,
+       "z": 0.678
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "3.8",
+   "onset": "23/2",
+   "beats": "1/2",
+   "wpos": "23/2",
+   "bar": 3,
+   "beat": "7/2",
+   "wbar": 3,
+   "wbeat": "7/2",
+   "slurred": true,
+   "midi": 64,
+   "marks": [],
+   "fields": {
+    "landing_x": {
+     "value": 0.4910361130337287,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 0.491 (measured at degree 1: 1 sd in log x z -0.71)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.004,
+       "sd": 1.0,
+       "z": -0.711
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "legato",
+     "from": {
+      "kind": "written",
+      "mark": "slur"
+     }
+    }
+   }
+  },
+  {
+   "address": "4.1",
+   "onset": "12",
+   "beats": "4",
+   "wpos": "12",
+   "bar": 4,
+   "beat": "0",
+   "wbar": 4,
+   "wbeat": "0",
+   "slurred": false,
+   "midi": 66,
+   "marks": [],
+   "fields": {
+    "attack_x": {
+     "value": 1.0,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "a bow change: the player's acceleration x 1.000 (measured at degree 0: 0.77 sd in log x z -0.18)",
+      "terms": {
+       "degree": 0.0,
+       "sd": 0.77,
+       "z": -0.177
+      }
+     }
+    },
+    "landing_x": {
+     "value": 1.394007065800501,
+     "from": {
+      "kind": "planned",
+      "planner": "gestures",
+      "version": "1",
+      "rule": "measured",
+      "why": "the fingers' landing: the player's 8 ms x 1.394 (measured at degree 1: 1 sd in log x z +0.33)",
+      "terms": {
+       "degree": 1.0,
+       "landing_s": 0.011,
+       "sd": 1.0,
+       "z": 0.332
+      }
+     }
+    },
+    "level": {
+     "value": 0.5,
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "levels",
+      "read": "\\mf"
+     }
+    },
+    "stroke": {
+     "value": "detache",
+     "from": {
+      "kind": "default",
+      "style": "strings.default",
+      "version": "",
+      "rule": "detache"
+     }
+    }
+   }
+  }
+ ]
+}

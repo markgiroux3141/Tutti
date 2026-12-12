@@ -19,6 +19,7 @@ use crate::finger::FingerSpec;
 use crate::friction::{Friction, Law, Thermal};
 use crate::grid::{self, Grids, StringGrid, StringSpec};
 use crate::modal::{BodySpec, Mute};
+use crate::pad::{Pad, Stretch, Touch};
 use crate::pluck::Pluck;
 use crate::strike::{StrikeModel, Striker};
 
@@ -95,6 +96,20 @@ pub struct Setup {
     pub board: bool,
 }
 
+/// The stopping finger as a body (`tutti/strings/violin/pad.py`, docs/strings/FINGER_PLAN.md):
+/// the fingertip (with where the board's line ends on each string), how the player's press tracks
+/// are read as its force, and the strings' stretch.
+#[derive(Deserialize, Clone, Debug)]
+pub struct PadSpec {
+    pub tip: Pad,
+    pub touch: Touch,
+    /// per string (E A, the tension's largest rise on its grid); None: the strings keep their
+    /// tension
+    pub stretch: Option<Vec<(f64, f64)>>,
+    /// the stretching strings' grids: `fd.build`'s `h_scale`, the room for the tension to rise
+    pub room: f64,
+}
+
 /// The mute's clip; its mass is the take's.
 #[derive(Deserialize, Clone, Debug)]
 pub struct MuteSpec {
@@ -118,6 +133,9 @@ pub struct InstrumentSpec {
     /// col legno tratto's (the ribbon, the whole take)
     pub tratto_friction: Friction,
     pub fingers: Vec<FingerSpec>,
+    /// the stopping finger as a body (None: `fingers` on the press tracks, the clamp alone)
+    #[serde(default)]
+    pub pad: Option<PadSpec>,
     pub bow_width: f64,
     pub bow: Bows,
     /// the kernel's speed when a take's bow doesn't move
@@ -155,6 +173,22 @@ pub struct Take {
 }
 
 impl InstrumentSpec {
+    /// The pad as a take plays it. None (the clamp plays) with torsion (not built), and in a
+    /// take whose struck or snapped notes put the vertical polarization on the body: the
+    /// fingertip's landing would knock through it (4-180 N on the board by instrument: the
+    /// landing needs the arm's inertia first, docs/strings/FINGER_PLAN.md "Status").
+    pub fn pad_for(&self, t: &Take, ctl: &Controls) -> Option<&PadSpec> {
+        if t.torsion.unwrap_or(self.torsion_on) {
+            return None;
+        }
+        let struck = !t.strikes.is_empty();
+        let snapped = ctl.pluck_angle.iter().any(|&a| a != 0.0);
+        let own = [(struck, &self.struck), (snapped, &self.snap)]
+            .into_iter()
+            .any(|(on, st)| on && st.as_ref().is_some_and(|s| s.c.is_some()));
+        if own { None } else { self.pad.as_ref() }
+    }
+
     pub fn check(&self) -> Result<(), String> {
         let nh = self.strings.len();
         if nh == 0 || self.fingers.len() != nh {
@@ -179,6 +213,13 @@ impl InstrumentSpec {
         }
         if self.fs.is_nan() || self.fs <= 0.0 {
             return Err(format!("{}: a rate <= 0", self.name));
+        }
+        if let Some(p) = &self.pad {
+            p.tip.check(nh)?;
+            p.touch.check(nh)?;
+            if p.stretch.as_ref().is_some_and(|st| st.len() != nh) {
+                return Err(format!("{}: the stretch's strings differ", self.name));
+            }
         }
         self.body.check()
     }
@@ -352,11 +393,16 @@ pub fn build_with(
             active.iter().any(|a| a.board),
         )
     };
-    // the strings, their vertical twins, the torsion
+    // the pad works on the vertical polarization, private to it (c = 0)
+    let pad = s.pad_for(t, ctl);
+    let c = if pad.is_some() { Some(0.0) } else { c };
+    // the strings (with room for the tension to rise where they stretch), their vertical twins,
+    // the torsion
+    let room = pad.and_then(|p| p.stretch.as_ref().map(|_| p.room));
     let built: Vec<StringGrid> = s
         .strings
         .iter()
-        .map(|e| grid::build(&e.spec, s.fs, e.h_scale))
+        .map(|e| grid::build(&e.spec, s.fs, room.unwrap_or(e.h_scale)))
         .collect();
     let mut refs: Vec<&StringGrid> = built.iter().collect();
     if c.is_some() {
@@ -484,6 +530,12 @@ pub fn build_with(
         hand: s.hand.clone(),
         strike,
         board,
+        pad: pad.map(|p| p.tip.clone()),
+        stretch: pad.and_then(|p| p.stretch.as_ref()).map(|st| Stretch {
+            ea: st.iter().map(|e| e.0).collect(),
+            cap: st.iter().map(|e| e.1).collect(),
+            length: built.iter().map(|g| g.length_m).collect(),
+        }),
         probes: t.probes.clone(),
         scales: t.scales.clone(),
         nf,

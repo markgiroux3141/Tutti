@@ -8,6 +8,7 @@
 //!     [--timing NAME|player --timing-rules T.json] [--timing-amount A]
 //!     [--timing-noise style|white|none] [--seed N]
 //!     [--gestures NAME|default|player --gestures-file G.json] [--gestures-degree D]
+//!     [--landing-degree D]
 //! tutti-plan batch < requests.json          the agreement tests' requests, one answer each
 //! ```
 //!
@@ -304,7 +305,13 @@ fn part(args: &[String]) -> Result<String, String> {
                 flag(args, "--gestures-file").ok_or("a gestures style needs --gestures-file")?;
             let text = read(&path)?;
             let styles = gestures::Styles::parse(&text).map_err(|e| format!("{path}: {e}"))?;
-            let style = styles.get(name, number("--gestures-degree")?)?;
+            let mut style = styles.get(name, number("--gestures-degree")?)?;
+            if let Some(d) = number("--landing-degree")? {
+                if d.is_nan() || d < 0.0 {
+                    return Err(format!("a landing degree of {d}: 0 or more"));
+                }
+                style.landing_degree = Some(d);
+            }
             Some(GestureChoice { style, seed })
         }
     };

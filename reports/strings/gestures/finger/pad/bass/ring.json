@@ -1,0 +1,190 @@
+[
+ {
+  "instrument": "bass",
+  "string": "E",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -24.9,
+    "cents": 13.9,
+    "level_db": -12.0
+   },
+   "+3": {
+    "decay_db_s": -19.1,
+    "cents": 21.5,
+    "level_db": -19.0
+   },
+   "+7": {
+    "decay_db_s": -33.8,
+    "cents": 29.9,
+    "level_db": -9.7
+   }
+  }
+ },
+ {
+  "instrument": "bass",
+  "string": "E",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -24.9,
+    "cents": 13.9,
+    "level_db": -12.0
+   },
+   "+3": {
+    "decay_db_s": -19.1,
+    "cents": 21.6,
+    "level_db": -19.2
+   },
+   "+7": {
+    "decay_db_s": -33.8,
+    "cents": 29.9,
+    "level_db": -9.7
+   }
+  },
+  "board_n_max": 106.4
+ },
+ {
+  "instrument": "bass",
+  "string": "A",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -38.9,
+    "cents": 7.8,
+    "level_db": -17.7
+   },
+   "+3": {
+    "decay_db_s": -51.3,
+    "cents": 15.3,
+    "level_db": -13.5
+   },
+   "+7": {
+    "decay_db_s": -27.6,
+    "cents": -0.0,
+    "level_db": -13.4
+   }
+  }
+ },
+ {
+  "instrument": "bass",
+  "string": "A",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -38.9,
+    "cents": 7.8,
+    "level_db": -17.7
+   },
+   "+3": {
+    "decay_db_s": -51.3,
+    "cents": 15.3,
+    "level_db": -13.8
+   },
+   "+7": {
+    "decay_db_s": -27.6,
+    "cents": 0.0,
+    "level_db": -13.4
+   }
+  },
+  "board_n_max": 67.3
+ },
+ {
+  "instrument": "bass",
+  "string": "D",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -11.3,
+    "cents": 4.9,
+    "level_db": -12.8
+   },
+   "+3": {
+    "decay_db_s": -30.7,
+    "cents": 0.4,
+    "level_db": -9.8
+   },
+   "+7": {
+    "decay_db_s": -15.6,
+    "cents": 14.2,
+    "level_db": -11.8
+   }
+  }
+ },
+ {
+  "instrument": "bass",
+  "string": "D",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -11.3,
+    "cents": 4.9,
+    "level_db": -12.8
+   },
+   "+3": {
+    "decay_db_s": -30.7,
+    "cents": 0.3,
+    "level_db": -10.7
+   },
+   "+7": {
+    "decay_db_s": -15.6,
+    "cents": 14.2,
+    "level_db": -11.9
+   }
+  },
+  "board_n_max": 51.8
+ },
+ {
+  "instrument": "bass",
+  "string": "G",
+  "model": "press",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -18.2,
+    "cents": 6.9,
+    "level_db": -14.0
+   },
+   "+3": {
+    "decay_db_s": -39.0,
+    "cents": 8.7,
+    "level_db": -5.5
+   },
+   "+7": {
+    "decay_db_s": -10.5,
+    "cents": 12.2,
+    "level_db": -14.5
+   }
+  }
+ },
+ {
+  "instrument": "bass",
+  "string": "G",
+  "model": "pad",
+  "finite": true,
+  "plucks": {
+   "+0": {
+    "decay_db_s": -18.2,
+    "cents": 6.9,
+    "level_db": -14.0
+   },
+   "+3": {
+    "decay_db_s": -39.0,
+    "cents": 8.8,
+    "level_db": -6.0
+   },
+   "+7": {
+    "decay_db_s": -10.5,
+    "cents": 12.2,
+    "level_db": -14.5
+   }
+  },
+  "board_n_max": 36.2
+ }
+]

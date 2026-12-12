@@ -1,0 +1,234 @@
+[
+ {
+  "instrument": "viola",
+  "string": "C",
+  "model": "press",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": -0.0,
+    "level_db": -31.8
+   },
+   "+2": {
+    "cents": 5.2,
+    "level_db": -37.0
+   },
+   "+5": {
+    "cents": 3.5,
+    "level_db": -35.6
+   },
+   "+7": {
+    "cents": 3.9,
+    "level_db": -40.9
+   },
+   "+12": {
+    "cents": -0.6,
+    "level_db": -33.4
+   }
+  }
+ },
+ {
+  "instrument": "viola",
+  "string": "C",
+  "model": "pad",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 0.6,
+    "level_db": -31.9
+   },
+   "+2": {
+    "cents": 5.9,
+    "level_db": -38.3
+   },
+   "+5": {
+    "cents": 3.9,
+    "level_db": -35.6
+   },
+   "+7": {
+    "cents": 4.0,
+    "level_db": -40.9
+   },
+   "+12": {
+    "cents": -0.2,
+    "level_db": -33.4
+   }
+  },
+  "board_n_max": 6.3,
+  "tension_rise_max_pct": 0.36
+ },
+ {
+  "instrument": "viola",
+  "string": "G",
+  "model": "press",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 0.0,
+    "level_db": -36.4
+   },
+   "+2": {
+    "cents": 3.6,
+    "level_db": -33.7
+   },
+   "+5": {
+    "cents": 4.5,
+    "level_db": -35.8
+   },
+   "+7": {
+    "cents": 0.0,
+    "level_db": -35.7
+   },
+   "+12": {
+    "cents": -6.0,
+    "level_db": -37.3
+   }
+  }
+ },
+ {
+  "instrument": "viola",
+  "string": "G",
+  "model": "pad",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": -0.0,
+    "level_db": -36.6
+   },
+   "+2": {
+    "cents": 3.8,
+    "level_db": -33.7
+   },
+   "+5": {
+    "cents": 4.6,
+    "level_db": -35.9
+   },
+   "+7": {
+    "cents": -0.1,
+    "level_db": -35.7
+   },
+   "+12": {
+    "cents": -6.0,
+    "level_db": -37.2
+   }
+  },
+  "board_n_max": 5.8,
+  "tension_rise_max_pct": 0.29
+ },
+ {
+  "instrument": "viola",
+  "string": "D",
+  "model": "press",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 0.0,
+    "level_db": -36.2
+   },
+   "+2": {
+    "cents": 2.3,
+    "level_db": -37.2
+   },
+   "+5": {
+    "cents": 1.2,
+    "level_db": -39.4
+   },
+   "+7": {
+    "cents": -0.5,
+    "level_db": -34.2
+   },
+   "+12": {
+    "cents": -6.6,
+    "level_db": -42.9
+   }
+  }
+ },
+ {
+  "instrument": "viola",
+  "string": "D",
+  "model": "pad",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 0.3,
+    "level_db": -35.7
+   },
+   "+2": {
+    "cents": 2.0,
+    "level_db": -37.1
+   },
+   "+5": {
+    "cents": 3.8,
+    "level_db": -41.4
+   },
+   "+7": {
+    "cents": -1.7,
+    "level_db": -34.0
+   },
+   "+12": {
+    "cents": -7.7,
+    "level_db": -43.0
+   }
+  },
+  "board_n_max": 5.7,
+  "tension_rise_max_pct": 0.18
+ },
+ {
+  "instrument": "viola",
+  "string": "A",
+  "model": "press",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 0.0,
+    "level_db": -33.1
+   },
+   "+2": {
+    "cents": 0.7,
+    "level_db": -35.9
+   },
+   "+5": {
+    "cents": -0.0,
+    "level_db": -42.9
+   },
+   "+7": {
+    "cents": -4.4,
+    "level_db": -38.9
+   },
+   "+12": {
+    "cents": -13.8,
+    "level_db": -39.8
+   }
+  }
+ },
+ {
+  "instrument": "viola",
+  "string": "A",
+  "model": "pad",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": -1.1,
+    "level_db": -33.1
+   },
+   "+2": {
+    "cents": 3.5,
+    "level_db": -36.0
+   },
+   "+5": {
+    "cents": 0.0,
+    "level_db": -42.9
+   },
+   "+7": {
+    "cents": -7.6,
+    "level_db": -38.9
+   },
+   "+12": {
+    "cents": -3.5,
+    "level_db": -38.9
+   }
+  },
+  "board_n_max": 5.3,
+  "tension_rise_max_pct": 0.29
+ }
+]

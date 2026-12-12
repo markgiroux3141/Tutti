@@ -1,0 +1,722 @@
+[
+ {
+  "instrument": "violin",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -43.5,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 206
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 244
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 42
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 46
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": 88
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": 52
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 48
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 32
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 36
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": 80
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": 56
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": 44
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 170
+   }
+  ],
+  "file": "lift/violin_string_returns.wav",
+  "return_s": 0.02
+ },
+ {
+  "instrument": "violin",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -29.9,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 206
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 244
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 46
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 48
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": 84
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": 46
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 44
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 34
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": 78
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": 56
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": 46
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 170
+   }
+  ],
+  "file": "lift/violin_string_held.wav",
+  "return_s": 0.0
+ },
+ {
+  "instrument": "viola",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -44.1,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 42
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 36
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 44
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 42
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 18
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": 126
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": 40
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 58
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 22
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": 96
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": 12
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": 30
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 62
+   }
+  ],
+  "file": "lift/viola_string_returns.wav",
+  "return_s": 0.02
+ },
+ {
+  "instrument": "viola",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -38.0,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 42
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 36
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 40
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 40
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 16
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": 92
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": 50
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 68
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 20
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": 70
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": 12
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": 32
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 76
+   }
+  ],
+  "file": "lift/viola_string_held.wav",
+  "return_s": 0.0
+ },
+ {
+  "instrument": "cello",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -15.4,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 90
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 178
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 13
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 46
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 48
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 75
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 30
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 18
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 320
+   }
+  ],
+  "file": "lift/cello_string_returns.wav",
+  "return_s": 0.02
+ },
+ {
+  "instrument": "cello",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -11.4,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 90
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 178
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 13
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 46
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 48
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 195
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 18
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 32
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 234
+   }
+  ],
+  "file": "lift/cello_string_held.wav",
+  "return_s": 0.0
+ },
+ {
+  "instrument": "bass",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -30.9,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 276
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 58
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 188
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 18
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 176
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 80
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": 248
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 134
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 84
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": 22
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": 198
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": 36
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 212
+   }
+  ],
+  "file": "lift/bass_string_returns.wav",
+  "return_s": 0.02
+ },
+ {
+  "instrument": "bass",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -29.4,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 276
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 58
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 130
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 16
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 168
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 80
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": 244
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 114
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 22
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 70
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": 22
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": 210
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": 40
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 272
+   }
+  ],
+  "file": "lift/bass_string_held.wav",
+  "return_s": 0.0
+ }
+]

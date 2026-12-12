@@ -109,6 +109,10 @@ The fields (G1):
     limit);
   - the bass's open E speaks later when started faster (230 -> 399-547 ms), so its limit may need
     to be a window, not "only faster".
+  - a fault of the script's, found 2026-12-12 (reports/strings/gestures/finger/pad/README.md "The
+    lift's pull-off"): its keys don't overlap, so at the last bow change (a stopped note to the
+    open string) the finger lifts the careful way and the stopped note sounds 0.2 s into the open
+    string's note. The landing set's script had it on every falling slur (fixed there).
 
   The user (2026-12-11): some attacks sound scratchy, which is expected; keep the range (degree up
   to 1). The extremes' use will show when composing with it, and guardrails can be set then.
@@ -133,3 +137,30 @@ The fields (G1):
 
   The user heard the slow takes as late but not muffled, and asked for the physics. That work is
   docs/strings/FINGER_PLAN.md: a pad that damps on touch, the string's stretch and the board.
+  Adopted 2026-12-11 on the four instruments. **The gesture's range, from the user's ear on the
+  pad's phrase at 8 / 100 / 250 / 500 ms: 100 ms at most** ("things start to fall apart after
+  that"), held by the player (`player.FINGER_CLOSE_MAX_S`, Python and Rust) as
+  `ATTACK_X_RANGE` holds the attack's.
+- **G4, the landing: built 2026-12-12 (uncommitted), awaiting the ear**
+  (reports/strings/gestures/landing/README.md). The user: "we could have finger landing be one
+  of the randomness knobs that have some spread. We don't need to have real data on this to
+  start."
+  - The field `landing_x`: a factor on how long a note's stopping fingers take to land, 1 the
+    player's 8 ms. In the vocabulary and the four manifests (built).
+  - The planner (`tutti-plan` `gestures`): exp(degree x sd x z) per note, its own draw
+    (`rng(seed, "gesture landing " + address)`), `landing_sd` 1.0 (provisional: design; at
+    degree 1 the slowest drawn landing is 97 ms), held under a third of the note
+    (`landing_note_share`) and the player's longest; its own degree (`--landing-degree`), else
+    the gestures'; pins kept; not drawn for plucked and struck notes, trills, fingered
+    tremolos, harmonics, chords, a pinned open string.
+  - The players, Python and Rust: `perform(landings=[(onset, landing_x)])`,
+    `Request.landings`; the fingers placed for a bowed note take their landing time x the
+    factor, at most `FINGER_CLOSE_MAX_S`; a factor not above 0 is refused. With no factors,
+    or factors of 1, every take is bit for bit what it was. `PORTED_SHA256` moved.
+    `tutti.score.plan.landings_of` turns a planned part's `landing_x` into `landings`.
+  - Tests: `test_strings_rust_player.py` (four phrases with a factor on every note, Python =
+    Rust on the four instruments; x 1 is the take without; x 40 and x 80 are one take; a
+    plucked note ignores it), `test_strings_rust_plan.py` (the draw, the holds, its own
+    degree, a pin kept).
+  - Listening: `scripts/strings/landing_listen.py`, a slurred phrase per instrument at degree
+    0, 0.5, 1 (two seeds) and every landing at 100 ms.

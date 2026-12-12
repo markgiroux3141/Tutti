@@ -614,6 +614,63 @@ def test_the_gestures_planner_draws_each_bow_start_s_attack(danse_vn, tmp_path):
     assert player.CHANGE_ACCEL == 7.6  # the spread's source is this rule's measurement
 
 
+def test_the_gestures_planner_draws_each_note_s_landing(danse_vn, tmp_path):
+    """``landing_x``: every bowed note's own draw (not the plucked), exp(sd x z) held under the
+    player's longest landing and a share of the note; its own degree; a pin kept."""
+    from tutti.strings.violin import player
+
+    out = rplan.part(danse_vn, "violin", STYLE, gestures="default", seed=5, bowing="plan")
+    notes, times = out["part"]["notes"], out["times_s"]
+    has = [i for i, n in enumerate(notes) if "landing_x" in n["fields"]]
+    plucked = {"pizz", "lh_pizz", "snap", "battuto"}
+    assert len(has) > len(notes) // 2
+    held = 0
+    for i, n in enumerate(notes):
+        f = n["fields"]
+        if f.get("stroke", {}).get("value") in plucked:
+            assert i not in has
+            continue
+        if i not in has:
+            continue
+        r = f["landing_x"]["from"]
+        assert r["planner"] == "gestures" and r["why"].startswith("the fingers' landing"), r
+        sd, z = r["terms"]["sd"], r["terms"]["z"]
+        assert sd == 1.0 and abs(z) <= 2.5
+        x = f["landing_x"]["value"]
+        most = max(min(player.FINGER_CLOSE_MAX_S, 0.33 * (times[i][1] - times[i][0])),
+                   player.FINGER_CLOSE_S) / player.FINGER_CLOSE_S  # fmt: skip
+        drawn = 2.718281828459045 ** (sd * z)
+        assert abs(x - min(drawn, most)) < 3e-3 * max(1.0, x), (x, drawn, most)
+        assert x * player.FINGER_CLOSE_S <= player.FINGER_CLOSE_MAX_S + 1e-12
+        held += "held to" in r["why"]
+    assert len({notes[i]["fields"]["landing_x"]["value"] for i in has}) > len(has) // 2
+    # its own degree: 0 leaves the player's landing, and the attacks' draws where they were
+    flat = rplan.part(danse_vn, "violin", STYLE, gestures="default", seed=5, bowing="plan",
+                      landing_degree=0.0)["part"]["notes"]  # fmt: skip
+    assert {n["fields"]["landing_x"]["value"] for n in flat if "landing_x" in n["fields"]} == {1.0}
+    assert [n["fields"].get("attack_x") for n in flat] == [
+        n["fields"].get("attack_x") for n in notes
+    ]
+    # a pin is kept, the other notes' draws don't move
+    filled = json.loads(danse_vn.read_text(encoding="utf-8"))
+    edit = {"kind": "edit", "origin": {"kind": "inline"}}
+    k = has[3]
+    filled["notes"][k]["fields"]["landing_x"] = {"value": 6.0, "from": edit}
+    path = tmp_path / "landing.json"
+    path.write_text(json.dumps(filled), encoding="utf-8", newline="\n")
+    got = rplan.part(path, "violin", STYLE, gestures="default", seed=5, bowing="plan")
+    got_notes = got["part"]["notes"]
+    assert got_notes[k]["fields"]["landing_x"] == {"value": 6.0, "from": edit}
+    assert all(
+        got_notes[i]["fields"]["landing_x"] == notes[i]["fields"]["landing_x"]
+        for i in has
+        if i != k
+    )
+    man = json.loads((REPO / "config/strings/violin/manifest.json").read_text(encoding="utf-8"))
+    assert man["terms"]["landing_x"]["status"] == "built"
+    assert len(rplan.landings_of(got, offset_s=0.25)) == len(has)
+
+
 def test_the_style_says_the_player_decides(danse_vn):
     # the style's planners are "player" (today's defaults): nothing planned
     out = rplan.part(danse_vn, "violin", STYLE)

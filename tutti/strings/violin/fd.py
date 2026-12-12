@@ -61,6 +61,19 @@ def losses(f1_hz: float, t1_s: float, f2_hz: float, t2_s: float, c: float, kappa
     return sigma0, sigma1
 
 
+def tension_cap(
+    h: float, tension_n: float, rho_a: float, ei: float, t60: tuple, fs: float
+) -> float:
+    """The largest tension a grid of spacing ``h`` holds (``grid_spacing``'s bound solved for
+    c^2, the losses those of ``tension_n``): how far a string's tension may rise on it
+    (``engine.simulate(stretch=)``)."""
+    k = 1.0 / fs
+    kappa2 = ei / rho_a
+    _s0, s1 = losses(*t60, math.sqrt(tension_n / rho_a), math.sqrt(kappa2))
+    c2 = (h * h - 4.0 * kappa2 * k * k / (h * h) - 4.0 * s1 * k) / (k * k)
+    return rho_a * c2
+
+
 @dataclass
 class Grid:
     """One string's grid and update operators (z = [w, u_1..u_{N-1}] -> u_1..u_{N-1})."""
@@ -73,6 +86,9 @@ class Grid:
     a0: sparse.csr_matrix
     b: float  # k^2 / (rho A (1 + sigma0 k))
     tension_n: float
+    # what ``build`` made it from (to build it again looser: ``pad.grids``)
+    ei: float = 0.0
+    t60: tuple = ()
 
     def x(self) -> np.ndarray:
         """Interior nodes' positions from the bridge (m)."""
@@ -127,4 +143,6 @@ def build(
     den = 1 + s0 * k
     a1 = (2 * e + k * k * (c * c * d2 - kappa * kappa * d4) + 2 * s1 * k * d2) / den
     a0 = (-(1 - s0 * k) * e - 2 * s1 * k * d2) / den
-    return Grid(n, h, length_m, rho_a, a1.tocsr(), a0.tocsr(), k * k / (rho_a * den), tension_n)
+    return Grid(
+        n, h, length_m, rho_a, a1.tocsr(), a0.tocsr(), k * k / (rho_a * den), tension_n, ei, t60
+    )

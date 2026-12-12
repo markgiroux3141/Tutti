@@ -1,0 +1,552 @@
+[
+ {
+  "instrument": "violin",
+  "case": "slide",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "from": {
+    "cents": -9.8,
+    "level_db": -45.0
+   },
+   "to": {
+    "cents": -12.3,
+    "level_db": -24.5
+   }
+  },
+  "peak": 0.12023157069512812,
+  "stretches": {
+   "before": -35.7,
+   "slide": -32.9,
+   "after": -25.3
+  }
+ },
+ {
+  "instrument": "violin",
+  "case": "slide",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "from": {
+    "cents": -8.9,
+    "level_db": -44.9
+   },
+   "to": {
+    "cents": -11.9,
+    "level_db": -24.3
+   }
+  },
+  "peak": 0.12259537125141566,
+  "stretches": {
+   "before": -34.9,
+   "slide": -33.4,
+   "after": -25.1
+  },
+  "board_n_max": 4.81,
+  "tension_rise_max_pct": 0.151
+ },
+ {
+  "instrument": "violin",
+  "case": "gliss",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "from": {
+    "cents": -9.8,
+    "level_db": -45.0
+   },
+   "to": {
+    "cents": -12.3,
+    "level_db": -24.4
+   }
+  },
+  "peak": 0.11967431442156799,
+  "stretches": {
+   "before": -35.7,
+   "slide": -32.8,
+   "after": -25.3
+  }
+ },
+ {
+  "instrument": "violin",
+  "case": "gliss",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "from": {
+    "cents": -8.9,
+    "level_db": -44.9
+   },
+   "to": {
+    "cents": -11.9,
+    "level_db": -24.3
+   }
+  },
+  "peak": 0.12497937873698567,
+  "stretches": {
+   "before": -35.0,
+   "slide": -33.1,
+   "after": -25.1
+  },
+  "board_n_max": 4.81,
+  "tension_rise_max_pct": 0.148
+ },
+ {
+  "instrument": "violin",
+  "case": "shift",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "top+2": {
+    "cents": -8.3,
+    "level_db": -40.6
+   },
+   "top+4": {
+    "cents": -13.9,
+    "level_db": -35.9
+   },
+   "top+5": {
+    "cents": -10.8,
+    "level_db": -34.5
+   },
+   "top+7": {
+    "cents": -9.8,
+    "level_db": -37.0
+   },
+   "top+9": {
+    "cents": -10.1,
+    "level_db": -41.5
+   },
+   "top+11": {
+    "cents": -0.7,
+    "level_db": -33.7
+   },
+   "top+12": {
+    "cents": 0.8,
+    "level_db": -40.1
+   },
+   "top+14": {
+    "cents": -10.9,
+    "level_db": -35.9
+   }
+  },
+  "peak": 0.09347281227390991,
+  "stretches": {}
+ },
+ {
+  "instrument": "violin",
+  "case": "shift",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "top+2": {
+    "cents": -10.9,
+    "level_db": -40.5
+   },
+   "top+4": {
+    "cents": -4.7,
+    "level_db": -35.3
+   },
+   "top+5": {
+    "cents": -1.4,
+    "level_db": -37.2
+   },
+   "top+7": {
+    "cents": -14.3,
+    "level_db": -39.0
+   },
+   "top+9": {
+    "cents": -9.5,
+    "level_db": -41.5
+   },
+   "top+11": {
+    "cents": -7.8,
+    "level_db": -49.1
+   },
+   "top+12": {
+    "cents": -8.4,
+    "level_db": -32.6
+   },
+   "top+14": {
+    "cents": -9.2,
+    "level_db": -33.7
+   }
+  },
+  "peak": 0.08242304822647675,
+  "stretches": {},
+  "board_n_max": 8.12,
+  "tension_rise_max_pct": 1.597
+ },
+ {
+  "instrument": "violin",
+  "case": "harmonics",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "natural, 3rd string's octave": {
+    "cents": -6.1,
+    "level_db": -34.3
+   },
+   "natural, top string's twelfth": {
+    "cents": -1.9,
+    "level_db": -30.4
+   },
+   "artificial, 2nd string": {
+    "cents": -1.1,
+    "level_db": -24.6
+   }
+  },
+  "peak": 0.13210865883247094,
+  "stretches": {}
+ },
+ {
+  "instrument": "violin",
+  "case": "harmonics",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "natural, 3rd string's octave": {
+    "cents": -5.4,
+    "level_db": -34.1
+   },
+   "natural, top string's twelfth": {
+    "cents": -1.5,
+    "level_db": -30.3
+   },
+   "artificial, 2nd string": {
+    "cents": -0.1,
+    "level_db": -29.2
+   }
+  },
+  "peak": 0.12110632111771795,
+  "stretches": {},
+  "board_n_max": 5.0,
+  "tension_rise_max_pct": 0.111
+ },
+ {
+  "instrument": "violin",
+  "case": "hgliss",
+  "model": "press",
+  "finite": true,
+  "probes": {},
+  "peak": 0.015495527912551614,
+  "stretches": {
+   "gliss": -58.7
+  }
+ },
+ {
+  "instrument": "violin",
+  "case": "hgliss",
+  "model": "pad",
+  "finite": true,
+  "probes": {},
+  "peak": 0.01352897750410242,
+  "stretches": {
+   "gliss": -56.4
+  },
+  "board_n_max": 0.0,
+  "tension_rise_max_pct": 0.001
+ },
+ {
+  "instrument": "violin",
+  "case": "trill",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "main": {
+    "cents": -10.7,
+    "level_db": -38.4
+   },
+   "auxiliary": {
+    "cents": -11.5,
+    "level_db": -34.9
+   }
+  },
+  "peak": 0.07316405092386943,
+  "stretches": {
+   "trill": -30.5
+  }
+ },
+ {
+  "instrument": "violin",
+  "case": "trill",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "main": {
+    "cents": -14.6,
+    "level_db": -38.3
+   },
+   "auxiliary": {
+    "cents": -15.2,
+    "level_db": -35.6
+   }
+  },
+  "peak": 0.06593524463716335,
+  "stretches": {
+   "trill": -30.8
+  },
+  "board_n_max": 4.61,
+  "tension_rise_max_pct": 0.146
+ },
+ {
+  "instrument": "violin",
+  "case": "lh_pizz",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "pluck 0": {
+    "cents": -3.1,
+    "level_db": -42.0
+   },
+   "pluck 1": {
+    "cents": -4.9,
+    "level_db": -40.8
+   },
+   "pluck 2": {
+    "cents": -3.0,
+    "level_db": -44.2
+   }
+  },
+  "peak": 0.13755785903054188,
+  "stretches": {}
+ },
+ {
+  "instrument": "violin",
+  "case": "lh_pizz",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "pluck 0": {
+    "cents": -3.1,
+    "level_db": -42.3
+   },
+   "pluck 1": {
+    "cents": -4.9,
+    "level_db": -42.1
+   },
+   "pluck 2": {
+    "cents": -3.0,
+    "level_db": -44.3
+   }
+  },
+  "peak": 0.13716151632047383,
+  "stretches": {},
+  "board_n_max": 4.65,
+  "tension_rise_max_pct": 0.223
+ },
+ {
+  "instrument": "violin",
+  "case": "pizz",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "pluck 0": {
+    "cents": -3.1,
+    "level_db": -38.9
+   },
+   "pluck 1": {
+    "cents": -4.9,
+    "level_db": -33.3
+   },
+   "pluck 2": {
+    "cents": -1.5,
+    "level_db": -37.7
+   },
+   "pluck 3": {
+    "cents": 4.6,
+    "level_db": -38.5
+   }
+  },
+  "peak": 0.2724047978563406,
+  "stretches": {
+   "ring 0": -46.1,
+   "ring 1": -43.1,
+   "ring 2": -46.7,
+   "ring 3": -52.0
+  }
+ },
+ {
+  "instrument": "violin",
+  "case": "pizz",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "pluck 0": {
+    "cents": -3.1,
+    "level_db": -38.9
+   },
+   "pluck 1": {
+    "cents": -4.0,
+    "level_db": -33.4
+   },
+   "pluck 2": {
+    "cents": -1.5,
+    "level_db": -37.8
+   },
+   "pluck 3": {
+    "cents": -2.3,
+    "level_db": -38.6
+   }
+  },
+  "peak": 0.2729712053625161,
+  "stretches": {
+   "ring 0": -46.4,
+   "ring 1": -43.2,
+   "ring 2": -46.9,
+   "ring 3": -51.8
+  },
+  "board_n_max": 5.5,
+  "tension_rise_max_pct": 2.921
+ },
+ {
+  "instrument": "violin",
+  "case": "double_fifth",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "lower": {
+    "cents": -9.4,
+    "level_db": -45.1
+   },
+   "upper": {
+    "cents": -8.5,
+    "level_db": -38.5
+   }
+  },
+  "peak": 0.07936524160272394,
+  "stretches": {}
+ },
+ {
+  "instrument": "violin",
+  "case": "double_fifth",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "lower": {
+    "cents": -8.4,
+    "level_db": -45.1
+   },
+   "upper": {
+    "cents": -8.2,
+    "level_db": -38.4
+   }
+  },
+  "peak": 0.08391083350741346,
+  "stretches": {},
+  "board_n_max": 4.8,
+  "tension_rise_max_pct": 0.115
+ },
+ {
+  "instrument": "violin",
+  "case": "double_third",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "lower": {
+    "cents": -10.8,
+    "level_db": -25.9
+   },
+   "upper": {
+    "cents": -21.0,
+    "level_db": -24.8
+   }
+  },
+  "peak": 0.17654084388747177,
+  "stretches": {}
+ },
+ {
+  "instrument": "violin",
+  "case": "double_third",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "lower": {
+    "cents": -11.2,
+    "level_db": -25.9
+   },
+   "upper": {
+    "cents": -18.5,
+    "level_db": -24.8
+   }
+  },
+  "peak": 0.18103889700357453,
+  "stretches": {},
+  "board_n_max": 6.07,
+  "tension_rise_max_pct": 0.169
+ },
+ {
+  "instrument": "violin",
+  "case": "vibrato",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "note": {
+    "cents": -9.4,
+    "level_db": -39.4
+   }
+  },
+  "peak": 0.051762529194365414,
+  "stretches": {},
+  "vibrato": {
+   "swing_cents": 28.7,
+   "mean_cents": -8.8
+  }
+ },
+ {
+  "instrument": "violin",
+  "case": "vibrato",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "note": {
+    "cents": -9.6,
+    "level_db": -39.4
+   }
+  },
+  "peak": 0.05006935992498926,
+  "stretches": {},
+  "vibrato": {
+   "swing_cents": 28.5,
+   "mean_cents": -9.0
+  },
+  "board_n_max": 4.98,
+  "tension_rise_max_pct": 0.11
+ },
+ {
+  "instrument": "violin",
+  "case": "lift",
+  "model": "press",
+  "finite": true,
+  "probes": {
+   "note": {
+    "cents": -9.8,
+    "level_db": -42.8
+   }
+  },
+  "peak": 0.07238721840050676,
+  "stretches": {
+   "note": -32.6,
+   "tail": -58.6
+  }
+ },
+ {
+  "instrument": "violin",
+  "case": "lift",
+  "model": "pad",
+  "finite": true,
+  "probes": {
+   "note": {
+    "cents": -10.8,
+    "level_db": -42.9
+   }
+  },
+  "peak": 0.07348553965278273,
+  "stretches": {
+   "note": -32.6,
+   "tail": -59.4
+  },
+  "board_n_max": 4.8,
+  "tension_rise_max_pct": 0.097
+ }
+]

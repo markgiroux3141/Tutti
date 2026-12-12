@@ -354,6 +354,11 @@ PLUCK = en.Pluck(
 ENGINE = "rust"
 # The player, as ``violin.PLAYER``: "rust" or "python" (the reference).
 PLAYER = "rust"
+# The stopping finger, as ``violin.FINGER_MODEL``: "pad" (the fingertip as a body and the board
+# under it, ``tutti.strings.violin.pad``, docs/strings/FINGER_PLAN.md F5; the default since the
+# user's ear, 2026-12-11, with the strings' stretch) or "press" (``FINGER`` alone on the player's
+# press ramp).
+FINGER_MODEL = "pad"
 
 
 def bow_model(kind: str = BOW, speed_m_s: float | None = None) -> en.BowModel | None:
@@ -611,8 +616,16 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
     snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
     struck = bool(ctl.strikes) or snapped
     vert = {"vertical": 1.0, "board": BOARD} if struck else {}
+    extra: dict = {}
+    if FINGER_MODEL == "pad" and not struck:  # (struck, snapped: as ``violin.simulate``)
+        import sys
+
+        from tutti.strings.violin import pad as _pad
+
+        ctl, extra = _pad.extras(sys.modules[__name__], ctl, struck)
+    vert = {**extra, **vert}  # (the pad's ``vertical`` is 1 too when struck)
     out = en.simulate(
-        grids(),
+        vert.pop("grids", None) or grids(),
         bd.with_mute(body(unit, law, vertical=struck), mute_kg, MUTE_F_HZ, MUTE_Q),
         tratto_friction() if tratto else FRICTION,
         (FINGER,) * 4,

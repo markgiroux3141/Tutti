@@ -19,6 +19,8 @@ pub struct Constants {
     pub string_names: String,
     pub n_fingers: usize,
     pub finger_close_s: f64,
+    /// the slowest landing a take can ask for (`FINGER_CLOSE_MAX_S`)
+    pub finger_close_max_s: f64,
     pub finger_open_s: f64,
     pub finger_bias_s: f64,
     pub finger_jitter_s: f64,

@@ -14,6 +14,13 @@ Session 1 (2026-12-10): SR1 and the grid (bda079d), the body (a52d1e7). Session 
 Session 3 (2026-12-10/11): SR5 (the cache, the instruments' route through the spec, the violin and
 viola on Rust).
 
+- **The stopping finger as a body (2026-12-11, outside the SR steps; docs/strings/FINGER_PLAN.md,
+  reports/strings/gestures/finger/pad/README.md):** adopted by ear and the default on the four
+  instruments. In the engine (`pad.rs`), in the spec (`PadSpec`, the frozen specs re-frozen) and
+  in the reading of the player's press tracks (`pad::forces`, bit for bit with `pad.forces` on
+  the test phrases); `tutti/strings/violin/pad.py` and `engine.py` stay the reference. A take
+  with torsion, col legno battuto or snap pizzicato still plays the clamp (`spec.rs` `pad_for`).
+  SR8's Rust-only render needs nothing more from Python for it.
 - **SR0 (this plan): done.** The audit below says what the four share.
 - **SR1 (the engine as components): done.** `crates/tutti-strings` is split into modules (`num`,
   `grid`, `body`, `friction`, `bow`, `finger`, `pluck`, `engine`); `bowed.rs` is gone (the binding's
@@ -366,12 +373,15 @@ viola on Rust).
     (`ATTACK_X_RANGE`: the cello's C only slower, the bass's E and A only faster); bit for bit
     today's without factors; `PORTED_SHA256` and the four `player.json` updated. Lowering
     (SR8) maps `attack_x` to `gestures`. Next for it: G3, the ear.
+    Since 2026-12-12 also `landing_x` (the fingers' landing time, GESTURES_PLAN.md G4):
+    `perform(landings=)`, `Request.landings`; lowering maps it to `landings`.
   - **Next: SR8** (a Rust-only render reading the format).
 - SR8: not started. **A Rust-only render reading this format:** score text, then `tutti-score`
   (parse, unfold, fill), then the planners (SR7), then lowering to the player's `Request`, then
   Controls, the engine and a 48 kHz WAV, with no Python. Lowering maps the interpreted fields to
   the `Request` (SCORE_FORMAT.md "Lower") and is new code. The ear checks one phrase per instrument
-  against today's renders. Open (the user's): SR8's home.
+  against today's renders. Open (the user's): SR8's home. It is the composer app's first step
+  (docs/orchestration/COMPOSER_APP.md C1, which proposes a crate `tutti-session` as its home).
 
 The tone studies' caches (`scripts/strings/cello_tone.py`, `bass_tone.py`) hash the engines' sources,
 so they re-render once after this branch, as after any Rust change.
@@ -397,7 +407,7 @@ module constants, set for the call by `playing()`).
 | rosin noise | per point, its amplitude growing with the sliding speed | cello / viola / bass' own exponents |
 | hair waves | the hair's two halves as lossy delay lines | bass on; violin option |
 | stick modes, bounce, hand | the bow's modes, its vertical bounce, its inertia along the stroke | stick: violin study; hand: bass on |
-| stopping finger | spring + damper growing with the press, the pulp's damper | k, r, width per instrument |
+| stopping finger | the fingertip as a body (`pad.rs`, 2026-12-11, docs/strings/FINGER_PLAN.md): its pulp, the board under it, the grip seating into the fitted spring + damper (`finger.rs`, which a clamp still is: the bass's gate and keys, a take with torsion, battuto or snap); the press tracks read as forces (`pad::forces`); the strings' stretch | the seated stop's k, r, width, the board's heights, the hand's forces per instrument; the stretch on the violin and the viola only |
 | plucking finger | Chadefaux's Kelvin-Voigt pad, the slip, the snap | pad and width per instrument |
 | struck bow (battuto) | the bow's FE beam as a state space, Hertz contacts (`struck_bow.py`) | each bow's taper and wood; the beam's modes are a build step (stays in Python, frozen) |
 | fingerboard | a one-sided barrier on the vertical polarization (snap pizz) | heights per instrument |

@@ -292,6 +292,14 @@ pub const TERMS: &[Term] = &[
         None,
     ),
     t(
+        "landing_x",
+        "strings",
+        Extended,
+        Number("factor"),
+        "how long the stopping fingers take to land for the note: a factor on the player's landing time, 1 the player's own",
+        None,
+    ),
+    t(
         "stroke",
         "strings",
         Extended,

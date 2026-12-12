@@ -716,6 +716,24 @@ def bowing_speed(ctl: en.Controls) -> float:
 ENGINE = "rust"
 # The player, as ``violin.PLAYER``: "rust" or "python" (the reference).
 PLAYER = "rust"
+# The stopping finger, as ``violin.FINGER_MODEL``: "pad" (the fingertip as a body and the board
+# under it, ``tutti.strings.violin.pad``, docs/strings/FINGER_PLAN.md F5; the default since the
+# user's ear, 2026-12-11; the steel strings' stretch is off, ``pad.STRETCH_ON``) or "press"
+# (``FINGER`` alone on the player's press ramp).
+FINGER_MODEL = "pad"
+# The fingerboard under the stopping finger (``engine.Board``; the pad's only: the cello has no
+# snap pizzicato yet): its end 0.11 m from the bridge (``PROFILE``'s TASTO_X_M: a 580 mm board on
+# the 690 mm string), the strings' height over it there C 8.0, G 7.2, D 6.3, A 5.5 mm and at the
+# nut 0.9 / 0.8 / 0.7 / 0.6 mm (provisional: model knowledge of a luthier's cello set-up for steel
+# strings, A 5-5.5 and C 7.5-8 mm at the board's end; unmeasured); the contact the violin's (ebony
+# under a string).
+BOARD = en.Board(
+    end_m=0.11,
+    end_height_m=(8.0e-3, 7.2e-3, 6.3e-3, 5.5e-3),
+    nut_height_m=(0.9e-3, 0.8e-3, 0.7e-3, 0.6e-3),
+    k_n_m2=vn.BOARD.k_n_m2,
+    r_n_s_m2=vn.BOARD.r_n_s_m2,
+)
 
 # The mute (docs/strings/CELLO_PLAN.md "The mute"): the violin's model (a mass on a compliant clip,
 # ``body.with_mute``), fitted through this body to the Philharmonia cellist's con sordino notes re his
@@ -750,8 +768,16 @@ def simulate(
             pass
     tor = TORSION_ON if torsion is None else torsion
     struck_v = bool(ctl.strikes) and BATTUTO_BOW  # the bow's push down: the vertical polarization
+    extra: dict = {}
+    # (the clamp plays with torsion and under the struck bow, as ``violin.simulate``)
+    if FINGER_MODEL == "pad" and not tor and not struck_v:
+        import sys
+
+        from tutti.strings.violin import pad as _pad
+
+        ctl, extra = _pad.extras(sys.modules[__name__], ctl, struck_v)
     return en.simulate(
-        grids(),
+        extra.pop("grids", None) or grids(),
         bd.with_mute(body(unit, law, struck_v), mute_kg, MUTE_F_HZ, MUTE_Q),
         tratto_friction() if tratto else FRICTION,
         (FINGER,) * 4,
@@ -762,7 +788,9 @@ def simulate(
         pluck=PLUCK if ctl.pluck_string is not None else None,
         engine="rust" if engine == "rust-direct" else engine,
         strike=(struck_bow() if BATTUTO_BOW else STRIKE) if ctl.strikes else None,
-        vertical=1.0 if struck_v else None,  # the body's own vertical drive (c unused)
+        # the body's own vertical drive (c unused); the pad's: private to the finger
+        vertical=extra.pop("vertical", 1.0 if struck_v else None),
+        **extra,
     )
 
 

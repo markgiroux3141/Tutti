@@ -439,6 +439,29 @@ impl<'a> Field<'a> {
         self.grids.b[s]
     }
 
+    /// Grid `s`'s string as it lies: the sum of its nodes' squared steps, the bridge to the nut
+    /// (the stretch: h times the integral of u_x^2).
+    pub fn span(&self, s: usize) -> f64 {
+        let u = &self.z[self.grids.off[s]..self.grids.off[s + 1]];
+        let mut e = 0.0;
+        for w in u.windows(2) {
+            let d = w[1] - w[0];
+            e += d * d;
+        }
+        let last = u[u.len() - 1];
+        e + last * last
+    }
+
+    /// The next step += `cf` (u_{l-1} - 2 u_l + u_{l+1}) on grid `s`'s interior nodes (the nut
+    /// 0): a rise in tension's part of the step.
+    pub fn curve(&mut self, s: usize, cf: f64) {
+        let (a, b) = (self.grids.off[s], self.grids.off[s + 1]);
+        for l in a + 1..b - 1 {
+            self.zn[l] += cf * (self.z[l - 1] - 2.0 * self.z[l] + self.z[l + 1]);
+        }
+        self.zn[b - 1] += cf * (self.z[b - 2] - 2.0 * self.z[b - 1]);
+    }
+
     /// Grid `s`'s motion (now and the last step) scaled by `f` (the state-scaling study).
     pub fn scale(&mut self, s: usize, f: f64) {
         let (a, b) = (self.grids.off[s] + 1, self.grids.off[s + 1]);

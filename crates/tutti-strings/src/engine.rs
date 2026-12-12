@@ -1,12 +1,14 @@
 //! The bowed strings' time loop: the port of `tutti/strings/violin/engine.py`'s `simulate` (its
 //! docstring has the physics), as components stepped in the reference's order each sample:
 //!
-//! 1. the strings' (and the torsion's) free step ([`Field`]);
+//! 1. the strings' (and the torsion's) free step ([`Field`]), with the tension's rise as the
+//!    strings lie ([`Stretch`]);
 //! 2. the bow on each string: its bounce gives the normal force ([`BounceState`]), then the point
 //!    bow or the ribbon's friction ([`Bow`]);
 //! 3. the bow as a body: the stick's modes ([`StickState`]) and its inertia ([`HandState`]),
 //!    both felt one sample later;
-//! 4. the stopping fingers ([`Stops`]), then the plucking ones ([`Plucks`]);
+//! 4. the stopping fingers ([`Stops`], or as bodies [`Pads`]), then the plucking ones
+//!    ([`Plucks`]);
 //! 5. the struck sticks ([`Strikes`]), then the fingerboard under the vertical twins
 //!    ([`BoardState`]);
 //! 6. the strings' pull on the bridge and the body's step together ([`Bridge`], [`BodyState`]; with
@@ -27,6 +29,7 @@ use crate::finger::{FingerRow, FingerSpec, Stops};
 use crate::friction::Friction;
 use crate::grid::{Field, Grids};
 use crate::num::{dot, np_sum};
+use crate::pad::{Pad, Pads, Stretch};
 use crate::pluck::{Pluck, PluckRow, Plucks};
 use crate::strike::{StrikeModel, Strikes};
 
@@ -62,6 +65,12 @@ pub struct Model {
     /// the fingerboard under the vertical twins (snap pizzicato)
     #[serde(default)]
     pub board: Option<Board>,
+    /// the stopping fingers as bodies (`engine.Pad`; with the vertical polarization)
+    #[serde(default)]
+    pub pad: Option<Pad>,
+    /// the strings' stretch (Kirchhoff-Carrier's tension)
+    #[serde(default)]
+    pub stretch: Option<Stretch>,
     /// state indices recorded each sample
     pub probes: Vec<usize>,
     /// (sample, string, factor): the state-scaling study
@@ -120,6 +129,18 @@ impl Model {
             }
             b.check(self.nh)?;
         }
+        if let Some(p) = &self.pad {
+            if self.vertical.is_none() {
+                return Err("the pad needs the vertical polarization".into());
+            }
+            if self.torsion.is_some() {
+                return Err("the pad with torsion isn't built".into());
+            }
+            p.check(self.nh)?;
+        }
+        if let Some(st) = &self.stretch {
+            st.check(self.nh)?;
+        }
         if let Some(bm) = &self.bow {
             if let Some(th) = &bm.thermal
                 && th.e.len() != th.w.len()
@@ -158,6 +179,10 @@ pub struct Controls<'a> {
     /// each plucking finger's own pull direction from the bowing plane (rad; empty: the
     /// `Pluck`'s)
     pub pluck_angle: &'a [f64],
+    /// the pads' (n x fingers): the player's force on each fingertip, and its speed at the
+    /// landing (empty: 0)
+    pub finger_force: &'a [f64],
+    pub finger_v: &'a [f64],
 }
 
 impl Controls<'_> {
@@ -173,6 +198,9 @@ impl Controls<'_> {
             || !ok(self.finger_press, m.nf)
         {
             return Err("bowed: the fingers' controls don't match".into());
+        }
+        if m.pad.is_some() && (!ok(self.finger_force, m.nf) || !opt(self.finger_v, m.nf)) {
+            return Err("the pad needs Controls.finger_force_n".into());
         }
         if !opt(self.noise, 1) || !opt(self.contact, 1) || !opt(self.rosin, m.nr) {
             return Err("bowed: the noise, contact or rosin don't match".into());
@@ -245,6 +273,10 @@ pub struct Outputs {
     pub strike_bow: Vec<f64>,
     /// the fingerboard's force on the strings
     pub board: Vec<f64>,
+    /// per string: the tension's rise (the stretch)
+    pub tension: Vec<f64>,
+    /// per finger: the pulp's force, the board's, the grip's (the pads; n x fingers x 3)
+    pub finger: Vec<f64>,
 }
 
 /// The strings' ends on the bridge: their end springs T / h (each polarization weighted by its
@@ -253,6 +285,10 @@ pub struct Outputs {
 pub struct Bridge<'a> {
     /// each grid's coupling to the body (1 horizontal, c vertical)
     c: Vec<f64>,
+    /// one polarization: no coupling weights
+    plain: bool,
+    /// each grid's end spring T / h (the model's; a stretching string's moves, `tension`)
+    t_h: Vec<f64>,
     /// c T / h
     ct_h: Vec<f64>,
     /// sum c^2 T / h
@@ -261,7 +297,7 @@ pub struct Bridge<'a> {
     dp: f64,
     /// the body's own vertical answer (with the vertical polarization): its part, and the two
     /// polarizations' end springs summed
-    vertical: Option<(&'a Vertical, &'a [f64], f64, f64)>,
+    vertical: Option<(&'a Vertical, f64, f64)>,
     nh: usize,
     /// each grid's node 1, now
     u1: Vec<f64>,
@@ -280,26 +316,44 @@ impl<'a> Bridge<'a> {
                 }
             })
             .collect();
-        let (ct_h, k_end) = if m.vertical.is_some() {
-            let ct_h: Vec<f64> = c.iter().zip(&m.t_h).map(|(c, t)| c * t).collect();
-            let p: Vec<f64> = c.iter().zip(&ct_h).map(|(c, t)| c * t).collect();
-            (ct_h, np_sum(&p))
-        } else {
-            (m.t_h.clone(), np_sum(&m.t_h))
-        };
         let vertical = match (&m.body.vertical, m.vertical) {
-            (Some(v), Some(_)) => Some((v, &m.t_h[..], np_sum(&m.t_h[..nh]), np_sum(&m.t_h[nh..]))),
+            (Some(v), Some(_)) => Some((v, 0.0, 0.0)),
             _ => None,
         };
-        Bridge {
+        let mut b = Bridge {
             c,
-            ct_h,
-            k_end,
+            plain: m.vertical.is_none(),
+            t_h: Vec::new(),
+            ct_h: Vec::new(),
+            k_end: 0.0,
             y0: m.body.y0,
             dp: m.body.dp,
             vertical,
             nh,
             u1: vec![0.0; ns],
+        };
+        b.tension(&m.t_h);
+        b
+    }
+
+    /// The grids' end springs set to `t_h` (T / h each).
+    pub fn tension(&mut self, t_h: &[f64]) {
+        let nh = self.nh;
+        self.t_h.clear();
+        self.t_h.extend_from_slice(t_h);
+        if self.plain {
+            self.ct_h.clear();
+            self.ct_h.extend_from_slice(t_h);
+            self.k_end = np_sum(t_h);
+        } else {
+            self.ct_h.clear();
+            self.ct_h.extend(self.c.iter().zip(t_h).map(|(c, t)| c * t));
+            let p: Vec<f64> = self.c.iter().zip(&self.ct_h).map(|(c, t)| c * t).collect();
+            self.k_end = np_sum(&p);
+        }
+        if let Some((_, k_h, k_v)) = &mut self.vertical {
+            *k_h = np_sum(&t_h[..nh]);
+            *k_v = np_sum(&t_h[nh..]);
         }
     }
 
@@ -310,9 +364,10 @@ impl<'a> Bridge<'a> {
         for (s, u) in self.u1.iter_mut().enumerate() {
             *u = strings.zn[strings.base(s)];
         }
-        if let Some((v, t_h, k_h, k_v)) = self.vertical {
+        if let Some((v, k_h, k_v)) = self.vertical {
             // w+ = w_free + Y F, F = P - K w+  ->  (I + Y K) w+ = w_free + Y P
             let nh = self.nh;
+            let t_h = &self.t_h;
             let p_h = dot(&t_h[..nh], &self.u1[..nh]);
             let p_v = dot(&t_h[nh..], &self.u1[nh..]);
             let wv_free = body.vertical_w(v);
@@ -360,6 +415,8 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
     let v0 = if n > 0 { ctl.bow_v[0] } else { 0.0 };
     let mut hand = m.hand.as_ref().map(|h| HandState::new(h, k, v0));
     let mut stops = Stops::new(k, &m.fingers, nh, vert, nf);
+    let mut pads = m.pad.as_ref().map(|p| Pads::new(k, p, &m.fingers, nh, nf));
+    let mut t_h = m.t_h.clone();
     let mut plucks = (npk > 0).then(|| {
         let pl = m.pluck.as_ref().expect("plucking controls need a Pluck");
         Plucks::new(pl, k, nh, vert, npk)
@@ -398,6 +455,12 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
         } else {
             Vec::new()
         },
+        tension: per_string(m.stretch.is_some()),
+        finger: if pads.is_some() {
+            vec![0.0; n * nf * 3]
+        } else {
+            Vec::new()
+        },
     };
     let mut scales = m.scales.clone();
     scales.sort_by_key(|e| e.0); // a stable sort: the reference's order within a sample
@@ -420,6 +483,11 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
             si += 1;
         }
         strings.free_step();
+        if let Some(st) = &m.stretch {
+            let rise = &mut o.tension[i * nh..(i + 1) * nh];
+            st.step(&mut strings, nh, vert, &m.t_h, &mut t_h, rise);
+            bridge.tension(&t_h);
+        }
         if let Some(t) = &mut torsion {
             t.free_step();
         }
@@ -429,6 +497,11 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
             string: &ctl.finger_string[i * nf..(i + 1) * nf],
             x: &ctl.finger_x[i * nf..(i + 1) * nf],
             press: &ctl.finger_press[i * nf..(i + 1) * nf],
+            force: if pads.is_some() {
+                &ctl.finger_force[i * nf..(i + 1) * nf]
+            } else {
+                &[]
+            },
         };
         let rosin = if ctl.rosin.is_empty() {
             &ctl.rosin[..0]
@@ -482,8 +555,31 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
             h.step(ctl.bow_v[i], next, np_sum(&o.bow[i * nh..(i + 1) * nh]));
         }
         // the stopping fingers, then the plucking ones
+        if let Some(p) = &mut pads {
+            p.begin();
+        }
         for mf in 0..nf {
             let j = i * nf + mf;
+            // (a NaN force: a clamp beside the pads, the stop below)
+            if let Some(p) = &mut pads
+                && !ctl.finger_force[j].is_nan()
+            {
+                let v = if ctl.finger_v.is_empty() {
+                    0.0
+                } else {
+                    ctl.finger_v[j]
+                };
+                let f = p.press(
+                    mf,
+                    ctl.finger_string[j],
+                    ctl.finger_x[j],
+                    ctl.finger_force[j],
+                    v,
+                    &mut strings,
+                );
+                o.finger[3 * j..3 * j + 3].copy_from_slice(&f);
+                continue;
+            }
             stops.press(
                 mf,
                 ctl.finger_string[j],
@@ -521,7 +617,11 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
             }
         }
         if let Some(b) = &mut board
-            && let Some(f) = b.press(&fingers, &mut strings)
+            && let Some(f) = b.press(
+                &fingers,
+                &mut strings,
+                pads.as_ref().map(|p| &p.footprints[..]),
+            )
         {
             o.board[i] = f;
         }

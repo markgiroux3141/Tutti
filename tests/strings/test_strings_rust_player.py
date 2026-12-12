@@ -241,6 +241,23 @@ def _gestures(phrase):
     return make
 
 
+# a factor per note on its fingers' landing time (``perform(landings=)``): faster, slower,
+# at the longest landing and past it
+LANDING_FACTORS = (0.5, 4.0, 12.5, 1.0, 30.0, 2.0)
+
+
+def _landings(phrase):
+    """``phrase`` with every note's landing given a factor (LANDING_FACTORS in turn)."""
+
+    def make(name):
+        ev, sec, kw, dyn = phrase(name)
+        onsets = sorted({e.t_s for e in ev if e.on})
+        x = [LANDING_FACTORS[k % len(LANDING_FACTORS)] for k in range(len(onsets))]
+        return ev, sec, {**kw, "landings": list(zip(onsets, x, strict=True))}, dyn
+
+    return make
+
+
 PHRASES = {
     "legato": legato,
     "articulations": articulations,
@@ -254,6 +271,10 @@ PHRASES = {
     "legato_gestures": _gestures(legato),
     "articulations_gestures": _gestures(articulations),
     "chords_gestures": _gestures(chords),
+    "legato_landings": _landings(legato),
+    "articulations_landings": _landings(articulations),
+    "trills_landings": _landings(trills),
+    "plucked_landings": _landings(plucked),
 }
 
 
@@ -405,6 +426,58 @@ def test_gestures_factor_and_limits(name):
             assert not np.array_equal(_attack(name, x, string=2, legato=legato), free)
     with pytest.raises(ValueError, match="attack_x"):
         _attack(name, 0.0)
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_the_landing_is_capped(name, monkeypatch):
+    """A finger asked to land slower than ``FINGER_CLOSE_MAX_S`` (the user's ear: 100 ms) lands
+    in that time, in Python and in Rust: 250 ms and 500 ms are the same take; a landing inside
+    the cap is its own."""
+    assert player.FINGER_CLOSE_MAX_S == 0.1
+    monkeypatch.setattr(player, "FINGER_CLOSE_S", 0.25)
+    a, _ = run(name, "legato", seed=3)
+    run(name, "trills", seed=3)
+    monkeypatch.setattr(player, "FINGER_CLOSE_S", 0.5)
+    b, _ = run(name, "legato", seed=3)
+    assert np.array_equal(a.finger_press, b.finger_press)
+    monkeypatch.setattr(player, "FINGER_CLOSE_S", 0.05)
+    c, _ = run(name, "legato", seed=3)
+    assert not np.array_equal(a.finger_press, c.finger_press)
+
+
+def _landing(name, x, pizz=False):
+    """A slurred whole step up on the second string, the second note's landing x ``x`` (None:
+    no ``landings``), bowed or plucked: the fingers' press tracks."""
+    m = _open(name)[1]
+    ev = _notes([(0.1, 0.61, m + 2, 0.6), (0.6, 1.1, m + 4, 0.6)])
+    kw = {"pizz": [(0.0, 1.4)]} if pizz else {"strokes": [(0.1, 1.1)]}
+    if x is not None:
+        kw["landings"] = [(0.6, x)]
+    ctl, _plan = ps.perform(name, ev, 1.4, seed=1, **kw)
+    return np.asarray(ctl.finger_press)
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_landings_factor_and_limits(name):
+    """A factor of 1 is the take without it; a slower landing moves the press, up to the
+    longest (``FINGER_CLOSE_MAX_S``: x 40 and x 80 are one take); a plucked note keeps the
+    rule's; a factor not above 0 is refused."""
+    base = _landing(name, None)
+    assert np.array_equal(_landing(name, 1.0), base)
+    slow = _landing(name, 5.0)
+    assert not np.array_equal(slow, base)
+    # the fingers spend at least 15 ms longer between off and down around the note's start
+    w = slice(int(0.55 * player.FS_SIM), int(0.80 * player.FS_SIM))
+
+    def moving(press):
+        four = press[w, : player.N_FINGERS]  # the hand's fingers (not the bass's gate and keys)
+        return np.count_nonzero(((four > 0.0) & (four < 1.0)).any(axis=1))
+
+    assert moving(slow) > moving(base) + 0.015 * player.FS_SIM
+    assert np.array_equal(_landing(name, 40.0), _landing(name, 80.0))
+    assert np.array_equal(_landing(name, 5.0, pizz=True), _landing(name, None, pizz=True))
+    with pytest.raises(ValueError, match="landing_x"):
+        _landing(name, 0.0)
 
 
 def test_unknown_argument_is_unplayable():

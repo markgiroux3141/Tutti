@@ -185,6 +185,41 @@ def _board(board: en.Board | None, grids: list[fd.Grid], vert: bool) -> dict | N
     }
 
 
+def _pad(pad: en.Pad | None, grids: list[fd.Grid], ctl: en.Controls, vert: bool, tor: bool):
+    if pad is None:
+        return None
+    if not vert:
+        raise ValueError("the pad needs the vertical polarization")
+    if tor:
+        raise ValueError("the pad with torsion isn't built")
+    if ctl.finger_force_n is None:
+        raise ValueError("the pad needs Controls.finger_force_n")
+    return pad_model(pad, grids)
+
+
+def pad_model(pad: en.Pad, grids: list[fd.Grid] | None = None) -> dict:
+    """``pad::Pad`` (``grids``: the strings' lengths where the pad has none of its own)."""
+    return {
+        "mass": float(pad.mass_kg),
+        "hand_r": float(pad.hand_r_n_s_m),
+        "pulp_b": float(pad.pulp_b_n_m),
+        "pulp_m": float(pad.pulp_m_per_m),
+        "pulp_tau": float(pad.pulp_tau_s),
+        "shear_ratio": float(pad.shear_ratio),
+        "mu": float(pad.mu),
+        "seat": float(pad.seat_n),
+        "end": float(pad.board.end_m),
+        "end_height": [float(v) for v in pad.board.end_height_m],
+        "nut_height": [float(v) for v in pad.board.nut_height_m],
+        "length": [float(g.length_m) for g in grids]
+        if pad.length_m is None
+        else [float(v) for v in pad.length_m],
+        "board_k": float(pad.board_k_n_m),
+        "board_r": float(pad.board_r_n_s_m),
+        "return_s": float(pad.return_s),
+    }
+
+
 def _flat(x, n: int, cols: int, dtype=float) -> np.ndarray:
     if x is None:
         return np.zeros(0, dtype=dtype)
@@ -218,10 +253,23 @@ def controls(ctl: en.Controls, nh: int) -> tuple[np.ndarray, ...]:
     )
 
 
+def pad_controls(ctl: en.Controls) -> dict[str, np.ndarray]:
+    """The pads' controls where ``ctl`` has them (``bowed_run`` / ``strings_run``'s ``finger_force``
+    and ``finger_v``)."""
+    if ctl.finger_force_n is None:
+        return {}
+    n, nf = ctl.finger_x_m.shape
+    more = {"finger_force": _flat(ctl.finger_force_n, n, nf)}
+    if ctl.finger_v_m_s is not None:
+        more["finger_v"] = _flat(ctl.finger_v_m_s, n, nf)
+    return more
+
+
 def outputs(out: tuple, n: int, nh: int, nprobe: int, npk: int) -> dict[str, np.ndarray]:
     """``engine.simulate``'s outputs from ``bowed_run`` / ``strings_run``'s: an optional one is
     present when the run made it (a run of n > 0 samples), the plucks' when there were plucks."""
-    rad, bridge, slip, bow_n, probe, temp, hair, stick_o, pk, rel, normal, (st_n, sb_m, brd_n) = out
+    rad, bridge, slip, bow_n, probe, temp, hair, stick_o, pk, rel, normal, last = out
+    st_n, sb_m, brd_n, tension, finger = last
     res = {
         "radiated": rad,
         "bridge_n": bridge,
@@ -246,6 +294,10 @@ def outputs(out: tuple, n: int, nh: int, nprobe: int, npk: int) -> dict[str, np.
         res["strike_bow_m"] = sb_m
     if brd_n.size:
         res["board_n"] = brd_n
+    if tension.size:
+        res["tension_n"] = tension.reshape(n, nh)
+    if finger.size:
+        res["finger_n"] = finger.reshape(n, -1, 3)
     return res
 
 
@@ -266,6 +318,8 @@ def simulate(
     hand: en.Hand | None = None,
     strike: en.Strike | en.StruckBow | None = None,
     board: en.Board | None = None,
+    pad: en.Pad | None = None,
+    stretch: tuple | None = None,
 ) -> dict[str, np.ndarray]:
     """``engine.simulate`` in Rust: the same arguments, the same outputs."""
     engines.check_build()
@@ -386,11 +440,20 @@ def simulate(
         else {"mass": float(hand.mass_kg), "k": float(hand.k_n_m), "r": float(hand.r_n_s_m)},
         "strike": strike_m,
         "board": _board(board, list(grids), vert),
+        "pad": _pad(pad, list(grids), ctl, vert, torsion is not None),
+        "stretch": None
+        if stretch is None
+        else {
+            "ea": [float(e) for e, _ in stretch],
+            "cap": [float(c) for _, c in stretch],
+            "length": [float(g.length_m) for g in grids],
+        },
         "probes": [int(p) for p in probes],
         "scales": [(int(i), int(s), float(f)) for i, s, f in (ctl.state_scale or ())],
         "nf": nf,
         "nr": nr,
         "npk": npk,
     }
-    out = tutti_engines.bowed_run(json.dumps(model), *controls(ctl, nh))
+    more = pad_controls(ctl) if pad is not None else {}
+    out = tutti_engines.bowed_run(json.dumps(model), *controls(ctl, nh), **more)
     return outputs(out, n, nh, len(probes), npk)

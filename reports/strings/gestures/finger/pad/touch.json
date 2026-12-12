@@ -1,0 +1,123 @@
+[
+ {
+  "force_n": 0.05,
+  "pulp_n": 0.05,
+  "board_n": 0.0,
+  "grip_rms_n": 0.0353,
+  "level_db_re_open": -2.4,
+  "centroid_hz": 2020,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 289.2,
+  "pitch_spread_cents": 0.5
+ },
+ {
+  "force_n": 0.1,
+  "pulp_n": 0.1,
+  "board_n": 0.0,
+  "grip_rms_n": 0.0712,
+  "level_db_re_open": -4.3,
+  "centroid_hz": 1810,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 289.4,
+  "pitch_spread_cents": 1.5
+ },
+ {
+  "force_n": 0.2,
+  "pulp_n": 0.2,
+  "board_n": 0.0,
+  "grip_rms_n": 0.068,
+  "level_db_re_open": -15.2,
+  "centroid_hz": 1976,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 293.8,
+  "pitch_spread_cents": 1.2
+ },
+ {
+  "force_n": 0.4,
+  "pulp_n": 0.4,
+  "board_n": 0.0,
+  "grip_rms_n": 0.1072,
+  "level_db_re_open": -18.2,
+  "centroid_hz": 1830,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 297.1,
+  "pitch_spread_cents": 2.8
+ },
+ {
+  "force_n": 0.8,
+  "pulp_n": 0.8,
+  "board_n": 0.0,
+  "grip_rms_n": 0.1562,
+  "level_db_re_open": -23.2,
+  "centroid_hz": 2634,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 308.5,
+  "pitch_spread_cents": 60.1
+ },
+ {
+  "force_n": 1.2,
+  "pulp_n": 1.2,
+  "board_n": 0.0,
+  "grip_rms_n": 0.3059,
+  "level_db_re_open": -20.5,
+  "centroid_hz": 3344,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 316.1,
+  "pitch_spread_cents": 6.1
+ },
+ {
+  "force_n": 1.6,
+  "pulp_n": 1.6,
+  "board_n": 0.0,
+  "grip_rms_n": 0.2855,
+  "level_db_re_open": -17.8,
+  "centroid_hz": 3090,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 319.7,
+  "pitch_spread_cents": 2.3
+ },
+ {
+  "force_n": 2.0,
+  "pulp_n": 2.0,
+  "board_n": 0.0,
+  "grip_rms_n": 0.3757,
+  "level_db_re_open": -17.5,
+  "centroid_hz": 3223,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 320.7,
+  "pitch_spread_cents": 2.0
+ },
+ {
+  "force_n": 2.5,
+  "pulp_n": 2.5,
+  "board_n": 0.389,
+  "grip_rms_n": 0.3652,
+  "level_db_re_open": -8.2,
+  "centroid_hz": 3148,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 327.6,
+  "pitch_spread_cents": 0.4
+ },
+ {
+  "force_n": 3.5,
+  "pulp_n": 3.5,
+  "board_n": 1.389,
+  "grip_rms_n": 0.5475,
+  "level_db_re_open": -8.1,
+  "centroid_hz": 3133,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 327.7,
+  "pitch_spread_cents": 0.4
+ },
+ {
+  "force_n": 5.0,
+  "pulp_n": 5.0,
+  "board_n": 2.888,
+  "grip_rms_n": 0.4295,
+  "level_db_re_open": -8.1,
+  "centroid_hz": 3164,
+  "centroid_open_hz": 2587,
+  "pitch_hz": 327.7,
+  "pitch_spread_cents": 0.5
+ }
+]
