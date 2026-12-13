@@ -19,6 +19,27 @@ slow or unreliable (soft attacks in the bottom octave are, by repute: provisiona
 measured in step 1), ours may be as slow and as unreliable, not better. A start faster or surer than the
 players' is a fault of its own.
 
+## Heard: a burst of noise at the start (the user, 2026-12-12)
+
+"When a note starts it almost sounds like a burst of white noise, is this the breath or something?" Which
+files were heard is not recorded: ask.
+
+**A reading from the record, not measured on those files:**
+
+- It is not breath: the model's air is noiseless (B-234).
+- Between the tongue's release and the note locking (13-33 periods on a low note) the reed shuts at
+  irregular times. Each shutting is a sharp edge in the flow, and our source is too bright above 4 kHz
+  (OPEN A1 and A11, B-188 to B-194). Edges without a steady period have no pitch: a hiss. Once the motion is
+  periodic the same energy is the harmonic top.
+- B-188 fits it, on an earlier reed (the leaky seal, before the damped lip): the first 120 ms above 2 kHz
+  sat 9-12 dB over the sustain on the poor pp notes (C3, G2, D3; TinySOL's +2..+6), and 3-4 dB on C2 and E2
+  (TinySOL's the same).
+- A real attack has noise too (the tongue's release, the breath), short and under the tone (provisional:
+  model knowledge; step 1 measures it).
+
+So the burst and the slow start may be one fault (the time to lock) heard through another (the top). The
+first check costs no simulation: step 1's "the burst".
+
 ## What exists (in the model, check scripts only, no default changed)
 
 - The phrase player on the live reed: `scripts/woodwind/bassoon_lip_player.py` (`Player`, `phrase_plan`,
@@ -58,6 +79,9 @@ players' is a fault of its own.
 4. The pad's damping (Gazengel's lip): it holds the soft notes; its cost on the build-up is unmeasured.
 5. The tongue's own motion: its speed, where it touches, how it damps the reed as it leaves.
 6. The low register itself (the reed catches the octave first on these fingerings): partly real.
+7. For the burst's loudness, not the time to speak: the source's top above 4 kHz (OPEN A1, A11). The damped
+   lip at a firm force brought the sustain's 4-8 kHz within +8 dB of TinySOL's ff (B-195 to B-204); what
+   the start's embouchure does to the burst is unmeasured.
 
 ## The steps
 
@@ -71,6 +95,14 @@ attacks that catch another note first, how the first 50 ms sound (the tongue's n
 dynamic, with quartiles. **This table is the target, including its slow and its failed attacks.** Check
 the measure on synthetic attacks of known length first (the four-period window smooths low notes: B-229's
 self-test).
+
+**The burst** (first, analysis of files on disk, no simulation): on the files the user heard and on the
+players' attacks of the same notes and dynamics, the stretch before the note speaks: its length, its level
+re the note's body, the partials' share of each band (how much of it is pitched), and its bands above 2 kHz
+and above 4 kHz re the sustain's (both are B-188's measures, `scripts/woodwind/bassoon_seal_sustain.py`). It
+says whether the burst is the unlocked reed (long,
+unpitched, top-heavy against the players') or something else (a click at the simulation's start: OPEN A5).
+These numbers join the table: every lever below is judged on the burst as well as on the time to speak.
 
 ### 2. Cheap levers on the plan (no engine change)
 
@@ -93,6 +125,11 @@ with today's placed attack as the control.
   start less of a lottery.
 - The tongue as a contact on the blade (its place and damping), if step 2's timing is not enough.
 - The pad's damping against the build-up: a measurement, not a change (the damping is Gazengel's).
+- Breath noise may shorten the burst as well (a seeded start locks sooner), and it adds the players' own
+  short noise under the tone: both are read on step 1's burst numbers, not assumed.
+- The top above 4 kHz is OPEN A1's and A11's question, not this handoff's. If the burst stays after the start is as
+  quick as the players', a labelled roll-off above 4 kHz is the user's allowed hack (NEXT_STEPS
+  "2026-12-10"), on the whole note, not the attack alone.
 
 ### 4. Articulations
 
@@ -123,7 +160,8 @@ lip_follow/player/listen/, record it and let it steer.
 The target is a human bassoonist's attack, measured on the recordings on disk, per register and dynamic,
 with its slow and failed attacks: where a real bassoon is slow or unreliable ours may be too, not better.
 Step 1: measure the real attacks (time to speak, the pitch's first 0.3 s, attacks that catch another note)
-with one measure for them and for ours. Step 2: the cheap levers (the breath built behind the tongue, an
+with one measure for them and for ours; first of all the burst of noise I heard at the start of our notes
+(ask me which files), measured on files on disk against the players'. Step 2: the cheap levers (the breath built behind the tongue, an
 attack embouchure of its own per note, the tongue's timing), each with draws against today's placed attack
 as the control. Step 3 only if needed: breath noise in the reed's flow at a sourced level, the tongue as a
 contact; Python first, then Rust with tests. Step 4: staccato, fast tongued repeats, accents, a soft low
