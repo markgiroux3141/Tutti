@@ -3,7 +3,8 @@
 **Done (2026-12-12, the same night): [COMPOSER_APP.md](COMPOSER_APP.md) "The fourth round" is
 the record of what was built, checked and found.** This page stays as what was asked; where the
 build parted from it (four more shapes in the same batch, the bow's shapes needing a join, the
-ranges), the record says so. Only "The merge" below is still ahead, at the user's word.
+ranges), the record says so. "The merge" below was done on 2026-12-12 at the user's word
+(680120b on main).
 
 Written 2026-12-12, at the end of the composer's third round. The record is
 [COMPOSER_APP.md](COMPOSER_APP.md) ("What is built", "The second round", "The third round",

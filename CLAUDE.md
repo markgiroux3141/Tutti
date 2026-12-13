@@ -68,8 +68,8 @@ built there and imported; the instruments are maintained only here.
   Ensembles (`scripts/strings/violin_ensemble.py`, docs/strings/STRING_SECTION_PLAN.md): first
   takes (Telemann's 4 parts, the Air's violin I at 1 / 4 / 8, Winter's sections) await the ear;
   a take is ~13-16x real time, render only on an idle machine.
-  **The four bowed strings in Rust (docs/strings/STRINGS_RUST_PLAN.md SR1-SR7; merged
-  2026-12-12, the branch `strings-rust`):** the engine as components with the instruments as
+  **The four bowed strings in Rust (docs/strings/STRINGS_RUST_PLAN.md SR1-SR7; on main since
+  2026-12-12, the branch `strings-rust` merged with `composer`):** the engine as components with the instruments as
   data (`crates/tutti-strings`; the frozen specs `config/strings/*/instrument.json`, re-frozen
   by `python -m tutti.strings.spec --freeze`), the player (`PLAYER = "rust"`, `player.json`;
   an edit to `player.py` or an instrument's wrapper needs the Rust player brought level and
@@ -101,8 +101,8 @@ built there and imported; the instruments are maintained only here.
   the planner's drift, a design spread, and a per-note override; Python and Rust players;
   reports/strings/gestures/landing/ awaits the ear). Costs ~1.5-2.3 x the time per take. Open:
   the pad under battuto and snap, the player giving forces itself (F3).
-  **The composer app (2026-12-12, the thin slice built on the branch `composer`, the worktree
-  `../Tutti-composer`; docs/orchestration/COMPOSER_APP.md "What is built"):** place notes, shape
+  **The composer app (built 2026-12-12 in four rounds, merged to main 2026-12-12;
+  docs/orchestration/COMPOSER_APP.md "What is built"):** place notes, shape
   the phrase, render, listen. `target/release/tutti-app` then http://127.0.0.1:8377/ (HTML in
   `crates/tutti-app/web/`, no build step, over a std-only local server). The music is
   `crates/tutti-session` (the command line `tutti`): the session with undo, the view with every

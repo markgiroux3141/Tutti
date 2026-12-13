@@ -92,8 +92,7 @@ are Fable's answers.
   [COMPOSER_APP_HANDOFF.md](orchestration/COMPOSER_APP_HANDOFF.md): the prompt its first build
   session started from.
   [COMPOSER_PLAYER_HANDOFF.md](orchestration/COMPOSER_PLAYER_HANDOFF.md): the fourth round's
-  page and prompt (a note's vibrato shape as the player's own input: done; its "The merge" is
-  still ahead).
+  page and prompt (a note's vibrato shape as the player's own input: done and merged).
 - [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
 - [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
 - [DANSE_ARABE_STRINGS_HANDOFF.md](orchestration/DANSE_ARABE_STRINGS_HANDOFF.md): the Danse

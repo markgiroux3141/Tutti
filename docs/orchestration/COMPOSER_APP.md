@@ -5,8 +5,10 @@ on our mockups. I would like to eventually be able to place notes, and utilize a
 built to modify the phrase, and then render audio to listen. Let's start fleshing this out. If
 there's anything that needs to be done or finished up before this, we can do that first."
 
-**Status (2026-12-12, evening): the thin slice runs end to end** on the branch `composer` (the
-worktree `../Tutti-composer`, uncommitted). A violin phrase is placed on the grid, shaped in the
+**On main since 2026-12-12** (the branch `composer`, four rounds, merged with the strings in
+Rust; 680120b).
+
+**Status (2026-12-12, evening): the thin slice runs end to end.** A violin phrase is placed on the grid, shaped in the
 inspector, rendered in Rust alone and played with a playhead; an edit re-renders only its piece.
 The decisions are answered (at the end). What is built, what it was checked against and what
 the design got wrong are in "What is built" below.
