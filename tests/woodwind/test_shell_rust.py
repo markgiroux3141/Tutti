@@ -315,3 +315,124 @@ def test_what_the_engine_does_not_do_is_refused(built):
     reed = br.BassoonReed(s0_m2=sr.flow_area_rest)
     with pytest.raises(NotImplementedError):
         shell_rust.simulate(BORE, ctl, reed, _dense(built, "bare"), wall=br.GROTHE_WALL)
+
+
+# ---- the lip at run time (scripts/woodwind/bassoon_lip_live.LiveReed; shell.rs's Live) ----------
+
+import bassoon_lip_live as ll  # noqa: E402
+
+
+def _live(built, taper_mm: float = 0.0, span=None, press_max_m: float = 200e-6) -> ll.LiveReed:
+    sr, gp = built
+    t = ll.LiveReed(copy.deepcopy(sr), lf.parse("pad3-11_c1.4e5") | {"log": True}, gp,
+                    press_max_m, taper_mm, span)  # fmt: skip
+    t.reset()
+    return t
+
+
+def _live_tracks(n: int) -> tuple[np.ndarray, np.ndarray]:
+    """The lip pressed in and eased off (+-150 um at 40 Hz), the pad sliding 2 mm back."""
+    t = np.arange(n) / FS_SIM
+    return 150e-6 * np.sin(2 * np.pi * 40.0 * t), 3.0 + 2.0 * t / t[-1]
+
+
+def test_a_moved_pad_is_the_pad_built_there(built):
+    """The pad's place as an input: with hard edges the re-made matrices are those of a reed
+    built with the pad there, and the lip at its build's height pushes as the lips pushing
+    only do."""
+    sr, gp = built
+    a = _live(built, span=(3.0, 4.5))
+    a.place(4.5)
+    b = lf.TissueReed(copy.deepcopy(sr), lf.parse("pad4.5-12.5_c1.4e5_uni"), gp)
+    for k in ("kinv", "g1", "g2", "g3", "fp_k", "tg_k", "lam0_k", "kp", "g_del"):
+        assert _rel(getattr(a, k), getattr(b, k)) < 1e-9, k
+    q = 1e-6 * np.random.default_rng(3).standard_normal(sr.nr)  # a test's state, not a result
+    full = _live(built, press_max_m=1.0)  # every point of the lip kept
+    assert _rel(full.lip_push(q), b.lip_push(q)) < 1e-12
+
+
+def test_pressing_the_lip_closes_the_slit(built):
+    """The lip lowered with no breath: the slit's rest area falls with the press, the lip's
+    force rises, and easing it off opens the slit past the build's."""
+    sr, _ = built
+    areas, forces = [], []
+    for press in (-150e-6, 0.0, 150e-6):
+        t = _live(built)
+        t.settle(press)
+        gap = np.asarray(t.reed.tip_w_now)
+        areas.append(float(2 * np.dot(t.reed.tip_w, np.maximum(gap, 0.0))))
+        forces.append(t.lip_n())
+    assert areas[0] > 1.05 * areas[1] > 1.05 * 1.05 * areas[2] > 0
+    assert areas[1] == pytest.approx(sr.area_rest, rel=1e-3)
+    assert forces[0] < forces[1] < forces[2]
+    assert forces[1] == pytest.approx(lf.TissueReed(sr, lf.parse("bare"), built[1]).stats_rest_n(),
+                                      rel=1e-3)  # fmt: skip
+
+
+def _hand_over_live(b: ll.LiveReed, a: ll.LiveReed) -> None:
+    _hand_over(b, a)
+    b._i_run, b.press = a._i_run, a.press
+    if b.pad_a_mm != a.pad_a_mm:
+        b.pad_a_mm = a.pad_a_mm
+        b._refactor()
+
+
+LIVE_TOL = 1e-8  # the lips pushing only chatter on this drive's shut slit (round-off grows
+# inside the eight steps), and Rust inverts the re-made block by Gauss-Jordan, numpy by LAPACK
+
+
+@pytest.mark.parametrize("taper_mm", [0.0, 0.5])
+def test_the_live_lip_steps_alike(built, taper_mm):
+    """The lip's press and the pad's place moving while the reed is driven: eight tube steps at
+    a time from the reference's own state, the pad re-factored in Rust inside the eight."""
+    sr, _ = built
+    a, b = (_live(built, taper_mm, (3.0, 5.0)) for _ in range(2))
+    dp, tongue = _drive()
+    press, pad = _live_tracks(dp.size)
+    a.set_tracks(press, pad)
+    b.set_tracks(press, pad)
+    worst = 0.0
+    for k in range(0, dp.size, 8):
+        _hand_over_live(b, a)
+        area, swept = shell_rust.steps(b, dp[k : k + 8], tongue[k : k + 8], lf.LOG_EVERY)
+        ref = _run(a, dp[k : k + 8], tongue[k : k + 8])
+        worst = max(worst, float(np.max(np.abs(area - ref[:, 0]))) / sr.area_rest,
+                    _rel(b.reed.q, a.reed.q), _rel(b.reed.v, a.reed.v),
+                    _rel(b.reed.acc, a.reed.acc))  # fmt: skip
+        assert np.array_equal(a.reed.active, b.reed.active), k
+        assert (a._i_run, a.pad_a_mm) == (b._i_run, b.pad_a_mm)
+        assert b.press == a.press
+    assert worst < LIVE_TOL
+    assert a.refactors > 20 and a.pad_a_mm > 4.9  # the pad moved, many times
+    for key in ("f_lip", "letgo", "area"):
+        x, y = np.array(a.log[key]), np.array(b.log[key])
+        assert x.size == y.size == dp.size // lf.LOG_EVERY
+        assert np.max(np.abs(x - y)) <= 1e-7 * np.max(np.abs(x)) + 1e-300, key
+
+
+@pytest.mark.parametrize("taper_mm", [0.0, 0.5])
+def test_a_whole_live_run_ends_where_the_reference_does(built, taper_mm):
+    """A whole run with the lip and the pad moving, in Rust alone (its own re-factorings all the
+    way, none handed over). Under the tongue the shut slit chatters and round-off grows, in the
+    reference against itself too (a tongued run is one draw); the damped reed then forgets it,
+    so the runs' ends agree, which they would not had Rust's re-made matrices drifted. And the
+    lip's press changes what the reed does."""
+    sr, _ = built
+    dp, tongue = _drive(4000)
+    press, pad = _live_tracks(dp.size)
+    a, b, c, d = (_live(built, taper_mm, (3.0, 5.0)) for _ in range(4))
+    for t in (a, b, c):
+        t.set_tracks(press, pad)
+    ref = _run(a, dp, tongue)
+
+    def apart(x: np.ndarray, sl: slice = slice(None)) -> float:
+        return float(np.max(np.abs(x[sl, 0] - ref[sl, 0]))) / sr.area_rest
+
+    got = np.column_stack(shell_rust.steps(b, dp, tongue))
+    nudged = _run(c, dp * (1 + 1e-13), tongue)
+    assert apart(nudged) > 1e-9  # the reference with itself, a drive 1e-13 away
+    assert apart(got) < 1.0
+    assert apart(got, slice(-250, None)) < 1e-6 > apart(nudged, slice(-250, None))
+    assert b.refactors == a.refactors > 20
+    still = np.column_stack(shell_rust.steps(d, dp, tongue))  # the lip and the pad held
+    assert apart(still) > 0.05

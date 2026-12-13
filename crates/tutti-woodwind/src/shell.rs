@@ -17,6 +17,11 @@
 //! (massless) carry no velocity, so the step runs on the stepped modes' state and the outputs'
 //! products are folded into one matrix each (`ycat`); the references' products go through BLAS.
 //! The two agree to round-off per step, not bit for bit.
+//!
+//! The lip at run time (`Live`; `scripts/woodwind/bassoon_lip_live.py`'s `LiveReed` is the
+//! reference): the lips push only, their height an input per tube step (`press`), and the
+//! pad's place another: when it has moved the pad's viscous layer is re-assembled from a
+//! table along the blade and the step's matrices are re-factored.
 
 #![allow(clippy::needless_range_loop)] // indexed as the Python references are
 
@@ -70,6 +75,37 @@ pub struct Uni {
     pub lips: Vec<Lip>,
 }
 
+/// The lip at run time (`LiveReed`): what the step's matrices are re-made from when the pad
+/// moves, and the inputs' tracks. Needs `uni` (the lips push only).
+pub struct Live {
+    /// The pad's place is read every `every`-th tube step, re-factored past `eps` (mm).
+    pub every: usize,
+    pub eps: f64,
+    /// The pad: its length and its edges' taper (mm), its viscous layer (Pa s/m) and mass
+    /// (kg/m^2), its front edge now (mm from the tip).
+    pub pad_len: f64,
+    pub taper: f64,
+    pub pad_c: f64,
+    pub pad_m: f64,
+    pub pad_a: f64,
+    /// The places along the blade (mm) and at each the pad's form on the stepped modes
+    /// (nd x nd, row-major).
+    pub pad_x: Vec<f64>,
+    pub pad_g: Vec<f64>,
+    /// Every mode's omega^2, the stepped modes' own damping, the reduced loads (pressure,
+    /// tongue, the rest's contact reactions).
+    pub omega2: Vec<f64>,
+    pub c_d: Vec<f64>,
+    pub fp_r: Vec<f64>,
+    pub tg_r: Vec<f64>,
+    pub lam0_r: Vec<f64>,
+    /// Per tube step from `i0`: the lip's press (m) and the pad's front edge (mm); the last
+    /// value holds past their ends.
+    pub press_t: Vec<f64>,
+    pub pad_t: Vec<f64>,
+    pub i0: usize,
+}
+
 /// What the lip saw, kept every `every`-th tube step (`TissueReed._log`).
 pub struct Log {
     pub every: usize,
@@ -115,6 +151,7 @@ pub struct ShellModel {
     pub margin: Vec<Lip>,
     pub uni: Option<Uni>,
     pub log: Option<Log>,
+    pub live: Option<Live>,
 }
 
 impl ShellModel {
@@ -151,6 +188,18 @@ impl ShellModel {
                     && l.pad_p2.len() == nd * nd
                     && l.pad_wq.len() == nr
                     && l.c_d.len() == nd
+            })
+            && self.live.as_ref().is_none_or(|l| {
+                self.uni.is_some()
+                    && l.every >= 1
+                    && l.pad_g.len() == l.pad_x.len() * nd * nd
+                    && l.omega2.len() == nr
+                    && l.c_d.len() == nd
+                    && l.fp_r.len() == nr
+                    && l.tg_r.len() == nr
+                    && l.lam0_r.len() == nr
+                    && !l.press_t.is_empty()
+                    && !l.pad_t.is_empty()
             });
         if ok {
             Ok(())
@@ -315,6 +364,49 @@ pub struct Shell {
     act_new: Vec<bool>,
     f_uni: Vec<f64>,
     dq_uni: Vec<f64>,
+    // the lip at run time: its press now, the tube steps run, the re-factorings, and the
+    // massless modes' share of `ykp_t` (made at the first one)
+    press: f64,
+    i_run: usize,
+    refactors: u64,
+    ykp_q: Vec<f64>,
+}
+
+/// The inverse of an n x n matrix (row-major), Gauss-Jordan with partial pivoting.
+fn invert(a: &mut [f64], n: usize) -> Vec<f64> {
+    let mut inv = vec![0.0; n * n];
+    for i in 0..n {
+        inv[i * n + i] = 1.0;
+    }
+    for k in 0..n {
+        let mut best = k;
+        for i in k + 1..n {
+            if a[i * n + k].abs() > a[best * n + k].abs() {
+                best = i;
+            }
+        }
+        if best != k {
+            for j in 0..n {
+                a.swap(k * n + j, best * n + j);
+                inv.swap(k * n + j, best * n + j);
+            }
+        }
+        let d = 1.0 / a[k * n + k];
+        for j in 0..n {
+            a[k * n + j] *= d;
+            inv[k * n + j] *= d;
+        }
+        for i in 0..n {
+            let f = a[i * n + k];
+            if i != k && f != 0.0 {
+                for j in 0..n {
+                    a[i * n + j] -= f * a[k * n + j];
+                    inv[i * n + j] -= f * inv[k * n + j];
+                }
+            }
+        }
+    }
+    inv
 }
 
 impl Shell {
@@ -436,8 +528,155 @@ impl Shell {
             act_new: vec![false; nc],
             f_uni: vec![0.0; nr],
             dq_uni: vec![0.0; nr],
+            press: 0.0,
+            i_run: 0,
+            refactors: 0,
+            ykp_q: Vec::new(),
             m,
         })
+    }
+
+    /// The lip at run time after a run: its press (m), the pad's front edge (mm), how many
+    /// times the step was re-factored.
+    pub fn live_out(&self) -> (f64, f64, u64) {
+        let a = self.m.live.as_ref().map_or(0.0, |l| l.pad_a);
+        (self.press, a, self.refactors)
+    }
+
+    /// The step's matrices with the pad's front edge at `a` mm (`LiveReed._refactor`): the
+    /// pad's damping and mass on the stepped modes from the places' table, the stepped
+    /// block's inverse, then everything `new` derives from them. The massless modes' rows
+    /// don't change.
+    fn refactor(&mut self, a: f64) {
+        let Some(mut l) = self.m.live.take() else {
+            return;
+        };
+        let (nr, nc, nt, nd, ny) = (self.m.nr, self.m.nc, self.m.nt, self.nd, self.ny);
+        let w = 3 * nd;
+        let h = self.m.h;
+        let dyn_idx = self.m.dyn_idx.clone();
+        // the pad's form at this place
+        let b = a + l.pad_len;
+        let mut gram = vec![0.0; nd * nd];
+        for (j, &x) in l.pad_x.iter().enumerate() {
+            let win = if l.taper <= 0.0 {
+                if x >= a && x <= b { 1.0 } else { 0.0 }
+            } else {
+                ((x - a) / l.taper + 0.5).clamp(0.0, 1.0)
+                    * ((b - x) / l.taper + 0.5).clamp(0.0, 1.0)
+            };
+            if win != 0.0 {
+                axpy(&mut gram, win, &l.pad_g[j * nd * nd..(j + 1) * nd * nd]);
+            }
+        }
+        let mut m_dd = vec![0.0; nd * nd];
+        let mut c_dd = vec![0.0; nd * nd];
+        let mut k_dd = vec![0.0; nd * nd];
+        for i in 0..nd * nd {
+            m_dd[i] = l.pad_m * gram[i];
+            c_dd[i] = l.pad_c * gram[i];
+        }
+        for d in 0..nd {
+            m_dd[d * nd + d] += 1.0;
+            c_dd[d * nd + d] += l.c_d[d];
+        }
+        for i in 0..nd * nd {
+            k_dd[i] = (2.0 / h) * c_dd[i] + (4.0 / (h * h)) * m_dd[i];
+        }
+        for (d, &r) in dyn_idx.iter().enumerate() {
+            k_dd[d * nd + d] += l.omega2[r];
+        }
+        let kinv = invert(&mut k_dd, nd);
+        // the gains on q, v and the acceleration, the loads, a unit contact force
+        let mut col = vec![0.0; nd];
+        for (d, &r) in dyn_idx.iter().enumerate() {
+            let kr = &kinv[d * nd..(d + 1) * nd];
+            for j in 0..nd {
+                let (mut g1, mut g2, mut g3) = (0.0, 0.0, 0.0);
+                for (i, &kv) in kr.iter().enumerate() {
+                    let (mv, cv) = (m_dd[i * nd + j], c_dd[i * nd + j]);
+                    g1 += kv * ((4.0 / (h * h)) * mv + (2.0 / h) * cv);
+                    g2 += kv * ((4.0 / h) * mv + cv);
+                    g3 += kv * mv;
+                }
+                self.m.gcat[r * w + j] = g1;
+                self.m.gcat[r * w + nd + j] = g2;
+                self.m.gcat[r * w + 2 * nd + j] = g3;
+            }
+            let pick =
+                |v: &[f64]| -> f64 { kr.iter().zip(&dyn_idx).map(|(&kv, &rj)| kv * v[rj]).sum() };
+            self.m.fp_k[r] = pick(&l.fp_r);
+            self.m.tg_k[r] = pick(&l.tg_r);
+            if self.has_lam0 {
+                self.m.lam0_k[r] = pick(&l.lam0_r);
+            }
+            for k in 0..nc {
+                let pc = &self.m.out[(nt + 1 + k) * nr..(nt + 2 + k) * nr];
+                self.m.kp[r * nc + k] = pick(pc);
+            }
+            if let Some(u) = self.m.uni.as_mut() {
+                for (j, &rj) in dyn_idx.iter().enumerate() {
+                    u.kinv[r * nr + rj] = kr[j];
+                }
+            }
+            col[d] = 0.0;
+        }
+        // what `new` derives: the outputs and the stepped modes straight from the state
+        let m = &self.m;
+        for i in 0..ny {
+            let o = &m.out[i * nr..(i + 1) * nr];
+            let row = &mut self.ycat[i * w..(i + 1) * w];
+            row.iter_mut().for_each(|v| *v = 0.0);
+            for &r in &dyn_idx {
+                axpy(row, o[r], &m.gcat[r * w..(r + 1) * w]);
+            }
+            self.y_fp[i] = dot(o, &m.fp_k);
+            self.y_tg[i] = dot(o, &m.tg_k);
+            if self.has_lam0 {
+                self.y_lam0[i] = dot(o, &m.lam0_k);
+            }
+        }
+        for (d, &r) in dyn_idx.iter().enumerate() {
+            self.qcat[d * w..(d + 1) * w].copy_from_slice(&m.gcat[r * w..(r + 1) * w]);
+            self.q_fp[d] = m.fp_k[r];
+            self.q_tg[d] = m.tg_k[r];
+            if self.has_lam0 {
+                self.q_lam0[d] = m.lam0_k[r];
+            }
+        }
+        // by contact: the massless modes' share of the outputs is kept from the first time
+        if self.ykp_q.is_empty() {
+            self.ykp_q = self.ykp_t.clone();
+            for k in 0..nc {
+                for (d, &r) in dyn_idx.iter().enumerate() {
+                    col[d] = self.kp_t[k * nr + r];
+                }
+                for i in 0..ny {
+                    let o = &m.out[i * nr..(i + 1) * nr];
+                    let s: f64 = dyn_idx.iter().zip(&col).map(|(&r, &c)| o[r] * c).sum();
+                    self.ykp_q[k * ny + i] -= s;
+                }
+            }
+        }
+        for k in 0..nc {
+            for (d, &r) in dyn_idx.iter().enumerate() {
+                let v = m.kp[r * nc + k];
+                self.kp_t[k * nr + r] = v;
+                self.kpd_t[k * nd + d] = v;
+                col[d] = v;
+            }
+            for i in 0..ny {
+                let o = &m.out[i * nr..(i + 1) * nr];
+                let s: f64 = dyn_idx.iter().zip(&col).map(|(&r, &c)| o[r] * c).sum();
+                self.ykp_t[k * ny + i] = self.ykp_q[k * ny + i] + s;
+            }
+        }
+        // the contacts' factors were the old matrices'
+        self.lus.clear();
+        self.lu_used.clear();
+        self.refactors += 1;
+        l.pad_a = a;
+        self.m.live = Some(l);
     }
 
     pub fn state(&self) -> ShellState {
@@ -459,6 +698,22 @@ impl Shell {
     /// area m^2, the pumped flow m^3/s), `sub` reed steps with dp held. `last`: the run's last
     /// step (every mode's q is kept for the state).
     pub fn step(&mut self, dp: f64, tongue: f64, last: bool) -> (f64, f64) {
+        // the lip at run time: its press now; the pad's place, every so many steps
+        let mut moved = None;
+        if let Some(l) = &self.m.live {
+            let i = l.i0 + self.i_run;
+            self.press = l.press_t[i.min(l.press_t.len() - 1)];
+            if i.is_multiple_of(l.every) {
+                let a = l.pad_t[i.min(l.pad_t.len() - 1)];
+                if (a - l.pad_a).abs() > l.eps {
+                    moved = Some(a);
+                }
+            }
+        }
+        if let Some(a) = moved {
+            self.refactor(a);
+        }
+        self.i_run += 1;
         let sub = self.m.sub;
         let log_now = self
             .m
@@ -509,15 +764,17 @@ impl Shell {
             }
             self.qn[d] = v;
         }
-        // the lips pushing only: the force less the glued spring's, from the last q
+        // the lips pushing only (at their press now): the force less the glued spring's,
+        // from the last q
         let uni_on = self.m.uni.is_some();
+        let press = self.press;
         if let Some(u) = &self.m.uni {
             self.f_uni.iter_mut().for_each(|v| *v = 0.0);
             for lip in &u.lips {
                 for (gi, ((&c0, &kw), &on)) in lip.c0.iter().zip(&lip.kw).zip(&lip.on).enumerate() {
                     let b = &lip.b[gi * nr..(gi + 1) * nr];
                     let c = c0 + dot(b, &self.q_full);
-                    let f = -0.5 * kw * (c.max(0.0) - on * c);
+                    let f = -0.5 * kw * ((c + press).max(0.0) - on * c);
                     if f != 0.0 {
                         axpy(&mut self.f_uni, f, b);
                     }
@@ -709,7 +966,7 @@ impl Shell {
         let uni = self.m.uni.is_some();
         let (mut f, mut gone, mut total, mut rest) = (0.0, 0.0, 0.0, 0.0);
         for (gi, ((&c0, &kw), &on)) in l.lip.c0.iter().zip(&l.lip.kw).zip(&l.lip.on).enumerate() {
-            let c = c0 + dot(&l.lip.b[gi * nr..(gi + 1) * nr], &self.q_full);
+            let c = c0 + self.press + dot(&l.lip.b[gi * nr..(gi + 1) * nr], &self.q_full);
             total += kw * on;
             rest += kw * on * c0;
             if uni {

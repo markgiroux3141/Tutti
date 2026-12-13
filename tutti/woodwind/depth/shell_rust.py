@@ -24,7 +24,9 @@ A dense reed, as ``arrays`` reads it: ``reed`` (the ShellReed: its reduced array
 ``h`` and ``sub`` (the reed's step and its steps per tube step), ``g1``, ``g2``, ``g3`` (the step's
 gains on q, v and the acceleration), ``fp_k``, ``tg_k``, ``lam0_k``, ``kp``, ``kinv``, ``_dyn``
 (the stepped modes), ``uni`` and ``uni_on`` (the lips pushing only), ``logging``, ``pad_b``,
-``pad_w``, ``pad_area``, ``log`` and ``_n_step``.
+``pad_w``, ``pad_area``, ``log`` and ``_n_step``. With ``live_arrays`` and ``live_state`` it is a
+reed whose lip moves while it plays (``scripts/woodwind/bassoon_lip_live.LiveReed``: the lip's
+press and the pad's place per tube step; ``shell.rs``'s ``Live``).
 """
 
 from __future__ import annotations
@@ -99,6 +101,9 @@ def arrays(t, log_every: int = 0) -> dict:
         d["pad_p2"] = _f(np.einsum("sgi,g,sgj->ij", pb, t.pad_w, pb))
         d["pad_wq"] = _f((t.pad_w @ t.pad_b[0]) / t.pad_area)
         d["c_d"] = _f(r.c[dyn])
+    if hasattr(t, "live_arrays"):  # the lip at run time (bassoon_lip_live.LiveReed)
+        for k, v in t.live_arrays().items():
+            d[k] = float(v) if np.ndim(v) == 0 else _f(v)
     return d
 
 
@@ -136,6 +141,8 @@ def steps(t, dp_pa, tongue=None, log_every: int = 0) -> tuple[np.ndarray, np.nda
     tg = np.zeros(dp.size) if tongue is None else _f(tongue)
     area, swept, state = tutti_engines.shell_reed_run(arrays(t, log_every), dp, tg)
     load_state(t, state)
+    if hasattr(t, "live_state"):
+        t.live_state(state, dp.size)
     return area, swept
 
 
@@ -293,6 +300,8 @@ def simulate(
         area,
     )
     load_state(t, state)
+    if hasattr(t, "live_state"):
+        t.live_state(state, n)
     holes = holes.reshape(n, nh)
     out = {"radiated": _radiate(bore, holes, bell, br), "mouthpiece": mp, "reed": s, "flow": q}
     if probe_x_m is not None:

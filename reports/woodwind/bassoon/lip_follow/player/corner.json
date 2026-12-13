@@ -1,0 +1,785 @@
+[
+ {
+  "name": "corner_F#3_straight_d0",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "F#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": 12.870057843639247,
+    "cents_lo": 12.664133961206412,
+    "cents_hi": 13.061313088266246,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -9.26336967291911,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 0,
+  "elapsed_s": 82.96314160060138,
+  "refactors": 3000
+ },
+ {
+  "name": "corner_F#3_straight_d1",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "F#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": 12.861804773999868,
+    "cents_lo": 12.630575239600219,
+    "cents_hi": 13.036844569282199,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -9.272915908935389,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 1,
+  "elapsed_s": 77.28835350088775,
+  "refactors": 3000
+ },
+ {
+  "name": "corner_F#3_straight_d2",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "F#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": 12.832343291933517,
+    "cents_lo": 12.467262834496342,
+    "cents_hi": 13.425217795475445,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -9.29603537241293,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 2,
+  "elapsed_s": 81.48572879936546,
+  "refactors": 3000
+ },
+ {
+  "name": "corner_F#3_chain_d0",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "F#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": 0.9616005895191346,
+    "cents_lo": 0.48947610150364695,
+    "cents_hi": 1.1877783101738515,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -9.748426694050949,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 0,
+  "elapsed_s": 79.78252589982003,
+  "refactors": 2340
+ },
+ {
+  "name": "corner_F#3_chain_d1",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "F#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": 0.9737926353989856,
+    "cents_lo": 0.5397230198849571,
+    "cents_hi": 1.107639549203367,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -9.747782514716555,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 1,
+  "elapsed_s": 79.34732079971582,
+  "refactors": 2340
+ },
+ {
+  "name": "corner_F#3_chain_d2",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "F#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": 0.9733307762161398,
+    "cents_lo": 0.6043091941997416,
+    "cents_hi": 1.1863589630748586,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -9.743029879637783,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 2,
+  "elapsed_s": 80.99229740072042,
+  "refactors": 2340
+ },
+ {
+  "name": "corner_F#3_tongued_d0",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "F#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": 0.9808458101516779,
+    "cents_lo": 0.7676682083038472,
+    "cents_hi": 1.0974657121664197,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -9.760867599158399,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 0,
+  "elapsed_s": 75.45382549986243,
+  "refactors": 0
+ },
+ {
+  "name": "corner_F#3_tongued_d1",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "F#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": 0.916698986962778,
+    "cents_lo": 0.7230175086010505,
+    "cents_hi": 1.3980991737180037,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -9.760562613487803,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 1,
+  "elapsed_s": 72.59918200038373,
+  "refactors": 0
+ },
+ {
+  "name": "corner_F#3_tongued_d2",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "F#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": 0.9459663976748272,
+    "cents_lo": 0.5874957721621822,
+    "cents_hi": 1.2277878461918224,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -9.75525403004735,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 2,
+  "elapsed_s": 73.1738707004115,
+  "refactors": 0
+ },
+ {
+  "name": "corner_G3_straight_d0",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": null,
+    "cents_lo": null,
+    "cents_hi": null,
+    "in_tune_share": 0.0,
+    "off_share": 1.0,
+    "level_db": null,
+    "speak_s": null
+   }
+  ],
+  "draw": 0,
+  "elapsed_s": 83.01646399963647,
+  "refactors": 3000
+ },
+ {
+  "name": "corner_G3_straight_d1",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": null,
+    "cents_lo": null,
+    "cents_hi": null,
+    "in_tune_share": 0.0,
+    "off_share": 1.0,
+    "level_db": null,
+    "speak_s": null
+   }
+  ],
+  "draw": 1,
+  "elapsed_s": 82.2349654994905,
+  "refactors": 3000
+ },
+ {
+  "name": "corner_G3_straight_d2",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": null,
+    "cents_lo": null,
+    "cents_hi": null,
+    "in_tune_share": 0.0,
+    "off_share": 1.0,
+    "level_db": null,
+    "speak_s": null
+   }
+  ],
+  "draw": 2,
+  "elapsed_s": 85.13878419995308,
+  "refactors": 3000
+ },
+ {
+  "name": "corner_G3_chain_d0",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -7.754037287469951,
+    "cents_lo": -7.976438349241333,
+    "cents_hi": -7.486223936441577,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -7.184804129610583,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 0,
+  "elapsed_s": 80.0854506995529,
+  "refactors": 2021
+ },
+ {
+  "name": "corner_G3_chain_d1",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -7.735535964887696,
+    "cents_lo": -8.078093572985434,
+    "cents_hi": -7.473054821187306,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -7.149892504424681,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 1,
+  "elapsed_s": 79.0010965000838,
+  "refactors": 2021
+ },
+ {
+  "name": "corner_G3_chain_d2",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -7.687789030206722,
+    "cents_lo": -7.884624280751031,
+    "cents_hi": -7.334818645786607,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -7.156419763157659,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 2,
+  "elapsed_s": 69.05103849992156,
+  "refactors": 2021
+ },
+ {
+  "name": "corner_G3_tongued_d0",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -7.688176036196582,
+    "cents_lo": -7.82922639996688,
+    "cents_hi": -7.4628543933122105,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -7.15806997648173,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 0,
+  "elapsed_s": 64.52903589978814,
+  "refactors": 0
+ },
+ {
+  "name": "corner_G3_tongued_d1",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -7.693630077542961,
+    "cents_lo": -7.9262964758725225,
+    "cents_hi": -7.175029349156792,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -7.165290378895716,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 1,
+  "elapsed_s": 65.85762650053948,
+  "refactors": 0
+ },
+ {
+  "name": "corner_G3_tongued_d2",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -7.73811846948406,
+    "cents_lo": -7.88397543481833,
+    "cents_hi": -6.791522016656415,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -7.171825470589727,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 2,
+  "elapsed_s": 64.24673190061003,
+  "refactors": 0
+ },
+ {
+  "name": "corner_G#3_straight_d0",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": null,
+    "cents_lo": null,
+    "cents_hi": null,
+    "in_tune_share": 0.0,
+    "off_share": 1.0,
+    "level_db": null,
+    "speak_s": null
+   }
+  ],
+  "draw": 0,
+  "elapsed_s": 67.08194210007787,
+  "refactors": 3000
+ },
+ {
+  "name": "corner_G#3_straight_d1",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": null,
+    "cents_lo": null,
+    "cents_hi": null,
+    "in_tune_share": 0.0,
+    "off_share": 1.0,
+    "level_db": null,
+    "speak_s": null
+   }
+  ],
+  "draw": 1,
+  "elapsed_s": 67.96145540010184,
+  "refactors": 3000
+ },
+ {
+  "name": "corner_G#3_straight_d2",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": null,
+    "cents_lo": null,
+    "cents_hi": null,
+    "in_tune_share": 0.0,
+    "off_share": 1.0,
+    "level_db": null,
+    "speak_s": null
+   }
+  ],
+  "draw": 2,
+  "elapsed_s": 67.30984420049936,
+  "refactors": 3000
+ },
+ {
+  "name": "corner_G#3_chain_d0",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -2.805125458051274,
+    "cents_lo": -3.000020797770365,
+    "cents_hi": -2.6803357716854017,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -6.4931830423412205,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 0,
+  "elapsed_s": 66.49749969970435,
+  "refactors": 2310
+ },
+ {
+  "name": "corner_G#3_chain_d1",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -2.795509317918426,
+    "cents_lo": -3.0492244927098673,
+    "cents_hi": -2.641704087012264,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -6.523317058360938,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 1,
+  "elapsed_s": 66.10958519950509,
+  "refactors": 2310
+ },
+ {
+  "name": "corner_G#3_chain_d2",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -2.836901943015161,
+    "cents_lo": -2.9856279640973384,
+    "cents_hi": -2.0929934899058074,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -6.501590994835054,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 2,
+  "elapsed_s": 64.74220499955118,
+  "refactors": 2310
+ },
+ {
+  "name": "corner_G#3_tongued_d0",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -2.8166807506304723,
+    "cents_lo": -2.9288559027007492,
+    "cents_hi": -2.483753815480514,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -6.5257649336319075,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 0,
+  "elapsed_s": 62.44402279984206,
+  "refactors": 0
+ },
+ {
+  "name": "corner_G#3_tongued_d1",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -2.8042990154546383,
+    "cents_lo": -3.054771521484619,
+    "cents_hi": -2.5223218707340607,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -6.523335423963885,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 1,
+  "elapsed_s": 61.32851149979979,
+  "refactors": 0
+ },
+ {
+  "name": "corner_G#3_tongued_d2",
+  "tube": "lip-u1",
+  "dur_s": 2.8,
+  "fingers": [
+   [
+    "G#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#3",
+    "t0": 2.0,
+    "t1": 2.8,
+    "frames": 26,
+    "cents_median": -2.8020394190978513,
+    "cents_lo": -2.9915078933402715,
+    "cents_hi": -2.6337192212049225,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -6.5155856595999655,
+    "speak_s": 0.0
+   }
+  ],
+  "draw": 2,
+  "elapsed_s": 61.37337770033628,
+  "refactors": 0
+ }
+]

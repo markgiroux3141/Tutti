@@ -62,11 +62,16 @@ notes (B-204). In the model, one run each, unheard. **Why the 15 earlier passes 
     onset conditions (seconds; [OPEN.md](OPEN.md) A3).
   - L-B, the lip as a tissue impedance on the oboe. Its prior: damping, 2-3 dB.
   - A lip resonance that rises with tightness, as Grothe measured.
+  - **Done 2026-12-11 / 12 (B-221 to B-223):** the pad's place as a dial on all 28 notes with draws
+    (B-221: the loud end a median +5.4 dB in tune with an ff's bands, the range 9.5 -> 15.8 dB; the
+    in-tune points' steady share 96 % at 3 mm to 79-89 % further back); the lip's height and the pad's
+    place as run-time inputs of one reed build (B-222, in Python and Rust); swells, slurs and phrases
+    on it (B-223). Still untried: the static lip moved with the pad (the place past 7.5 mm), the pad
+    fixed to the lip instead of the ground, a bassoonist's lip values, the oboe.
   - **Done 2026-12-11 (B-216 to B-220), three draws a point:** the damped lip's map over lip force and
     breath on all 28 notes (B-218: an in-tune line on every note, a median 10.4 dB of it); the pad's place
-    as the loud end's dial (B-219, a pilot on the low half: louder, brighter, in tune, less steady). Still
-    untried: the place as a continuous dial on every note, the static lip moved with the pad, phrases and
-    slurs, a bassoonist's lip values, the oboe.
+    as the loud end's dial (B-219, a pilot on the low half: louder, brighter, in tune, less steady). The
+    dial on every note and the phrases and slurs followed (the line above).
   - **Done 2026-12-11 (B-205 to B-214):** the damped lip over B♭1-C#4 (every note a whole note), a loud note
     with an ff's mids (D3; C3 and G2 within 2-3 dB on one band), the pp in tune on a refitted tube. Still
     untried from the line below: the static lip moved with the pad, seeds, phrases and slurs, a bassoonist's
@@ -243,6 +248,35 @@ Three to five guises over both reeds.
   2-5 dB louder and as bright as an ff, and 8 of 14 low notes gain a louder in-tune note (the low half's
   median 10.0 -> 13.9 dB); the further back the less steady (the octave competes). This is the oboe's lip
   law's counterpart: there the opening pinched at constant breath, here force, breath and place together.
+- **The place as a dial, and the embouchure moving inside a note (2026-12-11 / 12, B-221 to B-223; unheard):**
+  with the pad's front edge at 3 to 7.5 mm on every note (three draws a point) the loud end is a median
+  5.4 dB louder in tune, 28 of 28, and its bands are an ff's (ours minus TinySOL's ff at 1-1.4 / 1.4-2 /
+  2-4 / 4-8 kHz: -6.3 / -4.4 / -8.2 / -6.5 -> -1.5 / +2.4 / +3.9 / +3.2 dB); **the range soft to loud is a
+  median 15.8 dB (8.3-21.2; TinySOL 17.3)**. Each step back is ~6-11 c sharper at the same lip and breath,
+  which lets a looser lip and stronger breath play in tune (the loud ends: a median 0.40 of the pp force,
+  6.1 kPa, 16 of 28 at 7.5 mm, the grid's end). Steadiness costs 7-17 points of the in-tune share.
+  **A straight line in (lip force, breath) is not playable** (9 soft ends under threshold): the path is
+  through the map's own points. On it a swell inside one note holds the note, returns the way it went (up
+  against down 1 c) and ranges a median 10.0 dB; with the place moved inside the note 15.7 dB. A breath
+  correction from the pitch heard (a player's ear) brings C3 up within a few cents; the low notes' lever
+  is the lip, untried. **At the loose far end the state is path-dependent on G3, G#3 (F#3 at one place):**
+  slid there the note is 30-90 c flat and softer than the note tongued there, which the map's tongued
+  points cannot see. Slurred phrases land every note on its pitch.
+- **A player on the practised paths, and its fluctuations (2026-12-12, B-225 to B-237; unheard):** the
+  loud end's corner was the straight line's (along a chain of the middle places' in-tune points G3 and
+  G#3 land in 3 of 3 draws, B-227); a swell is the same in every draw once started (B-226). **The
+  practised path per note** (a table over the dynamic; the pitch corrected on the breath from C3 up and
+  **on the pad's place below, the low notes' lever inside a note**): 26 of 28 notes within 15 c at every
+  dynamic, a median 15.5 dB (B-228). G3 holds two branches at the middle places (36-46 c sharp on the way
+  down). **The budget by ramps** (B-232): from C3 up 96 / 49 / 26 c per kPa and 96 / 75 / 63 c per N at
+  soft / medium / loud, a third of the way to losing the note 3.8-5.4 % of the breath or 0.09-0.14 N;
+  below C3 13-31 c per unit and three times the room; the pitch more sensitive than the level by 2-4 x
+  the players' ratio. **The dials at 4 Hz** (B-233): from C3 up static; below C3 the pitch answers 1.4-1.9
+  x more (per note 0.4-5.9 x: B-235); the level lags and is gone at 14 Hz; more breath is sharper and
+  louder, a tighter lip sharper and softer. **The lip carries the vibrato** in the model (the breath
+  gives a third of the players' level swing, the place has no room). **Along the path the level moves
+  and the pitch does not** (the dynamic's wander, B-236). With draws no note is lost to the vibrato or
+  the random part where the plain note holds (82 of 84 cells, B-235).
 - **A blind spot found 2026-12-11 (B-202):** every ff in the top's hunt (B-186 to B-194) was played at Grothe's
   artificial-mouth lip forces, 0.17-0.58 N on C2 / E2. Compare tops only at like embouchures and levels.
 - **Repeats:** the lip place came a sixth time in B-203, as the place of the lip's *damping* (the static lip not
@@ -342,7 +376,10 @@ Three to five guises over both reeds.
     are the quarter-wave branches whose notch the fit moved up into 4-8 kHz.) The reed-seat lump is zero
     on the deep reed with the pad (the channel and the blades' pumping exceed it): not a lever.
   - **B-217 ✔ `lip-t2`**: refitted with those chimneys held, 17 of 20 in tune with the top kept.
-  - **B-220 ✔ the bell's length** (`lip-u1`, -30 mm): A#1 in tune, nothing else moved.
+  - **B-220 ✔ the bell's length** (`lip-u1`, -30 mm): A#1 in tune, no other note's pitch moved.
+  - **B-224 ✔ the bell is not tone-neutral** (2026-12-12): at the same embouchures `lip-u1` has 1.4-2 kHz
+    over `lip-t2` on 25 of 28 notes, a median +4.3 dB (the other bands' medians within 1 dB, single notes
+    +-9 dB); one listener, not sound power. The bell's length and flare are an untried dial on the mids.
 - **Left untried:**
   - **Localized nonlinear losses at the bell** (vortex shedding, p = rho C_nl v|v|; B-149, OPEN A9), and A9's
     onset question at the holes (the shallow branch at pp). The holes' loss at ff is done (B-159).
@@ -367,6 +404,7 @@ Three to five guises over both reeds.
 | oboe searches | O-072 / O-073 settle; O-139 the 981-run census ✘ (no reed-side lever moves E4-A5's h1 while holding the register); O-155 = X-201 the listening player at the nearly-shut point ✘ |
 | behavioural | O-122 the B0 spec; O-125 smooth rules ✋; O-126 the PLL reed; **O-127 K. 314 on the behavioural reed ✋ ("incredibly fake and synthesized")** |
 | bassoon practising player | B-128 run 1 (2 / 8 sessions; D3 -16.8, G2 -17.3 dB re ff; passed on > 1 kHz only); B-129 the replay; B-130 run 2 and the ear's faults (6.7 Hz peak-bin f0 -> `comb_f0`); B-131 the ff refs re-measured; B-136 run 3 ✘; **B-137 run 4: 0 / 34**; B-138 run 5 stopped; B-144 the upper notes (running; 0 / 2 so far); B-146 the offline player (never run) |
+| bassoon phrase player (the live reed) | B-228 the practised paths ★ (design: optimized); B-229 real bassoonists' vibrato and unsteadiness measured (`bassoon_wobble.py`); **B-230 twelve invented phrases x 3 draws: 104 notes, one off (D2)**; B-231 Bach10's chorale part, 36 of 36; B-234 the vibrato's and the random part's rules; **B-235 robustness with draws (82 of 84 cells; the low notes' vibrato practised by ear)**; B-236 the dynamic's wander (the user's idea); B-237 the listening set (awaiting the ear) |
 | reed walk | B-141 smoke; B-142 walk1 (gen 1 only, biased: no ff ladder); B-145 walk2 ✘ (stopped at gen 4, plateau 28.2 vs today's 32.6; the check it gave: D3's ff fizz +11..+21 dB at 1.4-2 kHz over 13 reeds, C2 / G3 near the players: the fizz is note-specific, not the reed's build; **qualified by B-153:** partly the abeam listener's place, and in sound power the fizz is on every note) |
 
 - **The main session's own assessment:** runs 3-4 and the reed walk are searches, not hypothesis tests, a sign
@@ -375,7 +413,7 @@ Three to five guises over both reeds.
 - **Generosities to remember:**
   - "0 / 34" is two seeds per note, reused across runs 3-4.
   - Run 1's D3 damping (2 N s/m) lies below Gazengel's human range (5.8-29), and G2's sits at its top (29).
-- **No ear verdict exists on any bassoon search result.**
+- **No ear verdict exists on any bassoon search result** (nor on the phrase player's: B-237).
 
 ## 13. Tuning and design
 
@@ -389,7 +427,8 @@ Three to five guises over both reeds.
   12 of 20; `lip-s2` (the measured holes freed) 17 of 20 but dark at 4-8 kHz; **`lip-t2`** (the measured
   chimneys held, `--hold-chimneys measured`) 17 of 20 with the top; **`lip-u1`** (+ the bell 30 mm shorter,
   tier `bell`) A#1 too: on it 28 of 28 notes have an in-tune line over the dynamics (B-218). All design:
-  optimized, check scripts only, unheard. Stuck: A2's peak 24 c short (in tune only on firm lips).
+  optimized, check scripts only, unheard. Stuck: A2's peak 24 c short (in tune only on firm lips). The
+  shorter bell also lifts 1.4-2 kHz a median 4 dB (B-224).
 - **A tuning thread that touches the reed:** B1's stuck fingerings (A2, D3, D#3, F3) reappear as problem notes on
   every reed. Their second peak is 40-90 c flatter than Petersen's from A#2 up, which is blamed for the wall's
   octaves.

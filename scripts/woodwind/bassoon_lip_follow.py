@@ -47,6 +47,8 @@ B-215; ``--engine python`` is the reference, ~15 x slower). A tongued start ampl
 so a point with two states lands in either: ``steady`` draws a point several times.
     uv run python scripts/woodwind/bassoon_lip_follow.py show [--out NAME]
 
+``live`` in a name plays the point on one reference reed build with its lip pressed to the
+force (bassoon_lip_live.py, the lip at run time), in place of the build at that force.
 ``F<n>`` in a name sets the lip's force (N) in place of the note's table value, ``Fx<k>`` sets it
 to k x the note's pp force (Grothe's paired, to 0.01 N) (``onset`` only: the old embouchures don't
 fit a damped lip; LEDGER B-198). A silent or near-threshold run takes ~3 x a sounding one, so pick
@@ -107,7 +109,7 @@ F_LIN = np.array([100, 200, 300, 500, 700, 1000, 1400, 2000, 3000, 4000, 6000, 8
 def parse(name: str) -> dict:
     """A variant's name -> its parts (see the module's doc)."""
     spec = {"c": 0.0, "m": 0.0, "uni": False, "pad": PAD_MM, "sides": (1, -1), "seal": False,
-            "log": False, "force": None, "force_x": None}  # fmt: skip
+            "log": False, "force": None, "force_x": None, "live": False}  # fmt: skip
     for tok in name.split("_"):
         if tok in ("bare", ""):
             continue
@@ -121,6 +123,8 @@ def parse(name: str) -> dict:
             spec["seal"] = True
         elif tok == "log":
             spec["log"] = True
+        elif tok == "live":  # the reference build with its lip pressed to the force
+            spec["live"] = True  # (bassoon_lip_live.py: the lip at run time)
         elif tok.startswith("pad"):
             a, b = tok[3:].split("-")
             spec["pad"] = (float(a), float(b))
@@ -602,7 +606,16 @@ def onset_one(args: tuple) -> dict:
     held = {}
 
     def build(*a, **k):
-        held["t"] = TissueReed(orig(*a, **k), spec | {"log": True})
+        if spec["live"]:
+            import bassoon_lip_live as ll
+
+            sp.build = orig  # the reference's own build
+            try:
+                held["t"] = ll.for_force(a[0], spec)
+            finally:
+                sp.build = build
+        else:
+            held["t"] = TissueReed(orig(*a, **k), spec | {"log": True})
         return held["t"]
 
     sp.build = build
@@ -635,7 +648,7 @@ def onset_one(args: tuple) -> dict:
     row["engine"] = ENGINE
     if "t" in held and "error" not in row:
         row["lip"] = held["t"].stats(FS_SIM, b3.BODY_S)
-        row["lip_n"] = held["t"].stats_rest_n()
+        row["lip_n"] = force if spec["live"] else held["t"].stats_rest_n()
     return row
 
 

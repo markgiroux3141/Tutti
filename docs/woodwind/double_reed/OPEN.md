@@ -415,6 +415,105 @@ Open now, in the order that decides most:
    run-time input (each force is a 12.5 s reed build; no crescendo inside a note, no slur).
 7. Items 4-5 and 7 of the first list stand (2-8 kHz at pp is nearer on the loosened tube; the lip's values).
 
+**After the fourth session (2026-12-11 / 12, B-221 to B-224; the user: "commit and go ahead with 1 and 2").**
+Answered, in the model, unheard, no default changed:
+
+- *Item 2 above (the loud end as a three-dial line).* The place at six values (3 to 7.5 mm) on all 28
+  notes, three draws a point (B-221): the loud end a median 5.4 dB louder in tune on 28 of 28, its bands
+  an ff's (medians within +-4 dB of TinySOL's ff at 1-8 kHz; note to note it scatters), **the range soft to
+  loud a median 15.8 dB (8.3-21.2; TinySOL 17.3)**, 9 notes at 17.3 or more. Of the pilot's lost
+  steadiness about a third is the place itself (the in-tune points' steady share 96 % at 3 mm, 79-89 %
+  further back); the rest was out-of-tune points at its grid's edge. The damping with the place was not
+  swept.
+- *Item 3 (the lip at run time).* One reed build with the lip's height and the pad's place as inputs
+  plays the other builds' notes (B-222: 82 of 84 points the same whole note, a median 0.3 c and 0.03 dB
+  apart; approximate under 2.5 N), in Python and Rust. On it (B-223): a swell inside one note holds the
+  note and comes back the way it went (a median 10.0 dB on the standard pad, 15.7 dB with the place
+  moved inside the note; within 15 c throughout on 26 and 24 of 28), a breath correction from the pitch
+  heard brings C3 up within a few cents, and four slurred phrases land every note on its pitch.
+- *A side finding (B-224).* The shorter bell of `lip-u1` lifts 1.4-2 kHz a median 4 dB (25 of 28 notes).
+
+Open now, in the order that decides most:
+
+1. **The ear** on `reports/woodwind/bassoon/lip_follow/live/listen/` (62 clips: per note a swell on the
+   standard pad and one with the place moved to the loud end, four slurred phrases). Is the swell a
+   bassoon's crescendo; is the dial's loud end the ff; do the slurs sound joined. `listen/`,
+   `listen_range/` and `listen_line/` are unheard too.
+2. **The loud end is path-dependent on G3 and G#3 (F#3 at one place)** (B-223): slid there inside a note
+   the reed sits 30-90 c flat and softer than the note tongued there. Untried: the dial's path through the
+   middle places' in-tune points instead of a straight move; draws on the slide; whether a player's ear on
+   the lip pulls it over. More generally **every gesture is one draw**, and the far places' tongued points
+   are unsteady on 11-21 % of in-tune points (the octave in some draws on 4-12 %; B-221): a player's
+   choice of a steadier point per note is not made yet.
+3. **The dial's end is not reached**: 16 of 28 loud ends sit at 7.5 mm, the last place tried, where the
+   pad is under the static lip's own patch. Past it the static lip has to move with the pad (a reed build
+   per place). B1 (8.3 dB), D2 (9.2) and B2 (9.9) stay short.
+4. **The low notes' pitch inside a swell** (A#1-B2: +-10-20 c along the path) has no trim yet: the breath
+   barely moves their pitch (5-26 c/kPa), the lip does (B-218). And the soft ends from C3 up (5-15 c left
+   after the breath's trim).
+5. **The live reed's limits** (B-222): approximate under 2.5 N (bands to 1.5 dB; F#3's loose loud end a
+   different state): a second reference build there. Its cost (a live note 4.4 x a built one: the lip's
+   387 points each reed step). Its pad is fixed to the ground, not to the lip. The pad is still in a
+   wrapper script, not in `main_bassoon`.
+6. **The bell as a tone dial** (B-224): one listener's bands; the same in sound power, and the bell's
+   length and flare against the mids.
+7. Standing from before: D4 up, notes longer than 2.5 s, faster gestures (an accent, a tongued repeat),
+   the damping per dynamic (B-212), reed scraping, a bassoonist's lip values, 2-8 kHz at pp.
+
+**After the fifth session (2026-12-12, B-225 to B-237; the phrase-player handoff's steps 0-2).** Answered,
+in the model, unheard, no default changed:
+
+- *Item 2 above (the path-dependent loud end, every gesture one draw).* The corner is the straight line's:
+  along a chain of the middle places' in-tune points F#3, G3 and G#3 land on the note in 3 of 3 draws
+  (B-227). A swell is the same in every draw once started; the draw decides only the tongued start
+  (B-226).
+- *Item 4 (the low notes' pitch inside a swell).* The pad's place is their lever (B-228): the practised
+  path per note (a table over the dynamic, three draws) is within 15 c at every dynamic on 26 of 28 notes,
+  a median 15.5 dB.
+- *Item 5 (the live reed's cost).* No exact fold: the lip's points are a full-rank load (B-225).
+- *The phrase player* (B-230, B-231): 104 notes of twelve invented phrases, three draws: one note off
+  (D2), no note's median past 15 c; Bach10's chorale part as written, 36 of 36 notes on pitch tongued,
+  slurred and with the random part.
+- *Vibrato and the random part* (B-229, B-232 to B-236): real bassoonists' vibrato measured (4.1 Hz, 8 c
+  peak to trough, from 0.6 s, mostly pitch) and straight notes' unsteadiness per band; the budget per note
+  and dynamic measured by ramps (from C3 up a third of the way to losing the note is 3-5 % of the breath
+  or 0.1 N of lip); the lip carries the vibrato; the random part on the breath, the lip and the dynamic's
+  own wander matches the players' pitch and slow level unsteadiness; **with draws no note is lost to a
+  fluctuation where its plain control holds (82 of 84 cells)**.
+
+Open now, in the order that decides most:
+
+1. **The ear** on `reports/woodwind/bassoon/lip_follow/player/listen/` (B-237: swells and phrases plain /
+   with the vibrato / with the random part / with the dynamic's wander too; the chorale four ways; a
+   scale at three balances). Is the vibrato a bassoonist's (it is on the lip here: B-233); does the
+   random part sound alive or unsteady; is the wander wanted; `BALANCE`. `live/listen/` and the older
+   sets are unheard too.
+2. **The attacks, to a human player's and no further** (the user, 2026-12-12:
+   [BASSOON_ATTACK_HANDOFF.md](../BASSOON_ATTACK_HANDOFF.md)). Low notes take 0.2-0.45 s to speak and start
+   clean only on patches of their range (A#1, B1 nowhere); a start is a draw (A#2 loud: the octave in 4 of
+   4 takes without the random part); the placed attack is a workaround on the sustained path. Untried:
+   the real attacks measured, the breath built behind the tongue, an attack embouchure of its own, breath
+   noise in the flow, the tongue as a contact; staccato, repeats faster than 0.3 s, accents.
+3. **Notes that do not behave on the practised path**: G3 (two branches in the middle places: 36-46 c
+   sharp on the way down, a loud start above 0.45 lands on the other branch, up to +28 c while crossed),
+   D2 (5.9 dB of range, at a regime's edge at medium), D#2 medium (beats by itself, 10 c at 3.5 Hz),
+   the low notes' soft ends 5-13 c sharp (the pad at its nearest place), D3's and C3's loud notes
+   breaking with 0.8-1.1 kPa more breath.
+4. **The low notes' answer at 4 Hz is the note's own** (0.4 to 5.9 x the register's, B-235): practised by
+   ear per note and dynamic now; why (a slow mode of the reed and the pad?) is not understood, and between
+   the three practised dynamics it is interpolated.
+5. **What the fluctuations lack**: the level's fast shimmer (no dial gives it: breath noise), the vibrato
+   band's level 1.5 x the players' (the slow noise's skirt), the slow level answering a walk along the
+   path with half the static slope (B-236); the vibrato's level swing 0.43 dB of the players' 0.71; its
+   rise and rate spread provisional; its mechanism in a player unread (Pool 2004). Three draws a cell,
+   one draw a ramp.
+6. **The player is a script** (`bassoon_lip_player.py`), per-note tables and practised answers, design:
+   optimized; not in `main_bassoon`. Its cost stands (a live note ~30 s per 1.5 s on one core). The
+   phrasing has no rules (the chorale has no dynamics or slurs); a part that lives below C3 is untried.
+7. Standing from before: the dial's end past 7.5 mm, the live reed under 2.5 N, the pad fixed to the
+   ground, the bell as a tone dial, D4 up, the damping per dynamic, reed scraping, a bassoonist's lip
+   values, 2-8 kHz at pp.
+
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 
 From [DOUBLE_REED_RECORD_HANDOFF.md](../DOUBLE_REED_RECORD_HANDOFF.md):

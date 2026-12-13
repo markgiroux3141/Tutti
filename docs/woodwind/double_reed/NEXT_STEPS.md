@@ -13,7 +13,77 @@ was numerical (B-169), fixed by the reed's substeps**; on the fixed reed the tun
 close (B-170). Every deep-reed result before B-169 carries the crackle; the pp re-checked on the substepped reed is
 unchanged (B-171: pp re ff -6.5 dB, the onset inverse), so the pp's open items stand as written.
 
+## 2026-12-12 (later), after the phrase player, the vibrato and the random part (B-225 to B-237): the ear, then the attacks
+
+The phrase-player handoff's steps 0-2 are done; the state is in [OPEN](OPEN.md) A12 ("After the fifth
+session") and
+[reports/woodwind/bassoon/lip_follow/README.md](../../../reports/woodwind/bassoon/lip_follow/README.md)
+("The fifth session"). In one line: **a player on the live reed reads a practised path per note and
+plays tongued and slurred phrases with dynamics in tune over draws (104 notes: one off; a Bach chorale's
+part 36 of 36), with a vibrato measured from real bassoonists and a random part sized per note from a
+measured budget, and no note is lost to either where the plain note holds. In the model, unheard, no
+default changed.**
+
+**The user (2026-12-12): the attacks next, in another session, aimed at human performance and not past it:
+[BASSOON_ATTACK_HANDOFF.md](../BASSOON_ATTACK_HANDOFF.md) (a paste-ready prompt).**
+
+A recommendation (the user picks):
+
+1. **The ear on `lip_follow/player/listen/`** (README.txt lists each file with its numbers and screen):
+   five swells and four phrases plain / `_vib` / `_vibrand` / `_vibrandlevel`, the chorale four ways,
+   the scale at three balances. The questions: is the vibrato a bassoonist's, is the random part alive
+   or unsteady, is the dynamic's wander wanted, which balance, do tongued notes and slurs sound played.
+2. **The attacks** (the user's order; the handoff): real attacks measured first, then the breath behind
+   the tongue, an attack embouchure per note, the tongue's timing; breath noise in the flow only if
+   needed. About a session; a 0.8 s start is cheap (504 in ~20 minutes).
+3. **G3 and D2** (OPEN item 3): a path for G3 that avoids its two-branch zone or a trim per direction;
+   D2's range (the tube: its firm-lip points are sharp, B-218).
+4. **The low register's 4 Hz answer** (OPEN item 4): pulse every low note (the six pulse notes stood for
+   two registers), and look for the slow mode.
+5. **Into `main_bassoon`**, once the ear has passed the listening set and the attacks: the pad in the
+   reed itself, the player beside `bassoon_perform`, the cost (B-225's approximate schemes).
+6. Standing: past 7.5 mm, D4 up, the bell as a tone dial.
+
+## 2026-12-12, after the place's dial and the lip at run time (B-221 to B-224): the ear, then a phrase player
+
+**Items 2 to 4 below were run on 2026-12-12 (B-225 to B-237): see the section above.**
+
+The user's "commit and go ahead with 1 and 2" (items 2 and 3 of the section below) is done; the state is
+in [OPEN](OPEN.md) A12 ("After the fourth session") and
+[reports/woodwind/bassoon/lip_follow/README.md](../../../reports/woodwind/bassoon/lip_follow/README.md)
+("The fourth session"). In one line: **with the lip's place as a dial every note's range soft to loud is
+a median 15.8 dB of TinySOL's 17.3 and the loud end has an ff's bands; with the lip's height and the
+pad's place as run-time inputs of one reed build, a crescendo, a slur and a phrase play inside one run,
+in tune within 15 c on 24-26 of 28 notes. In the model, unheard, no default changed.**
+
+**The user (2026-12-12) asked for a handoff of this recommendation and added vibrato and a player's random
+fluctuations, sized to the instrument's sensitivity:
+[BASSOON_PHRASE_PLAYER_HANDOFF.md](../BASSOON_PHRASE_PLAYER_HANDOFF.md) (steps 0-2, a paste-ready prompt).**
+
+A recommendation (the user picks):
+
+1. **The ear on `lip_follow/live/listen/`** (README.txt lists each clip with its numbers and screen):
+   per note `swell_<note>` (the lip's force and breath, the standard pad) and `swell_<note>_dial` (the
+   place moved to the loud end inside the note), and four slurred phrases. The questions: is the swell a
+   bassoon's crescendo and does the dial's loud end sound like the ff; do the slurs join; which notes
+   sound wrong (G3 and G#3's dial swells go 32-38 c flat at the top: expected).
+2. **A phrase player on the live reed**: the per-note paths stored as a table, the player's ear as a
+   loop on the pitch heard (the breath from C3 up, the lip below: B-218's levers), tongued and slurred
+   notes with a dynamic per note, then a short piece of real bassoon writing. This is the gate to
+   `main_bassoon`; it needs draws (every gesture so far is one) and the path-dependent corner fixed
+   (item 3). About a session; the swells' rate is 230-250 s for 7 s of sound at 14 jobs.
+3. **The loud end's corner** (B-223): the dial's path through the middle places' in-tune points instead
+   of a straight move, with draws, on G3, G#3, F#3; and a steadier loud point per note where the far
+   place's tongued draws mix (B-221). Small: the map's rows exist, a few hundred live takes.
+4. **The live reed's cost and loose end** (B-222): fold the lip's 387 points into the basis (the 4.4 x),
+   a second reference build under 2.5 N. An afternoon of engine work, Python then Rust, with the tests.
+5. **Past 7.5 mm**: the static lip moved with the pad (a reed build per place), for the 16 notes whose
+   loud end sits at the grid's end and the three short notes (B1, D2, B2). ~1,500 runs with builds.
+6. **D4 up**, and the bell as a tone dial (B-224), when the above settle.
+
 ## 2026-12-11, after the map (B-216 to B-220): the loud end, then the lip at run time
+
+**Items 2 and 3 below were run on 2026-12-11 / 12 (B-221 to B-224): see the section above.**
 
 The user's "go ahead with 2 and 3" of the list below is done; the state is in [OPEN](OPEN.md) A12 ("After
 the third session") and

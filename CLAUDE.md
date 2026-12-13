@@ -274,9 +274,44 @@ built there and imported; the instruments are maintained only here.
   ~46 c per 0.1 / ~48 c per kPa). The soft end is a pp; the loud end is 7 dB short and 4-8 dB dark of an ff.
   The lip's place is the third dial (a pilot on A#1-B2): the pad 1.5-3 mm further back is louder, in tune and
   as bright as an ff on 8 of 14 notes, but less steady. The describer's "in-between" is not a bassoon fault
-  (TinySOL's h1 is 14-23 dB under h2 on F#3-A3). Listening: lip_follow/listen_line/ awaits the ear. Next
-  (NEXT_STEPS "after the map"): the ear, the place as a dial on every note, the lip at run time; short lines
-  on B1, D2, G3, G#3, A2.
+  (TinySOL's h1 is 14-23 dB under h2 on F#3-A3). Listening: lip_follow/listen_line/ awaits the ear.
+  **The place's dial and the lip at run time (2026-12-11/12, B-221 to B-224, the user: "commit and go ahead
+  with 1 and 2"; the README's "The fourth session"; unheard, nothing a default):** the pad's place at 3 to
+  7.5 mm on every note, three draws a point (`bassoon_lip_map.py place`): the loud end a median 5.4 dB
+  louder in tune with an ff's bands, the range soft to loud a median 9.5 -> 15.8 dB (8.3-21.2; TinySOL
+  17.3), 16 of 28 loud ends at 7.5 mm (the grid's end), the in-tune points' steady share 96 % at 3 mm to
+  79-89 % further back. One reed build with the lip's height and the pad's place as inputs per step
+  (`scripts/woodwind/bassoon_lip_live.py` `LiveReed`, `shell.rs` `Live`, tests in `test_shell_rust.py`)
+  plays the other builds' notes (82 of 84 points, a median 0.3 c apart; approximate under 2.5 N; a live
+  note costs 4.4 x a built one). On it a swell inside one note holds the note and returns the way it went
+  (a median 10.0 dB; 15.7 dB with the place moved inside the note; a straight line in lip force and breath
+  is not playable, the path goes through the map's own points), a breath correction from the pitch heard
+  brings C3 up within a few cents, and four slurred phrases land every note on its pitch. G3's and G#3's
+  loud end is path-dependent (30-90 c flat when slid there). The shorter bell lifts 1.4-2 kHz a median
+  4 dB (B-224). Listening: lip_follow/live/listen/ awaits the ear. Next (the user, 2026-12-12:
+  docs/woodwind/BASSOON_PHRASE_PLAYER_HANDOFF.md): the ear, a phrase player on the live reed (its cost and the
+  loud end's corner first), then vibrato and a player's random fluctuations sized per note from the map's
+  slopes (the instrument is sensitive: from C3 up a 2 % breath waver is 4-9 c).
+  **The phrase player, the vibrato and the random part (2026-12-12, B-225 to B-237, that handoff's steps
+  0-2; the README's "The fifth session", `scripts/woodwind/bassoon_lip_player.py`,
+  `scripts/woodwind/bassoon_wobble.py`; unheard, nothing a default, no engine change):** a practised path per
+  note (a table over the dynamic in `lip_follow/player/paths_lip-u1.json`: 26 of 28 notes within 15 c
+  throughout, a median 15.5 dB; the low notes' pitch lever inside a note is the pad's place); a player that
+  reads it, tongued and slurred notes with a dynamic, every note placed (started where it starts cleanly,
+  then moved; long notes clean starts only): twelve invented phrases x three draws, 104 notes, one off (D2);
+  Bach10's chorale part as written 36 of 36. Real bassoonists measured: a vibrato of 4.1 Hz, 8 c peak to
+  trough, from 0.6 s, mostly pitch, and straight notes' unsteadiness per band. The budget per note and
+  dynamic measured by ramps (from C3 up a third of the way to losing the note is 3-5 % of the breath or
+  0.1 N of lip; the map alone was too sparse). The lip carries the vibrato in the model; below C3 its size
+  is practised per note (the reed answers a 4 Hz lip 0.4-5.9 x the register's). The random part: the breath
+  and the lip sized to the players' pitch unsteadiness, and (the user's idea) the note's dynamic wandering
+  along its in-tune path for the level's (slow band 0.29 -> 0.97 of the players'). With draws no note is
+  lost to the vibrato or the random part where its plain control holds (82 of 84 cells). Lessons: a start
+  is a draw and depends on the take's later gesture; judge a fluctuation's loss only after the note has
+  started; never edit the player script while a multi-stage batch runs (validate on a copy). Open: the low
+  notes' slow, patchy starts; G3's two branches, D2's 6 dB; the level's fast shimmer; the player is a
+  script. Listening: lip_follow/player/listen/ awaits the ear. **Next (the user, 2026-12-12): the attacks,
+  aimed at a measured human player's and no further (docs/woodwind/BASSOON_ATTACK_HANDOFF.md).**
   Since 2026-12-08 the whole double-reed story is in docs/woodwind/double_reed/ (see Conventions).
   Merged to main 2026-12-09 (the `bassoon` branch; `bassoon-passive` and `bassoon-tuning` on 2026-12-10).
   The full range Bb1-D5 is built (A3 up flat).
@@ -405,8 +440,12 @@ uv run python scripts/woodwind/clarinet_mozart_k622.py --help   # scripts: scrip
   (`soundfile.read`), never bytes: libsndfile's PEAK chunk has a timestamp.
 - **`$VARIMU_OBOE`, `$VARIMU_FLUTE`, `$VARIMU_TRUMPET`, `$VARIMU_OBOE_CLOSURE`,
   `$VARIMU_OBOE_HOLE_VISCOUS`** keep their old names (the docs' commands use them).
-- Write patch scripts with the Write tool, not Bash heredocs (the shell collapses `\\`), never
-  `python -c "..."` with backticks, and always `encoding="utf-8"` in `read_text` / `write_text`.
+- Write patch scripts with the Write tool, not Bash heredocs (the shell collapses `\\`, in a
+  quoted heredoc too), never `python -c "..."` with backticks, and always `encoding="utf-8"` in
+  `read_text` / `write_text`.
+- Never edit `crates/` while a Rust batch runs: every job started after the edit raises
+  `StaleBuild` (`check_build()`). Rebuild with `uv sync --extra digitize` (a bare `uv sync`
+  removes the digitizers).
 - Never run `ruff --fix` / `ruff format` on a `$VAR` file list set after a step that can fail.
   Empty means the whole repo.
 - Pin BLAS to one thread (`OPENBLAS_NUM_THREADS=1`) when another job saturates the cores.

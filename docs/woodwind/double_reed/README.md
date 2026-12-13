@@ -48,7 +48,7 @@ a band. Iowa's pp -> ff is +10.5..+18.4 dB on eight notes, but -0.7 on C6, whose
 ff ([OBOE_DYNAMICS_PLAN.md](../OBOE_DYNAMICS_PLAN.md) D2 table). The oboe's mf tone is a 1.1-1.5 kHz formant
 with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/closing/README.md), the profile).
 
-## Where each instrument stands (2026-12-08 night; the bassoon kept current to 2026-12-11, B-220)
+## Where each instrument stands (2026-12-08 night; the bassoon kept current to 2026-12-12, B-237)
 
 **Oboe** (main; parked by the user for other instruments since 2026-12-06):
 
@@ -207,6 +207,32 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
     end is 7 dB short and 4-8 dB dark of an ff. The lip's place is the third dial: further back it is
     louder, in tune and as bright as an ff on 8 of 14 low notes, less steadily (a pilot).
     `scripts/woodwind/bassoon_lip_map.py`; `lip_follow/listen_line/` awaits the ear.
+  - **The place's dial and the lip at run time (B-221 to B-224, 2026-12-11 / 12):** the pad's place at
+    3 to 7.5 mm on every note, three draws a point: the loud end a median 5.4 dB louder in tune with an
+    ff's bands, **the range soft to loud a median 15.8 dB (8.3-21.2; TinySOL 17.3)**; the in-tune points'
+    steady share falls from 96 % to 79-89 % further back. **One reed build with the lip's height and
+    the pad's place as inputs per step** (`scripts/woodwind/bassoon_lip_live.py`, the loop in Rust too)
+    plays the other builds' notes (82 of 84 points, a median 0.3 c apart; approximate under 2.5 N). On
+    it a swell inside one note holds the note and returns the way it went (a median 10.0 dB; 15.7 dB
+    with the place moved inside the note), a breath correction from the pitch heard brings C3 up within
+    a few cents, and slurred phrases land every note on its pitch. G3's and G#3's loud end is
+    path-dependent (30-90 c flat when slid there). The shorter bell lifts 1.4-2 kHz a median 4 dB
+    (B-224). `lip_follow/live/listen/` awaits the ear.
+  - **The phrase player, the vibrato and the random part (B-225 to B-237, 2026-12-12):** a practised
+    path per note (a table over the dynamic, 26 of 28 notes within 15 c throughout, a median 15.5 dB;
+    the low notes' pitch lever is the pad's place); a player that reads it
+    (`scripts/woodwind/bassoon_lip_player.py`): tongued and slurred notes with a dynamic, every note
+    placed (started where it starts cleanly, then moved): **twelve invented phrases x three draws, 104
+    notes, one off its pitch (D2); Bach10's chorale part as written, 36 of 36.** Real bassoonists
+    measured (`bassoon_wobble.py`): a vibrato of 4.1 Hz, 8 c peak to trough, from 0.6 s into a note,
+    mostly pitch; straight notes' unsteadiness per band. The budget per note and dynamic measured by
+    ramps; the lip carries the vibrato; the random part moves the breath, the lip and (the user's idea)
+    the note's dynamic along its in-tune path, matching the players' pitch and slow level unsteadiness.
+    **With draws no note is lost to the vibrato or the random part where its plain control holds (82 of
+    84 cells).** Below C3 the vibrato's size had to be practised per note, starts are slow and patchy
+    (the next session, to a human player's and no further:
+    [BASSOON_ATTACK_HANDOFF.md](../BASSOON_ATTACK_HANDOFF.md)); G3 and D2 do not behave.
+    `lip_follow/player/listen/` awaits the ear.
   - **In the model only, unheard**, a check script ([reports/woodwind/bassoon/lip_follow/README.md](../../../reports/woodwind/bassoon/lip_follow/README.md));
     [OPEN](OPEN.md) A12, [NEXT_STEPS](NEXT_STEPS.md) "2026-12-11".
   - **The user (2026-12-11):** "this is extremely promising, definitely the best result yet". Next, by the user's order: more notes sounding, then the ff's mids
@@ -232,6 +258,13 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
   - **the damped lip's dynamics, `reports/woodwind/bassoon/lip_follow/listen_line/` (B-218 to B-220): 28
     notes on `lip-u1`, soft / medium / loud beside TinySOL's pp and ff, the three in a row at their played
     levels, and on 8 low notes the loud note with the lip further back.**
+  - **the lip at run time, `reports/woodwind/bassoon/lip_follow/live/listen/` (B-221 to B-223): 62 clips,
+    per note a swell inside one note on the standard pad and one with the lip's place moved to the loud
+    end, and four slurred phrases (a scale, two arpeggios with a dynamic, a fifth).**
+  - **the phrase player with vibrato and the random part,
+    `reports/woodwind/bassoon/lip_follow/player/listen/` (B-237): swells and phrases plain / vibrato /
+    random part / with the dynamic's wander, a Bach chorale's bassoon part four ways, a scale at three
+    balances.**
 
 ## How to use this folder
 

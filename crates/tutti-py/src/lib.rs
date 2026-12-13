@@ -415,6 +415,29 @@ fn shell_from(d: &Bound<'_, PyDict>) -> PyResult<shell::Shell> {
     let leak = dict_arr(d, "side_leak")?;
     let uni_lips = dict_lips(d, "uni", nr, true)?;
     let log_every = dict_num(d, "log_every")? as usize;
+    let live = if d.get_item("live_every")?.is_some() {
+        Some(shell::Live {
+            every: dict_num(d, "live_every")? as usize,
+            eps: dict_num(d, "live_eps")?,
+            pad_len: dict_num(d, "live_pad_len")?,
+            taper: dict_num(d, "live_taper")?,
+            pad_c: dict_num(d, "live_pad_c")?,
+            pad_m: dict_num(d, "live_pad_m")?,
+            pad_a: dict_num(d, "live_pad_a")?,
+            pad_x: dict_arr(d, "live_pad_x")?,
+            pad_g: dict_arr(d, "live_pad_g")?,
+            omega2: dict_arr(d, "live_omega2")?,
+            c_d: dict_arr(d, "live_c_d")?,
+            fp_r: dict_arr(d, "live_fp_r")?,
+            tg_r: dict_arr(d, "live_tg_r")?,
+            lam0_r: dict_arr(d, "live_lam0_r")?,
+            press_t: dict_arr(d, "live_press_t")?,
+            pad_t: dict_arr(d, "live_pad_t")?,
+            i0: dict_num(d, "live_i0")? as usize,
+        })
+    } else {
+        None
+    };
     let model = shell::ShellModel {
         nr,
         nc: dict_num(d, "nc")? as usize,
@@ -459,6 +482,7 @@ fn shell_from(d: &Bound<'_, PyDict>) -> PyResult<shell::Shell> {
                 c_d: dict_arr(d, "c_d")?,
             })
         },
+        live,
     };
     let state = shell::ShellState {
         q: dict_arr(d, "q")?,
@@ -488,6 +512,10 @@ fn shell_state<'py>(py: Python<'py>, sh: shell::Shell) -> PyResult<Bound<'py, Py
     d.set_item("n_step", st.n_step)?;
     d.set_item("lip_lost", st.lip_lost)?;
     d.set_item("contact_stats", sh.stats.to_vec())?;
+    let (press, pad_a, refactors) = sh.live_out();
+    d.set_item("live_press", press)?;
+    d.set_item("live_pad_a", pad_a)?;
+    d.set_item("live_refactors", refactors)?;
     let lg = sh.log;
     d.set_item("log_f_lip", lg.f_lip.into_pyarray(py))?;
     d.set_item("log_letgo", lg.letgo.into_pyarray(py))?;

@@ -392,10 +392,11 @@ def plan_of(g: dict, note: str, pad: str) -> list[tuple[str, str, float]]:
     return out
 
 
-def plan_breath(g: dict, note: str, pad: str) -> list[tuple[str, str, float]]:
+def plan_breath(g: dict, note: str, pad: str,
+                max_gap_pa: float = 505.0) -> list[tuple[str, str, float]]:  # fmt: skip
     """The same along the breath, which needs no reed build: per lip force, the breath where the
-    pitch crosses zero between two neighbouring whole notes (no further apart than 0.5 kPa), to
-    10 Pa, unless a point of that force is already within ON_LINE_C between them."""
+    pitch crosses zero between two neighbouring whole notes (no further apart than ``max_gap_pa``,
+    0.5 kPa), to 10 Pa, unless a point of that force is already within ON_LINE_C between them."""
     out = []
     pts = note_points(g, note, pad)
     for v in sorted({q["variant"] for q in pts}):
@@ -403,7 +404,7 @@ def plan_breath(g: dict, note: str, pad: str) -> list[tuple[str, str, float]]:
                      key=lambda q: q["pm_pa"])  # fmt: skip
         for a, b in zip(row[:-1], row[1:], strict=True):
             gap = b["pm_pa"] - a["pm_pa"]
-            if a["cents"] * b["cents"] > 0 or gap > 505.0 or gap < 45.0:
+            if a["cents"] * b["cents"] > 0 or gap > max_gap_pa or gap < 45.0:
                 continue
             if min(abs(a["cents"]), abs(b["cents"])) <= ON_LINE_C:
                 continue
@@ -416,7 +417,12 @@ def plan_breath(g: dict, note: str, pad: str) -> list[tuple[str, str, float]]:
 
 
 GAP_DB = 6.0  # a step in level wider than this between neighbouring points breaks the line
-BACK_PADS = ("pad4.5-12.5_c1.4e5", "pad6-14_c1.4e5")  # the lip 1.5 and 3 mm further from the tip
+# the lip's place as a dial (B-219, B-221): the pad's leading edge 3 (B-203's), 3.75, 4.5, 5.25,
+# 6 and 7.5 mm behind the tip (the last: the pad under the static lip, 7.5-14 mm), 8 mm long
+PLACE_PADS = (PAD, "pad3.75-11.75_c1.4e5", "pad4.5-12.5_c1.4e5", "pad5.25-13.25_c1.4e5",
+              "pad6-14_c1.4e5", "pad7.5-15.5_c1.4e5")  # fmt: skip
+BACK_PADS = PLACE_PADS[1:]  # the lip further from the tip
+PLACE_GAP_PA = 1050.0  # the place grid's breaths are 1 kPa apart
 
 
 def on_line(pts: list[dict], draws: int = 2) -> list[dict]:
@@ -467,6 +473,140 @@ def back(tube: str, notes: list[str], lines_file: str) -> dict[str, dict]:
               f"{min(both):.1f} to {max(both):.1f} ({len(out)} of {len(both)} notes louder "
               "in tune with the lip further back)")  # fmt: skip
     return out
+
+
+def pad_mm(pad: str) -> float:
+    """A pad's leading edge behind the tip (mm)."""
+    return float(pad[3:].split("-")[0])
+
+
+def plan_place(g: dict, note: str, pad: str, draws: int) -> list[tuple[str, str, float]]:
+    """The place map's next points: each lip force's crossing along the breath (the grid's
+    neighbours, 1 kPa apart, then the brackets they leave) and the points already within
+    IN_TUNE_C that have fewer than ``draws`` draws."""
+    out = plan_breath(g, note, pad, PLACE_GAP_PA)
+    out += [(note, q["variant"], q["pm_pa"]) for q in note_points(g, note, pad)
+            if q["whole"] == q["n"] < draws and abs(q["cents"]) <= IN_TUNE_C]  # fmt: skip
+    return list(dict.fromkeys(out))
+
+
+def steady_share(g: dict, notes: list[str], pad: str, draws: int) -> tuple[int, int]:
+    """Of a pad's points drawn ``draws`` times whose whole notes are within IN_TUNE_C: how many,
+    and how many are the same whole note in every draw."""
+    n = ok = 0
+    for note in notes:
+        for q in note_points(g, note, pad):
+            if q["n"] >= draws and q["whole"] and abs(q["cents"]) <= IN_TUNE_C:
+                n += 1
+                ok += bool(q["steady"])
+    return ok, n
+
+
+def place(tube: str, notes: list[str], plan: str | None, save: str | None, draws: int,
+          others: list[str]) -> None:  # fmt: skip
+    """The lip's place as a third dial: per note the in-tune line of each pad (soft to loud), the
+    range with the place free against the standard pad's, the loud end's bands against TinySOL's
+    ff, and per pad how steady the in-tune points are."""
+    g = gathered(load(tube))
+    ts = tinysol(notes)
+    shown = ("1-1.4k", "1.4-2k", "2-4k", "4-8k")
+    mms = [pad_mm(p) for p in PLACE_PADS]
+    print(
+        f"the lip's place on {tube}: per pad (edge {' / '.join(f'{m:g}' for m in mms)} mm behind "
+        f"the tip) the in-tune line's points and its soft..loud level (dB); >= {draws} draws"
+    )
+    print(
+        "note | " + " | ".join(f"{m:g} mm: n soft..loud" for m in mms) + " | range: standard -> "
+        "any place | the loud end: mm, lip N, kPa, cents | minus TinySOL's ff: " + " ".join(shown)
+    )
+    todo, out, std_r, all_r, gain = [], {}, [], [], {}
+    for n in notes:
+        per, union, cells = {}, [], []
+        for pad in PLACE_PADS:
+            todo += plan_place(g, n, pad, draws)
+            on = sorted(on_line(note_points(g, n, pad), draws), key=lambda q: q["level_db"])
+            per[pad] = on
+            union += [q | {"pad": pad} for q in on]
+            cells.append(f"{len(on):2} {on[0]['level_db']:+6.1f}..{on[-1]['level_db']:+6.1f}"
+                         if on else f"{'--':>17}")  # fmt: skip
+        if not union:
+            print(f"{n:4} | " + " | ".join(cells) + " | none")
+            out[n] = None
+            continue
+        union.sort(key=lambda q: q["level_db"])
+        dial = stretch(union)
+        lo, hi = dial[0], dial[-1]
+        rng = hi["level_db"] - lo["level_db"]
+        std = stretch(per[PAD])
+        r0 = std[-1]["level_db"] - std[0]["level_db"] if std else float("nan")
+        all_r.append(rng)
+        if std:
+            std_r.append(r0)
+            gain[n] = (hi["level_db"] - std[-1]["level_db"], lo["level_db"] - std[0]["level_db"])
+        print(f"{n:4} | " + " | ".join(cells) + f" | {r0:5.1f} -> {rng:5.1f} | "
+              f"{pad_mm(hi['pad']):4.2f} {hi['force_n']:5.2f} {hi['pm_pa'] / 1e3:4.2f} "
+              f"{hi['cents']:+4.0f} | {_minus(hi, ts.get(f'{n}:ff'), shown)}")  # fmt: skip
+
+        def rec(q: dict) -> dict:
+            return {"pad": q.get("pad"), "variant": q["variant"], "force_n": q["force_n"],
+                    "pm_pa": q["pm_pa"], "cents": q["cents"], "level_db": q["level_db"],
+                    "closed": q.get("closed"), "bands_db": q.get("bands_db"), "draws": q["n"],
+                    "screen": q.get("screen")}  # fmt: skip
+
+        out[n] = {
+            "range_db": rng,
+            "standard_range_db": r0,
+            "dial": [rec(q) for q in dial],
+            "pads": {pad: [rec(q | {"pad": pad}) for q in on] for pad, on in per.items()},
+        }
+    if all_r:
+        print(
+            f"{len(all_r)} of {len(out)} notes have a line; the range with the place free: median "
+            f"{np.median(all_r):.1f} dB, {min(all_r):.1f} to {max(all_r):.1f}; the standard pad "
+            f"alone: median {np.median(std_r):.1f} dB (TinySOL's pp to ff {TINYSOL_RANGE_DB:g})"
+        )
+        up = [v[0] for v in gain.values()]
+        down = [v[1] for v in gain.values()]
+        print(
+            f"the loud end moves {np.median(up):+.1f} dB (median; {sum(u > 1 for u in up)} of "
+            f"{len(up)} notes by more than 1 dB), the soft end {np.median(down):+.1f} dB"
+        )
+        loud = [out[n]["dial"][-1] for n in out if out[n]]
+        d = {
+            k: [
+                q["bands_db"][k] - ts[f"{n}:ff"][k]
+                for n, q in zip([n for n in out if out[n]], loud, strict=True)
+                if q.get("bands_db") and ts.get(f"{n}:ff")
+            ]
+            for k in shown
+        }
+        print(
+            "the loud end minus TinySOL's ff, median: "
+            + ", ".join(f"{k} {np.median(v):+.1f}" for k, v in d.items() if v)
+        )
+    print("steady: the points within the tuning window that are the same whole note in every draw")
+    for pad in PLACE_PADS:
+        ok, m = steady_share(g, notes, pad, draws)
+        lines_ = sum(1 for n in out if out[n] and out[n]["pads"][pad])
+        print(
+            f"  {pad_mm(pad):4.2f} mm on {tube}: {ok} of {m}"
+            + (f" ({100 * ok / m:.0f} %)" if m else "")
+            + f"; {lines_} notes with a line"
+        )
+    for t in others:
+        ok, m = steady_share(gathered(load(t)), notes, PAD, draws)
+        print(
+            f"  {pad_mm(PAD):4.2f} mm on {t}: {ok} of {m}"
+            + (f" ({100 * ok / m:.0f} %)" if m else "")
+        )
+    if save:
+        text = json.dumps({"tube": tube, "pads": list(PLACE_PADS), "lines": out}, indent=1,
+                          default=float)  # fmt: skip
+        (OUT / save).write_text(text, encoding="utf-8", newline="\n")
+    if plan:
+        todo = list(dict.fromkeys(todo))
+        (OUT / plan).write_text(json.dumps(todo, indent=1), encoding="utf-8", newline="\n")
+        print(f"{len(todo)} points planned ({plan}): run --plan {plan}")
 
 
 def stretch(on: list[dict]) -> list[dict]:
@@ -631,7 +771,9 @@ def listen(tube: str, notes: list[str], lines_file: str, sub: str, dur: float, j
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["hybrid", "run", "tone", "grid", "line", "listen", "back"])
+    ap.add_argument(
+        "cmd", choices=["hybrid", "run", "tone", "grid", "line", "listen", "back", "place"]
+    )
     ap.add_argument("--lines", default=None, help="listen: the lines' JSON (line --save)")
     ap.add_argument("--out", default="listen_line", help="listen: the folder's name")
     ap.add_argument("--back-tube", default=None,
@@ -676,6 +818,9 @@ def main() -> None:
         return
     if a.cmd == "back":
         back(a.tube, a.notes or ALL_NOTES, a.lines)
+        return
+    if a.cmd == "place":
+        place(a.tube, a.notes or ALL_NOTES, a.plan, a.save, a.draws, a.tubes)
         return
     if a.cmd == "listen":
         listen(a.tube, a.notes or ALL_NOTES, a.lines, a.out, a.dur, a.jobs, a.back_tube)

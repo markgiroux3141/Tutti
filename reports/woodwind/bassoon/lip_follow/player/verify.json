@@ -1,0 +1,6086 @@
+[
+ {
+  "name": "verify_C2_soft_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 12.544081769843224,
+    "cents_lo": -21.025653237842373,
+    "cents_hi": 19.772127959069408,
+    "in_tune_share": 0.639344262295082,
+    "off_share": 0.0,
+    "level_db": -25.19505290811324,
+    "speak_s": 0.45
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 77.19656469952315,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.89524366845532,
+   "slow_c": 0.00042148104800328264,
+   "vib_c": 3.604422566739834e-05,
+   "fast_c": 0.00019022338839084054,
+   "level_slow_db": 9.076884765777768e-05,
+   "level_vib_db": 1.9707234829409817e-05,
+   "level_fast_db": 5.651175465838896e-05,
+   "up_slow_db": 0.00023326264054410862,
+   "up_vib_db": 0.00012811938852682532,
+   "up_fast_db": 0.00039018161613232384,
+   "bright_slow_db": 0.00014668636173522542,
+   "bright_vib_db": 0.00011353318220526798,
+   "bright_fast_db": 0.00034388827436619316,
+   "rate_hz": 7.916666666666666,
+   "extent_c": 0.0001923534970246502,
+   "prominence": 0.1501354655940938,
+   "cycles": 16.625,
+   "peak_ratio": 0.2389693129799974,
+   "present": false,
+   "level_extent_db": 7.599781015989568e-05,
+   "level_per_c": 0.31245732495339623,
+   "level_phase_deg": -28.92200106380877,
+   "level_coherence": 0.8163690496236586,
+   "up_extent_db": 0.0005232756816507415,
+   "up_per_c": 2.430993585552727,
+   "up_phase_deg": -7.869032357073361,
+   "up_coherence": 0.8138126234071946,
+   "bright_extent_db": 0.00046384740781539645,
+   "bright_per_c": 2.1603423733422744,
+   "bright_phase_deg": -4.396181670089571,
+   "bright_coherence": 0.8073360537422251
+  }
+ },
+ {
+  "name": "verify_C2_soft_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 12.230017540098654,
+    "cents_lo": -19.52290326017153,
+    "cents_hi": 21.43123301691321,
+    "in_tune_share": 0.6721311475409836,
+    "off_share": 0.0,
+    "level_db": -25.09206889717431,
+    "speak_s": 0.45
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "C2",
+     8.9,
+     1.091,
+     2.529,
+     0.0,
+     0.168,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 76.60017549991608,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.87242193047314,
+   "slow_c": 0.4630298807878152,
+   "vib_c": 3.1490512804484885,
+   "fast_c": 0.04305200001239225,
+   "level_slow_db": 0.05737841800357294,
+   "level_vib_db": 0.3476082216224462,
+   "level_fast_db": 0.018265144967640822,
+   "up_slow_db": 0.1265560876221989,
+   "up_vib_db": 0.7923717351091771,
+   "up_fast_db": 0.12737959099276563,
+   "bright_slow_db": 0.07144513590685239,
+   "bright_vib_db": 0.4598696438482194,
+   "bright_fast_db": 0.1113588533121488,
+   "rate_hz": 4.166666666666666,
+   "extent_c": 8.95215973673139,
+   "prominence": 0.9891393863794118,
+   "cycles": 8.75,
+   "peak_ratio": 558.5236797340008,
+   "present": true,
+   "level_extent_db": 0.9908334728209836,
+   "level_per_c": 0.012175848606100208,
+   "level_phase_deg": 83.67941063216777,
+   "level_coherence": 0.9984936717076688,
+   "up_extent_db": 2.2489445503038827,
+   "up_per_c": 0.06103636839559768,
+   "up_phase_deg": 75.92887625497237,
+   "up_coherence": 0.9986471604100235,
+   "bright_extent_db": 1.2977221092004825,
+   "bright_per_c": 0.049728034940987806,
+   "bright_phase_deg": 69.92488172639011,
+   "bright_coherence": 0.998778252044433
+  }
+ },
+ {
+  "name": "verify_C2_soft_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 12.071348038237076,
+    "cents_lo": -18.55494260803607,
+    "cents_hi": 20.853519683992307,
+    "in_tune_share": 0.6639344262295082,
+    "off_share": 0.0,
+    "level_db": -25.08780781931935,
+    "speak_s": 0.45
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 79.33797289989889,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.88907520496745,
+   "slow_c": 1.241448473447173,
+   "vib_c": 1.1239287823460349,
+   "fast_c": 0.6492184484597511,
+   "level_slow_db": 0.18854951964336797,
+   "level_vib_db": 0.12192045016095245,
+   "level_fast_db": 0.03261737464420055,
+   "up_slow_db": 0.40095359414399234,
+   "up_vib_db": 0.3361630266999815,
+   "up_fast_db": 0.11132699575629133,
+   "bright_slow_db": 0.2245990409574423,
+   "bright_vib_db": 0.22165478995987561,
+   "bright_fast_db": 0.08319660425092734,
+   "rate_hz": 5.238095238095238,
+   "extent_c": 2.54825552022994,
+   "prominence": 0.30672720891239225,
+   "cycles": 11.0,
+   "peak_ratio": 1.1397697221497445,
+   "present": false,
+   "level_extent_db": 0.21309641775781193,
+   "level_per_c": 0.06426566239479745,
+   "level_phase_deg": 27.614753498883466,
+   "level_coherence": 0.7522143063610575,
+   "up_extent_db": 0.5728136822188231,
+   "up_per_c": 0.1899031497896855,
+   "up_phase_deg": 12.288034554595457,
+   "up_coherence": 0.747574266891511,
+   "bright_extent_db": 0.37645740838291886,
+   "bright_per_c": 0.12794765694166363,
+   "bright_phase_deg": 3.5257416851897285,
+   "bright_coherence": 0.7529471395823988
+  }
+ },
+ {
+  "name": "verify_C2_medium_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.5012683698449365,
+    "cents_lo": -27.91641424266825,
+    "cents_hi": 10.765795868147066,
+    "in_tune_share": 0.9426229508196722,
+    "off_share": 0.0,
+    "level_db": -20.457682686318144,
+    "speak_s": 0.5
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 72.89637519977987,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.52372812966888,
+   "slow_c": 0.0006335419529312176,
+   "vib_c": 0.00040177563416103607,
+   "fast_c": 0.00046934624467851794,
+   "level_slow_db": 0.00015718406281491114,
+   "level_vib_db": 0.0001636468159959066,
+   "level_fast_db": 0.00017951923199580186,
+   "up_slow_db": 0.00037729102563946606,
+   "up_vib_db": 0.0004805770509511032,
+   "up_fast_db": 0.0006774338888690596,
+   "bright_slow_db": 0.0002929938971875849,
+   "bright_vib_db": 0.000376034455615818,
+   "bright_fast_db": 0.0005688204538818714,
+   "rate_hz": 7.7976190476190474,
+   "extent_c": 0.0011035333910984983,
+   "prominence": 0.5052719651546849,
+   "cycles": 16.375,
+   "peak_ratio": 5.756178585940858,
+   "present": false,
+   "level_extent_db": 0.00034005185388901284,
+   "level_per_c": 0.2628419687869331,
+   "level_phase_deg": -19.477064399922416,
+   "level_coherence": 0.8185664407666586,
+   "up_extent_db": 0.0010702931388358765,
+   "up_per_c": 0.7080163946229473,
+   "up_phase_deg": -39.26078605416923,
+   "up_coherence": 0.8889212476996894,
+   "bright_extent_db": 0.0008167594376836341,
+   "bright_per_c": 0.4646716345446096,
+   "bright_phase_deg": -47.515849271735526,
+   "bright_coherence": 0.8641130205917864
+  }
+ },
+ {
+  "name": "verify_C2_medium_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.397126507945339,
+    "cents_lo": -27.98588088393465,
+    "cents_hi": 11.937800927138632,
+    "in_tune_share": 0.9426229508196722,
+    "off_share": 0.0,
+    "level_db": -20.40510434319414,
+    "speak_s": 0.5
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "C2",
+     7.8,
+     0.518,
+     0.777,
+     0.0,
+     0.142,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 75.09549020044506,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.5077374773274,
+   "slow_c": 0.41087640592042174,
+   "vib_c": 2.785740861724514,
+   "fast_c": 0.03165192751795849,
+   "level_slow_db": 0.038407050857222146,
+   "level_vib_db": 0.23612027473792604,
+   "level_fast_db": 0.016240446748994636,
+   "up_slow_db": 0.06829640197052572,
+   "up_vib_db": 0.4522083858880062,
+   "up_fast_db": 0.10048076255446532,
+   "bright_slow_db": 0.034475938239550204,
+   "bright_vib_db": 0.24769970461896434,
+   "bright_fast_db": 0.08817863655106122,
+   "rate_hz": 4.166666666666666,
+   "extent_c": 7.920379125331169,
+   "prominence": 0.989299649478133,
+   "cycles": 8.75,
+   "peak_ratio": 572.37586241457,
+   "present": true,
+   "level_extent_db": 0.672428582400282,
+   "level_per_c": 0.006856495198902823,
+   "level_phase_deg": 85.36365753110177,
+   "level_coherence": 0.9982661200343017,
+   "up_extent_db": 1.2764204071244154,
+   "up_per_c": 0.05864101318486689,
+   "up_phase_deg": 68.64575430223965,
+   "up_coherence": 0.9985893521746291,
+   "bright_extent_db": 0.6893200513367528,
+   "bright_per_c": 0.053936068502515,
+   "bright_phase_deg": 51.68105714244492,
+   "bright_coherence": 0.9990136852415852
+  }
+ },
+ {
+  "name": "verify_C2_medium_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.8768058420938543,
+    "cents_lo": -20.711671861663326,
+    "cents_hi": 11.599313359245627,
+    "in_tune_share": 0.9590163934426229,
+    "off_share": 0.0,
+    "level_db": -20.408763592231068,
+    "speak_s": 0.4
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 74.58558509964496,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.52305826979654,
+   "slow_c": 0.9399654427580886,
+   "vib_c": 0.792563821134364,
+   "fast_c": 0.4200148193492846,
+   "level_slow_db": 0.09732673629534869,
+   "level_vib_db": 0.07054459178021293,
+   "level_fast_db": 0.02017892460276735,
+   "up_slow_db": 0.1573682717378033,
+   "up_vib_db": 0.1550503213946576,
+   "up_fast_db": 0.06316454704827322,
+   "bright_slow_db": 0.07245312855007112,
+   "bright_vib_db": 0.09055643975674944,
+   "bright_fast_db": 0.045908357438546286,
+   "rate_hz": 5.238095238095238,
+   "extent_c": 1.767960516415342,
+   "prominence": 0.2849813705103371,
+   "cycles": 11.0,
+   "peak_ratio": 0.9662193841801281,
+   "present": false,
+   "level_extent_db": 0.13068758332340363,
+   "level_per_c": 0.06030871471247991,
+   "level_phase_deg": 27.271709737190744,
+   "level_coherence": 0.8425310778149507,
+   "up_extent_db": 0.2939834307998057,
+   "up_per_c": 0.14525134701358036,
+   "up_phase_deg": 22.893246946761487,
+   "up_coherence": 0.8990884485277013,
+   "bright_extent_db": 0.17255757821993914,
+   "bright_per_c": 0.0885743952415965,
+   "bright_phase_deg": 19.614900322473154,
+   "bright_coherence": 0.9281520513106352
+  }
+ },
+ {
+  "name": "verify_C2_loud_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -7.618430313991233,
+    "cents_lo": -42.8457873272059,
+    "cents_hi": 5.902865203303334,
+    "in_tune_share": 0.9098360655737705,
+    "off_share": 0.0,
+    "level_db": -15.949813613973928,
+    "speak_s": 0.55
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 95.00760720018297,
+  "refactors": 356,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.15383061180839,
+   "slow_c": 0.005839443765176081,
+   "vib_c": 0.007717967918376369,
+   "fast_c": 0.009437207514134845,
+   "level_slow_db": 0.0022877110256206354,
+   "level_vib_db": 0.002707816451539772,
+   "level_fast_db": 0.0028499237451434867,
+   "up_slow_db": 0.0018531778024584867,
+   "up_vib_db": 0.0047123003312963384,
+   "up_fast_db": 0.005732216266393805,
+   "bright_slow_db": 0.001961303869954052,
+   "bright_vib_db": 0.004056034221026616,
+   "bright_fast_db": 0.005670903880780955,
+   "rate_hz": 8.095238095238095,
+   "extent_c": 0.02157867571471691,
+   "prominence": 0.46886461435605536,
+   "cycles": 17.0,
+   "peak_ratio": 8.70795290392276,
+   "present": false,
+   "level_extent_db": 0.006977198964117618,
+   "level_per_c": 0.31615280110052735,
+   "level_phase_deg": 12.010135790433662,
+   "level_coherence": 0.9993216961846677,
+   "up_extent_db": 0.014839610537724377,
+   "up_per_c": 0.4965796780711625,
+   "up_phase_deg": -43.3992673239884,
+   "up_coherence": 0.9876690498266892,
+   "bright_extent_db": 0.013536854046156632,
+   "bright_per_c": 0.19800487122090954,
+   "bright_phase_deg": -71.42864130869243,
+   "bright_coherence": 0.9821696738808653
+  }
+ },
+ {
+  "name": "verify_C2_loud_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -7.817642809216002,
+    "cents_lo": -42.340471710973524,
+    "cents_hi": 5.354560790156936,
+    "in_tune_share": 0.9098360655737705,
+    "off_share": 0.0,
+    "level_db": -15.900910208777294,
+    "speak_s": 0.55
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "C2",
+     6.8,
+     0.12,
+     0.033,
+     0.0,
+     0.095,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 94.59634619951248,
+  "refactors": 356,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.13996368251144,
+   "slow_c": 0.2732160564780934,
+   "vib_c": 1.7870425915256813,
+   "fast_c": 0.021210414154299848,
+   "level_slow_db": 0.01293076671126315,
+   "level_vib_db": 0.07617787347934066,
+   "level_fast_db": 0.008259756153085692,
+   "up_slow_db": 0.02249663649386453,
+   "up_vib_db": 0.15432379337532448,
+   "up_fast_db": 0.03168083199993447,
+   "bright_slow_db": 0.015750550042788435,
+   "bright_vib_db": 0.11277401685616954,
+   "bright_fast_db": 0.025919911298093522,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 5.085041165679584,
+   "prominence": 0.9893400063631184,
+   "cycles": 8.625,
+   "peak_ratio": 686.43270288329,
+   "present": false,
+   "level_extent_db": 0.21660257607977462,
+   "level_per_c": -0.0014977226415291399,
+   "level_phase_deg": 92.01724416251498,
+   "level_coherence": 0.997774235836807,
+   "up_extent_db": 0.4344947790221891,
+   "up_per_c": 0.047764121887871755,
+   "up_phase_deg": 55.97868814464611,
+   "up_coherence": 0.998208625101691,
+   "bright_extent_db": 0.3166059853825598,
+   "bright_per_c": 0.05398118461194625,
+   "bright_phase_deg": 29.840968612843653,
+   "bright_coherence": 0.9990490251511233
+  }
+ },
+ {
+  "name": "verify_C2_loud_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -5.265183268971645,
+    "cents_lo": -12.450651454244042,
+    "cents_hi": 7.739417812964646,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -15.9333842076873,
+    "speak_s": 0.35
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 95.6120736002922,
+  "refactors": 356,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.15967473804544,
+   "slow_c": 0.5214796507049391,
+   "vib_c": 0.36058738216706954,
+   "fast_c": 0.20610577950772788,
+   "level_slow_db": 0.019929323647446543,
+   "level_vib_db": 0.02588325584800208,
+   "level_fast_db": 0.01035333224660333,
+   "up_slow_db": 0.033823133432170686,
+   "up_vib_db": 0.053743264913345384,
+   "up_fast_db": 0.02567187179091912,
+   "bright_slow_db": 0.02445586388642212,
+   "bright_vib_db": 0.03253464124493571,
+   "bright_fast_db": 0.017504991333609905,
+   "rate_hz": 5.238095238095238,
+   "extent_c": 0.8069415140720593,
+   "prominence": 0.24518283414541645,
+   "cycles": 11.0,
+   "peak_ratio": 0.7666801070319613,
+   "present": false,
+   "level_extent_db": 0.0533932799375076,
+   "level_per_c": 0.05868184703891053,
+   "level_phase_deg": 13.44496791956757,
+   "level_coherence": 0.8314872005007481,
+   "up_extent_db": 0.11937590998644902,
+   "up_per_c": 0.13673068824905546,
+   "up_phase_deg": 15.429015326898924,
+   "up_coherence": 0.9193142258438152,
+   "bright_extent_db": 0.07363719066330379,
+   "bright_per_c": 0.08562709771106505,
+   "bright_phase_deg": 16.904417438543994,
+   "bright_coherence": 0.9617846184282399
+  }
+ },
+ {
+  "name": "verify_G2_soft_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 6.163777514523911,
+    "cents_lo": -9.16300332971735,
+    "cents_hi": 7.651086480821627,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -27.901800065132264,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 140.67550709936768,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.3547870846217,
+   "slow_c": 2.747732239487739e-05,
+   "vib_c": 0.0001022975753624461,
+   "fast_c": 0.00011838426469453506,
+   "level_slow_db": 3.2354903694804124e-05,
+   "level_vib_db": 3.075371654950898e-05,
+   "level_fast_db": 2.8948798106360888e-05,
+   "up_slow_db": 7.618919379965262e-05,
+   "up_vib_db": 0.00011533438020609049,
+   "up_fast_db": 0.0005465075788438912,
+   "bright_slow_db": 8.194413765146827e-05,
+   "bright_vib_db": 0.0001365654401528658,
+   "bright_fast_db": 0.0005198609731034833,
+   "rate_hz": 5.595238095238095,
+   "extent_c": 0.000274874718989229,
+   "prominence": 0.3877389433207665,
+   "cycles": 11.75,
+   "peak_ratio": 13.89878488752949,
+   "present": false,
+   "level_extent_db": 6.505736489277524e-05,
+   "level_per_c": 0.2069560097778568,
+   "level_phase_deg": -12.791348879672167,
+   "level_coherence": 0.8040085804847216,
+   "up_extent_db": 0.00029646905192889526,
+   "up_per_c": -0.7180703627633985,
+   "up_phase_deg": 138.4833082361779,
+   "up_coherence": 0.7905994836985994,
+   "bright_extent_db": 0.00035391385523573073,
+   "bright_per_c": -0.9255438032988391,
+   "bright_phase_deg": 143.5782188137049,
+   "bright_coherence": 0.7980586322976361
+  }
+ },
+ {
+  "name": "verify_G2_soft_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 6.102121266319093,
+    "cents_lo": -9.16300332971735,
+    "cents_hi": 10.09013710321316,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -28.04214442114863,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "G2",
+     8.9,
+     1.309,
+     3.72,
+     0.0,
+     0.121,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 154.83618910051882,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.324540342044,
+   "slow_c": 0.5740682784225797,
+   "vib_c": 3.9411413206744528,
+   "fast_c": 0.0652727546007997,
+   "level_slow_db": 0.07981755957766846,
+   "level_vib_db": 0.47167565438728987,
+   "level_fast_db": 0.011814798237509232,
+   "up_slow_db": 0.2212766634870899,
+   "up_vib_db": 1.396377543430075,
+   "up_fast_db": 0.1906054405343505,
+   "bright_slow_db": 0.17670737046912732,
+   "bright_vib_db": 1.1615826653262713,
+   "bright_fast_db": 0.19779916353788746,
+   "rate_hz": 4.166666666666666,
+   "extent_c": 11.201626680751717,
+   "prominence": 0.9889733265105422,
+   "cycles": 8.75,
+   "peak_ratio": 547.9555501252349,
+   "present": true,
+   "level_extent_db": 1.3458838989805022,
+   "level_per_c": -0.001082836459827195,
+   "level_phase_deg": 90.51682450701826,
+   "level_coherence": 0.9982597957086472,
+   "up_extent_db": 3.963379620654839,
+   "up_per_c": -0.2763200869722584,
+   "up_phase_deg": 141.3635818068515,
+   "up_coherence": 0.99957654389718,
+   "bright_extent_db": 3.28525728765546,
+   "bright_per_c": -0.2753740617361023,
+   "bright_phase_deg": 159.87909984849776,
+   "bright_coherence": 0.9999243022713339
+  }
+ },
+ {
+  "name": "verify_G2_soft_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 5.903446811002046,
+    "cents_lo": -9.02876084274767,
+    "cents_hi": 9.506894981162532,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -27.934359496125467,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 146.84302819985896,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.3387100173363,
+   "slow_c": 1.454736864496627,
+   "vib_c": 1.2902326551080925,
+   "fast_c": 0.7361615170993255,
+   "level_slow_db": 0.26072975273869975,
+   "level_vib_db": 0.1380880725416251,
+   "level_fast_db": 0.021565329953241747,
+   "up_slow_db": 0.6439761992272963,
+   "up_vib_db": 0.37164427503647784,
+   "up_fast_db": 0.20072674456573678,
+   "bright_slow_db": 0.4438821769208672,
+   "bright_vib_db": 0.3344380326178975,
+   "bright_fast_db": 0.19488593313050812,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 2.865811077774391,
+   "prominence": 0.29680682774249884,
+   "cycles": 7.375,
+   "peak_ratio": 1.517239317700242,
+   "present": false,
+   "level_extent_db": 0.4438234770032157,
+   "level_per_c": -0.0028908089514188976,
+   "level_phase_deg": 91.4212505196813,
+   "level_coherence": 0.5663780609671129,
+   "up_extent_db": 1.104828413778359,
+   "up_per_c": -0.2615528545253918,
+   "up_phase_deg": 138.67631222702335,
+   "up_coherence": 0.8161212216572318,
+   "bright_extent_db": 0.8481976133742429,
+   "bright_per_c": -0.25879881020772,
+   "bright_phase_deg": 156.31696419215098,
+   "bright_coherence": 0.9116786442844944
+  }
+ },
+ {
+  "name": "verify_G2_medium_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.1431188816142743,
+    "cents_lo": -6.532520144544663,
+    "cents_hi": 3.5748925077154294,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.39154118934286,
+    "speak_s": 0.1
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 113.97582809999585,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.1191102134483,
+   "slow_c": 1.884322666234954e-05,
+   "vib_c": 4.128347471719091e-05,
+   "fast_c": 9.766735664802134e-05,
+   "level_slow_db": 1.1983204762331953e-05,
+   "level_vib_db": 2.9554678784372408e-05,
+   "level_fast_db": 1.6367362987697067e-05,
+   "up_slow_db": 6.408672623239411e-05,
+   "up_vib_db": 8.612524127883813e-05,
+   "up_fast_db": 0.0003211955588813655,
+   "bright_slow_db": 6.602808214880763e-05,
+   "bright_vib_db": 9.643075812170448e-05,
+   "bright_fast_db": 0.00031139180158737715,
+   "rate_hz": 3.8095238095238093,
+   "extent_c": 0.00011952489797819432,
+   "prominence": 0.6260444338188094,
+   "cycles": 8.0,
+   "peak_ratio": 53.15605893524798,
+   "present": false,
+   "level_extent_db": 8.640782292791794e-05,
+   "level_per_c": 0.7163001181559953,
+   "level_phase_deg": -2.9520665889790743,
+   "level_coherence": 0.9843603056101616,
+   "up_extent_db": 0.0002735620904292224,
+   "up_per_c": -0.36852668067174016,
+   "up_phase_deg": -99.78037313145084,
+   "up_coherence": 0.8984616467353878,
+   "bright_extent_db": 0.0002994724444398031,
+   "bright_per_c": -1.0891875256158186,
+   "bright_phase_deg": -117.30776363540812,
+   "bright_coherence": 0.897880216191486
+  }
+ },
+ {
+  "name": "verify_G2_medium_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 1.8140774106351785,
+    "cents_lo": -6.532520144544663,
+    "cents_hi": 5.736029036590984,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.493505425834144,
+    "speak_s": 0.1
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "G2",
+     7.8,
+     0.772,
+     3.324,
+     0.0,
+     0.113,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 114.2823130004108,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.12678242897599,
+   "slow_c": 0.46055763923009274,
+   "vib_c": 3.1545929050425756,
+   "fast_c": 0.05415884204249518,
+   "level_slow_db": 0.0503812260344962,
+   "level_vib_db": 0.3067254285826179,
+   "level_fast_db": 0.006316369657996016,
+   "up_slow_db": 0.2249108649090579,
+   "up_vib_db": 1.4555950651642713,
+   "up_fast_db": 0.08405433940531776,
+   "bright_slow_db": 0.18513054369583332,
+   "bright_vib_db": 1.2223424933095477,
+   "bright_fast_db": 0.08747666229662707,
+   "rate_hz": 4.166666666666666,
+   "extent_c": 8.964266110042324,
+   "prominence": 0.9884546255321441,
+   "cycles": 8.75,
+   "peak_ratio": 514.8290105546541,
+   "present": true,
+   "level_extent_db": 0.8746440036185162,
+   "level_per_c": -0.0446926255899448,
+   "level_phase_deg": 117.27727932194267,
+   "level_coherence": 0.9989512283453935,
+   "up_extent_db": 4.139647954846562,
+   "up_per_c": -0.408689090795055,
+   "up_phase_deg": 152.26223993903508,
+   "up_coherence": 0.9998083165594361,
+   "bright_extent_db": 3.472832102668468,
+   "bright_per_c": -0.3653824356996099,
+   "bright_phase_deg": 160.59260129356298,
+   "bright_coherence": 0.9999270019212911
+  }
+ },
+ {
+  "name": "verify_G2_medium_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 1.9395191673122374,
+    "cents_lo": -2.941409652900848,
+    "cents_hi": 4.7303604429667105,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.393129312447588,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 115.65259480010718,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.1267186860554,
+   "slow_c": 1.0193631197700286,
+   "vib_c": 0.8995758972910562,
+   "fast_c": 0.5669120955512125,
+   "level_slow_db": 0.12851948680638722,
+   "level_vib_db": 0.0641897613982717,
+   "level_fast_db": 0.015933966336099635,
+   "up_slow_db": 0.5392645724715351,
+   "up_vib_db": 0.3170251056827013,
+   "up_fast_db": 0.1947527377520232,
+   "bright_slow_db": 0.4280199619483526,
+   "bright_vib_db": 0.28814330744890904,
+   "bright_fast_db": 0.18309677756499035,
+   "rate_hz": 5.238095238095238,
+   "extent_c": 1.9787842942552547,
+   "prominence": 0.2774136605108713,
+   "cycles": 11.0,
+   "peak_ratio": 1.064363854647771,
+   "present": false,
+   "level_extent_db": 0.08674876858179939,
+   "level_per_c": 0.012078631518291565,
+   "level_phase_deg": 61.793494408945605,
+   "level_coherence": 0.33980118580547886,
+   "up_extent_db": 0.5788243684849343,
+   "up_per_c": -0.2646270440516967,
+   "up_phase_deg": 162.17529941425536,
+   "up_coherence": 0.903025711728884,
+   "bright_extent_db": 0.5750144359732157,
+   "bright_per_c": -0.27777646720095045,
+   "bright_phase_deg": 167.25718617781192,
+   "bright_coherence": 0.9604870916220184
+  }
+ },
+ {
+  "name": "verify_G2_loud_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 7.262192861847783,
+    "cents_lo": -7.99403994316134,
+    "cents_hi": 9.144452051634543,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -12.92420619865296,
+    "speak_s": 0.175
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 108.37797120027244,
+  "refactors": 452,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.4288966498757,
+   "slow_c": 0.013481572857542668,
+   "vib_c": 0.01701015754936994,
+   "fast_c": 0.026648524888543343,
+   "level_slow_db": 0.0031517357322190472,
+   "level_vib_db": 0.0028830725645117685,
+   "level_fast_db": 0.003132705724339918,
+   "up_slow_db": 0.0036390554307768426,
+   "up_vib_db": 0.007491145858706018,
+   "up_fast_db": 0.007250724209760088,
+   "bright_slow_db": 0.006441980091748015,
+   "bright_vib_db": 0.009648992316088302,
+   "bright_fast_db": 0.008320901710059335,
+   "rate_hz": 6.428571428571428,
+   "extent_c": 0.03467730716265805,
+   "prominence": 0.2411625179077019,
+   "cycles": 13.5,
+   "peak_ratio": 1.1801557564814267,
+   "present": false,
+   "level_extent_db": 0.006018901875260827,
+   "level_per_c": 0.16558617582174465,
+   "level_phase_deg": 15.759213882868321,
+   "level_coherence": 0.9826134025239388,
+   "up_extent_db": 0.018425889405329503,
+   "up_per_c": -0.4306987881431728,
+   "up_phase_deg": 150.3964308043884,
+   "up_coherence": 0.869115994474564,
+   "bright_extent_db": 0.023236730688864556,
+   "bright_per_c": -0.6046530607045403,
+   "bright_phase_deg": 161.6151526187504,
+   "bright_coherence": 0.9041862058582069
+  }
+ },
+ {
+  "name": "verify_G2_loud_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 7.1933070866870565,
+    "cents_lo": -7.960483809456694,
+    "cents_hi": 11.150076588779028,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -12.957820445138392,
+    "speak_s": 0.175
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "G2",
+     6.8,
+     0.276,
+     1.26,
+     0.0,
+     0.066,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 107.66539529990405,
+  "refactors": 452,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.40391811551609,
+   "slow_c": 0.2694555009902342,
+   "vib_c": 1.7190522334790572,
+   "fast_c": 0.02484795745803081,
+   "level_slow_db": 0.018710063883244997,
+   "level_vib_db": 0.12046666720768441,
+   "level_fast_db": 0.0019333126983766085,
+   "up_slow_db": 0.08627599657660513,
+   "up_vib_db": 0.5352634915389549,
+   "up_fast_db": 0.024518025986099763,
+   "bright_slow_db": 0.06949768546856702,
+   "bright_vib_db": 0.42879132491136374,
+   "bright_fast_db": 0.025182741671651448,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 4.894643116741512,
+   "prominence": 0.9893658352902885,
+   "cycles": 8.625,
+   "peak_ratio": 757.7088960256044,
+   "present": false,
+   "level_extent_db": 0.3430641709284413,
+   "level_per_c": -0.06405297715485118,
+   "level_phase_deg": 156.0678411077179,
+   "level_coherence": 0.9996603903536342,
+   "up_extent_db": 1.5236402589294782,
+   "up_per_c": -0.30969434436582444,
+   "up_phase_deg": 174.20726089320436,
+   "up_coherence": 0.9999782168345178,
+   "bright_extent_db": 1.2199634421166317,
+   "bright_per_c": -0.2492170853729782,
+   "bright_phase_deg": 179.29857770133313,
+   "bright_coherence": 0.999928954500321
+  }
+ },
+ {
+  "name": "verify_G2_loud_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 7.170166998274379,
+    "cents_lo": -8.274222557722275,
+    "cents_hi": 10.349134288356344,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -12.936759532050761,
+    "speak_s": 0.15
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 110.34338970016688,
+  "refactors": 452,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.431432991539,
+   "slow_c": 0.5478423645579494,
+   "vib_c": 0.3072686251103339,
+   "fast_c": 0.18704961327277828,
+   "level_slow_db": 0.03461575640092253,
+   "level_vib_db": 0.017235876018390255,
+   "level_fast_db": 0.006557603331548676,
+   "up_slow_db": 0.15925334698415833,
+   "up_vib_db": 0.08358758496223889,
+   "up_fast_db": 0.0471231582353822,
+   "bright_slow_db": 0.12859034007217293,
+   "bright_vib_db": 0.07335456264305193,
+   "bright_fast_db": 0.042105369417506026,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 0.8591006395149147,
+   "prominence": 0.32421176245441236,
+   "cycles": 7.375,
+   "peak_ratio": 0.517036165685318,
+   "present": false,
+   "level_extent_db": 0.06073520352780426,
+   "level_per_c": -0.058557941292621735,
+   "level_phase_deg": 167.24358387778733,
+   "level_coherence": 0.7212512509532093,
+   "up_extent_db": 0.25452882673192123,
+   "up_per_c": -0.29111655531581576,
+   "up_phase_deg": 177.65253302116966,
+   "up_coherence": 0.9671128696859956,
+   "bright_extent_db": 0.20439373454663914,
+   "bright_per_c": -0.23593814541983346,
+   "bright_phase_deg": -179.6729767950738,
+   "bright_coherence": 0.9834751655502293
+  }
+ },
+ {
+  "name": "verify_D3_soft_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.4107048297134597,
+    "cents_lo": 2.292126576701737,
+    "cents_hi": 2.554629558426548,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -28.83644379766337,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 144.74451910052449,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 147.03614603072484,
+   "slow_c": 1.4758831655380952e-05,
+   "vib_c": 6.419657515703856e-06,
+   "fast_c": 0.00015839255855909897,
+   "level_slow_db": 9.193536376249351e-07,
+   "level_vib_db": 5.124560408052366e-07,
+   "level_fast_db": 2.7975326961445297e-05,
+   "up_slow_db": 1.9070086272526482e-05,
+   "up_vib_db": 1.425379964353154e-05,
+   "up_fast_db": 0.00030497026654498937,
+   "bright_slow_db": 1.831682838692318e-05,
+   "bright_vib_db": 1.3789316052133759e-05,
+   "bright_fast_db": 0.00028466922649016986,
+   "rate_hz": 4.345238095238095,
+   "extent_c": 1.2587557784109994e-05,
+   "prominence": 0.0020853996252211625,
+   "cycles": 9.125,
+   "peak_ratio": 0.2266285111752326,
+   "present": false,
+   "level_extent_db": 7.921955837249019e-07,
+   "level_per_c": 0.05619972344031488,
+   "level_phase_deg": -15.098130670026393,
+   "level_coherence": 0.8554584047137054,
+   "up_extent_db": 1.7229104090425035e-05,
+   "up_per_c": 0.9928838109211876,
+   "up_phase_deg": -2.2917955601527504,
+   "up_coherence": 0.527047137366924,
+   "bright_extent_db": 1.657901686584111e-05,
+   "bright_per_c": 0.937452833490287,
+   "bright_phase_deg": -1.4832166170565628,
+   "bright_coherence": 0.5069385630119627
+  }
+ },
+ {
+  "name": "verify_D3_soft_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.4381297079595923,
+    "cents_lo": -2.0198701241438455,
+    "cents_hi": 6.672414016366989,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -28.816555208072018,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "D3",
+     8.9,
+     0.42,
+     0.289,
+     0.0,
+     0.046,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 144.4757986003533,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 147.0362215688373,
+   "slow_c": 0.48493644338589437,
+   "vib_c": 3.0940528455856238,
+   "fast_c": 0.05268268818512,
+   "level_slow_db": 0.02310939790102168,
+   "level_vib_db": 0.14631960741357528,
+   "level_fast_db": 0.0018304858886919039,
+   "up_slow_db": 0.07382116247135316,
+   "up_vib_db": 0.4852482462223577,
+   "up_fast_db": 0.057735844866933304,
+   "bright_slow_db": 0.09602481976693648,
+   "bright_vib_db": 0.6241799965725869,
+   "bright_fast_db": 0.05936365447060931,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 8.810808965175905,
+   "prominence": 0.9895475794275941,
+   "cycles": 8.625,
+   "peak_ratio": 786.0570537264188,
+   "present": true,
+   "level_extent_db": 0.416719310680001,
+   "level_per_c": -0.04345556271872133,
+   "level_phase_deg": 156.7616819806756,
+   "level_coherence": 0.9998281169587526,
+   "up_extent_db": 1.378170637327937,
+   "up_per_c": 0.15635627944246672,
+   "up_phase_deg": -1.529219389349498,
+   "up_coherence": 0.9999209021225949,
+   "bright_extent_db": 1.774486503110212,
+   "bright_per_c": 0.20009032004146432,
+   "bright_phase_deg": -6.5198903691398575,
+   "bright_coherence": 0.9999405335796981
+  }
+ },
+ {
+  "name": "verify_D3_soft_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.773429731831631,
+    "cents_lo": -1.3296425286161373,
+    "cents_hi": 5.747144463304229,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -28.84452215349254,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 152.49527529999614,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 147.05791588933803,
+   "slow_c": 1.1985415330081857,
+   "vib_c": 0.7298310776046864,
+   "fast_c": 0.5317296068971721,
+   "level_slow_db": 0.04550040450707523,
+   "level_vib_db": 0.04460936596768996,
+   "level_fast_db": 0.01628681544007367,
+   "up_slow_db": 0.2911624227500155,
+   "up_vib_db": 0.3240853395075368,
+   "up_fast_db": 0.1746419890256237,
+   "bright_slow_db": 0.31376619758191704,
+   "bright_vib_db": 0.3009974823858314,
+   "bright_fast_db": 0.1725900840482047,
+   "rate_hz": 5.178571428571428,
+   "extent_c": 1.7028756619377692,
+   "prominence": 0.24159424090354492,
+   "cycles": 10.875,
+   "peak_ratio": 0.6868093824131323,
+   "present": false,
+   "level_extent_db": 0.08461622421456715,
+   "level_per_c": 0.006576636569855067,
+   "level_phase_deg": 70.32249165613435,
+   "level_coherence": 0.15449479987691767,
+   "up_extent_db": 0.7570383699178294,
+   "up_per_c": 0.3873869500777439,
+   "up_phase_deg": -0.46130456980142287,
+   "up_coherence": 0.7593608780489761,
+   "bright_extent_db": 0.7137837692711162,
+   "bright_per_c": 0.3813221005190402,
+   "bright_phase_deg": -3.2321738716652826,
+   "bright_coherence": 0.8302316630305644
+  }
+ },
+ {
+  "name": "verify_D3_medium_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.1987295111595344,
+    "cents_lo": 2.1795723021891398,
+    "cents_hi": 2.3430676285714434,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.506388299402285,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 83.97968070022762,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 147.01826999619536,
+   "slow_c": 0.0008897364698746868,
+   "vib_c": 0.00043447973187238993,
+   "fast_c": 0.00042445288984809096,
+   "level_slow_db": 0.0002251169925862511,
+   "level_vib_db": 0.00014188475630700322,
+   "level_fast_db": 0.00012071510435663967,
+   "up_slow_db": 0.0013126131484028358,
+   "up_vib_db": 0.0008644441088796428,
+   "up_fast_db": 0.0006405933231581554,
+   "bright_slow_db": 0.0011349610942901862,
+   "bright_vib_db": 0.0007561118058796764,
+   "bright_fast_db": 0.0005522932798386858,
+   "rate_hz": 5.892857142857142,
+   "extent_c": 0.0011661099349473305,
+   "prominence": 0.1558253093569679,
+   "cycles": 12.375,
+   "peak_ratio": 0.5799500512763603,
+   "present": false,
+   "level_extent_db": 0.00038913129993819464,
+   "level_per_c": 0.3333341587514094,
+   "level_phase_deg": -2.646627709582719,
+   "level_coherence": 0.9999385264272637,
+   "up_extent_db": 0.002377217889353221,
+   "up_per_c": 1.998042532074356,
+   "up_phase_deg": -11.440037424357953,
+   "up_coherence": 0.9999553518234403,
+   "bright_extent_db": 0.002080682528566179,
+   "bright_per_c": 1.7373680321397469,
+   "bright_phase_deg": -13.163868048445856,
+   "bright_coherence": 0.9999548752098018
+  }
+ },
+ {
+  "name": "verify_D3_medium_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.26888064061876,
+    "cents_lo": -1.6712662852396296,
+    "cents_hi": 5.962206341547132,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.490797311804677,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "D3",
+     7.8,
+     0.332,
+     0.908,
+     0.0,
+     0.051,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 89.24031199980527,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 147.0184493695711,
+   "slow_c": 0.4317644539036805,
+   "vib_c": 2.765137775112611,
+   "fast_c": 0.050553518785836894,
+   "level_slow_db": 0.016452248723016687,
+   "level_vib_db": 0.1042377950763507,
+   "level_fast_db": 0.0029302955434268563,
+   "up_slow_db": 0.06054621937547555,
+   "up_vib_db": 0.39037114798879824,
+   "up_fast_db": 0.035965016060052854,
+   "bright_slow_db": 0.08024223522051935,
+   "bright_vib_db": 0.5152395844649589,
+   "bright_fast_db": 0.035670833234101564,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 7.8731083227289655,
+   "prominence": 0.9894012343241113,
+   "cycles": 8.625,
+   "peak_ratio": 759.1020314277955,
+   "present": true,
+   "level_extent_db": 0.2967934821192674,
+   "level_per_c": -0.03600525652143762,
+   "level_phase_deg": 162.7766619036855,
+   "level_coherence": 0.9999200361780731,
+   "up_extent_db": 1.1102643625073463,
+   "up_per_c": 0.13342162453006212,
+   "up_phase_deg": -18.88146883682417,
+   "up_coherence": 0.9998510952948366,
+   "bright_extent_db": 1.4662259429396307,
+   "bright_per_c": 0.17655595537243135,
+   "bright_phase_deg": -18.539619453387914,
+   "bright_coherence": 0.9998697398776155
+  }
+ },
+ {
+  "name": "verify_D3_medium_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.503504755355326,
+    "cents_lo": -0.2506758009141707,
+    "cents_hi": 4.617896722397333,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.516713905285528,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 93.9039700999856,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 147.03590985965494,
+   "slow_c": 0.8579330620931634,
+   "vib_c": 0.49421650343527734,
+   "fast_c": 0.35112433091558787,
+   "level_slow_db": 0.026874446667367206,
+   "level_vib_db": 0.019798665843089126,
+   "level_fast_db": 0.00855349504472944,
+   "up_slow_db": 0.13080498734326051,
+   "up_vib_db": 0.08375273837920327,
+   "up_fast_db": 0.051695517384229527,
+   "bright_slow_db": 0.16112445334458414,
+   "bright_vib_db": 0.09354233278766431,
+   "bright_fast_db": 0.056866560278328,
+   "rate_hz": 5.178571428571428,
+   "extent_c": 1.1263205742367544,
+   "prominence": 0.21756844576979245,
+   "cycles": 10.875,
+   "peak_ratio": 0.593976018925333,
+   "present": false,
+   "level_extent_db": 0.035653051595399624,
+   "level_per_c": -0.003984983828953724,
+   "level_phase_deg": 102.24496589813803,
+   "level_coherence": 0.3523189057839686,
+   "up_extent_db": 0.1957435983176302,
+   "up_per_c": 0.16342412817700452,
+   "up_phase_deg": -17.536369602560388,
+   "up_coherence": 0.9725597307722424,
+   "bright_extent_db": 0.21310433918560548,
+   "bright_per_c": 0.17446177423406276,
+   "bright_phase_deg": -22.669287197591544,
+   "bright_coherence": 0.9985660328149838
+  }
+ },
+ {
+  "name": "verify_D3_loud_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -0.31622623144500994,
+    "cents_lo": -0.47194284311632384,
+    "cents_hi": -0.20548311835279706,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -13.12894039211854,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 91.20845769997686,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 146.8022108021324,
+   "slow_c": 0.0065715236017649895,
+   "vib_c": 0.007739104235245471,
+   "fast_c": 0.010620804877644491,
+   "level_slow_db": 0.0013149688735598847,
+   "level_vib_db": 0.001560818243144605,
+   "level_fast_db": 0.0022241613800054166,
+   "up_slow_db": 0.0021745770371654734,
+   "up_vib_db": 0.0023936432658503174,
+   "up_fast_db": 0.0030467334763619896,
+   "bright_slow_db": 0.0011752243731893437,
+   "bright_vib_db": 0.0016328273033278222,
+   "bright_fast_db": 0.0036307902482000582,
+   "rate_hz": 7.559523809523809,
+   "extent_c": 0.013796092457689327,
+   "prominence": 0.19342811765179585,
+   "cycles": 15.875,
+   "peak_ratio": 1.1587214289322287,
+   "present": false,
+   "level_extent_db": 0.002718405777204281,
+   "level_per_c": 0.1940486049642431,
+   "level_phase_deg": 1.5176965643731815,
+   "level_coherence": 0.9705310506052922,
+   "up_extent_db": 0.0047285156355795135,
+   "up_per_c": 0.21575489523563468,
+   "up_phase_deg": -47.853902077067026,
+   "up_coherence": 0.8800524635588179,
+   "bright_extent_db": 0.0040829809329923795,
+   "bright_per_c": 0.024775690865184403,
+   "bright_phase_deg": -84.88044959534285,
+   "bright_coherence": 0.8801298665466236
+  }
+ },
+ {
+  "name": "verify_D3_loud_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -0.2791080404488452,
+    "cents_lo": -3.791592009495367,
+    "cents_hi": 2.8679477248756466,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -13.10471435813505,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "D3",
+     6.8,
+     0.242,
+     1.66,
+     0.0,
+     0.058,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 90.7600271999836,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 146.80214193328445,
+   "slow_c": 0.37577724926732486,
+   "vib_c": 2.4055966830359976,
+   "fast_c": 0.06198031788283976,
+   "level_slow_db": 0.01228593443591347,
+   "level_vib_db": 0.0794498793130015,
+   "level_fast_db": 0.002477305646063286,
+   "up_slow_db": 0.08636495922335144,
+   "up_vib_db": 0.5483650023733782,
+   "up_fast_db": 0.03875428414869893,
+   "bright_slow_db": 0.1112959504052482,
+   "bright_vib_db": 0.7070849883017616,
+   "bright_fast_db": 0.038197464366448504,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 6.849050685659303,
+   "prominence": 0.9890796333293712,
+   "cycles": 8.625,
+   "peak_ratio": 779.3717769667536,
+   "present": true,
+   "level_extent_db": 0.22607775093381965,
+   "level_per_c": -0.033007006932679675,
+   "level_phase_deg": 179.4558237108399,
+   "level_coherence": 0.9999921192195884,
+   "up_extent_db": 1.560727984653203,
+   "up_per_c": 0.2135565656374949,
+   "up_phase_deg": -20.407538043749277,
+   "up_coherence": 0.9998483736903331,
+   "bright_extent_db": 2.0130561191901024,
+   "bright_per_c": 0.2796083484559633,
+   "bright_phase_deg": -17.94156363077349,
+   "bright_coherence": 0.9998832036268279
+  }
+ },
+ {
+  "name": "verify_D3_loud_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -0.18575119266500092,
+    "cents_lo": -1.8219221819479132,
+    "cents_hi": 1.1337534218406504,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -13.12969174093988,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 92.44412779994309,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 146.81006743382972,
+   "slow_c": 0.5078781591721513,
+   "vib_c": 0.2817322769537107,
+   "fast_c": 0.24973317531087014,
+   "level_slow_db": 0.013345838565066614,
+   "level_vib_db": 0.010868041979167506,
+   "level_fast_db": 0.006741521596381293,
+   "up_slow_db": 0.14660536067908064,
+   "up_vib_db": 0.10449876978838063,
+   "up_fast_db": 0.06608434861900822,
+   "bright_slow_db": 0.17632015352845198,
+   "bright_vib_db": 0.1155970512801669,
+   "bright_fast_db": 0.07419635687219607,
+   "rate_hz": 5.178571428571428,
+   "extent_c": 0.6444636215982711,
+   "prominence": 0.1955170540498826,
+   "cycles": 10.875,
+   "peak_ratio": 0.5447060034279196,
+   "present": false,
+   "level_extent_db": 0.020145820898480295,
+   "level_per_c": 0.001404508920401195,
+   "level_phase_deg": 65.50004702019672,
+   "level_coherence": 0.011738795266005592,
+   "up_extent_db": 0.24797650394211307,
+   "up_per_c": 0.34042399416733893,
+   "up_phase_deg": -19.306343257544526,
+   "up_coherence": 0.8787977470973282,
+   "bright_extent_db": 0.2741421488992905,
+   "bright_per_c": 0.38453386500763,
+   "bright_phase_deg": -19.774561564076325,
+   "bright_coherence": 0.9227975860722146
+  }
+ },
+ {
+  "name": "verify_G3_soft_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.13622714496457808,
+    "cents_lo": -3.7611093989418776,
+    "cents_hi": 0.1787192326853019,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.085807397311036,
+    "speak_s": 0.1
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 106.27877059951425,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 196.0093360955978,
+   "slow_c": 9.433072723166978e-05,
+   "vib_c": 0.0005371118564259114,
+   "fast_c": 0.0002476658588695226,
+   "level_slow_db": 4.4449782795856565e-05,
+   "level_vib_db": 0.00024972972905898687,
+   "level_fast_db": 3.1358452039298687e-05,
+   "up_slow_db": 0.000161035704547273,
+   "up_vib_db": 0.0009547514142734899,
+   "up_fast_db": 0.0008203110744163795,
+   "bright_slow_db": 0.0001770898453357925,
+   "bright_vib_db": 0.0010370187958008386,
+   "bright_fast_db": 0.0008392078794497979,
+   "rate_hz": 3.9880952380952377,
+   "extent_c": 0.0015119919801984015,
+   "prominence": 0.8766867250852011,
+   "cycles": 8.375,
+   "peak_ratio": 10707.22416608633,
+   "present": false,
+   "level_extent_db": 0.0007145735642898787,
+   "level_per_c": 0.4656455414711653,
+   "level_phase_deg": -9.843192459834773,
+   "level_coherence": 0.9999936903867872,
+   "up_extent_db": 0.002580271480428341,
+   "up_per_c": -0.6627962250806345,
+   "up_phase_deg": -112.8547647282425,
+   "up_coherence": 0.9999481898040541,
+   "bright_extent_db": 0.002829627090897613,
+   "bright_per_c": -1.1290212608384131,
+   "bright_phase_deg": -127.10655371820802,
+   "bright_coherence": 0.9999523063159818
+  }
+ },
+ {
+  "name": "verify_G3_soft_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.11558455176594801,
+    "cents_lo": -12.605720502444651,
+    "cents_hi": 4.487577295421884,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.09913192442624,
+    "speak_s": 0.125
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "G3",
+     8.9,
+     0.002,
+     1.153,
+     0.0,
+     0.057,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 104.34393520001322,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 196.00908731546775,
+   "slow_c": 0.48776096060579627,
+   "vib_c": 3.1170126589733296,
+   "fast_c": 0.05150091951237103,
+   "level_slow_db": 0.002138302069327011,
+   "level_vib_db": 0.015814273053567616,
+   "level_fast_db": 0.0019190838175404724,
+   "up_slow_db": 0.1393612244708002,
+   "up_vib_db": 0.8905556051858138,
+   "up_fast_db": 0.10101757231630902,
+   "bright_slow_db": 0.14092269248713132,
+   "bright_vib_db": 0.9017449174642116,
+   "bright_fast_db": 0.10004924464987133,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 8.875576182620502,
+   "prominence": 0.9895783032690529,
+   "cycles": 8.625,
+   "peak_ratio": 753.1284380069058,
+   "present": true,
+   "level_extent_db": 0.04478747028453196,
+   "level_per_c": 0.0025859228868556653,
+   "level_phase_deg": -59.14214556535533,
+   "level_coherence": 0.9982261825153538,
+   "up_extent_db": 2.529009201368571,
+   "up_per_c": -0.27880938560276247,
+   "up_phase_deg": 168.0990450790398,
+   "up_coherence": 0.999955070672037,
+   "bright_extent_db": 2.5608698273760573,
+   "bright_per_c": -0.28153351285054384,
+   "bright_phase_deg": 167.36337363350776,
+   "bright_coherence": 0.9999471528832719
+  }
+ },
+ {
+  "name": "verify_G3_soft_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.48803346959613936,
+    "cents_lo": -3.7837183673039703,
+    "cents_hi": 3.7015024462815633,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.096529810379067,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 107.07217969931662,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 196.04294599814347,
+   "slow_c": 1.237943370350354,
+   "vib_c": 0.7792625601532838,
+   "fast_c": 0.4733034492879371,
+   "level_slow_db": 0.03454618567985615,
+   "level_vib_db": 0.04590873402004218,
+   "level_fast_db": 0.026194564176993243,
+   "up_slow_db": 0.3435353559813088,
+   "up_vib_db": 0.19421339272178104,
+   "up_fast_db": 0.1296330976213713,
+   "bright_slow_db": 0.36614844729500895,
+   "bright_vib_db": 0.2191565316927995,
+   "bright_fast_db": 0.1454978830630518,
+   "rate_hz": 5.178571428571428,
+   "extent_c": 1.798352876387723,
+   "prominence": 0.25232050898728914,
+   "cycles": 10.875,
+   "peak_ratio": 0.7153822976333084,
+   "present": false,
+   "level_extent_db": 0.1020160928446354,
+   "level_per_c": 0.04287037464090253,
+   "level_phase_deg": -2.1752599568260917,
+   "level_coherence": 0.5719435208479143,
+   "up_extent_db": 0.43308357170999573,
+   "up_per_c": -0.23317062920941514,
+   "up_phase_deg": 167.39728458544698,
+   "up_coherence": 0.9843232542619492,
+   "bright_extent_db": 0.5065877727820515,
+   "bright_per_c": -0.27618349124770336,
+   "bright_phase_deg": 168.97860612078318,
+   "bright_coherence": 0.9977133977349246
+  }
+ },
+ {
+  "name": "verify_G3_medium_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -6.373656953676528,
+    "cents_lo": -11.9250224520533,
+    "cents_hi": -6.3029370228692745,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -14.513555977450176,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 91.33476669993252,
+  "refactors": 250,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 195.27787321713674,
+   "slow_c": 4.447312262509615e-05,
+   "vib_c": 0.00011426378242290205,
+   "fast_c": 0.0006548402465539803,
+   "level_slow_db": 2.2140290751832195e-05,
+   "level_vib_db": 0.00015427820999704673,
+   "level_fast_db": 8.537263194228776e-05,
+   "up_slow_db": 0.00010985076947463692,
+   "up_vib_db": 0.0005340083854120957,
+   "up_fast_db": 0.00032599959861193405,
+   "bright_slow_db": 0.00012711451230560801,
+   "bright_vib_db": 0.0006412797268206507,
+   "bright_fast_db": 0.00037867519757040625,
+   "rate_hz": 4.7023809523809526,
+   "extent_c": 0.00021462215495115695,
+   "prominence": 0.07100364014886425,
+   "cycles": 9.875,
+   "peak_ratio": 1.5149177272286458,
+   "present": false,
+   "level_extent_db": 0.0004295271086718466,
+   "level_per_c": -0.5557097716867793,
+   "level_phase_deg": -107.16069905694067,
+   "level_coherence": 0.8856553500680457,
+   "up_extent_db": 0.0013939243307680412,
+   "up_per_c": -3.594534052755418,
+   "up_phase_deg": 125.92143183197683,
+   "up_coherence": 0.8899390761866401,
+   "bright_extent_db": 0.0016961107832942596,
+   "bright_per_c": -3.0525588300322246,
+   "bright_phase_deg": 114.201911014344,
+   "bright_coherence": 0.8877683401599553
+  }
+ },
+ {
+  "name": "verify_G3_medium_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -6.551918497261852,
+    "cents_lo": -11.9250224520533,
+    "cents_hi": -2.59519489214319,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -14.52094821320799,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "G3",
+     7.8,
+     0.235,
+     0.657,
+     0.0,
+     0.057,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 94.33473840076476,
+  "refactors": 250,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 195.26194165405278,
+   "slow_c": 0.4248659149065217,
+   "vib_c": 2.7266187009946203,
+   "fast_c": 0.05267322473165567,
+   "level_slow_db": 0.011707960025752123,
+   "level_vib_db": 0.07292258665461057,
+   "level_fast_db": 0.002683157861879137,
+   "up_slow_db": 0.02681208370250955,
+   "up_vib_db": 0.1828711757355525,
+   "up_fast_db": 0.025307851869756193,
+   "bright_slow_db": 0.020755625223410217,
+   "bright_vib_db": 0.14760496882863655,
+   "bright_fast_db": 0.0258513590994859,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 7.763317941114954,
+   "prominence": 0.9894244963029093,
+   "cycles": 8.625,
+   "peak_ratio": 743.8265735725641,
+   "present": true,
+   "level_extent_db": 0.20773418500921312,
+   "level_per_c": -0.024344479601835244,
+   "level_phase_deg": 155.4906032447462,
+   "level_coherence": 0.999767261910558,
+   "up_extent_db": 0.5183590450760301,
+   "up_per_c": -0.060499472162409106,
+   "up_phase_deg": -154.9801360513983,
+   "up_coherence": 0.9998287374987362,
+   "bright_extent_db": 0.41673804273482956,
+   "bright_per_c": -0.03631043039194843,
+   "bright_phase_deg": -132.57939436875722,
+   "bright_coherence": 0.9994311474559506
+  }
+ },
+ {
+  "name": "verify_G3_medium_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -6.239718845715654,
+    "cents_lo": -11.601141532164888,
+    "cents_hi": -3.6994276634542866,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -14.511669725573821,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 98.9522733995691,
+  "refactors": 250,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 195.28996490695727,
+   "slow_c": 0.8530196174384744,
+   "vib_c": 0.506976169543746,
+   "fast_c": 0.3603196041873452,
+   "level_slow_db": 0.019257517884977645,
+   "level_vib_db": 0.016640503066244504,
+   "level_fast_db": 0.007704093803176197,
+   "up_slow_db": 0.038673560187086654,
+   "up_vib_db": 0.03836295165077954,
+   "up_fast_db": 0.047453952734082365,
+   "bright_slow_db": 0.029396462013365696,
+   "bright_vib_db": 0.03924444934313107,
+   "bright_fast_db": 0.04617257554708902,
+   "rate_hz": 5.178571428571428,
+   "extent_c": 1.162660354446343,
+   "prominence": 0.22870396746365335,
+   "cycles": 10.875,
+   "peak_ratio": 0.6389646192426116,
+   "present": false,
+   "level_extent_db": 0.030603820979186225,
+   "level_per_c": 0.00570549032326013,
+   "level_phase_deg": 68.18077211069428,
+   "level_coherence": 0.34009744803174186,
+   "up_extent_db": 0.08272636956561744,
+   "up_per_c": -0.016674804605093334,
+   "up_phase_deg": -107.12200695378372,
+   "up_coherence": 0.633638864353615,
+   "bright_extent_db": 0.08939273389171574,
+   "bright_per_c": -0.022468637525466583,
+   "bright_phase_deg": -108.11298930687788,
+   "bright_coherence": 0.8835597510044456
+  }
+ },
+ {
+  "name": "verify_G3_loud_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.03888320323795179,
+    "cents_lo": -0.1950238569572277,
+    "cents_hi": 0.4948017271438767,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -8.675987363629169,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 91.52735400013626,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 195.9980429935776,
+   "slow_c": 0.022233349128003996,
+   "vib_c": 0.03912464114611715,
+   "fast_c": 0.16122853443819327,
+   "level_slow_db": 0.010378027255877555,
+   "level_vib_db": 0.01777314288000044,
+   "level_fast_db": 0.01776116831758469,
+   "up_slow_db": 0.023653997802533997,
+   "up_vib_db": 0.02994775742182436,
+   "up_fast_db": 0.05517625301310747,
+   "bright_slow_db": 0.03180203916703165,
+   "bright_vib_db": 0.04412588851325214,
+   "bright_fast_db": 0.06716789521312477,
+   "rate_hz": 5.0,
+   "extent_c": 0.08487872956792941,
+   "prominence": 0.2729445760710744,
+   "cycles": 10.5,
+   "peak_ratio": 2.488246381375592,
+   "present": false,
+   "level_extent_db": 0.03194875900221317,
+   "level_per_c": 0.3458973251216858,
+   "level_phase_deg": 5.967885886122531,
+   "level_coherence": 0.8536983311729252,
+   "up_extent_db": 0.0633192151758092,
+   "up_per_c": -0.6567038524513152,
+   "up_phase_deg": 177.8041162707062,
+   "up_coherence": 0.7760753446567283,
+   "bright_extent_db": 0.0905822652657686,
+   "bright_per_c": -1.0174014981820347,
+   "bright_phase_deg": -179.37660609080186,
+   "bright_coherence": 0.9089658045631753
+  }
+ },
+ {
+  "name": "verify_G3_loud_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.06959088111166509,
+    "cents_lo": -3.508017687934816,
+    "cents_hi": 3.45224454813898,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -8.669673340318225,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "G3",
+     6.8,
+     0.15,
+     1.352,
+     0.0,
+     0.053,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 86.98058560024947,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 196.00490237567124,
+   "slow_c": 0.3934191253186788,
+   "vib_c": 2.465111549196907,
+   "fast_c": 0.15332499202272812,
+   "level_slow_db": 0.015013060929718623,
+   "level_vib_db": 0.057810882451859655,
+   "level_fast_db": 0.01795934488670397,
+   "up_slow_db": 0.10703372530666164,
+   "up_vib_db": 0.6485452089127086,
+   "up_fast_db": 0.05629465657037534,
+   "bright_slow_db": 0.10574897578761237,
+   "bright_vib_db": 0.6010921279234737,
+   "bright_fast_db": 0.07018329290382755,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 7.021791270951658,
+   "prominence": 0.9890481357191647,
+   "cycles": 8.625,
+   "peak_ratio": 678.7745998279042,
+   "present": true,
+   "level_extent_db": 0.16198011219469347,
+   "level_per_c": -0.022760780603920013,
+   "level_phase_deg": 176.01018694618006,
+   "level_coherence": 0.9782601901121963,
+   "up_extent_db": 1.8467207602831606,
+   "up_per_c": -0.2629673638484112,
+   "up_phase_deg": 179.2817635607243,
+   "up_coherence": 0.9999201517787462,
+   "bright_extent_db": 1.7114850191350088,
+   "bright_per_c": -0.24367564565456962,
+   "bright_phase_deg": 179.59329421654223,
+   "bright_coherence": 0.9995298322193829
+  }
+ },
+ {
+  "name": "verify_G3_loud_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.2236161052514664,
+    "cents_lo": -1.821558668056201,
+    "cents_hi": 1.8927033846597807,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -8.669041742191135,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 88.90044389944524,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 196.01624935154211,
+   "slow_c": 0.6431021143195373,
+   "vib_c": 0.3311194652263068,
+   "fast_c": 0.42604909382840916,
+   "level_slow_db": 0.022534305276275507,
+   "level_vib_db": 0.0175956073527089,
+   "level_fast_db": 0.026358696624040626,
+   "up_slow_db": 0.1933368126476855,
+   "up_vib_db": 0.0918196994140755,
+   "up_fast_db": 0.10445979149367937,
+   "bright_slow_db": 0.186172443610585,
+   "bright_vib_db": 0.0940980283200382,
+   "bright_fast_db": 0.1027948082847695,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 0.9315356793288984,
+   "prominence": 0.31587315570070695,
+   "cycles": 7.375,
+   "peak_ratio": 0.27938470284987343,
+   "present": false,
+   "level_extent_db": 0.047481108714084605,
+   "level_per_c": -0.01178018311632679,
+   "level_phase_deg": -119.17032817863317,
+   "level_coherence": 0.22484171731663563,
+   "up_extent_db": 0.27006543189478016,
+   "up_per_c": -0.2775923936396843,
+   "up_phase_deg": 174.7945542846893,
+   "up_coherence": 0.924412423481609,
+   "bright_extent_db": 0.26941185148935604,
+   "bright_per_c": -0.26965143516733037,
+   "bright_phase_deg": 170.09151091102177,
+   "bright_coherence": 0.8958280886338452
+  }
+ },
+ {
+  "name": "verify_A#3_soft_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.15401000073546742,
+    "cents_lo": 0.09742573233158112,
+    "cents_hi": 0.16883650403799705,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -25.49376772782409,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 128.1497287992388,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 233.10642304270908,
+   "slow_c": 1.94841046034697e-05,
+   "vib_c": 0.00018239991355130142,
+   "fast_c": 0.00017316962863614618,
+   "level_slow_db": 7.081810159524211e-06,
+   "level_vib_db": 3.2069642442111697e-05,
+   "level_fast_db": 1.5077547512779097e-05,
+   "up_slow_db": 6.73914464558134e-05,
+   "up_vib_db": 0.00043934447725848386,
+   "up_fast_db": 0.0002066385306568799,
+   "bright_slow_db": 6.741347055753764e-05,
+   "bright_vib_db": 0.00040865094648789445,
+   "bright_fast_db": 0.0001938260880745045,
+   "rate_hz": 5.833333333333333,
+   "extent_c": 0.0005114710389735966,
+   "prominence": 0.6603601225490384,
+   "cycles": 12.25,
+   "peak_ratio": 203.00313688041194,
+   "present": false,
+   "level_extent_db": 8.996475058890061e-05,
+   "level_per_c": 0.15689613962467708,
+   "level_phase_deg": -26.71070810899311,
+   "level_coherence": 0.9971016518080184,
+   "up_extent_db": 0.0012368857784365317,
+   "up_per_c": 2.264244884704778,
+   "up_phase_deg": -20.470340683524324,
+   "up_coherence": 0.9988182431264699,
+   "bright_extent_db": 0.0011506038489447793,
+   "bright_per_c": 2.1128822385183113,
+   "bright_phase_deg": -19.983284576832812,
+   "bright_coherence": 0.9987969637690134
+  }
+ },
+ {
+  "name": "verify_A#3_soft_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.15659985190118886,
+    "cents_lo": -4.245257573964094,
+    "cents_hi": 4.608851466056757,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -25.565525867007835,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "A#3",
+     8.9,
+     0.374,
+     0.678,
+     0.0,
+     0.035,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 121.47957979980856,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 233.10660285022774,
+   "slow_c": 0.49149526978380725,
+   "vib_c": 3.117818276965719,
+   "fast_c": 0.03033347493425257,
+   "level_slow_db": 0.02919910826670696,
+   "level_vib_db": 0.18483313146902952,
+   "level_fast_db": 0.01409069021424743,
+   "up_slow_db": 0.027626869962811065,
+   "up_vib_db": 0.17623617962469998,
+   "up_fast_db": 0.019287274209456085,
+   "bright_slow_db": 0.055383709693040024,
+   "bright_vib_db": 0.34913230764806347,
+   "bright_fast_db": 0.011592486651078078,
+   "rate_hz": 4.166666666666666,
+   "extent_c": 8.8813582008059,
+   "prominence": 0.9900663940156047,
+   "cycles": 8.75,
+   "peak_ratio": 816.1436535390287,
+   "present": true,
+   "level_extent_db": 0.5255549267952815,
+   "level_per_c": -0.0475783919506869,
+   "level_phase_deg": 143.5346549358949,
+   "level_coherence": 0.9995306666671671,
+   "up_extent_db": 0.5011461476056513,
+   "up_per_c": 0.05604536270877181,
+   "up_phase_deg": -6.657449797490449,
+   "up_coherence": 0.9999679068567908,
+   "bright_extent_db": 0.9946453337600693,
+   "bright_per_c": 0.10388441822835034,
+   "bright_phase_deg": -21.92221213657339,
+   "bright_coherence": 0.9998062839011168
+  }
+ },
+ {
+  "name": "verify_A#3_soft_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.5090998011250312,
+    "cents_lo": -3.660229421642402,
+    "cents_hi": 3.917214064988327,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -25.54936401075522,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 131.04350590053946,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 233.15478490549526,
+   "slow_c": 1.230083317032837,
+   "vib_c": 0.7087635932550064,
+   "fast_c": 0.4527080888922072,
+   "level_slow_db": 0.05761073001131546,
+   "level_vib_db": 0.06668477302084218,
+   "level_fast_db": 0.02527375083356936,
+   "up_slow_db": 0.09645075583339162,
+   "up_vib_db": 0.08438950867532215,
+   "up_fast_db": 0.044324493876324464,
+   "bright_slow_db": 0.1325491685833559,
+   "bright_vib_db": 0.06733824296551309,
+   "bright_fast_db": 0.03136146954658745,
+   "rate_hz": 5.178571428571428,
+   "extent_c": 1.6628612890263044,
+   "prominence": 0.23332748676129927,
+   "cycles": 10.875,
+   "peak_ratio": 0.6330644193344583,
+   "present": false,
+   "level_extent_db": 0.12818274954712294,
+   "level_per_c": 0.024877264059304145,
+   "level_phase_deg": 55.98093370232736,
+   "level_coherence": 0.33274109684164643,
+   "up_extent_db": 0.19636530129138258,
+   "up_per_c": 0.10634074172536964,
+   "up_phase_deg": -3.0411338340377885,
+   "up_coherence": 0.8132161827650345,
+   "bright_extent_db": 0.15515742791354203,
+   "bright_per_c": 0.08167129253827461,
+   "bright_phase_deg": -27.551463954405914,
+   "bright_coherence": 0.9746630329251569
+  }
+ },
+ {
+  "name": "verify_A#3_medium_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.6885324042625389,
+    "cents_lo": 0.6670824240999583,
+    "cents_hi": 0.7105942010695857,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -17.321503435792188,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 92.40442909952253,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 233.1778405228206,
+   "slow_c": 1.3458406872914879e-05,
+   "vib_c": 1.3248520696440035e-05,
+   "fast_c": 3.6251106875212675e-05,
+   "level_slow_db": 1.2337505567785097e-05,
+   "level_vib_db": 5.79212682833345e-06,
+   "level_fast_db": 8.910221110496573e-06,
+   "up_slow_db": 5.194001378987683e-05,
+   "up_vib_db": 5.9587168438173535e-05,
+   "up_fast_db": 8.866121256617068e-05,
+   "bright_slow_db": 5.4454231573615424e-05,
+   "bright_vib_db": 5.4459433566987476e-05,
+   "bright_fast_db": 8.197377509661251e-05,
+   "rate_hz": 5.357142857142857,
+   "extent_c": 2.7906546244690136e-05,
+   "prominence": 0.27697761812517446,
+   "cycles": 11.25,
+   "peak_ratio": 1.6075958903048595,
+   "present": false,
+   "level_extent_db": 1.515718811291724e-05,
+   "level_per_c": 0.4011488040553428,
+   "level_phase_deg": -41.6123337219777,
+   "level_coherence": 0.9758503933080807,
+   "up_extent_db": 0.0001674751079230987,
+   "up_per_c": 5.12776369078581,
+   "up_phase_deg": -29.8869728007918,
+   "up_coherence": 0.9712239312109605,
+   "bright_extent_db": 0.00015337376433304472,
+   "bright_per_c": 4.74609800728864,
+   "bright_phase_deg": -28.724020193504636,
+   "bright_coherence": 0.9697034838367736
+  }
+ },
+ {
+  "name": "verify_A#3_medium_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.6899074303645063,
+    "cents_lo": -3.2906920645612425,
+    "cents_hi": 4.861772477565761,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -17.36600661685611,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "A#3",
+     7.8,
+     0.506,
+     0.674,
+     0.0,
+     0.036,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 98.31073249969631,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 233.17748266374315,
+   "slow_c": 0.44820965661537415,
+   "vib_c": 2.8134251967827577,
+   "fast_c": 0.04626955954995702,
+   "level_slow_db": 0.039626026777225855,
+   "level_vib_db": 0.2482124139228699,
+   "level_fast_db": 0.014777301231860634,
+   "up_slow_db": 0.06361059378005295,
+   "up_vib_db": 0.4026533835412539,
+   "up_fast_db": 0.06714339440294169,
+   "bright_slow_db": 0.025086440806081408,
+   "bright_vib_db": 0.16289490225447686,
+   "bright_fast_db": 0.05413456802621148,
+   "rate_hz": 4.166666666666666,
+   "extent_c": 8.016328280390821,
+   "prominence": 0.9899045696355273,
+   "cycles": 8.75,
+   "peak_ratio": 870.2841989764822,
+   "present": true,
+   "level_extent_db": 0.7065103424489141,
+   "level_per_c": -0.08115815484316936,
+   "level_phase_deg": 157.06416467794685,
+   "level_coherence": 0.9998016558989459,
+   "up_extent_db": 1.1400111911869997,
+   "up_per_c": -0.12199862097492979,
+   "up_phase_deg": 149.09347823535862,
+   "up_coherence": 0.9996811443119051,
+   "bright_extent_db": 0.4528117248835703,
+   "bright_per_c": -0.0409934715850702,
+   "bright_phase_deg": 136.5457727327841,
+   "bright_coherence": 0.9994537025019883
+  }
+ },
+ {
+  "name": "verify_A#3_medium_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.926716777908781,
+    "cents_lo": -1.8659910594110685,
+    "cents_hi": 3.42710478872107,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -17.356162971768654,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 95.37043769937009,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 233.21345030680064,
+   "slow_c": 0.936556097355639,
+   "vib_c": 0.4825474529606109,
+   "fast_c": 0.24559481227002053,
+   "level_slow_db": 0.07286625019110242,
+   "level_vib_db": 0.04063903086542931,
+   "level_fast_db": 0.014998345177885725,
+   "up_slow_db": 0.10578904195193571,
+   "up_vib_db": 0.07975058966357924,
+   "up_fast_db": 0.0364671958537173,
+   "bright_slow_db": 0.04010621491831301,
+   "bright_vib_db": 0.04574826002087561,
+   "bright_fast_db": 0.024075774115459896,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 1.4375638958014185,
+   "prominence": 0.3452409232354915,
+   "cycles": 7.375,
+   "peak_ratio": 0.48093278057299244,
+   "present": false,
+   "level_extent_db": 0.11910659453154081,
+   "level_per_c": -0.0702374152835102,
+   "level_phase_deg": 158.89504522710524,
+   "level_coherence": 0.825712197011054,
+   "up_extent_db": 0.19910255067570254,
+   "up_per_c": -0.0846761572972109,
+   "up_phase_deg": 145.4576887335027,
+   "up_coherence": 0.550904992481469,
+   "bright_extent_db": 0.09780911348565702,
+   "bright_per_c": -0.014494542828081014,
+   "bright_phase_deg": 114.84779972559299,
+   "bright_coherence": 0.2570238785417442
+  }
+ },
+ {
+  "name": "verify_A#3_loud_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -4.054438025843094,
+    "cents_lo": -4.0698034623644626,
+    "cents_hi": -3.604781488655412,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -8.823803055247286,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 85.70091080013663,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 232.53688140911274,
+   "slow_c": 0.0001869935680791454,
+   "vib_c": 0.0010563783389213913,
+   "fast_c": 0.0011786432536326197,
+   "level_slow_db": 7.361677732867869e-05,
+   "level_vib_db": 0.00030936365401817534,
+   "level_fast_db": 0.00033941421356363283,
+   "up_slow_db": 0.0001947504067388803,
+   "up_vib_db": 0.001070503585362562,
+   "up_fast_db": 0.0008861108814218464,
+   "bright_slow_db": 0.0001708103450797725,
+   "bright_vib_db": 0.0008032043265102723,
+   "bright_fast_db": 0.0006112902451220124,
+   "rate_hz": 6.25,
+   "extent_c": 0.002776624115792542,
+   "prominence": 0.7217376170982794,
+   "cycles": 13.125,
+   "peak_ratio": 11.873813891062706,
+   "present": false,
+   "level_extent_db": 0.0007766518439155521,
+   "level_per_c": 0.26999307650064025,
+   "level_phase_deg": -14.134103170309354,
+   "level_coherence": 0.9908042241696062,
+   "up_extent_db": 0.0029373589231378593,
+   "up_per_c": 1.0157343267732897,
+   "up_phase_deg": -13.223139770651585,
+   "up_coherence": 0.9727930323549577,
+   "bright_extent_db": 0.002235448021406147,
+   "bright_per_c": 0.7591678887584689,
+   "bright_phase_deg": -12.89462879853199,
+   "bright_coherence": 0.9357623827997237
+  }
+ },
+ {
+  "name": "verify_A#3_loud_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -4.04901463386248,
+    "cents_lo": -7.185198544697599,
+    "cents_hi": -0.7495685068754256,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -8.879114257541854,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "A#3",
+     6.8,
+     0.507,
+     0.455,
+     0.0,
+     0.047,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 92.63210899941623,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 232.53758739179594,
+   "slow_c": 0.35915421710413803,
+   "vib_c": 2.2743700372342115,
+   "fast_c": 0.040270302464073794,
+   "level_slow_db": 0.026683859216026267,
+   "level_vib_db": 0.1675404623363919,
+   "level_fast_db": 0.01152629456197554,
+   "up_slow_db": 0.020481102105339745,
+   "up_vib_db": 0.1344542699611075,
+   "up_fast_db": 0.03558516298066341,
+   "bright_slow_db": 0.012535268971012654,
+   "bright_vib_db": 0.08387663356414858,
+   "bright_fast_db": 0.02454233223416013,
+   "rate_hz": 4.166666666666666,
+   "extent_c": 6.479126768549999,
+   "prominence": 0.9898867779080771,
+   "cycles": 8.75,
+   "peak_ratio": 830.8257154095327,
+   "present": true,
+   "level_extent_db": 0.47685137604599853,
+   "level_per_c": -0.06898213204261892,
+   "level_phase_deg": 159.61245801157224,
+   "level_coherence": 0.9998373206001663,
+   "up_extent_db": 0.37646890430688523,
+   "up_per_c": -0.03838889875160055,
+   "up_phase_deg": 131.37003422246747,
+   "up_coherence": 0.9992840512283571,
+   "bright_extent_db": 0.23397531464848986,
+   "bright_per_c": 0.03113945596561985,
+   "bright_phase_deg": 30.409218464148076,
+   "bright_coherence": 0.9996890813596713
+  }
+ },
+ {
+  "name": "verify_A#3_loud_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -3.845574406545542,
+    "cents_lo": -5.647185736822835,
+    "cents_hi": -2.234961209916009,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -8.844883557745366,
+    "speak_s": 0.1
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 87.2861411999911,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 232.56179953591007,
+   "slow_c": 0.5444764709184654,
+   "vib_c": 0.30784664450254,
+   "fast_c": 0.18942734892194632,
+   "level_slow_db": 0.03659910131758509,
+   "level_vib_db": 0.01873336656022007,
+   "level_fast_db": 0.007816777735409435,
+   "up_slow_db": 0.02309640182811229,
+   "up_vib_db": 0.021762026320519077,
+   "up_fast_db": 0.017216949084561,
+   "bright_slow_db": 0.02026572333665315,
+   "bright_vib_db": 0.01668774011460888,
+   "bright_fast_db": 0.014818809149079216,
+   "rate_hz": 5.178571428571428,
+   "extent_c": 0.7181788847568299,
+   "prominence": 0.23326179561255758,
+   "cycles": 10.875,
+   "peak_ratio": 0.6114037052751887,
+   "present": false,
+   "level_extent_db": 0.03892026090465224,
+   "level_per_c": -0.03990224148587193,
+   "level_phase_deg": 141.23672136412623,
+   "level_coherence": 0.8916807767296334,
+   "up_extent_db": 0.04378375771905089,
+   "up_per_c": 0.0070626221269728,
+   "up_phase_deg": 82.48382874798413,
+   "up_coherence": 0.7843605069489122,
+   "bright_extent_db": 0.03856976924452351,
+   "bright_per_c": 0.04781087046042057,
+   "bright_phase_deg": 24.588996260159064,
+   "bright_coherence": 0.9585058794094374
+  }
+ },
+ {
+  "name": "verify_C4_soft_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.07532814110776836,
+    "cents_lo": 0.06773448114669423,
+    "cents_hi": 0.11150249326027552,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -30.827052366934986,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 128.9269796004519,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.63309949679655,
+   "slow_c": 9.713052501268486e-06,
+   "vib_c": 4.320914503695476e-06,
+   "fast_c": 0.0002779432963657157,
+   "level_slow_db": 1.4734971042532498e-07,
+   "level_vib_db": 1.936549704714838e-07,
+   "level_fast_db": 2.362603046367566e-05,
+   "up_slow_db": 3.06007819564709e-05,
+   "up_vib_db": 2.0429374718086737e-05,
+   "up_fast_db": 0.001184807065519343,
+   "bright_slow_db": 3.0691897983034124e-05,
+   "bright_vib_db": 2.0474367012642087e-05,
+   "bright_fast_db": 0.0011935439841804939,
+   "rate_hz": 8.452380952380953,
+   "extent_c": 2.9333064470448147e-05,
+   "prominence": 0.5734948283780639,
+   "cycles": 17.75,
+   "peak_ratio": 1.3873402491909261,
+   "present": false,
+   "level_extent_db": 1.4766529538031682e-06,
+   "level_per_c": 0.02697140882395505,
+   "level_phase_deg": 56.20170646583661,
+   "level_coherence": 0.9276681184008202,
+   "up_extent_db": 0.00012174484634283001,
+   "up_per_c": -1.5091419298947897,
+   "up_phase_deg": 112.24225443536348,
+   "up_coherence": 0.9227587930691528,
+   "bright_extent_db": 0.00012111079553633436,
+   "bright_per_c": -1.5382112056299613,
+   "bright_phase_deg": 112.81387860948801,
+   "bright_coherence": 0.9232140563579856
+  }
+ },
+ {
+  "name": "verify_C4_soft_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.07833509847518909,
+    "cents_lo": -4.183058693212031,
+    "cents_hi": 4.325926022387499,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -30.83728895593604,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "C4",
+     8.9,
+     0.457,
+     0.53,
+     0.0,
+     0.032,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 130.71972759999335,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.6341109700671,
+   "slow_c": 0.4780350013347351,
+   "vib_c": 3.0456079533803013,
+   "fast_c": 0.02960613139343075,
+   "level_slow_db": 0.026677351136247116,
+   "level_vib_db": 0.167722000981757,
+   "level_fast_db": 0.0045226790691589676,
+   "up_slow_db": 0.04947067586158224,
+   "up_vib_db": 0.31700082122115064,
+   "up_fast_db": 0.05438550946014533,
+   "bright_slow_db": 0.027385897988535073,
+   "bright_vib_db": 0.18806236610721563,
+   "bright_fast_db": 0.058864722440675525,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 8.673470164875075,
+   "prominence": 0.9897867770107015,
+   "cycles": 8.625,
+   "peak_ratio": 784.6424688890355,
+   "present": true,
+   "level_extent_db": 0.4777157691151247,
+   "level_per_c": -0.049659307328076094,
+   "level_phase_deg": 154.3843050598108,
+   "level_coherence": 0.9997932168120687,
+   "up_extent_db": 0.8981901769999343,
+   "up_per_c": -0.06176380460903805,
+   "up_phase_deg": 126.63318711235611,
+   "up_coherence": 0.9991255116435163,
+   "bright_extent_db": 0.5260268631772865,
+   "bright_per_c": -0.012166812094159625,
+   "bright_phase_deg": 101.5813731145187,
+   "bright_coherence": 0.9985539588855731
+  }
+ },
+ {
+  "name": "verify_C4_soft_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.42077013689114207,
+    "cents_lo": -3.572924146747253,
+    "cents_hi": 3.7099684011935112,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -30.827232513981116,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 120.77632240019739,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.67945285108163,
+   "slow_c": 1.1854450102316803,
+   "vib_c": 0.7144958416312351,
+   "fast_c": 0.4880885866024605,
+   "level_slow_db": 0.056004753283861466,
+   "level_vib_db": 0.03847383986940538,
+   "level_fast_db": 0.01552316487323895,
+   "up_slow_db": 0.10270159048133863,
+   "up_vib_db": 0.1611620823658801,
+   "up_fast_db": 0.08731152023195252,
+   "bright_slow_db": 0.06649008980711212,
+   "bright_vib_db": 0.1323942472565,
+   "bright_fast_db": 0.08009722467530848,
+   "rate_hz": 5.178571428571428,
+   "extent_c": 1.6731446158948788,
+   "prominence": 0.242503632687752,
+   "cycles": 10.875,
+   "peak_ratio": 0.683620293000671,
+   "present": false,
+   "level_extent_db": 0.07447449559997205,
+   "level_per_c": -0.013737618750505108,
+   "level_phase_deg": 114.84407625145302,
+   "level_coherence": 0.539591878552255,
+   "up_extent_db": 0.3309417668682968,
+   "up_per_c": 0.08498917460572239,
+   "up_phase_deg": 56.01718591849313,
+   "up_coherence": 0.590954577393703,
+   "bright_extent_db": 0.28228610208135946,
+   "bright_per_c": 0.09885961171540865,
+   "bright_phase_deg": 44.33643543361155,
+   "bright_coherence": 0.6711381276667462
+  }
+ },
+ {
+  "name": "verify_C4_medium_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.5724990261267695,
+    "cents_lo": 0.5638609785812446,
+    "cents_hi": 0.7209017909342604,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -26.008847241675443,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 84.18793119955808,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.7081284122197,
+   "slow_c": 1.8440475478304193e-05,
+   "vib_c": 1.745437575706793e-05,
+   "fast_c": 0.00029878237167265477,
+   "level_slow_db": 6.580616266609015e-07,
+   "level_vib_db": 2.373593544374002e-06,
+   "level_fast_db": 5.08040016960082e-05,
+   "up_slow_db": 8.870384456457948e-06,
+   "up_vib_db": 4.558493339164665e-05,
+   "up_fast_db": 0.00043362532910374744,
+   "bright_slow_db": 8.611930075066367e-06,
+   "bright_vib_db": 4.3888441427422024e-05,
+   "bright_fast_db": 0.0003866973627091684,
+   "rate_hz": 7.083333333333333,
+   "extent_c": 4.718984030171163e-05,
+   "prominence": 0.8216672784038679,
+   "cycles": 14.875,
+   "peak_ratio": 37.07507430345361,
+   "present": false,
+   "level_extent_db": 6.5045697665228906e-06,
+   "level_per_c": 0.12076404945284763,
+   "level_phase_deg": -28.691125082937248,
+   "level_coherence": 0.9975108201120204,
+   "up_extent_db": 0.0001258702741939747,
+   "up_per_c": 2.651067748580341,
+   "up_phase_deg": 2.570163387190838,
+   "up_coherence": 0.9898434240144206,
+   "bright_extent_db": 0.00012117709942693624,
+   "bright_per_c": 2.547046784275751,
+   "bright_phase_deg": 4.189087293000173,
+   "bright_coherence": 0.9891300009296701
+  }
+ },
+ {
+  "name": "verify_C4_medium_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.5750436684377515,
+    "cents_lo": -3.1805742259456258,
+    "cents_hi": 4.352457515144548,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -26.002685256978136,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "C4",
+     7.8,
+     0.324,
+     0.425,
+     0.0,
+     0.032,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 81.46889550052583,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.7091357652892,
+   "slow_c": 0.4241775571970695,
+   "vib_c": 2.6982706022715766,
+   "fast_c": 0.025862288526382116,
+   "level_slow_db": 0.019414619320678946,
+   "level_vib_db": 0.12258937936856124,
+   "level_fast_db": 0.003371085543312517,
+   "up_slow_db": 0.015556228107973132,
+   "up_vib_db": 0.10486205218917583,
+   "up_fast_db": 0.033341011306755805,
+   "bright_slow_db": 0.015076736546067749,
+   "bright_vib_db": 0.10435221017089519,
+   "bright_fast_db": 0.03025690013975299,
+   "rate_hz": 4.107142857142857,
+   "extent_c": 7.6846913090835685,
+   "prominence": 0.989811366725291,
+   "cycles": 8.625,
+   "peak_ratio": 793.0242051299729,
+   "present": true,
+   "level_extent_db": 0.349117354344516,
+   "level_per_c": -0.04173115470056718,
+   "level_phase_deg": 156.7304069184984,
+   "level_coherence": 0.999826839023749,
+   "up_extent_db": 0.29118296273590977,
+   "up_per_c": -0.009182410258595126,
+   "up_phase_deg": 104.03354052698785,
+   "up_coherence": 0.9987278460315484,
+   "bright_extent_db": 0.2906566103924438,
+   "bright_per_c": 0.032744407726770244,
+   "bright_phase_deg": 30.01011467393105,
+   "bright_coherence": 0.9995257946071782
+  }
+ },
+ {
+  "name": "verify_C4_medium_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.8322313918102857,
+    "cents_lo": -1.8438605861308632,
+    "cents_hi": 3.1307777738232136,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -26.00468619672948,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 80.22591010015458,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.74584420274,
+   "slow_c": 0.8611507664413892,
+   "vib_c": 0.4890210503839856,
+   "fast_c": 0.30895491921463086,
+   "level_slow_db": 0.03370351427366356,
+   "level_vib_db": 0.020784918207666973,
+   "level_fast_db": 0.009009501271709915,
+   "up_slow_db": 0.04228307596815203,
+   "up_vib_db": 0.06590317601017372,
+   "up_fast_db": 0.030850525421125506,
+   "bright_slow_db": 0.0529523351087702,
+   "bright_vib_db": 0.060923135236861194,
+   "bright_fast_db": 0.03154401836862988,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 1.3498615683362107,
+   "prominence": 0.3235794966504262,
+   "cycles": 7.375,
+   "peak_ratio": 0.5251197321855766,
+   "present": false,
+   "level_extent_db": 0.057536424577538124,
+   "level_per_c": -0.033601476291359955,
+   "level_phase_deg": 158.02018453366298,
+   "level_coherence": 0.7226935102284789,
+   "up_extent_db": 0.12807432057769122,
+   "up_per_c": 0.026905322652828908,
+   "up_phase_deg": 43.65341758639628,
+   "up_coherence": 0.15360994756227084,
+   "bright_extent_db": 0.1220702944179579,
+   "bright_per_c": 0.06088019369887549,
+   "bright_phase_deg": 11.316272564587884,
+   "bright_coherence": 0.47137126068939245
+  }
+ },
+ {
+  "name": "verify_C4_loud_plain_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.1782226377194625,
+    "cents_lo": 2.164172488518963,
+    "cents_hi": 2.1900581307666407,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.305680547598264,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "elapsed_s": 59.66354049928486,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.95179844439474,
+   "slow_c": 2.8275710030460174e-05,
+   "vib_c": 3.251594384965452e-05,
+   "fast_c": 0.004130596980722212,
+   "level_slow_db": 3.0274035215383987e-06,
+   "level_vib_db": 3.4263320272828785e-06,
+   "level_fast_db": 0.000602175141072136,
+   "up_slow_db": 2.9682323173957072e-05,
+   "up_vib_db": 3.2185038727391544e-05,
+   "up_fast_db": 0.006096035007082779,
+   "bright_slow_db": 2.843354305828487e-05,
+   "bright_vib_db": 3.065271560179655e-05,
+   "bright_fast_db": 0.005854826432977454,
+   "rate_hz": 4.761904761904762,
+   "extent_c": 7.328340003854409e-05,
+   "prominence": 4.0015090037275686e-05,
+   "cycles": 10.0,
+   "peak_ratio": 4.676075380411392,
+   "present": false,
+   "level_extent_db": 7.970734307723613e-06,
+   "level_per_c": 0.10749579673710265,
+   "level_phase_deg": -1.9290772719903562,
+   "level_coherence": 0.9778898175327883,
+   "up_extent_db": 7.519154086407346e-05,
+   "up_per_c": 1.0162873172337576,
+   "up_phase_deg": -0.3448512958804876,
+   "up_coherence": 0.981119700181647,
+   "bright_extent_db": 7.162469490197421e-05,
+   "bright_per_c": 0.9681188582283078,
+   "bright_phase_deg": -0.12513031058861893,
+   "bright_coherence": 0.9811718558577968
+  }
+ },
+ {
+  "name": "verify_C4_loud_vib_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.1781130602664507,
+    "cents_lo": -1.3844892762344188,
+    "cents_hi": 5.558801967445179,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.289026524855174,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": true,
+   "rand": false,
+   "seed": 1,
+   "vibrato": [
+    [
+     "C4",
+     6.8,
+     0.122,
+     0.283,
+     0.0,
+     0.037,
+     0.0
+    ]
+   ]
+  },
+  "elapsed_s": 59.263385999947786,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.9523403265427,
+   "slow_c": 0.3913361857144842,
+   "vib_c": 2.4772443177222705,
+   "fast_c": 0.04379451080715556,
+   "level_slow_db": 0.004799836143619987,
+   "level_vib_db": 0.03149080445131822,
+   "level_fast_db": 0.0020390911408240627,
+   "up_slow_db": 0.021196305105210596,
+   "up_vib_db": 0.14097025026808754,
+   "up_fast_db": 0.03994500276138142,
+   "bright_slow_db": 0.025455458443244598,
+   "bright_vib_db": 0.16554027173213218,
+   "bright_fast_db": 0.04043206609964145,
+   "rate_hz": 4.166666666666666,
+   "extent_c": 7.0569369558065675,
+   "prominence": 0.9898392941011877,
+   "cycles": 8.75,
+   "peak_ratio": 837.9172053940877,
+   "present": true,
+   "level_extent_db": 0.08954058918918517,
+   "level_per_c": -0.012659185831307328,
+   "level_phase_deg": -176.147400132248,
+   "level_coherence": 0.9999290450691181,
+   "up_extent_db": 0.3940207517858395,
+   "up_per_c": 0.025012760308552862,
+   "up_phase_deg": -63.36963781882929,
+   "up_coherence": 0.9988727229382275,
+   "bright_extent_db": 0.46505664465002244,
+   "bright_per_c": 0.040137685893048614,
+   "bright_phase_deg": -52.4594273896266,
+   "bright_coherence": 0.9991488297336976
+  }
+ },
+ {
+  "name": "verify_C4_loud_rand_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.319475777764333,
+    "cents_lo": 0.5587714671145086,
+    "cents_hi": 3.8269187164054883,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "level_db": -20.29786604646217,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 54.96573409996927,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.97525602323134,
+   "slow_c": 0.5709982390604821,
+   "vib_c": 0.30826684765107054,
+   "fast_c": 0.19611570211182713,
+   "level_slow_db": 0.0067146731740817854,
+   "level_vib_db": 0.0102376490587915,
+   "level_fast_db": 0.005511086333394393,
+   "up_slow_db": 0.04313299429322152,
+   "up_vib_db": 0.03234946453970838,
+   "up_fast_db": 0.024535840466817935,
+   "bright_slow_db": 0.04500183207107336,
+   "bright_vib_db": 0.02947798600282588,
+   "bright_fast_db": 0.0241690981982886,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 0.8866512439221474,
+   "prominence": 0.32915121882213416,
+   "cycles": 7.375,
+   "peak_ratio": 0.49792529463224316,
+   "present": false,
+   "level_extent_db": 0.02039728996609603,
+   "level_per_c": -0.002227084729745061,
+   "level_phase_deg": 165.34511676645639,
+   "level_coherence": 0.01001294042213216,
+   "up_extent_db": 0.07740900453930402,
+   "up_per_c": 0.05913354591232873,
+   "up_phase_deg": -33.58635139222414,
+   "up_coherence": 0.6610666146299472,
+   "bright_extent_db": 0.07422883794591097,
+   "bright_per_c": 0.065297622482666,
+   "bright_phase_deg": -33.01469346642375,
+   "bright_coherence": 0.8652008956474266
+  }
+ },
+ {
+  "name": "verify_C2_soft_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 12.326958077458139,
+    "cents_lo": -18.700197976348765,
+    "cents_hi": 20.500231023048006,
+    "in_tune_share": 0.6475409836065574,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -25.105527717128613,
+    "speak_s": 0.35
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 122.5423444993794,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.8837326674626,
+   "slow_c": 1.3071024700640606,
+   "vib_c": 1.2794538208930264,
+   "fast_c": 0.6759485705498919,
+   "level_slow_db": 0.1745918354046851,
+   "level_vib_db": 0.15300248390525015,
+   "level_fast_db": 0.030106926327743574,
+   "up_slow_db": 0.41484709414043,
+   "up_vib_db": 0.4062484947719573,
+   "up_fast_db": 0.11792412938842838,
+   "bright_slow_db": 0.2556467615841859,
+   "bright_vib_db": 0.2616835073774388,
+   "bright_fast_db": 0.0922343243082465,
+   "rate_hz": 5.238095238095238,
+   "extent_c": 2.85311578417316,
+   "prominence": 0.3118802837784592,
+   "cycles": 11.0,
+   "peak_ratio": 1.1494035580603466,
+   "present": false,
+   "level_extent_db": 0.23836735560827563,
+   "level_per_c": 0.04994722647508184,
+   "level_phase_deg": 38.726939510796576,
+   "level_coherence": 0.5872553343699655,
+   "up_extent_db": 0.6103343350952215,
+   "up_per_c": 0.1505918342295296,
+   "up_phase_deg": 22.506259524212123,
+   "up_coherence": 0.580650299357299,
+   "bright_extent_db": 0.38884663034436645,
+   "bright_per_c": 0.1025047448274067,
+   "bright_phase_deg": 12.505562266986704,
+   "bright_coherence": 0.5935068322683608
+  }
+ },
+ {
+  "name": "verify_C2_medium_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 3.47525414138551,
+    "cents_lo": -19.571750237043723,
+    "cents_hi": 12.973524512941959,
+    "in_tune_share": 0.9754098360655737,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -20.427944589060328,
+    "speak_s": 0.325
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 112.04426139965653,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.52498119827592,
+   "slow_c": 0.9515860187757618,
+   "vib_c": 0.9301979470226305,
+   "fast_c": 0.4490966769868902,
+   "level_slow_db": 0.09203785675875918,
+   "level_vib_db": 0.08475947251528672,
+   "level_fast_db": 0.01886212233434553,
+   "up_slow_db": 0.16149843090501104,
+   "up_vib_db": 0.17957780679895044,
+   "up_fast_db": 0.06564251406315746,
+   "bright_slow_db": 0.0803421906970698,
+   "bright_vib_db": 0.1034604641316057,
+   "bright_fast_db": 0.049703562221254736,
+   "rate_hz": 5.238095238095238,
+   "extent_c": 2.0353434909498183,
+   "prominence": 0.3038803770244248,
+   "cycles": 11.0,
+   "peak_ratio": 1.048833235256266,
+   "present": false,
+   "level_extent_db": 0.14064416383394682,
+   "level_per_c": 0.04541038094711384,
+   "level_phase_deg": 37.31795920634019,
+   "level_coherence": 0.6828075972897174,
+   "up_extent_db": 0.3095226430379205,
+   "up_per_c": 0.11914698532378754,
+   "up_phase_deg": 28.618551788987816,
+   "up_coherence": 0.7965955904095587,
+   "bright_extent_db": 0.18194050026923872,
+   "bright_per_c": 0.07687361963967565,
+   "bright_phase_deg": 22.420727773291627,
+   "bright_coherence": 0.865453661374328
+  }
+ },
+ {
+  "name": "verify_C2_loud_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -8.109342074622987,
+    "cents_lo": -41.83307426211571,
+    "cents_hi": 7.252762341167014,
+    "in_tune_share": 0.8934426229508197,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -15.92680623978119,
+    "speak_s": 0.575
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 105.85700249951333,
+  "refactors": 865,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 65.15211215458604,
+   "slow_c": 0.5284318240868429,
+   "vib_c": 0.4364051953066484,
+   "fast_c": 0.26009868412072873,
+   "level_slow_db": 0.027279109273090418,
+   "level_vib_db": 0.02939202334275306,
+   "level_fast_db": 0.013422594574042018,
+   "up_slow_db": 0.04868747116837656,
+   "up_vib_db": 0.06738272666738314,
+   "up_fast_db": 0.03544007625832147,
+   "bright_slow_db": 0.029708638390702945,
+   "bright_vib_db": 0.04430688368503351,
+   "bright_fast_db": 0.024925801318955835,
+   "rate_hz": 5.238095238095238,
+   "extent_c": 0.9883605448240601,
+   "prominence": 0.2750981457610047,
+   "cycles": 11.0,
+   "peak_ratio": 0.9489104567260659,
+   "present": false,
+   "level_extent_db": 0.064805757396753,
+   "level_per_c": 0.05820520610998473,
+   "level_phase_deg": 12.89514001916957,
+   "level_coherence": 0.829304359414705,
+   "up_extent_db": 0.1502571869833031,
+   "up_per_c": 0.143871543758454,
+   "up_phase_deg": 12.62380758163439,
+   "up_coherence": 0.9405140724516222,
+   "bright_extent_db": 0.09639356804359572,
+   "bright_per_c": 0.09398652834881172,
+   "bright_phase_deg": 12.453355308163601,
+   "bright_coherence": 0.9739718718568252
+  }
+ },
+ {
+  "name": "verify_G2_soft_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 5.889012134824398,
+    "cents_lo": -12.132098603113153,
+    "cents_hi": 9.874125682765904,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -27.960674572201317,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 141.8579505002126,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.32946289919855,
+   "slow_c": 1.5724282167547579,
+   "vib_c": 1.3503462054796742,
+   "fast_c": 0.7262085336168989,
+   "level_slow_db": 0.2856089653954531,
+   "level_vib_db": 0.13517916650652276,
+   "level_fast_db": 0.022351316614847024,
+   "up_slow_db": 0.705411517161228,
+   "up_vib_db": 0.3985360801766999,
+   "up_fast_db": 0.21054892875458162,
+   "bright_slow_db": 0.4844300461969793,
+   "bright_vib_db": 0.361144255777057,
+   "bright_fast_db": 0.2004526107881377,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 2.9846748392143585,
+   "prominence": 0.29099798441085406,
+   "cycles": 7.375,
+   "peak_ratio": 1.3040619961054445,
+   "present": false,
+   "level_extent_db": 0.45929850012227214,
+   "level_per_c": -0.012107719773156701,
+   "level_phase_deg": 95.92207212283913,
+   "level_coherence": 0.5815321131957893,
+   "up_extent_db": 1.182112770117434,
+   "up_per_c": -0.27940205802086804,
+   "up_phase_deg": 141.02662067411646,
+   "up_coherence": 0.8233862311653746,
+   "bright_extent_db": 0.9052072634131508,
+   "bright_per_c": -0.2674345805249914,
+   "bright_phase_deg": 157.75709475418478,
+   "bright_coherence": 0.9076078883398696
+  }
+ },
+ {
+  "name": "verify_G2_medium_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 1.8418275786595066,
+    "cents_lo": -7.4051044054489585,
+    "cents_hi": 4.792809718761802,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -20.403621644685728,
+    "speak_s": 0.1
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 128.55282150022686,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.12445578001629,
+   "slow_c": 1.103944066478064,
+   "vib_c": 0.9776666021963194,
+   "fast_c": 0.5492839838041982,
+   "level_slow_db": 0.1406234937349391,
+   "level_vib_db": 0.06537838262117074,
+   "level_fast_db": 0.01891015493158232,
+   "up_slow_db": 0.5878924784045948,
+   "up_vib_db": 0.34312569697537837,
+   "up_fast_db": 0.19890606242895953,
+   "bright_slow_db": 0.46588137408606195,
+   "bright_vib_db": 0.31287636931111457,
+   "bright_fast_db": 0.18391974939924635,
+   "rate_hz": 5.2976190476190474,
+   "extent_c": 2.108948126503394,
+   "prominence": 0.2762845342672353,
+   "cycles": 11.125,
+   "peak_ratio": 1.08147112143167,
+   "present": false,
+   "level_extent_db": 0.08040858800122357,
+   "level_per_c": 0.01149686046090139,
+   "level_phase_deg": 60.54694461505904,
+   "level_coherence": 0.3760684232862332,
+   "up_extent_db": 0.6035024869231073,
+   "up_per_c": -0.262020834933535,
+   "up_phase_deg": 162.20808792793554,
+   "up_coherence": 0.924728022284064,
+   "bright_extent_db": 0.604399078713069,
+   "bright_per_c": -0.27456904100459006,
+   "bright_phase_deg": 166.8848225411688,
+   "bright_coherence": 0.9677082302744673
+  }
+ },
+ {
+  "name": "verify_G2_loud_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G2",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 7.162580153132126,
+    "cents_lo": -32.80403576026642,
+    "cents_hi": 10.35183156692343,
+    "in_tune_share": 0.9836065573770492,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -12.93423214048809,
+    "speak_s": 0.2
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G2",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 127.82044120039791,
+  "refactors": 2415,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 98.43191540573247,
+   "slow_c": 0.6129840912085612,
+   "vib_c": 0.3498644828862785,
+   "fast_c": 0.22364551495074678,
+   "level_slow_db": 0.031110427805305232,
+   "level_vib_db": 0.029769429542135708,
+   "level_fast_db": 0.009872563150232752,
+   "up_slow_db": 0.15588493856586821,
+   "up_vib_db": 0.11259819152177729,
+   "up_fast_db": 0.06435476834593015,
+   "bright_slow_db": 0.13378875893865663,
+   "bright_vib_db": 0.09244146417844663,
+   "bright_fast_db": 0.05642695597761064,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 1.0084144655825904,
+   "prominence": 0.3306991004769751,
+   "cycles": 7.375,
+   "peak_ratio": 0.6566217072821441,
+   "present": false,
+   "level_extent_db": 0.08360788161927883,
+   "level_per_c": -0.05358690961014174,
+   "level_phase_deg": 145.5504142665465,
+   "level_coherence": 0.6143118829435453,
+   "up_extent_db": 0.316654142436371,
+   "up_per_c": -0.29197956335746583,
+   "up_phase_deg": 167.390247863676,
+   "up_coherence": 0.9078627569804243,
+   "bright_extent_db": 0.24997474762136776,
+   "bright_per_c": -0.2418596371488977,
+   "bright_phase_deg": 173.17111605323,
+   "bright_coherence": 0.9655986498915734
+  }
+ },
+ {
+  "name": "verify_D3_soft_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.69579772622428,
+    "cents_lo": -2.7800896459402424,
+    "cents_hi": 6.053216685595393,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -28.872515872614635,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 141.19269980024546,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 147.0560060749,
+   "slow_c": 1.2585544729837295,
+   "vib_c": 0.8168892792286591,
+   "fast_c": 0.5221609223316946,
+   "level_slow_db": 0.28969748799767964,
+   "level_vib_db": 0.19611319739988256,
+   "level_fast_db": 0.04450171576878696,
+   "up_slow_db": 1.5357135758482607,
+   "up_vib_db": 0.8140579644533743,
+   "up_fast_db": 0.17496368538170243,
+   "bright_slow_db": 1.265034488454183,
+   "bright_vib_db": 0.6391839708991095,
+   "bright_fast_db": 0.15481586230153735,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 2.3739649572603287,
+   "prominence": 0.3776798678455886,
+   "cycles": 7.375,
+   "peak_ratio": 1.3360106574525967,
+   "present": false,
+   "level_extent_db": 0.5400957994143054,
+   "level_per_c": -0.007375330550530558,
+   "level_phase_deg": 92.70548494110065,
+   "level_coherence": 0.4716803841867115,
+   "up_extent_db": 2.272555501156691,
+   "up_per_c": 0.2846109388065949,
+   "up_phase_deg": 61.87899278448651,
+   "up_coherence": 0.3978898816261716,
+   "bright_extent_db": 1.7816728336573247,
+   "bright_per_c": 0.29243551016016495,
+   "bright_phase_deg": 52.20105700144064,
+   "bright_coherence": 0.4041888472576294
+  }
+ },
+ {
+  "name": "verify_D3_medium_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.4350727452309764,
+    "cents_lo": -1.0614426970666946,
+    "cents_hi": 4.836736942824949,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -20.489797656800928,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 107.26968820020556,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 147.03477963272738,
+   "slow_c": 0.9251501179430741,
+   "vib_c": 0.5218497818409141,
+   "fast_c": 0.32956398484719196,
+   "level_slow_db": 0.13839328930983252,
+   "level_vib_db": 0.09880956116771734,
+   "level_fast_db": 0.02755221257814803,
+   "up_slow_db": 0.25806429037301454,
+   "up_vib_db": 0.11115822205334357,
+   "up_fast_db": 0.04621230995470356,
+   "bright_slow_db": 0.17346371310343778,
+   "bright_vib_db": 0.09663130121575797,
+   "bright_fast_db": 0.05168647905968296,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 1.52412838159823,
+   "prominence": 0.3467621787494222,
+   "cycles": 7.375,
+   "peak_ratio": 0.7275364566867133,
+   "present": false,
+   "level_extent_db": 0.26934927190886804,
+   "level_per_c": -0.027378180353814483,
+   "level_phase_deg": 105.66878187843469,
+   "level_coherence": 0.32904028061079876,
+   "up_extent_db": 0.3396387365106746,
+   "up_per_c": 0.14397201894803882,
+   "up_phase_deg": 22.613874576677983,
+   "up_coherence": 0.48983660560488046,
+   "bright_extent_db": 0.28038657593957517,
+   "bright_per_c": 0.17854463549824695,
+   "bright_phase_deg": -12.408540513859842,
+   "bright_coherence": 0.9875362196107531
+  }
+ },
+ {
+  "name": "verify_D3_loud_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "D3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -0.3374465166793567,
+    "cents_lo": -1.9897599105378165,
+    "cents_hi": 1.1564896244783678,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -13.11860788475703,
+    "speak_s": 0.075
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "D3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 113.02032459992915,
+  "refactors": 3429,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 146.80211353023716,
+   "slow_c": 0.5753396049357562,
+   "vib_c": 0.300735306046772,
+   "fast_c": 0.2478768560516796,
+   "level_slow_db": 0.06059488761254573,
+   "level_vib_db": 0.048376230435212296,
+   "level_fast_db": 0.014287523110509223,
+   "up_slow_db": 0.15231505250489913,
+   "up_vib_db": 0.10397573773619156,
+   "up_fast_db": 0.06495209723750536,
+   "bright_slow_db": 0.15845745782422227,
+   "bright_vib_db": 0.13852022652210152,
+   "bright_fast_db": 0.08102732366486172,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 0.9268731102887654,
+   "prominence": 0.32822517901984793,
+   "cycles": 7.375,
+   "peak_ratio": 0.6283618899947908,
+   "present": false,
+   "level_extent_db": 0.1303002216704016,
+   "level_per_c": -0.03567176414947873,
+   "level_phase_deg": 115.74114325162105,
+   "level_coherence": 0.3413561475411004,
+   "up_extent_db": 0.25815880679416864,
+   "up_per_c": 0.2454872647850776,
+   "up_phase_deg": -14.494343290941998,
+   "up_coherence": 0.8287418186237088,
+   "bright_extent_db": 0.3422079793679853,
+   "bright_per_c": 0.3188713517474932,
+   "bright_phase_deg": -26.105657747487662,
+   "bright_coherence": 0.9250260978395649
+  }
+ },
+ {
+  "name": "verify_G3_soft_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.13563792632788624,
+    "cents_lo": -14.482277039526117,
+    "cents_hi": 4.435967343432016,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -20.108185525134132,
+    "speak_s": 0.125
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 125.01355960033834,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 196.01798175112987,
+   "slow_c": 1.5809476517742957,
+   "vib_c": 0.9553863562318966,
+   "fast_c": 0.5001056484678316,
+   "level_slow_db": 0.32189111078003346,
+   "level_vib_db": 0.18011379312021703,
+   "level_fast_db": 0.03266951496494911,
+   "up_slow_db": 0.301869097428254,
+   "up_vib_db": 0.3178267857647056,
+   "up_fast_db": 0.16263459098355637,
+   "bright_slow_db": 0.44899732520479,
+   "bright_vib_db": 0.2554234441572435,
+   "bright_fast_db": 0.15110636608417352,
+   "rate_hz": 3.571428571428571,
+   "extent_c": 2.7829395309358342,
+   "prominence": 0.3725677890245716,
+   "cycles": 7.5,
+   "peak_ratio": 1.0646639797741397,
+   "present": false,
+   "level_extent_db": 0.5100499346165833,
+   "level_per_c": 0.05558366705106389,
+   "level_phase_deg": 66.85258912174523,
+   "level_coherence": 0.5952160333042222,
+   "up_extent_db": 0.8301273992752123,
+   "up_per_c": -0.20148997250448003,
+   "up_phase_deg": 138.96308194834114,
+   "up_coherence": 0.8019587325296844,
+   "bright_extent_db": 0.7336668034400603,
+   "bright_per_c": -0.2572075349720116,
+   "bright_phase_deg": 169.99312097594066,
+   "bright_coherence": 0.9815053094125055
+  }
+ },
+ {
+  "name": "verify_G3_medium_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -6.391269006457087,
+    "cents_lo": -11.5189695505357,
+    "cents_hi": -3.520734210502141,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -14.51294495752767,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 114.00307680014521,
+  "refactors": 1775,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 195.2776935244134,
+   "slow_c": 1.0352513418317069,
+   "vib_c": 0.5415284225855602,
+   "fast_c": 0.3682465277426035,
+   "level_slow_db": 0.023447652107399956,
+   "level_vib_db": 0.027665778661396613,
+   "level_fast_db": 0.012246344749041798,
+   "up_slow_db": 0.10601176376019301,
+   "up_vib_db": 0.10401329749981467,
+   "up_fast_db": 0.08071498822892831,
+   "bright_slow_db": 0.09090893025909369,
+   "bright_vib_db": 0.08698359203391669,
+   "bright_fast_db": 0.07168693383606872,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 1.478765039939354,
+   "prominence": 0.30869815970418,
+   "cycles": 7.375,
+   "peak_ratio": 0.3762781649829982,
+   "present": false,
+   "level_extent_db": 0.0664891738299369,
+   "level_per_c": -0.005398236202898056,
+   "level_phase_deg": 105.47474623464238,
+   "level_coherence": 0.20248099007244158,
+   "up_extent_db": 0.21881904870940386,
+   "up_per_c": 0.006373939869515694,
+   "up_phase_deg": 8.33469742163482,
+   "up_coherence": 0.0018952507886803415,
+   "bright_extent_db": 0.17384489381652277,
+   "bright_per_c": 0.011841467516183304,
+   "bright_phase_deg": -57.588648809740484,
+   "bright_coherence": 0.03531551754336966
+  }
+ },
+ {
+  "name": "verify_G3_loud_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "G3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.15814415015790878,
+    "cents_lo": -2.3014877131106086,
+    "cents_hi": 1.7579875159214313,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -8.707172355801873,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "G3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 104.47412229981273,
+  "refactors": 3828,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 196.01469508531588,
+   "slow_c": 0.5771428247628564,
+   "vib_c": 0.37827935890106873,
+   "fast_c": 0.2224648041273695,
+   "level_slow_db": 0.07907456925842185,
+   "level_vib_db": 0.0545358576401956,
+   "level_fast_db": 0.01851289720510106,
+   "up_slow_db": 0.12166872235480156,
+   "up_vib_db": 0.14114237445758418,
+   "up_fast_db": 0.07428965436327861,
+   "bright_slow_db": 0.11629528629538954,
+   "bright_vib_db": 0.10926659441477658,
+   "bright_fast_db": 0.07145011112178215,
+   "rate_hz": 5.178571428571428,
+   "extent_c": 0.8468227991372483,
+   "prominence": 0.23576914424147513,
+   "cycles": 10.875,
+   "peak_ratio": 0.6793584417979355,
+   "present": false,
+   "level_extent_db": 0.0947884228104074,
+   "level_per_c": -0.024674754487385424,
+   "level_phase_deg": -151.27856964198745,
+   "level_coherence": 0.0631850274589751,
+   "up_extent_db": 0.28042933948912424,
+   "up_per_c": -0.28769036407297977,
+   "up_phase_deg": -179.9392862948257,
+   "up_coherence": 0.7547259892961665,
+   "bright_extent_db": 0.23280307654124766,
+   "bright_per_c": -0.26680649604564216,
+   "bright_phase_deg": 177.11412147850598,
+   "bright_coherence": 0.9442841477585202
+  }
+ },
+ {
+  "name": "verify_A#3_soft_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.48919501277108335,
+    "cents_lo": -3.938959878318368,
+    "cents_hi": 4.284468177625699,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -25.61109935032648,
+    "speak_s": 0.1
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 133.06548429932445,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 233.1544404925485,
+   "slow_c": 1.3615692352887205,
+   "vib_c": 0.7488558886424878,
+   "fast_c": 0.4196792636210672,
+   "level_slow_db": 0.31663891423408547,
+   "level_vib_db": 0.22391575192684238,
+   "level_fast_db": 0.04316485622987108,
+   "up_slow_db": 0.3362244581989194,
+   "up_vib_db": 0.1707241444832862,
+   "up_fast_db": 0.03883638866178579,
+   "bright_slow_db": 0.11703389029032216,
+   "bright_vib_db": 0.09790131667849714,
+   "bright_fast_db": 0.038480997947549715,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 2.221711440173207,
+   "prominence": 0.3494159412072312,
+   "cycles": 7.375,
+   "peak_ratio": 0.6786107585636354,
+   "present": false,
+   "level_extent_db": 0.6216641403592044,
+   "level_per_c": -0.0009233190424423288,
+   "level_phase_deg": 90.34317236586793,
+   "level_coherence": 0.30352404062721816,
+   "up_extent_db": 0.5049735958965096,
+   "up_per_c": 0.08867846212414926,
+   "up_phase_deg": 48.62565235587038,
+   "up_coherence": 0.348419889206812,
+   "bright_extent_db": 0.2608995906813881,
+   "bright_per_c": 0.0898275580266974,
+   "bright_phase_deg": -30.828849001846617,
+   "bright_coherence": 0.7935289514261709
+  }
+ },
+ {
+  "name": "verify_A#3_medium_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.9579162785669775,
+    "cents_lo": -2.45667318987978,
+    "cents_hi": 3.728766516512915,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -17.362895994167943,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 117.29840249940753,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 233.20725358875265,
+   "slow_c": 1.031721743376958,
+   "vib_c": 0.5289995523478888,
+   "fast_c": 0.23534286378542,
+   "level_slow_db": 0.21719722258341867,
+   "level_vib_db": 0.1663948948167879,
+   "level_fast_db": 0.04124597346843179,
+   "up_slow_db": 0.6118784154305615,
+   "up_vib_db": 0.4143736482828408,
+   "up_fast_db": 0.09680328496776823,
+   "bright_slow_db": 0.4000649980919703,
+   "bright_vib_db": 0.25079440913858003,
+   "bright_fast_db": 0.056869198213596275,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 1.7020955366099744,
+   "prominence": 0.3828043917373922,
+   "cycles": 7.375,
+   "peak_ratio": 0.7360584089990773,
+   "present": false,
+   "level_extent_db": 0.4642554416513962,
+   "level_per_c": -0.08604751313661764,
+   "level_phase_deg": 116.8923679496818,
+   "level_coherence": 0.48645959137934924,
+   "up_extent_db": 1.1729578441858282,
+   "up_per_c": -0.1323345889454661,
+   "up_phase_deg": 106.67871044849568,
+   "up_coherence": 0.44768453324949015,
+   "bright_extent_db": 0.7177497946823888,
+   "bright_per_c": -0.046427762106177,
+   "bright_phase_deg": 99.64998163017758,
+   "bright_coherence": 0.43139974520608265
+  }
+ },
+ {
+  "name": "verify_A#3_loud_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "A#3",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": -3.838232182556217,
+    "cents_lo": -5.799776609504664,
+    "cents_hi": -2.2253182068779345,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -8.868544964431525,
+    "speak_s": 0.1
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "A#3",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 55.994887500070035,
+  "refactors": 1375,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 232.56508271869063,
+   "slow_c": 0.5631025816261882,
+   "vib_c": 0.34122320915058113,
+   "fast_c": 0.19220113964018362,
+   "level_slow_db": 0.04439883554288791,
+   "level_vib_db": 0.04191490642697233,
+   "level_fast_db": 0.011163178802633737,
+   "up_slow_db": 0.09193719177681073,
+   "up_vib_db": 0.0650017104115883,
+   "up_fast_db": 0.01828348888646688,
+   "bright_slow_db": 0.06261972602825329,
+   "bright_vib_db": 0.029776103575331853,
+   "bright_fast_db": 0.0135724632113128,
+   "rate_hz": 5.238095238095238,
+   "extent_c": 0.785485209841455,
+   "prominence": 0.2391274877070327,
+   "cycles": 11.0,
+   "peak_ratio": 0.6766302044170172,
+   "present": false,
+   "level_extent_db": 0.07671676121772437,
+   "level_per_c": -0.07254253671564205,
+   "level_phase_deg": 164.24301390964334,
+   "level_coherence": 0.595593263941492,
+   "up_extent_db": 0.10430976096557955,
+   "up_per_c": -0.05634119667619965,
+   "up_phase_deg": 152.77313429497718,
+   "up_coherence": 0.22765513471990592,
+   "bright_extent_db": 0.04619905632760205,
+   "bright_per_c": 0.016497942351757024,
+   "bright_phase_deg": 27.75689196302227,
+   "bright_coherence": 0.10047313370577034
+  }
+ },
+ {
+  "name": "verify_C4_soft_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.31830700343596496,
+    "cents_lo": -4.35404299927981,
+    "cents_hi": 4.257734217197917,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -30.82807055814313,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.1,
+    "share1": 0.1,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 62.34106510039419,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.66246906408446,
+   "slow_c": 1.3984644064773692,
+   "vib_c": 0.8210249322443399,
+   "fast_c": 0.4898584604289724,
+   "level_slow_db": 0.2912015543294889,
+   "level_vib_db": 0.20035835923172907,
+   "level_fast_db": 0.05070803056915453,
+   "up_slow_db": 1.1326925073238712,
+   "up_vib_db": 0.7889594369202391,
+   "up_fast_db": 0.20540733259206695,
+   "bright_slow_db": 0.8461763399874729,
+   "bright_vib_db": 0.5952119569240744,
+   "bright_fast_db": 0.16081752800397078,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 2.5175564797615833,
+   "prominence": 0.39395946692694134,
+   "cycles": 7.375,
+   "peak_ratio": 1.0490449311547223,
+   "present": false,
+   "level_extent_db": 0.553394535536119,
+   "level_per_c": -0.00909081503186292,
+   "level_phase_deg": 93.15727539186233,
+   "level_coherence": 0.5638379711654754,
+   "up_extent_db": 2.2531871281894853,
+   "up_per_c": 0.059753086726436914,
+   "up_phase_deg": 85.06979520571274,
+   "up_coherence": 0.6034928175172714,
+   "bright_extent_db": 1.7096900056776425,
+   "bright_per_c": 0.06893513692277799,
+   "bright_phase_deg": 82.57195453192367,
+   "bright_coherence": 0.6165036405564773
+  }
+ },
+ {
+  "name": "verify_C4_medium_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 0.8064208127172794,
+    "cents_lo": -2.4191723699593792,
+    "cents_hi": 3.423701871672404,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -25.996219318974074,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.5,
+    "share1": 0.5,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 56.522021600045264,
+  "refactors": 0,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.7407307173072,
+   "slow_c": 0.9806374703142368,
+   "vib_c": 0.5779573003562125,
+   "fast_c": 0.32780034758326,
+   "level_slow_db": 0.1676690117992313,
+   "level_vib_db": 0.11715318808364984,
+   "level_fast_db": 0.03186756299809349,
+   "up_slow_db": 0.7122455773925241,
+   "up_vib_db": 0.4163866935515285,
+   "up_fast_db": 0.09451229328328174,
+   "bright_slow_db": 0.5532897485048024,
+   "bright_vib_db": 0.30701949983544746,
+   "bright_fast_db": 0.06986795804669306,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 1.7924208321112662,
+   "prominence": 0.40216741481475066,
+   "cycles": 7.375,
+   "peak_ratio": 1.1301496500245745,
+   "present": false,
+   "level_extent_db": 0.3219129862545285,
+   "level_per_c": -0.030316430113942316,
+   "level_phase_deg": 102.85074798932388,
+   "level_coherence": 0.5760261433549138,
+   "up_extent_db": 1.1718601390687875,
+   "up_per_c": 0.07883790710497444,
+   "up_phase_deg": 80.61805835840434,
+   "up_coherence": 0.5471966036432042,
+   "bright_extent_db": 0.8755228972963248,
+   "bright_per_c": 0.10989335995600634,
+   "bright_phase_deg": 72.3997422173171,
+   "bright_coherence": 0.5536030157371099
+  }
+ },
+ {
+  "name": "verify_C4_loud_randlevel_d0",
+  "tube": "lip-u1",
+  "dur_s": 3.2,
+  "fingers": [
+   [
+    "C4",
+    0.0
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "frames": 122,
+    "cents_median": 2.304639404694324,
+    "cents_lo": 0.48894593959757915,
+    "cents_hi": 4.0125846594339665,
+    "in_tune_share": 1.0,
+    "off_share": 0.0,
+    "off_late": 0.0,
+    "level_db": -20.291538617783225,
+    "speak_s": 0.05
+   }
+  ],
+  "draw": 0,
+  "spans": [
+   {
+    "note": "C4",
+    "t0": 0.0,
+    "t1": 3.2,
+    "share0": 0.9,
+    "share1": 0.9,
+    "cont": false
+   }
+  ],
+  "wob": [
+   1.0,
+   3.1
+  ],
+  "fluct": {
+   "vib": false,
+   "rand": true,
+   "wander": true,
+   "seed": 1,
+   "vibrato": []
+  },
+  "elapsed_s": 52.23664929997176,
+  "refactors": 1779,
+  "wobble": {
+   "dur_s": 2.1,
+   "f0_hz": 261.97874732503544,
+   "slow_c": 0.679676691153769,
+   "vib_c": 0.319393864384781,
+   "fast_c": 0.18653371023773102,
+   "level_slow_db": 0.03238143477169349,
+   "level_vib_db": 0.024411761444990892,
+   "level_fast_db": 0.007444749365449256,
+   "up_slow_db": 0.09580516825468824,
+   "up_vib_db": 0.052433122691479137,
+   "up_fast_db": 0.029247811389313656,
+   "bright_slow_db": 0.07239175116928985,
+   "bright_vib_db": 0.03586753425581654,
+   "bright_fast_db": 0.025704090268274776,
+   "rate_hz": 3.511904761904762,
+   "extent_c": 0.9699119529809462,
+   "prominence": 0.3317226004840935,
+   "cycles": 7.375,
+   "peak_ratio": 0.36732010768756956,
+   "present": false,
+   "level_extent_db": 0.06449053673942995,
+   "level_per_c": 0.0018938347070172972,
+   "level_phase_deg": 85.61654422824579,
+   "level_coherence": 0.13887250900524714,
+   "up_extent_db": 0.13419102713883765,
+   "up_per_c": 0.0682228359696647,
+   "up_phase_deg": 4.037839853435403,
+   "up_coherence": 0.24436327098197141,
+   "bright_extent_db": 0.0937665154414897,
+   "bright_per_c": 0.07058832123430255,
+   "bright_phase_deg": -16.68944812379935,
+   "bright_coherence": 0.5810543216665168
+  }
+ }
+]
