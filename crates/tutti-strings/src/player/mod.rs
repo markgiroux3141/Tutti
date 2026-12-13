@@ -11,5 +11,6 @@ pub mod noise;
 pub mod npy;
 pub mod perform;
 pub mod profile;
+pub mod shapes;
 pub mod strokes;
 pub mod track;

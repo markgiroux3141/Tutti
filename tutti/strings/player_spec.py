@@ -86,7 +86,7 @@ _FUNCTIONS = {k: v for k, v in vars(player).items() if inspect.isfunction(v)}
 # The Python the Rust player ports: ``player.py`` and the instruments' wrapper functions
 # (``ported_sources``). When it changes the instruments play in Python, with a warning, until the
 # Rust is brought level, tests/strings/test_strings_rust_player.py passes and this is updated.
-PORTED_SHA256 = "421569c66409d7a882720ed9cb69442c4d21e813fd28ac67c7a6c8e737e328b7"
+PORTED_SHA256 = "3d08daa72a43b5265f5828cb7127ed9a9aabc80101ef397e1b8ca9830b45a0df"
 _WRAPPERS = {
     "violin": ("perform",),
     "viola": ("perform_plan", "playing", "_force_by_dynamic", "_bow_length", "_stop_force"),
@@ -384,6 +384,15 @@ def request(events, seconds: float, **kw) -> dict:
     if kw.get("landings"):
         r["landings"] = [[float(t), float(x)] for t, x in kw.pop("landings")]
     kw.pop("landings", None)
+    # what moves inside a note: (onset, end, [(share, x), ...]) per shaped note
+    for k in ("vibrato_shapes", "vibrato_rate_shapes", "bow_place_shapes", "bow_press_shapes",
+              "tremolo_rate_shapes"):  # fmt: skip
+        if kw.get(k):
+            r[k] = [
+                [float(a), float(b), [[float(u), float(x)] for u, x in pts]]
+                for a, b, pts in kw.pop(k)
+            ]
+        kw.pop(k, None)
     if kw:
         raise TypeError(f"the Rust player takes no {sorted(kw)}")
     return r

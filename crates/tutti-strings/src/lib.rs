@@ -16,6 +16,8 @@
 //! - [`engine`]: the time loop over them (the port of `tutti/strings/violin/engine.py`'s
 //!   `simulate`, checked against it by `tests/strings/test_bowed_rust.py`);
 //! - [`spec`]: an instrument as data, and the engine's model built from it for a take;
+//! - [`take`]: a take's glue between the player and the engine (the bodies' steps kept, the
+//!   pads' controls, the run), shared by the Python binding and the Rust-only render;
 //! - [`random`]: numpy's `default_rng` (SeedSequence, PCG64, the ziggurat normal) ported
 //!   exactly, for the player's draws ([`ziggurat`]: numpy's tables).
 //! - [`player`]: the player (`player.perform` and the instruments' `perform_plan`), its
@@ -36,4 +38,5 @@ pub mod pluck;
 pub mod random;
 pub mod spec;
 pub mod strike;
+pub mod take;
 pub mod ziggurat;

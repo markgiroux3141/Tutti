@@ -4,8 +4,10 @@ control, the strikes and the plan, on phrases that walk ``perform``'s branches (
 crossings with a swell, the articulations, chords, the plucked and struck notes, harmonics and the
 harmonic glissando, trills, slides and a planned fingering, per-note vibrato, col legno tratto, the
 release studies, the bass's extension; SR7's separate strokes: spiccato, ricochet, the bowed
-tremolo, with their study switches and the stick's and hair's modes) for the four instruments; and
-the frozen profile against the live one (docs/strings/STRINGS_RUST_PLAN.md, SR6-SR7)."""
+tremolo, with their study switches and the stick's and hair's modes; what moves inside a note: the
+shapes of the vibrato's depth and rate, the bow's place and pressure, the tremolo's rate) for the
+four instruments; and the frozen profile against the live one (docs/strings/STRINGS_RUST_PLAN.md,
+SR6-SR7)."""
 
 from __future__ import annotations
 
@@ -225,6 +227,63 @@ def extension(name):
     return _notes(seq), 3.4, {}, None
 
 
+def shaped(name, hand=False):
+    """What moves inside a note (``perform``'s shapes): the vibrato still then grown in with its
+    rate falling; a joined note twice the hand's and dying, the bow going to the bridge; an open
+    string with a shape (it stays still); a note from rest sul tasto and pressed; a slide up the
+    string (the hand still through it) flautando, its vibrato stepping down; a tremolo that speeds
+    up, a measured one that slows; a last note with no shape. ``hand``: with a vibrato per note
+    (``vibrato_notes``) under the shapes."""
+    om = _open(name)
+    tab = _table(name)
+    a = player.Place(1, 1, 2, 1)
+    b = player.Place(1, tab[3], 9, 6)
+    seq = [
+        (0.10, 0.90, om[2] + 5, 0.6),
+        (0.90, 1.60, om[2] + 9, 0.5),
+        (1.60, 2.30, om[2], 0.5),
+        (2.40, 3.11, om[1] + 2, 0.6),
+        (3.10, 3.90, om[1] + 9, 0.6),
+        (4.00, 4.60, om[1] + 4, 0.5),
+        (4.60, 5.20, om[2] + 1, 0.7),
+        (5.30, 5.80, om[1] + 5, 0.5),
+    ]
+    sec = 6.2
+    t = np.arange(int(round(sec * 96000))) / 96000
+    dyn = np.where(t < 3.9, 0.4 + 0.3 * np.sin(np.pi * t / 3.9), 0.0)
+    kw = dict(
+        strokes=[(0.1, 1.6), (1.6, 2.3), (2.4, 3.9), (4.0, 4.6), (4.6, 5.2), (5.3, 5.8)],
+        fingering=[(2.4, om[1] + 2, a), (3.1, om[1] + 9, b)],
+        slides=[3.1],
+        tremolo=[(4.0, 4.6, None), (4.6, 5.2, 9.0)],
+        vibrato_shapes=[
+            (0.1, 0.9, [(0.3, 0.0), (0.7, 1.0)]),
+            (0.9, 1.6, [(0.0, 2.0), (1.0, 0.0)]),
+            (1.6, 2.3, [(0.0, 1.5)]),
+            (3.1, 3.9, [(0.0, 1.0), (0.5, 1.0), (0.5, 0.2)]),
+        ],
+        vibrato_rate_shapes=[(0.1, 0.9, [(0.0, 1.3), (1.0, 0.8)]), (3.1, 3.9, [(0.5, 0.7)])],
+        bow_place_shapes=[
+            (0.9, 1.6, [(0.2, 0.0), (0.9, -1.0)]),
+            (2.4, 3.1, [(0.0, 1.0), (1.0, 0.4)]),
+        ],
+        bow_press_shapes=[(2.4, 3.1, [(0.0, 0.0), (0.6, 1.0)]), (3.1, 3.9, [(0.0, -1.0)])],
+        tremolo_rate_shapes=[
+            (4.0, 4.6, [(0.0, 0.5), (1.0, 1.2)]),
+            (4.6, 5.2, [(0.0, 1.0), (1.0, 0.4)]),
+        ],
+    )
+    if hand:
+        kw["vibrato_notes"] = [(t0, 5.6 + 0.1 * k, 20.0 + k, 0.1, t1)
+                               for k, (t0, t1, _m, _v) in enumerate(seq)]  # fmt: skip
+        dyn = None
+    return _notes(seq), sec, kw, dyn
+
+
+def shaped_hand(name):
+    return shaped(name, hand=True)
+
+
 # a factor per note on its start (``perform(gestures=)``), slower and faster in turn
 GESTURE_FACTORS = (0.5, 2.0, 1.4, 0.7, 3.0, 0.3)
 
@@ -268,6 +327,8 @@ PHRASES = {
     "vibrato": vibrato,
     "crossings": crossings,
     "strokes": strokes,
+    "shaped": shaped,
+    "shaped_hand": shaped_hand,
     "legato_gestures": _gestures(legato),
     "articulations_gestures": _gestures(articulations),
     "chords_gestures": _gestures(chords),
@@ -396,6 +457,113 @@ def test_stroke_studies(name, monkeypatch):
     monkeypatch.setattr(player, "SPICC_HAIR_M", 0.3)
     monkeypatch.setattr(player, "BOUNCE_SLOPE", 1.0)
     run(name, "strokes", seed=8)
+    # a shaped tremolo under the acceleration's law, its turns dipped
+    run(name, "shaped", seed=7)
+
+
+def _held(name, **kw):
+    """Two joined notes on the second string (a whole step, then a fourth above the open
+    string), an open string after a rest, a stopped note after another: (controls, the samples'
+    times)."""
+    om = _open(name)
+    ev = _notes([(0.1, 0.91, om[1] + 2, 0.6), (0.9, 1.7, om[1] + 5, 0.6), (1.9, 2.6, om[1], 0.6),
+                 (2.8, 3.5, om[1] + 4, 0.6)])  # fmt: skip
+    ctl, _plan = ps.perform(name, ev, 3.9, seed=2, strokes=[(0.1, 1.7), (1.9, 2.6), (2.8, 3.5)],
+                            **kw)  # fmt: skip
+    return ctl, np.arange(len(ctl.bow_v_m_s)) / player.FS_SIM
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_shapes_say_what_they_mean(name):
+    """A shape at the note's own value is the take without it (the bow's place and pressure at
+    0, the vibrato's rate at 1); the vibrato's depth is the hand's envelope where the note has a
+    shape: at 0 the fingers are the still take's, at 2 they swing twice a shape of 1's, and a
+    shape of 1 rolls from the landing (the hand's own starts at ``VIBRATO_START``); an open
+    string stays still; the bow's place and pressure move only their notes and the join after."""
+    base, t = _held(name)
+    span = [(0.1, 0.9), (0.9, 1.7), (1.9, 2.6), (2.8, 3.5)]
+    for key, x in (("bow_place_shapes", 0.0), ("bow_press_shapes", 0.0),
+                   ("vibrato_rate_shapes", 1.0)):  # fmt: skip
+        same, _ = _held(name, **{key: [(a, b, [(0.0, x)]) for a, b in span]})
+        for f in FIELDS:
+            assert np.array_equal(getattr(same, f), getattr(base, f)), (key, f)
+    still, _ = _held(name, vibrato=False)
+    assert not np.array_equal(base.finger_x_m, still.finger_x_m)
+    none, _ = _held(name, vibrato_shapes=[(a, b, [(0.0, 0.0)]) for a, b in span])
+    assert np.array_equal(none.finger_x_m, still.finger_x_m)
+    one, _ = _held(name, vibrato_shapes=[(a, b, [(0.0, 1.0)]) for a, b in span])
+    two, _ = _held(name, vibrato_shapes=[(a, b, [(0.0, 2.0)]) for a, b in span])
+    swing1 = one.finger_x_m - still.finger_x_m
+    swing2 = two.finger_x_m - still.finger_x_m
+    assert np.abs(swing1).max() > 0
+    assert np.allclose(swing2, 2 * swing1, rtol=0, atol=1e-15)
+    # from the landing on: wider than the hand's own onset in the first note's first 50 ms
+    w = (t > 0.12) & (t < 0.15)
+    own = base.finger_x_m - still.finger_x_m
+    assert np.abs(swing1[w]).max() > 2 * np.abs(own[w]).max()
+    # the open string: nothing rolls while it sounds, whatever its shape says
+    w = (t > 2.0) & (t < 2.55)
+    assert np.array_equal(two.finger_x_m[w], still.finger_x_m[w])
+    # the bow's place: toward the bridge inside the second note, back by the fourth
+    pont, _ = _held(name, bow_place_shapes=[(0.9, 1.7, [(0.0, 0.0), (0.8, -1.0)])])
+    c = ps.build(name)["constants"]
+    i = int(1.65 * player.FS_SIM)
+    assert abs(pont.bow_x_m[i] - base.bow_x_m[i]) > 1e-3
+    assert pont.bow_x_m[i] < base.bow_x_m[i]
+    # (the lean by dynamic of the viola, the cello and the bass reads the force after it, so
+    # only the violin's is the mark's ratio exactly)
+    at_bridge = pont.bow_force_n[i].sum() / base.bow_force_n[i].sum()
+    assert np.isclose(at_bridge, c["PONT_FORCE"], rtol=1e-9 if name == "violin" else 0.25)
+    for f in ("bow_x_m", "bow_force_n", "bow_v_m_s"):
+        w = (t < 0.9) | (t > 2.8)
+        assert np.array_equal(getattr(pont, f)[w], getattr(base, f)[w]), f
+    # the pressure: pressed is the flautando's ratio the other way
+    press, _ = _held(name, bow_press_shapes=[(0.9, 1.7, [(0.0, 0.0), (0.8, 1.0)])])
+    harder = press.bow_force_n[i].sum() / base.bow_force_n[i].sum()
+    assert 0.99 / c["FLAUT_FORCE"] < harder < 1.5 / c["FLAUT_FORCE"]
+    if name == "violin":
+        assert np.isclose(harder, 1 / c["FLAUT_FORCE"])
+    assert np.isclose(press.bow_v_m_s[i], base.bow_v_m_s[i] / c["FLAUT_SPEED"])
+    assert np.array_equal(press.bow_x_m, base.bow_x_m)
+
+
+def test_a_shaped_tremolo_follows_its_rate():
+    """A tremolo whose rate doubles through its note turns faster at its end, a whole odd number
+    of strokes over the note as an unshaped one."""
+    ev = _notes([(0.1, 2.1, 69, 0.5)])
+
+    def turns(**kw):
+        ctl, _ = ps.perform("violin", ev, 2.5, seed=1, tremolo=[(0.1, 2.1, 8.0)], **kw)
+        v = np.asarray(ctl.bow_v_m_s)[int(0.12 * player.FS_SIM) : int(2.09 * player.FS_SIM)]
+        return np.flatnonzero(np.diff(np.sign(v)) != 0) / player.FS_SIM
+
+    flat = turns()
+    grown = turns(tremolo_rate_shapes=[(0.1, 2.1, [(0.0, 0.6), (1.0, 1.2)])])
+    assert len(flat) % 2 == 0 and len(grown) % 2 == 0  # an odd number of strokes
+    gaps = np.diff(grown)
+    assert gaps[:3].mean() > 1.4 * gaps[-3:].mean()
+    assert np.ptp(np.diff(flat)) < 1e-3
+
+
+@pytest.mark.parametrize(
+    "key, bad",
+    [
+        ("vibrato_shapes", (0.1, 0.5, [(0.0, -0.5)])),
+        ("vibrato_shapes", (0.1, 0.5, [])),
+        ("vibrato_shapes", (0.5, 0.5, [(0.0, 1.0)])),
+        ("vibrato_rate_shapes", (0.1, 0.5, [(0.0, 0.0)])),
+        ("bow_place_shapes", (0.1, 0.5, [(0.0, 1.5)])),
+        ("bow_press_shapes", (0.1, 0.5, [(0.6, 0.0), (0.4, 1.0)])),
+        ("tremolo_rate_shapes", (0.1, 0.5, [(1.2, 1.0)])),
+    ],
+)
+def test_shapes_that_say_nothing_are_refused(key, bad):
+    ev = _notes([(0.1, 0.5, 69, 0.6)])
+    with pytest.raises(ValueError, match=key):
+        ps.perform("violin", ev, 0.8, **{key: [bad]})
+    m = ps.instrument_module("violin")
+    with pytest.raises(ValueError, match=key):
+        player.perform(ev, 0.8, (m.LENGTH_M,) * 4, **{key: [bad]})
 
 
 def _attack(name, x, string=0, legato=False):

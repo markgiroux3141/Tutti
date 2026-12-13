@@ -6,8 +6,9 @@
 //! with the hair's own mass when `BOUNCE_SLOPE` > 1).
 
 use super::dynamics::{lin_interp, string_stiffness_n_m};
-use super::npy::{cpow, geomspace, mean, py_max, py_min, py_round, round_int};
+use super::npy::{cpow, cumsum, geomspace, mean, py_max, py_min, py_round, round_int};
 use super::profile::PlayerProfile;
+use super::shapes::{NoteShape, shape_samples};
 use serde::Serialize;
 use std::f64::consts::PI;
 
@@ -54,8 +55,9 @@ impl PlayerProfile {
         lin_interp(vel, &self.constants.tremolo_rate)
     }
 
-    /// `bowed_tremolo(speed, force, vel, t0, t1, rate)`, in place.
-    #[allow(clippy::needless_range_loop)]
+    /// `bowed_tremolo(speed, force, vel, t0, t1, rate, shape)`, in place. `shape`: the note's
+    /// own shape of the rate (`tremolo_rate_shapes`), a factor on it through the note.
+    #[allow(clippy::needless_range_loop, clippy::too_many_arguments)]
     pub fn bowed_tremolo(
         &self,
         speed: &mut [f64],
@@ -64,6 +66,7 @@ impl PlayerProfile {
         t0: f64,
         t1: f64,
         rate: Option<f64>,
+        shape: Option<&NoteShape>,
     ) {
         let c = &self.constants;
         let fs = self.fs;
@@ -80,22 +83,51 @@ impl PlayerProfile {
         let after = speed[((j0 + (0.03 * fs) as i64) as usize).min(n - 1)];
         let sign = if after >= 0.0 { 1.0 } else { -1.0 };
         let v = vel[((j0 + 1) as usize).min(n - 1)];
-        let mut r = rate.unwrap_or_else(|| self.tremolo_rate(v));
+        let r = rate.unwrap_or_else(|| self.tremolo_rate(v));
         let span_s = (i1 - j0) as f64 / fs;
-        let n_strokes = (2 * round_int((span_s * r - 1.0) / 2.0) + 1).max(1);
-        r = n_strokes as f64 / span_s;
-        let peak = if c.tremolo_law == "accel" {
-            let acc =
-                c.tremolo_accel * self.dynamics(v).0 / self.dynamics(c.tremolo_accel_ref_vel).0;
-            acc / (PI * r)
-        } else {
-            0.5 * PI * c.tremolo_speed * self.dynamics(v).0
-        };
-        let w = PI * r;
         let (a, b) = span(j0, i1, n);
+        // each sample's rate and the stroke's turn there (a sine of the strokes done)
+        let (rates, turn): (Vec<f64>, Vec<f64>) = match shape {
+            None => {
+                let n_strokes = (2 * round_int((span_s * r - 1.0) / 2.0) + 1).max(1);
+                let r = n_strokes as f64 / span_s;
+                let w = PI * r;
+                let turn = (a..b).map(|i| (w * ((i - a) as f64 / fs)).sin()).collect();
+                (vec![r; b - a], turn)
+            }
+            Some((s0, s1, pts)) => {
+                // the rate per sample, the strokes done by each sample's end, and by its start
+                let rr: Vec<f64> = shape_samples(pts, *s0, *s1, a, b, fs)
+                    .iter()
+                    .map(|x| r * x)
+                    .collect();
+                let done: Vec<f64> = cumsum(&rr).iter().map(|v| v / fs).collect();
+                let total = done[done.len() - 1];
+                let n_strokes = (2 * round_int((total - 1.0) / 2.0) + 1).max(1);
+                let k = n_strokes as f64 / total;
+                let turn = (0..rr.len())
+                    .map(|i| {
+                        let d = if i == 0 { 0.0 } else { done[i - 1] };
+                        (PI * (d * k)).sin()
+                    })
+                    .collect();
+                (rr.iter().map(|v| v * k).collect(), turn)
+            }
+        };
+        let accel = c.tremolo_law == "accel";
+        let acc = if accel {
+            c.tremolo_accel * self.dynamics(v).0 / self.dynamics(c.tremolo_accel_ref_vel).0
+        } else {
+            0.0
+        };
+        let flat = 0.5 * PI * c.tremolo_speed * self.dynamics(v).0;
         for i in a..b {
-            let tau = (i - a) as f64 / fs;
-            speed[i] = sign * peak * (w * tau).sin();
+            let peak = if accel {
+                acc / (PI * rates[i - a])
+            } else {
+                flat
+            };
+            speed[i] = sign * peak * turn[i - a];
         }
         if c.tremolo_force != 1.0 {
             for f in force[a..b].iter_mut() {
@@ -104,8 +136,7 @@ impl PlayerProfile {
         }
         if c.tremolo_turn_dip {
             for i in a..b {
-                let tau = (i - a) as f64 / fs;
-                let s = (w * tau).sin().abs();
+                let s = turn[i - a].abs();
                 force[i] *= c.change_force + (1.0 - c.change_force) * s;
             }
         }

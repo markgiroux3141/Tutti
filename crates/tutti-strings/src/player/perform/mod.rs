@@ -13,8 +13,9 @@ mod pluck;
 
 use super::dynamics::stop_m;
 use super::hand::Place;
-use super::npy::{fkey, maximum, minimum, py_round, round_int};
+use super::npy::{cpow, fkey, maximum, minimum, py_round, round_int};
 use super::profile::{PlayerProfile, StringForce};
+use super::shapes::{NoteShape, shape_samples, shape_track, shapes_at};
 use super::strokes::{Bounce, StrokeNote};
 use super::track::{Shape, Track};
 use crate::random::{Generator, player_rng};
@@ -115,6 +116,22 @@ pub struct Request {
     /// (`perform(landings=)`)
     #[serde(default)]
     pub landings: Vec<(f64, f64)>,
+    /// what moves inside a note, each (onset, end, [(share, x)]) per shaped note
+    /// (`perform`'s shapes; [`super::shapes`]): the vibrato's depth against the hand's own
+    #[serde(default)]
+    pub vibrato_shapes: Vec<NoteShape>,
+    /// a factor on the vibrato's rate
+    #[serde(default)]
+    pub vibrato_rate_shapes: Vec<NoteShape>,
+    /// the bow's place: -1 sul ponticello, 0 the note's own, 1 sul tasto
+    #[serde(default)]
+    pub bow_place_shapes: Vec<NoteShape>,
+    /// the bow's pressure against its speed: -1 flautando's, 0 the note's own, 1 pressed
+    #[serde(default)]
+    pub bow_press_shapes: Vec<NoteShape>,
+    /// a factor on a bowed tremolo's stroke rate
+    #[serde(default)]
+    pub tremolo_rate_shapes: Vec<NoteShape>,
     /// each string's length (default: the instrument's, as its `perform_plan` passes them)
     #[serde(default)]
     pub lengths_m: Option<[f64; 4]>,
@@ -269,6 +286,11 @@ pub(crate) struct Performer<'a> {
     pub(crate) vib_rate: Option<Track>,
     pub(crate) vib_cents: Option<Track>,
     pub(crate) vib_end: HashMap<u64, Option<f64>>,
+    /// the shaped notes by onset, as indices into the request's lists (`_shapes_at`)
+    pub(crate) vib_shape_at: HashMap<u64, usize>,
+    pub(crate) place_shape_at: HashMap<u64, usize>,
+    pub(crate) press_shape_at: HashMap<u64, usize>,
+    pub(crate) trem_shape_at: HashMap<u64, usize>,
     pub(crate) last_place: Option<Place>,
     pub(crate) last_on: Option<f64>,
     pub(crate) slid: Vec<(f64, f64)>,
@@ -292,7 +314,30 @@ fn refuse(_p: &PlayerProfile, r: &Request) -> Result<(), String> {
     if r.landings.iter().any(|&(_, x)| x.is_nan() || x <= 0.0) {
         return Err("a landing_x must be above 0".into());
     }
+    let inf = f64::INFINITY;
+    shapes_at(&r.vibrato_shapes, "vibrato_shapes", 0.0, inf, false)?;
+    shapes_at(
+        &r.vibrato_rate_shapes,
+        "vibrato_rate_shapes",
+        0.0,
+        inf,
+        true,
+    )?;
+    shapes_at(&r.bow_place_shapes, "bow_place_shapes", -1.0, 1.0, false)?;
+    shapes_at(&r.bow_press_shapes, "bow_press_shapes", -1.0, 1.0, false)?;
+    shapes_at(
+        &r.tremolo_rate_shapes,
+        "tremolo_rate_shapes",
+        0.0,
+        inf,
+        true,
+    )?;
     Ok(())
+}
+
+/// The shapes of one kind by onset (refused before where they say nothing: [`refuse`]).
+fn by_onset(shapes: &[NoteShape]) -> HashMap<u64, usize> {
+    shapes_at(shapes, "shapes", f64::NEG_INFINITY, f64::INFINITY, false).unwrap_or_default()
 }
 
 /// `<instrument>.perform_plan(events, seconds, ...)` (or `player.perform` alone with
@@ -459,6 +504,10 @@ impl<'a> Performer<'a> {
             vib_rate,
             vib_cents,
             vib_end,
+            vib_shape_at: by_onset(&r.vibrato_shapes),
+            place_shape_at: by_onset(&r.bow_place_shapes),
+            press_shape_at: by_onset(&r.bow_press_shapes),
+            trem_shape_at: by_onset(&r.tremolo_rate_shapes),
             last_place: None,
             last_on: None,
             slid: Vec::new(),
@@ -574,6 +623,10 @@ impl<'a> Performer<'a> {
             if self.is_pizz(t0) {
                 continue;
             }
+            let shape = self
+                .trem_shape_at
+                .get(&fkey(py_round(t0, 4)))
+                .map(|&k| &r.tremolo_rate_shapes[k]);
             self.p.bowed_tremolo(
                 &mut self.speed.a,
                 &mut self.force.a,
@@ -581,6 +634,7 @@ impl<'a> Performer<'a> {
                 t0,
                 t1,
                 rate,
+                shape,
             );
             if c.tremolo_beta != 1.0 {
                 // the tremolo's place, farther from the bridge (or nearer)
@@ -930,6 +984,36 @@ impl<'a> Performer<'a> {
                 x_bow[i] *= rb[i];
             }
         }
+        // the notes' own shapes of the bow's place and of its pressure against its speed
+        let mut place_u: Option<Vec<f64>> = None;
+        if !r.bow_place_shapes.is_empty() {
+            let u = shape_track(
+                n,
+                &r.bow_place_shapes,
+                &self.place_shape_at,
+                &self.note_ons,
+                &self.force.a,
+                fs,
+            );
+            for i in 0..n {
+                bow_f[i] *= cpow(c.pont_force, maximum(-u[i], 0.0));
+            }
+            place_u = Some(u);
+        }
+        if !r.bow_press_shapes.is_empty() {
+            let w = shape_track(
+                n,
+                &r.bow_press_shapes,
+                &self.press_shape_at,
+                &self.note_ons,
+                &self.force.a,
+                fs,
+            );
+            for i in 0..n {
+                bow_f[i] *= cpow(c.flaut_force, -w[i]);
+                bow_speed[i] *= cpow(c.flaut_speed, -w[i]);
+            }
+        }
         // the off-the-string strokes over the bow's speed and force: one caught bounce per
         // spiccato note (a flying staccato's notes under one slur keep its direction), each
         // ricochet stroke thrown and left to bounce
@@ -1022,6 +1106,14 @@ impl<'a> Performer<'a> {
                 x_bow[i] = (1.0 - xs) * x_bow[i] + xs * x_fix;
             }
         }
+        if let Some(u) = &place_u {
+            for i in 0..n {
+                let target = if u[i] < 0.0 { c.pont_x_m } else { c.tasto_x_m };
+                let toward = minimum(target, 0.5 * self.speaking.a[i]);
+                let s = u[i].abs();
+                x_bow[i] = (1.0 - s) * x_bow[i] + s * toward;
+            }
+        }
         let seed = r.seed;
         if r.natural() {
             let ws = p.wander(n, seed, "violin bow speed", &p.filters.wander);
@@ -1063,7 +1155,21 @@ impl<'a> Performer<'a> {
         }
         let mut fx: Vec<Vec<f64>> = self.f_x.iter().map(|t| t.a.clone()).collect();
         if r.vibrato() {
-            let rates = self.vib_rate.as_ref().map(|t| t.a.as_slice());
+            let mut rates = self.vib_rate.as_ref().map(|t| t.a.as_slice());
+            // the notes' own shapes of the rate: a factor over each note's span
+            let shaped: Vec<f64>;
+            if !r.vibrato_rate_shapes.is_empty() {
+                let mut x = vec![1.0; n];
+                for (t0, t1, pts) in &r.vibrato_rate_shapes {
+                    let i0 = round_int(t0 * fs).max(0).min(n as i64) as usize;
+                    let i1 = round_int(t1 * fs).max(i0 as i64).min(n as i64) as usize;
+                    x[i0..i1].copy_from_slice(&shape_samples(pts, *t0, *t1, i0, i1, fs));
+                }
+                shaped = (0..n)
+                    .map(|i| rates.map_or(c.vibrato_hz, |a| a[i]) * x[i])
+                    .collect();
+                rates = Some(&shaped);
+            }
             let cents = self.vib_cents.as_ref().map(|t| t.a.as_slice());
             let hand = !r.vibrato_notes.is_empty();
             let vib = p.vibrato(n, seed, rates, cents, hand);

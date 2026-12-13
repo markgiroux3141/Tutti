@@ -5,6 +5,7 @@ use super::Performer;
 use crate::player::dynamics::stop_m;
 use crate::player::hand::Place;
 use crate::player::npy::{cpow, fkey, linspace, maximum, py_max, py_min, py_round, round_int};
+use crate::player::shapes::shape_samples;
 use crate::player::track::Shape;
 
 impl Performer<'_> {
@@ -389,7 +390,10 @@ impl Performer<'_> {
             0.0
         };
         let key = fkey(py_round(t, 4));
-        if p.finger != 0 && self.vib_end.contains_key(&key) {
+        if p.finger != 0 && self.vib_shape_at.contains_key(&key) {
+            let k = self.vib_shape_at[&key];
+            self.shaped_vibrato(t, k, p);
+        } else if p.finger != 0 && self.vib_end.contains_key(&key) {
             let end = self.vib_end[&key];
             self.hand_vibrato(t, end, p);
         } else if p.finger != 0 {
@@ -401,11 +405,10 @@ impl Performer<'_> {
         self.last_place = Some(*p);
     }
 
-    /// `_hand_vibrato(t, t_end, p)`: none while the hand shifts, grown in from its arrival,
-    /// narrowed over the note's last `VIBRATO_END_S`.
-    fn hand_vibrato(&mut self, t: f64, t_end: Option<f64>, p: &Place) {
+    /// `_hand_arrival(t, p)`: (from when the hand is still, when it arrives) for the note at
+    /// `t`: a shift's or an expressive slide's time, in which the finger doesn't roll.
+    fn hand_arrival(&self, t: f64, p: &Place) -> (f64, f64) {
         let c = &self.p.constants;
-        let fs = self.fs;
         let prev = self.last_place;
         let moved = prev.is_some_and(|q| q.position != p.position);
         let guide = moved && prev.is_some_and(|q| q.finger > 0 && q.string == p.string);
@@ -429,6 +432,41 @@ impl Performer<'_> {
                 .unwrap_or(c.slide_s);
             (t_still, t_arrive) = (sl, sl + d);
         }
+        (t_still, t_arrive)
+    }
+
+    /// `_shaped_vibrato(t, shape, p)`: the note's own shape of its vibrato's depth
+    /// (`vibrato_shapes`) as the hand's envelope: over the note's span, held at its last value
+    /// after; still while the hand shifts or slides.
+    fn shaped_vibrato(&mut self, t: f64, k: usize, p: &Place) {
+        let fs = self.fs;
+        let r = self.r;
+        let (t0, t1, pts) = &r.vibrato_shapes[k];
+        let (t_still, t_arrive) = self.hand_arrival(t, p);
+        let a = &mut self.vib_env.a;
+        let size = a.len() as i64;
+        let i0 = round_int(t * fs).max(0).min(size) as usize;
+        let i1 = round_int(t1 * fs).max(i0 as i64).min(size) as usize;
+        a[i0..i1].copy_from_slice(&shape_samples(pts, *t0, *t1, i0, i1, fs));
+        let held = pts[pts.len() - 1].1;
+        for v in a[i1..].iter_mut() {
+            *v = held;
+        }
+        let j0 = round_int(t_still * fs).max(0).min(size) as usize;
+        let ja = round_int(t_arrive * fs).max(0).min(size) as usize;
+        if j0 < ja {
+            for v in a[j0..ja].iter_mut() {
+                *v = 0.0;
+            }
+        }
+    }
+
+    /// `_hand_vibrato(t, t_end, p)`: none while the hand shifts, grown in from its arrival,
+    /// narrowed over the note's last `VIBRATO_END_S`.
+    fn hand_vibrato(&mut self, t: f64, t_end: Option<f64>, p: &Place) {
+        let c = &self.p.constants;
+        let fs = self.fs;
+        let (t_still, t_arrive) = self.hand_arrival(t, p);
         let a = &mut self.vib_env.a;
         let size = a.len() as i64;
         let i0 = round_int(t_still * fs).max(0).min(size) as usize;

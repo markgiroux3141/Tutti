@@ -376,6 +376,29 @@ viola on Rust).
     (SR8) maps `attack_x` to `gestures`. Next for it: G3, the ear.
     Since 2026-12-12 also `landing_x` (the fingers' landing time, GESTURES_PLAN.md G4):
     `perform(landings=)`, `Request.landings`; lowering maps it to `landings`.
+  - **Shapes inside a note (2026-12-12, the composer app's player work;
+    docs/orchestration/COMPOSER_APP.md "The fourth round").** Five inputs of the player, Python
+    and Rust, each a list of `(onset_s, end_s, [(share, x), ...])` keyed by the note's onset as
+    `vibrato_notes` is (`player.py` `_shapes_at`, `_shape_samples`, `_shape_track`; Rust
+    `player/shapes.rs`; `Request.vibrato_shapes` ...): the vibrato's depth
+    (`vibrato_shapes`: the hand's envelope over the note's span, in place of its own hold,
+    growth and end; still while the hand shifts or slides; an open string still),
+    its rate (`vibrato_rate_shapes`), the bow's place (`bow_place_shapes`: toward
+    `PONT_X_M` or `TASTO_X_M`, with `PONT_FORCE` on the bridge side) and pressure
+    (`bow_press_shapes`: `FLAUT_FORCE`, `FLAUT_SPEED` and their mirror; design), and a bowed
+    tremolo's rate (`tremolo_rate_shapes`, a whole odd number of strokes kept). With no
+    shapes every take is bit for bit what it was (the 94 phrase checks unchanged);
+    `PORTED_SHA256` updated, no new constant (the four `player.json` did not move). The
+    tests: the phrases `shaped` and `shaped_hand` on the four instruments,
+    `test_shapes_say_what_they_mean`, `test_a_shaped_tremolo_follows_its_rate`,
+    `test_shapes_that_say_nothing_are_refused` (tests/strings/test_strings_rust_player.py,
+    120 tests).
+  - **The take's glue is one module (2026-12-12, the composer's open call 4):**
+    `crates/tutti-strings/src/take.rs` holds what lies between a performance and the engine
+    (the controls' layout, the pads' forces, the model with the body's cached step, the run
+    with the output stage: `take::play`, `run`, `model`, `touch`, `rows`, `body_cache`). The
+    Python binding (`crates/tutti-py`) and the session (`crates/tutti-session`) both use it;
+    neither holds a copy.
   - **Next: SR8** (a Rust-only render reading the format).
 - SR8: not started. **A Rust-only render reading this format:** score text, then `tutti-score`
   (parse, unfold, fill), then the planners (SR7), then lowering to the player's `Request`, then

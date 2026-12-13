@@ -7,7 +7,6 @@ use numpy::{IntoPyArray, PyReadonlyArray1};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
-use std::sync::{Mutex, MutexGuard};
 use tutti_brass::brass;
 use tutti_deep::flow2d;
 use tutti_strings::body::Body as StepBody;
@@ -17,6 +16,7 @@ use tutti_strings::modal;
 use tutti_strings::pad;
 use tutti_strings::random;
 use tutti_strings::spec as instrument;
+use tutti_strings::take;
 
 /// The bowed engine's controls from the binding's arrays of the same names.
 macro_rules! controls {
@@ -399,84 +399,16 @@ fn outputs(py: Python<'_>, o: bowed::Outputs) -> PyResult<Bound<'_, PyAny>> {
         .into_any())
 }
 
-/// The bodies' steps Rust built in this process (`spec::StepCache`): a take of the same body
-/// skips the eig.
-static BODY_STEPS: Mutex<instrument::StepCache> = Mutex::new(instrument::StepCache::new(8));
-
-fn body_steps() -> MutexGuard<'static, instrument::StepCache> {
-    BODY_STEPS.lock().unwrap_or_else(|e| e.into_inner())
-}
-
-/// The body's step from the cache, built (outside the lock: the eig is the slow part) on a miss.
-fn cached_step(bs: &modal::BodySpec, k: f64) -> Result<StepBody, String> {
-    let key = instrument::StepCache::key(bs, k);
-    let kept = body_steps().get(&key);
-    if let Some(b) = kept {
-        return Ok(b);
-    }
-    let b = bs.step(k)?;
-    body_steps().insert(key, b.clone());
-    Ok(b)
-}
-
 fn prebuilt_body(body: Option<&str>, who: &str) -> PyResult<Option<StepBody>> {
     body.map(|js| serde_json::from_str(js).map_err(|e| invalid(format!("{who}: the body: {e}"))))
         .transpose()
-}
-
-/// The take's model: the body's step the one given (checked against the take's body) or the
-/// cache's.
-fn take_model(
-    s: &instrument::InstrumentSpec,
-    t: &instrument::Take,
-    ctl: &bowed::Controls,
-    body: Option<StepBody>,
-) -> Result<bowed::Model, String> {
-    let mut body = body;
-    instrument::build_with(s, t, ctl, &mut |bs, k| match body.take() {
-        Some(b) => instrument::prebuilt(b, bs),
-        None => cached_step(bs, k),
-    })
 }
 
 /// The bodies' steps kept by this process's cache; `clear` empties it first (for measuring).
 #[pyfunction]
 #[pyo3(signature = (clear=false))]
 fn strings_body_cache(clear: bool) -> usize {
-    let mut c = body_steps();
-    if clear {
-        *c = instrument::StepCache::new(8);
-    }
-    c.len()
-}
-
-/// A spec take's pads' controls where the caller gave none: the fingers' places, forces and
-/// landing speeds read from the press tracks (`pad::forces`).
-fn touch(
-    s: &instrument::InstrumentSpec,
-    t: &instrument::Take,
-    ctl: &bowed::Controls,
-    given: bool,
-) -> Option<(Vec<f64>, Vec<f64>, Vec<f64>)> {
-    let p = s.pad_for(t, ctl)?;
-    if given {
-        return None;
-    }
-    let n = ctl.bow_v.len();
-    let nf = if n == 0 {
-        0
-    } else {
-        ctl.finger_string.len() / n
-    };
-    Some(pad::forces(
-        &p.tip,
-        &p.touch,
-        s.fs,
-        nf,
-        ctl.finger_string,
-        ctl.finger_x,
-        ctl.finger_press,
-    ))
+    take::body_cache(clear)
 }
 
 /// The pads' controls an instrument reads from its fingers' press tracks (`pad::forces`, the
@@ -584,21 +516,19 @@ fn strings_run<'py>(
     if let Some(v) = &finger_v {
         ctl.finger_v = v.as_slice().map_err(invalid)?;
     }
-    let made = touch(&s, &t, &ctl, finger_force.is_some());
+    // the pads' controls where the caller gave none, read from the press tracks
+    let made = if finger_force.is_some() {
+        None
+    } else {
+        take::touch(&s, &t, &ctl)
+    };
     if let Some((x, f, v)) = &made {
         ctl.finger_x = x;
         ctl.finger_force = f;
         ctl.finger_v = v;
     }
     let o = py
-        .detach(|| -> Result<bowed::Outputs, String> {
-            let m = take_model(&s, &t, &ctl, body)?;
-            m.check()?;
-            let n = ctl.check(&m)?;
-            let mut o = bowed::run(&m, &ctl, n);
-            instrument::output_stage(&s.output, &mut o.radiated);
-            Ok(o)
-        })
+        .detach(|| take::run(&s, &t, &ctl, body))
         .map_err(invalid)?;
     outputs(py, o)
 }
@@ -663,14 +593,19 @@ fn strings_model<'py>(
     if let Some(v) = &finger_v {
         ctl.finger_v = v.as_slice().map_err(invalid)?;
     }
-    let made = touch(&s, &t, &ctl, finger_force.is_some());
+    // the pads' controls where the caller gave none, read from the press tracks
+    let made = if finger_force.is_some() {
+        None
+    } else {
+        take::touch(&s, &t, &ctl)
+    };
     if let Some((x, f, v)) = &made {
         ctl.finger_x = x;
         ctl.finger_force = f;
         ctl.finger_v = v;
     }
     let m = py
-        .detach(|| take_model(&s, &t, &ctl, body))
+        .detach(|| take::model(&s, &t, &ctl, body))
         .map_err(invalid)?;
     serde_json::to_string(&m).map_err(invalid)
 }
@@ -822,18 +757,6 @@ fn strings_rng_draws<'py>(
     Ok(out.into_pyarray(py))
 }
 
-/// Columns (each n long) as one row-major (n, k) buffer.
-fn rows(cols: &[Vec<f64>], n: usize) -> Vec<f64> {
-    let k = cols.len();
-    let mut out = vec![0.0; n * k];
-    for (j, c) in cols.iter().enumerate() {
-        for (i, v) in c.iter().enumerate() {
-            out[i * k + j] = *v;
-        }
-    }
-    out
-}
-
 /// The player (`<instrument>.perform_plan`, or `player.perform` with the request's `wrapper`
 /// false) from the instrument's resolved player profile (`tutti.strings.player_spec`) and a take's
 /// request, both JSON; `dynamic` a velocity per sample. Returns a dict: `n`; the controls as flat
@@ -849,6 +772,7 @@ fn strings_perform<'py>(
 ) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
     use tutti_strings::player::perform::{Request, perform};
     use tutti_strings::player::profile::PlayerProfile;
+    use tutti_strings::take::rows;
     let p: PlayerProfile = serde_json::from_str(profile_json).map_err(invalid)?;
     let r: Request = serde_json::from_str(request_json).map_err(invalid)?;
     let d: Option<Vec<f64>> = dynamic
