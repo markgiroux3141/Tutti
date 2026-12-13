@@ -800,6 +800,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "tutti-app"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "tutti-session",
+]
+
+[[package]]
 name = "tutti-brass"
 version = "0.1.0"
 dependencies = [
@@ -843,6 +851,17 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "tutti-session"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tutti-plan",
+ "tutti-score",
+ "tutti-strings",
 ]
 
 [[package]]

@@ -1,0 +1,23 @@
+//! The composer's session (docs/orchestration/COMPOSER_APP.md): a score opened, viewed, edited
+//! and rendered, in Rust with no window and no Python.
+//!
+//! - [`library`]: what a session reads from `config/` (manifests, frozen players and engines,
+//!   styles);
+//! - [`session`]: the score held, its undo, the take's knobs, and the view the window draws;
+//! - [`lower`]: a planned part to the player's `Request` (STRINGS_RUST_PLAN.md SR8);
+//! - [`take`]: a `Request` to sound (the player, the engine, 48 kHz at -20 LUFS);
+//! - [`dsp`]: the resampler, the loudness meter and the WAV writer the take needs.
+//!
+//! Like the score and planner crates it stays out of `tutti_engines`: its edits move no
+//! engine-hash cache.
+
+pub mod dsp;
+pub mod edit;
+pub mod library;
+pub mod lower;
+pub mod render;
+pub mod session;
+pub mod take;
+
+pub use library::Library;
+pub use session::{Knobs, Session, View};
