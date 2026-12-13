@@ -86,9 +86,14 @@ are Fable's answers.
   stops, slides, crossings, techniques per note); [mockups](orchestration/mockups/violin/index.html).
 - [COMPOSER_SCOPE.md](orchestration/COMPOSER_SCOPE.md): the same composer for every family (scope only).
 - [COMPOSER_APP.md](orchestration/COMPOSER_APP.md): the app to place notes, shape the phrase,
-  render and listen: what exists, what is missing, the steps, the open decisions (a first
-  design, nothing built). [COMPOSER_APP_HANDOFF.md](orchestration/COMPOSER_APP_HANDOFF.md):
-  where it stands, what to ask first, the prompt for its first build session.
+  render and listen: what is built (four rounds, 2026-12-12: `tutti-session`, `tutti-app`,
+  the window, the shapes inside a note), what it was checked against, the steps, the decisions
+  and the open calls.
+  [COMPOSER_APP_HANDOFF.md](orchestration/COMPOSER_APP_HANDOFF.md): the prompt its first build
+  session started from.
+  [COMPOSER_PLAYER_HANDOFF.md](orchestration/COMPOSER_PLAYER_HANDOFF.md): the fourth round's
+  page and prompt (a note's vibrato shape as the player's own input: done; its "The merge" is
+  still ahead).
 - [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
 - [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
 - [DANSE_ARABE_STRINGS_HANDOFF.md](orchestration/DANSE_ARABE_STRINGS_HANDOFF.md): the Danse

@@ -252,9 +252,16 @@ Feasibility, to measure in F1:
   - What moved audibly with the adoption (measured, README): trills 4-13 c flatter, the harmonic
     glissando 2-6 dB louder, the violin's artificial harmonics 4.6 dB quieter, the lift's ring;
     a take costs ~1.5-2.3 x the clamp's time (the second polarization).
+  - 2026-12-12, found from the composer (docs/orchestration/COMPOSER_APP.md "The harmonic
+    glissando's 12 dB", `scripts/strings/composer_hgliss.py`): because the clamp is a whole
+    take's, one battuto or snap anywhere turns every finger of the take to the clamp, and a
+    harmonic's light touch is where the two fingers part: the violin's harmonic glissando is
+    7 dB louder on the pad than on the clamp in the same performance (three seeds, 6.8-7.2 dB
+    in the mean). In the composer a cut, or adding such a note to a piece, moves it by that.
+    Listening: reports/strings/composer/hgliss/ (`bar7_pad.wav`, `bar7_clamp.wav`).
   - Still open: the ear on the string's return (landing/lift/); the pad under battuto and snap (the
     landing's knock needs the arm's inertia, then the ear; `pad.VERTICAL_BODY` stays a study
-    switch outside the spec); the left finger landing before a pizzicato's pull (a change to
+    switch outside the spec; the composer's finding above is a second reason for it); the left finger landing before a pizzicato's pull (a change to
     `player.py` and its re-port, the user's call); F3 (the player giving forces itself); the
     steel strings' stretch (off); the cello's board heights provisional.
 

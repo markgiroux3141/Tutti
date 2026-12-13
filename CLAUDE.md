@@ -101,13 +101,60 @@ built there and imported; the instruments are maintained only here.
   the planner's drift, a design spread, and a per-note override; Python and Rust players;
   reports/strings/gestures/landing/ awaits the ear). Costs ~1.5-2.3 x the time per take. Open:
   the pad under battuto and snap, the player giving forces itself (F3).
-  **The composer app (2026-12-12, a first design, nothing built;
-  docs/orchestration/COMPOSER_APP.md):** place notes, shape the phrase with every built term,
-  render, listen. The user: the window is HTML in the browser (a local server over a Rust
-  session), built in a new worktree; the handoff and its prompt:
-  docs/orchestration/COMPOSER_APP_HANDOFF.md. Under it: the lowering and a Rust-only render
-  (SR8), a session crate, cached takes; the first screen, the inspector's scope and the order
-  are the user's calls.
+  **The composer app (2026-12-12, the thin slice built on the branch `composer`, the worktree
+  `../Tutti-composer`; docs/orchestration/COMPOSER_APP.md "What is built"):** place notes, shape
+  the phrase, render, listen. `target/release/tutti-app` then http://127.0.0.1:8377/ (HTML in
+  `crates/tutti-app/web/`, no build step, over a std-only local server). The music is
+  `crates/tutti-session` (the command line `tutti`): the session with undo, the view with every
+  field's provenance, the edit operations, the lowering to the player's `Request` (SR8: the
+  notes, the level, slurs, `attack_x`, `landing_x`; `lower::LOWERED` names what a take carries,
+  the window marks the rest "not lowered yet"), the take in Rust alone (resampler and -20 LUFS
+  ported), and takes cut at rests of 0.5 s into pieces cached by content, so an edit re-renders
+  only its piece. Checked on the violin against today's Python path
+  (`scripts/strings/composer_check.py`: the request the same, the sound to -152 dB). Neither
+  crate is in
+  `tutti_engines`' hash. The second round (2026-12-12, COMPOSER_APP.md "The second round"; the
+  user's answers: quality before an edit's cost at a cut, seeds differing from Python's are
+  fine, dynamics are a line with points): the level is a curve of points in the lane (`\edits`
+  lines, `{"op":"level"}`) that the player follows inside notes (`lower::Dynamic`); the lowering
+  carries the articulations, strokes, plucks, the wood, contact, tremolo, trills, chords,
+  harmonics, string pins, bow directions and the mute (mute and tratto are whole-take settings:
+  mixed passages are played each way and spliced); a cut stands only where the piece's measured
+  ring has died (`render::ring_s`). A fill bug fixed on the way (a written dynamic after a level edit played at
+  the edit's level). The third round: a note's own vibrato shape (`vib_shape`: `SHARE:X`
+  points, the depth against the player's own through the note; the user's ask: start still and
+  swell into the vibrato, or the other way; per note, not a lane: a lane was built and taken
+  out), set on the note's card (presets and a small graph); a vibrato style's notes go to the
+  player as `vibrato_notes`. **The fourth round (2026-12-12, COMPOSER_APP.md "The fourth
+  round"): the shape is the player's own input** (`perform(vibrato_shapes=)`, Python and Rust
+  bit for bit, `PORTED_SHA256` moved; the blend of two performances, "a post effect hack", is
+  deleted), and in the same batch, the user's pick, four more shapes inside a note:
+  `vib_rate_shape` (x 0.75-1.35), `bow_place_shape` (-1 sul ponticello to 1 sul tasto),
+  `bow_press_shape` (-1 flautando to 1 pressed, the flautando's mirror: design),
+  `trem_rate_shape` (x 0.3-1.1); `player/shapes.rs`, `vocab::SHAPES`, the card's "Inside the
+  note". With no shape every take is bit for bit what it was; no shape is the player's own
+  (`"0:1"` is the depth without the hand's own way in). None of the four new shapes is heard
+  yet (`violin_shapes.ly`). A note the player has no place for is named under the take
+  (`Take.skipped`; the player unchanged, the user's choice). The take's glue is one module
+  (`tutti_strings::take`, the binding's and the session's). An open string has
+  no vibrato and that stays (the user); the note's card has a string row (every string that
+  reaches the note, the `string` pin), and the session refuses a string that can't reach its
+  note (the player played nothing there). **The sound is checked** (2026-12-12,
+  COMPOSER_APP.md "The sound checks"): the session's take is the frozen instrument's to -152 dB
+  on the five violin sketches and on a plain phrase of the viola, the cello and the bass; three
+  faults were in the check itself (`np.interp`'s last bits against the session's arithmetic,
+  which a bowed string grows to -40 dB and col legno tratto to another waveform; only notes
+  after a rest were judged). A cut piece is another performance: its notes' levels within
+  1.7 dB of the whole take's, as another seed moves them. The fourth round's checks: the
+  shapes' sketches and the articulation sketches of the viola, the cello and the bass, the
+  session's take the frozen instrument's to -152 dB on each. **A take's finger model is the
+  whole take's** (`scripts/strings/composer_hgliss.py`): a battuto or a snap anywhere makes
+  every finger of the piece the clamp, and a harmonic's light touch is 7 dB louder on the pad;
+  that, with each take's own draws on a fragile note, was the harmonic glissando's 12 dB after
+  a cut (nothing is carried from earlier notes). The choice is open call 10;
+  reports/strings/composer/hgliss/ awaits the ear. Not lowered yet: the fingering planner's
+  places and slides, `\glissando`, staccatissimo, fermata, ornaments, the tempo drawn. Open
+  calls: COMPOSER_APP.md "Open calls".
 - **Voice**: parked by the user (docs/voice/VOICE_PLAN.md).
 - **Harp** (`tutti/strings/harp/`, `config/strings/harp/`): the concert pedal harp (a Camac
   replica): coupled strings and body, BEM radiation, a contact-simulated fingertip, the loud
