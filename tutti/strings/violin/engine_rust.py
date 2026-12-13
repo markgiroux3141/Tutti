@@ -1,11 +1,14 @@
 """``engine.simulate``'s loop in Rust (``tutti_engines.bowed_run``, crates/tutti-strings/src/
-bowed.rs): the same setup as the reference (the grids' operators on the state's layout, the body's
-exact step, the contacts, the thermal kernel and law), the same outputs. Agrees with the Python
+engine.rs): the same setup as the reference (the grids' operators on the state's layout, the body's
+exact step and its own vertical answer, the contacts, the thermal kernel and law, struck sticks, the
+fingerboard), the same outputs. Agrees with the Python
 reference to rounding (``tests/strings/test_bowed_rust.py``): numpy's short dot products go
 through BLAS, whose summation order the port can't follow.
 
-The engine is chosen per instrument (the user's call, one at a time): the cello's
-``cello.ENGINE`` is "rust"; the violin keeps the reference.
+The engine is chosen per instrument (``<instrument>.ENGINE``): all four are "rust" since
+docs/strings/STRINGS_RUST_PLAN.md's SR5 (the user's call, 2026-12-10), which plays
+``tutti.strings.spec.play`` (the model built in Rust from the instrument's spec, with this module's
+numpy body step: bit for bit with this path); "rust-direct" is this path, "python" the reference.
 """
 
 from __future__ import annotations
@@ -67,11 +70,235 @@ def _discretize(body: en.Body, k: float) -> tuple:
     return _BODY_STEPS[key]
 
 
+_BODY_VERTICAL: dict[bytes, dict] = {}
+
+
+def _vertical(body: en.Body, k: float, lam, beta, cw) -> dict:
+    """The body's own vertical answer in the step's eigenbasis, as ``engine.simulate`` builds it
+    (``Body.bv`` / ``cv``; its eig again, as the reference's), kept for the bodies last used."""
+    h = hashlib.sha1(np.float64(k).tobytes())
+    for a in (body.a, body.bv, body.cv):
+        a = np.ascontiguousarray(a)
+        h.update(str((a.dtype, a.shape)).encode())
+        h.update(a.tobytes())
+    key = h.digest()
+    if key not in _BODY_VERTICAL:
+        if len(_BODY_VERTICAL) >= 4:
+            _BODY_VERTICAL.pop(next(iter(_BODY_VERTICAL)))
+        ev_, vec_ = np.linalg.eig(body.a)
+        beta_v = (lam - 1) / ev_ * np.linalg.solve(vec_, body.bv)
+        cwv = body.cv @ vec_
+        _BODY_VERTICAL[key] = {
+            "beta_re": beta_v.real.tolist(),
+            "beta_im": beta_v.imag.tolist(),
+            "cw_re": cwv.real.tolist(),
+            "cw_im": cwv.imag.tolist(),
+            "y_hh": float(np.real(cw @ beta)),
+            "y_hv": float(np.real(cw @ beta_v)),
+            "y_vh": float(np.real(cwv @ beta)),
+            "y_vv": float(np.real(cwv @ beta_v)),
+        }
+    return _BODY_VERTICAL[key]
+
+
+def body_model(body: en.Body, k: float, vertical: bool) -> dict:
+    """The body's exact step as the model's ``body`` (numpy's eig, kept per body); ``vertical``:
+    with its own answer to a vertical force where it has one."""
+    lam, beta, cw, cp = _discretize(body, k)
+    out = {
+        "lam_re": lam.real.tolist(),
+        "lam_im": lam.imag.tolist(),
+        "beta_re": beta.real.tolist(),
+        "beta_im": beta.imag.tolist(),
+        "cw_re": cw.real.tolist(),
+        "cw_im": cw.imag.tolist(),
+        "cp_re": cp.real.tolist(),
+        "cp_im": cp.imag.tolist(),
+        "dp": float(body.dp),
+        "y0": float(np.real(cw @ beta)),
+    }
+    if vertical and body.bv is not None:  # the body's own vertical drive (c unused)
+        out["vertical"] = _vertical(body, k, lam, beta, cw)
+    return out
+
+
+def striker(strike: en.Strike | en.StruckBow) -> dict:
+    """A struck stick as the model's ``strike::Striker``."""
+    if isinstance(strike, en.StruckBow):
+        fr = strike.friction
+        return {
+            "kind": "bow",
+            "phi": np.ascontiguousarray(strike.phi, dtype=float).ravel().tolist(),
+            "gam": np.asarray(strike.gam, dtype=float).tolist(),
+            "c": np.asarray(strike.c, dtype=float).tolist(),
+            "x_unit": np.asarray(strike.x_unit, dtype=float).tolist(),
+            "hertz_k": [float(v) for v in strike.hertz_k],
+            "restitution": float(strike.restitution),
+            "angle": float(strike.angle_rad),
+            "gap_s": float(strike.gap_s),
+            "width": float(strike.width_m),
+            "friction": None if fr is None else {"mu_s": fr.mu_s, "mu_d": fr.mu_d, "v0": fr.v0_m_s},
+            "lateral_ratio": float(strike.lateral_ratio),
+            "skew": float(strike.skew_rad),
+            "ridge_pitch": [float(v) for v in strike.ridge_pitch_m],
+            "ridge_wire_r": [float(v) for v in strike.ridge_wire_r_m],
+            "stick_r": float(strike.stick_r_m),
+            "ridge_depth": float(strike.ridge_depth),
+            "hold_n": float(strike.hold_n),
+            "hold_s": float(strike.hold_s),
+        }
+    return {
+        "kind": "stick",
+        "mass": float(strike.mass_kg),
+        "k": float(strike.k_n_m),
+        "r": float(strike.r_n_s_m),
+        "width": float(strike.width_m),
+    }
+
+
+def _strike(strike, ctl: en.Controls, vert: bool) -> dict | None:
+    """The struck sticks and their events (``Controls.strikes``) for the model."""
+    if not ctl.strikes:
+        return None
+    if strike is None:
+        raise ValueError("struck sticks need a Strike")
+    if isinstance(strike, en.StruckBow):
+        if abs(math.sin(strike.angle_rad)) > 1e-12 and not vert:
+            raise ValueError("a struck bow off the bowing plane needs the vertical polarization")
+    # a strike before the take's start never fires (the reference's samples start at 0)
+    events = [(int(i), int(s), float(x), float(v)) for i, s, x, v in ctl.strikes if int(i) >= 0]
+    return {"fs": float(en.FS_SIM), "striker": striker(strike), "events": events}
+
+
+def _board(board: en.Board | None, grids: list[fd.Grid], vert: bool) -> dict | None:
+    if board is None:
+        return None
+    if not vert:
+        raise ValueError("the fingerboard needs the vertical polarization")
+    return {
+        "end": float(board.end_m),
+        "end_height": [float(v) for v in board.end_height_m],
+        "nut_height": [float(v) for v in board.nut_height_m],
+        "k": float(board.k_n_m2),
+        "r": float(board.r_n_s_m2),
+        "length": [float(g.length_m) for g in grids],
+    }
+
+
+def _pad(pad: en.Pad | None, grids: list[fd.Grid], ctl: en.Controls, vert: bool, tor: bool):
+    if pad is None:
+        return None
+    if not vert:
+        raise ValueError("the pad needs the vertical polarization")
+    if tor:
+        raise ValueError("the pad with torsion isn't built")
+    if ctl.finger_force_n is None:
+        raise ValueError("the pad needs Controls.finger_force_n")
+    return pad_model(pad, grids)
+
+
+def pad_model(pad: en.Pad, grids: list[fd.Grid] | None = None) -> dict:
+    """``pad::Pad`` (``grids``: the strings' lengths where the pad has none of its own)."""
+    return {
+        "mass": float(pad.mass_kg),
+        "hand_r": float(pad.hand_r_n_s_m),
+        "pulp_b": float(pad.pulp_b_n_m),
+        "pulp_m": float(pad.pulp_m_per_m),
+        "pulp_tau": float(pad.pulp_tau_s),
+        "shear_ratio": float(pad.shear_ratio),
+        "mu": float(pad.mu),
+        "seat": float(pad.seat_n),
+        "end": float(pad.board.end_m),
+        "end_height": [float(v) for v in pad.board.end_height_m],
+        "nut_height": [float(v) for v in pad.board.nut_height_m],
+        "length": [float(g.length_m) for g in grids]
+        if pad.length_m is None
+        else [float(v) for v in pad.length_m],
+        "board_k": float(pad.board_k_n_m),
+        "board_r": float(pad.board_r_n_s_m),
+        "return_s": float(pad.return_s),
+    }
+
+
 def _flat(x, n: int, cols: int, dtype=float) -> np.ndarray:
     if x is None:
         return np.zeros(0, dtype=dtype)
     a = np.asarray(x, dtype=dtype).reshape(n, cols)
     return np.ascontiguousarray(a).ravel()
+
+
+def controls(ctl: en.Controls, nh: int) -> tuple[np.ndarray, ...]:
+    """The controls as ``bowed_run`` / ``strings_run`` take them (row-major, empty when off)."""
+    n = ctl.bow_v_m_s.size
+    nf = ctl.finger_x_m.shape[1]
+    nr = 0 if ctl.rosin is None else ctl.rosin.shape[1]
+    plucking = ctl.pluck_string is not None
+    npk = ctl.pluck_string.shape[1] if plucking else 0
+    return (
+        _flat(ctl.bow_v_m_s, n, 1),
+        _flat(ctl.bow_force_n, n, nh),
+        _flat(ctl.bow_x_m, n, 1),
+        _flat(ctl.finger_string, n, nf, np.int64),
+        _flat(ctl.finger_x_m, n, nf),
+        _flat(ctl.finger_press, n, nf),
+        _flat(ctl.noise, n, 1),
+        _flat(ctl.rosin, n, nr),
+        _flat(ctl.bow_contact, n, 1),
+        _flat(ctl.pluck_string, n, npk, np.int64),
+        _flat(ctl.pluck_x_m, n, npk),
+        _flat(ctl.pluck_y_m, n, npk),
+        _flat(ctl.pluck_press, n, npk),
+        _flat(ctl.pluck_release_n, n, npk),
+        _flat(ctl.pluck_angle if plucking else None, n, npk),
+    )
+
+
+def pad_controls(ctl: en.Controls) -> dict[str, np.ndarray]:
+    """The pads' controls where ``ctl`` has them (``bowed_run`` / ``strings_run``'s ``finger_force``
+    and ``finger_v``)."""
+    if ctl.finger_force_n is None:
+        return {}
+    n, nf = ctl.finger_x_m.shape
+    more = {"finger_force": _flat(ctl.finger_force_n, n, nf)}
+    if ctl.finger_v_m_s is not None:
+        more["finger_v"] = _flat(ctl.finger_v_m_s, n, nf)
+    return more
+
+
+def outputs(out: tuple, n: int, nh: int, nprobe: int, npk: int) -> dict[str, np.ndarray]:
+    """``engine.simulate``'s outputs from ``bowed_run`` / ``strings_run``'s: an optional one is
+    present when the run made it (a run of n > 0 samples), the plucks' when there were plucks."""
+    rad, bridge, slip, bow_n, probe, temp, hair, stick_o, pk, rel, normal, last = out
+    st_n, sb_m, brd_n, tension, finger = last
+    res = {
+        "radiated": rad,
+        "bridge_n": bridge,
+        "slip": slip.reshape(n, nh),
+        "bow_n": bow_n.reshape(n, nh),
+        "probe": probe.reshape(n, nprobe),
+    }
+    if temp.size:
+        res["temperature_k"] = temp.reshape(n, nh)
+    if hair.size:
+        res["hair_v_m_s"] = hair.reshape(n, nh)
+    if stick_o.size:
+        res["stick"] = stick_o
+    if npk:
+        res["pluck_n"] = pk.reshape(n, npk)
+        res["pluck_release"] = rel.reshape(-1, 2).astype(int)
+    if normal.size:
+        res["normal_n"] = normal.reshape(n, nh)
+    if st_n.size:
+        res["strike_n"] = st_n
+    if sb_m.size:
+        res["strike_bow_m"] = sb_m
+    if brd_n.size:
+        res["board_n"] = brd_n
+    if tension.size:
+        res["tension_n"] = tension.reshape(n, nh)
+    if finger.size:
+        res["finger_n"] = finger.reshape(n, -1, 3)
+    return res
 
 
 def simulate(
@@ -89,6 +316,10 @@ def simulate(
     stick: en.Stick | None = None,
     bounce: en.Bounce | None = None,
     hand: en.Hand | None = None,
+    strike: en.Strike | en.StruckBow | None = None,
+    board: en.Board | None = None,
+    pad: en.Pad | None = None,
+    stretch: tuple | None = None,
 ) -> dict[str, np.ndarray]:
     """``engine.simulate`` in Rust: the same arguments, the same outputs."""
     engines.check_build()
@@ -101,7 +332,6 @@ def simulate(
     gs = list(grids) + list(grids) if vert else list(grids)
     if torsion is not None and vert:
         raise ValueError("torsion with the second polarization: not in the reference either")
-    lam, beta, cw, cp = _discretize(body, k)
     fingers = list(finger) if isinstance(finger, (list, tuple)) else [finger] * nh
     bm = bow_model
     bow = None
@@ -162,6 +392,11 @@ def simulate(
     if plucking and pluck is None:
         raise ValueError("plucking controls need a Pluck")
     npk = ctl.pluck_string.shape[1] if plucking else 0
+    p_ang = ctl.pluck_angle if plucking else None
+    if p_ang is not None and not vert and np.any(np.asarray(p_ang) != 0.0):
+        raise ValueError("a pluck off the bowing plane needs the vertical polarization")
+    strike_m = _strike(strike, ctl, vert)
+    body_m = body_model(body, k, vert)
     nf = ctl.finger_x_m.shape[1]
     nr = 0 if ctl.rosin is None else ctl.rosin.shape[1]
     model = {
@@ -171,18 +406,7 @@ def simulate(
         "strings": _block(gs),
         "torsion": None if torsion is None else _block(list(torsion)),
         "t_h": [float(g.tension_n / g.h) for g in gs],
-        "body": {
-            "lam_re": lam.real.tolist(),
-            "lam_im": lam.imag.tolist(),
-            "beta_re": beta.real.tolist(),
-            "beta_im": beta.imag.tolist(),
-            "cw_re": cw.real.tolist(),
-            "cw_im": cw.imag.tolist(),
-            "cp_re": cp.real.tolist(),
-            "cp_im": cp.imag.tolist(),
-            "dp": float(body.dp),
-            "y0": float(np.real(cw @ beta)),
-        },
+        "body": body_m,
         "friction": {"mu_s": friction.mu_s, "mu_d": friction.mu_d, "v0": friction.v0_m_s},
         "fingers": [
             {
@@ -214,46 +438,22 @@ def simulate(
         "hand": None
         if hand is None
         else {"mass": float(hand.mass_kg), "k": float(hand.k_n_m), "r": float(hand.r_n_s_m)},
+        "strike": strike_m,
+        "board": _board(board, list(grids), vert),
+        "pad": _pad(pad, list(grids), ctl, vert, torsion is not None),
+        "stretch": None
+        if stretch is None
+        else {
+            "ea": [float(e) for e, _ in stretch],
+            "cap": [float(c) for _, c in stretch],
+            "length": [float(g.length_m) for g in grids],
+        },
         "probes": [int(p) for p in probes],
         "scales": [(int(i), int(s), float(f)) for i, s, f in (ctl.state_scale or ())],
         "nf": nf,
         "nr": nr,
         "npk": npk,
     }
-    out = tutti_engines.bowed_run(
-        json.dumps(model),
-        _flat(ctl.bow_v_m_s, n, 1),
-        _flat(ctl.bow_force_n, n, nh),
-        _flat(ctl.bow_x_m, n, 1),
-        _flat(ctl.finger_string, n, nf, np.int64),
-        _flat(ctl.finger_x_m, n, nf),
-        _flat(ctl.finger_press, n, nf),
-        _flat(ctl.noise, n, 1),
-        _flat(ctl.rosin, n, nr),
-        _flat(ctl.bow_contact, n, 1),
-        _flat(ctl.pluck_string, n, npk, np.int64),
-        _flat(ctl.pluck_x_m, n, npk),
-        _flat(ctl.pluck_y_m, n, npk),
-        _flat(ctl.pluck_press, n, npk),
-        _flat(ctl.pluck_release_n, n, npk),
-    )
-    rad, bridge, slip, bow_n, probe, temp, hair, stick_o, pk, rel, normal = out
-    res = {
-        "radiated": rad,
-        "bridge_n": bridge,
-        "slip": slip.reshape(n, nh),
-        "bow_n": bow_n.reshape(n, nh),
-        "probe": probe.reshape(n, len(probes)),
-    }
-    if bm is not None and bm.thermal is not None:
-        res["temperature_k"] = temp.reshape(n, nh)
-    if bm is not None and bm.hair_waves is not None:
-        res["hair_v_m_s"] = hair.reshape(n, nh)
-    if st is not None:
-        res["stick"] = stick_o
-    if plucking:
-        res["pluck_n"] = pk.reshape(n, npk)
-        res["pluck_release"] = rel.reshape(-1, 2).astype(int)
-    if bn is not None:
-        res["normal_n"] = normal.reshape(n, nh)
-    return res
+    more = pad_controls(ctl) if pad is not None else {}
+    out = tutti_engines.bowed_run(json.dumps(model), *controls(ctl, nh), **more)
+    return outputs(out, n, nh, len(probes), npk)

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutti composer</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand"><span class="mark"></span>Tutti</div>
+    <div class="doc">
+      <b id="title">…</b>
+      <span id="file" class="muted"></span>
+    </div>
+    <div class="group">
+      <button class="btn ghost" id="b-new" title="A new score">New</button>
+      <button class="btn ghost" id="b-open" title="Open a score from data/scores/">Open</button>
+      <button class="btn ghost" id="b-save" title="Save (Ctrl+S)">Save</button>
+    </div>
+    <div class="group">
+      <button class="btn icon" id="b-undo" title="Undo (Ctrl+Z)">&#8630;</button>
+      <button class="btn icon" id="b-redo" title="Redo (Ctrl+Y)">&#8631;</button>
+    </div>
+    <select id="part" class="select" title="The part shown"></select>
+    <div class="spacer"></div>
+
+    <div class="transport">
+      <button class="btn icon big" id="b-play" title="Play the take (Space)">&#9654;</button>
+      <div class="clock mono" id="clock">0:00.0</div>
+      <div class="takestate" id="takestate"></div>
+      <button class="btn primary" id="b-render" title="Render (Enter)">
+        <span id="render-label">Render</span>
+        <span class="cost" id="render-cost"></span>
+        <span class="bar" id="render-bar"></span>
+      </button>
+      <button class="btn ghost" id="b-cancel" hidden>Cancel</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="seg" id="tools" role="group" aria-label="Tool">
+      <button data-tool="select" class="on" title="Select, move, resize (V)">Select</button>
+      <button data-tool="draw" title="Draw notes (D)">Draw</button>
+    </div>
+    <span class="lbl">length</span>
+    <div class="seg" id="lens" role="group" aria-label="Note length">
+      <button data-len="4" title="Whole (1)">1</button>
+      <button data-len="2" title="Half (2)">&frac12;</button>
+      <button data-len="1" class="on" title="Quarter (3)">&frac14;</button>
+      <button data-len="0.5" title="Eighth (4)">&#8539;</button>
+      <button data-len="0.25" title="Sixteenth (5)">1&frasl;16</button>
+      <button data-len="0.125" title="Thirty-second (6)">1&frasl;32</button>
+    </div>
+    <button class="chip" id="b-dot" title="Dotted (.)">dotted</button>
+    <span class="lbl">snap</span>
+    <select id="snap" class="select small">
+      <option value="len">the length</option>
+      <option value="1">&frac14;</option>
+      <option value="0.5">&#8539;</option>
+      <option value="0.25" selected>1&frasl;16</option>
+      <option value="0.125">1&frasl;32</option>
+    </select>
+    <div class="sep"></div>
+    <button class="chip" id="b-slur" title="Slur the selected notes (S)">slur</button>
+    <button class="chip" id="b-unslur" title="Take the slur off (Shift+S)">no slur</button>
+    <div class="sep"></div>
+    <button class="chip" id="b-range" title="Render only these notes: the range from the selection (R). Or drag in the ruler.">range = selection</button>
+    <button class="chip" id="b-norange" title="The whole part again (Esc)">whole part</button>
+    <div class="spacer"></div>
+    <label class="check" title="A tone when a note is added, moved or picked"><input type="checkbox" id="audition" checked> audition</label>
+    <label class="check" title="Play when a render finishes"><input type="checkbox" id="autoplay" checked> play when rendered</label>
+    <label class="check" title="Keep the playhead in view"><input type="checkbox" id="follow" checked> follow</label>
+    <span class="lbl">zoom</span>
+    <input type="range" id="zoom" min="24" max="240" value="96" class="zoom" aria-label="Zoom">
+  </div>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main class="main">
+    <section class="rollwrap">
+      <div class="roll scroll" id="roll" tabindex="0">
+        <div class="rollgrid" id="rollgrid">
+          <div class="corner" id="corner"></div>
+          <div class="ruler" id="ruler"></div>
+          <div class="gutter" id="gutter"></div>
+          <div class="sheet" id="sheet"></div>
+          <div class="corner low" id="lanecorner"></div>
+          <div class="lane" id="lane" title="The level under the passage. Click to add a point, drag it to shape a crescendo or diminuendo, right-click a point to take it away. Ctrl: snap to a dynamic. Shift: keep its place."></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector scroll" id="inspector" aria-label="Inspector"></aside>
+  </main>
+
+  <section class="drawer" id="drawer" hidden>
+    <div class="drawerhead">
+      <b>The score's text</b>
+      <span class="muted">the file itself: every edit in the window is written here</span>
+      <div class="spacer"></div>
+      <button class="btn" id="b-text-apply">Apply</button>
+      <button class="btn ghost" id="b-text-close">Close</button>
+    </div>
+    <textarea id="text" class="mono" spellcheck="false"></textarea>
+  </section>
+
+  <footer class="status">
+    <span id="status">…</span>
+    <div class="spacer"></div>
+    <span id="unheard" class="warn"></span>
+    <span id="findings"></span>
+    <button class="link" id="b-text">score text</button>
+    <button class="link" id="b-keys">keys</button>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tip" id="tip"></div>
+<dialog id="dialog"></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

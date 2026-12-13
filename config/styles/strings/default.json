@@ -1,0 +1,84 @@
+{
+  "style": "strings.default",
+  "family": "strings",
+  "note": "The bowed strings' default reading of a score (docs/orchestration/SCORE_FORMAT.md \"Fill\"): today's glue in scripts/strings/violin_tchaikovsky.py and tutti/strings/violin/score.py, moved here unchanged. Nothing in it is played yet.",
+  "levels": {
+    "value": {"ppp": 0.12, "pp": 0.2, "p": 0.3, "mp": 0.4, "mf": 0.5, "f": 0.7, "ff": 0.85, "fff": 0.95},
+    "source": "scripts/strings/violin_tchaikovsky.py VELOCITY (provisional: the Méditation's levels, p 0.3, pp 0.2, più f 0.6, f 0.7, extended evenly)"
+  },
+  "first_level": {
+    "value": "mf",
+    "source": "scripts/strings/violin_tchaikovsky.py dynamics(): no dynamic yet, mf (provisional)"
+  },
+  "hairpin_step": {
+    "value": 0.15,
+    "source": "scripts/strings/violin_tchaikovsky.py HAIRPIN_STEP (provisional: a hairpin's change when no dynamic ends it)"
+  },
+  "level_clamp": {
+    "value": [0.1, 1.0],
+    "source": "scripts/strings/violin_tchaikovsky.py dynamics(): min(max(level, 0.1), 1)"
+  },
+  "grace_s": {
+    "value": 0.08,
+    "source": "scripts/strings/violin_tchaikovsky.py GRACE_S (provisional: model knowledge, taken from the note before)"
+  },
+  "tenuto_vel": {
+    "value": 0.05,
+    "source": "tutti/strings/violin/score.py: tenuto +0.05 velocity, full length"
+  },
+  "accent_vel": {
+    "value": 0.12,
+    "source": "tutti/strings/violin/score.py ACCENT_VEL (provisional)"
+  },
+  "accent_s": {
+    "value": 0.15,
+    "source": "tutti/strings/violin/score.py ACCENT_S (provisional)"
+  },
+  "short_dots": {
+    "value": {"policy": "detache", "stop_s": "STACCATO_STOP_S", "share": "STACCATO_SHARE"},
+    "source": "scripts/strings/violin_tchaikovsky.py build(dots='detache') and short_dot_s(): a dot shorter than the staccato's stop is played détaché (the user's ear, 2026-12-09, bars 368-371)"
+  },
+  "marcato": {
+    "value": "martele",
+    "source": "scripts/strings/violin_tchaikovsky.py build(): marcato -> 'mart'"
+  },
+  "dots_under_slur": {
+    "value": "portato",
+    "source": "tutti/strings/violin/player.py: a staccato note within a slur is a portato (the bow stops and goes on the same way)"
+  },
+  "chords": {
+    "value": {"solo": "double_stop", "section": "double_stop", "rolled_from": 3},
+    "source": "provisional: model knowledge (a section plays a written chord non divisi unless 'div.' is written; three and four notes are rolled)"
+  },
+  "trill": {
+    "value": {"from_key": true, "fallback_semitones": 2},
+    "source": "scripts/strings/violin_tchaikovsky.py trill_aux(): the key's next note, moved by \\trillflat / \\trillsharp / \\trillnatural; without a key a whole tone (provisional)"
+  },
+  "tempo_words": {
+    "value": {},
+    "source": "none yet: a tempo word without a metronome mark is reported (the Tchaikovsky's tempi are its passages' own, provisional)"
+  },
+  "lexicon": {
+    "value": [
+      {"match": "contains", "words": ["con sord"], "set": {"mute": "on"}},
+      {"match": "contains", "words": ["senza sord"], "set": {"mute": "off"}},
+      {"match": "starts", "words": ["pizz"], "set": {"stroke": "pizz"}},
+      {"match": "starts", "words": ["arco"], "set": {"stroke": ""}},
+      {"match": "contains", "words": ["col legno tratto"], "set": {"stroke": "tratto"}},
+      {"match": "contains", "words": ["col legno"], "set": {"stroke": "battuto"}},
+      {"match": "contains", "words": ["sul pont"], "set": {"contact": "ponticello"}},
+      {"match": "contains", "words": ["sul tasto"], "set": {"contact": "tasto"}},
+      {"match": "contains", "words": ["flautando", "flaut."], "set": {"contact": "flautando"}},
+      {"match": "contains", "words": ["molto vib"], "set": {"vib": "molto"}},
+      {"match": "contains", "words": ["senza vib", "non vib"], "set": {"vib": "non"}},
+      {"match": "starts", "words": ["ord", "nat"], "set": {"contact": "", "vib": "", "stroke": ""}},
+      {"match": "starts", "words": ["div"], "set": {"chord": "divisi"}},
+      {"match": "starts", "words": ["unis", "non div"], "set": {"chord": ""}}
+    ],
+    "source": "con / senza sord., pizz., arco: scripts/strings/violin_tchaikovsky.py build(); the rest provisional: model knowledge (the orchestral parts' usual words; 'col legno' alone is battuto)"
+  },
+  "planners": {
+    "value": {"fingering": "player", "bowing": "player", "vibrato": "player", "timing": "player"},
+    "source": "today's planners run inside the player (tutti/strings/fingering.py, bowing.py, timing_rules.py); SR7 makes them note-based services"
+  }
+}

@@ -97,8 +97,12 @@ def test_the_player_plucks_at_the_note_with_the_bow_off_and_damps_at_the_release
     """A pizz note lets go within a few ms of its time; the bow never touches the string; the
     key's release damps the note (the touch at the plucking point): 0.15-0.25 s after it, F4 on
     the D string (no open string near its harmonics) at least 10 dB under the same note left
-    ringing (12-15 dB; what remains is the open strings' sympathy, docs/strings/VIOLIN_PLAN.md "The
-    damping touch")."""
+    ringing (14 dB; what remains is the open strings' sympathy, docs/strings/VIOLIN_PLAN.md "The
+    damping touch". With the finger a body, ``violin.FINGER_MODEL`` "pad", the player's left
+    finger lands 3-12 ms after the plucking finger starts to pull and takes the string 0.06 mm
+    aside; held there it was a pull-off of the open D at the lift, 8 dB; the held string returns
+    to its line since 2026-12-12, ``pad.PAD_RETURN_S``, and the note is damped as the clamp's
+    was)."""
     t0, t1 = 0.12, 0.42
     out = _pizz(65, t1)
     assert np.max(out["ctl"].bow_force_n) == 0.0

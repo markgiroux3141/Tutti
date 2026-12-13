@@ -1,0 +1,230 @@
+[
+ {
+  "instrument": "cello",
+  "string": "C",
+  "model": "press",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": -0.7,
+    "level_db": -17.4
+   },
+   "+2": {
+    "cents": 5.3,
+    "level_db": -17.4
+   },
+   "+5": {
+    "cents": -0.8,
+    "level_db": -14.1
+   },
+   "+7": {
+    "cents": 3.1,
+    "level_db": -17.3
+   },
+   "+12": {
+    "cents": -5.4,
+    "level_db": -21.6
+   }
+  }
+ },
+ {
+  "instrument": "cello",
+  "string": "C",
+  "model": "pad",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": -0.7,
+    "level_db": -17.4
+   },
+   "+2": {
+    "cents": 5.1,
+    "level_db": -17.5
+   },
+   "+5": {
+    "cents": -0.3,
+    "level_db": -14.1
+   },
+   "+7": {
+    "cents": 3.0,
+    "level_db": -17.5
+   },
+   "+12": {
+    "cents": -4.6,
+    "level_db": -21.2
+   }
+  },
+  "board_n_max": 44.4
+ },
+ {
+  "instrument": "cello",
+  "string": "G",
+  "model": "press",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 0.6,
+    "level_db": -13.5
+   },
+   "+2": {
+    "cents": 3.7,
+    "level_db": -20.0
+   },
+   "+5": {
+    "cents": 1.8,
+    "level_db": -20.6
+   },
+   "+7": {
+    "cents": -4.2,
+    "level_db": -13.7
+   },
+   "+12": {
+    "cents": -8.0,
+    "level_db": -14.5
+   }
+  }
+ },
+ {
+  "instrument": "cello",
+  "string": "G",
+  "model": "pad",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 0.6,
+    "level_db": -13.5
+   },
+   "+2": {
+    "cents": 3.7,
+    "level_db": -20.0
+   },
+   "+5": {
+    "cents": 1.8,
+    "level_db": -20.5
+   },
+   "+7": {
+    "cents": -4.4,
+    "level_db": -13.8
+   },
+   "+12": {
+    "cents": -6.7,
+    "level_db": -14.5
+   }
+  },
+  "board_n_max": 33.6
+ },
+ {
+  "instrument": "cello",
+  "string": "D",
+  "model": "press",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 0.8,
+    "level_db": -16.4
+   },
+   "+2": {
+    "cents": 2.2,
+    "level_db": -13.3
+   },
+   "+5": {
+    "cents": 3.3,
+    "level_db": -23.5
+   },
+   "+7": {
+    "cents": -3.0,
+    "level_db": -22.7
+   },
+   "+12": {
+    "cents": -1.4,
+    "level_db": -18.7
+   }
+  }
+ },
+ {
+  "instrument": "cello",
+  "string": "D",
+  "model": "pad",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 0.8,
+    "level_db": -16.4
+   },
+   "+2": {
+    "cents": 2.2,
+    "level_db": -13.3
+   },
+   "+5": {
+    "cents": 3.3,
+    "level_db": -23.5
+   },
+   "+7": {
+    "cents": -3.0,
+    "level_db": -22.7
+   },
+   "+12": {
+    "cents": -1.4,
+    "level_db": -18.7
+   }
+  },
+  "board_n_max": 19.4
+ },
+ {
+  "instrument": "cello",
+  "string": "A",
+  "model": "press",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 1.4,
+    "level_db": -19.7
+   },
+   "+2": {
+    "cents": 2.8,
+    "level_db": -23.6
+   },
+   "+5": {
+    "cents": 3.1,
+    "level_db": -19.8
+   },
+   "+7": {
+    "cents": -3.3,
+    "level_db": -25.2
+   },
+   "+12": {
+    "cents": -4.3,
+    "level_db": -21.1
+   }
+  }
+ },
+ {
+  "instrument": "cello",
+  "string": "A",
+  "model": "pad",
+  "finite": true,
+  "notes": {
+   "+0": {
+    "cents": 1.4,
+    "level_db": -19.7
+   },
+   "+2": {
+    "cents": 2.8,
+    "level_db": -23.6
+   },
+   "+5": {
+    "cents": 3.1,
+    "level_db": -19.8
+   },
+   "+7": {
+    "cents": -3.3,
+    "level_db": -25.2
+   },
+   "+12": {
+    "cents": -4.3,
+    "level_db": -21.0
+   }
+  },
+  "board_n_max": 18.1
+ }
+]

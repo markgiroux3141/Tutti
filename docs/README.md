@@ -63,6 +63,9 @@ are Fable's answers.
 - [STRING_SECTION_PLAN.md](strings/STRING_SECTION_PLAN.md): violins in ensemble, several parts
   and sections (first takes rendered, awaiting the ear).
 - [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass.
+- [STRINGS_RUST_PLAN.md](strings/STRINGS_RUST_PLAN.md): the four bowed strings in Rust, organised by
+  component with the instruments as data (SR1-SR8); SR1-SR7, the finger as a body and the
+  gestures merged into main 2026-12-12.
 - [CELLO_PLAN.md](strings/CELLO_PLAN.md): the cello (CE1-CE6), begun 2026-12-06 in the worktree
   `../Tutti-cello`: strings, body, tuning, the player's profile, radiation fitted to Iowa.
 - [HARP_PLAN.md](strings/HARP_PLAN.md): the concert pedal harp (built; merged into main
@@ -82,6 +85,15 @@ are Fable's answers.
 - [VIOLIN_COMPOSER.md](orchestration/VIOLIN_COMPOSER.md): the violin composer (places, double
   stops, slides, crossings, techniques per note); [mockups](orchestration/mockups/violin/index.html).
 - [COMPOSER_SCOPE.md](orchestration/COMPOSER_SCOPE.md): the same composer for every family (scope only).
+- [COMPOSER_APP.md](orchestration/COMPOSER_APP.md): the app to place notes, shape the phrase,
+  render and listen: what is built (four rounds, 2026-12-12: `tutti-session`, `tutti-app`,
+  the window, the shapes inside a note), what it was checked against, the steps, the decisions
+  and the open calls.
+  [COMPOSER_APP_HANDOFF.md](orchestration/COMPOSER_APP_HANDOFF.md): the prompt its first build
+  session started from.
+  [COMPOSER_PLAYER_HANDOFF.md](orchestration/COMPOSER_PLAYER_HANDOFF.md): the fourth round's
+  page and prompt (a note's vibrato shape as the player's own input: done; its "The merge" is
+  still ahead).
 - [SCORES_PLAN.md](orchestration/SCORES_PLAN.md): scores from MusicXML (`data/scores/`).
 - [CONDUCTING_PLAN.md](orchestration/CONDUCTING_PLAN.md): conducting from the webcam.
 - [DANSE_ARABE_STRINGS_HANDOFF.md](orchestration/DANSE_ARABE_STRINGS_HANDOFF.md): the Danse

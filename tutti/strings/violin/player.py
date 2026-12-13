@@ -52,6 +52,11 @@ N_FINGERS = 4
 # -- the left hand: provisional, model knowledge (the woodwind fingers' order of magnitude,
 # Almeida et al., JASA 126, 2009; see docs/strings/VIOLIN_PLAN.md "Sources")
 FINGER_CLOSE_S = 0.008
+# The slowest landing a take can ask for; a slower one plays this. The user's ear on the
+# phrase at 8 / 100 / 250 / 500 ms with the finger as a body (2026-12-11,
+# reports/strings/gestures/finger/pad/README.md): "100ms is a good max length for the
+# finger placement, things start to fall apart after that".
+FINGER_CLOSE_MAX_S = 0.100
 FINGER_OPEN_S = 0.010
 FINGER_BIAS_S = 0.008
 FINGER_JITTER_S = 0.003
@@ -401,6 +406,12 @@ STOP_FORCE = None
 # The attack's acceleration per string: None, ``attack_accel``'s on every string (the violin's); or
 # a factor per string index (the cellist's, ``cello.ATTACK_STRING``).
 ATTACK_STRING = None
+# The limits on a note's ``attack_x`` (``perform(gestures=)``: a factor on its start's acceleration,
+# docs/strings/GESTURES_PLAN.md) per string index: None, none (the violin's); or (lowest, highest)
+# per string, None unbounded: where the string's speaking limit lies on one side (the bass's E and
+# A only faster, the cello's C only slower), so neither a drift nor a hand-set factor makes a note
+# fail to speak. A double stop's tilt takes both strings' limits.
+ATTACK_X_RANGE: tuple[tuple[float | None, float | None], ...] | None = None
 # The score's dynamic held through a rest while the bow is still on the string
 # (``_dynamic_ratios``).
 # False: the ratios fell to pp's at a note's end (sessions 9-17).
@@ -810,6 +821,79 @@ class _Track:
         self.a[i0:] = value
 
 
+def _shapes_at(shapes, name: str, lo: float, hi: float, above: bool = False) -> dict:
+    """``perform``'s shapes of one kind by onset (``round(t0, 4)``, as ``vibrato_notes``):
+    (onset_s, end_s, [(share, x), ...]). Refused: a note that doesn't end after it starts, no
+    point, a share outside 0..1 or falling, an x outside ``lo``..``hi`` (``above``: not ``lo``
+    itself), two shapes at one onset."""
+    out: dict = {}
+    for t0, t1, pts in shapes or ():
+        t0, t1 = float(t0), float(t1)
+        pts = [(float(u), float(x)) for u, x in pts]
+        if not (math.isfinite(t0) and math.isfinite(t1) and t1 > t0):
+            raise ValueError(f"{name}: a note from {t0} to {t1} s")
+        if not pts:
+            raise ValueError(f"{name}: a shape needs a point")
+        last = 0.0
+        for u, x in pts:
+            if not last <= u <= 1.0:
+                raise ValueError(f"{name}: the shares go from 0 to 1 and don't fall")
+            if not (math.isfinite(x) and lo <= x <= hi) or (above and x == lo):
+                raise ValueError(f"{name}: {x} outside {lo} to {hi}")
+            last = u
+        if round(t0, 4) in out:
+            raise ValueError(f"{name}: two shapes at {t0} s")
+        out[round(t0, 4)] = (t0, t1, pts)
+    return out
+
+
+def _shape_samples(pts: list, t0: float, t1: float, lo: int, hi: int) -> np.ndarray:
+    """A note's shape at the samples ``lo`` to ``hi``: ``pts`` (the share of the note from
+    ``t0`` to ``t1``, the value), straight between the points, held before the first and after
+    the last; two points at one share are a step."""
+    i0 = int(round(t0 * FS_SIM))
+    span = max(int(round(t1 * FS_SIM)) - i0, 1)
+    u = (np.arange(lo, hi) - i0) / span
+    out = np.full(u.size, pts[0][1])
+    for (ua, xa), (ub, xb) in zip(pts, pts[1:], strict=False):
+        if ub > ua:
+            m = (u >= ua) & (u < ub)
+            out[m] = xa + (xb - xa) * ((u[m] - ua) / (ub - ua))
+    out[u >= pts[-1][0]] = pts[-1][1]
+    return out
+
+
+def _shape_track(n: int, shapes: dict, note_ons: list, force: np.ndarray) -> np.ndarray:
+    """The bow's control that some notes shape (its place, its pressure; 0: the note's own): each
+    shaped note's shape over its span, held after it to the next note. At a note's onset the
+    control goes to that note's (its shape, or 0) at once where the bow is off the string, and
+    over 0.05 s (a raised cosine, as a contact mark arrives) where it is on it (``force`` > 0
+    just before the onset): a bow on the string can't jump."""
+    tr = _Track(n, 0.0)
+    join = max(int(round(0.05 * FS_SIM)), 1)
+    for t in note_ons:
+        i_on = min(max(int(round(t * FS_SIM)), 0), n - 1)
+        on_string = i_on > 0 and force[i_on - 1] > 0.0
+        sh = shapes.get(round(t, 4))
+        if sh is None:
+            if on_string:
+                tr.ramp(t, 0.05, 0.0)
+            else:
+                tr.set_from(t, 0.0)
+            continue
+        t0, t1, pts = sh
+        i1 = min(max(int(round(t1 * FS_SIM)), i_on), n)
+        v = _shape_samples(pts, t0, t1, i_on, i1)
+        if on_string:
+            before = tr.a[i_on]
+            m = min(join, v.size)
+            w = 0.5 - 0.5 * np.cos(np.pi * (np.arange(1, m + 1) / join))
+            v[:m] = before + (v[:m] - before) * w
+        tr.a[i_on:i1] = v
+        tr.a[i1:] = v[-1] if v.size else pts[-1][1]
+    return tr.a
+
+
 def rng(seed: int, name: str) -> np.random.Generator:
     import zlib
 
@@ -858,6 +942,13 @@ def perform(
     slides: list[float] | None = None,
     bow_dirs: list[tuple[float, int]] | None = None,
     gliss: list[tuple[float, float]] | None = None,
+    gestures: list[tuple[float, float]] | None = None,
+    landings: list[tuple[float, float]] | None = None,
+    vibrato_shapes: list | None = None,
+    vibrato_rate_shapes: list | None = None,
+    bow_place_shapes: list | None = None,
+    bow_press_shapes: list | None = None,
+    tremolo_rate_shapes: list | None = None,
 ) -> tuple[Controls, Plan]:
     """The controls for the key events (monophonic, last-note priority). ``ideal``: fingers
     move at once (0.3 ms) and the bow crosses in 1 ms (the control). ``stops``: (string,
@@ -914,9 +1005,45 @@ def perform(
     that way (a stroke the same way as the one before is hooked: the bow slows through the change
     and goes on); without it a take starts down and alternates. ``gliss``: (onset, semitones) of
     the notes a notated glissando reaches (``score.gliss_targets``): their slide (in ``slides``)
-    takes ``GLISS_S0 + GLISS_S_PER_SEMITONE * |semitones|`` in place of ``SLIDE_S``."""
+    takes ``GLISS_S0 + GLISS_S_PER_SEMITONE * |semitones|`` in place of ``SLIDE_S``.
+    ``gestures``: (onset, attack_x) of notes whose bow comes in faster or slower than the rule's
+    (the gestures planner's drift, or a factor set on the note): a start from rest or a bow change
+    at that onset takes its acceleration x the factor, inside the string's ``ATTACK_X_RANGE``.
+    ``landings``: (onset, landing_x) of bowed notes whose fingers land slower or faster than
+    the rule's ``FINGER_CLOSE_S`` (the gestures planner's drift, or a factor set on the note):
+    the fingers placed for that note take their landing time x the factor, at most
+    ``FINGER_CLOSE_MAX_S``. Plucked and struck notes, harmonics, chords and a trill's
+    alternation keep the rule's.
+    The shapes: what moves inside a note, each a list of (onset_s, end_s, [(share, x), ...]) per
+    shaped note, keyed by its onset as ``vibrato_notes`` is: ``share`` the share of the note (0
+    its start, 1 its end, not falling from point to point), x straight between the points, held
+    from the note's start to the first and from the last to its end (``_shape_samples``).
+    ``vibrato_shapes``: the vibrato's depth against the hand's own (0 none, 1 its own, above 1
+    wider): on a stopped note it is the hand's envelope in place of the onset's, the growth and
+    the end's narrowing, held at its last value after the note; still while the hand shifts or
+    slides, as the hand's own; an open string has no finger to roll and stays still.
+    ``vibrato_rate_shapes``: a factor on the vibrato's rate (the note's in ``vibrato_notes``, else
+    ``VIBRATO_HZ``) over the note. ``bow_place_shapes``: the bow's place, -1 sul ponticello
+    (``PONT_X_M``, the force toward ``PONT_FORCE`` as the mark's) through 0 (where the note's
+    bow is anyway) to 1 sul tasto (``TASTO_X_M``). ``bow_press_shapes``: the bow's pressure
+    against its speed, -1 flautando's (the force x ``FLAUT_FORCE``, the speed x ``FLAUT_SPEED``)
+    through 0 to 1 pressed (their inverses; design: flautando's ratio mirrored). Both hold their
+    last value to the next note and are joined to it over 0.05 s where the bow is on the string
+    (``_shape_track``). ``tremolo_rate_shapes``: a factor on a bowed tremolo's stroke rate
+    through its note (``bowed_tremolo``)."""
+    vib_shape_at = _shapes_at(vibrato_shapes, "vibrato_shapes", 0.0, math.inf)
+    rate_shapes = _shapes_at(vibrato_rate_shapes, "vibrato_rate_shapes", 0.0, math.inf, True)
+    place_shapes = _shapes_at(bow_place_shapes, "bow_place_shapes", -1.0, 1.0)
+    press_shapes = _shapes_at(bow_press_shapes, "bow_press_shapes", -1.0, 1.0)
+    trem_shape_at = _shapes_at(tremolo_rate_shapes, "tremolo_rate_shapes", 0.0, math.inf, True)
     planned = {(round(t, 6), m): q for t, m, q in fingering or ()}
     dir_at = {round(t, 6): float(d) for t, d in bow_dirs or ()}
+    attack_x_at = {round(t, 6): float(x) for t, x in gestures or ()}
+    if any(not x > 0.0 for x in attack_x_at.values()):
+        raise ValueError("an attack_x must be above 0")
+    landing_x_at = {round(t, 6): float(x) for t, x in landings or ()}
+    if any(not x > 0.0 for x in landing_x_at.values()):
+        raise ValueError("a landing_x must be above 0")
     slide_at = {round(t, 6) for t in slides or ()}
     slide_len = {round(t, 6): GLISS_S0 + GLISS_S_PER_SEMITONE * abs(iv) for t, iv in gliss or ()}
     n = int(round(seconds * FS_SIM))
@@ -1049,7 +1176,10 @@ def perform(
         kb = state.get("flat_of", 0) if k >= N_FINGERS else k  # the flat slot: its finger's
         delay = max(0.0, bias[kb] + FINGER_JITTER_S * g.standard_normal())
         base = FINGER_CLOSE_S if press else FINGER_OPEN_S
-        return delay, base * max(0.3, 1 + FINGER_SPEED_SPREAD * g.standard_normal())
+        dur = base * max(0.3, 1 + FINGER_SPEED_SPREAD * g.standard_normal())
+        if press:  # the note's own factor (``landings``), inside the longest landing
+            dur = min(dur * state.get("landing_x", 1.0), FINGER_CLOSE_MAX_S)
+        return delay, dur
 
     def lift(t: float, k: int, gentle: bool = False) -> float:
         """The finger off its string; ``gentle`` (a string the bow has left): through a light
@@ -1319,7 +1449,9 @@ def perform(
     last_on: dict = {"t": None}  # the last note's onset (an expressive slide takes from it)
     slid: dict[float, float] = {}  # onset -> the expressive slide's start (for the plan)
 
-    def _hand_vibrato(t: float, t_end: float | None, p: Place) -> None:
+    def _hand_arrival(t: float, p: Place) -> tuple[float, float]:
+        """(from when the hand is still, when it arrives) for the note at ``t``: a shift's or
+        an expressive slide's time, in which the finger doesn't roll."""
         prev = last_place["p"]
         moved = prev is not None and prev.position != p.position
         guide = moved and prev.finger > 0 and prev.string == p.string
@@ -1329,6 +1461,25 @@ def perform(
         sl = slide_start(t) if guide and p.finger else None
         if sl is not None:  # an expressive slide: no vibrato from its start to its arrival
             t_still, t_arrive = sl, sl + slide_len.get(round(t, 6), SLIDE_S)
+        return t_still, t_arrive
+
+    def _shaped_vibrato(t: float, shape: tuple, p: Place) -> None:
+        """The note's own shape of its vibrato's depth (``vibrato_shapes``) as the hand's
+        envelope: over the note's span, held at its last value after; still while the hand
+        shifts or slides."""
+        t0, t1, pts = shape
+        t_still, t_arrive = _hand_arrival(t, p)
+        a = vib_env.a
+        i0 = min(max(int(round(t * FS_SIM)), 0), a.size)
+        i1 = min(max(int(round(t1 * FS_SIM)), i0), a.size)
+        a[i0:i1] = _shape_samples(pts, t0, t1, i0, i1)
+        a[i1:] = pts[-1][1]
+        j0 = min(max(int(round(t_still * FS_SIM)), 0), a.size)
+        ja = min(max(int(round(t_arrive * FS_SIM)), 0), a.size)
+        a[j0:ja] = 0.0
+
+    def _hand_vibrato(t: float, t_end: float | None, p: Place) -> None:
+        t_still, t_arrive = _hand_arrival(t, p)
         a = vib_env.a
         i0 = min(max(int(round(t_still * FS_SIM)), 0), a.size)
         ia = min(max(int(round(t_arrive * FS_SIM)), 0), a.size)
@@ -1345,7 +1496,9 @@ def perform(
     def new_note(t: float, p: Place) -> None:
         note_cents["c"] = INTONATION_CENTS * g_int.standard_normal() if natural else 0.0
         key = round(t, 4)
-        if p.finger and key in vib_end:
+        if p.finger and key in vib_shape_at:
+            _shaped_vibrato(t, vib_shape_at[key], p)
+        elif p.finger and key in vib_end:
             _hand_vibrato(t, vib_end[key], p)
         elif p.finger:
             vib_env.set_from(t, VIBRATO_START)
@@ -1384,7 +1537,7 @@ def perform(
         while t0 + (j + 1) * dt <= t1 - TRILL_END_S + 1e-9:
             tc = t0 + j * dt  # the auxiliary sounds from here ...
             # (an upper-note start lands with the note: the hand can't be there before it)
-            put(max(tc - FINGER_CLOSE_S, t0), k, p.string, x, False)
+            put(max(tc - min(FINGER_CLOSE_S, FINGER_CLOSE_MAX_S), t0), k, p.string, x, False)
             lift(tc + dt - 0.5 * FINGER_OPEN_S, k)  # ... and the main note again from here
             j += 2
 
@@ -1453,6 +1606,17 @@ def perform(
             x_share.ramp(t, 0.05, 0.0)
         if "martele" in kinds:
             acc = max(acc, MARTELE_ACCEL)
+        # the note's own factor on its start (``gestures``), inside its strings' limits
+        ax_note = attack_x_at.get(round(t, 6), 1.0)
+        if ATTACK_X_RANGE is not None:
+            lo_s = int(math.floor(string))
+            hi_s = min(int(math.ceil(string)), len(ATTACK_X_RANGE) - 1)
+            for s_lim in (lo_s, hi_s):
+                x_lo, x_hi = ATTACK_X_RANGE[s_lim]
+                if x_lo is not None:
+                    ax_note = max(ax_note, x_lo)
+                if x_hi is not None:
+                    ax_note = min(ax_note, x_hi)
         bite_now = MARTELE_BITE if "martele" in kinds else None
         if bite_now is None and "accent" in kinds:
             bite_now = ACCENT_BITE
@@ -1472,7 +1636,7 @@ def perform(
                 # a study: the bow already stopped on the string (a portato's last dot) turns
                 # as an attack from rest, the force kept (docs/strings/VIOLIN_PLAN.md "The louré's ticks")
                 state["dir"], state["used"] = -state["dir"], 0.0
-                rest_start(t, fo, sp, acc, bite_now)
+                rest_start(t, fo, sp, acc * ax_note, bite_now)
             elif new_stroke or state["used"] > BOW_LENGTH_M - 0.05:  # a new stroke, or out of bow
                 bow_change(t)
                 force.ramp(t, CHANGE_S / 2, CHANGE_FORCE * fo)
@@ -1480,14 +1644,14 @@ def perform(
                     t + CHANGE_S / 2,
                     fo,
                     sp,
-                    max(acc, CHANGE_ACCEL),
+                    max(acc, CHANGE_ACCEL) * ax_note,
                     bite_now or (LEGATO_BITE if new_stroke else BITE),
                 )
             elif PORTATO_ATTACK and abs(speed.a[min(int(t * FS_SIM), n - 1)]) < 0.3 * sp:
                 # the bow stopped on the string within the slur (a portato's dot): the note
                 # starts from rest, as an attack (``start``: Guettler's, at the dynamic's
                 # acceleration), the same way
-                rest_start(t, fo, sp, acc, bite_now)
+                rest_start(t, fo, sp, acc * ax_note, bite_now)
             else:
                 speed.ramp(t, 0.03, state["dir"] * sp)
                 force.ramp(t, 0.03, fo)
@@ -1500,12 +1664,12 @@ def perform(
             if sounding:
                 bow_change(t)
                 force.ramp(t, CHANGE_S / 2, CHANGE_FORCE * force.a[min(int(t * FS_SIM), n - 1)])
-                start(t + CHANGE_S / 2, fo, sp, max(acc, CHANGE_ACCEL), bite_now or BITE)
+                start(t + CHANGE_S / 2, fo, sp, max(acc, CHANGE_ACCEL) * ax_note, bite_now or BITE)
                 tilt.ramp(t, min(cross, CHANGE_S), string)
             else:
                 state["dir"], state["used"] = dir_at.get(round(t, 6), 1.0), 0.0
                 tilt.set_from(t, string)
-                rest_start(t, fo, sp, acc, bite_now)
+                rest_start(t, fo, sp, acc * ax_note, bite_now)
         share = MARTELE_SHARE if "martele" in kinds else STACCATO_SHARE
         stop_s = MARTELE_STOP_S if "martele" in kinds else STACCATO_STOP_S
         if t_end is not None and ("staccato" in kinds or "martele" in kinds):
@@ -1793,7 +1957,9 @@ def perform(
                 state["place"] = p
                 sounding = True
                 continue
+            state["landing_x"] = landing_x_at.get(round(e.t_s, 6), 1.0)
             left_hand(e.t_s, p, prev)
+            state["landing_x"] = 1.0
             last_on["t"] = e.t_s
             bow_to(e.t_s, e.vel, p.string, legato=sounding)
             kinds_now, t_end_now = articulation_at(e.t_s)
@@ -1860,7 +2026,7 @@ def perform(
     for t0, t1, rate in tremolo or ():
         if is_pizz(t0):  # plucked (above)
             continue
-        bowed_tremolo(speed.a, force.a, vel_track.a, t0, t1, rate)
+        bowed_tremolo(speed.a, force.a, vel_track.a, t0, t1, rate, trem_shape_at.get(round(t0, 4)))
         if TREMOLO_BETA != 1.0:  # the tremolo's place, farther from the bridge (or nearer)
             i0, i1 = int(round(t0 * FS_SIM)), min(int(round(t1 * FS_SIM)), n)
             r = min(int(0.02 * FS_SIM), max(i1 - i0, 1))
@@ -1886,6 +2052,15 @@ def perform(
         bow_speed = bow_speed * rs
         bow_f = bow_f * rf
         x_bow = x_bow * rb
+    # the notes' own shapes of the bow's place and of its pressure against its speed
+    place_u = None
+    if place_shapes:
+        place_u = _shape_track(n, place_shapes, note_ons, force.a)
+        bow_f = bow_f * PONT_FORCE ** np.maximum(-place_u, 0.0)
+    if press_shapes:
+        press_w = _shape_track(n, press_shapes, note_ons, force.a)
+        bow_f = bow_f * FLAUT_FORCE**-press_w
+        bow_speed = bow_speed * FLAUT_SPEED**-press_w
     # the bounce rides on the strings' stiffness: their tensions, the violin's when not given
     # (until session 14 a caller without ``tensions_n``, violin_meditation.play's takes, bounced
     # spiccato on a 1 N string, ~44 N/m in series with the hair; the studies passed them)
@@ -1930,6 +2105,10 @@ def perform(
     if np.any(x_share.a > 0):
         x_fix = np.minimum(x_place.a, 0.5 * speaking.a)
         x_bow = (1 - x_share.a) * x_bow + x_share.a * x_fix
+    if place_u is not None:
+        toward = np.minimum(np.where(place_u < 0, PONT_X_M, TASTO_X_M), 0.5 * speaking.a)
+        s = np.abs(place_u)
+        x_bow = (1 - s) * x_bow + s * toward
     if natural:
         bow_speed = bow_speed * (1 + WANDER_SPEED * _wander(n, seed, "violin bow speed"))
         bow_f = bow_f * (1 + WANDER_FORCE * _wander(n, seed, "violin bow force"))
@@ -1949,6 +2128,13 @@ def perform(
     fx = np.stack([tr.a for tr in f_x], axis=1)
     if vibrato:
         rates = None if vib_rate is None else vib_rate.a
+        if rate_shapes:  # the notes' own shapes of the rate: a factor over each note's span
+            rate_x = np.ones(n)
+            for t0, t1, pts in rate_shapes.values():
+                i0 = min(max(int(round(t0 * FS_SIM)), 0), n)
+                i1 = min(max(int(round(t1 * FS_SIM)), i0), n)
+                rate_x[i0:i1] = _shape_samples(pts, t0, t1, i0, i1)
+            rates = (VIBRATO_HZ if rates is None else rates) * rate_x
         cents = None if vib_cents is None else vib_cents.a
         hand = bool(vibrato_notes)
         fx = fx * (1 + _vibrato(n, seed, rates, cents, hand=hand) * vib_env.a)[:, None]
@@ -2079,12 +2265,16 @@ def bowed_tremolo(
     t0: float,
     t1: float,
     rate: float | None,
+    shape: tuple | None = None,
 ) -> None:
     """The bow's speed over [t0, t1] (in place) as a bowed tremolo: a whole odd number of strokes,
     the position a sine whose mean speed is the map's at the note's velocity (``TREMOLO_LAW``),
     starting where the stroke before has turned (a bow change at t0 runs
     through zero first) in the direction the player's plan gave the note; after t1 the bow rests
-    until the next stroke's own turn (or eases into a slurred note's speed)."""
+    until the next stroke's own turn (or eases into a slurred note's speed). ``shape``: the
+    note's own shape of the rate (``perform``'s ``tremolo_rate_shapes``: (onset, end, points)),
+    a factor on it through the note: the strokes follow it, their rates brought as one to a
+    whole odd number over the span."""
     n = speed.size
     i0, i1 = int(round(t0 * FS_SIM)), min(int(round(t1 * FS_SIM)), n)
     if i1 - i0 < int(0.02 * FS_SIM):
@@ -2097,19 +2287,29 @@ def bowed_tremolo(
     v = float(vel[min(j0 + 1, n - 1)])
     r = tremolo_rate(v) if rate is None else rate
     span = (i1 - j0) / FS_SIM
-    n_strokes = max(1, 2 * int(round((span * r - 1) / 2)) + 1)
-    r = n_strokes / span
+    if shape is None:
+        n_strokes = max(1, 2 * int(round((span * r - 1) / 2)) + 1)
+        r = n_strokes / span
+        tau = np.arange(i1 - j0) / FS_SIM
+        turn = np.sin(math.pi * r * tau)
+    else:
+        # the rate per sample, the strokes done by each sample's end, and by its start
+        rr = r * _shape_samples(shape[2], shape[0], shape[1], j0, i1)
+        done = np.cumsum(rr) / FS_SIM
+        n_strokes = max(1, 2 * int(round((done[-1] - 1) / 2)) + 1)
+        k = n_strokes / done[-1]
+        r = rr * k
+        turn = np.sin(math.pi * (np.concatenate(([0.0], done[:-1])) * k))
     if TREMOLO_LAW == "accel":
         acc = TREMOLO_ACCEL * dynamics(v)[0] / dynamics(TREMOLO_ACCEL_REF_VEL)[0]
         peak = acc / (math.pi * r)
     else:  # a sine's mean |v| is 2 / pi of its peak
         peak = 0.5 * math.pi * TREMOLO_SPEED * dynamics(v)[0]
-    tau = np.arange(i1 - j0) / FS_SIM
-    speed[j0:i1] = sign * peak * np.sin(math.pi * r * tau)
+    speed[j0:i1] = sign * peak * turn
     if TREMOLO_FORCE != 1.0:
         force[j0:i1] *= TREMOLO_FORCE
     if TREMOLO_TURN_DIP:  # each reversal a bow change: the force down to CHANGE_FORCE at the turn
-        s = np.abs(np.sin(math.pi * r * tau))
+        s = np.abs(turn)
         force[j0:i1] *= CHANGE_FORCE + (1.0 - CHANGE_FORCE) * s
     rest = speed[i1 : i1 + int(0.1 * FS_SIM)]
     z = np.flatnonzero(np.abs(rest) <= 1e-12)

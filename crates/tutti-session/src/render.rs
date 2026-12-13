@@ -1,0 +1,518 @@
+//! Takes that don't start over (docs/orchestration/COMPOSER_APP.md C3): a part is cut where the
+//! instrument has rested into silence, each piece is a take of its own keyed on everything that
+//! makes its sound, and a piece already rendered is never rendered again. Only what an edit
+//! changed is "dirty".
+//!
+//! A piece is lowered from its own first note (its request holds no time before it), so the
+//! same bars keep the same key wherever they move; pieces are put back at their places and the
+//! whole take is brought to -20 LUFS. A piece rendered alone starts from rest with the player's
+//! state fresh (the hand's place, the bow's direction, the strings still), so a cut is kept only
+//! where nothing would have carried over it: the rest is [`CUT_REST_S`] or longer **and** the
+//! sound before it has rung down ([`RING_DB`]) by the time the next note starts. Where the ring
+//! reaches the next note the passage is played through the rest as one piece (the user's call,
+//! 2026-12-12: the texture first, longer passages recomputed).
+//!
+//! A piece's ring is only known once it has been rendered, so a render plans, computes the
+//! first piece it lacks, measures its ring, and plans again: a piece whose ring crosses its
+//! rest is joined to the next and played again as one.
+
+use crate::dsp;
+use crate::library::Instrument;
+use crate::lower::{self, Lowered, Opts};
+use crate::take;
+use serde::Serialize;
+use serde_json::json;
+use std::collections::HashMap;
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+use tutti_plan::service::PlannedPart;
+
+/// The shortest rest a take may be cut at, seconds. design: under it the player carries the bow
+/// and the hand over the rest anyway; provisional until heard.
+pub const CUT_REST_S: f64 = 0.5;
+
+/// A piece has rung down when its sound stays this far under its loudest [`RING_WINDOW_S`], dB
+/// (design: the reverberation time's 60 dB, what "died away" means for a decay).
+pub const RING_DB: f64 = -60.0;
+pub const RING_WINDOW_S: f64 = 0.05;
+
+/// The cost of a second of music, seconds, before any take has been timed in this process
+/// (docs/orchestration/COMPOSER_APP_HANDOFF.md: "about 1-1.5 s per second of music a part").
+pub const COST_PER_S: f64 = 1.3;
+
+/// What a cached piece's sound depends on beside its content (the request, the level's curve,
+/// what the instrument wears): the code (the build's hash) and the instrument's frozen data.
+pub fn key(inst: &Instrument, content: &serde_json::Value) -> String {
+    let text = format!(
+        "{}|{}|{}|{}",
+        env!("TUTTI_TAKE_HASH"),
+        inst.name,
+        inst.frozen_hash,
+        content
+    );
+    let fnv = |seed: u64| {
+        let mut h = seed;
+        for b in text.bytes() {
+            h ^= b as u64;
+            h = h.wrapping_mul(0x100000001b3);
+        }
+        h
+    };
+    format!(
+        "{:016x}{:016x}",
+        fnv(0xcbf29ce484222325),
+        fnv(0x84222325cbf29ce4)
+    )
+}
+
+/// How long a piece rings after its last note's end, seconds: the end of the last
+/// [`RING_WINDOW_S`] at [`RING_DB`] or over, re the piece's loudest. Infinite when the piece
+/// still sounds at its end (the tail was too short to hear it die).
+pub fn ring_s(samples: &[f32], fs: f64, end_s: f64) -> f64 {
+    let w = ((RING_WINDOW_S * fs) as usize).max(1);
+    let power: Vec<f64> = samples
+        .chunks(w)
+        .map(|c| c.iter().map(|v| (*v as f64).powi(2)).sum::<f64>() / w as f64)
+        .collect();
+    let peak = power.iter().cloned().fold(0.0, f64::max);
+    if peak <= 0.0 {
+        return 0.0;
+    }
+    let floor = peak * 10f64.powf(RING_DB / 10.0);
+    match power.iter().rposition(|p| *p >= floor) {
+        Some(k) if k + 1 >= power.len() => f64::INFINITY,
+        Some(k) => (((k + 1) * w) as f64 / fs - end_s).max(0.0),
+        None => 0.0,
+    }
+}
+
+/// The pieces' sound, raw (48 kHz, as the engine radiates it), with each piece's ring, in
+/// memory and on disk.
+pub struct TakeCache {
+    dir: Option<PathBuf>,
+    mem: Mutex<HashMap<String, Arc<Vec<f32>>>>,
+    rings: Mutex<HashMap<String, f64>>,
+}
+
+impl TakeCache {
+    /// `dir`: where pieces are kept between runs (None: memory only).
+    pub fn new(dir: Option<PathBuf>) -> TakeCache {
+        TakeCache {
+            dir,
+            mem: Mutex::default(),
+            rings: Mutex::default(),
+        }
+    }
+
+    fn path(&self, key: &str, ext: &str) -> Option<PathBuf> {
+        self.dir.as_ref().map(|d| d.join(format!("{key}.{ext}")))
+    }
+
+    pub fn has(&self, key: &str) -> bool {
+        self.mem
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .contains_key(key)
+            || self.path(key, "f32").is_some_and(|p| p.is_file())
+    }
+
+    pub fn get(&self, key: &str) -> Option<Arc<Vec<f32>>> {
+        if let Some(a) = self.mem.lock().unwrap_or_else(|e| e.into_inner()).get(key) {
+            return Some(a.clone());
+        }
+        let bytes = std::fs::read(self.path(key, "f32")?).ok()?;
+        let a: Arc<Vec<f32>> = Arc::new(
+            bytes
+                .chunks_exact(4)
+                .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]))
+                .collect(),
+        );
+        self.mem
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(key.to_string(), a.clone());
+        Some(a)
+    }
+
+    /// A rendered piece's ring, seconds (infinite: it still sounds at its end). None: the piece
+    /// isn't rendered, or was kept before rings were.
+    pub fn ring(&self, key: &str) -> Option<f64> {
+        if let Some(r) = self
+            .rings
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(key)
+        {
+            return Some(*r);
+        }
+        let text = std::fs::read_to_string(self.path(key, "ring")?).ok()?;
+        let r = match text.trim() {
+            "inf" => f64::INFINITY,
+            t => t.parse().ok()?,
+        };
+        self.rings
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(key.to_string(), r);
+        Some(r)
+    }
+
+    pub fn put(&self, key: &str, samples: Vec<f32>, ring_s: f64) -> Arc<Vec<f32>> {
+        if let Some(p) = self.path(key, "f32") {
+            if let Some(d) = p.parent() {
+                let _ = std::fs::create_dir_all(d);
+            }
+            let mut bytes = Vec::with_capacity(samples.len() * 4);
+            for v in &samples {
+                bytes.extend_from_slice(&v.to_le_bytes());
+            }
+            let _ = std::fs::write(p, bytes);
+        }
+        if let Some(p) = self.path(key, "ring") {
+            let text = if ring_s.is_finite() {
+                format!("{ring_s}")
+            } else {
+                "inf".to_string()
+            };
+            let _ = std::fs::write(p, text);
+        }
+        self.rings
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(key.to_string(), ring_s);
+        let a = Arc::new(samples);
+        self.mem
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(key.to_string(), a.clone());
+        a
+    }
+}
+
+/// A piece of a take: the part's notes `first..last`, played as a take of its own.
+#[derive(Clone, Debug, Serialize)]
+pub struct Piece {
+    pub first: usize,
+    pub last: usize,
+    /// where it starts in the part, seconds from the part's first onset (its first note's)
+    pub start_s: f64,
+    /// its first onset to its last note's end, seconds
+    pub music_s: f64,
+    /// what a render of it computes: the music with its lead-in and its ring, each way the
+    /// instrument is worn in it, seconds (the cost's measure, `COST_PER_S`)
+    pub take_s: f64,
+    pub key: String,
+    /// rendered before: nothing to compute
+    pub cached: bool,
+    /// the rests inside it a cut was tried at and given up, the sound ringing through them
+    pub rung_through: usize,
+    #[serde(skip)]
+    pub lowered: Lowered,
+}
+
+/// Cut the notes `first..last` (None: the whole part) into pieces and lower each: at each rest
+/// of [`CUT_REST_S`] or more, unless the piece before it is known to ring into the next note.
+/// A piece that repeats an earlier one note for note plays with the next seed, so a repeated
+/// bar is not the same performance twice.
+pub fn pieces(
+    p: &PlannedPart,
+    inst: &Instrument,
+    window: Option<(usize, usize)>,
+    opts: &Opts,
+    cache: &TakeCache,
+) -> Result<Vec<Piece>, String> {
+    let n = p.part.notes.len();
+    let (first, last) = window.unwrap_or((0, n));
+    if first >= last || last > n {
+        return Err(if n == 0 {
+            "nothing to play: the part has no notes".to_string()
+        } else {
+            format!("nothing to play: notes {first}..{last} of {n}")
+        });
+    }
+    let rest = |i: usize| p.times_s[i].0 - p.times_s[i - 1].1;
+    let mut ends: Vec<usize> = (first + 1..last)
+        .filter(|&i| rest(i) >= CUT_REST_S)
+        .collect();
+    ends.push(last);
+    let t_origin = p.times_s[0].0;
+    let mut seen: HashMap<String, u64> = HashMap::new();
+    let mut out = vec![];
+    let (mut a, mut k) = (first, 0);
+    while a < last {
+        let mut rung_through = 0;
+        let (b, lowered, key, plain) = loop {
+            let b = ends[k];
+            // the piece's own content (seed apart) says which repeat it is
+            let mut lowered = lower::lower(p, Some((a, b)), &opts.seeded(0))?;
+            let plain = lowered.content().to_string();
+            let repeat = seen.get(&plain).copied().unwrap_or(0);
+            lowered.request["seed"] = json!(opts.seed + repeat);
+            let key = key(inst, &lowered.content());
+            // its ring reaches the next note: no cut here, the passage goes on through the rest
+            if b < last && cache.ring(&key).is_some_and(|r| r > rest(b)) {
+                k += 1;
+                rung_through += 1;
+                continue;
+            }
+            break (b, lowered, key, plain);
+        };
+        *seen.entry(plain).or_default() += 1;
+        out.push(Piece {
+            first: a,
+            last: b,
+            start_s: p.times_s[a].0 - t_origin,
+            music_s: p.times_s[b - 1].1 - p.times_s[a].0,
+            take_s: lowered.work_s(),
+            cached: cache.has(&key),
+            rung_through,
+            key,
+            lowered,
+        });
+        a = b;
+        k += 1;
+    }
+    Ok(out)
+}
+
+/// Where a render is.
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct Progress {
+    /// the pieces to compute and how many are done
+    pub pieces: usize,
+    pub done: usize,
+    /// seconds of sound to compute, and computed
+    pub music_s: f64,
+    pub done_s: f64,
+    /// the piece being computed: its seconds of sound
+    pub current_s: f64,
+}
+
+/// A finished take of a part (or of some of its notes).
+#[derive(Clone, Debug, Serialize)]
+pub struct Take {
+    #[serde(skip)]
+    pub samples: Arc<Vec<f32>>,
+    pub fs: u32,
+    pub seconds: f64,
+    /// the part's time (seconds from its first onset) at the take's start
+    pub origin_s: f64,
+    /// each note played: (its index in the part, onset, end), seconds in the take
+    pub notes: Vec<(usize, f64, f64)>,
+    /// the player's own plan per note played: (index, string, finger, position), strings from 0
+    pub places: Vec<Played>,
+    /// what the score asks that the take doesn't play yet
+    pub unheard: Vec<String>,
+    /// the notes the player left out: (index in the part, the note's address). The player
+    /// has no place for such a note (no string reaches it, or none inside the hand's reach
+    /// with what else is held) and plays nothing there.
+    pub skipped: Vec<(usize, String)>,
+    pub pieces: Vec<Piece>,
+    /// how many pieces were computed for it (the rest came from the cache)
+    pub computed: usize,
+    /// the time the computing took, and the sound it computed
+    pub cost_s: f64,
+    pub computed_music_s: f64,
+    /// the gain that brought it to -20 LUFS (None: silence)
+    pub gain: Option<f64>,
+}
+
+/// Render the notes `window` of a planned part (None: all), computing only the pieces the
+/// cache doesn't hold. `progress` is called before each computed piece and at the end;
+/// `cancel` stops it between pieces.
+pub fn render(
+    p: &PlannedPart,
+    inst: &Instrument,
+    window: Option<(usize, usize)>,
+    opts: &Opts,
+    cache: &TakeCache,
+    progress: &dyn Fn(&Progress),
+    cancel: &AtomicBool,
+) -> Result<Take, String> {
+    let spec = inst.spec()?;
+    let fs = dsp::FS_OUT as f64;
+    let mut prog = Progress::default();
+    let started = std::time::Instant::now();
+    // compute what is missing, a piece at a time: a new piece's ring may join it to the next
+    let pieces = loop {
+        let ps = pieces(p, inst, window, opts, cache)?;
+        let todo: Vec<&Piece> = ps.iter().filter(|x| !x.cached).collect();
+        prog.pieces = prog.done + todo.len();
+        prog.music_s = prog.done_s + todo.iter().map(|x| x.take_s).sum::<f64>();
+        let Some(piece) = todo.first() else {
+            break ps;
+        };
+        if cancel.load(Ordering::Relaxed) {
+            return Err("cancelled".into());
+        }
+        prog.current_s = piece.take_s;
+        progress(&prog);
+        let low = &piece.lowered;
+        let a = take::render(
+            &inst.profile,
+            &spec,
+            &low.request,
+            low.dynamic.as_ref(),
+            &low.wear,
+            false,
+        )?;
+        let end_s = low.notes.last().map_or(0.0, |n| n.2);
+        let ring = ring_s(&a.samples, fs, end_s);
+        cache.put(&piece.key, a.samples, ring);
+        prog.done += 1;
+        prog.done_s += piece.take_s;
+    };
+    let origin_s = pieces[0].start_s - lower::LEAD_S;
+    let mut mix: Vec<f64> = vec![];
+    let mut notes = vec![];
+    let mut places = vec![];
+    let mut unheard: Vec<String> = vec![];
+    let mut skipped = vec![];
+    for piece in &pieces {
+        let audio = cache
+            .get(&piece.key)
+            .ok_or("a rendered piece is gone from the cache")?;
+        // the piece's own lead-in sits before its first note: put its first sample there
+        let offset_s = piece.start_s - lower::LEAD_S - origin_s;
+        let at = (offset_s * fs).round() as usize;
+        if mix.len() < at + audio.len() {
+            mix.resize(at + audio.len(), 0.0);
+        }
+        for (i, v) in audio.iter().enumerate() {
+            mix[at + i] += *v as f64;
+        }
+        for (i, t0, t1) in &piece.lowered.notes {
+            notes.push((*i, t0 + offset_s, t1 + offset_s));
+        }
+        for u in &piece.lowered.unheard {
+            if !unheard.contains(u) {
+                unheard.push(u.clone());
+            }
+        }
+        // the player's plan, asked again from the player alone (no engine), which is cheap;
+        // a note it holds no place for was not played
+        let low = &piece.lowered;
+        if let Ok(pl) = take::places(&inst.profile, &low.request, low.dynamic.as_ref()) {
+            let (played, left) = played(&low.notes, &pl);
+            places.extend(played);
+            skipped.extend(
+                left.into_iter()
+                    .map(|i| (i, p.part.notes[i].address.clone())),
+            );
+        }
+    }
+    prog.current_s = 0.0;
+    progress(&prog);
+    let (samples, gain) = match dsp::normalize(&mix, dsp::FS_OUT, dsp::LUFS) {
+        Some((y, g)) => (y, Some(g)),
+        None => (mix, None),
+    };
+    Ok(Take {
+        seconds: samples.len() as f64 / fs,
+        samples: Arc::new(samples.iter().map(|v| *v as f32).collect()),
+        fs: dsp::FS_OUT,
+        origin_s,
+        notes,
+        places,
+        unheard,
+        skipped,
+        pieces,
+        computed: prog.done,
+        cost_s: started.elapsed().as_secs_f64(),
+        computed_music_s: prog.done_s,
+        gain,
+    })
+}
+
+/// A played note's place: (the note's index, string, finger, position).
+pub type Played = (usize, i32, i32, i32);
+
+/// A piece's notes against the player's plan for it: each played note's place, and the notes
+/// the plan has nothing for.
+pub fn played(notes: &[(usize, f64, f64)], plan: &[take::Place]) -> (Vec<Played>, Vec<usize>) {
+    let (mut places, mut left) = (vec![], vec![]);
+    for (i, t0, _t1) in notes {
+        match plan.iter().find(|q| (q.0 - t0).abs() < 1e-6) {
+            Some(q) => places.push((*i, q.2, q.3, q.5)),
+            None => left.push(*i),
+        }
+    }
+    (places, left)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_sketch_s_notes_are_in_the_player_s_plan() {
+        // each sketch lowered and performed by the player alone (no engine): a note the plan
+        // leaves out would be told under the take as not played, and none is
+        use crate::session::Session;
+        let lib = Arc::new(crate::Library::new(crate::Library::default_root()).unwrap());
+        let dir = crate::Library::default_root().join("data/scores/sketches");
+        let mut seen = 0;
+        for f in std::fs::read_dir(dir).unwrap().flatten() {
+            let path = f.path();
+            let name = path.to_string_lossy().to_string();
+            if !name.ends_with(".ly") || name.ends_with(".edits.ly") {
+                continue;
+            }
+            let s = Session::open(lib.clone(), &name).unwrap();
+            for part in s.parts() {
+                let p = s.plan(&part.id).unwrap();
+                let low = lower::lower(&p.planned, None, &p.opts).unwrap();
+                let plan = take::places(&p.instrument.profile, &low.request, low.dynamic.as_ref())
+                    .unwrap();
+                let (_, left) = played(&low.notes, &plan);
+                assert!(left.is_empty(), "{name} {}: {left:?}", part.id);
+                seen += low.notes.len();
+            }
+        }
+        assert!(seen > 50, "{seen} notes");
+    }
+
+    #[test]
+    fn a_note_the_plan_leaves_out_is_named() {
+        let notes = [(4, 0.3, 0.8), (5, 0.8, 1.3), (6, 1.3, 2.0)];
+        let plan = [(0.3, 60, 1, 2, 0, 1, false), (1.3, 64, 2, 1, 0, 1, true)];
+        let (places, left) = played(&notes, &plan);
+        assert_eq!(places, vec![(4, 1, 2, 1), (6, 2, 1, 1)]);
+        assert_eq!(left, vec![5]);
+    }
+
+    /// A tone that decays 60 dB every `t60` seconds from `end_s` on.
+    fn decaying(seconds: f64, end_s: f64, t60: f64) -> Vec<f32> {
+        let fs = 48_000.0;
+        (0..(seconds * fs) as usize)
+            .map(|i| {
+                let t = i as f64 / fs;
+                let env = if t < end_s {
+                    1.0
+                } else {
+                    10f64.powf(-3.0 * (t - end_s) / t60)
+                };
+                (env * (2.0 * std::f64::consts::PI * 440.0 * t).sin()) as f32
+            })
+            .collect()
+    }
+
+    #[test]
+    fn the_ring_is_the_time_to_fall_60_db_and_endless_when_cut_off() {
+        let r = ring_s(&decaying(3.0, 1.0, 0.8), 48_000.0, 1.0);
+        assert!((r - 0.8).abs() < 2.0 * RING_WINDOW_S, "{r}");
+        // still sounding at the end: the tail was too short to say
+        assert!(ring_s(&decaying(3.0, 1.0, 4.0), 48_000.0, 1.0).is_infinite());
+        assert_eq!(ring_s(&[0.0; 4800], 48_000.0, 0.05), 0.0);
+    }
+
+    #[test]
+    fn a_ring_is_kept_with_its_piece() {
+        let c = TakeCache::new(None);
+        assert_eq!(c.ring("k"), None);
+        c.put("k", vec![0.0; 8], f64::INFINITY);
+        assert_eq!(c.ring("k"), Some(f64::INFINITY));
+        assert!(c.has("k"));
+    }
+}

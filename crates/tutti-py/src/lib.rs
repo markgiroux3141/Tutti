@@ -9,7 +9,25 @@ use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use tutti_brass::brass;
 use tutti_deep::flow2d;
-use tutti_strings::bowed;
+use tutti_strings::body::Body as StepBody;
+use tutti_strings::engine as bowed;
+use tutti_strings::grid as string_grid;
+use tutti_strings::modal;
+use tutti_strings::pad;
+use tutti_strings::random;
+use tutti_strings::spec as instrument;
+use tutti_strings::take;
+
+/// The bowed engine's controls from the binding's arrays of the same names.
+macro_rules! controls {
+    ($($f:ident),*) => {
+        bowed::Controls {
+            $($f: $f.as_slice().map_err(invalid)?,)*
+            finger_force: &[],
+            finger_v: &[],
+        }
+    };
+}
 use tutti_woodwind::{flute, reeds, shell};
 
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
@@ -290,13 +308,18 @@ fn deep_flow2d_run<'py>(
         .into_any())
 }
 
-/// The bowed strings' time loop (`bowed.rs`'s `run`; `tutti/strings/violin/engine_rust.py`
-/// builds `model`, a `bowed::Model` as JSON, from `engine.simulate`'s arguments). The 2-D
+/// The bowed strings' time loop (`tutti_strings::engine::run`; `tutti/strings/violin/engine_rust.py`
+/// builds `model`, an `engine::Model` as JSON, from `engine.simulate`'s arguments). The 2-D
 /// controls row-major (n x strings, n x fingers, n x rosin columns, n x plucks); the optional
-/// ones (noise, rosin, contact, the plucks') empty when off. Returns (radiated, bridge, slip,
-/// bow, probe, temperature, hair, stick, pluck, releases), the 2-D ones row-major, the absent
-/// ones empty. Releases the GIL.
+/// ones (noise, rosin, contact, the plucks', their angles) empty when off; the struck sticks'
+/// events are in the model. Returns (radiated, bridge, slip, bow, probe, temperature, hair,
+/// stick, pluck, releases, normal, (strike, strike_bow, board, ...)), the 2-D ones row-major, the
+/// absent ones empty; the last tuple also holds (tension, finger): the stretch's rise per string
+/// and the pads' forces (n x fingers x 3). `finger_force`, `finger_v`: the pads' controls
+/// (n x fingers; a model with a pad). Releases the GIL.
 #[pyfunction]
+#[pyo3(signature = (model, bow_v, bow_f, bow_x, finger_string, finger_x, finger_press, noise, rosin, contact,
+    pluck_string, pluck_x, pluck_y, pluck_press, pluck_release, pluck_angle, finger_force=None, finger_v=None))]
 #[allow(clippy::too_many_arguments)]
 fn bowed_run<'py>(
     py: Python<'py>,
@@ -315,28 +338,43 @@ fn bowed_run<'py>(
     pluck_y: PyReadonlyArray1<'py, f64>,
     pluck_press: PyReadonlyArray1<'py, f64>,
     pluck_release: PyReadonlyArray1<'py, f64>,
+    pluck_angle: PyReadonlyArray1<'py, f64>,
+    finger_force: Option<PyReadonlyArray1<'py, f64>>,
+    finger_v: Option<PyReadonlyArray1<'py, f64>>,
 ) -> PyResult<Bound<'py, PyAny>> {
     let m: bowed::Model =
         serde_json::from_str(model).map_err(|e| invalid(format!("bowed_run: {e}")))?;
     m.check().map_err(invalid)?;
-    let ctl = bowed::Controls {
-        bow_v: bow_v.as_slice().map_err(invalid)?,
-        bow_f: bow_f.as_slice().map_err(invalid)?,
-        bow_x: bow_x.as_slice().map_err(invalid)?,
-        finger_string: finger_string.as_slice().map_err(invalid)?,
-        finger_x: finger_x.as_slice().map_err(invalid)?,
-        finger_press: finger_press.as_slice().map_err(invalid)?,
-        noise: noise.as_slice().map_err(invalid)?,
-        rosin: rosin.as_slice().map_err(invalid)?,
-        contact: contact.as_slice().map_err(invalid)?,
-        pluck_string: pluck_string.as_slice().map_err(invalid)?,
-        pluck_x: pluck_x.as_slice().map_err(invalid)?,
-        pluck_y: pluck_y.as_slice().map_err(invalid)?,
-        pluck_press: pluck_press.as_slice().map_err(invalid)?,
-        pluck_release: pluck_release.as_slice().map_err(invalid)?,
-    };
+    let mut ctl = controls!(
+        bow_v,
+        bow_f,
+        bow_x,
+        finger_string,
+        finger_x,
+        finger_press,
+        noise,
+        rosin,
+        contact,
+        pluck_string,
+        pluck_x,
+        pluck_y,
+        pluck_press,
+        pluck_release,
+        pluck_angle
+    );
+    if let Some(f) = &finger_force {
+        ctl.finger_force = f.as_slice().map_err(invalid)?;
+    }
+    if let Some(v) = &finger_v {
+        ctl.finger_v = v.as_slice().map_err(invalid)?;
+    }
     let n = ctl.check(&m).map_err(invalid)?;
     let o = py.detach(|| bowed::run(&m, &ctl, n));
+    outputs(py, o)
+}
+
+/// The engine's outputs as `bowed_run` returns them.
+fn outputs(py: Python<'_>, o: bowed::Outputs) -> PyResult<Bound<'_, PyAny>> {
     Ok((
         o.radiated.into_pyarray(py),
         o.bridge.into_pyarray(py),
@@ -349,9 +387,439 @@ fn bowed_run<'py>(
         o.pluck.into_pyarray(py),
         o.releases.into_pyarray(py),
         o.normal.into_pyarray(py),
+        (
+            o.strike.into_pyarray(py),
+            o.strike_bow.into_pyarray(py),
+            o.board.into_pyarray(py),
+            o.tension.into_pyarray(py),
+            o.finger.into_pyarray(py),
+        ),
     )
         .into_pyobject(py)?
         .into_any())
+}
+
+fn prebuilt_body(body: Option<&str>, who: &str) -> PyResult<Option<StepBody>> {
+    body.map(|js| serde_json::from_str(js).map_err(|e| invalid(format!("{who}: the body: {e}"))))
+        .transpose()
+}
+
+/// The bodies' steps kept by this process's cache; `clear` empties it first (for measuring).
+#[pyfunction]
+#[pyo3(signature = (clear=false))]
+fn strings_body_cache(clear: bool) -> usize {
+    take::body_cache(clear)
+}
+
+/// The pads' controls an instrument reads from its fingers' press tracks (`pad::forces`, the
+/// port of `tutti/strings/violin/pad.py`'s `forces`): `spec` an `InstrumentSpec` with a pad, the
+/// fingers' strings, places and presses n x `nf` row-major. Returns (places, forces, landing
+/// speeds), each n x `nf`.
+#[pyfunction]
+fn strings_pad_forces<'py>(
+    py: Python<'py>,
+    spec: &str,
+    nf: usize,
+    finger_string: PyReadonlyArray1<'py, i64>,
+    finger_x: PyReadonlyArray1<'py, f64>,
+    finger_press: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let s: instrument::InstrumentSpec = serde_json::from_str(spec)
+        .map_err(|e| invalid(format!("strings_pad_forces: the spec: {e}")))?;
+    s.check().map_err(invalid)?;
+    let p = s
+        .pad
+        .as_ref()
+        .ok_or_else(|| invalid("strings_pad_forces: the instrument has no pad"))?;
+    let (fs_, fx, fp) = (
+        finger_string.as_slice().map_err(invalid)?,
+        finger_x.as_slice().map_err(invalid)?,
+        finger_press.as_slice().map_err(invalid)?,
+    );
+    if fx.len() != fs_.len() || fp.len() != fs_.len() || (nf > 0 && fs_.len() % nf != 0) {
+        return Err(invalid(
+            "strings_pad_forces: the fingers' controls don't match",
+        ));
+    }
+    if fs_.iter().any(|&q| q >= s.strings.len() as i64) {
+        return Err(invalid("strings_pad_forces: a finger past the strings"));
+    }
+    let (x, f, v) = py.detach(|| pad::forces(&p.tip, &p.touch, s.fs, nf, fs_, fx, fp));
+    Ok((x.into_pyarray(py), f.into_pyarray(py), v.into_pyarray(py))
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// A take of an instrument built from its frozen spec (`tutti_strings::spec`, SR4): `spec` an
+/// `InstrumentSpec` as JSON (`config/strings/<instrument>/instrument.json`), `take` a `Take` as
+/// JSON (torsion, bow, mute_kg, tratto, strikes, scales, probes), the controls as `bowed_run`'s.
+/// Builds the model (`spec::build`), runs it, puts the radiated sound through the instrument's
+/// output stage; returns `bowed_run`'s tuple. `body`: the body's step built elsewhere, as the
+/// model's `body` JSON (Python's numpy step: the take bit for bit with `engine_rust`'s), checked
+/// against the take's body; None: the process's cache of Rust's steps. `finger_force`,
+/// `finger_v`: the pads' controls (an instrument with a pad); None: read here from the press
+/// tracks (`pad::forces`, which also places the stops). Releases the GIL.
+#[pyfunction]
+#[pyo3(signature = (spec, take, bow_v, bow_f, bow_x, finger_string, finger_x, finger_press, noise, rosin, contact,
+    pluck_string, pluck_x, pluck_y, pluck_press, pluck_release, pluck_angle, body=None,
+    finger_force=None, finger_v=None))]
+#[allow(clippy::too_many_arguments)]
+fn strings_run<'py>(
+    py: Python<'py>,
+    spec: &str,
+    take: &str,
+    bow_v: PyReadonlyArray1<'py, f64>,
+    bow_f: PyReadonlyArray1<'py, f64>,
+    bow_x: PyReadonlyArray1<'py, f64>,
+    finger_string: PyReadonlyArray1<'py, i64>,
+    finger_x: PyReadonlyArray1<'py, f64>,
+    finger_press: PyReadonlyArray1<'py, f64>,
+    noise: PyReadonlyArray1<'py, f64>,
+    rosin: PyReadonlyArray1<'py, f64>,
+    contact: PyReadonlyArray1<'py, f64>,
+    pluck_string: PyReadonlyArray1<'py, i64>,
+    pluck_x: PyReadonlyArray1<'py, f64>,
+    pluck_y: PyReadonlyArray1<'py, f64>,
+    pluck_press: PyReadonlyArray1<'py, f64>,
+    pluck_release: PyReadonlyArray1<'py, f64>,
+    pluck_angle: PyReadonlyArray1<'py, f64>,
+    body: Option<&str>,
+    finger_force: Option<PyReadonlyArray1<'py, f64>>,
+    finger_v: Option<PyReadonlyArray1<'py, f64>>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let body = prebuilt_body(body, "strings_run")?;
+    let s: instrument::InstrumentSpec =
+        serde_json::from_str(spec).map_err(|e| invalid(format!("strings_run: the spec: {e}")))?;
+    s.check().map_err(invalid)?;
+    let t: instrument::Take =
+        serde_json::from_str(take).map_err(|e| invalid(format!("strings_run: the take: {e}")))?;
+    let mut ctl = controls!(
+        bow_v,
+        bow_f,
+        bow_x,
+        finger_string,
+        finger_x,
+        finger_press,
+        noise,
+        rosin,
+        contact,
+        pluck_string,
+        pluck_x,
+        pluck_y,
+        pluck_press,
+        pluck_release,
+        pluck_angle
+    );
+    if let Some(f) = &finger_force {
+        ctl.finger_force = f.as_slice().map_err(invalid)?;
+    }
+    if let Some(v) = &finger_v {
+        ctl.finger_v = v.as_slice().map_err(invalid)?;
+    }
+    // the pads' controls where the caller gave none, read from the press tracks
+    let made = if finger_force.is_some() {
+        None
+    } else {
+        take::touch(&s, &t, &ctl)
+    };
+    if let Some((x, f, v)) = &made {
+        ctl.finger_x = x;
+        ctl.finger_force = f;
+        ctl.finger_v = v;
+    }
+    let o = py
+        .detach(|| take::run(&s, &t, &ctl, body))
+        .map_err(invalid)?;
+    outputs(py, o)
+}
+
+/// The engine's model `strings_run` builds for a take (`spec::build`), as JSON in the shape
+/// `bowed_run` reads: for the tests to check against the model `engine_rust` builds in Python.
+/// `body` as `strings_run`'s.
+#[pyfunction]
+#[pyo3(signature = (spec, take, bow_v, bow_f, bow_x, finger_string, finger_x, finger_press, noise, rosin, contact,
+    pluck_string, pluck_x, pluck_y, pluck_press, pluck_release, pluck_angle, body=None,
+    finger_force=None, finger_v=None))]
+#[allow(clippy::too_many_arguments)]
+fn strings_model<'py>(
+    py: Python<'py>,
+    spec: &str,
+    take: &str,
+    bow_v: PyReadonlyArray1<'py, f64>,
+    bow_f: PyReadonlyArray1<'py, f64>,
+    bow_x: PyReadonlyArray1<'py, f64>,
+    finger_string: PyReadonlyArray1<'py, i64>,
+    finger_x: PyReadonlyArray1<'py, f64>,
+    finger_press: PyReadonlyArray1<'py, f64>,
+    noise: PyReadonlyArray1<'py, f64>,
+    rosin: PyReadonlyArray1<'py, f64>,
+    contact: PyReadonlyArray1<'py, f64>,
+    pluck_string: PyReadonlyArray1<'py, i64>,
+    pluck_x: PyReadonlyArray1<'py, f64>,
+    pluck_y: PyReadonlyArray1<'py, f64>,
+    pluck_press: PyReadonlyArray1<'py, f64>,
+    pluck_release: PyReadonlyArray1<'py, f64>,
+    pluck_angle: PyReadonlyArray1<'py, f64>,
+    body: Option<&str>,
+    finger_force: Option<PyReadonlyArray1<'py, f64>>,
+    finger_v: Option<PyReadonlyArray1<'py, f64>>,
+) -> PyResult<String> {
+    let body = prebuilt_body(body, "strings_model")?;
+    let s: instrument::InstrumentSpec =
+        serde_json::from_str(spec).map_err(|e| invalid(format!("strings_model: the spec: {e}")))?;
+    s.check().map_err(invalid)?;
+    let t: instrument::Take =
+        serde_json::from_str(take).map_err(|e| invalid(format!("strings_model: the take: {e}")))?;
+    let mut ctl = controls!(
+        bow_v,
+        bow_f,
+        bow_x,
+        finger_string,
+        finger_x,
+        finger_press,
+        noise,
+        rosin,
+        contact,
+        pluck_string,
+        pluck_x,
+        pluck_y,
+        pluck_press,
+        pluck_release,
+        pluck_angle
+    );
+    if let Some(f) = &finger_force {
+        ctl.finger_force = f.as_slice().map_err(invalid)?;
+    }
+    if let Some(v) = &finger_v {
+        ctl.finger_v = v.as_slice().map_err(invalid)?;
+    }
+    // the pads' controls where the caller gave none, read from the press tracks
+    let made = if finger_force.is_some() {
+        None
+    } else {
+        take::touch(&s, &t, &ctl)
+    };
+    if let Some((x, f, v)) = &made {
+        ctl.finger_x = x;
+        ctl.finger_force = f;
+        ctl.finger_v = v;
+    }
+    let m = py
+        .detach(|| take::model(&s, &t, &ctl, body))
+        .map_err(invalid)?;
+    serde_json::to_string(&m).map_err(invalid)
+}
+
+/// A string's grid built in Rust (`tutti_strings::grid::build`, the port of `fd.build`): `spec` a
+/// `StringSpec` as JSON (length_m, tension_n, rho_l, ei, t60 = [f1, T60, f2, T60]); returns the
+/// grid as JSON (n, h, length_m, rho_l, a1 / a0 as CSR, b, tension_n), for the Python tests to
+/// check against the reference.
+#[pyfunction]
+fn strings_grid(spec: &str, fs: f64, h_scale: f64) -> PyResult<String> {
+    let s: string_grid::StringSpec =
+        serde_json::from_str(spec).map_err(|e| invalid(format!("strings_grid: {e}")))?;
+    if !(s.length_m > 0.0 && s.tension_n > 0.0 && s.rho_l > 0.0 && fs > 0.0 && h_scale >= 1.0) {
+        return Err(invalid(
+            "strings_grid: a length, tension, density or rate <= 0",
+        ));
+    }
+    serde_json::to_string(&string_grid::build(&s, fs, h_scale)).map_err(invalid)
+}
+
+fn body_spec(spec: &str, who: &str) -> PyResult<modal::BodySpec> {
+    let s: modal::BodySpec =
+        serde_json::from_str(spec).map_err(|e| invalid(format!("{who}: {e}")))?;
+    s.check().map_err(invalid)?;
+    Ok(s)
+}
+
+/// A body's continuous system built in Rust (`tutti_strings::modal`, the port of `body.py`'s
+/// `state_space` / `direct_state_space` / `with_mute`): `spec` a `BodySpec` as JSON. Returns (A
+/// flat row-major, dim, b, cw, cp, dp, bv, cv), bv / cv empty without the vertical answer.
+#[pyfunction]
+fn strings_body_state_space<'py>(py: Python<'py>, spec: &str) -> PyResult<Bound<'py, PyAny>> {
+    let ss = body_spec(spec, "strings_body_state_space")?.state_space();
+    Ok((
+        ss.a.into_pyarray(py),
+        ss.dim,
+        ss.b.into_pyarray(py),
+        ss.cw.into_pyarray(py),
+        ss.cp.into_pyarray(py),
+        ss.dp,
+        ss.bv.into_pyarray(py),
+        ss.cv.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// A body's exact step over `k` seconds built in Rust (`modal::BodySpec::step`, faer's
+/// eigendecomposition; `engine._discretize`'s port). Returns (lam_re, lam_im, beta_re, beta_im,
+/// cw_re, cw_im, cp_re, cp_im, dp, y0, vertical), the engine model's `body`; vertical None or
+/// (beta_re, beta_im, cw_re, cw_im, (y_hh, y_hv, y_vh, y_vv)). Releases the GIL.
+#[pyfunction]
+fn strings_body_step<'py>(py: Python<'py>, spec: &str, k: f64) -> PyResult<Bound<'py, PyAny>> {
+    let s = body_spec(spec, "strings_body_step")?;
+    if k.is_nan() || k <= 0.0 {
+        return Err(invalid("strings_body_step: the step <= 0"));
+    }
+    let b = py.detach(|| s.step(k)).map_err(invalid)?;
+    Ok((
+        b.lam_re.into_pyarray(py),
+        b.lam_im.into_pyarray(py),
+        b.beta_re.into_pyarray(py),
+        b.beta_im.into_pyarray(py),
+        b.cw_re.into_pyarray(py),
+        b.cw_im.into_pyarray(py),
+        b.cp_re.into_pyarray(py),
+        b.cp_im.into_pyarray(py),
+        b.dp,
+        b.y0,
+        b.vertical.map(|v| {
+            (
+                v.beta_re.into_pyarray(py),
+                v.beta_im.into_pyarray(py),
+                v.cw_re.into_pyarray(py),
+                v.cw_im.into_pyarray(py),
+                (v.y_hh, v.y_hv, v.y_vh, v.y_vv),
+            )
+        }),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// The generator `np.random.default_rng(ints)` ported to Rust (`tutti_strings::random`), or the
+/// player's `player.rng(ints[0], name)` when `name` is given. For the agreement tests.
+fn rng_of(ints: &[u64], name: Option<&str>) -> PyResult<random::Generator> {
+    match name {
+        Some(n) => match ints {
+            [seed] => Ok(random::player_rng(*seed, n)),
+            _ => Err(invalid("strings_rng: a name takes one seed")),
+        },
+        None => Ok(random::Generator::default_rng(ints)),
+    }
+}
+
+/// `SeedSequence(ints)`'s pool and PCG64's (state, inc) as four u64 words each (high, low)
+/// after seeding, from the Rust port. For the agreement tests.
+#[pyfunction]
+fn strings_rng_seed(ints: Vec<u64>) -> (Vec<u32>, Vec<u64>, [u64; 4]) {
+    let ss = random::SeedSequence::from_ints(&ints);
+    let g = random::Pcg64::from_seed_sequence(&ss);
+    let words = ss.generate_state_u64(4);
+    let s = [
+        (g.state >> 64) as u64,
+        g.state as u64,
+        (g.inc >> 64) as u64,
+        g.inc as u64,
+    ];
+    (ss.pool.to_vec(), words, s)
+}
+
+/// `n` raw u64s of the generator (`bit_generator.random_raw(n)`). For the agreement tests.
+#[pyfunction]
+#[pyo3(signature = (ints, n, name=None))]
+fn strings_rng_u64<'py>(
+    py: Python<'py>,
+    ints: Vec<u64>,
+    n: usize,
+    name: Option<&str>,
+) -> PyResult<Bound<'py, numpy::PyArray1<u64>>> {
+    let mut g = rng_of(&ints, name)?;
+    Ok((0..n)
+        .map(|_| g.bitgen.next_u64())
+        .collect::<Vec<_>>()
+        .into_pyarray(py))
+}
+
+/// Draws from one generator in order, concatenated: `ops` a list of (kind, n, low, high), kind
+/// "double" (`random()`), "normal" (`standard_normal(n)`) or "uniform" (`uniform(low, high, n)`).
+/// For the agreement tests.
+#[pyfunction]
+#[pyo3(signature = (ints, ops, name=None))]
+fn strings_rng_draws<'py>(
+    py: Python<'py>,
+    ints: Vec<u64>,
+    ops: Vec<(String, usize, f64, f64)>,
+    name: Option<&str>,
+) -> PyResult<Bound<'py, numpy::PyArray1<f64>>> {
+    let mut g = rng_of(&ints, name)?;
+    let mut out = Vec::new();
+    for (kind, n, low, high) in ops {
+        match kind.as_str() {
+            "double" => out.extend((0..n).map(|_| g.bitgen.next_double())),
+            "normal" => out.extend(g.standard_normals(n)),
+            "uniform" => out.extend(g.uniforms(low, high, n).map_err(invalid)?),
+            k => return Err(invalid(format!("strings_rng_draws: no kind {k:?}"))),
+        }
+    }
+    Ok(out.into_pyarray(py))
+}
+
+/// The player (`<instrument>.perform_plan`, or `player.perform` with the request's `wrapper`
+/// false) from the instrument's resolved player profile (`tutti.strings.player_spec`) and a take's
+/// request, both JSON; `dynamic` a velocity per sample. Returns a dict: `n`; the controls as flat
+/// row-major buffers (`bow_force_n` (n, 4); `finger_*`, `pluck_*` (n, k) with k in `fingers` /
+/// `plucks`; `rosin` (n, `rosin_points`)), None where Python's is None; `strikes`; `plan` (JSON).
+#[pyfunction]
+#[pyo3(signature = (profile_json, request_json, dynamic=None))]
+fn strings_perform<'py>(
+    py: Python<'py>,
+    profile_json: &str,
+    request_json: &str,
+    dynamic: Option<PyReadonlyArray1<'py, f64>>,
+) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+    use tutti_strings::player::perform::{Request, perform};
+    use tutti_strings::player::profile::PlayerProfile;
+    use tutti_strings::take::rows;
+    let p: PlayerProfile = serde_json::from_str(profile_json).map_err(invalid)?;
+    let r: Request = serde_json::from_str(request_json).map_err(invalid)?;
+    let d: Option<Vec<f64>> = dynamic
+        .map(|a| a.as_slice().map(|s| s.to_vec()))
+        .transpose()?;
+    let o = py
+        .detach(|| perform(&p, &r, d.as_deref()))
+        .map_err(invalid)?;
+    let n = o.n;
+    let out = pyo3::types::PyDict::new(py);
+    out.set_item("n", n)?;
+    out.set_item("bow_v_m_s", o.bow_v_m_s.into_pyarray(py))?;
+    out.set_item("bow_force_n", o.bow_force_n.into_pyarray(py))?;
+    out.set_item("bow_x_m", o.bow_x_m.into_pyarray(py))?;
+    out.set_item("fingers", o.finger_string.len())?;
+    out.set_item("finger_string", rows(&o.finger_string, n).into_pyarray(py))?;
+    out.set_item("finger_x_m", rows(&o.finger_x_m, n).into_pyarray(py))?;
+    out.set_item("finger_press", rows(&o.finger_press, n).into_pyarray(py))?;
+    out.set_item("noise", o.noise.into_pyarray(py))?;
+    out.set_item("rosin_points", p.constants.rosin_points)?;
+    match o.rosin {
+        Some(r) => out.set_item("rosin", r.into_pyarray(py))?,
+        None => out.set_item("rosin", py.None())?,
+    }
+    match &o.pluck {
+        Some(k) => {
+            out.set_item("plucks", k.string.len())?;
+            out.set_item("pluck_string", rows(&k.string, n).into_pyarray(py))?;
+            out.set_item("pluck_x_m", rows(&k.x_m, n).into_pyarray(py))?;
+            out.set_item("pluck_y_m", rows(&k.y_m, n).into_pyarray(py))?;
+            out.set_item("pluck_press", rows(&k.press, n).into_pyarray(py))?;
+            out.set_item("pluck_release_n", rows(&k.release_n, n).into_pyarray(py))?;
+            match &k.angle {
+                Some(a) => out.set_item("pluck_angle", rows(a, n).into_pyarray(py))?,
+                None => out.set_item("pluck_angle", py.None())?,
+            }
+        }
+        None => out.set_item("plucks", py.None())?,
+    }
+    out.set_item("strikes", o.strikes)?;
+    match o.bow_contact {
+        Some(c) => out.set_item("bow_contact", c.into_pyarray(py))?,
+        None => out.set_item("bow_contact", py.None())?,
+    }
+    out.set_item("state_scale", o.state_scale)?;
+    out.set_item("plan", serde_json::to_string(&o.plan).map_err(invalid)?)?;
+    Ok(out)
 }
 
 fn dict_item<'py>(d: &Bound<'py, PyDict>, key: &str) -> PyResult<Bound<'py, PyAny>> {
@@ -606,6 +1074,17 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(brass_tube, m)?)?;
     m.add_function(wrap_pyfunction!(deep_flow2d_run, m)?)?;
     m.add_function(wrap_pyfunction!(bowed_run, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_run, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_model, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_pad_forces, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_body_cache, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_grid, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_body_state_space, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_body_step, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_rng_seed, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_rng_u64, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_rng_draws, m)?)?;
+    m.add_function(wrap_pyfunction!(strings_perform, m)?)?;
     m.add_function(wrap_pyfunction!(shell_reed_run, m)?)?;
     m.add_function(wrap_pyfunction!(bassoon_shell_run, m)?)?;
     Ok(())

@@ -1,0 +1,19 @@
+{
+ "default": "measured",
+ "styles": {
+  "measured": {
+   "degree": 1.0,
+   "degree_source": "design: 1 is each gesture's measured spread, 0 the player's rule alone (docs/strings/GESTURES_PLAN.md)",
+   "attack_rest_sd": 0.3,
+   "attack_rest_sd_source": "provisional: Schoonderwaldt's thesis Fig. 4.1 (three violinists, 162 attacks; player.py ATTACK_ACCEL's comment): the soft, neutral and strong clusters' accelerations 0.2-1.2, 1-2.5, 3-10 m/s^2 read as +-2 sd in log (0.45, 0.23, 0.30); across three players, an upper bound for one",
+   "attack_change_sd": 0.77,
+   "attack_change_sd_source": "the CNSM Test Violinist's 2 535 bow changes (scripts/strings/violin_multislip.py bowchange; player.py CHANGE_ACCEL's comment): quartiles 4.3-12.2 m/s^2, ln(12.2 / 4.3) / 1.349; an upper bound (it holds the rule's own variation over his six excerpts)",
+   "landing_sd": 1.0,
+   "landing_sd_source": "provisional: design (no measured landing time exists; the user, 2026-12-11: \"We don't need to have real data on this to start\"): at degree 1 the slowest drawn landing, 2.5 sd, is the player's 8 ms x exp(2.5) = 97 ms, the user's longest (100 ms, player.FINGER_CLOSE_MAX_S); 16 % of landings take over 22 ms, 2 % over 59 ms",
+   "landing_note_share": 0.33,
+   "landing_note_share_source": "provisional: design, from the user's ear on the pad's phrase (reports/strings/gestures/finger/pad/README.md): its 300 ms notes hold a 100 ms landing and fall apart at 250 ms",
+   "z_clip": 2.5,
+   "z_clip_source": "design: a drawn factor stays within 2.5 sd"
+  }
+ }
+}

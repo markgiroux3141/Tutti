@@ -432,7 +432,17 @@ FINGER = en.Finger(k_n_m=5.0e4 * 2.3, r_n_s_m=100.0 * 2.0, width_m=0.014)
 # the pluck: the cello's pad, wider on the bass's thick strings (provisional), the slip fitted later
 PLUCK = en.Pluck(k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.016, slip_s=2.4e-3)
 
+# The engine, as ``cello.ENGINE``: "rust" (the take built in Rust from the bass's spec as it stands,
+# ``tutti.strings.spec.play``), "rust-direct" (``engine_rust``) or "python" (the reference).
 ENGINE = "rust"
+# The player, as ``violin.PLAYER``: "rust" or "python" (the reference).
+PLAYER = "rust"
+# The stopping finger, as ``violin.FINGER_MODEL``: "pad" (the fingertip as a body and the board
+# under it, ``tutti.strings.violin.pad``, docs/strings/FINGER_PLAN.md F5; the default since the
+# user's ear, 2026-12-11; the steel strings' stretch is off, ``pad.STRETCH_ON``; the extension's
+# gate and keys stay clamps beside the fingertips, ``pad.clamps_past``) or "press" (``FINGER``
+# alone on the player's press ramp).
+FINGER_MODEL = "pad"
 
 # The user's bowed-tone picks (docs/fable/BASS_TONE_FABLE.md rounds 3-11; ``ode11_7``, "we should
 # adopt it"), the bass's defaults since 2026-12-10 (scripts/strings/bass_picks_proof.py: the
@@ -596,14 +606,30 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
     """``mute_kg``: a mute on the bridge's top (0 none, ``MUTE_KG`` the fitted one); ``tratto``:
     col legno tratto (``cello.tratto_friction`` on the ribbon, the whole take); struck strokes
     (``ctl.strikes``, col legno battuto) and snap pizzicato (``ctl.pluck_angle``, over ``BOARD``)
-    run in the Python reference."""
+    on the vertical polarization."""
+    engine = ENGINE if engine is None else engine
+    if engine == "rust" and unit is None and law is None:
+        from tutti.strings import spec
+
+        try:
+            return spec.play("bass", ctl, bow=bow, mute_kg=mute_kg, tratto=tratto)
+        except spec.Unrepresentable:
+            pass
     struck = bool(ctl.strikes)
     snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
     b = body(unit, law, vertical=struck and ce.BATTUTO_BOW)
     if mute_kg:
         b = bd.with_mute(b, mute_kg, MUTE_F_HZ, MUTE_Q)
+    own_v = (struck and ce.BATTUTO_BOW) or snapped  # on the body's own vertical answer
+    extra: dict = {}
+    if FINGER_MODEL == "pad" and not own_v:  # (struck, snapped: as ``violin.simulate``)
+        import sys
+
+        from tutti.strings.violin import pad as _pad
+
+        ctl, extra = _pad.extras(sys.modules[__name__], ctl, own_v)
     return en.simulate(
-        grids(),
+        extra.pop("grids", None) or grids(),
         b,
         ce.tratto_friction() if tratto else FRICTION,
         (FINGER,) * 4,
@@ -613,11 +639,12 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
             "ribbon" if tratto else BOW if bow is None else bow, ce.bowing_speed(ctl)
         ),
         pluck=PLUCK if ctl.pluck_string is not None else None,
-        engine="python" if struck or snapped else ENGINE if engine is None else engine,
+        engine="rust" if engine == "rust-direct" else engine,
         strike=(struck_bow() if ce.BATTUTO_BOW else ce.STRIKE) if struck else None,
-        vertical=1.0 if (struck and ce.BATTUTO_BOW) or snapped else None,
+        vertical=extra.pop("vertical", 1.0 if own_v else None),
         board=BOARD if snapped or (struck and BATTUTO_BOARD) else None,
         hand=HAND,
+        **extra,
     )
 
 
@@ -835,6 +862,11 @@ PROFILE = {
     # the strings alike (rounds 10-11; the per-string margin ``ATTACK_STRING`` kept as a figure)
     "ATTACK_ACCEL": ((0.2, 4.0), (0.5, 4.0), (0.7, 4.0)),
     "ATTACK_STRING": None,
+    # a note's attack_x (``player.ATTACK_X_RANGE``, docs/strings/GESTURES_PLAN.md): the E and A only
+    # faster, their speaking limit on the slow side (at 1 m/s^2 with full force they "barely
+    # sound", slow with more force the worst corner: BASS_PLAN.md rounds 8-9; ``START_STRING``
+    # below starts them at x 4 and x 2 already); the D and G free
+    "ATTACK_X_RANGE": ((1.0, None), (1.0, None), (None, None), (None, None)),
     # martelé (BASS_PLAN.md "Group 1, martelé"; the user, 2026-12-10, of four takes: "this one
     # works", ``4_ours_full_bite_short_ease_longer_stroke``): the violin's bite (x 2.5 the force
     # before the bow moves) eased over 30 ms, not 0.15 s (most of a 0.4 s bass note: no string
@@ -933,6 +965,14 @@ def perform(events: list[Event], seconds: float, seed: int = 1, natural: bool = 
 
 
 def perform_plan(events, seconds, seed=1, natural=True, vibrato=True, **kw):
+    if PLAYER == "rust":
+        from tutti.strings import player_spec
+
+        out = player_spec.take(
+            "bass", events, seconds, seed=seed, natural=natural, vibrato=vibrato, **kw
+        )
+        if out is not None:
+            return out
     kw.setdefault("tensions_n", tuple(tensions_n()))
     kw.setdefault("pad_k_n_m", PLUCK.k_n_m)
     by_dynamic = "force_scale" not in kw

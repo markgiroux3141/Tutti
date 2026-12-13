@@ -1,0 +1,1762 @@
+[
+ {
+  "instrument": "violin",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -43.5,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 206
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 244
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 42
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 46
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": 88
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": 52
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 48
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 32
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 36
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": 80
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": 56
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": 44
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 170
+   }
+  ]
+ },
+ {
+  "instrument": "violin",
+  "take": "b_degree0.5_seed1",
+  "finite": true,
+  "tail_db_re_last_note": -42.8,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 11.7,
+    "held_ms": 206
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 12.9,
+    "held_ms": 250
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 27.9,
+    "held_ms": 32
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 4.5,
+    "held_ms": 48
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.8,
+    "held_ms": 50
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 7.5,
+    "held_ms": 24
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 6.0,
+    "held_ms": 90
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 10.2,
+    "held_ms": 70
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 13.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 2.8,
+    "held_ms": 50
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 5.9,
+    "held_ms": 24
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 6.8,
+    "held_ms": 34
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 9.9,
+    "held_ms": 80
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 11.2,
+    "held_ms": 52
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 5.6,
+    "held_ms": 52
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 9.4,
+    "held_ms": 186
+   }
+  ]
+ },
+ {
+  "instrument": "violin",
+  "take": "c_degree1_seed1",
+  "finite": true,
+  "tail_db_re_last_note": -43.1,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 17.1,
+    "held_ms": 206
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 20.7,
+    "held_ms": 276
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 97.5,
+    "held_ms": 68
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 2.5,
+    "held_ms": 42
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 9.7,
+    "held_ms": 54
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 7.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 4.5,
+    "held_ms": 82
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 13.1,
+    "held_ms": 70
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 21.2,
+    "held_ms": 30
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 1.0,
+    "held_ms": 48
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 4.4,
+    "held_ms": 28
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 5.7,
+    "held_ms": 34
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 12.2,
+    "held_ms": 76
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 15.8,
+    "held_ms": 52
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 3.9,
+    "held_ms": 54
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 11.2,
+    "held_ms": 182
+   }
+  ]
+ },
+ {
+  "instrument": "violin",
+  "take": "d_degree1_seed2",
+  "finite": true,
+  "tail_db_re_last_note": -43.4,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 2.4,
+    "held_ms": 206
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 4.1,
+    "held_ms": 244
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 4.9,
+    "held_ms": 24
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 38.7,
+    "held_ms": 44
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 7.2,
+    "held_ms": 48
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 5.5,
+    "held_ms": 24
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 17.2,
+    "held_ms": 86
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 26.5,
+    "held_ms": 70
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 1.1,
+    "held_ms": 20
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 1.0,
+    "held_ms": 48
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 6.7,
+    "held_ms": 26
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 2.4,
+    "held_ms": 32
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 4.4,
+    "held_ms": 80
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 11.1,
+    "held_ms": 56
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 41.6,
+    "held_ms": 44
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 1.5,
+    "held_ms": 142
+   }
+  ]
+ },
+ {
+  "instrument": "violin",
+  "take": "e_all_longest_x12.5",
+  "finite": true,
+  "tail_db_re_last_note": -42.8,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 100.0,
+    "held_ms": 202
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 100.0,
+    "held_ms": 298
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 100.0,
+    "held_ms": 68
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 100.0,
+    "held_ms": 42
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 100.0,
+    "held_ms": 72
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 100.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 100.0,
+    "held_ms": 104
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 100.0,
+    "held_ms": 70
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 100.0,
+    "held_ms": 68
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 100.0,
+    "held_ms": 46
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 100.0,
+    "held_ms": 66
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 100.0,
+    "held_ms": 32
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 100.0,
+    "held_ms": 94
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 100.0,
+    "held_ms": 56
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 100.0,
+    "held_ms": 50
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 100.0,
+    "held_ms": 162
+   }
+  ]
+ },
+ {
+  "instrument": "viola",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -44.1,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 42
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 36
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 44
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 42
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 18
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": 126
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": 40
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 58
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 22
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": 96
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": 12
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": 30
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 62
+   }
+  ]
+ },
+ {
+  "instrument": "viola",
+  "take": "b_degree0.5_seed1",
+  "finite": true,
+  "tail_db_re_last_note": -44.6,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 11.7,
+    "held_ms": 42
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 12.9,
+    "held_ms": 38
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 27.9,
+    "held_ms": 32
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 4.5,
+    "held_ms": 42
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.8,
+    "held_ms": 40
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 7.5,
+    "held_ms": 18
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 6.0,
+    "held_ms": 78
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 10.2,
+    "held_ms": 46
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 13.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 2.8,
+    "held_ms": 54
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 5.9,
+    "held_ms": 20
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 6.8,
+    "held_ms": 28
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 9.9,
+    "held_ms": 98
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 11.2,
+    "held_ms": 12
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 5.6,
+    "held_ms": 34
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 9.4,
+    "held_ms": 68
+   }
+  ]
+ },
+ {
+  "instrument": "viola",
+  "take": "c_degree1_seed1",
+  "finite": true,
+  "tail_db_re_last_note": -44.7,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 17.1,
+    "held_ms": 42
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 20.7,
+    "held_ms": 42
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 97.5,
+    "held_ms": 68
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 2.5,
+    "held_ms": 46
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 9.7,
+    "held_ms": 46
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 7.0,
+    "held_ms": 20
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 4.5,
+    "held_ms": 80
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 13.1,
+    "held_ms": 46
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 21.2,
+    "held_ms": 36
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 1.0,
+    "held_ms": 56
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 4.4,
+    "held_ms": 20
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 5.7,
+    "held_ms": 26
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 12.2,
+    "held_ms": 100
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 15.8,
+    "held_ms": 12
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 3.9,
+    "held_ms": 30
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 11.2,
+    "held_ms": 64
+   }
+  ]
+ },
+ {
+  "instrument": "viola",
+  "take": "d_degree1_seed2",
+  "finite": true,
+  "tail_db_re_last_note": -44.2,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 2.4,
+    "held_ms": 42
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 4.1,
+    "held_ms": 34
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 4.9,
+    "held_ms": 20
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 38.7,
+    "held_ms": 44
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 7.2,
+    "held_ms": 40
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 5.5,
+    "held_ms": 18
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 17.2,
+    "held_ms": 94
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 26.5,
+    "held_ms": 40
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 1.1,
+    "held_ms": 22
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 1.0,
+    "held_ms": 52
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 6.7,
+    "held_ms": 22
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 2.4,
+    "held_ms": 28
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 4.4,
+    "held_ms": 78
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 11.1,
+    "held_ms": 10
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 41.6,
+    "held_ms": 30
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 1.5,
+    "held_ms": 66
+   }
+  ]
+ },
+ {
+  "instrument": "viola",
+  "take": "e_all_longest_x12.5",
+  "finite": true,
+  "tail_db_re_last_note": -45.2,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 100.0,
+    "held_ms": 76
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 100.0,
+    "held_ms": 78
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 100.0,
+    "held_ms": 68
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 100.0,
+    "held_ms": 40
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 100.0,
+    "held_ms": 74
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 100.0,
+    "held_ms": 16
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 100.0,
+    "held_ms": 134
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 100.0,
+    "held_ms": 44
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 100.0,
+    "held_ms": 78
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 100.0,
+    "held_ms": 70
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 100.0,
+    "held_ms": 62
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 100.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 100.0,
+    "held_ms": 134
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 100.0,
+    "held_ms": 10
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 100.0,
+    "held_ms": 30
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 100.0,
+    "held_ms": 82
+   }
+  ]
+ },
+ {
+  "instrument": "cello",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -15.4,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 90
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 178
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 13
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 46
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 48
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 75
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 30
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 18
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 320
+   }
+  ]
+ },
+ {
+  "instrument": "cello",
+  "take": "b_degree0.5_seed1",
+  "finite": true,
+  "tail_db_re_last_note": -15.2,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 11.7,
+    "held_ms": 90
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 12.9,
+    "held_ms": 178
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 27.9,
+    "held_ms": 21
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 4.5,
+    "held_ms": 44
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.8,
+    "held_ms": 56
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 7.5,
+    "held_ms": 28
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 6.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 10.2,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 13.0,
+    "held_ms": 195
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 2.8,
+    "held_ms": 26
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 5.9,
+    "held_ms": 18
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 6.8,
+    "held_ms": 22
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 9.9,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 11.2,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 5.6,
+    "held_ms": null
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 9.4,
+    "held_ms": 398
+   }
+  ]
+ },
+ {
+  "instrument": "cello",
+  "take": "c_degree1_seed1",
+  "finite": true,
+  "tail_db_re_last_note": -14.8,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 17.1,
+    "held_ms": 90
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 20.7,
+    "held_ms": 184
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 97.5,
+    "held_ms": 43
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 2.5,
+    "held_ms": 42
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 9.7,
+    "held_ms": 54
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 7.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 4.5,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 13.1,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 21.2,
+    "held_ms": 81
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 1.0,
+    "held_ms": 30
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 4.4,
+    "held_ms": 24
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 5.7,
+    "held_ms": 24
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 12.2,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 15.8,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 3.9,
+    "held_ms": null
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 11.2,
+    "held_ms": 246
+   }
+  ]
+ },
+ {
+  "instrument": "cello",
+  "take": "d_degree1_seed2",
+  "finite": true,
+  "tail_db_re_last_note": -15.2,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 2.4,
+    "held_ms": 90
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 4.1,
+    "held_ms": 200
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 4.9,
+    "held_ms": 13
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 38.7,
+    "held_ms": 40
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 7.2,
+    "held_ms": 48
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 5.5,
+    "held_ms": 28
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 17.2,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 26.5,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 1.1,
+    "held_ms": 25
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 1.0,
+    "held_ms": 26
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 6.7,
+    "held_ms": 16
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 2.4,
+    "held_ms": 24
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 4.4,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 11.1,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 41.6,
+    "held_ms": null
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 1.5,
+    "held_ms": 308
+   }
+  ]
+ },
+ {
+  "instrument": "cello",
+  "take": "e_all_longest_x12.5",
+  "finite": true,
+  "tail_db_re_last_note": -15.6,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 100.0,
+    "held_ms": 88
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 100.0,
+    "held_ms": 204
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 100.0,
+    "held_ms": 47
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 100.0,
+    "held_ms": 94
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 100.0,
+    "held_ms": 68
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 100.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 100.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 100.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 100.0,
+    "held_ms": 51
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 100.0,
+    "held_ms": 30
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 100.0,
+    "held_ms": 64
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 100.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 100.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 100.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 100.0,
+    "held_ms": null
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 100.0,
+    "held_ms": 268
+   }
+  ]
+ },
+ {
+  "instrument": "bass",
+  "take": "a_degree0",
+  "finite": true,
+  "tail_db_re_last_note": -30.9,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 8.0,
+    "held_ms": 276
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 8.0,
+    "held_ms": 58
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 8.0,
+    "held_ms": 188
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 8.0,
+    "held_ms": 18
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.0,
+    "held_ms": 176
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 8.0,
+    "held_ms": 80
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 8.0,
+    "held_ms": 248
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 8.0,
+    "held_ms": 134
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 8.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 8.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 8.0,
+    "held_ms": 84
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 8.0,
+    "held_ms": 22
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 8.0,
+    "held_ms": 198
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 8.0,
+    "held_ms": 36
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 8.0,
+    "held_ms": 212
+   }
+  ]
+ },
+ {
+  "instrument": "bass",
+  "take": "b_degree0.5_seed1",
+  "finite": true,
+  "tail_db_re_last_note": -32.8,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 11.7,
+    "held_ms": 276
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 12.9,
+    "held_ms": 76
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 27.9,
+    "held_ms": 176
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 4.5,
+    "held_ms": 12
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 8.8,
+    "held_ms": 144
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 7.5,
+    "held_ms": 82
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 6.0,
+    "held_ms": 28
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 10.2,
+    "held_ms": null
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 13.0,
+    "held_ms": 108
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 2.8,
+    "held_ms": 18
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 5.9,
+    "held_ms": 20
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 6.8,
+    "held_ms": 64
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 9.9,
+    "held_ms": 22
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 11.2,
+    "held_ms": 200
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 5.6,
+    "held_ms": 58
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 9.4,
+    "held_ms": 230
+   }
+  ]
+ },
+ {
+  "instrument": "bass",
+  "take": "c_degree1_seed1",
+  "finite": true,
+  "tail_db_re_last_note": -31.0,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 17.1,
+    "held_ms": 276
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 20.7,
+    "held_ms": 76
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 97.5,
+    "held_ms": 174
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 2.5,
+    "held_ms": 18
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 9.7,
+    "held_ms": 172
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 7.0,
+    "held_ms": 82
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 4.5,
+    "held_ms": 24
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 13.1,
+    "held_ms": 248
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 21.2,
+    "held_ms": 130
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 1.0,
+    "held_ms": 6
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 4.4,
+    "held_ms": 22
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 5.7,
+    "held_ms": 66
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 12.2,
+    "held_ms": 26
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 15.8,
+    "held_ms": 216
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 3.9,
+    "held_ms": 80
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 11.2,
+    "held_ms": 278
+   }
+  ]
+ },
+ {
+  "instrument": "bass",
+  "take": "d_degree1_seed2",
+  "finite": true,
+  "tail_db_re_last_note": -31.9,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 2.4,
+    "held_ms": 276
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 4.1,
+    "held_ms": 58
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 4.9,
+    "held_ms": 150
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 38.7,
+    "held_ms": 26
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 7.2,
+    "held_ms": 192
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 5.5,
+    "held_ms": 80
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 17.2,
+    "held_ms": 28
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 26.5,
+    "held_ms": 244
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 1.1,
+    "held_ms": 112
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 1.0,
+    "held_ms": 16
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 6.7,
+    "held_ms": 20
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 2.4,
+    "held_ms": 64
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 4.4,
+    "held_ms": 22
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 11.1,
+    "held_ms": 244
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 41.6,
+    "held_ms": 54
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 1.5,
+    "held_ms": 218
+   }
+  ]
+ },
+ {
+  "instrument": "bass",
+  "take": "e_all_longest_x12.5",
+  "finite": true,
+  "tail_db_re_last_note": -31.5,
+  "notes": [
+   {
+    "on_s": 0.3,
+    "landing_ms": 100.0,
+    "held_ms": 280
+   },
+   {
+    "on_s": 1.05,
+    "landing_ms": 100.0,
+    "held_ms": 94
+   },
+   {
+    "on_s": 1.8,
+    "landing_ms": 100.0,
+    "held_ms": 92
+   },
+   {
+    "on_s": 2.55,
+    "landing_ms": 100.0,
+    "held_ms": 68
+   },
+   {
+    "on_s": 3.3,
+    "landing_ms": 100.0,
+    "held_ms": 174
+   },
+   {
+    "on_s": 4.8,
+    "landing_ms": 100.0,
+    "held_ms": 100
+   },
+   {
+    "on_s": 5.55,
+    "landing_ms": 100.0,
+    "held_ms": 22
+   },
+   {
+    "on_s": 6.3,
+    "landing_ms": 100.0,
+    "held_ms": 260
+   },
+   {
+    "on_s": 6.675,
+    "landing_ms": 100.0,
+    "held_ms": 130
+   },
+   {
+    "on_s": 7.05,
+    "landing_ms": 100.0,
+    "held_ms": 66
+   },
+   {
+    "on_s": 7.425,
+    "landing_ms": 100.0,
+    "held_ms": 54
+   },
+   {
+    "on_s": 7.8,
+    "landing_ms": 100.0,
+    "held_ms": 96
+   },
+   {
+    "on_s": 8.175,
+    "landing_ms": 100.0,
+    "held_ms": 24
+   },
+   {
+    "on_s": 8.55,
+    "landing_ms": 100.0,
+    "held_ms": 196
+   },
+   {
+    "on_s": 8.925,
+    "landing_ms": 100.0,
+    "held_ms": 132
+   },
+   {
+    "on_s": 9.3,
+    "landing_ms": 100.0,
+    "held_ms": 224
+   }
+  ]
+ }
+]

@@ -198,9 +198,18 @@ def bridge_per_note(
     import os
     from concurrent.futures import ProcessPoolExecutor
 
+    from tutti.strings.violin import violin as vn
+
+    # the violin package (VST Experiments' varimu/violin until SR5: a path gone here, so the key
+    # had ignored every change), the spec's route and, on Rust, the engines' sources
     src = hashlib.sha256()
-    for p in sorted((ROOT / "varimu" / "violin").glob("*.py")):
+    for p in [*sorted((ROOT / "tutti" / "strings" / "violin").glob("*.py")),
+              ROOT / "tutti" / "strings" / "spec.py"]:  # fmt: skip
         src.update(p.read_bytes())
+    if vn.ENGINE != "python":
+        from tutti.core import engines
+
+        src.update(engines.source_hash().encode())
     src.update((ROOT / "config" / "strings" / "violin" / "radiation" / "stoppani.json").read_bytes())
     key = f"{bow}_{velocity:.3f}_{src.hexdigest()[:12]}"
     cache = ROOT / "cache" / "strings" / "violin" / f"bridge_notes_{key}.json"

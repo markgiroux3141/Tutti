@@ -1,6 +1,7 @@
 """The viola (docs/strings/VIOLA_PLAN.md): the violin's engine and player with the viola's strings,
 body, bow and hand, each value with its source; ``simulate`` / ``perform`` as ``cello``'s. Python
-only (the user, 2026-12-10: ``ENGINE`` "python", the strings' Rust a later project for all four).
+only at first (the user, 2026-12-10: ``ENGINE`` "python", the strings' Rust a later project for all
+four); on Rust since that project's SR5 (the user's call, 2026-12-10, ``ENGINE``).
 
 The replica (VIOLA_PLAN.md "Decisions" 3: the bass's rule, any gap-filling value may move by ear
 beside a real viola; sourced values stay the replica). Sources:
@@ -242,8 +243,9 @@ def body(
     """The viola's body: the measured modes driven at the bridge's top
     (``body.direct_state_space``). ``vertical``: with its answer to a vertical force at the bridge
     (``vertical_gains``: Maestre's measured Yhv / Yhh per mode, and the bridge's bounce)."""
-    key = (unit, law, RADIATION, tuple(sorted(MODE_SCALE.items())), vertical,
-           BRIDGE_KG, BRIDGE_BOUNCE_HZ, BRIDGE_BOUNCE_Q)  # fmt: skip
+    # the draw as resolved (a study's patched BODY_UNIT is a new body)
+    key = (BODY_UNIT if unit is None else unit, law, RADIATION, tuple(sorted(MODE_SCALE.items())),
+           vertical, BRIDGE_KG, BRIDGE_BOUNCE_HZ, BRIDGE_BOUNCE_Q)  # fmt: skip
     if key not in _BODY_CACHE:
         modes = radiating_modes(unit, law)
         vt = None
@@ -345,7 +347,18 @@ PLUCK = en.Pluck(
     k_n_m=vn.PLUCK.k_n_m, r_n_s_m=vn.PLUCK.r_n_s_m, width_m=0.010, slip_s=1.1e-3, snap=0.95
 )
 
-ENGINE = "python"  # the user, 2026-12-10: no Rust for the viola
+# The engine, as ``cello.ENGINE``: "rust" (the take built in Rust from the viola's spec as it
+# stands, ``tutti.strings.spec.play``, its output high-pass included), "rust-direct"
+# (``engine_rust``) or "python" (the reference). The user's call, 2026-12-10
+# (docs/strings/STRINGS_RUST_PLAN.md SR5); "python" before.
+ENGINE = "rust"
+# The player, as ``violin.PLAYER``: "rust" or "python" (the reference).
+PLAYER = "rust"
+# The stopping finger, as ``violin.FINGER_MODEL``: "pad" (the fingertip as a body and the board
+# under it, ``tutti.strings.violin.pad``, docs/strings/FINGER_PLAN.md F5; the default since the
+# user's ear, 2026-12-11, with the strings' stretch) or "press" (``FINGER`` alone on the player's
+# press ramp).
+FINGER_MODEL = "pad"
 
 
 def bow_model(kind: str = BOW, speed_m_s: float | None = None) -> en.BowModel | None:
@@ -585,17 +598,34 @@ def struck_bow():
 
 def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
              law: bd.Radiation | None = None, mute_kg: float = 0.0,
-             tratto: bool = False) -> dict:  # fmt: skip
+             tratto: bool = False, engine: str | None = None) -> dict:  # fmt: skip
     """``mute_kg``: a mute on the bridge's top (0 none, ``MUTE_KG`` the fitted one); ``tratto``:
     col legno tratto (``tratto_friction`` on the ribbon, the whole take). Struck notes
     (``Controls.strikes``, col legno battuto): the viola bow strikes (``struck_bow``) in the
     vertical polarization, the body's measured vertical answer; a snap pizzicato
-    (``Controls.pluck_angle``) the same, over the fingerboard (``BOARD``)."""
+    (``Controls.pluck_angle``) the same, over the fingerboard (``BOARD``). ``engine``: None
+    ``ENGINE``."""
+    engine = ENGINE if engine is None else engine
+    if engine == "rust" and unit is None and law is None:
+        from tutti.strings import spec
+
+        try:
+            return spec.play("viola", ctl, bow=bow, mute_kg=mute_kg, tratto=tratto)
+        except spec.Unrepresentable:
+            pass
     snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
     struck = bool(ctl.strikes) or snapped
     vert = {"vertical": 1.0, "board": BOARD} if struck else {}
+    extra: dict = {}
+    if FINGER_MODEL == "pad" and not struck:  # (struck, snapped: as ``violin.simulate``)
+        import sys
+
+        from tutti.strings.violin import pad as _pad
+
+        ctl, extra = _pad.extras(sys.modules[__name__], ctl, struck)
+    vert = {**extra, **vert}  # (the pad's ``vertical`` is 1 too when struck)
     out = en.simulate(
-        grids(),
+        vert.pop("grids", None) or grids(),
         bd.with_mute(body(unit, law, vertical=struck), mute_kg, MUTE_F_HZ, MUTE_Q),
         tratto_friction() if tratto else FRICTION,
         (FINGER,) * 4,
@@ -606,7 +636,7 @@ def simulate(ctl: en.Controls, unit: int | None = None, bow: str | None = None,
         ),
         pluck=PLUCK if ctl.pluck_string is not None else None,
         strike=struck_bow() if ctl.strikes else None,
-        engine=ENGINE,
+        engine="rust" if engine == "rust-direct" else engine,
         **vert,
     )
     if CANCEL_HZ:
@@ -755,6 +785,9 @@ PROFILE = {
     "_bow_length": _bow_length,
     "STOP_FORCE": _stop_force,
     "ATTACK_STRING": ATTACK_STRING,
+    # a note's attack_x free on every string (``player.ATTACK_X_RANGE``): the cello's C limit
+    # doesn't carry over (the viola's C dropped the cello's slower C above); no limit measured
+    "ATTACK_X_RANGE": None,
     "ATTACK_ACCEL": ATTACK_ACCEL,
     "BITE": BITE,
     "VIBRATO_HZ": VIBRATO_HZ,
@@ -870,6 +903,14 @@ def perform(events: list[Event], seconds: float, seed: int = 1, natural: bool = 
 
 
 def perform_plan(events, seconds, seed=1, natural=True, vibrato=True, **kw):
+    if PLAYER == "rust":
+        from tutti.strings import player_spec
+
+        out = player_spec.take(
+            "viola", events, seconds, seed=seed, natural=natural, vibrato=vibrato, **kw
+        )
+        if out is not None:
+            return out
     kw.setdefault("tensions_n", tuple(tensions_n()))
     kw.setdefault("pad_k_n_m", PLUCK.k_n_m)
     by_dynamic = "force_scale" not in kw

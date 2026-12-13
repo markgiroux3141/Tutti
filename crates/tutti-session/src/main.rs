@@ -1,0 +1,193 @@
+//! `tutti`: the session from the command line (what the tests and the listening scripts use).
+//!
+//! ```text
+//! tutti parts FILE
+//! tutti view FILE [--part P] [--knobs JSON]            the window's view, JSON
+//! tutti request FILE [--part P] [--knobs JSON] [--notes I..J] [--take]
+//!                                                     the player's Request the lowering makes
+//!                                                     (--take: with the level's curve and
+//!                                                     what the instrument wears)
+//! tutti render FILE -o TAKE.wav [--part P] [--knobs JSON] [--notes I..J] [--raw]
+//!                                                     score text to a 48 kHz take, no Python
+//! tutti play REQUEST.json --instrument NAME -o TAKE.wav [--raw]
+//!                                                     a given Request (the checks' route)
+//! ```
+//!
+//! `--knobs`: some of the take's settings as JSON (`{"seed": 2, "landing_degree": 1}`).
+//! `--notes I..J`: only the part's notes I to J-1. `--raw`: as the engine radiates it at
+//! 48 kHz, not brought to -20 LUFS. `--root`: the repository (default: where this was built,
+//! or `$TUTTI_ROOT`).
+
+use serde_json::Value;
+use std::process::ExitCode;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use tutti_session::session::merge_knobs;
+use tutti_session::{Library, Session, dsp, lower, render, take};
+
+fn flag(args: &[String], name: &str) -> Option<String> {
+    args.iter()
+        .position(|a| a == name)
+        .and_then(|i| args.get(i + 1).cloned())
+}
+
+fn window(args: &[String]) -> Result<Option<(usize, usize)>, String> {
+    let Some(w) = flag(args, "--notes") else {
+        return Ok(None);
+    };
+    let bad = || format!("--notes {w}: I..J");
+    let (a, b) = w.split_once("..").ok_or_else(bad)?;
+    Ok(Some((
+        a.parse().map_err(|_| bad())?,
+        b.parse().map_err(|_| bad())?,
+    )))
+}
+
+fn write_wav(path: &str, a: &take::Audio) -> Result<(), String> {
+    std::fs::write(path, dsp::wav_f32(&a.samples, a.fs)).map_err(|e| format!("{path}: {e}"))
+}
+
+fn run(args: &[String]) -> Result<String, String> {
+    let usage = "usage: tutti parts|view|request|render FILE ... | tutti play REQUEST.json ...";
+    let cmd = args.first().ok_or(usage)?.as_str();
+    let file = args.get(1).ok_or(usage)?;
+    let root = flag(args, "--root")
+        .map(Into::into)
+        .unwrap_or_else(Library::default_root);
+    let lib = Arc::new(Library::new(root)?);
+    let raw = args.iter().any(|a| a == "--raw");
+    if cmd == "play" {
+        let name = flag(args, "--instrument").ok_or("play needs --instrument")?;
+        let out = flag(args, "-o").ok_or("play needs -o TAKE.wav")?;
+        let text = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
+        let v: Value = serde_json::from_str(&text).map_err(|e| format!("{file}: {e}"))?;
+        // a bare Request, or `request --take`'s: the request with its level curve and wear
+        let (req, dynamic, wear) = if v.get("request").is_some() {
+            let d: Option<lower::Dynamic> = serde_json::from_value(v["dynamic"].clone())
+                .map_err(|e| format!("{file}: dynamic: {e}"))?;
+            let w: lower::Wear = match v.get("wear") {
+                Some(w) => {
+                    serde_json::from_value(w.clone()).map_err(|e| format!("{file}: wear: {e}"))?
+                }
+                None => lower::Wear::default(),
+            };
+            (v["request"].clone(), d, w)
+        } else {
+            (v, None, lower::Wear::default())
+        };
+        let inst = lib.instrument(&name)?;
+        let a = take::render(
+            &inst.profile,
+            &*inst.spec()?,
+            &req,
+            dynamic.as_ref(),
+            &wear,
+            !raw,
+        )?;
+        write_wav(&out, &a)?;
+        return Ok(format!(
+            "{out}: {:.2} s",
+            a.samples.len() as f64 / a.fs as f64
+        ));
+    }
+    let mut s = Session::open(lib, file)?;
+    if let Some(k) = flag(args, "--knobs") {
+        let patch: Value = serde_json::from_str(&k).map_err(|e| format!("--knobs: {e}"))?;
+        s.set_knobs(merge_knobs(&s.knobs, &patch)?);
+    }
+    let part = flag(args, "--part");
+    let json = |v: &dyn erased::Json| v.json();
+    match cmd {
+        "parts" => json(&s.parts()),
+        "view" => json(&s.view(part.as_deref())?),
+        "request" | "render" => {
+            let id = match part {
+                Some(p) => p,
+                None => s
+                    .parts()
+                    .first()
+                    .map(|p| p.id.clone())
+                    .ok_or("the score has no part with music")?,
+            };
+            let p = s.plan(&id)?;
+            if cmd == "request" {
+                let low = lower::lower(&p.planned, window(args)?, &p.opts)?;
+                return Ok(if args.iter().any(|a| a == "--take") {
+                    low.content().to_string()
+                } else {
+                    low.request.to_string()
+                });
+            }
+            let out = flag(args, "-o").ok_or("render needs -o TAKE.wav")?;
+            let cache = render::TakeCache::new(None);
+            let t = render::render(
+                &p.planned,
+                &p.instrument,
+                window(args)?,
+                &p.opts,
+                &cache,
+                &|_| {},
+                &AtomicBool::new(false),
+            )?;
+            std::fs::write(&out, dsp::wav_f32(&t.samples, t.fs))
+                .map_err(|e| format!("{out}: {e}"))?;
+            let mut msg = format!(
+                "{out}: {:.2} s of {} in {} piece{}, {:.1} s to compute",
+                t.seconds,
+                p.instrument.name,
+                t.pieces.len(),
+                if t.pieces.len() == 1 { "" } else { "s" },
+                t.cost_s
+            );
+            for x in &t.pieces {
+                msg.push_str(&format!(
+                    "\n  notes {}..{}: {:.2} s of music{}",
+                    x.first,
+                    x.last,
+                    x.music_s,
+                    match x.rung_through {
+                        0 => String::new(),
+                        1 => ", played through 1 rest the sound rings across".into(),
+                        k => format!(", played through {k} rests the sound rings across"),
+                    }
+                ));
+            }
+            for u in &t.unheard {
+                msg.push_str(&format!("\n  not played yet: {u}"));
+            }
+            for (i, at) in &t.skipped {
+                msg.push_str(&format!(
+                    "\n  NOT PLAYED: note {i} ({at}): the player has no place for it"
+                ));
+            }
+            Ok(msg)
+        }
+        _ => Err(usage.into()),
+    }
+}
+
+/// Anything serde can write, as JSON text.
+mod erased {
+    pub trait Json {
+        fn json(&self) -> Result<String, String>;
+    }
+    impl<T: serde::Serialize> Json for T {
+        fn json(&self) -> Result<String, String> {
+            serde_json::to_string(self).map_err(|e| e.to_string())
+        }
+    }
+}
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match run(&args) {
+        Ok(out) => {
+            println!("{out}");
+            ExitCode::SUCCESS
+        }
+        Err(e) => {
+            eprintln!("tutti: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}

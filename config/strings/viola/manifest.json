@@ -1,0 +1,344 @@
+{
+  "instrument": "viola",
+  "family": "strings",
+  "vocabulary": "tutti-score 1.0",
+  "strings": [
+    {
+      "name": "C",
+      "open_midi": 48
+    },
+    {
+      "name": "G",
+      "open_midi": 55
+    },
+    {
+      "name": "D",
+      "open_midi": 62
+    },
+    {
+      "name": "A",
+      "open_midi": 69
+    }
+  ],
+  "terms": {
+    "dyn": {
+      "status": "built",
+      "source": "crates/tutti-score fill (the style's reading)"
+    },
+    "hairpin": {
+      "status": "built",
+      "source": "crates/tutti-score fill (the style's reading)"
+    },
+    "level": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.dynamics",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "on_s": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.timing"
+    },
+    "end_s": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.timing"
+    },
+    "on_ms": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "no per-note onset shift in the player (the timing rules')"
+    },
+    "len": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "the player's own note lengths (STACCATO_SHARE, legato)"
+    },
+    "phrase": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.phrases"
+    },
+    "section": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.sections"
+    },
+    "first_bar": {
+      "status": "built",
+      "source": "crates/tutti-score unfold (addresses)"
+    },
+    "tempo": {
+      "status": "built",
+      "source": "crates/tutti-score print"
+    },
+    "tempo_bpm": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.tempo_bpm"
+    },
+    "rall": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.rall"
+    },
+    "rubato": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.rubato"
+    },
+    "swell_vel": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.swell_vel"
+    },
+    "swell_min_s": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.swell_min_s"
+    },
+    "grace_s": {
+      "status": "built",
+      "source": "scripts/strings/violin_tchaikovsky.py (graces before the beat)"
+    },
+    "string": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): sul:X"
+    },
+    "finger": {
+      "status": "not_built",
+      "fallback": "the fingering planner's",
+      "source": "no finger pin in the player (SR7's planner)"
+    },
+    "position": {
+      "status": "not_built",
+      "fallback": "the fingering planner's",
+      "source": "no position pin in the player"
+    },
+    "slide": {
+      "status": "partly",
+      "values": [
+        "none",
+        "port",
+        "gliss",
+        "auto"
+      ],
+      "fallback": {
+        "plain": "none",
+        "B": "port",
+        "L": "port"
+      },
+      "source": "tutti/strings/violin/score.py (the flags the player reads): port, noport, gliss; Piece.slides (on)"
+    },
+    "slide_s": {
+      "status": "not_built",
+      "fallback": "the player's GLISS_S0 + GLISS_S_PER_SEMITONE",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): gliss"
+    },
+    "vib": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): mvib, nvib",
+      "values": [
+        "molto",
+        "non",
+        "ord"
+      ]
+    },
+    "vib_hz": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.vibrato"
+    },
+    "vib_cents": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.vibrato"
+    },
+    "vib_shape": {
+      "status": "built",
+      "source": "player.perform(vibrato_shapes=): the hand's depth through the note, on stopped notes (an open string has no vibrato); design: the player's own swing x 0 to 2",
+      "range": [
+        0.0,
+        2.0
+      ]
+    },
+    "vib_rate_shape": {
+      "status": "built",
+      "source": "player.perform(vibrato_rate_shapes=): a factor on the note's rate through it; x 0.75 to 1.35 (the violinists' measured molto is x 1.32; the bottom design)",
+      "range": [
+        0.75,
+        1.35
+      ]
+    },
+    "vib_rise_s": {
+      "status": "not_built",
+      "fallback": "the player's own onset (VIBRATO_HOLD_S, VIBRATO_GROW_S)",
+      "source": "perform reads vibrato_notes' rise and ignores it (player.py's _rise_s)"
+    },
+    "attack_x": {
+      "status": "built",
+      "source": "player.perform(gestures=) inside the strings' ATTACK_X_RANGE (tutti.score.plan.gestures_of; docs/strings/GESTURES_PLAN.md G2)"
+    },
+    "landing_x": {
+      "status": "built",
+      "source": "player.perform(landings=) inside FINGER_CLOSE_MAX_S, on bowed stopped notes (tutti.score.plan.landings_of; docs/strings/GESTURES_PLAN.md G4)"
+    },
+    "stroke": {
+      "status": "built",
+      "values": [
+        "legato",
+        "detache",
+        "staccato",
+        "martele",
+        "portato",
+        "spiccato",
+        "ricochet",
+        "pizz",
+        "lh_pizz",
+        "snap",
+        "battuto",
+        "tratto"
+      ],
+      "source": "tutti/strings/violin/score.py (the flags the player reads) and instrument.json (board: snap; strike: battuto; tratto_friction: tratto)"
+    },
+    "spicc_height_m": {
+      "status": "not_built",
+      "fallback": "the player's landing",
+      "source": "no per-note height in the player"
+    },
+    "contact": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): pont, tasto, flaut",
+      "values": [
+        "ord",
+        "ponticello",
+        "tasto",
+        "flautando"
+      ]
+    },
+    "contact_beta": {
+      "status": "not_built",
+      "fallback": "the player's bow place",
+      "source": "no per-note bow place in the player"
+    },
+    "bow_place_shape": {
+      "status": "built",
+      "source": "player.perform(bow_place_shapes=): the bow's place through the note between the player's own ends (PONT_X_M, the note's own, TASTO_X_M), on bowed notes",
+      "range": [
+        -1.0,
+        1.0
+      ]
+    },
+    "bow_press_shape": {
+      "status": "built",
+      "source": "player.perform(bow_press_shapes=): the bow's force and speed through the note between flautando's (FLAUT_FORCE, FLAUT_SPEED) and their mirror (design: the pressed end is the flautando's ratios inverted, unheard), on bowed notes",
+      "range": [
+        -1.0,
+        1.0
+      ]
+    },
+    "bow": {
+      "status": "built",
+      "source": "player.perform(bow_dirs=)",
+      "values": [
+        "down",
+        "up"
+      ]
+    },
+    "divide": {
+      "status": "built",
+      "source": "player.perform(strokes=): a slur's stroke ends there"
+    },
+    "bow_at": {
+      "status": "not_built",
+      "fallback": "the bowing's",
+      "source": "no hair place pin in the player"
+    },
+    "trem": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): trem, trem:N",
+      "values": [
+        "unmeasured",
+        "measured"
+      ]
+    },
+    "trem_per_beat": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): trem:N"
+    },
+    "trem_hz": {
+      "status": "not_built",
+      "fallback": "the player's TREMOLO_RATE",
+      "source": "no per-note rate in the player"
+    },
+    "trem_rate_shape": {
+      "status": "built",
+      "source": "player.perform(tremolo_rate_shapes=): a factor on a bowed tremolo's rate through the note (a whole odd number of strokes kept); x 0.3 to 1.1: Moelants 2004's 3.5 to 15 strokes a second against the players' own 11.7 to 13.6",
+      "range": [
+        0.3,
+        1.1
+      ]
+    },
+    "trill_aux": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): tr:PITCH"
+    },
+    "trill_per_beat": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): tr:PITCH:N"
+    },
+    "trill_start": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py Piece.trill_start",
+      "values": [
+        "main",
+        "upper"
+      ]
+    },
+    "trill_ending": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "no trill ending in the player"
+    },
+    "ftrem": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): ftrem:PITCH"
+    },
+    "ftrem_per_beat": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): ftrem:PITCH:N"
+    },
+    "hgliss": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): hgliss:PITCH"
+    },
+    "harmonic": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): harm, aharm",
+      "values": [
+        "natural",
+        "artificial"
+      ]
+    },
+    "chord": {
+      "status": "partly",
+      "values": [
+        "double_stop",
+        "rolled"
+      ],
+      "fallback": {
+        "divisi": "double_stop"
+      },
+      "source": "tutti/strings/violin/score.py (the flags the player reads): chords (a section's divisi is the section layer's, not built)"
+    },
+    "roll_s": {
+      "status": "not_built",
+      "fallback": "the player's ROLL_S",
+      "source": "no per-chord spread in the player"
+    },
+    "mute": {
+      "status": "built",
+      "source": "tutti/strings/violin/score.py (the flags the player reads): sord",
+      "values": [
+        "on",
+        "off"
+      ]
+    }
+  },
+  "sources": {
+    "strings": "config/strings/viola/player.json OPEN_MIDI",
+    "generated": "scripts/scores/string_manifests.py"
+  }
+}

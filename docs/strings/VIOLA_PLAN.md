@@ -23,7 +23,9 @@ the cello and the bass taught what follows).
 
 - **The user's decisions (2026-12-10):** every default below ("Decisions") is taken, and **no Rust for the
   viola**: it runs on the violin's Python engine (`engine.simulate`'s reference loop); Rust for the
-  strings is to be planned later as one larger project covering all four instruments.
+  strings is to be planned later as one larger project covering all four instruments. (Superseded:
+  that project, docs/strings/STRINGS_RUST_PLAN.md, put the viola on Rust at SR5, the user's call,
+  2026-12-10: `viola.ENGINE = "rust"`.)
 
 **2026-12-10, session 1 (the build, on the violin's Python engine).** Package `tutti/strings/viola/`
 (`viola.py`, `body_fit.py`, `reference.py`), `config/strings/viola/`, scripts `scripts/strings/viola_*.py`.

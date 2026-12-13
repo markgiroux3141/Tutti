@@ -481,6 +481,27 @@ def body(
     return bd.direct_state_space(modes, vertical=vt)
 
 
+# The engine, as ``cello.ENGINE``: "rust" (the take built in Rust from the violin's spec as it
+# stands, ``tutti.strings.spec.play``, bit for bit with "rust-direct"), "rust-direct" (Python builds
+# the engine's model, ``engine_rust``; also what "rust" plays for a body draw ``unit`` or what the
+# spec can't hold) or "python" (the reference; Rust agrees to rounding,
+# tests/strings/test_bowed_rust.py). The user's call, 2026-12-10 (docs/strings/STRINGS_RUST_PLAN.md
+# SR5); the reference before.
+ENGINE = "rust"
+# The player (``perform``), each instrument's own as ``ENGINE``: "rust" (``player_spec.take``, bit
+# for bit with Python's, tests/strings/test_strings_rust_player.py; what it doesn't play yet, a
+# study's patched player function and any change to the Python it ports play in Python) or "python"
+# (the reference). The user's call, 2026-12-11 (docs/strings/STRINGS_RUST_PLAN.md SR6).
+PLAYER = "rust"
+# The stopping finger: "pad" (the fingertip as a body, the board under it and the strings'
+# stretch: ``tutti.strings.violin.pad``, in Rust with its Python reference,
+# docs/strings/FINGER_PLAN.md; the default since the user's ear, 2026-12-11: "everything sounds
+# fine to me. I think we can adopt this") or "press" (``FINGER`` alone on the player's press
+# ramp: the stop the pad seats the string into, the reference its fits were made on, and what a
+# take with torsion plays).
+FINGER_MODEL = "pad"
+
+
 def simulate(
     ctl: en.Controls,
     unit: int | None = None,
@@ -488,15 +509,40 @@ def simulate(
     bow: str | None = None,
     mute_kg: float = 0.0,
     tratto: bool = False,
+    engine: str | None = None,
 ) -> dict:
     """``mute_kg``: a mute on the bridge's top (``body.with_mute`` on MUTE_F_HZ / MUTE_Q; 0
     none, ``MUTE_KG`` the fitted one). ``tratto``: col legno tratto (``tratto_friction`` on the
     ribbon, the whole take). Struck notes (``Controls.strikes``, col legno battuto): the bow
     strikes (``struck_bow``) in the vertical polarization, the body's own vertical answer; a snap
-    pizzicato (``Controls.pluck_angle``) the same, over the fingerboard (``BOARD``)."""
+    pizzicato (``Controls.pluck_angle``) the same, over the fingerboard (``BOARD``). ``engine``:
+    None ``ENGINE``."""
+    engine = ENGINE if engine is None else engine
+    if engine == "rust" and unit is None:
+        from tutti.strings import spec
+
+        try:
+            return spec.play(
+                "violin", ctl, torsion=torsion, bow=bow, mute_kg=mute_kg, tratto=tratto
+            )
+        except spec.Unrepresentable:
+            pass
     tor = TORSION_ON if torsion is None else torsion
     snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
     struck = bool(ctl.strikes) or snapped
+    # the pad where the vertical polarization is the finger's own. The clamp plays with torsion
+    # (not built), and in a take with struck or snapped notes: there the vertical polarization
+    # drives the body, and the fingertip's landing would knock through it (unheard, and the
+    # landing needs the arm's inertia first: docs/strings/FINGER_PLAN.md "Status")
+    if FINGER_MODEL == "pad" and not tor and not struck:
+        import sys
+
+        from tutti.strings.violin import pad as _pad
+
+        return _pad.simulate(
+            sys.modules[__name__], ctl, unit, bow, mute_kg, tratto,
+            engine="python" if engine == "python" else "rust",
+        )  # fmt: skip
     if struck:
         # the body's own vertical drive (c unused), the board under the strings
         vert = {"vertical": 1.0, "board": BOARD}
@@ -514,6 +560,7 @@ def simulate(
         pluck=PLUCK if ctl.pluck_string is not None else None,
         stick=en.Stick(STICK_MODES_HZ, STICK_Q, STICK_GAIN_PER_N) if STICK_GAIN_PER_N else None,
         strike=struck_bow() if ctl.strikes else None,
+        engine="rust" if engine == "rust-direct" else engine,
         **vert,
     )
 
@@ -527,7 +574,15 @@ def perform(
     **kw,
 ) -> en.Controls:
     """The instrument as played: with a human's variation and vibrato by default
-    (``player.perform``'s studies default to neither)."""
+    (``player.perform``'s studies default to neither). ``PLAYER`` plays it."""
+    if PLAYER == "rust":
+        from tutti.strings import player_spec
+
+        out = player_spec.take(
+            "violin", events, seconds, seed=seed, natural=natural, vibrato=vibrato, **kw
+        )
+        if out is not None:
+            return out[0]
     kw.setdefault("tensions_n", tuple(tensions_n()))
     kw.setdefault("pad_k_n_m", PLUCK.k_n_m)
     ctl, _ = player.perform(
