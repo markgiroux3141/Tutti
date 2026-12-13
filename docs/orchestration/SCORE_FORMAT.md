@@ -320,6 +320,11 @@ terms, against today's forms ("built": the Rust player plays it; "partly": a par
 | con / senza sordino | words | `sord` | the take's mute | built | words |
 | vibrato `molto` / `non` | "molto vib." / "senza vib." | `mvib` / `nvib` | `vibrato_notes` | built | words |
 | `vib_hz`, `vib_cents`, `vib_rise_s` | none | `Piece.vibrato` (a recording's) | `vibrato_notes` | built | none |
+| `vib_shape` (the vibrato's depth through the note against the player's own: `SHARE:X` points, the share of the note 0-1 and the depth 0-2, straight between, held to the note's ends: `"0.3:0 0.7:1"` still then grown in; `vocab::shape_of`; 2026-12-12, the composer app) | none | none | `vibrato_shapes` | built | none |
+| `vib_rate_shape` (the vibrato's rate through the note, x the note's own: `SHARE:X` points, X 0.75-1.35 (the measured molto is x 1.32); `"0:0.8 1:1.2"` quickening) | none | none | `vibrato_rate_shapes` | built | none |
+| `bow_place_shape` (the bow's place through the note: `SHARE:X` points, X from -1 sul ponticello through 0 the note's own to 1 sul tasto; held to the next note, which returns to its own) | none | none | `bow_place_shapes` | built | none |
+| `bow_press_shape` (the bow's pressure through the note: `SHARE:X` points, X from -1 flautando's light fast bow through 0 the note's own to 1 as far the other way; held to the next note) | none | none | `bow_press_shapes` | built | none |
+| `trem_rate_shape` (a bowed tremolo's rate through the note, x its own: `SHARE:X` points, X 0.3-1.1 (Moelants's 3.5-15 strokes a second against the players' 11.7-13.6)) | none | none | `tremolo_rate_shapes` | built | none |
 | chord as double stop / divisi / rolled | `<g d'>` | `"Bb5/Db6"` | `chords` | built (double stop, rolled) | chord; "div." |
 | dynamics, hairpins, niente | `\p`, `\<`, `\>`, `\!` | `dynamics` breakpoints | `dynamic` | built | as written |
 | `level` (0-1) | none | velocity breakpoints | `dynamic` | built | none |

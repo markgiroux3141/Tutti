@@ -739,11 +739,16 @@ pub fn fill(
     // (held to the next dynamic, held to the end, a hairpin's start) take its level, as
     // `score.velocity` holds a Piece's breakpoints (before: they kept the written level, so a
     // part levelled by edits fell back to the style's first level at its end)
+    // A written dynamic's own point is the style's too (rule "levels", reading the mark): it
+    // ends the hold (before 2026-12-12 it was taken for a held point, so every dynamic written
+    // after a level edit played at the edit's level).
     let mut held: Option<f64> = None;
     for p in levels.iter_mut() {
         match &p.from {
             Provenance::Edit { .. } => held = Some(p.value),
-            Provenance::Default { rule, .. } if rule == "levels" || rule == "hairpin" => {
+            Provenance::Default { rule, read, .. }
+                if (rule == "levels" || rule == "hairpin") && !read.starts_with('\\') =>
+            {
                 if let Some(v) = held {
                     p.value = v;
                 }
@@ -1122,5 +1127,45 @@ pub(crate) mod tests {
         // a diminuendo with no dynamic after it: down by the step
         let end = it.levels.last().unwrap().value;
         assert!((end - (f - st.hairpin_step.value)).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_level_point_holds_until_the_next_written_dynamic() {
+        let d = parse(
+            "vn = { \\time 2/4 \\tempo 4 = 60 a'2\\mf | b'2 | c''2 | d''2\\p | e''2 | }\n\
+             \\edits vn {\n  2@0 level=0.8\n}\n",
+        )
+        .unwrap();
+        let st = style();
+        let it = fill(&d, "vn", &st, "test", None, Some(&consts())).unwrap();
+        let lv = |i: usize| it.notes[i].fields["level"].value.as_f64().unwrap();
+        let (mf, p) = (st.levels.value["mf"], st.levels.value["p"]);
+        // straight from the written mf to the point, held there, and the written p is the p
+        assert!((lv(0) - mf).abs() < 1e-9);
+        assert!((lv(1) - 0.8).abs() < 1e-9);
+        assert!((lv(2) - 0.8).abs() < 1e-9);
+        assert!((lv(3) - p).abs() < 1e-9, "{}", lv(3));
+        assert!((lv(4) - p).abs() < 1e-9);
+        assert!((it.levels.last().unwrap().value - p).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_vibrato_s_shape_is_its_note_s_own() {
+        let d = parse(
+            "vn = { \\time 2/4 \\tempo 4 = 60 a'2 | b'2@{ vib_shape=\"0.3:0 0.7:1\" } | c''2 | }\n\
+             \\edits vn {\n  3.1 vib_shape=\"0:0\"\n}\n",
+        )
+        .unwrap();
+        let it = fill(&d, "vn", &style(), "test", None, Some(&consts())).unwrap();
+        assert!(!it.notes[0].fields.contains_key("vib_shape"));
+        assert_eq!(it.notes[1].fields["vib_shape"].value, json!("0.3:0 0.7:1"));
+        assert_eq!(it.notes[2].fields["vib_shape"].value, json!("0:0"));
+        assert!(it.findings.is_empty(), "{:?}", it.findings);
+        // a shape that doesn't read is told, not played
+        let d = parse("vn = { \\time 2/4 \\tempo 4 = 60 a'2@{ vib_shape=\"0.7:1 0.3:0\" } | }\n")
+            .unwrap();
+        let it = fill(&d, "vn", &style(), "test", None, Some(&consts())).unwrap();
+        assert!(!it.notes[0].fields.contains_key("vib_shape"));
+        assert!(it.findings.iter().any(|f| f.level == "error"));
     }
 }

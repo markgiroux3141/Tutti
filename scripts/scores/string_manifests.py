@@ -89,6 +89,16 @@ def manifest(name: str) -> dict:
         "vib": built(FLAGS + ": mvib, nvib", values=("molto", "non", "ord")),
         "vib_hz": built(PIECE + ".vibrato"),
         "vib_cents": built(PIECE + ".vibrato"),
+        "vib_shape": built(
+            "player.perform(vibrato_shapes=): the hand's depth through the note, on stopped "
+            "notes (an open string has no vibrato); design: the player's own swing x 0 to 2",
+            rng=(0.0, 2.0),
+        ),
+        "vib_rate_shape": built(
+            "player.perform(vibrato_rate_shapes=): a factor on the note's rate through it; "
+            "x 0.75 to 1.35 (the violinists' measured molto is x 1.32; the bottom design)",
+            rng=(0.75, 1.35),
+        ),
         "vib_rise_s": not_built(
             "the player's own onset (VIBRATO_HOLD_S, VIBRATO_GROW_S)",
             "perform reads vibrato_notes' rise and ignores it (player.py's _rise_s)",
@@ -113,11 +123,29 @@ def manifest(name: str) -> dict:
             FLAGS + ": pont, tasto, flaut", values=("ord", "ponticello", "tasto", "flautando")
         ),  # fmt: skip
         "contact_beta": not_built("the player's bow place", "no per-note bow place in the player"),
-        "bow": not_built("the bowing's alternation", "no bow direction pin in the player (SR7)"),
+        "bow_place_shape": built(
+            "player.perform(bow_place_shapes=): the bow's place through the note between the "
+            "player's own ends (PONT_X_M, the note's own, TASTO_X_M), on bowed notes",
+            rng=(-1.0, 1.0),
+        ),
+        "bow_press_shape": built(
+            "player.perform(bow_press_shapes=): the bow's force and speed through the note "
+            "between flautando's (FLAUT_FORCE, FLAUT_SPEED) and their mirror (design: the "
+            "pressed end is the flautando's ratios inverted, unheard), on bowed notes",
+            rng=(-1.0, 1.0),
+        ),
+        "bow": built("player.perform(bow_dirs=)", values=("down", "up")),
+        "divide": built("player.perform(strokes=): a slur's stroke ends there"),
         "bow_at": not_built("the bowing's", "no hair place pin in the player"),
         "trem": built(FLAGS + ": trem, trem:N", values=("unmeasured", "measured")),
         "trem_per_beat": built(FLAGS + ": trem:N"),
         "trem_hz": not_built("the player's TREMOLO_RATE", "no per-note rate in the player"),
+        "trem_rate_shape": built(
+            "player.perform(tremolo_rate_shapes=): a factor on a bowed tremolo's rate through "
+            "the note (a whole odd number of strokes kept); x 0.3 to 1.1: Moelants 2004's "
+            "3.5 to 15 strokes a second against the players' own 11.7 to 13.6",
+            rng=(0.3, 1.1),
+        ),
         "trill_aux": built(FLAGS + ": tr:PITCH"),
         "trill_per_beat": built(FLAGS + ": tr:PITCH:N"),
         "trill_start": built(PIECE + ".trill_start", values=("main", "upper")),

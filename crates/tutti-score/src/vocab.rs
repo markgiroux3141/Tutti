@@ -64,6 +64,116 @@ const DYN_WORDS: [&str; 18] = [
     "sf", "fz", "rfz", "niente",
 ];
 
+/// The most a vibrato's shape asks of the player's own swing (design: the players' measured
+/// molto is x 1.4 to 1.7 of their median, `vibrato_rules.MOLTO`).
+pub const VIB_SHAPE_MAX: f64 = 2.0;
+
+/// A term whose value is a shape through its note: what the player does inside the note, as
+/// `SHARE:X` points.
+#[derive(Clone, Copy, Debug, Serialize)]
+pub struct ShapeTerm {
+    pub key: &'static str,
+    /// the least and the most a point's X may be
+    pub lo: f64,
+    pub hi: f64,
+    /// the X that leaves the player's own (what a note without the term plays, but for
+    /// `vib_shape`, whose 1 is the player's depth from the finger's landing on, without the
+    /// hand's own way in)
+    pub own: f64,
+    /// what X is, for a refusal
+    pub what: &'static str,
+}
+
+/// The shapes a note can carry (the player's inputs `vibrato_shapes`, `vibrato_rate_shapes`,
+/// `bow_place_shapes`, `bow_press_shapes`, `tremolo_rate_shapes`). The ranges:
+///
+/// - `vib_shape`: to [`VIB_SHAPE_MAX`];
+/// - `vib_rate_shape`: x 0.75 to 1.35 of the note's rate. The top is the violinists'
+///   measured molto, x 1.32 of their own rate (docs/strings/VIOLIN_PLAN.md, 257 notes;
+///   `vibrato_rules.MOLTO`); the bottom is design, as far under (the four players' own,
+///   `VIBRATO_HZ`, are 5.2 to 6.1 Hz: 3.9 to 8.2 Hz in all);
+/// - `bow_place_shape`, `bow_press_shape`: the player's own marks' ends (sul ponticello, sul
+///   tasto; flautando and its mirror);
+/// - `trem_rate_shape`: x 0.3 to 1.1 of the tremolo's rate: Moelants 2004 (ICMPC8, 56
+///   string players' tremolos and trills) found 3.5 to 15 strokes a second in all, and the
+///   players' own unmeasured tremolos are 11.7 to 13.6 (`TREMOLO_RATE`): an unmeasured
+///   tremolo is already near as fast as a player goes, so a shape mostly slows it.
+pub const SHAPES: &[ShapeTerm] = &[
+    ShapeTerm {
+        key: "vib_shape",
+        lo: 0.0,
+        hi: VIB_SHAPE_MAX,
+        own: 1.0,
+        what: "the depth, x the player's own",
+    },
+    ShapeTerm {
+        key: "vib_rate_shape",
+        lo: 0.75,
+        hi: 1.35,
+        own: 1.0,
+        what: "the rate, x the note's own",
+    },
+    ShapeTerm {
+        key: "bow_place_shape",
+        lo: -1.0,
+        hi: 1.0,
+        own: 0.0,
+        what: "the bow's place, -1 sul ponticello, 0 the note's own, 1 sul tasto",
+    },
+    ShapeTerm {
+        key: "bow_press_shape",
+        lo: -1.0,
+        hi: 1.0,
+        own: 0.0,
+        what: "the bow's pressure, -1 flautando's light fast bow, 0 the note's own, 1 as far the other way",
+    },
+    ShapeTerm {
+        key: "trem_rate_shape",
+        lo: 0.3,
+        hi: 1.1,
+        own: 1.0,
+        what: "the tremolo's rate, x the note's own",
+    },
+];
+
+pub fn shape_term(key: &str) -> Option<&'static ShapeTerm> {
+    SHAPES.iter().find(|s| s.key == key)
+}
+
+/// A vibrato's shape through its note (`vib_shape`): `SHARE:X` points, the share of the note
+/// (0 its start, 1 its end, not falling from point to point) and the depth against the
+/// player's own (0 none, 1 the player's, to [`VIB_SHAPE_MAX`]). Straight between the points,
+/// held before the first and after the last; two points at one share are a step.
+pub fn shape(v: &str) -> Result<Vec<(f64, f64)>, String> {
+    shape_of(&SHAPES[0], v)
+}
+
+/// A shape term's value read: its `SHARE:X` points, each X inside the term's range.
+pub fn shape_of(term: &ShapeTerm, v: &str) -> Result<Vec<(f64, f64)>, String> {
+    let mut out: Vec<(f64, f64)> = vec![];
+    for w in v.split_whitespace() {
+        let bad = || format!("{w:?}: SHARE:X (0.3:1 is X 1 at 0.3 of the note)");
+        let (a, b) = w.split_once(':').ok_or_else(bad)?;
+        let (share, x) = (number(a).ok_or_else(bad)?, number(b).ok_or_else(bad)?);
+        if !(0.0..=1.0).contains(&share) {
+            return Err(format!("{w:?}: a share of the note, 0 to 1"));
+        }
+        if !(term.lo..=term.hi).contains(&x) {
+            return Err(format!("{w:?}: {} to {} ({})", term.lo, term.hi, term.what));
+        }
+        if out.last().is_some_and(|l| share < l.0) {
+            return Err(format!(
+                "{w:?}: the points go from the note's start to its end"
+            ));
+        }
+        out.push((share, x));
+    }
+    if out.is_empty() {
+        return Err("a shape needs a point (SHARE:X)".into());
+    }
+    Ok(out)
+}
+
 pub const TERMS: &[Term] = &[
     // ---- every family ----
     t(
@@ -276,6 +386,22 @@ pub const TERMS: &[Term] = &[
         None,
     ),
     t(
+        "vib_shape",
+        "strings",
+        Extended,
+        Text,
+        "the vibrato's depth through the note against the player's own: SHARE:X points (the share of the note 0 to 1, the depth 0 none, 1 the player's, to 2), straight between, held before the first and after the last (\"0.3:0 0.7:1\": still, then grown in)",
+        None,
+    ),
+    t(
+        "vib_rate_shape",
+        "strings",
+        Extended,
+        Text,
+        "the vibrato's rate through the note against the note's own: SHARE:X points as vib_shape's, X a factor 0.75 to 1.35 (\"0:0.8 1:1.2\": quickening)",
+        None,
+    ),
+    t(
         "vib_rise_s",
         "strings",
         Extended,
@@ -337,6 +463,22 @@ pub const TERMS: &[Term] = &[
         None,
     ),
     t(
+        "bow_place_shape",
+        "strings",
+        Extended,
+        Text,
+        "the bow's place through the note: SHARE:X points as vib_shape's, X from -1 (sul ponticello) through 0 (the note's own place) to 1 (sul tasto); held to the next note, which returns to its own (\"0:0 1:-1\": drawn to the bridge)",
+        None,
+    ),
+    t(
+        "bow_press_shape",
+        "strings",
+        Extended,
+        Text,
+        "the bow's pressure through the note: SHARE:X points as vib_shape's, X from -1 (flautando's light fast bow) through 0 (the note's own) to 1 (as far the other way: heavy and slow); held to the next note, which returns to its own",
+        None,
+    ),
+    t(
         "bow",
         "strings",
         Extended,
@@ -382,6 +524,14 @@ pub const TERMS: &[Term] = &[
         Extended,
         Number("Hz"),
         "an unmeasured tremolo's rate",
+        None,
+    ),
+    t(
+        "trem_rate_shape",
+        "strings",
+        Extended,
+        Text,
+        "a bowed tremolo's rate through the note against its own: SHARE:X points as vib_shape's, X a factor 0.3 to 1.1 (\"0:0.4 1:1.1\": quickening to the player's fastest)",
         None,
     ),
     t(
@@ -523,7 +673,11 @@ pub fn check(key: &str, value: Option<&str>) -> Result<Option<&'static Term>, St
                 return Err(format!("{key}={v}: a pitch (bes', cis'')"));
             }
         }
-        (Text, Some(_)) => {}
+        (Text, Some(v)) => {
+            if let Some(st) = shape_term(key) {
+                shape_of(st, v).map_err(|e| format!("{key}: {e}"))?;
+            }
+        }
     }
     Ok(Some(t))
 }
@@ -558,6 +712,31 @@ mod tests {
         assert!(check("phrase", Some("12")).is_ok());
         assert!(check("level", Some("1/3")).is_ok());
         assert!(check("bogus", Some("1")).is_err());
+        assert_eq!(shape("0.3:0 0.7:1").unwrap(), vec![(0.3, 0.0), (0.7, 1.0)]);
+        assert!(check("vib_shape", Some("0:0")).is_ok());
+        assert!(check("vib_shape", Some("1/2:1.5 1/2:0")).is_ok());
+        for bad in ["", "0.5", "0.7:1 0.3:0", "0.5:2.5", "1.2:1", "a:b"] {
+            assert!(check("vib_shape", Some(bad)).is_err(), "{bad:?}");
+        }
+        // each shape has its own range
+        assert!(check("vib_rate_shape", Some("0:0.8 1:1.2")).is_ok());
+        assert!(check("vib_rate_shape", Some("0:0")).is_err());
+        assert!(check("bow_place_shape", Some("0:0 1:-1")).is_ok());
+        assert!(check("bow_place_shape", Some("0:1.5")).is_err());
+        assert!(check("bow_press_shape", Some("0.5:1")).is_ok());
+        assert!(check("bow_press_shape", Some("0.5:-2")).is_err());
+        assert!(check("trem_rate_shape", Some("0:0.4 1:1.1")).is_ok());
+        assert!(check("trem_rate_shape", Some("0:0.6 1:1.6")).is_err());
+        assert!(check("vib_rate_shape", Some("0:0.6")).is_err());
+        assert!(check("trem_rate_shape", Some("0:3")).is_err());
+        for st in SHAPES {
+            assert!(
+                matches!(term(st.key).map(|t| t.kind), Some(Text)),
+                "{}",
+                st.key
+            );
+            assert!((st.lo..=st.hi).contains(&st.own));
+        }
         assert!(check("x-study", Some("1")).is_ok());
     }
 }
