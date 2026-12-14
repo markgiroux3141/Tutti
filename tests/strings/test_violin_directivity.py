@@ -132,6 +132,178 @@ def test_the_hold_is_a_right_handed_frame() -> None:
     assert np.allclose(dv.room_to_violin(u) @ h.T, u)
 
 
+def _body_step(body: bd.Body, force: np.ndarray) -> np.ndarray:
+    """The engine's zero-order-hold body step, sample by sample: the take's radiated sound."""
+    lam, beta, _cw, cp = en._discretize(body, 1.0 / en.FS_SIM)
+    q = np.zeros(lam.size, dtype=complex)
+    out = np.empty(force.size)
+    for i, fb in enumerate(force):
+        q = lam * q + beta * fb
+        out[i] = float(np.real(cp @ q)) + body.dp * fb
+    return out
+
+
+def test_a_saved_take_replays_its_layers(stoppani, tmp_path) -> None:
+    """DM3: a take's saved bridge forces (an open base, a muted render spliced over it, as
+    ``violin_meditation.play`` writes them) give back its sound toward u0, through the body each
+    played on; a wrong body or a vertical drive is refused."""
+    import dataclasses
+
+    from tutti.strings.violin import violin as vn
+
+    modes, unit = stoppani
+    g = np.random.default_rng(4)
+    n = 2500
+    f0 = 0.1 * g.standard_normal(n)
+    f1 = 0.9 * f0 + 0.01 * g.standard_normal(n)
+    open_body = bd.direct_state_space(modes)
+    muted_body = bd.with_mute(open_body, vn.MUTE_KG, vn.MUTE_F_HZ, vn.MUTE_Q)
+    w = np.clip((np.arange(n) - 1000) / 300.0, 0.0, 1.0)
+    radiated = (1 - w) * _body_step(open_body, f0) + w * _body_step(muted_body, f1)
+    layers = [(f0, 0.0, None), (f1, vn.MUTE_KG, w)]
+    arrays = dv.take_arrays(layers, "violin", vn.BODY_VIOLIN, unit, en.FS_SIM, False)
+    np.savez(tmp_path / "t_signals.npz", radiated=radiated.astype(np.float32), **arrays)
+    tk = dv.load_take(tmp_path / "t")
+    assert tk.unit == unit and tk.body == vn.BODY_VIOLIN and len(tk.layers) == 2
+    ch = dv.take_channels(tk)  # checks u0 against the saved sound itself
+    err = np.max(np.abs(dv.toward(ch, dv.U0) - radiated)) / np.max(np.abs(radiated))
+    assert err < 1e-5
+    # another direction differs, and the splice holds there too (each layer's own channels)
+    b, _ = dv.leans(modes, unit, dv.law())
+    u = dv.room_to_violin(dv.room_direction(-90.0))
+    want = (1 - w) * dv.toward(dv.channels(modes, b, f0), u) + w * dv.toward(
+        dv.channels(modes, b, f1, (vn.MUTE_KG, vn.MUTE_F_HZ, vn.MUTE_Q)), u
+    )
+    assert np.max(np.abs(dv.toward(ch, u) - want)) < 1e-5 * np.max(np.abs(want))
+    assert np.max(np.abs(dv.toward(ch, u) - radiated)) > 1e-2 * np.max(np.abs(radiated))
+    unmuted = dataclasses.replace(tk, layers=(tk.layers[0], (tk.layers[1][0], 0.0, w)))
+    with pytest.raises(ValueError, match="miss its radiated"):
+        dv.take_channels(unmuted)
+    with pytest.raises(ValueError, match="vertical"):
+        dv.take_channels(dataclasses.replace(tk, vertical_drive=True))
+
+
+@pytest.mark.parametrize("name", ["violin", "viola", "cello", "bass"])
+def test_each_instrument_toward_u0_is_its_own_body(name) -> None:
+    """DM6: an instrument's modes and builder (``directivity_kinds``) are the body it plays on:
+    toward u0, any leans give its ``body()``'s radiativity (the cello's and the bass's through the
+    bridge's own states, ``body.state_space``)."""
+    import dataclasses
+
+    from tutti.strings import directivity_kinds as dk
+
+    k = dk.kind(name)
+    modes = k.modes()
+    law = dataclasses.replace(dv.LAW, rho_inf=0.6, onset=3.0, f_t_hz=dk.f_t_hz(k, 800.0))
+    b, _ = dv.leans(modes, k.default_unit(), law, stream=k.stream)
+    f = np.geomspace(60.0, 12000.0, 300)
+    ref = bd.radiativity(k.module().body(), f)
+    r = dv.radiativity(modes, b, f, dv.U0, build=k.build())
+    assert np.max(np.abs(r - ref) / np.max(np.abs(ref))) < 1e-8
+    h = k.hold()
+    assert np.allclose(h.T @ h, np.eye(3), atol=1e-12) and np.isclose(np.linalg.det(h), 1.0)
+
+
+def test_the_cellos_channels_replay_its_body_step() -> None:
+    """A body with the bridge's own states (``state_space``): the four channels are output rows
+    on its poles, toward u0 the engine's step, elsewhere the closed form's areas toward it."""
+    from tutti.strings import directivity_kinds as dk
+
+    k = dk.kind("cello")
+    modes, build = k.modes(), k.build()
+    b, _ = dv.leans(modes, 3, dv.LAW, stream=k.stream)
+    force = 0.1 * np.random.default_rng(2).standard_normal(3000)
+    ch = dv.channels(modes, b, force, build=build)
+    ref = _body_step(build(modes), force)
+    assert np.max(np.abs(dv.toward(ch, dv.U0) - ref)) < 1e-9 * np.max(np.abs(ref))
+    u = np.array([0.6, -0.3, 0.74])
+    u /= np.linalg.norm(u)
+    au = dv.areas_toward(modes, b, u)
+    ms = [bd.Mode(m.name, m.f_hz, m.q, m.mass_kg, float(x)) for m, x in zip(modes, au, strict=True)]
+    want = _body_step(build(ms), force)
+    assert np.max(np.abs(dv.toward(ch, u) - want)) < 1e-9 * np.max(np.abs(want))
+
+
+RUST_NOTES = {"violin": 67, "viola": 60, "cello": 50, "bass": 40}
+
+
+def _rust_take(name: str, **art):
+    """A short bowed (or ``art``) note of ``name`` through the spec's Rust route with its
+    channels (``spec.play(directions=True)``: Rust's own body step, its four output rows)."""
+    from tutti.strings import directivity_kinds as dk
+    from tutti.strings import spec as sp
+    from tutti.woodwind.air import Event
+
+    note = RUST_NOTES[name]
+    ev = [Event(0.02, note, True, 0.6), Event(0.2, note, False)]
+    ctl = dk.kind(name).module().perform(ev, 0.25, seed=12, **art)
+    return sp.play(name, ctl, directions=True)
+
+
+@pytest.mark.parametrize("name", ["violin", "viola", "cello", "bass"])
+def test_rusts_channels_are_the_python_references(name) -> None:
+    """The Rust port: the body's step with four output rows (crates/tutti-strings ``modal`` /
+    ``body``) against ``directivity.channels`` on Rust's own bridge force, the instrument's leans
+    (its default unit, as the spec holds them) and its output stage (the viola's high-pass): to
+    the two eigenbases' round-off. Toward u0, W + Z, the take's own sound."""
+    from scipy import signal
+
+    from tutti.strings import directivity_kinds as dk
+
+    out = _rust_take(name)
+    ch, rad = out["channels"], out["radiated"]
+    assert ch.shape == (4, rad.size)
+    assert np.max(np.abs(ch[0] + ch[3] - rad)) < 1e-9 * np.max(np.abs(rad))
+    k = dk.kind(name)
+    unit = k.default_unit()
+    modes = k.modes(unit)
+    b, _ = dv.leans(modes, unit, dv.law(name), stream=k.stream)
+    ref = dv.channels(modes, b, out["bridge_n"], build=k.build(unit))
+    sos = k.output_sos()
+    if sos is not None:
+        ref = signal.sosfilt(sos, ref, axis=1)
+    for c in range(4):
+        assert np.max(np.abs(ch[c] - ref[c])) < 1e-6 * np.max(np.abs(ref[c])), "WXYZ"[c]
+
+
+def test_rusts_channels_hold_a_vertical_drive() -> None:
+    """Col legno battuto drives the body's vertical answer too (Python's ``take_channels``
+    refuses it: a saved take keeps only the horizontal force); Rust steps the channels from the
+    body's state, so toward u0 they are still the take's sound, and the take is unchanged."""
+    from tutti.strings import spec as sp
+
+    out = _rust_take("violin", battuto=[(0.0, 1.0)])
+    ch, rad = out["channels"], out["radiated"]
+    assert np.max(np.abs(rad)) > 0.0
+    assert np.max(np.abs(ch[0] + ch[3] - rad)) < 1e-9 * np.max(np.abs(rad))
+    from tutti.strings import directivity_kinds as dk
+    from tutti.woodwind.air import Event
+
+    ev = [Event(0.02, RUST_NOTES["violin"], True, 0.6), Event(0.2, RUST_NOTES["violin"], False)]
+    ctl = dk.kind("violin").module().perform(ev, 0.25, seed=12, battuto=[(0.0, 1.0)])
+    plain = sp.play("violin", ctl)
+    assert "channels" not in plain
+    # Rust's step against numpy's (the default route's): the same sound to their round-off
+    assert np.max(np.abs(plain["radiated"] - rad)) < 1e-6 * np.max(np.abs(rad))
+
+
+def test_the_frozen_spec_plays_its_channels() -> None:
+    """The frozen spec (config/strings/<instrument>/instrument.json, the composer's) holds the
+    leans: its take's channels are the live route's, and a take without ``directions`` has none."""
+    from tutti.strings import directivity_kinds as dk
+    from tutti.strings import spec as sp
+    from tutti.woodwind.air import Event
+
+    ev = [Event(0.02, RUST_NOTES["cello"], True, 0.6), Event(0.2, RUST_NOTES["cello"], False)]
+    ctl = dk.kind("cello").module().perform(ev, 0.25, seed=12)
+    frozen = sp.simulate("cello", ctl, directions=True)
+    live = sp.play("cello", ctl, directions=True)
+    assert np.max(np.abs(frozen["channels"] - live["channels"])) < 1e-6 * np.max(
+        np.abs(live["channels"])
+    )
+    assert "channels" not in sp.simulate("cello", ctl)
+
+
 def test_beta_inverts_bissingers_d() -> None:
     for beta in (0.0, 0.2, 0.5, 0.9):
         d = math.sqrt((1 + beta + beta**2 / 3) / (1 - beta + beta**2 / 3))

@@ -1,77 +1,80 @@
-# Handoff: the bowed strings heard from every side (after DM0-DM2)
+# Handoff: the bowed strings heard from every side (after DM0-DM4, DM6, the Rust port)
 
-Written 2026-12-14 at the end of the session that built DM0-DM2 of
-docs/strings/VIOLIN_DIRECTIVITY_PLAN.md for the violin. Read that plan's Status and
-reports/strings/violin/directivity/README.md (the fit, the checks, the gaps) first.
+Written 2026-12-14. The first session built DM0-DM2 for the violin. The second built:
+
+- DM3 (takes keep their directions);
+- DM4 (four violins);
+- the viola, the cello and the bass (DM6);
+- the Rust port.
+
+Read first:
+
+- docs/strings/VIOLIN_DIRECTIVITY_PLAN.md "Status";
+- reports/strings/violin/directivity/README.md (the violin: the fit, the checks, DM3, DM4);
+- reports/strings/directivity/README.md (the other three and the Rust port).
 
 ## Where it stands
 
-- Worktree `D:\Claude Code Projects\Tutti-directivity`, branch `directivity` (off main 6edeba7),
-  committed. Its own `.venv` (built with `uv sync --extra digitize`): main's folder is on
-  `reeds-carryover`, which lacks the strings' Rust. **Its `cache` is a junction to main's cache**
-  (keys are code hashes, so sharing is safe); unlink it with `cmd /c rmdir cache` before removing
-  the worktree.
-- Built: `tutti/strings/violin/directivity.py` (leans per mode, closed form toward any direction,
-  the four channels W X Y Z from a take's bridge force through the engine's own body step, the
-  player's hold), `config/strings/violin/directivity.json` (the fitted law), the digitized
-  Weinreich Fig. 4 and Bissinger Fig. 7, `scripts/strings/violin_directivity.py`
-  (`screen` / `fit` / `save`), `scripts/strings/violin_directivity_listen.py`, 7 tests in
-  `tests/strings/test_violin_directivity.py`.
-- **The user's ear (2026-12-14): "directional pair sounds good".** The directional violin is
-  approved to go on with; the user asked to continue the violin, then the other strings, then the
-  Rust port.
+- Worktree `D:\Claude Code Projects\Tutti-directivity`, branch `directivity` (off main 6edeba7).
+  The second session's work is committed on the branch (not merged). It has its own
+  `.venv` (`uv sync --extra digitize`). **Its `cache` is a junction to main's cache**: unlink it
+  with `cmd /c rmdir cache` before removing the worktree, never a recursive delete.
+- The user's ear: "directional pair sounds good" (DM2, the violin); DM4's section and the three
+  instruments' sets (reports/strings/<viola|cello|bass>/directivity/listen/), 2026-12-14: "pretty
+  good, I think even subtle difference will be useful to give the instruments a unique sound when
+  put in a room". **Their call: nothing becomes a default until the room engine arrives.**
+- Built this session:
+  - `tutti/strings/directivity_kinds.py`: each instrument's modes, body builder, output stage,
+    mute, hold and length;
+  - `directivity.py` generalized (`law(instrument)`, `build=`, `load_take`, `take_channels`);
+  - the take writer saves `bridge_n` per layer (`violin_meditation.py`);
+  - `violin_ensemble.py --unit --bars --tag`;
+  - `scripts/strings/violin_directivity_section.py`;
+  - `scripts/strings/strings_directivity.py` and `scripts/strings/strings_directivity_listen.py`;
+  - `config/strings/{viola,cello,bass}/directivity.json`;
+  - Rust: `modal::BodySpec::leans`, `body::Channels`, `Outputs::channels`, `Take::directions`;
+  - `spec.simulate / play / model(directions=)`;
+  - the frozen specs re-frozen with the leans;
+  - 19 tests in `tests/strings/test_violin_directivity.py`.
 
-## What to do next, in order
+## What to do next (the user's calls)
 
-1. **DM3, the violin's takes keep their directions.** Takes save the bridge force (`bridge_n`, 96
-   kHz) beside `radiated`, so any take can be heard from any side afterwards. Find where takes are
-   written (the composer app's take cache, `violin_ensemble.py`, `player_spec.take` callers) and add
-   the force there; mono `radiated` stays the reference direction, so no existing render changes.
-   Add a helper that turns a saved take into a direction / a pair (the listen script's code).
-   Left out so far: takes with a vertical force at the bridge (col legno battuto, snap pizzicato:
-   `Body.bv` needs its force saved too) and the mute (`channels(mute=...)` exists, untested on a
-   take).
-2. **DM4, four violins** (the user's original test): the same part, four players, four units
-   (each its own leans: `leans(modes, unit)`), each facing its own way, against the same four
-   all-round. Free field at one spaced pair first (the pair is what the user approved); the room
-   waits for the room engine's port (ORCHESTRA_REPO_PLAN.md OS3-OS4, DM5). Ensemble takes are
-   13-16 x real time: render only on an idle machine (CLAUDE.md, the violin's ensembles).
-3. **Optional, the user's call: second order** (nine channels) if the pair or DM4 sounds too
-   smooth: real directivity above ~2 kHz changes over finer angles than first order can.
-4. **The viola, the cello, the double bass** (plan DM6). Same code, their own law:
-   - each instrument's modes and areas: `viola` (Maestre 2013's body, `viola.body`), `cello`
-     (Wofford-fitted body, `cello.body`), `bass` (GBA08's body, `bass.body`); check each builds
-     its body with `body.direct_state_space` (then `channels` works unchanged) or with
-     `state_space` (the bridge's own states: generalize `channels` / `mode_responses`);
-   - f_t scales inversely with the body's size (violin 800 Hz, Weinreich's 7 cm "radius"): a
-     source for each body's dimension; the onset and rho_inf start from the violin's;
-   - references: **TU Berlin has viola, cello and double bass** (third octaves and single notes,
-     played: `cache/sources/bowed_strings/viola/data_tub_directivities/2_Directivities.zip`, the
-     reader and the convention are in `violin_directivity.py`); each needs its hold from
-     `0_Documentation_Musical_Instruments.pdf` (in `cache/sources/harp/references/tu_berlin_2017/`)
-     — the cello and bass stand on the floor, their top facing the audience; Pätynen & Lokki 2010
-     is on disk (`cache/sources/bowed_strings/shared/`); Meyer 1972 (JASA 51, 1994) is the classic
-     per-band source for all four and is not fetched (a walled one goes to the user);
-   - Bissinger's D is the violin's only: fit beta to TU Berlin's own D instead (it includes the
-     player: say so), keep the spreads' check where a source exists;
-   - the module lives in `tutti/strings/violin/` and imports `violin`; generalize it to take the
-     instrument module (never edit `tutti/strings/violin/*.py` engine files for the viola:
-     VIOLA_PLAN's rule; a new file is fine) and give each instrument its
-     `config/strings/<instrument>/directivity.json`.
-5. **The Rust port** (the user asked for it after the instruments; the rules: Rust is the source of
-   truth, Python the reference with an agreement test; CLAUDE.md, memory "Rust is the source of
-   truth"). The natural form: the body step in `crates/tutti-strings` gives four output rows
-   (W X Y Z) instead of one, the leans computed in Python into the spec (or ported with the
-   `rng` stream: PCG64 is already matched in the strings' port). Never edit `crates/` while a Rust
-   batch runs (StaleBuild). Bit for bit is not required; agreement to round-off is expected
-   since the channels are linear in the same body step.
+1. **Wait for the room engine** (the user, 2026-12-14). The ear passed the sets; the defaults
+   below are made when the room arrives.
+2. **Make it a default with the room.** The candidates:
+   - takes save their channels (the take writer, or `directions=True` on the Rust route);
+   - the composer app asks for them (`take::play`);
+   - the instruments' own `simulate` passes `directions` through.
 
-## Gotchas met this session
+   The mono sound stays the reference direction, so no render or fit changes.
+3. **Second order**, judged with the room on a section (the user, 2026-12-14): if the section
+   sounds too smooth or too alike in the treble. First order swings about half as far as a real
+   instrument, partial to partial (every instrument's screen). Nine channels; it needs the full
+   measured patterns (TU Berlin's spherical data or Weinreich's), not only D.
+4. **The room** (DM5, with the room engine's port, ORCHESTRA_REPO_PLAN.md OS3-OS4): the four
+   channels are a first-order source. A direction is W + u . (X, Y, Z), with u in the
+   instrument's frame (`directivity_kinds.Kind.hold` turns a room direction into it).
+5. Gaps, sourced or provisional, in reports/strings/directivity/README.md "Gaps":
+   - the bodies' lengths;
+   - the bass's hold;
+   - D short where beta is at its bound;
+   - TU Berlin's D includes its player;
+   - Meyer 1972 not fetched (a walled source goes to the user).
 
-- The worktree session's guard refuses compound commands that mention git or loop: keep Bash
-  calls simple.
-- The first take in a fresh worktree builds caches (~3 min for a 1 s take); later ~1 min a phrase.
-- TU Berlin's `radiation.centers` are acoustic centres, the band frequencies are
-  `radiation.bands.center_frequencies`; their elevation in Table 1 is the polar angle from up.
-- Weinreich's and Bissinger's PDFs are scans: digitized from pixels (the trace PNG is the check).
-- Wavs are git-ignored; the listening set re-renders in ~1 min from the cached bridge force.
+## Gotchas met
+
+- The worktree's guard refuses compound commands that mention git or loop: keep Bash calls
+  simple. pytest must run from the worktree (`cd` first), or it imports main's `tutti`.
+- A Rust edit needs `uv sync --extra digitize` in the worktree before Python sees it. Never edit
+  `crates/` while a Rust batch runs (StaleBuild).
+- Adding a key to the instrument spec (`spec._build`) makes the frozen specs stale: re-freeze
+  with `python -m tutti.strings.spec --freeze violin viola cello bass`. The kernel tables are
+  reused while their keys hold, so it takes about a minute.
+- The viola's output stage (`CANCEL_HZ`) goes on every channel. Forget it and its reference
+  direction misses its sound by 17 %.
+- TU Berlin's documented cello and bass holds are not square (159 deg, 138 deg). The bass's own
+  data contradicts its stated hold (`strings_directivity.py holds`).
+- The bass's D at 250 Hz (4.3) is past a first-order source's sqrt 7 limit on the rms ratio, and
+  the fit clamps it. Its low modes stay all-round, so its whole level hardly changes with
+  direction.
+- Wavs are git-ignored. Each listening set re-renders in 0.5-2.5 min from its cached take.

@@ -1,0 +1,474 @@
+{
+ "violin": {
+  "hold_source": "TU Berlin 2017, 0_Documentation_Musical_Instruments.pdf (the player's hold)",
+  "top_normal_room": [
+   0.491,
+   -0.357,
+   0.794
+  ],
+  "scroll_room": [
+   0.588,
+   0.809,
+   0.0
+  ],
+  "deg_from_top_normal_1_4khz_median": 32.0,
+  "bands": [
+   {
+    "hz": 198,
+    "lean_az_deg": -146,
+    "lean_el_deg": -37,
+    "deg_from_top_normal": 130
+   },
+   {
+    "hz": 250,
+    "lean_az_deg": -49,
+    "lean_el_deg": -13,
+    "deg_from_top_normal": 66
+   },
+   {
+    "hz": 315,
+    "lean_az_deg": -46,
+    "lean_el_deg": -32,
+    "deg_from_top_normal": 85
+   },
+   {
+    "hz": 397,
+    "lean_az_deg": -84,
+    "lean_el_deg": 39,
+    "deg_from_top_normal": 36
+   },
+   {
+    "hz": 500,
+    "lean_az_deg": -18,
+    "lean_el_deg": 39,
+    "deg_from_top_normal": 18
+   },
+   {
+    "hz": 630,
+    "lean_az_deg": 109,
+    "lean_el_deg": 14,
+    "deg_from_top_normal": 107
+   },
+   {
+    "hz": 794,
+    "lean_az_deg": 3,
+    "lean_el_deg": 37,
+    "deg_from_top_normal": 31
+   },
+   {
+    "hz": 1000,
+    "lean_az_deg": -8,
+    "lean_el_deg": -77,
+    "deg_from_top_normal": 130
+   },
+   {
+    "hz": 1260,
+    "lean_az_deg": -63,
+    "lean_el_deg": 28,
+    "deg_from_top_normal": 32
+   },
+   {
+    "hz": 1587,
+    "lean_az_deg": 87,
+    "lean_el_deg": 36,
+    "deg_from_top_normal": 79
+   },
+   {
+    "hz": 2000,
+    "lean_az_deg": 5,
+    "lean_el_deg": 58,
+    "deg_from_top_normal": 24
+   },
+   {
+    "hz": 2520,
+    "lean_az_deg": -11,
+    "lean_el_deg": 18,
+    "deg_from_top_normal": 40
+   },
+   {
+    "hz": 3175,
+    "lean_az_deg": -38,
+    "lean_el_deg": 54,
+    "deg_from_top_normal": 2
+   },
+   {
+    "hz": 4000,
+    "lean_az_deg": -42,
+    "lean_el_deg": 67,
+    "deg_from_top_normal": 14
+   },
+   {
+    "hz": 5040,
+    "lean_az_deg": -64,
+    "lean_el_deg": 67,
+    "deg_from_top_normal": 20
+   },
+   {
+    "hz": 6350,
+    "lean_az_deg": -88,
+    "lean_el_deg": 42,
+    "deg_from_top_normal": 36
+   },
+   {
+    "hz": 8000,
+    "lean_az_deg": -79,
+    "lean_el_deg": 23,
+    "deg_from_top_normal": 44
+   }
+  ]
+ },
+ "viola": {
+  "hold_source": "TU Berlin 2017, 0_Documentation_Musical_Instruments.pdf (the player's hold)",
+  "top_normal_room": [
+   0.491,
+   -0.357,
+   0.794
+  ],
+  "scroll_room": [
+   0.588,
+   0.809,
+   0.0
+  ],
+  "deg_from_top_normal_1_4khz_median": 22.0,
+  "bands": [
+   {
+    "hz": 198,
+    "lean_az_deg": -71,
+    "lean_el_deg": 39,
+    "deg_from_top_normal": 28
+   },
+   {
+    "hz": 250,
+    "lean_az_deg": -135,
+    "lean_el_deg": -58,
+    "deg_from_top_normal": 136
+   },
+   {
+    "hz": 315,
+    "lean_az_deg": -148,
+    "lean_el_deg": 23,
+    "deg_from_top_normal": 84
+   },
+   {
+    "hz": 397,
+    "lean_az_deg": -97,
+    "lean_el_deg": 64,
+    "deg_from_top_normal": 33
+   },
+   {
+    "hz": 500,
+    "lean_az_deg": 111,
+    "lean_el_deg": 3,
+    "deg_from_top_normal": 118
+   },
+   {
+    "hz": 630,
+    "lean_az_deg": -26,
+    "lean_el_deg": -5,
+    "deg_from_top_normal": 58
+   },
+   {
+    "hz": 794,
+    "lean_az_deg": -52,
+    "lean_el_deg": -9,
+    "deg_from_top_normal": 63
+   },
+   {
+    "hz": 1000,
+    "lean_az_deg": -60,
+    "lean_el_deg": 27,
+    "deg_from_top_normal": 31
+   },
+   {
+    "hz": 1260,
+    "lean_az_deg": -57,
+    "lean_el_deg": 25,
+    "deg_from_top_normal": 32
+   },
+   {
+    "hz": 1587,
+    "lean_az_deg": -72,
+    "lean_el_deg": 39,
+    "deg_from_top_normal": 28
+   },
+   {
+    "hz": 2000,
+    "lean_az_deg": -75,
+    "lean_el_deg": 61,
+    "deg_from_top_normal": 22
+   },
+   {
+    "hz": 2520,
+    "lean_az_deg": -36,
+    "lean_el_deg": 70,
+    "deg_from_top_normal": 18
+   },
+   {
+    "hz": 3175,
+    "lean_az_deg": -44,
+    "lean_el_deg": 43,
+    "deg_from_top_normal": 11
+   },
+   {
+    "hz": 4000,
+    "lean_az_deg": -45,
+    "lean_el_deg": 34,
+    "deg_from_top_normal": 19
+   },
+   {
+    "hz": 5040,
+    "lean_az_deg": -72,
+    "lean_el_deg": 55,
+    "deg_from_top_normal": 21
+   },
+   {
+    "hz": 6350,
+    "lean_az_deg": -97,
+    "lean_el_deg": -11,
+    "deg_from_top_normal": 82
+   },
+   {
+    "hz": 8000,
+    "lean_az_deg": -81,
+    "lean_el_deg": 31,
+    "deg_from_top_normal": 39
+   }
+  ]
+ },
+ "cello": {
+  "hold_source": "TU Berlin 2017, 0_Documentation_Musical_Instruments.pdf (the player's hold), its normal kept, the scroll made square (``Kind.hold``)",
+  "top_normal_room": [
+   1.0,
+   0.0,
+   -0.025
+  ],
+  "scroll_room": [
+   0.025,
+   0.0,
+   1.0
+  ],
+  "deg_from_top_normal_1_4khz_median": 27.0,
+  "bands": [
+   {
+    "hz": 198,
+    "lean_az_deg": -40,
+    "lean_el_deg": -33,
+    "deg_from_top_normal": 49
+   },
+   {
+    "hz": 250,
+    "lean_az_deg": 101,
+    "lean_el_deg": -71,
+    "deg_from_top_normal": 92
+   },
+   {
+    "hz": 315,
+    "lean_az_deg": -45,
+    "lean_el_deg": -81,
+    "deg_from_top_normal": 82
+   },
+   {
+    "hz": 397,
+    "lean_az_deg": -71,
+    "lean_el_deg": -10,
+    "deg_from_top_normal": 71
+   },
+   {
+    "hz": 500,
+    "lean_az_deg": 107,
+    "lean_el_deg": -52,
+    "deg_from_top_normal": 99
+   },
+   {
+    "hz": 630,
+    "lean_az_deg": -43,
+    "lean_el_deg": -1,
+    "deg_from_top_normal": 43
+   },
+   {
+    "hz": 794,
+    "lean_az_deg": 76,
+    "lean_el_deg": -85,
+    "deg_from_top_normal": 87
+   },
+   {
+    "hz": 1000,
+    "lean_az_deg": -29,
+    "lean_el_deg": -53,
+    "deg_from_top_normal": 56
+   },
+   {
+    "hz": 1260,
+    "lean_az_deg": -23,
+    "lean_el_deg": 7,
+    "deg_from_top_normal": 25
+   },
+   {
+    "hz": 1587,
+    "lean_az_deg": -27,
+    "lean_el_deg": 3,
+    "deg_from_top_normal": 27
+   },
+   {
+    "hz": 2000,
+    "lean_az_deg": -12,
+    "lean_el_deg": -10,
+    "deg_from_top_normal": 15
+   },
+   {
+    "hz": 2520,
+    "lean_az_deg": -4,
+    "lean_el_deg": 4,
+    "deg_from_top_normal": 7
+   },
+   {
+    "hz": 3175,
+    "lean_az_deg": -32,
+    "lean_el_deg": -8,
+    "deg_from_top_normal": 33
+   },
+   {
+    "hz": 4000,
+    "lean_az_deg": 61,
+    "lean_el_deg": 74,
+    "deg_from_top_normal": 83
+   },
+   {
+    "hz": 5040,
+    "lean_az_deg": 6,
+    "lean_el_deg": 30,
+    "deg_from_top_normal": 32
+   },
+   {
+    "hz": 6350,
+    "lean_az_deg": -19,
+    "lean_el_deg": -22,
+    "deg_from_top_normal": 28
+   },
+   {
+    "hz": 8000,
+    "lean_az_deg": -13,
+    "lean_el_deg": 29,
+    "deg_from_top_normal": 33
+   }
+  ]
+ },
+ "bass": {
+  "hold_source": "provisional: model knowledge (TU Berlin's stated hold disagrees with its own data)",
+  "top_normal_room": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "scroll_room": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "deg_from_top_normal_1_4khz_median": 34.0,
+  "bands": [
+   {
+    "hz": 198,
+    "lean_az_deg": 5,
+    "lean_el_deg": -36,
+    "deg_from_top_normal": 36
+   },
+   {
+    "hz": 250,
+    "lean_az_deg": -20,
+    "lean_el_deg": -74,
+    "deg_from_top_normal": 75
+   },
+   {
+    "hz": 315,
+    "lean_az_deg": 32,
+    "lean_el_deg": -33,
+    "deg_from_top_normal": 45
+   },
+   {
+    "hz": 397,
+    "lean_az_deg": -162,
+    "lean_el_deg": -54,
+    "deg_from_top_normal": 124
+   },
+   {
+    "hz": 500,
+    "lean_az_deg": 38,
+    "lean_el_deg": -24,
+    "deg_from_top_normal": 44
+   },
+   {
+    "hz": 630,
+    "lean_az_deg": -79,
+    "lean_el_deg": -86,
+    "deg_from_top_normal": 89
+   },
+   {
+    "hz": 794,
+    "lean_az_deg": 12,
+    "lean_el_deg": -65,
+    "deg_from_top_normal": 65
+   },
+   {
+    "hz": 1000,
+    "lean_az_deg": -5,
+    "lean_el_deg": 19,
+    "deg_from_top_normal": 20
+   },
+   {
+    "hz": 1260,
+    "lean_az_deg": -4,
+    "lean_el_deg": -48,
+    "deg_from_top_normal": 48
+   },
+   {
+    "hz": 1587,
+    "lean_az_deg": 4,
+    "lean_el_deg": -28,
+    "deg_from_top_normal": 28
+   },
+   {
+    "hz": 2000,
+    "lean_az_deg": -6,
+    "lean_el_deg": -26,
+    "deg_from_top_normal": 26
+   },
+   {
+    "hz": 2520,
+    "lean_az_deg": 4,
+    "lean_el_deg": -34,
+    "deg_from_top_normal": 34
+   },
+   {
+    "hz": 3175,
+    "lean_az_deg": -16,
+    "lean_el_deg": -34,
+    "deg_from_top_normal": 37
+   },
+   {
+    "hz": 4000,
+    "lean_az_deg": -37,
+    "lean_el_deg": 3,
+    "deg_from_top_normal": 37
+   },
+   {
+    "hz": 5040,
+    "lean_az_deg": -7,
+    "lean_el_deg": -48,
+    "deg_from_top_normal": 48
+   },
+   {
+    "hz": 6350,
+    "lean_az_deg": -7,
+    "lean_el_deg": -9,
+    "deg_from_top_normal": 11
+   },
+   {
+    "hz": 8000,
+    "lean_az_deg": -7,
+    "lean_el_deg": -9,
+    "deg_from_top_normal": 11
+   }
+  ]
+ }
+}

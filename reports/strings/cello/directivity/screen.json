@@ -1,0 +1,163 @@
+{
+ "instrument": "cello",
+ "law": "design: fitted (scripts/strings/strings_directivity.py fit cello): rho_inf 0.6 and onset 3 the violin's; f_t the violin's 800 Hz x 0.355 / 0.750 m (the body's length, provisional); beta per octave 250 Hz-4 kHz to TU Berlin's played cello (Shabtai et al. 2017, its D in ff and pp, geometric mean; it includes the player: the 250-500 Hz lean is mostly the player's body behind the cello), held from 177 Hz, all-round below; 17 draws; the hold directivity_kinds.Kind.hold (TU Berlin's normal kept, the scroll squared). D short at 2 kHz (1.53 against 2.14)",
+ "f_t_hz": 378.6666666666667,
+ "third_octaves": [
+  {
+   "hz": 198,
+   "tub_d_ff": 1.45,
+   "tub_d_pp": 2.39,
+   "model_d_mean": 1.32,
+   "pattern_r_median": 0.38
+  },
+  {
+   "hz": 250,
+   "tub_d_ff": 0.94,
+   "tub_d_pp": 1.19,
+   "model_d_mean": 1.56,
+   "pattern_r_median": -0.03
+  },
+  {
+   "hz": 315,
+   "tub_d_ff": 1.23,
+   "tub_d_pp": 1.08,
+   "model_d_mean": 1.86,
+   "pattern_r_median": 0.09
+  },
+  {
+   "hz": 397,
+   "tub_d_ff": 1.19,
+   "tub_d_pp": 2.48,
+   "model_d_mean": 1.55,
+   "pattern_r_median": 0.2
+  },
+  {
+   "hz": 500,
+   "tub_d_ff": 0.83,
+   "tub_d_pp": 0.69,
+   "model_d_mean": 1.52,
+   "pattern_r_median": 0.13
+  },
+  {
+   "hz": 630,
+   "tub_d_ff": 1.57,
+   "tub_d_pp": 2.07,
+   "model_d_mean": 1.39,
+   "pattern_r_median": 0.14
+  },
+  {
+   "hz": 794,
+   "tub_d_ff": 0.95,
+   "tub_d_pp": 1.16,
+   "model_d_mean": 1.36,
+   "pattern_r_median": 0.02
+  },
+  {
+   "hz": 1000,
+   "tub_d_ff": 1.21,
+   "tub_d_pp": 1.19,
+   "model_d_mean": 1.09,
+   "pattern_r_median": 0.04
+  },
+  {
+   "hz": 1260,
+   "tub_d_ff": 2.4,
+   "tub_d_pp": 1.59,
+   "model_d_mean": 1.2,
+   "pattern_r_median": 0.35
+  },
+  {
+   "hz": 1587,
+   "tub_d_ff": 2.39,
+   "tub_d_pp": 2.31,
+   "model_d_mean": 1.5,
+   "pattern_r_median": 0.49
+  },
+  {
+   "hz": 2000,
+   "tub_d_ff": 1.95,
+   "tub_d_pp": 1.99,
+   "model_d_mean": 1.6,
+   "pattern_r_median": 0.29
+  },
+  {
+   "hz": 2520,
+   "tub_d_ff": 2.17,
+   "tub_d_pp": 1.67,
+   "model_d_mean": 1.76,
+   "pattern_r_median": 0.41
+  },
+  {
+   "hz": 3175,
+   "tub_d_ff": 1.92,
+   "tub_d_pp": 1.63,
+   "model_d_mean": 1.55,
+   "pattern_r_median": 0.18
+  },
+  {
+   "hz": 4000,
+   "tub_d_ff": 0.99,
+   "tub_d_pp": 1.16,
+   "model_d_mean": 1.63,
+   "pattern_r_median": 0.13
+  },
+  {
+   "hz": 5040,
+   "tub_d_ff": 1.29,
+   "tub_d_pp": 1.66,
+   "model_d_mean": 1.41,
+   "pattern_r_median": 0.12
+  }
+ ],
+ "partials_neck_over_top": {
+  "tub_ff": {
+   "300-600": {
+    "n": 76,
+    "spread_db": 19.4,
+    "median_db": -1.5
+   },
+   "600-1000": {
+    "n": 89,
+    "spread_db": 21.7,
+    "median_db": 1.5
+   },
+   "1000-2000": {
+    "n": 115,
+    "spread_db": 26.5,
+    "median_db": -2.0
+   },
+   "2000-4000": {
+    "n": 103,
+    "spread_db": 28.7,
+    "median_db": 1.0
+   },
+   "4000-4950": {
+    "n": 27,
+    "spread_db": 22.5,
+    "median_db": 2.6
+   }
+  },
+  "model_units_median": {
+   "300-600": {
+    "spread_db": 4.7,
+    "median_db": -3.3
+   },
+   "600-1000": {
+    "spread_db": 7.2,
+    "median_db": -1.8
+   },
+   "1000-2000": {
+    "spread_db": 12.2,
+    "median_db": -2.7
+   },
+   "2000-4000": {
+    "spread_db": 13.9,
+    "median_db": -5.7
+   },
+   "4000-4950": {
+    "spread_db": 13.7,
+    "median_db": -4.6
+   }
+  }
+ }
+}

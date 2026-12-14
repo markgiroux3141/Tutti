@@ -1,7 +1,10 @@
 # The violin heard from every side: a direction per mode
 
-**Status (2026-12-14): DM0-DM2 built; the user: "directional pair sounds good"; next DM3, DM4,
-then the other strings and the Rust port (docs/strings/DIRECTIVITY_HANDOFF.md).** In the worktree
+**Status (2026-12-14): DM0-DM4 built, DM6's other strings, the Rust port; the user: "directional
+pair sounds good" (DM2); DM4's section and the three instruments' sets heard 2026-12-14: "pretty
+good, I think even subtle difference will be useful to give the instruments a unique sound when put
+in a room". The user's call: nothing becomes a default until the room engine arrives; second order
+waits for the room too (judged on a section in a room) (docs/strings/DIRECTIVITY_HANDOFF.md).** In the worktree
 `Tutti-directivity` (branch `directivity`; its `cache` is a junction to main's: unlink it with
 `cmd /c rmdir` before removing the worktree). The record: reports/strings/violin/directivity/README.md.
 - DM0: Weinreich's Fig. 4 digitized from the scan (`scripts/strings/digitize_weinreich_1997.py`),
@@ -18,6 +21,24 @@ then the other strings and the Rust port (docs/strings/DIRECTIVITY_HANDOFF.md).*
   modes are sparser); first order only.
 - DM2: reports/strings/violin/directivity/listen/ (7 directions, a walk round the player, a spaced
   pair against the all-round violin). Heard 2026-12-14: the directional pair "sounds good".
+- DM3: the take writer (`violin_meditation.py`, so the repertoire and ensemble scripts) saves each
+  render's `bridge_n` with its mute and splice weight. `directivity.load_take` / `take_channels`
+  replay them, checked toward u0 against `radiated`. `scripts/strings/violin_directivity_take.py`
+  (`toward`, `walk`, `pair`) hears any take from any side. Vertical-drive takes are refused.
+- DM4: `scripts/strings/violin_directivity_section.py`: the Air's violin I bars 1-6, four players,
+  units 53 / 1 / 2 / 3, seated in two desks, each facing its own way (8 deg sd), at a spaced pair,
+  directional against all-round. Directional is 0-1.7 dB under all-round to 4 kHz and 5 dB under
+  at 8 kHz; the pair's coherence hardly changes. Heard 2026-12-14 with DM6's sets: "pretty good".
+- DM6, the other strings: `tutti/strings/directivity_kinds.py` (each body, hold and length),
+  `scripts/strings/strings_directivity.py`, `config/strings/{viola,cello,bass}/directivity.json`.
+  Beta is fitted per octave to TU Berlin's played D; f_t is scaled by the body's length. The
+  record and the listening sets are in reports/strings/directivity/README.md.
+- The Rust port (the open call "where the channels are made", answered by the user's order):
+  four output rows in the body's step (crates/tutti-strings `modal::BodySpec::leans`,
+  `body::Channels`), the channels in the engine's outputs beside the sound, behind the take's
+  `directions` switch (off: every take as before). The frozen specs hold the default unit's
+  leans. Rust agrees with `directivity.channels` to 3e-14 to 9e-10 of each channel's peak and
+  steps vertical-drive takes too; a take with the channels costs 9-22 % more.
 
 This plan came from the user's test: four violins
 rendered with their own random variation, then placed in a room simulator, sounded like four

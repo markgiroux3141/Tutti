@@ -1,0 +1,44 @@
+{
+ "files": {
+  "I_p0_dm4_top": {
+   "lufs_before": -31.731436704761713,
+   "peak_lowered": false
+  },
+  "I_p0_dm4_az+30_el+0": {
+   "lufs_before": -31.48353827394364,
+   "peak_lowered": false,
+   "level_re_top_db": -0.3014856044943456,
+   "how": {
+    "violin_frame": [
+     0.3231,
+     0.9135,
+     0.247
+    ]
+   }
+  },
+  "I_p0_dm4_walk+0to+360_el+0": {
+   "lufs_before": -33.129349446750574,
+   "peak_lowered": false,
+   "level_re_top_db": -1.0556258710727502,
+   "how": {
+    "start_az": 0.0,
+    "end_az": 360.0,
+    "el": 0.0
+   }
+  },
+  "I_p0_dm4_pair2m_1.2m": {
+   "lufs_before": -27.600031161954256,
+   "peak_lowered": false,
+   "lr_correlation": 0.9829597957259135,
+   "how": {
+    "distance_m": 2.0,
+    "spacing_m": 1.2
+   }
+  }
+ },
+ "take": "reports\\strings\\section\\air_violin1\\takes\\I_p0_dm4",
+ "body": "Stoppani",
+ "unit": 53,
+ "lean_unit": 53,
+ "law": "design: fitted (scripts/strings/violin_directivity.py fit, 2026-12-14): rho_inf, f_t and the onset on a grid against Weinreich 1997 Fig. 4's neck / top spreads per band (median of his 4 violins, 0.3-5 kHz) and Bissinger 2008 Fig. 7's average D (0.4-4 kHz), beta per band fitted to that D on units 53 and 1-32 and smoothed over three bands from 875 Hz; the leans' form is the plan's (the random lean's top part drawn given the area)"
+}

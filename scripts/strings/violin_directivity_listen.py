@@ -93,8 +93,9 @@ def take(rerender: bool) -> dict:
     return {"bridge_n": out["bridge_n"], "radiated": out["radiated"]}
 
 
-def finish(name: str, x48: np.ndarray, summary: dict) -> None:
-    """One file at -20 LUFS (mono or (n, 2)); records its level before matching."""
+def finish(name: str, x48: np.ndarray, summary: dict, out: Path | None = None) -> None:
+    """One file at -20 LUFS (mono or (n, 2)) in ``out`` (None: ``OUT``); records its level
+    before matching."""
     import soundfile as sf
     from scipy import signal
 
@@ -113,8 +114,9 @@ def finish(name: str, x48: np.ndarray, summary: dict) -> None:
     peak = float(np.max(np.abs(y)))
     if peak > 0.99:
         y *= 0.99 / peak
-    OUT.mkdir(parents=True, exist_ok=True)
-    sf.write(OUT / f"{name}.wav", y.astype(np.float32), common.FS, subtype="FLOAT")
+    out = OUT if out is None else out
+    out.mkdir(parents=True, exist_ok=True)
+    sf.write(out / f"{name}.wav", y.astype(np.float32), common.FS, subtype="FLOAT")
     summary[name] = {"lufs_before": float(lufs), "peak_lowered": peak > 0.99}
 
 

@@ -170,6 +170,9 @@ pub struct Take {
     /// (sample, string, factor): the state-scaling study
     pub scales: Vec<(usize, usize, f64)>,
     pub probes: Vec<usize>,
+    /// the sound's four channels W, X, Y, Z beside it (the body's leans; docs/strings/
+    /// VIOLIN_DIRECTIVITY_PLAN.md): false, the sound toward u0 only, as before
+    pub directions: bool,
 }
 
 impl InstrumentSpec {
@@ -352,6 +355,13 @@ pub fn prebuilt(body: Body, bs: &BodySpec) -> Result<Body, String> {
             },
         ));
     }
+    let want = if bs.leans.is_empty() { 0 } else { 4 };
+    if body.channels() != want {
+        return Err(format!(
+            "the prebuilt body step has {} channels, the take {want}",
+            body.channels()
+        ));
+    }
     Ok(body)
 }
 
@@ -423,10 +433,19 @@ pub fn build_with(
     } else {
         None
     };
-    // the body, its vertical answer where the articulation drives it, the take's mute
+    // the body, its vertical answer where the articulation drives it, the take's mute, its
+    // channels where the take asks for them
     let mut bs: BodySpec = s.body.clone();
     if !body_vertical {
         bs.vertical = None;
+    }
+    if !t.directions {
+        bs.leans.clear();
+    } else if bs.leans.is_empty() {
+        return Err(format!(
+            "{}: the take asks for directions, the body has no leans",
+            s.name
+        ));
     }
     bs.mute = (t.mute_kg > 0.0).then_some(Mute {
         mass_kg: t.mute_kg,
@@ -605,6 +624,7 @@ mod tests {
                 q: 6.0,
             }),
             distance_m: 1.0,
+            leans: Vec::new(),
         }
     }
 

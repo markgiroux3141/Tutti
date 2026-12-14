@@ -101,6 +101,62 @@ D5 2.9-3.4 dB, A5 5.7-7.5 dB, depending on direction.
 an effect? And the pair: does the directional one sound less like a loudspeaker than the
 all-round one?
 
+## DM3: every take keeps its directions
+
+`violin_meditation.play` (the take writer of the repertoire scripts and `violin_ensemble.py take`)
+saves beside `radiated` the bridge forces the take is made of, in `<take>_signals.npz`
+(`directivity.take_arrays`): the take's base, and each render spliced over it (a mute put on in a
+rest, col legno tratto's passages) with its splice weight and the mute on the body; and the body it
+played on (the measured violin, the unit). `radiated` is unchanged: no existing render moves.
+`directivity.load_take` / `take_channels` remake the four channels per layer, splice them as the
+sound was spliced, and check the reference direction against the saved sound (the Air's take
+below: 8.3e-8 of its peak, the float32 storage). `scripts/strings/violin_directivity_take.py`
+renders any take `toward` a direction (the room's, the player's hold), on a `walk` round the player,
+or into the spaced `pair`, each at -20 LUFS beside the take's own sound (`<take>_top`), in the
+take's folder's `directions/`. A test (`test_a_saved_take_replays_its_layers`) splices an open and a
+muted layer and refuses a wrong body.
+
+Not yet: struck and snapped notes (the body's vertical drive isn't saved: refused), the other
+instruments' takes (saved, `unit` -1: DM6), takes written elsewhere (the composer app's takes are
+Rust's: the Rust port's four output rows), and takes rendered before this (render them again).
+`violin_ensemble.py take` has `--unit` (the player's own violin), `--bars` and `--tag` for this.
+
+## DM4: four violins, each its own (`section/`)
+
+`scripts/strings/violin_directivity_section.py`: the Air's violin I, its first phrase (bars 1-6,
+~37 s), four players on the section's shared clock (`violin_ensemble.py`, seeds 1000-1003), each
+on their own violin: units 53 (the Stoppani's own draw) and 1, 2, 3 (the radiation fit's own
+units), each with its unit's leans. Free field, no room. Two desks 1.1 m apart, partners 0.8 m
+apart (provisional), each player holding the violin as TU Berlin's violinist, turned by their own
+yaw and roll (sd 8 deg, provisional; drawn: yaw -6.9 to -0.3 deg, roll 0.7 to 2.8 deg and player
+1's 10.5), a spaced pair of omnis 3 m in front of the first desk, 1.2 m apart; each path its delay and
+1 / r. The takes: 93-96 % of notes in Helmholtz motion, 82-93 % settled within 90 ms.
+
+| file | what |
+| --- | --- |
+| `01_section_directional` | the four, each heard from its own side at each microphone |
+| `02_section_allround` | the same four takes, every direction its reference sound, the same paths |
+
+Both at -20 LUFS. Before matching the directional mix is 0.4 LU quieter. Its spectrum against the
+all-round one (left / right): 250 Hz 0.0 / -0.1 dB, 500 Hz -0.4 / -0.2, 1 kHz -1.3 / -1.1, 2 kHz
+-0.9 / -0.6, 4 kHz -1.7 / -1.0, 8 kHz -5.5 / -4.7: the front of a violin is darker than its top, as
+in DM2. **The spread between the microphones hardly changes**: the L/R coherence per octave
+0.68 / 0.29 / 0.76 / 0.53 / 0.31 / 0.41 (250 Hz-8 kHz) directional against 0.69 / 0.33 / 0.69 /
+0.56 / 0.31 / 0.48 all-round: four players at different distances already make a spaced pair's
+channels unlike. What the directions add here is each violin's own level and colour toward the
+pair (re its own reference sound: +0.5 dB for player 0 to -3.2 dB for player 2, `summary.json`
+`players`). The four
+violins differ before any direction too (each unit's reference sound re unit 53, octave bands:
+up to +3.6 dB at 500 Hz-2 kHz, -3.7 dB at 250 Hz, -4.5 dB at 8 kHz).
+
+**The question for the ear:** does the directional section sound less like four loudspeakers than
+the all-round one, and is the darker front right? If the difference is too subtle to prefer, the
+room (DM5) is where the directions should matter most: its reflections leave each violin in other
+directions.
+
+Reproduce: `... violin_directivity_section.py render --jobs 2` (four takes, ~3 min each on one
+core), then `... mix` (~1 min).
+
 Reproduce: `PYTHONPATH=. uv run python scripts/strings/violin_directivity.py fit`, `... save
 "<note>"`, `... screen`, then `OPENBLAS_NUM_THREADS=1 PYTHONPATH=. uv run python
 scripts/strings/violin_directivity_listen.py` (the take's bridge force is cached in

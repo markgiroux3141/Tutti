@@ -143,14 +143,17 @@ LAW = Law(
 )
 
 
-def law() -> Law:
-    """The fitted law (``config/strings/violin/directivity.json``, DM1's fit:
-    scripts/strings/violin_directivity.py), else the provisional ``LAW``."""
+def law(instrument: str = "violin") -> Law:
+    """The fitted law (``config/strings/<instrument>/directivity.json``: the violin's DM1 fit,
+    scripts/strings/violin_directivity.py; the others' scripts/strings/strings_directivity.py),
+    else the violin's provisional ``LAW`` (the violin only)."""
     import json
     from pathlib import Path
 
-    p = Path(__file__).resolve().parents[3] / "config" / "strings" / "violin" / "directivity.json"
+    p = Path(__file__).resolve().parents[3] / "config" / "strings" / instrument / "directivity.json"
     if not p.exists():
+        if instrument != "violin":
+            raise FileNotFoundError(f"{p}: no directivity fitted for the {instrument}")
         return LAW
     d = json.loads(p.read_text(encoding="utf-8"))
     return Law(
@@ -182,13 +185,18 @@ def local_rms_area(modes: list[bd.Mode], window_oct: float) -> np.ndarray:
 
 
 def leans(
-    modes: list[bd.Mode], unit: int, law: Law = LAW, u0: np.ndarray = U0
+    modes: list[bd.Mode],
+    unit: int,
+    law: Law = LAW,
+    u0: np.ndarray = U0,
+    stream: str = "violin leans",
 ) -> tuple[np.ndarray, np.ndarray]:
     """(the leans b, (modes, 3) in m^2; the all-round parts a, (modes,)) for one violin's draw.
-    Toward ``u0`` each mode's area is its own: a_i + b_i . u0 = A_i."""
+    Toward ``u0`` each mode's area is its own: a_i + b_i . u0 = A_i. ``stream``: the draws' name
+    (another instrument's own: ``directivity_kinds``)."""
     f = np.array([m.f_hz for m in modes])
     area = np.array([m.area_m2 for m in modes])
-    g = rng(unit, "violin leans")
+    g = rng(unit, stream)
     e = g.standard_normal((len(modes), 3))  # along u0, then the two square to it
     rho = law.rho(f)
     sigma = rho * local_rms_area(modes, law.window_oct)
@@ -225,10 +233,23 @@ def areas_toward(modes: list[bd.Mode], b: np.ndarray, u: np.ndarray, u0: np.ndar
     return area + b @ (np.asarray(u, dtype=float) - u0)
 
 
-def mode_responses(modes: list[bd.Mode], f_hz: np.ndarray, distance_m: float = 1.0) -> np.ndarray:
+def mode_responses(
+    modes: list[bd.Mode], f_hz: np.ndarray, distance_m: float = 1.0, build=None
+) -> np.ndarray:
     """Each mode's pressure per unit area per unit bridge force, (F, modes), Pa / N / m^2:
     rho / (4 pi r) x_i'' / F, x_i'' / F = s^2 / (m_i (s^2 + s w_i / Q_i + w_i^2)) (the modes are
-    driven directly at the bridge: ``body.direct_state_space``)."""
+    driven directly at the bridge: ``body.direct_state_space``). ``build``: the body from its
+    modes otherwise (the cello's and the bass's ``body.state_space``, the bridge's own states
+    between), x_i'' from its state space: row 2 i + 1 of A over (s - A)^-1 b, plus b's."""
+    if build is not None:
+        n = len(modes)
+        body = build([bd.Mode(m.name, m.f_hz, m.q, m.mass_kg, 0.0) for m in modes])
+        lam, vec = np.linalg.eig(body.a)
+        w = np.linalg.solve(vec, body.b.astype(complex))
+        rows = body.a[1 : 2 * n : 2] @ vec  # (modes, poles)
+        s = 2j * math.pi * np.asarray(f_hz, dtype=float)[:, None]
+        acc = (w[None, :] / (s - lam[None, :])) @ rows.T + body.b[1 : 2 * n : 2][None, :]
+        return bd.RHO_AIR / (4 * math.pi * distance_m) * acc
     s = 2j * math.pi * np.asarray(f_hz, dtype=float)[:, None]
     w = 2 * math.pi * np.array([m.f_hz for m in modes])[None, :]
     q = np.array([m.q for m in modes])[None, :]
@@ -237,11 +258,16 @@ def mode_responses(modes: list[bd.Mode], f_hz: np.ndarray, distance_m: float = 1
 
 
 def radiativity(
-    modes: list[bd.Mode], b: np.ndarray, f_hz: np.ndarray, u: np.ndarray, u0: np.ndarray = U0
+    modes: list[bd.Mode],
+    b: np.ndarray,
+    f_hz: np.ndarray,
+    u: np.ndarray,
+    u0: np.ndarray = U0,
+    build=None,
 ) -> np.ndarray:
     """The pressure 1 m away toward ``u`` (violin frame) per unit bridge force, complex Pa / N.
-    ``u`` (3,) or (D, 3) -> (F,) or (F, D)."""
-    h = mode_responses(modes, f_hz)
+    ``u`` (3,) or (D, 3) -> (F,) or (F, D). ``build``: as ``mode_responses``'."""
+    h = mode_responses(modes, f_hz, build=build)
     u = np.asarray(u, dtype=float)
     if u.ndim == 1:
         return h @ areas_toward(modes, b, u, u0)
@@ -251,24 +277,30 @@ def radiativity(
 
 
 def channels(
-    modes: list[bd.Mode], b: np.ndarray, bridge_n: np.ndarray, mute: tuple | None = None
+    modes: list[bd.Mode],
+    b: np.ndarray,
+    bridge_n: np.ndarray,
+    mute: tuple | None = None,
+    build=None,
 ) -> np.ndarray:
     """W, X, Y, Z at the engine's rate from a take's bridge force: (4, samples), Pa at 1 m.
 
     The engine's own body step (``engine._discretize``: the exact zero-order hold of the modes,
     q+ = lam q + beta F, p = Re(cp . q) + dp F) on four sets of areas: the body's poles are the
     same for all four, only the output rows differ. ``mute``: (mass kg, f Hz, Q) as
-    ``body.with_mute`` (linear in the output row). Toward u0 it reproduces the take's
-    ``radiated`` to the engines' round-off."""
+    ``body.with_mute`` (linear in the output row). ``build``: the body from its modes (None
+    ``body.direct_state_space``; the areas only in its output row). Toward u0 it reproduces the
+    take's ``radiated`` to the engines' round-off."""
     from scipy import signal
 
+    build = bd.direct_state_space if build is None else build
     rows = channel_areas(modes, b)
     bodies = []
     for r in rows:
         ms = [
             bd.Mode(m.name, m.f_hz, m.q, m.mass_kg, float(a)) for m, a in zip(modes, r, strict=True)
         ]
-        body = bd.direct_state_space(ms)
+        body = build(ms)
         if mute is not None:
             body = bd.with_mute(body, *mute)
         bodies.append(body)
@@ -283,6 +315,119 @@ def channels(
         q = signal.lfilter([beta[j]], [1.0, -lam[j]], f)
         out += np.real(cps[:, j : j + 1] * q[None, :])
     return out
+
+
+# ---- a saved take heard from any side (DM3) ---------------------------------------------------
+# ``violin_meditation.play`` saves beside a take's ``radiated`` the bridge forces it is made of
+# (``<name>_signals.npz``: ``bridge_n_0`` the take's base, each later layer, a muted or tratto
+# render, spliced over the sound so far by ``weight_<i>``; ``layer_mute_kg`` the mute on the body
+# per layer) and the body it played on (``body``, ``unit``).
+
+TAKE_CHECK = 1e-4  # the reference direction against the saved ``radiated``, of its peak (float32)
+
+
+@dataclass(frozen=True)
+class Take:
+    radiated: np.ndarray
+    layers: tuple  # (bridge force N, the mute's mass kg, the splice's weight or None)
+    instrument: str
+    body: str
+    unit: int
+    fs: float
+    vertical_drive: bool
+
+
+def take_arrays(
+    layers, instrument: str, body: str, unit: int, fs: float, vertical_drive: bool
+) -> dict:
+    """The arrays a take saves for its directions (``np.savez`` keywords): ``layers`` as
+    ``Take.layers``."""
+    out = {}
+    for i, (f, _m, w) in enumerate(layers):
+        out[f"bridge_n_{i}"] = np.asarray(f).astype(np.float32)
+        if w is not None:
+            out[f"weight_{i}"] = np.asarray(w).astype(np.float32)
+    out["layer_mute_kg"] = np.array([m for _f, m, _w in layers], dtype=float)
+    out["instrument"] = np.array(instrument)
+    out["body"] = np.array(body)
+    out["unit"] = np.array(int(unit))
+    out["fs"] = np.array(float(fs))
+    out["vertical_drive"] = np.array(bool(vertical_drive))
+    return out
+
+
+def load_take(path) -> Take:
+    """A take's ``_signals.npz`` (its path, or the take's stem: ``.../name``)."""
+    from pathlib import Path
+
+    p = Path(path)
+    if not p.name.endswith("_signals.npz"):
+        p = p.with_name(p.name + "_signals.npz")
+    d = np.load(p)
+    if "bridge_n_0" not in d:
+        raise ValueError(f"{p.name}: no bridge force (a take saved before DM3: render it again)")
+    mute = d["layer_mute_kg"]
+    layers = tuple(
+        (
+            d[f"bridge_n_{i}"].astype(float),
+            float(mute[i]),
+            d[f"weight_{i}"].astype(float) if f"weight_{i}" in d else None,
+        )
+        for i in range(mute.size)
+    )
+    return Take(
+        d["radiated"].astype(float),
+        layers,
+        str(d["instrument"]),
+        str(d["body"]),
+        int(d["unit"]),
+        float(d["fs"]),
+        bool(d["vertical_drive"]),
+    )
+
+
+def take_modes(tk: Take) -> list[bd.Mode]:
+    """The body modes the take played on (the instrument's ``body``'s, with their areas)."""
+    from tutti.strings import directivity_kinds as dk
+
+    if tk.unit < 0:
+        raise ValueError(f"{tk.instrument}: the take didn't record its body's draw")
+    return dk.kind(tk.instrument).modes(tk.unit, tk.body or None)
+
+
+def take_channels(
+    tk: Take, lean_unit: int | None = None, lw: Law | None = None, check: bool = True
+) -> np.ndarray:
+    """W, X, Y, Z of a saved take (``channels`` per layer, spliced as the take's sound was): its
+    body's modes, the leans of ``lean_unit`` (None: the body's own unit, the same instrument)
+    under ``lw`` (None: the instrument's fitted ``law``). ``check``: toward u0 it must give the
+    saved ``radiated`` (a take with struck or snapped notes drives the body vertically too, which
+    isn't saved)."""
+    from tutti.strings import directivity_kinds as dk
+
+    if tk.vertical_drive:
+        raise ValueError("struck or snapped notes: the body's vertical drive isn't saved (DM6)")
+    k = dk.kind(tk.instrument)
+    modes = take_modes(tk)
+    lw = law(tk.instrument) if lw is None else lw
+    b, _ = leans(modes, tk.unit if lean_unit is None else lean_unit, lw, stream=k.stream)
+    build = k.build(tk.unit)
+    sos = k.output_sos()  # each render's own output stage, before the splice (as the take's)
+    ch = None
+    for f, mute_kg, w in tk.layers:
+        mute = (mute_kg, *k.mute()) if mute_kg > 0 else None
+        c = channels(modes, b, f, mute, build)
+        if sos is not None:
+            from scipy import signal
+
+            c = signal.sosfilt(sos, c, axis=1)
+        ch = c if w is None else (1.0 - w) * ch + w * c
+    if check:
+        peak = float(np.max(np.abs(tk.radiated)))
+        err = float(np.max(np.abs(ch[0] + U0 @ ch[1:] - tk.radiated))) / max(peak, 1e-30)
+        if err > TAKE_CHECK:
+            raise ValueError(f"toward u0 the take's channels miss its radiated by {err:.1e}")
+    return ch
 
 
 def toward(ch: np.ndarray, u: np.ndarray) -> np.ndarray:

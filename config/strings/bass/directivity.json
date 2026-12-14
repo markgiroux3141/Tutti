@@ -1,0 +1,23 @@
+{
+ "rho_inf": 0.6,
+ "f_t_hz": 255.85585585585582,
+ "onset": 3.0,
+ "beta_hz": [
+  176.77669529663686,
+  250.0,
+  500.0,
+  1000.0,
+  2000.0,
+  4000.0
+ ],
+ "beta": [
+  1.0,
+  1.0,
+  -0.3561713040964908,
+  0.8627309949029729,
+  1.0,
+  1.0
+ ],
+ "window_oct": 0.3333333333333333,
+ "source": "design: fitted (scripts/strings/strings_directivity.py fit bass): rho_inf 0.6 and onset 3 the violin's; f_t the violin's 800 Hz x 0.355 / 1.11 m (B04 / Pantelic's 1.10 m); beta per octave 250 Hz-4 kHz to TU Berlin's played bass (Shabtai et al. 2017, its D in ff and pp, geometric mean; it includes the player), held from 177 Hz, all-round below; 17 draws; the hold provisional (top to the front, scroll up: TU Berlin's stated hold disagrees with its own data). D short at 250 Hz (1.14 against 4.33, past any first-order pattern) and 2-4 kHz (1.52-1.59 against 2.14-2.85)"
+}

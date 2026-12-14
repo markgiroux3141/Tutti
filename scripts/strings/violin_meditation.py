@@ -449,6 +449,10 @@ def _motion(dv, vb, m, a, sch, ctl, fs, vl, dv_all) -> str:
 # is reported (no player can place a mute in it; provisional: model knowledge, ~1 s at least).
 MUTE_XFADE_S = 0.03
 MUTE_REST_S = 1.0
+# The violin's body draw for a take (``violin.simulate(unit=)``): None the violin's own (its draw
+# nearest its recordings, ``body_fit.radiation_unit``); a section's players set their own
+# (docs/strings/VIOLIN_DIRECTIVITY_PLAN.md DM4). The violin only.
+UNIT: int | None = None
 # Col legno tratto's passages (``score``'s ``clt``) the same way: the take rendered with the
 # wood's friction too (``violin.simulate(tratto=True)``) and spliced at the rests' middles; the
 # bow turned to its stick in a rest of TRATTO_REST_S at least (provisional: a turn of the hand).
@@ -489,7 +493,12 @@ def _splice_muted(
                 )
                 if gap < rest_s:
                     print(f"the {what} changes at {edge:.2f} s in a {gap:.2f} s rest", flush=True)
-    return {**out, "radiated": (1.0 - w) * x + w * xm, f"{what}_spans_s": spans}
+    return {
+        **out,
+        "radiated": (1.0 - w) * x + w * xm,
+        f"{what}_spans_s": spans,
+        f"{what}_weight": w,  # the splice, for the take's directions (``_signals.npz``)
+    }
 
 
 def play(
@@ -506,7 +515,8 @@ def play(
     """A take of ``pc`` (a ``score.Piece``), bars ``bars``, with its analysis: ->
     ``out_dir/name{,_plate}.wav``, ``.png``, ``.json`` (each note's motion, the transients' shares,
     the bow-change dips, the sections' levels) and ``name_signals.npz`` (the radiated pressure at
-    the engine's rate, the bow's speed). The score's tremolo and trills go to the player
+    the engine's rate, the bow's speed, the bridge force for the take's directions). The score's
+    tremolo and trills go to the player
     (``player.perform(tremolo=, trills=)``); ``mute_kg``: con sordino (``violin.simulate``).
     ``instrument`` "cello": the cellist (``cello.perform_plan``, ``cello.simulate``, its strings and
     its classifier ``cello.classify_motion``) with the cellists' vibrato rules
@@ -578,7 +588,7 @@ def play(
             return player.perform(ev, d, (vn.LENGTH_M,) * 4, **kw)
 
         def _simulate(c, mk=mute_kg, tratto=False):
-            return vn.simulate(c, mute_kg=mk, tratto=tratto)
+            return vn.simulate(c, unit=UNIT, mute_kg=mk, tratto=tratto)
 
         mute_fitted = vn.MUTE_KG
 
@@ -730,20 +740,28 @@ def play(
     slide_rows = fg.slide_table(sch, ornaments.get("slides", []), plan.slides)
     fs = en.FS_SIM
     muted = score.muted_spans(notes) if not mute_kg else []
+    # the bridge forces the radiated sound is made of, for its directions (``_signals.npz``):
+    # (force, the mute's mass on the body, the splice's weight or None for the take's base)
+    layers = []
     if muted and muted == [(0.0, math.inf)]:  # con sordino throughout
         out = _simulate(ctl, mute_fitted)
+        layers.append((out["bridge_n"], mute_fitted, None))
         muted = []
     else:
         out = _simulate(ctl)
+        layers.append((out["bridge_n"], mute_kg, None))
     if muted:
-        out = _splice_muted(out, _simulate(ctl, mute_fitted), muted, notes, fs)
+        alt = _simulate(ctl, mute_fitted)
+        out = _splice_muted(out, alt, muted, notes, fs)
+        layers.append((alt["bridge_n"], mute_fitted, out["mute_weight"]))
     drawn = score.muted_spans(notes, "clt")  # col legno tratto's passages
     if drawn == [(0.0, math.inf)]:
         out = _simulate(ctl, tratto=True)
+        layers = [(out["bridge_n"], mute_kg, None)]
     elif drawn:
-        out = _splice_muted(
-            out, _simulate(ctl, tratto=True), drawn, notes, fs, "tratto", TRATTO_REST_S
-        )
+        alt = _simulate(ctl, tratto=True)
+        out = _splice_muted(out, alt, drawn, notes, fs, "tratto", TRATTO_REST_S)
+        layers.append((alt["bridge_n"], mute_kg, out["tratto_weight"]))
     motions = []
     placed = {round(t, 6): ps for t, ps in plan.chords}
     for (a, b, m, bar, beat, st, _f), (_t, _midi, p, _l) in zip(notes, plan.notes, strict=False):
@@ -880,10 +898,32 @@ def play(
         encoding="utf-8",
         newline="\n",
     )
+    # the bridge force beside the sound (docs/strings/VIOLIN_DIRECTIVITY_PLAN.md DM3): the take
+    # heard from any side afterwards (``tutti.strings.violin.directivity.take_channels``);
+    # ``radiated`` stays the reference direction. Layer 0 is the take's base, each later one
+    # spliced over the sound so far by its weight. A struck or snapped note drives the body
+    # vertically too (not saved: ``vertical_drive``).
+    from tutti.strings import directivity_kinds as dk
+
+    if instrument == "violin" and UNIT is not None:
+        unit = UNIT
+    else:
+        unit = dk.kind(instrument).default_unit()  # each instrument's own draw
+    from tutti.strings.violin import directivity
+
+    snapped = ctl.pluck_angle is not None and bool(np.any(ctl.pluck_angle != 0.0))
     np.savez_compressed(
         out_dir / f"{name}_signals.npz",
         radiated=out["radiated"].astype(np.float32),
         bow_v=ctl.bow_v_m_s.astype(np.float32),
+        **directivity.take_arrays(
+            layers,
+            instrument,
+            (vn.BODY_VIOLIN or "") if instrument == "violin" else "",
+            unit,
+            fs,
+            bool(ctl.strikes) or snapped,
+        ),
     )
     print(name, "Helmholtz", round(summary["helmholtz_share"], 2), "of", len(timed), "notes")
     if summary["bow_change_dip_db"]:
