@@ -1,0 +1,41 @@
+{
+ "rho_inf": 0.6,
+ "f_t_hz": 800.0,
+ "onset": 3.0,
+ "beta_hz": [
+  400.0,
+  625.0,
+  875.0,
+  1125.0,
+  1375.0,
+  1625.0,
+  1875.0,
+  2125.0,
+  2375.0,
+  2625.0,
+  2875.0,
+  3125.0,
+  3375.0,
+  3625.0,
+  3875.0
+ ],
+ "beta": [
+  0.0,
+  0.10006369007780308,
+  0.7857088170402281,
+  0.691834252946294,
+  0.5030399670166333,
+  0.5749440877612285,
+  0.48899709477257636,
+  0.6777913807022369,
+  0.8201784429174136,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  0.8371352943160204,
+  0.6742705886320409
+ ],
+ "window_oct": 0.3333333333333333,
+ "source": "design: fitted (scripts/strings/violin_directivity.py fit, 2026-12-14): rho_inf, f_t and the onset on a grid against Weinreich 1997 Fig. 4's neck / top spreads per band (median of his 4 violins, 0.3-5 kHz) and Bissinger 2008 Fig. 7's average D (0.4-4 kHz), beta per band fitted to that D on units 53 and 1-32 and smoothed over three bands from 875 Hz; the leans' form is the plan's (the random lean's top part drawn given the area)"
+}

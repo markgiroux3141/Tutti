@@ -314,8 +314,9 @@ fn deep_flow2d_run<'py>(
 /// ones (noise, rosin, contact, the plucks', their angles) empty when off; the struck sticks'
 /// events are in the model. Returns (radiated, bridge, slip, bow, probe, temperature, hair,
 /// stick, pluck, releases, normal, (strike, strike_bow, board, ...)), the 2-D ones row-major, the
-/// absent ones empty; the last tuple also holds (tension, finger): the stretch's rise per string
-/// and the pads' forces (n x fingers x 3). `finger_force`, `finger_v`: the pads' controls
+/// absent ones empty; the last tuple also holds (tension, finger, channels): the stretch's rise
+/// per string, the pads' forces (n x fingers x 3) and the sound's channels W X Y Z (4 x n, a take
+/// with `directions`). `finger_force`, `finger_v`: the pads' controls
 /// (n x fingers; a model with a pad). Releases the GIL.
 #[pyfunction]
 #[pyo3(signature = (model, bow_v, bow_f, bow_x, finger_string, finger_x, finger_press, noise, rosin, contact,
@@ -393,6 +394,7 @@ fn outputs(py: Python<'_>, o: bowed::Outputs) -> PyResult<Bound<'_, PyAny>> {
             o.board.into_pyarray(py),
             o.tension.into_pyarray(py),
             o.finger.into_pyarray(py),
+            o.channels.into_pyarray(py),
         ),
     )
         .into_pyobject(py)?

@@ -292,6 +292,7 @@ def take(args) -> None:
         pc = piece_of(spec, score)
     seed = args.seed * 1000 + list(spec["parts"]).index(args.part) * 100 + args.player
     vn.BODY_VIOLIN = args.body
+    vm.UNIT = args.unit  # the player's own violin (a body draw), None the body's own
     vm.SLIDES, vm.SLIDE_MARKS, vm.FINGERING, vm.BOWING = SECTION_SLIDES, {}, None, True
     cfg = json.loads((ROOT / vr.RULES_FILE).read_bytes())
     depth = cfg["default_depth"]["elman_1919"]
@@ -299,13 +300,14 @@ def take(args) -> None:
         depth *= cfg["excerpt_factor_cnsm"]["Bach"]
     vm.VIBRATO_RULES, vm.RULES_DEPTH = "elman_1919", depth
     pc.timing = timed
-    first = min(a for a, _ in timed.values())
+    bars = tuple(args.bars) if args.bars else (1, 10_000)
+    first = min(a for (bar, _i), (a, _e) in timed.items() if bars[0] <= bar <= bars[1])
     out = OUT / args.piece / "takes"
     out.mkdir(parents=True, exist_ok=True)
     vm.play(
         pc,
-        (1, 10_000),
-        f"{args.part}_p{args.player}",
+        bars,
+        f"{args.part}_p{args.player}{args.tag}",
         out,
         seed=seed,
         extra={
@@ -315,6 +317,7 @@ def take(args) -> None:
             "player": args.player,
             "player_seed": seed,
             "body": args.body,
+            "unit": args.unit,
             "first_onset_s": first,  # on the shared clock; the take starts it at schedule's lead
             "lead_s": 0.4,
             "onset_sd_s": PLAYER_ONSET_SD_S,
@@ -425,6 +428,9 @@ def main() -> None:
     a.add_argument("--player", type=int, default=0)
     a.add_argument("--seed", type=int, default=1)
     a.add_argument("--body", default="Stoppani", choices=("Stoppani", "Klimke", "Levaggi"))
+    a.add_argument("--unit", type=int, default=None, help="the body's draw (default its own)")
+    a.add_argument("--bars", type=int, nargs=2, default=None, metavar=("FIRST", "LAST"))
+    a.add_argument("--tag", default="", help="appended to the take's name")
     m = sub.add_parser("mix")
     m.add_argument("piece", choices=sorted(PIECES))
     m.add_argument("--players", type=int, default=1, help="players per part (solo parts: 1)")

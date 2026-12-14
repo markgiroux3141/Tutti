@@ -18,7 +18,7 @@ use faer::linalg::solvers::Solve;
 use faer::{Mat, c64};
 use serde::{Deserialize, Serialize};
 
-use crate::body::{Body, Vertical as StepVertical};
+use crate::body::{Body, Channels, Vertical as StepVertical};
 
 /// The air's density (`body.RHO_AIR`).
 pub const RHO_AIR: f64 = 1.2;
@@ -81,10 +81,19 @@ pub struct BodySpec {
     pub mute: Option<Mute>,
     #[serde(default = "default_distance")]
     pub distance_m: f64,
+    /// each mode's lean b (m^2, the instrument's frame x y z; `directivity.leans`, docs/strings/
+    /// VIOLIN_DIRECTIVITY_PLAN.md): its area toward a unit vector u is A + b . (u - u0), u0 = +z
+    /// out of the top. Empty: the body heard toward u0 only (no channels)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub leans: Vec<[f64; 3]>,
 }
 
+/// The direction the sound `p` is heard toward (`directivity.U0`): out of the top.
+pub const U0: [f64; 3] = [0.0, 0.0, 1.0];
+
 /// The continuous system (`engine.Body`): A dense row-major `dim` x `dim`; `bv` / `cv` the
-/// vertical drive and the top's vertical displacement (empty without `vertical`).
+/// vertical drive and the top's vertical displacement (empty without `vertical`); `channels` the
+/// output rows (cp, dp) of W, X, Y, Z (empty without leans).
 #[derive(Clone, Debug)]
 pub struct StateSpace {
     pub dim: usize,
@@ -95,6 +104,7 @@ pub struct StateSpace {
     pub dp: f64,
     pub bv: Vec<f64>,
     pub cv: Vec<f64>,
+    pub channels: Vec<(Vec<f64>, f64)>,
 }
 
 impl StateSpace {
@@ -109,6 +119,7 @@ impl StateSpace {
             dp: 0.0,
             bv: v(vertical),
             cv: v(vertical),
+            channels: Vec::new(),
         }
     }
 
@@ -151,14 +162,60 @@ impl BodySpec {
         if !pos(self.distance_m) {
             return Err("body: the listening distance <= 0".into());
         }
+        if !self.leans.is_empty()
+            && (self.leans.len() != self.modes.len()
+                || !self.leans.iter().flatten().all(|x| x.is_finite()))
+        {
+            return Err("body: one finite lean per mode".into());
+        }
         Ok(())
     }
 
-    /// The continuous system: the construction, then the mute.
+    /// The continuous system: the construction, then the mute; with leans, the four channels'
+    /// output rows (`directivity.channels`: the same construction and mute on each channel's
+    /// areas, so only the output row differs).
     pub fn state_space(&self) -> StateSpace {
+        let mut ss = self.construct(&self.modes);
+        if !self.leans.is_empty() {
+            ss.channels = self
+                .channel_areas()
+                .iter()
+                .map(|areas| {
+                    let modes: Vec<Mode> = self
+                        .modes
+                        .iter()
+                        .zip(areas)
+                        .map(|(m, &a)| Mode {
+                            area_m2: a,
+                            ..m.clone()
+                        })
+                        .collect();
+                    let c = self.construct(&modes);
+                    (c.cp, c.dp)
+                })
+                .collect();
+        }
+        ss
+    }
+
+    /// The four channels' areas per mode (`directivity.channel_areas`): W's A - b . u0, then b
+    /// along x, y, z; toward u the sound is W + u . (X, Y, Z).
+    pub fn channel_areas(&self) -> [Vec<f64>; 4] {
+        let w = self
+            .modes
+            .iter()
+            .zip(&self.leans)
+            .map(|(m, b)| m.area_m2 - (b[0] * U0[0] + b[1] * U0[1] + b[2] * U0[2]))
+            .collect();
+        let along = |c: usize| self.leans.iter().map(|b| b[c]).collect();
+        [w, along(0), along(1), along(2)]
+    }
+
+    /// The construction on `modes` (this body's otherwise), then the mute.
+    fn construct(&self, modes: &[Mode]) -> StateSpace {
         let ss = match &self.bridge {
-            Some(b) => behind_bridge(&self.modes, b, self.vertical.as_ref(), self.distance_m),
-            None => direct(&self.modes, self.vertical.as_ref(), self.distance_m),
+            Some(b) => behind_bridge(modes, b, self.vertical.as_ref(), self.distance_m),
+            None => direct(modes, self.vertical.as_ref(), self.distance_m),
         };
         match &self.mute {
             Some(m) if m.mass_kg > 0.0 => match m.f_hz {
@@ -442,7 +499,8 @@ fn balance(a: &mut [f64], n: usize) -> Vec<f64> {
 /// lam = exp(s k), beta = (lam - 1) / s (V^-1 b), w = Re(cw V . q), p = Re(cp V . q) + dp F.
 /// The eigenvectors' order and scaling differ from LAPACK's; the step's products don't. With a
 /// vertical answer (`bv` / `cv`) its drive and the bridge's vertical displacement in the same
-/// eigenbasis (`body::Vertical`, as `engine.simulate` builds them).
+/// eigenbasis (`body::Vertical`, as `engine.simulate` builds them); with channels their output
+/// rows too (`body::Channels`, as `directivity.channels`).
 pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
     let n = ss.dim;
     // A = D B D^-1: B's eigenvectors U give A's as D U, so V^-1 b = U^-1 (D^-1 b), cw V = (cw D) U
@@ -455,6 +513,16 @@ pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
     let (u, s) = (evd.U(), evd.S().column_vector());
     let cw_d: Vec<f64> = ss.cw.iter().zip(&d).map(|(c, d)| c * d).collect();
     let cp_d: Vec<f64> = ss.cp.iter().zip(&d).map(|(c, d)| c * d).collect();
+    let chan_d: Vec<Vec<f64>> = ss
+        .channels
+        .iter()
+        .map(|(c, _)| c.iter().zip(&d).map(|(c, d)| c * d).collect())
+        .collect();
+    let mut chan = Channels {
+        cp_re: vec![0.0; chan_d.len() * n],
+        cp_im: vec![0.0; chan_d.len() * n],
+        dp: ss.channels.iter().map(|(_, dp)| *dp).collect(),
+    };
     let lu = u.partial_piv_lu();
     let rhs = Mat::<c64>::from_fn(n, 1, |i, _| c64::new(ss.b[i] / d[i], 0.0));
     let x = lu.solve(&rhs);
@@ -488,6 +556,7 @@ pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
         dp: ss.dp,
         y0: 0.0,
         vertical: None,
+        channels: None,
     };
     let mut y0 = 0.0;
     for j in 0..n {
@@ -508,6 +577,16 @@ pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
             }
         }
         y0 += (cw * beta).re;
+        for (c, row) in chan_d.iter().enumerate() {
+            let mut cc = c64::new(0.0, 0.0);
+            for (i, &r) in row.iter().enumerate() {
+                if r != 0.0 {
+                    cc += u[(i, j)] * r;
+                }
+            }
+            chan.cp_re[c * n + j] = cc.re;
+            chan.cp_im[c * n + j] = cc.im;
+        }
         if let Some(xv) = &xv {
             let beta_v = (lam - c64::new(1.0, 0.0)) / ev * xv[(j, 0)];
             let mut cwv = c64::new(0.0, 0.0);
@@ -538,6 +617,9 @@ pub fn discretize(ss: &StateSpace, k: f64) -> Result<Body, String> {
         v.y_hh = y0;
         body.vertical = Some(v);
     }
+    if !chan.dp.is_empty() {
+        body.channels = Some(chan);
+    }
     Ok(body)
 }
 
@@ -566,6 +648,7 @@ mod tests {
             vertical: None,
             mute: None,
             distance_m: 1.0,
+            leans: Vec::new(),
         };
         let k = 1.0 / 96_000.0;
         let body = spec.step(k).expect("step");
@@ -610,6 +693,7 @@ mod tests {
                 q: 6.0,
             }),
             distance_m: 1.0,
+            leans: Vec::new(),
         };
         spec.check().expect("valid");
         let ss = spec.state_space();
@@ -626,5 +710,70 @@ mod tests {
         assert_eq!(spec.state_space().dim, 8);
         spec.vertical.as_mut().unwrap().gains.pop();
         assert!(spec.check().is_err());
+    }
+
+    /// Toward u0 the channels are the body's own output: W + Z is the sound's row in the step's
+    /// eigenbasis (the construction, the vertical answer and the mute all linear in the areas).
+    #[test]
+    fn toward_u0_the_channels_are_the_bodys_own_sound() {
+        let modes = vec![
+            mode(280.0, 15.0, 0.08, 4e-3),
+            mode(540.0, 25.0, 0.12, -3e-3),
+            mode(1900.0, 40.0, 0.05, 1e-3),
+        ];
+        for bridge in [
+            None,
+            Some(Bridge {
+                mass_kg: 2e-3,
+                f_hz: 3000.0,
+                q: 5.0,
+            }),
+        ] {
+            let mut spec = BodySpec {
+                modes: modes.clone(),
+                bridge,
+                vertical: Some(Vertical {
+                    gains: vec![0.5, 1.2, 0.8],
+                    bounce_kg: 2e-3,
+                    bounce_hz: 4800.0,
+                    bounce_q: 20.0,
+                }),
+                mute: Some(Mute {
+                    mass_kg: 2e-3,
+                    f_hz: Some(2800.0),
+                    q: 6.0,
+                }),
+                distance_m: 1.0,
+                leans: vec![
+                    [1e-3, -2e-3, 3e-3],
+                    [-1e-3, 0.5e-3, 2e-3],
+                    [0.0, 1e-3, -1e-3],
+                ],
+            };
+            spec.check().expect("valid");
+            let body = spec.step(1.0 / 96_000.0).expect("step");
+            let ch = body.channels.as_ref().expect("the channels");
+            body.check().expect("sizes");
+            let n = body.modes();
+            assert_eq!(ch.dp.len(), 4);
+            let scale = body
+                .cp_re
+                .iter()
+                .chain(&body.cp_im)
+                .fold(0.0f64, |a, x| a.max(x.abs()));
+            for j in 0..n {
+                for (re, own) in [(true, body.cp_re[j]), (false, body.cp_im[j])] {
+                    let part = if re { &ch.cp_re } else { &ch.cp_im };
+                    let toward = part[j] + part[3 * n + j];
+                    assert!((toward - own).abs() <= 1e-9 * scale, "{toward} vs {own}");
+                }
+            }
+            assert!((ch.dp[0] + ch.dp[3] - body.dp).abs() <= 1e-12 * body.dp.abs().max(1e-30));
+            // no leans, no channels
+            spec.leans.clear();
+            assert!(spec.step(1.0 / 96_000.0).unwrap().channels.is_none());
+            spec.leans = vec![[0.0; 3]; 2];
+            assert!(spec.check().is_err(), "one lean per mode");
+        }
     }
 }

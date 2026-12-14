@@ -1,0 +1,193 @@
+{
+ "instrument": "bass",
+ "law": "design: fitted (scripts/strings/strings_directivity.py fit bass): rho_inf 0.6 and onset 3 the violin's; f_t the violin's 800 Hz x 0.355 / 1.11 m (B04 / Pantelic's 1.10 m); beta per octave 250 Hz-4 kHz to TU Berlin's played bass (Shabtai et al. 2017, its D in ff and pp, geometric mean; it includes the player), held from 177 Hz, all-round below; 17 draws; the hold provisional (top to the front, scroll up: TU Berlin's stated hold disagrees with its own data). D short at 250 Hz (1.14 against 4.33, past any first-order pattern) and 2-4 kHz (1.52-1.59 against 2.14-2.85)",
+ "unit": 20,
+ "seed": 7,
+ "check_u0": 4.4816153907033844e-08,
+ "files": {
+  "01_top_today": {
+   "lufs_before": -22.006701667171857,
+   "peak_lowered": false
+  },
+  "02_audience_front": {
+   "lufs_before": -22.006701667171864,
+   "peak_lowered": false
+  },
+  "03_audience_left45": {
+   "lufs_before": -21.937129984320915,
+   "peak_lowered": false
+  },
+  "04_audience_right45": {
+   "lufs_before": -22.140679561393068,
+   "peak_lowered": false
+  },
+  "05_neck": {
+   "lufs_before": -21.923746088248155,
+   "peak_lowered": false
+  },
+  "06_player_right": {
+   "lufs_before": -22.274007620194457,
+   "peak_lowered": false
+  },
+  "07_back": {
+   "lufs_before": -22.115107728011925,
+   "peak_lowered": false
+  },
+  "08_walk_around": {
+   "lufs_before": -22.137983846256443,
+   "peak_lowered": false
+  },
+  "09_pair_directional": {
+   "lufs_before": -19.003497554498118,
+   "peak_lowered": false
+  },
+  "10_pair_allround": {
+   "lufs_before": -18.996401710532044,
+   "peak_lowered": false
+  }
+ },
+ "level_re_top_db": {
+  "01_top_today": 0.0,
+  "02_audience_front": 0.0,
+  "03_audience_left45": 0.04,
+  "04_audience_right45": -0.11,
+  "05_neck": 0.11,
+  "06_player_right": -0.26,
+  "07_back": -0.08
+ },
+ "octaves_re_top_db": {
+  "01_top_today": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "02_audience_front": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.0,
+   0.0
+  ],
+  "03_audience_left45": [
+   -0.3,
+   0.4,
+   -2.6,
+   -2.8,
+   -2.2,
+   -0.6
+  ],
+  "04_audience_right45": [
+   -0.3,
+   -0.1,
+   -0.4,
+   0.1,
+   -0.0,
+   -2.0
+  ],
+  "05_neck": [
+   0.4,
+   -0.8,
+   -4.5,
+   -2.9,
+   -3.8,
+   -4.1
+  ],
+  "06_player_right": [
+   -1.0,
+   -0.4,
+   -4.1,
+   -2.3,
+   -2.3,
+   -3.4
+  ],
+  "07_back": [
+   -1.5,
+   3.6,
+   -8.2,
+   -4.6,
+   -4.2,
+   -2.2
+  ]
+ },
+ "held_wobble_db": {
+  "01_top_today": [
+   3.89,
+   2.3
+  ],
+  "02_audience_front": [
+   3.89,
+   2.3
+  ],
+  "03_audience_left45": [
+   3.99,
+   2.36
+  ],
+  "04_audience_right45": [
+   3.92,
+   2.28
+  ],
+  "05_neck": [
+   3.89,
+   2.36
+  ],
+  "06_player_right": [
+   4.08,
+   2.31
+  ],
+  "07_back": [
+   3.96,
+   2.28
+  ]
+ },
+ "directions_instrument_frame": {
+  "01_top_today": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "02_audience_front": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "03_audience_left45": [
+   0.707,
+   0.0,
+   0.707
+  ],
+  "04_audience_right45": [
+   -0.707,
+   0.0,
+   0.707
+  ],
+  "05_neck": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "06_player_right": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "07_back": [
+   0.0,
+   0.0,
+   -1.0
+  ]
+ },
+ "pair_lr_correlation": 0.9976110766124954,
+ "octaves_hz": [
+  250,
+  500,
+  1000,
+  2000,
+  4000,
+  8000
+ ],
+ "compute_s": 155.8
+}

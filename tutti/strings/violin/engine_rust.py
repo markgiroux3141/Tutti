@@ -269,7 +269,8 @@ def outputs(out: tuple, n: int, nh: int, nprobe: int, npk: int) -> dict[str, np.
     """``engine.simulate``'s outputs from ``bowed_run`` / ``strings_run``'s: an optional one is
     present when the run made it (a run of n > 0 samples), the plucks' when there were plucks."""
     rad, bridge, slip, bow_n, probe, temp, hair, stick_o, pk, rel, normal, last = out
-    st_n, sb_m, brd_n, tension, finger = last
+    st_n, sb_m, brd_n, tension, finger = last[:5]
+    channels = last[5] if len(last) > 5 else np.zeros(0)
     res = {
         "radiated": rad,
         "bridge_n": bridge,
@@ -298,6 +299,8 @@ def outputs(out: tuple, n: int, nh: int, nprobe: int, npk: int) -> dict[str, np.
         res["tension_n"] = tension.reshape(n, nh)
     if finger.size:
         res["finger_n"] = finger.reshape(n, -1, 3)
+    if channels.size:  # W X Y Z (a take with ``directions``): toward u, W + u . (X, Y, Z)
+        res["channels"] = channels.reshape(-1, n)
     return res
 
 

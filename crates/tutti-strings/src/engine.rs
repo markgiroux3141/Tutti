@@ -277,6 +277,9 @@ pub struct Outputs {
     pub tension: Vec<f64>,
     /// per finger: the pulp's force, the board's, the grip's (the pads; n x fingers x 3)
     pub finger: Vec<f64>,
+    /// the sound's channels W, X, Y, Z (a body with them, `body::Channels`), Pa at 1 m: channel
+    /// after channel (channels x n, each channel's samples together for its output stage)
+    pub channels: Vec<f64>,
 }
 
 /// The strings' ends on the bridge: their end springs T / h (each polarization weighted by its
@@ -461,7 +464,9 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
         } else {
             Vec::new()
         },
+        channels: vec![0.0; n * m.body.channels()],
     };
+    let mut chan = vec![0.0; m.body.channels()];
     let mut scales = m.scales.clone();
     scales.sort_by_key(|e| e.0); // a stable sort: the reference's order within a sample
     let mut si = 0;
@@ -633,6 +638,12 @@ pub fn run(m: &Model, ctl: &Controls, n: usize) -> Outputs {
         }
         o.radiated[i] = p;
         o.bridge[i] = f_br;
+        if !chan.is_empty() {
+            body.channels(f_br, &mut chan);
+            for (c, v) in chan.iter().enumerate() {
+                o.channels[c * n + i] = *v;
+            }
+        }
         for (j, &node) in m.probes.iter().enumerate() {
             o.probe[i * nprobe + j] = strings.z[node];
         }

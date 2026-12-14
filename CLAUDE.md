@@ -569,9 +569,20 @@ built there and imported; the instruments are maintained only here.
   on since heard: a 1.3355 m E string, a gate and keys as contacts; C1 speaks in 0.2-0.85 s, his
   0.1). Open: our ordinary vibrato twice his swing; battuto sounds gentle at any force (parked
   until Holst's Mars).
+- **The bowed strings' directivity** (2026-12-14, branch `directivity`,
+  docs/strings/VIOLIN_DIRECTIVITY_PLAN.md, docs/strings/DIRECTIVITY_HANDOFF.md):
+  - What it is: a lean per body mode, so the sound differs from the front, the sides and behind.
+    Four channels W X Y Z; toward the top it is today's sound exactly.
+  - Fits: the violin's to Weinreich / Bissinger; the viola's, cello's and bass's to TU Berlin's
+    played D (`tutti/strings/directivity_kinds.py`).
+  - Takes keep their bridge force (`scripts/strings/violin_directivity_take.py`); four violins
+    in `violin_directivity_section.py`.
+  - In Rust as four output rows of the body's step, behind the take's `directions` switch (off).
+  - The ear: the violin's spaced pair "sounds good"; the other sets "pretty good" (subtle, but
+    useful for each instrument's own sound in a room). The user's call: off until the room engine
+    arrives; second order is judged then, on a section in a room.
 - **Planned, nothing built:** the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md),
-  the English horn (docs/woodwind/ENGLISH_HORN_PLAN.md), the violin's directivity (a direction per
-  body mode, docs/strings/VIOLIN_DIRECTIVITY_PLAN.md), the orchestration suite,
+  the English horn (docs/woodwind/ENGLISH_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
 
 ## Commands

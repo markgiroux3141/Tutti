@@ -24,6 +24,19 @@ pub struct Body {
     /// a vertical polarization drives the body as c times the horizontal)
     #[serde(default)]
     pub vertical: Option<Vertical>,
+    /// the sound's channels W, X, Y, Z (`modal::BodySpec::leans`): toward the unit vector u the
+    /// sound is W + u . (X, Y, Z); None: the body heard toward u0 only
+    #[serde(default)]
+    pub channels: Option<Channels>,
+}
+
+/// The channels' output rows in the step's eigenbasis, channel after channel (each `modes` long):
+/// channel c is Re(cp_c . q) + dp_c F, as the sound's.
+#[derive(Deserialize, Serialize, Clone, Debug)]
+pub struct Channels {
+    pub cp_re: Vec<f64>,
+    pub cp_im: Vec<f64>,
+    pub dp: Vec<f64>,
 }
 
 /// The body's answer to a vertical force at the bridge's top, in the step's eigenbasis: its drive
@@ -64,7 +77,18 @@ impl Body {
         if parts.iter().any(|v| v.len() != m) {
             return Err("bowed: the body's parts differ in size".into());
         }
+        if let Some(c) = &self.channels {
+            let k = c.dp.len();
+            if k == 0 || c.cp_re.len() != k * m || c.cp_im.len() != k * m {
+                return Err("bowed: the body's channels differ in size".into());
+            }
+        }
         Ok(())
+    }
+
+    /// The channels' count (0: none).
+    pub fn channels(&self) -> usize {
+        self.channels.as_ref().map_or(0, |c| c.dp.len())
     }
 }
 
@@ -110,6 +134,19 @@ impl<'a> BodyState<'a> {
             &mut self.q_re,
             &mut self.q_im,
         )
+    }
+
+    /// The channels after the step's push, Re(cp_c . q) + dp_c f into `out` (one per channel;
+    /// nothing without channels). `f` the bridge's horizontal force the step held.
+    pub fn channels(&self, f: f64, out: &mut [f64]) {
+        let Some(c) = &self.body.channels else {
+            return;
+        };
+        let n = self.q_re.len();
+        for (k, o) in out.iter_mut().enumerate() {
+            let (cr, ci) = (&c.cp_re[k * n..(k + 1) * n], &c.cp_im[k * n..(k + 1) * n]);
+            *o = project(cr, ci, &self.q_re, &self.q_im) + c.dp[k] * f;
+        }
     }
 
     /// The top's vertical displacement now, Re(cwv . q).
@@ -160,6 +197,24 @@ fn rotate(lr: &[f64], li: &[f64], cr: &[f64], ci: &[f64], qr: &mut [f64], qi: &m
         qr[b] = r;
         qi[b] = m;
         acc[0] += cr[b] * r - ci[b] * m;
+    }
+    (acc[0] + acc[1]) + (acc[2] + acc[3])
+}
+
+/// Re(c . q) (four lanes, as `push`'s sum).
+fn project(cr: &[f64], ci: &[f64], qr: &[f64], qi: &[f64]) -> f64 {
+    let n = qr.len();
+    let (cr, ci, qi) = (&cr[..n], &ci[..n], &qi[..n]);
+    let mut acc = [0.0f64; 4];
+    let full = n - n % 4;
+    for j in (0..full).step_by(4) {
+        for (l, a) in acc.iter_mut().enumerate() {
+            let b = j + l;
+            *a += cr[b] * qr[b] - ci[b] * qi[b];
+        }
+    }
+    for b in full..n {
+        acc[0] += cr[b] * qr[b] - ci[b] * qi[b];
     }
     (acc[0] + acc[1]) + (acc[2] + acc[3])
 }

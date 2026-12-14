@@ -1,0 +1,22 @@
+device: "17 violins (bad, good and excellent, two Stradivari: the Titian and the Willemotte), in playing
+  condition (strings undamped at tension, no chin or shoulder rest), an anechoic chamber"
+curve: "Fig. 7: the directivity D = R_top / R_back, the radiativity averaged over the top's half of a
+  1.2 m sphere (266 points) over that averaged over the back's half, per 250 Hz band (the first band
+  A0's), for 'bad', the Titian, the Plowden, the Willemotte and the 17-violin average (thick line); the
+  back's half scanned to 4 kHz only"
+document: "G. Bissinger, 'Structural acoustics of good and bad violins', J. Acoust. Soc. Am. 124 (3), 2008,
+  1764-1773"
+date: 2008
+figure: "Fig. 7, p. 1769 (Sec. III A 4); the text: 'the surprisingly fast rise of D at 625-875 Hz followed
+  by a plateau from 1 to 2.5 kHz, then a slow rise above 2.7 kHz'; 'Nominal intraband variations 15%'"
+scan_source: "cache/sources/bowed_strings/shared/bissinger_2008_structural_acoustics_good_bad_violins_jasa.pdf
+  (page 6, the third image: an 8-bit grey scan, 850 x 959 px)"
+digitized_with: "by eye from the scan's pixel coordinates (the axis: D 1.0 at row 652, 2.0 at row 330, 322
+  px per unit; the band centres at the tick labels), not by a script"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-14
+estimated_error: "+-0.03 in D for d_average (the thick line); d_low / d_high are the lowest and highest of
+  the four plotted single violins in the band, +-0.05 (the 17 violins' full spread is not plotted)"
+files: [bissinger_2008_fig7.csv]
+notes: "band_hz 280 stands for the A0 band. The reference for the shared lean toward the top (beta) in
+  tutti/strings/violin/directivity.py and the plan's check 3"

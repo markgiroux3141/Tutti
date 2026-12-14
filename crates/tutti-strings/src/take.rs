@@ -82,7 +82,8 @@ pub fn model(
 }
 
 /// A take run: the model built, checked against the controls, run, and the radiated sound put
-/// through the instrument's output stage.
+/// through the instrument's output stage (each channel too: it is linear, the same toward every
+/// direction).
 pub fn run(
     s: &InstrumentSpec,
     t: &Take,
@@ -94,6 +95,11 @@ pub fn run(
     let n = ctl.check(&m)?;
     let mut o = engine::run(&m, ctl, n);
     spec::output_stage(&s.output, &mut o.radiated);
+    if n > 0 {
+        for c in o.channels.chunks_mut(n) {
+            spec::output_stage(&s.output, c);
+        }
+    }
     Ok(o)
 }
 
