@@ -213,9 +213,9 @@ def test_a_cello_phrase_on_the_rust_body_agrees() -> None:
     got = {}
     real = tutti_engines.bowed_run
 
-    def grab(*a):
-        got["args"] = a
-        return real(*a)
+    def grab(*a, **kw):
+        got["args"], got["kw"] = a, kw
+        return real(*a, **kw)
 
     spec, _ = _body_spec_of(ce.body)
     tutti_engines.bowed_run = grab
@@ -230,7 +230,7 @@ def test_a_cello_phrase_on_the_rust_body_agrees() -> None:
     assert step[10] is None
     body = zip(names, step[:10], strict=True)
     model["body"] = {n: (v.tolist() if hasattr(v, "tolist") else v) for n, v in body}
-    out = tutti_engines.bowed_run(json.dumps(model), *got["args"][1:])
+    out = tutti_engines.bowed_run(json.dumps(model), *got["args"][1:], **got["kw"])
     for key, a, b in (("radiated", ref["radiated"], out[0]), ("bridge_n", ref["bridge_n"], out[1]),
                       ("bow_n", ref["bow_n"].ravel(), out[3])):  # fmt: skip
         peak = float(np.max(np.abs(a)))
