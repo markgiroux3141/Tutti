@@ -475,3 +475,59 @@ swell 230-250 s, a 3-4.5 s phrase 120-150 s. **Do not edit `crates/` while a Rus
 | `bassoon_lip_player.py robust [--draws 3] [--resume]`, `robust-report` | every note x soft / medium / loud held 3.2 s: plain, with the vibrato, with the vibrato and the random part, draws each. A note is lost when over 2 % of its frames from 0.9 s on are off the pitch (the frames before are the start's, counted apart as slow starts). A cell that loses the note with a fluctuation while the plain take holds has its budget halved (`shrink` in the fluct file); a cell whose vibrato comes out more than a tenth from what the rule said keeps its own answer (`vib_answer`: the vibrato practised by ear); both are replayed, up to two rounds. `--resume`: the first round is the stored one | B-235 | 588 takes ~1.5-2 h at 14 jobs; several stages, each a new process pool: **do not edit the script while it runs** (validate an edit on a copy first) |
 | `bassoon_lip_player.py listen-render`, then `listen` | the listening set's takes (swells and phrases plain / vibrato / vibrato + random, the scale at two other `BALANCE`s), then the files at -20 LUFS with the chorale's in `player/listen/` and a README.txt of each take's numbers and the describer's screen (single notes whole, a phrase's notes of 1 s or more) | B-237 | the describer calls every low bassoon note "below" and times only a wide swell's loud part |
 | `bassoon_wobble.py sets [--only SET ..] \| show \| selftest` | real bassoonists' held notes (`real instrument samples/`: TinySOL, RWC, Iowa, Philharmonia, Bach10, PHENICX, URMP, TU Berlin): per note the pitch's, the level's and the 1-4 kHz band's motion in three bands (0.5-3.5, 3.5-8, 8-25 Hz), a vibrato's presence (a spectral peak 4 x its flanks on a note of 1.5 s or more), rate, extents, onset (`player/real.json`) | B-229 | the four-period window smooths the lowest notes (a 24 c vibrato reads 21.8 c at 58 Hz); the fast band is compared like for like only |
+
+## M. Added 2026-12-13 (O-157 to O-175): the oboe's deep reed
+
+All in `scripts/woodwind/`, results under `reports/woodwind/oboe/deep_reed/`; the Rust loop is the bassoon's
+(`shell_rust.simulate`). Rates on 8 cores: a 1 s held note ~3 s of one core at 8 substeps; a phrase take ~50 x
+real time on one core.
+
+- **`oboe_reed_shell.py`**: the blade (`OboeBlade`, fitted to Almeida 2007), the pair, static checks.
+- **`oboe_shell_play.py`**: `build(force, lip_mm, var)` (cached per build), `controls` (tongue, breath, `accent`),
+  `flow_reed(sr, lump_m3)`, `one` / grids of held notes. **Default 4 substeps is not enough once the pad sits
+  6 mm or more back: pass `var={"substeps": 8}`** (O-171).
+- **`oboe_shell_note.py refs | grid | table | listen | render`**: one note at a time. `refs`: the Iowa and
+  Philharmonia oboists' and today's oboe's harmonics per dynamic; `grid`: lip force x breath x pad x lips with
+  any job key through `--extra` (the reed's volume, substeps, breath noise); each row carries the judge's
+  verdict, the harmonics, the start's peak re the note and the mouthpiece's start maximum (a kicked start
+  shows as > ~4 x and > ~20 kPa); `distance()`: the harmonics' rms dB to a reference to 8 kHz (the
+  Philharmonia oboist's ~8 dB to Iowa is the floor). A tube named `<tube>x<s>` is scaled in length by s.
+- **`oboe_shell_tune.py played | tune`**: the survey of every note and the tube's refit to the played pitch.
+  `--homes note` uses the single-note setup (`NOTE_SETUP`); `--harm2-min` keeps the second resonances sharp
+  (without it the fit pulls them to 0 and narrows F#4-A#4, O-174); `--wrong-max` limits the octave resonance.
+  A round: ~6 min of runs + a fit under a minute.
+- **`oboe_shell_live.py`**: the run-time reed (`take`: lip force, breath, pad place, tongue as tracks; the
+  oboe's own fingers), `frames`, `judge`, `edges_db` (the click measure at note changes), `today` (the same
+  phrase on today's oboe). Its own phrase player and `oboe_shell_mozart.py` belong to the first pass (O-168,
+  O-169: falsified by ear).
+- **`oboe_shell_phrase.py lines | listen | retune`**: a note's line from its map (the middle of the band
+  above silence), phrases of tongued and slurred notes on a dynamic scale common to the notes, the screen per
+  note (cents, share on the note, level, waver, describer, clicks), today's oboe beside each. `--names` takes
+  phrases, sets (`five`, `low`, `first`, `break`, `second`) and `levels:all`; the articulation "a" is a slur
+  with a push of the breath (`*_push` phrases); `--move` sets a slur's embouchure move. `retune --free holes`
+  refits the tube's tone holes so each mapped note is in tune at its band's middle, the bore and the bell
+  held (**`--free all` changed D4's tone: O-176**). The whole range: maps ~27 min, the set of 49 takes
+  ~25 min on 8 cores. Since O-178: a knot sits at its band's true middle (`KNOT`), a line does not cross a
+  gap in lip force (`FORCE_GAP_N`) and may span 18 dB (`RANGE_DB`); `spec` takes an arrival's options per
+  note (a landing place, its hold and glide, the accent, the slur's move and lead, the tongue's timing and
+  force, a brush of the tongue), and without them the tube's practised table
+  (`note/gesture/practice_<tube>.json`, `gesture_of`: slurred leaps down, tongued leaps down, C6 from below,
+  the half-hole notes' accent). Sets: `jumps` (the leap phrases).
+- **`oboe_shell_k314.py passages | long | sizes`** (O-181; the oboe's K. 314 since O-182, also reached by
+  `oboe_mozart_k314.py`): K. 314's passages on the per-note player, with the score's played notes and
+  dynamic shapes (`oboe_mozart_k314.perform`, `shapes`), dry and plate into
+  `reports/woodwind/mozart_k314/` (`k314_b<bars>[_take2]`), the screen per note in
+  `screen_passages.txt`. `long`: notes held straight, then with vibrato, and the vibrato as played;
+  `sizes`: a note's slopes and its vibrato's amounts. It uses three options of `oboe_shell_phrase.spec` new
+  with it: `sound_s` (the tongue stops the note; rests), `shape` (the dynamic inside a note), `vib` (played by
+  `oboe_shell_live.take`: breath and lip force in phase, uneven cycles). A tube's JSON may carry
+  `fingerings` for notes beyond the chart (`oboe_shell_play.geo_of`; `dn-e1`: D6). A passage costs ~40 x
+  its length on one core (30 s -> ~19 min).
+- **`oboe_shell_gesture.py tongue | arrive | slur`** (O-178): the bench for an arrival, counted over draws.
+  `tongue`: a note tongued between others (`--ctx chg`, or four notes named) or repeated (`rep`), a variant
+  of the accent / tongue per run; `arrive`: a slur from a held note to every cell (lip force x breath) of the
+  next, what holds there; `slur`: pairs of notes x gestures (`--variants`, among them `practised`: the
+  player's own, and `tongued`), `--draw0` for held-out draws. A note holds when its last 0.15 s are on it;
+  the README per run prints time to speak / another regime before it / cents. A two-note take ~60 s of one
+  core; 200 takes ~20 min on 10.
+- **`oboe_shell_map.py`**: the first pass's maps (kick-started below 8 substeps: O-165).

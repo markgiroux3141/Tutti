@@ -1,0 +1,101 @@
+{
+ "tube": "dn-e1",
+ "map": "n6",
+ "source": "design: practised (oboe_shell_gesture.py slur at dynamic 0.5, two draws a cell; gesture/practise1/: per low note, slurred from its octave, a fifth and an eleventh above, the gesture that held every draw with the shortest time to speak; LEDGER O-178)",
+ "default_to": "C5",
+ "default": {
+  "octave": {
+   "land_top": 0.0,
+   "land_hold_s": 0.0,
+   "land_s": 0.1
+  },
+  "leap": {
+   "acc": 0.5
+  }
+ },
+ "down": {
+  "A#3": {
+   "leap": {
+    "acc": 0.5
+   }
+  },
+  "B3": {
+   "leap": {
+    "land_top": 0.0,
+    "land_hold_s": 0.0,
+    "land_s": 0.1,
+    "acc": 0.25
+   }
+  },
+  "C4": {
+   "leap": {
+    "acc": 0.5
+   }
+  },
+  "C#4": {
+   "leap": {
+    "land_top": 0.0,
+    "land_hold_s": 0.0,
+    "land_s": 0.1,
+    "acc": 0.25
+   }
+  },
+  "D4": {
+   "leap": {
+    "land_top": 0.0,
+    "land_hold_s": 0.0,
+    "land_s": 0.1
+   }
+  },
+  "D#4": {
+   "leap": {
+    "acc": 0.5
+   }
+  },
+  "E4": {
+   "leap": {
+    "land_top": 0.0,
+    "land_hold_s": 0.0,
+    "land_s": 0.1,
+    "acc": 0.25
+   }
+  },
+  "F4": {
+   "leap": {
+    "move_s": 0.15
+   }
+  },
+  "F#4": {
+   "leap": {}
+  },
+  "G4": {
+   "leap": {
+    "land_top": 0.0,
+    "land_hold_s": 0.0,
+    "land_s": 0.1
+   }
+  },
+  "G#4": {
+   "leap": {
+    "acc": 0.5
+   }
+  }
+ },
+ "tongued_leap": {
+  "touch_s": 0.004,
+  "rel_s": 0.02
+ },
+ "accent": {
+  "C#5": 0.25,
+  "D5": 0.25,
+  "D#5": 0.25
+ },
+ "up": {
+  "C6": {
+   "ghost": 0.5,
+   "acc": 0.5
+  }
+ },
+ "up_short_s": 0.1,
+ "up_short_source": "design: practised (a slur up into a note of 'up' from a note shorter than this is tongued lightly: after K. 314 bar 42's 70 ms grace the brush lands C6 4 of 6, a tongue stroke 12 of 12; from a settled note the brush lands 20 of 20; LEDGER O-181)"
+}

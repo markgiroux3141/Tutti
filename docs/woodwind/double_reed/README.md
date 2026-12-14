@@ -67,6 +67,56 @@ with a weak fundamental ([closing/README.md](../../../reports/woodwind/oboe/clos
   - The reed-response plan's "What is left", the user's call: stop the reed line, the radiation transfer, or
     per-note picks ([OBOE_REED_RESPONSE_PLAN.md](../OBOE_REED_RESPONSE_PLAN.md)).
   - A5's pp 29 c flat; the tongued pp attack's mf blip; the low notes' depth; held vel-0 pp dying on 9 notes.
+- **The oboe's deep reed, 2026-12-13/14 (O-157 to O-180; branch `reeds-carryover`, nothing a default; the user's
+  order: take the bassoon's learnings to the oboe).** Scripts `scripts/woodwind/oboe_shell_*.py`, results in
+  [reports/woodwind/oboe/deep_reed/](../../../reports/woodwind/oboe/deep_reed/).
+  - Built: the blades as a shell fitted to Almeida 2007's bare reed, two lips, Gazengel's pad, the loop in Rust,
+    the lip at run time (O-157 to O-161).
+  - **First pass, falsified by ear (O-162 to O-169):** a map per note, the tube refitted, a phrase player, K. 314:
+    "worse than the original oboe in tone, dynamics and attack". Two causes: the pad 1-3 mm from the tip, chosen
+    for robust notes, had removed the 1.3 kHz peak ("a synthesizer", O-171), and too much was stacked unheard.
+    Two numerical start blasts on the way (O-164, O-165: the tongue-shut reed rings up; **8 substeps**, and every
+    run reports its start's peak).
+  - **One note first (the user's test, O-171 to O-173):** D4 designed for tone and dynamics. A light long lip
+    contact (pad 2-10 mm at 3.5e4 Pa s/m, a quarter of Gazengel's damping; design: chosen) and 0.05 cm³ of air at
+    the reed's top (the lumped oboe's darkener, dropped by mistake in O-159; design: optimized) on the main tube.
+    The ear: "a lot closer to the original, and it's better than the old oboe", then "d4 does sound better, but
+    the softest note beats" (the point's own 8.5 Hz wobble at its band's edge; a steady soft point is next to it).
+  - **The same reed on every note (O-174, O-175):** all 27 notes sound; the tube refitted to it with the second
+    resonances kept sharp (`dn-b2`: 9.6 c rms, 24 of 27 within 15 c on the survey). D4-A4 each have an in-tune
+    line of lip force and breath (10-13 dB); twelve slurred and tongued phrases land 78 of 79 notes, levels even,
+    tone 8.1 dB from the Iowa oboist (today's oboe 9.0, the Philharmonia oboist 8.9). **The ear
+    (`note/phrase/listen1/`): "All of these sound better than todays oboe in tone, danamics, and general behavior
+    around attack, slur,etc."**
+  - **The whole range (O-176, O-177):** every note A#3-C6 has a line (8.0-13.9 dB, 26 of 27 within 15 c at its
+    band's middle) on `dn-e1`: the heard tube with only its tone holes moved. **The bore and the bell are the
+    tone: a refit that moved them made D4 8 dB brighter at 1.8-2 kHz (discarded unheard); tune with the holes.**
+    49 takes over the range land 393 of 403 notes; the first register 214 of 216. Tone over the range 7.9 dB from
+    the Iowa oboist (today's oboe 8.9; level in the second register, 7.8 both). The set `note/phrase/range1/`;
+    the user after it: "that sounds good, let's continue" (the message names no file).
+  - **The break's faults as gestures, and the loud end (O-178 to O-180, `oboe_shell_gesture.py`; about 2 300
+    short takes counted over draws):** a tongued low note died where its point sat one map cell from silence;
+    at the band's true middle the tongued phrases land 120 of 120 (117). A slur from the octave above catches
+    only at the top of the low note's band, so the player lands there and glides down (all eleven low notes);
+    other leaps down take a per-note practised arrival: 88 % on held-out draws and intervals (a plain slur
+    about half), with an octave blip of 0.05-0.16 s on several. **A tongued leap failed too (75 %): the tongue
+    let go 2 ms after the fingers' time and a key lands up to 20 ms later; fingers first, 92 %.** C6 after a slur
+    sounds 664 Hz (a lower regime of its fingering); a brush of the tongue with the push lands it. The
+    half-hole notes want half the accent (60 of 60 starts; 53). The loud end was the maps' edge: with looser
+    lips (to 1.7 N) and more breath (to 10 kPa) a note's line is a median 15.4 dB (11.9) and the levels files
+    span 12.9 dB (10.0; the Iowa oboist 14.4); the pad's place gave 1-3 dB and broken bands (not adopted).
+    **The ear pending: `note/phrase/range3/`** (427 of 447 notes; tone 8.0 dB from the Iowa oboist).
+    K. 314's three passages on it (O-181, `oboe_shell_k314.py`: today's takes' notes, swells and dynamics,
+    a vibrato sized per note, the plate; D6 by a fingering with the first finger lifted): six takes, no held
+    note lost, 179 of 212 notes of 0.12 s and longer on pitch (the misses: tongued low 16ths starting
+    20-35 c flat). **Heard (2026-12-14): "this is sounding really good, it's now better than the original
+    oboe"; the user had it replace the original, so the deep reed with this player is the oboe (O-182;
+    the takes are `reports/woodwind/mozart_k314/`, the earlier oboe's deleted). Its range ends at D6 (a
+    pilot: C#6 22 whole notes of 70 cells, D#6 0, E6 6, F6 1); the player is scripts, ~40 x real time.**
+  - Open: **leaps down into the low register are not robust (about 90 %: every low note's playing point also
+    has silence as a stable state, and more gestures did not get past that)**, the octave blip on arrivals,
+    D5's start from silence, F#4 13-18 c sharp, the loud end 10-15 c flat, the tick on descending slurs, the top
+    above 7.5 kHz ([OPEN](OPEN.md) A13, [NEXT_STEPS](NEXT_STEPS.md) "2026-12-14").
 
 **Bassoon** (on `main` since 2026-12-09, f21b0a9; the `bassoon` branch is merged):
 
@@ -246,7 +296,9 @@ the seal's pp); the user heard the band files and the 4 kHz cut (B-188, B-189).
   - the closed chimneys on the deep reed, chosen for the tuned instrument (B-162);
   - the substepped reed, "much cleaner" (B-169);
   - the soft seal's files, the band files and the 4 kHz cut (B-186 to B-189);
-  - the vowel (B-191).
+  - the vowel (B-191);
+  - the oboe's deep reed: D4, D4-A4 joined, then K. 314 on the per-note player, "now better than the
+    original oboe": it replaces it (O-171 to O-182).
 - **Awaiting the ear:**
   - run 1's D3 / G2 files, walk1's and walk2's best files;
   - the tuned instrument's renders (B-170, behind `main_bassoon(tuned=True)`);

@@ -1,40 +1,39 @@
-# Mozart, Oboe Concerto in C, K. 314: passages on the oboe (2026-11-30)
+# Mozart, Oboe Concerto in C, K. 314: passages on the oboe
 
-Three passages from the first movement (Allegro aperto), played on the main oboe
-(`oboe_design.main_oboe()`, `../oboe/`) by its fingers, tongue and breath. Rendered by
-`scripts/woodwind/oboe_mozart_k314.py`. The played notes, times and velocities are in
-`performance*.json`. Every WAV is at -20 LUFS, with a `_plate` version through the EMT 140.
+Three passages from the first movement (Allegro aperto), played on the oboe: since 2026-12-14 the
+deep reed with its per-note player (`scripts/woodwind/oboe_shell_k314.py`; the user on these takes:
+"this is sounding really good, it's now better than the original oboe"; docs/woodwind/double_reed/
+LEDGER O-181, O-182). The takes of the earlier oboe (the lumped reed, 2026-11-30 to 2026-12-06) that
+were here are replaced. The played notes, times and velocities are in `performance*.json`. Every WAV
+is at -20 LUFS, with a `_plate` version through the EMT 140.
 
 **The score:** the solo oboe part typeset by Notenschreiber (IMSLP #33631, 2009, CC BY-SA 3.0,
 https://imslp.org/wiki/Special:ImagefromIndex/33631; the PDF is in the ignored
 `cache/woodwind/sources/`). Played as printed: slurs, staccato dots, grace notes, ties,
-trills, triplets and the fp accents. **Not printed, chosen as period practice:** the tempo
-(quarter = 120, easing into cadences), the dynamics (a phrase arc; the part prints only fp),
-the trills' upper-note start and their turn where none is written, short grace notes on the
-beat, the eighth-note appoggiatura taking half its note, and the hairpins on the long notes
-(below).
+trills, triplets and the fp accents. **Not printed, chosen as period practice** (in
+`scripts/woodwind/oboe_mozart_k314.py`): the tempo (quarter = 120, easing into cadences), the
+dynamics (a phrase arc; the part prints only fp), the trills' upper-note start and their turn where
+none is written, short grace notes on the beat, the eighth-note appoggiatura taking half its note,
+and the hairpins on the long notes: the entrance's held C6 a crescendo over its four bars, a messa
+di voce on the tied G5 of bars 37-38 and on bar 88's E5, the phrase ends dying away, a crescendo up
+to bar 83's D6, a two-note slur's second note a sigh, an unmarked long note a gentle messa di voce.
 
-**Dynamics within a note** (since 2026-12-01, `tutti/woodwind/dynamics.py`; the lip law since
-2026-12-06, `docs/woodwind/OBOE_DYNAMICS_PLAN.md` D2): every note follows the phrase arc while it
-sounds (velocity 0.12-0.68: on the lip law most of the dB lie below 0.3), and the long notes carry
-hairpins (marks in the script's score): the entrance's held C6 a crescendo over its four bars
-(0.12 to 0.80), a messa di voce on the tied G5 of bars 37-38 and on bar 88's E5, the phrase ends
-dying away (bar 38's G5, bar 47's C5, to 0.05), a crescendo up to bar 83's D6. Not printed,
-added as Classical phrasing: a two-note slur's second note a sigh; an unmarked long note (0.6 s
-and more) a gentle messa di voce; every long messa di voce grown from piano (0.20 under its arc).
-An fp is a forte held 40 ms that falls to the piano over 120 ms. Below mf the lips make the
-dynamic (the reed's opening and their loading on it, at Ob1's breath); from mf up the ff cell
-blends in.
-
-**How it is played:**
-- A slur: the next key goes down before the last comes up; the breath carries on, and only
-  the fingers move.
-- Every other note is tongued, on the beat. Staccato sounds 45 % of the note, unmarked notes
-  80-88 %, and a slur's last note 70 %.
-- A trill is the fingers alternating.
-- Vibrato on the notes of 0.4 s and longer: the breath and the lips pulsed together at
-  5.4 Hz, set to what Remley's preferred oboists measured (UNT 1996: 27-38 c and 2-3 dB peak
-  to trough).
+**How it is played** (the deep reed's player):
+- Every note has a practised line of lip force and breath from soft to loud (`oboe_shell_phrase.py`,
+  the maps `n7` on the tube `dn-e1`). A note's dynamic, and its change inside the note, moves along
+  that line.
+- The score's velocity becomes the dynamic by the share of the soft-to-loud range it had on the
+  earlier oboe, with that oboe's ff at 0.8 of this one's scale (the loudest 3 dB are left out: those
+  notes are 10-14 c flat).
+- A slur moves the lips and the breath with the fingers. A leap takes its practised arrival; a slur
+  up into C6 from a note shorter than 0.1 s (bar 42's grace) is tongued lightly.
+- Every other note is tongued, on the beat, and stopped by the tongue: staccato sounds 45 % of the
+  note, unmarked notes 80-88 %, a slur's last note 70 %. After a stop the fingers are set 20 ms
+  before the tongue lets go; in a rest the breath is let down.
+- D6 is fingered with the first finger lifted (L2 L3 R2 C): half-holed it sounds a G5 on this reed.
+- Vibrato on the notes of 0.4 s and longer: the breath and the lip force pulsed together at 5.4 Hz
+  with uneven cycles, sized per note from its map toward what Remley's preferred oboists measured
+  (UNT 1996: 27-38 c and 2-3 dB peak to trough).
 
 ## Files
 
@@ -43,45 +42,29 @@ blends in.
 | `k314_b32-47.wav` (+ `_take2`) | 32-47 | the solo's entrance: the trill, the run, C6 held four bars swelling with vibrato, the turn up to D6, then the first phrase |
 | `k314_b39-47.wav` (+ `_take2`) | 39-47 | the first phrase alone |
 | `k314_b82-90.wav` (+ `_take2`) | 82-90 | the second solo's climb: D6 in bars 83, 85 (twice) and 90 (fp), staccato triplets |
-| `long_notes_vibrato.wav` | | G4, C5, C6 held 2 s each: plain, then with vibrato |
+| `long_notes_vibrato.wav` | | G4, C5, E5, G5, C6 held 2 s each: plain, then with vibrato |
 
-The two takes of each passage differ in the fingers' timing.
+The two takes of each passage are two draws (the fingers' timing, the breath's noise, the vibrato's
+cycles).
 
-## Checked (a pitch track over every note longer than 80 ms)
+## Checked (`screen_passages.txt`, `screen_long.txt`: per note)
 
-| Take | In tune | Cracks (a short note jumping an octave or into a wrong regime) |
+Notes of 0.12 s and longer within 15 c on 0.8 of their frames:
+
+| Take | On pitch | The misses |
 |---|---|---|
-| b32-47 | 75 of 78 | the trill's first D5 (bar 32); F5 in bars 41 and 43 |
-| b32-47 take 2 | 75 of 78 | the trill's first D5; D5 and C#5 in bar 41 |
-| b39-47 | 62 of 63 | E4 in bar 44 |
-| b39-47 take 2 | 63 of 63 | none |
-| b82-90 | 51 of 52 | bar 83's F#5, slurred down from the D6 |
-| b82-90 take 2 | 50 of 52 | bar 83's F#5; bar 88's D5 at the end of a fast run |
+| b32-47 | 32 of 40 | bar 40's E5 +15 c; a short B4 in bar 43; the tongued 16ths E4, F4, D4 of bars 44-46 |
+| b32-47 take 2 | 35 of 40 | the tongued 16ths of bars 44-45 |
+| b39-47 | 25 of 32 | bar 40's E5 +15 c; the tongued 16ths of bars 44-46 |
+| b39-47 take 2 | 24 of 32 | the same |
+| b82-90 | 31 of 34 | two short notes (bar 82's D5, bar 83's F#5); bar 88's A4 |
+| b82-90 take 2 | 32 of 34 | bar 82's D5; bar 88's A4 |
 
-Re-rendered 2026-11-30 with the ff embouchure: the louder notes (vel 0.7-0.8, fp) move
-6-16 % of the way to it; a pitch track of every note, old takes against new, found the same
-notes in tune and the same cracks. The D6s come out -8 to 0 c and the held C6s -1 to +9 c. The cracks are this tube's weak spot,
-fast notes in the second register: the octave-below regime its tuning holds up, overblowing
-when a note is short and tongued, and the octave keys' venting (an inference) after D6.
+No held note is lost. Of the 452 shorter notes 451 have a frame on the note.
 
-**Re-rendered 2026-12-01 with dynamics within notes.** A pitch track of the radiated sound
-(YIN at 48 kHz, so its counts differ from the table's mouthpiece track) finds the same notes
-in tune and the same cracks in the takes with dynamics, with the breath alone and flat: the
-dynamics add no cracks. **What they change is small.** The held C6's crescendo moves the level
-~1-2 dB (no more than the flat take wanders) and the brightness not at all; the G5 of bars
-37-38 swells brighter than flat (spectral centroid ~1090 Hz against ~960 at its middle); the
-fp's piano is ~1 dB under the flat take's. The oboe's level hardly follows its dynamics
-(2.5 dB pp to ff, a real oboe ~13 dB): docs/woodwind/WOODWIND_PLAN.md "Dynamics within a note".
-
-**Re-rendered 2026-12-06 with the lip law** (`docs/woodwind/OBOE_DYNAMICS_PLAN.md` D2). The held notes
-now swell: inside the note the level moves 3.3-3.8 dB on the messa di voce (G5 b37, C5 b82, E5 b88;
-0.7-1.3 dB with the law off), and the entrance C6 rises about 7 dB over its crescendo (3 with the law
-off). Screened by `tutti/woodwind/audit.py` per note: no breaks in any take; bar 83's F#5 speaks
-now. The describer reads vibrato as "warble", so the held notes' flags are the vibrato. A tongued
-soft note starts on the mf opening, its first ~0.4 s a few dB over its dynamic. The breath / flat
-comparisons are gone (they compared the old player's modes).
-
-**Re-rendered 2026-12-06 with the half-hole's perforation at 0.5 mm** (Table IV's; the design had
-0.34 mm; `docs/woodwind/OBOE_DYNAMICS_PLAN.md` D3): the short D5s (bar 32's trill start, bars 41-43,
-82, 88, 90) no longer squeak from the octave below; nothing new broke.
-
+- **The tongued low 16ths start flat:** 13 c under at the tongue's release, 35 c under 50 ms later,
+  on pitch after ~90 ms (bar 88's A4 to 63 c under). Open (double_reed/OPEN.md A13).
+- The held C6 of bars 33-36 grows 6.6 dB and drifts from 9 c sharp to 13 c flat along it; its
+  vibrato is 35 c and 2.1 dB peak to trough. On other notes the vibrato is 7-31 c and 0.6-1.7 dB:
+  the level under a player's.
+- Bar 90's D6 starts 10-20 c flat and comes up to pitch.

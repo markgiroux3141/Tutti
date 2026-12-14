@@ -1,0 +1,29 @@
+The oboe's deep reed on the tube ds-c4 (oboe_shell_live.py listen); every file at -20 LUFS.
+
+dyn5_A#3.wav: 4 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.1 x rms; A#3t:-22c/0.04 A#3t:+3c/1.00 A#3t:+0c/1.00 A#3t:-4c/1.00 A#3t:-6c/1.00; note changes' click measure median -4 dB, worst 5 dB; 91 s
+dyn5_B3.wav: 3 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.1 x rms; B3t:-23c/0.03 B3t:-17c/0.56 B3t:-1c/1.00 B3t:-8c/1.00 B3t:-9c/1.00; note changes' click measure median -2 dB, worst 3 dB; 91 s
+dyn5_C4.wav: 4 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.1 x rms; C4t:-27c/0.06 C4t:-3c/1.00 C4t:-3c/1.00 C4t:-14c/1.00 C4t:-14c/1.00; note changes' click measure median -0 dB, worst 3 dB; 91 s
+dyn5_C#4.wav: 4 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.1 x rms; C#4t:-21c/0.40 C#4t:-7c/1.00 C#4t:-5c/1.00 C#4t:-10c/1.00 C#4t:-13c/1.00; note changes' click measure median -6 dB, worst 2 dB; 91 s
+dyn5_D4.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.0 x rms; D4t:-1c/1.00 D4t:+1c/1.00 D4t:+3c/1.00 D4t:+1c/1.00 D4t:+0c/1.00; note changes' click measure median 6 dB, worst 12 dB; 92 s
+dyn5_D#4.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.1 x rms; D#4t:+4c/1.00 D#4t:-1c/1.00 D#4t:+1c/1.00 D#4t:-4c/1.00 D#4t:-4c/1.00; note changes' click measure median 5 dB, worst 11 dB; 92 s
+dyn5_E4.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.1 x rms; E4t:-3c/1.00 E4t:-1c/1.00 E4t:-1c/1.00 E4t:+3c/1.00 E4t:-3c/1.00; note changes' click measure median 7 dB, worst 11 dB; 92 s
+dyn5_F4.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.2 x rms; F4t:+6c/1.00 F4t:+1c/1.00 F4t:-8c/1.00 F4t:-8c/1.00 F4t:-8c/1.00; note changes' click measure median -10 dB, worst 6 dB; 92 s
+dyn5_F#4.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.1 x rms; F#4t:-4c/1.00 F#4t:-0c/1.00 F#4t:-2c/1.00 F#4t:-1c/1.00 F#4t:-1c/1.00; note changes' click measure median 11 dB, worst 13 dB; 91 s
+dyn5_G4.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.1 x rms; G4t:-0c/1.00 G4t:-1c/1.00 G4t:-0c/1.00 G4t:+3c/1.00 G4t:+1c/1.00; note changes' click measure median 10 dB, worst 13 dB; 91 s
+dyn5_G#4.wav: 4 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.3 x rms; G#4t:-10c/1.00 G#4t:+1c/1.00 G#4t:-36c/0.01 G#4t:-1c/1.00 G#4t:-8c/1.00; note changes' click measure median 8 dB, worst 14 dB; 91 s
+dyn5_A4.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.3 x rms; A4t:-7c/1.00 A4t:-2c/1.00 A4t:-0c/1.00 A4t:-8c/1.00 A4t:-6c/1.00; note changes' click measure median 14 dB, worst 15 dB; 92 s
+dyn5_A#4.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.4 x rms; A#4t:+1c/1.00 A#4t:+1c/1.00 A#4t:-5c/1.00 A#4t:-3c/1.00 A#4t:+0c/1.00; note changes' click measure median 13 dB, worst 13 dB; 92 s
+dyn5_B4.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.4 x rms; B4t:-3c/1.00 B4t:+7c/1.00 B4t:+0c/1.00 B4t:+5c/1.00 B4t:-10c/1.00; note changes' click measure median 11 dB, worst 12 dB; 91 s
+dyn5_C5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.5 x rms; C5t:-1c/1.00 C5t:-1c/1.00 C5t:-6c/1.00 C5t:-1c/1.00 C5t:-4c/1.00; note changes' click measure median 13 dB, worst 14 dB; 91 s
+dyn5_C#5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.5 x rms; C#5t:+12c/1.00 C#5t:+12c/1.00 C#5t:+11c/1.00 C#5t:+6c/1.00 C#5t:+2c/1.00; note changes' click measure median -5 dB, worst 13 dB; 91 s
+dyn5_D5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.4 x rms; D5t:+6c/1.00 D5t:+6c/1.00 D5t:+5c/1.00 D5t:+4c/1.00 D5t:-1c/1.00; note changes' click measure median -1 dB, worst 13 dB; 91 s
+dyn5_D#5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.2 x rms; D#5t:+4c/1.00 D#5t:+0c/1.00 D#5t:-1c/1.00 D#5t:-1c/1.00 D#5t:+10c/1.00; note changes' click measure median 13 dB, worst 15 dB; 91 s
+dyn5_E5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.4 x rms; E5t:+2c/1.00 E5t:+0c/1.00 E5t:+0c/1.00 E5t:-8c/1.00 E5t:-0c/1.00; note changes' click measure median 3 dB, worst 10 dB; 90 s
+dyn5_F5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.9 x rms; F5t:+2c/1.00 F5t:+2c/1.00 F5t:+0c/1.00 F5t:-4c/1.00 F5t:+1c/1.00; note changes' click measure median 12 dB, worst 13 dB; 92 s
+dyn5_F#5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.3 x rms; F#5t:+9c/1.00 F#5t:+5c/1.00 F#5t:-1c/1.00 F#5t:-2c/1.00 F#5t:+1c/1.00; note changes' click measure median 9 dB, worst 12 dB; 91 s
+dyn5_G5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.2 x rms; G5t:-13c/0.89 G5t:-4c/1.00 G5t:+2c/1.00 G5t:-0c/1.00 G5t:-14c/1.00; note changes' click measure median -13 dB, worst 7 dB; 85 s
+dyn5_G#5.wav: 3 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.6 x rms; G#5t:-c/0.00 G#5t:-c/0.00 G#5t:+1c/1.00 G#5t:-1c/1.00 G#5t:-4c/1.00; note changes' click measure median 10 dB, worst 18 dB; 84 s
+dyn5_A5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 1.0 x rms; A5t:+2c/1.00 A5t:+3c/1.00 A5t:+7c/1.00 A5t:-8c/1.00 A5t:-1c/1.00; note changes' click measure median 11 dB, worst 12 dB; 85 s
+dyn5_A#5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.6 x rms; A#5t:+7c/1.00 A#5t:-10c/1.00 A#5t:+3c/1.00 A#5t:+3c/1.00 A#5t:+3c/1.00; note changes' click measure median 11 dB, worst 11 dB; 86 s
+dyn5_B5.wav: 5 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 0.4 x rms; B5t:-1c/0.92 B5t:-11c/0.99 B5t:+8c/1.00 B5t:+13c/1.00 B5t:+13c/1.00; note changes' click measure median 10 dB, worst 10 dB; 84 s
+dyn5_C6.wav: 1 of 5 notes on pitch (15 c, 0.8 of the frames), start peak 1.6 x rms; C6t:-c/0.00 C6t:-c/0.00 C6t:-c/0.00 C6t:+1c/1.00 C6t:-c/0.00; note changes' click measure median 13 dB, worst 13 dB; 82 s

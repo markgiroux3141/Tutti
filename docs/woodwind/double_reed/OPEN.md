@@ -514,6 +514,65 @@ Open now, in the order that decides most:
    ground, the bell as a tone dial, D4 up, the damping per dynamic, reed scraping, a bassoonist's lip
    values, 2-8 kHz at pp.
 
+### A13. The oboe's deep reed (O-157 to O-182, 2026-12-13/14): does one reed with a practised embouchure per note make the instrument?
+
+The user's frame (2026-12-13): today's oboe is "a bit of a hack that uses different reeds for different
+notes"; a physically truer one is worth chasing if it works; the per-note part may be as large as needed (a
+reed per range or per note, even the tube) "as long as the interpolation between notes for things like slurs
+remained real sounding". So far the per-note part is the embouchure alone. Open, in the order that decides most:
+
+1. ~~The ear on five notes joined~~ (heard 2026-12-13: "All of these sound better than todays oboe in tone,
+   danamics, and general behavior around attack, slur,etc."). **Now: the ear on the whole range**
+   (`reports/woodwind/oboe/deep_reed/note/phrase/range3/`: its README's order; after `range1/` the user wrote
+   "that sounds good, let's continue", naming no file).
+2. **The low notes' narrow band** (A#3-E4: 3-5 whole notes of 36 on the survey, 0.25-1.25 kPa of breath between
+   silence and the octave; F#4 up 1-3.5 kPa). It follows the octave resonance's strength (r = -0.82 over three
+   tubes); the fit cannot lower that with the pitches held (-0.02). Untested: a bore-first redesign, a reed-side
+   lever (the reed's volume moved the octave the other way: from 0.075 cm³ the loud D4 flips). **This is now
+   the item that decides the leaps (O-178):** at its playing point every low note also has silence as a stable
+   state, an arrival from the octave above catches only in the band's top cell, and about 2 300 takes of
+   gestures (landing places, pushes, glides, the tongue's timing and force, a legato tongue) end at 88-92 %
+   of leaps landing. The lever left is the band's width (a reed or tube trim per note, which the user allows)
+   or a player that hears a miss and re-kicks (a hole of 0.1 s).
+3. **The break's three faults (O-177), after O-178 to O-180:** (a) the half-hole notes' tongued start inside
+   a phrase is clean with half the accent (60 of 60); from silence D5 still starts with 0.09 s of dirt and soft
+   C#5 / D5 take 0.24-0.28 s; (b) a slur down from the octave lands by the band's top and a glide (all eleven
+   low notes), through an octave blip of 0.05-0.16 s on E4, F#4, G4, A4, D4, B3; other leaps down by a
+   practised arrival per note: 88 % on held-out takes, so **open**; (c) C6 lands from A5, B5 and G5 with a
+   brush of the tongue and the push (not from E5); G5 slurred down from C6 has 0.13 s of dirt.
+4. **Tongued notes are draws:** ~~on A#3-C#4 a tongued note starts and dies about 1 time in 12~~ (the knot sat
+   one cell from silence; at the band's middle 120 of 120, O-178). A tongued **leap** down still fails 1 time
+   in 12 with the fingers first (1 in 4 before): D#5 to B3 / C#4, A5 to E4, A4 to A#3 in the phrases. The
+   accent's size, hold and length, the tongue's force, release time and timing are spent (O-178's counts).
+5. **The tick on descending slurs** (G4-F#4, E4-D4; 4-7 dB over the crest above 4 kHz for one 5 ms frame). Not
+   the embouchure's move (5 / 30 / 80 ms alike): the closing hole's; today's oboe with the same fingers has none.
+6. **The top above 7.5 kHz** (loud +11..+13 dB over the Iowa oboist at 7.5-13 kHz on D4; O-173) and the medium
+   and loud notes steadier than a player (sd 0.05 dB). A labelled roll-off was rendered once as a hack (O-172).
+7. **The dynamic range:** with looser lips and more breath (maps `n7`, O-180) 10.5-18.0 dB per note's line
+   (median 15.4; 11.9 before), 12.9 dB in the levels files (the Iowa oboist's median 14.4; today's oboe 5.9).
+   The loud ends run 10-14 c flat (21 of 27 notes), F#4 13-18 c sharp at soft and medium: a tuning pass over
+   the dynamics is open (the holes were fitted at the band's middle of the old maps). A#3's soft end is still
+   +14 c and -17 dB (the bell's note). The pad's place gave 1-3 dB with broken bands (not adopted). Unheard:
+   whether the loosest lip's loud note is still an oboe.
+8. **The tube's rule (O-176):** the bore and the bell are the tone (D4 +8 dB at 1.8-2 kHz when a refit moved
+   them); only the holes tune. A#3's pitch and the low notes' octave resonance are bell and bore questions, so
+   they cost a listening test on D4.
+9. Not run-time inputs: the reed's volume and the pad's damping (a per-note reed value could not move inside a
+   slur without engine work); the lip's force, the breath and the pad's place are.
+10. **From K. 314 (O-181):** a tongued low note starts flat (-13 c at the release, -35 c after 50 ms, on
+    pitch after ~90 ms; A4 to -63 c), so a tongued 16th of E4, F4, D4 reads 17-28 c flat as a whole (today's
+    oboe: +24 c, on pitch in 30 ms); its cause is not looked at (the accent's fall is the first suspect; the
+    accent itself is needed: at 0.25 the low notes die, O-178). The vibrato's level is under the players'
+    (0.6-2.1 dB against 2.0-3.2) because the lip that raises the pitch lowers the level; whether a player's
+    pitch and level swing in phase on the oboe has no source here. D6 exists only by a fingering with the
+    first finger lifted (design: chosen; heard in K. 314's bars 37, 83, 85, 90 with no remark).
+11. **Since the adoption (O-182: the deep reed is the oboe):** the third octave is missing (a pilot on the
+    chart's fingerings: C#6 22 whole notes of 70 cells but most of them sharp, D#6 0, E6 6, F6 1; the
+    earlier oboe played to F6): a map for C#6, other fingerings or a reed for that range for the rest. The
+    player is scripts on the bassoon's run-time reed with its data under `reports/` and costs ~40 x real
+    time on one core: into the package, then Rust, is the user's call. The earlier oboe's code stays
+    (the tube design, the chart and the fingers are shared; the earlier studies play it).
+
 ## B. The main session's assessment (2026-12-08, ~23:00), as hypotheses
 
 From [DOUBLE_REED_RECORD_HANDOFF.md](../DOUBLE_REED_RECORD_HANDOFF.md):

@@ -1,12 +1,15 @@
-"""Mozart's Oboe Concerto in C, K. 314, first movement, passages played on the main oboe
-(``oboe_design.main_oboe()``) by its fingers, tongue and breath (docs/woodwind/WOODWIND_PLAN.md,
-"The designed oboe"):
+"""Mozart's Oboe Concerto in C, K. 314, first movement: the passages' score and its performance
+(the played notes, their lengths and dynamics). Since 2026-12-14 the oboe that plays them is the
+deep reed (``oboe_shell_k314.py``, which this script's ``main`` runs; docs/woodwind/double_reed/
+LEDGER O-181, O-182). The renderer below (``_render``, ``with_dynamics``, ``events``) is the
+earlier oboe's, the lumped reed of ``oboe_design.main_oboe()``, kept for its studies' scripts
+(docs/woodwind/WOODWIND_PLAN.md, "The designed oboe"). The passages:
 - bars 39-47, the solo's first phrase inside the chart's range (Bb3-C6);
 - bars 32-47, the solo's entrance (the run, the C6 held four bars, the turn up to D6) into it;
 - bars 82-90, the second solo's climb, D6 four times.
 D6 plays the main oboe's third octave (``oboe_design.THIRD_OCTAVE``).
 
-    uv run python scripts/woodwind/oboe_mozart_k314.py [--only TAKE ...] [--dir NAME]
+    uv run python scripts/woodwind/oboe_mozart_k314.py [passages --passages 39-47 ...] [--draws N]
 
 The notes and articulation are read from the solo oboe part typeset by "Notenschreiber"
 (IMSLP #33631, 2009, CC BY-SA 3.0; web: https://imslp.org/wiki/Special:ImagefromIndex/33631):
@@ -38,6 +41,10 @@ comes up (the player keeps the breath; only the fingers move: ``double_reed.perf
 legato); every other note is tongued (the tongue stops the reed at the release and lets go
 after ``TONGUE_DELAY_S``), its key pressed that much early so the attack lands on the beat.
 Vibrato (``tutti/woodwind/vibrato.py``) on the notes of 0.4 s and longer.
+
+The four paragraphs above from "Dynamics within a note" describe the earlier oboe's player. The
+deep reed's follows the same played notes and dynamic shapes along each note's practised line
+(``oboe_shell_k314.py``'s header).
 
 Writes reports/woodwind/mozart_k314/ (dry + plate, -20 LUFS, spectrograms; README the guide;
 performance*.json the played notes).
@@ -438,9 +445,17 @@ def _score(passage: str) -> list[dict]:
 
 
 def main() -> None:
+    """The passages on the oboe: the deep reed's player renders them (``oboe_shell_k314.main``)."""
+    import oboe_shell_k314
+
+    oboe_shell_k314.main()
+
+
+def main_lumped() -> None:
+    """The earlier oboe's takes (the lumped reed), for its studies: ``--dir`` names their folder."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", nargs="*", default=None)
-    ap.add_argument("--dir", default=NAME, help="the output folder under reports/woodwind/")
+    ap.add_argument("--dir", required=True, help="the output folder under reports/woodwind/")
     args = ap.parse_args()
     jobs = [  # (take, seed, passage, mode): the main oboe, vibrato on the long notes
         (f"k314_b{passage}{'_take2' if seed == 2 else ''}", seed, passage, "lips")

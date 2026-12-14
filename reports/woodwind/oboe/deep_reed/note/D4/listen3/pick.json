@@ -1,0 +1,1 @@
+{"base": {"note": "D4", "lip_mm": 5.0, "tube": "x1.001", "blade": null, "accent": 0.5, "dur_s": 2.2, "noise": 1.0, "variant": "pad2-10_c35000", "var": {"substeps": 8}, "lump_m3": 5e-08}, "points": [[3.0, 2000.0], [2.6, 3500.0], [2.4, 4500.0], [2.0, 6500.0]]}

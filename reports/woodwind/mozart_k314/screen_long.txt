@@ -1,0 +1,9 @@
+Mozart K. 314 on the oboe: the deep reed, the per-note player (tube dn-e1, lines from the maps 'n7'; oboe_shell_k314.py). Dry and plate at -20 LUFS. The screen per take (the ear is final).
+
+long_notes_vibrato.wav / _plate.wav: 10 notes, 26.2 s (950 s to play). Of the 10 notes of 0.12 s and longer 10 on pitch (15 c, 0.8 of the frames), |cents| median 9; their levels span 0.4 dB. Of the 0 shorter notes 0 have a frame on the note.
+    vibrato as played, bar 0 G4 at 2.60 s: 22 c and 0.8 dB peak to trough
+    vibrato as played, bar 0 C5 at 7.80 s: 25 c and 1.7 dB peak to trough
+    vibrato as played, bar 0 E5 at 13.00 s: 29 c and 0.6 dB peak to trough
+    vibrato as played, bar 0 G5 at 18.20 s: 16 c and 1.3 dB peak to trough
+    vibrato as played, bar 0 C6 at 23.40 s: 31 c and 1.6 dB peak to trough
+    screen: bar 0 C5 at 7.80 s: note (1.41 s), note (0.50 s)

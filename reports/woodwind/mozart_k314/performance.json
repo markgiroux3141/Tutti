@@ -1,24 +1,19 @@
 {
  "source": "IMSLP #33631 (Mozart K. 314, oboe solo part, typeset by Notenschreiber 2009, CC BY-SA 3.0; web: https://imslp.org/wiki/Special:ImagefromIndex/33631)",
- "instrument": "oboe_design.main_oboe() (config/woodwind/oboe.json)",
+ "instrument": "the oboe's deep reed: tube dn-e1, lines from the maps 'n7', the practised arrivals (scripts/woodwind/oboe_shell_k314.py; LEDGER O-181, O-182)",
+ "dynamic": {
+  "vel_tau": 0.235,
+  "top": 0.8
+ },
  "vibrato": {
   "rate_hz": 5.4,
   "rate_sd": 0.15,
-  "breath": 0.12,
-  "lips": 0.14,
-  "depth": 1.0,
-  "min_note_s": 0.4,
-  "onset": 0.2,
-  "ramp": 0.3,
-  "onset_s": [
-   0.06,
-   0.25
-  ],
-  "ramp_s": [
-   0.1,
-   0.35
-  ],
-  "release_s": 0.05
+  "cents": 30.0,
+  "db": 2.5,
+  "breath_max": 0.12,
+  "lip_max_n": 0.1,
+  "room": 0.4,
+  "min_note_s": 0.4
  },
  "passage": "39-47",
  "notes": [
@@ -867,70 +862,16 @@
  ],
  "takes": [
   {
-   "take": "k314_b32-47",
-   "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.416713256901849,
-   "peak_dbfs_plate": -5.69261563747022
-  },
-  {
-   "take": "k314_b32-47_take2",
-   "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.423525494946928,
-   "peak_dbfs_plate": -5.634403360059195
-  },
-  {
    "take": "k314_b39-47",
-   "seconds": 17.483770833333335,
-   "peak_dbfs_dry": -5.9705175739942264,
-   "peak_dbfs_plate": -6.259331697790693
+   "seconds": 16.733770833333335,
+   "peak_dbfs_dry": -7.604121190528025,
+   "peak_dbfs_plate": -7.015757335637295
   },
   {
    "take": "k314_b39-47_take2",
-   "seconds": 17.483770833333335,
-   "peak_dbfs_dry": -5.965091494186424,
-   "peak_dbfs_plate": -6.15257423394119
-  },
-  {
-   "take": "k314_b82-90",
-   "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -6.751153601219527,
-   "peak_dbfs_plate": -6.3991956308562505
-  },
-  {
-   "take": "k314_b82-90_take2",
-   "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -6.808075499179172,
-   "peak_dbfs_plate": -6.454813562299723
-  },
-  {
-   "take": "long_notes_vibrato",
-   "seconds": 15.9,
-   "peak_dbfs_dry": -11.756024726105212,
-   "peak_dbfs_plate": -9.356217012857787
-  },
-  {
-   "take": "k314_b32-47_breath",
-   "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.897060031629328,
-   "peak_dbfs_plate": -5.512927393579483
-  },
-  {
-   "take": "k314_b32-47_flat",
-   "seconds": 31.483770833333335,
-   "peak_dbfs_dry": -5.659846318501806,
-   "peak_dbfs_plate": -5.22385840278311
-  },
-  {
-   "take": "k314_b82-90_breath",
-   "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.5925081327595265,
-   "peak_dbfs_plate": -5.606581875469589
-  },
-  {
-   "take": "k314_b82-90_flat",
-   "seconds": 18.408979166666665,
-   "peak_dbfs_dry": -5.5813397132510465,
-   "peak_dbfs_plate": -5.605260732301605
+   "seconds": 16.733770833333335,
+   "peak_dbfs_dry": -7.653643275278599,
+   "peak_dbfs_plate": -7.864883805048298
   }
  ]
 }

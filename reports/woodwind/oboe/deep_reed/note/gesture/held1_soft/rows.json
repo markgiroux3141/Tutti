@@ -1,0 +1,2290 @@
+[
+ {
+  "name": "F4_As3_practised",
+  "tag": [
+   "F4:A#3",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "F4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "A#3",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 5.931845889947435,
+    "level_db": -17.58140568804933,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 14.27203388918847,
+    "level_db": -16.931398965291823,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 59.85257779993117
+ },
+ {
+  "name": "F4_As3_practised",
+  "tag": [
+   "F4:A#3",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "F4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "A#3",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 5.9332081651873825,
+    "level_db": -17.57832225898437,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 14.288297267357436,
+    "level_db": -16.888889892678677,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 61.259523999877274
+ },
+ {
+  "name": "As4_As3_practised",
+  "tag": [
+   "A#4:A#3",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "A#4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "A#3",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.47911131851469,
+    "level_db": -16.24277599525376,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.01,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 14.176739242415039,
+    "level_db": -16.351143087206786,
+    "labels": "oxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 60.52572389971465
+ },
+ {
+  "name": "As4_As3_practised",
+  "tag": [
+   "A#4:A#3",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "A#4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "A#3",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.519391735960458,
+    "level_db": -16.226968294397956,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.01,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 14.172928790817513,
+    "level_db": -16.36066687605829,
+    "labels": "oxxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 60.86133369989693
+ },
+ {
+  "name": "Fs4_B3_practised",
+  "tag": [
+   "F#4:B3",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "F#4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "B3",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 8.20922922468769,
+    "level_db": -20.313046297920714,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": null,
+    "wrong_s": 0.62,
+    "share": 0.015873015873015872,
+    "held": false,
+    "ends": "octave",
+    "cents": 3.286877495503779,
+    "level_db": -17.610724768690233,
+    "labels": "nxxnnnnoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 62.65784369967878
+ },
+ {
+  "name": "Fs4_B3_practised",
+  "tag": [
+   "F#4:B3",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "F#4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "B3",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 8.385540881014716,
+    "level_db": -20.35651712134088,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.01,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 5.062647062660798,
+    "level_db": -20.230351705303843,
+    "labels": "txxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 62.44007399957627
+ },
+ {
+  "name": "B4_B3_practised",
+  "tag": [
+   "B4:B3",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "B4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "B3",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.591386748843647,
+    "level_db": -22.3125713927017,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.01,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.854947741594479,
+    "level_db": -22.27837689591115,
+    "labels": "oxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 61.3344950992614
+ },
+ {
+  "name": "B4_B3_practised",
+  "tag": [
+   "B4:B3",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "B4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "B3",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.6014806097672105,
+    "level_db": -22.312341393656205,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.01,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.856227553155344,
+    "level_db": -22.27446329721221,
+    "labels": "oxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 62.589898199774325
+ },
+ {
+  "name": "G4_C4_practised",
+  "tag": [
+   "G4:C4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "G4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "C4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 4.172549325074331,
+    "level_db": -22.06939182190561,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.1023447392935415,
+    "level_db": -21.583496339639318,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 61.84572460036725
+ },
+ {
+  "name": "G4_C4_practised",
+  "tag": [
+   "G4:C4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "G4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "C4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 4.201850840378666,
+    "level_db": -22.07455501412916,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.08927129240108,
+    "level_db": -21.645665538324092,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 61.81248710025102
+ },
+ {
+  "name": "C5_C4_practised",
+  "tag": [
+   "C5:C4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "C5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "C4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 4.1153922216194045,
+    "level_db": -22.221906953958417,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.01,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.08837756284265,
+    "level_db": -21.682455322513043,
+    "labels": "oxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 60.1894180001691
+ },
+ {
+  "name": "C5_C4_practised",
+  "tag": [
+   "C5:C4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "C5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "C4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 4.131920829535148,
+    "level_db": -22.22182090803056,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.01,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.09226425351546,
+    "level_db": -21.690586336669192,
+    "labels": "onxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 60.057288200594485
+ },
+ {
+  "name": "Gs4_Cs4_practised",
+  "tag": [
+   "G#4:C#4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "G#4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "C#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": -3.212610638386323,
+    "level_db": -23.284259009200674,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 4.532262657509531,
+    "level_db": -23.306875964612345,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 61.0616939002648
+ },
+ {
+  "name": "Gs4_Cs4_practised",
+  "tag": [
+   "G#4:C#4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "G#4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "C#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": -3.2024719432961084,
+    "level_db": -23.293485966798606,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 4.540595674134264,
+    "level_db": -23.297404004879304,
+    "labels": "xxxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 61.57561109960079
+ },
+ {
+  "name": "Cs5_Cs4_practised",
+  "tag": [
+   "C#5:C#4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "C#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "C#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.147,
+    "wrong_s": 0.04,
+    "share": 0.7647058823529411,
+    "held": true,
+    "ends": "note",
+    "cents": 10.599605217133174,
+    "level_db": -20.91417444809357,
+    "labels": "xxxxxxxxxxbbbbnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.09000000000000002,
+    "wrong_s": 0.09,
+    "share": 0.9523809523809523,
+    "held": true,
+    "ends": "note",
+    "cents": 2.5230119988606208,
+    "level_db": -20.703485920698178,
+    "labels": "ooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 59.94259740039706
+ },
+ {
+  "name": "Cs5_Cs4_practised",
+  "tag": [
+   "C#5:C#4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "C#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "C#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.077,
+    "wrong_s": 0.04,
+    "share": 0.9705882352941176,
+    "held": true,
+    "ends": "note",
+    "cents": 10.57840428581525,
+    "level_db": -20.92775299439641,
+    "labels": "xxxbbbbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.14999999999999997,
+    "wrong_s": 0.15,
+    "share": 0.14285714285714285,
+    "held": false,
+    "ends": "lost",
+    "cents": -3.25501673098422,
+    "level_db": -46.76592685069153,
+    "labels": "ooooooooooooooonnnnnnnnnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  "elapsed_s": 60.538193800486624
+ },
+ {
+  "name": "A4_D4_practised",
+  "tag": [
+   "A4:D4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "A4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 10.56877997389909,
+    "level_db": -21.785887021958874,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 6.296122009381421,
+    "level_db": -21.664460656672816,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 59.20845980010927
+ },
+ {
+  "name": "A4_D4_practised",
+  "tag": [
+   "A4:D4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "A4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 10.570796950508505,
+    "level_db": -21.785596205165767,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 6.248044808086769,
+    "level_db": -21.668415568624305,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 60.39961829967797
+ },
+ {
+  "name": "D5_D4_practised",
+  "tag": [
+   "D5:D4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.097,
+    "wrong_s": 0.01,
+    "share": 0.9117647058823529,
+    "held": true,
+    "ends": "note",
+    "cents": 14.734851501918369,
+    "level_db": -19.359353893211495,
+    "labels": "xxxxxxxxbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.09000000000000002,
+    "wrong_s": 0.09,
+    "share": 0.9523809523809523,
+    "held": true,
+    "ends": "note",
+    "cents": 5.272221259643235,
+    "level_db": -19.43899091814695,
+    "labels": "ooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 59.70976379979402
+ },
+ {
+  "name": "D5_D4_practised",
+  "tag": [
+   "D5:D4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.087,
+    "wrong_s": 0.02,
+    "share": 0.9411764705882353,
+    "held": true,
+    "ends": "note",
+    "cents": 14.736500262598064,
+    "level_db": -19.36193461852489,
+    "labels": "xxxxxxbbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.13999999999999996,
+    "wrong_s": 0.14,
+    "share": 0.15873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": -3.4071453450857856,
+    "level_db": -46.7448619769042,
+    "labels": "oooooooooooooonnnnnnnnnnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  "elapsed_s": 60.685906500555575
+ },
+ {
+  "name": "As4_Ds4_practised",
+  "tag": [
+   "A#4:D#4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "A#4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "D#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 12.584059576173793,
+    "level_db": -18.646929102483014,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 10.684933838373514,
+    "level_db": -19.775903050880537,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.29512059967965
+ },
+ {
+  "name": "As4_Ds4_practised",
+  "tag": [
+   "A#4:D#4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "A#4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "D#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "A#4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 12.57272361985504,
+    "level_db": -18.629916269693453,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 10.683467153526635,
+    "level_db": -19.733797066170187,
+    "labels": "xxxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 62.98465299978852
+ },
+ {
+  "name": "Ds5_Ds4_practised",
+  "tag": [
+   "D#5:D#4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "D#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "D#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.06699999999999999,
+    "wrong_s": 0.02,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 10.732717987428416,
+    "level_db": -23.899387452071927,
+    "labels": "xxxxbbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.04999999999999999,
+    "wrong_s": 0.05,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.766702508392598,
+    "level_db": -23.95213999129564,
+    "labels": "ooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 64.01440939959139
+ },
+ {
+  "name": "Ds5_Ds4_practised",
+  "tag": [
+   "D#5:D#4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "D#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "D#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.056999999999999995,
+    "wrong_s": 0.01,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 10.740247246302431,
+    "level_db": -23.900175134329096,
+    "labels": "xxxxbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.09000000000000002,
+    "wrong_s": 0.09,
+    "share": 0.2698412698412698,
+    "held": false,
+    "ends": "lost",
+    "cents": 2.1058103631613365,
+    "level_db": -44.41679555558424,
+    "labels": "ooooooooonnnnnnnnnnnnnnnnnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  "elapsed_s": 64.08733719959855
+ },
+ {
+  "name": "B4_E4_practised",
+  "tag": [
+   "B4:E4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "B4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.921903053727635,
+    "level_db": -21.887704552194347,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 1.7662732462773558,
+    "level_db": -21.91430601183802,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.64913049992174
+ },
+ {
+  "name": "B4_E4_practised",
+  "tag": [
+   "B4:E4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "B4",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 7.927192009740746,
+    "level_db": -21.884365274543555,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 1.7748081615462974,
+    "level_db": -21.914447555183713,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.2468496998772
+ },
+ {
+  "name": "E5_E4_practised",
+  "tag": [
+   "E5:E4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.95537246922329,
+    "level_db": -21.903519309631402,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.03,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 2.667505302327532,
+    "level_db": -22.090146984656194,
+    "labels": "ooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.30128839984536
+ },
+ {
+  "name": "E5_E4_practised",
+  "tag": [
+   "E5:E4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.98576732584036,
+    "level_db": -21.891031210725167,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.03,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 2.663463211879625,
+    "level_db": -22.088798467919325,
+    "labels": "ooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.27342639956623
+ },
+ {
+  "name": "C5_F4_practised",
+  "tag": [
+   "C5:F4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "C5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "F4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 3.960455641798456,
+    "level_db": -22.059970441981925,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.019999999999999962,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.671961722403307,
+    "level_db": -21.193526548041568,
+    "labels": "xxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 64.26907810010016
+ },
+ {
+  "name": "C5_F4_practised",
+  "tag": [
+   "C5:F4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "C5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "F4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 3.976512761865196,
+    "level_db": -22.058480519952848,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.680629444744348,
+    "level_db": -21.19897187949348,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.35052820015699
+ },
+ {
+  "name": "F5_F4_practised",
+  "tag": [
+   "F5:F4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "F5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "F4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.468836239324006,
+    "level_db": -19.09189205894734,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.031746031746031744,
+    "held": false,
+    "ends": "lost",
+    "cents": -10.985723997582756,
+    "level_db": -50.634062073133926,
+    "labels": "ooooonnnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  "elapsed_s": 62.9340086998418
+ },
+ {
+  "name": "F5_F4_practised",
+  "tag": [
+   "F5:F4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "F5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "F4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.472830066483928,
+    "level_db": -19.10046745929351,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.031746031746031744,
+    "held": false,
+    "ends": "lost",
+    "cents": -13.88554817165907,
+    "level_db": -49.96549591476408,
+    "labels": "ooooonnnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  "elapsed_s": 62.722678700461984
+ },
+ {
+  "name": "Cs5_Fs4_practised",
+  "tag": [
+   "C#5:F#4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "C#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "F#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.147,
+    "wrong_s": 0.02,
+    "share": 0.7647058823529411,
+    "held": true,
+    "ends": "note",
+    "cents": 9.790141884213877,
+    "level_db": -19.282366204526458,
+    "labels": "xxxxxxxxxxxxbbnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.019999999999999962,
+    "wrong_s": 0.0,
+    "share": 0.9841269841269841,
+    "held": true,
+    "ends": "note",
+    "cents": 7.259030571235025,
+    "level_db": -19.329952981637142,
+    "labels": "xxnnnnnnnnnonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.30745469965041
+ },
+ {
+  "name": "Cs5_Fs4_practised",
+  "tag": [
+   "C#5:F#4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "C#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "F#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "C#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.127,
+    "wrong_s": 0.01,
+    "share": 0.8235294117647058,
+    "held": true,
+    "ends": "note",
+    "cents": 9.753201472716405,
+    "level_db": -19.298081738431733,
+    "labels": "xxxxxxxxxxxbnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 0.9523809523809523,
+    "held": true,
+    "ends": "note",
+    "cents": 7.354890309309692,
+    "level_db": -19.3604064238847,
+    "labels": "xxxnnnnnnnnooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.362374999560416
+ },
+ {
+  "name": "Fs5_Fs4_practised",
+  "tag": [
+   "F#5:F#4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "F#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "F#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.016999999999999994,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 10.30978156765517,
+    "level_db": -20.054434462757314,
+    "labels": "xnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.34,
+    "wrong_s": 0.34,
+    "share": 0.47619047619047616,
+    "held": true,
+    "ends": "note",
+    "cents": 8.74253822938114,
+    "level_db": -20.181819234270485,
+    "labels": "oooooooooooooooooooooooooooooooooonnnnnooooonnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.203315099701285
+ },
+ {
+  "name": "Fs5_Fs4_practised",
+  "tag": [
+   "F#5:F#4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "F#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "F#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "F#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.016999999999999994,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 10.286718036409185,
+    "level_db": -20.051761910411816,
+    "labels": "xnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.36000000000000004,
+    "wrong_s": 0.36,
+    "share": 0.47619047619047616,
+    "held": true,
+    "ends": "note",
+    "cents": 8.759730946597514,
+    "level_db": -20.162123805616204,
+    "labels": "oooooooooooooooooooooooooooooooooooonnnnnnnnooonnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.31300670001656
+ },
+ {
+  "name": "D5_G4_practised",
+  "tag": [
+   "D5:G4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "G4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.097,
+    "wrong_s": 0.01,
+    "share": 0.9117647058823529,
+    "held": true,
+    "ends": "note",
+    "cents": 14.734851501918369,
+    "level_db": -19.359353893211495,
+    "labels": "xxxxxxxxbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.019999999999999962,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 3.5739511784359412,
+    "level_db": -20.933823029682394,
+    "labels": "xxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.35250010062009
+ },
+ {
+  "name": "D5_G4_practised",
+  "tag": [
+   "D5:G4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "G4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.087,
+    "wrong_s": 0.02,
+    "share": 0.9411764705882353,
+    "held": true,
+    "ends": "note",
+    "cents": 14.73649938779591,
+    "level_db": -19.36193461852489,
+    "labels": "xxxxxxbbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.019999999999999962,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 3.5499941457487822,
+    "level_db": -20.927773912983135,
+    "labels": "xxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 62.62850540038198
+ },
+ {
+  "name": "G5_G4_practised",
+  "tag": [
+   "G5:G4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "G5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "G4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.026999999999999996,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 11.994828031338486,
+    "level_db": -21.532584231426185,
+    "labels": "xxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.04999999999999999,
+    "wrong_s": 0.05,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 4.176288434067498,
+    "level_db": -22.021551414966034,
+    "labels": "ooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 62.76666640024632
+ },
+ {
+  "name": "G5_G4_practised",
+  "tag": [
+   "G5:G4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "G5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "G4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.026999999999999996,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 11.952441713820825,
+    "level_db": -21.53761762621391,
+    "labels": "xxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.04,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 4.1879942356112325,
+    "level_db": -22.017106848442566,
+    "labels": "oooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 63.035668700002134
+ },
+ {
+  "name": "Ds5_Gs4_practised",
+  "tag": [
+   "D#5:G#4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "D#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "G#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.06699999999999999,
+    "wrong_s": 0.02,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 11.276733908266532,
+    "level_db": -24.804881701111672,
+    "labels": "xxxxbbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "G#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.09000000000000002,
+    "wrong_s": 0.05,
+    "share": 0.2698412698412698,
+    "held": false,
+    "ends": "lost",
+    "cents": -1.4927579189795068,
+    "level_db": -53.22910356877744,
+    "labels": "xxxnooooonnnnnnnnnnnnnnnnnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  "elapsed_s": 48.2752970000729
+ },
+ {
+  "name": "Ds5_Gs4_practised",
+  "tag": [
+   "D#5:G#4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "D#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "G#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.056999999999999995,
+    "wrong_s": 0.01,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 11.281688482217705,
+    "level_db": -24.803044436386198,
+    "labels": "xxxxbnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "G#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.0,
+    "share": 0.4603174603174603,
+    "held": false,
+    "ends": "lost",
+    "cents": -3.490145888396995,
+    "level_db": -44.574416940914276,
+    "labels": "xxxnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  ],
+  "elapsed_s": 48.29372770059854
+ },
+ {
+  "name": "Gs5_Gs4_practised",
+  "tag": [
+   "G#5:G#4",
+   "practised"
+  ],
+  "draw": 2,
+  "items": [
+   [
+    "G#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "G#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.878660990251989,
+    "level_db": -23.04228868781188,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "G#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.019999999999999962,
+    "wrong_s": 0.02,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": -3.4126047634007555,
+    "level_db": -22.991904075498752,
+    "labels": "oonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 47.5284987995401
+ },
+ {
+  "name": "Gs5_Gs4_practised",
+  "tag": [
+   "G#5:G#4",
+   "practised"
+  ],
+  "draw": 3,
+  "items": [
+   [
+    "G#5",
+    0.45,
+    0.15,
+    "t",
+    {}
+   ],
+   [
+    "G#4",
+    0.7,
+    0.15,
+    "s"
+   ]
+  ],
+  "notes": [
+   {
+    "note": "G#5",
+    "art": "t",
+    "dyn": 0.15,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 9.882776438498434,
+    "level_db": -23.048629651874684,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "G#4",
+    "art": "s",
+    "dyn": 0.15,
+    "speak_s": 0.019999999999999962,
+    "wrong_s": 0.02,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": -3.43053387395218,
+    "level_db": -22.96312601807067,
+    "labels": "oonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 47.4580851001665
+ }
+]

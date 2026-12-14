@@ -1,0 +1,314 @@
+[
+ {
+  "note": "C4",
+  "dyn": 0.0,
+  "hz": 261.6255653005986,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 129,
+   "reaches_tenth": 129,
+   "fall_ms": 0.19107769121273244,
+   "fall_share_of_period": 0.049990808979864354,
+   "shut_share": 0.23978201634877383,
+   "min_re_max": 0.009235563687675311,
+   "max": 2.3421070470780367e-07
+  },
+  "today": {
+   "cycles": 129,
+   "reaches_tenth": 129,
+   "fall_ms": 0.16707176820230527,
+   "fall_share_of_period": 0.043710245801698695,
+   "shut_share": 0.07084468664850137,
+   "min_re_max": 0.0,
+   "max": 9.673374603636994e-07
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "C4",
+  "dyn": 0.5,
+  "hz": 261.6255653005986,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 129,
+   "reaches_tenth": 129,
+   "fall_ms": 0.19213872351567007,
+   "fall_share_of_period": 0.050268402155922605,
+   "shut_share": 0.17438692098092642,
+   "min_re_max": 0.0,
+   "max": 5.04699299879616e-07
+  },
+  "today": {
+   "cycles": 129,
+   "reaches_tenth": 129,
+   "fall_ms": 2.6737708934772733,
+   "fall_share_of_period": 0.6995268214902783,
+   "shut_share": 0.11989100817438691,
+   "min_re_max": 0.0,
+   "max": 1.9088849926185367e-06
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "C4",
+  "dyn": 1.0,
+  "hz": 261.6255653005986,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 129,
+   "reaches_tenth": 129,
+   "fall_ms": 0.2011871293577941,
+   "fall_share_of_period": 0.05263569644943754,
+   "shut_share": 0.15803814713896458,
+   "min_re_max": 0.0,
+   "max": 7.103594978332926e-07
+  },
+  "today": {
+   "cycles": 129,
+   "reaches_tenth": 129,
+   "fall_ms": 2.6972317649763813,
+   "fall_share_of_period": 0.7056647852586772,
+   "shut_share": 0.1335149863760218,
+   "min_re_max": 0.0,
+   "max": 2.3394295334517547e-06
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "D4",
+  "dyn": 0.0,
+  "hz": 293.6647679174076,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 145,
+   "reaches_tenth": 145,
+   "fall_ms": 0.1505027587409842,
+   "fall_share_of_period": 0.044197357716600716,
+   "shut_share": 0.44648318042813456,
+   "min_re_max": 0.004778401279584149,
+   "max": 2.5808936188880466e-07
+  },
+  "today": {
+   "cycles": 145,
+   "reaches_tenth": 0,
+   "fall_ms": null,
+   "fall_share_of_period": null,
+   "shut_share": 0.0,
+   "min_re_max": 0.8768987608562965,
+   "max": 3.871473142296902e-07
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "D4",
+  "dyn": 0.5,
+  "hz": 293.6647679174076,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 145,
+   "reaches_tenth": 145,
+   "fall_ms": 0.13989933098377924,
+   "fall_share_of_period": 0.04108350456515212,
+   "shut_share": 0.27217125382262997,
+   "min_re_max": 0.0,
+   "max": 4.428125879553291e-07
+  },
+  "today": {
+   "cycles": 145,
+   "reaches_tenth": 145,
+   "fall_ms": 2.4890467082646013,
+   "fall_share_of_period": 0.7309453239181115,
+   "shut_share": 0.11926605504587157,
+   "min_re_max": 0.0,
+   "max": 1.2960549378200197e-06
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "D4",
+  "dyn": 1.0,
+  "hz": 293.6647679174076,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 145,
+   "reaches_tenth": 145,
+   "fall_ms": 0.1295810945181781,
+   "fall_share_of_period": 0.038053402048164424,
+   "shut_share": 0.22018348623853212,
+   "min_re_max": 0.0,
+   "max": 8.040057033654102e-07
+  },
+  "today": {
+   "cycles": 145,
+   "reaches_tenth": 145,
+   "fall_ms": 2.4623384414890057,
+   "fall_share_of_period": 0.72310204695398,
+   "shut_share": 0.1345565749235474,
+   "min_re_max": 0.0,
+   "max": 1.5423112862649527e-06
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "A4",
+  "dyn": 0.0,
+  "hz": 440.0,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 219,
+   "reaches_tenth": 219,
+   "fall_ms": 0.09348765049465038,
+   "fall_share_of_period": 0.04113456621764617,
+   "shut_share": 0.43577981651376146,
+   "min_re_max": 0.001973146346502725,
+   "max": 2.8686639021736746e-07
+  },
+  "today": {
+   "cycles": 219,
+   "reaches_tenth": 0,
+   "fall_ms": null,
+   "fall_share_of_period": null,
+   "shut_share": 0.0,
+   "min_re_max": 0.9070898432509475,
+   "max": 2.4968539122229106e-07
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "A4",
+  "dyn": 0.5,
+  "hz": 440.0,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 219,
+   "reaches_tenth": 219,
+   "fall_ms": 0.09313595408172269,
+   "fall_share_of_period": 0.04097981979595799,
+   "shut_share": 0.3944954128440367,
+   "min_re_max": 0.0,
+   "max": 4.6114225902633336e-07
+  },
+  "today": {
+   "cycles": 219,
+   "reaches_tenth": 219,
+   "fall_ms": 1.4195538735171422,
+   "fall_share_of_period": 0.6246037043475426,
+   "shut_share": 0.16972477064220184,
+   "min_re_max": 0.0,
+   "max": 8.991888343519361e-07
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "A4",
+  "dyn": 1.0,
+  "hz": 440.0,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 219,
+   "reaches_tenth": 219,
+   "fall_ms": 0.07453586412003109,
+   "fall_share_of_period": 0.03279578021281368,
+   "shut_share": 0.18807339449541285,
+   "min_re_max": 0.0,
+   "max": 8.370464556503738e-07
+  },
+  "today": {
+   "cycles": 219,
+   "reaches_tenth": 219,
+   "fall_ms": 1.4668464261384353,
+   "fall_share_of_period": 0.6454124275009115,
+   "shut_share": 0.19724770642201836,
+   "min_re_max": 0.0,
+   "max": 1.6082382219552452e-06
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "E5",
+  "dyn": 0.0,
+  "hz": 659.2551138257398,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 327,
+   "reaches_tenth": 327,
+   "fall_ms": 0.10838114556095578,
+   "fall_share_of_period": 0.07145082445335198,
+   "shut_share": 0.2945205479452055,
+   "min_re_max": 0.005023584609791712,
+   "max": 3.014180067168762e-07
+  },
+  "today": {
+   "cycles": 327,
+   "reaches_tenth": 0,
+   "fall_ms": null,
+   "fall_share_of_period": null,
+   "shut_share": 0.0,
+   "min_re_max": 0.6153332871928878,
+   "max": 2.3930235381906063e-07
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "E5",
+  "dyn": 0.5,
+  "hz": 659.2551138257398,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 327,
+   "reaches_tenth": 327,
+   "fall_ms": 0.10938338875864623,
+   "fall_share_of_period": 0.07211155840672646,
+   "shut_share": 0.2191780821917808,
+   "min_re_max": 0.0010751676434705036,
+   "max": 4.846738904630679e-07
+  },
+  "today": {
+   "cycles": 327,
+   "reaches_tenth": 327,
+   "fall_ms": 0.16250597295498698,
+   "fall_share_of_period": 0.10713289369780254,
+   "shut_share": 0.22602739726027396,
+   "min_re_max": 0.0,
+   "max": 7.041268324362534e-07
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ },
+ {
+  "note": "E5",
+  "dyn": 1.0,
+  "hz": 659.2551138257398,
+  "fs_deep": 96000.00000000001,
+  "fs_today": 96000.00000000001,
+  "deep": {
+   "cycles": 327,
+   "reaches_tenth": 327,
+   "fall_ms": 0.09348575032333838,
+   "fall_share_of_period": 0.061630958970497134,
+   "shut_share": 0.2054794520547945,
+   "min_re_max": 0.0,
+   "max": 8.208890286445115e-07
+  },
+  "today": {
+   "cycles": 327,
+   "reaches_tenth": 327,
+   "fall_ms": 0.7589132318314061,
+   "fall_share_of_period": 0.5003174290348738,
+   "shut_share": 0.23972602739726026,
+   "min_re_max": 0.0,
+   "max": 1.0958601684444262e-06
+  },
+  "deep_rest_m2": 8.255672881792971e-07
+ }
+]

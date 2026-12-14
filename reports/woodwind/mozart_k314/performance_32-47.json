@@ -1,24 +1,19 @@
 {
  "source": "IMSLP #33631 (Mozart K. 314, oboe solo part, typeset by Notenschreiber 2009, CC BY-SA 3.0; web: https://imslp.org/wiki/Special:ImagefromIndex/33631)",
- "instrument": "oboe_design.main_oboe() (config/woodwind/oboe.json)",
+ "instrument": "the oboe's deep reed: tube dn-e1, lines from the maps 'n7', the practised arrivals (scripts/woodwind/oboe_shell_k314.py; LEDGER O-181, O-182)",
+ "dynamic": {
+  "vel_tau": 0.235,
+  "top": 0.8
+ },
  "vibrato": {
   "rate_hz": 5.4,
   "rate_sd": 0.15,
-  "breath": 0.12,
-  "lips": 0.14,
-  "depth": 1.0,
-  "min_note_s": 0.4,
-  "onset": 0.2,
-  "ramp": 0.3,
-  "onset_s": [
-   0.06,
-   0.25
-  ],
-  "ramp_s": [
-   0.1,
-   0.35
-  ],
-  "release_s": 0.05
+  "cents": 30.0,
+  "db": 2.5,
+  "breath_max": 0.12,
+  "lip_max_n": 0.1,
+  "room": 0.4,
+  "min_note_s": 0.4
  },
  "passage": "32-47",
  "notes": [
@@ -1082,6 +1077,20 @@
    "slurred_in": true,
    "bar": 47,
    "marks": ">5"
+  }
+ ],
+ "takes": [
+  {
+   "take": "k314_b32-47",
+   "seconds": 30.483770833333335,
+   "peak_dbfs_dry": -7.732447805730861,
+   "peak_dbfs_plate": -7.543240261449745
+  },
+  {
+   "take": "k314_b32-47_take2",
+   "seconds": 30.483770833333335,
+   "peak_dbfs_dry": -7.432554849375791,
+   "peak_dbfs_plate": -6.6111499788203565
   }
  ]
 }

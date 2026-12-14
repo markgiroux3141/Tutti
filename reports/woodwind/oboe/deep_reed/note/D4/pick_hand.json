@@ -1,0 +1,43 @@
+[
+ {
+  "reed": [
+   null,
+   5.0,
+   "x1.0234"
+  ],
+  "dist": [
+   4.96069001798595,
+   6.823281908290174,
+   6.253631241423154
+  ],
+  "points": [
+   {
+    "force_n": 3.0,
+    "pm_pa": 4000.0,
+    "variant": "pad6.5-10.5_c140000",
+    "lip_mm": 5.0,
+    "tube": "x1.0234",
+    "blade": null,
+    "accent": 0.0
+   },
+   {
+    "force_n": 2.7,
+    "pm_pa": 3000.0,
+    "variant": "pad6-10_c140000",
+    "lip_mm": 5.0,
+    "tube": "x1.0234",
+    "blade": null,
+    "accent": 0.0
+   },
+   {
+    "force_n": 2.5,
+    "pm_pa": 4000.0,
+    "variant": "pad6-10_c140000",
+    "lip_mm": 5.0,
+    "tube": "x1.0234",
+    "blade": null,
+    "accent": 0.0
+   }
+  ]
+ }
+]

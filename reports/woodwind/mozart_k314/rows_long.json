@@ -1,0 +1,218 @@
+[
+ {
+  "name": "long_notes_vibrato",
+  "draw": 0,
+  "elapsed_s": 949.9570706002414,
+  "dur_s": 26.150000000000002,
+  "notes": [
+   {
+    "note": "G4",
+    "bar": 0,
+    "t_s": 0.0,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": -7.486304818298983,
+    "level_db": -13.424012191013198,
+    "top": "note"
+   },
+   {
+    "note": "G4",
+    "bar": 0,
+    "t_s": 2.6,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": -7.501563989854976,
+    "level_db": -13.50728714945475,
+    "top": "note",
+    "vib_c": 22.023953275451113,
+    "vib_db": 0.8453040653400828
+   },
+   {
+    "note": "C5",
+    "bar": 0,
+    "t_s": 5.2,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": -12.707124466178652,
+    "level_db": -13.475425813417239,
+    "top": "note"
+   },
+   {
+    "note": "C5",
+    "bar": 0,
+    "t_s": 7.800000000000001,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": -12.714261392040392,
+    "level_db": -13.497283927897374,
+    "top": "note",
+    "vib_c": 24.629385294092817,
+    "vib_db": 1.6781515539775982
+   },
+   {
+    "note": "E5",
+    "bar": 0,
+    "t_s": 10.4,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": 11.1797209576929,
+    "level_db": -13.418403571106492,
+    "top": "note"
+   },
+   {
+    "note": "E5",
+    "bar": 0,
+    "t_s": 13.0,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": 11.193919905680552,
+    "level_db": -13.692664825992987,
+    "top": "note",
+    "vib_c": 28.898929923571583,
+    "vib_db": 0.5649089206902725
+   },
+   {
+    "note": "G5",
+    "bar": 0,
+    "t_s": 15.6,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": 2.1475113786634803,
+    "level_db": -13.248699239440242,
+    "top": "note"
+   },
+   {
+    "note": "G5",
+    "bar": 0,
+    "t_s": 18.2,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": 1.801698717021188,
+    "level_db": -13.269267024110382,
+    "top": "note",
+    "vib_c": 15.730128174727653,
+    "vib_db": 1.3070747614479783
+   },
+   {
+    "note": "C6",
+    "bar": 0,
+    "t_s": 20.8,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": -9.34466397943978,
+    "level_db": -13.423923838754996,
+    "top": "note"
+   },
+   {
+    "note": "C6",
+    "bar": 0,
+    "t_s": 23.400000000000002,
+    "sound_s": 2.0,
+    "tongued": true,
+    "dyn": 0.7148500951923297,
+    "long": true,
+    "share": 1.0,
+    "cents": -9.293451552789158,
+    "level_db": -13.422075468339221,
+    "top": "note",
+    "vib_c": 30.745895285684202,
+    "vib_db": 1.561758099395483
+   }
+  ],
+  "screen": [
+   "bar 0 C5 at 7.80 s: note (1.41 s), note (0.50 s)"
+  ],
+  "vibrato": [
+   {
+    "rate_hz": 5.4,
+    "rate_sd": 0.15,
+    "breath": 0.09687280881195108,
+    "lip_n": 0.1,
+    "expect_c": 23.325246078506314,
+    "expect_db": 1.54747500125415,
+    "note": "G4",
+    "bar": 0
+   },
+   {
+    "rate_hz": 5.4,
+    "rate_sd": 0.15,
+    "breath": 0.09732933047441304,
+    "lip_n": 0.09713191058707132,
+    "expect_c": 30.0,
+    "expect_db": 2.5,
+    "note": "C5",
+    "bar": 0
+   },
+   {
+    "rate_hz": 5.4,
+    "rate_sd": 0.15,
+    "breath": 0.12,
+    "lip_n": 0.09420699452991785,
+    "expect_c": 30.0,
+    "expect_db": 0.9556348847732384,
+    "note": "E5",
+    "bar": 0
+   },
+   {
+    "rate_hz": 5.4,
+    "rate_sd": 0.15,
+    "breath": 0.12,
+    "lip_n": 0.1,
+    "expect_c": 28.16696277589334,
+    "expect_db": 2.4129295406108144,
+    "note": "G5",
+    "bar": 0
+   },
+   {
+    "rate_hz": 5.4,
+    "rate_sd": 0.15,
+    "breath": 0.07259291079455746,
+    "lip_n": 0.04825022751285849,
+    "expect_c": 30.0,
+    "expect_db": 1.488141026185478,
+    "note": "C6",
+    "bar": 0
+   }
+  ],
+  "finish": {
+   "take": "long_notes_vibrato",
+   "seconds": 26.15,
+   "peak_dbfs_dry": -12.617429108212077,
+   "peak_dbfs_plate": -10.588702387105416
+  },
+  "long": [
+   "G4",
+   "C5",
+   "E5",
+   "G5",
+   "C6"
+  ]
+ }
+]

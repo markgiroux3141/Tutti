@@ -102,6 +102,10 @@ there, and `tutti/core/engines.py`'s `ENGINE_CRATES`, all four, or the stale-bui
   `main_*()` (e.g. `oboe_design.main_oboe()`, `flute.main_flute()`). A candidate is played from
   its own file through an environment variable (`$VARIMU_OBOE`, `$VARIMU_FLUTE`; old names, kept
   so the docs' commands work).
+- **The oboe is played by scripts for now** (since 2026-12-14): the deep reed's per-note player,
+  `scripts/woodwind/oboe_shell_phrase.py` (K. 314: `oboe_shell_k314.py`), with its tube, maps and
+  practised arrivals in `reports/woodwind/oboe/deep_reed/`. `oboe_design.main_oboe()` is the earlier
+  oboe, whose tube design, chart and fingers the player uses.
 - **Caches** are keyed on the code that made them. Several hash source files' bytes or syntax
   trees (`chalumeau.source_key`, `tuba._code_key`, `bell`, `oboe_design`, `lip_soft`,
   `radiation`). Editing those files re-fits on next use (minutes to ~40 min each). Batch such

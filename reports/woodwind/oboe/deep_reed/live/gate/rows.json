@@ -1,0 +1,267 @@
+[
+ {
+  "kind": "phrase",
+  "name": "dyn_C4",
+  "draw": 0,
+  "elapsed_s": 67.78956359997392,
+  "variant": "pad0.5-4.5_c1.4e5",
+  "pad_moves": false,
+  "notes": [
+   {
+    "note": "C4",
+    "t_s": 0.0,
+    "dyn": 0.0,
+    "art": "t",
+    "cents": 0.9910934874741573,
+    "share": 1.0,
+    "level_db": -26.170428128858397
+   },
+   {
+    "note": "C4",
+    "t_s": 1.2,
+    "dyn": 0.5,
+    "art": "t",
+    "cents": -6.40973442501482,
+    "share": 1.0,
+    "level_db": -19.772218350852572
+   },
+   {
+    "note": "C4",
+    "t_s": 2.4,
+    "dyn": 1.0,
+    "art": "t",
+    "cents": -13.793007037323214,
+    "share": 1.0,
+    "level_db": -17.033968090980153
+   }
+  ],
+  "edges_db": [
+   -2.3930017319335417,
+   -3.398517022503697
+  ],
+  "screen": "note (0.13 s), note (0.77 s)",
+  "start_peak_re_rms": 0.12220392272451253,
+  "wav": "dyn_C4.wav"
+ },
+ {
+  "kind": "today",
+  "name": "dyn_C4",
+  "wav": "dyn_C4_today.wav",
+  "edges_db": [
+   -25.262652676696185,
+   -17.044165085626826
+  ]
+ },
+ {
+  "kind": "phrase",
+  "name": "dyn_D4",
+  "draw": 0,
+  "elapsed_s": 67.55693759955466,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "D4",
+    "t_s": 0.0,
+    "dyn": 0.0,
+    "art": "t",
+    "cents": -0.6623577055899796,
+    "share": 1.0,
+    "level_db": -25.225730909307508
+   },
+   {
+    "note": "D4",
+    "t_s": 1.2,
+    "dyn": 0.5,
+    "art": "t",
+    "cents": 3.1576145574457413,
+    "share": 1.0,
+    "level_db": -19.602659065974166
+   },
+   {
+    "note": "D4",
+    "t_s": 2.4,
+    "dyn": 1.0,
+    "art": "t",
+    "cents": 0.1392422589165212,
+    "share": 1.0,
+    "level_db": -14.629598756819814
+   }
+  ],
+  "edges_db": [
+   3.4710520361039383,
+   12.073022464652825
+  ],
+  "screen": "note (0.13 s), note (0.82 s)",
+  "start_peak_re_rms": 0.043432016735022935,
+  "wav": "dyn_D4.wav"
+ },
+ {
+  "kind": "today",
+  "name": "dyn_D4",
+  "wav": "dyn_D4_today.wav",
+  "edges_db": [
+   -18.819477948023298,
+   -10.049446499655954
+  ]
+ },
+ {
+  "kind": "phrase",
+  "name": "dyn_A4",
+  "draw": 0,
+  "elapsed_s": 67.96915839985013,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "A4",
+    "t_s": 0.0,
+    "dyn": 0.0,
+    "art": "t",
+    "cents": -7.357481948394098,
+    "share": 1.0,
+    "level_db": -24.35237714722012
+   },
+   {
+    "note": "A4",
+    "t_s": 1.2,
+    "dyn": 0.5,
+    "art": "t",
+    "cents": -0.4541574441000854,
+    "share": 1.0,
+    "level_db": -19.327080900499972
+   },
+   {
+    "note": "A4",
+    "t_s": 2.4,
+    "dyn": 1.0,
+    "art": "t",
+    "cents": -5.802325741260095,
+    "share": 1.0,
+    "level_db": -13.454704686323335
+   }
+  ],
+  "edges_db": [
+   13.625274418032376,
+   13.107050800540613
+  ],
+  "screen": "note (1.08 s)",
+  "start_peak_re_rms": 0.31936127246391605,
+  "wav": "dyn_A4.wav"
+ },
+ {
+  "kind": "today",
+  "name": "dyn_A4",
+  "wav": "dyn_A4_today.wav",
+  "edges_db": [
+   -6.132655187787529,
+   10.934272505793565
+  ]
+ },
+ {
+  "kind": "phrase",
+  "name": "dyn_E5",
+  "draw": 0,
+  "elapsed_s": 68.01834180019796,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "E5",
+    "t_s": 0.0,
+    "dyn": 0.0,
+    "art": "t",
+    "cents": 1.9442658340468508,
+    "share": 1.0,
+    "level_db": -24.000916395150416
+   },
+   {
+    "note": "E5",
+    "t_s": 1.2,
+    "dyn": 0.5,
+    "art": "t",
+    "cents": -0.027412719977550543,
+    "share": 1.0,
+    "level_db": -19.709456981280752
+   },
+   {
+    "note": "E5",
+    "t_s": 2.4,
+    "dyn": 1.0,
+    "art": "t",
+    "cents": -0.030966394552090538,
+    "share": 1.0,
+    "level_db": -13.373082030146527
+   }
+  ],
+  "edges_db": [
+   -1.47609539624219,
+   12.122897376646682
+  ],
+  "screen": "note (1.09 s)",
+  "start_peak_re_rms": 0.37358277027876374,
+  "wav": "dyn_E5.wav"
+ },
+ {
+  "kind": "today",
+  "name": "dyn_E5",
+  "wav": "dyn_E5_today.wav",
+  "edges_db": [
+   -24.13593752252693,
+   -18.06153329299866
+  ]
+ },
+ {
+  "kind": "phrase",
+  "name": "dyn_A5",
+  "draw": 0,
+  "elapsed_s": 67.59989510010928,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "A5",
+    "t_s": 0.0,
+    "dyn": 0.0,
+    "art": "t",
+    "cents": 2.3352628211144926,
+    "share": 1.0,
+    "level_db": -24.999820134175728
+   },
+   {
+    "note": "A5",
+    "t_s": 1.2,
+    "dyn": 0.5,
+    "art": "t",
+    "cents": 6.790942248385356,
+    "share": 1.0,
+    "level_db": -19.837511402414652
+   },
+   {
+    "note": "A5",
+    "t_s": 2.4,
+    "dyn": 1.0,
+    "art": "t",
+    "cents": -0.825340546248704,
+    "share": 1.0,
+    "level_db": -14.12706628928496
+   }
+  ],
+  "edges_db": [
+   11.98390017949404,
+   11.232978199560332
+  ],
+  "screen": "note (1.10 s)",
+  "start_peak_re_rms": 0.9040494567030466,
+  "wav": "dyn_A5.wav"
+ },
+ {
+  "kind": "today",
+  "name": "dyn_A5",
+  "wav": "dyn_A5_today.wav",
+  "edges_db": [
+   3.543679436319393,
+   12.51660141159151
+  ]
+ }
+]

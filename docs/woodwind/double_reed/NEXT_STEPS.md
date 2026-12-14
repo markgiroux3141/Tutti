@@ -13,6 +13,75 @@ was numerical (B-169), fixed by the reed's substeps**; on the fixed reed the tun
 close (B-170). Every deep-reed result before B-169 carries the crackle; the pp re-checked on the substepped reed is
 unchanged (B-171: pp re ff -6.5 dB, the onset inverse), so the pp's open items stand as written.
 
+## 2026-12-14, after the adoption (O-182): the deep reed is the oboe
+
+The user heard K. 314 on the per-note player ("it's now better than the original oboe") and had it replace
+the original; `reeds-carryover` is merged to main. A recommendation for what follows (the user picks):
+
+1. **The clarinet, the same way** (the user: "I'd like to do something similar with the clarinet to improve
+   it"): [OBOE_DEEP_REED_PLAN.md](../OBOE_DEEP_REED_PLAN.md) "The clarinet, afterwards". One held note for
+   the ear before anything is built on it.
+2. **The oboe's player into the package, then Rust** (the user's call, as every port): it is scripts on the
+   bassoon's run-time reed (`bassoon_lip_live.LiveReed`), its data under `reports/woodwind/oboe/deep_reed/`,
+   ~40 x real time on one core.
+3. **The oboe's faults, in the order the ear will meet them:** the tongued low 16ths' flat start (OPEN A13
+   item 10), the leaps down into the low register (the section below, step 2), the third octave (item 11),
+   the vibrato's level, the loud ends' pitch.
+
+## 2026-12-14, the oboe's deep reed after the gestures and the loud end (O-178 to O-180): the ear, then the low notes' band
+
+Done since the section below: its steps 2-4 (the break's faults as gestures, the tongued low notes, the
+dynamic range). What they gave is in [README](README.md) and [OPEN](OPEN.md) A13; in one line: **the steps and
+the octave slurs of the first register hold, the dynamic range is 12.9 dB, and leaps down into the low
+register stop at about 90 % whatever the player does.**
+
+0. **Done: the ear on K. 314** (O-181; heard and adopted, O-182; the takes are
+   `reports/woodwind/mozart_k314/`). Open from it: the tongued low 16ths' flat start (a scoop of 20-35 c
+   over ~90 ms), the vibrato's level share.
+1. **The ear** on `reports/woodwind/oboe/deep_reed/note/phrase/range3/` (its README's order): the louder loud
+   note (tone, pitch), the octave arrivals (a player's slur or a squeak?), the leap phrases.
+2. **The leaps** (the user picks; a recommendation in this order):
+   (a) widen the low notes' band at its cause, per note if need be (the user allows a reed or tube trim per
+   note): what sets where silence stops being stable at the playing point. Cheap checks first: the arrival
+   map (`oboe_shell_gesture.py arrive`) of one low note against the reed's volume, the pad's damping and
+   length, the lips' place; the ear on D4 after any change of tone.
+   (b) a player that hears the miss (the note not speaking within ~60 ms) and re-kicks with the breath or the
+   tongue: a hole of about 0.1 s where it happens (today's rate: 1 leap in 8-12).
+   (c) accept it for now and go on (leaps down of a fourth or more into A#3-G#4 are the only place it shows).
+3. **A tuning pass over the dynamics** on the new lines (`retune --free holes` at each note's medium knot of
+   `n7`; F#4 down 10-15 c; the loud end's flatness is the lip's, the same on every note: a line could lean
+   toward more breath and a firmer lip there). Check D4's harmonics after.
+4. **D5's start from silence**, G5 from C6, the octave blip (the glide's length per note).
+5. Then as before: the tick on descending slurs, the top above 7.5 kHz (or the labelled roll-off, the
+   user's call), vibrato and the player's random part, K. 314 only after the range passes the ear.
+
+## 2026-12-13, the oboe's deep reed after the whole range in phrases (O-157 to O-177): the ear, then the break's faults
+
+Where it stands: [README](README.md) "The oboe's deep reed"; what is open: [OPEN](OPEN.md) A13. The rule from
+this session's retro (the user's memory "ear gate before stacking"): a listening file for the user before
+anything is built on top; never trade tone for robustness unheard (the robust pad place was the synthesizer).
+
+Done since: the ear passed five notes joined (`listen1/`); every note has a line on `dn-e1` (the heard tube,
+holes moved only) and the range is played in 49 takes (O-176, O-177).
+
+1. **The ear** on `reports/woodwind/oboe/deep_reed/note/phrase/range1/` (its README's order): the first
+   register is the step to judge; the break and the second register are a first look.
+2. **The break's faults, each a practised path** (cheap: a take is ~50 x real time; search the gesture, not
+   the reed): the half-hole notes' start (the accent, the breath's rise, the lip at the start); the slur down an
+   octave into E4 / D4 (the lip's and the breath's path through the change: a dip, a push, their timing against
+   the fingers; the push alone cures G4 and A4); C6 from A5.
+3. **Tongued low notes that die** (1 in 12 on A#3-C#4): the accent's size and length per note, draws to count.
+4. **The dynamic range's missing 3-5 dB**: the pad's place as a third dial (a run-time input), the loud end
+   first; then A#3 (the bell: with the ear on D4).
+5. **The tick on descending slurs**: against the fingers' closing time and the soft seal.
+6. **Then** the top above 7.5 kHz (or the labelled roll-off, the user's call), vibrato and the player's random
+   part (the bassoon's are in `bassoon_wobble.py`), K. 314 again only after the range passes the ear.
+7. The user's fallback if this fails (2026-12-13): a non-physical minimum-lever model. Offered: (1) the physical
+   reed with labelled corrections, (2) a fitted, responding reed in the physical loop, (3) a full oscillator
+   model (most likely to sound fake, as the behavioural reed did, O-127); recommended 2 before 3.
+
+The stale line below ("The oboe: it has never had a deep reed") is superseded by this section.
+
 ## 2026-12-12 (later), after the phrase player, the vibrato and the random part (B-225 to B-237): the ear, then the attacks
 
 The phrase-player handoff's steps 0-2 are done; the state is in [OPEN](OPEN.md) A12 ("After the fifth
