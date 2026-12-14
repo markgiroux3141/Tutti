@@ -66,6 +66,9 @@ are Fable's answers.
 - [STRING_SECTION_PLAN.md](strings/STRING_SECTION_PLAN.md): violins in ensemble, several parts
   and sections (first takes rendered, awaiting the ear).
 - [BOWED_STRINGS_PLAN.md](strings/BOWED_STRINGS_PLAN.md): viola, cello, bass.
+- [STRINGS_DYNAMIC_RANGE_PLAN.md](strings/STRINGS_DYNAMIC_RANGE_PLAN.md): the bowed strings' pp to
+  ff range (15-17 dB against players' 23-35): what the record says, why, and options (a
+  brainstorm, 2026-12-14; nothing built).
 - [STRINGS_RUST_PLAN.md](strings/STRINGS_RUST_PLAN.md): the four bowed strings in Rust, organised by
   component with the instruments as data (SR1-SR8); SR1-SR7, the finger as a body and the
   gestures merged into main 2026-12-12.
