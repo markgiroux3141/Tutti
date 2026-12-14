@@ -79,7 +79,12 @@ notes (B-204). In the model, one run each, unheard. **Why the 15 earlier passes 
   - **After B-203 / B-204 (the damped lip near the tip):** the ear on `lip_follow/listen/`; a loud note with a
     damped lip (the mids of an ff); a dynamic ladder over the lip's place, force and the breath; the static lip
     moved with the pad; seeds, phrases and slurs; a bassoonist's lip values (Gazengel's are a clarinettist's on a
-    mouthpiece); the same pad on the oboe's deep reed, which doesn't exist yet.
+    mouthpiece); the same pad on the oboe's deep reed (built 2026-12-13, O-157 to O-175: the pad near the tip was robust but "a synthesizer"; a light long contact 2-10 mm at a quarter of Gazengel's damping passed the ear on D4). **The player's gestures on that
+    reed (O-178 to O-180, `oboe_shell_gesture.py`): a low note's playing point also has silence as a stable state,
+    so an arrival is a throw into the note; landing places, pushes, glides, the tongue's timing, force and a
+    legato tongue (about 2 300 takes over draws) end at 88-92 % of leaps down landing. What did help: the point
+    at the band's true middle, the fingers down before the tongue lets go, half the accent on the half-hole
+    notes. Do not search more gestures of these kinds; the lever left is the band's width.**
 
 ## 2. The reed's own loss
 
@@ -114,7 +119,7 @@ notes (B-204). In the model, one run each, unheard. **Why the 15 earlier passes 
     octave, A#1); one reed for all notes, each scrape a new build, the directions best taken from how
     Ewell's measured reeds differ. Not run.**
   - A rate-dependent modulus (idea 4).
-  - The oboe's deep reed: "it needs its own reed's geometry (no thickness field ...)"
+  - The oboe's deep reed (done 2026-12-13, O-157: the blade fitted to Almeida 2007's bare reed): "it needs its own reed's geometry (no thickness field ...)"
     ([REED_LAB_DESIGN.md](../../fable/REED_LAB_DESIGN.md)).
   - The oboe reed's resonance (1397 Hz, Q 2.9) is unsourced. The played reed rings at ~3 kHz (Almeida 2002). It
     was varied many times but never set to a measurement.

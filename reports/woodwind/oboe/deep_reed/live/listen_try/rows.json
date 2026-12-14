@@ -1,0 +1,312 @@
+[
+ {
+  "kind": "swell",
+  "name": "swell_A4",
+  "draw": 0,
+  "elapsed_s": 153.5716555994004,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "share": 1.0,
+  "cents_median": -1.6449856335070834,
+  "cents_lo": -14.243354330186047,
+  "cents_hi": 5.456759963769526,
+  "range_db": 20.192391842412647,
+  "screen": "note (4.41 s)",
+  "start_peak_re_rms": 0.4773749081233052,
+  "wav": "swell_A4.wav"
+ },
+ {
+  "kind": "phrase",
+  "name": "scale_slurred",
+  "draw": 0,
+  "elapsed_s": 88.4894015993923,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "D4",
+    "t_s": 0.0,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": -9.384351550590207,
+    "share": 1.0,
+    "level_db": -41.0959274350714
+   },
+   {
+    "note": "E4",
+    "t_s": 0.32,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": -34.274589674005675,
+    "share": 0.2,
+    "level_db": -16.640520786977334
+   },
+   {
+    "note": "F#4",
+    "t_s": 0.64,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": 1.4371469759811006,
+    "share": 1.0,
+    "level_db": -16.648737907910547
+   },
+   {
+    "note": "G4",
+    "t_s": 0.96,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": -0.8687186528519457,
+    "share": 1.0,
+    "level_db": -20.14408944652372
+   },
+   {
+    "note": "A4",
+    "t_s": 1.28,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": 1.6296394068562168,
+    "share": 1.0,
+    "level_db": -20.224893744707334
+   },
+   {
+    "note": "B4",
+    "t_s": 1.6,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": -7.81831794940304,
+    "share": 1.0,
+    "level_db": -20.65255475785543
+   },
+   {
+    "note": "C#5",
+    "t_s": 1.9200000000000002,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": -3.4958948610185914,
+    "share": 1.0,
+    "level_db": -14.132095401982035
+   },
+   {
+    "note": "D5",
+    "t_s": 2.24,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": -4.992392529926353,
+    "share": 1.0,
+    "level_db": -12.225274269825523
+   },
+   {
+    "note": "D5",
+    "t_s": 2.56,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": -4.992283598996386,
+    "share": 1.0,
+    "level_db": -12.205305075744157
+   }
+  ],
+  "screen": "note (0.24 s)",
+  "start_peak_re_rms": 0.1650696962727417,
+  "wav": "scale_slurred.wav"
+ },
+ {
+  "kind": "phrase",
+  "name": "scale_tongued",
+  "draw": 0,
+  "elapsed_s": 90.04661890026182,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "D4",
+    "t_s": 0.0,
+    "dyn": 0.55,
+    "art": "t",
+    "cents": -9.16241250239525,
+    "share": 1.0,
+    "level_db": -41.0959274350714
+   },
+   {
+    "note": "E4",
+    "t_s": 0.32,
+    "dyn": 0.55,
+    "art": "t",
+    "cents": -7.085309820220933,
+    "share": 1.0,
+    "level_db": -16.052254243237392
+   },
+   {
+    "note": "F#4",
+    "t_s": 0.64,
+    "dyn": 0.55,
+    "art": "t",
+    "cents": 2.1330244805074217,
+    "share": 1.0,
+    "level_db": -16.962188254724516
+   },
+   {
+    "note": "G4",
+    "t_s": 0.96,
+    "dyn": 0.55,
+    "art": "t",
+    "cents": -0.6230234022023945,
+    "share": 1.0,
+    "level_db": -20.37084063193893
+   },
+   {
+    "note": "A4",
+    "t_s": 1.28,
+    "dyn": 0.55,
+    "art": "t",
+    "cents": -1.1440023637541952,
+    "share": 1.0,
+    "level_db": -21.965256354800605
+   },
+   {
+    "note": "B4",
+    "t_s": 1.6,
+    "dyn": 0.55,
+    "art": "t",
+    "cents": -7.818572240781516,
+    "share": 1.0,
+    "level_db": -20.632884729356583
+   },
+   {
+    "note": "C#5",
+    "t_s": 1.9200000000000002,
+    "dyn": 0.55,
+    "art": "t",
+    "cents": -3.841014308081426,
+    "share": 1.0,
+    "level_db": -13.959138134567299
+   },
+   {
+    "note": "D5",
+    "t_s": 2.24,
+    "dyn": 0.55,
+    "art": "t",
+    "cents": -4.9922830750830824,
+    "share": 1.0,
+    "level_db": -12.169772449665764
+   },
+   {
+    "note": "D5",
+    "t_s": 2.56,
+    "dyn": 0.55,
+    "art": "s",
+    "cents": -4.992282852404338,
+    "share": 1.0,
+    "level_db": -12.220339470453883
+   }
+  ],
+  "screen": "note (0.24 s)",
+  "start_peak_re_rms": 0.17209127165184046,
+  "wav": "scale_tongued.wav"
+ },
+ {
+  "kind": "phrase",
+  "name": "dyn_A4",
+  "draw": 0,
+  "elapsed_s": 106.39136870019138,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "A4",
+    "t_s": 0.0,
+    "dyn": 0.0,
+    "art": "t",
+    "cents": -3.8762855566265686,
+    "share": 1.0,
+    "level_db": -31.401106860354467
+   },
+   {
+    "note": "A4",
+    "t_s": 1.2,
+    "dyn": 0.5,
+    "art": "t",
+    "cents": 0.2251677990173412,
+    "share": 1.0,
+    "level_db": -21.444546765768017
+   },
+   {
+    "note": "A4",
+    "t_s": 2.4,
+    "dyn": 1.0,
+    "art": "t",
+    "cents": -14.250936019944874,
+    "share": 1.0,
+    "level_db": -11.33838161227101
+   }
+  ],
+  "screen": "note (1.07 s)",
+  "start_peak_re_rms": 0.0475607821081602,
+  "wav": "dyn_A4.wav"
+ },
+ {
+  "kind": "phrase",
+  "name": "start_A4",
+  "draw": 0,
+  "elapsed_s": 38.562189599499106,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "A4",
+    "t_s": 0.0,
+    "dyn": 0.5,
+    "art": "t",
+    "cents": 0.22515346649997126,
+    "share": 1.0,
+    "level_db": -21.419629565218663
+   }
+  ],
+  "screen": "note (1.19 s)",
+  "start_peak_re_rms": 0.6974933143533679,
+  "wav": "start_A4_tongue.wav"
+ },
+ {
+  "kind": "phrase",
+  "name": "start_A4",
+  "draw": 0,
+  "elapsed_s": 38.35837429948151,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "A4",
+    "t_s": 0.0,
+    "dyn": 0.5,
+    "art": "t",
+    "cents": 0.22518129102450923,
+    "share": 1.0,
+    "level_db": -21.441357725629302
+   }
+  ],
+  "screen": "note (1.10 s)",
+  "start_peak_re_rms": 0.0024710432479274746,
+  "wav": "start_A4_breath40.wav"
+ },
+ {
+  "kind": "phrase",
+  "name": "start_A4",
+  "draw": 0,
+  "elapsed_s": 37.18380239978433,
+  "variant": "pad3-7_c1.4e5",
+  "pad_moves": true,
+  "notes": [
+   {
+    "note": "A4",
+    "t_s": 0.0,
+    "dyn": 0.5,
+    "art": "t",
+    "cents": 0.22521915030989081,
+    "share": 0.9464285714285714,
+    "level_db": -21.422538407443053
+   }
+  ],
+  "screen": "note (1.11 s)",
+  "start_peak_re_rms": 0.000623463251983066,
+  "wav": "start_A4_breath150.wav"
+ }
+]

@@ -1,0 +1,54 @@
+Mozart K. 314 on the oboe: the deep reed, the per-note player (tube dn-e1, lines from the maps 'n7'; oboe_shell_k314.py). Dry and plate at -20 LUFS. The screen per take (the ear is final).
+
+k314_b39-47.wav / _plate.wav: 105 notes, 16.7 s (662 s to play). Of the 32 notes of 0.12 s and longer 25 on pitch (15 c, 0.8 of the frames), |cents| median 8; their levels span 5.0 dB. Of the 73 shorter notes 72 have a frame on the note.
+    bar 40 E5 at 2.50 s (tongued, 0.44 s, dynamic 0.59): note, +15 c, share 1.00
+    bar 44 E4 at 10.00 s (tongued, 0.12 s, dynamic 0.54): note, -24 c, share 1.00
+    bar 44 F4 at 10.50 s (tongued, 0.12 s, dynamic 0.56): note, -17 c, share 1.00
+    bar 44 E4 at 11.00 s (tongued, 0.12 s, dynamic 0.58): note, -22 c, share 1.00
+    bar 45 E4 at 12.00 s (tongued, 0.13 s, dynamic 0.63): note, -23 c, share 1.00
+    bar 45 D4 at 13.51 s (tongued, 0.13 s, dynamic 0.72): note, -21 c, share 1.00
+    bar 46 E4 at 14.02 s (tongued, 0.13 s, dynamic 0.75): note, -19 c, share 1.00
+    short notes with no frame on the note: bar 43 D5 at 9.25 s
+k314_b39-47_take2.wav / _plate.wav: 105 notes, 16.7 s (658 s to play). Of the 32 notes of 0.12 s and longer 24 on pitch (15 c, 0.8 of the frames), |cents| median 8; their levels span 7.7 dB. Of the 73 shorter notes 73 have a frame on the note.
+    bar 40 E5 at 2.50 s (tongued, 0.44 s, dynamic 0.59): note, +15 c, share 1.00
+    bar 44 E4 at 10.00 s (tongued, 0.12 s, dynamic 0.54): note, -27 c, share 1.00
+    bar 44 F4 at 10.50 s (tongued, 0.12 s, dynamic 0.56): note, -23 c, share 1.00
+    bar 44 E4 at 11.00 s (tongued, 0.12 s, dynamic 0.58): note, -28 c, share 1.00
+    bar 44 D4 at 11.50 s (tongued, 0.12 s, dynamic 0.60): note, -19 c, share 1.00
+    bar 45 E4 at 12.00 s (tongued, 0.13 s, dynamic 0.63): note, -20 c, share 1.00
+    bar 45 D4 at 13.51 s (tongued, 0.13 s, dynamic 0.72): note, -24 c, share 1.00
+    bar 46 E4 at 14.02 s (tongued, 0.13 s, dynamic 0.75): note, -19 c, share 1.00
+k314_b32-47.wav / _plate.wav: 132 notes, 30.5 s (1117 s to play). Of the 40 notes of 0.12 s and longer 32 on pitch (15 c, 0.8 of the frames), |cents| median 7; their levels span 8.9 dB. Of the 92 shorter notes 92 have a frame on the note.
+    bar 40 E5 at 16.25 s (tongued, 0.44 s, dynamic 0.59): note, +15 c, share 1.00
+    bar 43 B4 at 22.75 s (tongued, 0.12 s, dynamic 0.69): note, -4 c, share 0.71
+    bar 44 E4 at 23.75 s (tongued, 0.12 s, dynamic 0.54): note, -28 c, share 1.00
+    bar 44 F4 at 24.25 s (tongued, 0.12 s, dynamic 0.56): note, -21 c, share 1.00
+    bar 44 E4 at 24.75 s (tongued, 0.12 s, dynamic 0.58): note, -26 c, share 1.00
+    bar 45 E4 at 25.75 s (tongued, 0.13 s, dynamic 0.63): note, -21 c, share 1.00
+    bar 45 D4 at 27.26 s (tongued, 0.13 s, dynamic 0.72): note, -21 c, share 1.00
+    bar 46 E4 at 27.77 s (tongued, 0.13 s, dynamic 0.75): note, -19 c, share 1.00
+    vibrato as played, bar 33 C6 at 1.75 s: 35 c and 2.1 dB peak to trough
+    vibrato as played, bar 37 G5 at 11.25 s: 7 c and 1.7 dB peak to trough
+    screen: bar 33 C6 at 1.75 s: note (0.51 s), warble (1.32 s), note (1.53 s), warble (4.46 s), note (0.30 s)
+    screen: bar 37 G5 at 11.25 s: note (0.44 s), warble (0.27 s), note (0.30 s)
+k314_b32-47_take2.wav / _plate.wav: 132 notes, 30.5 s (1115 s to play). Of the 40 notes of 0.12 s and longer 35 on pitch (15 c, 0.8 of the frames), |cents| median 8; their levels span 5.5 dB. Of the 92 shorter notes 92 have a frame on the note.
+    bar 44 E4 at 23.75 s (tongued, 0.12 s, dynamic 0.54): note, -25 c, share 1.00
+    bar 44 F4 at 24.25 s (tongued, 0.12 s, dynamic 0.56): note, -18 c, share 1.00
+    bar 44 E4 at 24.75 s (tongued, 0.12 s, dynamic 0.58): note, -26 c, share 1.00
+    bar 45 E4 at 25.75 s (tongued, 0.13 s, dynamic 0.63): note, -24 c, share 1.00
+    bar 45 D4 at 27.26 s (tongued, 0.13 s, dynamic 0.72): note, -24 c, share 1.00
+    vibrato as played, bar 33 C6 at 1.75 s: 35 c and 2.1 dB peak to trough
+    vibrato as played, bar 37 G5 at 11.25 s: 7 c and 1.7 dB peak to trough
+    screen: bar 33 C6 at 1.75 s: note (0.47 s), warble (1.20 s), note (1.41 s), warble (4.47 s), note (0.30 s)
+    screen: bar 37 G5 at 11.25 s: note (0.44 s), warble (0.27 s), note (0.30 s)
+k314_b82-90.wav / _plate.wav: 95 notes, 17.7 s (694 s to play). Of the 34 notes of 0.12 s and longer 31 on pitch (15 c, 0.8 of the frames), |cents| median 9; their levels span 4.0 dB. Of the 61 shorter notes 61 have a frame on the note.
+    bar 82 D5 at 1.25 s (tongued, 0.12 s, dynamic 0.66): note, +12 c, share 0.57
+    bar 83 F#5 at 3.75 s (slurred, 0.17 s, dynamic 0.73): note, +6 c, share 0.45
+    bar 88 A4 at 12.00 s (tongued, 0.12 s, dynamic 0.61): note, -44 c, share 1.00
+    vibrato as played, bar 88 E5 at 12.50 s: 21 c and 1.2 dB peak to trough
+    screen: bar 82 C5 at 0.50 s: note (0.26 s), note (0.30 s)
+k314_b82-90_take2.wav / _plate.wav: 95 notes, 17.7 s (699 s to play). Of the 34 notes of 0.12 s and longer 32 on pitch (15 c, 0.8 of the frames), |cents| median 9; their levels span 3.9 dB. Of the 61 shorter notes 61 have a frame on the note.
+    bar 82 D5 at 1.25 s (tongued, 0.12 s, dynamic 0.66): note, +12 c, share 0.43
+    bar 88 A4 at 12.00 s (tongued, 0.12 s, dynamic 0.61): note, -44 c, share 1.00
+    vibrato as played, bar 88 E5 at 12.50 s: 21 c and 1.2 dB peak to trough
+    screen: bar 82 C5 at 0.50 s: note (0.26 s), note (0.30 s)

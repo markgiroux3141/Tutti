@@ -1,0 +1,118 @@
+Phrases on the deep reed, tube dn-e1, lines from the maps 'n6' (oboe_shell_phrase.py); every file at -20 LUFS.
+
+low_slurred_mf.wav: 15 of 15 notes on pitch (15 c, 0.8 of the frames); A#3s:+13c/1.00 B3s:-0c/1.00 C4s:+5c/1.00 C#4s:-3c/1.00 D4s:+3c/1.00 D#4s:+10c/1.00 E4s:-4c/1.00 F4s:+4c/1.00 E4s:-4c/1.00 D#4s:+10c/1.00 D4s:+3c/1.00 C#4s:-3c/1.00 C4s:+5c/1.00 B3s:-0c/1.00 A#3s:+14c/1.00; levels -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 dB; note changes' click measure median 16 dB, worst 21 dB; start peak 2.9 x rms, mouthpiece max 13 kPa; 233 s
+low_tongued_mf.wav: 14 of 15 notes on pitch (15 c, 0.8 of the frames); A#3t:+13c/1.00 B3t:-0c/1.00 C4t:+5c/1.00 C#4t:-3c/1.00 D4t:+3c/1.00 D#4t:+10c/1.00 E4t:-4c/1.00 F4t:+4c/1.00 E4t:-4c/1.00 D#4t:+10c/1.00 D4t:+3c/1.00 C#4t:-1c/0.26 C4t:+5c/1.00 B3t:-0c/1.00 A#3t:+14c/1.00; levels -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -61 -17 -17 -17 dB; note changes' click measure median 14 dB, worst 20 dB; start peak 3.2 x rms, mouthpiece max 13 kPa; 233 s
+low_slurred_soft.wav: 15 of 15 notes on pitch (15 c, 0.8 of the frames); A#3s:+13c/1.00 B3s:+4c/1.00 C4s:+6c/1.00 C#4s:+2c/1.00 D4s:+3c/1.00 D#4s:+10c/1.00 E4s:-4c/1.00 F4s:+7c/1.00 E4s:-4c/1.00 D#4s:+10c/1.00 D4s:+3c/1.00 C#4s:+2c/1.00 C4s:+6c/1.00 B3s:+4c/1.00 A#3s:+14c/1.00; levels -17 -21 -21 -21 -21 -21 -21 -21 -21 -21 -21 -21 -21 -21 -17 dB; note changes' click measure median 15 dB, worst 24 dB; start peak 4.1 x rms, mouthpiece max 10 kPa; 241 s
+low_slurred_loud.wav: 15 of 15 notes on pitch (15 c, 0.8 of the frames); A#3s:+11c/1.00 B3s:-4c/1.00 C4s:+3c/1.00 C#4s:-6c/1.00 D4s:-9c/1.00 D#4s:+4c/1.00 E4s:-12c/1.00 F4s:+3c/1.00 E4s:-12c/1.00 D#4s:+4c/1.00 D4s:-9c/1.00 C#4s:-6c/1.00 C4s:+3c/1.00 B3s:-4c/1.00 A#3s:+12c/1.00; levels -12 -12 -12 -12 -12 -12 -12 -12 -12 -12 -12 -12 -12 -12 -12 dB; note changes' click measure median 15 dB, worst 21 dB; start peak 3.1 x rms, mouthpiece max 22 kPa; 227 s
+    A#3: warble (0.25 s)
+low_leaps.wav: 11 of 11 notes on pitch (15 c, 0.8 of the frames); D4s:+3c/1.00 A#3s:+14c/1.00 C4s:+5c/1.00 F4s:+4c/1.00 B3s:-0c/1.00 E4s:-4c/1.00 C#4s:-3c/1.00 A#3s:+14c/1.00 D#4s:+10c/1.00 B3s:-0c/1.00 D4s:+3c/1.00; levels -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 dB; note changes' click measure median 16 dB, worst 22 dB; start peak 3.2 x rms, mouthpiece max 13 kPa; 217 s
+chromatic_slurred.wav: 29 of 29 notes on pitch (15 c, 0.8 of the frames); A#3s:+10c/1.00 B3s:+1c/1.00 C4s:+5c/1.00 C#4s:-2c/1.00 D4s:+3c/1.00 D#4s:+10c/1.00 E4s:-4c/1.00 F4s:+4c/1.00 F#4s:+14c/1.00 G4s:-3c/1.00 G#4s:-11c/1.00 A4s:+2c/1.00 A#4s:+11c/1.00 B4s:+6c/1.00 C5s:-7c/1.00 B4s:+6c/1.00 A#4s:+11c/1.00 A4s:+2c/1.00 G#4s:-11c/1.00 G4s:-3c/1.00 F#4s:+14c/1.00 F4s:+4c/1.00 E4s:-4c/1.00 D#4s:+10c/1.00 D4s:+3c/1.00 C#4s:-2c/1.00 C4s:+5c/1.00 B3s:+1c/1.00 A#3s:+14c/1.00; levels -18 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 dB; note changes' click measure median 15 dB, worst 21 dB; start peak 3.1 x rms, mouthpiece max 15 kPa; 324 s
+cmajor_slurred.wav: 15 of 15 notes on pitch (15 c, 0.8 of the frames); C4s:+5c/1.00 D4s:+3c/1.00 E4s:-3c/1.00 F4s:+4c/1.00 G4s:-2c/1.00 A4s:+3c/1.00 B4s:+7c/1.00 C5s:-4c/1.00 B4s:+7c/1.00 A4s:+3c/1.00 G4s:-2c/1.00 F4s:+4c/1.00 E4s:-4c/1.00 D4s:+3c/1.00 C4s:+5c/1.00; levels -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 dB; note changes' click measure median 14 dB, worst 19 dB; start peak 2.3 x rms, mouthpiece max 14 kPa; 234 s
+cmajor_tongued.wav: 14 of 15 notes on pitch (15 c, 0.8 of the frames); C4t:+5c/1.00 D4t:+3c/1.00 E4t:-3c/1.00 F4t:+4c/1.00 G4t:-2c/1.00 A4t:+3c/1.00 B4t:+7c/1.00 C5t:-3c/1.00 B4t:+7c/1.00 A4t:+3c/1.00 G4t:-2c/1.00 F4t:+4c/1.00 E4t:-3c/1.00 D4t:+3c/1.00 C4t:-5c/0.31; levels -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -18 -62 dB; note changes' click measure median 13 dB, worst 19 dB; start peak 2.7 x rms, mouthpiece max 15 kPa; 235 s
+    C4 at dynamic 0.5: the level wavers 19.3 dB
+cmajor_swell.wav: 15 of 15 notes on pitch (15 c, 0.8 of the frames); C4s:+6c/1.00 D4s:+3c/1.00 E4s:-4c/1.00 F4s:+4c/1.00 G4s:-4c/1.00 A4s:-6c/1.00 B4s:-11c/1.00 C5s:-12c/1.00 B4s:-11c/1.00 A4s:-6c/1.00 G4s:-4c/1.00 F4s:+4c/1.00 E4s:-4c/1.00 D4s:+3c/1.00 C4s:+6c/1.00; levels -22 -21 -20 -18 -16 -14 -13 -15 -13 -14 -16 -18 -20 -21 -22 dB; note changes' click measure median 12 dB, worst 21 dB; start peak 1.0 x rms, mouthpiece max 20 kPa; 280 s
+first_arpeggio.wav: 14 of 14 notes on pitch (15 c, 0.8 of the frames); C4s:+5c/1.00 E4s:-4c/1.00 G4s:-4c/1.00 C5s:-14c/1.00 G4s:-4c/1.00 E4s:-4c/1.00 C4s:+5c/1.00 A#3s:+14c/1.00 D4s:+2c/1.00 F4s:+4c/1.00 A#4s:+10c/1.00 F4s:+4c/1.00 D4s:+2c/1.00 A#3s:+14c/1.00; levels -16 -16 -16 -16 -16 -16 -16 -16 -16 -16 -16 -16 -16 -16 dB; note changes' click measure median 14 dB, worst 20 dB; start peak 2.6 x rms, mouthpiece max 18 kPa; 248 s
+first_melody.wav: 12 of 12 notes on pitch (15 c, 0.8 of the frames); G4t:-2c/1.00 E4s:-3c/1.00 F4s:+4c/1.00 G4t:-2c/1.00 C5s:-13c/1.00 B4t:+3c/1.00 A4s:+1c/1.00 G4s:-2c/1.00 F4s:+4c/1.00 E4t:-3c/1.00 D4s:+3c/1.00 C4s:+6c/1.00; levels -19 -19 -18 -18 -16 -17 -17 -18 -18 -19 -20 -20 dB; note changes' click measure median 14 dB, worst 19 dB; start peak 2.1 x rms, mouthpiece max 19 kPa; 250 s
+break_slurred.wav: 14 of 14 notes on pitch (15 c, 0.8 of the frames); A4s:+4c/1.00 B4s:+9c/1.00 C5s:-2c/1.00 C#5s:+9c/1.00 D5s:+14c/1.00 C#5s:+9c/1.00 C5s:-2c/1.00 B4s:+9c/1.00 C5s:-2c/1.00 D5s:+14c/1.00 E5s:+13c/1.00 D5s:+14c/1.00 C5s:-2c/1.00 A4s:+4c/1.00; levels -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 dB; note changes' click measure median 12 dB, worst 25 dB; start peak 2.5 x rms, mouthpiece max 13 kPa; 254 s
+break_tongued.wav: 14 of 14 notes on pitch (15 c, 0.8 of the frames); A4t:+4c/1.00 B4t:+9c/0.97 C5t:-2c/1.00 C#5t:+9c/1.00 D5t:+14c/1.00 C#5t:+9c/1.00 C5t:-2c/1.00 B4t:+9c/1.00 C5t:-2c/1.00 D5t:+14c/1.00 E5t:+13c/1.00 D5t:+14c/1.00 C5t:-2c/1.00 A4t:+4c/1.00; levels -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 -19 dB; note changes' click measure median 9 dB, worst 13 dB; start peak 2.6 x rms, mouthpiece max 14 kPa; 254 s
+octaves.wav: 13 of 14 notes on pitch (15 c, 0.8 of the frames); D4s:+3c/1.00 D5s:+13c/1.00 E4s:-15c/0.08 E5s:+14c/1.00 F#4s:+3c/0.89 F#5s:+7c/1.00 G4s:-3c/1.00 G5s:+8c/1.00 A4s:+1c/1.00 A5s:+10c/1.00 G5s:+8c/1.00 G4s:-3c/1.00 D5s:+13c/1.00 D4s:+3c/1.00; levels -17 -17 -61 -17 -16 -17 -17 -17 -17 -17 -17 -17 -17 -17 dB; note changes' click measure median 12 dB, worst 41 dB; start peak 3.2 x rms, mouthpiece max 15 kPa; 278 s
+    E4: squeak [octave] (0.05 s)
+    F#4: squeak [octave] (0.07 s), note (0.21 s)
+    D4: squeak [octave] (0.05 s), note (0.84 s)
+second_slurred.wav: 10 of 11 notes on pitch (15 c, 0.8 of the frames); D5s:+13c/0.75 E5s:+14c/1.00 F#5s:+7c/1.00 G5s:+8c/1.00 A5s:+10c/1.00 B5s:-9c/1.00 A5s:+10c/1.00 G5s:+8c/1.00 F#5s:+7c/1.00 E5s:+14c/1.00 D5s:+13c/1.00; levels -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 dB; note changes' click measure median 12 dB, worst 23 dB; start peak 1.7 x rms, mouthpiece max 9 kPa; 184 s
+    D5: squeak [unpitched] (0.12 s), warble (0.17 s)
+second_tongued.wav: 10 of 11 notes on pitch (15 c, 0.8 of the frames); D5t:+13c/0.75 E5t:+14c/1.00 F#5t:+7c/1.00 G5t:+8c/1.00 A5t:+10c/1.00 B5t:-9c/0.97 A5t:+10c/0.97 G5t:+8c/1.00 F#5t:+7c/0.96 E5t:+14c/1.00 D5t:+13c/1.00; levels -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 dB; note changes' click measure median 11 dB, worst 13 dB; start peak 1.8 x rms, mouthpiece max 11 kPa; 185 s
+    D5: squeak [unpitched] (0.12 s), warble (0.17 s)
+second_soft.wav: 10 of 11 notes on pitch (15 c, 0.8 of the frames); D5s:+14c/0.67 E5s:+11c/1.00 F#5s:+11c/1.00 G5s:+12c/1.00 A5s:+7c/1.00 B5s:-2c/1.00 A5s:+7c/1.00 G5s:+12c/1.00 F#5s:+11c/1.00 E5s:+11c/1.00 D5s:+14c/1.00; levels -19 -21 -21 -21 -21 -21 -21 -21 -21 -21 -19 dB; note changes' click measure median 13 dB, worst 20 dB; start peak 1.7 x rms, mouthpiece max 6 kPa; 185 s
+    D5: squeak [unpitched] (0.15 s), warble (0.15 s)
+second_loud.wav: 11 of 11 notes on pitch (15 c, 0.8 of the frames); D5s:+2c/1.00 E5s:-11c/1.00 F#5s:-10c/1.00 G5s:-15c/1.00 A5s:-9c/1.00 B5s:-11c/1.00 A5s:-9c/1.00 G5s:-15c/1.00 F#5s:-10c/1.00 E5s:-11c/1.00 D5s:+2c/1.00; levels -12 -13 -12 -12 -12 -13 -12 -12 -12 -13 -12 dB; note changes' click measure median 11 dB, worst 18 dB; start peak 2.1 x rms, mouthpiece max 14 kPa; 178 s
+top_chromatic.wav: 25 of 25 notes on pitch (15 c, 0.8 of the frames); C5s:-9c/1.00 C#5s:+11c/1.00 D5s:+13c/1.00 D#5s:+2c/1.00 E5s:+14c/1.00 F5s:+11c/1.00 F#5s:+7c/1.00 G5s:+8c/1.00 G#5s:-3c/1.00 A5s:+10c/1.00 A#5s:-8c/1.00 B5s:-8c/1.00 C6s:+12c/1.00 B5s:-8c/1.00 A#5s:-8c/1.00 A5s:+10c/1.00 G#5s:-3c/1.00 G5s:+8c/1.00 F#5s:+7c/1.00 F5s:+11c/1.00 E5s:+14c/1.00 D#5s:+2c/1.00 D5s:+13c/1.00 C#5s:+11c/1.00 C5s:-9c/1.00; levels -17 -16 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -17 -16 -17 dB; note changes' click measure median 12 dB, worst 22 dB; start peak 2.4 x rms, mouthpiece max 18 kPa; 285 s
+two_octaves.wav: 12 of 13 notes on pitch (15 c, 0.8 of the frames); D4s:+3c/1.00 F#4s:+14c/1.00 A4s:-0c/1.00 D5s:+13c/1.00 F#5s:+7c/1.00 A5s:+10c/1.00 C6s:-c/0.00 A5s:+10c/1.00 F#5s:+7c/1.00 D5s:+13c/1.00 A4s:-0c/1.00 F#4s:+14c/1.00 D4s:+3c/1.00; levels -17 -17 -17 -17 -17 -17 -14 -17 -17 -17 -17 -17 -17 dB; note changes' click measure median 14 dB, worst 22 dB; start peak 3.1 x rms, mouthpiece max 14 kPa; 235 s
+    C6: unpitched (0.39 s)
+octaves_push.wav: 12 of 14 notes on pitch (15 c, 0.8 of the frames); D4s:+3c/1.00 D5s:+13c/1.00 E4a:-8c/0.21 E5s:+14c/1.00 F#4a:+2c/0.76 F#5s:+7c/1.00 G4a:-3c/1.00 G5s:+8c/1.00 A4a:+1c/1.00 A5s:+10c/1.00 G5s:+8c/1.00 G4a:-3c/0.97 D5s:+13c/1.00 D4a:+3c/0.98; levels -17 -17 -61 -17 -16 -17 -17 -17 -17 -17 -17 -17 -17 -17 dB; note changes' click measure median 13 dB, worst 47 dB; start peak 3.1 x rms, mouthpiece max 15 kPa; 278 s
+    E4: squeak [octave] (0.11 s)
+    F#4: squeak [octave] (0.15 s), in-between (0.10 s), note (0.19 s)
+    G4: squeak [octave] (0.08 s), note (0.36 s)
+    G4: squeak [octave] (0.08 s), note (0.31 s)
+    D4: squeak [octave] (0.11 s), note (0.78 s)
+two_octaves_push.wav: 12 of 13 notes on pitch (15 c, 0.8 of the frames); D4s:+3c/1.00 F#4s:+14c/1.00 A4s:-0c/1.00 D5s:+13c/1.00 F#5s:+7c/1.00 A5s:+10c/1.00 C6s:-c/0.00 A5s:+10c/1.00 F#5s:+7c/1.00 D5s:+13c/1.00 A4a:+0c/1.00 F#4s:+14c/1.00 D4s:+3c/1.00; levels -17 -17 -17 -17 -17 -17 -14 -17 -17 -17 -17 -17 -17 dB; note changes' click measure median 14 dB, worst 22 dB; start peak 3.1 x rms, mouthpiece max 14 kPa; 236 s
+    C6: unpitched (0.39 s)
+levels_As3.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); A#3t:+14c/1.00 A#3t:+13c/1.00 A#3t:+10c/1.00; levels -16 -13 -9 dB; note changes' click measure median 13 dB, worst 13 dB; start peak 1.9 x rms, mouthpiece max 23 kPa; 145 s
+levels_B3.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); B3t:+6c/1.00 B3t:+0c/1.00 B3t:-7c/1.00; levels -22 -17 -11 dB; note changes' click measure median 1 dB, worst 12 dB; start peak 1.0 x rms, mouthpiece max 18 kPa; 152 s
+levels_C4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); C4t:+6c/1.00 C4t:+5c/1.00 C4t:+2c/1.00; levels -21 -16 -11 dB; note changes' click measure median 15 dB, worst 16 dB; start peak 1.1 x rms, mouthpiece max 20 kPa; 150 s
+levels_Cs4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); C#4t:+4c/1.00 C#4t:-1c/1.00 C#4t:-6c/1.00; levels -23 -18 -12 dB; note changes' click measure median 14 dB, worst 15 dB; start peak 1.1 x rms, mouthpiece max 20 kPa; 151 s
+levels_D4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); D4t:+5c/1.00 D4t:+3c/1.00 D4t:-9c/1.00; levels -22 -17 -11 dB; note changes' click measure median 13 dB, worst 14 dB; start peak 1.0 x rms, mouthpiece max 19 kPa; 151 s
+levels_Ds4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); D#4t:+12c/1.00 D#4t:+10c/1.00 D#4t:+5c/1.00; levels -23 -18 -12 dB; note changes' click measure median 14 dB, worst 14 dB; start peak 0.9 x rms, mouthpiece max 21 kPa; 151 s
+levels_E4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); E4t:-3c/1.00 E4t:-4c/1.00 E4t:-10c/1.00; levels -22 -17 -13 dB; note changes' click measure median 14 dB, worst 15 dB; start peak 1.1 x rms, mouthpiece max 21 kPa; 150 s
+levels_F4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); F4t:+5c/1.00 F4t:+4c/1.00 F4t:+2c/1.00; levels -20 -16 -11 dB; note changes' click measure median 14 dB, worst 14 dB; start peak 1.3 x rms, mouthpiece max 24 kPa; 152 s
+levels_Fs4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); F#4t:+7c/1.00 F#4t:+14c/1.00 F#4t:+8c/1.00; levels -20 -16 -12 dB; note changes' click measure median 14 dB, worst 14 dB; start peak 1.2 x rms, mouthpiece max 24 kPa; 151 s
+    F#4: in-between (0.27 s)
+levels_G4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); G4t:-0c/1.00 G4t:-1c/1.00 G4t:-9c/1.00; levels -26 -20 -14 dB; note changes' click measure median 10 dB, worst 11 dB; start peak 0.9 x rms, mouthpiece max 20 kPa; 151 s
+levels_Gs4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); G#4t:-10c/1.00 G#4t:-11c/1.00 G#4t:-12c/1.00; levels -26 -21 -15 dB; note changes' click measure median 12 dB, worst 13 dB; start peak 1.3 x rms, mouthpiece max 17 kPa; 151 s
+levels_A4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); A4t:+12c/1.00 A4t:+3c/1.00 A4t:-11c/0.99; levels -23 -18 -13 dB; note changes' click measure median 11 dB, worst 11 dB; start peak 1.0 x rms, mouthpiece max 19 kPa; 151 s
+levels_As4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); A#4t:+11c/1.00 A#4t:+4c/1.00 A#4t:-11c/1.00; levels -17 -13 -8 dB; note changes' click measure median 11 dB, worst 12 dB; start peak 1.3 x rms, mouthpiece max 21 kPa; 151 s
+levels_B4.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); B4t:+10c/1.00 B4t:+7c/1.00 B4t:-9c/1.00; levels -24 -19 -14 dB; note changes' click measure median 12 dB, worst 12 dB; start peak 1.2 x rms, mouthpiece max 22 kPa; 151 s
+levels_C5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); C5t:+6c/1.00 C5t:+5c/1.00 C5t:-13c/1.00; levels -25 -21 -16 dB; note changes' click measure median 10 dB, worst 10 dB; start peak 1.0 x rms, mouthpiece max 21 kPa; 151 s
+levels_Cs5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); C#5t:+11c/1.00 C#5t:+5c/0.96 C#5t:-13c/1.00; levels -19 -14 -9 dB; note changes' click measure median 13 dB, worst 14 dB; start peak 0.9 x rms, mouthpiece max 19 kPa; 150 s
+    C#5: squeak [onset] (0.23 s), note (0.96 s)
+levels_D5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); D5t:+14c/0.92 D5t:+8c/1.00 D5t:-11c/1.00; levels -18 -13 -8 dB; note changes' click measure median 13 dB, worst 13 dB; start peak 0.7 x rms, mouthpiece max 16 kPa; 152 s
+    D5: squeak [onset] (0.30 s), note (0.85 s)
+levels_Ds5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); D#5t:+13c/1.00 D#5t:+12c/1.00 D#5t:-11c/1.00; levels -26 -21 -16 dB; note changes' click measure median 12 dB, worst 15 dB; start peak 1.1 x rms, mouthpiece max 17 kPa; 153 s
+levels_E5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); E5t:+7c/1.00 E5t:+13c/1.00 E5t:-12c/1.00; levels -24 -19 -14 dB; note changes' click measure median 14 dB, worst 16 dB; start peak 1.0 x rms, mouthpiece max 17 kPa; 154 s
+levels_F5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); F5t:+9c/1.00 F5t:+11c/1.00 F5t:-12c/1.00; levels -19 -15 -10 dB; note changes' click measure median 11 dB, worst 11 dB; start peak 0.9 x rms, mouthpiece max 17 kPa; 154 s
+levels_Fs5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); F#5t:+11c/1.00 F#5t:+7c/1.00 F#5t:-12c/1.00; levels -22 -17 -11 dB; note changes' click measure median 13 dB, worst 16 dB; start peak 0.9 x rms, mouthpiece max 14 kPa; 155 s
+levels_G5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); G5t:+11c/1.00 G5t:+8c/1.00 G5t:-15c/1.00; levels -20 -16 -12 dB; note changes' click measure median 6 dB, worst 11 dB; start peak 0.9 x rms, mouthpiece max 16 kPa; 155 s
+levels_Gs5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); G#5t:+11c/1.00 G#5t:-3c/1.00 G#5t:-12c/1.00; levels -22 -17 -12 dB; note changes' click measure median 11 dB, worst 11 dB; start peak 1.1 x rms, mouthpiece max 13 kPa; 153 s
+levels_A5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); A5t:+6c/1.00 A5t:+10c/1.00 A5t:-9c/1.00; levels -22 -17 -11 dB; note changes' click measure median 12 dB, worst 13 dB; start peak 0.9 x rms, mouthpiece max 17 kPa; 150 s
+levels_As5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); A#5t:+3c/0.99 A#5t:+9c/1.00 A#5t:-10c/1.00; levels -27 -22 -17 dB; note changes' click measure median 7 dB, worst 8 dB; start peak 1.2 x rms, mouthpiece max 12 kPa; 149 s
+levels_B5.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); B5t:-0c/1.00 B5t:-5c/1.00 B5t:-12c/1.00; levels -23 -19 -14 dB; note changes' click measure median 2 dB, worst 7 dB; start peak 1.1 x rms, mouthpiece max 12 kPa; 142 s
+levels_C6.wav: 3 of 3 notes on pitch (15 c, 0.8 of the frames); C6t:+10c/1.00 C6t:+9c/1.00 C6t:-10c/1.00; levels -23 -18 -13 dB; note changes' click measure median 6 dB, worst 9 dB; start peak 1.0 x rms, mouthpiece max 11 kPa; 143 s
+low_slurred_mf_today.wav: the same phrase on today's oboe; note changes' click measure median 15 dB, worst 24 dB
+low_tongued_mf_today.wav: the same phrase on today's oboe; note changes' click measure median -13 dB, worst -1 dB
+low_slurred_soft_today.wav: the same phrase on today's oboe; note changes' click measure median 14 dB, worst 22 dB
+low_slurred_loud_today.wav: the same phrase on today's oboe; note changes' click measure median 15 dB, worst 26 dB
+low_leaps_today.wav: the same phrase on today's oboe; note changes' click measure median 14 dB, worst 24 dB
+chromatic_slurred_today.wav: the same phrase on today's oboe; note changes' click measure median 13 dB, worst 24 dB
+cmajor_slurred_today.wav: the same phrase on today's oboe; note changes' click measure median 12 dB, worst 23 dB
+cmajor_tongued_today.wav: the same phrase on today's oboe; note changes' click measure median -7 dB, worst 3 dB
+cmajor_swell_today.wav: the same phrase on today's oboe; note changes' click measure median 12 dB, worst 26 dB
+first_arpeggio_today.wav: the same phrase on today's oboe; note changes' click measure median 14 dB, worst 24 dB
+first_melody_today.wav: the same phrase on today's oboe; note changes' click measure median 12 dB, worst 15 dB
+break_slurred_today.wav: the same phrase on today's oboe; note changes' click measure median 11 dB, worst 16 dB
+break_tongued_today.wav: the same phrase on today's oboe; note changes' click measure median -3 dB, worst 2 dB
+octaves_today.wav: the same phrase on today's oboe; note changes' click measure median 11 dB, worst 24 dB
+second_slurred_today.wav: the same phrase on today's oboe; note changes' click measure median 11 dB, worst 21 dB
+second_tongued_today.wav: the same phrase on today's oboe; note changes' click measure median -10 dB, worst 3 dB
+second_soft_today.wav: the same phrase on today's oboe; note changes' click measure median 16 dB, worst 32 dB
+second_loud_today.wav: the same phrase on today's oboe; note changes' click measure median 12 dB, worst 22 dB
+top_chromatic_today.wav: the same phrase on today's oboe; note changes' click measure median 10 dB, worst 24 dB
+two_octaves_today.wav: the same phrase on today's oboe; note changes' click measure median 12 dB, worst 25 dB
+octaves_push_today.wav: the same phrase on today's oboe; note changes' click measure median 8 dB, worst 24 dB
+two_octaves_push_today.wav: the same phrase on today's oboe; note changes' click measure median 11 dB, worst 25 dB
+levels_As3_today.wav: the same phrase on today's oboe; note changes' click measure median -7 dB, worst 5 dB
+levels_B3_today.wav: the same phrase on today's oboe; note changes' click measure median -16 dB, worst -14 dB
+levels_C4_today.wav: the same phrase on today's oboe; note changes' click measure median -18 dB, worst -16 dB
+levels_Cs4_today.wav: the same phrase on today's oboe; note changes' click measure median -18 dB, worst -15 dB
+levels_D4_today.wav: the same phrase on today's oboe; note changes' click measure median -14 dB, worst -11 dB
+levels_Ds4_today.wav: the same phrase on today's oboe; note changes' click measure median -17 dB, worst -16 dB
+levels_E4_today.wav: the same phrase on today's oboe; note changes' click measure median -20 dB, worst -18 dB
+levels_F4_today.wav: the same phrase on today's oboe; note changes' click measure median -18 dB, worst -15 dB
+levels_Fs4_today.wav: the same phrase on today's oboe; note changes' click measure median -15 dB, worst -10 dB
+levels_G4_today.wav: the same phrase on today's oboe; note changes' click measure median -21 dB, worst -16 dB
+levels_Gs4_today.wav: the same phrase on today's oboe; note changes' click measure median -0 dB, worst 0 dB
+levels_A4_today.wav: the same phrase on today's oboe; note changes' click measure median 2 dB, worst 10 dB
+levels_As4_today.wav: the same phrase on today's oboe; note changes' click measure median 0 dB, worst 5 dB
+levels_B4_today.wav: the same phrase on today's oboe; note changes' click measure median 8 dB, worst 13 dB
+levels_C5_today.wav: the same phrase on today's oboe; note changes' click measure median 3 dB, worst 8 dB
+levels_Cs5_today.wav: the same phrase on today's oboe; note changes' click measure median 4 dB, worst 6 dB
+levels_D5_today.wav: the same phrase on today's oboe; note changes' click measure median -12 dB, worst 1 dB
+levels_Ds5_today.wav: the same phrase on today's oboe; note changes' click measure median -7 dB, worst -2 dB
+levels_E5_today.wav: the same phrase on today's oboe; note changes' click measure median -20 dB, worst -17 dB
+levels_F5_today.wav: the same phrase on today's oboe; note changes' click measure median -8 dB, worst -0 dB
+levels_Fs5_today.wav: the same phrase on today's oboe; note changes' click measure median -7 dB, worst -5 dB
+levels_G5_today.wav: the same phrase on today's oboe; note changes' click measure median -4 dB, worst 3 dB
+levels_Gs5_today.wav: the same phrase on today's oboe; note changes' click measure median 7 dB, worst 8 dB
+levels_A5_today.wav: the same phrase on today's oboe; note changes' click measure median 7 dB, worst 11 dB
+levels_As5_today.wav: the same phrase on today's oboe; note changes' click measure median 6 dB, worst 10 dB
+levels_B5_today.wav: the same phrase on today's oboe; note changes' click measure median -2 dB, worst 1 dB
+levels_C6_today.wav: the same phrase on today's oboe; note changes' click measure median -12 dB, worst -10 dB

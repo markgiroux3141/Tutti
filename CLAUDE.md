@@ -19,7 +19,16 @@ built there and imported; the instruments are maintained only here.
   (`fingers.py`: no finger clicks); K. 622 508 of 508 in tune. Open: the squeak's player fix,
   written B4's vent, the breath taper by ear (docs/woodwind/CLARINET_DEPTH_PLAN.md); the tongued
   attacks' click (WOODWIND_PLAN.md "The fingers' clicks").
-- **Oboe** (`oboe_design.main_oboe()`, `config/woodwind/oboe.json`): the designed oboe with
+- **Oboe**: **since 2026-12-14 the oboe is the deep reed with its per-note player** (the user on K. 314:
+  "it's now better than the original oboe ... replace the original oboe"; LEDGER O-182): one shell reed
+  with a damped lip pad on the tube `dn-e1`, per note a practised line of lip force and breath, practised
+  arrivals; `scripts/woodwind/oboe_shell_phrase.py` (the player), `oboe_shell_k314.py` (K. 314, the takes in
+  reports/woodwind/mozart_k314/), the data in reports/woodwind/oboe/deep_reed/ (`tubes/`,
+  `note/<note>/n7.json`, `note/gesture/practice_dn-e1.json`). Range A#3-D6, ~40 x real time on one core, a
+  script player on the bassoon's run-time reed (into the package and Rust: the user's call); see "The deep
+  reed on the oboe" below. **The earlier oboe** (`oboe_design.main_oboe()`, `config/woodwind/oboe.json`;
+  the deep reed's oboe uses its tube design, chart and fingers, the earlier studies play it; "today's oboe"
+  in the deep reed's story below means this one): the designed oboe with
   per-note reed openings (Option 1). **Dynamics: the lip law** (2026-12-06, the user's priority, heard
   and made the default; `Oboe.lip_law`, docs/woodwind/OBOE_DYNAMICS_PLAN.md D1-D2): under mf the dynamic
   is the reed's opening under the lips (to 1.1 x each note's stop at pp) with their loading, at Ob1's
@@ -46,6 +55,40 @@ built there and imported; the instruments are maintained only here.
   now the target: docs/woodwind/OBOE_REED_RESPONSE_PLAN.md (R1, R2 negative; overnight
   2026-12-07 every option falsified (bore peaks, airway, lag in K. 314) and R0's "nearly shut" shown to be
   Bernoulli's artifact; E4-A5's h1 excess unmoved in 981 runs; next is the user's call, "What is left").
+  **The deep reed on the oboe (2026-12-13/14, O-157 to O-182, the oboe since O-182;
+  docs/woodwind/OBOE_DEEP_REED_PLAN.md, reports/woodwind/oboe/deep_reed/README.md):** the bassoon's shell
+  reed at the oboe's scale (`scripts/woodwind/oboe_shell_*.py`). A first pass (robust pad place, refitted
+  tube, phrase player, K. 314) was heard as worse than today's oboe ("a synthesizer"): falsified, and too
+  much was stacked unheard. Restarted on the user's test, one note: D4 with a light long lip contact (pad
+  2-10 mm at 3.5e4 Pa s/m) and 0.05 cm³ of air at the reed's top passed the ear ("better than the old
+  oboe"; the softest note beat: a point at its band's edge). The same reed plays all 27 notes; the tube
+  refitted to it keeping the second resonances sharp (`dn-b2`); D4-A4 each with a practised lip force /
+  breath line, played joined, slurred and tongued, heard: "All of these sound better than todays oboe in
+  tone, danamics, and general behavior around attack, slur,etc." Then the whole range: every note A#3-C6
+  has a line (8-14 dB) on `dn-e1`, the heard tube with only its tone holes moved (**the bore and the bell
+  are the tone: a refit that moved them made D4 8 dB brighter at 1.8-2 kHz; tune with the holes**,
+  `oboe_shell_phrase.py retune --free holes`); 49 takes land 393 of 403 notes (the first register 214 of
+  216), tone 7.9 dB from the Iowa oboist against today's 8.9: deep_reed/note/phrase/range1/ (the user after
+  it: "that sounds good, let's continue", naming no file). The user allows a reed per range or per note, even
+  the tube, if slurs between notes stay real; so far only the embouchure is per note. Always 8 substeps there
+  (4 ring up at the start). **The player's gestures and the loud end (2026-12-14, O-178 to O-180,
+  `scripts/woodwind/oboe_shell_gesture.py`: an arrival counted over draws):** a note's point at its band's
+  true middle (tongued low notes 120 of 120), a slur from the octave above lands at the band's top and glides
+  down, other leaps down take a per-note practised arrival (`note/gesture/practice_dn-e1.json`, read by the
+  phrase player), a tongued leap has the fingers 20 ms ahead of the tongue, C6 from below a brush of the
+  tongue, the half-hole notes half the accent; the maps reach looser lips and 10 kPa (`n7`: a line a median
+  15.4 dB, the levels files 12.9 dB; Iowa 14.4). **Leaps down into A#3-G#4 stop at about 9 in 10 (slurred
+  88 %, tongued 92 %): a low note's playing point also has silence as a stable state; about 2 300 takes of
+  gestures did not get past it, so do not search more of them (the lever left is the band's width, or a
+  player that hears the miss).** K. 314's three passages on this
+  player (O-181, `scripts/woodwind/oboe_shell_k314.py`: the earlier takes' notes, swells and dynamics, a vibrato
+  sized per note, D6 by a fingering with the first finger lifted; no held note lost in six takes, tongued low
+  16ths start 20-35 c flat) were heard: "this is sounding really good, it's now better than the original
+  oboe", and it replaced it (O-182; the earlier oboe's K. 314 takes deleted). The third octave is not there
+  (a pilot: C#6 22 whole notes of 70 cells, D#6 0, E6 6, F6 1). No verdict of its own:
+  deep_reed/note/phrase/range3/ (427 of 447 notes). Open:
+  those leaps and the octave blip on arrivals, D5's start from silence, the loud ends 10-15 c flat and F#4
+  13-18 c sharp, a tick on descending slurs, the top above 7.5 kHz (double_reed/OPEN.md A13).
 - **Flute** (`flute.main_flute()`, `config/woodwind/flute.json`): the PF-661's jet, the drive
   search's candidate, the measured player (Sarabande / Bourrée). Open: the top's soft octave
   leaps, C6-D6 hiss, note endings (docs/woodwind/FLUTE_PLAN.md).

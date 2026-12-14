@@ -1,0 +1,6172 @@
+[
+ {
+  "kind": "deep",
+  "name": "low_slurred_mf",
+  "draw": 0,
+  "wav": "low_slurred_mf.wav",
+  "notes": [
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 12.908193724627173,
+    "level_db": -17.034588076876,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.009598012566676932,
+    "level_db": -16.654471343587584,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.968282860006623,
+    "level_db": -16.65911951754598,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.0987977139452196,
+    "level_db": -16.74288316054806,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.869992824841754,
+    "level_db": -16.708285130500528,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.023894887446408,
+    "level_db": -16.746290757134137,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.6652610085700355,
+    "level_db": -16.735990533316848,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.334879337576291,
+    "level_db": -16.70285747109552,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.67022137406375,
+    "level_db": -16.736215611248415,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.049762207497801,
+    "level_db": -16.65326411285573,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.8650107360713943,
+    "level_db": -16.696016401482453,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.0958782832153813,
+    "level_db": -16.737652301895846,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.9607225845885665,
+    "level_db": -16.73295369251746,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.049834697505620605,
+    "level_db": -16.668853876602025,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.295701225080858,
+    "level_db": -16.824279119320835,
+    "top": "note",
+    "waver_db": 0.432233495296078
+   }
+  ],
+  "elapsed_s": 233.33676269929856,
+  "edges_db": [
+   20.70867236314074,
+   15.506743624445233,
+   14.48538495533574,
+   16.74798730288507,
+   14.045290325043105,
+   13.53628443987831,
+   15.666045893501732,
+   14.341768362567134,
+   15.969181433873763,
+   17.944634013331665,
+   14.547338983802824,
+   15.837417739815699,
+   20.735784372370986,
+   15.993513597966247
+  ],
+  "start_peak_re_rms": 2.9118715059996423,
+  "screen": [
+   "A#3: note (0.24 s)",
+   "B3: note (0.31 s)",
+   "C4: note (0.31 s)",
+   "C#4: note (0.32 s)",
+   "D4: note (0.32 s)",
+   "D#4: note (0.31 s)",
+   "E4: note (0.31 s)",
+   "F4: note (0.32 s)",
+   "E4: note (0.31 s)",
+   "D#4: note (0.31 s)",
+   "D4: note (0.31 s)",
+   "C#4: note (0.31 s)",
+   "C4: note (0.31 s)",
+   "B3: note (0.32 s)",
+   "A#3: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 12.8444892578125
+ },
+ {
+  "kind": "deep",
+  "name": "low_tongued_mf",
+  "draw": 0,
+  "wav": "low_tongued_mf.wav",
+  "notes": [
+   {
+    "note": "A#3",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 12.908193724627173,
+    "level_db": -17.309773754713135,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.08430085269083738,
+    "level_db": -16.744776478502907,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.894603222426438,
+    "level_db": -16.80725863332933,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.0796733473161435,
+    "level_db": -16.74390658128671,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.8114456670843775,
+    "level_db": -16.769943871980935,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.028623420822088,
+    "level_db": -16.795190495923038,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.6638420693520373,
+    "level_db": -16.738780343181613,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.350897875078431,
+    "level_db": -16.702677525164347,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.685555775875092,
+    "level_db": -16.743731900008893,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.02827295353115,
+    "level_db": -16.78852685901835,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.873408244859765,
+    "level_db": -16.703398844460786,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.25925925925925924,
+    "cents": -0.9249908371652594,
+    "level_db": -61.0245621686591,
+    "top": "lost",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.925849254939521,
+    "level_db": -16.799194497259627,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.06153118412471442,
+    "level_db": -16.736426163001074,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#3",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.289844068958992,
+    "level_db": -16.861172777257984,
+    "top": "note",
+    "waver_db": 0.44869307506079537
+   }
+  ],
+  "elapsed_s": 232.72982200048864,
+  "edges_db": [
+   14.362759940095467,
+   14.793899140584069,
+   0.628219496338987,
+   15.090407482837172,
+   14.473015697907925,
+   13.751689777112182,
+   14.465367511574602,
+   10.579051905441004,
+   15.527577570786384,
+   15.699819096540658,
+   20.49478589506265,
+   11.57332173541038,
+   12.536987983733574,
+   12.807755114649378
+  ],
+  "start_peak_re_rms": 3.1914959797096083,
+  "screen": [
+   "A#3: note (0.24 s)",
+   "B3: note (0.28 s)",
+   "C4: note (0.28 s)",
+   "C#4: note (0.27 s)",
+   "D4: note (0.28 s)",
+   "D#4: note (0.30 s)",
+   "E4: note (0.28 s)",
+   "F4: note (0.29 s)",
+   "E4: note (0.28 s)",
+   "D#4: note (0.30 s)",
+   "D4: note (0.29 s)",
+   "C#4: note (0.12 s)",
+   "C4: note (0.28 s)",
+   "B3: note (0.28 s)",
+   "A#3: note (0.82 s)"
+  ],
+  "mouthpiece_max_kpa": 12.8203623046875
+ },
+ {
+  "kind": "deep",
+  "name": "low_slurred_soft",
+  "draw": 0,
+  "wav": "low_slurred_soft.wav",
+  "notes": [
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 12.904893275503042,
+    "level_db": -17.101156638323047,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 4.4560529852166155,
+    "level_db": -21.06671112897378,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 6.218756380799137,
+    "level_db": -21.11205096851394,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 2.4373114834908485,
+    "level_db": -21.092740042902513,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 2.676481388815261,
+    "level_db": -21.113051389484195,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 10.320188402588384,
+    "level_db": -21.135652434196533,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": -3.9821694827333034,
+    "level_db": -21.167755933415513,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 6.865551753350474,
+    "level_db": -21.103391904188225,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": -3.9618155533285746,
+    "level_db": -21.15928205511871,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 10.32337217844767,
+    "level_db": -21.043385812288463,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 2.6989413812846816,
+    "level_db": -21.10900053205529,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 2.4360033918944186,
+    "level_db": -21.093793497830543,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 6.191739206610377,
+    "level_db": -21.105868789922916,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 4.39901011854735,
+    "level_db": -21.075551402423493,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 14.307948264999695,
+    "level_db": -16.89482704384849,
+    "top": "note",
+    "waver_db": 0.43648032673911386
+   }
+  ],
+  "elapsed_s": 240.88548499997705,
+  "edges_db": [
+   23.566470470087367,
+   14.547591000794682,
+   13.907120432865073,
+   16.11422667190833,
+   12.338491563767498,
+   12.716704906219965,
+   14.22999786578596,
+   12.62293407453656,
+   17.58411724437367,
+   17.25377894153979,
+   13.379271935784038,
+   15.072699901806212,
+   20.229792504277345,
+   17.02677939466391
+  ],
+  "start_peak_re_rms": 4.147172253962885,
+  "screen": [
+   "A#3: note (0.24 s)",
+   "B3: note (0.31 s)",
+   "C4: note (0.31 s)",
+   "C#4: note (0.32 s)",
+   "D4: note (0.32 s)",
+   "D#4: note (0.31 s)",
+   "E4: note (0.31 s)",
+   "F4: note (0.32 s)",
+   "E4: note (0.32 s)",
+   "D#4: note (0.31 s)",
+   "D4: note (0.31 s)",
+   "C#4: note (0.31 s)",
+   "C4: note (0.31 s)",
+   "B3: note (0.32 s)",
+   "A#3: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 9.64855078125
+ },
+ {
+  "kind": "deep",
+  "name": "low_slurred_loud",
+  "draw": 0,
+  "wav": "low_slurred_loud.wav",
+  "notes": [
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": 10.764598391171221,
+    "level_db": -11.98460305715277,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -4.143247994244273,
+    "level_db": -11.634754545818147,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": 2.5346509776077477,
+    "level_db": -11.69882167371005,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -6.143117812485084,
+    "level_db": -11.72765025887378,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -9.04229372250833,
+    "level_db": -11.643166480827434,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": 4.269287916825806,
+    "level_db": -11.706258095787273,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -12.461572926407898,
+    "level_db": -11.983155844804676,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": 2.9379223244175643,
+    "level_db": -11.720463361937787,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -12.497873697073992,
+    "level_db": -11.984578579258345,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": 4.2676098465553265,
+    "level_db": -11.754120690300976,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -9.019580022112091,
+    "level_db": -11.644587612543951,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -6.111615229831625,
+    "level_db": -11.72700075327553,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": 2.5317969458105294,
+    "level_db": -11.691914210252602,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -4.151950482816158,
+    "level_db": -11.64035621725473,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": 11.824846507941615,
+    "level_db": -11.787648585485162,
+    "top": "note",
+    "waver_db": 0.43883816283597843
+   }
+  ],
+  "elapsed_s": 226.581754100509,
+  "edges_db": [
+   15.422339874216558,
+   15.769960922883495,
+   14.930083153537893,
+   16.289119011704525,
+   14.413341663095942,
+   13.825264565177509,
+   15.288033486333028,
+   14.012074374216324,
+   15.94501469762225,
+   16.753120015404306,
+   14.844612672742274,
+   16.33987415033563,
+   21.021027174032763,
+   12.98917691018741
+  ],
+  "start_peak_re_rms": 3.1376356458558297,
+  "screen": [
+   "A#3: warble (0.25 s)",
+   "B3: note (0.31 s)",
+   "C4: note (0.31 s)",
+   "C#4: note (0.31 s)",
+   "D4: note (0.32 s)",
+   "D#4: note (0.31 s)",
+   "E4: note (0.31 s)",
+   "F4: note (0.32 s)",
+   "E4: note (0.31 s)",
+   "D#4: note (0.31 s)",
+   "D4: note (0.31 s)",
+   "C#4: note (0.31 s)",
+   "C4: note (0.31 s)",
+   "B3: note (0.32 s)",
+   "A#3: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 22.099822265625
+ },
+ {
+  "kind": "deep",
+  "name": "low_leaps",
+  "draw": 0,
+  "wav": "low_leaps.wav",
+  "notes": [
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.8663274677627015,
+    "level_db": -16.706028697433332,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.27510952301185,
+    "level_db": -16.884746248618903,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.961624221919072,
+    "level_db": -16.678897824202693,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.323787171515533,
+    "level_db": -16.70390291259735,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.05733039455803307,
+    "level_db": -16.672883017653106,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.6716206787876233,
+    "level_db": -16.73663014169423,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.083244357401875,
+    "level_db": -16.737859459597516,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.266667722328076,
+    "level_db": -16.82863749172177,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.025451702624613,
+    "level_db": -16.70595711272601,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.040894492793815344,
+    "level_db": -16.67066997300142,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.8642192665440844,
+    "level_db": -16.698051327027976,
+    "top": "note",
+    "waver_db": 0.15329615478864012
+   }
+  ],
+  "elapsed_s": 217.10751410014927,
+  "edges_db": [
+   18.185509393590095,
+   15.483906242197971,
+   13.631229748674906,
+   20.8107657115045,
+   13.920925878445198,
+   16.47946484345077,
+   19.243917285567107,
+   14.482324497028888,
+   22.10407593626707,
+   14.036407385097498
+  ],
+  "start_peak_re_rms": 3.2018436648740116,
+  "screen": [
+   "D4: note (0.31 s)",
+   "A#3: note (0.41 s)",
+   "C4: note (0.42 s)",
+   "F4: note (0.41 s)",
+   "B3: note (0.41 s)",
+   "E4: note (0.41 s)",
+   "C#4: note (0.41 s)",
+   "A#3: note (0.40 s)",
+   "D#4: note (0.41 s)",
+   "B3: note (0.41 s)",
+   "D4: note (0.87 s)"
+  ],
+  "mouthpiece_max_kpa": 12.6537001953125
+ },
+ {
+  "kind": "deep",
+  "name": "chromatic_slurred",
+  "draw": 0,
+  "wav": "chromatic_slurred.wav",
+  "notes": [
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 9.57584917649903,
+    "level_db": -17.978208964304272,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 1.4934411798050573,
+    "level_db": -17.357088380181686,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.935434795781507,
+    "level_db": -17.425987519122867,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.5537770032100027,
+    "level_db": -17.447586653351387,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.9477758585754232,
+    "level_db": -17.384352366215996,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.17855522388309,
+    "level_db": -17.41451779295798,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.559618095423306,
+    "level_db": -17.461435745727464,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.316877626183133,
+    "level_db": -17.434657471009253,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.399283785752552,
+    "level_db": -17.42508829515381,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.7039047059666315,
+    "level_db": -17.43634351622837,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -11.041243136629927,
+    "level_db": -17.374356800213043,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 1.5399788082593076,
+    "level_db": -17.394278539121245,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 11.014620300757574,
+    "level_db": -17.38071298758539,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 5.589229660533324,
+    "level_db": -17.416620928217654,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -7.046619339949893,
+    "level_db": -17.357889396744874,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 5.6180175562565395,
+    "level_db": -17.42550282322989,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 11.03888207399496,
+    "level_db": -17.374944261541277,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 1.536237961600134,
+    "level_db": -17.4014585863802,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -11.056664104653528,
+    "level_db": -17.47238531486338,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.7215062881354966,
+    "level_db": -17.40771174144146,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.422390788816951,
+    "level_db": -17.424697669931057,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.274642010009545,
+    "level_db": -17.438490710828468,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.5271644487094598,
+    "level_db": -17.45969812054527,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.191372792182435,
+    "level_db": -17.365743978588895,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 3.0163372245216307,
+    "level_db": -17.346276702283536,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.548451264043384,
+    "level_db": -17.443125596339144,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.934120904998299,
+    "level_db": -17.486059295481404,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 1.4338394323246155,
+    "level_db": -17.38073661638651,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.302081153182472,
+    "level_db": -16.903068802888946,
+    "top": "note",
+    "waver_db": 0.43015681943010353
+   }
+  ],
+  "elapsed_s": 324.37245080061257,
+  "edges_db": [
+   15.486844856441648,
+   14.955219707722925,
+   14.385589601750404,
+   16.712698968547762,
+   13.909700334217916,
+   13.97150666003001,
+   15.378585197542844,
+   13.909254784875193,
+   11.865360437181334,
+   11.897875101919658,
+   12.689994124959885,
+   14.916218131750107,
+   10.580389459529309,
+   9.36560155079093,
+   15.339827236783208,
+   21.147557278443077,
+   9.462381591382591,
+   15.444782213791218,
+   10.630663026046467,
+   13.872516826918186,
+   15.92196747216291,
+   14.058366532548394,
+   21.107535797154053,
+   17.931808058403906,
+   14.641082010664139,
+   15.760423420355568,
+   20.6973678641732,
+   14.474388844277644
+  ],
+  "start_peak_re_rms": 3.0767491885706186,
+  "screen": [
+   "A#3: note (0.14 s)",
+   "B3: note (0.22 s)",
+   "C4: note (0.22 s)",
+   "C#4: note (0.22 s)",
+   "D4: note (0.22 s)",
+   "D#4: note (0.21 s)",
+   "E4: note (0.21 s)",
+   "F4: note (0.22 s)",
+   "F#4: note (0.22 s)",
+   "G4: note (0.23 s)",
+   "G#4: note (0.22 s)",
+   "A4: note (0.22 s)",
+   "A#4: note (0.23 s)",
+   "B4: note (0.22 s)",
+   "C5: note (0.22 s)",
+   "B4: note (0.22 s)",
+   "A#4: note (0.21 s)",
+   "A4: note (0.21 s)",
+   "G#4: note (0.22 s)",
+   "G4: note (0.22 s)",
+   "F#4: note (0.22 s)",
+   "F4: note (0.22 s)",
+   "E4: note (0.21 s)",
+   "D#4: note (0.21 s)",
+   "D4: note (0.21 s)",
+   "C#4: note (0.21 s)",
+   "C4: note (0.22 s)",
+   "B3: note (0.22 s)",
+   "A#3: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 15.18682421875
+ },
+ {
+  "kind": "deep",
+  "name": "cmajor_slurred",
+  "draw": 0,
+  "wav": "cmajor_slurred.wav",
+  "notes": [
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.97567079205979,
+    "level_db": -17.94702050476257,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 3.05739404794929,
+    "level_db": -17.786261792525963,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.48373113512707,
+    "level_db": -17.866766037014177,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.238545654065063,
+    "level_db": -17.868797199884725,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.400640983891175,
+    "level_db": -17.824663364173865,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.63830459285926,
+    "level_db": -17.840893914400905,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.137846203909379,
+    "level_db": -17.840807240246267,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.504981861667879,
+    "level_db": -17.868533685222253,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.122580607294877,
+    "level_db": -17.84558667046409,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.630715506259997,
+    "level_db": -17.84005386153089,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.397656951465586,
+    "level_db": -17.85172334599342,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.241341953639791,
+    "level_db": -17.870055431180955,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.505989872396552,
+    "level_db": -17.865930127087935,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 3.04415163906981,
+    "level_db": -17.798094428365822,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 5.013163690999313,
+    "level_db": -17.876350999796596,
+    "top": "note",
+    "waver_db": 0.2454063987661712
+   }
+  ],
+  "elapsed_s": 234.32274630013853,
+  "edges_db": [
+   16.354045027426807,
+   13.289598362281009,
+   15.354948337566734,
+   10.330478082316848,
+   12.886988989689348,
+   11.150419360860905,
+   9.133812980673033,
+   15.146173255298134,
+   19.256434999247794,
+   11.281902403803352,
+   14.511390027989563,
+   13.778753991463654,
+   18.663583801848773,
+   15.862250665609462
+  ],
+  "start_peak_re_rms": 2.3259788076581662,
+  "screen": [
+   "C4: note (0.23 s)",
+   "D4: note (0.31 s)",
+   "E4: note (0.30 s)",
+   "F4: note (0.32 s)",
+   "G4: note (0.32 s)",
+   "A4: note (0.32 s)",
+   "B4: note (0.31 s)",
+   "C5: note (0.32 s)",
+   "B4: note (0.32 s)",
+   "A4: note (0.31 s)",
+   "G4: note (0.31 s)",
+   "F4: note (0.32 s)",
+   "E4: note (0.31 s)",
+   "D4: note (0.31 s)",
+   "C4: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 14.1828359375
+ },
+ {
+  "kind": "deep",
+  "name": "cmajor_tongued",
+  "draw": 0,
+  "wav": "cmajor_tongued.wav",
+  "notes": [
+   {
+    "note": "C4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.98223463396633,
+    "level_db": -17.97600452167344,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 3.0434463114509196,
+    "level_db": -17.790760842347026,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.4777889587025985,
+    "level_db": -17.862899783155193,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.260997311773017,
+    "level_db": -17.867372339657592,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.356980388429114,
+    "level_db": -17.819452492069356,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.630150028553555,
+    "level_db": -17.964125366664057,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.116769402775174,
+    "level_db": -17.850702403740158,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.46397610314977,
+    "level_db": -17.88350023503092,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.1395314086135695,
+    "level_db": -17.848869659740487,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.633086679446854,
+    "level_db": -17.880014072000563,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.369218890161825,
+    "level_db": -17.841702068188404,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.249039964180572,
+    "level_db": -17.865633878684555,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.458132402710797,
+    "level_db": -17.859353948689666,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.731865082390183,
+    "level_db": -17.993025392743192,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.3132530120481928,
+    "cents": -5.4975535938418005,
+    "level_db": -61.912501228683,
+    "top": "lost",
+    "waver_db": 19.325929012855088
+   }
+  ],
+  "elapsed_s": 234.65764500014484,
+  "edges_db": [
+   14.821402092754557,
+   13.931422703226715,
+   13.421595427280097,
+   12.128955113030424,
+   12.057801145373048,
+   11.110534012840215,
+   8.940900048733159,
+   12.072590275503632,
+   13.306069934498552,
+   11.238266768211606,
+   14.199204595937577,
+   14.932640636085122,
+   16.01110902023472,
+   19.195997926640384
+  ],
+  "start_peak_re_rms": 2.696512771110587,
+  "screen": [
+   "C4: note (0.23 s)",
+   "D4: note (0.27 s)",
+   "E4: note (0.27 s)",
+   "F4: note (0.29 s)",
+   "G4: note (0.30 s)",
+   "A4: note (0.29 s)",
+   "B4: note (0.31 s)",
+   "C5: note (0.30 s)",
+   "B4: note (0.30 s)",
+   "A4: note (0.29 s)",
+   "G4: note (0.29 s)",
+   "F4: note (0.29 s)",
+   "E4: note (0.29 s)",
+   "D4: note (0.29 s)",
+   "C4: note (0.20 s)"
+  ],
+  "mouthpiece_max_kpa": 15.2208564453125
+ },
+ {
+  "kind": "deep",
+  "name": "cmajor_swell",
+  "draw": 0,
+  "wav": "cmajor_swell.wav",
+  "notes": [
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 6.0445923560371515,
+    "level_db": -21.996575123579326,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.2,
+    "share": 1.0,
+    "cents": 3.216915424706105,
+    "level_db": -21.307513742301765,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.35,
+    "share": 1.0,
+    "cents": -3.6017047914087597,
+    "level_db": -19.593048192625318,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.239028965130231,
+    "level_db": -17.867322172366173,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.65,
+    "share": 1.0,
+    "cents": -3.861428977768217,
+    "level_db": -16.086448629424478,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.8,
+    "share": 1.0,
+    "cents": -6.2971832208787895,
+    "level_db": -14.325966612507848,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -11.172730380407025,
+    "level_db": -13.197881067085387,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -11.801855459900649,
+    "level_db": -15.065979440264677,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -11.161095434786175,
+    "level_db": -13.19922676545611,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.8,
+    "share": 1.0,
+    "cents": -6.311380957286053,
+    "level_db": -14.350492306052285,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.65,
+    "share": 1.0,
+    "cents": -3.8623673465843336,
+    "level_db": -16.096268145962625,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.24317277998144,
+    "level_db": -17.868474148294027,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.35,
+    "share": 1.0,
+    "cents": -3.567361100992537,
+    "level_db": -19.58496518687489,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.2,
+    "share": 1.0,
+    "cents": 3.215127017978408,
+    "level_db": -21.29413519617258,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 6.070532805314902,
+    "level_db": -21.92605399691569,
+    "top": "note",
+    "waver_db": null
+   }
+  ],
+  "elapsed_s": 279.809632900171,
+  "edges_db": [
+   14.803989884996104,
+   11.27410056057962,
+   12.753843834324037,
+   10.738314422388534,
+   11.210533081552967,
+   11.073535811049256,
+   9.809320396155975,
+   11.827237581841196,
+   14.477832623908684,
+   10.469029455145867,
+   17.21066722964203,
+   14.513811946928318,
+   20.985385229926493,
+   14.06461816826469
+  ],
+  "start_peak_re_rms": 1.0258351104126229,
+  "screen": [
+   "C4: note (0.33 s)",
+   "D4: note (0.42 s)",
+   "E4: note (0.42 s)",
+   "F4: note (0.42 s)",
+   "G4: note (0.42 s)",
+   "A4: note (0.42 s)",
+   "B4: note (0.41 s)",
+   "C5: note (0.42 s)",
+   "B4: note (0.42 s)",
+   "A4: note (0.41 s)",
+   "G4: note (0.41 s)",
+   "F4: note (0.42 s)",
+   "E4: note (0.41 s)",
+   "D4: note (0.41 s)",
+   "C4: note (0.41 s)"
+  ],
+  "mouthpiece_max_kpa": 20.327162109375
+ },
+ {
+  "kind": "deep",
+  "name": "first_arpeggio",
+  "draw": 0,
+  "wav": "first_arpeggio.wav",
+  "notes": [
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.951731298357151,
+    "level_db": -16.365753809121795,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.779485928192822,
+    "level_db": -16.35056916928207,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.682420415734414,
+    "level_db": -16.2883150556644,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -13.900978717884023,
+    "level_db": -16.316697804878302,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.675252065138763,
+    "level_db": -16.291923456170984,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.7548627657481757,
+    "level_db": -16.345757090690288,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.969495388073449,
+    "level_db": -16.352788946944454,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.165201166026094,
+    "level_db": -16.431538497421876,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 1.5439996049414362,
+    "level_db": -16.28571933638806,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.333673760379755,
+    "level_db": -16.328641188225664,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 9.623557368902135,
+    "level_db": -16.317365611010135,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.333777374807309,
+    "level_db": -16.325798730110343,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 1.5585906890525338,
+    "level_db": -16.285541661627263,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#3",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.209545474262445,
+    "level_db": -16.435009273809914,
+    "top": "note",
+    "waver_db": 0.4340765241802279
+   }
+  ],
+  "elapsed_s": 248.34789589978755,
+  "edges_db": [
+   13.012495441539757,
+   12.175485188139463,
+   9.693552590910492,
+   12.615091056521269,
+   14.295092273247201,
+   17.76633001171287,
+   18.94550596453191,
+   12.354151977365337,
+   13.17288057819413,
+   17.551831419014675,
+   19.5541413965463,
+   16.632538037899554,
+   18.060265660124518
+  ],
+  "start_peak_re_rms": 2.632145989513454,
+  "screen": [
+   "C4: note (0.29 s)",
+   "E4: note (0.36 s)",
+   "G4: note (0.37 s)",
+   "C5: note (0.36 s)",
+   "G4: note (0.35 s)",
+   "E4: note (0.36 s)",
+   "C4: note (0.36 s)",
+   "A#3: note (0.36 s)",
+   "D4: note (0.35 s)",
+   "F4: note (0.36 s)",
+   "A#4: note (0.37 s)",
+   "F4: note (0.37 s)",
+   "D4: note (0.36 s)",
+   "A#3: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 18.027443359375
+ },
+ {
+  "kind": "deep",
+  "name": "first_melody",
+  "draw": 0,
+  "wav": "first_melody.wav",
+  "notes": [
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.4,
+    "share": 1.0,
+    "cents": -1.5524398951970655,
+    "level_db": -18.98294916250377,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.4,
+    "share": 1.0,
+    "cents": -3.499116143574136,
+    "level_db": -19.06064898692096,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.45,
+    "share": 1.0,
+    "cents": 4.141837334151743,
+    "level_db": -18.40955295075203,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.3939688092060605,
+    "level_db": -17.8260465032082,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.7,
+    "share": 1.0,
+    "cents": -12.50156803172067,
+    "level_db": -15.524672984189863,
+    "top": "note",
+    "waver_db": 0.7804475748643982
+   },
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.6,
+    "share": 1.0,
+    "cents": 2.972308047175445,
+    "level_db": -16.6743020529631,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.55,
+    "share": 1.0,
+    "cents": 1.1365084031800772,
+    "level_db": -17.23863211367427,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.3817630624814394,
+    "level_db": -17.837323598525657,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F4",
+    "art": "s",
+    "dyn": 0.45,
+    "share": 1.0,
+    "cents": 4.149280286942086,
+    "level_db": -18.409328692954322,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "t",
+    "dyn": 0.4,
+    "share": 1.0,
+    "cents": -3.477799765362459,
+    "level_db": -19.05577242431454,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.35,
+    "share": 1.0,
+    "cents": 2.9222895415812955,
+    "level_db": -19.521442817417828,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C4",
+    "art": "s",
+    "dyn": 0.3,
+    "share": 1.0,
+    "cents": 6.319819447595804,
+    "level_db": -20.183817901477603,
+    "top": "note",
+    "waver_db": 0.24647238044458566
+   }
+  ],
+  "elapsed_s": 249.7292895996943,
+  "edges_db": [
+   15.276524675900538,
+   14.232035059745149,
+   12.097317399432633,
+   12.659647385573967,
+   12.310511834761623,
+   11.294275694816111,
+   10.173853928822037,
+   15.217025068490893,
+   14.50143394100494,
+   19.154982973293706,
+   14.388449153619883
+  ],
+  "start_peak_re_rms": 2.0536519432801303,
+  "screen": [
+   "G4: note (0.50 s)",
+   "E4: note (0.26 s)",
+   "F4: note (0.27 s)",
+   "G4: note (0.53 s)",
+   "C5: note (0.86 s)",
+   "B4: note (0.25 s)",
+   "A4: note (0.26 s)",
+   "G4: note (0.26 s)",
+   "F4: note (0.27 s)",
+   "E4: note (0.54 s)",
+   "D4: note (0.26 s)",
+   "C4: note (1.16 s)"
+  ],
+  "mouthpiece_max_kpa": 18.833087890625
+ },
+ {
+  "kind": "deep",
+  "name": "break_slurred",
+  "draw": 0,
+  "wav": "break_slurred.wav",
+  "notes": [
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.139628569463977,
+    "level_db": -18.53634379345315,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.559287324679286,
+    "level_db": -18.560026362999047,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.9443114601980347,
+    "level_db": -18.59461329541964,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 9.486945687230461,
+    "level_db": -18.58729728745633,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.659360011426662,
+    "level_db": -18.565800640640553,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 9.483999538078908,
+    "level_db": -18.600773070746385,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.9348709446632326,
+    "level_db": -18.586836774029322,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.580799271237916,
+    "level_db": -18.551669061027507,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.9064812578700696,
+    "level_db": -18.583675973751642,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.676087840991308,
+    "level_db": -18.55431688441441,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.271431117838516,
+    "level_db": -18.579342237814622,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.686460592919879,
+    "level_db": -18.56793818325611,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.955916396393219,
+    "level_db": -18.585697677434354,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.139411585283545,
+    "level_db": -18.527531412514804,
+    "top": "note",
+    "waver_db": 0.19328823776988066
+   }
+  ],
+  "elapsed_s": 253.57158929947764,
+  "edges_db": [
+   10.722691137315685,
+   9.114314940596186,
+   17.80893641289593,
+   17.227889647117088,
+   11.794335051321472,
+   8.986755649919008,
+   15.135974229434094,
+   9.020217401569328,
+   25.36453556268446,
+   11.797233680785656,
+   21.502292029559925,
+   8.977065621138262,
+   14.570371753589505
+  ],
+  "start_peak_re_rms": 2.500823678900437,
+  "screen": [
+   "A4: note (0.30 s)",
+   "B4: note (0.37 s)",
+   "C5: note (0.38 s)",
+   "C#5: note (0.32 s)",
+   "D5: note (0.37 s)",
+   "C#5: note (0.36 s)",
+   "C5: note (0.36 s)",
+   "B4: note (0.37 s)",
+   "C5: note (0.37 s)",
+   "D5: note (0.36 s)",
+   "E5: note (0.36 s)",
+   "D5: note (0.36 s)",
+   "C5: note (0.36 s)",
+   "A4: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 13.114603515625
+ },
+ {
+  "kind": "deep",
+  "name": "break_tongued",
+  "draw": 0,
+  "wav": "break_tongued.wav",
+  "notes": [
+   {
+    "note": "A4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.1459136515468575,
+    "level_db": -18.566899175741497,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.9696969696969697,
+    "cents": 8.596248881691741,
+    "level_db": -18.56006863474993,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.9241154479959748,
+    "level_db": -18.587174933517066,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 9.455625824095815,
+    "level_db": -18.614903592479465,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.656727010144298,
+    "level_db": -18.574579442661417,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 9.480791081800044,
+    "level_db": -18.61480246207172,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.9141087320924601,
+    "level_db": -18.586975827065118,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.601255644277305,
+    "level_db": -18.554654131988354,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.8953348912990235,
+    "level_db": -18.590673739133024,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.660924858142893,
+    "level_db": -18.567098077172485,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.283319514955474,
+    "level_db": -18.579550978864972,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.669653155751199,
+    "level_db": -18.57210854946156,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.941701971238873,
+    "level_db": -18.58893312888676,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.144262215017781,
+    "level_db": -18.52362639857902,
+    "top": "note",
+    "waver_db": 0.1942762554017122
+   }
+  ],
+  "elapsed_s": 253.61084889993072,
+  "edges_db": [
+   13.038216399759278,
+   8.734838256360966,
+   5.357068708506665,
+   8.148693321973816,
+   4.722937601560402,
+   8.66041634296059,
+   12.142973459082935,
+   8.646089422146128,
+   6.702927520273358,
+   11.86289762361459,
+   7.509780150749016,
+   8.72005194162891,
+   11.372598366049866
+  ],
+  "start_peak_re_rms": 2.630005672365231,
+  "screen": [
+   "A4: note (0.30 s)",
+   "B4: note (0.32 s)",
+   "C5: note (0.34 s)",
+   "C#5: note (0.31 s)",
+   "D5: note (0.32 s)",
+   "C#5: note (0.31 s)",
+   "C5: note (0.34 s)",
+   "B4: note (0.34 s)",
+   "C5: note (0.33 s)",
+   "D5: note (0.31 s)",
+   "E5: note (0.34 s)",
+   "D5: note (0.31 s)",
+   "C5: note (0.34 s)",
+   "A4: note (0.85 s)"
+  ],
+  "mouthpiece_max_kpa": 14.0759248046875
+ },
+ {
+  "kind": "deep",
+  "name": "octaves",
+  "draw": 0,
+  "wav": "octaves.wav",
+  "notes": [
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.9198625357253953,
+    "level_db": -17.088817340012728,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.426873179425314,
+    "level_db": -17.03060345739126,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 0.07894736842105263,
+    "cents": -15.289489659611709,
+    "level_db": -61.214513118269174,
+    "top": "lost",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.863643386163172,
+    "level_db": -17.048739207957418,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 0.8947368421052632,
+    "cents": 3.048281202119524,
+    "level_db": -16.206337437611403,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.178817160661313,
+    "level_db": -17.05422513408766,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.99800825998849,
+    "level_db": -17.08107561300574,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.365415792511627,
+    "level_db": -17.08942865409645,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 0.6478946398998071,
+    "level_db": -17.068341699720904,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.15644442409449,
+    "level_db": -17.06110137250532,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.365610989736558,
+    "level_db": -17.09249488718141,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.0143019133163236,
+    "level_db": -17.098415230311538,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.412506063299839,
+    "level_db": -17.031764775548595,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.919021025168214,
+    "level_db": -17.03455052079587,
+    "top": "note",
+    "waver_db": 0.16120357900354135
+   }
+  ],
+  "elapsed_s": 277.5268906997517,
+  "edges_db": [
+   18.66994528683714,
+   40.633919106861775,
+   10.023894830786437,
+   13.497976477895623,
+   16.41406444126431,
+   6.350538015594615,
+   12.233916728547939,
+   10.375622673906715,
+   11.580050987493093,
+   11.627393545068632,
+   7.97415365158188,
+   21.156324347296298,
+   11.161322443864243
+  ],
+  "start_peak_re_rms": 3.168004173750762,
+  "screen": [
+   "D4: note (0.31 s)",
+   "D5: note (0.39 s)",
+   "E4: squeak [octave] (0.05 s)",
+   "E5: note (0.37 s)",
+   "F#4: squeak [octave] (0.07 s), note (0.21 s)",
+   "F#5: note (0.42 s)",
+   "G4: note (0.35 s)",
+   "G5: note (0.41 s)",
+   "A4: note (0.36 s)",
+   "A5: note (0.41 s)",
+   "G5: note (0.41 s)",
+   "G4: note (0.34 s)",
+   "D5: note (0.39 s)",
+   "D4: squeak [octave] (0.05 s), note (0.84 s)"
+  ],
+  "mouthpiece_max_kpa": 14.5323076171875
+ },
+ {
+  "kind": "deep",
+  "name": "second_slurred",
+  "draw": 0,
+  "wav": "second_slurred.wav",
+  "notes": [
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 0.75,
+    "cents": 13.355978601054296,
+    "level_db": -16.833858281829496,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.92059465296371,
+    "level_db": -16.818154525478842,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 6.866523247290703,
+    "level_db": -16.826832090177177,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.19623263505928,
+    "level_db": -16.84403838964421,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.093912466745842,
+    "level_db": -16.8231646340191,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -9.304668658973304,
+    "level_db": -16.82869714924412,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.170178728725407,
+    "level_db": -16.824902545081617,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.17774300671918,
+    "level_db": -16.845403703744367,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 6.849121446288615,
+    "level_db": -16.82577167761696,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.932430421494221,
+    "level_db": -16.822808177739546,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.372022148108927,
+    "level_db": -16.811364929729425,
+    "top": "note",
+    "waver_db": 0.07299830981376727
+   }
+  ],
+  "elapsed_s": 184.234345799312,
+  "edges_db": [
+   12.100007647487114,
+   15.399396432716717,
+   9.808719708599385,
+   13.452927488331595,
+   6.919565269460567,
+   15.59979669950815,
+   10.30279007569013,
+   12.751181612344825,
+   12.135573487313874,
+   22.755833365611092
+  ],
+  "start_peak_re_rms": 1.6887291485150082,
+  "screen": [
+   "D5: squeak [unpitched] (0.12 s), warble (0.17 s)",
+   "E5: note (0.31 s)",
+   "F#5: note (0.30 s)",
+   "G5: note (0.32 s)",
+   "A5: note (0.31 s)",
+   "B5: note (0.32 s)",
+   "A5: note (0.31 s)",
+   "G5: note (0.31 s)",
+   "F#5: note (0.32 s)",
+   "E5: note (0.31 s)",
+   "D5: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 9.335697265625
+ },
+ {
+  "kind": "deep",
+  "name": "second_tongued",
+  "draw": 0,
+  "wav": "second_tongued.wav",
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.75,
+    "cents": 13.368485834439623,
+    "level_db": -16.873535294260368,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.929637782088674,
+    "level_db": -16.83180095774134,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 6.8763135604938155,
+    "level_db": -16.832914938571207,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.191364180503655,
+    "level_db": -16.8533302151207,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.127005829696564,
+    "level_db": -16.834003694232408,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.9655172413793104,
+    "cents": -9.24522945587263,
+    "level_db": -16.82753180977569,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.9655172413793104,
+    "cents": 10.133808834798858,
+    "level_db": -16.83741366962145,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.204368305370966,
+    "level_db": -16.849122444622246,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.9642857142857143,
+    "cents": 6.895353994440138,
+    "level_db": -16.839021372022685,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.907797827734402,
+    "level_db": -16.843826291867543,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.357192051690824,
+    "level_db": -16.81811414747488,
+    "top": "note",
+    "waver_db": 0.06977162163931538
+   }
+  ],
+  "elapsed_s": 185.446090599522,
+  "edges_db": [
+   11.847197583619906,
+   10.765909186014222,
+   0.46151996890035607,
+   13.362323300466574,
+   6.584843957806709,
+   12.838160445265334,
+   -1.4461026432614936,
+   10.549342650867018,
+   11.78888901541486,
+   4.045934067932912
+  ],
+  "start_peak_re_rms": 1.7878505214543734,
+  "screen": [
+   "D5: squeak [unpitched] (0.12 s), warble (0.17 s)",
+   "E5: note (0.28 s)",
+   "F#5: note (0.28 s)",
+   "G5: note (0.27 s)",
+   "A5: note (0.30 s)",
+   "B5: note (0.28 s)",
+   "A5: note (0.29 s)",
+   "G5: note (0.27 s)",
+   "F#5: note (0.29 s)",
+   "E5: note (0.29 s)",
+   "D5: note (0.81 s)"
+  ],
+  "mouthpiece_max_kpa": 10.582697265625
+ },
+ {
+  "kind": "deep",
+  "name": "second_soft",
+  "draw": 0,
+  "wav": "second_soft.wav",
+  "notes": [
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 0.6666666666666666,
+    "cents": 13.698568648380165,
+    "level_db": -19.003483005891418,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 11.031891127837754,
+    "level_db": -21.091272456313387,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 10.617696923391565,
+    "level_db": -20.99291228771698,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 11.526088865394422,
+    "level_db": -21.0220621164859,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 7.171902194467403,
+    "level_db": -20.9503371496586,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": -2.326168079432158,
+    "level_db": -21.038359051353122,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 7.222576340449284,
+    "level_db": -20.95012744231711,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 11.53214759091675,
+    "level_db": -21.025651402544597,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 10.628646515259625,
+    "level_db": -20.995111240101192,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 11.037249351756893,
+    "level_db": -21.095954384282887,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.15,
+    "share": 1.0,
+    "cents": 13.70074205338438,
+    "level_db": -18.969372830225083,
+    "top": "note",
+    "waver_db": 0.07254537202416386
+   }
+  ],
+  "elapsed_s": 185.34862660057843,
+  "edges_db": [
+   10.961883963914207,
+   15.459464505228107,
+   9.961090441438497,
+   13.323606142747462,
+   7.1163599556392265,
+   12.912762184340876,
+   12.816429537868267,
+   16.715183164018562,
+   10.765807258746808,
+   20.099515538212636
+  ],
+  "start_peak_re_rms": 1.7338151177741454,
+  "screen": [
+   "D5: squeak [unpitched] (0.15 s), warble (0.15 s)",
+   "E5: note (0.30 s)",
+   "F#5: note (0.30 s)",
+   "G5: note (0.33 s)",
+   "A5: note (0.31 s)",
+   "B5: note (0.32 s)",
+   "A5: note (0.31 s)",
+   "G5: note (0.31 s)",
+   "F#5: note (0.32 s)",
+   "E5: note (0.31 s)",
+   "D5: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 6.0901953125
+ },
+ {
+  "kind": "deep",
+  "name": "second_loud",
+  "draw": 0,
+  "wav": "second_loud.wav",
+  "notes": [
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": 1.5678469963399184,
+    "level_db": -12.005266645532544,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -10.743121720634216,
+    "level_db": -13.291528408752118,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -9.53844237689702,
+    "level_db": -11.960008802244772,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -14.659495983948819,
+    "level_db": -12.13025776887874,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -8.874358435254123,
+    "level_db": -12.034779251591043,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -10.636029026487519,
+    "level_db": -13.408679435420082,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -8.86044220325651,
+    "level_db": -12.032115478706984,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -14.641228263625777,
+    "level_db": -12.129560535779131,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -9.579035364763921,
+    "level_db": -11.963147385033274,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": -10.72478142895996,
+    "level_db": -13.290288740230839,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.9,
+    "share": 1.0,
+    "cents": 1.551920319233604,
+    "level_db": -12.011002964997438,
+    "top": "note",
+    "waver_db": 0.07851931964496756
+   }
+  ],
+  "elapsed_s": 178.33444800041616,
+  "edges_db": [
+   10.497375971490396,
+   15.456078245131168,
+   8.419148004996558,
+   12.307392564608657,
+   7.482977157324575,
+   14.820920274060745,
+   8.366182811158954,
+   16.405863546532753,
+   10.242722902668742,
+   17.714826339580718
+  ],
+  "start_peak_re_rms": 2.0876760365135705,
+  "screen": [
+   "D5: note (0.23 s)",
+   "E5: note (0.30 s)",
+   "F#5: note (0.31 s)",
+   "G5: note (0.32 s)",
+   "A5: note (0.31 s)",
+   "B5: note (0.32 s)",
+   "A5: note (0.32 s)",
+   "G5: note (0.31 s)",
+   "F#5: note (0.32 s)",
+   "E5: note (0.30 s)",
+   "D5: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 14.4437646484375
+ },
+ {
+  "kind": "deep",
+  "name": "top_chromatic",
+  "draw": 0,
+  "wav": "top_chromatic.wav",
+  "notes": [
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -8.970164508697366,
+    "level_db": -17.162760094856683,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.567564395463377,
+    "level_db": -16.30838800780171,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.446257060746268,
+    "level_db": -17.216887674914922,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.474906019204507,
+    "level_db": -17.203217188208782,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.826674902985946,
+    "level_db": -17.227246858211096,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.660577377642763,
+    "level_db": -17.28308588536317,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.454925891296028,
+    "level_db": -17.24665543318931,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.483468153512018,
+    "level_db": -17.257661706652538,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.689250321153396,
+    "level_db": -17.281311542321774,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.201259787951116,
+    "level_db": -17.24225359706157,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -8.13259852061676,
+    "level_db": -17.20112734075426,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -8.34005552489468,
+    "level_db": -17.25325210542217,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C6",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 11.771909583797923,
+    "level_db": -17.17546560569405,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "B5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -8.29916998935131,
+    "level_db": -17.25049252641696,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -8.175351589467827,
+    "level_db": -17.20162620010977,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.130370100185779,
+    "level_db": -17.252842265763277,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.783300470384759,
+    "level_db": -17.289397168714906,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.489980336117894,
+    "level_db": -17.249030012532693,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.432417069247251,
+    "level_db": -17.241730378209176,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.636200053576768,
+    "level_db": -17.28987652037688,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.828056606769604,
+    "level_db": -17.221413772997856,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.4488643340742615,
+    "level_db": -17.196615604666086,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.457128778990889,
+    "level_db": -17.19716286802296,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.554113376265725,
+    "level_db": -16.297737474969395,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -9.040922325686385,
+    "level_db": -17.177035989790824,
+    "top": "note",
+    "waver_db": 0.0746688649407238
+   }
+  ],
+  "elapsed_s": 285.11100529972464,
+  "edges_db": [
+   21.654342297259802,
+   17.204415386187158,
+   11.686114007489884,
+   12.16723315978966,
+   17.152017025121502,
+   12.152166186029735,
+   9.761870200302289,
+   11.290034595339902,
+   11.082990953082245,
+   9.85426597893358,
+   9.82186831140027,
+   10.711490629233522,
+   6.787167253636439,
+   8.372061236311746,
+   15.62536395633311,
+   8.640898045816543,
+   9.6767736707559,
+   12.81156335808161,
+   12.549116114469722,
+   12.206750939051625,
+   14.476456107543926,
+   20.467033928622698,
+   12.071706289318378,
+   9.357651507616362
+  ],
+  "start_peak_re_rms": 2.3675580923923643,
+  "screen": [
+   "C5: note (0.16 s)",
+   "C#5: note (0.19 s)",
+   "D5: note (0.21 s)",
+   "D#5: note (0.22 s)",
+   "E5: note (0.22 s)",
+   "F5: note (0.22 s)",
+   "F#5: note (0.21 s)",
+   "G5: note (0.23 s)",
+   "G#5: note (0.22 s)",
+   "A5: note (0.22 s)",
+   "A#5: note (0.22 s)",
+   "B5: note (0.22 s)",
+   "C6: note (0.21 s)",
+   "B5: note (0.21 s)",
+   "A#5: note (0.21 s)",
+   "A5: note (0.22 s)",
+   "G#5: note (0.21 s)",
+   "G5: note (0.21 s)",
+   "F#5: note (0.22 s)",
+   "F5: note (0.21 s)",
+   "E5: note (0.22 s)",
+   "D#5: note (0.20 s)",
+   "D5: note (0.22 s)",
+   "C#5: note (0.21 s)",
+   "C5: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 17.839982421875
+ },
+ {
+  "kind": "deep",
+  "name": "two_octaves",
+  "draw": 0,
+  "wav": "two_octaves.wav",
+  "notes": [
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.85150904613977,
+    "level_db": -16.86904577053258,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.99339808188962,
+    "level_db": -16.81010770213139,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.025478314673962322,
+    "level_db": -16.777825203228637,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.350826074506951,
+    "level_db": -16.775108672198673,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 6.836152025625552,
+    "level_db": -16.801984298229332,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.128346946174862,
+    "level_db": -16.78913006478973,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C6",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 0.0,
+    "cents": null,
+    "level_db": -14.035487309299858,
+    "top": "lost",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.067915257169878,
+    "level_db": -16.788404886145283,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 6.800706529087429,
+    "level_db": -16.7891935286304,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.351032778892364,
+    "level_db": -16.7709129169622,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.005166102831868896,
+    "level_db": -16.762412779625986,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.002086837075556,
+    "level_db": -16.806443745319118,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.894412096377841,
+    "level_db": -16.777333673930833,
+    "top": "note",
+    "waver_db": 0.15701799829473656
+   }
+  ],
+  "elapsed_s": 235.35137350019068,
+  "edges_db": [
+   13.789408221791412,
+   14.232601128482756,
+   21.711748733682956,
+   10.788242017225562,
+   13.305948979776861,
+   12.701520434308291,
+   13.409116141626402,
+   15.767130127719753,
+   21.463513000498715,
+   9.288586899177604,
+   13.68663822694083,
+   18.993220707268016
+  ],
+  "start_peak_re_rms": 3.079295415580787,
+  "screen": [
+   "D4: note (0.26 s)",
+   "F#4: note (0.37 s)",
+   "A4: note (0.37 s)",
+   "D5: note (0.36 s)",
+   "F#5: note (0.36 s)",
+   "A5: note (0.36 s)",
+   "C6: unpitched (0.39 s)",
+   "A5: note (0.36 s)",
+   "F#5: note (0.35 s)",
+   "D5: note (0.36 s)",
+   "A4: note (0.36 s)",
+   "F#4: note (0.36 s)",
+   "D4: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 13.5061689453125
+ },
+ {
+  "kind": "deep",
+  "name": "octaves_push",
+  "draw": 0,
+  "wav": "octaves_push.wav",
+  "notes": [
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.9198625357253953,
+    "level_db": -17.088817340012728,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.426873179425314,
+    "level_db": -17.03060345739126,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "E4",
+    "art": "a",
+    "dyn": 0.5,
+    "share": 0.21052631578947367,
+    "cents": -8.32961038029044,
+    "level_db": -61.04591215705466,
+    "top": "lost",
+    "waver_db": null
+   },
+   {
+    "note": "E5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.865912902265343,
+    "level_db": -17.04506098121588,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#4",
+    "art": "a",
+    "dyn": 0.5,
+    "share": 0.7631578947368421,
+    "cents": 2.404131220731912,
+    "level_db": -16.174397645208636,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.187050555425785,
+    "level_db": -17.067664287932455,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "a",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.011373577473623,
+    "level_db": -17.120052454313203,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.353640464978227,
+    "level_db": -17.096995920245675,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "a",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 0.6808534658245585,
+    "level_db": -17.081971272687646,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.13129622690044,
+    "level_db": -17.06593370565083,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.3651157441002,
+    "level_db": -17.088911823060975,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "G4",
+    "art": "a",
+    "dyn": 0.5,
+    "share": 0.9736842105263158,
+    "cents": -3.000758851157333,
+    "level_db": -17.10298489228694,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.422047681708715,
+    "level_db": -17.034709838522147,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "a",
+    "dyn": 0.5,
+    "share": 0.9759036144578314,
+    "cents": 2.9354743737133075,
+    "level_db": -17.033929445762436,
+    "top": "note",
+    "waver_db": 0.15807142117101164
+   }
+  ],
+  "elapsed_s": 278.1252474999055,
+  "edges_db": [
+   18.66994528683714,
+   46.94099436197643,
+   10.025191478456144,
+   14.571418383372816,
+   16.312048215659264,
+   13.379456157256222,
+   12.17375287957271,
+   11.479844641023572,
+   12.073007298597762,
+   9.690903717605906,
+   13.329158647326736,
+   21.133030168261904,
+   17.20560637807663
+  ],
+  "start_peak_re_rms": 3.0888706203282466,
+  "screen": [
+   "D4: note (0.31 s)",
+   "D5: note (0.39 s)",
+   "E4: squeak [octave] (0.11 s)",
+   "E5: note (0.37 s)",
+   "F#4: squeak [octave] (0.15 s), in-between (0.10 s), note (0.19 s)",
+   "F#5: note (0.42 s)",
+   "G4: squeak [octave] (0.08 s), note (0.36 s)",
+   "G5: note (0.41 s)",
+   "A4: note (0.36 s)",
+   "A5: note (0.41 s)",
+   "G5: note (0.41 s)",
+   "G4: squeak [octave] (0.08 s), note (0.31 s)",
+   "D5: note (0.39 s)",
+   "D4: squeak [octave] (0.11 s), note (0.78 s)"
+  ],
+  "mouthpiece_max_kpa": 14.518708984375
+ },
+ {
+  "kind": "deep",
+  "name": "two_octaves_push",
+  "draw": 0,
+  "wav": "two_octaves_push.wav",
+  "notes": [
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.85150904613977,
+    "level_db": -16.86904577053258,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.99339808188962,
+    "level_db": -16.81010770213139,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.025478314673962322,
+    "level_db": -16.777825203228637,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.350826074506951,
+    "level_db": -16.775108672198673,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 6.836152025625552,
+    "level_db": -16.801984298229332,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.128346946174862,
+    "level_db": -16.78913006478973,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "C6",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 0.0,
+    "cents": null,
+    "level_db": -14.035487309299858,
+    "top": "lost",
+    "waver_db": null
+   },
+   {
+    "note": "A5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.067915257169878,
+    "level_db": -16.788404886145283,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 6.800706529087429,
+    "level_db": -16.7891935286304,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D5",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.354078054097009,
+    "level_db": -16.7709129169622,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "A4",
+    "art": "a",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 0.008350721295246822,
+    "level_db": -16.76189907934419,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "F#4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.006330733258851,
+    "level_db": -16.810581682999953,
+    "top": "note",
+    "waver_db": null
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.885704743578912,
+    "level_db": -16.782016899972,
+    "top": "note",
+    "waver_db": 0.1559623302351291
+   }
+  ],
+  "elapsed_s": 236.49372889939696,
+  "edges_db": [
+   13.789408221791412,
+   14.232601128482756,
+   21.711748733682956,
+   10.788242017225562,
+   13.305948979776861,
+   12.701520434308291,
+   13.409116141626402,
+   15.767130127719753,
+   21.463513000498715,
+   11.39327227872002,
+   15.241084818751647,
+   18.98841512138797
+  ],
+  "start_peak_re_rms": 3.0751182682239633,
+  "screen": [
+   "D4: note (0.26 s)",
+   "F#4: note (0.37 s)",
+   "A4: note (0.37 s)",
+   "D5: note (0.36 s)",
+   "F#5: note (0.36 s)",
+   "A5: note (0.36 s)",
+   "C6: unpitched (0.39 s)",
+   "A5: note (0.36 s)",
+   "F#5: note (0.35 s)",
+   "D5: note (0.36 s)",
+   "A4: note (0.36 s)",
+   "F#4: note (0.36 s)",
+   "D4: note (0.86 s)"
+  ],
+  "mouthpiece_max_kpa": 14.4232763671875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_As3",
+  "draw": 0,
+  "wav": "levels_As3.wav",
+  "notes": [
+   {
+    "note": "A#3",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 14.129973191075687,
+    "level_db": -16.100856259042775,
+    "top": "note",
+    "waver_db": 0.6165773372721215
+   },
+   {
+    "note": "A#3",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 13.233987779685886,
+    "level_db": -12.920391634819289,
+    "top": "note",
+    "waver_db": 0.5757208833666688
+   },
+   {
+    "note": "A#3",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": 9.62920765084335,
+    "level_db": -9.36780301209312,
+    "top": "note",
+    "waver_db": 0.43679404883554684
+   }
+  ],
+  "elapsed_s": 145.03731179982424,
+  "edges_db": [
+   13.211375845098253,
+   13.20793541749145
+  ],
+  "start_peak_re_rms": 1.867703968277971,
+  "screen": [
+   "A#3: note (1.08 s)",
+   "A#3: note (1.11 s)",
+   "A#3: note (1.11 s)"
+  ],
+  "mouthpiece_max_kpa": 22.7413046875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_B3",
+  "draw": 0,
+  "wav": "levels_B3.wav",
+  "notes": [
+   {
+    "note": "B3",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 6.005234707796091,
+    "level_db": -22.184211871716588,
+    "top": "note",
+    "waver_db": 0.44796850150008466
+   },
+   {
+    "note": "B3",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 0.20079366081681255,
+    "level_db": -16.782326640311382,
+    "top": "note",
+    "waver_db": 0.3789044044499913
+   },
+   {
+    "note": "B3",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -6.968409908450425,
+    "level_db": -10.638743581608574,
+    "top": "note",
+    "waver_db": 0.3044351868197195
+   }
+  ],
+  "elapsed_s": 151.63266609981656,
+  "edges_db": [
+   -9.514630792096415,
+   11.901762395205765
+  ],
+  "start_peak_re_rms": 0.9860036886559597,
+  "screen": [
+   "B3: note (1.08 s)",
+   "B3: note (1.08 s)",
+   "B3: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 17.55111328125
+ },
+ {
+  "kind": "deep",
+  "name": "levels_C4",
+  "draw": 0,
+  "wav": "levels_C4.wav",
+  "notes": [
+   {
+    "note": "C4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 6.276648175882187,
+    "level_db": -20.697408356754785,
+    "top": "note",
+    "waver_db": 0.4683391753948317
+   },
+   {
+    "note": "C4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.94683770967639,
+    "level_db": -16.182194310137334,
+    "top": "note",
+    "waver_db": 0.3826082742492687
+   },
+   {
+    "note": "C4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": 1.9970876320104824,
+    "level_db": -10.985540205004584,
+    "top": "note",
+    "waver_db": 0.22610504873298165
+   }
+  ],
+  "elapsed_s": 150.4631046000868,
+  "edges_db": [
+   13.404203425171774,
+   15.822707306227189
+  ],
+  "start_peak_re_rms": 1.0752470736781083,
+  "screen": [
+   "C4: note (1.08 s)",
+   "C4: note (1.06 s)",
+   "C4: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 20.318208984375
+ },
+ {
+  "kind": "deep",
+  "name": "levels_Cs4",
+  "draw": 0,
+  "wav": "levels_Cs4.wav",
+  "notes": [
+   {
+    "note": "C#4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 3.8079160645256933,
+    "level_db": -22.767347608138802,
+    "top": "note",
+    "waver_db": 0.33274082710045894
+   },
+   {
+    "note": "C#4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -1.1372805041692906,
+    "level_db": -17.63988303652527,
+    "top": "note",
+    "waver_db": 0.21974934476759705
+   },
+   {
+    "note": "C#4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -5.884440189920669,
+    "level_db": -11.799816596182795,
+    "top": "note",
+    "waver_db": 0.0858947997612364
+   }
+  ],
+  "elapsed_s": 151.109689200297,
+  "edges_db": [
+   12.989357950394503,
+   14.580793274418443
+  ],
+  "start_peak_re_rms": 1.0798357401422942,
+  "screen": [
+   "C#4: note (1.08 s)",
+   "C#4: note (1.13 s)",
+   "C#4: note (1.10 s)"
+  ],
+  "mouthpiece_max_kpa": 19.607529296875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_D4",
+  "draw": 0,
+  "wav": "levels_D4.wav",
+  "notes": [
+   {
+    "note": "D4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 4.790588049157474,
+    "level_db": -22.003019921802355,
+    "top": "note",
+    "waver_db": 0.42544415165528127
+   },
+   {
+    "note": "D4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 2.896170110220022,
+    "level_db": -16.833556041220938,
+    "top": "note",
+    "waver_db": 0.3337239339629633
+   },
+   {
+    "note": "D4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -9.16578112168325,
+    "level_db": -10.940363869024042,
+    "top": "note",
+    "waver_db": 0.1629623173700546
+   }
+  ],
+  "elapsed_s": 151.20456460025162,
+  "edges_db": [
+   12.601513802003886,
+   14.18696570958305
+  ],
+  "start_peak_re_rms": 1.0138420996450306,
+  "screen": [
+   "D4: note (1.08 s)",
+   "D4: note (1.12 s)",
+   "D4: note (1.12 s)"
+  ],
+  "mouthpiece_max_kpa": 19.1102578125
+ },
+ {
+  "kind": "deep",
+  "name": "levels_Ds4",
+  "draw": 0,
+  "wav": "levels_Ds4.wav",
+  "notes": [
+   {
+    "note": "D#4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 11.875304846437828,
+    "level_db": -23.37112169915258,
+    "top": "note",
+    "waver_db": 0.43537323482941553
+   },
+   {
+    "note": "D#4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.324688838580812,
+    "level_db": -18.027091175782747,
+    "top": "note",
+    "waver_db": 0.3586817410242059
+   },
+   {
+    "note": "D#4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": 5.050805331781113,
+    "level_db": -11.972842944045523,
+    "top": "note",
+    "waver_db": 0.1880511439407245
+   }
+  ],
+  "elapsed_s": 150.96326369978487,
+  "edges_db": [
+   12.859679931662779,
+   14.155729460158588
+  ],
+  "start_peak_re_rms": 0.9324733063315135,
+  "screen": [
+   "D#4: note (1.09 s)",
+   "D#4: note (1.10 s)",
+   "D#4: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 21.4168671875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_E4",
+  "draw": 0,
+  "wav": "levels_E4.wav",
+  "notes": [
+   {
+    "note": "E4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": -2.6236362057824687,
+    "level_db": -21.554109918192644,
+    "top": "note",
+    "waver_db": 0.3616483683421755
+   },
+   {
+    "note": "E4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -3.553121897093908,
+    "level_db": -17.30738399845017,
+    "top": "note",
+    "waver_db": 0.3083840617413432
+   },
+   {
+    "note": "E4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -9.548517455076446,
+    "level_db": -12.513347075233348,
+    "top": "note",
+    "waver_db": 0.1568672667096463
+   }
+  ],
+  "elapsed_s": 150.06560670025647,
+  "edges_db": [
+   13.586519323078344,
+   14.743947793154547
+  ],
+  "start_peak_re_rms": 1.08428584148807,
+  "screen": [
+   "E4: note (1.08 s)",
+   "E4: note (1.14 s)",
+   "E4: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 20.726615234375
+ },
+ {
+  "kind": "deep",
+  "name": "levels_F4",
+  "draw": 0,
+  "wav": "levels_F4.wav",
+  "notes": [
+   {
+    "note": "F4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 4.996262788536349,
+    "level_db": -20.33327769245712,
+    "top": "note",
+    "waver_db": 0.3040891997716866
+   },
+   {
+    "note": "F4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.3184096078604,
+    "level_db": -15.969869980294316,
+    "top": "note",
+    "waver_db": 0.2184512799884331
+   },
+   {
+    "note": "F4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": 1.9810742462241646,
+    "level_db": -11.056510616754121,
+    "top": "note",
+    "waver_db": 0.02729237631878032
+   }
+  ],
+  "elapsed_s": 152.38749780040234,
+  "edges_db": [
+   12.878286959334844,
+   14.213505885681661
+  ],
+  "start_peak_re_rms": 1.2512746003952788,
+  "screen": [
+   "F4: note (1.09 s)",
+   "F4: note (1.13 s)",
+   "F4: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 24.14892578125
+ },
+ {
+  "kind": "deep",
+  "name": "levels_Fs4",
+  "draw": 0,
+  "wav": "levels_Fs4.wav",
+  "notes": [
+   {
+    "note": "F#4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 6.5029451546273425,
+    "level_db": -19.62020987278709,
+    "top": "note",
+    "waver_db": 0.9904972344526062
+   },
+   {
+    "note": "F#4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 14.074932588477038,
+    "level_db": -16.01474342340567,
+    "top": "note",
+    "waver_db": 0.2541396415299392
+   },
+   {
+    "note": "F#4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": 8.115303083906422,
+    "level_db": -12.103070334858073,
+    "top": "note",
+    "waver_db": 0.11387813028806662
+   }
+  ],
+  "elapsed_s": 151.2029779003933,
+  "edges_db": [
+   13.887814682528443,
+   14.198982082183901
+  ],
+  "start_peak_re_rms": 1.2150575100414398,
+  "screen": [
+   "F#4: in-between (0.27 s)",
+   "F#4: note (1.11 s)",
+   "F#4: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 23.911953125
+ },
+ {
+  "kind": "deep",
+  "name": "levels_G4",
+  "draw": 0,
+  "wav": "levels_G4.wav",
+  "notes": [
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": -0.1639951677920532,
+    "level_db": -25.840839801088332,
+    "top": "note",
+    "waver_db": 0.4117602168345268
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -0.6895799999308281,
+    "level_db": -20.40762155563437,
+    "top": "note",
+    "waver_db": 0.3769772286250592
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -9.025495021226277,
+    "level_db": -14.19601093853913,
+    "top": "note",
+    "waver_db": 0.19379098409151874
+   }
+  ],
+  "elapsed_s": 151.35361849982291,
+  "edges_db": [
+   10.884841415328168,
+   9.806875596840598
+  ],
+  "start_peak_re_rms": 0.8864078153175893,
+  "screen": [
+   "G4: note (1.09 s)",
+   "G4: note (1.14 s)",
+   "G4: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 20.009681640625
+ },
+ {
+  "kind": "deep",
+  "name": "levels_Gs4",
+  "draw": 0,
+  "wav": "levels_Gs4.wav",
+  "notes": [
+   {
+    "note": "G#4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": -10.410865992975586,
+    "level_db": -25.948067526087954,
+    "top": "note",
+    "waver_db": 0.4802315877459463
+   },
+   {
+    "note": "G#4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -11.179166123451878,
+    "level_db": -20.878011272798407,
+    "top": "note",
+    "waver_db": 0.41461476981483036
+   },
+   {
+    "note": "G#4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -12.494463524192314,
+    "level_db": -15.077539656932796,
+    "top": "note",
+    "waver_db": 0.1866119745698196
+   }
+  ],
+  "elapsed_s": 150.63795610051602,
+  "edges_db": [
+   12.225498556617735,
+   12.595305587208358
+  ],
+  "start_peak_re_rms": 1.2921655853428309,
+  "screen": [
+   "G#4: note (1.09 s)",
+   "G#4: note (1.14 s)",
+   "G#4: note (1.10 s)"
+  ],
+  "mouthpiece_max_kpa": 16.564505859375
+ },
+ {
+  "kind": "deep",
+  "name": "levels_A4",
+  "draw": 0,
+  "wav": "levels_A4.wav",
+  "notes": [
+   {
+    "note": "A4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 12.143879628897642,
+    "level_db": -22.67159835336383,
+    "top": "note",
+    "waver_db": 0.4574288877113826
+   },
+   {
+    "note": "A4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 3.0402104006672657,
+    "level_db": -18.022307964361268,
+    "top": "note",
+    "waver_db": 0.4029115181709002
+   },
+   {
+    "note": "A4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 0.9911504424778761,
+    "cents": -11.119638034049022,
+    "level_db": -12.784806589897777,
+    "top": "note",
+    "waver_db": 0.205299963845143
+   }
+  ],
+  "elapsed_s": 150.60246350057423,
+  "edges_db": [
+   10.35939464823063,
+   11.291087909404933
+  ],
+  "start_peak_re_rms": 1.0167515510191778,
+  "screen": [
+   "A4: note (1.09 s)",
+   "A4: note (1.12 s)",
+   "A4: note (1.11 s)"
+  ],
+  "mouthpiece_max_kpa": 19.18813671875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_As4",
+  "draw": 0,
+  "wav": "levels_As4.wav",
+  "notes": [
+   {
+    "note": "A#4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 11.064080548179215,
+    "level_db": -17.410016407191723,
+    "top": "note",
+    "waver_db": 0.3691251114207752
+   },
+   {
+    "note": "A#4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 3.6626360689279256,
+    "level_db": -12.822186194624447,
+    "top": "note",
+    "waver_db": 0.32318120437012954
+   },
+   {
+    "note": "A#4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -10.807626511226934,
+    "level_db": -7.6371585842840055,
+    "top": "note",
+    "waver_db": 0.07926440198405764
+   }
+  ],
+  "elapsed_s": 151.07064520008862,
+  "edges_db": [
+   11.539804062648749,
+   11.240745719890917
+  ],
+  "start_peak_re_rms": 1.3247565982329972,
+  "screen": [
+   "A#4: note (1.09 s)",
+   "A#4: note (1.13 s)",
+   "A#4: note (1.12 s)"
+  ],
+  "mouthpiece_max_kpa": 20.90240234375
+ },
+ {
+  "kind": "deep",
+  "name": "levels_B4",
+  "draw": 0,
+  "wav": "levels_B4.wav",
+  "notes": [
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 9.957285658482498,
+    "level_db": -23.78613965611023,
+    "top": "note",
+    "waver_db": 0.39669254184203306
+   },
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.4438137014237915,
+    "level_db": -19.033528677441065,
+    "top": "note",
+    "waver_db": 0.3206797067910077
+   },
+   {
+    "note": "B4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -8.633993205641092,
+    "level_db": -13.769496314814123,
+    "top": "note",
+    "waver_db": 0.15456154699283536
+   }
+  ],
+  "elapsed_s": 151.08289020042866,
+  "edges_db": [
+   12.425987165272401,
+   12.497523405401623
+  ],
+  "start_peak_re_rms": 1.2042794558000014,
+  "screen": [
+   "B4: note (1.11 s)",
+   "B4: note (1.15 s)",
+   "B4: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 21.8944140625
+ },
+ {
+  "kind": "deep",
+  "name": "levels_C5",
+  "draw": 0,
+  "wav": "levels_C5.wav",
+  "notes": [
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 6.317319482345619,
+    "level_db": -25.05986678424424,
+    "top": "note",
+    "waver_db": 0.32260167960428987
+   },
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 4.9311549694350765,
+    "level_db": -20.559491485672222,
+    "top": "note",
+    "waver_db": 0.2603331492199949
+   },
+   {
+    "note": "C5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -12.578681525209412,
+    "level_db": -15.565665843116571,
+    "top": "note",
+    "waver_db": 0.08308799904388432
+   }
+  ],
+  "elapsed_s": 151.42162850033492,
+  "edges_db": [
+   8.913731745311939,
+   10.298217498803567
+  ],
+  "start_peak_re_rms": 1.0336352969716895,
+  "screen": [
+   "C5: note (1.11 s)",
+   "C5: note (1.14 s)",
+   "C5: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 21.470609375
+ },
+ {
+  "kind": "deep",
+  "name": "levels_Cs5",
+  "draw": 0,
+  "wav": "levels_Cs5.wav",
+  "notes": [
+   {
+    "note": "C#5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 10.782369702312463,
+    "level_db": -19.463550086495665,
+    "top": "note",
+    "waver_db": 0.33268043337844866
+   },
+   {
+    "note": "C#5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.9557522123893806,
+    "cents": 4.806183286384871,
+    "level_db": -13.952427397950704,
+    "top": "note",
+    "waver_db": 0.2541762119970098
+   },
+   {
+    "note": "C#5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -13.225958807123456,
+    "level_db": -8.516340661004985,
+    "top": "note",
+    "waver_db": 0.010091547008256894
+   }
+  ],
+  "elapsed_s": 150.35260279942304,
+  "edges_db": [
+   12.153818191095297,
+   13.689244738146817
+  ],
+  "start_peak_re_rms": 0.8703636487482884,
+  "screen": [
+   "C#5: note (1.08 s)",
+   "C#5: squeak [onset] (0.23 s), note (0.96 s)",
+   "C#5: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 19.003810546875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_D5",
+  "draw": 0,
+  "wav": "levels_D5.wav",
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 0.9174311926605505,
+    "cents": 13.560111844134878,
+    "level_db": -17.76412736526943,
+    "top": "note",
+    "waver_db": 0.33499827174128993
+   },
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.33763869822002,
+    "level_db": -13.239588068031518,
+    "top": "note",
+    "waver_db": 0.2680424072337727
+   },
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -10.525498930202708,
+    "level_db": -8.31863115841665,
+    "top": "note",
+    "waver_db": 0.07263765424505095
+   }
+  ],
+  "elapsed_s": 152.4683809997514,
+  "edges_db": [
+   13.231653314568012,
+   12.23192760142692
+  ],
+  "start_peak_re_rms": 0.7476514666468848,
+  "screen": [
+   "D5: squeak [onset] (0.30 s), note (0.85 s)",
+   "D5: note (1.12 s)",
+   "D5: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 16.2714091796875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_Ds5",
+  "draw": 0,
+  "wav": "levels_Ds5.wav",
+  "notes": [
+   {
+    "note": "D#5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 12.675078182150026,
+    "level_db": -25.66671350642618,
+    "top": "note",
+    "waver_db": 0.2586872771931983
+   },
+   {
+    "note": "D#5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 12.219373435482282,
+    "level_db": -20.964086280538847,
+    "top": "note",
+    "waver_db": 0.20227449212027254
+   },
+   {
+    "note": "D#5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -10.510823038009443,
+    "level_db": -15.525202334823865,
+    "top": "note",
+    "waver_db": 0.09508691549830547
+   }
+  ],
+  "elapsed_s": 153.4351364998147,
+  "edges_db": [
+   9.317451928207378,
+   15.314137459290109
+  ],
+  "start_peak_re_rms": 1.089107786285719,
+  "screen": [
+   "D#5: note (1.08 s)",
+   "D#5: note (1.14 s)",
+   "D#5: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 16.995533203125
+ },
+ {
+  "kind": "deep",
+  "name": "levels_E5",
+  "draw": 0,
+  "wav": "levels_E5.wav",
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 6.883098190771704,
+    "level_db": -23.867777764072994,
+    "top": "note",
+    "waver_db": 0.3310551971210227
+   },
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 12.8024637236143,
+    "level_db": -19.223597228476958,
+    "top": "note",
+    "waver_db": 0.2789268034554844
+   },
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -11.637679183765844,
+    "level_db": -13.849802301462393,
+    "top": "note",
+    "waver_db": 0.0631040673356919
+   }
+  ],
+  "elapsed_s": 154.3123658001423,
+  "edges_db": [
+   12.58325458893722,
+   15.557335003521418
+  ],
+  "start_peak_re_rms": 1.0346817828078718,
+  "screen": [
+   "E5: note (1.10 s)",
+   "E5: note (1.14 s)",
+   "E5: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 16.702125
+ },
+ {
+  "kind": "deep",
+  "name": "levels_F5",
+  "draw": 0,
+  "wav": "levels_F5.wav",
+  "notes": [
+   {
+    "note": "F5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 9.349200688529278,
+    "level_db": -19.260369850058325,
+    "top": "note",
+    "waver_db": 0.3410708960599457
+   },
+   {
+    "note": "F5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 11.37511784293231,
+    "level_db": -15.05610765644416,
+    "top": "note",
+    "waver_db": 0.23540926238752835
+   },
+   {
+    "note": "F5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -12.38252769102458,
+    "level_db": -10.185794246810293,
+    "top": "note",
+    "waver_db": 0.04529592735728709
+   }
+  ],
+  "elapsed_s": 154.3376866998151,
+  "edges_db": [
+   10.631015771232807,
+   11.407113789241256
+  ],
+  "start_peak_re_rms": 0.9358166387970654,
+  "screen": [
+   "F5: note (1.09 s)",
+   "F5: note (1.13 s)",
+   "F5: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 17.058837890625
+ },
+ {
+  "kind": "deep",
+  "name": "levels_Fs5",
+  "draw": 0,
+  "wav": "levels_Fs5.wav",
+  "notes": [
+   {
+    "note": "F#5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 10.809105668286655,
+    "level_db": -21.592306302266838,
+    "top": "note",
+    "waver_db": 0.35079849352282155
+   },
+   {
+    "note": "F#5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 6.812011603322499,
+    "level_db": -16.796931594902542,
+    "top": "note",
+    "waver_db": 0.29951124382955846
+   },
+   {
+    "note": "F#5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -12.205962287544532,
+    "level_db": -11.25067742808384,
+    "top": "note",
+    "waver_db": 0.10730848226491344
+   }
+  ],
+  "elapsed_s": 154.51866020075977,
+  "edges_db": [
+   10.616534724580289,
+   15.521642933551549
+  ],
+  "start_peak_re_rms": 0.921763986708856,
+  "screen": [
+   "F#5: note (1.08 s)",
+   "F#5: note (1.14 s)",
+   "F#5: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 13.8893173828125
+ },
+ {
+  "kind": "deep",
+  "name": "levels_G5",
+  "draw": 0,
+  "wav": "levels_G5.wav",
+  "notes": [
+   {
+    "note": "G5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 10.903053823456391,
+    "level_db": -20.368328822197572,
+    "top": "note",
+    "waver_db": 0.3527624604353903
+   },
+   {
+    "note": "G5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 7.686685964638218,
+    "level_db": -16.180031695763258,
+    "top": "note",
+    "waver_db": 0.293457609426483
+   },
+   {
+    "note": "G5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -14.636860106642883,
+    "level_db": -11.552913336087975,
+    "top": "note",
+    "waver_db": 0.03982536696842
+   }
+  ],
+  "elapsed_s": 154.67121830023825,
+  "edges_db": [
+   1.5992573622428075,
+   11.066968452568906
+  ],
+  "start_peak_re_rms": 0.8982680980617105,
+  "screen": [
+   "G5: note (1.07 s)",
+   "G5: note (1.12 s)",
+   "G5: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 16.463685546875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_Gs5",
+  "draw": 0,
+  "wav": "levels_Gs5.wav",
+  "notes": [
+   {
+    "note": "G#5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 10.845684137624263,
+    "level_db": -22.180420387980007,
+    "top": "note",
+    "waver_db": 0.36678117468851995
+   },
+   {
+    "note": "G#5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -2.760851380269686,
+    "level_db": -17.278528141732078,
+    "top": "note",
+    "waver_db": 0.29294055935191066
+   },
+   {
+    "note": "G#5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -11.7757842637869,
+    "level_db": -11.556279686480579,
+    "top": "note",
+    "waver_db": 0.009619240756589775
+   }
+  ],
+  "elapsed_s": 153.16802159976214,
+  "edges_db": [
+   11.047291756446104,
+   11.059425309296383
+  ],
+  "start_peak_re_rms": 1.1016812281479722,
+  "screen": [
+   "G#5: note (1.10 s)",
+   "G#5: note (1.15 s)",
+   "G#5: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 13.15472265625
+ },
+ {
+  "kind": "deep",
+  "name": "levels_A5",
+  "draw": 0,
+  "wav": "levels_A5.wav",
+  "notes": [
+   {
+    "note": "A5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 6.209397515691734,
+    "level_db": -21.50140584675289,
+    "top": "note",
+    "waver_db": 0.40975074455171734
+   },
+   {
+    "note": "A5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 10.100596456649804,
+    "level_db": -16.746414131443192,
+    "top": "note",
+    "waver_db": 0.337570177836227
+   },
+   {
+    "note": "A5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -9.311075469945232,
+    "level_db": -11.291482091441631,
+    "top": "note",
+    "waver_db": 0.013075002822835378
+   }
+  ],
+  "elapsed_s": 149.929914499633,
+  "edges_db": [
+   12.957699186283493,
+   10.697523621457314
+  ],
+  "start_peak_re_rms": 0.8986441109158794,
+  "screen": [
+   "A5: note (1.11 s)",
+   "A5: note (1.14 s)",
+   "A5: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 17.334623046875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_As5",
+  "draw": 0,
+  "wav": "levels_As5.wav",
+  "notes": [
+   {
+    "note": "A#5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 0.9908256880733946,
+    "cents": 3.486496382828193,
+    "level_db": -26.91623641789913,
+    "top": "note",
+    "waver_db": 0.3642323255191261
+   },
+   {
+    "note": "A#5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 8.918992677809406,
+    "level_db": -22.306061339965026,
+    "top": "note",
+    "waver_db": 0.2894146314701551
+   },
+   {
+    "note": "A#5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -10.047121959790166,
+    "level_db": -16.786178893185014,
+    "top": "note",
+    "waver_db": 0.022010010722952694
+   }
+  ],
+  "elapsed_s": 148.60089460015297,
+  "edges_db": [
+   8.486251620283747,
+   5.209349221727041
+  ],
+  "start_peak_re_rms": 1.1523906280847533,
+  "screen": [
+   "A#5: note (1.11 s)",
+   "A#5: note (1.13 s)",
+   "A#5: note (1.12 s)"
+  ],
+  "mouthpiece_max_kpa": 11.8691669921875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_B5",
+  "draw": 0,
+  "wav": "levels_B5.wav",
+  "notes": [
+   {
+    "note": "B5",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": -0.4786047488898,
+    "level_db": -23.333444151325907,
+    "top": "note",
+    "waver_db": 0.38117981967795056
+   },
+   {
+    "note": "B5",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -5.229538383202056,
+    "level_db": -18.943985699414284,
+    "top": "note",
+    "waver_db": 0.29748130504160814
+   },
+   {
+    "note": "B5",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -11.84632965664106,
+    "level_db": -13.93607734810857,
+    "top": "note",
+    "waver_db": 0.04785180606875006
+   }
+  ],
+  "elapsed_s": 142.2130054999143,
+  "edges_db": [
+   7.26051295872769,
+   -4.003096737102378
+  ],
+  "start_peak_re_rms": 1.1496103194966678,
+  "screen": [
+   "B5: note (1.09 s)",
+   "B5: note (1.13 s)",
+   "B5: note (1.11 s)"
+  ],
+  "mouthpiece_max_kpa": 12.02337890625
+ },
+ {
+  "kind": "deep",
+  "name": "levels_C6",
+  "draw": 0,
+  "wav": "levels_C6.wav",
+  "notes": [
+   {
+    "note": "C6",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": 10.364786373836631,
+    "level_db": -22.850328618253712,
+    "top": "note",
+    "waver_db": 0.27955477455062694
+   },
+   {
+    "note": "C6",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": 9.31358065979739,
+    "level_db": -18.349458666951282,
+    "top": "note",
+    "waver_db": 0.22712641786500426
+   },
+   {
+    "note": "C6",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -9.763669085208283,
+    "level_db": -13.25976796212669,
+    "top": "note",
+    "waver_db": 0.04420748589932391
+   }
+  ],
+  "elapsed_s": 142.97522880043834,
+  "edges_db": [
+   2.680730063197249,
+   8.564342984719634
+  ],
+  "start_peak_re_rms": 1.0122069537540024,
+  "screen": [
+   "C6: note (1.09 s)",
+   "C6: note (1.12 s)",
+   "C6: note (1.12 s)"
+  ],
+  "mouthpiece_max_kpa": 10.7165859375
+ },
+ {
+  "kind": "today",
+  "name": "low_slurred_mf",
+  "edges_db": [
+   21.1613911110492,
+   14.61824493251385,
+   13.50978535857869,
+   24.326244855274695,
+   13.08934758936093,
+   10.543909635928411,
+   11.69356344699391,
+   22.88181960096654,
+   14.841259250812806,
+   11.852559559184957,
+   13.433185511059351,
+   18.090658725928787,
+   21.383021212839143,
+   14.500160659682326
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "low_tongued_mf",
+  "edges_db": [
+   -1.1849794012104842,
+   -23.156565186393046,
+   -19.626450226506307,
+   -6.703011265345933,
+   -18.04888422225553,
+   -13.194452527078832,
+   -26.122253700261403,
+   -4.1898370113826715,
+   -12.035001634574696,
+   -12.634593548799199,
+   -21.96388199720292,
+   -10.431205656904838,
+   -7.10005635030834,
+   -22.16096307071141
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "low_slurred_soft",
+  "edges_db": [
+   18.807565677743906,
+   12.938091109552738,
+   11.893698943097291,
+   22.008771556830112,
+   12.594680824756603,
+   10.912551346097821,
+   8.237110153911303,
+   21.592294509453126,
+   21.340057900666302,
+   11.639734478535013,
+   11.465804531920574,
+   16.232033590421153,
+   19.076284786548737,
+   14.364223304772485
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "low_slurred_loud",
+  "edges_db": [
+   20.984926463732215,
+   15.014509698264773,
+   13.43054712858315,
+   25.785867331229007,
+   13.840149122102028,
+   11.238815128700718,
+   11.377711684173253,
+   22.199513220526043,
+   15.459191834179837,
+   13.210347205834204,
+   13.344829149076409,
+   17.456591685903817,
+   22.401700796225196,
+   16.35961321811649
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "low_leaps",
+  "edges_db": [
+   14.773605769195191,
+   15.417235850239015,
+   11.555071374554988,
+   24.095823436157097,
+   12.088022858366791,
+   13.376781964403035,
+   18.384108663301156,
+   22.008897669976122,
+   13.334680389389613,
+   13.06576631231571
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "chromatic_slurred",
+  "edges_db": [
+   21.78669602288956,
+   14.606277518153561,
+   13.577722880539513,
+   24.319045808914442,
+   13.111452844563956,
+   12.577029296931041,
+   11.20303932418945,
+   20.914311686170247,
+   9.956107517709668,
+   11.047714565544666,
+   14.944981148409708,
+   10.116069235366606,
+   12.597802863350802,
+   10.761416185566329,
+   10.897015845778302,
+   11.898764339406096,
+   9.51976746385597,
+   10.97222679337201,
+   9.970917963875355,
+   12.039235007319022,
+   11.207508733245577,
+   23.00153095627655,
+   13.820765187251611,
+   11.98113962562206,
+   13.490422732317151,
+   18.140392913462037,
+   21.497540798103046,
+   14.289651378349149
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "cmajor_slurred",
+  "edges_db": [
+   21.30825862254418,
+   11.83354141873984,
+   11.344383708192836,
+   18.784447281908935,
+   12.697463179996106,
+   14.116743712203835,
+   11.081949697865488,
+   11.092849384162095,
+   11.162461293053356,
+   8.683907065334276,
+   11.364528482315261,
+   23.252485434710167,
+   14.15299559764094,
+   13.728682796821754
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "cmajor_tongued",
+  "edges_db": [
+   -10.876977389852422,
+   -9.419570098343055,
+   -26.250395837399616,
+   -7.92582520938687,
+   -6.550699336598226,
+   2.7977939429475684,
+   -4.3324359141149635,
+   2.3134472613810866,
+   -6.131786831184211,
+   -15.88920706741482,
+   -15.485638778550737,
+   -4.210209145081498,
+   -2.5868584335662996,
+   -11.865723332722576
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "cmajor_swell",
+  "edges_db": [
+   17.343067789716045,
+   11.024744685925018,
+   11.650475238018995,
+   16.860713007930862,
+   13.084204252050675,
+   10.433677940383003,
+   7.883716629144679,
+   11.904498742883572,
+   11.154297126691048,
+   9.072775707746834,
+   11.558944927391867,
+   25.647287799695242,
+   13.62538325399738,
+   11.670271133821311
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "first_arpeggio",
+  "edges_db": [
+   20.41427524404829,
+   8.708162699357732,
+   14.455471739290754,
+   7.82535811853132,
+   14.390300404670484,
+   14.428615729165365,
+   15.079150391288296,
+   20.998263428960463,
+   11.657371473770457,
+   23.377495226287785,
+   11.673505452085895,
+   24.023230148737625,
+   15.950823574048307
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "first_melody",
+  "edges_db": [
+   14.606632323599232,
+   11.614244757577213,
+   -8.923646057471784,
+   12.991395526702462,
+   3.9615686103039294,
+   13.420010415393676,
+   8.845865982055159,
+   11.579891129427512,
+   -6.167714632183663,
+   14.106646950602029,
+   13.602161038725782
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "break_slurred",
+  "edges_db": [
+   13.005155074263591,
+   11.000972248180819,
+   9.448747434690139,
+   8.791050761888263,
+   10.504214650800938,
+   16.088664293163347,
+   10.253582583005482,
+   10.873427502380968,
+   6.257382106912984,
+   15.29492731452504,
+   8.71041519634408,
+   16.35348198392436,
+   13.51020633142143
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "break_tongued",
+  "edges_db": [
+   2.479661331643318,
+   -2.610162120873153,
+   -0.23507394012140595,
+   -18.189679294765362,
+   -0.2671337569164369,
+   -2.606792042669724,
+   1.810086376422522,
+   -2.456873169467411,
+   -20.98789242109519,
+   -7.832312697033023,
+   -17.96680576578583,
+   -2.7219431506202434,
+   -5.35670617153383
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "octaves",
+  "edges_db": [
+   9.002212931193931,
+   12.688838864021815,
+   12.333776649442147,
+   8.94774358516683,
+   23.617181227157104,
+   4.429241686944612,
+   13.303031250862198,
+   8.212810810776697,
+   16.37296048637848,
+   10.560395547071055,
+   4.177816240203791,
+   10.11921823193249,
+   14.43938923152503
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "second_slurred",
+  "edges_db": [
+   15.291818620968893,
+   19.212793491088927,
+   8.454977021734111,
+   12.743627752480826,
+   7.0860744229768455,
+   15.692590429480255,
+   8.433542991183158,
+   21.426711968688124,
+   9.15930901817292,
+   9.219204646530182
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "second_tongued",
+  "edges_db": [
+   -16.019273523630623,
+   -4.020103962637977,
+   -11.478918774153172,
+   3.2339852491096135,
+   -5.576207128139736,
+   2.5727371359526408,
+   -11.05305134884372,
+   -9.726871584601419,
+   -19.96266768246685,
+   -19.465101259457334
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "second_soft",
+  "edges_db": [
+   16.913368895131413,
+   27.50327819169644,
+   8.119079965179036,
+   7.574737583477262,
+   6.775277427352307,
+   23.627871273104688,
+   20.317396841770563,
+   31.945175681750616,
+   9.282970339508754,
+   15.124702957428092
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "second_loud",
+  "edges_db": [
+   11.805644406173833,
+   17.792910093576886,
+   8.01598884619933,
+   18.23409031045032,
+   7.884826757241958,
+   21.658563623020775,
+   8.0120736463244,
+   19.85303668137471,
+   8.950469529079466,
+   11.786378854968465
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "top_chromatic",
+  "edges_db": [
+   9.519358935857786,
+   9.728054425495548,
+   17.67398178424122,
+   8.960796118854459,
+   8.554614090174631,
+   24.25512361983587,
+   8.468372837020809,
+   8.150309981556598,
+   12.10596880690111,
+   7.723710262081827,
+   8.804584815762336,
+   13.189063042206078,
+   7.1030568049946075,
+   11.921428939640945,
+   13.011509144220057,
+   12.16617206580536,
+   8.54096793964495,
+   18.831498815283325,
+   9.387239761513849,
+   14.003603726952132,
+   11.71173347216852,
+   8.754793068449477,
+   10.446667200351909,
+   16.452020714171145
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "two_octaves",
+  "edges_db": [
+   11.037565122330562,
+   12.685846252711565,
+   8.528062544614194,
+   25.488114997985516,
+   9.930402986837466,
+   12.357791975524602,
+   8.397480578474841,
+   21.75268647021603,
+   9.403044282468667,
+   14.547813925944233,
+   10.908764968144053,
+   15.060264577435818
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "octaves_push",
+  "edges_db": [
+   9.002212931193931,
+   -8.923829205747024,
+   10.561339467949036,
+   -15.722607796263988,
+   23.593225272092294,
+   -29.054692831700688,
+   13.314328564122222,
+   -5.474943247573022,
+   15.657536087566639,
+   7.995224052826791,
+   -21.060867359630496,
+   9.0563002660194,
+   -6.125798509721577
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "two_octaves_push",
+  "edges_db": [
+   11.037565122330562,
+   12.685846252711565,
+   8.528062544614194,
+   25.488114997985516,
+   9.930402986837466,
+   12.357791975524602,
+   8.397480578474841,
+   21.75268647021603,
+   9.403044282468667,
+   -5.516096438296105,
+   11.002021932492752,
+   15.387020181042832
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_As3",
+  "edges_db": [
+   -19.254694359861205,
+   4.565567690237041
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_B3",
+  "edges_db": [
+   -18.76574496726422,
+   -13.520186524882796
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_C4",
+  "edges_db": [
+   -20.986766218225434,
+   -15.706349162187896
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_Cs4",
+  "edges_db": [
+   -21.542059274258236,
+   -14.634903044723327
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_D4",
+  "edges_db": [
+   -17.485261338595762,
+   -10.86328307863429
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_Ds4",
+  "edges_db": [
+   -17.537034576907473,
+   -16.47735991408951
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_E4",
+  "edges_db": [
+   -21.11689337781676,
+   -18.326725855937113
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_F4",
+  "edges_db": [
+   -21.347010652397145,
+   -14.596613784312265
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_Fs4",
+  "edges_db": [
+   -20.44923077137758,
+   -9.882091143701926
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_G4",
+  "edges_db": [
+   -26.49644465852124,
+   -16.296531732521217
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_Gs4",
+  "edges_db": [
+   -0.6044095626058279,
+   0.34058201673458666
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_A4",
+  "edges_db": [
+   -6.368554181513529,
+   9.68870129621854
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_As4",
+  "edges_db": [
+   -3.9171070497760248,
+   4.810300257650394
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_B4",
+  "edges_db": [
+   2.6235559928045733,
+   12.67217047468211
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_C5",
+  "edges_db": [
+   -2.2657804623287023,
+   8.094343361417751
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_Cs5",
+  "edges_db": [
+   1.5713259657722254,
+   5.774501656835961
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_D5",
+  "edges_db": [
+   -25.324086234835264,
+   0.8885164918737749
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_Ds5",
+  "edges_db": [
+   -11.886627310711635,
+   -1.8309534060182073
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_E5",
+  "edges_db": [
+   -23.622411764528685,
+   -16.967439904720095
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_F5",
+  "edges_db": [
+   -16.089942788187145,
+   -0.027381232828757783
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_Fs5",
+  "edges_db": [
+   -8.765619134366085,
+   -5.479022138849422
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_G5",
+  "edges_db": [
+   -10.573606106409683,
+   3.3252788670167317
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_Gs5",
+  "edges_db": [
+   6.551392417651129,
+   8.243719122602627
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_A5",
+  "edges_db": [
+   3.540582684014655,
+   11.20154116847376
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_As5",
+  "edges_db": [
+   10.14175203601231,
+   1.8445894501567568
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_B5",
+  "edges_db": [
+   -5.558766255185167,
+   0.625703034264004
+  ]
+ },
+ {
+  "kind": "today",
+  "name": "levels_C6",
+  "edges_db": [
+   -10.0179880231396,
+   -13.887935626521358
+  ]
+ }
+]

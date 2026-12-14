@@ -85,12 +85,26 @@ shouldn't come back without a reason that answers the verdict.
 | 2026-12-06 | D3: "Adopted by the user: 0.5 mm" half-hole **default**; a per-note hole-size hack acceptable only as a last resort | OBOE_DYNAMICS_PLAN.md D3; memory |
 | 2026-12-06 | **K. 314: "This sounds like an oboe, aside from maybe being a bit brighter ... if someone played this for me, I might think it was a recording."** | [OBOE_BRIGHTNESS_PLAN.md](../OBOE_BRIGHTNESS_PLAN.md) |
 | 2026-12-06 | brightness parked: "I want to get some more instruments done first" | OBOE_BRIGHTNESS_PLAN.md |
+| 2026-12-13 | the order: take the bassoon's double-reed learnings to the oboe (tone, dynamic range, attacks, articulations), then the clarinet; on a branch (`reeds-carryover`) | LEDGER O-157 |
+| 2026-12-13 | **K. 314 on the deep reed: "the mozart takes are worse than the original oboe in tone, dynamics and attack, and some of the notes don't even work"** | LEDGER O-169 |
+| 2026-12-13 | today's oboe is "a bit of a hack that uses different reeds for different notes. It would be good to have something that is more physically accurate like the one you built, if we could get it working properly" | LEDGER O-170 |
+| 2026-12-13 | the held-note set: "the tone is much worse than the old version of the oboe. It sounds like a synthesizer." The test: one easy note, a reed and a tube designed for its tone and dynamics; "If you can't do this, then this is basically falsified" | LEDGER O-171 |
+| 2026-12-13 | D4: **"it's a lot closer to the original, and it's better than the old oboe"**, "more high frequency buzz somewhere"; keep improving the one note. The fallback if it fails: a model with no directive to replicate physics, the minimum set of levers ("some sort of oscillator, as long as it behaves like a reed and response to things like note switches") | LEDGER O-172 |
+| 2026-12-13 | per-note is allowed: "we could have different reeds per range of notes, or in the limit, even a specialized reed per note. We could even make chages to the tube for individual notes ... We would just have to make sure that the interpolation between notes for things like slurs, remained real sounding" | LEDGER O-173 |
+| 2026-12-13 | D4 with the reed's air volume: **"d4 does sound better, but the softest note beats"**; "Let's keep going with this idea and build out more" | LEDGER O-174, O-175 |
+| 2026-12-13 | **five notes joined (D4-A4, `note/phrase/listen1/`): "this is promising. All of these sound better than todays oboe in tone, danamics, and general behavior around attack, slur,etc."** Asked: the next step, what the full range needs, how close the dynamic range and tone are | LEDGER O-175 |
+| 2026-12-13 | after the whole range was handed over (`note/phrase/range1/`, its fault list and the next steps: the break's faults as practised gestures, then the dynamic range): **"that sounds good, let's continue"**. The message names no file, so it is recorded as the go-ahead for those steps, not as an ear verdict on `range1/` | LEDGER O-177 |
+| 2026-12-14 | after the whole range's third set (`range3/`) was handed over with the leaps' three options: **"can we render the mozart passages again with a plate reverb, vibrato, and the same swells and dynamics as how the original ones we're created?"** No word on `range3/` or on the leaps. | K. 314's three passages on the per-note player, with today's takes' notes and dynamic shapes (O-181) |
+| 2026-12-14 | on the first, unscreened render of those takes, while they were still being made: **"one thing I notice is there's a high note at about 7 seconds that doesn't sound properly, can you isdentify this and see if we can find a solution once the renders are done?"** | bar 42's C6 in `k314_b39-47_lines` (a slur up from the grace: lost for its 0.62 s). A light tongue stroke after a note under 0.1 s lands it (12 of 12); re-rendered, it sounds in all four takes that have it (O-181) |
+| 2026-12-14 | **on K. 314's re-rendered takes (plate): "ya, this is sounding really good, it's now better than the original oboe. let's do what we need to and replace the original oboe, and then merge this worktree back into main on the main project, port over a subset of wav files, and then get rid of the worktree. Also, I'd like to do something similar with the clarinet to improve it, would we have a clear pathway for this?"** Then: "sorry... this isn't on a separate worktree, it's just a branch, so just merge this to main" | **the deep reed with its per-note player is the oboe** (O-182): K. 314's script and folder, the phrase player's defaults, tests; the earlier oboe's takes deleted; `reeds-carryover` merged to main. The clarinet's pathway: [OBOE_DEEP_REED_PLAN.md](../OBOE_DEEP_REED_PLAN.md) "The clarinet, afterwards" |
 
-**Oboe defaults today:**
-- The designed tube, the channel, the dark reed's lip damping, the ff embouchure, one embouchure per note.
-- The holes' viscous loss; Option 1's per-note openings (A#3 2.45 mm²).
-- The lip law (with its ff cell above mf); the half-hole at 0.5 mm.
-- Off: `SIDE_SHARE`, `Oboe.settle`.
+**Oboe defaults today (since 2026-12-14, O-182):**
+- **The oboe is the deep reed with its per-note player**: one shell reed with the viscous lip pad (2-10 mm at 3.5e4 Pa s/m, 0.05 cm³ at the reed's top, 8 substeps), the tube `dn-e1`, per note a practised line of lip force and breath (the maps `n7`), the practised arrivals (`note/gesture/practice_dn-e1.json`), D6 with the first finger lifted; `scripts/woodwind/oboe_shell_phrase.py` (the player), `oboe_shell_k314.py` (K. 314). Range A#3-D6.
+- The earlier oboe (`oboe_design.main_oboe()`, `config/woodwind/oboe.json`; the deep reed's oboe uses its tube design, chart and fingers, and the earlier studies play it) keeps its settings:
+  - The designed tube, the channel, the dark reed's lip damping, the ff embouchure, one embouchure per note.
+  - The holes' viscous loss; Option 1's per-note openings (A#3 2.45 mm²).
+  - The lip law (with its ff cell above mf); the half-hole at 0.5 mm.
+  - Off: `SIDE_SHARE`, `Oboe.settle`.
 
 ## Bassoon
 
@@ -171,3 +185,8 @@ shouldn't come back without a reason that answers the verdict.
 - the damped lip (B-202 to B-204): `reports/woodwind/bassoon/lip_follow/listen/` (the user on the result, 2026-12-11: "definitely the best result yet"; no per-file verdict recorded).
 
 **Oboe listening files never judged:** the lag in K. 314 (`reports/woodwind/oboe/reed_response/listen/`).
+
+**Oboe listening files awaiting the ear:** the whole range on one deep reed, A#3-C6, with the break's faults
+worked on and a wider dynamic range (O-178 to O-180): `reports/woodwind/oboe/deep_reed/note/phrase/range3/` (every
+note soft / medium / loud, 25 phrases beside today's oboe; its README's order). `range1/` (O-176, O-177) is the
+same reed and tube before those changes (K. 314's three passages on that player were heard and adopted, O-182: `reports/woodwind/mozart_k314/`).

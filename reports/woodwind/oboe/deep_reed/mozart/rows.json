@@ -1,0 +1,371 @@
+[
+ {
+  "name": "k314_b39-47_deep",
+  "passage": "39-47",
+  "draw": 0,
+  "elapsed_s": 344.8910068003461,
+  "dur_s": 16.9437632444282,
+  "notes": 105,
+  "pad_moves": true,
+  "judged": [
+   {
+    "note": "C6",
+    "t_s": 0.06,
+    "end_s": 0.5,
+    "tongued": true,
+    "vel": 0.61,
+    "bar": 39,
+    "share": 1.0,
+    "cents": -0.14069061322216,
+    "state": "note"
+   },
+   {
+    "note": "B5",
+    "t_s": 0.56,
+    "end_s": 0.685,
+    "tongued": true,
+    "vel": 0.625,
+    "bar": 39,
+    "share": 1.0,
+    "cents": 11.639283819809332,
+    "state": "note"
+   },
+   {
+    "note": "A5",
+    "t_s": 0.685,
+    "end_s": 0.81,
+    "tongued": false,
+    "vel": 0.56625,
+    "bar": 39,
+    "share": 1.0,
+    "cents": -7.909179966478494,
+    "state": "note"
+   },
+   {
+    "note": "G5",
+    "t_s": 0.81,
+    "end_s": 0.935,
+    "tongued": false,
+    "vel": 0.5575,
+    "bar": 39,
+    "share": 1.0,
+    "cents": -0.28889616152145253,
+    "state": "note"
+   },
+   {
+    "note": "F5",
+    "t_s": 1.06,
+    "end_s": 1.5,
+    "tongued": true,
+    "vel": 0.54,
+    "bar": 39,
+    "share": 1.0,
+    "cents": -4.7970257757342365,
+    "state": "note"
+   },
+   {
+    "note": "F5",
+    "t_s": 1.56,
+    "end_s": 2.0,
+    "tongued": true,
+    "vel": 0.505,
+    "bar": 39,
+    "share": 1.0,
+    "cents": -4.506443359047855,
+    "state": "note"
+   },
+   {
+    "note": "F5",
+    "t_s": 2.0599999999999996,
+    "end_s": 2.1849999999999996,
+    "tongued": true,
+    "vel": 0.38,
+    "bar": 40,
+    "share": 1.0,
+    "cents": -4.995421397599347,
+    "state": "note"
+   },
+   {
+    "note": "E5",
+    "t_s": 2.1849999999999996,
+    "end_s": 2.3099999999999996,
+    "tongued": false,
+    "vel": 0.32375000000000004,
+    "bar": 40,
+    "share": 1.0,
+    "cents": -0.1713224081916674,
+    "state": "note"
+   },
+   {
+    "note": "D#5",
+    "t_s": 2.3099999999999996,
+    "end_s": 2.4349999999999996,
+    "tongued": false,
+    "vel": 0.3175,
+    "bar": 40,
+    "share": 1.0,
+    "cents": -0.7553730814940479,
+    "state": "note"
+   },
+   {
+    "note": "E5",
+    "t_s": 2.5599999999999996,
+    "end_s": 2.9999999999999996,
+    "tongued": true,
+    "vel": 0.305,
+    "bar": 40,
+    "share": 1.0,
+    "cents": 0.04914120146663197,
+    "state": "note"
+   },
+   {
+    "note": "G#5",
+    "t_s": 4.06,
+    "end_s": 4.185,
+    "tongued": true,
+    "vel": 0.35,
+    "bar": 41,
+    "share": 1.0,
+    "cents": 4.080195414484879,
+    "state": "note"
+   },
+   {
+    "note": "G#5",
+    "t_s": 4.31,
+    "end_s": 4.435,
+    "tongued": true,
+    "vel": 0.3825,
+    "bar": 41,
+    "share": 1.0,
+    "cents": 4.049912822319426,
+    "state": "note"
+   },
+   {
+    "note": "F#5",
+    "t_s": 6.06,
+    "end_s": 6.185,
+    "tongued": true,
+    "vel": 0.68,
+    "bar": 42,
+    "share": 1.0,
+    "cents": 1.0284493231394052,
+    "state": "note"
+   },
+   {
+    "note": "G5",
+    "t_s": 6.185,
+    "end_s": 6.31,
+    "tongued": false,
+    "vel": 0.6225,
+    "bar": 42,
+    "share": 1.0,
+    "cents": -1.9038798069823668,
+    "state": "note"
+   },
+   {
+    "note": "A5",
+    "t_s": 6.31,
+    "end_s": 6.435,
+    "tongued": false,
+    "vel": 0.615,
+    "bar": 42,
+    "share": 1.0,
+    "cents": -6.159118474290917,
+    "state": "note"
+   },
+   {
+    "note": "F5",
+    "t_s": 6.56,
+    "end_s": 6.685,
+    "tongued": true,
+    "vel": 0.65,
+    "bar": 42,
+    "share": 1.0,
+    "cents": -4.956260785532804,
+    "state": "note"
+   },
+   {
+    "note": "C6",
+    "t_s": 7.13,
+    "end_s": 7.76,
+    "tongued": false,
+    "vel": 0.37000000000000005,
+    "bar": 42,
+    "share": 0.0,
+    "cents": null,
+    "state": "lost"
+   },
+   {
+    "note": "F5",
+    "t_s": 8.06,
+    "end_s": 8.185,
+    "tongued": true,
+    "vel": 0.56,
+    "bar": 43,
+    "share": 1.0,
+    "cents": -4.891446399628183,
+    "state": "note"
+   },
+   {
+    "note": "F5",
+    "t_s": 8.56,
+    "end_s": 8.685,
+    "tongued": true,
+    "vel": 0.5075000000000001,
+    "bar": 43,
+    "share": 1.0,
+    "cents": -4.935288941207937,
+    "state": "note"
+   },
+   {
+    "note": "B4",
+    "t_s": 9.06,
+    "end_s": 9.185,
+    "tongued": true,
+    "vel": 0.455,
+    "bar": 43,
+    "share": 1.0,
+    "cents": 5.205075562704968,
+    "state": "note"
+   },
+   {
+    "note": "B4",
+    "t_s": 9.56,
+    "end_s": 9.685,
+    "tongued": true,
+    "vel": 0.40249999999999997,
+    "bar": 43,
+    "share": 1.0,
+    "cents": 5.20685274062119,
+    "state": "note"
+   },
+   {
+    "note": "E4",
+    "t_s": 10.06,
+    "end_s": 10.185,
+    "tongued": true,
+    "vel": 0.26,
+    "bar": 44,
+    "share": 1.0,
+    "cents": -0.2740774855901797,
+    "state": "note"
+   },
+   {
+    "note": "F4",
+    "t_s": 10.56,
+    "end_s": 10.685,
+    "tongued": true,
+    "vel": 0.2775,
+    "bar": 44,
+    "share": 1.0,
+    "cents": -10.846642619435485,
+    "state": "note"
+   },
+   {
+    "note": "E4",
+    "t_s": 11.06,
+    "end_s": 11.185,
+    "tongued": true,
+    "vel": 0.295,
+    "bar": 44,
+    "share": 1.0,
+    "cents": -0.9871143355885431,
+    "state": "note"
+   },
+   {
+    "note": "D4",
+    "t_s": 11.56,
+    "end_s": 11.685,
+    "tongued": true,
+    "vel": 0.3125,
+    "bar": 44,
+    "share": 1.0,
+    "cents": 3.3810369352667813,
+    "state": "note"
+   },
+   {
+    "note": "E4",
+    "t_s": 12.06,
+    "end_s": 12.186050420168067,
+    "tongued": true,
+    "vel": 0.35,
+    "bar": 45,
+    "share": 1.0,
+    "cents": 1.1055012873516654,
+    "state": "note"
+   },
+   {
+    "note": "F4",
+    "t_s": 12.564201680672268,
+    "end_s": 12.690252100840334,
+    "tongued": true,
+    "vel": 0.40249999999999997,
+    "bar": 45,
+    "share": 1.0,
+    "cents": -10.869903070021621,
+    "state": "note"
+   },
+   {
+    "note": "E4",
+    "t_s": 13.068403361344535,
+    "end_s": 13.194453781512602,
+    "tongued": true,
+    "vel": 0.455,
+    "bar": 45,
+    "share": 1.0,
+    "cents": 3.476719927038021,
+    "state": "note"
+   },
+   {
+    "note": "D4",
+    "t_s": 13.572605042016802,
+    "end_s": 13.698655462184869,
+    "tongued": true,
+    "vel": 0.5075000000000001,
+    "bar": 45,
+    "share": 1.0,
+    "cents": 2.3660652794105594,
+    "state": "note"
+   },
+   {
+    "note": "E4",
+    "t_s": 14.076806722689069,
+    "end_s": 14.207241505297764,
+    "tongued": true,
+    "vel": 0.6100000000000001,
+    "bar": 46,
+    "share": 1.0,
+    "cents": 3.572581235890974,
+    "state": "note"
+   },
+   {
+    "note": "G5",
+    "t_s": 14.59854585312385,
+    "end_s": 14.807241505297764,
+    "tongued": true,
+    "vel": 0.5775,
+    "bar": 46,
+    "share": 1.0,
+    "cents": -0.8975379792075662,
+    "state": "note"
+   },
+   {
+    "note": "C5",
+    "t_s": 16.1637632444282,
+    "end_s": 16.6437632444282,
+    "tongued": false,
+    "vel": 0.38,
+    "bar": 47,
+    "share": 1.0,
+    "cents": -4.737862279978621,
+    "state": "note"
+   }
+  ],
+  "finish": {
+   "take": "k314_b39-47_deep",
+   "seconds": 16.943770833333332,
+   "peak_dbfs_dry": -7.135288307072686,
+   "peak_dbfs_plate": -7.909408616139269
+  }
+ }
+]

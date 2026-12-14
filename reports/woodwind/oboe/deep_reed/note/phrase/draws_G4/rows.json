@@ -1,0 +1,202 @@
+[
+ {
+  "kind": "deep",
+  "name": "levels_G4",
+  "draw": 0,
+  "wav": "levels_G4.wav",
+  "notes": [
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": -3.4889606504824773,
+    "level_db": -22.32062771863072,
+    "top": "note",
+    "waver_db": 0.4438842805729468
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.035398230088495575,
+    "cents": -34.042558347778524,
+    "level_db": -61.8346550775371,
+    "top": "lost",
+    "waver_db": 1.6559248521053758
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -10.486141591015759,
+    "level_db": -12.671245035702226,
+    "top": "note",
+    "waver_db": 0.1932800848146078
+   }
+  ],
+  "elapsed_s": 173.0191865004599,
+  "edges_db": [
+   44.23159945158142,
+   10.929899499666117
+  ],
+  "start_peak_re_rms": 1.1559024384792878,
+  "screen": [
+   "G4: note (1.10 s)",
+   "G4: squeak [octave] (0.08 s)",
+   "G4: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 21.82941796875
+ },
+ {
+  "kind": "deep",
+  "name": "levels_G4",
+  "draw": 1,
+  "wav": "levels_G4_d1.wav",
+  "notes": [
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": -3.4978478786173977,
+    "level_db": -22.32253702035614,
+    "top": "note",
+    "waver_db": 0.4331505014490478
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -5.101236999823659,
+    "level_db": -17.811670108733487,
+    "top": "note",
+    "waver_db": 0.3610951886402198
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -10.498109066118078,
+    "level_db": -12.671274169458385,
+    "top": "note",
+    "waver_db": 0.19115791377444982
+   }
+  ],
+  "elapsed_s": 172.50225299969316,
+  "edges_db": [
+   10.659930891598997,
+   10.7463574500757
+  ],
+  "start_peak_re_rms": 1.0185860173904904,
+  "screen": [
+   "G4: note (1.10 s)",
+   "G4: note (1.12 s)",
+   "G4: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 21.8176328125
+ },
+ {
+  "kind": "deep",
+  "name": "levels_G4",
+  "draw": 2,
+  "wav": "levels_G4_d2.wav",
+  "notes": [
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": -3.497539269949875,
+    "level_db": -22.3226945649727,
+    "top": "note",
+    "waver_db": 0.4365590452829273
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 0.9911504424778761,
+    "cents": -5.096651456666887,
+    "level_db": -17.81722026343585,
+    "top": "note",
+    "waver_db": 0.36039647274311337
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -10.495968421087094,
+    "level_db": -12.66478901766009,
+    "top": "note",
+    "waver_db": 0.19462781087683237
+   }
+  ],
+  "elapsed_s": 172.75219740066677,
+  "edges_db": [
+   11.227303399833087,
+   13.787158744182996
+  ],
+  "start_peak_re_rms": 1.026421547229406,
+  "screen": [
+   "G4: note (1.10 s)",
+   "G4: squeak [onset] (0.03 s), squeak [onset] (0.09 s), note (0.14 s), note (0.85 s)",
+   "G4: note (1.14 s)"
+  ],
+  "mouthpiece_max_kpa": 24.282080078125
+ },
+ {
+  "kind": "deep",
+  "name": "levels_G4",
+  "draw": 3,
+  "wav": "levels_G4_d3.wav",
+  "notes": [
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.1,
+    "share": 1.0,
+    "cents": -3.4940109530171104,
+    "level_db": -22.320463439850595,
+    "top": "note",
+    "waver_db": 0.43525533312804965
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.5,
+    "share": 1.0,
+    "cents": -5.093904087420126,
+    "level_db": -17.81156471650264,
+    "top": "note",
+    "waver_db": 0.3671780846944951
+   },
+   {
+    "note": "G4",
+    "art": "t",
+    "dyn": 0.95,
+    "share": 1.0,
+    "cents": -10.490986329589141,
+    "level_db": -12.666902808289445,
+    "top": "note",
+    "waver_db": 0.18655454150545514
+   }
+  ],
+  "elapsed_s": 173.45282300002873,
+  "edges_db": [
+   10.132205435429263,
+   12.156937171212368
+  ],
+  "start_peak_re_rms": 1.0284957070542078,
+  "screen": [
+   "G4: note (1.10 s)",
+   "G4: note (1.12 s)",
+   "G4: note (1.13 s)"
+  ],
+  "mouthpiece_max_kpa": 22.247822265625
+ }
+]

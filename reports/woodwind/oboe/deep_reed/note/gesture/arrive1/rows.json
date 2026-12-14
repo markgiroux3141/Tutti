@@ -1,0 +1,7790 @@
+[
+ {
+  "name": "E5_E4_2_2000",
+  "tag": [
+   "E5:E4",
+   2.0,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.02,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oo..................................................................."
+   }
+  ],
+  "elapsed_s": 68.99643660057336
+ },
+ {
+  "name": "E5_E4_2_2500",
+  "tag": [
+   "E5:E4",
+   2.0,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 68.6447852998972
+ },
+ {
+  "name": "E5_E4_2_3000",
+  "tag": [
+   "E5:E4",
+   2.0,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 69.57814690005034
+ },
+ {
+  "name": "E5_E4_2_3500",
+  "tag": [
+   "E5:E4",
+   2.0,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 69.10592369921505
+ },
+ {
+  "name": "E5_E4_2_4000",
+  "tag": [
+   "E5:E4",
+   2.0,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 69.40192480012774
+ },
+ {
+  "name": "E5_E4_2_4500",
+  "tag": [
+   "E5:E4",
+   2.0,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooo................................................................."
+   }
+  ],
+  "elapsed_s": 73.09501579962671
+ },
+ {
+  "name": "E5_E4_2_5000",
+  "tag": [
+   "E5:E4",
+   2.0,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": -28.089452303634936,
+    "level_db": -51.47569274359039,
+    "labels": "oooon................................................................"
+   }
+  ],
+  "elapsed_s": 73.22346410062164
+ },
+ {
+  "name": "E5_E4_2_5500",
+  "tag": [
+   "E5:E4",
+   2.0,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": -28.723180807843363,
+    "level_db": -48.98354095560588,
+    "labels": "ooooon..............................................................."
+   }
+  ],
+  "elapsed_s": 76.50281199999154
+ },
+ {
+  "name": "E5_E4_2_6000",
+  "tag": [
+   "E5:E4",
+   2.0,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.019999999999999962,
+    "wrong_s": 0.02,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": -9.710705690167101,
+    "level_db": -11.694290316560123,
+    "labels": "oonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 70.83526759967208
+ },
+ {
+  "name": "E5_E4_2_6500",
+  "tag": [
+   "E5:E4",
+   2.0,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 70.03282060008496
+ },
+ {
+  "name": "E5_E4_2_7000",
+  "tag": [
+   "E5:E4",
+   2.0,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 59.39867169968784
+ },
+ {
+  "name": "E5_E4_2.2_2000",
+  "tag": [
+   "E5:E4",
+   2.2,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 58.32277730014175
+ },
+ {
+  "name": "E5_E4_2.2_2500",
+  "tag": [
+   "E5:E4",
+   2.2,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 57.10325390007347
+ },
+ {
+  "name": "E5_E4_2.2_3000",
+  "tag": [
+   "E5:E4",
+   2.2,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 58.64745649974793
+ },
+ {
+  "name": "E5_E4_2.2_3500",
+  "tag": [
+   "E5:E4",
+   2.2,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooo................................................................."
+   }
+  ],
+  "elapsed_s": 58.37969679944217
+ },
+ {
+  "name": "E5_E4_2.2_4000",
+  "tag": [
+   "E5:E4",
+   2.2,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooo................................................................."
+   }
+  ],
+  "elapsed_s": 58.87248839996755
+ },
+ {
+  "name": "E5_E4_2.2_4500",
+  "tag": [
+   "E5:E4",
+   2.2,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": -28.26962208077819,
+    "level_db": -43.99519344245866,
+    "labels": "oooon................................................................"
+   }
+  ],
+  "elapsed_s": 59.33179210033268
+ },
+ {
+  "name": "E5_E4_2.2_5000",
+  "tag": [
+   "E5:E4",
+   2.2,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.031746031746031744,
+    "held": false,
+    "ends": "lost",
+    "cents": -24.61226958204777,
+    "level_db": -42.87826918220128,
+    "labels": "ooooonnn............................................................."
+   }
+  ],
+  "elapsed_s": 58.92238960042596
+ },
+ {
+  "name": "E5_E4_2.2_5500",
+  "tag": [
+   "E5:E4",
+   2.2,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.04,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": -2.9495236831556997,
+    "level_db": -13.14785899850696,
+    "labels": "oooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 58.982035600580275
+ },
+ {
+  "name": "E5_E4_2.2_6000",
+  "tag": [
+   "E5:E4",
+   2.2,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 59.762167500332
+ },
+ {
+  "name": "E5_E4_2.2_6500",
+  "tag": [
+   "E5:E4",
+   2.2,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 58.71335170045495
+ },
+ {
+  "name": "E5_E4_2.2_7000",
+  "tag": [
+   "E5:E4",
+   2.2,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 58.78718660026789
+ },
+ {
+  "name": "E5_E4_2.4_2000",
+  "tag": [
+   "E5:E4",
+   2.4,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 43.22891360055655
+ },
+ {
+  "name": "E5_E4_2.4_2500",
+  "tag": [
+   "E5:E4",
+   2.4,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 44.48521029949188
+ },
+ {
+  "name": "E5_E4_2.4_3000",
+  "tag": [
+   "E5:E4",
+   2.4,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooo................................................................."
+   }
+  ],
+  "elapsed_s": 43.34527650009841
+ },
+ {
+  "name": "E5_E4_2.4_3500",
+  "tag": [
+   "E5:E4",
+   2.4,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": -13.717569655427406,
+    "level_db": -50.00115852347213,
+    "labels": "oooon................................................................"
+   }
+  ],
+  "elapsed_s": 43.08018449973315
+ },
+ {
+  "name": "E5_E4_2.4_4000",
+  "tag": [
+   "E5:E4",
+   2.4,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.015873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": -20.950840742219462,
+    "level_db": -49.32510719095176,
+    "labels": "ooooonn.............................................................."
+   }
+  ],
+  "elapsed_s": 42.83245419990271
+ },
+ {
+  "name": "E5_E4_2.4_4500",
+  "tag": [
+   "E5:E4",
+   2.4,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.03,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": -0.8549096478068214,
+    "level_db": -15.440460356210385,
+    "labels": "ooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 43.63330699969083
+ },
+ {
+  "name": "E5_E4_2.4_5000",
+  "tag": [
+   "E5:E4",
+   2.4,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 43.611321800388396
+ },
+ {
+  "name": "E5_E4_2.4_5500",
+  "tag": [
+   "E5:E4",
+   2.4,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 42.96718829963356
+ },
+ {
+  "name": "E5_E4_2.4_6000",
+  "tag": [
+   "E5:E4",
+   2.4,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 42.612332600168884
+ },
+ {
+  "name": "E5_E4_2.4_6500",
+  "tag": [
+   "E5:E4",
+   2.4,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 43.3145642997697
+ },
+ {
+  "name": "E5_E4_2.4_7000",
+  "tag": [
+   "E5:E4",
+   2.4,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 43.497044399380684
+ },
+ {
+  "name": "E5_E4_2.6_2000",
+  "tag": [
+   "E5:E4",
+   2.6,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooo................................................................."
+   }
+  ],
+  "elapsed_s": 57.460160800255835
+ },
+ {
+  "name": "E5_E4_2.6_2500",
+  "tag": [
+   "E5:E4",
+   2.6,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooo................................................................."
+   }
+  ],
+  "elapsed_s": 57.052304899320006
+ },
+ {
+  "name": "E5_E4_2.6_3000",
+  "tag": [
+   "E5:E4",
+   2.6,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": -12.152248004645122,
+    "level_db": -53.81263431272535,
+    "labels": "ooooon..............................................................."
+   }
+  ],
+  "elapsed_s": 58.21354760043323
+ },
+ {
+  "name": "E5_E4_2.6_3500",
+  "tag": [
+   "E5:E4",
+   2.6,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.04,
+    "share": 0.15873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": -8.431614398354595,
+    "level_db": -42.95345788493917,
+    "labels": "oooonnnnnnnnnnnn....................................................."
+   }
+  ],
+  "elapsed_s": 57.73179729934782
+ },
+ {
+  "name": "E5_E4_2.6_4000",
+  "tag": [
+   "E5:E4",
+   2.6,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 58.12955200020224
+ },
+ {
+  "name": "E5_E4_2.6_4500",
+  "tag": [
+   "E5:E4",
+   2.6,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 58.42068670038134
+ },
+ {
+  "name": "E5_E4_2.6_5000",
+  "tag": [
+   "E5:E4",
+   2.6,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 57.48885980062187
+ },
+ {
+  "name": "E5_E4_2.6_5500",
+  "tag": [
+   "E5:E4",
+   2.6,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.437177890419472,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 86.47283190023154
+ },
+ {
+  "name": "E5_E4_2.6_6000",
+  "tag": [
+   "E5:E4",
+   2.6,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.439115544433434,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 66.7918007997796
+ },
+ {
+  "name": "E5_E4_2.6_6500",
+  "tag": [
+   "E5:E4",
+   2.6,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 67.00543319992721
+ },
+ {
+  "name": "E5_E4_2.6_7000",
+  "tag": [
+   "E5:E4",
+   2.6,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 88.82624700013548
+ },
+ {
+  "name": "E5_E4_2.8_2000",
+  "tag": [
+   "E5:E4",
+   2.8,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooo................................................................"
+   }
+  ],
+  "elapsed_s": 72.99708560016006
+ },
+ {
+  "name": "E5_E4_2.8_2500",
+  "tag": [
+   "E5:E4",
+   2.8,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.08,
+    "share": 0.015873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": -9.953374033820198,
+    "level_db": -58.23651820069419,
+    "labels": "oooooooon............................................................"
+   }
+  ],
+  "elapsed_s": 73.8457365008071
+ },
+ {
+  "name": "E5_E4_2.8_3000",
+  "tag": [
+   "E5:E4",
+   2.8,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.43566417304531,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 79.50383570045233
+ },
+ {
+  "name": "E5_E4_2.8_3500",
+  "tag": [
+   "E5:E4",
+   2.8,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.438874789990276,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 76.95994030032307
+ },
+ {
+  "name": "E5_E4_2.8_4000",
+  "tag": [
+   "E5:E4",
+   2.8,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.44034312782315,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 78.57718520052731
+ },
+ {
+  "name": "E5_E4_2.8_4500",
+  "tag": [
+   "E5:E4",
+   2.8,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 77.92821179982275
+ },
+ {
+  "name": "E5_E4_2.8_5000",
+  "tag": [
+   "E5:E4",
+   2.8,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 78.15581369958818
+ },
+ {
+  "name": "E5_E4_2.8_5500",
+  "tag": [
+   "E5:E4",
+   2.8,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 89.18255840055645
+ },
+ {
+  "name": "E5_E4_2.8_6000",
+  "tag": [
+   "E5:E4",
+   2.8,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 94.82146899960935
+ },
+ {
+  "name": "E5_E4_2.8_6500",
+  "tag": [
+   "E5:E4",
+   2.8,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.29,
+    "wrong_s": 0.29,
+    "share": 0.6349206349206349,
+    "held": true,
+    "ends": "note",
+    "cents": 8.136012570343961,
+    "level_db": -17.958854510980018,
+    "labels": "ooooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 121.0307547999546
+ },
+ {
+  "name": "E5_E4_2.8_7000",
+  "tag": [
+   "E5:E4",
+   2.8,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.28417657216636,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.06,
+    "wrong_s": 0.06,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 11.55589852014096,
+    "level_db": -17.663163127028717,
+    "labels": "oooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 78.45763169974089
+ },
+ {
+  "name": "E5_E4_3_2000",
+  "tag": [
+   "E5:E4",
+   3.0,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.442622525865376,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 91.11132329981774
+ },
+ {
+  "name": "E5_E4_3_2500",
+  "tag": [
+   "E5:E4",
+   3.0,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 88.16344979964197
+ },
+ {
+  "name": "E5_E4_3_3000",
+  "tag": [
+   "E5:E4",
+   3.0,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 82.69603839982301
+ },
+ {
+  "name": "E5_E4_3_3500",
+  "tag": [
+   "E5:E4",
+   3.0,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 79.33674299996346
+ },
+ {
+  "name": "E5_E4_3_4000",
+  "tag": [
+   "E5:E4",
+   3.0,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.11000000000000004,
+    "wrong_s": 0.11,
+    "share": 0.9206349206349206,
+    "held": true,
+    "ends": "note",
+    "cents": 14.27826580416571,
+    "level_db": -24.110903233236833,
+    "labels": "ooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 92.65146960038692
+ },
+ {
+  "name": "E5_E4_3_4500",
+  "tag": [
+   "E5:E4",
+   3.0,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.11,
+    "share": 0.015873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": 37.017481766964245,
+    "level_db": -58.08998227535263,
+    "labels": "ooooooooooon........................................................."
+   }
+  ],
+  "elapsed_s": 83.5507565997541
+ },
+ {
+  "name": "E5_E4_3_5000",
+  "tag": [
+   "E5:E4",
+   3.0,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.047619047619047616,
+    "held": false,
+    "ends": "lost",
+    "cents": 38.61737897436638,
+    "level_db": -45.66294079595997,
+    "labels": "ooooonnnn............................................................"
+   }
+  ],
+  "elapsed_s": 82.88662679959089
+ },
+ {
+  "name": "E5_E4_3_5500",
+  "tag": [
+   "E5:E4",
+   3.0,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.08,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooooooo............................................................."
+   }
+  ],
+  "elapsed_s": 73.47434599976987
+ },
+ {
+  "name": "E5_E4_3_6000",
+  "tag": [
+   "E5:E4",
+   3.0,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.07,
+    "share": 0.015873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": 38.54136560058488,
+    "level_db": -53.65340264760903,
+    "labels": "ooooooon............................................................."
+   }
+  ],
+  "elapsed_s": 85.5039488999173
+ },
+ {
+  "name": "E5_E4_3_6500",
+  "tag": [
+   "E5:E4",
+   3.0,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.07,
+    "share": 0.015873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": 38.63432207120168,
+    "level_db": -54.75114357911815,
+    "labels": "ooooooon............................................................."
+   }
+  ],
+  "elapsed_s": 69.51041339989752
+ },
+ {
+  "name": "E5_E4_3_7000",
+  "tag": [
+   "E5:E4",
+   3.0,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "E5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "E4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "E5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.006999999999999999,
+    "wrong_s": 0.0,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 13.443181960073478,
+    "level_db": -18.287733452010222,
+    "labels": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "E4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.06,
+    "share": 0.015873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": 41.574014484734825,
+    "level_db": -51.53601376940174,
+    "labels": "oooooon.............................................................."
+   }
+  ],
+  "elapsed_s": 69.80158600024879
+ },
+ {
+  "name": "D5_D4_2_2000",
+  "tag": [
+   "D5:D4",
+   2.0,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930200040616223,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 67.16508449986577
+ },
+ {
+  "name": "D5_D4_2_2500",
+  "tag": [
+   "D5:D4",
+   2.0,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930204920603504,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 70.23144160024822
+ },
+ {
+  "name": "D5_D4_2_3000",
+  "tag": [
+   "D5:D4",
+   2.0,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930209724605023,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 64.75139310024679
+ },
+ {
+  "name": "D5_D4_2_3500",
+  "tag": [
+   "D5:D4",
+   2.0,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930214454620502,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooo.................................................................."
+   }
+  ],
+  "elapsed_s": 61.77627270016819
+ },
+ {
+  "name": "D5_D4_2_4000",
+  "tag": [
+   "D5:D4",
+   2.0,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930219065708927,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooo................................................................."
+   }
+  ],
+  "elapsed_s": 57.295288800261915
+ },
+ {
+  "name": "D5_D4_2_4500",
+  "tag": [
+   "D5:D4",
+   2.0,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930223609100814,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooo................................................................."
+   }
+  ],
+  "elapsed_s": 58.14016439951956
+ },
+ {
+  "name": "D5_D4_2_5000",
+  "tag": [
+   "D5:D4",
+   2.0,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930228148896195,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": -23.830886489335846,
+    "level_db": -50.77798632731632,
+    "labels": "ooooon..............................................................."
+   }
+  ],
+  "elapsed_s": 58.03073230013251
+ },
+ {
+  "name": "D5_D4_2_5500",
+  "tag": [
+   "D5:D4",
+   2.0,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.93023269494211,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.04,
+    "share": 0.07936507936507936,
+    "held": false,
+    "ends": "lost",
+    "cents": -13.141635850492538,
+    "level_db": -39.6148506016699,
+    "labels": "oooonnnnnnn.........................................................."
+   }
+  ],
+  "elapsed_s": 58.71255930047482
+ },
+ {
+  "name": "D5_D4_2_6000",
+  "tag": [
+   "D5:D4",
+   2.0,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930237199217025,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.13999999999999996,
+    "wrong_s": 0.12,
+    "share": 0.9047619047619048,
+    "held": true,
+    "ends": "note",
+    "cents": -6.572637660011744,
+    "level_db": -10.0866582172435,
+    "labels": "ooooooooonnooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 57.01235490012914
+ },
+ {
+  "name": "D5_D4_2_6500",
+  "tag": [
+   "D5:D4",
+   2.0,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930241681377032,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 57.85614060051739
+ },
+ {
+  "name": "D5_D4_2_7000",
+  "tag": [
+   "D5:D4",
+   2.0,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.0,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930246140225464,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 57.9172629006207
+ },
+ {
+  "name": "D5_D4_2.2_2000",
+  "tag": [
+   "D5:D4",
+   2.2,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930217241847274,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": 45.56696029545119,
+    "level_db": -57.07841358096716,
+    "labels": "ooo.n................................................................"
+   }
+  ],
+  "elapsed_s": 59.378021699376404
+ },
+ {
+  "name": "D5_D4_2.2_2500",
+  "tag": [
+   "D5:D4",
+   2.2,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930221800528551,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.03,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": 46.837402813736304,
+    "level_db": -55.48840084285132,
+    "labels": "ooo.n................................................................"
+   }
+  ],
+  "elapsed_s": 59.230007000267506
+ },
+ {
+  "name": "D5_D4_2.2_3000",
+  "tag": [
+   "D5:D4",
+   2.2,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930226358761413,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": 31.526635580493192,
+    "level_db": -54.13928667144766,
+    "labels": "oooon................................................................"
+   }
+  ],
+  "elapsed_s": 61.48027419950813
+ },
+ {
+  "name": "D5_D4_2.2_3500",
+  "tag": [
+   "D5:D4",
+   2.2,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.93023091322063,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.04,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooo................................................................."
+   }
+  ],
+  "elapsed_s": 66.38948200084269
+ },
+ {
+  "name": "D5_D4_2.2_4000",
+  "tag": [
+   "D5:D4",
+   2.2,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930235418484155,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooo................................................................"
+   }
+  ],
+  "elapsed_s": 102.73095779959112
+ },
+ {
+  "name": "D5_D4_2.2_4500",
+  "tag": [
+   "D5:D4",
+   2.2,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.93023990690828,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.015873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": -12.24188655475982,
+    "level_db": -45.987652685339114,
+    "labels": "ooooonn.............................................................."
+   }
+  ],
+  "elapsed_s": 84.41072640009224
+ },
+ {
+  "name": "D5_D4_2.2_5000",
+  "tag": [
+   "D5:D4",
+   2.2,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930244402857673,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.02999999999999997,
+    "wrong_s": 0.03,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": -5.393635663101491,
+    "level_db": -11.999597057286849,
+    "labels": "ooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 76.02581350039691
+ },
+ {
+  "name": "D5_D4_2.2_5500",
+  "tag": [
+   "D5:D4",
+   2.2,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.93024892617549,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 75.98501419927925
+ },
+ {
+  "name": "D5_D4_2.2_6000",
+  "tag": [
+   "D5:D4",
+   2.2,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930253391207824,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 75.93643669970334
+ },
+ {
+  "name": "D5_D4_2.2_6500",
+  "tag": [
+   "D5:D4",
+   2.2,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.93025783204459,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 76.98935540020466
+ },
+ {
+  "name": "D5_D4_2.2_7000",
+  "tag": [
+   "D5:D4",
+   2.2,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.2,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930262278052242,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 120.65907790046185
+ },
+ {
+  "name": "D5_D4_2.4_2000",
+  "tag": [
+   "D5:D4",
+   2.4,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930233656341269,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooood................................................................"
+   }
+  ],
+  "elapsed_s": 65.2441627997905
+ },
+ {
+  "name": "D5_D4_2.4_2500",
+  "tag": [
+   "D5:D4",
+   2.4,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930238152729924,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooo................................................................"
+   }
+  ],
+  "elapsed_s": 57.72084039915353
+ },
+ {
+  "name": "D5_D4_2.4_3000",
+  "tag": [
+   "D5:D4",
+   2.4,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930242684090938,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooo................................................................"
+   }
+  ],
+  "elapsed_s": 70.87575280014426
+ },
+ {
+  "name": "D5_D4_2.4_3500",
+  "tag": [
+   "D5:D4",
+   2.4,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.93024722091928,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": -1.9744100709303773,
+    "level_db": -50.34973115258801,
+    "labels": "ooooon..............................................................."
+   }
+  ],
+  "elapsed_s": 63.049164899624884
+ },
+ {
+  "name": "D5_D4_2.4_4000",
+  "tag": [
+   "D5:D4",
+   2.4,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930251684260185,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.04,
+    "share": 0.09523809523809523,
+    "held": false,
+    "ends": "lost",
+    "cents": -0.9577390027879407,
+    "level_db": -43.8974319842911,
+    "labels": "oooonnnnnnnn........................................................."
+   }
+  ],
+  "elapsed_s": 52.87169420067221
+ },
+ {
+  "name": "D5_D4_2.4_4500",
+  "tag": [
+   "D5:D4",
+   2.4,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930256133659716,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.27999999999999997,
+    "wrong_s": 0.26,
+    "share": 0.6825396825396826,
+    "held": true,
+    "ends": "note",
+    "cents": 1.3862147294697773,
+    "level_db": -13.791184771579559,
+    "labels": "ooooooooooooooooooooooonnooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 52.75714100059122
+ },
+ {
+  "name": "D5_D4_2.4_5000",
+  "tag": [
+   "D5:D4",
+   2.4,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930260602012662,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 53.6080812998116
+ },
+ {
+  "name": "D5_D4_2.4_5500",
+  "tag": [
+   "D5:D4",
+   2.4,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930265055550553,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 52.54440860077739
+ },
+ {
+  "name": "D5_D4_2.4_6000",
+  "tag": [
+   "D5:D4",
+   2.4,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.93026938909225,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 52.97820999938995
+ },
+ {
+  "name": "D5_D4_2.4_6500",
+  "tag": [
+   "D5:D4",
+   2.4,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930273714410944,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 52.579897600226104
+ },
+ {
+  "name": "D5_D4_2.4_7000",
+  "tag": [
+   "D5:D4",
+   2.4,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.4,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.932182920202804,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 53.547374200075865
+ },
+ {
+  "name": "D5_D4_2.6_2000",
+  "tag": [
+   "D5:D4",
+   2.6,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930249992293069,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooo................................................................"
+   }
+  ],
+  "elapsed_s": 59.56802859995514
+ },
+ {
+  "name": "D5_D4_2.6_2500",
+  "tag": [
+   "D5:D4",
+   2.6,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930254460956236,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooo................................................................"
+   }
+  ],
+  "elapsed_s": 58.915131899528205
+ },
+ {
+  "name": "D5_D4_2.6_3000",
+  "tag": [
+   "D5:D4",
+   2.6,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930258940634829,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.06,
+    "share": 0.015873015873015872,
+    "held": false,
+    "ends": "lost",
+    "cents": -3.541293088333622,
+    "level_db": -51.79294192532609,
+    "labels": "oooooon.............................................................."
+   }
+  ],
+  "elapsed_s": 58.54722000006586
+ },
+ {
+  "name": "D5_D4_2.6_3500",
+  "tag": [
+   "D5:D4",
+   2.6,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930263399401282,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.04999999999999999,
+    "wrong_s": 0.05,
+    "share": 1.0,
+    "held": true,
+    "ends": "note",
+    "cents": 2.869607699543057,
+    "level_db": -16.693086440994364,
+    "labels": "ooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 58.02967750001699
+ },
+ {
+  "name": "D5_D4_2.6_4000",
+  "tag": [
+   "D5:D4",
+   2.6,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930267740752699,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 57.85750659927726
+ },
+ {
+  "name": "D5_D4_2.6_4500",
+  "tag": [
+   "D5:D4",
+   2.6,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930272076228245,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 58.829708400182426
+ },
+ {
+  "name": "D5_D4_2.6_5000",
+  "tag": [
+   "D5:D4",
+   2.6,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930473591425635,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 58.54513240046799
+ },
+ {
+  "name": "D5_D4_2.6_5500",
+  "tag": [
+   "D5:D4",
+   2.6,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.932248171961723,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 58.05190850049257
+ },
+ {
+  "name": "D5_D4_2.6_6000",
+  "tag": [
+   "D5:D4",
+   2.6,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160433111,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 58.85696609970182
+ },
+ {
+  "name": "D5_D4_2.6_6500",
+  "tag": [
+   "D5:D4",
+   2.6,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160433111,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 59.542829799465835
+ },
+ {
+  "name": "D5_D4_2.6_7000",
+  "tag": [
+   "D5:D4",
+   2.6,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.6,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160433111,
+    "level_db": -15.010549736061922,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 59.87516830023378
+ },
+ {
+  "name": "D5_D4_2.8_2000",
+  "tag": [
+   "D5:D4",
+   2.8,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930266113164341,
+    "level_db": -15.010549735997449,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.06,
+    "share": 0.0,
+    "held": false,
+    "ends": "lost",
+    "cents": null,
+    "level_db": null,
+    "labels": "oooooo..............................................................."
+   }
+  ],
+  "elapsed_s": 64.74753030017018
+ },
+ {
+  "name": "D5_D4_2.8_2500",
+  "tag": [
+   "D5:D4",
+   2.8,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930270463602863,
+    "level_db": -15.010549735997449,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.08,
+    "share": 0.047619047619047616,
+    "held": false,
+    "ends": "lost",
+    "cents": -0.07732125179505105,
+    "level_db": -53.402253338268366,
+    "labels": "oooooooonnn.........................................................."
+   }
+  ],
+  "elapsed_s": 65.60266459919512
+ },
+ {
+  "name": "D5_D4_2.8_3000",
+  "tag": [
+   "D5:D4",
+   2.8,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.930274640704821,
+    "level_db": -15.010549735997449,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 65.57072639930993
+ },
+ {
+  "name": "D5_D4_2.8_3500",
+  "tag": [
+   "D5:D4",
+   2.8,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.932248172158143,
+    "level_db": -15.010549735997449,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 65.63128029927611
+ },
+ {
+  "name": "D5_D4_2.8_4000",
+  "tag": [
+   "D5:D4",
+   2.8,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.932248172158143,
+    "level_db": -15.010549735997449,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 65.76914360001683
+ },
+ {
+  "name": "D5_D4_2.8_4500",
+  "tag": [
+   "D5:D4",
+   2.8,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031159927457,
+    "level_db": -15.010549735997449,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 66.69394589960575
+ },
+ {
+  "name": "D5_D4_2.8_5000",
+  "tag": [
+   "D5:D4",
+   2.8,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031159927457,
+    "level_db": -15.012449490487882,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 66.78886170033365
+ },
+ {
+  "name": "D5_D4_2.8_5500",
+  "tag": [
+   "D5:D4",
+   2.8,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031159927457,
+    "level_db": -15.018649537748708,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.27999999999999997,
+    "wrong_s": 0.28,
+    "share": 0.6507936507936508,
+    "held": true,
+    "ends": "note",
+    "cents": 11.112913123129173,
+    "level_db": -17.056944697410998,
+    "labels": "oooooooooooooooooooooooooooonnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+   }
+  ],
+  "elapsed_s": 66.44862360041589
+ },
+ {
+  "name": "D5_D4_2.8_6000",
+  "tag": [
+   "D5:D4",
+   2.8,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031159927457,
+    "level_db": -15.019565794307734,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 66.93899750057608
+ },
+ {
+  "name": "D5_D4_2.8_6500",
+  "tag": [
+   "D5:D4",
+   2.8,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031159927457,
+    "level_db": -15.019565794307734,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 76.95128570031375
+ },
+ {
+  "name": "D5_D4_2.8_7000",
+  "tag": [
+   "D5:D4",
+   2.8,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      2.8,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031159927457,
+    "level_db": -15.019565794307734,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 76.84365860000253
+ },
+ {
+  "name": "D5_D4_3_2000",
+  "tag": [
+   "D5:D4",
+   3.0,
+   2000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      2000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.932248172035596,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 78.61151299998164
+ },
+ {
+  "name": "D5_D4_3_2500",
+  "tag": [
+   "D5:D4",
+   3.0,
+   2500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      2500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 77.39591119997203
+ },
+ {
+  "name": "D5_D4_3_3000",
+  "tag": [
+   "D5:D4",
+   3.0,
+   3000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      3000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 105.58623449970037
+ },
+ {
+  "name": "D5_D4_3_3500",
+  "tag": [
+   "D5:D4",
+   3.0,
+   3500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      3500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 110.6655521998182
+ },
+ {
+  "name": "D5_D4_3_4000",
+  "tag": [
+   "D5:D4",
+   3.0,
+   4000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      4000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.6900000000000001,
+    "share": 0.0,
+    "held": false,
+    "ends": "octave",
+    "cents": null,
+    "level_db": null,
+    "labels": "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+   }
+  ],
+  "elapsed_s": 78.34150379989296
+ },
+ {
+  "name": "D5_D4_3_4500",
+  "tag": [
+   "D5:D4",
+   3.0,
+   4500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      4500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.07,
+    "wrong_s": 0.07,
+    "share": 0.1746031746031746,
+    "held": false,
+    "ends": "lost",
+    "cents": 24.991851731440203,
+    "level_db": -35.563358480523334,
+    "labels": "ooooooonnnnnnnnnnn..................................................."
+   }
+  ],
+  "elapsed_s": 89.80363299977034
+ },
+ {
+  "name": "D5_D4_3_5000",
+  "tag": [
+   "D5:D4",
+   3.0,
+   5000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      5000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.04,
+    "share": 0.07936507936507936,
+    "held": false,
+    "ends": "lost",
+    "cents": 34.73298971898814,
+    "level_db": -41.07291626018966,
+    "labels": "oooonnnnnnn.........................................................."
+   }
+  ],
+  "elapsed_s": 92.95124439988285
+ },
+ {
+  "name": "D5_D4_3_5500",
+  "tag": [
+   "D5:D4",
+   3.0,
+   5500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      5500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": 0.03999999999999998,
+    "wrong_s": 0.04,
+    "share": 0.06349206349206349,
+    "held": false,
+    "ends": "lost",
+    "cents": 34.66052631348711,
+    "level_db": -45.13070935726196,
+    "labels": "oooonnnnnn..........................................................."
+   }
+  ],
+  "elapsed_s": 82.44711820036173
+ },
+ {
+  "name": "D5_D4_3_6000",
+  "tag": [
+   "D5:D4",
+   3.0,
+   6000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      6000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.05,
+    "share": 0.047619047619047616,
+    "held": false,
+    "ends": "lost",
+    "cents": 35.51285913372623,
+    "level_db": -47.244641507281116,
+    "labels": "ooooonnnn............................................................"
+   }
+  ],
+  "elapsed_s": 106.00551769975573
+ },
+ {
+  "name": "D5_D4_3_6500",
+  "tag": [
+   "D5:D4",
+   3.0,
+   6500.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      6500.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.07,
+    "share": 0.031746031746031744,
+    "held": false,
+    "ends": "lost",
+    "cents": 36.514477053788,
+    "level_db": -53.47110568801389,
+    "labels": "ooooooonn............................................................"
+   }
+  ],
+  "elapsed_s": 77.66754390019923
+ },
+ {
+  "name": "D5_D4_3_7000",
+  "tag": [
+   "D5:D4",
+   3.0,
+   7000.0
+  ],
+  "draw": 0,
+  "items": [
+   [
+    "D5",
+    0.45,
+    0.5,
+    "t",
+    {}
+   ],
+   [
+    "D4",
+    0.7,
+    0.5,
+    "s",
+    {
+     "cell": [
+      3.0,
+      7000.0
+     ]
+    }
+   ]
+  ],
+  "notes": [
+   {
+    "note": "D5",
+    "art": "t",
+    "dyn": 0.5,
+    "speak_s": 0.187,
+    "wrong_s": 0.01,
+    "share": 0.6470588235294118,
+    "held": true,
+    "ends": "note",
+    "cents": 11.934031160252914,
+    "level_db": -15.019565794361768,
+    "labels": ".................bnnnnnnnnnnnnnnnnnnnnnn"
+   },
+   {
+    "note": "D4",
+    "art": "s",
+    "dyn": 0.5,
+    "speak_s": null,
+    "wrong_s": 0.06,
+    "share": 0.031746031746031744,
+    "held": false,
+    "ends": "lost",
+    "cents": 37.755756700170465,
+    "level_db": -51.05601497918565,
+    "labels": "oooooonn............................................................."
+   }
+  ],
+  "elapsed_s": 80.012790100649
+ }
+]
