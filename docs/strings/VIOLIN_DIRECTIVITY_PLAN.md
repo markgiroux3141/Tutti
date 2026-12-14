@@ -1,6 +1,25 @@
 # The violin heard from every side: a direction per mode
 
-**Status (2026-12-12): planned, nothing built.** This plan came from the user's test: four violins
+**Status (2026-12-14): DM0-DM2 built; the user: "directional pair sounds good"; next DM3, DM4,
+then the other strings and the Rust port (docs/strings/DIRECTIVITY_HANDOFF.md).** In the worktree
+`Tutti-directivity` (branch `directivity`; its `cache` is a junction to main's: unlink it with
+`cmd /c rmdir` before removing the worktree). The record: reports/strings/violin/directivity/README.md.
+- DM0: Weinreich's Fig. 4 digitized from the scan (`scripts/strings/digitize_weinreich_1997.py`),
+  Bissinger's Fig. 7 read by eye; CNSM's microphones were "a DPA 4010 pair above the player"
+  (u0 = +z kept); TU Berlin's violin hold and spherical-harmonic convention settled (the harp's
+  two releases agree with Rafaely's, Condon-Shortley phase included). Not fetched: Meyer 1972,
+  Bissinger & Keiffer 2003, the f-hole paper (not needed for DM1's checks).
+- DM1: `tutti/strings/violin/directivity.py`, `config/strings/violin/directivity.json` (rho_inf
+  0.6, f_t 800 Hz, onset n = 3, beta per band to Bissinger's D), `scripts/strings/violin_directivity.py`,
+  7 tests. **Two changes to the design below**, found by the screen: a lean scales with sqrt(m)
+  as the area does, and the random lean's u0 part is drawn given the area (drawn freely, the back
+  came out louder than the top). Weinreich's spreads within ~4 dB per band, Bissinger's D within
+  0.1 from 625 Hz to 3.1 kHz, short at 3.4-3.6 kHz; fewer swings than a real violin (the fitted
+  modes are sparser); first order only.
+- DM2: reports/strings/violin/directivity/listen/ (7 directions, a walk round the player, a spaced
+  pair against the all-round violin). Heard 2026-12-14: the directional pair "sounds good".
+
+This plan came from the user's test: four violins
 rendered with their own random variation, then placed in a room simulator, sounded like four
 recordings played through loudspeakers. In effect they were. Our violin sends the same sound in
 every direction, so the room had no front, side or back to work with. The user's ask: an easy way

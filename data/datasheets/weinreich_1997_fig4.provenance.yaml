@@ -1,0 +1,30 @@
+device: "four violins: DAN (a modern professional instrument), COM (laminated synthetic material),
+  MEL (a high-quality student instrument), LAB (a very ordinary student instrument), each loosely held
+  horizontal in a padded frame hung in a quasi-anechoic chamber (10 x 12 x 10 ft, Sonex)"
+curve: "Fig. 4: the ratio of the radiativity in 'direction 2' (outward along the neck) to that in
+  'direction 1' (more or less normal to the top plate), in dB (1 division = 10 dB; each violin's own
+  0 dB line, the four offset for clarity), 150 Hz-5 kHz on a log axis; measured by reciprocity (a
+  plane wave from a loudspeaker in each direction, the bridge's velocity by a phonograph pickup
+  halfway between the D and A notches), a chirp in steps of 6.2 Hz; phases not shown"
+document: "G. Weinreich, 'Directional tone color', J. Acoust. Soc. Am. 101 (4), 1997, 2338-2346"
+date: 1997
+figure: "Fig. 4, p. 2343 (Sec. II F); the paper says the four agree in isotropy up to about A5 except
+  the feature near A3 (below 250 Hz, sec. II G), and above it jump 'by amounts that sometimes exceed
+  40 dB peak-to-peak', about a semitone apart where they begin, finer higher up"
+scan_source: "cache/sources/bowed_strings/shared/weinreich_1997_directional_tone_color_jasa.pdf (page 6,
+  its second image: a 1-bit scan, 1024 x 1422 px, white ink on black)"
+digitized_with: "scripts/strings/digitize_weinreich_1997.py: pixels; x from a least-squares line on log2 f
+  through the nine labelled kHz ticks under the frame (within 0.6 px), y from each violin's 0 dB line
+  and the lines' spacing over 5 (56.27 px per 10 dB); per column the ink run that continues the
+  previous column's, the zero line's rows bridged, the third-octave tick columns bridged from their
+  neighbours; weinreich_1997_fig4_trace.png draws the traced runs over the scan"
+digitized_by: "Claude (Opus 5.5)"
+digitized_on: 2026-12-14
+estimated_error: "x: ~0.6 px (~0.4 % in frequency, 0.06 semitone); y: a column's run is the ink's extent
+  (the line is ~3 px wide: +-0.3 dB); a handful of columns where MEL's and COM's spikes reach into
+  each other's lanes (near 1.55 and 2.9 kHz) may carry the neighbour's ink: use robust statistics
+  (percentiles) on these traces, not rms"
+files: [weinreich_1997_fig4.csv, weinreich_1997_fig4_trace.png]
+notes: "Columns: hz, then per violin the column's run lo / hi in dB (a steep stretch passes through every
+  value between). The reference for the violin's directivity (docs/strings/VIOLIN_DIRECTIVITY_PLAN.md
+  check 2): the size of the swings per band, their spacing, and the average of the four (Fig. 6)"

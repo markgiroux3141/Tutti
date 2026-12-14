@@ -1,0 +1,332 @@
+"""The violin heard from every side: a direction per body mode
+(docs/strings/VIOLIN_DIRECTIVITY_PLAN.md).
+
+Today's sound is the pressure 1 m away with every body mode a point source of one signed area,
+p = rho / (4 pi r) sum_i A_i x_i'' (``body.direct_state_space``): the same in every direction. Here
+each mode keeps its area and gets a **lean** b_i (m^2), a vector in the violin's own frame:
+
+    p(u, t) = rho / (4 pi r) sum_i [A_i + b_i . (u - u0)] x_i''(t)
+
+u is the unit vector from the violin to the listener, u0 the **reference direction**: toward u0
+every mode has today's area, so the reference direction is today's sound exactly. The sum splits
+into four channels, W = sum (A_i - b_i . u0) x_i'' and X, Y, Z = sum b_i x_i'' along the frame's
+axes, so p(u) = W + X u_x + Y u_y + Z u_z: a first-order ambisonic recording of what leaves the
+instrument. One take gives every direction; the channels are four weighted sums of the same mode
+motions, made after the take from its bridge force (``channels``).
+
+**The frame**: x across the top toward the E string's side, y along the strings toward the
+scroll, z out of the top. **u0 = +z**: CNSM's recordings, to which the areas were fitted
+(``config/strings/violin/radiation/stoppani.json``), were made with "a DPA 4010 pair above the
+player" (arXiv 2605.18305 sec. 2.4.2), and a violin is held top up; Weinreich 1997's "direction
+1" too. Provisional: the microphones' exact place isn't stated.
+
+**The leans** (``leans``): each mode has an all-round part a_i and a lean b_i = beta(f_i) a_i
+n_top + r_i, n_top = +z: beta(f) the shared lean toward the top (from Bissinger 2008's D, the top's
+half-sphere over the back's), r_i the mode's own random lean, its three components of scale
+sigma_i = rho(f_i) L_i. L_i is the scale of an area at the mode's mass (``local_rms_area``: the
+areas around it, A_j / sqrt(m_j), times sqrt(m_i)), rho(f) = rho_inf x^n / sqrt(1 + x^2n), x =
+f / f_t: a source small against the wavelength radiates its lean weaker than its all-round part,
+in proportion to its size over the wavelength (n = 1; f_t ~800 Hz: Weinreich 1997 sec. I B, a
+violin "radius" of 7 cm equal to the wavelength over 2 pi).
+
+Toward u0 the area A_i is given (today's), and it is the all-round part plus the lean's
+component along u0. So the random lean's u0 component is drawn **given A_i**: it takes the share
+r = rho^2 of A_i that its variance is of the area's expected square L_i^2, plus a noise of
+variance sigma^2 (1 - r) (the two parts' joint normal law conditioned on their sum); the other
+two components are drawn freely. Drawn independently of A_i instead (the plan's first form), the
+pinned direction gets none of the random part's variance and the opposite one four times it: the
+back came out louder than the top (D 0.8-1.0 against Bissinger's 1.3-1.6). It needs rho <= 1:
+the lean's part along u0 can't carry more than the level recorded there. The draws come from the
+unit's own stream (``tutti.core.common.rng(unit, "violin leans")``): today's modes and areas
+don't move.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import numpy as np
+
+from tutti.core.common import rng
+from tutti.strings.violin import body as bd
+from tutti.strings.violin import engine as en
+
+U0 = np.array([0.0, 0.0, 1.0])  # out of the top (see the module's doc)
+N_TOP = np.array([0.0, 0.0, 1.0])
+
+
+@dataclass(frozen=True)
+class Law:
+    """How the leans are drawn. ``beta_hz`` / ``beta``: the shared lean toward the top at these
+    frequencies (log-linear between, held at the ends; 0 below the first point)."""
+
+    rho_inf: float
+    f_t_hz: float
+    beta_hz: tuple[float, ...]
+    beta: tuple[float, ...]
+    window_oct: float
+    source: str
+    onset: float = 1.0  # n in rho's x^n / sqrt(1 + x^2n)
+
+    def rho(self, f_hz: np.ndarray) -> np.ndarray:
+        x = (np.asarray(f_hz, dtype=float) / self.f_t_hz) ** self.onset
+        return np.minimum(self.rho_inf * x / np.sqrt(1.0 + x * x), 1.0)
+
+    def beta_at(self, f_hz: np.ndarray) -> np.ndarray:
+        f = np.asarray(f_hz, dtype=float)
+        lf = np.log(np.maximum(f, 1.0))
+        out = np.interp(lf, np.log(self.beta_hz), self.beta)
+        return np.where(f < self.beta_hz[0], 0.0, out)
+
+
+def beta_from_d(d: np.ndarray) -> np.ndarray:
+    """The lean beta of a pattern 1 + beta cos(theta) whose rms over the top's half-sphere over
+    the back's is D: D^2 = (1 + beta + beta^2 / 3) / (1 - beta + beta^2 / 3), solved."""
+    d2 = np.asarray(d, dtype=float) ** 2
+    # (1 - d2) / 3 beta^2 + (1 + d2) beta + (1 - d2) = 0
+    a = (1.0 - d2) / 3.0
+    b = 1.0 + d2
+    c = 1.0 - d2
+    with np.errstate(invalid="ignore", divide="ignore"):
+        root = (-b + np.sqrt(b * b - 4 * a * c)) / (2 * a)
+    return np.where(np.abs(a) < 1e-12, -c / b, root)
+
+
+# Bissinger 2008 Fig. 7, the 17 violins' average D per 250 Hz band (read from the scan's pixels:
+# data/datasheets/bissinger_2008_fig7.csv); its first band is A0's
+BISSINGER_HZ = (
+    400.0,
+    625.0,
+    875.0,
+    1125.0,
+    1375.0,
+    1625.0,
+    1875.0,
+    2125.0,
+    2375.0,
+    2625.0,
+    2875.0,
+    3125.0,
+    3375.0,
+    3625.0,
+    3875.0,
+)
+BISSINGER_D = (
+    0.98,
+    1.19,
+    1.41,
+    1.33,
+    1.29,
+    1.30,
+    1.31,
+    1.33,
+    1.32,
+    1.50,
+    1.47,
+    1.60,
+    1.60,
+    1.61,
+    1.54,
+)
+
+# provisional until DM1's fit (scripts/strings/violin_directivity.py fit): beta from D directly,
+# rho_inf 1
+LAW = Law(
+    rho_inf=1.0,
+    f_t_hz=800.0,
+    beta_hz=BISSINGER_HZ,
+    beta=tuple(float(b) for b in beta_from_d(np.array(BISSINGER_D))),
+    window_oct=1.0 / 3.0,
+    source="provisional: beta from Bissinger 2008 Fig. 7's average D without the random part; "
+    "rho_inf 1; f_t 800 Hz (Weinreich 1997 sec. I B)",
+)
+
+
+def law() -> Law:
+    """The fitted law (``config/strings/violin/directivity.json``, DM1's fit:
+    scripts/strings/violin_directivity.py), else the provisional ``LAW``."""
+    import json
+    from pathlib import Path
+
+    p = Path(__file__).resolve().parents[3] / "config" / "strings" / "violin" / "directivity.json"
+    if not p.exists():
+        return LAW
+    d = json.loads(p.read_text(encoding="utf-8"))
+    return Law(
+        rho_inf=float(d["rho_inf"]),
+        f_t_hz=float(d["f_t_hz"]),
+        beta_hz=tuple(float(x) for x in d["beta_hz"]),
+        beta=tuple(float(x) for x in d["beta"]),
+        window_oct=float(d["window_oct"]),
+        source=str(d["source"]),
+        onset=float(d.get("onset", 1.0)),
+    )
+
+
+def local_rms_area(modes: list[bd.Mode], window_oct: float) -> np.ndarray:
+    """Per mode, the scale of an area at its own mass: sqrt(m_i) x the rms of A_j / sqrt(m_j) over
+    the radiating modes within ``window_oct`` (total width) of it. A mode's area at the bridge is
+    its shape's integral over sqrt(M / m) (``body.with_areas``: a mode light at the bridge moves
+    its plates less per bridge displacement), and so is its lean: both scale with sqrt(m)."""
+    f = np.array([m.f_hz for m in modes])
+    m = np.array([m.mass_kg for m in modes])
+    a = np.array([m.area_m2 for m in modes]) / np.sqrt(m)
+    live = np.array([m.name != "residual" for m in modes])
+    lf = np.log2(f)
+    out = np.zeros(len(modes))
+    for i in range(len(modes)):
+        sel = live & (np.abs(lf - lf[i]) <= window_oct / 2)
+        out[i] = math.sqrt(float(np.mean(a[sel] ** 2)) * m[i]) if sel.any() else 0.0
+    return out
+
+
+def leans(
+    modes: list[bd.Mode], unit: int, law: Law = LAW, u0: np.ndarray = U0
+) -> tuple[np.ndarray, np.ndarray]:
+    """(the leans b, (modes, 3) in m^2; the all-round parts a, (modes,)) for one violin's draw.
+    Toward ``u0`` each mode's area is its own: a_i + b_i . u0 = A_i."""
+    f = np.array([m.f_hz for m in modes])
+    area = np.array([m.area_m2 for m in modes])
+    g = rng(unit, "violin leans")
+    e = g.standard_normal((len(modes), 3))  # along u0, then the two square to it
+    rho = law.rho(f)
+    sigma = rho * local_rms_area(modes, law.window_oct)
+    beta = law.beta_at(f)
+    u0 = np.asarray(u0, dtype=float)
+    p1 = np.cross(u0, [1.0, 0.0, 0.0] if abs(u0[0]) < 0.9 else [0.0, 1.0, 0.0])
+    p1 /= np.linalg.norm(p1)
+    p2 = np.cross(u0, p1)
+    # the random lean's u0 part given A (the module's doc), the others free
+    r0 = rho**2 * area + sigma * np.sqrt(1.0 - rho**2) * e[:, 0]
+    r = (
+        r0[:, None] * u0[None, :]
+        + (sigma * e[:, 1])[:, None] * p1
+        + (sigma * e[:, 2])[:, None] * p2
+    )
+    # A = a (1 + beta n_top . u0) + r . u0
+    a = (area - r0) / (1.0 + beta * float(N_TOP @ u0))
+    b = beta[:, None] * a[:, None] * N_TOP[None, :] + r
+    dead = np.array([m.name == "residual" for m in modes])
+    a[dead] = 0.0
+    b[dead] = 0.0
+    return b, a
+
+
+def channel_areas(modes: list[bd.Mode], b: np.ndarray, u0: np.ndarray = U0) -> np.ndarray:
+    """The four channels' areas per mode, (4, modes): W's A - b . u0, then b along x, y, z."""
+    area = np.array([m.area_m2 for m in modes])
+    return np.vstack([area - b @ u0, b.T])
+
+
+def areas_toward(modes: list[bd.Mode], b: np.ndarray, u: np.ndarray, u0: np.ndarray = U0):
+    """Each mode's area toward the unit vector ``u`` (violin frame): A + b . (u - u0)."""
+    area = np.array([m.area_m2 for m in modes])
+    return area + b @ (np.asarray(u, dtype=float) - u0)
+
+
+def mode_responses(modes: list[bd.Mode], f_hz: np.ndarray, distance_m: float = 1.0) -> np.ndarray:
+    """Each mode's pressure per unit area per unit bridge force, (F, modes), Pa / N / m^2:
+    rho / (4 pi r) x_i'' / F, x_i'' / F = s^2 / (m_i (s^2 + s w_i / Q_i + w_i^2)) (the modes are
+    driven directly at the bridge: ``body.direct_state_space``)."""
+    s = 2j * math.pi * np.asarray(f_hz, dtype=float)[:, None]
+    w = 2 * math.pi * np.array([m.f_hz for m in modes])[None, :]
+    q = np.array([m.q for m in modes])[None, :]
+    m = np.array([m.mass_kg for m in modes])[None, :]
+    return bd.RHO_AIR / (4 * math.pi * distance_m) * s * s / (m * (s * s + s * w / q + w * w))
+
+
+def radiativity(
+    modes: list[bd.Mode], b: np.ndarray, f_hz: np.ndarray, u: np.ndarray, u0: np.ndarray = U0
+) -> np.ndarray:
+    """The pressure 1 m away toward ``u`` (violin frame) per unit bridge force, complex Pa / N.
+    ``u`` (3,) or (D, 3) -> (F,) or (F, D)."""
+    h = mode_responses(modes, f_hz)
+    u = np.asarray(u, dtype=float)
+    if u.ndim == 1:
+        return h @ areas_toward(modes, b, u, u0)
+    area = np.array([m.area_m2 for m in modes])
+    au = area[:, None] + b @ (u - u0[None, :]).T  # (modes, D)
+    return h @ au
+
+
+def channels(
+    modes: list[bd.Mode], b: np.ndarray, bridge_n: np.ndarray, mute: tuple | None = None
+) -> np.ndarray:
+    """W, X, Y, Z at the engine's rate from a take's bridge force: (4, samples), Pa at 1 m.
+
+    The engine's own body step (``engine._discretize``: the exact zero-order hold of the modes,
+    q+ = lam q + beta F, p = Re(cp . q) + dp F) on four sets of areas: the body's poles are the
+    same for all four, only the output rows differ. ``mute``: (mass kg, f Hz, Q) as
+    ``body.with_mute`` (linear in the output row). Toward u0 it reproduces the take's
+    ``radiated`` to the engines' round-off."""
+    from scipy import signal
+
+    rows = channel_areas(modes, b)
+    bodies = []
+    for r in rows:
+        ms = [
+            bd.Mode(m.name, m.f_hz, m.q, m.mass_kg, float(a)) for m, a in zip(modes, r, strict=True)
+        ]
+        body = bd.direct_state_space(ms)
+        if mute is not None:
+            body = bd.with_mute(body, *mute)
+        bodies.append(body)
+    k = 1.0 / en.FS_SIM
+    lam, beta, _cw, _cp = en._discretize(bodies[0], k)
+    ev, vec = np.linalg.eig(bodies[0].a)
+    cps = np.array([bb.cp @ vec for bb in bodies])  # (4, poles)
+    dps = np.array([bb.dp for bb in bodies])
+    f = np.asarray(bridge_n, dtype=float)
+    out = dps[:, None] * f[None, :]
+    for j in range(lam.size):
+        q = signal.lfilter([beta[j]], [1.0, -lam[j]], f)
+        out += np.real(cps[:, j : j + 1] * q[None, :])
+    return out
+
+
+def toward(ch: np.ndarray, u: np.ndarray) -> np.ndarray:
+    """The pressure toward the unit vector ``u`` (violin frame) from the channels: W + X . u."""
+    u = np.asarray(u, dtype=float)
+    return ch[0] + u @ ch[1:]
+
+
+def walk(ch: np.ndarray, u_of_t: np.ndarray) -> np.ndarray:
+    """The pressure heard by a listener moving round the violin: ``u_of_t`` (samples, 3), one
+    direction per sample (violin frame)."""
+    return ch[0] + np.einsum("ns,sn->n", np.asarray(u_of_t, dtype=float), ch[1:])
+
+
+# ---- the player's hold: the violin's frame in the room --------------------------------------
+# The room's frame as TU Berlin's (the player looks along +X, Z up, +Y the player's left;
+# azimuth counter-clockwise from +X, the polar angle from +Z). Their violinists held the violin
+# with "Normal of the soundboard aiming at Mic#25, Scroll aiming at between Mic#02 and Mic#03"
+# (0_Documentation_Musical_Instruments.pdf, Violin_modern, Rino Yamamoto), the microphones at
+# (azimuth, polar) 25: (324, 37.4), 2: (36, 79.2), 3: (72, 100.8) degrees
+# (0_Documentation_Database.pdf, Table 1). One player's hold, provisional.
+
+
+def _sph(az_deg: float, polar_deg: float) -> np.ndarray:
+    az, th = math.radians(az_deg), math.radians(polar_deg)
+    return np.array([math.sin(th) * math.cos(az), math.sin(th) * math.sin(az), math.cos(th)])
+
+
+def hold() -> np.ndarray:
+    """The violin's axes in the room: (3, 3), its columns x, y, z (room frame)."""
+    z = _sph(324.0, 37.4)
+    y = _sph(36.0, 79.2) + _sph(72.0, 100.8)
+    y = y - (y @ z) * z  # the scroll's aim made square to the top's normal (it is within 1 deg)
+    y /= np.linalg.norm(y)
+    x = np.cross(y, z)
+    return np.stack([x, y, z], axis=1)
+
+
+def room_to_violin(u_room: np.ndarray) -> np.ndarray:
+    """Room-frame unit vectors (..., 3) in the violin's frame."""
+    return np.asarray(u_room, dtype=float) @ hold()
+
+
+def room_direction(az_deg: float, el_deg: float = 0.0) -> np.ndarray:
+    """A room direction from the player: azimuth counter-clockwise from straight ahead (+X: the
+    audience), elevation up from the horizontal."""
+    return _sph(az_deg, 90.0 - el_deg)

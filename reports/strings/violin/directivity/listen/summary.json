@@ -1,0 +1,130 @@
+{
+ "law": "design: fitted (scripts/strings/violin_directivity.py fit, 2026-12-14): rho_inf, f_t and the onset on a grid against Weinreich 1997 Fig. 4's neck / top spreads per band (median of his 4 violins, 0.3-5 kHz) and Bissinger 2008 Fig. 7's average D (0.4-4 kHz), beta per band fitted to that D on units 53 and 1-32 and smoothed over three bands from 875 Hz; the leans' form is the plan's (the random lean's top part drawn given the area)",
+ "unit": 53,
+ "seed": 7,
+ "check_u0": 2.5219765605661586e-15,
+ "files": {
+  "01_top_today": {
+   "lufs_before": -25.66404189206413,
+   "peak_lowered": false
+  },
+  "02_audience_front": {
+   "lufs_before": -25.030743944744746,
+   "peak_lowered": false
+  },
+  "03_audience_left45": {
+   "lufs_before": -26.28957778759888,
+   "peak_lowered": false
+  },
+  "04_audience_right45": {
+   "lufs_before": -25.77310052286854,
+   "peak_lowered": false
+  },
+  "06_player_right": {
+   "lufs_before": -27.591341076326845,
+   "peak_lowered": false
+  },
+  "05_neck": {
+   "lufs_before": -26.75534020229159,
+   "peak_lowered": false
+  },
+  "07_back": {
+   "lufs_before": -28.62925541198117,
+   "peak_lowered": false
+  },
+  "08_walk_around": {
+   "lufs_before": -27.384200048198448,
+   "peak_lowered": false
+  },
+  "09_pair_directional": {
+   "lufs_before": -22.162943020787985,
+   "peak_lowered": false
+  },
+  "10_pair_allround": {
+   "lufs_before": -22.653741935424318,
+   "peak_lowered": false
+  }
+ },
+ "level_re_top_db": {
+  "01_top_today": 0.0,
+  "02_audience_front": 0.5040078255921238,
+  "03_audience_left45": -0.5755045794909853,
+  "04_audience_right45": -0.02755624209231684,
+  "06_player_right": -1.3590850265317758,
+  "05_neck": -0.9492765659582608,
+  "07_back": -2.144503795573658,
+  "08_walk_around": -1.4588228166561168
+ },
+ "held_wobble_db": {
+  "01_top_today": [
+   3.1581450965132305,
+   6.276542963959095
+  ],
+  "02_audience_front": [
+   3.376695719306497,
+   7.415645979134947
+  ],
+  "03_audience_left45": [
+   3.0638160602803133,
+   6.841615801593811
+  ],
+  "04_audience_right45": [
+   3.3979507080095956,
+   7.509977522774943
+  ],
+  "06_player_right": [
+   3.0990728977213244,
+   5.746557783036263
+  ],
+  "05_neck": [
+   2.9431719031116756,
+   6.783664797928747
+  ],
+  "07_back": [
+   3.3719062510878324,
+   6.030357241396619
+  ]
+ },
+ "directions_violin_frame": {
+  "01_top_today": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "02_audience_front": [
+   0.643,
+   0.588,
+   0.491
+  ],
+  "03_audience_left45": [
+   0.124,
+   0.988,
+   0.095
+  ],
+  "04_audience_right45": [
+   0.785,
+   -0.156,
+   0.6
+  ],
+  "06_player_right": [
+   0.467,
+   -0.809,
+   0.357
+  ],
+  "05_neck": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "07_back": [
+   0.0,
+   0.0,
+   -1.0
+  ]
+ },
+ "pair_lr_correlation": {
+  "directional": 0.9844475485771936,
+  "allround": 1.0
+ },
+ "compute_s": 51.8
+}
