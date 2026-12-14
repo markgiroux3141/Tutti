@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tone pad · Tutti dials</title>
+<link rel="stylesheet" href="dials.css">
+<style>
+  #pad { width: 100%; display: block; touch-action: none; cursor: crosshair; user-select: none; border-radius: 8px; background: var(--deep); }
+  #pad .grid { stroke: var(--line); stroke-width: 1; }
+  #pad .axis text { fill: var(--dim); font-size: 11px; }
+  #pad .raucous { fill: rgba(229, 103, 92, .16); }
+  #pad .surface { fill: rgba(111, 147, 196, .16); }
+  #pad .full { fill: rgba(98, 201, 144, .07); }
+  #pad .limit { fill: none; stroke-width: 1.6; }
+  #pad .limit.max { stroke: var(--bad); }
+  #pad .limit.min { stroke: var(--note); }
+  #pad .region { font-size: 12.5px; font-weight: 600; }
+  #pad .region.sub { font-weight: 400; font-size: 11px; }
+  #pad .reach { fill: none; stroke: var(--mute); stroke-width: 1; stroke-dasharray: 4 4; }
+  #pad .mark { cursor: pointer; }
+  #pad .mark circle { fill: var(--deep); stroke: var(--mute); stroke-width: 1.4; transition: stroke .15s; }
+  #pad .mark:hover circle { stroke: var(--accent2); }
+  #pad .mark text { fill: var(--mute); font-size: 11px; }
+  #pad .dynmark circle { fill: var(--dim); }
+  #pad .dynmark text { fill: var(--dim); font-size: 10.5px; font-family: var(--mono); }
+  #pad .path { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+  #pad .pt { cursor: grab; }
+  #pad .pt circle { fill: var(--accent); stroke: var(--deep); stroke-width: 2; transition: r .12s; }
+  #pad .pt.sel circle { stroke: #fff; }
+  #pad .pt text { fill: #15120c; font-size: 10px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+  .shape { font-family: var(--mono); font-size: 12.5px; background: var(--deep); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+  .shape b { color: var(--accent2); font-weight: 400; }
+  label.check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; margin-top: 10px; }
+  label.check input { accent-color: var(--accent); margin-top: 3px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>The tone pad</h1>
+    <p>One pad for the middle of a note: where the bow sits against how hard it leans. The coloured
+    edges are where a real string stops giving a full tone, so the limits are drawn, not guessed.
+    "Sul ponticello", "sul tasto" and "flautando" are places on it. Click to add points and the note
+    travels through them.</p>
+  </header>
+
+  <div class="cols wide-left">
+    <section class="panel">
+      <h2>The pad <span class="hint" style="text-transform:none;letter-spacing:0">· click to add a point, drag to move, double-click a point to remove it</span></h2>
+      <svg id="pad" viewBox="0 0 720 500" role="application" aria-label="The bow's place against its force"></svg>
+      <div class="row" style="margin-top:10px">
+        <span class="hint">A path:</span>
+        <div class="chips" id="paths"></div>
+      </div>
+      <p class="hint" style="margin:14px 0 0"><b style="color:var(--text);font-weight:500">Where the numbers come from.</b>
+      The dynamics' own points (pp to ff), the marks' places (8 mm, 62 mm) and their force and speed factors are the violin
+      player's (<code>config/strings/violin/player.json</code>). The limits are Schelleng 1973's form: the top grows as
+      speed / place, the bottom as speed / place². Their two constants (the friction's drop 0.5, the bridge's resistance
+      20 kg/s) are provisional: model knowledge, illustrative. The real pad asks the engine where a note stops speaking.
+      Loudness is taken as speed / place.</p>
+    </section>
+
+    <div class="stack">
+      <section class="panel">
+        <h2>The note</h2>
+        <div class="row" style="margin-top:8px"><span class="hint">Dynamic</span><span id="dyn"></span></div>
+        <div id="controls"></div>
+        <label class="check"><input type="checkbox" id="trade" checked>
+          <span>A lighter bow is a faster bow<br><span class="hint">As the flautando mark and <code>bow_press_shape</code> do: half the force at 1.5 × the speed, and the mirror.</span></span></label>
+      </section>
+      <section class="panel">
+        <h2>The point</h2>
+        <dl class="kv" id="point"></dl>
+        <div id="verdict" style="margin-top:10px"></div>
+      </section>
+      <section class="panel">
+        <h2>The whole note</h2>
+        <dl class="kv" id="whole"></dl>
+        <div class="meter" style="margin:8px 0 4px"><div id="bowbar"></div></div>
+        <div class="hint" id="bownote"></div>
+      </section>
+      <section class="panel">
+        <h2>As the note's shapes</h2>
+        <p class="sub">What the score format would store today: two of the five shapes inside a note.</p>
+        <div class="shape" id="shape1"></div>
+        <div class="shape" id="shape2" style="margin-top:6px"></div>
+        <div class="hint" id="shapenote" style="margin-top:8px"></div>
+      </section>
+    </div>
+  </div>
+
+</main>
+
+<script src="dials_core.js"></script>
+<script src="dials_ui.js"></script>
+<script>
+(function () {
+  'use strict';
+  const D = Dials, { h, s } = UI, P = D.P;
+  UI.frame('2_tone_pad.html');
+
+  const W = 720, H = 500, X0 = 56, X1 = 704, Y0 = 14, Y1 = 456;
+  const XLO = 0.005, XHI = 0.085, FLO = 0.02, FHI = 14;
+  const px = (x_m) => X0 + (Math.log(x_m / XLO) / Math.log(XHI / XLO)) * (X1 - X0);
+  const py = (f) => Y1 - (Math.log(f / FLO) / Math.log(FHI / FLO)) * (Y1 - Y0);
+  const ux = (x) => XLO * Math.pow(XHI / XLO, (x - X0) / (X1 - X0));
+  const uy = (y) => FLO * Math.pow(FHI / FLO, (Y1 - y) / (Y1 - Y0));
+  const K = Math.log(D.PROV.PRESS_SPEED) / Math.log(D.PROV.PRESS_FORCE);
+
+  const st = { dyn: 'mf', T: 1.5, speedX: 1, trade: true, pts: [], sel: 0 };
+  const vel = () => D.PROV.DYNAMICS[st.dyn];
+  const own = () => D.dynamics(vel());
+  function home() { const o = own(); st.pts = [{ x_m: o.x_m, f: o.force }]; st.sel = 0; }
+  home();
+
+  /** The bow's speed at a force: the dynamic's, x the speed dial, traded against the weight. */
+  const speedAt = (f) => own().speed * st.speedX * (st.trade ? Math.pow(f / own().force, -K) : 1);
+  /** The limits at a place, with the speed that each limit's own force brings. */
+  function limits(x_m) {
+    const b = D.schelleng(x_m, own().speed * st.speedX);
+    if (!st.trade) return b;
+    const solve = (B) => Math.pow(B * Math.pow(own().force, K), 1 / (1 + K));
+    return { fmin: solve(b.fmin), fmax: solve(b.fmax) };
+  }
+  function verdict(p) {
+    const l = limits(p.x_m);
+    if (p.f > l.fmax) return { key: 'raucous', by: p.f / l.fmax };
+    if (p.f < l.fmin) return { key: 'surface', by: l.fmin / p.f };
+    return { key: 'full', top: l.fmax / p.f, bottom: p.f / l.fmin };
+  }
+  const levelDb = (p) => 20 * Math.log10((speedAt(p.f) / p.x_m) / (own().speed / own().x_m));
+
+  /** The path at a share of the note: straight on the pad between its points. */
+  function at(u) {
+    const n = st.pts.length;
+    if (n === 1) return st.pts[0];
+    const k = Math.min(n - 2, Math.floor(u * (n - 1)));
+    const w = u * (n - 1) - k, a = st.pts[k], b = st.pts[k + 1];
+    return { x_m: a.x_m * Math.pow(b.x_m / a.x_m, w), f: a.f * Math.pow(b.f / a.f, w) };
+  }
+
+  /* controls */
+  const dyn = UI.seg(Object.keys(D.PROV.DYNAMICS).map((k) => [k, k]), st.dyn, (k) => { st.dyn = k; home(); render(); });
+  document.getElementById('dyn').append(dyn.el);
+  const len = UI.dial({ label: 'The note\'s length', lo: 0.2, hi: 6, log: true, value: st.T, fmt: (v) => v.toFixed(2) + ' s', ends: ['a short note', 'a long one'], oninput: (v) => { st.T = v; render(); } });
+  const spd = UI.dial({ label: 'The bow\'s speed', lo: 0.4, hi: 2.5, log: true, value: 1, fmt: (v) => '× ' + v.toFixed(2) + ' · ' + (own().speed * v).toFixed(2) + ' m/s', ends: ['slow', 'fast'], ticks: [{ v: 1, label: 'the dynamic\'s own' }], oninput: (v) => { st.speedX = v; render(); } });
+  document.getElementById('controls').append(len.el, spd.el);
+  document.getElementById('trade').addEventListener('change', (e) => { st.trade = e.target.checked; render(); });
+
+  const PATHS = [
+    ['One point', () => home()],
+    ['Slide to the bridge', () => { const o = own(); st.pts = [{ x_m: o.x_m, f: o.force }, { x_m: P.PONT_X_M, f: o.force * P.PONT_FORCE }]; }],
+    ['Breathe in from flautando', () => { const o = own(); st.pts = [{ x_m: P.TASTO_X_M, f: o.force * P.FLAUT_FORCE }, { x_m: o.x_m, f: o.force }]; }],
+    ['Lean in, then let go', () => { const o = own(); st.pts = [{ x_m: o.x_m, f: o.force }, { x_m: o.x_m * 0.8, f: o.force * 2 }, { x_m: o.x_m, f: o.force * 0.7 }]; }],
+    ['Into a crunch', () => { const o = own(); st.pts = [{ x_m: o.x_m, f: o.force }, { x_m: o.x_m, f: limits(o.x_m).fmax * 1.6 }]; }],
+  ];
+  document.getElementById('paths').append(...PATHS.map(([label, fn]) => h('button', { class: 'chip', type: 'button', text: label, onclick: () => { fn(); st.sel = st.pts.length - 1; render(); } })));
+
+  /* the pad */
+  const pad = document.getElementById('pad');
+  let drag = null;
+  function toPad(ev) {
+    const r = pad.getBoundingClientRect();
+    const x = ((ev.clientX - r.left) / r.width) * W, y = ((ev.clientY - r.top) / r.height) * H;
+    return { x_m: D.clamp(ux(x), P.BOW_MIN_X_M, XHI * 0.98), f: D.clamp(uy(y), FLO * 1.05, FHI * 0.95) };
+  }
+  pad.addEventListener('pointerdown', (ev) => {
+    const i = ev.target.closest && ev.target.closest('.pt') ? Number(ev.target.closest('.pt').dataset.i) : -1;
+    if (i >= 0) st.sel = i;
+    else if (ev.target.closest && ev.target.closest('.mark')) return;
+    else if (st.pts.length < 6) { st.pts.push(toPad(ev)); st.sel = st.pts.length - 1; }
+    else return;
+    drag = st.sel;
+    pad.setPointerCapture(ev.pointerId);
+    render();
+  });
+  pad.addEventListener('pointermove', (ev) => { if (drag !== null) { st.pts[drag] = toPad(ev); render(); } });
+  const drop = () => { drag = null; };
+  pad.addEventListener('pointerup', drop);
+  pad.addEventListener('pointercancel', drop);
+  pad.addEventListener('dblclick', (ev) => {
+    const g = ev.target.closest && ev.target.closest('.pt');
+    if (g && st.pts.length > 1) { st.pts.splice(Number(g.dataset.i), 1); st.sel = Math.min(st.sel, st.pts.length - 1); render(); }
+  });
+
+  function drawPad() {
+    const o = own();
+    const kids = [];
+    const xs = [];
+    for (let i = 0; i <= 64; i++) xs.push(XLO * Math.pow(XHI / XLO, i / 64));
+    const lim = xs.map(limits);
+    const cy = (f) => D.clamp(py(f), Y0, Y1);
+    const line = (key) => xs.map((x, i) => (i ? 'L' : 'M') + px(x).toFixed(1) + ' ' + cy(lim[i][key]).toFixed(1)).join('');
+    const back = (key) => xs.slice().reverse().map((x, i) => 'L' + px(x).toFixed(1) + ' ' + cy(lim[xs.length - 1 - i][key]).toFixed(1)).join('');
+    kids.push(s('path', { class: 'raucous', d: line('fmax') + 'L' + X1 + ' ' + Y0 + 'L' + X0 + ' ' + Y0 + 'Z' }));
+    kids.push(s('path', { class: 'surface', d: line('fmin') + 'L' + X1 + ' ' + Y1 + 'L' + X0 + ' ' + Y1 + 'Z' }));
+    kids.push(s('path', { class: 'full', d: line('fmax') + back('fmin') + 'Z' }));
+    // the axes
+    const ax = s('g', { class: 'axis' });
+    for (const mm of [5, 8, 12, 20, 30, 45, 62, 80]) {
+      ax.append(s('line', { class: 'grid', x1: px(mm / 1000), x2: px(mm / 1000), y1: Y0, y2: Y1 }));
+      ax.append(s('text', { x: px(mm / 1000), y: Y1 + 16, 'text-anchor': 'middle', text: mm + ' mm' }));
+    }
+    for (const f of [0.03, 0.1, 0.3, 1, 3, 10]) {
+      ax.append(s('line', { class: 'grid', x1: X0, x2: X1, y1: py(f), y2: py(f) }));
+      ax.append(s('text', { x: X0 - 6, y: py(f) + 4, 'text-anchor': 'end', text: f + ' N' }));
+    }
+    ax.append(s('text', { x: X0, y: H - 8, text: '← the bridge' }));
+    ax.append(s('text', { x: X1, y: H - 8, 'text-anchor': 'end', text: 'the fingerboard →' }));
+    ax.append(s('text', { x: 12, y: Y0 + 10, text: 'heavy' }));
+    ax.append(s('text', { x: 12, y: Y1 - 4, text: 'light' }));
+    kids.push(ax);
+    kids.push(s('path', { class: 'limit max', d: line('fmax') }));
+    kids.push(s('path', { class: 'limit min', d: line('fmin') }));
+    kids.push(s('text', { class: 'region', x: px(0.03), y: Y0 + 26, fill: '#e5675c', text: 'Raucous' }));
+    kids.push(s('text', { class: 'region sub', x: px(0.03), y: Y0 + 42, fill: '#e5675c', text: 'the bow chokes the string: a crunch, a scratch' }));
+    kids.push(s('text', { class: 'region', x: px(0.0062), y: Y1 - 30, fill: '#9bb9e2', text: 'Surface sound' }));
+    kids.push(s('text', { class: 'region sub', x: px(0.0062), y: Y1 - 14, fill: '#9bb9e2', text: 'the note thins to a glassy whistle' }));
+    // what today's two shapes reach
+    kids.push(s('rect', { class: 'reach', x: px(P.PONT_X_M), y: py(o.force * 2), width: px(P.TASTO_X_M) - px(P.PONT_X_M), height: py(o.force / 2) - py(o.force * 2), rx: 6 }));
+    kids.push(s('text', { x: px(P.PONT_X_M) + 8, y: py(o.force / 2) - 7, fill: '#8d97a5', 'font-size': 10.5, text: 'what the two shapes reach today' }));
+    // the player's other dynamics
+    for (const [k, v] of Object.entries(D.PROV.DYNAMICS)) {
+      if (k === st.dyn) continue;
+      const d = D.dynamics(v);
+      kids.push(s('g', { class: 'dynmark' }, s('circle', { cx: px(d.x_m), cy: py(d.force), r: 3 }), s('text', { x: px(d.x_m) + 6, y: py(d.force) + 4, text: k })));
+    }
+    // the names, as places
+    const marks = [
+      ['the note\'s own (' + st.dyn + ')', o.x_m, o.force, -9, 20],
+      ['sul ponticello', P.PONT_X_M, o.force * P.PONT_FORCE, 9, -11],
+      ['sul tasto', P.TASTO_X_M, o.force, 10, 4],
+      ['flautando', P.TASTO_X_M, o.force * P.FLAUT_FORCE, 10, 4],
+    ];
+    for (const [name, x_m, f, dx, dy] of marks) {
+      const g = s('g', { class: 'mark', tabindex: 0 },
+        s('circle', { cx: px(x_m), cy: py(f), r: 6 }),
+        s('text', { x: px(x_m) + dx, y: py(f) + dy, 'text-anchor': dx < 0 ? 'end' : 'start', text: name }),
+        s('title', { text: 'Move the selected point to ' + name }));
+      g.addEventListener('pointerdown', (ev) => { ev.stopPropagation(); st.pts[st.sel] = { x_m, f }; render(); });
+      kids.push(g);
+    }
+    // the path
+    if (st.pts.length > 1) kids.push(s('path', { class: 'path', d: st.pts.map((p, i) => (i ? 'L' : 'M') + px(p.x_m).toFixed(1) + ' ' + py(p.f).toFixed(1)).join('') }));
+    st.pts.forEach((p, i) => {
+      kids.push(s('g', { class: 'pt' + (i === st.sel ? ' sel' : ''), 'data-i': i },
+        s('circle', { cx: px(p.x_m), cy: py(p.f), r: i === st.sel ? 10 : 8 }),
+        s('text', { x: px(p.x_m), y: py(p.f) + 3.5, text: st.pts.length > 1 ? i + 1 : '' })));
+    });
+    pad.replaceChildren(...kids);
+  }
+
+  const WORDS = {
+    full: ['ok', 'A full tone'],
+    raucous: ['bad', 'Raucous'],
+    surface: ['warn', 'Surface sound'],
+  };
+  function render() {
+    drawPad();
+    const o = own(), p = st.pts[st.sel], v = verdict(p);
+    const kv = (rows) => rows.flatMap(([k, val]) => [h('dt', { text: k }), h('dd', { text: val })]);
+    document.getElementById('point').replaceChildren(...kv([
+      ['Place', (p.x_m * 1000).toFixed(1) + ' mm from the bridge'],
+      ['Force', p.f.toFixed(2) + ' N  (× ' + (p.f / o.force).toFixed(2) + ' the note\'s own)'],
+      ['Bow speed', speedAt(p.f).toFixed(2) + ' m/s'],
+      ['Loudness', (levelDb(p) >= 0 ? '+' : '') + levelDb(p).toFixed(1) + ' dB against the note\'s own'],
+    ]));
+    const [cls, word] = WORDS[v.key];
+    const more = v.key === 'full'
+      ? 'Room: × ' + v.top.toFixed(1) + ' more force before it chokes, × ' + v.bottom.toFixed(1) + ' less before it thins.'
+        + (v.bottom < 1.3 ? ' On the edge of thinning: where sul ponticello gets its glass.' : v.top < 1.3 ? ' On the edge of a crunch.' : '')
+      : v.key === 'raucous' ? '× ' + v.by.toFixed(1) + ' over the most this place and speed carry. A real sound, and a legitimate one to ask for.'
+        : '× ' + v.by.toFixed(1) + ' under the least that holds the fundamental: glassy, the upper partials without the note under them.';
+    document.getElementById('verdict').replaceChildren(h('div', { class: 'note-box ' + cls }, h('span', { class: 'pill ' + cls, text: word }), ' ', more));
+
+    // the whole note: the path sampled through the note's time
+    const N = 60;
+    let dist = 0, out = 0, lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < N; i++) {
+      const q = at((i + 0.5) / N);
+      dist += (speedAt(q.f) * st.T) / N;
+      if (verdict(q).key !== 'full') out++;
+      lo = Math.min(lo, levelDb(q)); hi = Math.max(hi, levelDb(q));
+    }
+    const bows = dist / P.BOW_LENGTH_M;
+    document.getElementById('whole').replaceChildren(...kv([
+      ['Bow used', dist.toFixed(2) + ' m of ' + P.BOW_LENGTH_M + ' m'],
+      ['Outside the full tone', Math.round((out / N) * 100) + ' % of the note'],
+      ['Loudness moves', st.pts.length > 1 ? (hi - lo).toFixed(1) + ' dB through the note' : 'not at all'],
+    ]));
+    const bar = document.getElementById('bowbar');
+    bar.style.width = Math.min(100, bows * 100) + '%';
+    bar.style.background = bows > 1 ? 'var(--bad)' : bows > 0.85 ? 'var(--warn)' : 'var(--planned)';
+    document.getElementById('bownote').textContent = bows > 1
+      ? 'The hair runs out: the player turns the bow ' + Math.floor(bows) + (Math.floor(bows) === 1 ? ' time' : ' times') + ' inside the note. A slower bow nearer the bridge holds the same loudness.'
+      : 'One bow carries the note.';
+
+    const shares = st.pts.map((_, i) => (st.pts.length > 1 ? i / (st.pts.length - 1) : 0));
+    const placeX = st.pts.map((q) => D.placeToX(q.x_m, o.x_m));
+    const pressX = st.pts.map((q) => Math.log(q.f / o.force) / Math.log(D.PROV.PRESS_FORCE));
+    const clampAll = (a) => a.map((x) => D.clamp(x, -1, 1));
+    document.getElementById('shape1').innerHTML = 'bow_place_shape  <b>' + D.shapeString(shares.map((u, i) => [u, clampAll(placeX)[i]])) + '</b>';
+    document.getElementById('shape2').innerHTML = 'bow_press_shape  <b>' + D.shapeString(shares.map((u, i) => [u, clampAll(pressX)[i]])) + '</b>';
+    const past = placeX.concat(pressX).some((x) => Math.abs(x) > 1.001);
+    document.getElementById('shapenote').textContent =
+      (past ? 'A point is past what a shape reaches today (-1 to 1): it is held at the end. ' : '')
+      + (st.trade && st.speedX === 1 ? 'Both shapes are the player\'s inputs today, unheard.'
+        : 'The bow\'s speed apart from the weight is not a player input today: it would be a sixth shape.');
+  }
+  render();
+})();
+</script>
+</body>
+</html>

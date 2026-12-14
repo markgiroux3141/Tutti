@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A note's anatomy · Tutti dials</title>
+<link rel="stylesheet" href="dials.css">
+<style>
+  #graph { width: 100%; display: block; }
+  #graph .axis { stroke: var(--line2); stroke-width: 1; }
+  #graph .speed { fill: none; stroke: var(--speed); stroke-width: 2.2; }
+  #graph .force { fill: none; stroke: var(--force); stroke-width: 2.2; }
+  #graph .own { stroke-dasharray: 3 4; stroke-width: 1; opacity: .55; }
+  #graph .onstring { fill: rgba(111, 147, 196, .13); }
+  #graph .sound { fill: var(--note); }
+  #graph .ring { fill: url(#ringfade); }
+  #graph text { fill: var(--mute); font-size: 11px; }
+  .presets { margin-top: 10px; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>A note's anatomy</h1>
+    <p>Every bowed note has a start, a middle, an end and a join to the note before. Set those and the
+    card tells you what a score would call it. The ticks on each dial are where the names sit: the
+    numbers the player was fitted on. Between the ticks there is no name, and no listening yet.</p>
+  </header>
+
+  <section class="panel">
+    <h2>The phrase <span class="hint" style="text-transform:none;letter-spacing:0">· click a note</span></h2>
+    <div class="scrollx"><div id="strip"></div></div>
+    <div class="row" style="margin-top:6px">
+      <span class="hint">The selected note's dynamic</span><span id="dyn"></span>
+      <span class="spacer"></span>
+      <button class="btn" id="reset" type="button">Reset the phrase</button>
+    </div>
+  </section>
+
+  <div class="cols">
+    <div class="stack">
+      <div class="grid2">
+        <section class="panel" id="c-start">
+          <h2><span class="num">1</span>The start</h2>
+          <p class="sub">How the bow meets the string.</p>
+        </section>
+        <section class="panel" id="c-middle">
+          <h2><span class="num">2</span>The middle</h2>
+          <p class="sub">The tone while the note lasts. <a href="2_tone_pad.html">Open the tone pad</a></p>
+        </section>
+        <section class="panel" id="c-end">
+          <h2><span class="num">3</span>The end</h2>
+          <p class="sub">How much of the note sounds, and how it stops.</p>
+        </section>
+        <section class="panel" id="c-join">
+          <h2><span class="num">4</span>The join</h2>
+          <p class="sub">How this note follows the one before.</p>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>The names, as presets</h2>
+        <p class="sub">A name only moves the dials. Nothing else is stored.</p>
+        <div class="chips" id="presets"></div>
+        <div class="chips presets" id="contacts"></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel">
+        <h2>What a score would call it</h2>
+        <div class="called" id="called"></div>
+      </section>
+      <section class="panel">
+        <h2>The bow through the note</h2>
+        <p class="sub">Drawn from the dials with the player's own times. The dashed lines are the dynamic's own bow.</p>
+        <svg id="graph" viewBox="0 0 560 250" role="img" aria-label="The bow's speed and force through the note"></svg>
+        <div class="legend">
+          <span><i style="background:var(--speed)"></i>the bow's speed</span>
+          <span><i style="background:var(--force)"></i>its force on the string</span>
+          <span><i style="background:rgba(111,147,196,.4);height:9px"></i>the bow on the string</span>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>What each dial is in the player today</h2>
+        <table class="io" id="io"></table>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="dials_core.js"></script>
+<script src="dials_ui.js"></script>
+<script>
+(function () {
+  'use strict';
+  const D = Dials, { h, s } = UI;
+  UI.frame('1_note_anatomy.html');
+  const TEMPO = 80;
+  let notes = UI.load();
+  let sel = 0;
+  const cur = () => notes[sel];
+  const P = D.P;
+
+  function change(patch) {
+    Object.assign(cur().g, patch);
+    UI.save(notes);
+    render();
+  }
+
+  /* the four cards' controls */
+  const from = UI.seg([['string', 'From the string'], ['air', 'From the air']], 'string', (v) => change({ from: v, end: v === 'air' ? 'lift' : cur().g.end }));
+  const accel = UI.dial({
+    label: 'How fast the bow gets going', lo: 0.5, hi: 5, log: true, value: 1,
+    fmt: (v) => '× ' + v.toFixed(2) + ' · ' + (D.attackAccel(cur().vel) * v).toFixed(1) + ' m/s²',
+    ends: ['eased in', 'at once'], ticks: [{ v: 1, label: 'own' }], oninput: (v) => change({ accel_x: v }),
+  });
+  const bite = UI.dial({
+    label: 'Bite: extra weight at the start', lo: 1, hi: 3, value: 1, fmt: (v) => '× ' + v.toFixed(2),
+    ends: ['none', 'hammered'],
+    ticks: [{ v: 1, label: 'plain' }, { v: P.ACCENT_BITE, label: 'accent' }, { v: P.MARTELE_BITE, label: 'martelé' }],
+    oninput: (v) => change({ bite: v }),
+  });
+  const airNote = h('p', { class: 'hint', text: '' });
+  document.getElementById('c-start').append(from.el, accel.el, bite.el, airNote);
+
+  const place = UI.dial({
+    label: 'Where the bow sits', lo: -1, hi: 1, value: 0,
+    fmt: (v) => (D.xToPlace(v, D.dynamics(cur().vel).x_m) * 1000).toFixed(0) + ' mm from the bridge',
+    ends: ['glassy', 'velvet'],
+    ticks: [{ v: -1, label: 'sul pont.' }, { v: 0, label: 'own' }, { v: 1, label: 'sul tasto' }],
+    oninput: (v) => change({ place: v }),
+  });
+  const weight = UI.dial({
+    label: 'Weight against speed', lo: -1, hi: 1, value: 0,
+    fmt: (v) => { const b = D.bowOf(Object.assign({}, cur().g, { weight: v }), cur().vel); return b.force.toFixed(2) + ' N at ' + b.speed.toFixed(2) + ' m/s'; },
+    ends: ['airy', 'dense'],
+    ticks: [{ v: -1, label: 'flautando' }, { v: 0, label: 'own' }, { v: 1, label: 'pressed' }],
+    oninput: (v) => change({ weight: v }),
+  });
+  document.getElementById('c-middle').append(place.el, weight.el);
+
+  const share = UI.dial({
+    label: 'How much of the note sounds', lo: 0.2, hi: 1, value: 1,
+    fmt: (v) => Math.round(v * 100) + ' %',
+    ends: ['clipped', 'full'],
+    ticks: [{ v: P.STACCATO_SHARE, label: 'staccato' }, { v: P.MARTELE_SHARE, label: 'martelé' }, { v: 1, label: 'full' }],
+    oninput: (v) => change({ share: v }),
+  });
+  const endKind = UI.seg([['stop', 'Stops on the string'], ['lift', 'Lifts and rings']], 'stop', (v) => change({ end: v }));
+  const stop = UI.dial({
+    label: 'How abruptly the bow stops', lo: 0.02, hi: 0.15, log: true, value: P.STOP_S,
+    fmt: (v) => Math.round(v * 1000) + ' ms', ends: ['dead', 'eased'],
+    ticks: [{ v: P.MARTELE_STOP_S, label: 'martelé' }, { v: P.STOP_S, label: 'own' }, { v: P.STACCATO_STOP_S, label: 'staccato' }],
+    oninput: (v) => change({ stop_s: v }),
+  });
+  document.getElementById('c-end').append(share.el, h('div', { style: 'margin:10px 0 2px' }, endKind.el), stop.el);
+
+  const join = UI.seg([['new', 'A new bow'], ['same', 'The same bow']], 'new', (v) => change({ join: v }));
+  const joinNote = h('p', { class: 'hint', style: 'margin-top:10px' });
+  document.getElementById('c-join').append(join.el, joinNote);
+
+  const dyn = UI.seg(Object.keys(D.PROV.DYNAMICS).map((k) => [k, k]), 'mf', (k) => { cur().vel = D.PROV.DYNAMICS[k]; UI.save(notes); render(); });
+  document.getElementById('dyn').append(dyn.el);
+  document.getElementById('reset').addEventListener('click', () => { notes = UI.reset(); sel = 0; render(); });
+
+  /* what goes to the player */
+  const IO = [
+    ['from', 'From the string / the air', 'the <code>spiccato</code> / <code>ricochet</code> marks', 'a switch'],
+    ['accel_x', 'How fast the bow gets going', '<code>attack_x</code> (the take\'s <code>gestures</code>)', 'per note'],
+    ['bite', 'Bite', '<code>ACCENT_BITE</code>, <code>MARTELE_BITE</code>', 'one value an instrument'],
+    ['place', 'Where the bow sits', '<code>bow_place_shape</code>', 'per note, unheard'],
+    ['weight', 'Weight against speed', '<code>bow_press_shape</code>', 'per note, unheard'],
+    ['share', 'How much sounds', '<code>STACCATO_SHARE</code>, <code>MARTELE_SHARE</code>', 'one value an instrument'],
+    ['stop_s', 'How abruptly it stops', '<code>STACCATO_STOP_S</code>, <code>MARTELE_STOP_S</code>', 'one value an instrument'],
+    ['end', 'Stops / lifts', 'the release (<code>RELEASE_S</code>, off on the violin)', 'not an input'],
+    ['join', 'New bow / same bow', 'the slurs (<code>strokes</code>), <code>divide</code>', 'per note'],
+  ];
+  function ioTable() {
+    const g = cur().g, base = D.gesture();
+    const t = document.getElementById('io');
+    t.replaceChildren(
+      h('tr', {}, h('th', { text: 'Dial' }), h('th', { text: 'In the player' }), h('th', { text: 'Today' })),
+      ...IO.map(([k, label, where, today]) => {
+        const moved = g[k] !== base[k] && !(k === 'join');
+        const cls = today.startsWith('per note') ? (today.includes('unheard') ? 'warn' : 'ok') : today === 'a switch' ? 'ok' : 'dim';
+        return h('tr', { class: moved ? 'sel' : '' }, h('td', { text: label }), h('td', { html: where }), h('td', {}, h('span', { class: 'pill ' + cls, text: today })));
+      }),
+    );
+  }
+
+  /* the graph */
+  function graph() {
+    const n = cur(), g = n.g;
+    const T = (n.beats * 60) / TEMPO;
+    const e = D.envelope(g, T, n.vel, { first: sel === 0 });
+    const svg = document.getElementById('graph');
+    const X0 = 44, X1 = 548, Y0 = 16, Y1 = 180;
+    const span = e.t[e.t.length - 1];
+    const x = (t) => X0 + (t / span) * (X1 - X0);
+    const own = D.dynamics(n.vel);
+    const vmax = Math.max(own.speed * 1.6, ...e.speed) * 1.08;
+    const fmax = Math.max(own.force * 3.2, ...e.force) * 1.08;
+    const yv = (v) => Y1 - (v / vmax) * (Y1 - Y0);
+    const yf = (f) => Y1 - (f / fmax) * (Y1 - Y0);
+    const path = (ys, fy) => ys.map((v, i) => (i ? 'L' : 'M') + x(e.t[i]).toFixed(1) + ' ' + fy(v).toFixed(1)).join('');
+    const kids = [
+      s('defs', {}, s('linearGradient', { id: 'ringfade', x1: 0, x2: 1, y1: 0, y2: 0 },
+        s('stop', { offset: 0, 'stop-color': '#6f93c4', 'stop-opacity': 0.75 }), s('stop', { offset: 1, 'stop-color': '#6f93c4', 'stop-opacity': 0 }))),
+    ];
+    // the bow on the string: runs of `on`
+    let a = null;
+    e.on.forEach((on, i) => {
+      if (on && a === null) a = i;
+      if ((!on || i === e.on.length - 1) && a !== null) {
+        kids.push(s('rect', { class: 'onstring', x: x(e.t[a]), y: Y0, width: Math.max(2, x(e.t[i]) - x(e.t[a])), height: Y1 - Y0, rx: 4 }));
+        a = null;
+      }
+    });
+    kids.push(s('line', { class: 'axis', x1: X0, x2: X1, y1: Y1, y2: Y1 }));
+    kids.push(s('line', { class: 'axis', x1: x(T), x2: x(T), y1: Y0, y2: Y1 + 34, 'stroke-dasharray': '2 4' }));
+    kids.push(s('text', { x: x(T) + 5, y: Y0 + 10, text: 'the next note' }));
+    kids.push(s('line', { class: 'speed own', x1: X0, x2: x(T), y1: yv(own.speed), y2: yv(own.speed) }));
+    kids.push(s('line', { class: 'force own', x1: X0, x2: x(T), y1: yf(own.force), y2: yf(own.force) }));
+    kids.push(s('path', { class: 'force', d: path(e.force, yf) }));
+    kids.push(s('path', { class: 'speed', d: path(e.speed, yv) }));
+    // what sounds
+    kids.push(s('text', { x: 4, y: Y1 + 24, text: 'sounds' }));
+    kids.push(s('rect', { class: 'sound', x: X0, y: Y1 + 14, width: Math.max(3, x(e.sounds_s) - X0), height: 12, rx: 4 }));
+    if (e.rings) kids.push(s('rect', { class: 'ring', x: x(e.sounds_s) - 3, y: Y1 + 14, width: x(Math.min(span, e.sounds_s + 0.5)) - x(e.sounds_s), height: 12, rx: 4 }));
+    kids.push(s('text', { x: X0, y: Y1 + 50, text: '0' }));
+    kids.push(s('text', { x: x(T) - 8, y: Y1 + 50, 'text-anchor': 'end', text: T.toFixed(2) + ' s (' + D.noteName(n.midi) + ' at ' + TEMPO + ' bpm)' }));
+    kids.push(s('text', { x: 4, y: Y0 + 10, text: 'more' }));
+    svg.replaceChildren(...kids);
+  }
+
+  function called() {
+    const n = cur();
+    const st = D.strokeName(n.g, n.vel), co = D.contactName(n.g);
+    const fitted = st.fitted && co.fitted;
+    const box = document.getElementById('called');
+    box.replaceChildren(
+      h('div', { class: 'name', html: st.name + (co.key === 'ord' ? '' : ' <small>· ' + co.name + '</small>') }),
+      h('div', { class: 'row' },
+        h('span', { class: 'pill ' + (fitted ? 'ok' : 'warn'), text: fitted ? 'the player\'s fitted stroke' : 'between the names' }),
+        h('span', { class: 'hint', text: fitted ? 'Fitted against the Philharmonia violinist.' : 'No recording was fitted here: design until it is heard.' })),
+      h('div', { class: 'why', text: st.why.charAt(0).toUpperCase() + st.why.slice(1) + '.' }),
+    );
+  }
+
+  function render() {
+    const n = cur(), g = n.g;
+    const st = UI.strip({ notes, tempo: TEMPO, sel, onselect: (i) => { sel = i; render(); }, labels: notes.map(UI.label) });
+    document.getElementById('strip').replaceChildren(st.svg);
+    dyn.set(UI.dynOf(n.vel));
+    const air = g.from === 'air', full = g.share >= 0.95;
+    from.set(g.from); accel.set(g.accel_x); bite.set(g.bite);
+    accel.enable(!air); bite.enable(!air);
+    airNote.textContent = air
+      ? 'Dropped: the bow touches for ' + Math.round(D.bounceContactS((n.beats * 60) / TEMPO) * 1000) + ' ms and peaks at ' + P.SPICC_PEAK + ' × the dynamic\'s force. Its own mechanism in the player, not a setting of the dials beside it.'
+      : '';
+    place.set(g.place); weight.set(g.weight);
+    share.set(g.share); stop.set(g.stop_s); endKind.set(g.end);
+    share.enable(!air); stop.enable(!air && !full && g.end === 'stop'); endKind.enable(!air && !full);
+    join.set(g.join); join.enable(sel > 0);
+    joinNote.textContent = sel === 0 ? 'The first note has nothing before it.'
+      : air ? (g.join === 'same' ? 'Thrown once, the bow bounces on: ricochet.' : 'Dropped again for this note: spiccato.')
+        : g.join === 'same' ? (full ? 'Under one slur with the note before.' : 'Pulsed inside one bow: the bow slows between the notes, it does not stop.')
+          : 'The bow turns before this note.';
+    const pre = document.getElementById('presets');
+    pre.replaceChildren(...D.strokePresets(n.vel).map((p) => h('button', {
+      class: 'chip' + (st0().key === p.key && st0().fitted ? ' on' : ''), type: 'button', text: p.name,
+      onclick: () => change(Object.assign({}, p.set, sel === 0 ? { join: 'new' } : {})),
+    })));
+    const con = document.getElementById('contacts');
+    const c0 = D.contactName(g);
+    con.replaceChildren(...D.CONTACT_PRESETS.map((p) => h('button', {
+      class: 'chip' + (c0.key === p.key && c0.fitted ? ' on' : ''), type: 'button', text: p.name, onclick: () => change(p.set),
+    })));
+    called(); graph(); ioTable();
+  }
+  function st0() { return D.strokeName(cur().g, cur().vel); }
+  render();
+})();
+</script>
+</body>
+</html>

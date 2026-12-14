@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent on a phrase · Tutti dials</title>
+<link rel="stylesheet" href="dials.css">
+<style>
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: baseline; }
+  table.map { border-collapse: separate; border-spacing: 3px; font-size: 12px; width: 100%; }
+  table.map th { color: var(--dim); font-weight: 500; font-size: 11px; padding: 2px 4px; text-align: center; }
+  table.map th.rowh { text-align: left; white-space: nowrap; }
+  table.map td { border-radius: 6px; padding: 6px 4px; text-align: center; color: #101216; font-weight: 600; font-size: 11px; transition: background .2s; }
+  table.map td.now { outline: 2px solid #fff; outline-offset: -2px; }
+  .tablewrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>Intent on a phrase</h1>
+    <p>Say what the passage should feel like, in plain words. The player picks the stroke for each
+    note from how long the note is at this tempo, as a real player does, and says why. Move the
+    tempo: the same intent becomes different strokes. Pin any note to overrule it.</p>
+  </header>
+
+  <section class="panel">
+    <div class="row">
+      <h2 style="margin:0;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--mute)">The passage</h2>
+      <div class="chips" id="selects"></div>
+      <span class="spacer"></span>
+      <span class="hint">Tempo</span>
+      <input type="range" id="tempo" min="40" max="200" value="80" style="accent-color:var(--accent)" aria-label="Tempo">
+      <span class="mono" id="tempoval" style="min-width:64px">80 bpm</span>
+    </div>
+    <div class="scrollx" style="margin-top:8px"><div id="strip"></div></div>
+    <div class="hint">Click a note to put it in or out of the passage. Notes outside it keep what they had.
+      <a href="3_bow_lane.html">See the result in the bow lane</a></div>
+  </section>
+
+  <div class="cols">
+    <div class="stack">
+      <section class="panel">
+        <h2>The character</h2>
+        <div class="chips" id="chars" style="margin-top:8px"></div>
+        <div id="dials"></div>
+      </section>
+      <section class="panel">
+        <h2>The same intent at other speeds</h2>
+        <p class="sub">What the player would pick for a quarter, an eighth and a sixteenth, by tempo. The outlined column is now.</p>
+        <div class="tablewrap"><table class="map" id="map"></table></div>
+        <div class="legend" id="maplegend" style="margin-top:8px"></div>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>What the player plays, and why</h2>
+      <div class="tablewrap"><table class="io" id="rows"></table></div>
+      <p class="hint" style="margin:10px 0 0">The thresholds here are the mockup's (provisional: model knowledge): a bow bounces on
+      notes up to 0.5 s and up to 11 a second (Askenfelt &amp; Guettler 1998's spiccato), a martelé needs 0.2 s, a stop needs its
+      own time plus 20 ms. The stops' times and shares are the violin player's. In the real tool these are measured from the
+      player's own renders.</p>
+    </section>
+  </div>
+</main>
+
+<script src="dials_core.js"></script>
+<script src="dials_ui.js"></script>
+<script>
+(function () {
+  'use strict';
+  const D = Dials, { h } = UI;
+  UI.frame('4_phrase_intent.html');
+  const written = D.phrase().map((n) => n.g.join === 'same'); // the score's slurs
+  let notes = UI.load();
+  let tempo = 80;
+  let chosen = new Set(notes.map((_, i) => i));
+  const pins = new Map(); // note -> a preset's key
+  const intent = { length: 1, bite: 0, off: 0, weight: 0, place: 0 };
+  let live = false; // nothing is rewritten until a character is asked for
+
+  const COLOURS = { detache: '#9bb9e2', legato: '#6f93c4', accent: '#e0b84f', staccato: '#62c990', martele: '#e5675c', portato: '#58c4c0', spiccato: '#b48ae0', ricochet: '#e07a9a', lifted: '#8f9ecf', separated: '#8d97a5' };
+  const NAMES = { detache: 'détaché', legato: 'legato', accent: 'accent', staccato: 'staccato', martele: 'martelé', portato: 'portato', spiccato: 'spiccato', ricochet: 'ricochet', lifted: 'lifted', separated: 'gap' };
+
+  const mk = (key, label, lo, hi, ends, ticks) => UI.dial({
+    label, lo, hi, value: intent[key], ends, ticks, fmt: (v) => (lo < 0 ? (v > 0 ? '+' : '') + v.toFixed(2) : Math.round(v * 100) + ' %'),
+    oninput: (v) => { intent[key] = v; live = true; render(); },
+  });
+  const dials = {
+    length: mk('length', 'Length', 0, 1, ['short', 'long']),
+    bite: mk('bite', 'Attack', 0, 1, ['soft', 'hard']),
+    off: mk('off', 'The bow', 0, 1, ['on the string', 'off the string']),
+    weight: mk('weight', 'Tone', -1, 1, ['airy', 'dense'], [{ v: 0, label: 'plain' }]),
+    place: mk('place', 'Colour', -1, 1, ['glassy', 'velvet'], [{ v: 0, label: 'plain' }]),
+  };
+  document.getElementById('dials').append(...Object.values(dials).map((d) => d.el));
+
+  const CHARS = [
+    ['Sung', { length: 1, bite: 0, off: 0, weight: 0, place: 0 }],
+    ['Crisp and light', { length: 0.2, bite: 0.2, off: 0.9, weight: -0.2, place: 0 }],
+    ['Short and dry', { length: 0.3, bite: 0.1, off: 0, weight: 0, place: 0 }],
+    ['Hammered', { length: 0.4, bite: 0.9, off: 0, weight: 0.4, place: 0 }],
+    ['Broad, accented', { length: 1, bite: 0.55, off: 0, weight: 0.2, place: 0 }],
+    ['Whispered', { length: 1, bite: 0, off: 0, weight: -1, place: 1 }],
+    ['Glassy', { length: 1, bite: 0, off: 0, weight: 0, place: -1 }],
+  ];
+  const charBtns = CHARS.map(([label, v]) => h('button', {
+    class: 'chip', type: 'button', text: label,
+    onclick: () => { Object.assign(intent, v); for (const k in dials) dials[k].set(intent[k]); live = true; render(); },
+  }));
+  document.getElementById('chars').append(...charBtns);
+
+  const SELECTS = [
+    ['The whole phrase', () => notes.map((_, i) => i)],
+    ['Bar 1', () => [0, 1, 2, 3, 4, 5]],
+    ['Bar 2', () => notes.map((_, i) => i).filter((i) => i > 5)],
+    ['The sixteenths', () => notes.map((n, i) => (n.beats <= 0.25 ? i : -1)).filter((i) => i >= 0)],
+  ];
+  document.getElementById('selects').append(...SELECTS.map(([label, fn]) => h('button', { class: 'chip', type: 'button', text: label, onclick: () => { chosen = new Set(fn()); render(); } })));
+  document.getElementById('tempo').addEventListener('input', (e) => { tempo = Number(e.target.value); document.getElementById('tempoval').textContent = tempo + ' bpm'; render(); });
+
+  function pinned(i) {
+    const p = D.strokePresets(notes[i].vel).find((q) => q.key === pins.get(i));
+    return D.gesture(Object.assign({}, p.set, { place: intent.place, weight: intent.weight }, i === 0 ? { join: 'new' } : {}));
+  }
+
+  function render() {
+    const why = [];
+    notes.forEach((n, i) => {
+      if (!chosen.has(i)) { why[i] = null; return; }
+      if (!live) { why[i] = 'as it stands: pick a character or move a dial'; return; }
+      const T = (n.beats * 60) / tempo;
+      if (pins.has(i)) { n.g = pinned(i); why[i] = 'your pin'; return; }
+      const r = D.pickStroke(intent, T, n.vel, written[i] && i > 0);
+      n.g = r.g; why[i] = r.why;
+    });
+    UI.save(notes);
+    charBtns.forEach((b, k) => b.classList.toggle('on', live && Object.keys(intent).every((key) => Math.abs(intent[key] - CHARS[k][1][key]) < 1e-9)));
+
+    const st = UI.strip({ notes, tempo, sel: chosen, labels: notes.map(UI.label), onselect: (i) => { if (chosen.has(i)) chosen.delete(i); else chosen.add(i); render(); } });
+    document.getElementById('strip').replaceChildren(st.svg);
+
+    // the rows
+    const rows = document.getElementById('rows');
+    rows.replaceChildren(
+      h('tr', {}, h('th', { text: 'Note' }), h('th', { text: 'Lasts' }), h('th', { text: 'Plays' }), h('th', { text: 'Why' }), h('th', { text: 'Pin' })),
+      ...notes.map((n, i) => {
+        const T = (n.beats * 60) / tempo;
+        const nm = D.strokeName(n.g, n.vel);
+        const pick = h('select', { class: 'pick', 'aria-label': 'Pin note ' + (i + 1) },
+          h('option', { value: '', text: 'the player' }),
+          D.strokePresets(n.vel).map((p) => h('option', { value: p.key, text: p.name, selected: pins.get(i) === p.key })));
+        pick.addEventListener('change', () => { if (pick.value) pins.set(i, pick.value); else pins.delete(i); chosen.add(i); live = true; render(); });
+        return h('tr', { class: chosen.has(i) ? '' : 'out', style: chosen.has(i) ? '' : 'opacity:.45' },
+          h('td', { class: 'mono', text: D.noteName(n.midi) }),
+          h('td', { class: 'mono', text: Math.round(T * 1000) + ' ms' }),
+          h('td', {}, h('span', { class: 'sw', style: 'background:' + COLOURS[nm.key] }), nm.name, pins.has(i) ? h('span', { class: 'pill warn', style: 'margin-left:6px', text: 'you' }) : null),
+          h('td', { class: 'hint', text: why[i] === null ? 'outside the passage' : why[i] }),
+          h('td', {}, pick));
+      }),
+    );
+
+    // the same intent by tempo
+    const tempos = [40, 60, 80, 100, 120, 140, 160, 180, 200];
+    const values = [['quarter', 1], ['eighth', 0.5], ['sixteenth', 0.25]];
+    const near = tempos.reduce((a, b) => (Math.abs(b - tempo) < Math.abs(a - tempo) ? b : a));
+    const seen = new Set();
+    const map = document.getElementById('map');
+    map.replaceChildren(
+      h('tr', {}, h('th', {}), tempos.map((t) => h('th', { text: t }))),
+      ...values.map(([label, beats]) => h('tr', {}, h('th', { class: 'rowh', text: label }),
+        tempos.map((t) => {
+          const r = D.pickStroke(intent, (beats * 60) / t, D.PROV.DYNAMICS.mf, false);
+          const nm = D.strokeName(r.g, D.PROV.DYNAMICS.mf);
+          seen.add(nm.key);
+          return h('td', { class: t === near ? 'now' : '', style: 'background:' + COLOURS[nm.key], title: nm.name + ': ' + r.why, text: NAMES[nm.key] });
+        }))),
+    );
+    document.getElementById('maplegend').replaceChildren(...[...seen].map((k) => h('span', {}, h('span', { class: 'sw', style: 'background:' + COLOURS[k] }), NAMES[k])));
+  }
+  render();
+})();
+</script>
+</body>
+</html>

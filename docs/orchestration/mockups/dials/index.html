@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dials and levers · Tutti mockups</title>
+<link rel="stylesheet" href="dials.css">
+<style>
+  .cards { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; } }
+  a.card { display: block; color: var(--text); transition: border-color .15s, transform .15s; }
+  a.card:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--text); }
+  a.card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--accent); }
+  a.card p { margin: 0 0 8px; color: var(--mute); }
+  a.card .q { color: var(--text); font-style: italic; }
+  table.io td:first-child { white-space: nowrap; font-weight: 500; }
+  ul.plain { margin: 6px 0 0; padding-left: 18px; color: var(--mute); }
+  ul.plain li { margin: 5px 0; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>Dials and levers: composing for strings without the list of articulations</h1>
+    <p>A brainstorm with four live mockups (2026-12-14). Today the composer picks names: détaché, martelé,
+    sul tasto. In the player each name is only a handful of numbers on one bow gesture. These pages turn
+    that around: the composer sets the gesture, and the name is read back for the printed score.</p>
+  </header>
+
+  <div class="cards">
+    <a class="panel card" href="1_note_anatomy.html">
+      <h3>1 · A note's anatomy</h3>
+      <p>Four small controls a note: its start, its middle, its end, its join to the note before. The names are
+      ticks on the dials and presets beside them. A graph shows the bow's speed and force through the note.</p>
+      <p class="q">"A harder start, a shorter note" instead of "martelé".</p>
+    </a>
+    <a class="panel card" href="2_tone_pad.html">
+      <h3>2 · The tone pad</h3>
+      <p>The bow's place against its weight on one pad, with the edges of a full tone drawn in. Sul ponticello,
+      sul tasto and flautando are places on it. Points clicked on the pad become a path through the note.</p>
+      <p class="q">"Start airy over the fingerboard, sink into the string."</p>
+    </a>
+    <a class="panel card" href="3_bow_lane.html">
+      <h3>3 · The bow lane</h3>
+      <p>The bow's journey from frog to tip under the notes. Slurs, stops, lifts and bounces are one drawing.
+      Click between two notes to join them in one bow. The lane shows when the hair runs out.</p>
+      <p class="q">"Take these four in one bow, and lift after the last."</p>
+    </a>
+    <a class="panel card" href="4_phrase_intent.html">
+      <h3>4 · Intent on a phrase</h3>
+      <p>A character for a passage in plain words. The player picks each note's stroke from its length at the
+      tempo and says why. The same intent becomes other strokes at other speeds. Any note can be pinned.</p>
+      <p class="q">"Crisp and light" instead of "spiccato".</p>
+    </a>
+  </div>
+
+  <section class="panel">
+    <h2>What the names are in the player today</h2>
+    <p class="sub">From <code>crates/tutti-strings/src/player/perform/bow.rs</code> and the violin's frozen
+    <code>config/strings/violin/player.json</code>.</p>
+    <div style="overflow-x:auto">
+    <table class="io">
+      <tr><th>Name</th><th>What it changes on the bow gesture</th><th>The violin's numbers</th></tr>
+      <tr><td>accent</td><td>extra force at the start (the bite)</td><td class="mono">× 1.6</td></tr>
+      <tr><td>staccato</td><td>the share of the note that sounds; how long the bow takes to stop</td><td class="mono">0.4 of the note · 100 ms</td></tr>
+      <tr><td>martelé</td><td>a harder start, a bigger bite, its own share and a dead stop</td><td class="mono">6 m/s² · × 2.5 · 0.5 · 25 ms</td></tr>
+      <tr><td>portato</td><td>staccato inside one bow: the bow slows, it does not stop</td><td class="mono">to 0.8 of its speed</td></tr>
+      <tr><td>sul ponticello</td><td>the bow's place, with more force</td><td class="mono">8 mm from the bridge · × 2</td></tr>
+      <tr><td>sul tasto</td><td>the bow's place</td><td class="mono">62 mm</td></tr>
+      <tr><td>flautando</td><td>sul tasto's place, less force, more speed</td><td class="mono">62 mm · × 0.5 · × 1.5</td></tr>
+      <tr><td>legato / détaché</td><td>whether the bow turns at the note</td><td class="mono">the slurs</td></tr>
+      <tr><td>spiccato / ricochet</td><td>the bow leaves the string: a mechanism of its own, not a setting of the others</td><td class="mono">peak × 2 the dynamic's force</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>What the four share</h2>
+      <ul class="plain">
+        <li><b style="color:var(--text)">One model.</b> The pages edit the same phrase (kept in the browser): a stroke set on page 1 shows on the lane.</li>
+        <li><b style="color:var(--text)">Dials in, names out.</b> A gesture on the player's fitted numbers is named and marked fitted. Between them it is marked "between the names".</li>
+        <li><b style="color:var(--text)">The player's numbers.</b> Speeds, forces, places, shares and stop times are the violin player's. What is the mockup's own is said on each page.</li>
+        <li><b style="color:var(--text)">Nothing plays.</b> These are drawings of an interface. What a point between the names sounds like is for the ear.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>What it would take</h2>
+      <ul class="plain">
+        <li>The bite, the share and the stop time are one value an instrument today. Per note they follow the pattern of <code>attack_x</code>: a rule, a drift, a per-note override, in the Python and Rust players.</li>
+        <li>The place and the weight inside a note exist (<code>bow_place_shape</code>, <code>bow_press_shape</code>), unheard.</li>
+        <li>Off the string stays a switch with its own settings: it is another mechanism.</li>
+        <li>The pad's edges and the lane's plan must come from the engine and the bowing planner, not from a page's arithmetic.</li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="hint">Earlier rounds: <a href="../violin/index.html">the violin composer</a> (2026-12-08), <a href="../index.html">the orchestration suite</a> (2026-12-01).</p>
+</main>
+<script src="dials_core.js"></script>
+<script src="dials_ui.js"></script>
+<script>UI.frame('index.html');</script>
+</body>
+</html>
