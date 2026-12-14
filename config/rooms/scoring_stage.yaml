@@ -1,0 +1,16 @@
+# A room preset (tutti/rooms/presets.py): the room the orchestra records in.
+title: Scoring stage
+description: >-
+  A large orchestral recording room, Abbey Road Studio One's box: 28.2 x 16.1 m under a
+  12.2 m ceiling (5,539 m^3), a wood floor, a plaster ceiling, walls whose absorption puts
+  the reverberation time on the room's published ~2.2 s at mid frequencies, rising slightly
+  in the bass. x runs along the room's length, y across it.
+room:
+  dims_m: [28.2, 16.1, 12.2]
+  materials: {walls: scoring_stage_wall, floor: wood_floor, ceiling: plaster}
+  source: >-
+    dims and reverberation time: "Acoustics of Recording Studios", Acoustics Today, April
+    2013 (web: https://acousticstoday.org/issues/2013AT/Apr2013/files/basic-html/page12.html,
+    page13.html; its volume 6,172 m^3: the real room is not a plain box). walls: design:
+    fitted (scripts/rooms/scoring_stage_fit.py). floor, ceiling: provisional: model knowledge
+    (a wood floor, plaster; the room's surfaces are not published per band).

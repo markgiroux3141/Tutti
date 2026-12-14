@@ -110,6 +110,42 @@ the part books, `tchai_op35.ly` the score's entry)
   score Mutopia used, Jurgenson's first edition, the Complete Collected Works urtext, and Kotek's
   manuscript copy of the solo part).
 
+## Tchaikovsky: Serenade for Strings in C major, Op. 48 (the first piece in a room)
+
+`tchaikovsky/serenade_strings/opening.ly`: movement I (Pezzo in forma di sonatina), the
+introduction's first 15 bars (Andante non troppo), the five string parts.
+
+- No machine-readable source was found (searched 2026-12-14: Mutopia, OpenScore, archive.org's
+  IMSLP mirror), so it is **transcribed** from a PDF (2026-12-14) with the tools in
+  `scripts/scores/` (docs/orchestration/SCORE_DIGITIZING.md).
+- Source: IMSLP #957332, a full score typeset by Brandon Amaro, 2024 (70 pp; IMSLP lists it as
+  dedicated to the public domain), web:
+  https://imslp.org/wiki/Serenade_for_String_Orchestra,_Op.48_(Tchaikovsky,_Pyotr). The PDF
+  (saved by the user) is in the ignored `cache/scores/sources/tchaikovsky_op48/amaro/`; bars
+  1-15 are its page 4. Not proofread against Jurgenson's first edition (IMSLP #380582) or the
+  Complete Collected Works (vol. 20, #788122): a modern typeset by one person.
+- Read from zoomed crops; every filled head's staff step counted by `noteheads.py` (both
+  systems, all five staves) and each bar's harmony checked part against part; `ly_check.py`: 5
+  parts, 15 bars, 0 problems. Not checked by ear yet.
+- Written as printed: divisi as chords, the double bass at written pitch (`\transposition c`).
+  Three readings are listed at the top of the file (the cellos' and basses' 2/4 bars under
+  6/8 written as duplets, bar 6's ff, bar 8's accents). The metronome mark (eighth = 126) is
+  the typeset's.
+- Played with one player a part (`scripts/rooms/serenade.py`): every divisi in these bars is a
+  double stop one player can reach; the last bar's chords are three and four strings.
+- `tchaikovsky/serenade_strings/opening.edits.ly`: how it is played, the session's sidecar of
+  edits, read with the score. **Generated** by `scripts/rooms/serenade_edits.py` (never
+  hand-edited) from the user's ear (2026-12-14): the violins' and the viola's notes swell in
+  (a dotted quarter or longer from 4/7 of its level over 0.24 s, a quicker note quicker),
+  their accents off but the piece's first; in all five parts the level breathes over each
+  phrase and inside a held note (design). The printed dynamics are otherwise untouched (a
+  softer return was played once and taken back by the user). Delete the sidecar to hear the
+  score as printed.
+- What follows bar 15, read from the same typeset (page 5) and not transcribed yet: bar 16 a
+  2/4 bar, violin I's sixteenth run alone, mf with a crescendo; bars 17-21 the theme a third
+  time, ff, slurred, without the basses (the cellos in tenor clef); f at bar 22; mf at bar
+  28; dim. to p at bars 31-32; pp with a fermata at bars 35-36; Allegro moderato at bar 37.
+
 Every file was opened and counted after download (parts, bars, notes, slurs, articulations,
 dynamics). These are crowd transcriptions: much cleaner than OCR, but spot-check a passage
 against a PDF of the edition before treating it as ground truth.

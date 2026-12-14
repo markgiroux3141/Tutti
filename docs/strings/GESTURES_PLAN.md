@@ -141,6 +141,34 @@ The fields (G1):
   pad's phrase at 8 / 100 / 250 / 500 ms: 100 ms at most** ("things start to fall apart after
   that"), held by the player (`player.FINGER_CLOSE_MAX_S`, Python and Rust) as
   `ATTACK_X_RANGE` holds the attack's.
+- **A loud note's swell: chosen by ear, 2026-12-14, as edits on one score**
+  (`scripts/strings/attack_swell_listen.py`, reports/strings/gestures/swell/README.md). The
+  user on the set: "I do like 6" (each long note from mp up to f in 0.24 s, the eighths in
+  0.12 s, the accents off), with the piece's very first note keeping its accent, "it's just
+  about smoothing the rest out and not having it so choppy sounding". On the Serenade it is
+  generated edits (`scripts/rooms/serenade_edits.py`: a note the bow starts comes in at 4/7
+  of its level and grows over 0.24 s). **The user on the Serenade played that way: the swell
+  follows the notes' speed** ("The descending notes in the beginning sound good at this
+  swell, but then there's some notes that ascend a bit faster so thosed notes should probably
+  attack a little faster"): on a note shorter than the pulse (a dotted quarter there) the
+  rise is in proportion to its length (an eighth 0.08 s) and the start nearer its level by the
+  square root of it (an eighth from 0.75; design; heard in the room: "everything sounds
+  good"). And **the level breathes**
+  ("if each held note is exactly at one dynamic, we should try varying that, have the music
+  breath a little more dynamically as if they're flowing with it"): an arch over each phrase
+  (0.16 of the level from its ends to its peak) and a bloom inside a held note (+ 6 % at 7/16
+  of it, - 6 % at its end), every part together; design, heard in the room the same way
+  (the same without it is kept in reports/rooms/serenade/steady/; no verdict between the
+  two beyond "everything sounds good"). **Not a rule of the
+  player yet** (the user's call: a planner's gesture for loud long notes on the violin and
+  the viola, a drift, an override; the breath a phrasing rule). The set as it was made: the
+  user, on the Serenade for Strings' opening in the room (docs/rooms/ROOM_PLAN.md): the
+  violins' and violas' attacks are abrupt, "have it swell into these powerful notes a little
+  more gradually" (the cellos and the bass are fine). The Serenade's first three bars on the
+  violin and the viola, dry: as it is, the accents off, the bow at x 0.5 and x 0.25
+  (`attack_x`), and each note's level from mp up to f in 0.12 and 0.24 s (`level` points).
+  `attack_x` slows the first note (to 90 % of its level 74 -> 270 ms at x 0.25) and hardly
+  the bow changes; the level's swell is on every note.
 - **G4, the landing: built 2026-12-12, awaiting the ear**
   (reports/strings/gestures/landing/README.md). The user: "we could have finger landing be one
   of the randomness knobs that have some spread. We don't need to have real data on this to

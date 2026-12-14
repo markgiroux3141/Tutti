@@ -81,6 +81,17 @@ are Fable's answers.
 
 - [VOICE_PLAN.md](voice/VOICE_PLAN.md): speech and singing (parked 2026-11-30).
 
+## The room
+
+- [ROOM_PLAN.md](rooms/ROOM_PLAN.md): the room the instruments are recorded in (placed
+  sources with a direction, placed microphones, the scoring stage, each instrument's level,
+  the first test: a quartet), and the ways to make it more real.
+  [ROOM_LOOP_PLAN.md](rooms/ROOM_LOOP_PLAN.md): the engine's own record, copied from VST
+  Experiments with it; [ROOM_RUST_PORT.md](rooms/ROOM_RUST_PORT.md): its Rust backlog note.
+  [ROOM_SPEED_HANDOFF.md](rooms/ROOM_SPEED_HANDOFF.md): the next session's work, the
+  recording made faster (the takes side by side, the field's ray tracer in Rust), with a
+  paste-ready prompt.
+
 ## Orchestration
 
 - [ORCHESTRATION_PLAN.md](orchestration/ORCHESTRATION_PLAN.md): scores that say how an
@@ -110,4 +121,5 @@ are Fable's answers.
   including the later import of the room, the mic / preamp chains and the binaural head.
 
 Paths in these docs written as `varimu/...` (that weren't instrument code) refer to
-VST Experiments at afe9c421, where the circuits, rooms and mics still live.
+VST Experiments at afe9c421, where the circuits and mics still live (the room engine came
+over on 2026-12-14: `varimu/rooms/...` is `tutti/rooms/...`).

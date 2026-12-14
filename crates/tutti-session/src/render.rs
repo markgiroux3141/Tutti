@@ -88,11 +88,13 @@ pub fn ring_s(samples: &[f32], fs: f64, end_s: f64) -> f64 {
 }
 
 /// The pieces' sound, raw (48 kHz, as the engine radiates it), with each piece's ring, in
-/// memory and on disk.
+/// memory and on disk; and each piece's channels W, X, Y, Z (`take::Audio::channels`), on disk
+/// where there is one (a room asks for them, the listening take never does), else in memory.
 pub struct TakeCache {
     dir: Option<PathBuf>,
     mem: Mutex<HashMap<String, Arc<Vec<f32>>>>,
     rings: Mutex<HashMap<String, f64>>,
+    channels: Mutex<HashMap<String, Arc<Vec<Vec<f32>>>>>,
 }
 
 impl TakeCache {
@@ -102,7 +104,73 @@ impl TakeCache {
             dir,
             mem: Mutex::default(),
             rings: Mutex::default(),
+            channels: Mutex::default(),
         }
+    }
+
+    /// Whether a piece's channels are kept.
+    pub fn has_channels(&self, key: &str) -> bool {
+        match self.path(key, "wxyz") {
+            Some(p) => p.is_file(),
+            None => self
+                .channels
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .contains_key(key),
+        }
+    }
+
+    /// Keep a piece's channels (rows of one length; none: nothing kept). A piece's sound is
+    /// the same with or without them, so they share its key: a piece composed without them
+    /// is played once more, with them, when a room asks.
+    pub fn put_channels(&self, key: &str, rows: Vec<Vec<f32>>) {
+        if rows.is_empty() {
+            return;
+        }
+        let Some(p) = self.path(key, "wxyz") else {
+            self.channels
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .insert(key.to_string(), Arc::new(rows));
+            return;
+        };
+        if let Some(d) = p.parent() {
+            let _ = std::fs::create_dir_all(d);
+        }
+        // the number of rows, then row after row
+        let mut bytes = Vec::with_capacity(4 + rows.iter().map(|r| r.len() * 4).sum::<usize>());
+        bytes.extend_from_slice(&(rows.len() as u32).to_le_bytes());
+        for v in rows.iter().flatten() {
+            bytes.extend_from_slice(&v.to_le_bytes());
+        }
+        let _ = std::fs::write(p, bytes);
+    }
+
+    /// A rendered piece's channels W, X, Y, Z (48 kHz, Pa at 1 m). None: the instrument's body
+    /// has no leans, or the piece isn't rendered with them.
+    pub fn channels(&self, key: &str) -> Option<Arc<Vec<Vec<f32>>>> {
+        let Some(p) = self.path(key, "wxyz") else {
+            return self
+                .channels
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .get(key)
+                .cloned();
+        };
+        let bytes = std::fs::read(p).ok()?;
+        let (head, body) = bytes.split_at_checked(4)?;
+        let k = u32::from_le_bytes([head[0], head[1], head[2], head[3]]) as usize;
+        if k == 0 || body.len() % (4 * k) != 0 {
+            return None;
+        }
+        let all: Vec<f32> = body
+            .chunks_exact(4)
+            .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]))
+            .collect();
+        let n = all.len() / k;
+        Some(Arc::new(
+            all.chunks(n.max(1)).map(<[f32]>::to_vec).collect(),
+        ))
     }
 
     fn path(&self, key: &str, ext: &str) -> Option<PathBuf> {
@@ -320,7 +388,11 @@ pub struct Take {
 
 /// Render the notes `window` of a planned part (None: all), computing only the pieces the
 /// cache doesn't hold. `progress` is called before each computed piece and at the end;
-/// `cancel` stops it between pieces.
+/// `cancel` stops it between pieces. `directions`: the take is going into a room, so every
+/// piece's channels W, X, Y, Z are computed too ([`channels`]); off while composing (the
+/// user's call, 2026-12-14: they cost compute and the listening take is the same sound). A
+/// piece the cache holds without its channels is played again for them.
+#[allow(clippy::too_many_arguments)]
 pub fn render(
     p: &PlannedPart,
     inst: &Instrument,
@@ -329,15 +401,20 @@ pub fn render(
     cache: &TakeCache,
     progress: &dyn Fn(&Progress),
     cancel: &AtomicBool,
+    directions: bool,
 ) -> Result<Take, String> {
     let spec = inst.spec()?;
     let fs = dsp::FS_OUT as f64;
     let mut prog = Progress::default();
     let started = std::time::Instant::now();
+    let toward = directions && !spec.body.leans.is_empty();
     // compute what is missing, a piece at a time: a new piece's ring may join it to the next
     let pieces = loop {
         let ps = pieces(p, inst, window, opts, cache)?;
-        let todo: Vec<&Piece> = ps.iter().filter(|x| !x.cached).collect();
+        let todo: Vec<&Piece> = ps
+            .iter()
+            .filter(|x| !x.cached || (toward && !cache.has_channels(&x.key)))
+            .collect();
         prog.pieces = prog.done + todo.len();
         prog.music_s = prog.done_s + todo.iter().map(|x| x.take_s).sum::<f64>();
         let Some(piece) = todo.first() else {
@@ -356,9 +433,11 @@ pub fn render(
             low.dynamic.as_ref(),
             &low.wear,
             false,
+            toward,
         )?;
         let end_s = low.notes.last().map_or(0.0, |n| n.2);
         let ring = ring_s(&a.samples, fs, end_s);
+        cache.put_channels(&piece.key, a.channels);
         cache.put(&piece.key, a.samples, ring);
         prog.done += 1;
         prog.done_s += piece.take_s;
@@ -425,6 +504,37 @@ pub fn render(
     })
 }
 
+/// A finished take's channels W, X, Y, Z from its pieces' (48 kHz, Pa at 1 m: as the engine
+/// radiates them, never brought to a loudness), laid out as the take's own samples are. Toward
+/// the unit vector u in the instrument's frame the take sounds as W + u . (X, Y, Z); toward the
+/// top, W + Z, it is the take's own sound before its gain. For a room, which places the
+/// instrument and turns it (`tutti.rooms.scene`).
+pub fn channels(t: &Take, cache: &TakeCache) -> Result<Vec<Vec<f32>>, String> {
+    let fs = t.fs as f64;
+    let origin_s = t.pieces.first().map_or(0.0, |p| p.start_s) - lower::LEAD_S;
+    let mut mix: Vec<Vec<f32>> = vec![];
+    for piece in &t.pieces {
+        let rows = cache.channels(&piece.key).ok_or(
+            "a piece has no channels: the take was not asked for them, or the body has no leans",
+        )?;
+        let at = ((piece.start_s - lower::LEAD_S - origin_s) * fs).round() as usize;
+        mix.resize(rows.len().max(mix.len()), vec![]);
+        for (out, x) in mix.iter_mut().zip(rows.iter()) {
+            if out.len() < at + x.len() {
+                out.resize(at + x.len(), 0.0);
+            }
+            for (o, v) in out[at..].iter_mut().zip(x) {
+                *o += *v;
+            }
+        }
+    }
+    let n = t.samples.len();
+    for out in &mut mix {
+        out.resize(n, 0.0);
+    }
+    Ok(mix)
+}
+
 /// A played note's place: (the note's index, string, finger, position).
 pub type Played = (usize, i32, i32, i32);
 
@@ -471,6 +581,49 @@ mod tests {
             }
         }
         assert!(seen > 50, "{seen} notes");
+    }
+
+    #[test]
+    fn a_room_asks_for_the_channels_a_composed_piece_lacks() {
+        // composing: no channels, the cache holds the sound alone. A room's render of the same
+        // notes plays the piece once more for its channels, the sound the same to the bit, and
+        // after that nothing is computed either way
+        use crate::session::Session;
+        let lib = Arc::new(crate::Library::new(crate::Library::default_root()).unwrap());
+        let file = crate::Library::default_root().join("data/scores/sketches/level_scales.ly");
+        let s = Session::open(lib, file).unwrap();
+        let p = s.plan("violin").unwrap();
+        let cache = TakeCache::new(None);
+        let go = |directions: bool| {
+            render(
+                &p.planned,
+                &p.instrument,
+                Some((0, 2)),
+                &p.opts,
+                &cache,
+                &|_| {},
+                &AtomicBool::new(false),
+                directions,
+            )
+            .unwrap()
+        };
+        let composed = go(false);
+        assert_eq!(composed.computed, 1);
+        assert!(channels(&composed, &cache).is_err());
+        let for_a_room = go(true);
+        assert_eq!(for_a_room.computed, 1);
+        assert!(for_a_room.samples == composed.samples);
+        let rows = channels(&for_a_room, &cache).unwrap();
+        assert_eq!(rows.len(), 4);
+        assert!(rows.iter().all(|r| r.len() == for_a_room.samples.len()));
+        // toward the top, W + Z, the channels are the take before its gain
+        let g = for_a_room.gain.unwrap() as f32;
+        let peak = composed.samples.iter().fold(0.0f32, |a, v| a.max(v.abs()));
+        for (i, v) in for_a_room.samples.iter().enumerate() {
+            assert!(((rows[0][i] + rows[3][i]) * g - v).abs() < 1e-4 * peak);
+        }
+        assert_eq!(go(true).computed, 0);
+        assert_eq!(go(false).computed, 0);
     }
 
     #[test]

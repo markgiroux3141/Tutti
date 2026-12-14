@@ -35,6 +35,8 @@ tutti/                      Python: research and the reference implementations
   strings/violin/           the violin (FD strings, bow, body, player, rules)
   voice/                    the singing voice (parked 2026-11-30)
   performance/              score reader, alignment, measured interpretation rules, MIDI
+  rooms/                    the room: placed sources and microphones, image sources, the
+                            diffuse tail, diffraction, the wave solver (docs/rooms/)
 crates/                     Rust: the product, ported engine by engine
   tutti-woodwind/           reeds.rs (single + double reed loops), flute.rs (the jet),
                             shell.rs (the bassoon's deep reed on its tube: a study engine)
@@ -42,6 +44,8 @@ crates/                     Rust: the product, ported engine by engine
   tutti-strings/            the bowed strings as components (grid, body, bow, finger, pluck) and
                             engine.rs, their loop (docs/strings/STRINGS_RUST_PLAN.md)
   tutti-py/                 the one PyO3 binding: Python module `tutti_engines`
+  roomsim/                  the room's GPU kernels (wgpu) with CPU references: rays, image
+                            spectra, FDTD; its own Python module `roomsim`
 scripts/<family>/           studies, fits, renders (flat per family; scripts import siblings)
 tests/<family>/             pytest; pytest runs with --import-mode=importlib
 config/<family>/            frozen instruments (oboe.json, flute.json, trumpet.json, ...)

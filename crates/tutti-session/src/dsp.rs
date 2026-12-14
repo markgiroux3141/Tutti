@@ -174,26 +174,35 @@ pub fn normalize(x: &[f64], fs: u32, target: f64) -> Option<(Vec<f64>, f64)> {
 
 /// A mono 32-bit float WAV.
 pub fn wav_f32(x: &[f32], fs: u32) -> Vec<u8> {
-    let data = (x.len() * 4) as u32;
-    let mut out = Vec::with_capacity(58 + x.len() * 4);
+    wav_f32_rows(&[x], fs)
+}
+
+/// [`wav_f32`] of several channels (each a row, all one length), interleaved.
+pub fn wav_f32_rows(rows: &[&[f32]], fs: u32) -> Vec<u8> {
+    let ch = rows.len();
+    let n = rows.first().map_or(0, |r| r.len());
+    let data = (n * ch * 4) as u32;
+    let mut out = Vec::with_capacity(58 + n * ch * 4);
     out.extend_from_slice(b"RIFF");
     out.extend_from_slice(&(50 + data).to_le_bytes());
     out.extend_from_slice(b"WAVEfmt ");
     out.extend_from_slice(&18u32.to_le_bytes());
     out.extend_from_slice(&3u16.to_le_bytes()); // IEEE float
-    out.extend_from_slice(&1u16.to_le_bytes()); // mono
+    out.extend_from_slice(&(ch as u16).to_le_bytes());
     out.extend_from_slice(&fs.to_le_bytes());
-    out.extend_from_slice(&(fs * 4).to_le_bytes());
-    out.extend_from_slice(&4u16.to_le_bytes());
+    out.extend_from_slice(&(fs * 4 * ch as u32).to_le_bytes());
+    out.extend_from_slice(&(4 * ch as u16).to_le_bytes());
     out.extend_from_slice(&32u16.to_le_bytes());
     out.extend_from_slice(&0u16.to_le_bytes()); // no extension
     out.extend_from_slice(b"fact");
     out.extend_from_slice(&4u32.to_le_bytes());
-    out.extend_from_slice(&(x.len() as u32).to_le_bytes());
+    out.extend_from_slice(&(n as u32).to_le_bytes());
     out.extend_from_slice(b"data");
     out.extend_from_slice(&data.to_le_bytes());
-    for v in x {
-        out.extend_from_slice(&v.to_le_bytes());
+    for i in 0..n {
+        for r in rows {
+            out.extend_from_slice(&r[i].to_le_bytes());
+        }
     }
     out
 }

@@ -74,12 +74,39 @@ Lint: the import rewrite left 59 import blocks unsorted (fixed with `ruff --sele
 - `tests/test_bor.py`: the BEM's check against the rigid sphere. It needs
   `varimu.mics.free_field`; come back for it with the mics. `tests/brass/test_bell.py` covers
   `bor` as the trumpet uses it.
-- Everything not orchestral: circuits, tape, devices, synths, keyboards, drums, rooms, mics.
+- Everything not orchestral: circuits, tape, devices, synths, keyboards, drums, mics (the
+  room engine came on 2026-12-14: "The room" below).
   Paths in the moved docs that point there (`varimu/rooms/...`, `crates/circuitsim/...`) still
   name VST Experiments' files. Markdown links to them became GitHub links at afe9c421.
 
 Already broken in VST Experiments, ported as is: `scripts/woodwind/fable_flute_growth.py`
 imports `tutti.woodwind.fable.jetx`, which was deleted upstream in 2792fbf4.
+
+## The room (2026-12-14, ORCHESTRA_REPO_PLAN.md OS3's first half)
+
+Copied from VST Experiments' working tree at afe9c421 by hand (not by the port tool), on the
+branch `room`:
+
+| Here | From | Changed |
+|---|---|---|
+| `tutti/rooms/{shoebox,polyroom,wave,diffraction,directivity,materials,presets,progress,gpu}.py` | `varimu/rooms/` | imports; comments' paths |
+| `tutti/rooms/air.py` | `varimu/separation/room.py` | only what the rooms use (the bands, the materials, the air) |
+| `tutti/rooms/entries.py` | `varimu/rooms/entries.py` | the closed-form tables kept; the capsules' BEM tables refused; `ideal_table` new |
+| `crates/roomsim/` | `crates/roomsim/` | whole; `varimu.rooms` -> `tutti.rooms` in comments, `$VARIMU_GPU` -> `$TUTTI_GPU`, rustfmt, one clippy fix (`head.rs`, the same test) |
+| `config/rooms/*.yaml` | `config/rooms/` | 15 presets as they were (`scoring_stage.yaml` is new) |
+| `tests/rooms/test_rooms.py`, `test_room_progress.py` | `tests/test_rooms.py`, `tests/test_room_progress.py` | 35 of 49 tests (the rest need the scene files, the BEM tables or the head) |
+| `docs/rooms/ROOM_LOOP_PLAN.md`, `ROOM_RUST_PORT.md` | `docs/` | a note under the title |
+
+Checked: one scene (two sources; two omnis and a two-entry capsule) in a shoebox and in a
+floor-plan room with a gable ceiling gives the same responses in both repositories, bit for
+bit, on the numpy backend.
+
+New here, not ported: `tutti/rooms/scene.py` (the clean recording; VST Experiments' scene
+files with their mic chains stayed), `measures.py`, `levels.py`, `directivity.Dipole`, and
+`field.py` (a big room's field in a shoebox: switches of `shoebox.responses(field=)`; with
+none on, the ported engine to the bit, checked again on the same scene after it was added).
+Left behind: `varimu/rooms/{scene,balance,binaural}.py`, `varimu/binaural/`, `varimu/mics/`
+(the capsules' tables: `cache/mics/`), the app's Room view, `scripts/room_*.py`, `docs/{MIC_ROOM,STEREO,BINAURAL}_PLAN.md`. `roomsim`'s head solver came with the crate, unused.
 
 ## Untracked material copied (git-ignored here too)
 

@@ -37,6 +37,24 @@ Read first:
   - the frozen specs re-frozen with the leans;
   - 19 tests in `tests/strings/test_violin_directivity.py`.
 
+## The room arrived (2026-12-14, the branch `room`; docs/rooms/ROOM_PLAN.md)
+
+The user, then: "it's now time to default our strings directivity to on"; and the same day,
+after the first recording: **on for a room's render, off while composing** ("switched on
+during the room render ... While you're actually composing in the app, I think directivity
+should be off just to save compute"; the instruments' directions to be set in the app's room
+window when there is one). So: `tutti_strings::take::play` gives the sound toward the top
+alone and `play_toward(.., directions)` the channels with it; the session's
+`render::render(.., directions)` is false from the composer app and true from `tutti render
+--channels WXYZ.wav` (48 kHz, Pa at 1 m). The sound toward the top is the same to the bit
+either way (`tutti-session`'s tests), so a piece keeps one cache key and a piece composed
+without its channels is played once more, with them, when a room asks. A room seats an instrument with `tutti.rooms.scene.seated(channels,
+facing(azimuth, kind.hold()))`: the channels are a first-order source, an omni and a dipole
+along each of the room's axes. The Python route's `directions=False` is unchanged (it would
+move every stored Python reference: the user's call, ROOM_PLAN.md "Open calls"). Step 2
+below is done for the Rust route (the composer app composes without the channels); steps 3-4
+are the room's now.
+
 ## What to do next (the user's calls)
 
 1. **Wait for the room engine** (the user, 2026-12-14). The ear passed the sets; the defaults

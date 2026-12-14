@@ -1,0 +1,182 @@
+{
+  "violin_1_as_it_is.wav": {
+    "to_half_ms": [
+      54,
+      0,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      74,
+      96,
+      0,
+      0
+    ]
+  },
+  "violin_2_no_accents.wav": {
+    "to_half_ms": [
+      54,
+      0,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      87,
+      107,
+      0,
+      0
+    ]
+  },
+  "violin_3_bow_half_as_fast.wav": {
+    "to_half_ms": [
+      89,
+      0,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      148,
+      90,
+      0,
+      80
+    ]
+  },
+  "violin_4_bow_a_quarter_as_fast.wav": {
+    "to_half_ms": [
+      148,
+      0,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      270,
+      143,
+      0,
+      155
+    ]
+  },
+  "violin_5_swell_120ms.wav": {
+    "to_half_ms": [
+      123,
+      88,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      197,
+      149,
+      100,
+      146
+    ]
+  },
+  "violin_6_swell_240ms.wav": {
+    "to_half_ms": [
+      147,
+      123,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      221,
+      166,
+      201,
+      216
+    ]
+  },
+  "viola_1_as_it_is.wav": {
+    "to_half_ms": [
+      27,
+      0,
+      0,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      48,
+      47,
+      0,
+      0,
+      92
+    ]
+  },
+  "viola_2_no_accents.wav": {
+    "to_half_ms": [
+      45,
+      0,
+      0,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      91,
+      0,
+      0,
+      0,
+      100
+    ]
+  },
+  "viola_3_bow_half_as_fast.wav": {
+    "to_half_ms": [
+      54,
+      0,
+      0,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      73,
+      0,
+      0,
+      0,
+      102
+    ]
+  },
+  "viola_4_bow_a_quarter_as_fast.wav": {
+    "to_half_ms": [
+      72,
+      0,
+      0,
+      0,
+      0
+    ],
+    "to_90_ms": [
+      135,
+      0,
+      0,
+      0,
+      172
+    ]
+  },
+  "viola_5_swell_120ms.wav": {
+    "to_half_ms": [
+      58,
+      0,
+      0,
+      0,
+      60
+    ],
+    "to_90_ms": [
+      88,
+      111,
+      100,
+      194,
+      109
+    ]
+  },
+  "viola_6_swell_240ms.wav": {
+    "to_half_ms": [
+      71,
+      0,
+      0,
+      0,
+      88
+    ],
+    "to_90_ms": [
+      113,
+      229,
+      227,
+      300,
+      170
+    ]
+  }
+}

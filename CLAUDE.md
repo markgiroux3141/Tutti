@@ -8,9 +8,10 @@ instrument.
 The instruments came from VST Experiments
 (`D:\Claude Code Projects\VST Experiments`, github.com/markgiroux3141/VST-Experiments) at
 afe9c421, on 2026-12-04, without history: [docs/port/PORT_MANIFEST.md](docs/port/PORT_MANIFEST.md).
-That repo keeps the circuits, the room engine, the mic / preamp chains and the binaural head.
-They are ported here later, by snapshot (docs/port/ORCHESTRA_REPO_PLAN.md OS2-OS3). Gear is
-built there and imported; the instruments are maintained only here.
+That repo keeps the circuits, the mic / preamp chains and the binaural head. They are ported
+here later, by snapshot (docs/port/ORCHESTRA_REPO_PLAN.md OS2-OS3). Gear is built there and
+imported; the instruments are maintained only here. The room engine came over on 2026-12-14
+(`tutti/rooms/`, `crates/roomsim/`; docs/rooms/ROOM_PLAN.md).
 
 ## Where things stand (2026-12-04)
 
@@ -577,10 +578,95 @@ built there and imported; the instruments are maintained only here.
     played D (`tutti/strings/directivity_kinds.py`).
   - Takes keep their bridge force (`scripts/strings/violin_directivity_take.py`); four violins
     in `violin_directivity_section.py`.
-  - In Rust as four output rows of the body's step, behind the take's `directions` switch (off).
+  - In Rust as four output rows of the body's step, behind the take's `directions` switch.
   - The ear: the violin's spaced pair "sounds good"; the other sets "pretty good" (subtle, but
-    useful for each instrument's own sound in a room). The user's call: off until the room engine
-    arrives; second order is judged then, on a section in a room.
+    useful for each instrument's own sound in a room). Second order is judged on a section in
+    a room.
+  - **On for a room's render, off while composing** (2026-12-14, the user: "switched on during
+    the room render ... While you're actually composing in the app, I think directivity should
+    be off just to save compute"; the instruments' directions to be set in the app's room
+    window, not built): `tutti_session::render::render(.., directions)` is false from the
+    composer app and true from `tutti render --channels WXYZ.wav` (48 kHz, Pa at 1 m;
+    `tutti_strings::take::play_toward`). The sound toward the top is bit for bit the same
+    either way, so a piece keeps one cache key: composed without its channels, it is played
+    once more for them when a room asks. The Python route's `directions=False` is unchanged.
+- **The room** (the branch `room`, worktree `D:\Claude Code Projects\Tutti-room`, 2026-12-14,
+  committed on the branch, not merged; docs/rooms/ROOM_PLAN.md):
+  - The engine is VST Experiments' (`tutti/rooms/`, `crates/roomsim/` with its Python module
+    `roomsim`), the same scene bit for bit in both repositories: image sources with
+    directions, a diffuse tail of shared plane waves, edge diffraction, a wave solver (off).
+  - A clean recording (`tutti/rooms/scene.py`): sources placed and turned, ideal first-order
+    microphones placed and aimed, prints in pascals. A source with a direction is its four
+    channels as an omni and three dipoles in one place (`directivity.Dipole`); turning a player
+    turns the signals (`scene.seated`, `scene.facing`, `directivity_kinds.Kind.hold`).
+  - The room: `config/rooms/scoring_stage.yaml`, Abbey Road Studio One's box (28.2 x 16.1 x
+    12.2 m), its walls solved from the published ~2.2 s; measured in the engine 2.1-2.2 s at
+    500 Hz-2 kHz (`tutti/rooms/measures.py`).
+  - **The instruments were not on one scale** (the cello's take 10-17 dB over the violins' and
+    the viola's): each has one gain to a player's sound power at ff, Weinzierl et al. 2018's
+    measured players (JASA 144(3), Table I; the PDF in cache/rooms/sources/; every
+    instrument's row in `tutti/rooms/levels.py` `WEINZIERL_2018`;
+    `config/rooms/source_levels.json`, `scripts/rooms/strings_levels.py`: violin + 9.4 dB,
+    viola + 19.2, cello + 1.5, bass + 5.2). Run the script again after anything that changes
+    an instrument's output. **Our pp to ff is 15-17 dB where the players' is 23-35** (anchored
+    at ff, our pp is 6-20 dB too loud): each instrument's own question, not corrected. The
+    winds have no gain yet (their rows are there).
+  - The first test: a quartet (`scripts/rooms/quartet.py`, data/scores/sketches/
+    quartet_room.ly) -> reports/rooms/quartet/ (README: the files, the numbers). **Awaits the
+    ear.**
+  - **The big room's field** (`tutti/rooms/field.py`; **adopted by ear, all four switches:
+    `tutti.rooms.ensemble.FIELD` is the room a recording is made in**, the user on the
+    Serenade: "I like the 4 improvements that the 'detailed' renders use"; `Scene.field`
+    itself still defaults to None;
+    ROOM_PLAN.md "The big room's field"): four switches on a shoebox, `Field(exact_orders,
+    scatter, directions, wide)`: reflections of few bounces exact whenever they arrive, walls
+    that scatter (a ray tracer carries what the images don't: each reflection keeps its
+    mirrored share), a tail with directions at each microphone, nine octave bands (63 Hz to
+    16 kHz). With every switch off the engine is VST Experiments' to the bit. Checked: the
+    rays' count is the image lattice's in a mirror box (0.03 dB); the scoring stage with its
+    walls scattering decays in 2.3 s at 500 Hz-2 kHz (mirrors alone 3.0-3.3 s, published
+    ~2.2). The scattering per band is provisional. The quartet a step at a time
+    (`quartet.py --ladder` -> reports/rooms/quartet/field/) has no verdict of its own.
+    **It is slow** (the Serenade's six microphones 12-41 min against the basic room's
+    80 s: the rays and the tail at the microphones are Python). **Next, the user's plan
+    (docs/rooms/ROOM_SPEED_HANDOFF.md): the takes side by side, the tracer in Rust,
+    whatever else of the Python is worth it.** Not built: the field in a floor-plan room.
+  - **The pair a recording is made with** (`ensemble.PAIR_*`, the user: "the mid room setup
+    should be the default"): two omnis 1 m apart, 3.5 m from the players' middle, 3 m up,
+    where the direct sound against the room measures halfway between a close pair at 2.2 m
+    ("a little too close to the strings") and omnis at 9 m ("a little too far away").
+  - Players in a room share `tutti/rooms/ensemble.py` (a score's parts as takes with
+    directions, seats, pairs; `scripts/rooms/takes_screen.py` lists a written note that does
+    not sound). **Tchaikovsky's Serenade for Strings, Op. 48, I, bars 1-15, one player a
+    part** (`scripts/rooms/serenade.py`, data/scores/tchaikovsky/serenade_strings/opening.ly,
+    transcribed from a typeset the user saved; reports/rooms/serenade/): the user
+    (2026-12-14, on the room as the engine came): "the serenade sounds pretty amazing"; the
+    one ask: the violins' and violas' attacks less abrupt, "swell into these powerful notes a
+    little more gradually" (the cellos and the bass fine). On the dry listening set
+    (`scripts/strings/attack_swell_listen.py`, reports/strings/gestures/swell/): **"I do
+    like 6"** (each note's level from mp up to f over 0.24 s, the accents off), the piece's
+    first note keeping its accent, and "when the theme returns the second time, this part
+    should be softer and smoother as well". The Serenade is played by generated edits
+    (`scripts/rooms/serenade_edits.py` writes the score's sidecar `opening.edits.ly`, which
+    a score reads beside it; the score stays as printed). On the recording with the return
+    softer the user took that back ("keep to the original dynamics"; the softer bars are
+    later: f at bar 22, mf at 28, pp by 35) and asked for the swell quicker on quicker
+    notes, the level breathing ("if each held note is exactly at one dynamic, we should try
+    varying that, have the music breath a little more dynamically"), and a pair between
+    the main and the far. **On that third recording: "everything sounds good, and I like
+    the 4 improvements that the 'detailed' renders use, and I think the mid room setup
+    should be the default"**: the recording is `serenade_mid_detailed.wav`
+    (`serenade_<pair>_<room>.wav`: `ortf` / `mid` / `far`, `detailed` / `basic` the room as
+    the engine came; `steady/` the same without the breath). **Keep every Serenade render
+    (the user: "I want to keep those"); never delete a heard listening file without
+    asking.** The user on the recordings: "ridiculously good ... I don't think I would be
+    able to tell that this wasn't a real orchestra" (five solo players at f / ff; sections
+    and pp unheard). Open: "maybe we'll tack on another couple bars" (the score softens from
+    bar 22), the breath's bar 8 (the run into the return sits low). Every size of the swell
+    and the breath is design; neither is a rule of the player yet (the user's call;
+    docs/strings/GESTURES_PLAN.md).
+  - Never remove this worktree before removing its `cache` and `real instrument samples`
+    junctions (`cmd /c rmdir`): they point into the main folder.
 - **Planned, nothing built:** the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md),
   the English horn (docs/woodwind/ENGLISH_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
@@ -588,7 +674,7 @@ built there and imported; the instruments are maintained only here.
 ## Commands
 
 ```sh
-uv sync                                   # Python env + the Rust engines (maturin; needs cargo)
+uv sync                                   # Python env + the Rust engines and roomsim (maturin; needs cargo)
 uv run pytest tests/woodwind/test_clarinet.py      # targeted tests per change (the full suite re-fits)
 uv run ruff check . && uv run ruff format --check .
 cargo test && cargo clippy --all-targets -- -D warnings && cargo fmt --check

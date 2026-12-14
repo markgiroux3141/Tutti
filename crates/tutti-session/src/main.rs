@@ -8,15 +8,17 @@
 //!                                                     (--take: with the level's curve and
 //!                                                     what the instrument wears)
 //! tutti render FILE -o TAKE.wav [--part P] [--knobs JSON] [--notes I..J] [--raw]
-//!                                                     score text to a 48 kHz take, no Python
-//! tutti play REQUEST.json --instrument NAME -o TAKE.wav [--raw]
+//!                    [--channels WXYZ.wav]            score text to a 48 kHz take, no Python
+//! tutti play REQUEST.json --instrument NAME -o TAKE.wav [--raw] [--channels WXYZ.wav]
 //!                                                     a given Request (the checks' route)
 //! ```
 //!
 //! `--knobs`: some of the take's settings as JSON (`{"seed": 2, "landing_degree": 1}`).
 //! `--notes I..J`: only the part's notes I to J-1. `--raw`: as the engine radiates it at
-//! 48 kHz, not brought to -20 LUFS. `--root`: the repository (default: where this was built,
-//! or `$TUTTI_ROOT`).
+//! 48 kHz, not brought to -20 LUFS. `--channels`: the take's sound toward every side as four
+//! channels W, X, Y, Z (Pa at 1 m, never brought to a loudness; toward the unit vector u in the
+//! instrument's frame it is W + u . (X, Y, Z)), for a room (`tutti.rooms.scene`). `--root`: the
+//! repository (default: where this was built, or `$TUTTI_ROOT`).
 
 use serde_json::Value;
 use std::process::ExitCode;
@@ -45,6 +47,15 @@ fn window(args: &[String]) -> Result<Option<(usize, usize)>, String> {
 
 fn write_wav(path: &str, a: &take::Audio) -> Result<(), String> {
     std::fs::write(path, dsp::wav_f32(&a.samples, a.fs)).map_err(|e| format!("{path}: {e}"))
+}
+
+/// The take's channels W, X, Y, Z as one 4-channel file (`--channels`).
+fn write_channels(path: &str, rows: &[Vec<f32>], fs: u32) -> Result<(), String> {
+    if rows.is_empty() {
+        return Err("--channels: the instrument's body has no leans".into());
+    }
+    let rows: Vec<&[f32]> = rows.iter().map(Vec::as_slice).collect();
+    std::fs::write(path, dsp::wav_f32_rows(&rows, fs)).map_err(|e| format!("{path}: {e}"))
 }
 
 fn run(args: &[String]) -> Result<String, String> {
@@ -83,8 +94,12 @@ fn run(args: &[String]) -> Result<String, String> {
             dynamic.as_ref(),
             &wear,
             !raw,
+            flag(args, "--channels").is_some(),
         )?;
         write_wav(&out, &a)?;
+        if let Some(path) = flag(args, "--channels") {
+            write_channels(&path, &a.channels, a.fs)?;
+        }
         return Ok(format!(
             "{out}: {:.2} s",
             a.samples.len() as f64 / a.fs as f64
@@ -128,9 +143,13 @@ fn run(args: &[String]) -> Result<String, String> {
                 &cache,
                 &|_| {},
                 &AtomicBool::new(false),
+                flag(args, "--channels").is_some(),
             )?;
             std::fs::write(&out, dsp::wav_f32(&t.samples, t.fs))
                 .map_err(|e| format!("{out}: {e}"))?;
+            if let Some(path) = flag(args, "--channels") {
+                write_channels(&path, &render::channels(&t, &cache)?, t.fs)?;
+            }
             let mut msg = format!(
                 "{out}: {:.2} s of {} in {} piece{}, {:.1} s to compute",
                 t.seconds,
@@ -139,6 +158,14 @@ fn run(args: &[String]) -> Result<String, String> {
                 if t.pieces.len() == 1 { "" } else { "s" },
                 t.cost_s
             );
+            // where the take's first sample is in the score's own time (parts played apart
+            // are laid together by it)
+            if let Some(first) = p.planned.times_s.first() {
+                msg.push_str(&format!(
+                    "\n  the take starts {:.6} s into the score",
+                    first.0 + t.origin_s
+                ));
+            }
             for x in &t.pieces {
                 msg.push_str(&format!(
                     "\n  notes {}..{}: {:.2} s of music{}",

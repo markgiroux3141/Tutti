@@ -1,0 +1,294 @@
+{
+  "seats": {
+    "vn1": {
+      "place_m": [
+        8.3898950353863,
+        6.679681813536099,
+        1.1
+      ],
+      "faces_deg": 66.0
+    },
+    "vn2": {
+      "place_m": [
+        7.609224218149819,
+        7.488090109876133,
+        1.1
+      ],
+      "faces_deg": 22.0
+    },
+    "va": {
+      "place_m": [
+        7.609224218149819,
+        8.611909890123869,
+        1.1
+      ],
+      "faces_deg": -22.0
+    },
+    "vc": {
+      "place_m": [
+        8.3898950353863,
+        9.420318186463902,
+        0.6
+      ],
+      "faces_deg": -66.0
+    }
+  },
+  "quartet": {
+    "scene": "quartet",
+    "fs": 48000,
+    "seconds": 74.419,
+    "mixes": {
+      "quartet_ortf": {
+        "mics": [
+          "ortf_L",
+          "ortf_R"
+        ],
+        "gain": 1.1010148951477132,
+        "gain_db": 0.84,
+        "lowered_to_fit": false,
+        "files": [
+          "quartet_ortf.wav",
+          "quartet_ortf__va.wav",
+          "quartet_ortf__vc.wav",
+          "quartet_ortf__vn1.wav",
+          "quartet_ortf__vn2.wav"
+        ]
+      },
+      "quartet_omnis": {
+        "mics": [
+          "omnis_L",
+          "omnis_R"
+        ],
+        "gain": 0.8305230481767769,
+        "gain_db": -1.61,
+        "lowered_to_fit": false,
+        "files": [
+          "quartet_omnis.wav"
+        ]
+      },
+      "quartet_far_omnis": {
+        "mics": [
+          "far_L",
+          "far_R"
+        ],
+        "gain": 1.4211406292797537,
+        "gain_db": 3.05,
+        "lowered_to_fit": false,
+        "files": [
+          "quartet_far_omnis.wav"
+        ]
+      }
+    },
+    "mics": {
+      "ortf_L": {
+        "pan": -1.0,
+        "pattern": "cardioid",
+        "level_db_spl": 68.94,
+        "sources_db_spl": {
+          "vn1": 58.91,
+          "vn2": 60.36,
+          "va": 65.36,
+          "vc": 64.04
+        }
+      },
+      "ortf_R": {
+        "pan": 1.0,
+        "pattern": "cardioid",
+        "level_db_spl": 69.79,
+        "sources_db_spl": {
+          "vn1": 57.24,
+          "vn2": 59.08,
+          "va": 65.83,
+          "vc": 66.44
+        }
+      },
+      "omnis_L": {
+        "pan": -1.0,
+        "pattern": "omni",
+        "level_db_spl": 71.44,
+        "sources_db_spl": {
+          "vn1": 60.75,
+          "vn2": 62.27,
+          "va": 66.79,
+          "vc": 68.0
+        }
+      },
+      "omnis_R": {
+        "pan": 1.0,
+        "pattern": "omni",
+        "level_db_spl": 72.33,
+        "sources_db_spl": {
+          "vn1": 61.51,
+          "vn2": 61.86,
+          "va": 68.2,
+          "vc": 68.79
+        }
+      },
+      "far_L": {
+        "pan": -1.0,
+        "pattern": "omni",
+        "level_db_spl": 67.08,
+        "sources_db_spl": {
+          "vn1": 56.59,
+          "vn2": 57.92,
+          "va": 63.15,
+          "vc": 62.87
+        }
+      },
+      "far_R": {
+        "pan": 1.0,
+        "pattern": "omni",
+        "level_db_spl": 67.42,
+        "sources_db_spl": {
+          "vn1": 57.58,
+          "vn2": 58.7,
+          "va": 63.7,
+          "vc": 62.63
+        }
+      }
+    }
+  },
+  "alike": {
+    "scene": "alike",
+    "fs": 48000,
+    "seconds": 74.419,
+    "mixes": {
+      "quartet_ortf_every_side_alike": {
+        "mics": [
+          "ortf_L",
+          "ortf_R"
+        ],
+        "gain": 0.9523748533079853,
+        "gain_db": -0.42,
+        "lowered_to_fit": false,
+        "files": [
+          "quartet_ortf_every_side_alike.wav"
+        ]
+      }
+    },
+    "mics": {
+      "ortf_L": {
+        "pan": -1.0,
+        "pattern": "cardioid",
+        "level_db_spl": 69.85,
+        "sources_db_spl": {
+          "vn1": 59.16,
+          "vn2": 59.83,
+          "va": 65.65,
+          "vc": 66.22
+        }
+      },
+      "ortf_R": {
+        "pan": 1.0,
+        "pattern": "cardioid",
+        "level_db_spl": 71.09,
+        "sources_db_spl": {
+          "vn1": 57.32,
+          "vn2": 58.83,
+          "va": 65.95,
+          "vc": 68.84
+        }
+      }
+    }
+  },
+  "turned_toward": {
+    "scene": "turned_toward",
+    "fs": 48000,
+    "seconds": 10.919,
+    "mixes": {
+      "turned_toward": {
+        "mics": [
+          "ortf_L",
+          "ortf_R"
+        ],
+        "gain": 1.943158003128274,
+        "gain_db": 5.77,
+        "lowered_to_fit": false,
+        "files": [
+          "turned_toward.wav"
+        ]
+      }
+    },
+    "mics": {
+      "ortf_L": {
+        "pan": -1.0,
+        "pattern": "cardioid",
+        "level_db_spl": 62.97,
+        "sources_db_spl": {
+          "vn1": 62.97
+        }
+      },
+      "ortf_R": {
+        "pan": 1.0,
+        "pattern": "cardioid",
+        "level_db_spl": 61.11,
+        "sources_db_spl": {
+          "vn1": 61.11
+        }
+      }
+    }
+  },
+  "turned_away": {
+    "scene": "turned_away",
+    "fs": 48000,
+    "seconds": 10.919,
+    "mixes": {
+      "turned_away": {
+        "mics": [
+          "ortf_L",
+          "ortf_R"
+        ],
+        "gain": 1.943158003128274,
+        "gain_db": 5.77,
+        "lowered_to_fit": false,
+        "files": [
+          "turned_away.wav"
+        ]
+      }
+    },
+    "mics": {
+      "ortf_L": {
+        "pan": -1.0,
+        "pattern": "cardioid",
+        "level_db_spl": 62.77,
+        "sources_db_spl": {
+          "vn1": 62.77
+        }
+      },
+      "ortf_R": {
+        "pan": 1.0,
+        "pattern": "cardioid",
+        "level_db_spl": 60.26,
+        "sources_db_spl": {
+          "vn1": 60.26
+        }
+      }
+    }
+  },
+  "image": {
+    "vn1": {
+      "left_over_right_db": 1.68,
+      "right_late_ms": 0.229
+    },
+    "vn2": {
+      "left_over_right_db": 1.27,
+      "right_late_ms": 0.083
+    },
+    "va": {
+      "left_over_right_db": -0.47,
+      "right_late_ms": -0.083
+    },
+    "vc": {
+      "left_over_right_db": -2.41,
+      "right_late_ms": -0.125
+    },
+    "turned_toward": {
+      "left_over_right_db": 1.86,
+      "right_late_ms": 0.229
+    },
+    "turned_away": {
+      "left_over_right_db": 2.51,
+      "right_late_ms": 0.229
+    }
+  }
+}

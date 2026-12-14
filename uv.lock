@@ -921,6 +921,10 @@ wheels = [
 ]
 
 [[package]]
+name = "roomsim"
+source = { directory = "crates/roomsim" }
+
+[[package]]
 name = "ruff"
 version = "0.17.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1055,6 +1059,7 @@ dependencies = [
     { name = "numpy" },
     { name = "pyloudnorm" },
     { name = "pyyaml" },
+    { name = "roomsim" },
     { name = "scipy" },
     { name = "soundfile" },
     { name = "tutti-engines" },
@@ -1080,6 +1085,7 @@ requires-dist = [
     { name = "pyloudnorm", specifier = ">=0.1" },
     { name = "pymupdf", marker = "extra == 'digitize'" },
     { name = "pyyaml", specifier = ">=6.0" },
+    { name = "roomsim", directory = "crates/roomsim" },
     { name = "scipy", specifier = ">=1.18.1" },
     { name = "soundfile", specifier = ">=0.12" },
     { name = "tutti-engines", directory = "crates/tutti-py" },

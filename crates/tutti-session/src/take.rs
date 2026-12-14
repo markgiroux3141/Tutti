@@ -15,10 +15,17 @@ use tutti_strings::player::perform::{Performance, Request, perform};
 use tutti_strings::player::profile::PlayerProfile;
 use tutti_strings::spec::InstrumentSpec;
 
-/// The engine's sound for a performance: Pa at 1 m at the engine's rate, after the
-/// instrument's output stage (`strings_run`'s "radiated").
-pub fn radiate(s: &InstrumentSpec, perf: &Performance) -> Result<Vec<f64>, String> {
-    radiate_worn(s, perf, false, false)
+/// The engine's sound for a performance, Pa at 1 m at the engine's rate after the instrument's
+/// output stage: the sound toward the top (`strings_run`'s "radiated"), then, where
+/// `directions` asks and the body has leans, the sound's channels W, X, Y, Z (toward the unit
+/// vector u in the instrument's frame the sound is W + u . (X, Y, Z);
+/// docs/strings/VIOLIN_DIRECTIVITY_PLAN.md). The first row is the same to the bit either way.
+pub fn radiate(
+    s: &InstrumentSpec,
+    perf: &Performance,
+    directions: bool,
+) -> Result<Vec<Vec<f64>>, String> {
+    radiate_worn(s, perf, false, false, directions)
 }
 
 /// [`radiate`] with the mute on the bridge (the instrument's fitted one) or the bow turned to
@@ -28,8 +35,16 @@ pub fn radiate_worn(
     perf: &Performance,
     mute: bool,
     tratto: bool,
-) -> Result<Vec<f64>, String> {
-    Ok(tutti_strings::take::play(s, perf, mute, tratto)?.radiated)
+    directions: bool,
+) -> Result<Vec<Vec<f64>>, String> {
+    let toward = directions && !s.body.leans.is_empty();
+    let o = tutti_strings::take::play_toward(s, perf, mute, tratto, toward)?;
+    let n = o.radiated.len();
+    let mut rows = vec![o.radiated];
+    if n > 0 {
+        rows.extend(o.channels.chunks(n).map(<[f64]>::to_vec));
+    }
+    Ok(rows)
 }
 
 /// A rendered take.
@@ -37,6 +52,10 @@ pub fn radiate_worn(
 pub struct Audio {
     /// 48 kHz, at -20 LUFS (as rendered when the take is silent)
     pub samples: Vec<f32>,
+    /// the sound's channels W, X, Y, Z at 48 kHz, Pa at 1 m (never brought to a loudness: a
+    /// room places the instrument by them); empty where they were not asked for or the body
+    /// has no leans
+    pub channels: Vec<Vec<f32>>,
     pub fs: u32,
     /// the gain that brought it to -20 LUFS (None: silence, not normalized)
     pub gain: Option<f64>,
@@ -97,13 +116,14 @@ fn worn(spans: &[(f64, f64)], n: usize, fs: f64) -> Option<Vec<f64>> {
 /// seconds (`violin_meditation.MUTE_XFADE_S`).
 pub const WEAR_XFADE_S: f64 = 0.03;
 
-/// The engine's sound for a performance with what the instrument wears over its passages: the
-/// take run each way it is worn and the sound spliced.
+/// The engine's sound for a performance ([`radiate`]'s rows) with what the instrument wears
+/// over its passages: the take run each way it is worn and the sound spliced.
 pub fn radiate_spliced(
     s: &InstrumentSpec,
     perf: &Performance,
     wear: &Wear,
-) -> Result<Vec<f64>, String> {
+    directions: bool,
+) -> Result<Vec<Vec<f64>>, String> {
     let (wm, wt) = (
         worn(&wear.mute, perf.n, s.fs),
         worn(&wear.tratto, perf.n, s.fs),
@@ -120,16 +140,19 @@ pub fn radiate_spliced(
     };
     let (ms, ts) = (ways(&wm), ways(&wt));
     if ms.len() * ts.len() == 1 {
-        return radiate_worn(s, perf, ms[0], ts[0]);
+        return radiate_worn(s, perf, ms[0], ts[0], directions);
     }
-    let mut out: Vec<f64> = vec![];
+    let mut out: Vec<Vec<f64>> = vec![];
     for &m in &ms {
         for &t in &ts {
-            let x = radiate_worn(s, perf, m, t)?;
-            out.resize(x.len(), 0.0);
-            for (i, (o, v)) in out.iter_mut().zip(&x).enumerate() {
-                let k = i.min(perf.n.saturating_sub(1));
-                *o += share(&wm, m, k) * share(&wt, t, k) * v;
+            let rows = radiate_worn(s, perf, m, t, directions)?;
+            out.resize(rows.len(), vec![]);
+            for (out, x) in out.iter_mut().zip(&rows) {
+                out.resize(x.len(), 0.0);
+                for (i, (o, v)) in out.iter_mut().zip(x).enumerate() {
+                    let k = i.min(perf.n.saturating_sub(1));
+                    *o += share(&wm, m, k) * share(&wt, t, k) * v;
+                }
             }
         }
     }
@@ -153,7 +176,8 @@ pub fn places(
 
 /// Perform and render a request: the frozen player, the frozen instrument, 48 kHz.
 /// `normalize`: bring it to -20 LUFS (off for pieces of a take that are joined before the
-/// take's loudness is set).
+/// take's loudness is set). `directions`: the sound's channels too ([`Audio::channels`]), for
+/// a take going into a room; the samples are the same to the bit without them.
 pub fn render(
     profile: &PlayerProfile,
     s: &InstrumentSpec,
@@ -161,22 +185,31 @@ pub fn render(
     dynamic: Option<&Dynamic>,
     wear: &Wear,
     normalize: bool,
+    directions: bool,
 ) -> Result<Audio, String> {
     let perf = performed(profile, request, dynamic)?;
-    let x = radiate_spliced(s, &perf, wear)?;
-    if let Some(i) = x.iter().position(|v| !v.is_finite()) {
-        return Err(format!(
-            "the engine's output is not finite from {:.3} s",
-            i as f64 / s.fs
-        ));
+    let rows = radiate_spliced(s, &perf, wear, directions)?;
+    for x in &rows {
+        if let Some(i) = x.iter().position(|v| !v.is_finite()) {
+            return Err(format!(
+                "the engine's output is not finite from {:.3} s",
+                i as f64 / s.fs
+            ));
+        }
     }
-    let y = dsp::resample(&x, s.fs.round() as u32, dsp::FS_OUT);
+    let out = |x: &Vec<f64>| dsp::resample(x, s.fs.round() as u32, dsp::FS_OUT);
+    let y = out(&rows[0]);
+    let channels = rows[1..]
+        .iter()
+        .map(|x| out(x).iter().map(|v| *v as f32).collect())
+        .collect();
     let (y, gain) = match normalize.then(|| dsp::normalize(&y, dsp::FS_OUT, dsp::LUFS)) {
         Some(Some((y, g))) => (y, Some(g)),
         _ => (y, None),
     };
     Ok(Audio {
         samples: y.iter().map(|v| *v as f32).collect(),
+        channels,
         fs: dsp::FS_OUT,
         gain,
         places: perf
@@ -193,6 +226,48 @@ mod tests {
     use super::*;
     use crate::Library;
     use serde_json::json;
+
+    #[test]
+    fn a_take_carries_its_directions_beside_the_sound_it_had() {
+        let lib = Library::new(Library::default_root()).unwrap();
+        let inst = lib.instrument("violin").unwrap();
+        let spec = inst.spec().unwrap();
+        let request = json!({
+            "events": [
+                {"t_s": 0.05, "midi": 67, "on": true, "vel": 0.6},
+                {"t_s": 0.3, "midi": 67, "on": false, "vel": 0.6},
+            ],
+            "seconds": 0.4, "seed": 12, "natural": true,
+            "strokes": [[0.05, 0.3]],
+        });
+        let perf = performed(&inst.profile, &request, None).unwrap();
+        let with = tutti_strings::take::play_toward(&spec, &perf, false, false, true).unwrap();
+        let bare = tutti_strings::take::play(&spec, &perf, false, false).unwrap();
+        let n = with.radiated.len();
+        let peak = with.radiated.iter().fold(0.0f64, |a, v| a.max(v.abs()));
+        assert!(peak > 0.0 && bare.channels.is_empty());
+        assert_eq!(with.channels.len(), 4 * n);
+        // the channels are output rows beside the sound's own: it is the take without them
+        assert!(with.radiated == bare.radiated);
+        // toward the top (u = +z) the channels are that sound: W + Z
+        let (w, z) = (&with.channels[..n], &with.channels[3 * n..]);
+        for i in 0..n {
+            assert!((w[i] + z[i] - with.radiated[i]).abs() < 1e-9 * peak);
+        }
+        // and the rendered take carries them at 48 kHz, in pascals, when it is asked to: a
+        // listening take has none, and is the same sound
+        let wear = Wear::default();
+        let a = render(&inst.profile, &spec, &request, None, &wear, true, true).unwrap();
+        let b = render(&inst.profile, &spec, &request, None, &wear, true, false).unwrap();
+        assert!(b.channels.is_empty() && b.samples == a.samples);
+        assert_eq!(a.channels.len(), 4);
+        assert!(a.channels.iter().all(|c| c.len() == a.samples.len()));
+        let g = a.gain.unwrap();
+        for (i, v) in a.samples.iter().enumerate() {
+            let top = (a.channels[0][i] + a.channels[3][i]) as f64 * g;
+            assert!((top - *v as f64).abs() < 1e-4 * peak * g);
+        }
+    }
 
     #[test]
     fn a_note_s_vibrato_shape_is_the_player_s_own() {

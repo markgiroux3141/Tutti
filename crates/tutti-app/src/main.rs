@@ -235,6 +235,8 @@ impl App {
                 &cache,
                 &progress,
                 &cancel,
+                // composing: the sound toward the top alone (the channels are a room render's)
+                false,
             );
             let mut j = lock(&job);
             j.piece_started = None;

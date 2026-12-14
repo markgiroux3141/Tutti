@@ -122,12 +122,27 @@ fn whole(v: Vec<f64>) -> Vec<i64> {
 /// The engine's outputs for a player's performance on the frozen instrument
 /// (`tutti.strings.spec.simulate` after `player_spec.perform`): with the mute on the bridge
 /// (the instrument's fitted one) or the bow turned to its wood for the whole take
-/// (`<instrument>.simulate(mute_kg=, tratto=)`).
+/// (`<instrument>.simulate(mute_kg=, tratto=)`). The sound toward the top alone: what a
+/// listening take needs ([`play_toward`] for the sound's channels, which a room asks for).
 pub fn play(
     s: &InstrumentSpec,
     perf: &Performance,
     mute: bool,
     tratto: bool,
+) -> Result<Outputs, String> {
+    play_toward(s, perf, mute, tratto, false)
+}
+
+/// [`play`] with the sound's channels W, X, Y, Z asked for (`directions`: the body's leans,
+/// docs/strings/VIOLIN_DIRECTIVITY_PLAN.md) beside the sound toward the top, which they leave
+/// as it is to the bit. They cost the body four more output rows a step, so only a take that
+/// is going into a room asks (the user's call, 2026-12-14: off while composing).
+pub fn play_toward(
+    s: &InstrumentSpec,
+    perf: &Performance,
+    mute: bool,
+    tratto: bool,
+    directions: bool,
 ) -> Result<Outputs, String> {
     let n = perf.n;
     let finger_string = whole(rows(&perf.finger_string, n));
@@ -157,6 +172,7 @@ pub fn play(
             .collect(),
         mute_kg: if mute { s.mute.mass_kg } else { 0.0 },
         tratto,
+        directions,
         ..Take::default()
     };
     let mut ctl = Controls {
