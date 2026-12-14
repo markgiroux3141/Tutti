@@ -648,4 +648,6 @@ uv run python scripts/woodwind/clarinet_mozart_k622.py --help   # scripts: scrip
   removes the digitizers).
 - Never run `ruff --fix` / `ruff format` on a `$VAR` file list set after a step that can fail.
   Empty means the whole repo.
-- Pin BLAS to one thread (`OPENBLAS_NUM_THREADS=1`) when another job saturates the cores.
+- Pin BLAS to one thread (`OPENBLAS_NUM_THREADS=1`) when another job saturates the cores. Not for
+  `tests/woodwind/test_shell_rust.py`: its tolerance is round-off (1e-9) and two cases miss it by 10 %
+  on one thread (the Python reference's sums change).

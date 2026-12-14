@@ -26,6 +26,9 @@ are Fable's answers.
   opening under the lips, the default), K. 314's phrasing on it, the half-hole at 0.5 mm (D0-D3).
 - [OBOE_BRIGHTNESS_PLAN.md](woodwind/OBOE_BRIGHTNESS_PLAN.md): the one flaw left by ear, parked
   (a pinched mf first).
+- [OBOE_DEEP_REED_PLAN.md](woodwind/OBOE_DEEP_REED_PLAN.md): the deep reed with a per-note player,
+  the oboe since 2026-12-14 (the three plans above are the earlier oboe's); the clarinet's pathway
+  by the same method.
 - [REED_MOUTH_DEEP_PLAN.md](woodwind/REED_MOUTH_DEEP_PLAN.md): a spike, the double reed and the
   mouth simulated in depth (cane shells, the flow through the closing gap, water, lips, mouth).
 - [LISTENING_PLAYER_HANDOFF.md](woodwind/LISTENING_PLAYER_HANDOFF.md),
