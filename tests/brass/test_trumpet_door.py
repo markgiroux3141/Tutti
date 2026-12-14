@@ -46,6 +46,63 @@ def test_the_breath_follows_the_dynamics_and_inverts():
     assert 15.0 < lab.level_dba(m, 1.0) - lab.level_dba(m, 0.0) < 35.0
 
 
+def test_the_lips_follow_the_breath_over_gcs_whole_range():
+    # docs/brass/TRUMPET_PLAN.md "The dynamic range": per note the tension against the breath
+    out = subprocess.run([sys.executable, str(ROOT / "scripts" / "brass" / "trumpet_dynamics.py"),
+                          "write", "--check"], capture_output=True, text=True)  # fmt: skip
+    assert out.returncode == 0, out.stdout + out.stderr
+    cfg = lab.config()
+    assert lab.follows()
+    moved = []
+    for m in tr.NOTES:
+        d = cfg["dynamics"][str(m)]
+        t = cfg["breath"][str(m)]["target_dba"]
+        # GC's pp and ff are on the path (the table's one tension stopped short of both)
+        assert d["dba"][0] <= t[0] + 0.5 and d["dba"][-1] >= t[-1], m
+        assert all(b > a for a, b in zip(d["dba"], d["dba"][1:], strict=False)), m
+        assert all(b > a for a, b in zip(d["over"], d["over"][1:], strict=False)), m
+        k = 7.0 * hz(m)
+        pp, mf, ff = (lab.breath_pa(m, lab.DYNAMICS[x]) / k for x in ("pp", "mf", "ff"))
+        assert d["over"][0] <= pp < mf < ff <= d["over"][-1], m
+        moved.append(1200 * np.log2(lab.lip_follow(m, mf)))
+        # without the follow the map is the table's own
+        row = cfg["breath"][str(m)]
+        assert lab.breath_pa(m, 0.0, follow=False) == pytest.approx(row["door_over"][0] * k) \
+            or lab.breath_pa(m, 0.0, follow=False) > row["door_over"][0] * k  # fmt: skip
+    # at mf the lips stay about where the table put them (the pieces as they were)
+    assert abs(float(np.median(moved))) < 5.0 and max(abs(c) for c in moved) < 70.0
+    # the low notes' lips slacken by more than a semitone from pp to ff
+    lo, hi = (lab.lip_follow(53, lab.breath_pa(53, v) / (7.0 * hz(53))) for v in (0.0, 1.0))
+    assert 1200 * np.log2(lo / hi) > 100.0
+
+
+def test_ppp_and_fff_carry_gcs_range_on_along_the_path():
+    cfg = lab.config()
+    for m in tr.NOTES:
+        d = cfg["dynamics"][str(m)]
+        k = 7.0 * hz(m)
+        ppp, pp, ff, fff = (
+            lab.breath_pa(m, lab.DYNAMICS[x]) / k for x in ("ppp", "pp", "ff", "fff")
+        )
+        assert d["over"][0] - 1e-9 <= ppp <= pp < ff <= fff <= d["over"][-1] + 1e-9, m
+    # fff asks 6 dB over ff and is held at a player's loudest: 3 dB over GC's ff and no more
+    # than his loudest note (LOUD_*); a velocity outside 0-1 is its dB past the range's end
+    row = cfg["breath"]["58"]
+    span = row["target_dba"][-1] - row["target_dba"][0]
+    assert 5.0 < 0.25 * span < 8.0
+    assert lab.LOUD_OVER_FF_DB == 3.0 and row["target_dba"][-1] + 3.0 < lab.LOUD_MAX_DBA
+    assert lab.breath_pa(58, 1.25) == pytest.approx(lab.breath_pa(58, 1.0, 3.0))
+    assert lab.breath_pa(58, 1.0, 2.0) < lab.breath_pa(58, 1.25) == lab.breath_pa(58, 2.0)
+    assert lab.breath_pa(58, -0.15) == pytest.approx(lab.breath_pa(58, 0.0, -0.15 * span))
+    # the top notes are at his loudest already: B flat 5 has under 1 dB left over its ff
+    top = cfg["breath"]["82"]["target_dba"][-1]
+    assert 0.0 < lab.LOUD_MAX_DBA - top < 1.0
+    assert lab.breath_pa(82, 1.25) == pytest.approx(lab.breath_pa(82, 1.0, lab.LOUD_MAX_DBA - top))
+    # ppp is softer than pp on the low and middle notes; D5's path ends at its pp
+    assert lab.breath_pa(58, -0.15) < 0.9 * lab.breath_pa(58, 0.0)
+    assert lab.breath_pa(74, -0.15) == pytest.approx(lab.breath_pa(74, 0.0), rel=0.02)
+
+
 def test_note_health_reads_steady_and_beating_notes():
     t = np.arange(int(0.8 * FS_SIM)) / FS_SIM
     f0 = 392.0

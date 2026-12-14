@@ -270,7 +270,7 @@ def _note(args):
     spec.loader.exec_module(oc)
     lip = replace(lab.LIP, **CANDS[name])
     line = [tp.LineNote(midi, 0.3, 0.6, False, tension.VEL)]
-    habits = replace(tp.Habits(), lip_scatter_cents=0.0, lip_wander_cents=0.0)
+    habits = replace(tp.EXACT, lip_scatter_cents=0.0, lip_wander_cents=0.0)
     ctl = tp.controls(line, tension.chart(), 1.3, habits, seed=1)
     ctl.mouth_pa = ctl.mouth_pa * (over * K * hz(midi) / lab.breath_pa(midi, tension.VEL))
     horn, net = lab.net_for()

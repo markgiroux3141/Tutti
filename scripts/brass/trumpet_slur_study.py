@@ -228,7 +228,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
-    habits = replace(tp.Habits(), **parse_set(a.set))
+    habits = replace(tp.EXACT, **parse_set(a.set))
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = [(ln, d, habits, sd) for ln in a.lines for d in a.dyn for sd in a.seeds]
     with ProcessPoolExecutor(min(a.workers, len(jobs))) as ex:

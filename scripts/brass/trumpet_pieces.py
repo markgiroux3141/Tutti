@@ -25,7 +25,12 @@ Writes reports/brass/trumpet_pieces/<piece>.wav and <piece>_plate.wav (-20 LUFS)
 and <piece>.json (the interpretation, both measurements side by side).
 
     uv run python scripts/brass/trumpet_pieces.py [--only air ...]
-        [--seed 1] [--workers 6]
+        [--seed 1] [--workers 6] [--drift 1] [--suffix _today]
+
+``--drift X``: the player's drift (``trumpet_player.Habits.drift``; docs/brass/TRUMPET_PLAN.md
+"A player's drift") at that degree, the interpretation's own onset and level noise off (the
+drift has both); the files carry ``_drift``. ``--suffix``: more of the files' names, so a run
+keeps the earlier takes.
 """
 
 from __future__ import annotations
@@ -46,7 +51,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.brass import lips
+from tutti.brass import lips  # noqa: E402
 from tutti.brass import trumpet as tr  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
@@ -161,7 +166,7 @@ def line_of(played: list[rules.Played], habits: tp.Habits, dynamic: str = "mf",
     return out
 
 
-def _phrase(args) -> tuple[int, float, np.ndarray]:
+def _phrase(args) -> tuple[int, float, np.ndarray, list[tuple[float, float]]]:
     k, notes, seed, habits, dynamic = args
     t0 = notes[0].onset_s - PRE_S
     local = [tp.LineNote(n.midi, n.onset_s - t0, n.dur_s, n.slurred, n.vel, n.dyn_db)
@@ -172,24 +177,30 @@ def _phrase(args) -> tuple[int, float, np.ndarray]:
     ctl = tp.controls(local, chart, seconds, habits, seed=1000 * seed + k)
     horn, net = lab.net_for()
     y = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)["radiated"]
-    return k, t0, y
+    # the notes as the player timed them (its onset drift), in the take's time
+    played = [(n.onset_s + t0, n.dur_s) for n in tp.timed(local, habits, 1000 * seed + k)]
+    return k, t0, y, played
 
 
 def render(line: list[tp.LineNote], phrase_of: list[int], habits: tp.Habits, seed: int,
-           workers: int, dynamic: str = "mf") -> np.ndarray:  # fmt: skip
+           workers: int, dynamic: str = "mf",
+           ) -> tuple[np.ndarray, list[tuple[float, float]]]:  # fmt: skip
+    """The take and each note's (onset, length) as played, in the line's order."""
     groups: dict[int, list[tp.LineNote]] = {}
     for n, p in zip(line, phrase_of, strict=True):
         groups.setdefault(p, []).append(n)
     jobs = [(k, groups[k], seed, habits, dynamic) for k in sorted(groups)]
     end = max(n.onset_s + n.dur_s for n in line) + HEAD_S + TAIL_S + 0.5
     x = np.zeros(int(end * FS_SIM) + 1)
+    times: dict[int, list[tuple[float, float]]] = {}
     with ProcessPoolExecutor(min(workers, len(jobs))) as ex:
-        for k, t0, y in ex.map(_phrase, jobs):
+        for k, t0, y, played in ex.map(_phrase, jobs):
             i0 = int(round((t0 + HEAD_S) * FS_SIM))
             seg = y[: x.size - i0]
             x[i0 : i0 + seg.size] += seg
+            times[k] = played
             print(f"    phrase {k}: {len(groups[k])} notes", flush=True)
-    return x
+    return x, [t for k in sorted(times) for t in times[k]]
 
 
 def write_reference(take: str, x: np.ndarray) -> None:
@@ -235,16 +246,22 @@ def main() -> None:
     ap.add_argument("--articulation", choices=("written", "legato", "breath"), default="written")
     ap.add_argument("--tongue-depth", type=float, default=LEGATO_TONGUE,
                     help="the legato tongue's depth (--articulation legato)")  # fmt: skip
+    ap.add_argument("--drift", type=float, default=None,
+                    help="the player's drift (default: the player's own; 0: none)")  # fmt: skip
+    ap.add_argument("--suffix", default="", help="added to the files' names")
     a = ap.parse_args()
     tag = ("" if a.dynamic == "mf" else f"_{a.dynamic}") + (
         "" if a.articulation == "written" else f"_{a.articulation}"
     )
+    tag += ("" if a.drift is None else f"_drift{a.drift:g}") + a.suffix
     if not common.plate_response().size:
         raise SystemExit("no EMT 140 response: data/impulse_responses/emt140_t2.5_96000.npy")
     OUT.mkdir(parents=True, exist_ok=True)
     habits = tp.LYRICAL
     if a.articulation == "legato":
         habits = replace(habits, tongue_depth=a.tongue_depth)
+    if a.drift is not None:
+        habits = replace(habits, drift=a.drift)
     for piece in PIECES:
         if a.only and piece not in a.only:
             continue
@@ -254,21 +271,25 @@ def main() -> None:
         ref_rows = aligned(x_ref, fs_ref, notes)
         ref_an = analysis.analyse(ref_rows, bar_q)
         style = rules.style_for(ref_an["s_per_quarter"])
+        if habits.drift:  # the onsets' and the level's noise are the player's drift
+            style = replace(style, onset_jitter=0.0, level_note_db=0.0)
         played = rules.interpret(notes, style, a.seed)
         line = line_of(played, habits, a.dynamic, a.articulation)
         print(f"{piece}: {len(notes)} notes, {style.s_per_quarter:.3f} s per quarter (URMP's), "
               f"{sum(p.breath_after for p in played)} breaths", flush=True)  # fmt: skip
-        x = render(line, [p.phrase for p in played], habits, a.seed, a.workers, a.dynamic)
+        x, times = render(line, [p.phrase for p in played], habits, a.seed, a.workers, a.dynamic)
         y = study.to48(x)
         fs = common.FS
         common.finish(NAME, piece + tag, y, root=OUT.parent)
         # the same measurements on both
         mine_rows = aligned(y, fs, notes)
         mine_an = analysis.analyse(mine_rows, bar_q)
-        mine_notes = [art.NoteIn(n.onset_s + HEAD_S, n.midi, n.dur_s) for n in line]
+        mine_notes = [art.NoteIn(t + HEAD_S, n.midi, d)
+                      for n, (t, d) in zip(line, times, strict=True)]  # fmt: skip
         res = {
             "piece": piece,
             "dynamic": a.dynamic,
+            "drift": habits.drift,
             "variant": {"articulation": a.articulation, "tongue_depth": habits.tongue_depth},
             "score": PIECES[piece][0],
             "notes": len(notes),

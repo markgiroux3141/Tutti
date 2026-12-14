@@ -46,7 +46,7 @@ GEO = lab.GEO
 
 
 def impedance(
-    midi: int, freqs: np.ndarray = F_GRID, rad: radiation.Radiation | None = lab.RAD,
+    midi: int, freqs: np.ndarray = F_GRID, rad: radiation.Radiation | None = lab.RAD_AXIS,
     geo: tr.Geometry | None = None,
 ):  # fmt: skip
     """The cup's input impedance (Pa s / m^3) with the pistons of concert ``midi``, on the horn
@@ -348,7 +348,7 @@ def measure(out: dict, midi: int, t0: float, t1: float | None = None, bands: boo
 
 def held(
     lip: lips.Lip, midi: int, ratio: float, over: float, seconds: float = 1.0, nl: float = 0.0,
-    rad: radiation.Radiation | None = lab.RAD, keep: bool = False, bands: bool = True,
+    rad: radiation.Radiation | None = lab.RAD_AXIS, keep: bool = False, bands: bool = True,
     geo: tr.Geometry | None = None,
 ) -> dict:  # fmt: skip
     """One note tongued and held at ``over`` x 7 Pa/Hz x f, the lips' (opening's) resonance
@@ -371,7 +371,7 @@ def held(
 
 def swell(
     lip: lips.Lip, midi: int, ratio: float, overs: tuple[float, ...], hold_s: float = 0.5,
-    ramp_s: float = 0.3, nl: float = 0.0, rad: radiation.Radiation | None = lab.RAD,
+    ramp_s: float = 0.3, nl: float = 0.0, rad: radiation.Radiation | None = lab.RAD_AXIS,
     geo: tr.Geometry | None = None,
 ) -> list[dict]:  # fmt: skip
     """One breath, stepped through ``overs`` (x 7 Pa/Hz x f; each held ``hold_s`` after a ramp
@@ -432,7 +432,7 @@ def _table_cell(args):
 def table_key() -> str:
     here = Path(__file__).resolve().parent
     src = (here / "lips.py").read_bytes()
-    tag = {"lip": asdict(DOOR), "geo": asdict(GEO), "rad": asdict(lab.RAD), "rys": RYS,
+    tag = {"lip": asdict(DOOR), "geo": asdict(GEO), "rad": asdict(lab.RAD_AXIS), "rys": RYS,
            "overs": TABLE_OVERS, "cells": "tongued"}  # fmt: skip
     return hashlib.sha256(src + json.dumps(tag, sort_keys=True).encode()).hexdigest()[:12]
 

@@ -1,0 +1,62 @@
+{
+ "ff": {
+  "1": {
+   "off_pitch": [],
+   "notes": 7,
+   "dba": 110.3,
+   "top_kpa": 23.0
+  },
+  "2": {
+   "off_pitch": [],
+   "notes": 7,
+   "dba": 109.9,
+   "top_kpa": 22.7
+  },
+  "3": {
+   "off_pitch": [],
+   "notes": 7,
+   "dba": 110.3,
+   "top_kpa": 22.5
+  }
+ },
+ "fff": {
+  "1": {
+   "off_pitch": [],
+   "notes": 7,
+   "dba": 114.8,
+   "top_kpa": 25.6
+  },
+  "2": {
+   "off_pitch": [],
+   "notes": 7,
+   "dba": 114.8,
+   "top_kpa": 25.3
+  },
+  "3": {
+   "off_pitch": [],
+   "notes": 7,
+   "dba": 114.5,
+   "top_kpa": 25.4
+  }
+ },
+ "blare": {
+  "1": {
+   "off_pitch": [],
+   "notes": 7,
+   "dba": 117.9,
+   "top_kpa": 27.7
+  },
+  "2": {
+   "off_pitch": [],
+   "notes": 7,
+   "dba": 118.1,
+   "top_kpa": 26.6
+  },
+  "3": {
+   "off_pitch": [],
+   "notes": 7,
+   "dba": 117.6,
+   "top_kpa": 27.7
+  }
+ }
+}

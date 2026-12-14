@@ -72,7 +72,7 @@ def lines(step: str) -> dict[str, tuple[list[tp.LineNote], tp.Habits, int]]:
         c = float(step.removeprefix("slurs_over"))
         for dyn in ("p", "mf", "f"):
             out[dyn] = (slurred_line(SLURS, 0.35, lab.DYNAMICS[dyn]),
-                        replace(tp.Habits(), slur_overshoot_cents=c), 1)  # fmt: skip
+                        replace(tp.EXACT, slur_overshoot_cents=c), 1)  # fmt: skip
     elif step in ("slurs", "valves", "legato"):
         notes = SLURS if step == "slurs" else VALVES
         dur = 0.35 if step == "slurs" else 0.3
@@ -80,16 +80,16 @@ def lines(step: str) -> dict[str, tuple[list[tp.LineNote], tp.Habits, int]]:
             v = lab.DYNAMICS[dyn]
             if step == "legato":
                 out[dyn] = (slurred_line(notes, dur, v, slur=False),
-                            replace(tp.Habits(), tongue_depth=0.5), 1)  # fmt: skip
+                            replace(tp.EXACT, tongue_depth=0.5), 1)  # fmt: skip
             else:
-                out[dyn] = (slurred_line(notes, dur, v), tp.Habits(), 1)
+                out[dyn] = (slurred_line(notes, dur, v), tp.EXACT, 1)
     elif step == "seeds":
         ph = _load("ph", "trumpet_phrases.py")
         for seed in (1, 2, 3):
             ln = tp.from_phrase(ph.passages()["ode"].notes)
             for n in ln:
                 n.vel = tension.VEL
-            out[f"seed{seed}"] = (ln, tp.Habits(), seed)
+            out[f"seed{seed}"] = (ln, tp.EXACT, seed)
     return out
 
 

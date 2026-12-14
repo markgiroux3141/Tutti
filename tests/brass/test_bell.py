@@ -110,3 +110,26 @@ def test_rust_and_python_agree_with_the_bell_load():
             scale = np.max(np.abs(a[key]))
             assert scale > 0
             assert np.max(np.abs(a[key] - b[key])) <= 1e-9 * scale
+
+
+def test_the_trumpet_is_heard_off_the_axis():
+    """The listening point (trumpet_lab.RAD, 45 degrees off the bell's axis since 2026-12-13)
+    shares the axis' load, so the horn plays the same and only the listener's filter differs:
+    level with the axis under 500 Hz, the top well under it (the BEM's pattern)."""
+    from tutti.brass import trumpet_lab as lab
+
+    assert radiation.POINTS[lab.RAD.point] == (radiation.POINTS["iowa"][0], 45.0)
+    assert lab.RAD_AXIS == radiation.Radiation()  # the fits' point: Iowa's, on the axis
+    horn, _ = lab.net_for()
+    axis, heard = radiation.prepare(horn, lab.RAD_AXIS), radiation.prepare(horn, lab.RAD)
+    assert heard.load == axis.load
+    f = np.fft.rfftfreq(axis.fir.size, 1 / 96_000)
+    off, on = np.abs(np.fft.rfft(heard.fir)), np.abs(np.fft.rfft(axis.fir))
+
+    def band(lo, hi):
+        sel = (f >= lo) & (f < hi)
+        return float(np.mean(20 * np.log10(off[sel] / on[sel])))
+
+    assert abs(band(100, 500)) < 1.0
+    assert -6.0 < band(1000, 2000) < -1.0
+    assert band(4000, 8000) < -10.0

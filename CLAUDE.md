@@ -50,7 +50,77 @@ built there and imported; the instruments are maintained only here.
   search's candidate, the measured player (Sarabande / Bourrée). Open: the top's soft octave
   leaps, C6-D6 hiss, note endings (docs/woodwind/FLUTE_PLAN.md).
 - **Trumpet** (`tutti/brass/trumpet*.py`, `config/brass/trumpet.json`): the wider door lip, bell
-  BEM, player, upward slurs, the third slide (docs/brass/TRUMPET_PLAN.md).
+  BEM, player, upward slurs, the third slide (docs/brass/TRUMPET_PLAN.md). **2026-12-13:**
+  the lips follow the breath (the config's "dynamics", `scripts/brass/trumpet_dynamics.py`: every
+  note in tune at GC's pp to ff, 24.7 dB against his 24.8; the intonation's draws sized in pitch);
+  marks on a note (`trumpet_player.MARKS`: staccato to tenuto, accents, flutter, vibrato, trills,
+  fast tonguing, shapes), fitted to the Philharmonia trumpeter
+  (`scripts/brass/trumpet_articulations.py`, TRUMPET_PLAN.md "Articulations"; the user: the fast
+  tongue's short stop, "accents sound good"); lyrical lines soft-tongued (`LYRICAL`: a tongued
+  note played as a slur with a dip of the air, `legato40`, the user: "the smoothest";
+  docs/brass/TRUMPET_LEGATO_PLAN.md). Past the measured range (`scripts/brass/trumpet_extremes.py`,
+  TRUMPET_PLAN.md "Past ff and under pp"): ppp is pp - 4 dB (the user: the soft steps are slow
+  to sound but usable); the loud steps "start sounding fake like a sawtooth", so the loud end is
+  **bounded at a player's** (`trumpet_lab.LOUD_*`: ff + 3 dB and at most GC's loudest note,
+  112.1 dB(A); fff asks 6 dB and is held there). The two ends' physics
+  (`scripts/brass/trumpet_ends.py`, TRUMPET_PLAN.md "The two ends' physics"): the lips don't
+  saturate at ff (Stevenson 2009, Bromage 2007: `Lip.stiff_m` stays off); the mouthpiece throat's
+  loss is real and missing, bends the level's curve toward GC's but doesn't darken the tone
+  (not adopted: an engine change and a refit, the user's call); the loud start spikes ~3 dB
+  over a player's for 10 ms (open); the soft starts are a player's. Three player rules found
+  by real phrases: at a note's softest breath the draws shrink (`floor_*`), the lips' draws are
+  bounded at 2 sd (`lip_draw_max_cents`), no marked note under 0.10 s (`short_min_s`). Real
+  phrases from Mutopia's sources (`scripts/brass/trumpet_classics.py`, `data/scores/trumpet/`:
+  Gounod's Ave Maria twice, Bist du bei mir, the Danse napolitaine, La Réjouissance at ff) in
+  reports/brass/trumpet/classics/ and the bounded f / ff / fff in reports/brass/trumpet/ends/listen/:
+  the user (2026-12-13): "the bound is fine, and everything sounds good", but the pieces are
+  "very exact and clinical": a real player's drift (the imperfections in every parameter).
+  **The player drifts, at half the measured amounts** (`Habits.drift` 0.5 with the phrasing
+  `trumpet_classics.FEEL` 0.5; the user, 2026-12-13, on 0 / 0.5 / 1 / 1.5: "half works,
+  anything more than that is too much drift"; TRUMPET_PLAN.md "A player's drift",
+  `trumpet_player.DRIFT`, `timed`, `LineNote.own`, `scripts/brass/trumpet_drift.py`): rule +
+  drift of a set degree + a note's own value on every gesture, the onsets (at degree 1: 6 %
+  of the spacing, 30 ms at most), each note's level and a slow wander, the attack's
+  strength, a slow pitch wander, sized from URMP's 22 trumpet parts where measured and design
+  otherwise; held to 2 dB under pp (`drift_soft_room_db`: softer, a short pp note dropped an
+  octave). Degree 0 is bit for bit the player before the drift: `trumpet_player.EXACT` /
+  `LYRICAL_EXACT`, which **every study of a rule or of the instrument plays** (so stored
+  results reproduce); performances play `Habits()` / `LYRICAL`. At half no note is lost on
+  the five phrases or on URMP's three pieces (860 notes; the onsets' noise 2.7-4.8 % against
+  the trumpeters' 5.8-8.6, the level's contour 0.4-0.6 dB against 1.1-1.7: the ear's degree
+  is under the recordings' measure). The takes: reports/brass/trumpet/classics/ and
+  reports/brass/trumpet_pieces/ `<piece>.wav` (the comparison takes are deleted). Open
+  there: the attack's rise still spreads 17-18 % (players 32-35 %); not built: the tone's
+  drift (an engine change), fatigue, cracked notes, the slur's timing.
+  The user (2026-12-13): "it's sounding better", and the soft
+  dynamic "more realistic and fuller than the loud dynamic which sounds a bit thinner and more
+  synthesized". **The trumpet is heard 45 deg off the bell's axis** (2026-12-13, the user:
+  "45 degrees sounds much better for all dynamics, let's adopt it"; `trumpet_lab.RAD`,
+  `radiation.POINTS["off_45"]`; `scripts/brass/trumpet_loud.py`, TRUMPET_PLAN.md "The loud
+  tone", reports/brass/trumpet/loud/): on the axis, from B♭4 up, the ff had 14 / 20 dB more
+  at 4-8 / 8-16 kHz than Iowa's ff and the Philharmonia's fortissimo; the BEM's own pattern at
+  45 deg puts the top notes on both recordings at every dynamic (rms miss 8-11 -> 1.9-3 dB).
+  Only what the listener is sent changed: the load is one for every point, so the playing is
+  sample for sample the same, and **the fits and the levels stay on the axis**
+  (`trumpet_lab.RAD_AXIS`: `blow`, `lip_soft`; the fit scripts' `FT_POINT`: no cache moved).
+  A study measures at its source's point and writes its listening files from
+  `trumpet_lab.heard` (`trumpet_ends.py` and `trumpet_extremes.py` had written theirs on the
+  axis at 1 m: the loud steps heard as "a sawtooth" were heard there). Re-rendered at the
+  point: classics/, ends/listen/, trumpet_pieces `<piece>.wav`; the
+  articulations', legato's and extremes' listening sets are still the axis' takes. The cost:
+  the low notes at f and ff are now further from the recordings (E3-F4 at ff 8.1 dB rms from
+  Iowa's, 5.0 on the axis: their loud brassiness is short, open). Iowa's ff rises 4.7 dB an
+  octave over the range, ours (GC's) 8, so a balanced ff (`trumpet_loud.balance_db`: + 3 dB at
+  E3 to - 3 at B♭5, design; at 45 deg 5.3 / 1.8 dB from Iowa's ff at the two ends) was
+  heard and **not adopted** (the user: "I can't tell much difference"). The user: an off-axis
+  listening point "might be an idea for the string instruments as well", for another session.
+  Open: the low notes' loud brassiness, a weak second oscillation on D5-B♭5 at ff (lines
+  between the harmonics, -17 to -28 dB re the whole on the axis against players' -35), the
+  low notes' fundamental.
+  Also open: trills over two or three valves, the pp of the top notes (the floor), the
+  throat's loss (the user's call), glissando and mutes. **Every gap is listed in
+  TRUMPET_PLAN.md "Status"** (2026-12-14, the user: "I'll pick up the remaining work later");
+  nothing of 2026-12-13/14 is committed (worktree `Tutti-trumpet`, branch `trumpet`).
 - **Tuba**: fitted to the BE994's impedance; the one-mode lip's faults are open
   (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md).
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later

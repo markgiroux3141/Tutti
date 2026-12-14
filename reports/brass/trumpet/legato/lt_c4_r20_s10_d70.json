@@ -1,0 +1,425 @@
+{
+ "habits": {
+  "valve_press_s": 0.02,
+  "valve_release_s": 0.03,
+  "valve_bias_s": 0.0,
+  "valve_jitter_s": 0.001,
+  "tongue_depth": 0.7,
+  "stop_s": 0.01,
+  "legato_valve_mid_s": 0.0,
+  "tongue_close_s": 0.004,
+  "tongue_release_s": 0.02,
+  "_arts": [
+   "tongued"
+  ]
+ },
+ "median": {
+  "tongued valve": {
+   "hole_ms": 18.5,
+   "hole6_ms": 30.0,
+   "hole20_ms": 0.0,
+   "dip_db": -19.16,
+   "inharmonic_db": -24.65,
+   "burst_db": 7.85,
+   "landed": 1.0
+  },
+  "tongued": {
+   "hole_ms": 14.0,
+   "hole6_ms": 27.5,
+   "hole20_ms": 0.0,
+   "dip_db": -17.44,
+   "inharmonic_db": -20.25,
+   "burst_db": 7.55,
+   "landed": 1.0
+  },
+  "tongued valve1": {
+   "hole_ms": 16.0,
+   "hole6_ms": 24.0,
+   "hole20_ms": 0.0,
+   "dip_db": -17.44,
+   "inharmonic_db": -13.5,
+   "burst_db": 3.75,
+   "landed": 1.0
+  },
+  "tongued valve3": {
+   "hole_ms": 1.0,
+   "hole6_ms": 17.5,
+   "hole20_ms": 0.0,
+   "dip_db": -12.3,
+   "inharmonic_db": -58.7,
+   "burst_db": 8.1,
+   "landed": 1.0
+  },
+  "tongued partial": {
+   "hole_ms": 5.5,
+   "hole6_ms": 33.5,
+   "hole20_ms": 0.0,
+   "dip_db": -14.21,
+   "inharmonic_db": -15.25,
+   "burst_db": 6.85,
+   "landed": 1.0
+  },
+  "tongued cross": {
+   "hole_ms": 13.0,
+   "hole6_ms": 21.5,
+   "hole20_ms": 0.5,
+   "dip_db": -20.73,
+   "inharmonic_db": -21.1,
+   "burst_db": 6.65,
+   "landed": 1.0
+  }
+ },
+ "diverged": [],
+ "cells": {
+  "valve tongued p s1": [
+   {
+    "from": 65,
+    "to": 67,
+    "hole_ms": 14.0,
+    "hole6_ms": 28.0,
+    "hole20_ms": 0.0,
+    "dip_db": -19.317888456407942,
+    "inharmonic_db": -23.1,
+    "burst_db": 7.7,
+    "landed": 1.0
+   },
+   {
+    "from": 67,
+    "to": 65,
+    "hole_ms": 38.0,
+    "hole6_ms": 52.0,
+    "hole20_ms": 0.0,
+    "dip_db": -19.37511125155097,
+    "inharmonic_db": -25.8,
+    "burst_db": 8.0,
+    "landed": 1.0
+   },
+   {
+    "from": 65,
+    "to": 67,
+    "hole_ms": 18.0,
+    "hole6_ms": 31.0,
+    "hole20_ms": 0.0,
+    "dip_db": -17.15601781559284,
+    "inharmonic_db": -20.6,
+    "burst_db": 6.8,
+    "landed": 1.0
+   }
+  ],
+  "valve tongued mf s1": [
+   {
+    "from": 65,
+    "to": 67,
+    "hole_ms": 24.0,
+    "hole6_ms": 29.0,
+    "hole20_ms": 0.0,
+    "dip_db": -19.553600909019554,
+    "inharmonic_db": -26.7,
+    "burst_db": 14.6,
+    "landed": 1.0
+   },
+   {
+    "from": 67,
+    "to": 65,
+    "hole_ms": 19.0,
+    "hole6_ms": 45.0,
+    "hole20_ms": 0.0,
+    "dip_db": -19.00088263118036,
+    "inharmonic_db": -29.2,
+    "burst_db": 11.3,
+    "landed": 1.0
+   },
+   {
+    "from": 65,
+    "to": 67,
+    "hole_ms": 14.0,
+    "hole6_ms": 27.0,
+    "hole20_ms": 0.0,
+    "dip_db": -17.89453598795253,
+    "inharmonic_db": -23.5,
+    "burst_db": 7.7,
+    "landed": 1.0
+   }
+  ],
+  "valve1 tongued p s1": [
+   {
+    "from": 70,
+    "to": 69,
+    "hole_ms": 13.0,
+    "hole6_ms": 22.0,
+    "hole20_ms": 0.0,
+    "dip_db": -16.706410065823604,
+    "inharmonic_db": -16.1,
+    "burst_db": 12.8,
+    "landed": 1.0
+   },
+   {
+    "from": 69,
+    "to": 70,
+    "hole_ms": 16.0,
+    "hole6_ms": 24.0,
+    "hole20_ms": 0.0,
+    "dip_db": -17.29162262971394,
+    "inharmonic_db": -13.9,
+    "burst_db": 4.4,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 69,
+    "hole_ms": 16.0,
+    "hole6_ms": 24.0,
+    "hole20_ms": 0.0,
+    "dip_db": -16.245917996884863,
+    "inharmonic_db": -13.1,
+    "burst_db": 7.4,
+    "landed": 1.0
+   }
+  ],
+  "valve1 tongued mf s1": [
+   {
+    "from": 70,
+    "to": 69,
+    "hole_ms": 16.0,
+    "hole6_ms": 23.0,
+    "hole20_ms": 0.0,
+    "dip_db": -17.725303093406403,
+    "inharmonic_db": -11.3,
+    "burst_db": 3.1,
+    "landed": 1.0
+   },
+   {
+    "from": 69,
+    "to": 70,
+    "hole_ms": 16.0,
+    "hole6_ms": 28.0,
+    "hole20_ms": 0.0,
+    "dip_db": -18.43812774061096,
+    "inharmonic_db": -15.3,
+    "burst_db": -0.8,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 69,
+    "hole_ms": 16.0,
+    "hole6_ms": 26.0,
+    "hole20_ms": 0.0,
+    "dip_db": -17.591948181013194,
+    "inharmonic_db": -12.7,
+    "burst_db": 2.4,
+    "landed": 1.0
+   }
+  ],
+  "valve3 tongued p s1": [
+   {
+    "from": 60,
+    "to": 62,
+    "hole_ms": 1.0,
+    "hole6_ms": 7.0,
+    "hole20_ms": 0.0,
+    "dip_db": -12.117880898790453,
+    "inharmonic_db": -60.0,
+    "burst_db": 5.6,
+    "landed": 1.0
+   },
+   {
+    "from": 62,
+    "to": 60,
+    "hole_ms": 1.0,
+    "hole6_ms": 28.0,
+    "hole20_ms": 0.0,
+    "dip_db": -12.582019935040101,
+    "inharmonic_db": -54.5,
+    "burst_db": 10.6,
+    "landed": 1.0
+   },
+   {
+    "from": 60,
+    "to": 62,
+    "hole_ms": 0.0,
+    "hole6_ms": 12.0,
+    "hole20_ms": 0.0,
+    "dip_db": -11.956593803790014,
+    "inharmonic_db": -59.1,
+    "burst_db": 3.8,
+    "landed": 1.0
+   }
+  ],
+  "valve3 tongued mf s1": [
+   {
+    "from": 60,
+    "to": 62,
+    "hole_ms": 1.0,
+    "hole6_ms": 19.0,
+    "hole20_ms": 0.0,
+    "dip_db": -12.37489801071813,
+    "inharmonic_db": -54.4,
+    "burst_db": 13.4,
+    "landed": 1.0
+   },
+   {
+    "from": 62,
+    "to": 60,
+    "hole_ms": 2.0,
+    "hole6_ms": 32.0,
+    "hole20_ms": 0.0,
+    "dip_db": -12.231337744562037,
+    "inharmonic_db": -58.3,
+    "burst_db": 13.2,
+    "landed": 1.0
+   },
+   {
+    "from": 60,
+    "to": 62,
+    "hole_ms": 1.0,
+    "hole6_ms": 16.0,
+    "hole20_ms": 0.0,
+    "dip_db": -12.776423847153932,
+    "inharmonic_db": -61.5,
+    "burst_db": 0.5,
+    "landed": 1.0
+   }
+  ],
+  "partial tongued p s1": [
+   {
+    "from": 65,
+    "to": 70,
+    "hole_ms": 2.0,
+    "hole6_ms": 33.0,
+    "hole20_ms": 0.0,
+    "dip_db": -13.682329077758645,
+    "inharmonic_db": -15.6,
+    "burst_db": 9.2,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 65,
+    "hole_ms": 27.0,
+    "hole6_ms": 53.0,
+    "hole20_ms": 0.0,
+    "dip_db": -19.257996272113363,
+    "inharmonic_db": -13.3,
+    "burst_db": 11.6,
+    "landed": 1.0
+   },
+   {
+    "from": 65,
+    "to": 70,
+    "hole_ms": 4.0,
+    "hole6_ms": 34.0,
+    "hole20_ms": 0.0,
+    "dip_db": -14.739905704465418,
+    "inharmonic_db": -19.2,
+    "burst_db": 4.5,
+    "landed": 1.0
+   }
+  ],
+  "partial tongued mf s1": [
+   {
+    "from": 65,
+    "to": 70,
+    "hole_ms": 3.0,
+    "hole6_ms": 27.0,
+    "hole20_ms": 0.0,
+    "dip_db": -12.733834821682944,
+    "inharmonic_db": -14.9,
+    "burst_db": 2.2,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 65,
+    "hole_ms": 25.0,
+    "hole6_ms": 95.0,
+    "hole20_ms": 2.0,
+    "dip_db": -21.38213657204301,
+    "inharmonic_db": -11.3,
+    "burst_db": 20.8,
+    "landed": 1.0
+   },
+   {
+    "from": 65,
+    "to": 70,
+    "hole_ms": 7.0,
+    "hole6_ms": 29.0,
+    "hole20_ms": 0.0,
+    "dip_db": -13.634230529152825,
+    "inharmonic_db": -17.7,
+    "burst_db": -0.9,
+    "landed": 1.0
+   }
+  ],
+  "cross tongued p s1": [
+   {
+    "from": 67,
+    "to": 70,
+    "hole_ms": 10.0,
+    "hole6_ms": 20.0,
+    "hole20_ms": 0.0,
+    "dip_db": -16.080997348515794,
+    "inharmonic_db": -19.9,
+    "burst_db": 10.3,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 67,
+    "hole_ms": 22.0,
+    "hole6_ms": 47.0,
+    "hole20_ms": 6.0,
+    "dip_db": -25.455535945970816,
+    "inharmonic_db": -19.2,
+    "burst_db": 11.5,
+    "landed": 1.0
+   },
+   {
+    "from": 67,
+    "to": 70,
+    "hole_ms": 11.0,
+    "hole6_ms": 21.0,
+    "hole20_ms": 1.0,
+    "dip_db": -22.303565518310364,
+    "inharmonic_db": -22.8,
+    "burst_db": 3.0,
+    "landed": 1.0
+   }
+  ],
+  "cross tongued mf s1": [
+   {
+    "from": 67,
+    "to": 70,
+    "hole_ms": 14.0,
+    "hole6_ms": 19.0,
+    "hole20_ms": 0.0,
+    "dip_db": -17.797067016430898,
+    "inharmonic_db": -19.9,
+    "burst_db": 2.6,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 67,
+    "hole_ms": 22.0,
+    "hole6_ms": 48.0,
+    "hole20_ms": 7.0,
+    "dip_db": -24.5229370421016,
+    "inharmonic_db": -22.3,
+    "burst_db": 17.6,
+    "landed": 1.0
+   },
+   {
+    "from": 67,
+    "to": 70,
+    "hole_ms": 12.0,
+    "hole6_ms": 22.0,
+    "hole20_ms": 0.0,
+    "dip_db": -19.157264655831025,
+    "inharmonic_db": -25.2,
+    "burst_db": -0.2,
+    "landed": 1.0
+   }
+  ]
+ }
+}

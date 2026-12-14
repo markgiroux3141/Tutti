@@ -6,6 +6,101 @@ Rust where the experiments get expensive, a Fable 5.2 handoff if stuck. Branch /
 (beside the clarinet / oboe session in main). BRASS_PLAN.md stays the long list; this is the
 working plan and its record.
 
+## Status (2026-12-14): where it stands, and the gaps
+
+The user, 2026-12-14: write the gaps down here, "I'll pick up the remaining work later". Each
+gap names the section below that holds its numbers.
+
+**Where it stands.** The wider door lip on the BEM bell, the lips following the breath (every
+note in tune at GC's pp to ff, 24.7 dB against his 24.8), the loud end bounded at a player's
+(ff + 3 dB, at most 112.1 dB(A)), marks on a note fitted to the Philharmonia trumpeter, the
+soft tongue on lyrical lines (`LYRICAL`, `legato40`), a player's drift at half the measured
+amounts (`Habits.drift` 0.5, the phrasing `trumpet_classics.FEEL` 0.5), heard 45 degrees off
+the bell's axis (`trumpet_lab.RAD`). The user's verdicts are in the sections' "Heard" lines;
+the last three (2026-12-13): 45 degrees "sounds much better for all dynamics", the balanced
+ff no different (not adopted), "half works, anything more than that is too much drift". The
+trumpet as it is: reports/brass/trumpet/classics/ (five real phrases) and
+reports/brass/trumpet_pieces/ (URMP's Air, Arioso and Jesu beside the recordings).
+
+**Nothing of 2026-12-13/14 is committed** (worktree `D:\Claude Code Projects\Tutti-trumpet`,
+branch `trumpet` off main 920e466; committing and merging are the user's call). The worktree
+has two junctions into main's folder (`real instrument samples`,
+`cache\woodwind\sources\trumpet`): unlink both with `cmd /c rmdir` before removing it.
+
+### The gaps
+
+**The tone.**
+
+1. *The low notes' loud brassiness.* At the listening point E3-F4 at f and ff are 8-25 dB
+   short of the recorded players' 2-16 kHz (rms miss 8.1 dB from Iowa's ff, 16.3 from the
+   Philharmonia's fortissimo), and a crescendo's 2-8 kHz rises 10.7 dB (measured on the
+   axis) where his rises 16-24 from A3 to A4. Their level is not the lever (the balanced ff,
+   3 dB, was not told apart by ear). What is untried: the low notes' ff source against a
+   player's spectrum (the steepening was checked against F&T's Fig. 9 on the top only), the
+   lips' opening and closure there at ff.
+   "The loud tone" (Open), "The dynamic range" (the crescendo).
+2. *A second oscillation on the loud top notes.* D5-B♭5 at ff carry lines 0.65 of the way
+   between the harmonics, with every random part off: -28 / -25 / -17 dB re the whole on the
+   axis (players -35); off the axis most of it goes with the top (+1 to +6 dB over the
+   players'). Not traced to the lip's second motion or the path's edge; no tension within
+   60 c clears D5 and F5. A candidate for what is left of "synthesized". "The loud tone".
+3. *The low notes' fundamental* (the old "h1 excess"): -12 dB re the whole at ff on E3-D4
+   against the players' -15 to -30, +12 to +20 dB at pp and mf. "The loud tone".
+4. *The joins.* Every join carries 8-13 dB more between the harmonics than the players'
+   (-22 to -26 dB against -31 to -36) and a flash of +3 to +6 dB where theirs is under +2.
+   TRUMPET_LEGATO_PLAN.md "Results".
+5. *The low register doubles now and then at soft* (period doubling on written B3-E4, A4:
+   the Air 7 of 249 soft notes, the Arioso 4 of 310). "The third slide" / the table's margin.
+
+**The two ends.**
+
+6. *The mouthpiece throat's loss: the user's call.* Real and missing (100-150 m/s in the
+   throat at ff). It bends the level's curve toward GC's and takes the impossible air away,
+   and does not darken the tone; the price is an engine change in Python and Rust, the lips'
+   path and the breath's map fitted again, every render moved. "The two ends' physics".
+7. *The loud start* spikes about 3 dB for 10 ms more than the Philharmonia trumpeter's (ours
+   2.8-5.9 dB of overshoot, his 1.8); no player's gesture fixes it but on E3 and F5. Heard in
+   La Réjouissance's first 10-20 ms of each note (35-65 c sharp there). "The two ends' physics".
+8. *The pp of the top notes.* From B♭4 up the path ends at GC's pp, and A5 / B♭5 at pp
+   are unsteady in some takes: the door's narrowest window. What would move it is the lip
+   near its threshold (ours 1.6-1.9 Pa/Hz, F&T's players 4-8: "The lip near its threshold",
+   options waiting for the user since 2026-12-04) or a mute. "Past ff and under pp".
+9. *The door opens too wide on the top notes at ff* (0.55-1.0 l/s from B♭4 up; a
+   trumpeter's air is 0.1-0.6). "Past ff and under pp". Goes with 6.
+10. *Under pp the lowest notes are slow to speak* (E3 91 ms at pp, 116 ms 4 dB under; his
+    39). The user: usable. "The two ends' physics" (the soft start).
+
+**The player.**
+
+11. *The attack's rise is too even*: it spreads 17-18 % from note to note at drift 1 (not
+    measured at the default's half), the players' 32-35 %; the rise is the lips' own
+    build-up and what spreads a player's is not found. "A player's drift".
+12. *The drift not built*: the tone's own drift (the lips' rest opening and damping are a
+    take's constants: an engine change), fatigue, cracked notes, the breath's support sagging
+    through a phrase, the slur's timing. At half the pieces' onset noise is 2.7-4.8 % against
+    the trumpeters' 5.8-8.6: the ear's degree, under the recordings' measure. "A player's drift".
+13. *Trills over two or three valves* (B♭3-B, F4-G♭, F4-G: 13-16 of 17 alternations
+    reached, the return hanging ~280 c over the lower note); the tremolo's start and upper
+    share not fitted. "Articulations" (Open).
+14. *Not built*: the glissando, mutes (a geometry: its own work), falls and shakes; a vibrato
+    on loud top notes as the Philharmonia trumpeter plays it (ours only where marked).
+15. *Unheard by the user*: every articulation but the fast tongue and the accents; the URMP
+    pieces on the soft tongue (rendered, `LYRICAL` is `legato40`).
+16. Provisional in the real phrases: the Danse napolitaine's tempo (92), the Ave Maria's
+    swells as one dynamic step where the source writes only the hairpin. "Real phrases".
+
+**Housekeeping.**
+
+17. The older listening sets are still the takes their verdicts were given on, rendered on
+    the bell's axis with no drift: reports/brass/trumpet/articulations/listen/,
+    legato/listen/, extremes/listen/ (and `ends/starts.json`, measured from the last). Their
+    scripts play at the listening point when run again; the loud steps past the bound (heard
+    as "a sawtooth") were heard on the axis at 1 m.
+18. `scripts/brass/trumpet_pieces_tone.py` rebuilds a piece's notes without the player's
+    onset drift (up to 15 ms at the default).
+19. The user's idea, for another session: an off-axis listening point for the string
+    instruments (docs/strings/VIOLIN_DIRECTIVITY_PLAN.md is the violin's plan).
+
 ## What the flute taught (the method)
 
 1. **Measure each stage apart before changing physics.** The flute's hiss was one parameter (the
@@ -1355,10 +1450,713 @@ x2, C4, A4) and 1 at mf (D5); the Arioso 4 / 310 soft (E4, B3, C4 x2), 0 at mf. 
 renders read the Air soft 97 % and the Arioso soft 99 % steady: those are the low register's
 intermittent doubling at soft, not this fault's (open).
 
-### Legato (2026-12-11, planned)
+### Legato (2026-12-11 planned, 2026-12-13 run)
 
 The user: the note changes cut off instead of joining. The hole is the player's 30 ms seal, which
-hides noisy slurred valve changes. The plan: TRUMPET_LEGATO_PLAN.md (nothing run).
+hides noisy slurred valve changes. The plan and its results: TRUMPET_LEGATO_PLAN.md. In short:
+the hole measured (31 ms, -28 dB; a professional's tenuto 14.5 ms, -17 dB); faster pistons are
+noisier, 20 / 30 ms strokes meet the players' burst; a tongue that only half closes is as noisy
+as before whatever its timing; **a tongued note played as a slur with a deeper dip of the breath
+(the soft tongue) has the tenuto's hole and dip and is as clean as the sealed join.** The user
+heard three depths and chose the shallowest ("legato 40 is the best, it's the smoothest"): it
+is `trumpet_player.LYRICAL` since 2026-12-13 (`legato_ease` 0.4, fingers of 20 / 30 ms, the
+slur's own dip 0.15). The URMP pieces are not re-rendered on it yet.
+
+### The dynamic range (2026-12-13)
+
+The user: make sure the trumpet's dynamic range is complete. It was not. The table gives one lip
+tension per note for every dynamic, and at one tension the pitch drifts with the breath (the low
+notes -21 c at 0.8 x to +39 c at 5 x 7 Pa/Hz x f; the top notes +30 to +90 c when loud), so the
+breath's map stopped where the note went unsteady or out of tune. Through the player, every
+note held at pp .. ff at F&T's point (`scripts/brass/trumpet_dynamics.py check`, the table's
+one tension, nothing random): the pp up to 5.8 dB over GC's, the ff up to 6.8 dB under, the
+pitch 7.7 c rms at pp (worst -25) and 14.5 c at ff (worst +35), the range pp to ff a median
+22.0 dB against GC's 24.8, from 10.6 dB short to 3.1 over per note. And the fit's softest
+breath was 0.8 x, which is over GC's pp on the middle and top notes.
+
+**A trumpeter moves the lips with the breath, and so does the player now.**
+
+- `grid`: every note x 21 tensions (0.90-1.40 of the opening's resonance) x 15 breaths
+  (0.4-8 x 7 Pa/Hz x f), 1 s held notes on the linear bore (9765 cells): the pitch, steady or
+  not. Every note has an in-tune, steady line across the breaths; it falls in tension as the
+  breath grows (G3: 1.275 at 1 x, 1.06 at 8 x).
+- `path`: the tension per breath along that line (the pitch's zero between steady neighbours; a
+  cost for cells beside an unsteady one; the lips free to move 60 c from one breath to the next),
+  then on the steepened bore at F&T's point (1 m on axis, dB(A)), refined by a secant where its
+  pitch was not bracketed (the steepened bore reads 3-17 c flatter than the linear one when
+  loud). The first pass (`path_first.json`) penalized every move of the lips and sat the low
+  notes on one tension, 20-38 c flat when soft.
+- `write`: `config/brass/trumpet.json` "dynamics": per note the breaths, the tension re the
+  table's, the level, and the pitch's slope against the tension. `trumpet_lab.breath_pa` reads
+  the level against the breath along the path; `trumpet_lab.lip_follow` gives the tension; the
+  player multiplies its lips by it sample by sample (`Habits.lips_follow_breath`, on; a swell or
+  a crescendo moves the lips as it goes).
+
+The path (held cells): GC's pp and ff are on it for 31 of 31 notes. **mf is where it was** (the
+lips a median -1 c from the table's, from -61 to +33; the breath x 1.00; the pitch 0.6 c rms
+where the table's was 4.2). The lips at pp sit from -35 to +121 c of the table's, at ff from
+-114 to +51: the low and the top notes slacken by 100-200 c from pp to ff. pp is blown at
+0.63-1.09 x (it was clamped at 0.8-1.2), ff at 2.7-4.2 x.
+
+Through the player (`check`; every note x pp, p, mp, mf, f, ff; the level at F&T's point against
+GC's, the pitch, on the note, steady):
+
+| | level re GC's, median (worst) | pitch rms (worst) | pp to ff, median (per note re GC's) |
+|---|---|---|---|
+| the table's one tension, nothing random | pp +1.5 (+5.8), ff +0.1 (-6.8) dB | pp 7.7 (-25), mf 3.1, ff 14.5 (+35) c | 22.0 dB (-10.6 .. +3.1) |
+| **the lips following, nothing random** | +0.2 to +0.3 (+0.5) at every dynamic | 0.6-1.8 (+6.2) c | **24.7 dB** (-0.5 .. +0.3) |
+| GC (Fletcher & Tarnopolsky 1999, Fig. 1) | | | 24.8 dB |
+
+Of 186 notes two are unsteady with the lips following (B5 at pp, B3 at ff), none off its
+pitch.
+
+**With the player's random part** (`check --who player`, `fixed_player`; the intonation's
+scatter and wander, two seeds, 62 notes a dynamic). The scatter (50 c) and the wander (30 c)
+are drawn in the lips' tension and were sized at mf against URMP's pitch spread, but the pitch
+answers the tension 2-3 times more steeply when loud (the config's "slope": 0.13-0.32 c per
+cent at mf, 0.3-0.5 and over at ff), so the loud notes scattered twice as far, with the lips
+following or not. **The draws are now sized in pitch**: a loud note's are narrowed by its slope
+at mf over its slope at its own breath, never widened (`trumpet_player.narrow`; design: the
+players' spread is of the pitch they hear), so mf plays as before.
+
+| | level re GC's, median (worst) | pitch rms: pp, mf, f, ff (worst) | off pitch / unsteady of 372 |
+|---|---|---|---|
+| the table's one tension | pp +1.7 (+6.3), ff +1.2 (-6.6) dB | 11.8, 12.3, 17.2, 20.6 c (+45) | 11 / 0 (8 of the 11 at ff) |
+| the lips following, draws in tension | +0.9 to +1.3 (+6.0) | 10-12 to mf, 15, 21 c (+44) | 3 / 6 |
+| **the lips following, draws in pitch** | +0.8 to +1.1 (+3.7) | 10.3, 11.7, 12.2, 12.2 c (+27) | **2 / 6** |
+
+The two off pitch: C5 at pp and F#4 at f, one seed each. The six unsteady: F3, A5 (both seeds)
+and B♭5 at pp, B♭5 at p, G3 at ff: the pp of the top notes is the door's narrowest window
+(open). URMP's players spread 10-12 c. (`check.json` holds the later run, with the soft floor
+and the draws' bound of "The two ends' physics": 1 / 6, the pp's spread 9.6 c.)
+
+**A crescendo against a player's** (`scripts/brass/trumpet_articulations.py run crescendo
+cresc-decresc`: one breath over the note's own pp to ff, on B♭3, F4, B♭4, against the
+Philharmonia trumpeter's 15 crescendo files). The level's range is his: 21.1 dB (17-22 per
+note; his 21.4, 15-27). **The brightening is short**: the 2-8 kHz band rises 10.7 dB against the
+whole (8.6-12.9) where his rises 16-24 dB from A3 to A4 (5-13 from E5 up). At the loud end our
+B♭3 and F4 are 5-8 dB darker at 2-8 kHz than his notes of that register and 10 dB darker at
+8-16 kHz (the B♭4 matches); at the quiet end ours carry ~10 dB more at 4-8 kHz. Not the lips'
+following (the fixed tension brightens 10.8 dB). His files are a room's, ours 1 m on axis, and
+his ff may be over GC's, so this is a lead, not a verdict: open (the steepening was checked
+against F&T's Fig. 9, "TP3"; the low notes' ff against a player's spectrum was not).
+
+### Past ff and under pp (2026-12-13)
+
+The user, after the first listening: "What can we do for pp and ff. I especially would like to
+hear a really loud and abrasive trumpet note, let's experiment and see if we can get that
+louder range." The lips' path already runs past GC at both ends, so the experiment plays along
+it (`scripts/brass/trumpet_extremes.py`; nine notes E3-B♭5, steps of 4 dB, through the player,
+at F&T's point; `reports/brass/trumpet/extremes/`).
+
+**Louder than his ff.** Every note stays in tune (within 5 c) and steady to the path's top
+(one cell of 46 unsteady, E3 at + 20 dB): 15-24 dB over his ff on E3-B♭4 (115-123 dB(A)),
+5-11 dB on D5-B♭5 (the breath's 25 kPa ceiling). The tone turns to a blare within 8-12 dB: on
+E3-F4 the 4-8 kHz band rises from 17-28 dB under the whole at ff to 5-7 dB under, 8-16 kHz
+from 30-52 to 8-11 dB under, and it stays there (the spectrum is full, F&T's 20 dB width at
+the 16 kHz the measure stops at).
+
+| step over ff | breath, B♭3 / F4 / B♭4 | 4-8 kHz re the whole | air, B♭3 / F4 / B♭4 | the lips' opening |
+|---|---|---|---|---|
+| 0 (GC's ff) | 5.5 / 7.0 / 9.7 kPa | -20 / -18 / -9 dB | 0.41 / 0.47 / 0.55 l/s | 2.7-3.3 mm |
+| +4 dB | 6.6 / 8.6 / 12.4 | -16 / -19 / -7 | 0.56 / 0.66 / 0.83 | 3.5-4.1 |
+| +8 dB | 7.5 / 10.2 / 15.4 | -10 / -10 / -5 | 0.69 / 0.87 / 1.16 | 4.4-5.0 |
+| +12 dB | 8.5 / 11.9 / 20.3 | -6 / -6 / -5 | 0.86 / 1.12 / 1.88 | 5.2-7.1 |
+| +20 dB | 12.0 / 19.6 / (25) | -5 / -5 | 1.69 / 2.97 | 8.3-9.4 |
+
+Against players' loudest (`refs`: the Philharmonia trumpeter's fortissimo notes, Iowa's ff;
+spectra only, their files are normalized): they hold 2-4 kHz at 5-12 dB and 4-8 kHz at
+18-28 dB under the whole. Ours at GC's ff is 8-12 dB darker at 2-4 kHz on E3 and G3, within
+5 dB of them on B♭3-F4, and 13-15 dB brighter at 4-8 kHz from B♭4 up (the known top; ours is
+heard exactly on axis). So their ff is about our ff + 4 dB on the lowest notes and our ff in
+the middle, and everything over ff + 4 is brighter than either player's loudest.
+
+**What a player's body allows.** GC's own curves flatten at his ff (0-8 dB per doubling of the
+breath at his last points; F&T: 15 dB per doubling, then about 3); ours keep 10-20 dB per
+doubling. A trumpeter's air is 0.1-0.6 l/s (Bouhuys & Pawlowski, as F&T cite them), peaking
+near 0.95 l/s on loud low notes (Fréour, Caussé & Buys 2010,
+web: https://hal.archives-ouvertes.fr/hal-00541405). By that measure ff + 4 to + 8 dB is the
+edge of what a player has on the low and middle notes, and past + 12 dB the door uses 1-3 l/s
+through lips open 5-9 mm, with 10-60 W at the mouth: no one's. From B♭4 up the door already
+uses 0.55-1.0 l/s at GC's ff (the door's opening is too wide on the top notes; open). The
+range past ff + 8 is the model's, not a trumpeter's: usable as an effect, and labelled so.
+
+**Softer than his pp** (calm and three seeds of the player's random part per step): 4 dB under
+holds on E3-F4 (8 dB on B♭3 and F4, 12 dB on B♭3 with the pitch 14 c sharp); under that the
+notes go unsteady, drift 10-18 c and take 100-600 ms to speak. From B♭4 up the path ends at
+his pp (D5, and B♭4 within 1 dB), or the step under it is unsteady (F5 in every take, B♭5 in
+one of four): the top notes' pp is the floor, as it is the hard place on the instrument. What would move it is the lip near its threshold
+("The lip near its threshold", the user's open call since 2026-12-04) and a mute (not built).
+
+**In the player.** A velocity past 0..1 carries GC's range on at its dB per velocity
+(`trumpet_lab.breath_pa`): `DYNAMICS["fff"]` 1.25 (6 dB over ff: inside a player's air on
+the low and middle notes) and `["ppp"]` -0.15 (4 dB under pp; plays as pp where the path
+ends). Design, by the numbers above, until heard. An invented fanfare (a tongued triplet,
+accents up the chord to F5, a long last note) at ff, fff and ff + 12 dB ("blare"), three
+seeds: every note on pitch (110, 115 and 118 dB(A) over the take).
+
+**Heard (the user, 2026-12-13):** "the softest examples take a while to sound, but actually
+don't sound bad, they could be used. The loud samples obviously start sounding fake like a
+sawtooth once they go above a certain level. I think we would bound this at a realistic
+player's level." So the soft steps stay as they are and the loud end is bounded ("The two
+ends' physics", next): fff still asks 6 dB and is held at a player's loudest. This folder's
+loud steps past + 4 dB and its `fanfare_fff` (the old ff + 6) and `fanfare_blare` are outside
+the bound now: the experiment's record, not the instrument (`trumpet_extremes.py` lifts the
+bound to play them, `unbound()`).
+
+For the ear (`reports/brass/trumpet/extremes/listen/`): `loud_<note>_ladder.wav`, the steps in
+a row at their true relative levels; `loud_<note>_+NN.wav`, each step alone, loudness-matched;
+`fanfare_{ff,fff,blare}.wav` and `fanfare_ff_fff_blare.wav`; `soft_<note>_ladder.wav`. The
+matched takes are at -26.8 LUFS, not -20: the loud steps' peaks are 20 dB and more over their
+loudness and `common.finish` lowers a file that would clip, which left them up to 6 dB
+quieter than the ff step (`trumpet_extremes.py match` brings the folder to one level).
+
+### The two ends' physics (2026-12-13)
+
+The user, with the verdict above: "is there any physics or real player techniques, lip params
+that we're missing for the different dynamics? If you think there is anything, do some
+experimentation and see if we can improve the sound of the lowest and loudest ends of the
+dynamic range. If you think it's ok though, render a few real classical phrases."
+`scripts/brass/trumpet_ends.py` (`throat`, `starts`, `attacks`, `bound`, `draws`, `table`);
+`reports/brass/trumpet/ends/`.
+
+**The bound (adopted).** `trumpet_lab.LOUD_OVER_FF_DB` 3.0 and `LOUD_MAX_DBA` 112.1: no note
+is asked for more than 3 dB over GC's ff, nor for more than his loudest note. Sources: F&T
+compare levels between their three players only to +- 3 dB, GC being the loudest; they and
+Bertsch put a trumpeter's maximum at "about 110 dB(A) for high notes"; Fig. 1's highest point
+is 112.1 dB(A) (C6). fff asks 6 dB and gets + 2.7 to + 3.1 dB on E3-D5, + 0.9 on F5, + 0.3 on
+B♭5 (the top notes are at his loudest already). Inside the bound, held notes at f / ff / fff
+(`bound`, through the player at F&T's point): every note in tune and steady, the 20 dB width
+at most 4.2 kHz to F4 and 7-10 kHz from B♭4 up (GC's own, their Fig. 9, reaches 12-16 kHz at
+his top on axis), the 4-8 kHz band no nearer than 6 dB under the whole on the top notes and
+18 dB under to F4 (past + 12 dB it was 5-7 dB under on every note, with 8-16 kHz 8-11 dB
+under: the sawtooth).
+
+| | f | ff | fff |
+|---|---|---|---|
+| E3 | 81.9 dB(A), 3.0 kPa | 92.0, 4.7 | 94.7, 5.2 |
+| B♭3 | 88.9, 3.1 | 98.5, 5.5 | 101.6, 6.4 |
+| F4 | 95.7, 4.6 | 103.0, 7.0 | 105.9, 8.2 |
+| B♭4 | 97.8, 5.5 | 106.7, 9.7 | 109.6, 11.7 |
+| D5 | 100.5, 6.8 | 109.4, 12.1 | 112.2, 14.2 |
+| F5 | 103.2, 8.3 | 111.4, 14.1 | 112.3, 15.0 |
+| B♭5 | 104.9, 11.3 | 112.0, 17.7 | 112.3, 18.0 |
+
+**Is the loud end missing physics? Two candidates, one refuted, one real.**
+
+- *The lips saturating* (F&T's own guess for the flattening of GC's curves at his ff; the
+  engine has it as `Lip.stiff_m`, off). Refuted by the lips filmed: Stevenson 2009 (PhD thesis,
+  Edinburgh; lips filmed to ffff): "no saturation or clipping of the lip opening area at any
+  playing dynamic", the brassy sound is the bore's nonlinear propagation (which we have);
+  Bromage 2007 (PhD thesis, Edinburgh): at the brassy level the opening is about 3 times
+  larger, not flattened. `stiff_m` stays off.
+- *The mouthpiece throat's loss* (real, and missing). The linear horn passes any flow
+  through the 3.65 mm throat for nothing; at ff the air there moves at 100-150 m/s, a dynamic
+  head of 5-12 kPa, the size of the blowing pressure. Tested without an engine edit: the
+  throat's cell as one more port with the loss K rho / 2 (U / S_throat)^2, K 0.15-0.3 for the
+  backbore as a diffuser (provisional: model knowledge, conical diffuser maps), 0.66 for a jet
+  that never recovers (Borda-Carnot to the backbore's end). At GC's own pressures and past
+  them, dB per doubling of the breath over his top three points:
+
+  | | no loss | K 0.15 | K 0.3 | K 0.66 | GC |
+  |---|---|---|---|---|---|
+  | C4 | 17.5 | 14.3 | 12.7 | 10.8 | 7.3 |
+  | F4 | 11.6 | 11.1 | 10.7 | 10.0 | 9.7 |
+  | C5 | 13.9 | 11.8 | 10.3 | 8.9 | 1.6 |
+  | F5 | 9.3 | 8.6 | 8.6 | 8.3 | 3.3 |
+
+  It bends the curves toward his and takes the impossible air away (C4 at 13 kPa: 2.07 l/s
+  without, 0.93 with K 0.66), but it does not darken the loud tone: at one level the spectrum
+  is the same or brighter (F4 at 106 dB(A): 4-8 kHz -18.9 -> -11.1 dB re the whole; C5 at 107:
+  -13.7 -> -9.5), because the same level then takes more breath. And it moves the pitch
+  5-50 c flat until the lips' path is fitted again. **Not adopted**: a loss in the engine
+  (Python and Rust), the lips' path and the breath's map fitted again, every render moved,
+  for a level curve nearer GC's and no change of tone inside the bound. The user's call
+  (below).
+
+**Is ours too bright at ff?** Against the Philharmonia trumpeter's fortissimo and Iowa's ff
+(widths 2.9-4.1 kHz) ours at GC's ff is darker on E3 and G3 (2-4 kHz 9-12 dB lower), close on
+B♭3-F4 and much brighter from B♭4 up (widths 7.5-9.3 kHz, 4-8 kHz at -9..-7 dB against their
+-22..-28). Against GC himself it is not: F&T's Fig. 9 has his 20 dB width at 12-16 kHz at his
+top, on axis, where ours is heard too. The recordings are a room's and off axis; the measured
+player is the anchor, so the top's brightness at ff stands.
+
+**The loud start (open).** The Philharmonia trumpeter's starts (`starts`: -30 to -6 dB of
+the held level, and the loudest 5 ms of the first 150 ms over the held level): fortissimo 16 ms
+(low 23, middle 22, high 11) with an overshoot of 1.8 dB (0.5-2.9), forte 12 ms and 2.1 dB.
+Ours at ff: 4-24 ms (the high notes 4-5) and 2.8-5.9 dB. The trace: for about 10 ms before
+the standing wave builds, the lips are blown to 3.5 mm (2.8 held) and pass 1.15 l/s (0.55
+held). What a player could do about it (`attacks`: the tongue's release over 20-45 ms, the
+breath pushed up with the tongue, the lips started at the note's pitch) fixes it on E3 and
+F5 only. A spike of about 3 dB for 10 ms more than his; left open.
+
+**The soft start (fine).** His pianissimo starts take 28 ms (low 39 (22-69), middle 27, high
+23) with 0.2 dB of overshoot. Ours at pp: 14-29 ms on B♭3-B♭5, G3 52, E3 91; 4 dB under pp
+19-63 (E3 116), 8 dB under 33-111. A kick of air at the start shortens E3's (91 -> 53-55 ms)
+and adds 2.5-6.9 dB of overshoot a real pp doesn't have; the lips resting 0.05-0.1 mm more
+open doesn't help and breaks the notes 8 dB under pp; a crisper tongue helps a little.
+Nothing adopted: the soft starts are a player's, slow only on the lowest notes and under his
+pp, where the user heard them as usable.
+
+**Two rules for the player, found by the real phrases (adopted; `draws`).**
+
+- *At a note's softest the player holds on* (`Habits.floor_span` 0.10, `floor_share` 0.3;
+  `trumpet_lab.breath_floor_pa`). The lips' path ends where a note stops being steady (under
+  it the upper notes double their period: the pitch an octave low), and from B♭4 up it ends
+  at pp, so a pp note there sat on the edge: a pp B♭4 of the Ave Maria started an octave low
+  for 0.8 s. Within 10 % of the softest steady breath the lips' draws shrink (to 0.3 at the
+  floor itself) and the breath's wander doesn't take the note under the floor. Design: no
+  measurement of a player's steadiness at pp was found.
+- *The lips' draws are bounded* (`Habits.lip_draw_max_cents` 100, 2 sd of the scatter; a
+  note's draw, and its draw with the wander, narrowed as the draws are). A normal draw has a
+  tail no player of URMP's 10-12 c spread plays: a fast ff G5 of La Réjouissance drew + 106 c
+  and sounded 50 c sharp and 5 dB over its twins (28 c sharp and level with them now), and
+  single soft notes landed on the partial above. Design.
+
+  Single notes over eight draws, notes off (an octave low or over 50 c out for a tenth of the
+  note or more):
+
+  | | both rules | no floor | no bound | neither |
+  |---|---|---|---|---|
+  | B♭4 pp | 0 | 1 | 0 | 1 |
+  | C5 pp | 0 | 1 | 0 | 2 |
+  | D5 pp | 0 | 0 | 0 | 0 |
+  | G5 pp | 0 | 0 | 1 (+ 173 c) | 1 |
+  | B♭5 pp | 0 | 0 | 1 | 1 |
+  | A♭4 p | 0 | 0 | 1 (+ 327 c) | 1 |
+
+  With both the worst note is 34 c out (B♭5 at pp).
+- And a short note is never blown under the shortest he plays: `short_min_s` 0.06 -> 0.10 s
+  (his double-tongued notes sound 79 ms; "Real phrases", the Danse napolitaine).
+
+The whole range through the player again with the rules in ("The dynamic range"'s
+`check --who player`: every note at pp to ff, two seeds, 372 notes): 1 off pitch (F#4 at f,
+one seed; before 2, the pp C5 gone) and 6 unsteady (F3 and A5 twice at pp, B♭5 at pp and at
+p, G3 at ff: the same count, the top notes' pp still the narrow place); the pitch's spread
+9.6 c rms at pp (10.3 before), 11.7 at mf, 12.2 at f and ff (unchanged), the worst + 26.5 c.
+
+**The user's call: the throat's loss.** What it would buy: GC's flattening level curve at ff
+(the model then needs a player's air, not 2-3 l/s, for the last dB) and a physical reason
+for the bound instead of a clamp. What it costs: an engine change in Python and Rust, the
+lips' path and the breath's map fitted again (every render moves), K unmeasured on a
+mouthpiece (0.15-0.66). What it does not buy: a darker or less sawtooth-like tone at any
+level. Inside the bound the clamp does the same job today.
+
+### Real phrases, soft and loud (2026-12-13)
+
+`scripts/brass/trumpet_classics.py` (`check`, `render`, `table`);
+`reports/brass/trumpet/classics/` (`<excerpt>.wav`, `_plate.wav`, `classics.json`). The parts
+are Mutopia's public-domain LilyPond sources as downloaded (`data/scores/trumpet/*.ly`, each
+with its header's attribution), read by a small reader in the script (relative pitches,
+lengths, ties, slurs, `-.` `->` `--`, the written dynamics and hairpins) and checked note for
+note against each source's own MIDI file (`check`: all four agree). A written mark is the
+level from its note on; a hairpin runs to the mark at its end, else one dynamic step
+(design); the time is straight at the tempo given, and the player's habits do the rest (the
+lyrical ones on `LYRICAL`).
+
+| excerpt | what it asks | notes | level at the listening point (5 ft, 45 deg off the axis since 2026-12-13; on the axis before) |
+|---|---|---|---|
+| `ave_maria_opening` | Gounod, Ave Maria, bars 5-15: pp, a swell on each long note, p | 29 | 69-81 dB(A) (69-83) |
+| `ave_maria_climax` | the same, bars 29-40: pp, the long crescendo to ff on the top note, back to p | 38 | 72-105 (73-110) |
+| `bist_du_bei_mir` | Bach (Stölzel), BWV 508, bars 1-9: mf espressivo e legato, hairpins, p, a bar of f | 31 | 70-93 (71-95) |
+| `danse_napolitaine` | Tchaikovsky, Swan Lake, the cornet solo, bars 2-11: p grazioso, staccato sixteenths, accents | 32 | staccato notes 6-11 dB under the accented ones |
+| `la_rejouissance` | Handel, Fireworks, La Réjouissance, bars 1-9: ff | 68 | 96-105 (98-110) |
+
+What is ours and not the sources': La Réjouissance's ff (its source writes no dynamics; the
+movement is the loud one of the suite), the Danse's tempo (92, provisional: model knowledge)
+and its p where the source is silent; the other tempi are the sources' MIDI tempi. The
+transpositions are in `EXCERPTS` (the Ave Maria and Bist du bei mir are trumpet
+transcriptions read on the B♭ trumpet).
+
+Every note of the five lands on its pitch (the table, and each note's pitch at its loudest
+point; the table's flags on notes of 0.14-0.16 s and on staccato notes are the measure reading
+silence or the move between notes). La Réjouissance's ff notes start 35-65 c sharp for their
+first 10-20 ms and are within 10 c by 50 ms: the loud start's spike. What the phrases found, fixed in the player ("The two ends' physics"): the Ave
+Maria's pp B♭4 an octave low for 0.8 s (the soft floor); the Danse's staccato sixteenths
+sounding 30-40 ms, 9-12 dB under the line (`short_min_s` 0.10: 68-88 ms now, his 79); La
+Réjouissance's G5 50 c sharp (the draws' bound).
+
+**Heard (the user, 2026-12-13):** "the bound is fine, and everything sounds good." And the
+next ask: the pieces are "very exact and clinical"; a real player's drift, the imperfections
+in every parameter of a performance, is what to add next.
+
+Known: La Réjouissance's ff starts carry the loud start's spike (above); the Ave Maria's
+swells are one dynamic step where the source writes only the hairpin.
+
+### A player's drift (2026-12-13)
+
+The user: the pieces are "very exact and clinical"; add "all the imperfections in parameters
+that would exist in a real player's performance", sized from references where they exist and
+by sensible choices otherwise, for the ear to judge. `tutti/brass/trumpet_player.py`
+(`Habits.drift`, `DRIFT`, `timed`, `LineNote.own`); `scripts/brass/trumpet_drift.py` (`refs`,
+`listen`, `ours`, `table`); reports/brass/trumpet/drift/ (its README says what to listen for).
+**The player's default is half the amounts below** (`Habits.drift` 0.5, with the phrasing
+at 0.5: the user, 2026-12-13, "half works, anything more than that is too much drift"; "Heard" at this section's end). `drift` 0 is every take
+bit for bit as before the drift was built (the Danse's wav checked sample for sample):
+`trumpet_player.EXACT` / `LYRICAL_EXACT`, what the studies of a rule play.
+
+**What varied before.** Per note: the breath (`breath_scatter`), the lips' pitch draw
+(`lip_scatter_cents`, 50 c of tension) and the fingers' lateness; inside notes the breath's
+and the lips' wander. Every gesture (the tongue's release, the scoop, the lengths, the stops,
+the swell, the accents, the vibrato) was the same number on every note, the onsets were the
+score's, and the level was the written dynamic.
+
+**What real trumpeters spread by** (`refs`, `refs.json`: URMP's 22 trumpet parts through
+`tutti.performance.articulation`, each part's note-to-note spread, the medians over the
+lyrical / the articulated parts; PHENICX's rows are too few to spread):
+
+| quantity | lyrical | articulated | lag-1 |
+|---|---|---|---|
+| the attack's rise | 35 % | 32 % | +0.04 / +0.12 |
+| the release | 30 % | 17 % | +0.06 / +0.07 |
+| the scoop | 16.8 c | 13.9 c | 0 / +0.05 |
+| the note's pitch | 8.8 c | 9.3 c | +0.20 / +0.27 |
+| the swell | 1.1 dB | 0.9 dB | +0.15 / -0.14 |
+| a slur's dip | 0.8 dB | 0.8 dB | |
+| the level re its pitch's mean | 1.7 dB | 1.6 dB | +0.33 / +0.31 |
+| a detached note's share of its spacing | 5.7 points | 7.3 points | +0.04 / +0.24 |
+| the vibrato's rate / depth | 0.4 Hz / 1.3 c | | |
+
+Against the score (the Air, the Arioso, Jesu; `tutti.performance.analysis`): the intervals'
+noise 5.8-8.6 % with a lag-1 of -0.42 to -0.62 (independent onset errors, each 4-6 % of the
+interval), each note's level 1.4-1.9 dB about the phrase's contour, the contour itself
+1.1-1.7 dB.
+
+**The drift** (rule + drift of a set degree + a note's own value, as the strings' gestures).
+`drift` scales every amount; each draw is a normal cut at 2 sd from its own stream
+(`rng(seed, "trumpet player drift <name>")`), one draw per group of habits that are one
+gesture (the three eases, the short notes' shares, the stop's time and share), each result
+kept inside the habit's range; a habit that is off stays off. `LineNote.own` sets a note's
+gesture outright (`(("stacc_share", 0.3),)`), `Habits.drift_sd` a gesture's amount.
+
+| what drifts | at drift 1 | from |
+|---|---|---|
+| the onset | 6 % of the shorter spacing to a neighbour, 30 ms at most | URMP against the score (at 5 % ours measured 4.5-6.9 %, at 6 % 4.4-7.9 %); the cap is design |
+| the note's level | 1.0 dB a note and a slow wander of 1.2 dB over ~6 s | URMP (the note rms, the contour, the lag-1 +0.3); the 6 s is design |
+| the attack's strength | the start's breath 1.0 dB over or under the note's | design (the tongue's speed alone left the measured rise's spread at 18 %; no measurement of the start's level found) |
+| the tongue's release time | x 25 % | design |
+| the scoop | 10 c | URMP 14-17 c (ours measures 11.5 c before any drift: the measure's noise) |
+| the settle time | x 25 % | design |
+| the release | x 20 % | URMP 17-30 % |
+| a detached note's sounding share | 0.04 | URMP 5.7-7.3 points |
+| staccato's, staccatissimo's share | x 10 % | design |
+| non legato's, marcato's share | x 6 % | design |
+| the stop's time and share | x 20 % | design |
+| the slur's, the soft tongue's ease | 0.04, 0.05 | design, toward URMP's slur dip (0.8 dB) |
+| the swell | 0.8 dB | URMP 0.9-1.1 dB |
+| accents | 1.5 dB, their decay x 20 % | design |
+| the vibrato | 0.3 Hz, depth x 20 %, delay x 30 % | URMP 0.4 Hz, 1.3 c of 5.8; the delay design |
+| the flutter's rate | x 3 % | design |
+| the pitch's slow wander | 3 c of pitch over ~6 s | URMP's lag-1 +0.2 to +0.27 (5 c took the pieces' pitch spread past the players') |
+
+Kept as they were: the slur's timing (the lips' landing is calibrated on it), a trill's
+alternations, joined notes' joins (a slurred pair moves together; a note before a rest keeps
+its end). The pitch's wander is in cents of pitch through `lab.lip_slope`, held back at a
+note's softest breath as the other draws are and inside `lip_draw_max_cents` with them.
+
+**The soft room** (`drift_soft_room_db` 2.0, design): the level's and the attack's draws take
+no note, nor its start, more than 2 dB under GC's pp. Found by the listening set: at drift
+1.5 the Ave Maria's pp G4 of 0.3 s, drawn 3.5 dB under pp with a start 1.1 dB under that,
+sounded the octave below throughout (at 2.35 and 0.76 dB it spoke). A player at his softest
+has that little room: ppp is pp - 4 dB and slow to sound.
+
+**The phrasing** of the real phrases (`trumpet_classics.py --feel`, `style_of`: the
+interpretation of `tutti.performance.rules` with a trumpet style): a phrase's end 6 % slower
+(URMP's trumpeters 3.8-7.8 %), the last bars 10 % (design; theirs -1 to +8 %), a slow tempo
+drift of 3 % (design), a level arch of 0.5 dB (theirs 0.1-0.6), a breath where a phrase has
+run about 6 s (theirs 4.1-5.5 s between gaps), never inside a slur, its 0.25 s taken from the
+note before (theirs 0.14-0.41 s). The flute's measured styles are a soloist alone and are not
+carried over; the interpretation's own onset and level noise are off (the player's drift has
+both).
+
+**Checked.** The five real phrases exact, at drift 0.5, 1 and 1.5, and the drift and the
+phrasing each alone (`listen`, 22 takes): no take has more off-pitch notes than its exact take
+(the Danse's 4 of 32 are the measure on its staccato sixteenths, at every degree). URMP's
+three pieces with and without the drift (`scripts/brass/trumpet_pieces.py --drift 1`, files
+`_drift`; `--suffix _today` the exact player; 860 notes, none lost either way), measured as
+the recordings are:
+
+| the trumpeter / exact / drift 1 | the Air | the Arioso | Jesu |
+|---|---|---|---|
+| the intervals' noise, % | 7.3 / 11.3 / 7.2 | 8.6 / 9.8 / 7.9 | 5.8 / 9.5 / 4.4 |
+| its lag-1 | -0.42 / -0.46 / -0.56 | -0.46 / -0.44 / -0.42 | -0.62 / -0.57 / -0.53 |
+| the level's contour, dB rms | 1.18 / 0.34 / 1.09 | 1.10 / 0.69 / 0.83 | 1.67 / 0.50 / 0.86 |
+| a note's level about it, dB rms | 1.44 / 1.23 / 1.26 | 1.66 / 1.89 / 1.20 | 1.92 / 1.51 / 1.22 |
+| the notes' pitch, c sd | 9.7 / 8.9 / 9.6 | 8.7 / 10.3 / 10.7 | 9.3 / 10.9 / 12.0 |
+| the notes' level, dB sd | 3.4 / 2.8 / 3.3 | 4.1 / 3.0 / 3.2 | 5.2 / 3.1 / 3.3 |
+
+"Exact" here is the pieces' own interpretation, whose onset noise of 10 % and level noise of
+1 dB a note were set before this measure existed: its onsets are noisier than the trumpeters'.
+With the drift (those two off, the player's own on) the onsets and the level's contour sit at
+or just under the players'; a note's level about the contour is still under theirs (1.2-1.3
+against 1.4-1.9 dB; one run each, and a plain sd that a few weak notes move: a pass at
+nearly the same amounts read 1.3-2.0). The medians (the rise 10-12 ms against their 16-17,
+the release 27-34 ms against 42-64) are the player's rules and are not the drift's to move.
+Jesu's measured tempo arch reads 16 % with the drift against 8 % exact and their 6.5 %: the
+style is the same, and the measure cuts phrases at the gaps it hears, which the lengths'
+drift moves (not traced further).
+
+The same spreads measured on the five phrases (`ours`) are a weak check (short excerpts whose
+written dynamics carry the level's spread): the scoop 11.5 -> 14.0 c note to note (URMP
+14-17), the swell 0.6 -> 0.9 dB (0.9-1.1). **The attack's rise still spreads 17-18 % against
+the players' 32-35 %**, with the tongue's and the attack's drift both on: open (the rise is
+the lips' own build-up in the model; what spreads a player's is not found).
+
+**Not built:** the tone's own drift (the lips' rest opening and damping are constants of a
+take in the engine: an engine change), fatigue over a long piece and the warm-up (no
+measurement), cracked notes (rare, and a fault), the breath's support sagging through a
+phrase (only the interpretation's level arch), the slur's timing.
+
+**For the ear** (as rendered then): reports/brass/trumpet/drift/listen/ (the degree: half,
+1 or 1.5; whether the gestures or the phrasing carries it) and the three pieces' `_today` /
+`_drift` takes beside URMP's recordings in reports/brass/trumpet_pieces/.
+
+**Heard (the user, 2026-12-13):** "it's sounding better", and then, on the phrases at
+0 / 0.5 / 1 / 1.5 (heard at the new listening point, "The loud tone" below): "half works, anything more than that is too much drift".
+**Adopted: half.**
+
+- `Habits.drift` is 0.5, so every performance carries it (`Habits()`, `LYRICAL`): the
+  gestures' draws, the onsets (3 % of the spacing, 15 ms at most), each note's level
+  (0.5 dB, the slow wander 0.6 dB), the attack's strength (0.5 dB), the pitch's slow wander
+  (1.5 c). The amounts at 1 above are URMP's trumpeters' where measured; the user's ear puts
+  the right degree at half of them: on one line alone, what reads as a player's spread in a
+  section's statistics reads as carelessness. (Mine, not the user's: an interpretation.)
+- The phrasing's degree goes with it (`trumpet_classics.FEEL` 0.5: a phrase's end 3 %
+  slower, the last bars 5 %, the breaths), as the takes heard had both at one degree.
+- The studies of a rule or of the instrument play exactly (`trumpet_player.EXACT`,
+  `LYRICAL_EXACT`: the articulations', the dynamics', the ends', the extremes', the legato's,
+  the loud tone's held notes, the benches), so their stored results are the rule's and
+  reproduce; the player's tests likewise.
+- Re-rendered at the default: reports/brass/trumpet/classics/ (the three excerpts that had a
+  half take are those takes, sample for sample) and the three URMP pieces
+  (reports/brass/trumpet_pieces/ `<piece>.wav`). Deleted: the comparison set
+  (drift/listen/), the pieces' `_today` and `_drift` takes, the loud tone's `_45deg` takes
+  (drift 1). `trumpet_drift.py listen` makes the comparison again.
+- Checked at half: no note lost on the five phrases (the same flags as the exact takes) or
+  on URMP's three pieces (860 notes). Measured as the trumpeters are, the pieces now sit
+  under them: the onsets' noise 4.2 / 4.8 / 2.7 % on the Air / Arioso / Jesu (theirs 7.3 /
+  8.6 / 5.8; at degree 1 ours 7.2 / 7.9 / 4.4), the level's contour 0.6 / 0.4 / 0.6 dB
+  (theirs 1.2 / 1.1 / 1.7). The ear's degree is about half to two thirds of what the
+  recordings measure; the measure takes the players' deliberate timing as noise too.
+
+### The loud tone (2026-12-13)
+
+The user, with that verdict: "the softer dynamic sounds more realistic and fuller than the
+loud dynamic which sounds a bit thinner and more synthesized. If there's anything else we can
+do to capture the sound of a real ff trumpet, let's experiment." `scripts/brass/trumpet_loud.py`
+(`refs`, `ours`, `table`, `angles`, `where`, `listen`, each of the last three with
+`--balance`); reports/brass/trumpet/loud/ (its README has the listening guide). **Adopted
+(the user, 2026-12-13: "45 degrees sounds much better for all dynamics, let's adopt it"): the
+trumpet is heard 45 degrees off the bell's axis** ("Adopted: the listening point" below). The
+balanced ff is not adopted (the user, 2026-12-13: "I can't tell much difference
+between the balanced fanfare and the regular one").
+
+**The measure** (`tone_stats`, on a held note's middle; nine notes E3-B♭5 at pp / mf / ff
+through the player, two seeds, against Iowa's pp / mf / ff and the Philharmonia trumpeter's
+pianissimo / forte / fortissimo): each band's harmonics re the whole, the fundamental, what
+lies between the harmonics, how the level, the bands and the pitch move, the cycles' spread.
+
+**What is not the fault.** The notes' movement is a player's: at ff the level moves
+0.1-0.3 dB sd in 20 ms frames (Iowa 0.0-0.2, the Philharmonia trumpeter 0.1-0.4), the cycles
+0.1-0.2 dB (theirs 0.1-0.9), the pitch 2-4 c (Iowa 0.7-3.3, the Philharmonia trumpeter 1-2
+and 8-14 on his loud top notes: a vibrato).
+
+**What is: the top of the loud notes, from B♭4 up.** Ours - theirs (the two players' mean,
+medians over the notes; dB re the whole):
+
+| | E3-F4: 2-4 k / 4-8 k / 8-16 k | B♭4-B♭5: 2-4 k / 4-8 k / 8-16 k | between the harmonics, B♭4-B♭5 |
+|---|---|---|---|
+| pp | -5.2 / +7.5 / +18.5 | +7.0 / +16.5 / +26.4 | +1.7 |
+| mf | -15.6 / -9.8 / +11.7 | -2.1 / +3.7 / +10.9 | +2.3 |
+| ff | -3.7 / +1.9 / +1.3 | +2.4 / **+13.8** / **+20.2** | **+8.7** |
+
+(The soft notes' own top is 35-53 dB under the note, so its excess is hardly heard. Iowa's mf and ff
+are one level and nearly one spectrum, the Philharmonia's forte and fortissimo likewise: no
+real player here pushes his ff as far past his f as ours goes.) The top's 4-16 kHz is the
+bore's steepening: with it off the loud top notes land on both recordings (4-8 kHz -24 to
+-28 dB, theirs -19 to -29). On the axis ours matches the recorded ff's upper bands only at
+ff - 7 to - 15 dB.
+
+**The listening point.** Ours was heard exactly on the bell's axis at 5 ft (Iowa's point as
+assumed, and F&T's, where GC's own 20 dB width reaches 12-16 kHz): the one direction in which
+a trumpet's top is strongest. The bell's pattern (the BEM solution the model already radiates
+through, `bell.responses`' `far`; within 1-2 dB of BYU's measured trumpet over the front to
+2.1 kHz, its DI 12.6 dB at 4 kHz against their ~15), dB re the axis:
+
+| off the axis | 1-2 kHz | 2-4 kHz | 4-8 kHz | 8-16 kHz |
+|---|---|---|---|---|
+| 20 deg | -0.6 | -1.7 | -4.8 | -4.1 |
+| 30 deg | -1.2 | -3.6 | -8.7 | -9.5 |
+| 40 deg | -2.1 | -6.1 | -12.3 | -15.0 |
+| **45 deg (the listening point now)** | -2.6 | -7.4 | -14.1 | -17.5 |
+| 50 deg | -3.2 | -8.8 | -15.9 | -19.6 |
+| the power average over the sphere (what feeds a room) | -5.1 | -10.1 | -14.2 | -14.5 |
+
+One run of the horn serves every point (the load is the same; `views`). The top notes
+(B♭4-B♭5), rms miss of the four band shares against each recording: on the axis 10.8 (Iowa
+ff), 9.9 (Philharmonia ff), 8.2 (his f), 9.6 (his mf) dB; at 40-50 deg 2.8-3.8, 1.5-2.7,
+2.3-2.6, 2.8-3.0, with the excess between the harmonics down from +7..+11 to +1..+6. The low
+notes (E3-F4) don't want it: 5.0 dB on the axis against Iowa's ff, 4.5 at 20 deg, 9.0 at
+50 deg (they are already 3-10 dB short at 2-4 kHz on E3-B♭3).
+
+**The ff's balance over the register.** One take per Iowa file, so the notes' levels within
+a dynamic compare: his pp rises 7.2 dB an octave from E3 to B♭5 (ours 8.6), his ff 4.7 (ours
+8.0 on the axis, 6.7 at 50 deg: GC's, whom the breath's map is fitted to, 92 -> 112 dB(A)).
+A recorded ff has the low notes played up and the top held back, against GC's. As a player's
+variant (`balance_db`, design): at ff the level + 3 dB at E3 falling to - 3 dB at B♭5 (the
+loud bound's 3 dB; nothing at G4, nothing at mf and under). With it, E3-F4 / B♭4-B♭5 against
+Iowa's ff: 2.6 / 4.1 dB at 30 deg, 4.0 / 1.7 at 40 deg (unbalanced 5.2 / 6.5 and 7.1 / 3.8;
+on the axis today 5.0 / 10.8); against the Philharmonia's forte 3.5 / 2.7 at 30 deg. His
+fortissimo's low notes stay brassier than ours (at 30 deg ours is 6 / 7 / 18 dB short at
+2-4 / 4-8 / 8-16 kHz on E3-F4): more than the bound allows. At the adopted 45 deg the
+balance takes E3-F4 / B♭4-B♭5 against Iowa's ff from 8.1 / 3.0 to 5.3 / 1.8 dB, against the
+Philharmonia's fortissimo from 16.3 / 1.9 to 14.9 / 2.9, his forte 8.8 / 2.4 to 7.3 / 5.4:
+a help against Iowa's player, little against the Philharmonia's. **Heard and not adopted**
+(the user, 2026-12-13: "I can't tell much difference between the balanced fanfare and the regular one"): 3 dB at the range's ends is under what the ear tells apart in a phrase, so the
+ff stays GC's; the takes are deleted (`trumpet_loud.py listen --balance` makes them again).
+
+**For the ear** (`listen`, reports/brass/trumpet/loud/listen/, -20 LUFS): La Réjouissance,
+the Ave Maria's climax and opening, an invented fanfare at ff, each one performance (drift 1)
+heard from the axis (`_axis`: the drift set's take, sample for sample), 30 and 45 deg, all
+round (`_room`) and from a seat in a room (`_hall`: the direct sound at 30 deg, the plate
+fed by the power average); and the three loud ones again with the balance (`_balanced_*`).
+Screened: no off-pitch note in any (La Réjouissance 68, the climax 38).
+
+**Adopted: the listening point (the user, 2026-12-13).** "45 degrees sounds much better for
+all dynamics, let's adopt it." The trumpet is heard 45 degrees off the bell's axis at Iowa's
+5 ft: `radiation.POINTS["off_45"]`, `trumpet_lab.RAD` (design: the user's ear, after the
+recordings' match at 40-50 deg). What moved and what didn't:
+
+- **Only what the listener is sent.** The load is one for every point, so the horn, the lips
+  and the player run sample for sample as before (the bell's flow and the cup's pressure
+  identical; the adopted filter is this study's `a45`, bit for bit; the re-fitted load is the
+  old one). B♭4 at ff: 101.4 dB on the axis, 98.4 dB at 45 deg, at 5 ft.
+- **The fits and the levels stay on the axis**, where their sources measured:
+  `trumpet_lab.RAD_AXIS` (Iowa's point: `blow`, `lip_soft`'s held notes, the tension table's
+  cache key, unmoved) and the fit scripts' `FT_POINT` (Fletcher & Tarnopolsky's 1 m: the
+  breath's map, GC's dB(A), the loud bound). No cache re-fitted, no fitted value changed.
+- **Listening files come from the listening point** whichever point a study measures at
+  (`trumpet_lab.heard`): `trumpet_ends.py` and `trumpet_extremes.py` had written theirs at
+  F&T's point on the axis. So the loud steps the user heard as "fake like a sawtooth" were
+  heard on the axis at 1 m; the bound itself is a player's level and stands.
+- **Against the recordings at 45 deg** (`angles where`; rms miss of the four band shares,
+  E3-F4 / B♭4-B♭5, the axis in brackets): Iowa's ff 8.1 / 3.0 dB (5.0 / 10.8), the
+  Philharmonia's fortissimo 16.3 / 1.9 (7.1 / 9.9), his forte 8.8 / 2.4 (3.7 / 8.2), his mf
+  10.7 / 2.6 (7.6 / 9.6), his pp 5.5 / 7.0 (11.8 / 17.0). The top notes land on every
+  recording; **the low notes at f and ff are now further from them** (at ff 8 / 11 / 7 dB
+  short of Iowa's at 2-4 / 4-8 / 8-16 kHz, 10 / 18 / 25 short of the Philharmonia's
+  fortissimo): the low register's loud brassiness is short, which the axis had hidden
+  behind the top's excess. Open below; the balanced ff is the first candidate for it.
+- **The heard range is a little narrower.** GC's pp to ff (24.7 dB) is measured on the axis
+  and unchanged there; at 45 deg the loud top notes lose more dB(A) than the soft ones, since
+  on the axis their level is mostly their top: the Ave Maria's climax spans 72-105 dB(A) at
+  the listening point (73-110 on the axis), La Réjouissance 96-105 (98-110).
+- **Re-rendered at the point:** reports/brass/trumpet/classics/, drift/listen/,
+  ends/listen/ (the bound), reports/brass/trumpet_pieces/ `_today` and `_drift`. In
+  loud/listen/ the `_axis`, `_30deg`, `_room` and `_hall` takes are deleted, the
+  `_balanced_*` ones since the balance's verdict, and the `_45deg` ones (drift 1) since the
+  drift's degree was set at half. The older sets (articulations/listen/,
+  legato/listen/, extremes/listen/) are the takes their verdicts were given on, rendered on
+  the axis; their scripts render at the new point when run again.
+- The user: an off-axis listening point "might be an idea for the string instruments as
+  well" (for another session; the violin's directivity plan is
+  docs/strings/VIOLIN_DIRECTIVITY_PLAN.md).
+
+**Open.**
+
+- *The low notes' loud brassiness* (found by the adoption, above): at 45 deg E3-F4 at ff
+  are 8-25 dB short of the recorded players' upper bands. The balanced ff (`balance_db`,
+  3 dB) made no difference the user could hear; what is left is the source itself (how
+  brassy a low note is at a given level), not its level.
+
+- *A second oscillation on the loud top notes.* With every random part off, D5-B♭5 at ff
+  carry lines 0.65 of the way between the harmonics (in the cup 50 dB under the note, raised
+  by the steepening to 20-27 dB under the neighbouring harmonics; the cycles' peaks vary
+  3.9 % at B♭5 against 0.3 % in the cup): between the harmonics -28 / -25 / -17 dB re the
+  whole on D5 / F5 / B♭5, the players' -35, the linear bore's -39 / -31 on F5 / B♭5. B♭5 has clean
+  tensions 20-40 c up (-49, -86 dB); D5 and F5 have none within 60 c. Off the axis most of
+  it goes with the top. A candidate for the "synthesized" the user hears; not traced to the
+  lip's second motion or the path's edge yet.
+- *The low notes' fundamental*: -12 dB re the whole at ff on E3-D4 against the players' -15
+  to -30, + 12 to + 20 dB at pp and mf (the old "h1 excess"; the user finds the soft tone
+  full, so not this session's).
+- *Which is it, the place or the player?* The spectra alone can't say whether the recordings
+  are off the axis or the players push the top less than GC; the soft and mf top notes'
+  excess says some of it is the place, Iowa's flatter ff says some is the player. The place
+  is adopted; the player's part (the balance) was heard and made no audible difference.
+- A lesson: the first f0 inside the measure (a comb on rounded bins) read 3-17 c of pitch
+  movement that wasn't there; the peaks' parabolas read 1-4 c.
+
+### Articulations (2026-12-13)
+
+The user: build out more of the trumpet's articulations. The player had tongued, detached and
+slurred notes. Now a note carries marks (`LineNote.art`, `trumpet_player.MARKS`), each a rule
+on the breath, the tongue, the lips or the fingers, and each fitted to the Philharmonia
+trumpeter where he plays it (`real instrument samples/Philharmonia trumpet/`, 69 phrase files;
+`scripts/brass/trumpet_articulations.py refs` measures his notes from the sound alone, `run`
+plays an invented figure on B♭3, F4 and B♭4 with the mark and measures it the same way; the
+figure is not his notes). Results: `reports/brass/trumpet/articulations/` (`refs.json`,
+`ours.json`, `listen/<articulation>_<note>.wav`, -20 LUFS, dry and `_plate`).
+
+| mark | how it is played | the Philharmonia trumpeter | ours |
+|---|---|---|---|
+| `stacc` | cut at `stacc_share` of the spacing, at least `short_min_s` | sounds 119 ms of 407 | 119 of 410 |
+| `stmo` (staccatissimo) | `stmo_share` | 124 ms of 457 | 125 of 459 |
+| `nonleg` | `nonleg_share` | 0.69 of the spacing | 0.69 |
+| `ten` | a soft tongue, the air dipped `ten_ease` 0.6 | sounds 0.97, dips 15.8 dB, rises in 18 ms | 0.96, 15.9 dB, 17 ms |
+| `leg` (a tongued slur) | a soft tongue, `leg_ease` 0.8 | 0.90, 21.3 dB, 21 ms | 0.94, 22.0 dB, 15 ms |
+| double tonguing (spacing under `fast_spacing_s`) | the tongue's stop `fast_stop_share` 0.12 of the spacing | 10.5 a second: sounds 0.84, dips 14.3 dB | 0.89, 15.4 dB |
+| triple tonguing | the same | 11.2 a second: 0.83, 14.6 dB | 0.88, 16.3 dB |
+| `flz` (flutter) | the tongue rolls `flutter_depth` 0.2 closed at `flutter_hz` | 27.7 Hz (27.3-29.2), 2.3 dB deep | 27.6 Hz, 2.2 dB |
+| a trill (`trumpet_player.trill`, a semitone) | slurred alternations from `TRILL_START_S`, the air eased `trill_ease`, one embouchure | 7.42 a second from 112 ms, the upper note 0.53 of the time, dips 4.8 dB | F4, B♭4: 7.41 from 112-118 ms, 0.44-0.50, 2.9-6.5 dB |
+| a tremolo (a third) | the same at 5 a second | 4.96 a second from 243 ms, upper 0.33, dips 3.2 dB | 5.0 from 118 ms, 0.47, 5.3 dB |
+| `vib` | the lips move the pitch `vibrato_cents` at `vibrato_hz` after `vibrato_delay_s` | URMP's lyrical trumpeters: 4.1 c rms at 4.0 Hz | 3.2-4.4 c rms at 4.00 Hz (four notes, p / mf / f) |
+| a shape (`LineNote.shape`: a crescendo, a hairpin) | the breath along the dB points, the lips following | pp to ff: 21.4 dB | 21.1 dB ("The dynamic range") |
+| `acc`, `marc`, `sfz`, `fp` | the attack's breath over the note's level, then down to it (`accent_db` 6, `sfz_db` 10, `fp_db` 12; `marc` also cut at 0.75) | none recorded | the attack 4.1 / 3.4 / 4.1 / 5.3 dB over the held note |
+
+What is sourced and what is not:
+
+- The short marks' shares, the soft tongues' depths, the fast tongue's stop, the flutter and
+  the trill's rate and start are fitted to his medians. The vibrato is URMP's
+  (`vibrato_cents` 5.8 peak is 4.1 rms), its delay and rise provisional (model knowledge).
+- The accents are provisional (model knowledge: an accent is about a dynamic step); no measured
+  trumpet accents were found. The user: "accents sound good" (2026-12-13). Staccato's and nonlegato's dips read 53-56 dB against his 33-51:
+  ours stop in a dry room.
+- **The soft tongue** is the legato work's finding (TRUMPET_LEGATO_PLAN.md "The soft tongue"):
+  a tenuto or a tongued slur is played on the slur's path with the air dipped, not with the
+  tongue as a valve.
+- **Fast tonguing**: the stop was 30 ms at any speed; it is now at most 0.2 of the spacing
+  (the same down to 0.15 s) and 0.12 under 0.14 s, his double tonguing's sounding share and
+  dip (0.20: 0.80 and 20 dB; 0.15: 0.85 and 18 dB). How far the tongue closes doesn't move
+  the dip. The other side of his numbers is the fast notes soft-tongued (sounds 0.98, dips
+  12 dB); the user heard both and chose the short stop (2026-12-13), so the soft option and
+  its renders are gone.
+- The lips of a trill stay on the embouchure of the note it started on (a draw per
+  alternation threw the returns off).
+- A note cut short ends on the breath where the gap leaves 50 ms for it (`SHORT_REST_S`),
+  else on the tongue.
+- No marked note is blown under 0.10 s (`short_min_s`; 0.06 until the Danse napolitaine's
+  staccato sixteenths came out as 30-40 ms pips, "Real phrases, soft and loud"): his shortest
+  notes, the double-tongued ones, sound 79 ms. His staccato at 0.41 s is over it and unchanged.
+
+Notes landing (the note's pitch over its sounding part): 0 off in every mark but staccato (2
+of 36) and staccatissimo (1 of 36), all on the figure around B♭3; double and triple tonguing 0
+of 168 (judged on the frames that have a pitch).
+
+Open:
+
+- **Trills that move two or three valves** (B♭3-B, F4-G♭, F4-G): 13 to 16 of 17 alternations
+  reached at mf and at f, half the stretch unpitched, the return hanging ~280 c over the lower
+  note when the lips sit 55 c or more sharp; under every finger habit tried (together, faster,
+  slower, the mid-stroke placed). The other trills tried reach 17 of 17 (C4-D, E♭4-E, G4-A,
+  B♭4-B, C5-D, E♭5-E). In the exercise 8 of 51 trill alternations and 2 of 33 tremolo ones are
+  not reached, and its B♭3 trill does not measure as a trill.
+- The tremolo's start (his 243 ms, ours the trill's 118) and its upper share (0.33, ours 0.47)
+  are not fitted.
+- Not built: the glissando (his: a 517 ms glide, 5.8 dB under the note), mutes (a mute is a
+  geometry: its own work), falls and shakes.
+- Heard by the user (2026-12-13): the fast tongue (the short stop chosen) and the accents
+  ("sound good"). The rest is unheard.
 
 ### If stuck
 

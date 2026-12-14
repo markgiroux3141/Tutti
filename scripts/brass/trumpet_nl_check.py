@@ -10,7 +10,7 @@ the checks before ears (docs/brass/TRUMPET_HANDOFF.md, task 1; docs/brass/TRUMPE
     uv run python scripts/brass/trumpet_nl_check.py [--soft] [--loud]
 
 -> reports/brass/trumpet/nl_check/ (soft.json, loud.json). On the trumpet's bell
-(``trumpet_lab.RAD``: the BEM's radiation at Iowa's point).
+(``trumpet_lab.RAD_AXIS``: the BEM's radiation at Iowa's point).
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ def held(midi: int, ratio: float, p_pa: float, nl: float, seconds: float = 0.6) 
     ctl = brass.perform(chart, ev, seconds, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / max(float(ctl.mouth_pa.max()), 1e-9) * p_pa
     horn, net = lab.net_for()
-    return lips.simulate(horn, ctl, lab.LIP, net, nl=nl, radiation=lab.RAD)
+    return lips.simulate(horn, ctl, lab.LIP, net, nl=nl, radiation=lab.RAD_AXIS)
 
 
 def bands(y: np.ndarray) -> list[float]:
@@ -101,7 +101,7 @@ def main() -> None:
     ap.add_argument("--loud", action="store_true")
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
-    radiation.bem(lab.RAD)  # the BEM once, before the workers
+    radiation.bem(lab.RAD_AXIS)  # the BEM once, before the workers
     if not (a.soft or a.loud):
         a.soft = a.loud = True
     ratios = ratio_table()

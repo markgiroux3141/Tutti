@@ -205,13 +205,35 @@ _CONFIG: dict = {}
 # 8.7 dB over pp (median of 32 notes; q25-q75 7.9-10.0, unweighted rms of the notes' middles;
 # Iowa's ff files are levelled at mf, 0.3 dB over it, so they don't place ff), 0.35 of GC's
 # median pp-ff range of ~25 dB. p, mp, f: provisional (model knowledge: spaced around mf).
-DYNAMICS = {"pp": 0.0, "p": 0.15, "mp": 0.25, "mf": 0.35, "f": 0.65, "ff": 1.0}
+# Past GC (2026-12-13, scripts/brass/trumpet_extremes.py; docs/brass/TRUMPET_PLAN.md "Past ff
+# and under pp"): a velocity over 1 or under 0 carries his range on at the same dB per velocity
+# (breath_pa), as far as the lips' path goes and no louder than a player (LOUD_*, below). fff:
+# the player's loudest, his ff + 3 dB (it asks 6 and is held at the bound). ppp, design: 4 dB
+# under his pp (-0.15), the softest that holds with the player's random part on E3-F4; from Bb4
+# up the path ends at his pp and ppp plays as pp. Softer levels still (a note's dB, a shape) play
+# down to the path's bottom, speaking slowly (the user, 2026-12-13: "they could be used").
+DYNAMICS = {"ppp": -0.15, "pp": 0.0, "p": 0.15, "mp": 0.25, "mf": 0.35, "f": 0.65, "ff": 1.0,
+            "fff": 1.25}  # fmt: skip
+# The loudest a player plays (the user, 2026-12-13: the levels past it "sounding fake like a
+# sawtooth ... we would bound this at a realistic player's level"). GC, a professional "of solid
+# physique", is the loudest of Fletcher & Tarnopolsky's three players, his levels flatten at his
+# top (0-8 dB per doubling of the breath) and his top is our ff; the paper holds levels
+# comparable between players and rooms to +-3 dB, and its highest point is 112.1 dB(A) at 1 m
+# (C6; "the maximum A-weighted level of about 110 dB for high notes is in good agreement with the
+# maximum measured by Bertsch"). So no level is asked past his ff + 3 dB, nor past 112.1 dB(A)
+# (his ff where that is louder): an accent, a swell or fff on an ff note stops there. Design:
+# the bound's place inside the paper's +-3 dB. The model itself goes on 15-24 dB
+# (scripts/brass/trumpet_extremes.py, which lifts the bound to measure it).
+LOUD_OVER_FF_DB = 3.0
+LOUD_MAX_DBA = 112.1
 
 
 def config() -> dict:
     if not _CONFIG:
         if not CONFIG.exists():
-            raise FileNotFoundError(f"{CONFIG}: run scripts/brass/trumpet_door_fit.py map table write")
+            raise FileNotFoundError(
+                f"{CONFIG}: run scripts/brass/trumpet_door_fit.py map table write"
+            )
         _CONFIG.update(json.loads(CONFIG.read_text(encoding="utf-8")))
     return _CONFIG
 
@@ -223,18 +245,38 @@ def level_dba(midi: int, vel: float) -> float:
     return float(np.interp(vel, row["vels"], row["target_dba"]))
 
 
-def breath_pa(midi: int, vel: float, db: float = 0.0) -> float:
-    """The mouth pressure for concert ``midi`` at velocity ``vel`` (0 pp .. 1 ff) and ``db`` more
+def _level_curve(midi: int, follow: bool) -> tuple[np.ndarray, np.ndarray]:
+    """The door's level (dB(A) at F&T's point) against its breath (x 7 Pa/Hz x f): along the
+    lips' path where the config has one and ``follow``, else at the table's one tension."""
+    dyn = config().get("dynamics", {}).get(str(midi)) if follow else None
+    if dyn:
+        return np.asarray(dyn["over"]), np.asarray(dyn["dba"])
+    row = config()["breath"][str(midi)]
+    return np.asarray(row["door_over"]), np.asarray(row["door_dba"])
+
+
+def breath_pa(midi: int, vel: float, db: float = 0.0, follow: bool = True) -> float:
+    """The mouth pressure for concert ``midi`` at velocity ``vel`` (0 pp .. 1 ff; past them, his
+    range carried on: -0.15 ppp, 1.25 fff, to a player's loudest, ``LOUD_*``) and ``db`` more
     level (a phrase's dynamic, a swell): the door's breath that radiates GC's level at that point
     of his range on Fletcher & Tarnopolsky's Fig. 1, plus ``db``, from the door's own measured
     level against its breath (``trumpet_door_fit.py level``). Under the door's softest steady
     cell, or over its loudest, the breath stays at that cell (the door plays no softer, or no
     louder, steadily: under ~1.0x the top notes double their period, over ~4x the low ones jump
     to the regime above). The breath's mapping since 2026-12-03 (brass.BREATH_OVER,
-    1.25-3.0 x 7 Pa/Hz x f, was fitted for the old lip and is the tuba's)."""
+    1.25-3.0 x 7 Pa/Hz x f, was fitted for the old lip and is the tuba's).
+
+    Since 2026-12-13 the lips follow the breath (``lip_follow``; the config's "dynamics"), and
+    the level against the breath is read along that path, which reaches GC's pp and ff on every
+    note; ``follow`` False is the map at the table's one tension, with the limits above."""
     row = config()["breath"][str(midi)]
     t = float(np.interp(min(max(vel, 0.0), 1.0), row["vels"], row["target_dba"])) + db
-    over, lv = np.asarray(row["door_over"]), np.asarray(row["door_dba"])
+    # past his range: on at his range's dB per velocity (fff, ppp: DYNAMICS)
+    t += (vel - min(max(vel, 0.0), 1.0)) * (row["target_dba"][-1] - row["target_dba"][0])
+    # ... and no louder than a player (LOUD_*)
+    top = row["target_dba"][-1]
+    t = min(t, max(top, min(top + LOUD_OVER_FF_DB, LOUD_MAX_DBA)))
+    over, lv = _level_curve(midi, follow)
     if t <= lv[0]:
         o = float(over[0])
     elif t >= lv[-1]:
@@ -244,12 +286,47 @@ def breath_pa(midi: int, vel: float, db: float = 0.0) -> float:
     return min(o * brass.BREATH_K_PA_HZ * hz(midi), brass.BREATH_MAX_PA)
 
 
-def dynamic_of(midi: int, over: float) -> tuple[float, float]:
+def breath_floor_pa(midi: int) -> float:
+    """The softest steady breath on the note: the bottom of the lips' path (``breath_pa``
+    asks no less)."""
+    over, _lv = _level_curve(midi, True)
+    return float(over[0]) * brass.BREATH_K_PA_HZ * hz(midi)
+
+
+def follows() -> bool:
+    """Whether the config has the lips' path against the breath ("dynamics")."""
+    return bool(config().get("dynamics"))
+
+
+def lip_follow(midi: int, over):
+    """The lips' tension re the table's at a breath of ``over`` x 7 Pa/Hz x f (an array or a
+    number): the tension that keeps the note steady and in tune at that breath
+    (scripts/brass/trumpet_dynamics.py; docs/brass/TRUMPET_PLAN.md "The dynamic range"), held at
+    its ends outside the breaths the note was fitted at. 1 without the config's "dynamics"."""
+    dyn = config().get("dynamics", {}).get(str(midi))
+    if not dyn:
+        return np.ones_like(np.asarray(over, dtype=float))
+    lo = np.log(np.maximum(np.asarray(over, dtype=float), 1e-6))
+    return np.interp(lo, np.log(dyn["over"]), dyn["lip"])
+
+
+def lip_slope(midi: int, over: float) -> float:
+    """The pitch's move (cents) per cent of the lips' tension on the note at a breath of
+    ``over`` x 7 Pa/Hz x f, along the lips' path (the horn holds the pitch, so it is 0.1-0.6;
+    scripts/brass/trumpet_dynamics.py). 0.3 without the config's "dynamics" (the door's middle
+    register at mf: design)."""
+    dyn = config().get("dynamics", {}).get(str(midi))
+    if not dyn or "slope" not in dyn:
+        return 0.3
+    return float(np.interp(math.log(max(over, 1e-6)), np.log(dyn["over"]), dyn["slope"]))
+
+
+def dynamic_of(midi: int, over: float, follow: bool = True) -> tuple[float, float]:
     """``breath_pa``'s inverse: the (velocity, dB) at which the player blows ``over`` x 7 Pa/Hz x
     f on the note (the velocity clamped to 0..1, the rest of the level in dB), for studies that
     give the breath directly."""
     row = config()["breath"][str(midi)]
-    o, lv = np.asarray(row["door_over"]), np.asarray(row["door_dba"])
+    o, lv = _level_curve(midi, follow)
     if over <= o[0]:
         level = lv[0] + 40.0 * math.log10(over / o[0])
     else:
@@ -270,8 +347,25 @@ def net_for(geo: tr.Geometry = GEO) -> tuple[brass.Horn, brass.Network]:
 # radius, the BEM's load and the pressure at Iowa's microphone (5 ft on axis, assumed). The
 # trumpet's bell since 2026-12-03 (the user: "bell definitely sounds better, a more rounded
 # sound"); ``blow(..., rad=None)`` is brass.py's L || R and monopole with the on-axis shelf, kept
-# only for comparisons with tools built on it (lip_analysis).
-RAD = radiation.Radiation()
+# only for comparisons with tools built on it (lip_analysis). ``RAD_AXIS`` is that microphone:
+# the point the lips' fits and the held notes' measures are made at (``blow``, ``lip_soft``),
+# with Fletcher & Tarnopolsky's 1 m on the axis for the levels (the fit scripts' ``FT_POINT``).
+RAD_AXIS = radiation.Radiation()
+# Where the trumpet is heard: 45 degrees off the bell's axis at the same distance
+# (``radiation.POINTS``; the user, 2026-12-13: "45 degrees sounds much better for all dynamics,
+# let's adopt it"). Nobody listens down the bell: on the axis the loud top notes carried
+# 14 / 20 dB more at 4-8 / 8-16 kHz than Iowa's ff and the Philharmonia's fortissimo, and the
+# BEM's own pattern 40-50 degrees off puts them on both recordings at every dynamic
+# (TRUMPET_PLAN.md "The loud tone"). The load is the same for every point, so the playing is
+# untouched: only what the listener is sent changes.
+RAD = replace(RAD_AXIS, point="off_45")
+
+
+def heard(horn: brass.Horn, sim: dict, rad: radiation.Radiation = RAD) -> np.ndarray:
+    """A run's sound at the listening point (FS_SIM) from the flow out of the bell's cut,
+    whichever point the run was measured at: a study measures at its source's point and
+    writes its listening files from here."""
+    return radiation.prepare(horn, rad).radiate(sim["bell"])
 
 
 def written(name: str) -> int:
@@ -303,7 +397,7 @@ def blow(
     keep: bool = False,
     t0: float | None = None,
     nl: float = 0.0,
-    rad: radiation.Radiation | None = RAD,
+    rad: radiation.Radiation | None = RAD_AXIS,
 ) -> Held:
     """One note held: tongued at 10 ms, the breath ``mouth_pa``, the lips' resonance ``ratio``
     times the note; measured from ``t0`` (default: the second half) to the end."""

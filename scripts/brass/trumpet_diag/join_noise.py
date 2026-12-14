@@ -50,7 +50,7 @@ def line(pair, slurred: bool, over: float) -> list[tp.LineNote]:
 def _run(args):
     pair, art, dyn, mute = args
     notes = line(pair, art == "slurred", BREATHS[dyn])
-    habits = tp.LYRICAL
+    habits = tp.LYRICAL_EXACT
     if art == "legato":
         habits = replace(habits, tongue_depth=0.5)
     if "onset0" in mute:

@@ -22,7 +22,12 @@ and the whole exterior). Here that solution joins the 1D horn:
 
 Listening points (``POINTS``): Iowa's (a KM 84 at 5 ft on the bell's axis, assumed: the
 recordings' site describes an anechoic chamber, the distance is the assumption), Fletcher &
-Tarnopolsky's 1 m on axis (their 1-1.5 m, corrected to 1 m: JASA 105, 1999, sec. I).
+Tarnopolsky's 1 m on axis (their 1-1.5 m, corrected to 1 m: JASA 105, 1999, sec. I), and the
+listener's, 45 degrees off the axis at Iowa's distance (the BEM's far field at the angle): where
+the trumpet is heard since 2026-12-13. On the axis the loud top notes had 14 / 20 dB more at
+4-8 / 8-16 kHz than Iowa's ff and the Philharmonia's fortissimo; 40-50 degrees off puts them on
+both recordings at every dynamic (docs/brass/TRUMPET_PLAN.md "The loud tone"). The fits and the
+levels stay on the axis, where their sources measured.
 """
 
 from __future__ import annotations
@@ -47,6 +52,10 @@ TOP_HZ = (21_000.0, 24_000.0)  # the BEM's band; the output rolls off to zero ov
 POINTS = {
     "iowa": (1.524, 0.0),  # 5 ft on axis (provisional: the distance assumed, see the docstring)
     "ft_1m": (1.0, 0.0),  # Fletcher & Tarnopolsky 1999: on axis, levels corrected to 1 m
+    # design: the user's ear, 2026-12-13 ("45 degrees sounds much better for all dynamics"),
+    # after the recordings' match at 40-50 degrees (scripts/brass/trumpet_loud.py); the distance
+    # is Iowa's
+    "off_45": (1.524, 45.0),
 }
 
 

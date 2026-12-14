@@ -408,13 +408,18 @@ def step_write(check: bool) -> None:
         "table": {m: {k: v for k, v in r.items() if k != "overs"} for m, r in tab.items()},
         "breath": breath,
     }
+    # the lips' path against the breath ("dynamics") is scripts/brass/trumpet_dynamics.py's part
+    # of the file (its own `write --check`): kept as it is
+    old = json.loads(lab.CONFIG.read_text(encoding="utf-8")) if lab.CONFIG.exists() else {}
+    if "dynamics" in old:
+        cfg["dynamics"] = old["dynamics"]
     txt = json.dumps(cfg, indent=1)
     if check:
         same = lab.CONFIG.exists() and lab.CONFIG.read_text(encoding="utf-8") == txt
         print("config/brass/trumpet.json", "is current" if same else "IS STALE")
         raise SystemExit(0 if same else 1)
     lab.CONFIG.parent.mkdir(parents=True, exist_ok=True)
-    lab.CONFIG.write_text(txt, encoding="utf-8")
+    lab.CONFIG.write_text(txt, encoding="utf-8", newline="\n")
     print(f"-> {lab.CONFIG}")
 
 
