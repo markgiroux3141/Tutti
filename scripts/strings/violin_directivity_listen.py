@@ -199,7 +199,9 @@ def main() -> None:
     lr = [float(np.corrcoef(pair[0], pair[1])[0, 1])]
     summary["pair_lr_correlation"] = {"directional": lr[0], "allround": 1.0}
     summary["compute_s"] = round(time.time() - t_start, 1)
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    (OUT / "summary.json").write_text(
+        json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
     print(
         json.dumps(
             {k: summary[k] for k in ("level_re_top_db", "held_wobble_db", "pair_lr_correlation")},

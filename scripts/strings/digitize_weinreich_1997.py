@@ -239,7 +239,9 @@ def main() -> None:
             lo, hi = tr[v][j]
             vals += ["" if math.isnan(lo) else f"{lo:.2f}", "" if math.isnan(hi) else f"{hi:.2f}"]
         lines.append(",".join(vals))
-    (OUT / "weinreich_1997_fig4.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (OUT / "weinreich_1997_fig4.csv").write_text(
+        "\n".join(lines) + "\n", encoding="utf-8", newline="\n"
+    )
     for v in VIOLINS:
         miss = int(np.isnan(tr[v][:, 0]).sum())
         print(f"{v}: {tr[v].shape[0] - miss} columns traced, {miss} empty")

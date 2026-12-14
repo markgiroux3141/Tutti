@@ -366,7 +366,9 @@ def screen(law=None, tag: str = "screen") -> dict:
     curves = res["weinreich"].pop("_curves")
     single = res["tub"].pop("_single_ratios")
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{tag}.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+    (OUT / f"{tag}.json").write_text(
+        json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
     plots(res, curves, hz_cols, wdata, single, tag)
     print(f"{tag}: {time.time() - t0:.1f} s -> {OUT / (tag + '.json')}")
     summarize(res)
@@ -587,6 +589,7 @@ def fit() -> dict:
         )
         + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     # beta again for the best, on 33 units (9 draws chase each band's noise), smoothed over three
     # bands in log f (a lean is a property of violins, not of one band of nine draws)
@@ -627,6 +630,7 @@ def fit() -> dict:
         )
         + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print("data spreads", {k: round(v, 1) for k, v in wd.items()})
     print(
@@ -666,6 +670,7 @@ def save_law(note: str) -> None:
         )
         + "\n",
         encoding="utf-8",
+        newline="\n",
     )
     print("->", CONFIG)
 
