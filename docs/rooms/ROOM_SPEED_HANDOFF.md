@@ -137,6 +137,10 @@ older note on it: a whole scene only 10-25 % faster there, because other stages 
 - Never edit `crates/` while a Rust batch runs; rebuild with `uv sync --extra digitize` (not
   a bare `uv sync`), with no Python that imported `tutti_engines` or `roomsim` running;
   `CARGO_BUILD_JOBS=4`. Another session shares the machine.
+- Three shaders (`crates/roomsim/src/shaders/{head_update,rays,spectra}.wgsl`) are CRLF in
+  this working copy and LF in the commit (0a4d299). When git next writes them, roomsim's
+  source hash changes and `tutti.rooms.gpu` asks for a rebuild (`uv sync --extra digitize`);
+  the responses' cache key changes with it if the backend is not numpy. Expect it once.
 - Targeted tests only: `uv run pytest tests/rooms`, `cargo test -p roomsim -p tutti-session`,
   clippy and fmt, ruff on the touched files.
 - The Bash tool in this worktree refuses heredocs and compound commands that leave it; write
