@@ -590,8 +590,9 @@ imported; the instruments are maintained only here. The room engine came over on
     `tutti_strings::take::play_toward`). The sound toward the top is bit for bit the same
     either way, so a piece keeps one cache key: composed without its channels, it is played
     once more for them when a room asks. The Python route's `directions=False` is unchanged.
-- **The room** (the branch `room`, worktree `D:\Claude Code Projects\Tutti-room`, 2026-12-14,
-  committed on the branch, not merged; docs/rooms/ROOM_PLAN.md):
+- **The room** (2026-12-14; on main since the same day, merged from the branch `room`, not
+  pushed; the worktree `D:\Claude Code Projects\Tutti-room` is kept for the speed work, on
+  the branch `room-speed` from main; docs/rooms/ROOM_PLAN.md):
   - The engine is VST Experiments' (`tutti/rooms/`, `crates/roomsim/` with its Python module
     `roomsim`), the same scene bit for bit in both repositories: image sources with
     directions, a diffuse tail of shared plane waves, edge diffraction, a wave solver (off).

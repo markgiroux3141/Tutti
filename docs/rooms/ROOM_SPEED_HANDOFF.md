@@ -1,7 +1,10 @@
 # Handoff: the room recording, faster (2026-12-14)
 
-For the next session in the worktree `D:\Claude Code Projects\Tutti-room` (branch `room`). The
-paste-ready prompt is at the end.
+For the next session in the worktree `D:\Claude Code Projects\Tutti-room`, on the branch
+`room-speed`. The room work is on main (merged 2026-12-14, not pushed: the user, "we can just
+merge this to main and then the handoff can start building from main"), and `room-speed`
+starts from that commit. The main folder is another session's (the clarinet, its own branch):
+work only here. The paste-ready prompt is at the end.
 
 ## What the user asked for
 
@@ -138,7 +141,7 @@ older note on it: a whole scene only 10-25 % faster there, because other stages 
   a bare `uv sync`), with no Python that imported `tutti_engines` or `roomsim` running;
   `CARGO_BUILD_JOBS=4`. Another session shares the machine.
 - Three shaders (`crates/roomsim/src/shaders/{head_update,rays,spectra}.wgsl`) are CRLF in
-  this working copy and LF in the commit (0a4d299). When git next writes them, roomsim's
+  this working copy and LF in the commits. When git next writes them, roomsim's
   source hash changes and `tutti.rooms.gpu` asks for a rebuild (`uv sync --extra digitize`);
   the responses' cache key changes with it if the backend is not numpy. Expect it once.
 - Targeted tests only: `uv run pytest tests/rooms`, `cargo test -p roomsim -p tutti-session`,
@@ -163,7 +166,8 @@ older note on it: a whole scene only 10-25 % faster there, because other stages 
 ## The prompt
 
 ```text
-We're in the worktree D:\Claude Code Projects\Tutti-room (branch room). Read
+We're in the worktree D:\Claude Code Projects\Tutti-room, on the branch room-speed (the room
+work is on main; this branch starts from it). Read
 docs/rooms/ROOM_SPEED_HANDOFF.md and do its work in its order: a saved baseline first, then
 the instruments' takes side by side (processes in tutti/rooms/ensemble.py, then the pieces
 inside a take in crates/tutti-session), then the big room's field's ray tracer in Rust

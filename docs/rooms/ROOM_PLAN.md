@@ -1,6 +1,8 @@
 # The room
 
-Started 2026-12-14 on the branch `room` (worktree `D:\Claude Code Projects\Tutti-room`). The
+Started 2026-12-14 on the branch `room` (worktree `D:\Claude Code Projects\Tutti-room`), on
+main since the same day (the user: "we can just merge this to main and then the handoff can
+start building from main"); the worktree goes on, on the branch `room-speed`. The
 user's brief: the room the orchestral instruments sit in; the reverberation computed from
 physically placed sources and placed recording devices; instruments that have a direction are
 pointed in the room and the devices capture them by it; a clean recording first (the microphone
