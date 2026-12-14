@@ -15,10 +15,10 @@ Read first:
 
 ## Where it stands
 
-- Worktree `D:\Claude Code Projects\Tutti-directivity`, branch `directivity` (off main 6edeba7).
-  The second session's work is committed on the branch (not merged). It has its own
-  `.venv` (`uv sync --extra digitize`). **Its `cache` is a junction to main's cache**: unlink it
-  with `cmd /c rmdir cache` before removing the worktree, never a recursive delete.
+- On main since 2026-12-14 (branch `directivity`, its worktree removed). The listening WAVs
+  kept in main's folder: per instrument 01 top, 02 front, 07 back, 08 walk, 09 / 10 the pair
+  (`<instrument>/directivity/listen/`), and DM4's `violin/directivity/section/`; the rest
+  (the other directions, the DM4 takes, the DM3 helper's demos) re-render from their scripts.
 - The user's ear: "directional pair sounds good" (DM2, the violin); DM4's section and the three
   instruments' sets (reports/strings/<viola|cello|bass>/directivity/listen/), 2026-12-14: "pretty
   good, I think even subtle difference will be useful to give the instruments a unique sound when
@@ -63,9 +63,8 @@ Read first:
 
 ## Gotchas met
 
-- The worktree's guard refuses compound commands that mention git or loop: keep Bash calls
-  simple. pytest must run from the worktree (`cd` first), or it imports main's `tutti`.
-- A Rust edit needs `uv sync --extra digitize` in the worktree before Python sees it. Never edit
+- In a worktree, pytest must run from the worktree (`cd` first), or it imports main's `tutti`.
+- A Rust edit needs `uv sync --extra digitize` before Python sees it. Never edit
   `crates/` while a Rust batch runs (StaleBuild).
 - Adding a key to the instrument spec (`spec._build`) makes the frozen specs stale: re-freeze
   with `python -m tutti.strings.spec --freeze violin viola cello bass`. The kernel tables are

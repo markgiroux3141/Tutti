@@ -569,7 +569,7 @@ built there and imported; the instruments are maintained only here.
   on since heard: a 1.3355 m E string, a gate and keys as contacts; C1 speaks in 0.2-0.85 s, his
   0.1). Open: our ordinary vibrato twice his swing; battuto sounds gentle at any force (parked
   until Holst's Mars).
-- **The bowed strings' directivity** (2026-12-14, branch `directivity`,
+- **The bowed strings' directivity** (2026-12-14, merged to main, the worktree removed;
   docs/strings/VIOLIN_DIRECTIVITY_PLAN.md, docs/strings/DIRECTIVITY_HANDOFF.md):
   - What it is: a lean per body mode, so the sound differs from the front, the sides and behind.
     Four channels W X Y Z; toward the top it is today's sound exactly.

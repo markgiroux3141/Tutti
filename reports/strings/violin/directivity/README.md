@@ -1,7 +1,7 @@
 # The violin heard from every side (DM0-DM2)
 
 docs/strings/VIOLIN_DIRECTIVITY_PLAN.md, built 2026-12-14 in the worktree `Tutti-directivity`
-(branch `directivity`). Nothing is a default and no existing render changes: the reference
+(branch `directivity`, on main since 2026-12-14). Nothing is a default and no existing render changes: the reference
 direction is today's sound to round-off (2.5e-15 of the peak on the listening take).
 
 ## What was built

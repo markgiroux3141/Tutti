@@ -4,9 +4,9 @@
 pair sounds good" (DM2); DM4's section and the three instruments' sets heard 2026-12-14: "pretty
 good, I think even subtle difference will be useful to give the instruments a unique sound when put
 in a room". The user's call: nothing becomes a default until the room engine arrives; second order
-waits for the room too (judged on a section in a room) (docs/strings/DIRECTIVITY_HANDOFF.md).** In the worktree
-`Tutti-directivity` (branch `directivity`; its `cache` is a junction to main's: unlink it with
-`cmd /c rmdir` before removing the worktree). The record: reports/strings/violin/directivity/README.md.
+waits for the room too (judged on a section in a room) (docs/strings/DIRECTIVITY_HANDOFF.md).** On main
+since 2026-12-14 (branch `directivity`, its worktree removed). The record:
+reports/strings/violin/directivity/README.md.
 - DM0: Weinreich's Fig. 4 digitized from the scan (`scripts/strings/digitize_weinreich_1997.py`),
   Bissinger's Fig. 7 read by eye; CNSM's microphones were "a DPA 4010 pair above the player"
   (u0 = +z kept); TU Berlin's violin hold and spherical-harmonic convention settled (the harp's
