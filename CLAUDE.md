@@ -119,8 +119,8 @@ built there and imported; the instruments are maintained only here.
   low notes' fundamental.
   Also open: trills over two or three valves, the pp of the top notes (the floor), the
   throat's loss (the user's call), glissando and mutes. **Every gap is listed in
-  TRUMPET_PLAN.md "Status"** (2026-12-14, the user: "I'll pick up the remaining work later");
-  nothing of 2026-12-13/14 is committed (worktree `Tutti-trumpet`, branch `trumpet`).
+  TRUMPET_PLAN.md "Status"** (2026-12-14, the user: "I'll pick up the remaining work later").
+  On main since 2026-12-14 (759bbd9, merged f03a173; the `trumpet` worktree removed).
 - **Tuba**: fitted to the BE994's impedance; the one-mode lip's faults are open
   (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md).
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later

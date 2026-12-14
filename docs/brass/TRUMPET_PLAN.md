@@ -22,10 +22,13 @@ ff no different (not adopted), "half works, anything more than that is too much 
 trumpet as it is: reports/brass/trumpet/classics/ (five real phrases) and
 reports/brass/trumpet_pieces/ (URMP's Air, Arioso and Jesu beside the recordings).
 
-**Nothing of 2026-12-13/14 is committed** (worktree `D:\Claude Code Projects\Tutti-trumpet`,
-branch `trumpet` off main 920e466; committing and merging are the user's call). The worktree
-has two junctions into main's folder (`real instrument samples`,
-`cache\woodwind\sources\trumpet`): unlink both with `cmd /c rmdir` before removing it.
+**On main since 2026-12-14** (759bbd9, merged as f03a173; the worktree `Tutti-trumpet` and
+the branch `trumpet` are removed). The main folder was on another branch then: it has the
+code when that branch merges main. Of the listening files (git keeps none) the five real
+phrases and the three pieces (whole, excerpt, each with its plate, and URMP's excerpts) were
+copied to the main folder's reports/brass/trumpet/classics/ and
+reports/brass/trumpet_pieces/ (its `_soft` takes there are still 2026-12-04's), with the
+worktree's fitted caches (cache/brass/); every other take is one command of its script away.
 
 ### The gaps
 
