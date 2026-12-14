@@ -1,0 +1,198 @@
+{
+ "source": "URMP (Li et al. 2018) trumpet parts through tutti.performance.articulation (reports/brass/trumpet/performance/) and, for three pieces, against their scores (reports/brass/trumpet_pieces/, analysis.urmp)",
+ "parts": {
+  "lyrical": [
+   "1_tpt_07_GString",
+   "1_tpt_09_Jesus",
+   "1_tpt_20_Pavane",
+   "1_tpt_42_Arioso",
+   "1_tpt_43_Chorale",
+   "2_tpt_42_Arioso",
+   "2_tpt_43_Chorale",
+   "3_tpt_18_Nocturne"
+  ],
+  "articulated": [
+   "1_tpt_05_Entertainer",
+   "1_tpt_10_March",
+   "1_tpt_15_Surprise",
+   "1_tpt_16_Surprise",
+   "1_tpt_31_Slavonic",
+   "1_tpt_33_Elise",
+   "1_tpt_34_Fugue",
+   "2_tpt_05_Entertainer",
+   "2_tpt_15_Surprise",
+   "2_tpt_16_Surprise",
+   "2_tpt_31_Slavonic",
+   "2_tpt_33_Elise",
+   "2_tpt_34_Fugue",
+   "3_tpt_15_Surprise"
+  ]
+ },
+ "spreads": {
+  "lyrical": {
+   "the attack's rise, % (log)": {
+    "parts": 8,
+    "sd": 47.9993324124039,
+    "note": 34.86292177176487,
+    "lag1": 0.0410761569028584
+   },
+   "the release, % (log)": {
+    "parts": 8,
+    "sd": 36.12842817926228,
+    "note": 29.632689726097002,
+    "lag1": 0.05592657374295075
+   },
+   "the scoop, c": {
+    "parts": 8,
+    "sd": 15.003912,
+    "note": 16.810396698577357,
+    "lag1": 0.00045132447097047564
+   },
+   "the pitch, c": {
+    "parts": 8,
+    "sd": 9.85929,
+    "note": 8.819299172234611,
+    "lag1": 0.20047851563977648
+   },
+   "the swell, dB": {
+    "parts": 6,
+    "sd": 1.1304824999999998,
+    "note": 1.0798072092007904,
+    "lag1": 0.15085687910662637
+   },
+   "a slur's dip, dB": {
+    "parts": 4,
+    "sd": 0.926625,
+    "note": 0.7521957986422985,
+    "lag1": 0.40189498182201744
+   },
+   "the level re its pitch, dB": {
+    "parts": 8,
+    "sd": 2.115126359374997,
+    "note": 1.7058046755696599,
+    "lag1": 0.3339139142546974
+   },
+   "the sounding share, points": {
+    "parts": 8,
+    "sd": 6.1489294314340714,
+    "note": 5.674086021509158,
+    "lag1": 0.035187128409320645
+   },
+   "the vibrato's rate, Hz": {
+    "parts": 4,
+    "sd": 0.48555149999999947,
+    "note": 0.3564412146876397,
+    "lag1": NaN
+   },
+   "the vibrato's depth, c": {
+    "parts": 4,
+    "sd": 1.1564280000000005,
+    "note": 1.28423672938929,
+    "lag1": NaN
+   }
+  },
+  "articulated": {
+   "the attack's rise, % (log)": {
+    "parts": 14,
+    "sd": 36.15872755575725,
+    "note": 31.895745581189434,
+    "lag1": 0.11840174630272848
+   },
+   "the release, % (log)": {
+    "parts": 14,
+    "sd": 26.14143238064669,
+    "note": 16.85806862326004,
+    "lag1": 0.07467086306385953
+   },
+   "the scoop, c": {
+    "parts": 14,
+    "sd": 13.847484,
+    "note": 13.890723807680072,
+    "lag1": 0.05224429170825873
+   },
+   "the pitch, c": {
+    "parts": 14,
+    "sd": 11.1380325,
+    "note": 9.262229799309694,
+    "lag1": 0.2711053069625112
+   },
+   "the swell, dB": {
+    "parts": 5,
+    "sd": 0.800604,
+    "note": 0.9435208624084577,
+    "lag1": -0.14309370891696518
+   },
+   "the level re its pitch, dB": {
+    "parts": 14,
+    "sd": 1.8629754517094028,
+    "note": 1.627324874740197,
+    "lag1": 0.30820742652488076
+   },
+   "the sounding share, points": {
+    "parts": 14,
+    "sd": 11.412118421050522,
+    "note": 7.269092203610642,
+    "lag1": 0.24297640289941314
+   },
+   "a slur's dip, dB": {
+    "parts": 2,
+    "sd": 1.282449,
+    "note": 0.8072345156161251,
+    "lag1": NaN
+   },
+   "the vibrato's rate, Hz": {
+    "parts": 1,
+    "sd": 0.18532500000000032,
+    "note": NaN,
+    "lag1": NaN
+   },
+   "the vibrato's depth, c": {
+    "parts": 1,
+    "sd": 0.46701900000000024,
+    "note": NaN,
+    "lag1": NaN
+   }
+  }
+ },
+ "pieces": {
+  "air": {
+   "note_timing_robust_pct": 7.259,
+   "note_timing_lag1": -0.422,
+   "level_note_rms_db": 1.444,
+   "level_contour_rms_db": 1.178,
+   "tempo_arch_pct": 3.784,
+   "tempo_wander_pct": 6.537,
+   "final_ritard_pct": 3.156,
+   "level_arch_db": 0.602,
+   "breath_taken_s_median": 0.048,
+   "breath_gap_s_median": 0.265,
+   "phrase_s_median": 5.48
+  },
+  "arioso": {
+   "note_timing_robust_pct": 8.637,
+   "note_timing_lag1": -0.462,
+   "level_note_rms_db": 1.658,
+   "level_contour_rms_db": 1.102,
+   "tempo_arch_pct": 7.829,
+   "tempo_wander_pct": 7.93,
+   "final_ritard_pct": 8.434,
+   "level_arch_db": 0.1,
+   "breath_taken_s_median": 0.106,
+   "breath_gap_s_median": 0.41,
+   "phrase_s_median": 4.115
+  },
+  "jesu": {
+   "note_timing_robust_pct": 5.774,
+   "note_timing_lag1": -0.623,
+   "level_note_rms_db": 1.918,
+   "level_contour_rms_db": 1.669,
+   "tempo_arch_pct": 6.505,
+   "tempo_wander_pct": 12.301,
+   "final_ritard_pct": -0.61,
+   "level_arch_db": -1.51,
+   "breath_taken_s_median": 0.029,
+   "breath_gap_s_median": 0.143,
+   "phrase_s_median": 5.267
+  }
+ }
+}

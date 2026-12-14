@@ -1,0 +1,417 @@
+{
+ "habits": {
+  "_nl": 0.0,
+  "_arts": [
+   "slurred"
+  ]
+ },
+ "median": {
+  "slurred valve": {
+   "hole_ms": 5.5,
+   "hole6_ms": 31.5,
+   "hole20_ms": 0.0,
+   "dip_db": -17.13,
+   "inharmonic_db": -15.55,
+   "burst_db": 5.95,
+   "landed": 1.0
+  },
+  "slurred": {
+   "hole_ms": 0.0,
+   "hole6_ms": 10.5,
+   "hole20_ms": 0.0,
+   "dip_db": -9.27,
+   "inharmonic_db": -19.35,
+   "burst_db": 5.45,
+   "landed": 1.0
+  },
+  "slurred valve1": {
+   "hole_ms": 0.0,
+   "hole6_ms": 3.5,
+   "hole20_ms": 0.0,
+   "dip_db": -6.97,
+   "inharmonic_db": -14.55,
+   "burst_db": 3.2,
+   "landed": 1.0
+  },
+  "slurred valve3": {
+   "hole_ms": 0.0,
+   "hole6_ms": 0.0,
+   "hole20_ms": 0.0,
+   "dip_db": -4.87,
+   "inharmonic_db": -55.75,
+   "burst_db": 6.9,
+   "landed": 1.0
+  },
+  "slurred partial": {
+   "hole_ms": 2.5,
+   "hole6_ms": 27.0,
+   "hole20_ms": 0.0,
+   "dip_db": -13.64,
+   "inharmonic_db": -23.7,
+   "burst_db": -7.35,
+   "landed": 1.0
+  },
+  "slurred cross": {
+   "hole_ms": 0.0,
+   "hole6_ms": 3.5,
+   "hole20_ms": 0.0,
+   "dip_db": -6.98,
+   "inharmonic_db": -18.05,
+   "burst_db": 4.2,
+   "landed": 1.0
+  }
+ },
+ "diverged": [],
+ "cells": {
+  "valve slurred p s1": [
+   {
+    "from": 65,
+    "to": 67,
+    "hole_ms": 4.0,
+    "hole6_ms": 38.0,
+    "hole20_ms": 0.0,
+    "dip_db": -17.529910242483027,
+    "inharmonic_db": -15.0,
+    "burst_db": 4.4,
+    "landed": 1.0
+   },
+   {
+    "from": 67,
+    "to": 65,
+    "hole_ms": 16.0,
+    "hole6_ms": 29.0,
+    "hole20_ms": 0.0,
+    "dip_db": -16.72197730389051,
+    "inharmonic_db": -22.8,
+    "burst_db": 7.8,
+    "landed": 1.0
+   },
+   {
+    "from": 65,
+    "to": 67,
+    "hole_ms": 5.0,
+    "hole6_ms": 35.0,
+    "hole20_ms": 0.0,
+    "dip_db": -18.63315762155971,
+    "inharmonic_db": -13.8,
+    "burst_db": 5.5,
+    "landed": 1.0
+   }
+  ],
+  "valve slurred mf s1": [
+   {
+    "from": 65,
+    "to": 67,
+    "hole_ms": 2.0,
+    "hole6_ms": 25.0,
+    "hole20_ms": 0.0,
+    "dip_db": -15.027741254158265,
+    "inharmonic_db": -14.0,
+    "burst_db": 5.4,
+    "landed": 1.0
+   },
+   {
+    "from": 67,
+    "to": 65,
+    "hole_ms": 15.0,
+    "hole6_ms": 26.0,
+    "hole20_ms": 0.0,
+    "dip_db": -15.18349040538623,
+    "inharmonic_db": -25.5,
+    "burst_db": 10.5,
+    "landed": 1.0
+   },
+   {
+    "from": 65,
+    "to": 67,
+    "hole_ms": 6.0,
+    "hole6_ms": 34.0,
+    "hole20_ms": 0.0,
+    "dip_db": -17.572358076060503,
+    "inharmonic_db": -16.1,
+    "burst_db": 6.4,
+    "landed": 1.0
+   }
+  ],
+  "valve1 slurred p s1": [
+   {
+    "from": 70,
+    "to": 69,
+    "hole_ms": 0.0,
+    "hole6_ms": 0.0,
+    "hole20_ms": 0.0,
+    "dip_db": -5.910614286810242,
+    "inharmonic_db": -11.4,
+    "burst_db": 7.9,
+    "landed": 1.0
+   },
+   {
+    "from": 69,
+    "to": 70,
+    "hole_ms": 0.0,
+    "hole6_ms": 4.0,
+    "hole20_ms": 0.0,
+    "dip_db": -8.003931232800852,
+    "inharmonic_db": -16.6,
+    "burst_db": 2.2,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 69,
+    "hole_ms": 0.0,
+    "hole6_ms": 2.0,
+    "hole20_ms": 0.0,
+    "dip_db": -6.672308476101787,
+    "inharmonic_db": -13.9,
+    "burst_db": 7.8,
+    "landed": 1.0
+   }
+  ],
+  "valve1 slurred mf s1": [
+   {
+    "from": 70,
+    "to": 69,
+    "hole_ms": 0.0,
+    "hole6_ms": 3.0,
+    "hole20_ms": 0.0,
+    "dip_db": -6.899358955496737,
+    "inharmonic_db": -13.7,
+    "burst_db": 3.5,
+    "landed": 1.0
+   },
+   {
+    "from": 69,
+    "to": 70,
+    "hole_ms": 0.0,
+    "hole6_ms": 9.0,
+    "hole20_ms": 0.0,
+    "dip_db": -7.033152313643667,
+    "inharmonic_db": -17.8,
+    "burst_db": -5.9,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 69,
+    "hole_ms": 0.0,
+    "hole6_ms": 6.0,
+    "hole20_ms": 0.0,
+    "dip_db": -7.621423417195322,
+    "inharmonic_db": -15.2,
+    "burst_db": 2.9,
+    "landed": 1.0
+   }
+  ],
+  "valve3 slurred p s1": [
+   {
+    "from": 60,
+    "to": 62,
+    "hole_ms": 0.0,
+    "hole6_ms": 0.0,
+    "hole20_ms": 0.0,
+    "dip_db": -3.707762199429812,
+    "inharmonic_db": -51.3,
+    "burst_db": 9.2,
+    "landed": 1.0
+   },
+   {
+    "from": 62,
+    "to": 60,
+    "hole_ms": 0.0,
+    "hole6_ms": 7.0,
+    "hole20_ms": 0.0,
+    "dip_db": -9.272193436753113,
+    "inharmonic_db": -55.1,
+    "burst_db": 5.7,
+    "landed": 1.0
+   },
+   {
+    "from": 60,
+    "to": 62,
+    "hole_ms": 0.0,
+    "hole6_ms": 0.0,
+    "hole20_ms": 0.0,
+    "dip_db": -4.905094717349698,
+    "inharmonic_db": -56.0,
+    "burst_db": 6.9,
+    "landed": 1.0
+   }
+  ],
+  "valve3 slurred mf s1": [
+   {
+    "from": 60,
+    "to": 62,
+    "hole_ms": 0.0,
+    "hole6_ms": 0.0,
+    "hole20_ms": 0.0,
+    "dip_db": -4.842783233309783,
+    "inharmonic_db": -55.5,
+    "burst_db": 8.5,
+    "landed": 1.0
+   },
+   {
+    "from": 62,
+    "to": 60,
+    "hole_ms": 0.0,
+    "hole6_ms": 12.0,
+    "hole20_ms": 0.0,
+    "dip_db": -9.317851106865998,
+    "inharmonic_db": -60.4,
+    "burst_db": 6.9,
+    "landed": 1.0
+   },
+   {
+    "from": 60,
+    "to": 62,
+    "hole_ms": 0.0,
+    "hole6_ms": 0.0,
+    "hole20_ms": 0.0,
+    "dip_db": -4.703494968220173,
+    "inharmonic_db": -60.0,
+    "burst_db": 2.6,
+    "landed": 1.0
+   }
+  ],
+  "partial slurred p s1": [
+   {
+    "from": 65,
+    "to": 70,
+    "hole_ms": 2.0,
+    "hole6_ms": 27.0,
+    "hole20_ms": 0.0,
+    "dip_db": -13.200187991265953,
+    "inharmonic_db": -24.2,
+    "burst_db": -6.8,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 65,
+    "hole_ms": 8.0,
+    "hole6_ms": 27.0,
+    "hole20_ms": 0.0,
+    "dip_db": -14.07611815180535,
+    "inharmonic_db": -25.0,
+    "burst_db": 14.1,
+    "landed": 1.0
+   },
+   {
+    "from": 65,
+    "to": 70,
+    "hole_ms": 3.0,
+    "hole6_ms": 32.0,
+    "hole20_ms": 0.0,
+    "dip_db": -16.365786774473793,
+    "inharmonic_db": -27.4,
+    "burst_db": -7.9,
+    "landed": 1.0
+   }
+  ],
+  "partial slurred mf s1": [
+   {
+    "from": 65,
+    "to": 70,
+    "hole_ms": 1.0,
+    "hole6_ms": 20.0,
+    "hole20_ms": 0.0,
+    "dip_db": -14.854774130779445,
+    "inharmonic_db": -20.4,
+    "burst_db": -11.1,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 65,
+    "hole_ms": 3.0,
+    "hole6_ms": 29.0,
+    "hole20_ms": 0.0,
+    "dip_db": -12.762090370463152,
+    "inharmonic_db": -22.2,
+    "burst_db": 18.2,
+    "landed": 1.0
+   },
+   {
+    "from": 65,
+    "to": 70,
+    "hole_ms": 2.0,
+    "hole6_ms": 24.0,
+    "hole20_ms": 0.0,
+    "dip_db": -12.980852171913028,
+    "inharmonic_db": -23.2,
+    "burst_db": -9.9,
+    "landed": 1.0
+   }
+  ],
+  "cross slurred p s1": [
+   {
+    "from": 67,
+    "to": 70,
+    "hole_ms": 0.0,
+    "hole6_ms": 2.0,
+    "hole20_ms": 0.0,
+    "dip_db": -6.2435587940924755,
+    "inharmonic_db": -18.5,
+    "burst_db": 5.5,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 67,
+    "hole_ms": 0.0,
+    "hole6_ms": 19.0,
+    "hole20_ms": 0.0,
+    "dip_db": -9.27133507201038,
+    "inharmonic_db": -18.9,
+    "burst_db": 3.0,
+    "landed": 1.0
+   },
+   {
+    "from": 67,
+    "to": 70,
+    "hole_ms": 0.0,
+    "hole6_ms": 4.0,
+    "hole20_ms": 0.0,
+    "dip_db": -6.813890948341754,
+    "inharmonic_db": -17.6,
+    "burst_db": 5.4,
+    "landed": 1.0
+   }
+  ],
+  "cross slurred mf s1": [
+   {
+    "from": 67,
+    "to": 70,
+    "hole_ms": 0.0,
+    "hole6_ms": 0.0,
+    "hole20_ms": 0.0,
+    "dip_db": -5.321402211844536,
+    "inharmonic_db": -17.2,
+    "burst_db": -5.0,
+    "landed": 1.0
+   },
+   {
+    "from": 70,
+    "to": 67,
+    "hole_ms": 0.0,
+    "hole6_ms": 14.0,
+    "hole20_ms": 0.0,
+    "dip_db": -9.283704020007633,
+    "inharmonic_db": -19.8,
+    "burst_db": 17.0,
+    "landed": 1.0
+   },
+   {
+    "from": 67,
+    "to": 70,
+    "hole_ms": 0.0,
+    "hole6_ms": 3.0,
+    "hole20_ms": 0.0,
+    "dip_db": -7.144449312985374,
+    "inharmonic_db": -14.2,
+    "burst_db": -3.9,
+    "landed": 1.0
+   }
+  ]
+ }
+}

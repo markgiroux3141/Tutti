@@ -234,7 +234,7 @@ def _context(args):
         tp.LineNote(m, 1.55, 0.7, False, v, db),
     ]
     chart = tension.chart({m: {"ratio": r}})
-    ctl = tp.controls(line, chart, 2.5, tp.LYRICAL, seed=1)
+    ctl = tp.controls(line, chart, 2.5, tp.LYRICAL_EXACT, seed=1)
     horn, net = lab.net_for(geo_of(which))
     out = lips.simulate(horn, ctl, lip, net, nl=1.0, radiation=lab.RAD)
     if not np.all(np.isfinite(out["radiated"])):
@@ -336,7 +336,7 @@ def _ode(args):
     if one_breath:
         for n in line[1:]:
             n.slurred = True
-    ctl = tp.controls(line, chart, tp.seconds_of(line), tp.LYRICAL, seed=1)
+    ctl = tp.controls(line, chart, tp.seconds_of(line), tp.LYRICAL_EXACT, seed=1)
     horn, net = lab.net_for(geo_of(which))
     y = lips.simulate(horn, ctl, lip, net, nl=1.0, radiation=lab.RAD)["radiated"]
     return (
@@ -515,7 +515,7 @@ def step_render(seed: int = 1) -> None:
     ref_an = analysis.analyse(pc.aligned(x_ref, fs_ref, notes), bar_q)
     style = rules.style_for(ref_an["s_per_quarter"])
     played = rules.interpret(notes, style, seed)
-    habits = tp.LYRICAL
+    habits = tp.LYRICAL_EXACT
     res = {}
     for dynamic, over in (("mf", MF), ("mp", MP), ("soft", SOFT)):
         line = pc.line_of(played, habits, "mf", "written")

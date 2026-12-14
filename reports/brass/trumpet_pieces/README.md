@@ -99,5 +99,12 @@ alone in a treated 9 x 6 ft booth, an AT2020 cardioid ~4 ft in front (Li et al. 
 for a trumpeter's sound and articulation, less for phrasing (the model's phrasing is a solo
 flautist's, docs/brass/TRUMPET_PLAN.md TP5 "Pieces").
 
+**The player's drift (2026-12-13, heard: "half works, anything more than that is too much drift").** `<piece>.wav` is the player as it
+is now: the drift at half (`Habits.drift` 0.5: the interpretation's own onset and level noise
+off, the player's on), heard 45 deg off the bell's axis, with `_plate` and `_excerpt` cuts,
+beside `<piece>_urmp.wav`. The exact (`_today`) and drift 1 (`_drift`) takes it was chosen
+against are deleted (`--drift 0`, `--drift 1` make them again). The numbers and what drifts:
+docs/brass/TRUMPET_PLAN.md "A player's drift".
+
 Everything before 2026-12-04 (the two-dimensional lip's renders, the soft table, why they were
 brassier and snappier): docs/brass/TRUMPET_PLAN.md TP5, "Pieces" and "Soft playing".

@@ -134,7 +134,7 @@ def _model(seed: int):
     line = tp.from_phrase(ph.passages()["ode"].notes)
     for n in line:
         n.vel = tension.VEL
-    ctl = tp.controls(line, tension.chart(), tp.seconds_of(line), tp.Habits(), seed=seed)
+    ctl = tp.controls(line, tension.chart(), tp.seconds_of(line), tp.EXACT, seed=seed)
     horn, net = lab.net_for()
     y = study.to48(lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)["radiated"])
     nn = gapped([(n.onset_s, n.midi, n.dur_s) for n in line])

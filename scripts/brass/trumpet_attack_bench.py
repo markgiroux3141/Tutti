@@ -72,7 +72,7 @@ def take(args):
     if name == "breath":
         for n in line[1:]:
             n.slurred = True
-    habits = replace(tp.LYRICAL, **VARIANTS[name])
+    habits = replace(tp.LYRICAL_EXACT, **VARIANTS[name])
     seconds = tp.seconds_of(line)
     ctl = tp.controls(line, tension.chart(), seconds, habits, seed=1)
     horn, net = lab.net_for()

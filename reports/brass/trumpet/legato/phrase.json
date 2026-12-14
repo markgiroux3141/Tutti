@@ -1,0 +1,94 @@
+{
+ "today": {
+  "tongued": {
+   "hole_ms": 36.0,
+   "hole6_ms": 48.0,
+   "hole20_ms": 16.0,
+   "dip_db": -28.61,
+   "inharmonic_db": -18.9,
+   "burst_db": 4.45,
+   "flash_db": 3.32,
+   "landed": 1.0
+  },
+  "slurred": {
+   "hole_ms": 0.0,
+   "hole6_ms": 14.5,
+   "hole20_ms": 0.0,
+   "dip_db": -8.57,
+   "inharmonic_db": -18.45,
+   "burst_db": 9.4,
+   "flash_db": 1.51,
+   "landed": 1.0
+  },
+  "lost": 0
+ },
+ "legato40": {
+  "tongued": {
+   "hole_ms": 4.0,
+   "hole6_ms": 21.5,
+   "hole20_ms": 0.0,
+   "dip_db": -14.96,
+   "inharmonic_db": -19.0,
+   "burst_db": 3.3,
+   "flash_db": 2.04,
+   "landed": 1.0
+  },
+  "slurred": {
+   "hole_ms": 0.0,
+   "hole6_ms": 2.5,
+   "hole20_ms": 0.0,
+   "dip_db": -7.32,
+   "inharmonic_db": -18.5,
+   "burst_db": 8.15,
+   "flash_db": 1.61,
+   "landed": 1.0
+  },
+  "lost": 0
+ },
+ "legato60": {
+  "tongued": {
+   "hole_ms": 17.0,
+   "hole6_ms": 30.0,
+   "hole20_ms": 0.5,
+   "dip_db": -19.8,
+   "inharmonic_db": -19.35,
+   "burst_db": 5.85,
+   "flash_db": 3.67,
+   "landed": 1.0
+  },
+  "slurred": {
+   "hole_ms": 0.0,
+   "hole6_ms": 3.0,
+   "hole20_ms": 0.0,
+   "dip_db": -7.12,
+   "inharmonic_db": -18.3,
+   "burst_db": 8.75,
+   "flash_db": 1.64,
+   "landed": 1.0
+  },
+  "lost": 0
+ },
+ "legato80": {
+  "tongued": {
+   "hole_ms": 25.5,
+   "hole6_ms": 37.0,
+   "hole20_ms": 9.0,
+   "dip_db": -24.94,
+   "inharmonic_db": -19.75,
+   "burst_db": 4.8,
+   "flash_db": 3.76,
+   "landed": 1.0
+  },
+  "slurred": {
+   "hole_ms": 0.0,
+   "hole6_ms": 2.5,
+   "hole20_ms": 0.0,
+   "dip_db": -6.79,
+   "inharmonic_db": -18.3,
+   "burst_db": 9.3,
+   "flash_db": 1.62,
+   "landed": 1.0
+  },
+  "lost": 0
+ }
+}

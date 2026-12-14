@@ -146,7 +146,7 @@ def main() -> None:
     ap.add_argument("--base", nargs="*", default=[], help="NAME=VALUE overrides of the base habits")
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
-    base = tp.Habits()
+    base = tp.EXACT
     for kv in a.base:
         k, v = kv.split("=")
         base = replace(base, **{k: float(v)})

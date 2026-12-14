@@ -99,7 +99,7 @@ def line(pair: str, slurred: bool, dyn: str) -> list[tp.LineNote]:
 
 
 def habits_of(over: dict) -> tp.Habits:
-    return replace(tp.LYRICAL, **over)
+    return replace(tp.LYRICAL_EXACT, **over)
 
 
 def pitched_share(x: np.ndarray, fs: float, notes) -> list[float]:
@@ -306,7 +306,7 @@ def main() -> None:
             else:
                 print(f"    {key:22s} " + " ".join(f"{k.split('_')[0]} {r[k]:.1f}" for k in KEYS
                                                    if r[k] is not None), flush=True)  # fmt: skip
-    summary["_base"] = asdict(tp.LYRICAL)
+    summary["_base"] = asdict(tp.LYRICAL_EXACT)
     path.write_text(json.dumps(summary, indent=1, default=float), encoding="utf-8")
 
 
