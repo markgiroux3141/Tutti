@@ -348,7 +348,8 @@ fn deep_flow2d_run<'py>(
 /// events are in the model. Returns (radiated, bridge, slip, bow, probe, temperature, hair,
 /// stick, pluck, releases, normal, (strike, strike_bow, board, ...)), the 2-D ones row-major, the
 /// absent ones empty; the last tuple also holds (tension, finger, channels): the stretch's rise
-/// per string, the pads' forces (n x fingers x 3) and the sound's channels W X Y Z (4 x n, a take
+/// per string, the pads' forces (n x fingers x 3) and the sound's channels W X Y Z (4 x n; 9 x n
+/// with the body's order-2 leans, V T R S U after them; a take
 /// with `directions`). `finger_force`, `finger_v`: the pads' controls
 /// (n x fingers; a model with a pad). Releases the GIL.
 #[pyfunction]

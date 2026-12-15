@@ -387,23 +387,351 @@ def screen(name: str) -> dict:
     return res
 
 
+# ---- second order (docs/rooms/SECOND_ORDER_PLAN.md SO3) -----------------------------------------
+# Two numbers per octave on top of the fitted first order (beta, rho untouched: X, Y, Z stay
+# today's): the shared order-2 lean gamma (the pattern a (1 + beta cos + gamma (P2(cos) - 1))
+# about the top's normal; with beta 1 and gamma 1 / 3 it is (1 + cos)^2, so order 2 can lean
+# past the cardioid where beta sits at its bound) fitted to D as beta was (TU Berlin's played D;
+# the violin's the D its own order 1 gives, Bissinger's), and the random order-2 lean's share of
+# the order-1's (rho2 = share x rho) fitted to the partials' spread: per partial the power
+# pattern's loudest direction over its mean, dB, TU Berlin's centred single tones (ff and pp)
+# truncated to order 2 (what nine channels can carry), the median per octave; ours exact at the
+# same frequencies, the mean over the draws. The random part adds the same power toward both
+# halves and lowers D (so does splitting the order-1 lean's own between the orders), and D
+# rises and falls in gamma: the pair is picked from a grid, the least sum of squares of the two
+# misses in dB. E,
+# the rms over the caps |z| >= 1/2 over the belt |z| < 1/2 (each half the sphere: D's form for
+# the order-2 axis), is reported, not fitted.
+
+GAMMA_BOUNDS = (-1.0, 1.0)  # the edges from 2.5 x the poles' level to half of it, opposite sign
+SHARE_MAX = 3.0  # leans2 caps the random lean where it would pass the all-round part anyway
+D_MAX = 4.0  # D's target clamped (the bass's 250 Hz 4.3: its low modes stay all-round anyway)
+D_FROM_ORDER1 = ("violin",)  # its D stays its order 1's (Bissinger 2008, the player-free one)
+GAMMA_GRID = (-1.0, 1.0, 21)  # the shared order-2 lean's search (gamma 1 / 3: (1 + cos)^2)
+SHARE_GRID = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.3, 1.6)  # the random order-2 share's
+ORDER2_FROM_HZ = {"violin": 500.0}  # the violin: all-round below (Weinreich; its order 1 too)
+
+
+def caps(dirs: np.ndarray) -> np.ndarray:
+    return np.abs(dirs[:, 2]) >= 0.5
+
+
+def e_of_p2(p2: np.ndarray, dirs: np.ndarray) -> np.ndarray:
+    """E from |p|^2 over directions (D, ...): the caps' rms over the belt's."""
+    c = caps(dirs)
+    return np.sqrt(p2[c].mean(axis=0) / p2[~c].mean(axis=0))
+
+
+def tub_partials(k, dirs_inst: np.ndarray, order: int = 2) -> tuple[np.ndarray, np.ndarray]:
+    """TU Berlin's centred single tones, ff and pp: (each partial's frequency, its |p|^2 at the
+    instrument-frame directions truncated to ``order``, (P, D))."""
+    import violin_directivity as vd
+
+    u = dirs_inst @ k.hold().T
+    y = vd._ylm_matrix(np.arccos(np.clip(u[:, 2], -1, 1)), np.arctan2(u[:, 1], u[:, 0]))
+    nc = (order + 1) ** 2
+    fs, ps = [], []
+    for dyn in ("ff", "pp"):
+        r = vd.tub_load(f"SingleTones/centered/{k.tub}_modern_et_{dyn}.mat")
+        fr = np.atleast_2d(np.asarray(r.frequencies, dtype=float))
+        pnm = np.asarray(r.pnm)
+        if pnm.ndim == 2:
+            pnm = pnm[:, :, None]
+        for n in range(fr.shape[0]):
+            for h in range(fr.shape[1]):
+                f, c = fr[n, h], pnm[:, h, n]
+                if not np.isfinite(f) or f <= 0 or not np.all(np.isfinite(c)) or not c.any():
+                    continue
+                fs.append(f)
+                ps.append(np.abs(y[:, :nc] @ c[:nc]) ** 2)
+    return np.array(fs), np.array(ps)
+
+
+def peak_db(p2: np.ndarray) -> np.ndarray:
+    """Each pattern's (rows of (P, D)) loudest direction over its mean, dB."""
+    return 10 * np.log10(p2.max(axis=1) / p2.mean(axis=1))
+
+
+def octave_medians(f: np.ndarray, x: np.ndarray, oc: np.ndarray) -> np.ndarray:
+    lf = np.log2(f)
+    out = []
+    for c in oc:
+        s = np.abs(lf - math.log2(c)) <= 0.5
+        out.append(float(np.median(x[s])) if s.sum() >= 3 else math.nan)
+    return np.array(out)
+
+
+def model_p2_o2(k, un: Unit, law, dirs: np.ndarray) -> np.ndarray:
+    """|p|^2 (F, D) of one draw under ``law`` with its order-2 leans."""
+    from tutti.strings.violin import directivity as dv
+
+    b, a = dv.leans(un.modes, un.unit, law, stream=k.stream)
+    c = dv.leans2(un.modes, un.unit, law, a, stream=k.stream) if law.second_order else None
+    au = un.area[:, None] + b @ (dirs - dv.U0[None, :]).T
+    if c is not None:
+        au = au + c @ (dv.y2(dirs) - dv.y2(dv.U0)[None, :]).T
+    return np.abs(un.h @ au) ** 2
+
+
+def with_order2(base, oc: np.ndarray, gamma: np.ndarray, share: np.ndarray, live: np.ndarray):
+    """``base`` with order 2 at the ``live`` octaves of ``oc``: gamma held from the first live
+    octave's lower edge (as beta), 0 below; the share held at both ends."""
+    oc, gamma, share = oc[live], gamma[live], share[live]
+    return dataclasses.replace(
+        base,
+        gamma_hz=(float(oc[0] / math.sqrt(2)), *oc.tolist()),
+        gamma=(float(gamma[0]), *gamma.tolist()),
+        share_hz=tuple(oc.tolist()),
+        share=tuple(float(s) for s in share),
+    )
+
+
+def fit2(name: str) -> dict:
+    import violin_directivity as vd
+
+    from tutti.strings import directivity_kinds as dk
+    from tutti.strings.violin import directivity as dv
+
+    k = dk.kind(name)
+    base = dv.first_order(dv.law(name))
+    dirs = vd.sphere(160)
+    fc, p2ff = tub_bands(k, "ff", dirs)
+    _, p2pp = tub_bands(k, "pp", dirs)
+    sel = (fc >= FIT_LO_HZ) & (fc <= FIT_HI_HZ)
+    fc = fc[sel]
+    oc = fc[1::3]
+    lo = ORDER2_FROM_HZ.get(name)
+    live = oc >= (lo or 0.0) * 0.99
+    e_t = np.sqrt(e_of_p2(octaves(p2ff[:, sel]), dirs) * e_of_p2(octaves(p2pp[:, sel]), dirs))
+    d_t = np.sqrt(d_of_p2(octaves(p2ff[:, sel]), dirs) * d_of_p2(octaves(p2pp[:, sel]), dirs))
+    f_p, pp_t = tub_partials(k, dirs)
+    keep = (f_p >= oc[0] / math.sqrt(2)) & (f_p <= oc[-1] * math.sqrt(2))
+    f_p, pp_t = f_p[keep], pp_t[keep]
+    s_t = octave_medians(f_p, peak_db(pp_t), oc)
+    units = units_of(k, np.concatenate([band_grid(fc), f_p]), (k.default_unit(), *UNITS_EXTRA))
+    nb = fc.size * 21
+
+    def stats(lw):
+        es, ds, ss = [], [], []
+        for un in units:
+            p2 = model_p2_o2(k, un, lw, dirs)
+            band = p2[:nb].reshape(fc.size, 21, -1).mean(axis=1)  # (B, D)
+            es.append(e_of_p2(octaves(band.T), dirs))
+            ds.append(d_of_p2(octaves(band.T), dirs))
+            ss.append(octave_medians(f_p, peak_db(p2[nb:]), oc))
+        return np.mean(es, axis=0), np.mean(ds, axis=0), np.nanmean(ss, axis=0)
+
+    e0, d0, s0 = stats(base)
+    # D's target: TU Berlin's, the violin's its order 1's own (Bissinger's, ``fit``). The random
+    # part adds the same power toward both halves and lowers D, gamma moves it both ways: per
+    # octave the pair with the least sum of squares of the two misses, both in dB (D's and the
+    # partials' peak's), over a grid of both (applied to every octave at once: neighbours share
+    # modes only through the interpolation; the pick is measured again)
+    d_goal = d0.copy() if name in D_FROM_ORDER1 else np.clip(d_t, 1 / D_MAX, D_MAX)
+    gs = np.linspace(GAMMA_GRID[0], GAMMA_GRID[1], GAMMA_GRID[2])
+    pick = np.full(oc.size, math.inf)
+    gamma, share = np.zeros(oc.size), np.zeros(oc.size)
+    for sh in SHARE_GRID:
+        for g in gs:
+            _, dm, sm = stats(
+                with_order2(base, oc, np.full(oc.size, g), np.full(oc.size, sh), live)
+            )
+            d_off = np.abs(20 * np.log10(dm / d_goal))
+            s_off = np.abs(np.nan_to_num(sm - s_t, nan=0.0))
+            score = d_off**2 + s_off**2
+            better = live & (score < pick)
+            pick = np.where(better, score, pick)
+            gamma, share = np.where(better, g, gamma), np.where(better, sh, share)
+        print(
+            f"{name} share {sh:.2f}: best so far gamma {np.round(gamma, 2).tolist()} "
+            f"share {np.round(share, 2).tolist()}",
+            flush=True,
+        )
+    em, dm, sm = stats(with_order2(base, oc, gamma, share, live))
+    d_err = 20 * np.log10(dm / d_goal)
+    s_err = np.nan_to_num(sm - s_t, nan=0.0)
+    err = float(np.sqrt(np.mean(d_err[live] ** 2) + np.mean(s_err[live] ** 2)))
+    lw = with_order2(base, oc, gamma, share, live)
+    res = {
+        "instrument": name,
+        "units": [u.unit for u in units],
+        "octaves_hz": oc.tolist(),
+        "order2_from_hz": lo,
+        "tub_e": e_t.tolist(),
+        "tub_d": d_t.tolist(),
+        "d_goal": d_goal.tolist(),
+        "rule": "per octave the least (D off, dB)^2 + (the partials' peak off, dB)^2",
+        "tub_partials_peak_db_o2": s_t.tolist(),
+        "tub_partials_n": [int((np.abs(np.log2(f_p / c)) <= 0.5).sum()) for c in oc],
+        "first_order": {"e": e0.tolist(), "d": d0.tolist(), "partials_peak_db": s0.tolist()},
+        "gamma": gamma.tolist(),
+        "share": share.tolist(),
+        "law2": {
+            "gamma_hz": list(lw.gamma_hz),
+            "gamma": list(lw.gamma),
+            "share_hz": list(lw.share_hz),
+            "share": list(lw.share),
+        },
+        "second_order": {"e": em.tolist(), "d": dm.tolist(), "partials_peak_db": sm.tolist()},
+        "err_db": err,
+    }
+    write(out_dir(name) / "fit2.json", res)
+    print(f"{name}: octave  E TUB / o1 / o2   D TUB / o1 / o2   peak TUB / o1 / o2   gamma share")
+    for i, f in enumerate(oc):
+        print(
+            f"  {f:6.0f} Hz  {e_t[i]:4.2f} / {e0[i]:4.2f} / {em[i]:4.2f}   "
+            f"{d_t[i]:4.2f} / {d0[i]:4.2f} / {dm[i]:4.2f}   "
+            f"{s_t[i]:4.1f} / {s0[i]:4.1f} / {sm[i]:4.1f}   {gamma[i]:+.2f} {share[i]:.2f}"
+        )
+    return res
+
+
+def save2(name: str, note: str) -> None:
+    res = json.loads((out_dir(name) / "fit2.json").read_text(encoding="utf-8"))
+    d = json.loads(config(name).read_text(encoding="utf-8"))
+    law2 = {key: [round(float(x), 6) for x in v] for key, v in res["law2"].items()}
+    d["order2"] = {**law2, "source": note}
+    write(config(name), d)
+    print("->", config(name))
+
+
+# ---- the check (SO3): each instrument's pattern per band against TU Berlin's -----------------
+
+CHECK_LO_HZ, CHECK_HI_HZ = 220.0, 8100.0  # third octaves 250 Hz-8 kHz
+GROUPS = (("250 Hz-2 kHz", 220.0, 2300.0), ("2.5-8 kHz", 2300.0, 8100.0))
+
+
+def pattern_stats(pw: np.ndarray) -> tuple[float, float]:
+    """(the loudest direction over the mean, the mean over the quietest tenth), dB."""
+    mean = float(pw.mean())
+    q = np.sort(pw)[: max(1, pw.size // 10)].mean()
+    return 10 * math.log10(pw.max() / mean), 10 * math.log10(mean / q)
+
+
+def ring_about_z(pw: np.ndarray, dirs: np.ndarray, nbins: int = 24) -> np.ndarray:
+    edges = np.linspace(-1, 1, nbins + 1)
+    kk = np.clip(np.digitize(dirs[:, 2], edges) - 1, 0, nbins - 1)
+    means = np.array([pw[kk == b].mean() for b in range(nbins)])
+    return means[kk]
+
+
+def check(names) -> dict:
+    """Per third octave 250 Hz-8 kHz, TU Berlin's played instrument (ff and pp, order 4) against
+    ours at first order (today's four channels) and second (nine): the loudest direction over
+    the mean, the quietest tenth under it (both dB), r (the dB patterns' correlation over the
+    sphere; ours the median over the draws, the stats their median too) and the ceiling (TU
+    Berlin's own pattern averaged over rings about the instrument's z, the top's normal, against
+    itself: the best any pattern symmetric about the top can do, which our shared leans are)."""
+    import violin_directivity as vd
+
+    from tutti.strings import directivity_kinds as dk
+    from tutti.strings.violin import directivity as dv
+
+    dirs = vd.sphere(400)
+    out = {}
+    for name in names:
+        k = dk.kind(name)
+        lw2 = dv.law(name)
+        lw1 = dv.first_order(lw2)
+        fc, p2ff = tub_bands(k, "ff", dirs)
+        _, p2pp = tub_bands(k, "pp", dirs)
+        sel = (fc >= CHECK_LO_HZ) & (fc <= CHECK_HI_HZ)
+        fc, p2ff, p2pp = fc[sel], p2ff[:, sel], p2pp[:, sel]
+        units = units_of(k, band_grid(fc), (k.default_unit(), *range(1, 9)))
+        ours = {
+            tag: [
+                model_p2_o2(k, un, lw, dirs).reshape(fc.size, 21, -1).mean(axis=1) for un in units
+            ]
+            for tag, lw in (("o1", lw1), ("o2", lw2))
+        }
+        rows = []
+        for jb, f in enumerate(fc):
+            row = {"hz": round(float(f))}
+            for dyn, tp in (("ff", p2ff[:, jb]), ("pp", p2pp[:, jb])):
+                mx, qt = pattern_stats(tp)
+                ring = ring_about_z(tp, dirs)
+                row[f"tub_{dyn}"] = {
+                    "max_over_mean_db": mx,
+                    "quiet_tenth_db": qt,
+                    "ceiling_r": float(np.corrcoef(10 * np.log10(ring), 10 * np.log10(tp))[0, 1]),
+                }
+            for tag, per in ours.items():
+                st = np.array([pattern_stats(p[jb]) for p in per])
+                row[tag] = {
+                    "max_over_mean_db": float(np.median(st[:, 0])),
+                    "quiet_tenth_db": float(np.median(st[:, 1])),
+                }
+                for dyn, tp in (("ff", p2ff[:, jb]), ("pp", p2pp[:, jb])):
+                    r = [
+                        float(np.corrcoef(10 * np.log10(p[jb]), 10 * np.log10(tp))[0, 1])
+                        for p in per
+                    ]
+                    row[tag][f"r_{dyn}"] = float(np.median(r))
+            rows.append(row)
+        groups = {}
+        for label, lo, hi in GROUPS:
+            g = [r for r in rows if lo <= r["hz"] < hi]
+
+            def m(get, g=g):
+                return round(float(np.mean([get(r) for r in g])), 2)
+
+            groups[label] = {
+                dyn: {
+                    "tub": [m(lambda r, d=dyn: r[f"tub_{d}"]["max_over_mean_db"]),
+                            m(lambda r, d=dyn: r[f"tub_{d}"]["quiet_tenth_db"])],
+                    "o1": [m(lambda r: r["o1"]["max_over_mean_db"]),
+                           m(lambda r: r["o1"]["quiet_tenth_db"]),
+                           m(lambda r, d=dyn: r["o1"][f"r_{d}"])],
+                    "o2": [m(lambda r: r["o2"]["max_over_mean_db"]),
+                           m(lambda r: r["o2"]["quiet_tenth_db"]),
+                           m(lambda r, d=dyn: r["o2"][f"r_{d}"])],
+                    "ceiling_r": m(lambda r, d=dyn: r[f"tub_{d}"]["ceiling_r"]),
+                }
+                for dyn in ("ff", "pp")
+            }  # fmt: skip
+        out[name] = {"law2": lw2.source2, "bands": rows, "groups": groups}
+        print(name)
+        for label, gd in groups.items():
+            for dyn, v in gd.items():
+                print(
+                    f"  {dyn} {label:12s} TUB {v['tub'][0]:4.1f} / {v['tub'][1]:4.1f}   "
+                    f"o1 {v['o1'][0]:4.1f} / {v['o1'][1]:4.1f}, r {v['o1'][2]:+.2f}   "
+                    f"o2 {v['o2'][0]:4.1f} / {v['o2'][1]:4.1f}, r {v['o2'][2]:+.2f}   "
+                    f"ceiling {v['ceiling_r']:.2f}",
+                    flush=True,
+                )
+    write(ROOT / "reports" / "strings" / "directivity" / "so3.json", out)
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("holds")
-    for c in ("fit", "screen"):
+    for c in ("fit", "screen", "fit2"):
         a = sub.add_parser(c)
         a.add_argument("instrument", choices=("violin", "viola", "cello", "bass"))
     s = sub.add_parser("save")
     s.add_argument("instrument", choices=("viola", "cello", "bass"))
     s.add_argument("note")
+    s2 = sub.add_parser("save2")
+    s2.add_argument("instrument", choices=("violin", "viola", "cello", "bass"))
+    s2.add_argument("note")
+    ch = sub.add_parser("check")
+    ch.add_argument("instruments", nargs="*", default=["violin", "viola", "cello", "bass"])
     args = ap.parse_args()
     if args.cmd == "holds":
         holds()
     elif args.cmd == "fit":
         fit(args.instrument)
+    elif args.cmd == "fit2":
+        fit2(args.instrument)
     elif args.cmd == "save":
         save(args.instrument, args.note)
+    elif args.cmd == "save2":
+        save2(args.instrument, args.note)
+    elif args.cmd == "check":
+        check(args.instruments)
     else:
         screen(args.instrument)
 

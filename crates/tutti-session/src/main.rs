@@ -8,9 +8,10 @@
 //!                                                     (--take: with the level's curve and
 //!                                                     what the instrument wears)
 //! tutti render FILE -o TAKE.wav [--part P] [--knobs JSON] [--notes I..J] [--raw]
-//!                    [--channels WXYZ.wav] [--ring-out]
+//!                    [--channels WXYZ.wav [--order 1]] [--ring-out]
 //!                                                     score text to a 48 kHz take, no Python
-//! tutti play REQUEST.json --instrument NAME -o TAKE.wav [--raw] [--channels WXYZ.wav]
+//! tutti play REQUEST.json --instrument NAME -o TAKE.wav [--raw] [--channels WXYZ.wav
+//!            [--order 1]]
 //!                                                     a given Request (the checks' route)
 //! tutti rehearse FILE [--part P] [--knobs JSON] [--notes I..J] [--write | --save OUT.ly]
 //!                    [--before TODAY.wav] [-o REHEARSED.wav] [--report R.json]
@@ -21,9 +22,11 @@
 //!
 //! `--knobs`: some of the take's settings as JSON (`{"seed": 2, "landing_degree": 1}`).
 //! `--notes I..J`: only the part's notes I to J-1. `--raw`: as the engine radiates it at
-//! 48 kHz, not brought to -20 LUFS. `--channels`: the take's sound toward every side as four
+//! 48 kHz, not brought to -20 LUFS. `--channels`: the take's sound toward every side as
 //! channels W, X, Y, Z (Pa at 1 m, never brought to a loudness; toward the unit vector u in the
-//! instrument's frame it is W + u . (X, Y, Z)), for a room (`tutti.rooms.scene`).
+//! instrument's frame it is W + u . (X, Y, Z)), and V, T, R, S, U where the body has order-2
+//! leans (nine: + Y2(u) . (V, T, R, S, U), docs/rooms/SECOND_ORDER_PLAN.md), for a room
+//! (`tutti.rooms.scene`); `--order 1`: the four alone, today's (the order-2 leans dropped).
 //! `--ring-out`: the take ends where its last note has rung down (60 dB under the loudest, at
 //! most 12 s), not 1.2 s after it: for a room, which answers a ring cut short. `--root`: the
 //! repository (default: where this was built, or `$TUTTI_ROOT`). `rehearse` prints what each
@@ -59,13 +62,22 @@ fn write_wav(path: &str, a: &take::Audio) -> Result<(), String> {
     std::fs::write(path, dsp::wav_f32(&a.samples, a.fs)).map_err(|e| format!("{path}: {e}"))
 }
 
-/// The take's channels W, X, Y, Z as one 4-channel file (`--channels`).
+/// The take's channels as one 4- or 9-channel file (`--channels`).
 fn write_channels(path: &str, rows: &[Vec<f32>], fs: u32) -> Result<(), String> {
     if rows.is_empty() {
         return Err("--channels: the instrument's body has no leans".into());
     }
     let rows: Vec<&[f32]> = rows.iter().map(Vec::as_slice).collect();
     std::fs::write(path, dsp::wav_f32_rows(&rows, fs)).map_err(|e| format!("{path}: {e}"))
+}
+
+/// `--order 1`: the four channels alone; 2 (the default): all the body's.
+fn first_order(args: &[String]) -> Result<bool, String> {
+    match flag(args, "--order").as_deref() {
+        None | Some("2") => Ok(false),
+        Some("1") => Ok(true),
+        Some(o) => Err(format!("--order {o}: 1 or 2")),
+    }
 }
 
 fn run(args: &[String]) -> Result<String, String> {
@@ -98,9 +110,13 @@ fn run(args: &[String]) -> Result<String, String> {
             (v, None, lower::Wear::default())
         };
         let inst = lib.instrument(&name)?;
+        let mut spec = (*inst.spec()?).clone();
+        if first_order(args)? {
+            spec.body.leans2.clear();
+        }
         let a = take::render(
             &inst.profile,
-            &*inst.spec()?,
+            &spec,
             &req,
             dynamic.as_ref(),
             &wear,
@@ -148,6 +164,7 @@ fn run(args: &[String]) -> Result<String, String> {
             let cache = render::TakeCache::new(None);
             let mut opts = p.opts.clone();
             opts.ring_out = args.iter().any(|a| a == "--ring-out");
+            opts.first_order = first_order(args)?;
             let t = render::render(
                 &p.planned,
                 &p.instrument,

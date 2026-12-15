@@ -39,6 +39,28 @@ back came out louder than the top (D 0.8-1.0 against Bissinger's 1.3-1.6). It ne
 the lean's part along u0 can't carry more than the level recorded there. The draws come from the
 unit's own stream (``tutti.core.common.rng(unit, "violin leans")``): today's modes and areas
 don't move.
+
+**Second order** (docs/rooms/SECOND_ORDER_PLAN.md SO3: nine channels, eight numbers a mode).
+Each mode also gets an order-2 lean c_i, five numbers on the room's functions V, T, R, S, U
+(``tutti.rooms.directivity.order2``, SN3D; Y2(u) below), and its area toward u becomes
+
+    A_i + b_i . (u - u0) + c_i . (Y2(u) - Y2(u0)):
+
+toward u0 still today's area. ``leans2`` draws c_i **given today's draw**: b_i and the all-round
+part a_i of ``leans`` stay as they are (so X, Y, Z are today's to the bit), and c_i is
+
+- a shared part gamma(f_i) a_i Y2(n_top): the pattern a_i (1 + gamma (P2(cos theta) - 1)) about
+  the top's normal, gamma > 0 louder toward the top and the back than edge-on;
+- a random part of scale sigma2_i = rho2(f_i) L_i on each of the five, its part along Y2(u0)
+  drawn given a_i (the conditional normal: the all-round part a_i is the random all-round part
+  plus that component, so it takes the share kappa = sigma2^2 / Var(a_i) of a_i, plus a noise of
+  variance sigma2^2 (1 - kappa); Var(a_i) = L_i^2 (1 - rho^2) / (1 + beta)^2, ``leans``' law). So
+  on average every direction is equally loud (the order-1 lean's argument again), and rho2 is
+  capped where kappa would pass 1.
+
+W is then A - b . u0 - c . Y2(u0), the pattern's mean over the sphere (the convention's
+projection), **not today's W**: the four channels without order 2 are today's; with it, W moves
+by the order-2 part's value toward u0, and the nine channels toward u0 are today's sound.
 """
 
 from __future__ import annotations
@@ -68,6 +90,18 @@ class Law:
     window_oct: float
     source: str
     onset: float = 1.0  # n in rho's x^n / sqrt(1 + x^2n)
+    # second order (the module's doc): the shared order-2 lean gamma at ``gamma_hz`` (log-linear
+    # between, held above, 0 below the first point) and the random order-2 lean's share of the
+    # order-1's, rho2 = share x rho (held at both ends); none: first order only
+    gamma_hz: tuple[float, ...] = ()
+    gamma: tuple[float, ...] = ()
+    share_hz: tuple[float, ...] = ()
+    share: tuple[float, ...] = ()
+    source2: str = ""
+
+    @property
+    def second_order(self) -> bool:
+        return bool(self.gamma_hz or self.share_hz)
 
     def rho(self, f_hz: np.ndarray) -> np.ndarray:
         x = (np.asarray(f_hz, dtype=float) / self.f_t_hz) ** self.onset
@@ -78,6 +112,21 @@ class Law:
         lf = np.log(np.maximum(f, 1.0))
         out = np.interp(lf, np.log(self.beta_hz), self.beta)
         return np.where(f < self.beta_hz[0], 0.0, out)
+
+    def gamma_at(self, f_hz: np.ndarray) -> np.ndarray:
+        f = np.asarray(f_hz, dtype=float)
+        if not self.gamma_hz:
+            return np.zeros_like(f)
+        out = np.interp(np.log(np.maximum(f, 1.0)), np.log(self.gamma_hz), self.gamma)
+        return np.where(f < self.gamma_hz[0], 0.0, out)
+
+    def rho2(self, f_hz: np.ndarray) -> np.ndarray:
+        """The random order-2 lean's scale over the area's (before ``leans2``'s cap)."""
+        f = np.asarray(f_hz, dtype=float)
+        if not self.share_hz:
+            return np.zeros_like(f)
+        s = np.interp(np.log(np.maximum(f, 1.0)), np.log(self.share_hz), self.share)
+        return np.maximum(s, 0.0) * self.rho(f)
 
 
 def beta_from_d(d: np.ndarray) -> np.ndarray:
@@ -156,6 +205,11 @@ def law(instrument: str = "violin") -> Law:
             raise FileNotFoundError(f"{p}: no directivity fitted for the {instrument}")
         return LAW
     d = json.loads(p.read_text(encoding="utf-8"))
+    o2 = d.get("order2", {})
+
+    def floats(key: str) -> tuple[float, ...]:
+        return tuple(float(x) for x in o2.get(key, ()))
+
     return Law(
         rho_inf=float(d["rho_inf"]),
         f_t_hz=float(d["f_t_hz"]),
@@ -164,7 +218,19 @@ def law(instrument: str = "violin") -> Law:
         window_oct=float(d["window_oct"]),
         source=str(d["source"]),
         onset=float(d.get("onset", 1.0)),
+        gamma_hz=floats("gamma_hz"),
+        gamma=floats("gamma"),
+        share_hz=floats("share_hz"),
+        share=floats("share"),
+        source2=str(o2.get("source", "")),
     )
+
+
+def first_order(lw: Law) -> Law:
+    """``lw`` without its order-2 part (today's four channels)."""
+    import dataclasses
+
+    return dataclasses.replace(lw, gamma_hz=(), gamma=(), share_hz=(), share=(), source2="")
 
 
 def local_rms_area(modes: list[bd.Mode], window_oct: float) -> np.ndarray:
@@ -221,16 +287,75 @@ def leans(
     return b, a
 
 
-def channel_areas(modes: list[bd.Mode], b: np.ndarray, u0: np.ndarray = U0) -> np.ndarray:
-    """The four channels' areas per mode, (4, modes): W's A - b . u0, then b along x, y, z."""
-    area = np.array([m.area_m2 for m in modes])
-    return np.vstack([area - b @ u0, b.T])
+def y2(u: np.ndarray) -> np.ndarray:
+    """The order-2 functions V, T, R, S, U toward unit vectors (..., 3): (..., 5) (the room's
+    convention, ``tutti.rooms.directivity.order2``)."""
+    from tutti.rooms import directivity as rd
+
+    u = np.asarray(u, dtype=float)
+    return rd.order2(u.reshape(-1, 3)).reshape(*u.shape[:-1], 5)
 
 
-def areas_toward(modes: list[bd.Mode], b: np.ndarray, u: np.ndarray, u0: np.ndarray = U0):
-    """Each mode's area toward the unit vector ``u`` (violin frame): A + b . (u - u0)."""
+def leans2(
+    modes: list[bd.Mode],
+    unit: int,
+    law: Law,
+    a: np.ndarray,
+    u0: np.ndarray = U0,
+    stream: str = "violin leans",
+) -> np.ndarray:
+    """The order-2 leans c, (modes, 5) in m^2 on V, T, R, S, U (the module's doc), given ``a``,
+    the all-round parts ``leans`` drew with the same ``law`` and ``unit``. Their own stream
+    (``stream`` + " order 2"): ``leans``' draws don't move. Zero where the law has no order 2."""
+    f = np.array([m.f_hz for m in modes])
+    n = len(modes)
+    if not law.second_order:
+        return np.zeros((n, 5))
+    big_l = local_rms_area(modes, law.window_oct)
+    rho = law.rho(f)
+    beta = law.beta_at(f) * float(N_TOP @ np.asarray(u0, dtype=float))
+    # Var(a) = L^2 (1 - rho^2) / (1 + beta)^2 (``leans``' law); kappa = sigma2^2 / Var(a) <= 1
+    sd_a = big_l * np.sqrt(np.maximum(1.0 - rho**2, 0.0)) / (1.0 + beta)
+    sigma2 = np.minimum(law.rho2(f) * big_l, sd_a)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        kappa = np.where(sd_a > 0, (sigma2 / np.where(sd_a > 0, sd_a, 1.0)) ** 2, 0.0)
+    e = rng(unit, stream + " order 2").standard_normal((n, 5))
+    y0 = y2(np.asarray(u0, dtype=float))  # unit length (SN3D's addition theorem)
+    e0 = e @ y0
+    along = kappa * a + sigma2 * np.sqrt(1.0 - kappa) * e0
+    c = (
+        sigma2[:, None] * (e - e0[:, None] * y0[None, :])
+        + along[:, None] * y0[None, :]
+        + (law.gamma_at(f) * a)[:, None] * y2(N_TOP)[None, :]
+    )
+    c[np.array([m.name == "residual" for m in modes])] = 0.0
+    return c
+
+
+def channel_areas(
+    modes: list[bd.Mode], b: np.ndarray, u0: np.ndarray = U0, c: np.ndarray | None = None
+) -> np.ndarray:
+    """The channels' areas per mode: (4, modes), W's A - b . u0, then b along x, y, z; with the
+    order-2 leans ``c`` (9, modes), W's A - b . u0 - c . Y2(u0), then b, then c's V T R S U."""
     area = np.array([m.area_m2 for m in modes])
-    return area + b @ (np.asarray(u, dtype=float) - u0)
+    if c is None:
+        return np.vstack([area - b @ u0, b.T])
+    return np.vstack([area - b @ u0 - c @ y2(u0), b.T, c.T])
+
+
+def areas_toward(
+    modes: list[bd.Mode],
+    b: np.ndarray,
+    u: np.ndarray,
+    u0: np.ndarray = U0,
+    c: np.ndarray | None = None,
+):
+    """Each mode's area toward the unit vector ``u`` (violin frame): A + b . (u - u0), plus
+    c . (Y2(u) - Y2(u0)) with the order-2 leans ``c``."""
+    area = np.array([m.area_m2 for m in modes])
+    u = np.asarray(u, dtype=float)
+    out = area + b @ (u - u0)
+    return out if c is None else out + c @ (y2(u) - y2(u0))
 
 
 def mode_responses(
@@ -264,15 +389,19 @@ def radiativity(
     u: np.ndarray,
     u0: np.ndarray = U0,
     build=None,
+    c: np.ndarray | None = None,
 ) -> np.ndarray:
     """The pressure 1 m away toward ``u`` (violin frame) per unit bridge force, complex Pa / N.
-    ``u`` (3,) or (D, 3) -> (F,) or (F, D). ``build``: as ``mode_responses``'."""
+    ``u`` (3,) or (D, 3) -> (F,) or (F, D). ``build``: as ``mode_responses``'. ``c``: the
+    order-2 leans (``leans2``), or None."""
     h = mode_responses(modes, f_hz, build=build)
     u = np.asarray(u, dtype=float)
     if u.ndim == 1:
-        return h @ areas_toward(modes, b, u, u0)
+        return h @ areas_toward(modes, b, u, u0, c)
     area = np.array([m.area_m2 for m in modes])
     au = area[:, None] + b @ (u - u0[None, :]).T  # (modes, D)
+    if c is not None:
+        au = au + c @ (y2(u) - y2(u0)[None, :]).T
     return h @ au
 
 
@@ -282,8 +411,10 @@ def channels(
     bridge_n: np.ndarray,
     mute: tuple | None = None,
     build=None,
+    c: np.ndarray | None = None,
 ) -> np.ndarray:
-    """W, X, Y, Z at the engine's rate from a take's bridge force: (4, samples), Pa at 1 m.
+    """W, X, Y, Z at the engine's rate from a take's bridge force: (4, samples), Pa at 1 m; with
+    the order-2 leans ``c``, W X Y Z V T R S U (9, samples).
 
     The engine's own body step (``engine._discretize``: the exact zero-order hold of the modes,
     q+ = lam q + beta F, p = Re(cp . q) + dp F) on four sets of areas: the body's poles are the
@@ -294,7 +425,7 @@ def channels(
     from scipy import signal
 
     build = bd.direct_state_space if build is None else build
-    rows = channel_areas(modes, b)
+    rows = channel_areas(modes, b, c=c)
     bodies = []
     for r in rows:
         ms = [
@@ -307,7 +438,7 @@ def channels(
     k = 1.0 / en.FS_SIM
     lam, beta, _cw, _cp = en._discretize(bodies[0], k)
     ev, vec = np.linalg.eig(bodies[0].a)
-    cps = np.array([bb.cp @ vec for bb in bodies])  # (4, poles)
+    cps = np.array([bb.cp @ vec for bb in bodies])  # (channels, poles)
     dps = np.array([bb.dp for bb in bodies])
     f = np.asarray(bridge_n, dtype=float)
     out = dps[:, None] * f[None, :]
@@ -400,9 +531,10 @@ def take_channels(
 ) -> np.ndarray:
     """W, X, Y, Z of a saved take (``channels`` per layer, spliced as the take's sound was): its
     body's modes, the leans of ``lean_unit`` (None: the body's own unit, the same instrument)
-    under ``lw`` (None: the instrument's fitted ``law``). ``check``: toward u0 it must give the
-    saved ``radiated`` (a take with struck or snapped notes drives the body vertically too, which
-    isn't saved)."""
+    under ``lw`` (None: the instrument's fitted ``law``); nine channels where ``lw`` has an order
+    2 (``first_order(lw)`` for today's four). ``check``: toward u0 it must give the saved
+    ``radiated`` (a take with struck or snapped notes drives the body vertically too, which isn't
+    saved)."""
     from tutti.strings import directivity_kinds as dk
 
     if tk.vertical_drive:
@@ -410,13 +542,15 @@ def take_channels(
     k = dk.kind(tk.instrument)
     modes = take_modes(tk)
     lw = law(tk.instrument) if lw is None else lw
-    b, _ = leans(modes, tk.unit if lean_unit is None else lean_unit, lw, stream=k.stream)
+    unit = tk.unit if lean_unit is None else lean_unit
+    b, a = leans(modes, unit, lw, stream=k.stream)
+    c2 = leans2(modes, unit, lw, a, stream=k.stream) if lw.second_order else None
     build = k.build(tk.unit)
     sos = k.output_sos()  # each render's own output stage, before the splice (as the take's)
     ch = None
     for f, mute_kg, w in tk.layers:
         mute = (mute_kg, *k.mute()) if mute_kg > 0 else None
-        c = channels(modes, b, f, mute, build)
+        c = channels(modes, b, f, mute, build, c2)
         if sos is not None:
             from scipy import signal
 
@@ -424,22 +558,26 @@ def take_channels(
         ch = c if w is None else (1.0 - w) * ch + w * c
     if check:
         peak = float(np.max(np.abs(tk.radiated)))
-        err = float(np.max(np.abs(ch[0] + U0 @ ch[1:] - tk.radiated))) / max(peak, 1e-30)
+        err = float(np.max(np.abs(toward(ch, U0) - tk.radiated))) / max(peak, 1e-30)
         if err > TAKE_CHECK:
             raise ValueError(f"toward u0 the take's channels miss its radiated by {err:.1e}")
     return ch
 
 
 def toward(ch: np.ndarray, u: np.ndarray) -> np.ndarray:
-    """The pressure toward the unit vector ``u`` (violin frame) from the channels: W + X . u."""
+    """The pressure toward the unit vector ``u`` (violin frame) from the channels: W + X . u, and
+    + V . Y2(u) with nine (``y2``)."""
     u = np.asarray(u, dtype=float)
-    return ch[0] + u @ ch[1:]
+    out = ch[0] + u @ ch[1:4]
+    return out if ch.shape[0] == 4 else out + y2(u) @ ch[4:9]
 
 
 def walk(ch: np.ndarray, u_of_t: np.ndarray) -> np.ndarray:
     """The pressure heard by a listener moving round the violin: ``u_of_t`` (samples, 3), one
     direction per sample (violin frame)."""
-    return ch[0] + np.einsum("ns,sn->n", np.asarray(u_of_t, dtype=float), ch[1:])
+    u = np.asarray(u_of_t, dtype=float)
+    out = ch[0] + np.einsum("ns,sn->n", u, ch[1:4])
+    return out if ch.shape[0] == 4 else out + np.einsum("ns,sn->n", y2(u), ch[4:9])
 
 
 # ---- the player's hold: the violin's frame in the room --------------------------------------

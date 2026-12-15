@@ -29,9 +29,9 @@ One piece a session, in this order; each starts from the handoff prompt its pred
 - [x] **SO2b** the clarinet as two sources, the bell with its BEM pattern (option B, the user's call
   2026-12-15; SECOND_ORDER_PLAN.md "SO2b"), and the oboe's check by the same method (2026-12-15:
   built as estimated, both checked; SECOND_ORDER_PLAN.md "SO2b's outcome").
-- [ ] **SO3** the strings at second order: the per-mode leans extended and refitted, Rust,
-  re-frozen specs. The hardest piece (a statistical radiation fit carried into new ground, four
-  instruments, bit-level agreement tests). Fable 5.2, or Opus in a session of its own.
+- [x] **SO3** the strings at second order: the per-mode leans extended and refitted, Rust,
+  re-frozen specs (2026-12-15: built, all four fitted, the check mixed; SECOND_ORDER_PLAN.md
+  "SO3's outcome").
 - [ ] **SO4** the Serenade at nine channels, A / B for the ear. Easy. Opus.
 - [ ] **WR3** the clarinet's player in Rust, bit for bit (may take two sessions: `air.perform` and
   `clarinet.perform` first, then `clarinet_player`'s marks and crossing). Large but mechanical.
@@ -78,7 +78,14 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   0.38-0.44 (today's line r 0.17-0.21); abeam the bell's beaming takes 7.5-9 dB off today's
   sound there, as TU Berlin's abeam sits 2.6-4.7 dB under their mean (ours 3.9-5.7). What is
   left is the player's body (option C, the user's call). The listening take is unchanged.
-- Next: SO3 (the strings), independent of the winds.
+- **SO3: done (2026-12-15).** The strings' leans per mode carry five order-2 numbers
+  (`body.leans2`, Python reference and Rust to the bit, the specs re-frozen); a take with
+  directions gives nine channels (`--order 1`: today's four exactly); toward the top the sound is
+  today's. Fitted per octave to TU Berlin's partial swings and D (the violin's D its own
+  order-1's): the single partials' swings come 1-2 dB nearer the players', D falls up to 9 %, and
+  the band patterns' r against TU Berlin's moves -0.12..+0.11 (ceilings 0.33-0.56: the body,
+  option C). Nine cost 10-24 % over four. The trade is for the ear: SO4.
+- Next: SO4 (the Serenade at nine against four, A / B).
 
 ## What the two have today (the audit, 2026-12-15)
 

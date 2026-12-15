@@ -361,6 +361,94 @@ player's body (option C, not chosen).**
 - Toward the top every take stays today's sound to the bit (W unchanged).
 - The check: each instrument's pattern per band against TU Berlin's, first order against second.
 
+**SO3's outcome (done 2026-12-15): built, Rust to the bit, all four fitted; the second order
+brings the swings of single partials toward TU Berlin's, not the band's shape, at a cost in D.
+The trade is an open call for the ear (SO4).**
+
+- **The model.** A mode's area toward u is A + b . (u - u0) + c . (Y2(u) - Y2(u0)), u0 the top's
+  normal (+z), Y2 the convention's five functions (`tutti.rooms.directivity.order2`); c is five
+  numbers a mode (`directivity.leans2`, stream `"<inst> leans order 2"`): a shared lean gamma
+  Y2(n_top) times the mode's all-round part a, plus a random part drawn conditionally on today's
+  a (the conditional normal: sigma2 = min(rho2 L, sd_a), kappa = sigma2^2 / sd_a^2, so the lean
+  is round on average; tested). **X Y Z are today's to the bit and the sound toward the top is
+  today's** (W + Z + R there with nine = today's W + Z); **W is the pattern's mean**, A - b . u0
+  - c . Y2(u0), which moves from today's W by c . Y2(u0) (the convention's rule; a room source's
+  W must be its mean). So "W unchanged" in the brief holds for the top's sound, not for the
+  channel; the first-order route gives today's four exactly.
+- **The fit** (`strings_directivity.py fit2 <inst>` -> reports/strings/<inst>/directivity/
+  fit2.json; `save2` writes `order2` into config/strings/<inst>/directivity.json, rounded,
+  sourced "design: fitted"): per octave (the violin 500 Hz-4 kHz, the others 250 Hz-4 kHz;
+  gamma held below to the octave under, everything held above) gamma in -1..1 and the random
+  share in 0..1.6 (rho2 = share x rho) on a grid, picked by the least sum of two squared misses:
+  D (the top half's rms over the back half's) to the order-1 fit's own D (the violin: its
+  Weinreich / Bissinger reference; the others TU Berlin's played D, clamped at 4), and the
+  partials' swing (each of TU Berlin's centred single tones truncated to order 2, its loudest
+  direction over its mean, the octave's median) to TU Berlin's. Four earlier forms were
+  falsified on the way (gamma to E by a pattern inversion; damped Newton on D and the swing;
+  alternating; D held no worse than order 1): **this model's D tops out near 1.5** (the order-1
+  random lean, rho_inf 0.6, already spends it) and **any random order-2 part lowers D**, so D and
+  the swing pull apart; a positive gamma at beta 1 gives (1 + cos)^2, a small lift only. Grid
+  edges reached: the share's 1.6 (violin 1-2 kHz, viola 250 Hz, cello 1 kHz, bass 250 Hz-1 kHz)
+  and gamma -1 (violin 1 kHz, bass 250 Hz).
+
+  | per octave | D: order 1 -> 2 (TU Berlin) | swing dB: TU Berlin / o1 / o2 | gamma | share |
+  |---|---|---|---|---|
+  | violin 0.5-4 kHz | 1.10-1.37 -> 1.09-1.26 (goal: o1's) | 4.5-6.9 / 2.5-5.0 / 4.0-6.1 | +0.3, -1.0, -0.8, -0.7 | 0.8, 1.6, 1.6, 1.0 |
+  | viola 0.25-4 kHz | 1.04-1.44 -> 1.06-1.35 (1.03-1.88) | 4.3-7.4 / 1.2-5.1 / 3.3-6.3 | .3, .1, -.2, .2, .5 | 1.6, 1, 1, 0, 0 |
+  | cello 0.25-4 kHz | 1.15-1.53 -> 1.12-1.43 (1.11-2.14) | 6.2-7.2 / 3.2-4.8 / 5.2-5.8 | .7, 1, .2, .4, -.6 | .2, .6, 1.6, 0, 1.3 |
+  | bass 0.25-4 kHz | 1.05-1.59 -> 1.00-1.53 (0.98-4) | 6.8-7.5 / 3.0-5.0 / 4.5-6.0 | -1, .1, -.8, -.1, .1 | 1.6, 1.6, 1.6, 0, 0 |
+
+- **The check** (`strings_directivity.py check` -> reports/strings/directivity/so3.json; per
+  band 220 Hz-8.1 kHz, each instrument's frozen modes, its played D's notes, the mean of the
+  group's bands; loudest over the mean / quietest tenth under it, dB; r of the patterns in dB;
+  the ceiling: TU Berlin's own pattern ring-averaged about the instrument's z, correlated with
+  itself):
+
+  | | TU Berlin | first order | second order | ceiling r |
+  |---|---|---|---|---|
+  | violin ff 250 Hz-2 kHz | 7.3 / 12.7 | 2.5 / 4.0, r 0.09 | 3.7 / 5.2, r 0.13 | 0.36 |
+  | violin ff 2.5-8 kHz | 9.3 / 15.4 | 3.5 / 6.0, r 0.24 | 4.2 / 6.1, r 0.16 | 0.49 |
+  | viola ff 250 Hz-2 kHz | 8.1 / 14.1 | 2.8 / 4.7, r 0.08 | 4.5 / 6.3, r 0.13 | 0.42 |
+  | viola ff 2.5-8 kHz | 9.7 / 16.7 | 4.9 / 9.9, r 0.21 | 5.5 / 10.9, r 0.15 | 0.54 |
+  | cello ff 250 Hz-2 kHz | 8.5 / 15.5 | 3.1 / 5.0, r 0.17 | 4.9 / 6.3, r 0.08 | 0.33 |
+  | cello ff 2.5-8 kHz | 10.1 / 16.3 | 4.2 / 6.8, r 0.29 | 4.7 / 6.0, r 0.19 | 0.51 |
+  | bass ff 250 Hz-2 kHz | 9.8 / 15.3 | 3.4 / 5.3, r 0.21 | 4.5 / 6.3, r 0.13 | 0.45 |
+  | bass ff 2.5-8 kHz | 10.2 / 16.9 | 4.2 / 6.4, r 0.36 | 4.3 / 6.4, r 0.36 | 0.56 |
+
+  pp alike (in so3.json). The loudest direction rises 0.1-1.8 dB and the quietest tenth deepens
+  up to 1.6 dB (the cello's 2.5-8 kHz 0.8 shallower), a third of the way to TU Berlin's at
+  most; r (ff and pp) rises 0.02-0.11 under 2 kHz on the violin and the viola, falls 0.04-0.12
+  on the cello and the bass there and 0.02-0.10 on all four at 2.5-8 kHz (the bass's ff
+  unmoved). The order-2 part is random per mode, so a band's pattern moves where
+  its few loud modes happen to lean; TU Berlin's shape, held by the ceiling at 0.33-0.56, is
+  much the player's body and the way he holds the instrument (option C, as for the winds).
+- **The trade, for the ear:** second order gives each note a richer pattern (its partials'
+  swings 1-2 dB nearer the players') and the band's balance top to back flatter (D falls up
+  to 9 %; the viola's two lowest octaves rise 2-3 %). Whether the room hears that as better is SO4's A / B.
+- **Built.** Python: `directivity.Law` (`order2` read from the config, `gamma_at`, `rho2`,
+  `second_order`), `leans2`, `y2`, and `channel_areas` / `areas_toward` / `radiativity` /
+  `channels` / `toward` / `walk` / `take_channels` take c (`first_order(lw)` drops it);
+  `tutti.strings.spec` freezes `body.leans2` (and its source) and threads `order` 1 | 2 through
+  `simulate` / `model` / `play` / `play_model`. Rust: `BodySpec.leans2` (`[f64; 5]` a mode,
+  empty by default, checked one per mode), `modal::order2`, `channel_areas` 4 or 9 rows;
+  `Take.first_order` drops leans2 (`directions` false drops both); the session's
+  `Opts.first_order`, `tutti render --order 1|2` and `tutti play --order 1|2`; `TakeCache`
+  keeps a piece's channels as `<key>.wxyz` (four) or `<key>.ch9` (nine) beside its sound (the
+  same key: the sound doesn't move), `Take.channel_rows`. The specs re-frozen
+  (`OPENBLAS_NUM_THREADS=1 python -m tutti.strings.spec --freeze`): insertions only.
+- **Checked:** tests/strings/test_violin_directivity.py 22 (new: the top and the first order
+  kept with order 2; the order-2 lean round on average; Rust's first order is today's four and
+  the Python reference's); tests/strings/test_strings_rust_spec.py 91 (`OPENBLAS_NUM_THREADS=1`);
+  `cargo test -p tutti-strings` 20 (new: the order-2 functions are SN3D; nine rows keep X Y Z
+  and the top), `-p tutti-session` 34 (a room asks for nine a composed piece lacks; the four's
+  route is the nine's X Y Z).
+- **Cost** (a 2 s bowed note, best of three, a lightly loaded machine; no channels / four /
+  nine): violin 0.94 / 1.09 / 1.26 s, viola 1.63 / 1.77 / 1.95, cello 2.35 / 2.75 / 3.23, bass
+  2.33 / 2.96 / 3.68: nine 10-24 % over four (the estimate 15-35 %). Only a room's render pays.
+- **Nothing audible moved yet:** the composer app plays no channels; `ensemble.takes` keeps its
+  `<part>_wxyz.wav` files while the score is unchanged (staleness is the score's mtime), so the
+  Serenade's recordings stand until SO4 renders them at nine beside four.
+
 ### SO4. The Serenade at nine channels
 
 `scripts/rooms/serenade.py`: the mid pair, detailed room, at four and at nine channels, loudness

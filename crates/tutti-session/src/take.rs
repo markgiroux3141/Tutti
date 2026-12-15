@@ -19,7 +19,9 @@ use tutti_strings::spec::InstrumentSpec;
 /// output stage: the sound toward the top (`strings_run`'s "radiated"), then, where
 /// `directions` asks and the body has leans, the sound's channels W, X, Y, Z (toward the unit
 /// vector u in the instrument's frame the sound is W + u . (X, Y, Z);
-/// docs/strings/VIOLIN_DIRECTIVITY_PLAN.md). The first row is the same to the bit either way.
+/// docs/strings/VIOLIN_DIRECTIVITY_PLAN.md), and V, T, R, S, U where it has order-2 leans
+/// (+ Y2(u) . (V, T, R, S, U); docs/rooms/SECOND_ORDER_PLAN.md SO3). The first row is the
+/// same to the bit either way.
 pub fn radiate(
     s: &InstrumentSpec,
     perf: &Performance,
@@ -52,9 +54,9 @@ pub fn radiate_worn(
 pub struct Audio {
     /// 48 kHz, at -20 LUFS (as rendered when the take is silent)
     pub samples: Vec<f32>,
-    /// the sound's channels W, X, Y, Z at 48 kHz, Pa at 1 m (never brought to a loudness: a
-    /// room places the instrument by them); empty where they were not asked for or the body
-    /// has no leans
+    /// the sound's channels W, X, Y, Z (and V, T, R, S, U at second order) at 48 kHz, Pa at
+    /// 1 m (never brought to a loudness: a room places the instrument by them); empty where
+    /// they were not asked for or the body has no leans
     pub channels: Vec<Vec<f32>>,
     pub fs: u32,
     /// the gain that brought it to -20 LUFS (None: silence, not normalized)
@@ -347,13 +349,16 @@ mod tests {
         let n = with.radiated.len();
         let peak = with.radiated.iter().fold(0.0f64, |a, v| a.max(v.abs()));
         assert!(peak > 0.0 && bare.channels.is_empty());
-        assert_eq!(with.channels.len(), 4 * n);
+        let k = if spec.body.leans2.is_empty() { 4 } else { 9 };
+        assert_eq!(with.channels.len(), k * n);
         // the channels are output rows beside the sound's own: it is the take without them
         assert!(with.radiated == bare.radiated);
-        // toward the top (u = +z) the channels are that sound: W + Z
-        let (w, z) = (&with.channels[..n], &with.channels[3 * n..]);
+        // toward the top (u = +z) the channels are that sound: W + Z (+ R, whose function is
+        // 1 there, with nine)
+        let row = |c: usize| &with.channels[c * n..(c + 1) * n];
         for i in 0..n {
-            assert!((w[i] + z[i] - with.radiated[i]).abs() < 1e-9 * peak);
+            let r = if k == 9 { row(6)[i] } else { 0.0 };
+            assert!((row(0)[i] + row(3)[i] + r - with.radiated[i]).abs() < 1e-9 * peak);
         }
         // and the rendered take carries them at 48 kHz, in pascals, when it is asked to: a
         // listening take has none, and is the same sound
@@ -361,11 +366,12 @@ mod tests {
         let a = render(&inst.profile, &spec, &request, None, &wear, true, true).unwrap();
         let b = render(&inst.profile, &spec, &request, None, &wear, true, false).unwrap();
         assert!(b.channels.is_empty() && b.samples == a.samples);
-        assert_eq!(a.channels.len(), 4);
+        assert_eq!(a.channels.len(), k);
         assert!(a.channels.iter().all(|c| c.len() == a.samples.len()));
         let g = a.gain.unwrap();
         for (i, v) in a.samples.iter().enumerate() {
-            let top = (a.channels[0][i] + a.channels[3][i]) as f64 * g;
+            let r = if k == 9 { a.channels[6][i] } else { 0.0 };
+            let top = (a.channels[0][i] + a.channels[3][i] + r) as f64 * g;
             assert!((top - *v as f64).abs() < 1e-4 * peak * g);
         }
     }

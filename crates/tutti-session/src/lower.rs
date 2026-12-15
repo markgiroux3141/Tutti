@@ -158,6 +158,11 @@ pub struct Opts {
     /// the chord at [`TAIL_S`]); off while composing, where it costs every render the
     /// longer ring.
     pub ring_out: bool,
+    /// With the take's channels (a room's render), the four W, X, Y, Z alone where the body
+    /// has order-2 leans too (`tutti_strings::spec::Take::first_order`: today's four to the
+    /// bit, docs/rooms/SECOND_ORDER_PLAN.md SO3), not the nine. The sound is the same either
+    /// way, so it is in no piece's key; the cache keeps each order's channels apart.
+    pub first_order: bool,
 }
 
 impl Opts {
@@ -170,6 +175,7 @@ impl Opts {
             accent_vel: style.accent_vel.value,
             accent_s: style.accent_s.value,
             ring_out: false,
+            first_order: false,
         }
     }
 

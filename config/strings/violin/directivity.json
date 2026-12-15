@@ -37,5 +37,34 @@
   0.6742705886320409
  ],
  "window_oct": 0.3333333333333333,
- "source": "design: fitted (scripts/strings/violin_directivity.py fit, 2026-12-14): rho_inf, f_t and the onset on a grid against Weinreich 1997 Fig. 4's neck / top spreads per band (median of his 4 violins, 0.3-5 kHz) and Bissinger 2008 Fig. 7's average D (0.4-4 kHz), beta per band fitted to that D on units 53 and 1-32 and smoothed over three bands from 875 Hz; the leans' form is the plan's (the random lean's top part drawn given the area)"
+ "source": "design: fitted (scripts/strings/violin_directivity.py fit, 2026-12-14): rho_inf, f_t and the onset on a grid against Weinreich 1997 Fig. 4's neck / top spreads per band (median of his 4 violins, 0.3-5 kHz) and Bissinger 2008 Fig. 7's average D (0.4-4 kHz), beta per band fitted to that D on units 53 and 1-32 and smoothed over three bands from 875 Hz; the leans' form is the plan's (the random lean's top part drawn given the area)",
+ "order2": {
+  "gamma_hz": [
+   353.553391,
+   500.0,
+   1000.0,
+   2000.0,
+   4000.0
+  ],
+  "gamma": [
+   0.3,
+   0.3,
+   -1.0,
+   -0.8,
+   -0.7
+  ],
+  "share_hz": [
+   500.0,
+   1000.0,
+   2000.0,
+   4000.0
+  ],
+  "share": [
+   0.8,
+   1.6,
+   1.6,
+   1.0
+  ],
+  "source": "design: fitted (scripts/strings/strings_directivity.py fit2 violin, 2026-12-15; docs/rooms/SECOND_ORDER_PLAN.md SO3): per octave 500 Hz-4 kHz the shared order-2 lean gamma (about the top's normal; with the random part's conditional mean the shape's order 2 is gamma + kappa) and the random order-2 lean's share of the order-1's (rho2 = share x rho), picked on a grid (gamma -1..1 by 0.1, share 0-1.6) by the least sum of squares of two misses in dB over 17 draws: D against its order 1's own (Bissinger 2008's, the player-free reference: TU Berlin's violin is the order-2 one), and the partials' peak (each partial's loudest direction over its mean, TU Berlin's centred single tones of the violin, ff and pp, truncated to order 2, the median per octave); all-round below 354 Hz as its order 1"
+ }
 }

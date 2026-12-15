@@ -19,5 +19,38 @@
   0.9710707938120597
  ],
  "window_oct": 0.3333333333333333,
- "source": "design: fitted (scripts/strings/strings_directivity.py fit viola): rho_inf 0.6 and onset 3 the violin's (Weinreich 1997 / Bissinger 2008 fit); f_t the violin's 800 Hz x 0.355 / 0.410 m (the body's length, provisional: a 16 inch viola); beta per octave 250 Hz-4 kHz to TU Berlin's played viola (Shabtai et al. 2017, its D in ff and pp, geometric mean; it includes the player), held from 177 Hz, all-round below; 17 draws. D short at 2-4 kHz (1.36-1.44 against 1.88, beta at a cardioid's)"
+ "source": "design: fitted (scripts/strings/strings_directivity.py fit viola): rho_inf 0.6 and onset 3 the violin's (Weinreich 1997 / Bissinger 2008 fit); f_t the violin's 800 Hz x 0.355 / 0.410 m (the body's length, provisional: a 16 inch viola); beta per octave 250 Hz-4 kHz to TU Berlin's played viola (Shabtai et al. 2017, its D in ff and pp, geometric mean; it includes the player), held from 177 Hz, all-round below; 17 draws. D short at 2-4 kHz (1.36-1.44 against 1.88, beta at a cardioid's)",
+ "order2": {
+  "gamma_hz": [
+   176.776695,
+   250.0,
+   500.0,
+   1000.0,
+   2000.0,
+   4000.0
+  ],
+  "gamma": [
+   0.3,
+   0.3,
+   0.1,
+   -0.2,
+   0.2,
+   0.5
+  ],
+  "share_hz": [
+   250.0,
+   500.0,
+   1000.0,
+   2000.0,
+   4000.0
+  ],
+  "share": [
+   1.6,
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "source": "design: fitted (scripts/strings/strings_directivity.py fit2 viola, 2026-12-15; docs/rooms/SECOND_ORDER_PLAN.md SO3): per octave 250 Hz-4 kHz the shared order-2 lean gamma (about the top's normal; with the random part's conditional mean the shape's order 2 is gamma + kappa) and the random order-2 lean's share of the order-1's (rho2 = share x rho), picked on a grid (gamma -1..1 by 0.1, share 0-1.6) by the least sum of squares of two misses in dB over 17 draws: D against TU Berlin's played viola (Shabtai et al. 2017, ff and pp geometric mean, clamped at 4; it includes the player), and the partials' peak (each partial's loudest direction over its mean, TU Berlin's centred single tones of the viola, ff and pp, truncated to order 2, the median per octave); held from 177 Hz"
+ }
 }
