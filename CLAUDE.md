@@ -590,12 +590,15 @@ imported; the instruments are maintained only here. The room engine came over on
     `tutti_strings::take::play_toward`). The sound toward the top is bit for bit the same
     either way, so a piece keeps one cache key: composed without its channels, it is played
     once more for them when a room asks. The Python route's `directions=False` is unchanged.
-- **The room** (2026-12-14; on main since the same day, merged from the branch `room`, not
-  pushed; the worktree `D:\Claude Code Projects\Tutti-room` is kept for the speed work, on
-  the branch `room-speed` from main; docs/rooms/ROOM_PLAN.md):
+- **The room** (2026-12-14; on main since the same day, merged from the branches `room` and
+  `room-speed`, not pushed; the worktree `Tutti-room` removed, its listening files and the
+  speed study's data copied to the main folder; docs/rooms/ROOM_PLAN.md):
   - The engine is VST Experiments' (`tutti/rooms/`, `crates/roomsim/` with its Python module
-    `roomsim`), the same scene bit for bit in both repositories: image sources with
-    directions, a diffuse tail of shared plane waves, edge diffraction, a wave solver (off).
+    `roomsim`): image sources with directions, a diffuse tail of shared plane waves, edge
+    diffraction, a wave solver (off). The same scene was bit for bit in both repositories
+    at the port; since 2026-12-14 the diffuse tail runs in Rust, so it is VST Experiments'
+    to round-off (the user: "I don't really care about bit for bit agreement"), and to the
+    bit again with `field.ENGINE = "numpy"`.
   - A clean recording (`tutti/rooms/scene.py`): sources placed and turned, ideal first-order
     microphones placed and aimed, prints in pascals. A source with a direction is its four
     channels as an omni and three dipoles in one place (`directivity.Dipole`); turning a player
@@ -623,15 +626,38 @@ imported; the instruments are maintained only here. The room engine came over on
     scatter, directions, wide)`: reflections of few bounces exact whenever they arrive, walls
     that scatter (a ray tracer carries what the images don't: each reflection keeps its
     mirrored share), a tail with directions at each microphone, nine octave bands (63 Hz to
-    16 kHz). With every switch off the engine is VST Experiments' to the bit. Checked: the
+    16 kHz). With every switch off the engine is the basic engine, to the bit. Checked: the
     rays' count is the image lattice's in a mirror box (0.03 dB); the scoring stage with its
     walls scattering decays in 2.3 s at 500 Hz-2 kHz (mirrors alone 3.0-3.3 s, published
     ~2.2). The scattering per band is provisional. The quartet a step at a time
     (`quartet.py --ladder` -> reports/rooms/quartet/field/) has no verdict of its own.
-    **It is slow** (the Serenade's six microphones 12-41 min against the basic room's
-    80 s: the rays and the tail at the microphones are Python). **Next, the user's plan
-    (docs/rooms/ROOM_SPEED_HANDOFF.md): the takes side by side, the tracer in Rust,
-    whatever else of the Python is worth it.** Not built: the field in a floor-plan room.
+    **Made faster (2026-12-14, merged to main from the branch `room-speed`;
+    docs/rooms/ROOM_SPEED_HANDOFF.md "The outcome", reports/rooms/speed/README.md):** the
+    takes side by side (`ensemble.takes`, `$TUTTI_JOBS`; a take's pieces in threads,
+    `tutti_session::render::render_by`): 497 -> 163 s, sample for sample; the field's rays
+    and its tail at the microphones in Rust (`crates/roomsim/src/field.rs`, `tail.rs`;
+    `field.ENGINE`, "numpy" the reference): the rays to the bit (numpy's draws passed in,
+    its order of sums kept), the tail to round-off; the Serenade's detailed room 233 s
+    (the handoff's table: about 40 min), every time on a shared machine. The response
+    cache's key moved. The old against the new recording (reports/rooms/speed/listen/),
+    the user (2026-12-14): "they sound the same, everything is all good". **Then, at the
+    user's word, two more (reports/rooms/speed/README.md "The second round"):** the basic
+    room's diffuse tail by the same kernel (`roomsim.diffuse_tail`; the numpy loops the
+    reference, round-off apart; the Serenade's basic room 161 s shared -> 31.5 s idle),
+    and **a take that goes into a room rings out** (`tutti render --ring-out`,
+    `lower::Opts::ring_out`, asked by `ensemble.takes`; off while composing): every take
+    was cut 1.2 s after its last note, the Serenade's cello 24 dB under its last chord (a
+    step at 43.42 s in every recording). The request is not touched: the engine runs on
+    with the player held as the request left them (`tutti_session::take::held`) until
+    the sound is 60 dB down (14 s at most, design), then 50 ms of fade; the take is the
+    old take to the sample up to its old end. **Never lengthen the request for a ring:
+    its `seconds` moves the player's draws (another performance).** The Serenade
+    regenerated with it (58.7 s; the cello rings 13.3 s), the files heard before kept in
+    reports/rooms/serenade/cut_ending/ and steady/cut_ending/: **the new ending awaits the
+    ear.** Idle times: takes 107 s, the detailed room 127 s (its tail at the microphones
+    112 s, bound by memory: 32-bit or cache-blocked transforms are the lever left, the
+    user's call), the six recordings from nothing 339 s. Not built: the field in a
+    floor-plan room.
   - **The pair a recording is made with** (`ensemble.PAIR_*`, the user: "the mid room setup
     should be the default"): two omnis 1 m apart, 3.5 m from the players' middle, 3 m up,
     where the direct sound against the room measures halfway between a close pair at 2.2 m
@@ -666,8 +692,8 @@ imported; the instruments are maintained only here. The room engine came over on
     bar 22), the breath's bar 8 (the run into the return sits low). Every size of the swell
     and the breath is design; neither is a rule of the player yet (the user's call;
     docs/strings/GESTURES_PLAN.md).
-  - Never remove this worktree before removing its `cache` and `real instrument samples`
-    junctions (`cmd /c rmdir`): they point into the main folder.
+  - A worktree's `cache` and `real instrument samples` are junctions into the main folder:
+    remove them (`cmd /c rmdir`) before removing the worktree.
 - **Planned, nothing built:** the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md),
   the English horn (docs/woodwind/ENGLISH_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).

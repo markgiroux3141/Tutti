@@ -2,7 +2,8 @@
 
 Started 2026-12-14 on the branch `room` (worktree `D:\Claude Code Projects\Tutti-room`), on
 main since the same day (the user: "we can just merge this to main and then the handoff can
-start building from main"); the worktree goes on, on the branch `room-speed`. The
+start building from main"); the speed work (the branch `room-speed`) merged the same day and
+the worktree removed, its listening files copied to the main folder. The
 user's brief: the room the orchestral instruments sit in; the reverberation computed from
 physically placed sources and placed recording devices; instruments that have a direction are
 pointed in the room and the devices capture them by it; a clean recording first (the microphone
@@ -15,9 +16,12 @@ real (then: build the first four and hear them).
 
 - **The engine is ported** from VST Experiments at afe9c421 (docs/port/PORT_MANIFEST.md "The
   room"): `tutti/rooms/` (Python) and `crates/roomsim/` (the GPU kernels with CPU references,
-  the Python module `roomsim`). The same scene gives the same responses in both repositories
-  bit for bit (a shoebox and a floor-plan room with a gable ceiling, two sources, three
-  microphones, the numpy backend). The engine's own record is
+  the Python module `roomsim`). The same scene gave the same responses in both repositories
+  bit for bit at the port (a shoebox and a floor-plan room with a gable ceiling, two
+  sources, three microphones, the numpy backend). Since 2026-12-14 the diffuse tail runs in
+  Rust (`field.ENGINE`), so the responses are VST Experiments' to round-off, and to the bit
+  again with `field.ENGINE = "numpy"` (the user: "I don't really care about bit for bit
+  agreement"). The engine's own record is
   [ROOM_LOOP_PLAN.md](ROOM_LOOP_PLAN.md) (copied; [ROOM_RUST_PORT.md](ROOM_RUST_PORT.md) is its
   backlog note on a Rust port).
 - **A clean recording** (`tutti/rooms/scene.py`): sources placed and turned, ideal first-order
@@ -97,9 +101,22 @@ real (then: build the first four and hear them).
   sounds good, and I like the 4 improvements that the 'detailed' renders use, and I think
   the mid room setup should be the default."** The recording is
   `serenade_mid_detailed.wav`; every other file is kept ("you're not getting rid of the
-  serenade renders are you? I want to keep those"). Next, the user's plan: the recording
-  made faster (docs/rooms/ROOM_SPEED_HANDOFF.md: the takes side by side, the field's ray
-  tracer in Rust, whatever else of the Python is worth it). Still open from before: "If this
+  serenade renders are you? I want to keep those"). **The recording made faster
+  (2026-12-14, the branch `room-speed`; docs/rooms/ROOM_SPEED_HANDOFF.md "The outcome",
+  reports/rooms/speed/README.md):** the takes side by side (497 -> 163 s, sample for
+  sample), the field's rays and its tail at the microphones in Rust (the rays to the bit,
+  the tail to round-off; the Serenade's detailed room 233 s against about 40 min; shared
+  machine). The old against the new recording (reports/rooms/speed/listen/),
+  the user (2026-12-14): "they sound the same, everything is all good". Then, at the user's
+  word ("if it's a minute saved we can do that ... let's try to resolve the cello issue"):
+  the basic room's diffuse tail by the same Rust kernel (round-off apart; 161 s shared ->
+  31.5 s idle), and **the takes ring out** (`tutti render --ring-out`, asked by
+  `ensemble.takes`): a take was cut 1.2 s after its last note, the Serenade's cello 24 dB
+  under its last chord, a step at 43.42 s in every recording; now the engine runs on with
+  the player held until the sound is 60 dB down, and the take is the old one to the sample
+  up to its old end. **The Serenade is regenerated with it** (58.7 s, the cello ringing
+  13.3 s; the files heard before are in reports/rooms/serenade/cut_ending/ and
+  steady/cut_ending/): **the new ending awaits the ear.** Still open from before: "If this
   sounds good, maybe we'll tack on another couple bars". A rule of the player from the swell
   or the breath is the user's call.
 - Not ported: the microphone and preamplifier chains (the clean microphones need none), the
@@ -193,7 +210,8 @@ too) is `levels.WEINZIERL_2018`, for when those instruments come into the room.
 
 The first four of "Ways to make it more real" below, built for a shoebox (the scoring stage is
 one) as four switches of `tutti.rooms.field.Field`, passed as a scene's `field`. All off is the
-engine as it was, to the bit (still VST Experiments' responses on the port's check scene).
+engine as it was, to the bit (VST Experiments' responses on the port's check scene: to the
+bit with `field.ENGINE = "numpy"`, to round-off with the tail in Rust).
 Nothing is a default until heard.
 
 | switch | what it does |
@@ -351,9 +369,9 @@ lines. 5, 7-10 as their need shows.
 
 ## Housekeeping
 
-- The worktree's `cache/` and `real instrument samples/` are junctions to the main folder's.
+- A worktree's `cache/` and `real instrument samples/` are junctions to the main folder's.
   **Remove them with `cmd /c rmdir` before removing the worktree**, or the main folder's cache
-  goes with it.
+  goes with it (done for `Tutti-room`, 2026-12-14).
 - `uv sync --extra digitize` builds `roomsim` too now (wgpu: a few minutes the first time).
   `$TUTTI_ROOM_BACKEND` picks gpu / cpu / numpy; `$TUTTI_GPU=off` turns the GPU off in the
   crate.

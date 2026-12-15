@@ -296,6 +296,13 @@ def _traced_tail(
             traced[si] = w[:, ci if weights is not None else 0]  # (groups, dirs, bands, T)
         step.done()
     step.end()
+    if big.which_engine() == "rust":
+        _traced_tail_rust(
+            out, sources_m, mics, fs, n_fft, grids, seeds, tail_offsets, field, traced,
+            which, centres, centre, bw_fine, f_fine, log,
+        )  # fmt: skip
+        return
+    # the reference: every plane wave's samples at once, a band at a time
     n_log = n_fft * np.log2(n_fft)
     view_step = Step(log, "traced tail at the mics", "tail_view", [len(traced) * n_log] * len(mics))
     done = 0
@@ -340,6 +347,75 @@ def _traced_tail(
                     tail_t[: int(first * fs)] = 0.0  # nothing of the room before the direct sound
                     out[si, mi, e] += tail_t
     view_step.end()
+
+
+def _wave_views(members, mics, dirs, grids, centre):
+    """Microphones' views of the tail's plane waves, as roomsim's tail kernel takes them: per
+    microphone its front and rear entries toward each wave (flat, waves x grid), the grid's
+    map onto the FFT's bins (idx, w) and each wave's lead at its place, seconds."""
+    c = SPEED_OF_SOUND_M_S
+    fronts, rears, idxs, ws, leads = [], [], [], [], []
+    for mi in members:
+        m = mics[mi]
+        e_front, e_rear = _entries(m, dirs, np.full(len(dirs), np.inf), unit=True)
+        idx, w, _, _ = grids[id(m.table)]
+        fronts.append(np.ascontiguousarray(e_front, complex).ravel())
+        rears.append(np.ascontiguousarray(e_rear, complex).ravel())
+        idxs.append(np.ascontiguousarray(idx, np.uint32))
+        ws.append(np.ascontiguousarray(w, float))
+        leads.append(np.ascontiguousarray((dirs @ (m.position_m - centre)) / c))
+    return fronts, rears, idxs, ws, leads
+
+
+def _traced_tail_rust(
+    out, sources_m, mics, fs, n_fft, grids, seeds, tail_offsets, field, traced, which,
+    centres, centre, bw_fine, f_fine, log,
+) -> None:  # fmt: skip
+    """`_traced_tail`'s loop under "traced tail at the mics" by crates/roomsim/src/tail.rs:
+    a plane wave at a time on every core, where the reference shapes and transforms all of
+    them at once (96 x 2^18 samples, nine times a source and group). The white noise is the
+    reference's own draw from numpy's generator, drawn once a source (the reference draws
+    the same noise again for each group of microphones), so the tail is the reference's to
+    round-off (another FFT, another order of sums: tests/rooms/test_field.py)."""
+    from tutti.rooms import field as big
+    from tutti.rooms import gpu
+    from tutti.rooms.progress import Step
+
+    c = SPEED_OF_SOUND_M_S
+    n = out.shape[-1]
+    dirs = fibonacci_sphere(TAIL_DIRECTIONS)
+    kernel = gpu.module().field_tail
+    views = []  # per group: its microphones, their entries and leads toward each plane wave
+    for g in range(len(centres)):
+        members = [mi for mi in range(len(mics)) if which[mi] == g]
+        fronts, rears, idxs, ws, leads = _wave_views(members, mics, dirs, grids, centre)
+        lead_g = np.ascontiguousarray((dirs @ (centres[g] - centre)) / c)
+        views.append((members, fronts, rears, idxs, ws, leads, lead_g))
+    scale = 4 * np.pi * c / fs  # <h^2> per sample = 4 pi c w / fs, each plane wave its share
+    weights = np.ascontiguousarray(bw_fine, float).ravel()
+    step = Step(log, "traced tail at the mics", "tail_view:rust", [1.0] * len(traced))
+    for k, si in enumerate(sorted(traced)):
+        step.start(k, f"source {si + 1}'s field at {len(mics)} mics, {len(centres)} spheres")
+        rng = np.random.default_rng([seeds[si], zlib.crc32(b"room tail")])
+        white = rng.standard_normal((TAIL_DIRECTIONS, n_fft)).ravel()
+        offsets = None
+        if tail_offsets is not None and np.any(tail_offsets[si]):
+            offsets = np.ascontiguousarray(dirs @ np.asarray(tail_offsets[si], float) / c)
+        for g, (members, fronts, rears, idxs, ws, leads, lead_g) in enumerate(views):
+            wg = traced[si][g]  # (dirs, bands, T)
+            if not field.directions:
+                wg = np.broadcast_to(wg.mean(axis=0, keepdims=True), wg.shape)
+            tails = kernel(
+                white, n_fft, np.ascontiguousarray(wg, float).ravel(), wg.shape[1],
+                wg.shape[2], big.BIN_S, lead_g, float(fs), float(f_fine[1]), float(scale),
+                weights, offsets, fronts, rears, idxs, ws, leads, n,
+            )  # fmt: skip
+            tails = np.asarray(tails).reshape(len(members), 2, n)
+            for j, mi in enumerate(members):
+                first = np.linalg.norm(np.asarray(sources_m[si], float) - mics[mi].position_m) / c
+                tails[j, :, : int(first * fs)] = 0.0  # nothing of the room before the direct sound
+                out[si, mi] += tails[j]
+    step.end()
 
 
 def responses(
@@ -464,7 +540,14 @@ def responses(
         if poly
         else f"images to {ism_s * 1000:.0f} ms"
     )
-    tail_step = Step(log, "diffuse tail", "tail", [n_log] * ns)
+    # the diffuse tail by roomsim's kernel (crates/roomsim/src/tail.rs: a source's field at
+    # every microphone in one pass, on every core) or by the numpy loops below, the
+    # reference: the same noise and envelopes, the same tail to round-off (`field.ENGINE`;
+    # tests/rooms/test_field.py)
+    tail_by_rust = big.which_engine() == "rust"
+    tail_views = None  # the microphones' views of the plane waves, built at the first tail
+    tail_step = Step(log, "diffuse tail", "tail:rust" if tail_by_rust else "tail", [n_log] * ns)
+    tailed = False
     for si, src in enumerate(sources_m):
         src = np.asarray(src, float)
         src_dir = directivity[si] if directivity else None
@@ -576,6 +659,7 @@ def responses(
         tail_step.start(
             si, f"source {si + 1}, {TAIL_DIRECTIONS} plane waves x {n_fft:,}-point spectra"
         )
+        tailed = True
         # The diffuse field: shared plane waves, each one white noise (2026-11-05: the same
         # noise in every band, each band's envelope on it, so the band weights, which sum to 1
         # in amplitude, cross over without the -3 dB dips that independent noises per band left
@@ -586,8 +670,8 @@ def responses(
         t = (np.arange(n_fft) - n_ism) / fs
         fade_in = np.clip((np.arange(n_fft) - (n_ism - win)) / win, 0, 1)
         bw_fine = band_weights_at(f_fine, bands)
-        noise_spec = np.zeros((TAIL_DIRECTIONS, len(f_fine)), complex)
         white = rng.standard_normal((TAIL_DIRECTIONS, n_fft))
+        envs = np.empty((len(bands), n_fft))  # each band's envelope on the samples
         for b in range(len(bands)):
             if poly:
                 # <h^2(t)> = 4 pi c e(t) / V per second (polyroom's docstring)
@@ -598,18 +682,38 @@ def responses(
                 env = np.sqrt(e_rate[b] / TAIL_DIRECTIONS) * np.exp(-3 * np.log(10) * t / rt[b])
             env *= fade_in
             env[n:] = 0.0
-            noise_spec += bw_fine[b][None, :] * sfft.rfft(white * env[None, :], axis=1, workers=-1)
+            envs[b] = env
+        gains = _receiver_gains(decays[si], n, fs, volume) if poly else None
+        if tail_by_rust:
+            if tail_views is None:
+                tail_views = _wave_views(range(nm), mics, dirs, grids, centre)
+            offsets = None
+            if tail_offsets is not None and np.any(tail_offsets[si]):
+                offsets = np.ascontiguousarray(dirs @ np.asarray(tail_offsets[si], float) / c)
+            got = gpu.module().diffuse_tail(
+                white.ravel(), n_fft, envs.ravel(), len(bands), float(f_fine[1]),
+                np.ascontiguousarray(bw_fine, float).ravel(), offsets, *tail_views, n,
+            )  # fmt: skip
+            got = np.asarray(got).reshape(nm, 2, n)
+            for mi in range(nm):
+                out[si, mi] += got[mi] if gains is None else got[mi] * gains[mi]
+            tail_step.done()
+            continue
+        noise_spec = np.zeros((TAIL_DIRECTIONS, len(f_fine)), complex)
+        for b in range(len(bands)):
+            noise_spec += bw_fine[b][None, :] * sfft.rfft(
+                white * envs[b][None, :], axis=1, workers=-1
+            )
         if tail_offsets is not None and np.any(tail_offsets[si]):
             # a pair's side: the shared field's plane waves shifted to where it sits (a
             # direction at a time: the whole table of phases is as big as the field)
             lead = dirs @ np.asarray(tail_offsets[si], float) / c
             for i in range(len(dirs)):
                 noise_spec[i] *= np.exp(2j * np.pi * f_fine * lead[i])
-        gains = _receiver_gains(decays[si], n, fs, volume) if poly else None
         tails.append((si, noise_spec, gains))
         tail_step.done()
     early_step.end()
-    if tails:
+    if tailed:
         tail_step.end()
     # each mic's view of the diffuse field (its entries and arrival phases per direction,
     # the same for every source), then every source's field through it

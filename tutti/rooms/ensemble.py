@@ -14,9 +14,11 @@ What every room recording of bowed strings needs between a score and `tutti.room
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -60,36 +62,94 @@ def arc(middle_m, radius_m: float, angle_deg: float, height_m: float) -> Seat:
     return Seat((float(x), float(y), float(height_m)), angle_deg - 180.0)
 
 
+def free_cores() -> int:
+    """The machine's cores that nothing else is using now, at least 2 (1 on a machine of one):
+    its cores proper (not their second threads), less what is busy over a third of a second.
+    `$TUTTI_JOBS` sets it."""
+    env = os.environ.get("TUTTI_JOBS")
+    if env:
+        return max(1, int(env))
+    logical = os.cpu_count() or 1
+    try:
+        import psutil
+
+        cores = psutil.cpu_count(logical=False) or max(1, logical // 2)
+        busy = psutil.cpu_percent(interval=0.33) / 100.0 * logical
+    except ImportError:  # not a dependency: without it, the cores proper
+        cores, busy = max(1, logical // 2), 0.0
+    return max(min(2, cores), min(cores, round(logical - busy)))
+
+
 def takes(
-    score: Path, parts: dict[str, tuple[str, int]], folder: Path, fresh: bool = False, log=print
+    score: Path,
+    parts: dict[str, tuple[str, int]],
+    folder: Path,
+    fresh: bool = False,
+    log=print,
+    jobs: int | None = None,
 ) -> dict[str, np.ndarray]:
     """Each part's channels (4, n) at 48 kHz in pascals at 1 m, at its place in the score's
     time (all of one length). `parts`: the score's part -> (the instrument, the take's seed).
     Kept in `folder` (`<part>.wav` the listening take, `<part>_wxyz.wav`, `starts.json`) and
-    played again when the score or its edits have changed since, or `fresh`."""
+    played again when the score or its edits have changed since, or `fresh`. A part ends
+    where its last note has rung down (`tutti render --ring-out`), so the parts' own lengths
+    differ (a cello's open strings ring about 7 s after a loud chord, a violin's stopped
+    notes under a second).
+
+    The parts that are played are played side by side, `jobs` at a time (None: `free_cores`),
+    each its own process with its own seed: a part's samples are the same whatever plays
+    beside it. Inside a part the session plays its pieces side by side too
+    (crates/tutti-session `render::jobs`), with the cores the parts leave it."""
     folder.mkdir(parents=True, exist_ok=True)
     starts_path = folder / "starts.json"
     starts = json.loads(starts_path.read_text(encoding="utf-8")) if starts_path.exists() else {}
     # the session reads a score with its sidecar of edits (`x.edits.ly`) when there is one
     side = score.with_name(f"{score.stem}.edits.ly")
     stamp = max(p.stat().st_mtime for p in (score, side) if p.exists())
-    out = {}
-    for part, (_, seed) in parts.items():
-        wav, wxyz = folder / f"{part}.wav", folder / f"{part}_wxyz.wav"
-        stale = not wxyz.exists() or wxyz.stat().st_mtime < stamp
-        if fresh or stale or part not in starts:
+
+    def stale(part: str) -> bool:
+        wxyz = folder / f"{part}_wxyz.wav"
+        return not wxyz.exists() or wxyz.stat().st_mtime < stamp or part not in starts
+
+    todo = [part for part in parts if fresh or stale(part)]
+    if todo:
+        cores = free_cores()
+        side_by_side = max(1, min(len(todo), jobs or cores))
+        # what a part's own pieces may use: the cores shared out, rounded up
+        env = {**os.environ, "TUTTI_JOBS": str(max(1, -(-cores // side_by_side)))}
+
+        def play(part: str) -> tuple[str, float]:
             t0 = time.time()
+            wav, wxyz = folder / f"{part}.wav", folder / f"{part}_wxyz.wav"
             cmd = [str(TUTTI), "render", str(score), "--part", part, "-o", str(wav)]
-            cmd += ["--channels", str(wxyz), "--knobs", json.dumps({"seed": seed})]
-            done = subprocess.run(cmd, capture_output=True, text=True, cwd=REPO, check=False)
+            cmd += ["--channels", str(wxyz), "--knobs", json.dumps({"seed": parts[part][1]})]
+            # a room answers a ring cut short: each part ends where its last note has died
+            cmd += ["--ring-out"]
+            done = subprocess.run(
+                cmd, capture_output=True, text=True, cwd=REPO, check=False, env=env
+            )
             if done.returncode != 0:
                 raise SystemExit(f"{part}: {done.stderr.strip()}")
-            log(f"{done.stdout.strip()} ({time.time() - t0:.0f} s)")
-            at = re.search(r"the take starts ([-\d.]+) s into the score", done.stdout)
-            starts[part] = float(at.group(1))
-            starts_path.write_text(
-                json.dumps(starts, indent=2) + "\n", encoding="utf-8", newline="\n"
-            )
+            return done.stdout.strip(), time.time() - t0
+
+        t_all = time.time()
+        with ThreadPoolExecutor(side_by_side) as pool:  # threads that wait on processes
+            playing = {pool.submit(play, part): part for part in todo}
+            for done in as_completed(playing):
+                said, seconds = done.result()
+                log(f"{said} ({seconds:.0f} s)")
+                at = re.search(r"the take starts ([-\d.]+) s into the score", said)
+                starts[playing[done]] = float(at.group(1))
+                # in the parts' order, whichever finished first
+                kept = {p: starts[p] for p in (*parts, *starts) if p in starts}
+                starts_path.write_text(
+                    json.dumps(kept, indent=2) + "\n", encoding="utf-8", newline="\n"
+                )
+        if len(todo) > 1:
+            log(f"{len(todo)} parts, {side_by_side} at a time: {time.time() - t_all:.0f} s")
+    out = {}
+    for part in parts:
+        wxyz = folder / f"{part}_wxyz.wav"
         x, fs = sf.read(wxyz, dtype="float64")
         assert fs == FS and x.shape[1] == 4, (fs, x.shape)
         out[part] = (starts[part], x.T)

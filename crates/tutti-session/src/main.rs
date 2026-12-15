@@ -8,7 +8,8 @@
 //!                                                     (--take: with the level's curve and
 //!                                                     what the instrument wears)
 //! tutti render FILE -o TAKE.wav [--part P] [--knobs JSON] [--notes I..J] [--raw]
-//!                    [--channels WXYZ.wav]            score text to a 48 kHz take, no Python
+//!                    [--channels WXYZ.wav] [--ring-out]
+//!                                                     score text to a 48 kHz take, no Python
 //! tutti play REQUEST.json --instrument NAME -o TAKE.wav [--raw] [--channels WXYZ.wav]
 //!                                                     a given Request (the checks' route)
 //! ```
@@ -17,7 +18,9 @@
 //! `--notes I..J`: only the part's notes I to J-1. `--raw`: as the engine radiates it at
 //! 48 kHz, not brought to -20 LUFS. `--channels`: the take's sound toward every side as four
 //! channels W, X, Y, Z (Pa at 1 m, never brought to a loudness; toward the unit vector u in the
-//! instrument's frame it is W + u . (X, Y, Z)), for a room (`tutti.rooms.scene`). `--root`: the
+//! instrument's frame it is W + u . (X, Y, Z)), for a room (`tutti.rooms.scene`).
+//! `--ring-out`: the take ends where its last note has rung down (60 dB under the loudest, at
+//! most 12 s), not 1.2 s after it: for a room, which answers a ring cut short. `--root`: the
 //! repository (default: where this was built, or `$TUTTI_ROOT`).
 
 use serde_json::Value;
@@ -135,11 +138,13 @@ fn run(args: &[String]) -> Result<String, String> {
             }
             let out = flag(args, "-o").ok_or("render needs -o TAKE.wav")?;
             let cache = render::TakeCache::new(None);
+            let mut opts = p.opts.clone();
+            opts.ring_out = args.iter().any(|a| a == "--ring-out");
             let t = render::render(
                 &p.planned,
                 &p.instrument,
                 window(args)?,
-                &p.opts,
+                &opts,
                 &cache,
                 &|_| {},
                 &AtomicBool::new(false),
@@ -178,6 +183,16 @@ fn run(args: &[String]) -> Result<String, String> {
                         k => format!(", played through {k} rests the sound rings across"),
                     }
                 ));
+            }
+            match t.ring_out_s {
+                Some(r) if r.is_finite() => {
+                    msg.push_str(&format!("\n  the last note rings {r:.2} s"));
+                }
+                Some(_) => msg.push_str(&format!(
+                    "\n  the last note still rings after {:.0} s: faded there",
+                    lower::RING_OUT_MAX_S
+                )),
+                None => {}
             }
             for u in &t.unheard {
                 msg.push_str(&format!("\n  not played yet: {u}"));

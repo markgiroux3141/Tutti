@@ -24,6 +24,12 @@ use tutti_score::fill::{INote, Point, Provenance, Style};
 pub const LEAD_S: f64 = 0.3;
 pub const TAIL_S: f64 = 1.2;
 
+/// The longest a take's last note is left to ring when the take rings out
+/// ([`Opts::ring_out`]), seconds, the first [`TAIL_S`] of it counted. design: a cello's open
+/// strings after a loud chord are 60 dB down in about 12 s (the Serenade's bar 15, measured on
+/// the model, whose open strings are fitted to Iowa's decays); provisional.
+pub const RING_OUT_MAX_S: f64 = 14.0;
+
 /// A note's key is held this long into the next note's when they join
 /// (`tutti.strings.violin.score`'s): the player reads joined notes from keys that overlap. A
 /// key that goes up exactly as the next goes down is read as the bow leaving the string, and a
@@ -142,6 +148,15 @@ pub struct Opts {
     /// `ACCENT_S`)
     pub accent_vel: f64,
     pub accent_s: f64,
+    /// The take ends where its last note has rung down, not [`TAIL_S`] after it: the engine
+    /// runs on past the request's end with the player held as the request left them (the
+    /// bow, the fingers), up to [`RING_OUT_MAX_S`] after the last note, and the take keeps
+    /// what sounds (`render::render_by`). The request is the same, so the take is the same
+    /// to the sample up to where it used to end. For a take that goes into a room, where a
+    /// ring cut short is a step the room answers (a cello's open strings are 24 dB under
+    /// the chord at [`TAIL_S`]); off while composing, where it costs every render the
+    /// longer ring.
+    pub ring_out: bool,
 }
 
 impl Opts {
@@ -153,6 +168,7 @@ impl Opts {
             tenuto_vel: style.tenuto_vel.value,
             accent_vel: style.accent_vel.value,
             accent_s: style.accent_s.value,
+            ring_out: false,
         }
     }
 

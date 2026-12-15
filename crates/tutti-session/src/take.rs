@@ -124,10 +124,92 @@ pub fn radiate_spliced(
     wear: &Wear,
     directions: bool,
 ) -> Result<Vec<Vec<f64>>, String> {
+    radiate_held(s, perf, wear, directions, 0)
+}
+
+/// A performance with its last moment held for `extra` more samples: the bow, the fingers
+/// and the plucking hand stay as the request left them, and the engine runs on (what the
+/// strings and the body still hold rings). The samples before are the same: the engine and
+/// the output stage only look back.
+pub fn held(perf: &Performance, extra: usize) -> Performance {
+    let mut p = perf.clone();
+    let n = perf.n;
+    if n == 0 || extra == 0 {
+        return p;
+    }
+    // row-major (n, w)
+    let flat = |v: &mut Vec<f64>| {
+        let w = v.len() / n;
+        if w > 0 {
+            let last = v[(n - 1) * w..n * w].to_vec();
+            v.reserve(extra * w);
+            for _ in 0..extra {
+                v.extend_from_slice(&last);
+            }
+        }
+    };
+    let cols = |c: &mut Vec<Vec<f64>>| {
+        for col in c {
+            if let Some(&last) = col.last() {
+                col.resize(n + extra, last);
+            }
+        }
+    };
+    flat(&mut p.bow_v_m_s);
+    flat(&mut p.bow_force_n);
+    flat(&mut p.bow_x_m);
+    flat(&mut p.noise);
+    for v in [&mut p.rosin, &mut p.bow_contact].into_iter().flatten() {
+        flat(v);
+    }
+    cols(&mut p.finger_string);
+    cols(&mut p.finger_x_m);
+    cols(&mut p.finger_press);
+    if let Some(k) = &mut p.pluck {
+        for c in [
+            &mut k.string,
+            &mut k.x_m,
+            &mut k.y_m,
+            &mut k.press,
+            &mut k.release_n,
+        ] {
+            cols(c);
+        }
+        if let Some(a) = &mut k.angle {
+            cols(a);
+        }
+    }
+    p.n = n + extra;
+    p
+}
+
+/// [`radiate_spliced`] with the performance's last moment held for `hold` more samples
+/// ([`held`]); what the instrument wears at the end it wears through them.
+pub fn radiate_held(
+    s: &InstrumentSpec,
+    perf: &Performance,
+    wear: &Wear,
+    directions: bool,
+    hold: usize,
+) -> Result<Vec<Vec<f64>>, String> {
+    let through = |w: Option<Vec<f64>>| {
+        w.map(|mut w| {
+            let last = w.last().copied().unwrap_or(0.0);
+            w.resize(w.len() + hold, last);
+            w
+        })
+    };
     let (wm, wt) = (
-        worn(&wear.mute, perf.n, s.fs),
-        worn(&wear.tratto, perf.n, s.fs),
+        through(worn(&wear.mute, perf.n, s.fs)),
+        through(worn(&wear.tratto, perf.n, s.fs)),
     );
+    let longer;
+    let perf = if hold > 0 {
+        longer = held(perf, hold);
+        &longer
+    } else {
+        perf
+    };
     let ways = |w: &Option<Vec<f64>>| match w {
         None => vec![false],
         Some(w) if w.iter().all(|v| *v >= 1.0) => vec![true],
@@ -187,8 +269,27 @@ pub fn render(
     normalize: bool,
     directions: bool,
 ) -> Result<Audio, String> {
+    render_ringing(
+        profile, s, request, dynamic, wear, normalize, directions, 0.0,
+    )
+}
+
+/// [`render`] with the engine run on for `ring_s` past the request's end, the player held as
+/// the request left them ([`held`]): the same take, then what still rings.
+#[allow(clippy::too_many_arguments)]
+pub fn render_ringing(
+    profile: &PlayerProfile,
+    s: &InstrumentSpec,
+    request: &Value,
+    dynamic: Option<&Dynamic>,
+    wear: &Wear,
+    normalize: bool,
+    directions: bool,
+    ring_s: f64,
+) -> Result<Audio, String> {
     let perf = performed(profile, request, dynamic)?;
-    let rows = radiate_spliced(s, &perf, wear, directions)?;
+    let hold = (ring_s.max(0.0) * s.fs).round() as usize;
+    let rows = radiate_held(s, &perf, wear, directions, hold)?;
     for x in &rows {
         if let Some(i) = x.iter().position(|v| !v.is_finite()) {
             return Err(format!(

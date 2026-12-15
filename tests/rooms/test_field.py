@@ -192,3 +192,106 @@ def test_a_traced_response_measures_as_the_room():
     assert m["t30_s"][3:7] == pytest.approx(rt[3:7], rel=0.15)
     # 16 kHz dies faster than 8 kHz, as the air has it
     assert m["t30_s"][8] < 0.75 * m["t30_s"][7]
+
+
+def _roomsim():
+    from tutti.rooms import gpu
+
+    if gpu.module() is None:
+        pytest.skip("roomsim is not installed")
+
+
+@pytest.mark.parametrize(
+    "kw",
+    [
+        dict(scatter=False),  # a box of mirrors: no draw's normals used
+        dict(scatter=True, exact_orders=2, ism_s=0.15),
+        dict(scatter=True, ism_s=0.05, smooth=False, channels=4),
+    ],
+)
+def test_the_rays_in_rust_are_the_reference_s_to_the_bit(kw):
+    """crates/roomsim/src/field.rs against `field._bounces_numpy`: the same draws from numpy's
+    generator in the same order and the same arithmetic, so the time grid, the energy still
+    travelling and the count at every sphere, channel, plane wave, band and bin are equal,
+    not close. Two spheres of two sizes, on eight threads' chunks as on one."""
+    _roomsim()
+    kw = dict(kw)
+    n_rays = 30_000
+    weights = None
+    if channels := kw.pop("channels", 0):
+        weights = np.random.default_rng(7).random((channels, n_rays, 9)) + 0.1
+    ears = np.array([EAR, [3.0, 6.5, 2.4]])
+    got = {
+        e: field.trace(
+            HALL, SRC, ears, np.array([1.0, 0.6]), 0.6, bands_hz=field.WIDE_BANDS_HZ,
+            weights=weights, n_rays=n_rays, seed=11, engine=e, **kw,
+        )
+        for e in ("rust", "numpy")
+    }  # fmt: skip
+    for name, a, b in zip(("t", "remaining", "w"), got["rust"], got["numpy"], strict=True):
+        assert a.shape == b.shape and np.array_equal(a, b), name
+    assert got["rust"][2].sum() > 0.0
+
+
+def test_the_tail_in_rust_is_the_reference_s_to_round_off(monkeypatch):
+    """crates/roomsim/src/tail.rs against `shoebox._traced_tail`'s loop: the same white noise
+    (numpy's draw), the same envelopes, another FFT and another order of sums. The whole
+    response (images and tail) agrees within 1e-10 of its peak at every sample; measured,
+    about 1e-15. Two groups of microphones (a pair and one far off), a cardioid's front and
+    rear entries, two sources of one seed with one of them offset, the directions on and
+    off."""
+    _roomsim()
+    card = entries.ideal_table("cardioid", FS)
+    mics = [
+        _omni(),
+        Mic(EAR + [0.0, 0.3, 0.0], aim_vector(120.0), card),
+        Mic(np.array([2.5, 6.0, 2.2]), aim_vector(-40.0, 20.0), card),
+    ]
+    for directions in (True, False):
+        f = field.Field(exact_orders=2, scatter=True, directions=directions, wide=True, rays=20_000)
+        got = {}
+        for e in ("rust", "numpy"):
+            monkeypatch.setattr(field, "ENGINE", e)
+            got[e] = responses(
+                HALL, [SRC, SRC], mics, FS, ism_s=0.06, length_s=0.5, seeds=[4, 4],
+                tail_offsets=[None, np.array([0.0, 0.25, 0.0])], field=f,
+            )  # fmt: skip
+        a, b = got["rust"], got["numpy"]
+        assert a.shape == b.shape
+        tail = slice(int(0.1 * FS), None)
+        assert np.max(np.abs(b[..., tail])) > 1e-4 * np.max(np.abs(b))  # there is a tail
+        assert np.max(np.abs(a - b)) < 1e-10 * np.max(np.abs(b)), directions
+        # the offset source's tail is another field at these microphones, not a copy
+        assert not np.allclose(a[0][..., tail], a[1][..., tail])
+
+
+def test_the_diffuse_tail_in_rust_is_the_reference_s_to_round_off(monkeypatch):
+    """The engine's own tail (no traced field) by crates/roomsim/src/tail.rs against
+    `shoebox.responses`' numpy loops: the same noise and envelopes, another FFT and another
+    order of sums. Within 1e-10 of the response's peak at every sample (measured: about
+    1e-15). A shoebox with two sources of one seed, one of them offset, and a floor-plan room,
+    whose tail has each microphone's own gain over time."""
+    from tutti.rooms.polyroom import PolyRoom
+
+    _roomsim()
+    card = entries.ideal_table("cardioid", FS)
+    mics = [_omni(), Mic(np.array([2.5, 6.0, 2.2]), aim_vector(-40.0, 20.0), card)]
+    plan = [[0, 0], [8, 0], [8, 3], [3, 3], [3, 8], [0, 8]]
+    cases = [
+        (HALL, [SRC, SRC], mics, dict(
+            ism_s=0.06, length_s=0.5, seeds=[4, 4],
+            tail_offsets=[None, np.array([0.0, 0.25, 0.0])],
+        )),
+        (PolyRoom(plan, "gable", 2.8, 4.5), [np.array([1.5, 1.5, 1.2])],
+         [Mic(np.array([1.5, 6.0, 1.5]), aim_vector(0.0), card)], dict(length_s=0.4)),
+    ]  # fmt: skip
+    for room, srcs, mm, kw in cases:
+        got = {}
+        for e in ("rust", "numpy"):
+            monkeypatch.setattr(field, "ENGINE", e)
+            got[e] = responses(room, srcs, mm, FS, **kw)
+        a, b = got["rust"], got["numpy"]
+        assert a.shape == b.shape
+        tail = slice(int(0.1 * FS), None)
+        assert np.max(np.abs(b[..., tail])) > 1e-4 * np.max(np.abs(b))  # there is a tail
+        assert np.max(np.abs(a - b)) < 1e-10 * np.max(np.abs(b)), type(room).__name__

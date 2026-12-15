@@ -19,6 +19,14 @@ clean recording: ideal microphones, no circuit. Each file is at -20 LUFS by its 
 rest are what it was heard against, **all kept** (the user: "you're not getting rid of the
 serenade renders are you? I want to keep those").
 
+**Since 2026-12-14 the files here ring out** (58.7 s; they were 46.6 s): each part ends where
+its last note has died, the cello's open strings 13.3 s after the last chord, not 1.2 s
+after it for all (the cello was cut 24 dB under its chord: a step at 43.42 s in every
+recording). The same performance: the same sound before 43 s (the difference 149 dB under the
+music). **The files as they were heard are in `cut_ending/` and `steady/cut_ending/`**, their
+takes too; the new ending awaits the ear (reports/rooms/speed/README.md "The takes ring
+out").
+
 `serenade_<pair>_<room>.wav` (`python scripts/rooms/serenade.py --all`):
 
 | pair | what |

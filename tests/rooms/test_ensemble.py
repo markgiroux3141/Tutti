@@ -57,3 +57,14 @@ def test_seated_sources_carry_the_player_s_level_and_turn():
     # the same sound every way (W) whichever way the player faces; the dipoles turn
     assert np.allclose(turned.signal[0], src.signal[0])
     assert not np.allclose(turned.signal[1:], src.signal[1:])
+
+
+def test_the_cores_to_play_on_are_what_is_asked_or_what_is_free(monkeypatch):
+    monkeypatch.setenv("TUTTI_JOBS", "3")
+    assert en.free_cores() == 3
+    monkeypatch.setenv("TUTTI_JOBS", "0")
+    assert en.free_cores() == 1
+    monkeypatch.delenv("TUTTI_JOBS")
+    import os
+
+    assert 1 <= en.free_cores() <= (os.cpu_count() or 1)

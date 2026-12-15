@@ -91,9 +91,9 @@ are Fable's answers.
   the first test: a quartet), and the ways to make it more real.
   [ROOM_LOOP_PLAN.md](rooms/ROOM_LOOP_PLAN.md): the engine's own record, copied from VST
   Experiments with it; [ROOM_RUST_PORT.md](rooms/ROOM_RUST_PORT.md): its Rust backlog note.
-  [ROOM_SPEED_HANDOFF.md](rooms/ROOM_SPEED_HANDOFF.md): the next session's work, the
-  recording made faster (the takes side by side, the field's ray tracer in Rust), with a
-  paste-ready prompt.
+  [ROOM_SPEED_HANDOFF.md](rooms/ROOM_SPEED_HANDOFF.md): the recording made faster (the takes
+  side by side, the field's rays and its tail in Rust), done 2026-12-14: its outcome is at the
+  top, the times in reports/rooms/speed/README.md.
 
 ## Orchestration
 

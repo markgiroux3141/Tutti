@@ -1,0 +1,54 @@
+{
+  "takes": {
+    "seconds": 497.3,
+    "jobs": null,
+    "same_as_baseline": {
+      "vn1.wav": true,
+      "vn1_wxyz.wav": true,
+      "vn2.wav": true,
+      "vn2_wxyz.wav": true,
+      "va.wav": true,
+      "va_wxyz.wav": true,
+      "vc.wav": true,
+      "vc_wxyz.wav": true,
+      "cb.wav": true,
+      "cb_wxyz.wav": true,
+      "starts.json": true
+    },
+    "log": [
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\before\\takes\\vn1.wav: 43.40 s of violin in 2 pieces, 84.2 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..19: 20.48 s of music\n  notes 19..32: 19.05 s of music (84 s)",
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\before\\takes\\vn2.wav: 43.40 s of violin in 2 pieces, 73.2 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..21: 20.48 s of music\n  notes 21..34: 19.05 s of music (74 s)",
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\before\\takes\\va.wav: 43.40 s of viola in 1 piece, 112.4 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..32: 41.90 s of music, played through 1 rest the sound rings across (113 s)",
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\before\\takes\\vc.wav: 43.40 s of cello in 1 piece, 75.2 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..47: 41.90 s of music (75 s)",
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\before\\takes\\cb.wav: 43.40 s of bass in 1 piece, 150.6 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..47: 41.90 s of music (151 s)"
+    ]
+  },
+  "small_detailed": {
+    "seconds": 417.1,
+    "steps": {
+      "early reflections": 0.83,
+      "traced field": 170.5,
+      "traced tail at the mics": 244.72
+    },
+    "shape": [
+      4,
+      2,
+      151216
+    ],
+    "saved": "small_detailed.npz"
+  },
+  "small_basic": {
+    "seconds": 63.9,
+    "steps": {
+      "early reflections": 50.54,
+      "diffuse tail": 50.41,
+      "tail at the mics": 12.94
+    },
+    "shape": [
+      4,
+      2,
+      140135
+    ],
+    "saved": "small_basic.npz"
+  }
+}
