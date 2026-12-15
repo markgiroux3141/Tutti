@@ -1,0 +1,292 @@
+{
+  "small_detailed": {
+    "seconds": 26.4,
+    "steps": {
+      "early reflections": 0.71,
+      "traced field": 8.08,
+      "traced tail at the mics": 16.84
+    },
+    "shape": [
+      4,
+      2,
+      151216
+    ],
+    "against_baseline": {
+      "peak_db": -296.4,
+      "energy_db": -282.2,
+      "worst_pair_db": -278.7,
+      "same": false
+    }
+  },
+  "small_basic": {
+    "seconds": 58.8,
+    "steps": {
+      "early reflections": 46.36,
+      "diffuse tail": 46.24,
+      "tail at the mics": 12.12
+    },
+    "shape": [
+      4,
+      2,
+      140135
+    ],
+    "against_baseline": {
+      "peak_db": -2985.4,
+      "energy_db": -2996.2,
+      "worst_pair_db": -3000.0,
+      "same": true
+    }
+  },
+  "takes": {
+    "seconds": 162.7,
+    "jobs": null,
+    "same_as_baseline": {
+      "vn1.wav": true,
+      "vn1_wxyz.wav": true,
+      "vn2.wav": true,
+      "vn2_wxyz.wav": true,
+      "va.wav": true,
+      "va_wxyz.wav": true,
+      "vc.wav": true,
+      "vc_wxyz.wav": true,
+      "cb.wav": true,
+      "cb_wxyz.wav": true,
+      "starts.json": true
+    },
+    "log": [
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\after\\takes\\vn1.wav: 43.40 s of violin in 2 pieces, 48.0 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..19: 20.48 s of music\n  notes 19..32: 19.05 s of music (49 s)",
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\after\\takes\\vn2.wav: 43.40 s of violin in 2 pieces, 51.5 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..21: 20.48 s of music\n  notes 21..34: 19.05 s of music (52 s)",
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\after\\takes\\vc.wav: 43.40 s of cello in 1 piece, 129.1 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..47: 41.90 s of music (130 s)",
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\after\\takes\\va.wav: 43.40 s of viola in 1 piece, 133.3 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..32: 41.90 s of music, played through 1 rest the sound rings across (134 s)",
+      "D:\\Claude Code Projects\\Tutti-room\\reports\\rooms\\speed\\after\\takes\\cb.wav: 43.40 s of bass in 1 piece, 161.1 s to compute\n  the take starts -0.300000 s into the score\n  notes 0..47: 41.90 s of music (162 s)",
+      "5 parts, 5 at a time: 162 s"
+    ]
+  },
+  "serenade_detailed": {
+    "seconds": 127.4,
+    "steps": {
+      "early reflections": 2.6,
+      "traced field": 12.12,
+      "traced tail at the mics": 112.15
+    },
+    "shape": [
+      20,
+      6,
+      151216
+    ],
+    "against_baseline": {
+      "peak_db": -221.5,
+      "energy_db": -239.3,
+      "worst_pair_db": -214.0,
+      "same": false
+    }
+  },
+  "serenade_basic": {
+    "seconds": 31.5,
+    "steps": {
+      "early reflections": 31.45,
+      "diffuse tail": 31.32
+    },
+    "shape": [
+      20,
+      6,
+      140135
+    ],
+    "against_baseline": {
+      "peak_db": -227.6,
+      "energy_db": -246.8,
+      "worst_pair_db": -227.7,
+      "same": false
+    }
+  },
+  "record": {
+    "mid_detailed": {
+      "difference_re_file_db": -206.9,
+      "gain_db": [
+        -10.387,
+        -10.387
+      ],
+      "levels_largest_change_db": 0.0,
+      "octaves_db": {
+        "hz": [
+          63.0,
+          125.0,
+          250.0,
+          500.0,
+          1000.0,
+          2000.0,
+          4000.0,
+          8000.0,
+          16000.0
+        ],
+        "old": [
+          -29.21,
+          -29.93,
+          -30.2,
+          -28.52,
+          -34.99,
+          -33.48,
+          -39.87,
+          -54.85,
+          -67.83
+        ]
+      },
+      "octaves_change_db": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measures_old": {
+        "mid": {
+          "t30_s": [
+            2.752,
+            2.669,
+            2.482,
+            2.277,
+            2.292,
+            2.249,
+            1.776,
+            1.155,
+            0.611
+          ],
+          "edt_s": [
+            2.713,
+            2.685,
+            2.301,
+            2.305,
+            2.228,
+            2.131,
+            1.734,
+            1.023,
+            0.623
+          ],
+          "c80_db": [
+            0.028,
+            -1.678,
+            -0.155,
+            -0.491,
+            0.394,
+            0.569,
+            1.831,
+            5.866,
+            14.51
+          ]
+        },
+        "far": {
+          "t30_s": [
+            2.834,
+            2.611,
+            2.483,
+            2.287,
+            2.281,
+            2.216,
+            1.802,
+            1.185,
+            0.733
+          ],
+          "edt_s": [
+            2.671,
+            2.412,
+            2.39,
+            2.259,
+            2.266,
+            2.188,
+            1.724,
+            1.063,
+            0.602
+          ],
+          "c80_db": [
+            -4.142,
+            -1.864,
+            -3.005,
+            -2.22,
+            -2.073,
+            -1.906,
+            -0.568,
+            2.787,
+            9.658
+          ]
+        }
+      },
+      "measures_change": {
+        "mid": {
+          "t30_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "edt_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c80_db": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "far": {
+          "t30_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "edt_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c80_db": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "old_is_the_recording": true
+    }
+  }
+}

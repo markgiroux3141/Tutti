@@ -44,15 +44,15 @@
   "detailed": {
     "scene": "serenade_detailed",
     "fs": 48000,
-    "seconds": 46.555,
+    "seconds": 58.7,
     "mixes": {
       "serenade_ortf_detailed": {
         "mics": [
           "ortf_L",
           "ortf_R"
         ],
-        "gain": 0.3429375568313915,
-        "gain_db": -9.3,
+        "gain": 0.3433059881299622,
+        "gain_db": -9.29,
         "lowered_to_fit": false,
         "files": [
           "serenade_ortf_detailed.wav"
@@ -63,8 +63,8 @@
           "mid_L",
           "mid_R"
         ],
-        "gain": 0.30244843971686575,
-        "gain_db": -10.39,
+        "gain": 0.3027748528637981,
+        "gain_db": -10.38,
         "lowered_to_fit": false,
         "files": [
           "serenade_mid_detailed.wav"
@@ -75,7 +75,7 @@
           "far_L",
           "far_R"
         ],
-        "gain": 0.35869396293569983,
+        "gain": 0.3586939629350611,
         "gain_db": -8.91,
         "lowered_to_fit": false,
         "files": [
@@ -87,73 +87,73 @@
       "ortf_L": {
         "pan": -1.0,
         "pattern": "cardioid",
-        "level_db_spl": 80.52,
+        "level_db_spl": 79.51,
         "sources_db_spl": {
-          "vn1": 74.32,
-          "vn2": 72.21,
-          "va": 74.68,
-          "vc": 70.57,
-          "cb": 74.35
+          "vn1": 73.31,
+          "vn2": 71.2,
+          "va": 73.67,
+          "vc": 69.57,
+          "cb": 73.34
         }
       },
       "ortf_R": {
         "pan": 1.0,
         "pattern": "cardioid",
-        "level_db_spl": 80.5,
+        "level_db_spl": 79.49,
         "sources_db_spl": {
-          "vn1": 73.08,
-          "vn2": 70.35,
-          "va": 75.5,
-          "vc": 70.99,
-          "cb": 75.16
+          "vn1": 72.07,
+          "vn2": 69.34,
+          "va": 74.49,
+          "vc": 70.0,
+          "cb": 74.15
         }
       },
       "mid_L": {
         "pan": -1.0,
         "pattern": "omni",
-        "level_db_spl": 81.37,
+        "level_db_spl": 80.36,
         "sources_db_spl": {
-          "vn1": 74.2,
-          "vn2": 73.53,
-          "va": 74.5,
-          "vc": 72.23,
-          "cb": 76.38
+          "vn1": 73.19,
+          "vn2": 72.52,
+          "va": 73.49,
+          "vc": 71.23,
+          "cb": 75.37
         }
       },
       "mid_R": {
         "pan": 1.0,
         "pattern": "omni",
-        "level_db_spl": 82.06,
+        "level_db_spl": 81.05,
         "sources_db_spl": {
-          "vn1": 73.41,
-          "vn2": 72.54,
-          "va": 75.79,
-          "vc": 72.86,
-          "cb": 77.98
+          "vn1": 72.4,
+          "vn2": 71.53,
+          "va": 74.79,
+          "vc": 71.86,
+          "cb": 76.97
         }
       },
       "far_L": {
         "pan": -1.0,
         "pattern": "omni",
-        "level_db_spl": 80.43,
+        "level_db_spl": 79.42,
         "sources_db_spl": {
-          "vn1": 71.27,
-          "vn2": 73.06,
-          "va": 72.86,
-          "vc": 69.87,
-          "cb": 76.81
+          "vn1": 70.26,
+          "vn2": 72.06,
+          "va": 71.85,
+          "vc": 68.86,
+          "cb": 75.8
         }
       },
       "far_R": {
         "pan": 1.0,
         "pattern": "omni",
-        "level_db_spl": 80.47,
+        "level_db_spl": 79.46,
         "sources_db_spl": {
-          "vn1": 73.45,
-          "vn2": 70.82,
-          "va": 72.64,
-          "vc": 71.61,
-          "cb": 76.5
+          "vn1": 72.44,
+          "vn2": 69.82,
+          "va": 71.63,
+          "vc": 70.6,
+          "cb": 75.49
         }
       }
     }
@@ -161,15 +161,15 @@
   "basic": {
     "scene": "serenade_basic",
     "fs": 48000,
-    "seconds": 46.324,
+    "seconds": 58.469,
     "mixes": {
       "serenade_ortf_basic": {
         "mics": [
           "ortf_L",
           "ortf_R"
         ],
-        "gain": 0.36416889714409034,
-        "gain_db": -8.77,
+        "gain": 0.36456376391169515,
+        "gain_db": -8.76,
         "lowered_to_fit": false,
         "files": [
           "serenade_ortf_basic.wav"
@@ -180,8 +180,8 @@
           "mid_L",
           "mid_R"
         ],
-        "gain": 0.3170098093266266,
-        "gain_db": -9.98,
+        "gain": 0.3173507675822144,
+        "gain_db": -9.97,
         "lowered_to_fit": false,
         "files": [
           "serenade_mid_basic.wav"
@@ -192,7 +192,7 @@
           "far_L",
           "far_R"
         ],
-        "gain": 0.3627601689698035,
+        "gain": 0.36276016897034896,
         "gain_db": -8.81,
         "lowered_to_fit": false,
         "files": [
@@ -204,73 +204,73 @@
       "ortf_L": {
         "pan": -1.0,
         "pattern": "cardioid",
-        "level_db_spl": 79.95,
+        "level_db_spl": 78.94,
         "sources_db_spl": {
-          "vn1": 74.4,
-          "vn2": 71.64,
-          "va": 73.32,
-          "vc": 70.59,
-          "cb": 73.59
+          "vn1": 73.39,
+          "vn2": 70.63,
+          "va": 72.31,
+          "vc": 69.59,
+          "cb": 72.58
         }
       },
       "ortf_R": {
         "pan": 1.0,
         "pattern": "cardioid",
-        "level_db_spl": 79.9,
+        "level_db_spl": 78.89,
         "sources_db_spl": {
-          "vn1": 72.68,
-          "vn2": 70.67,
-          "va": 74.28,
-          "vc": 71.24,
-          "cb": 74.32
+          "vn1": 71.67,
+          "vn2": 69.66,
+          "va": 73.26,
+          "vc": 70.25,
+          "cb": 73.31
         }
       },
       "mid_L": {
         "pan": -1.0,
         "pattern": "omni",
-        "level_db_spl": 81.09,
+        "level_db_spl": 80.08,
         "sources_db_spl": {
-          "vn1": 73.79,
-          "vn2": 72.6,
-          "va": 74.59,
-          "vc": 72.85,
-          "cb": 75.93
+          "vn1": 72.77,
+          "vn2": 71.59,
+          "va": 73.58,
+          "vc": 71.85,
+          "cb": 74.92
         }
       },
       "mid_R": {
         "pan": 1.0,
         "pattern": "omni",
-        "level_db_spl": 81.34,
+        "level_db_spl": 80.33,
         "sources_db_spl": {
-          "vn1": 72.9,
-          "vn2": 71.82,
-          "va": 75.42,
-          "vc": 73.13,
-          "cb": 76.58
+          "vn1": 71.89,
+          "vn2": 70.8,
+          "va": 74.41,
+          "vc": 72.13,
+          "cb": 75.57
         }
       },
       "far_L": {
         "pan": -1.0,
         "pattern": "omni",
-        "level_db_spl": 80.4,
+        "level_db_spl": 79.39,
         "sources_db_spl": {
-          "vn1": 71.55,
-          "vn2": 73.22,
-          "va": 71.29,
-          "vc": 70.68,
-          "cb": 76.92
+          "vn1": 70.54,
+          "vn2": 72.21,
+          "va": 70.28,
+          "vc": 69.67,
+          "cb": 75.9
         }
       },
       "far_R": {
         "pan": 1.0,
         "pattern": "omni",
-        "level_db_spl": 80.13,
+        "level_db_spl": 79.12,
         "sources_db_spl": {
-          "vn1": 73.2,
-          "vn2": 70.41,
-          "va": 74.65,
-          "vc": 70.68,
-          "cb": 74.9
+          "vn1": 72.19,
+          "vn2": 69.4,
+          "va": 73.64,
+          "vc": 69.68,
+          "cb": 73.89
         }
       }
     }

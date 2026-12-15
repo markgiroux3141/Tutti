@@ -6,6 +6,31 @@ merge this to main and then the handoff can start building from main"), and `roo
 starts from that commit. The main folder is another session's (the clarinet, its own branch):
 work only here. The paste-ready prompt is at the end.
 
+## The outcome (2026-12-14, the same day; merged to main, the worktree removed)
+
+Done in the order below; the record with every time is reports/rooms/speed/README.md.
+
+- Step 0: `scripts/rooms/room_speed.py save` -> reports/rooms/speed/baseline/.
+- Step 1: the parts side by side and a take's pieces in threads: 497 -> 163 s, every take
+  the baseline's sample for sample.
+- Step 2: the rays in Rust (`crates/roomsim/src/field.rs`), equal to `field._bounces_numpy`
+  to the bit: the draws are numpy's, passed in bounce by bounce. No tolerance was needed.
+- Step 3: the profile (`scripts/rooms/room_tail_profile.py`: the transforms 35 %, the
+  envelopes' resampling 23 %, the square roots 14 %) justified a kernel:
+  `crates/roomsim/src/tail.rs`, the reference's to round-off.
+- Step 4: the basic room's diffuse tail was left (it would end the bit-for-bit agreement with
+  VST Experiments): the user's call.
+- The Serenade's detailed room: 233 s (rays 38 s, tail 186 s) against this page's table.
+  Every time on a shared machine (about 87 % busy); none idle.
+- For the ear: reports/rooms/speed/listen/ (old is the kept recording to the sample; new is
+  207 dB from it). Heard, the user (2026-12-14): "they sound the same, everything is all good".
+- Then the user's two asks (reports/rooms/speed/README.md "The second round"): step 4's
+  diffuse tail by the same kernel after all ("I don't really care about bit for bit
+  agreement"), and the takes ring out (the cello's cut ending; the Serenade regenerated,
+  the files heard before kept in `cut_ending/`). The new ending awaits the ear.
+- Idle times at the end: the takes 107 s, the detailed room 127 s, the basic room 31.5 s,
+  the six recordings from nothing 339 s.
+
 ## What the user asked for
 
 The user (2026-12-14), after choosing the detailed room and the middle pair on the Serenade:

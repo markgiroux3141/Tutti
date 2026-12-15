@@ -1,0 +1,35 @@
+{
+  "takes": [
+    "cb.wav",
+    "cb_wxyz.wav",
+    "starts.json",
+    "va.wav",
+    "va_wxyz.wav",
+    "vc.wav",
+    "vc_wxyz.wav",
+    "vn1.wav",
+    "vn1_wxyz.wav",
+    "vn2.wav",
+    "vn2_wxyz.wav"
+  ],
+  "responses": {
+    "detailed": {
+      "key": "f9382460201b6e6f7b8e114f2b5b32c7",
+      "shape": [
+        20,
+        6,
+        151216
+      ],
+      "dtype": "float32"
+    },
+    "basic": {
+      "key": "f4904832d55ab1675727bcff5e1da680",
+      "shape": [
+        20,
+        6,
+        140135
+      ],
+      "dtype": "float32"
+    }
+  }
+}
