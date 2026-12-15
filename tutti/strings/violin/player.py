@@ -519,6 +519,29 @@ BETA_PER_SPEED = 0.3
 # The bow's nearest place: the hair ribbon's half width (violin.RIBBON_WIDTH_M, S08's 10 mm) and
 # a millimetre (provisional: the edge of the hair against the bridge's top)
 BOW_MIN_X_M = 0.006
+# The steps past the map's ends (docs/strings/BOWING_RANGE_PLAN.md; the user on the ladders,
+# 2026-12-14: "the soft variants are good, we should slot all of them in", "the loud up to fff is
+# worth having, but fff+ is too much"). ``DYNAMICS_SOFT``: (velocity, speed x, force x, place x)
+# of the map's first point's bowing (pp), from the softest up: a slower, lighter bow toward and
+# over the fingerboard's end, a player's flautando place (the level goes as speed / place, and
+# the force comes down with Schelleng's maximum). 0.12 is the style's ppp, 0.05 the softest the
+# string was found to play cleanly (the style's pppp); under it the map holds. design: the
+# cells of scripts/strings/bow_study.py's sweeps clean on every note studied, heard as
+# scripts/strings/bow_range_listen.py's ladders (violin: -7.8 and -11.2 dB re pp).
+# ``DYNAMICS_LOUD``: None (the map runs on log-linearly past its last point, as it did: the
+# violin has no clean step above ff), or (velocity, speed x, force x, place x) of the map's
+# bowing at ``DYNAMICS_LOUD_REF`` (the style's ff), the map holding past the last.
+DYNAMICS_SOFT: tuple[tuple[float, float, float, float], ...] | None = (
+    (0.05, 0.5, 0.35, 1.5),
+    (0.12, 0.7, 0.6, 1.5),
+)
+DYNAMICS_LOUD: tuple[tuple[float, float, float, float], ...] | None = None
+DYNAMICS_LOUD_REF = 0.85
+# A note under pp starts from rest with a lean: the bow set on the string at the geometric mean
+# of pp's force and its own, eased to its own over SOFT_LEAN_EASE_S once the bow is at speed
+# (Guettler's "soft tones with short buildup": a higher force first, quickly reduced; the
+# ladders were heard with it. design)
+SOFT_LEAN_EASE_S = 0.25
 
 
 @dataclass(frozen=True)
@@ -780,9 +803,49 @@ def _dynamic_ratios(dyn: np.ndarray, note_vel: np.ndarray, step: int = 96):
     return out
 
 
-def dynamics(vel: float) -> tuple[float, float, float]:
-    """(speed m/s, force N, beta) for a velocity 0..1 (``DYNAMICS_POINTS``)."""
+def past_map(vel: float) -> float | None:
+    """The map's nearest end's velocity when ``vel`` lies on a step past it (``DYNAMICS_SOFT``
+    under the first point, ``DYNAMICS_LOUD`` over the last), else None."""
     v = min(max(vel, 0.0), 1.0)
+    if DYNAMICS_SOFT is not None and v < DYNAMICS_POINTS[0][0]:
+        return DYNAMICS_POINTS[0][0]
+    if DYNAMICS_LOUD is not None and v > DYNAMICS_POINTS[-1][0]:
+        return DYNAMICS_POINTS[-1][0]
+    return None
+
+
+def _between(v: float, nodes: list) -> tuple[float, float, float]:
+    """(speed, force, beta) log-linear between ``nodes`` (velocity, speed, force, beta; rising
+    velocity), held beyond the outer ones."""
+    v = min(max(v, nodes[0][0]), nodes[-1][0])
+    k = len(nodes) - 2
+    for i in range(len(nodes) - 1):
+        if nodes[i][0] <= v <= nodes[i + 1][0]:
+            k = i
+            break
+    a, b = nodes[k], nodes[k + 1]
+    w = (v - a[0]) / (b[0] - a[0])
+    return tuple(math.exp((1 - w) * math.log(a[j]) + w * math.log(b[j])) for j in (1, 2, 3))
+
+
+def dynamics(vel: float) -> tuple[float, float, float]:
+    """(speed m/s, force N, beta) for a velocity 0..1: ``DYNAMICS_POINTS``, and past its ends
+    the steps of ``DYNAMICS_SOFT`` / ``DYNAMICS_LOUD``."""
+    v = min(max(vel, 0.0), 1.0)
+    end = past_map(v)
+    if end is None:
+        return _map(v)
+    if v < end:
+        ref = _map(end)
+        nodes = [(u, sx * ref[0], fx * ref[1], px * ref[2]) for u, sx, fx, px in DYNAMICS_SOFT]
+        return _between(v, [*nodes, (end, *ref)])
+    ref = _map(DYNAMICS_LOUD_REF)
+    nodes = [(u, sx * ref[0], fx * ref[1], px * ref[2]) for u, sx, fx, px in DYNAMICS_LOUD]
+    return _between(v, [(end, *_map(end)), *nodes])
+
+
+def _map(v: float) -> tuple[float, float, float]:
+    """``dynamics`` on the measured map alone (log-linear beyond its end points)."""
     pts = DYNAMICS_POINTS
     k = 0 if v <= pts[0][0] else len(pts) - 2
     for i in range(len(pts) - 1):
@@ -944,6 +1007,7 @@ def perform(
     gliss: list[tuple[float, float]] | None = None,
     gestures: list[tuple[float, float]] | None = None,
     landings: list[tuple[float, float]] | None = None,
+    starts: list[tuple[float, float]] | None = None,
     vibrato_shapes: list | None = None,
     vibrato_rate_shapes: list | None = None,
     bow_place_shapes: list | None = None,
@@ -1009,6 +1073,11 @@ def perform(
     ``gestures``: (onset, attack_x) of notes whose bow comes in faster or slower than the rule's
     (the gestures planner's drift, or a factor set on the note): a start from rest or a bow change
     at that onset takes its acceleration x the factor, inside the string's ``ATTACK_X_RANGE``.
+    ``starts``: (onset, start_x) of notes whose start from rest has its own weight (a rehearsed
+    passage's, or a factor set on the note): the bow set on the string at start_x times the
+    note's force, eased to the note's over ``START_EASE_S`` once the bow is at speed, in place
+    of the string's ``START_STRING`` and of a soft step's lean; the note's attack_x is then
+    taken as given (``ATTACK_X_RANGE`` bounds an unweighted start). Only a start from rest.
     ``landings``: (onset, landing_x) of bowed notes whose fingers land slower or faster than
     the rule's ``FINGER_CLOSE_S`` (the gestures planner's drift, or a factor set on the note):
     the fingers placed for that note take their landing time x the factor, at most
@@ -1041,6 +1110,9 @@ def perform(
     attack_x_at = {round(t, 6): float(x) for t, x in gestures or ()}
     if any(not x > 0.0 for x in attack_x_at.values()):
         raise ValueError("an attack_x must be above 0")
+    start_x_at = {round(t, 6): float(x) for t, x in starts or ()}
+    if any(not x > 0.0 for x in start_x_at.values()):
+        raise ValueError("a start_x must be above 0")
     landing_x_at = {round(t, 6): float(x) for t, x in landings or ()}
     if any(not x > 0.0 for x in landing_x_at.values()):
         raise ValueError("a landing_x must be above 0")
@@ -1577,9 +1649,20 @@ def perform(
             factor = 1.0  # a tremolo travels a few cm whatever its length: no bow plan
         # a slower stroke: the force kept, the bow nearer the bridge (BETA_PER_SPEED)
         sp = sp * factor
-        be = max(be * factor**BETA_PER_SPEED, BETA_RANGE[0])
+        # (the range's floor holds a slower stroke's place; a step already nearer stays)
+        be = max(be * factor**BETA_PER_SPEED, min(BETA_RANGE[0], be))
         cross = 1e-3 if ideal else CROSS_S
         acc = attack_accel(vel)
+        # a step past the map's ends: the start keeps the end's time to speed (the acceleration
+        # follows the speed), and under pp it leans (SOFT_LEAN_EASE_S)
+        lean = 1.0
+        v_end = past_map(vel)
+        if v_end is not None:
+            sp_end, fo_end, _be = dynamics(v_end)
+            sp_own, fo_own, _be = dynamics(vel)
+            acc *= sp_own / sp_end
+            if fo_own < fo_end:
+                lean = math.sqrt(fo_end / fo_own)
         if ATTACK_STRING is not None:
             # a bow between two strings (a double stop's tilt, ``s_lo + 0.5``): the more
             # demanding string's (the smaller) factor
@@ -1608,7 +1691,8 @@ def perform(
             acc = max(acc, MARTELE_ACCEL)
         # the note's own factor on its start (``gestures``), inside its strings' limits
         ax_note = attack_x_at.get(round(t, 6), 1.0)
-        if ATTACK_X_RANGE is not None:
+        start_x = start_x_at.get(round(t, 6))  # the note's own weight at a start from rest
+        if ATTACK_X_RANGE is not None and start_x is None:
             lo_s = int(math.floor(string))
             hi_s = min(int(math.ceil(string)), len(ATTACK_X_RANGE) - 1)
             for s_lim in (lo_s, hi_s):
@@ -1622,10 +1706,16 @@ def perform(
             bite_now = ACCENT_BITE
 
         def rest_start(t: float, fo: float, sp: float, acc: float, bite: float | None) -> None:
-            """A start from rest: the string's own (START_STRING) unless a bite is asked."""
-            if START_STRING is not None and bite is None:
+            """A start from rest: the note's own weight (``starts``), else the string's own
+            (START_STRING) with a soft step's lean, unless a bite is asked."""
+            if start_x is not None and bite is None:
+                start(t, fo, sp, acc, start_x, START_EASE_S)
+            elif START_STRING is not None and bite is None:
                 b, ax = START_STRING[min(max(int(round(string)), 0), len(START_STRING) - 1)]
-                start(t, fo, sp, acc * ax, b, START_EASE_S)
+                ease = START_EASE_S if lean == 1.0 else SOFT_LEAN_EASE_S
+                start(t, fo, sp, acc * ax, b * lean, ease)
+            elif lean != 1.0 and bite is None:
+                start(t, fo, sp, acc, BITE * lean, SOFT_LEAN_EASE_S)
             else:
                 start(t, fo, sp, acc, bite or BITE)
 

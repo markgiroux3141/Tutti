@@ -237,6 +237,16 @@ pub struct Planned {
     pub levels: BTreeMap<String, f64>,
 }
 
+/// A field to set on a note ([`Session::pin`]): the note's written place (quarters from the
+/// start), its address (`BAR.N`) and the value (None: give it back).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Pin {
+    pub wpos: tutti_score::Q,
+    pub address: String,
+    pub key: String,
+    pub value: Option<f64>,
+}
+
 pub struct Session {
     pub lib: Arc<Library>,
     pub path: Option<PathBuf>,
@@ -382,6 +392,29 @@ impl Session {
         };
         let new = std::mem::replace(&mut self.doc, old);
         part_ok?;
+        self.replace(new);
+        Ok(())
+    }
+
+    /// Set fields on notes as one edit (one undo step): a rehearsal's pins. Each goes on its
+    /// note (`@{ }`, as the window's "set"), or, in a part the line of notes can't hold, on
+    /// the part's `\edits` line for the note. None is kept unless the part
+    /// still reads with all of them.
+    pub fn pin(&mut self, part: &str, pins: &[Pin]) -> Result<(), String> {
+        let mut doc = self.doc.clone();
+        for p in pins {
+            let op = serde_json::json!({
+                "op": "set", "at": [p.wpos.to_string()], "key": p.key, "value": p.value,
+            });
+            doc = match crate::edit::edit(&doc, part, &op) {
+                Ok(d) => d,
+                Err(_) => crate::edit::field_line(&doc, part, &p.address, &p.key, p.value)?,
+            };
+        }
+        let old = std::mem::replace(&mut self.doc, doc);
+        let ok = self.plan(part).map(|_| ());
+        let new = std::mem::replace(&mut self.doc, old);
+        ok?;
         self.replace(new);
         Ok(())
     }
@@ -742,5 +775,73 @@ mod tests {
         // a refused edit leaves the score as it was
         let p = s.plan("vn").unwrap();
         assert!(!p.planned.part.notes[1].fields.contains_key("string"));
+    }
+
+    fn pins_of(s: &Session, part: &str, index: usize, x: f64, a: f64) -> Vec<Pin> {
+        let p = s.plan(part).unwrap();
+        let n = &p.planned.part.notes[index];
+        [("start_x", x), ("attack_x", a)]
+            .into_iter()
+            .map(|(key, value)| Pin {
+                wpos: n.wpos,
+                address: n.address.clone(),
+                key: key.to_string(),
+                value: Some(value),
+            })
+            .collect()
+    }
+
+    #[test]
+    fn pins_are_one_edit_on_the_notes() {
+        let lib = Arc::new(Library::new(Library::default_root()).unwrap());
+        let mut s = Session::from_text(lib, SCORE).unwrap();
+        let before = s.text();
+        let mut pins = pins_of(&s, "vn", 0, 1.449, 2.0);
+        pins.extend(pins_of(&s, "vn", 3, 0.5, 1.0));
+        s.pin("vn", &pins).unwrap();
+        let text = s.text();
+        assert!(
+            text.contains("e''4\\mf@{ start_x=1.449 attack_x=2.0 }"),
+            "{text}"
+        );
+        let p = s.plan("vn").unwrap();
+        let f = |i: usize, k: &str| p.planned.part.notes[i].fields[k].value.as_f64();
+        assert_eq!(
+            (f(0, "start_x"), f(0, "attack_x")),
+            (Some(1.449), Some(2.0))
+        );
+        assert_eq!((f(3, "start_x"), f(3, "attack_x")), (Some(0.5), Some(1.0)));
+        // the take plays them: the lowering's `starts`, and the pinned `attack_x`
+        let low = lower::lower(&p.planned, None, &p.opts).unwrap();
+        let starts = low.request["starts"].as_array().unwrap();
+        assert_eq!(starts.len(), 2);
+        assert_eq!(starts[0][1], json!(1.449));
+        let g = low.request["gestures"].as_array().unwrap();
+        assert_eq!(g[0][1], json!(2.0));
+        // one undo takes all of them back
+        assert!(s.undo());
+        assert_eq!(s.text(), before);
+        // a value the vocabulary refuses keeps none of them
+        let mut bad = pins.clone();
+        bad[1].key = "vib".into();
+        assert!(s.pin("vn", &bad).is_err());
+        assert_eq!(s.text(), before);
+    }
+
+    #[test]
+    fn a_part_the_line_cannot_hold_takes_its_pins_as_edit_lines() {
+        const TRIPLET: &str = "\\tutti {\n  format = \"tutti-score 1.0\"\n  part vn violin solo\n}\n\n\
+            vn = {\n  \\time 4/4 \\tempo 4 = 80\n  g4\\mf r4 \\tuplet 3/2 { a8 b8 c'8 } d'4 |\n}\n";
+        let lib = Arc::new(Library::new(Library::default_root()).unwrap());
+        let mut s = Session::from_text(lib, TRIPLET).unwrap();
+        assert!(s.view(None).unwrap().locked.is_some());
+        let pins = pins_of(&s, "vn", 0, 1.3, 2.0);
+        s.pin("vn", &pins).unwrap();
+        let text = s.text();
+        assert!(text.contains("\\edits vn {"), "{text}");
+        let p = s.plan("vn").unwrap();
+        let n = &p.planned.part.notes[0];
+        assert_eq!(n.fields["start_x"].value.as_f64(), Some(1.3));
+        assert_eq!(n.fields["attack_x"].value.as_f64(), Some(2.0));
     }
 }

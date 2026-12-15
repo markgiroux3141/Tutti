@@ -601,6 +601,40 @@ as one take (the clamp throughout). The choice is open call 10.
 the blend; through the player it is `violin_vibrato.ly` in the window), the articulation
 sketches of the viola, the cello and the bass through the session, and the glissando's files.
 
+### The rehearsal (2026-12-14/15)
+
+The user's call (2026-12-14, on the bowing study's rehearsed starts,
+docs/strings/BOWING_RANGE_PLAN.md "Adopted"): "I do like rehearsal, but if this costs multiple
+takes, perhaps this could be a thing we turn on conditionally in the composer app when we need
+to clean up a passage". So it is an action, never a setting:
+
+- **The chip "rehearse starts"** (the range, else the selected notes, else the part) says
+  what it will compute and asks first. `POST /api/rehearse {part, notes}` runs it as the
+  background job (`kind: "rehearse"`, the render's progress and cancel); `GET
+  /api/rehearse/estimate` is its cost. `tutti rehearse FILE [--notes I..J] [--write | --save
+  OUT.ly] [--before A.wav] [-o B.wav] [--report R.json]` is the same from the command line.
+- **What it does** (`tutti_session::rehearse`, `config/strings/rehearse.json`): each note that
+  starts from rest is tried with the player's own start and the instrument's gestures (the
+  cello four, the bass five), each in a whole take of its piece, the takes side by side; the
+  string's slips are read in each; a note keeps the gesture whose start was cleanest by 10 ms
+  or more.
+- **What it leaves:** the kept gestures as the notes' `start_x` and `attack_x` (edits like the
+  user's own, one undo step: `Session::pin`), so the cost is paid once and the gestures are
+  in the score; the passage as rehearsed in the take cache (the render that follows joins
+  it); a report per note (the start before, now, the gesture kept). A note whose `attack_x`
+  or `start_x` is pinned is left alone: give the field back to rehearse it again.
+- **A start is a draw.** The tries play the pieces a render of the whole part plays, whatever
+  notes were asked for (a range cut inside a piece is another performance, so the job's take
+  is the rehearsed pieces, first to last). The take with every kept gesture is played once
+  more and measured: the report's "now" is that take, and a note can come out worse than its
+  try promised (the cello's test phrase: three notes of eight, by 16-31 ms).
+- **Cost:** a take of the passage's pieces per gesture, one for the player's own and one to
+  check (the cello: 6 takes, 37 s for 10.8 s of music on 8 cores; the bass 7 takes, 95 s for
+  11.8 s).
+- Not heard in the window yet. Open: the rehearsal by forking the engine at each start
+  (the plan: docs/strings/START_FORK_PLAN.md; a fraction of the takes; an engine refactor,
+  the user's call).
+
 ## What exists to stand on
 
 | piece | where | state |

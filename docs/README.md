@@ -73,6 +73,17 @@ are Fable's answers.
 - [STRINGS_DYNAMIC_RANGE_PLAN.md](strings/STRINGS_DYNAMIC_RANGE_PLAN.md): the bowed strings' pp to
   ff range (15-17 dB against players' 23-35): what the record says, why, and options (a
   brainstorm, 2026-12-14; nothing built).
+- [BOWING_RANGE_PLAN.md](strings/BOWING_RANGE_PLAN.md): the study after it (2026-12-14): the soft
+  end 11-15 dB under pp by a slower, lighter bow toward the fingerboard, the tilted bow (no lever
+  in the model), the loud end, the cello's and the bass's starts (Guettler's band, the weighted
+  start, a rehearsal pass that reads the string's slips), the bow's inertia. Heard and adopted
+  (2026-12-14/15, Python and Rust): ppp and a softest step on all four, fff on the viola and
+  the cello, a start's weight per note (`start_x`), and the rehearsal as a pass the composer
+  asks for per passage (`tutti rehearse`, the window's "rehearse starts").
+- [START_FORK_PLAN.md](strings/START_FORK_PLAN.md): the rehearsal inside one take (a plan,
+  2026-12-15, nothing built): the engine's state copied at each start from rest, each gesture
+  tried there, the best kept; what it rests on, the thermal kernel's row as its weak point,
+  steps F0-F4.
 - [STRINGS_RUST_PLAN.md](strings/STRINGS_RUST_PLAN.md): the four bowed strings in Rust, organised by
   component with the instruments as data (SR1-SR8); SR1-SR7, the finger as a body and the
   gestures merged into main 2026-12-12.

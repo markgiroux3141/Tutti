@@ -805,6 +805,12 @@ PROFILE = {
     "BOW_LENGTH_M": BOW_HAIR_M,
     "HAIR_LENGTH_M": BOW_HAIR_M,
     "DYNAMICS_POINTS": DYNAMICS_POINTS,
+    # the steps past the map's ends (``player.DYNAMICS_SOFT`` / ``DYNAMICS_LOUD``,
+    # docs/strings/BOWING_RANGE_PLAN.md; heard on the ladders and adopted, 2026-12-14): ppp and
+    # the softest step -7.1 and -14.9 dB re pp (the bow 170 mm from the bridge); no step above
+    # ff (a faster bow gave 0.0 dB: the map runs on as it did). design: the sweeps' clean cells
+    "DYNAMICS_SOFT": ((0.05, 0.35, 0.2, 1.5), (0.12, 0.7, 0.35, 1.5)),
+    "DYNAMICS_LOUD": None,
     "_bow_length": _bow_length,
     "STOP_FORCE": _stop_force,
     "VIBRATO_HZ": VIBRATO_HZ,

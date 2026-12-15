@@ -1,0 +1,403 @@
+{
+  "instrument": "cello",
+  "notes": [
+    {
+      "index": 0,
+      "address": "1.1",
+      "midi": 36,
+      "string": 0,
+      "before": {
+        "kind": "slips",
+        "pre_ms": 174.0,
+        "speak_ms": 234.0,
+        "over_db": 1.5,
+        "start_cents": -4.1,
+        "rough_pct": 0.0,
+        "score": 174.0
+      },
+      "tries": [
+        [
+          "weighted c 6, acceleration x 1",
+          1.158,
+          121.0
+        ],
+        [
+          "weighted c 10, acceleration x 1",
+          1.356,
+          166.0
+        ],
+        [
+          "weighted c 6, acceleration x 2",
+          1.449,
+          54.0
+        ],
+        [
+          "weighted c 10, acceleration x 2",
+          1.826,
+          109.0
+        ]
+      ],
+      "chosen": "weighted c 6, acceleration x 2",
+      "start_x": 1.449,
+      "attack_x": 2.0,
+      "after": {
+        "kind": "clean",
+        "pre_ms": 0.0,
+        "speak_ms": 106.0,
+        "over_db": 2.4,
+        "start_cents": -37.1,
+        "rough_pct": 0.0,
+        "score": 54.0
+      }
+    },
+    {
+      "index": 1,
+      "address": "1.2",
+      "midi": 40,
+      "string": 0,
+      "before": {
+        "kind": "clean",
+        "pre_ms": 18.0,
+        "speak_ms": 278.0,
+        "over_db": 2.2,
+        "start_cents": -24.4,
+        "rough_pct": 0.0,
+        "score": 47.0
+      },
+      "tries": [
+        [
+          "weighted c 6, acceleration x 1",
+          1.03,
+          103.0
+        ],
+        [
+          "weighted c 10, acceleration x 1",
+          1.165,
+          98.0
+        ],
+        [
+          "weighted c 6, acceleration x 2",
+          1.229,
+          45.0
+        ],
+        [
+          "weighted c 10, acceleration x 2",
+          1.467,
+          74.0
+        ]
+      ],
+      "chosen": null,
+      "start_x": null,
+      "attack_x": null,
+      "after": {
+        "kind": "slips",
+        "pre_ms": 19.0,
+        "speak_ms": 274.0,
+        "over_db": 2.2,
+        "start_cents": -37.3,
+        "rough_pct": 0.0,
+        "score": 74.0
+      }
+    },
+    {
+      "index": 2,
+      "address": "2.1",
+      "midi": 43,
+      "string": 1,
+      "before": {
+        "kind": "slips",
+        "pre_ms": 64.0,
+        "speak_ms": 132.0,
+        "over_db": 0.7,
+        "start_cents": -5.4,
+        "rough_pct": 0.0,
+        "score": 64.0
+      },
+      "tries": [
+        [
+          "weighted c 6, acceleration x 1",
+          1.203,
+          48.0
+        ],
+        [
+          "weighted c 10, acceleration x 1",
+          1.459,
+          77.0
+        ],
+        [
+          "weighted c 6, acceleration x 2",
+          1.581,
+          93.0
+        ],
+        [
+          "weighted c 10, acceleration x 2",
+          2.16,
+          85.0
+        ]
+      ],
+      "chosen": "weighted c 6, acceleration x 1",
+      "start_x": 1.203,
+      "attack_x": 1.0,
+      "after": {
+        "kind": "slips",
+        "pre_ms": 31.0,
+        "speak_ms": 126.0,
+        "over_db": 0.7,
+        "start_cents": -19.0,
+        "rough_pct": 0.0,
+        "score": 49.0
+      }
+    },
+    {
+      "index": 3,
+      "address": "2.2",
+      "midi": 45,
+      "string": 1,
+      "before": {
+        "kind": "slips",
+        "pre_ms": 43.0,
+        "speak_ms": 24.0,
+        "over_db": 2.4,
+        "start_cents": -25.6,
+        "rough_pct": 0.0,
+        "score": 74.0
+      },
+      "tries": [
+        [
+          "weighted c 6, acceleration x 1",
+          1.099,
+          117.0
+        ],
+        [
+          "weighted c 10, acceleration x 1",
+          1.298,
+          123.0
+        ],
+        [
+          "weighted c 6, acceleration x 2",
+          1.393,
+          79.0
+        ],
+        [
+          "weighted c 10, acceleration x 2",
+          1.816,
+          149.0
+        ]
+      ],
+      "chosen": null,
+      "start_x": null,
+      "attack_x": null,
+      "after": {
+        "kind": "slips",
+        "pre_ms": 63.0,
+        "speak_ms": 4.0,
+        "over_db": 2.3,
+        "start_cents": -23.6,
+        "rough_pct": 0.0,
+        "score": 90.0
+      }
+    },
+    {
+      "index": 4,
+      "address": "3.1",
+      "midi": 38,
+      "string": 0,
+      "before": {
+        "kind": "clean",
+        "pre_ms": 0.0,
+        "speak_ms": 304.0,
+        "over_db": 2.2,
+        "start_cents": -27.3,
+        "rough_pct": 0.0,
+        "score": 35.0
+      },
+      "tries": [
+        [
+          "weighted c 6, acceleration x 1",
+          1.075,
+          37.0
+        ],
+        [
+          "weighted c 10, acceleration x 1",
+          1.233,
+          69.0
+        ],
+        [
+          "weighted c 6, acceleration x 2",
+          1.308,
+          120.0
+        ],
+        [
+          "weighted c 10, acceleration x 2",
+          1.622,
+          57.0
+        ]
+      ],
+      "chosen": null,
+      "start_x": null,
+      "attack_x": null,
+      "after": {
+        "kind": "slips",
+        "pre_ms": 65.0,
+        "speak_ms": 220.0,
+        "over_db": 2.1,
+        "start_cents": -10.3,
+        "rough_pct": 0.0,
+        "score": 66.0
+      }
+    },
+    {
+      "index": 5,
+      "address": "3.2",
+      "midi": 41,
+      "string": 0,
+      "before": {
+        "kind": "slips",
+        "pre_ms": 35.0,
+        "speak_ms": 204.0,
+        "over_db": 1.0,
+        "start_cents": -29.4,
+        "rough_pct": 0.0,
+        "score": 74.0
+      },
+      "tries": [
+        [
+          "weighted c 6, acceleration x 1",
+          1.076,
+          86.0
+        ],
+        [
+          "weighted c 10, acceleration x 1",
+          1.306,
+          87.0
+        ],
+        [
+          "weighted c 6, acceleration x 2",
+          1.382,
+          58.0
+        ],
+        [
+          "weighted c 10, acceleration x 2",
+          1.66,
+          102.0
+        ]
+      ],
+      "chosen": "weighted c 6, acceleration x 2",
+      "start_x": 1.382,
+      "attack_x": 2.0,
+      "after": {
+        "kind": "clean",
+        "pre_ms": 0.0,
+        "speak_ms": 120.0,
+        "over_db": 3.0,
+        "start_cents": -32.0,
+        "rough_pct": 0.0,
+        "score": 44.0
+      }
+    },
+    {
+      "index": 6,
+      "address": "4.1",
+      "midi": 47,
+      "string": 1,
+      "before": {
+        "kind": "clean",
+        "pre_ms": 9.0,
+        "speak_ms": 138.0,
+        "over_db": 2.2,
+        "start_cents": -16.5,
+        "rough_pct": 0.0,
+        "score": 22.0
+      },
+      "tries": [
+        [
+          "weighted c 6, acceleration x 1",
+          1.142,
+          27.0
+        ],
+        [
+          "weighted c 10, acceleration x 1",
+          1.363,
+          51.0
+        ],
+        [
+          "weighted c 6, acceleration x 2",
+          1.464,
+          26.0
+        ],
+        [
+          "weighted c 10, acceleration x 2",
+          1.847,
+          35.0
+        ]
+      ],
+      "chosen": null,
+      "start_x": null,
+      "attack_x": null,
+      "after": {
+        "kind": "slips",
+        "pre_ms": 26.0,
+        "speak_ms": 146.0,
+        "over_db": 2.1,
+        "start_cents": -9.3,
+        "rough_pct": 0.0,
+        "score": 26.0
+      }
+    },
+    {
+      "index": 7,
+      "address": "4.2",
+      "midi": 48,
+      "string": 1,
+      "before": {
+        "kind": "slips",
+        "pre_ms": 13.0,
+        "speak_ms": 124.0,
+        "over_db": 2.4,
+        "start_cents": -19.7,
+        "rough_pct": 0.0,
+        "score": 32.0
+      },
+      "tries": [
+        [
+          "weighted c 6, acceleration x 1",
+          1.124,
+          38.0
+        ],
+        [
+          "weighted c 10, acceleration x 1",
+          1.392,
+          65.0
+        ],
+        [
+          "weighted c 6, acceleration x 2",
+          1.492,
+          26.0
+        ],
+        [
+          "weighted c 10, acceleration x 2",
+          1.869,
+          40.0
+        ]
+      ],
+      "chosen": null,
+      "start_x": null,
+      "attack_x": null,
+      "after": {
+        "kind": "clean",
+        "pre_ms": 8.0,
+        "speak_ms": 124.0,
+        "over_db": 2.5,
+        "start_cents": -15.1,
+        "rough_pct": 0.0,
+        "score": 18.0
+      }
+    }
+  ],
+  "no_start": 0,
+  "pinned": 0,
+  "pieces": 1,
+  "takes": 6,
+  "music_s": 64.8,
+  "cost_s": 36.9095556
+}

@@ -70,8 +70,10 @@ def test_the_arrangement_fills_with_provenance(danse, part, instrument):
     # "con sord." over the first bar's rest: the mute from the first note on, the style's reading
     mute = it["notes"][0]["fields"]["mute"]
     assert mute["value"] == "on" and mute["from"]["rule"] == "lexicon"
-    # Tchaikovsky's \pppp has no level in the style: reported, not invented
-    assert any("pppp" in f["message"] for f in it["findings"])
+    # \ppppp has no level in the style: reported, not invented (\pppp is the softest step the
+    # strings play since 2026-12-14, docs/strings/BOWING_RANGE_PLAN.md)
+    no_level = [f["message"] for f in it["findings"] if "has no level" in f["message"]]
+    assert all("\\ppppp:" in m for m in no_level), no_level
 
 
 def test_the_print_reads_as_the_score(danse, tmp_path):

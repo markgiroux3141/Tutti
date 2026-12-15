@@ -59,6 +59,7 @@ CONSTANTS = (
     "ARTIFICIAL_MAX_OFFSET HARMONIC_FORCE HARMONIC_SPEED HARMONIC_BETA PONT_X_M PONT_FORCE "
     "TASTO_X_M FLAUT_FORCE FLAUT_SPEED FINGER_FULL_R FINGER_CLAMP_FROM DYNAMICS_POINTS "
     "FORCE_COMPENSATION BETA_RANGE BETA_PER_SPEED BOW_MIN_X_M CHORD_KEEP CHORD_STRETCH BOW_NOISE "
+    "DYNAMICS_SOFT DYNAMICS_LOUD DYNAMICS_LOUD_REF SOFT_LEAN_EASE_S "
     "STICK_NOISE HAIR_NOISE VIBRATO_HZ VIBRATO_CENTS VIBRATO_START VIBRATO_ONSET_S VIBRATO_ARRIVE "
     "VIBRATO_GROW_S VIBRATO_HOLD_S VIBRATO_END VIBRATO_END_S VIBRATO_PERIOD_SD VIBRATO_SWING_SD "
     "VIBRATO_SWING_RHO WANDER_SPEED WANDER_FORCE WANDER_X_M INTONATION_CENTS ROSIN_NOISE "
@@ -86,7 +87,7 @@ _FUNCTIONS = {k: v for k, v in vars(player).items() if inspect.isfunction(v)}
 # The Python the Rust player ports: ``player.py`` and the instruments' wrapper functions
 # (``ported_sources``). When it changes the instruments play in Python, with a warning, until the
 # Rust is brought level, tests/strings/test_strings_rust_player.py passes and this is updated.
-PORTED_SHA256 = "3d08daa72a43b5265f5828cb7127ed9a9aabc80101ef397e1b8ca9830b45a0df"
+PORTED_SHA256 = "a4a91675acd913c15006d260cb17570eb23c4b59a06c52b9e512d91901d0c678"
 _WRAPPERS = {
     "violin": ("perform",),
     "viola": ("perform_plan", "playing", "_force_by_dynamic", "_bow_length", "_stop_force"),
@@ -381,6 +382,9 @@ def request(events, seconds: float, **kw) -> dict:
     if kw.get("gestures"):
         r["gestures"] = [[float(t), float(x)] for t, x in kw.pop("gestures")]
     kw.pop("gestures", None)
+    if kw.get("starts"):
+        r["starts"] = [[float(t), float(x)] for t, x in kw.pop("starts")]
+    kw.pop("starts", None)
     if kw.get("landings"):
         r["landings"] = [[float(t), float(x)] for t, x in kw.pop("landings")]
     kw.pop("landings", None)

@@ -132,6 +132,14 @@ pub struct Constants {
     pub finger_full_r: f64,
     pub finger_clamp_from: f64,
     pub dynamics_points: Vec<[f64; 4]>,
+    /// the steps under the map's first point: (velocity, speed x, force x, place x) of its
+    /// bowing, from the softest up (`DYNAMICS_SOFT`)
+    pub dynamics_soft: Option<Vec<[f64; 4]>>,
+    /// the steps over the map's last point, factors of the bowing at `dynamics_loud_ref`
+    pub dynamics_loud: Option<Vec<[f64; 4]>>,
+    pub dynamics_loud_ref: f64,
+    /// the ease of a soft step's lean at a start from rest (`SOFT_LEAN_EASE_S`)
+    pub soft_lean_ease_s: f64,
     pub force_compensation: f64,
     pub beta_range: (f64, f64),
     pub beta_per_speed: f64,

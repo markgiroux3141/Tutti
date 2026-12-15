@@ -295,6 +295,7 @@ def python_take(score: Path, part: str, instrument: str, a) -> dict:
     kw = {
         "strokes": strokes,
         "gestures": rplan.gestures_of(planned, offset_s=LEAD_S),
+        "starts": rplan.starts_of(planned, offset_s=LEAD_S),
         "landings": rplan.landings_of(planned, offset_s=LEAD_S),
         "bow_dirs": bow_dirs,
         "articulations": arts,

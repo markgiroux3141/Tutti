@@ -418,6 +418,14 @@ pub const TERMS: &[Term] = &[
         None,
     ),
     t(
+        "start_x",
+        "strings",
+        Extended,
+        Number("factor"),
+        "how much weight the bow has when it sets off from rest: the start's force over the note's, eased to the note's once the bow is at speed (a rehearsed passage writes it); with it attack_x is taken as given",
+        None,
+    ),
+    t(
         "landing_x",
         "strings",
         Extended,

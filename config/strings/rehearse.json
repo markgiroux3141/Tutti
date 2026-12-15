@@ -1,0 +1,50 @@
+{
+  "about": "A passage's rehearsal (crates/tutti-session/src/rehearse.rs; docs/strings/BOWING_RANGE_PLAN.md \"The rehearsal\"): each start from rest is tried with each gesture below in a whole take of its piece, the string's slips are read, and the note keeps the gesture whose start was cleanest, written as its start_x and attack_x. The player's own start is always one of the tries.",
+  "source": "design: the study's candidates and score (scripts/strings/bow_listen.py REHEARSE and start_score, 2026-12-14; reports/strings/bowing/starts/rehearsed_<instrument>.json). The weighted start's force max(F, keep F + c a T / (2 x f0^2)) is c a Z0 / (f0 beta) with the bow x from the bridge: the force a clean start needs grows with the bow's acceleration over beta (Guettler 2002, 'On the creation of the Helmholtz motion in bowed strings', Acta Acustica 88; Lampis et al. 2024 measured the band on a cello's G)",
+  "keep": 0.7,
+  "min_gain_ms": 10.0,
+  "min_gain_source": "design: a start is a draw, so a gesture replaces the player's own only where its try was this much better",
+  "score": {
+    "about": "a start's score, ms, lower the better: the slipping before one slip a period holds for 8 periods (never: the note's length), plus what the start's pitch, the level's overshoot and the held note's irregular periods cost past what is free",
+    "cents_free": 10.0,
+    "ms_per_cent": 2.0,
+    "over_free_db": 3.0,
+    "ms_per_db": 20.0,
+    "rough_free_pct": 1.0,
+    "ms_per_rough_pct": 40.0,
+    "source": "design: bow_listen.start_score's weights; its share between the harmonics (a spectrum) is here the share of the held note's periods that are not one slip a period (read from the string, no spectrum)"
+  },
+  "candidates": {
+    "violin": [
+      {"c": 6.0, "accel_x": 1.0},
+      {"c": 10.0, "accel_x": 1.0},
+      {"c": 6.0, "accel_x": 2.0},
+      {"c": 10.0, "accel_x": 2.0}
+    ],
+    "viola": [
+      {"c": 6.0, "accel_x": 1.0},
+      {"c": 10.0, "accel_x": 1.0},
+      {"c": 6.0, "accel_x": 2.0},
+      {"c": 10.0, "accel_x": 2.0}
+    ],
+    "cello": [
+      {"c": 6.0, "accel_x": 1.0},
+      {"c": 10.0, "accel_x": 1.0},
+      {"c": 6.0, "accel_x": 2.0},
+      {"c": 10.0, "accel_x": 2.0}
+    ],
+    "bass": [
+      {"force_x": 0.5, "accel_x": 2.0},
+      {"c": 3.5, "accel_x": 0.5},
+      {"c": 3.5, "accel_x": 1.0},
+      {"c": 5.0, "accel_x": 1.0},
+      {"c": 3.5, "accel_x": 2.0}
+    ]
+  },
+  "candidates_source": {
+    "violin": "provisional: the cello's (the study rehearsed the cello and the bass only)",
+    "viola": "provisional: the cello's (the study rehearsed the cello and the bass only)",
+    "cello": "design: bow_listen.REHEARSE (the weighted start at two forces and two accelerations)",
+    "bass": "design: bow_listen.REHEARSE (light and fast as its START_STRING, and the weighted start; accelerations x its 4 m/s^2)"
+  }
+}

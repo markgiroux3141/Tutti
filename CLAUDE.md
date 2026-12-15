@@ -649,6 +649,45 @@ imported; the instruments are maintained only here. The room engine came over on
     `tutti_strings::take::play_toward`). The sound toward the top is bit for bit the same
     either way, so a piece keeps one cache key: composed without its channels, it is played
     once more for them when a room asks. The Python route's `directions=False` is unchanged.
+- **The bowed strings' bowing** (a study 2026-12-14, then adopted by ear and built 2026-12-14/15,
+  Python and Rust; docs/strings/BOWING_RANGE_PLAN.md "Adopted"; scripts `scripts/strings/bow_*.py`,
+  data and listening files in reports/strings/bowing/; on main since 2026-12-15, the branch
+  `strings-bowing`):
+  - **The soft steps are in every instrument's map** (the user: "the soft variants are good, we
+    should slot all of them in, even if the lowest are just used for interesting effects"; the
+    softest notes' pitch drift of 15-30 c "is fine ... if it becomes a problem we can revisit"):
+    `player.DYNAMICS_SOFT` (each instrument's `PROFILE`), steps as factors on pp's bowing (a
+    slower, lighter bow toward and over the fingerboard's end): ppp at velocity 0.12 and a
+    softest step, pppp, at 0.05 (the style's levels), 11-15 dB under pp. A start from rest under
+    pp leans (`SOFT_LEAN_EASE_S`). Inside pp to ff every take is bit for bit what it was.
+  - **fff on the viola and the cello** (`DYNAMICS_LOUD`, + 3.5 and + 1.9 dB over ff; "fff+ is too
+    much": not built); the violin's and the bass's fff are the map carried on, as before. More
+    force only adds roughness.
+  - A tilted bow (`Controls.bow_contact`) is no lever in the model; the bow's inertia on the
+    cello (`engine.Hand`) nothing systematic.
+  - **A start's weight, `start_x`** (a note's field beside `attack_x`; `perform(starts=)`,
+    `Request.starts`, the vocabulary, the manifests, the lowering): the start-from-rest force
+    over the note's. It replaces the string's own start and the soft lean, and frees the note's
+    `attack_x` from `ATTACK_X_RANGE`. The lean per string adds to it on the lower strings.
+  - **The rehearsal is a pass the composer asks for, never always on** (the user: "I do like
+    rehearsal", but "a thing we turn on conditionally in the composer app when we need to clean
+    up a passage"): `tutti rehearse`, the window's "rehearse starts"
+    (`crates/tutti-session/src/rehearse.rs`, `config/strings/rehearse.json`). Each start from
+    rest is tried with the player's own and 4-5 gestures in whole takes of its piece, the
+    string's slips are read, and the cleanest is written on the note as `start_x` and
+    `attack_x` (one undo step), so it is paid once. Test phrases
+    (`data/scores/sketches/{cello,bass}_starts.ly`): the bass's starts 190 -> 102 ms of
+    slipping (median; worst 2362 -> 244), the cello's worst 174 -> 90 with the median unmoved
+    (a start depends on the note before: the take with every kept gesture is played once more
+    and measured). Unheard in the window. **The cheaper way is a plan, nothing built:
+    docs/strings/START_FORK_PLAN.md** (the engine's state copied at each start, each gesture
+    tried there; steps F0-F4, F0 cheap checks with no engine change). Its weak point: a
+    thermal bow's kernel is the table's row at the whole take's median bow speed, which a
+    pinned start moves (the cello: one pinned note in nine changed the row;
+    `scripts/strings/bow_pin_reach.py`). Whether to build it is the user's call.
+  - Each batch re-imports its script: never edit a `bow_*.py` a running batch uses. The
+    study's scripts still rewrite the controls after `perform` (they reproduce its stored
+    results); `bow_range_listen.py map` plays the adopted map.
 - **The room** (2026-12-14; on main since the same day, merged from the branches `room` and
   `room-speed`, not pushed; the worktree `Tutti-room` removed, its listening files and the
   speed study's data copied to the main folder; docs/rooms/ROOM_PLAN.md):
@@ -831,6 +870,10 @@ uv run python scripts/woodwind/clarinet_mozart_k622.py --help   # scripts: scrip
   removes the digitizers).
 - Never run `ruff --fix` / `ruff format` on a `$VAR` file list set after a step that can fail.
   Empty means the whole repo.
+- **The strings' agreement tests and both freezes need `OPENBLAS_NUM_THREADS=1`**
+  (`tests/strings/test_strings_rust_spec.py`, `test_strings_rust_player.py`; `spec --freeze`,
+  `player_spec --freeze`): the cello's and the bass's tensions and the struck bow's modes come out
+  of solves whose last bits move with the thread count. Without the pin 29 cases fail as "stale".
 - Pin BLAS to one thread (`OPENBLAS_NUM_THREADS=1`) when another job saturates the cores. Not for
   `tests/woodwind/test_shell_rust.py`: its tolerance is round-off (1e-9) and two cases miss it by 10 %
   on one thread (the Python reference's sums change).

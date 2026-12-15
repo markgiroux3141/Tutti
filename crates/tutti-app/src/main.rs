@@ -15,6 +15,8 @@
 //! | `GET /api/scores`, `POST /api/open {path}`, `POST /api/new {..}` | the score files |
 //! | `POST /api/render {part, notes: [i, j] or null}` | start a render in the background |
 //! | `GET /api/estimate?part=ID&first=I&last=J` | what a render of those notes would compute |
+//! | `POST /api/rehearse {part, notes: [i, j] or null}` | rehearse those notes' starts from rest in the background (`tutti_session::rehearse`): the gestures kept are written as one edit, the passage rendered |
+//! | `GET /api/rehearse/estimate?part=ID&first=I&last=J` | what a rehearsal of those notes would compute |
 //! | `GET /api/job`, `POST /api/cancel` | its progress |
 //! | `GET /api/take/ID.wav` | a finished take, 48 kHz at -20 LUFS |
 //!
@@ -32,12 +34,16 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::Instant;
 use tutti_session::render::{self, Progress, Take, TakeCache};
 use tutti_session::session::{merge_knobs, new_score};
-use tutti_session::{Library, Session, dsp};
+use tutti_session::{Library, Session, dsp, rehearse};
 
-/// The render in the background (one at a time).
+/// The render or the rehearsal in the background (one at a time).
 #[derive(Default)]
 struct Job {
     id: u64,
+    /// "render" | "rehearse"
+    kind: String,
+    /// a rehearsal's report (`rehearse::Report`)
+    report: Option<Value>,
     /// "idle" | "running" | "done" | "error" | "cancelled"
     state: String,
     progress: Progress,
@@ -53,7 +59,7 @@ struct Job {
 
 struct App {
     lib: Arc<Library>,
-    session: Mutex<Session>,
+    session: Arc<Mutex<Session>>,
     cache: Arc<TakeCache>,
     job: Arc<Mutex<Job>>,
     cancel: Arc<AtomicBool>,
@@ -111,6 +117,8 @@ impl App {
         let left = (j.progress.music_s - j.progress.done_s) * rate - piece;
         json!({
             "id": j.id,
+            "kind": if j.kind.is_empty() { "render" } else { &j.kind },
+            "report": j.report,
             "state": if j.state.is_empty() { "idle" } else { &j.state },
             "progress": j.progress,
             "elapsed_s": elapsed,
@@ -200,6 +208,8 @@ impl App {
         )?;
         let music_s: f64 = todo.iter().filter(|p| !p.cached).map(|p| p.take_s).sum();
         j.id += 1;
+        j.kind = "render".into();
+        j.report = None;
         j.state = "running".into();
         j.progress = Progress {
             pieces: todo.iter().filter(|p| !p.cached).count(),
@@ -256,6 +266,169 @@ impl App {
             }
         });
         Ok(json!({ "id": id, "music_s": music_s }))
+    }
+
+    /// What a rehearsal of the notes `window` would compute at most.
+    fn rehearse_estimate(
+        &self,
+        part: &str,
+        window: Option<(usize, usize)>,
+    ) -> Result<Value, String> {
+        let s = lock(&self.session);
+        let p = s.plan(part)?;
+        let set = self.lib.rehearsal(&p.instrument.family)?;
+        let (pieces, takes, music_s) = rehearse::estimate(
+            &p.planned,
+            &p.instrument,
+            &set,
+            window,
+            &p.opts,
+            &self.cache,
+        )?;
+        Ok(json!({
+            "pieces": pieces,
+            "takes": takes,
+            "music_s": music_s,
+            "gestures": set.gestures(&p.instrument.name)?.len(),
+            "jobs": render::jobs(),
+            "cost_per_s": *lock(&self.rate),
+        }))
+    }
+
+    /// Rehearse the notes `window` (None: the part) in the background: the tries, the
+    /// gestures kept written into the score as one edit (unless it changed meanwhile), the
+    /// passage played as chosen and rendered for the ear.
+    fn rehearse(&self, part: &str, window: Option<(usize, usize)>) -> Result<Value, String> {
+        let mut j = lock(&self.job);
+        if j.state == "running" {
+            return Err("a render is running: wait for it or cancel it".into());
+        }
+        let (planned, revision) = {
+            let s = lock(&self.session);
+            (s.plan(part)?, s.revision())
+        };
+        let set = self.lib.rehearsal(&planned.instrument.family)?;
+        let (_, takes, music_s) = rehearse::estimate(
+            &planned.planned,
+            &planned.instrument,
+            &set,
+            window,
+            &planned.opts,
+            &self.cache,
+        )?;
+        j.id += 1;
+        j.kind = "rehearse".into();
+        j.report = None;
+        j.state = "running".into();
+        j.progress = Progress {
+            pieces: takes,
+            music_s,
+            ..Progress::default()
+        };
+        j.started = Some(Instant::now());
+        j.piece_started = None;
+        j.error = None;
+        j.revision = revision;
+        j.part = part.to_string();
+        j.window = window;
+        let id = j.id;
+        drop(j);
+        self.cancel.store(false, Ordering::Relaxed);
+        let (job, cancel, cache, session) = (
+            self.job.clone(),
+            self.cancel.clone(),
+            self.cache.clone(),
+            self.session.clone(),
+        );
+        let part = part.to_string();
+        std::thread::spawn(move || {
+            let progress = |p: &Progress| {
+                let mut j = lock(&job);
+                j.progress = p.clone();
+                j.piece_started = (p.current_s > 0.0).then(Instant::now);
+            };
+            let jobs = render::jobs();
+            let run = || -> Result<(rehearse::Report, Take, u64, (usize, usize)), String> {
+                let (mut report, pins) = rehearse::rehearse(
+                    &planned.planned,
+                    &planned.instrument,
+                    &set,
+                    window,
+                    &planned.opts,
+                    &cache,
+                    &progress,
+                    &cancel,
+                    jobs,
+                )?;
+                if report.notes.is_empty() {
+                    return Err(format!(
+                        "nothing to rehearse there: no note starts from rest with a start \
+                         of its own to weigh{}",
+                        match report.pinned {
+                            0 => String::new(),
+                            k => format!(" ({k} left alone: attack_x or start_x pinned)"),
+                        }
+                    ));
+                }
+                let (now, revision) = {
+                    let mut s = lock(&session);
+                    if s.revision() != revision {
+                        return Err(
+                            "the score changed while the passage was rehearsed: nothing \
+                             was written"
+                                .into(),
+                        );
+                    }
+                    if !pins.is_empty() {
+                        s.pin(&part, &pins)?;
+                    }
+                    (s.plan(&part)?, s.revision())
+                };
+                let passage = rehearse::verify(
+                    &mut report,
+                    &now.planned,
+                    &now.instrument,
+                    &set,
+                    &now.opts,
+                    &cache,
+                    &progress,
+                    &cancel,
+                    jobs,
+                )?
+                .ok_or("the rehearsed notes are in no piece")?;
+                // the passage as its pieces were rehearsed (a range cut inside a piece is
+                // another performance)
+                let t = render::render(
+                    &now.planned,
+                    &now.instrument,
+                    Some(passage),
+                    &now.opts,
+                    &cache,
+                    &progress,
+                    &cancel,
+                    false,
+                )?;
+                Ok((report, t, revision, passage))
+            };
+            let out = run();
+            let mut j = lock(&job);
+            j.piece_started = None;
+            match out {
+                Ok((report, t, revision, passage)) => {
+                    j.report = serde_json::to_value(&report).ok();
+                    j.take = Some(Arc::new(t));
+                    j.revision = revision;
+                    j.window = Some(passage);
+                    j.state = "done".into();
+                }
+                Err(e) if e == "cancelled" => j.state = "cancelled".into(),
+                Err(e) => {
+                    j.error = Some(e);
+                    j.state = "error".into();
+                }
+            }
+        });
+        Ok(json!({ "id": id, "music_s": music_s, "takes": takes }))
     }
 
     fn handle(&self, r: &Request) -> Result<Response, String> {
@@ -382,6 +555,24 @@ impl App {
                 };
                 Ok(Response::json(&self.render(&p, window)?))
             }
+            ("GET", "/api/rehearse/estimate") => {
+                let part = r.query.get("part").ok_or("an estimate names its part")?;
+                let n = |k: &str| r.query.get(k).and_then(|v| v.parse::<usize>().ok());
+                let window = n("first").zip(n("last"));
+                Ok(Response::json(&self.rehearse_estimate(part, window)?))
+            }
+            ("POST", "/api/rehearse") => {
+                let v = body()?;
+                let p = part(&v).ok_or("a rehearsal names its part")?;
+                let window = match &v["notes"] {
+                    Value::Array(a) if a.len() == 2 => Some((
+                        a[0].as_u64().ok_or("notes: [first, last]")? as usize,
+                        a[1].as_u64().ok_or("notes: [first, last]")? as usize,
+                    )),
+                    _ => None,
+                };
+                Ok(Response::json(&self.rehearse(&p, window)?))
+            }
             ("POST", "/api/cancel") => {
                 self.cancel.store(true, Ordering::Relaxed);
                 Ok(Response::json(&self.job_json()))
@@ -491,7 +682,7 @@ fn main() -> Result<(), String> {
             root.join("cache").join("composer").join("takes"),
         ))),
         lib,
-        session: Mutex::new(session),
+        session: Arc::new(Mutex::new(session)),
         job: Arc::default(),
         cancel: Arc::default(),
         rate: Arc::new(Mutex::new(render::COST_PER_S)),

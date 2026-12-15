@@ -51,7 +51,7 @@ const PALETTE = [
 ];
 const GROUPS = [
   ['Dynamics', ['dyn', 'hairpin', 'level', 'swell_vel', 'swell_min_s'], true],
-  ['Bow', ['stroke', 'attack_x', 'contact', 'contact_beta', 'bow_place_shape', 'bow_press_shape', 'bow', 'bow_at', 'spicc_height_m', 'trem', 'trem_per_beat', 'trem_hz', 'trem_rate_shape', 'chord', 'roll_s', 'mute'], true],
+  ['Bow', ['stroke', 'attack_x', 'start_x', 'contact', 'contact_beta', 'bow_place_shape', 'bow_press_shape', 'bow', 'bow_at', 'spicc_height_m', 'trem', 'trem_per_beat', 'trem_hz', 'trem_rate_shape', 'chord', 'roll_s', 'mute'], true],
   ['Left hand', ['string', 'finger', 'position', 'slide', 'slide_s', 'landing_x', 'vib', 'vib_shape', 'vib_rate_shape', 'vib_hz', 'vib_cents', 'vib_rise_s', 'harmonic'], true],
   ['Ornaments', ['trill_aux', 'trill_per_beat', 'trill_start', 'trill_ending', 'ftrem', 'ftrem_per_beat', 'hgliss'], false],
   ['Timing', ['on_ms', 'len', 'on_s', 'end_s', 'grace_s', 'tempo_bpm', 'rall', 'rubato', 'phrase', 'section', 'first_bar', 'tempo'], false],
@@ -1181,11 +1181,11 @@ function drawRender() {
     const p = j.progress;
     const whole = p.music_s * S.cost;
     const done = whole > 0 ? Math.max(0, Math.min(1, 1 - j.eta_s / whole)) : 0;
-    $('render-label').textContent = 'Rendering';
+    $('render-label').textContent = j.kind === 'rehearse' ? 'Rehearsing' : 'Rendering';
     $('render-cost').textContent = j.eta_s > 0.5 ? `${fmtS(j.eta_s)} left` : '…';
     $('render-bar').style.width = `${Math.round(100 * done)}%`;
     ts.className = 'takestate';
-    ts.textContent = `piece ${Math.min(p.done + 1, p.pieces)} of ${p.pieces}`;
+    ts.textContent = `${j.kind === 'rehearse' ? 'take' : 'piece'} ${Math.min(p.done + 1, p.pieces)} of ${p.pieces}`;
     return;
   }
   $('render-bar').style.width = '0';
@@ -1222,17 +1222,78 @@ async function poll() {
       S.job = await api('GET', '/api/job');
       drawRender(); drawRuler();
       if (S.job.state !== 'running') break;
-      status(`Rendering: ${S.job.progress.done_s.toFixed(1)} of ${S.job.progress.music_s.toFixed(1)} s of music done, ${fmtS(S.job.elapsed_s)} so far`);
+      status(`${S.job.kind === 'rehearse' ? 'Rehearsing' : 'Rendering'}: ${S.job.progress.done_s.toFixed(1)} of ${S.job.progress.music_s.toFixed(1)} s of music done, ${fmtS(S.job.elapsed_s)} so far`);
       await new Promise((r) => setTimeout(r, 300));
     }
   } catch (e) { toast(e.message); } finally { S.polling = false; }
   const j = S.job;
   if (!j) return;
+  if (j.state === 'done' && j.kind === 'rehearse') {
+    // the score has the kept gestures now: the view first, then the passage as rehearsed
+    await refresh().catch((e) => toast(e.message));
+    await loadTake(j, S.playAfter);
+    rehearsed(j.report);
+    return;
+  }
   if (j.state === 'done') {
     await loadTake(j, S.playAfter);
     status(j.take.computed ? `Rendered ${j.take.computed} piece${j.take.computed === 1 ? '' : 's'} in ${fmtS(j.take.cost_s)}.` : 'Joined from the kept pieces: nothing to compute.');
-  } else if (j.state === 'error') { toast(`The render failed: ${j.error}`); status('The render failed.'); } else if (j.state === 'cancelled') status('Render cancelled; the pieces already done are kept.');
+  } else if (j.state === 'error') { const what = j.kind === 'rehearse' ? 'rehearsal' : 'render'; toast(`The ${what} failed: ${j.error}`); status(`The ${what} failed.`); } else if (j.state === 'cancelled') status(j.kind === 'rehearse' ? 'Rehearsal cancelled.' : 'Render cancelled; the pieces already done are kept.');
   refresh().catch((e) => toast(e.message));
+}
+
+// ---------- the rehearsal: a passage's starts tried a few ways, the cleanest kept ----------
+function rehearseWindow() {
+  const w = rangeWindow();
+  if (w) return w;
+  const sel = [...S.sel].sort((a, b) => a - b);
+  return sel.length ? [sel[0], sel[sel.length - 1] + 1] : null;
+}
+async function rehearse() {
+  if (S.job && S.job.state === 'running') return;
+  if (!notes().length) return;
+  const w = rehearseWindow();
+  const part = S.view.part.part;
+  let e;
+  try {
+    e = await api('GET', `/api/rehearse/estimate?part=${encodeURIComponent(part)}${w ? `&first=${w[0]}&last=${w[1]}` : ''}`);
+  } catch (err) { toast(err.message); return; }
+  const what = w ? (S.range ? 'the range' : 'the selected notes') : 'the whole part';
+  const p = el('p', '', `Each note of ${what} that starts from rest is tried with ${e.gestures} bow gestures beside the player's own (more or less weight on the string as the bow sets off, a quicker or slower bow), each in a take of its passage. The string's slips are read in every take, and a note keeps the gesture whose start was cleanest, written on it as start_x and attack_x: one undo step.`);
+  const side = Math.max(1, Math.min(e.jobs, e.takes));
+  const c = el('p', 'muted', `${e.pieces} piece${e.pieces === 1 ? '' : 's'}, up to ${e.takes} takes (${side} side by side): ${e.music_s.toFixed(0)} s of sound to compute. It is paid once: the kept gestures are part of the score, and every later render plays them in one take.`);
+  dialog('Rehearse the starts', [p, c], [['Cancel'], ['Rehearse', async () => {
+    stop();
+    try {
+      await api('POST', '/api/rehearse', { part, notes: w });
+      S.playAfter = $('autoplay').checked;
+      poll();
+    } catch (err) { toast(err.message); return false; }
+    return true;
+  }, true]]);
+}
+function rehearsed(r) {
+  if (!r) return;
+  const med = (xs) => { const s = [...xs].sort((a, b) => a - b); const k = s.length >> 1; return s.length ? (s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2) : 0; };
+  const kept = r.notes.filter((n) => n.chosen);
+  const before = med(r.notes.map((n) => n.before.score)), after = med(r.notes.map((n) => (n.after || n.before).score));
+  const line = `Rehearsed ${r.notes.length} start${r.notes.length === 1 ? '' : 's'} in ${fmtS(r.cost_s)}: ${kept.length} keep${kept.length === 1 ? 's' : ''} a gesture. The slipping before the note speaks (median): ${before.toFixed(0)} ms before, ${after.toFixed(0)} ms now.${kept.length ? ' Undo takes the gestures back.' : ''}`;
+  status(line);
+  const show = (s) => (s ? `${s.kind}${s.pre_ms === null ? '' : ` ${s.pre_ms.toFixed(0)} ms`}` : '-');
+  const t = el('table', 'rtable');
+  const head = el('tr');
+  for (const h of ['note', 'before', 'now', 'gesture kept']) head.append(el('th', '', h));
+  t.append(head);
+  for (const n of r.notes) {
+    const row = el('tr');
+    const now = el('td', n.after && n.after.score < n.before.score ? 'better' : n.after && n.after.score > n.before.score ? 'worse' : '', show(n.after));
+    row.append(el('td', 'mono', n.address), el('td', '', show(n.before)), now, el('td', '', n.chosen ? `start_x ${n.start_x}, attack_x ${n.attack_x}` : 'the player\'s own'));
+    t.append(row);
+  }
+  const notes_ = [];
+  if (r.pinned) notes_.push(`${r.pinned} left alone: their attack_x or start_x is pinned (give the field back on the note to rehearse it again).`);
+  notes_.push('A start is a draw: the take with every kept gesture is played once more and measured (the "now" column), so a note can come out worse than its try promised. Undo, or give that note\'s start_x and attack_x back.');
+  dialog('The rehearsal', [el('p', '', line), t, ...notes_.map((x) => el('p', 'muted', x))], [['Close', null, true]]);
 }
 
 // ---------- sound ----------
@@ -1680,6 +1741,7 @@ function wire() {
   $('b-unslur').onclick = () => slur(false);
   $('b-range').onclick = rangeFromSelection;
   $('b-norange').onclick = () => setRange(null);
+  $('b-rehearse').onclick = rehearse;
   $('b-undo').onclick = () => call('/api/undo', {});
   $('b-redo').onclick = () => call('/api/redo', {});
   $('b-save').onclick = save;

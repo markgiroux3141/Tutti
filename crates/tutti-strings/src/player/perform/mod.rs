@@ -112,6 +112,10 @@ pub struct Request {
     /// (onset, attack_x): a note's factor on its start's acceleration (`perform(gestures=)`)
     #[serde(default)]
     pub gestures: Vec<(f64, f64)>,
+    /// (onset, start_x): a note's own weight at a start from rest, the start's force over
+    /// the note's (`perform(starts=)`)
+    #[serde(default)]
+    pub starts: Vec<(f64, f64)>,
     /// (onset, landing_x): a bowed note's factor on its fingers' landing time
     /// (`perform(landings=)`)
     #[serde(default)]
@@ -229,6 +233,7 @@ pub(crate) struct Performer<'a> {
     pub(crate) planned: HashMap<(u64, i32), Place>,
     pub(crate) dir_at: HashMap<u64, f64>,
     pub(crate) attack_x_at: HashMap<u64, f64>,
+    pub(crate) start_x_at: HashMap<u64, f64>,
     pub(crate) landing_x_at: HashMap<u64, f64>,
     /// the factor on the landings of the note being placed (`state["landing_x"]`)
     pub(crate) landing_x: f64,
@@ -303,13 +308,16 @@ pub(crate) struct Performer<'a> {
     pub(crate) has_dynamic: bool,
 }
 
-/// Refuses a take with no samples, or a note's attack_x or landing_x not above 0.
+/// Refuses a take with no samples, or a note's attack_x, start_x or landing_x not above 0.
 fn refuse(_p: &PlayerProfile, r: &Request) -> Result<(), String> {
     if r.events.is_empty() && r.seconds <= 0.0 {
         return Err("perform: no samples".into());
     }
     if r.gestures.iter().any(|&(_, x)| x.is_nan() || x <= 0.0) {
         return Err("an attack_x must be above 0".into());
+    }
+    if r.starts.iter().any(|&(_, x)| x.is_nan() || x <= 0.0) {
+        return Err("a start_x must be above 0".into());
     }
     if r.landings.iter().any(|&(_, x)| x.is_nan() || x <= 0.0) {
         return Err("a landing_x must be above 0".into());
@@ -434,6 +442,11 @@ impl<'a> Performer<'a> {
                 .collect(),
             attack_x_at: r
                 .gestures
+                .iter()
+                .map(|&(t, x)| (fkey(py_round(t, 6)), x))
+                .collect(),
+            start_x_at: r
+                .starts
                 .iter()
                 .map(|&(t, x)| (fkey(py_round(t, 6)), x))
                 .collect(),

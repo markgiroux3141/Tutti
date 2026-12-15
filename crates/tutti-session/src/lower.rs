@@ -62,6 +62,7 @@ pub const LOWERED: &[&str] = &[
     "tempo_bpm",
     // the gestures
     "attack_x",
+    "start_x",
     "landing_x",
     // the bow and the plucks
     "bow",
@@ -388,6 +389,7 @@ pub fn lower(p: &PlannedPart, window: Option<(usize, usize)>, o: &Opts) -> Resul
     let mut events = vec![];
     let mut strokes: Vec<(f64, f64)> = vec![];
     let mut gestures = vec![];
+    let mut starts = vec![];
     let mut landings = vec![];
     let mut bow_dirs = vec![];
     let mut notes = vec![];
@@ -484,6 +486,9 @@ pub fn lower(p: &PlannedPart, window: Option<(usize, usize)>, o: &Opts) -> Resul
         }
         if let Some(x) = number(n, "attack_x") {
             gestures.push(json!([t0, x]));
+        }
+        if let Some(x) = number(n, "start_x") {
+            starts.push(json!([t0, x]));
         }
         if let Some(x) = number(n, "landing_x") {
             landings.push(json!([t0, x]));
@@ -669,6 +674,7 @@ pub fn lower(p: &PlannedPart, window: Option<(usize, usize)>, o: &Opts) -> Resul
     });
     for (key, list) in [
         ("gestures", gestures),
+        ("starts", starts),
         ("landings", landings),
         ("bow_dirs", bow_dirs),
         ("articulations", arts),

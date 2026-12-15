@@ -106,6 +106,17 @@ def gestures_of(planned: dict, offset_s: float = 0.0) -> list[tuple[float, float
     ]
 
 
+def starts_of(planned: dict, offset_s: float = 0.0) -> list[tuple[float, float]]:
+    """A planned part's ``start_x`` (a rehearsed passage's, or pinned) as the player's
+    ``starts``: (onset, factor) per note that has one, timed as ``gestures_of``."""
+    notes, times = planned["part"]["notes"], planned["times_s"]
+    return [
+        (t0 + offset_s, float(n["fields"]["start_x"]["value"]))
+        for n, (t0, _t1) in zip(notes, times, strict=True)
+        if "start_x" in n["fields"]
+    ]
+
+
 def landings_of(planned: dict, offset_s: float = 0.0) -> list[tuple[float, float]]:
     """A planned part's ``landing_x`` (planned or pinned) as the player's ``landings``: (onset,
     factor) per note that has one, timed as ``gestures_of``."""

@@ -238,6 +238,13 @@ impl Library {
         Ok(s)
     }
 
+    /// A family's rehearsal settings (`config/<family>/rehearse.json`: the gestures a start
+    /// from rest is tried with and how a start is scored).
+    pub fn rehearsal(&self, family: &str) -> Result<crate::rehearse::Settings, String> {
+        let path = self.root.join("config").join(family).join("rehearse.json");
+        serde_json::from_str(&read(&path)?).map_err(|e| format!("{}: {e}", path.display()))
+    }
+
     /// The planners' styles for a family (the strings': the violin's files, then the cellists'
     /// vibrato rules).
     pub fn planners(&self, family: &str) -> Result<Arc<Planners>, String> {

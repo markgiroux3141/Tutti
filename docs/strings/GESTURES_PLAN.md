@@ -101,6 +101,18 @@ The fields (G1):
   Its cost: `tutti_engines`' source hash moved, so the fit scripts' caches (`cello_tone.py`,
   `bass_tone.py`, `viola_tone.py`, `violin_radiation_fit.py`) re-fit the next time those scripts
   run; renders don't read them.
+- **A start's weight, `start_x` (2026-12-14/15; BOWING_RANGE_PLAN.md "Adopted"):** a second
+  gesture on a start from rest, beside `attack_x`: the start's force over the note's, eased to
+  the note's over `START_EASE_S` once the bow is at speed (`player.perform(starts=[(onset,
+  start_x)])`, Python and Rust bit for bit; `Request.starts`; `tutti.score.plan.starts_of`;
+  the vocabulary's term, built in every bowed string's manifest; the lowering's `starts`). It
+  takes the place of the string's own start (`START_STRING`) and of the lean under pp, and with
+  it the note's `attack_x` is taken as given, outside `ATTACK_X_RANGE` (a weighted start is
+  what lets a slow or a fast bow speak there). No planner writes it and it has no drift: a
+  rehearsed passage does (`tutti-session`'s `rehearse`: each start from rest tried a few ways,
+  the cleanest by the string's slips kept as the note's `start_x` and `attack_x`), or the user
+  on the note's card. The instrument's lean per string adds to a heavier start on the lower
+  strings (the cello's C: 2 becomes 2.75).
 - **G3: rendered 2026-12-11, awaiting the ear** (`scripts/strings/gestures_listen.py`,
   reports/strings/gestures/listen/README.md): one phrase per instrument at degree 0, 0.5 and 1
   (two seeds each), and every start at x 0.5 and x 2. The screen:
