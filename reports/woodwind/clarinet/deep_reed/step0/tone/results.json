@@ -1,0 +1,50 @@
+{
+ "clarinet_vel0.25": {
+  "vel": 0.25,
+  "mouth_pa": 3300,
+  "mf": {
+   "harmonics_rms_db": 9.38,
+   "bands_rms_db": 5.54,
+   "bands_mean_diff_db": [
+    -0.0,
+    3.8,
+    1.2,
+    -6.0
+   ]
+  },
+  "ff": {
+   "harmonics_rms_db": 9.21,
+   "bands_rms_db": 6.97,
+   "bands_mean_diff_db": [
+    0.1,
+    -1.1,
+    -5.0,
+    -10.7
+   ]
+  }
+ },
+ "clarinet_vel0.85": {
+  "vel": 0.85,
+  "mouth_pa": 4600,
+  "mf": {
+   "harmonics_rms_db": 11.3,
+   "bands_rms_db": 7.65,
+   "bands_mean_diff_db": [
+    -0.2,
+    6.6,
+    6.9,
+    -5.6
+   ]
+  },
+  "ff": {
+   "harmonics_rms_db": 9.53,
+   "bands_rms_db": 6.9,
+   "bands_mean_diff_db": [
+    -0.1,
+    1.7,
+    0.7,
+    -10.3
+   ]
+  }
+ }
+}

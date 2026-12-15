@@ -1,0 +1,1459 @@
+{
+ "changes": {
+  "I_b57-64": {
+   "notes": 38,
+   "dots": 2,
+   "lengths_moved": 6,
+   "longer_ms_median": 31.0,
+   "slurs": 18,
+   "across_the_break": 2,
+   "between_the_vents": 2,
+   "brushed_leaps": 0
+  },
+  "I_b134-140": {
+   "notes": 105,
+   "dots": 0,
+   "lengths_moved": 1,
+   "longer_ms_median": 33.0,
+   "slurs": 84,
+   "across_the_break": 6,
+   "between_the_vents": 0,
+   "brushed_leaps": 0
+  },
+  "II_b1-8": {
+   "notes": 26,
+   "dots": 0,
+   "lengths_moved": 6,
+   "longer_ms_median": 97.0,
+   "slurs": 13,
+   "across_the_break": 0,
+   "between_the_vents": 4,
+   "brushed_leaps": 0
+  },
+  "II_b43-51": {
+   "notes": 55,
+   "dots": 0,
+   "lengths_moved": 20,
+   "longer_ms_median": -5.0,
+   "slurs": 26,
+   "across_the_break": 0,
+   "between_the_vents": 3,
+   "brushed_leaps": 0
+  },
+  "II_b92-98": {
+   "notes": 60,
+   "dots": 0,
+   "lengths_moved": 6,
+   "longer_ms_median": 77.0,
+   "slurs": 48,
+   "across_the_break": 0,
+   "between_the_vents": 4,
+   "brushed_leaps": 0
+  },
+  "III_b0-8": {
+   "notes": 58,
+   "dots": 1,
+   "lengths_moved": 11,
+   "longer_ms_median": 11.0,
+   "slurs": 22,
+   "across_the_break": 0,
+   "between_the_vents": 4,
+   "brushed_leaps": 0
+  }
+ },
+ "takes": [
+  {
+   "key": "I_b57-64",
+   "seed": 1,
+   "marks": false,
+   "seconds": 15.4,
+   "notes": 37,
+   "in_tune": 37,
+   "not_ok": [],
+   "cents_abs_median": 6.3,
+   "audit": {
+    "notes": 37,
+    "audited": 32,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.15,
+    "jitter_c": 0.1,
+    "pulse_db": 0.21,
+    "off_harmonic_db": -34.85,
+    "range_c": 0.4,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -28.0
+   },
+   "joins": 18,
+   "holes": [
+    {
+     "bar": 62,
+     "from": "G4",
+     "to": "F5",
+     "hole_db": -27.9,
+     "under_ms": 83
+    }
+   ]
+  },
+  {
+   "key": "I_b57-64",
+   "seed": 1,
+   "marks": true,
+   "seconds": 15.4,
+   "notes": 37,
+   "in_tune": 37,
+   "not_ok": [],
+   "cents_abs_median": 6.3,
+   "audit": {
+    "notes": 37,
+    "audited": 32,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.25,
+    "jitter_c": 0.2,
+    "pulse_db": 0.21,
+    "off_harmonic_db": -34.75,
+    "range_c": 0.5,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.9
+   },
+   "joins": 18,
+   "holes": []
+  },
+  {
+   "key": "I_b57-64",
+   "seed": 2,
+   "marks": false,
+   "seconds": 15.4,
+   "notes": 37,
+   "in_tune": 37,
+   "not_ok": [],
+   "cents_abs_median": 6.9,
+   "audit": {
+    "notes": 37,
+    "audited": 32,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.2,
+    "pulse_db": 0.18,
+    "off_harmonic_db": -34.75,
+    "range_c": 0.6,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -28.45
+   },
+   "joins": 18,
+   "holes": [
+    {
+     "bar": 62,
+     "from": "G4",
+     "to": "F5",
+     "hole_db": -26.2,
+     "under_ms": 77
+    }
+   ]
+  },
+  {
+   "key": "I_b57-64",
+   "seed": 2,
+   "marks": true,
+   "seconds": 15.4,
+   "notes": 37,
+   "in_tune": 37,
+   "not_ok": [],
+   "cents_abs_median": 6.6,
+   "audit": {
+    "notes": 37,
+    "audited": 32,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.25,
+    "jitter_c": 0.1,
+    "pulse_db": 0.19,
+    "off_harmonic_db": -34.85,
+    "range_c": 0.4,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.7
+   },
+   "joins": 18,
+   "holes": []
+  },
+  {
+   "key": "I_b57-64",
+   "seed": 3,
+   "marks": false,
+   "seconds": 15.4,
+   "notes": 37,
+   "in_tune": 37,
+   "not_ok": [],
+   "cents_abs_median": 6.9,
+   "audit": {
+    "notes": 37,
+    "audited": 32,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.25,
+    "jitter_c": 0.1,
+    "pulse_db": 0.21,
+    "off_harmonic_db": -34.8,
+    "range_c": 0.5,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -28.1
+   },
+   "joins": 18,
+   "holes": [
+    {
+     "bar": 62,
+     "from": "G4",
+     "to": "F5",
+     "hole_db": -26.9,
+     "under_ms": 81
+    }
+   ]
+  },
+  {
+   "key": "I_b57-64",
+   "seed": 3,
+   "marks": true,
+   "seconds": 15.4,
+   "notes": 37,
+   "in_tune": 37,
+   "not_ok": [],
+   "cents_abs_median": 6.3,
+   "audit": {
+    "notes": 37,
+    "audited": 32,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.25,
+    "jitter_c": 0.15,
+    "pulse_db": 0.21,
+    "off_harmonic_db": -34.8,
+    "range_c": 0.5,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.25
+   },
+   "joins": 18,
+   "holes": []
+  },
+  {
+   "key": "I_b134-140",
+   "seed": 1,
+   "marks": false,
+   "seconds": 14.4,
+   "notes": 105,
+   "in_tune": 105,
+   "not_ok": [],
+   "cents_abs_median": 3.1,
+   "audit": {
+    "notes": 105,
+    "audited": 93,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.4,
+    "jitter_c": 0.3,
+    "pulse_db": 0.22,
+    "off_harmonic_db": -34.2,
+    "range_c": 1.0,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -22.7
+   },
+   "joins": 84,
+   "holes": [
+    {
+     "bar": 139,
+     "from": "G4",
+     "to": "C5",
+     "hole_db": -24.9,
+     "under_ms": 54
+    },
+    {
+     "bar": 139,
+     "from": "G4",
+     "to": "C5",
+     "hole_db": -22.5,
+     "under_ms": 46
+    }
+   ]
+  },
+  {
+   "key": "I_b134-140",
+   "seed": 1,
+   "marks": true,
+   "seconds": 14.4,
+   "notes": 105,
+   "in_tune": 105,
+   "not_ok": [],
+   "cents_abs_median": 3.1,
+   "audit": {
+    "notes": 105,
+    "audited": 93,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.4,
+    "jitter_c": 0.3,
+    "pulse_db": 0.21,
+    "off_harmonic_db": -34.2,
+    "range_c": 1.0,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -22.6
+   },
+   "joins": 84,
+   "holes": [
+    {
+     "bar": 139,
+     "from": "G4",
+     "to": "C5",
+     "hole_db": -12.6,
+     "under_ms": 11
+    }
+   ]
+  },
+  {
+   "key": "I_b134-140",
+   "seed": 2,
+   "marks": false,
+   "seconds": 14.4,
+   "notes": 105,
+   "in_tune": 105,
+   "not_ok": [],
+   "cents_abs_median": 3.1,
+   "audit": {
+    "notes": 105,
+    "audited": 93,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.21,
+    "off_harmonic_db": -34.2,
+    "range_c": 1.0,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -22.6
+   },
+   "joins": 84,
+   "holes": [
+    {
+     "bar": 139,
+     "from": "G4",
+     "to": "C5",
+     "hole_db": -18.8,
+     "under_ms": 36
+    },
+    {
+     "bar": 139,
+     "from": "G4",
+     "to": "C5",
+     "hole_db": -15.6,
+     "under_ms": 26
+    }
+   ]
+  },
+  {
+   "key": "I_b134-140",
+   "seed": 2,
+   "marks": true,
+   "seconds": 14.4,
+   "notes": 105,
+   "in_tune": 105,
+   "not_ok": [],
+   "cents_abs_median": 3.5,
+   "audit": {
+    "notes": 105,
+    "audited": 93,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.4,
+    "jitter_c": 0.2,
+    "pulse_db": 0.2,
+    "off_harmonic_db": -34.2,
+    "range_c": 1.0,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -22.5
+   },
+   "joins": 84,
+   "holes": []
+  },
+  {
+   "key": "I_b134-140",
+   "seed": 3,
+   "marks": false,
+   "seconds": 14.4,
+   "notes": 105,
+   "in_tune": 105,
+   "not_ok": [],
+   "cents_abs_median": 3.1,
+   "audit": {
+    "notes": 105,
+    "audited": 93,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.2,
+    "off_harmonic_db": -34.1,
+    "range_c": 1.1,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -22.7
+   },
+   "joins": 84,
+   "holes": [
+    {
+     "bar": 139,
+     "from": "G4",
+     "to": "C5",
+     "hole_db": -19.1,
+     "under_ms": 38
+    },
+    {
+     "bar": 139,
+     "from": "G4",
+     "to": "C5",
+     "hole_db": -26.4,
+     "under_ms": 58
+    }
+   ]
+  },
+  {
+   "key": "I_b134-140",
+   "seed": 3,
+   "marks": true,
+   "seconds": 14.4,
+   "notes": 105,
+   "in_tune": 105,
+   "not_ok": [],
+   "cents_abs_median": 3.1,
+   "audit": {
+    "notes": 105,
+    "audited": 93,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.4,
+    "jitter_c": 0.3,
+    "pulse_db": 0.19,
+    "off_harmonic_db": -34.2,
+    "range_c": 1.1,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -22.6
+   },
+   "joins": 84,
+   "holes": [
+    {
+     "bar": 139,
+     "from": "G4",
+     "to": "C5",
+     "hole_db": -13.3,
+     "under_ms": 21
+    }
+   ]
+  },
+  {
+   "key": "II_b1-8",
+   "seed": 1,
+   "marks": false,
+   "seconds": 27.6,
+   "notes": 25,
+   "in_tune": 25,
+   "not_ok": [],
+   "cents_abs_median": 11.0,
+   "audit": {
+    "notes": 25,
+    "audited": 25,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.08,
+    "off_harmonic_db": -34.9,
+    "range_c": 0.5,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.0
+   },
+   "joins": 13,
+   "holes": [
+    {
+     "bar": 6,
+     "from": "C6",
+     "to": "D5",
+     "hole_db": -28.0,
+     "under_ms": 105
+    }
+   ]
+  },
+  {
+   "key": "II_b1-8",
+   "seed": 1,
+   "marks": true,
+   "seconds": 27.7,
+   "notes": 25,
+   "in_tune": 25,
+   "not_ok": [],
+   "cents_abs_median": 11.0,
+   "audit": {
+    "notes": 25,
+    "audited": 25,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.09,
+    "off_harmonic_db": -34.9,
+    "range_c": 0.5,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.5
+   },
+   "joins": 13,
+   "holes": [
+    {
+     "bar": 6,
+     "from": "C6",
+     "to": "D5",
+     "hole_db": -15.3,
+     "under_ms": 16
+    }
+   ]
+  },
+  {
+   "key": "II_b1-8",
+   "seed": 2,
+   "marks": false,
+   "seconds": 27.6,
+   "notes": 25,
+   "in_tune": 25,
+   "not_ok": [],
+   "cents_abs_median": 11.0,
+   "audit": {
+    "notes": 25,
+    "audited": 25,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.08,
+    "off_harmonic_db": -34.8,
+    "range_c": 0.6,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.0
+   },
+   "joins": 13,
+   "holes": [
+    {
+     "bar": 6,
+     "from": "C6",
+     "to": "D5",
+     "hole_db": -28.3,
+     "under_ms": 105
+    }
+   ]
+  },
+  {
+   "key": "II_b1-8",
+   "seed": 2,
+   "marks": true,
+   "seconds": 27.7,
+   "notes": 25,
+   "in_tune": 25,
+   "not_ok": [],
+   "cents_abs_median": 11.0,
+   "audit": {
+    "notes": 25,
+    "audited": 25,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.2,
+    "pulse_db": 0.11,
+    "off_harmonic_db": -34.8,
+    "range_c": 0.5,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.5
+   },
+   "joins": 13,
+   "holes": [
+    {
+     "bar": 6,
+     "from": "C6",
+     "to": "D5",
+     "hole_db": -14.2,
+     "under_ms": 14
+    }
+   ]
+  },
+  {
+   "key": "II_b1-8",
+   "seed": 3,
+   "marks": false,
+   "seconds": 27.6,
+   "notes": 25,
+   "in_tune": 25,
+   "not_ok": [],
+   "cents_abs_median": 11.0,
+   "audit": {
+    "notes": 25,
+    "audited": 25,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.07,
+    "off_harmonic_db": -34.8,
+    "range_c": 0.6,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.0
+   },
+   "joins": 13,
+   "holes": [
+    {
+     "bar": 6,
+     "from": "C6",
+     "to": "D5",
+     "hole_db": -28.0,
+     "under_ms": 102
+    }
+   ]
+  },
+  {
+   "key": "II_b1-8",
+   "seed": 3,
+   "marks": true,
+   "seconds": 27.7,
+   "notes": 25,
+   "in_tune": 25,
+   "not_ok": [],
+   "cents_abs_median": 11.0,
+   "audit": {
+    "notes": 25,
+    "audited": 25,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.11,
+    "off_harmonic_db": -34.8,
+    "range_c": 0.7,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.6
+   },
+   "joins": 13,
+   "holes": [
+    {
+     "bar": 6,
+     "from": "C6",
+     "to": "D5",
+     "hole_db": -13.0,
+     "under_ms": 7
+    }
+   ]
+  },
+  {
+   "key": "II_b43-51",
+   "seed": 1,
+   "marks": false,
+   "seconds": 33.6,
+   "notes": 55,
+   "in_tune": 55,
+   "not_ok": [],
+   "cents_abs_median": 2.7,
+   "audit": {
+    "notes": 55,
+    "audited": 55,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.1,
+    "pulse_db": 0.15,
+    "off_harmonic_db": -33.5,
+    "range_c": 0.65,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.55
+   },
+   "joins": 26,
+   "holes": []
+  },
+  {
+   "key": "II_b43-51",
+   "seed": 1,
+   "marks": true,
+   "seconds": 33.7,
+   "notes": 55,
+   "in_tune": 55,
+   "not_ok": [],
+   "cents_abs_median": 2.7,
+   "audit": {
+    "notes": 55,
+    "audited": 55,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.15,
+    "pulse_db": 0.14,
+    "off_harmonic_db": -33.5,
+    "range_c": 0.7,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.4
+   },
+   "joins": 26,
+   "holes": []
+  },
+  {
+   "key": "II_b43-51",
+   "seed": 2,
+   "marks": false,
+   "seconds": 33.6,
+   "notes": 55,
+   "in_tune": 55,
+   "not_ok": [],
+   "cents_abs_median": 2.7,
+   "audit": {
+    "notes": 55,
+    "audited": 55,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.15,
+    "pulse_db": 0.12,
+    "off_harmonic_db": -33.6,
+    "range_c": 0.75,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.75
+   },
+   "joins": 26,
+   "holes": []
+  },
+  {
+   "key": "II_b43-51",
+   "seed": 2,
+   "marks": true,
+   "seconds": 33.7,
+   "notes": 55,
+   "in_tune": 55,
+   "not_ok": [],
+   "cents_abs_median": 2.7,
+   "audit": {
+    "notes": 55,
+    "audited": 55,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.2,
+    "pulse_db": 0.15,
+    "off_harmonic_db": -33.5,
+    "range_c": 0.7,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.65
+   },
+   "joins": 26,
+   "holes": []
+  },
+  {
+   "key": "II_b43-51",
+   "seed": 3,
+   "marks": false,
+   "seconds": 33.6,
+   "notes": 55,
+   "in_tune": 55,
+   "not_ok": [],
+   "cents_abs_median": 2.7,
+   "audit": {
+    "notes": 55,
+    "audited": 55,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.15,
+    "pulse_db": 0.12,
+    "off_harmonic_db": -33.6,
+    "range_c": 0.7,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.35
+   },
+   "joins": 26,
+   "holes": []
+  },
+  {
+   "key": "II_b43-51",
+   "seed": 3,
+   "marks": true,
+   "seconds": 33.7,
+   "notes": 55,
+   "in_tune": 55,
+   "not_ok": [],
+   "cents_abs_median": 2.7,
+   "audit": {
+    "notes": 55,
+    "audited": 55,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.2,
+    "pulse_db": 0.14,
+    "off_harmonic_db": -33.6,
+    "range_c": 0.8,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.4
+   },
+   "joins": 26,
+   "holes": []
+  },
+  {
+   "key": "II_b92-98",
+   "seed": 1,
+   "marks": false,
+   "seconds": 25.8,
+   "notes": 57,
+   "in_tune": 57,
+   "not_ok": [],
+   "cents_abs_median": 9.9,
+   "audit": {
+    "notes": 57,
+    "audited": 39,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.16,
+    "off_harmonic_db": -34.7,
+    "range_c": 0.4,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.4
+   },
+   "joins": 48,
+   "holes": []
+  },
+  {
+   "key": "II_b92-98",
+   "seed": 1,
+   "marks": true,
+   "seconds": 26.0,
+   "notes": 57,
+   "in_tune": 57,
+   "not_ok": [],
+   "cents_abs_median": 9.9,
+   "audit": {
+    "notes": 57,
+    "audited": 39,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.17,
+    "off_harmonic_db": -34.6,
+    "range_c": 0.4,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.6
+   },
+   "joins": 48,
+   "holes": []
+  },
+  {
+   "key": "II_b92-98",
+   "seed": 2,
+   "marks": false,
+   "seconds": 25.8,
+   "notes": 57,
+   "in_tune": 57,
+   "not_ok": [],
+   "cents_abs_median": 9.9,
+   "audit": {
+    "notes": 57,
+    "audited": 39,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.11,
+    "off_harmonic_db": -34.4,
+    "range_c": 0.4,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.4
+   },
+   "joins": 48,
+   "holes": []
+  },
+  {
+   "key": "II_b92-98",
+   "seed": 2,
+   "marks": true,
+   "seconds": 26.0,
+   "notes": 57,
+   "in_tune": 57,
+   "not_ok": [],
+   "cents_abs_median": 9.9,
+   "audit": {
+    "notes": 57,
+    "audited": 39,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.2,
+    "pulse_db": 0.17,
+    "off_harmonic_db": -34.4,
+    "range_c": 0.4,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.7
+   },
+   "joins": 48,
+   "holes": []
+  },
+  {
+   "key": "II_b92-98",
+   "seed": 3,
+   "marks": false,
+   "seconds": 25.8,
+   "notes": 57,
+   "in_tune": 57,
+   "not_ok": [],
+   "cents_abs_median": 9.9,
+   "audit": {
+    "notes": 57,
+    "audited": 39,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.12,
+    "off_harmonic_db": -34.5,
+    "range_c": 0.5,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.4
+   },
+   "joins": 48,
+   "holes": []
+  },
+  {
+   "key": "II_b92-98",
+   "seed": 3,
+   "marks": true,
+   "seconds": 26.0,
+   "notes": 57,
+   "in_tune": 57,
+   "not_ok": [],
+   "cents_abs_median": 9.9,
+   "audit": {
+    "notes": 57,
+    "audited": 39,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.1,
+    "pulse_db": 0.12,
+    "off_harmonic_db": -34.6,
+    "range_c": 0.4,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -30.7
+   },
+   "joins": 48,
+   "holes": []
+  },
+  {
+   "key": "III_b0-8",
+   "seed": 1,
+   "marks": false,
+   "seconds": 10.5,
+   "notes": 49,
+   "in_tune": 49,
+   "not_ok": [],
+   "cents_abs_median": 5.8,
+   "audit": {
+    "notes": 49,
+    "audited": 23,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.26,
+    "off_harmonic_db": -35.3,
+    "range_c": 0.75,
+    "odd_db_p5": -0.2,
+    "aperiodic_db": -30.8
+   },
+   "joins": 22,
+   "holes": []
+  },
+  {
+   "key": "III_b0-8",
+   "seed": 1,
+   "marks": true,
+   "seconds": 10.5,
+   "notes": 49,
+   "in_tune": 49,
+   "not_ok": [],
+   "cents_abs_median": 5.8,
+   "audit": {
+    "notes": 49,
+    "audited": 24,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.31,
+    "off_harmonic_db": -35.4,
+    "range_c": 0.7,
+    "odd_db_p5": -0.2,
+    "aperiodic_db": -31.1
+   },
+   "joins": 22,
+   "holes": []
+  },
+  {
+   "key": "III_b0-8",
+   "seed": 2,
+   "marks": false,
+   "seconds": 10.5,
+   "notes": 49,
+   "in_tune": 49,
+   "not_ok": [],
+   "cents_abs_median": 5.8,
+   "audit": {
+    "notes": 49,
+    "audited": 23,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.24,
+    "off_harmonic_db": -35.3,
+    "range_c": 0.7,
+    "odd_db_p5": -0.2,
+    "aperiodic_db": -30.55
+   },
+   "joins": 22,
+   "holes": []
+  },
+  {
+   "key": "III_b0-8",
+   "seed": 2,
+   "marks": true,
+   "seconds": 10.5,
+   "notes": 49,
+   "in_tune": 49,
+   "not_ok": [],
+   "cents_abs_median": 5.8,
+   "audit": {
+    "notes": 49,
+    "audited": 24,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.31,
+    "off_harmonic_db": -35.4,
+    "range_c": 0.7,
+    "odd_db_p5": -0.2,
+    "aperiodic_db": -30.6
+   },
+   "joins": 22,
+   "holes": []
+  },
+  {
+   "key": "III_b0-8",
+   "seed": 3,
+   "marks": false,
+   "seconds": 10.5,
+   "notes": 49,
+   "in_tune": 49,
+   "not_ok": [],
+   "cents_abs_median": 5.8,
+   "audit": {
+    "notes": 49,
+    "audited": 23,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.18,
+    "off_harmonic_db": -35.1,
+    "range_c": 0.65,
+    "odd_db_p5": -0.2,
+    "aperiodic_db": -30.65
+   },
+   "joins": 22,
+   "holes": []
+  },
+  {
+   "key": "III_b0-8",
+   "seed": 3,
+   "marks": true,
+   "seconds": 10.5,
+   "notes": 49,
+   "in_tune": 49,
+   "not_ok": [],
+   "cents_abs_median": 5.8,
+   "audit": {
+    "notes": 49,
+    "audited": 24,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.2,
+    "jitter_c": 0.2,
+    "pulse_db": 0.3,
+    "off_harmonic_db": -35.1,
+    "range_c": 0.6,
+    "odd_db_p5": -0.2,
+    "aperiodic_db": -30.55
+   },
+   "joins": 22,
+   "holes": []
+  }
+ ]
+}

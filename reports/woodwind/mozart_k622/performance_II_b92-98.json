@@ -456,7 +456,7 @@
   },
   {
    "t_s": 11.1,
-   "dur_s": 1.104,
+   "dur_s": 1.1707,
    "written_a": "A4",
    "fingered_bb": "A4",
    "concert": "G4",
@@ -527,7 +527,7 @@
   },
   {
    "t_s": 14.7,
-   "dur_s": 1.725,
+   "dur_s": 1.8457,
    "written_a": "C4",
    "fingered_bb": "C4",
    "concert": "A#3",
@@ -568,7 +568,7 @@
   },
   {
    "t_s": 18.45,
-   "dur_s": 1.2267,
+   "dur_s": 1.3041,
    "written_a": "F4",
    "fingered_bb": "F4",
    "concert": "D#4",
@@ -578,7 +578,7 @@
   },
   {
    "t_s": 19.7833,
-   "dur_s": 1.2267,
+   "dur_s": 1.3041,
    "written_a": "F4",
    "fingered_bb": "F4",
    "concert": "D#4",
@@ -588,7 +588,7 @@
   },
   {
    "t_s": 21.1167,
-   "dur_s": 1.2267,
+   "dur_s": 1.3041,
    "written_a": "F4",
    "fingered_bb": "F4",
    "concert": "D#4",
@@ -598,7 +598,7 @@
   },
   {
    "t_s": 22.45,
-   "dur_s": 2.76,
+   "dur_s": 2.9707,
    "written_a": "F4",
    "fingered_bb": "F4",
    "concert": "D#4",

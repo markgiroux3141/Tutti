@@ -1,0 +1,723 @@
+{
+ "k622_II_b1-8_human0_seed1": {
+  "notes": 25,
+  "in_tune": 25,
+  "not_ok": [],
+  "audit": {
+   "notes": 25,
+   "audited": 25,
+   "notes_broken": 0,
+   "notes_faulted": 0,
+   "faults": {
+    "break": 0,
+    "near_octave": 0,
+    "near_twelfth": 0,
+    "range": 0,
+    "wrong_start": 0,
+    "aperiodic": 0
+   },
+   "breaks": 0,
+   "off_pct": 0.0,
+   "wobble_c": 0.3,
+   "jitter_c": 0.1,
+   "pulse_db": 0.07,
+   "off_harmonic_db": -34.9,
+   "range_c": 0.9,
+   "odd_db_p5": -0.1,
+   "aperiodic_db": -29.0
+  },
+  "starts": [
+   {
+    "bar": 1,
+    "written": "C5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 517,
+    "late_ms": -52,
+    "rise_ms": 192.8,
+    "over_db": 0.4
+   },
+   {
+    "bar": 3,
+    "written": "C5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 517,
+    "late_ms": -3,
+    "rise_ms": 188.1,
+    "over_db": 0.8
+   },
+   {
+    "bar": 5,
+    "written": "G5",
+    "vel": 0.14,
+    "start": "gentle",
+    "breath_ahead_ms": 406,
+    "late_ms": -22,
+    "rise_ms": 431.1,
+    "over_db": 1.4
+   }
+  ],
+  "repeated_note_dips_db": [
+   -7.3,
+   -7.3,
+   -6.0
+  ],
+  "joins": 20,
+  "holes": [
+   {
+    "bar": 6,
+    "from": "C6",
+    "to": "D5",
+    "hole_db": -14.0,
+    "under_ms": 11
+   },
+   {
+    "bar": 7,
+    "from": "A5",
+    "to": "C5",
+    "hole_db": -14.1,
+    "under_ms": 13
+   }
+  ],
+  "held_notes": 9,
+  "held_medians": {
+   "trend_c": 0.15,
+   "slow_c": 0.24,
+   "vib_c": 0.02,
+   "fast_c": 0.03,
+   "trend_db": 0.26,
+   "level_slow_db": 0.41,
+   "level_vib_db": 0.01,
+   "level_fast_db": 0.01
+  },
+  "onset_shift_sd_ms": 0.0,
+  "onset_shift_max_ms": 0.0
+ },
+ "k622_II_b1-8_human1_seed1": {
+  "notes": 25,
+  "in_tune": 25,
+  "not_ok": [],
+  "audit": {
+   "notes": 25,
+   "audited": 25,
+   "notes_broken": 0,
+   "notes_faulted": 0,
+   "faults": {
+    "break": 0,
+    "near_octave": 0,
+    "near_twelfth": 0,
+    "range": 0,
+    "wrong_start": 0,
+    "aperiodic": 0
+   },
+   "breaks": 0,
+   "off_pct": 0.0,
+   "wobble_c": 0.6,
+   "jitter_c": 0.1,
+   "pulse_db": 0.11,
+   "off_harmonic_db": -34.9,
+   "range_c": 1.7,
+   "odd_db_p5": -0.1,
+   "aperiodic_db": -29.7
+  },
+  "starts": [
+   {
+    "bar": 1,
+    "written": "C5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 531,
+    "late_ms": -59,
+    "rise_ms": 189.6,
+    "over_db": 0.7
+   },
+   {
+    "bar": 3,
+    "written": "C5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 514,
+    "late_ms": 40,
+    "rise_ms": 202.2,
+    "over_db": 0.9
+   },
+   {
+    "bar": 5,
+    "written": "G5",
+    "vel": 0.14,
+    "start": "gentle",
+    "breath_ahead_ms": 401,
+    "late_ms": -30,
+    "rise_ms": 466.2,
+    "over_db": 2.2
+   }
+  ],
+  "repeated_note_dips_db": [
+   -9.1,
+   -10.5,
+   -3.7
+  ],
+  "joins": 20,
+  "holes": [
+   {
+    "bar": 6,
+    "from": "C6",
+    "to": "D5",
+    "hole_db": -13.9,
+    "under_ms": 9
+   },
+   {
+    "bar": 7,
+    "from": "A5",
+    "to": "C5",
+    "hole_db": -13.3,
+    "under_ms": 12
+   }
+  ],
+  "held_notes": 9,
+  "held_medians": {
+   "trend_c": 0.16,
+   "slow_c": 0.21,
+   "vib_c": 0.06,
+   "fast_c": 0.06,
+   "trend_db": 0.81,
+   "level_slow_db": 0.66,
+   "level_vib_db": 0.07,
+   "level_fast_db": 0.04
+  },
+  "onset_shift_sd_ms": 15.6,
+  "onset_shift_max_ms": 30.0
+ },
+ "k622_II_b1-8_human1_seed2": {
+  "notes": 25,
+  "in_tune": 25,
+  "not_ok": [],
+  "audit": {
+   "notes": 25,
+   "audited": 25,
+   "notes_broken": 0,
+   "notes_faulted": 0,
+   "faults": {
+    "break": 0,
+    "near_octave": 0,
+    "near_twelfth": 0,
+    "range": 0,
+    "wrong_start": 0,
+    "aperiodic": 0
+   },
+   "breaks": 0,
+   "off_pct": 0.0,
+   "wobble_c": 0.6,
+   "jitter_c": 0.1,
+   "pulse_db": 0.08,
+   "off_harmonic_db": -35.1,
+   "range_c": 1.6,
+   "odd_db_p5": -0.1,
+   "aperiodic_db": -30.2
+  },
+  "starts": [
+   {
+    "bar": 1,
+    "written": "C5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 511,
+    "late_ms": -7,
+    "rise_ms": 155.5,
+    "over_db": 0.6
+   },
+   {
+    "bar": 3,
+    "written": "C5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 521,
+    "late_ms": -27,
+    "rise_ms": 197.2,
+    "over_db": 1.2
+   },
+   {
+    "bar": 5,
+    "written": "G5",
+    "vel": 0.14,
+    "start": "gentle",
+    "breath_ahead_ms": 408,
+    "late_ms": 41,
+    "rise_ms": 376.0,
+    "over_db": 2.0
+   }
+  ],
+  "repeated_note_dips_db": [
+   -8.7,
+   -6.1,
+   -6.4
+  ],
+  "joins": 20,
+  "holes": [
+   {
+    "bar": 6,
+    "from": "C6",
+    "to": "D5",
+    "hole_db": -14.4,
+    "under_ms": 12
+   }
+  ],
+  "held_notes": 9,
+  "held_medians": {
+   "trend_c": 0.23,
+   "slow_c": 0.31,
+   "vib_c": 0.05,
+   "fast_c": 0.06,
+   "trend_db": 0.53,
+   "level_slow_db": 0.71,
+   "level_vib_db": 0.05,
+   "level_fast_db": 0.04
+  },
+  "onset_shift_sd_ms": 14.3,
+  "onset_shift_max_ms": 30.0
+ },
+ "k622_I_b134-140_human1_seed1": {
+  "notes": 105,
+  "in_tune": 105,
+  "not_ok": [],
+  "audit": {
+   "notes": 105,
+   "audited": 105,
+   "notes_broken": 0,
+   "notes_faulted": 0,
+   "faults": {
+    "break": 0,
+    "near_octave": 0,
+    "near_twelfth": 0,
+    "range": 0,
+    "wrong_start": 0,
+    "aperiodic": 0
+   },
+   "breaks": 0,
+   "off_pct": 0.0,
+   "wobble_c": 0.25,
+   "jitter_c": 0.25,
+   "pulse_db": 0.09,
+   "off_harmonic_db": -34.3,
+   "range_c": 0.7,
+   "odd_db_p5": -0.1,
+   "aperiodic_db": -24.25
+  },
+  "starts": [
+   {
+    "bar": 134,
+    "written": "G3",
+    "vel": 0.24,
+    "start": "gentle",
+    "breath_ahead_ms": 304,
+    "late_ms": -2,
+    "rise_ms": 186.4,
+    "over_db": 0.5
+   }
+  ],
+  "repeated_note_dips_db": [],
+  "joins": 104,
+  "holes": [
+   {
+    "bar": 138,
+    "from": "G4",
+    "to": "B4",
+    "hole_db": -16.6,
+    "under_ms": 79
+   }
+  ],
+  "held_notes": 0,
+  "held_medians": {},
+  "onset_shift_sd_ms": 4.9,
+  "onset_shift_max_ms": 9.6
+ },
+ "k622_I_b57-64_human0_seed1": {
+  "notes": 37,
+  "in_tune": 37,
+  "not_ok": [],
+  "audit": {
+   "notes": 37,
+   "audited": 37,
+   "notes_broken": 0,
+   "notes_faulted": 0,
+   "faults": {
+    "break": 0,
+    "near_octave": 0,
+    "near_twelfth": 0,
+    "range": 0,
+    "wrong_start": 0,
+    "aperiodic": 0
+   },
+   "breaks": 0,
+   "off_pct": 0.1,
+   "wobble_c": 0.3,
+   "jitter_c": 0.1,
+   "pulse_db": 0.1,
+   "off_harmonic_db": -34.6,
+   "range_c": 0.85,
+   "odd_db_p5": -0.1,
+   "aperiodic_db": -24.5
+  },
+  "starts": [
+   {
+    "bar": 57,
+    "written": "G5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 445,
+    "late_ms": 31,
+    "rise_ms": 416.4,
+    "over_db": 0.4
+   },
+   {
+    "bar": 59,
+    "written": "F5",
+    "vel": 0.12,
+    "start": "soft",
+    "breath_ahead_ms": 337,
+    "late_ms": -60,
+    "rise_ms": 153.4,
+    "over_db": 0.2
+   },
+   {
+    "bar": 59,
+    "written": "F5",
+    "vel": 0.14,
+    "start": "quick",
+    "breath_ahead_ms": 170,
+    "late_ms": 5,
+    "rise_ms": 47.5,
+    "over_db": 2.3
+   },
+   {
+    "bar": 60,
+    "written": "C5",
+    "vel": 0.16,
+    "start": "quick",
+    "breath_ahead_ms": 160,
+    "late_ms": -10,
+    "rise_ms": 45.2,
+    "over_db": 3.3
+   },
+   {
+    "bar": 61,
+    "written": "C5",
+    "vel": 0.1,
+    "start": "soft",
+    "breath_ahead_ms": 234,
+    "late_ms": -6,
+    "rise_ms": 390.5,
+    "over_db": 0.6
+   }
+  ],
+  "repeated_note_dips_db": [
+   -5.8,
+   -7.1
+  ],
+  "joins": 31,
+  "holes": [],
+  "held_notes": 4,
+  "held_medians": {
+   "trend_c": 0.18,
+   "vib_c": 0.02,
+   "fast_c": 0.02,
+   "trend_db": 0.29,
+   "level_vib_db": 0.03,
+   "level_fast_db": 0.01
+  },
+  "onset_shift_sd_ms": 0.0,
+  "onset_shift_max_ms": 0.0
+ },
+ "k622_I_b57-64_human1_seed1": {
+  "notes": 37,
+  "in_tune": 37,
+  "not_ok": [],
+  "audit": {
+   "notes": 37,
+   "audited": 37,
+   "notes_broken": 0,
+   "notes_faulted": 0,
+   "faults": {
+    "break": 0,
+    "near_octave": 0,
+    "near_twelfth": 0,
+    "range": 0,
+    "wrong_start": 0,
+    "aperiodic": 0
+   },
+   "breaks": 0,
+   "off_pct": 0.1,
+   "wobble_c": 0.25,
+   "jitter_c": 0.1,
+   "pulse_db": 0.14,
+   "off_harmonic_db": -34.5,
+   "range_c": 0.85,
+   "odd_db_p5": -0.1,
+   "aperiodic_db": -24.9
+  },
+  "starts": [
+   {
+    "bar": 57,
+    "written": "G5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 459,
+    "late_ms": 17,
+    "rise_ms": 436.3,
+    "over_db": 0.9
+   },
+   {
+    "bar": 59,
+    "written": "F5",
+    "vel": 0.12,
+    "start": "soft",
+    "breath_ahead_ms": 334,
+    "late_ms": -58,
+    "rise_ms": 138.7,
+    "over_db": 0.4
+   },
+   {
+    "bar": 59,
+    "written": "F5",
+    "vel": 0.14,
+    "start": "quick",
+    "breath_ahead_ms": 170,
+    "late_ms": 0,
+    "rise_ms": 46.2,
+    "over_db": 2.2
+   },
+   {
+    "bar": 60,
+    "written": "C5",
+    "vel": 0.16,
+    "start": "quick",
+    "breath_ahead_ms": 170,
+    "late_ms": -7,
+    "rise_ms": 45.7,
+    "over_db": 3.6
+   },
+   {
+    "bar": 61,
+    "written": "C5",
+    "vel": 0.1,
+    "start": "soft",
+    "breath_ahead_ms": 222,
+    "late_ms": 42,
+    "rise_ms": 360.2,
+    "over_db": 0.5
+   }
+  ],
+  "repeated_note_dips_db": [
+   -5.4,
+   -8.8
+  ],
+  "joins": 31,
+  "holes": [],
+  "held_notes": 1,
+  "held_medians": {
+   "trend_c": 0.14,
+   "vib_c": 0.02,
+   "fast_c": 0.06,
+   "trend_db": 0.05,
+   "level_vib_db": 0.04,
+   "level_fast_db": 0.02
+  },
+  "onset_shift_sd_ms": 9.8,
+  "onset_shift_max_ms": 30.0
+ },
+ "k622_I_b57-64_human1_seed2": {
+  "notes": 37,
+  "in_tune": 37,
+  "not_ok": [],
+  "audit": {
+   "notes": 37,
+   "audited": 36,
+   "notes_broken": 0,
+   "notes_faulted": 0,
+   "faults": {
+    "break": 0,
+    "near_octave": 0,
+    "near_twelfth": 0,
+    "range": 0,
+    "wrong_start": 0,
+    "aperiodic": 0
+   },
+   "breaks": 0,
+   "off_pct": 0.1,
+   "wobble_c": 0.35,
+   "jitter_c": 0.15,
+   "pulse_db": 0.13,
+   "off_harmonic_db": -34.75,
+   "range_c": 1.05,
+   "odd_db_p5": -0.1,
+   "aperiodic_db": -25.35
+  },
+  "starts": [
+   {
+    "bar": 57,
+    "written": "G5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 439,
+    "late_ms": 37,
+    "rise_ms": 329.9,
+    "over_db": 0.6
+   },
+   {
+    "bar": 59,
+    "written": "F5",
+    "vel": 0.12,
+    "start": "soft",
+    "breath_ahead_ms": 340,
+    "late_ms": -60,
+    "rise_ms": 151.6,
+    "over_db": 0.1
+   },
+   {
+    "bar": 59,
+    "written": "F5",
+    "vel": 0.14,
+    "start": "quick",
+    "breath_ahead_ms": 170,
+    "late_ms": 13,
+    "rise_ms": 43.1,
+    "over_db": 2.8
+   },
+   {
+    "bar": 60,
+    "written": "C5",
+    "vel": 0.16,
+    "start": "quick",
+    "breath_ahead_ms": 162,
+    "late_ms": -4,
+    "rise_ms": 56.6,
+    "over_db": 3.4
+   },
+   {
+    "bar": 61,
+    "written": "C5",
+    "vel": 0.1,
+    "start": "soft",
+    "breath_ahead_ms": 245,
+    "late_ms": 38,
+    "rise_ms": 336.6,
+    "over_db": 0.5
+   }
+  ],
+  "repeated_note_dips_db": [
+   -6.4,
+   -9.2
+  ],
+  "joins": 31,
+  "holes": [],
+  "held_notes": 2,
+  "held_medians": {
+   "trend_c": 0.43,
+   "vib_c": 0.08,
+   "fast_c": 0.04,
+   "trend_db": 0.51,
+   "level_vib_db": 0.08,
+   "level_fast_db": 0.02
+  },
+  "onset_shift_sd_ms": 11.3,
+  "onset_shift_max_ms": 30.0
+ },
+ "k622_I_b57-64_human1_tighter_seed1": {
+  "notes": 37,
+  "in_tune": 37,
+  "not_ok": [],
+  "audit": {
+   "notes": 37,
+   "audited": 37,
+   "notes_broken": 0,
+   "notes_faulted": 0,
+   "faults": {
+    "break": 0,
+    "near_octave": 0,
+    "near_twelfth": 0,
+    "range": 0,
+    "wrong_start": 0,
+    "aperiodic": 0
+   },
+   "breaks": 0,
+   "off_pct": 0.1,
+   "wobble_c": 0.3,
+   "jitter_c": 0.1,
+   "pulse_db": 0.15,
+   "off_harmonic_db": -34.5,
+   "range_c": 1.0,
+   "odd_db_p5": -0.1,
+   "aperiodic_db": -25.3
+  },
+  "starts": [
+   {
+    "bar": 57,
+    "written": "G5",
+    "vel": 0.12,
+    "start": "gentle",
+    "breath_ahead_ms": 452,
+    "late_ms": 19,
+    "rise_ms": 438.8,
+    "over_db": 0.9
+   },
+   {
+    "bar": 59,
+    "written": "F5",
+    "vel": 0.12,
+    "start": "soft",
+    "breath_ahead_ms": 335,
+    "late_ms": -59,
+    "rise_ms": 136.3,
+    "over_db": 0.5
+   },
+   {
+    "bar": 59,
+    "written": "F5",
+    "vel": 0.14,
+    "start": "quick",
+    "breath_ahead_ms": 170,
+    "late_ms": 0,
+    "rise_ms": 46.2,
+    "over_db": 2.2
+   },
+   {
+    "bar": 60,
+    "written": "C5",
+    "vel": 0.16,
+    "start": "quick",
+    "breath_ahead_ms": 167,
+    "late_ms": -6,
+    "rise_ms": 44.5,
+    "over_db": 3.7
+   },
+   {
+    "bar": 61,
+    "written": "C5",
+    "vel": 0.1,
+    "start": "soft",
+    "breath_ahead_ms": 228,
+    "late_ms": 41,
+    "rise_ms": 354.1,
+    "over_db": 0.6
+   }
+  ],
+  "repeated_note_dips_db": [
+   -5.4,
+   -8.8
+  ],
+  "joins": 31,
+  "holes": [],
+  "held_notes": 1,
+  "held_medians": {
+   "trend_c": 0.14,
+   "vib_c": 0.02,
+   "fast_c": 0.06,
+   "trend_db": 0.06,
+   "level_vib_db": 0.04,
+   "level_fast_db": 0.02
+  },
+  "onset_shift_sd_ms": 5.1,
+  "onset_shift_max_ms": 16.0
+ }
+}

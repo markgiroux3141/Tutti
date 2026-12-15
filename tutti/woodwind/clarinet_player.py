@@ -1,0 +1,682 @@
+"""The clarinet's player: a line of notes with marks, played on ``clarinet.py``.
+
+Until 2026-12-14 the clarinet's articulations lived in scripts (the K. 622 script's lengths, the
+bench's portato and staccato, the gentle takes' breath starts). Here a mark on a note is asked for
+by name, as on the trumpet (``tutti.brass.trumpet_player``): a line is a list of ``Note``, each
+with its marks (``Note.art``, space separated, ``MARKS``), and ``controls`` turns it into the
+engine's inputs. The instrument is untouched: every mark is something the player does with the
+keys' times, the tongue and the breath.
+
+    line = [Note(m, 0.3 + 0.25 * k, 0.25, art="stacc") for k, m in enumerate(midis)]
+    perf = controls(line, seed=1)
+    out = clarinet.simulate(clarinet.tune(verbose=False), perf.ctl)
+
+What each mark does and where its size comes from is at ``MARKS`` and ``Habits``. A slur into
+another register is played by the practised crossing (``Habits``' ``break_*``, ``vent_hand_s``,
+``leap_dab*``; the user on it and on the marks, 2026-12-14: "let's make these the rule"). A line
+with no marks and no such slur is ``clarinet.perform`` on the same keys, sample for sample, and so
+is any line with no marks played by ``UNPRACTISED`` (tests/woodwind/test_clarinet_player.py).
+
+Not here yet: a player's wander (``scripts/woodwind/clarinet_human.py``), grace notes and the
+score's hairpins as marks (the K. 622 script writes them as ``Note.shape``), vibrato (none of 467
+recorded clarinet notes has one), double tonguing, glissando.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
+
+import numpy as np
+
+from tutti.woodwind import air, loudness
+from tutti.woodwind import clarinet as cl
+from tutti.woodwind import dynamics as dy
+
+FS = air.FS_SIM
+
+# The marks a note can carry (``Note.art``):
+#   (none)  tongued, sounding ``Habits.detached`` of its written length
+#   ten     tenuto: its full length; the tongue stops it only for the next note's start
+#   leg     legato-tongued (a "tongued slur"): joined to the note before, the tongue dabs the reed
+#   nonleg  non legato: detached, ``Habits.nonleg`` of its length
+#   stacc   staccato        stmo  staccatissimo
+#   acc     accent (>)      sfz   sforzando       fp   forte-piano (its velocity is the forte)
+#   flz     flutter-tongued
+#   tr      a trill with the note a whole tone above (tr1: a semitone, trN: N semitones)
+#   breath  started by the breath alone, the tongue off the reed (a soft entrance)
+#   taper   ended by the breath (a note before a silence fading out, not stopped by the tongue)
+MARKS = (
+    "ten",
+    "leg",
+    "nonleg",
+    "stacc",
+    "stmo",
+    "acc",
+    "sfz",
+    "fp",
+    "flz",
+    "tr",
+    "breath",
+    "taper",
+)
+SLUR_OVERLAP_S = 0.01  # a joined note's key goes down this long before the last is released
+BREATH_FINGERS_AHEAD_S = 0.08  # a breath start: the fingers are set this long before the breath
+
+
+@dataclass(frozen=True)
+class Note:
+    """A note of a line (concert MIDI): its onset and written length (seconds), whether it is
+    slurred from the note before, its velocity (the clarinet's: 0 pp, 0.12 p, 0.25 mf, 0.6 f,
+    0.85 ff), its marks, and the dynamic inside it (``shape``: (share of its length, velocity)
+    points, linear between; empty: it holds its velocity). ``own``: this note's own value for one
+    of the player's sizes ((name of a ``Habits`` field, value), ...), over the habit."""
+
+    midi: int
+    onset_s: float
+    dur_s: float
+    slurred: bool = False
+    vel: float = 0.25
+    art: str = ""
+    shape: tuple[tuple[float, float], ...] = ()
+    own: tuple[tuple[str, float], ...] = ()
+
+    def marks(self) -> tuple[str, ...]:
+        return tuple(self.art.split())
+
+    def has(self, mark: str) -> bool:
+        return mark in self.marks()
+
+
+@dataclass(frozen=True)
+class Habits:
+    """The player's sizes. Each line says where its value comes from; "fitted" values are
+    ``scripts/woodwind/clarinet_articulations.py``'s against the Philharmonia clarinettist's
+    phrase files (one note re-tongued at about 3 a second, mezzo-forte)."""
+
+    # --- lengths: the share of its written length a note's key is held
+    detached: float = 0.85  # design: the bench's tongued notes (CLARINET_DEEP_REED_PLAN C-003)
+    slur_last: float = 0.70  # a slur's last note before a tongued one (the K. 622 script's; design)
+    # non legato: fitted as this share of the note at the files' spacing (``nonleg_at_s``, their
+    # median); the gap it leaves (29 ms) is held in time at other lengths (design, after
+    # Pamies-Vila 2018: the tongue's contact time does not follow the tempo)
+    nonleg: float = 0.92
+    nonleg_at_s: float = 0.366
+    nonleg_min: float = 0.80  # ... a fast note keeps this share (design: K. 622's tongued 16ths)
+    stacc: float = 0.55  # fitted
+    stmo_s: float = 0.08  # staccatissimo: the key's time, whatever the length; fitted
+    stmo_max: float = 0.45  # ... at most this share of a short note (design)
+    # tenuto: the tongue on the reed this long before the next note. Pamies-Vila, Hofmann &
+    # Chatziioannou 2018 (Front. Psychol. 9:617), Table 1, portato: T_c 37 (14) ms
+    ten_contact_s: float = 0.037
+    # --- the tongued attack: the breath this share over the note's behind the tongue, held
+    # ``attack_hold_s`` after the tongue leaves, back over ``attack_fall_s`` (None: the
+    # clarinet's own, ``clarinet.ATTACK_OVER`` 0.20 / 30 ms / 60 ms). ``clarion_attack_over``:
+    # from written B4 up (None: as below it)
+    attack_over: float | None = None
+    clarion_attack_over: float | None = None
+    attack_hold_s: float | None = None
+    attack_fall_s: float | None = None
+    # --- the tongued slur: the tongue's dab, its depth (1: the reed held shut) and its time
+    leg_depth: float = 0.05  # fitted
+    leg_contact_s: float = 0.04  # fitted
+    # --- accents, as velocity over the note's own, held then let go (``dynamics.curve``'s fp:
+    # held 40 ms, down over 120 ms). design: no measured clarinet accent is on disk; Li, Almeida,
+    # Smith & Wolfe 2016 (JASA 139, 825) blow accents at ~3.0 kPa against ~2.6 (+15 %)
+    acc_vel: float = 0.15
+    sfz_vel: float = 0.35
+    fp_piano: float = 0.10  # a forte-piano's piano (the velocity it falls to)
+    # --- flutter: the breath's pressure swung each way by the tongue's roll; fitted
+    flz_hz: float = 41.5
+    flz_depth: float = 0.3
+    # --- trills; fitted
+    trill_hz: float = 5.75  # cycles (two notes) a second
+    trill_start_s: float = 0.17  # the main note held first
+    trill_upper_share: float = 0.52
+    # --- the breath's start: rise time, and how long before the beat the breath starts (None:
+    # the note's own practised lead, ``breath_lead``)
+    breath_rise_s: float = 0.25  # design (clarinet_k622_gentle.START_S, heard 2026-12-14)
+    breath_lead_s: float | None = None
+    # --- crossing the break in a slur (``scripts/woodwind/clarinet_break.py``): the register key
+    # ahead of the fingers, and the breath pushed through the join
+    # (C-013). ``break_tight``: the fingers start together (no control's own lateness, only the
+    # jitter); ``break_rule_s``: the register key the last control down going up and the first up
+    # going down, by this long; ``vent_hand_s``: between the clarion's two vents the right hand
+    # lifts first going up and lands last going down, by this long; ``break_push``: the breath
+    # this share over the note's through the join, for ``break_push_s``. Design: sized on
+    # that script's slurs; ``UNPRACTISED`` has them off (the clarinet until 2026-12-14).
+    break_tight: bool = True
+    break_rule_s: float = 0.02
+    vent_hand_s: float = 0.015
+    break_push: float = 0.15
+    break_push_s: float = 0.08
+    # a slur down across the break, ``leap_dab_semitones`` wide or wider: the tongue brushes the
+    # reed ``leap_dab`` deep (1: held shut) for ``leap_dab_s``, leaving ``leap_dab_after_s``
+    # after the fingers start, so the low note starts from its own register and not on the
+    # twelfth the upper note leaves sounding (C-014)
+    leap_dab: float = 0.3
+    leap_dab_s: float = 0.04
+    leap_dab_after_s: float = 0.0
+    leap_dab_semitones: int = 9
+
+    def of(self, note: Note, name: str) -> float:
+        """This habit for ``note``: its own value where it has one."""
+        for key, value in note.own:
+            if key == name:
+                return value
+        return getattr(self, name)
+
+
+# The player: the fitted marks and the practised crossing (C-013 to C-018).
+PLAIN = Habits()
+# The player without the practised crossing, as the clarinet was played until 2026-12-14. The
+# studies of the crossing compare against it (scripts/woodwind/clarinet_break.py), so their
+# stored results reproduce; performances play ``PLAIN``.
+UNPRACTISED = replace(
+    PLAIN,
+    break_tight=False,
+    break_rule_s=0.0,
+    vent_hand_s=0.0,
+    break_push=0.0,
+    leap_dab=0.0,
+    leap_dab_semitones=0,
+)
+
+
+@dataclass(frozen=True)
+class Performance:
+    """``controls``' result: the engine's inputs, the take's length, and per note of the played
+    line (trills written out) its beat, its key's release and its MIDI note."""
+
+    ctl: air.Controls
+    seconds: float
+    line: tuple[Note, ...]
+    keys: tuple[tuple[float, float], ...]
+
+
+# --- the line ---------------------------------------------------------------------------------
+
+
+def trill_interval(note: Note) -> int | None:
+    for m in note.marks():
+        if m == "tr":
+            return 2
+        if m.startswith("tr") and m[2:].isdigit():
+            return int(m[2:])
+    return None
+
+
+def trilled(note: Note, h: Habits = PLAIN) -> list[Note]:
+    """``note`` written out as its trill: the main note for ``trill_start_s``, then slurred
+    alternations with the upper note at ``trill_hz`` cycles a second, ending on the main note.
+    The first note keeps ``note``'s start and its other marks; too short for one cycle, the note
+    itself. Between the clarion's vents the right hand's order (``vent_hand_s``: first up, last
+    down) would start the upper note early and end it late (its share 0.57 -> 0.74 of the cycle,
+    measured, C-018), so its key goes down that much later and comes up that much earlier."""
+    interval = trill_interval(note)
+    art = " ".join(m for m in note.marks() if not m.startswith("tr"))
+    plain = replace(note, art=art)
+    if interval is None:
+        return [note]
+    period = 1.0 / h.of(note, "trill_hz")
+    start = h.of(note, "trill_start_s")
+    cycles = int((note.dur_s - start) / period)
+    if cycles < 1:
+        return [plain]
+    share = h.of(note, "trill_upper_share")
+    up = share * period
+    v = h.vent_hand_s if crossing(note.midi, note.midi + interval) == "vents" else 0.0
+    v = v if up - 2 * v > 0.02 else 0.0
+    out = [replace(plain, dur_s=start + v, shape=())]
+    t = note.onset_s + start
+    for _ in range(cycles):
+        out.append(Note(note.midi + interval, t + v, up - 2 * v, True, note.vel))
+        out.append(Note(note.midi, t + up - v, period - up + 2 * v, True, note.vel))
+        t += period
+    last = out[-1]
+    keep = " ".join(m for m in plain.marks() if m == "taper")
+    out[-1] = replace(last, dur_s=note.onset_s + note.dur_s - last.onset_s, art=keep)
+    return out
+
+
+def written_out(line: list[Note], h: Habits = PLAIN) -> list[Note]:
+    out: list[Note] = []
+    for note in sorted(line, key=lambda n: n.onset_s):
+        out += trilled(note, h)
+    return out
+
+
+def _joined(note: Note) -> bool:
+    """The note is joined to the one before: slurred or legato-tongued."""
+    return note.slurred or note.has("leg")
+
+
+def _breathed(note: Note) -> bool:
+    return note.has("breath") and not _joined(note)
+
+
+def _lead(note: Note, h: Habits) -> float:
+    """How long before its beat a ``breath`` note's breath starts."""
+    lead = h.of(note, "breath_lead_s")
+    return breath_lead(note.midi, note.vel, h.of(note, "breath_rise_s")) if lead is None else lead
+
+
+def nonleg_share(dur_s: float, h: Habits = PLAIN) -> float:
+    """The share of its length a non legato note's key is held: the fitted gap, in time, and at
+    least ``nonleg_min`` of the note."""
+    return max(1.0 - (1.0 - h.nonleg) * h.nonleg_at_s / dur_s, h.nonleg_min)
+
+
+def key_times(line: list[Note], h: Habits = PLAIN) -> list[tuple[float, float]]:
+    """Per note of a written-out line, its key's press and release (the K. 622 script's
+    ``events``): a joined note's key goes down on its beat, overlapping the note before; a
+    tongued note's goes down ``air.TONGUE_DELAY_S`` early, so the tongue leaves on the beat; a
+    ``breath`` note's goes down before the breath starts (its lead ahead of the beat)."""
+    out: list[tuple[float, float]] = []
+    last_off = 0.0
+    for k, n in enumerate(line):
+        nxt = line[k + 1] if k + 1 < len(line) else None
+        if nxt is not None and _joined(nxt):
+            off = nxt.onset_s + SLUR_OVERLAP_S
+        else:
+            if any(key == "length" for key, _ in n.own):
+                share = dict(n.own)["length"]
+            elif n.has("stmo"):
+                share = min(h.of(n, "stmo_s") / n.dur_s, h.of(n, "stmo_max"))
+            elif n.has("stacc"):
+                share = h.of(n, "stacc")
+            elif n.has("nonleg"):
+                share = nonleg_share(n.dur_s, replace(h, nonleg=h.of(n, "nonleg")))
+            elif n.has("ten"):
+                gap = h.of(n, "ten_contact_s") - air.TONGUE_DELAY_S
+                share = max(1.0 - gap / n.dur_s, 0.5)
+            elif _joined(n) and nxt is not None:
+                share = h.of(n, "slur_last")
+            else:
+                share = h.of(n, "detached")
+            off = n.onset_s + share * n.dur_s
+        if _joined(n):
+            on = n.onset_s
+        elif _breathed(n):
+            on = max(n.onset_s - _lead(n, h) - BREATH_FINGERS_AHEAD_S, last_off + 1e-3)
+        else:
+            on = max(n.onset_s - air.TONGUE_DELAY_S, last_off + 1e-3)
+        out.append((on, off))
+        last_off = off
+    return out
+
+
+def events(line: list[Note], keys: list[tuple[float, float]]) -> list[air.Event]:
+    """The keys of a written-out line. A note joined to one of the same pitch keeps its key
+    down (the later note's press carries its velocity; one release ends both)."""
+    ev: list[air.Event] = []
+    for k, (n, (on, off)) in enumerate(zip(line, keys, strict=True)):
+        nxt = line[k + 1] if k + 1 < len(line) else None
+        ev.append(air.Event(on, n.midi, True, n.vel))
+        if nxt is None or not (_joined(nxt) and nxt.midi == n.midi):
+            ev.append(air.Event(off, n.midi, False))
+    return ev
+
+
+def seconds_of(line: list[Note], tail_s: float = 0.6) -> float:
+    return max(n.onset_s + n.dur_s for n in line) + tail_s
+
+
+# --- the gestures -------------------------------------------------------------------------------
+
+
+def _window(n: int, t0_s: float, t1_s: float, edge_s: float) -> np.ndarray:
+    """0 outside [t0, t1], 1 inside, raised-cosine edges ``edge_s`` long inside the span."""
+    t = np.arange(n) / FS
+    up = np.clip((t - t0_s) / max(edge_s, 1e-9), 0.0, 1.0)
+    down = np.clip((t1_s - t) / max(edge_s, 1e-9), 0.0, 1.0)
+    return (0.5 - 0.5 * np.cos(np.pi * up)) * (0.5 - 0.5 * np.cos(np.pi * down))
+
+
+def shapes(line: list[Note], keys: list[tuple[float, float]], h: Habits) -> list[dy.Shaped]:
+    """Each note's dynamic inside it: its ``shape``, or its accent."""
+    out = []
+    for n, (_on, off) in zip(line, keys, strict=True):
+        t0, t1 = n.onset_s, max(off, n.onset_s + 0.02)
+        if n.shape:
+            share, vel = (np.array(v, dtype=float) for v in zip(*n.shape, strict=True))
+            kt = t0 + share * (t1 - t0)
+            out.append(dy.Shaped(t0, t1, n.midi, n.vel, kt, np.clip(vel, 0.0, 1.0)))
+        elif n.has("fp"):
+            out.append(dy.curve(t0, t1, n.midi, n.vel, fp=True, piano=h.of(n, "fp_piano")))
+        elif n.has("sfz") or n.has("acc"):
+            over = h.of(n, "sfz_vel" if n.has("sfz") else "acc_vel")
+            top = min(n.vel + over, 1.0)
+            c = dy.curve(t0, t1, n.midi, top, fp=True, piano=n.vel)
+            # the note's controls were set at its own velocity: the accent is the curve over it
+            out.append(dy.Shaped(t0, t1, n.midi, n.vel, c.knots_t, c.knots_v))
+    return out
+
+
+def _clarion(midi: int) -> bool:
+    return midi + cl.WRITTEN_SHIFT >= cl.midi_of("B4")
+
+
+def attacks(
+    ctl: air.Controls, line: list[Note], keys: list[tuple[float, float]], h: Habits
+) -> air.Controls:
+    """The tongued attacks' overshoot with the player's sizes (``clarinet.attack_overshoot``'s
+    shape), per note: every note not joined to the one before and not started by the breath."""
+    t = np.arange(ctl.mouth_pa.size) / FS
+    gain = np.ones_like(t)
+    for n, (on, _off) in zip(line, keys, strict=True):
+        if _joined(n) or _breathed(n):
+            continue
+        over = h.of(n, "clarion_attack_over") if _clarion(n.midi) else None
+        over = h.of(n, "attack_over") if over is None else over
+        over = cl.ATTACK_OVER if over is None else over
+        hold = h.of(n, "attack_hold_s")
+        fall = h.of(n, "attack_fall_s")
+        hold = cl.ATTACK_HOLD_S if hold is None else hold
+        fall = cl.ATTACK_FALL_S if fall is None else fall
+        x = (t - (on + air.TONGUE_DELAY_S + hold)) / fall
+        bump = np.where(
+            t < on, 0.0, np.where(x < 0, 1.0, 0.5 + 0.5 * np.cos(np.pi * np.clip(x, 0, 1)))
+        )
+        gain *= 1 + over * bump
+    return replace(ctl, mouth_pa=ctl.mouth_pa * gain)
+
+
+def _own_attacks(line: list[Note], h: Habits) -> bool:
+    names = ("attack_over", "clarion_attack_over", "attack_hold_s", "attack_fall_s")
+    return any(getattr(h, k) is not None for k in names) or any(
+        k in names for n in line for k, _ in n.own
+    )
+
+
+def tongue_dabs(ctl: air.Controls, line: list[Note], h: Habits) -> air.Controls:
+    """The legato tongue: on each ``leg`` note the tongue leans on the reed ``leg_depth`` deep
+    for ``leg_contact_s``, leaving on the beat."""
+    tongue = ctl.tongue.copy()
+    hit = False
+    for n in line:
+        if not n.has("leg"):
+            continue
+        hit = True
+        t1 = n.onset_s
+        t0 = t1 - h.of(n, "leg_contact_s")
+        w = _window(tongue.size, t0, t1, air.TONGUE_MOVE_S)
+        tongue = np.maximum(tongue, h.of(n, "leg_depth") * w)
+    return replace(ctl, tongue=tongue) if hit else ctl
+
+
+def flutter(
+    ctl: air.Controls, line: list[Note], keys: list[tuple[float, float]], h: Habits
+) -> air.Controls:
+    """Flutter-tonguing: the mouth pressure swings ``flz_depth`` each way about the note's own
+    at ``flz_hz``, through the note and its release (the tongue's roll interrupts the air; the
+    reed is not touched)."""
+    mouth = ctl.mouth_pa.copy()
+    t = np.arange(mouth.size) / FS
+    hit = False
+    for n, (_on, off) in zip(line, keys, strict=True):
+        if not n.has("flz"):
+            continue
+        hit = True
+        w = _window(mouth.size, n.onset_s, off + 0.1, 0.03)
+        swing = np.sin(2 * np.pi * h.of(n, "flz_hz") * (t - n.onset_s))
+        mouth *= 1 - h.of(n, "flz_depth") * w * swing
+    return replace(ctl, mouth_pa=mouth) if hit else ctl
+
+
+def breath_starts(
+    ctl: air.Controls, line: list[Note], keys: list[tuple[float, float]], h: Habits
+) -> air.Controls:
+    """A ``breath`` note starts without the tongue: the tongue is off the reed from the end of
+    the sound before it, and the mouth pressure rises from nothing over ``breath_rise_s``,
+    starting the note's lead ahead of its beat (``breath_lead``)."""
+    mouth, tongue = ctl.mouth_pa.copy(), ctl.tongue.copy()
+    n_s = mouth.size
+    hit = False
+    for k, n in enumerate(line):
+        if not _breathed(n):
+            continue
+        hit = True
+        rise = h.of(n, "breath_rise_s")
+        prev_off = keys[k - 1][1] if k else 0.0
+        a = max(n.onset_s - _lead(n, h), keys[k][0] + 0.005)
+        ia, ib = int(round(a * FS)), min(int(round((a + rise) * FS)), n_s)
+        i_prev = min(int(round((prev_off + 0.06) * FS)), ia) if k else 0
+        tongue[i_prev:] = np.where(
+            np.arange(i_prev, n_s) < int(round(keys[k][1] * FS)), 0.0, tongue[i_prev:]
+        )
+        mouth[i_prev:ia] = 0.0
+        s = np.arange(1, ib - ia + 1) / max(ib - ia, 1)
+        mouth[ia:ib] *= 0.5 - 0.5 * np.cos(np.pi * s)
+    return replace(ctl, mouth_pa=mouth, tongue=tongue) if hit else ctl
+
+
+_LEADS: dict[tuple, float] = {}
+
+
+def breath_lead(midi: int, vel: float, rise_s: float, seeds: tuple[int, ...] = (1, 2, 3)) -> float:
+    """How long a note started by the breath alone takes to reach half its level, from the
+    breath's start: the note played from silence on ``seeds``, the median (cached in
+    cache/woodwind/clarinet_player_leads.json per reed, vents and rise). A note that does not
+    speak on every seed gets the rise time itself."""
+    import json
+
+    from scipy import ndimage
+
+    tag = f"{cl.reed_tag()}|{cl.VENTS}|{cl.LOWER_VENT}|{rise_s:.3f}"
+    key = (tag, midi, round(vel, 2))
+    if key in _LEADS:
+        return _LEADS[key]
+    path = cl.CACHE / "clarinet_player_leads.json"
+    table = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    name = f"{tag}|{midi}|{round(vel, 2):.2f}"
+    if name not in table:
+        geo = cl.tune(verbose=False)
+        a, hold = 0.2, 1.4
+        got = []
+        for seed in seeds:
+            line = [
+                Note(
+                    midi,
+                    a,
+                    hold,
+                    vel=vel,
+                    art="breath",
+                    own=(("breath_lead_s", 0.0), ("length", 1.0)),
+                )
+            ]
+            out = cl.simulate(geo, controls(line, replace(PLAIN, breath_rise_s=rise_s), seed).ctl)
+            x = np.abs(np.asarray(out["radiated"], float))
+            w = max(int(round(2 * FS / air.hz(midi))), int(0.002 * FS))
+            env = ndimage.uniform_filter1d(ndimage.maximum_filter1d(x, w), w)
+            seg = env[int(a * FS) : int((a + 1.1) * FS)]
+            top = float(np.median(seg[2 * seg.size // 3 :]))
+            idx = np.flatnonzero(seg >= 0.5 * top) if top > 0 else np.array([])
+            if idx.size:
+                got.append(idx[0] / FS)
+        table[name] = round(float(np.median(got)), 4) if len(got) == len(seeds) else rise_s
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(table, indent=1), encoding="utf-8", newline="\n")
+    _LEADS[key] = float(table[name])
+    return _LEADS[key]
+
+
+def crossing(a: int, b: int) -> str:
+    """What a move of the fingers from ``a`` to ``b`` (concert) crosses: "break" (the register
+    key moves), "vents" (both in the clarion, the register key's vent changes: written G5 up
+    plays on the upper vent) or "" (neither)."""
+    fa, fb = cl.fingering(a), cl.fingering(b)
+    if fa is None or fb is None:
+        return ""
+    reg = cl.CI["Reg"]
+    if fa[reg] != fb[reg]:
+        return "break"
+    upper = cl.midi_of("G5") - cl.WRITTEN_SHIFT
+    if fa[reg] and (a < upper) != (b < upper):
+        return "vents"
+    return ""
+
+
+def leap_down(a: int, b: int, semitones: int = 0) -> bool:
+    """A move down across the break, ``semitones`` wide or wider."""
+    return crossing(a, b) == "break" and a - b >= max(semitones, 1)
+
+
+def _order(a: int, b: int, h: Habits) -> tuple[bool, dict[int, float]]:
+    """How the fingers move in a slur from ``a`` to ``b``: whether they start together
+    (``break_tight``), and each control's lead over the others (s; negative: later)."""
+    kind = crossing(a, b)
+    if not kind:
+        return False, {}
+    leads: dict[int, float] = {}
+    up = b > a
+    if kind == "break" and h.break_rule_s:
+        # the register key the last control down going up, the first up going down
+        leads[cl.CI["Reg"]] = -h.break_rule_s if up else h.break_rule_s
+    if kind == "vents" and h.vent_hand_s:
+        # the right hand (it switches the vent) lifts first going up, lands last going down
+        lead = h.vent_hand_s if up else -h.vent_hand_s
+        leads |= {cl.CI[c]: lead for c in cl.RH_DOWN}
+    return h.break_tight, leads
+
+
+def slurs(ev: list[air.Event]) -> list[tuple[float, int, int]]:
+    """(time, from, to) of every move of the fingers while a note sounds (``air.perform``'s
+    event logic: a key pressed while another is held, or released back to a held one)."""
+    kw = cl.KEYWORK
+    out: list[tuple[float, int, int]] = []
+    held: list[int] = []
+    for e in sorted(
+        (e for e in ev if kw.fingering(e.midi) is not None), key=lambda e: (e.t_s, e.on)
+    ):
+        if e.on:
+            if held and held[-1] != e.midi:
+                out.append((e.t_s, held[-1], e.midi))
+            held = [x for x in held if x != e.midi] + [e.midi]
+        else:
+            was = held[-1] if held else None
+            held = [x for x in held if x != e.midi]
+            if e.midi == was and held:
+                out.append((e.t_s, e.midi, held[-1]))
+    return out
+
+
+def pressed_tracks(ev: list[air.Event], seconds: float, seed: int, h: Habits) -> np.ndarray:
+    """``air.perform``'s controls (n x controls, 0 up .. 1 down), draw for draw, with the
+    fingers ordered at each crossing slur as ``_order`` says. With nothing to order it is
+    ``air.perform``'s own, sample for sample."""
+    from tutti.core.common import rng
+
+    kw = cl.KEYWORK
+    n = int(round(seconds * FS))
+    playable = [e for e in ev if kw.fingering(e.midi) is not None]
+    first = next((e.midi for e in playable if e.on), None)
+    rest = kw.fingering(first) if first else np.zeros(kw.n_controls)
+    tracks = [air._Track(n, float(rest[k])) for k in range(kw.n_controls)]
+    gen = rng(seed, kw.rng_name)
+    bias = gen.uniform(0.0, air.FINGER_BIAS_S, kw.n_controls)
+    target = np.asarray(rest, dtype=float).copy()
+    held: list[int] = []
+
+    def move_to(t: float, midi: int, came_from: int | None) -> None:
+        nonlocal target
+        tight, leads = (False, {}) if came_from is None else _order(came_from, midi, h)
+        new = np.asarray(kw.fingering(midi), dtype=float)
+        for k in np.flatnonzero(new != target):
+            press = new[k] > 0
+            late = 0.0 if tight else bias[k]
+            delay = max(0.0, late + air.FINGER_JITTER_S * gen.standard_normal())
+            base = air.FINGER_CLOSE_S if press else air.FINGER_OPEN_S
+            dur = base * max(0.3, 1 + air.FINGER_SPEED_SPREAD * gen.standard_normal())
+            t0 = t + delay - leads.get(int(k), 0.0)
+            tracks[k].ramp(t0, dur, new[k], "press" if press else "release")
+        target = new
+
+    for e in sorted(playable, key=lambda e: (e.t_s, e.on)):
+        if e.on:
+            came_from = held[-1] if held and held[-1] != e.midi else None
+            held = [x for x in held if x != e.midi] + [e.midi]
+            move_to(e.t_s, e.midi, came_from)
+        else:
+            was = held[-1] if held else None
+            held = [x for x in held if x != e.midi]
+            if e.midi == was and held:
+                move_to(e.t_s, held[-1], e.midi)
+    return np.stack([tr.a for tr in tracks], axis=1)
+
+
+def crossings(
+    ctl: air.Controls, ev: list[air.Event], seconds: float, seed: int, h: Habits
+) -> air.Controls:
+    """``ctl`` (``clarinet.perform``'s for the keys ``ev`` and ``seed``) with every slur into
+    another register played as ``h`` says: the fingers together and ordered (``_order``), and
+    the breath pushed ``break_push`` over the note's through the join for ``break_push_s``
+    (from 20 ms before the fingers move). With the crossing habits off: ``ctl`` itself."""
+    from tutti.woodwind import fingers
+
+    joins = [(t, a, b) for t, a, b in slurs(ev) if crossing(a, b)]
+    if not joins:
+        return ctl
+    if h.break_tight or h.break_rule_s or h.vent_hand_s:
+        hts = air.hole_heights(cl.KEYWORK, pressed_tracks(ev, seconds, seed, h))
+        area = fingers.soft_landing(air.hole_area(hts, np.asarray(cl.HOLE_B)))
+        ctl = replace(ctl, hole_area_m2=area, hole_h_m=hts)
+    low = [t for t, a, b in joins if h.leap_dab and leap_down(a, b, h.leap_dab_semitones)]
+    if low:
+        tongue = ctl.tongue.copy()
+        for t_join in low:
+            t1 = t_join + h.leap_dab_after_s
+            w = _window(tongue.size, t1 - h.leap_dab_s, t1, air.TONGUE_MOVE_S)
+            tongue = np.maximum(tongue, h.leap_dab * w)
+        ctl = replace(ctl, tongue=tongue)
+    if h.break_push:
+        mouth = ctl.mouth_pa.copy()
+        t = np.arange(mouth.size) / FS
+        for t_join, _a, _b in joins:
+            t0 = t_join - 0.02
+            x = np.clip((t - t0) / h.break_push_s, 0.0, 1.0)
+            mouth *= 1 + h.break_push * np.where((t >= t0) & (x < 1), np.sin(np.pi * x) ** 2, 0.0)
+        ctl = replace(ctl, mouth_pa=mouth)
+    return ctl
+
+
+# --- the player ---------------------------------------------------------------------------------
+
+
+def controls(
+    line: list[Note], habits: Habits | None = None, seed: int = 1, tail_s: float = 0.6
+) -> Performance:
+    """The engine's inputs for ``line`` (any order; concert MIDI), played with ``habits``
+    (``PLAIN``). ``seed``: the take (the fingers' and the breath noise's draws,
+    ``clarinet.perform``'s)."""
+    h = habits or PLAIN
+    for n in line:
+        for m in n.marks():
+            if m not in MARKS and trill_interval(replace(n, art=m)) is None:
+                raise ValueError(f"unknown mark {m!r}")
+    played = written_out(line, h)
+    keys = key_times(played, h)
+    ev = events(played, keys)
+    seconds = seconds_of(played, tail_s)
+    tapers = [off for n, (_on, off) in zip(played, keys, strict=True) if n.has("taper")]
+    soft = [keys[k][0] for k, n in enumerate(played) if _breathed(n)]
+    rel = tapers or "tongue"
+    if _own_attacks(played, h):
+        ctl = cl.perform(ev, seconds, seed=seed, law="players", attack=False, releases=rel)
+        ctl = attacks(ctl, played, keys, h)
+    elif soft:  # no tongued attack's overshoot on a note the breath starts
+        ctl = cl.perform(
+            ev, seconds, seed=seed, law="players", attack=False, releases=tapers or "tongue"
+        )
+        hard = [t for t in cl.tongued_onsets(ev) if all(abs(t - s) > 1e-9 for s in soft)]
+        ctl = cl.attack_overshoot(ctl, hard)
+    else:
+        ctl = cl.perform(ev, seconds, seed=seed, law="players", releases=tapers or "tongue")
+    sh = shapes(played, keys, h)
+    if sh:
+        with cl.air_reed():
+            ctl = dy.apply(ctl, sh, loudness.clarinet_players_gamma, None, air.LEGATO_BREATH_S)
+    ctl = tongue_dabs(ctl, played, h)
+    ctl = flutter(ctl, played, keys, h)
+    ctl = breath_starts(ctl, played, keys, h)
+    ctl = crossings(ctl, ev, seconds, seed, h)
+    return Performance(ctl, seconds, tuple(played), tuple(keys))

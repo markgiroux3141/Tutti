@@ -1,0 +1,220 @@
+{
+ "bands_hz": [
+  [
+   50,
+   1500
+  ],
+  [
+   1500,
+   4000
+  ],
+  [
+   4000,
+   8000
+  ],
+  [
+   8000,
+   16000
+  ]
+ ],
+ "notes": [
+  "E3",
+  "F#3",
+  "G3",
+  "A3",
+  "B3",
+  "C4",
+  "D4",
+  "E4",
+  "G4",
+  "A4",
+  "B4",
+  "C5",
+  "D5",
+  "E5",
+  "F5",
+  "G5",
+  "G#5",
+  "A5",
+  "A#5",
+  "C6"
+ ],
+ "by_register": {
+  "chalumeau_mf": {
+   "today": {
+    "notes": 8,
+    "bands_db": [
+     -0.2,
+     7.4,
+     1.4,
+     -3.6
+    ],
+    "distance_db": 9.69
+   },
+   "shell": {
+    "notes": 8,
+    "bands_db": [
+     -0.0,
+     1.8,
+     2.1,
+     -5.4
+    ],
+    "distance_db": 8.32
+   }
+  },
+  "chalumeau_ff": {
+   "today": {
+    "notes": 8,
+    "bands_db": [
+     -0.3,
+     5.8,
+     1.6,
+     -7.5
+    ],
+    "distance_db": 7.63
+   },
+   "shell": {
+    "notes": 8,
+    "bands_db": [
+     -0.2,
+     3.7,
+     10.1,
+     12.0
+    ],
+    "distance_db": 7.25
+   }
+  },
+  "throat_mf": {
+   "today": {
+    "notes": 2,
+    "bands_db": [
+     -0.5,
+     11.1,
+     6.5,
+     -8.5
+    ],
+    "distance_db": 11.41
+   },
+   "shell": {
+    "notes": 2,
+    "bands_db": [
+     -0.3,
+     8.3,
+     10.5,
+     -5.0
+    ],
+    "distance_db": 10.48
+   }
+  },
+  "throat_ff": {
+   "today": {
+    "notes": 2,
+    "bands_db": [
+     -0.9,
+     6.5,
+     5.0,
+     -4.1
+    ],
+    "distance_db": 9.69
+   },
+   "shell": {
+    "notes": 2,
+    "bands_db": [
+     -0.4,
+     3.7,
+     10.7,
+     11.2
+    ],
+    "distance_db": 8.64
+   }
+  },
+  "clarion_mf": {
+   "today": {
+    "notes": 10,
+    "bands_db": [
+     -0.0,
+     1.0,
+     1.8,
+     -9.4
+    ],
+    "distance_db": 7.33
+   },
+   "shell": {
+    "notes": 10,
+    "bands_db": [
+     0.0,
+     -5.9,
+     -0.4,
+     -9.9
+    ],
+    "distance_db": 9.2
+   }
+  },
+  "clarion_ff": {
+   "today": {
+    "notes": 10,
+    "bands_db": [
+     -0.1,
+     1.2,
+     2.0,
+     -14.1
+    ],
+    "distance_db": 9.03
+   },
+   "shell": {
+    "notes": 10,
+    "bands_db": [
+     0.0,
+     -0.5,
+     7.1,
+     11.8
+    ],
+    "distance_db": 13.03
+   }
+  },
+  "all_mf": {
+   "today": {
+    "notes": 20,
+    "bands_db": [
+     -0.1,
+     6.4,
+     2.0,
+     -6.7
+    ],
+    "distance_db": 8.8
+   },
+   "shell": {
+    "notes": 20,
+    "bands_db": [
+     0.0,
+     -0.7,
+     1.7,
+     -8.0
+    ],
+    "distance_db": 9.0
+   }
+  },
+  "all_ff": {
+   "today": {
+    "notes": 20,
+    "bands_db": [
+     -0.2,
+     4.3,
+     2.6,
+     -8.0
+    ],
+    "distance_db": 8.57
+   },
+   "shell": {
+    "notes": 20,
+    "bands_db": [
+     -0.1,
+     2.3,
+     9.4,
+     11.8
+    ],
+    "distance_db": 10.65
+   }
+  }
+ }
+}
