@@ -87,6 +87,7 @@ def takes(
     fresh: bool = False,
     log=print,
     jobs: int | None = None,
+    order: int = 2,
 ) -> dict[str, np.ndarray]:
     """Each part's channels (4, n), or (9, n) for a second-order take
     (docs/rooms/SECOND_ORDER_PLAN.md), or (18, n) for a wind's two second-order sources (the
@@ -99,6 +100,11 @@ def takes(
     differ (a cello's open strings ring about 7 s after a loud chord, a violin's stopped
     notes under a second).
 
+    `order`: the takes' directions, 2 (nine channels a source, docs/rooms/SECOND_ORDER_PLAN.md)
+    or 1 (the four alone: `tutti render --order 1`). A kept channels file of the other order is
+    stale (its channel count says which: four is first order), so a folder holds one order;
+    keep each order's takes in its own folder.
+
     The parts that are played are played side by side, `jobs` at a time (None: `free_cores`),
     each its own process with its own seed: a part's samples are the same whatever plays
     beside it. Inside a part the session plays its pieces side by side too
@@ -110,9 +116,14 @@ def takes(
     side = score.with_name(f"{score.stem}.edits.ly")
     stamp = max(p.stat().st_mtime for p in (score, side) if p.exists())
 
+    if order not in (1, 2):
+        raise ValueError(f"order {order}: 1 or 2")
+
     def stale(part: str) -> bool:
         wxyz = folder / f"{part}_wxyz.wav"
-        return not wxyz.exists() or wxyz.stat().st_mtime < stamp or part not in starts
+        if not wxyz.exists() or wxyz.stat().st_mtime < stamp or part not in starts:
+            return True
+        return (sf.info(wxyz).channels == 4) != (order == 1)
 
     todo = [part for part in parts if fresh or stale(part)]
     if todo:
@@ -126,6 +137,7 @@ def takes(
             wav, wxyz = folder / f"{part}.wav", folder / f"{part}_wxyz.wav"
             cmd = [str(TUTTI), "render", str(score), "--part", part, "-o", str(wav)]
             cmd += ["--channels", str(wxyz), "--knobs", json.dumps({"seed": parts[part][1]})]
+            cmd += ["--order", str(order)]
             # a room answers a ring cut short: each part ends where its last note has died
             cmd += ["--ring-out"]
             done = subprocess.run(
@@ -155,6 +167,7 @@ def takes(
         wxyz = folder / f"{part}_wxyz.wav"
         x, fs = sf.read(wxyz, dtype="float64")
         assert fs == FS and x.shape[1] in CHANNELS, (fs, x.shape)
+        assert (x.shape[1] == 4) == (order == 1), (part, x.shape, order)
         out[part] = (starts[part], x.T)
     first = min(t for t, _ in out.values())
     n = max(int(round((t - first) * FS)) + x.shape[1] for t, x in out.values())

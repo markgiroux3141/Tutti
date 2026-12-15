@@ -455,3 +455,27 @@ The trade is an open call for the ear (SO4).**
 matched; times measured; the A / B for the user's ear (reports/rooms/serenade/second_order/).
 Keep every earlier Serenade render (the user's rule).
 The handoff with its prompt: [SO4_HANDOFF.md](SO4_HANDOFF.md) (2026-12-15).
+
+**SO4's outcome (built and screened 2026-12-15; the verdict awaits the ear).**
+reports/rooms/serenade/second_order/README.md has the numbers.
+
+- **Built.** `ensemble.takes(order=1|2)` (default 2) passes `--order` to `tutti render`; a kept
+  channels file of the other order is stale (four channels = first order), tested
+  (tests/rooms/test_ensemble.py). `serenade.py --order 1|2` (default 1, the heard recordings, until
+  the verdict) and `--ab` (both orders, `takes_o1/` and `takes_o2/`, `serenade_mid_detailed_o1.wav` /
+  `_o2.wav` at -20 LUFS); `scripts/rooms/serenade_so4.py`, the screen. The release `tutti` had to
+  be rebuilt (it predated SO3's `--order`).
+- **One performance heard two ways**: each part's listening take is the same to the sample at both
+  orders. **o1 is not the heard `serenade_mid_detailed.wav`**: the violins' and the bass's takes
+  are, the viola's and the cello's are other performances, by f9b7cc0 (the bowing work; bisected
+  on the viola: 443e8a2 plays the heard take, f9b7cc0 o1's; not the fff step alone).
+- **The screen**: at the pair, nine take 2.9-3.2 dB off the 250 Hz octave (the viola -3.7 dB
+  there, the cello -1.8 / -2.8 at 250 / 500 Hz), 0.5-0.9 dB off 4-8 kHz, the rest within 0.8;
+  the pair's correlation 0.25 -> 0.24 (width unmoved); the direct sound against the room moves
+  1-2 dB per part and microphone either way, the violins' top 1.7-2.1 dB more room.
+- **Times** (the horn's batch running, 2 cores free): the takes 283 -> 433 s, the room 211 -> 407 s
+  (x 1.9; the tail at the mics 1 min 55 s -> 4 min 14 s).
+- **Next: the ear.** Nine adopted: `ensemble.takes` stays at 2, `serenade.py`'s default goes to 2,
+  the Serenade's recordings are made again at nine (the first-order ones kept in
+  reports/rooms/serenade/first_order/). Four kept: `ensemble.takes`' default goes to 1, SO3's leans
+  stay in the specs unused by rooms.

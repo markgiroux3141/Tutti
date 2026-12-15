@@ -168,3 +168,8 @@ To compute, on a machine another session shared: the five takes 4 min 48 s (stea
 the detailed room 41 min (the rays 3 min, the tail at the six microphones 35 min; 12 min for
 four microphones on the first recording). With the takes and the responses kept, writing a set
 again takes 2-3 min. Making this faster: docs/rooms/ROOM_SPEED_HANDOFF.md.
+
+## Second order (SO4, 2026-12-15)
+
+The recording at four and at nine channels a player, A / B for the ear: second_order/ (its
+README). Its takes are made today, so its viola and cello are not the heard ones (f9b7cc0).

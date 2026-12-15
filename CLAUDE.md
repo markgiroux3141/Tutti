@@ -760,6 +760,12 @@ imported; the instruments are maintained only here. The room engine came over on
     should be the default"): two omnis 1 m apart, 3.5 m from the players' middle, 3 m up,
     where the direct sound against the room measures halfway between a close pair at 2.2 m
     ("a little too close to the strings") and omnis at 9 m ("a little too far away").
+  - **Second order in a room (SO4, 2026-12-15, awaits the ear):** `ensemble.takes(order=1|2)`
+    (default 2; a kept file of the other order is played again), `serenade.py --ab` ->
+    reports/rooms/serenade/second_order/ (`_o1` / `_o2`, its README: nine take ~3 dB off the
+    pair's 250 Hz, mostly the viola; the room x 1.9); `serenade.py` stays at order 1 until the
+    verdict. **The viola's and the cello's Serenade takes moved with f9b7cc0** (the bowing work):
+    any Serenade rendered now has another viola and cello than the heard one.
   - Players in a room share `tutti/rooms/ensemble.py` (a score's parts as takes with
     directions, seats, pairs; `scripts/rooms/takes_screen.py` lists a written note that does
     not sound). **Tchaikovsky's Serenade for Strings, Op. 48, I, bars 1-15, one player a

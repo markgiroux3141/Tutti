@@ -32,8 +32,9 @@ One piece a session, in this order; each starts from the handoff prompt its pred
 - [x] **SO3** the strings at second order: the per-mode leans extended and refitted, Rust,
   re-frozen specs (2026-12-15: built, all four fitted, the check mixed; SECOND_ORDER_PLAN.md
   "SO3's outcome").
-- [ ] **SO4** the Serenade at nine channels, A / B for the ear. Easy. Opus.
-- [ ] **WR3** the clarinet's player in Rust, bit for bit (may take two sessions: `air.perform` and
+- [ ] **SO4** the Serenade at nine channels, A / B for the ear. Easy. Opus. (2026-12-15: built,
+  rendered and screened; tick at the user's verdict, SECOND_ORDER_PLAN.md "SO4's outcome".)
+- [ ] **WR3** ([WR3_HANDOFF.md](WR3_HANDOFF.md)) the clarinet's player in Rust, bit for bit (may take two sessions: `air.perform` and
   `clarinet.perform` first, then `clarinet_player`'s marks and crossing). Large but mechanical.
   Opus.
 - [ ] **WR4** the clarinet in the session and the app. Moderate. Opus.
@@ -85,7 +86,13 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   order-1's): the single partials' swings come 1-2 dB nearer the players', D falls up to 9 %, and
   the band patterns' r against TU Berlin's moves -0.12..+0.11 (ceilings 0.33-0.56: the body,
   option C). Nine cost 10-24 % over four. The trade is for the ear: SO4.
-- Next: SO4 (the Serenade at nine against four, A / B).
+- **SO4: built, awaiting the ear (2026-12-15).** The Serenade's recording at four and at nine
+  channels a player, one performance (reports/rooms/serenade/second_order/, its README): nine
+  take ~3 dB off the pair's 250 Hz octave (mostly the viola), the width unmoved, the room x 1.9.
+  The viola's and the cello's Serenade takes moved with f9b7cc0 (the bowing work), so o1 is not
+  the heard recording; the A / B is fair (the listening takes the same to the sample).
+- Next: the user's verdict on SO4 (it sets `ensemble.takes`' default), then WR3
+  ([WR3_HANDOFF.md](WR3_HANDOFF.md)); WR3 doesn't wait on the verdict.
 
 ## What the two have today (the audit, 2026-12-15)
 

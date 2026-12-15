@@ -131,3 +131,44 @@ def test_a_wind_s_channels_file_is_read_as_its_two_sources(tmp_path):
     placed = en.takes(score, {"cl": ("clarinet", 2)}, tmp_path)
     assert placed["cl"].shape == (18, 480)
     assert np.allclose(placed["cl"], take, atol=1e-7)
+
+
+def test_a_take_of_the_other_order_is_played_again(tmp_path, monkeypatch):
+    """SO4: a kept four-channel file serves order 1 as it is; order 2 plays the part again with
+    `--order 2` (and order 1 a nine-channel file with `--order 1`)."""
+    import json
+    import os
+
+    import soundfile as sf
+
+    score = tmp_path / "piece.ly"
+    score.write_text("% a score\n", encoding="utf-8")
+    old = score.stat().st_mtime - 10
+    os.utime(score, (old, old))
+    four = 0.01 * np.random.default_rng(3).standard_normal((4, 480))
+    sf.write(tmp_path / "vc_wxyz.wav", four.T, en.FS, subtype="FLOAT")
+    (tmp_path / "starts.json").write_text(json.dumps({"vc": 0.5}), encoding="utf-8")
+    asked = []
+
+    def run(cmd, **kw):
+        asked.append(cmd)
+        rows = 4 if cmd[cmd.index("--order") + 1] == "1" else 9
+        wxyz = cmd[cmd.index("--channels") + 1]
+        sf.write(wxyz, np.zeros((480, rows)), en.FS, subtype="FLOAT")
+
+        class Done:
+            returncode, stdout, stderr = 0, "the take starts 0.5 s into the score", ""
+
+        return Done()
+
+    monkeypatch.setattr(en.subprocess, "run", run)
+    parts = {"vc": ("cello", 4)}
+    placed = en.takes(score, parts, tmp_path, order=1, log=lambda line: None)
+    assert not asked and np.allclose(placed["vc"], four, atol=1e-7)
+    placed = en.takes(score, parts, tmp_path, order=2, log=lambda line: None)
+    assert len(asked) == 1 and asked[0][asked[0].index("--order") + 1] == "2"
+    assert placed["vc"].shape == (9, 480)
+    en.takes(score, parts, tmp_path, order=2, log=lambda line: None)  # kept now
+    assert len(asked) == 1
+    placed = en.takes(score, parts, tmp_path, order=1, log=lambda line: None)
+    assert len(asked) == 2 and placed["vc"].shape == (4, 480)
