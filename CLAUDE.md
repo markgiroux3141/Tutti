@@ -19,6 +19,65 @@ built there and imported; the instruments are maintained only here.
   (`fingers.py`: no finger clicks); K. 622 508 of 508 in tune. Open: the squeak's player fix,
   written B4's vent, the breath taper by ear (docs/woodwind/CLARINET_DEPTH_PLAN.md); the tongued
   attacks' click (WOODWIND_PLAN.md "The fingers' clicks").
+  **The player: the practised crossing and the fitted marks are the rule since 2026-12-14
+  (CLARINET_DEEP_REED_PLAN.md C-013 to C-018; the instrument untouched; the user on the listening sets:
+  "the listen files sound good", then on K. 622 with them: "ya, this sounds good, let's make these the
+  rule").** The clarinet has a player module, `tutti/woodwind/clarinet_player.py` (a line of `Note`s with
+  marks by name: `ten`, `leg`, `nonleg`, `stacc`, `stmo`, `acc`, `sfz`, `fp`, `flz`, `tr`, `breath`,
+  `taper`; `Habits` carries every size with its source; `PLAIN` is the player, the crossing on;
+  **`UNPRACTISED` is the player without the crossing, which the crossing's studies compare against so
+  stored results reproduce**; with no marks and no slur into another register a line is
+  `clarinet.perform`'s sample for sample). **K. 622 plays it** (`clarinet_mozart_k622.MARKS`, on: a dot is
+  the fitted staccato 55 %, an unmarked note the fitted non legato, a 29 ms gap with fast notes keeping
+  80 %, a slur into another register the crossing; the script keeps its own trills, grace notes and
+  portato; off only for the studies' "before" takes): all 45 takes re-rendered, 2 415 of 2 415 notes in
+  tune, no audit fault; the takes without the tongue (`clarinet_k622_gentle.py`, the crossing its default)
+  501 of 501, holes 24 to 7. **The no-tongue Adagio is kept by the user's ask in
+  reports/woodwind/mozart_k622/adagio_no_tongue/** (as first heard and with the crossing); the other
+  first-heard no-tongue takes in .../gentle/first_heard/; the `_before` / `_today` comparison files are
+  left in place. Staccato, staccatissimo, non legato, the tongued slur, trills and the flutter's rate are fitted
+  to the Philharmonia clarinettist (`scripts/woodwind/clarinet_articulations.py`); accents, sfz and fp are
+  design; the flutter is half as deep as his. **The break's hole and the squeak are the player's fingers
+  and tongue, not the vents** (`scripts/woodwind/clarinet_break.py`): the crossing (at a slur
+  into another register the fingers start together, the register key last down going up and first up
+  going down by 20 ms, the right hand lifting first / landing last between the clarion's vents, the breath
+  pushed 15 %, and at a leap down of 9 semitones or more the tongue brushes the reed). Up across the break
+  the holes fall 89 to 51 of 105 slurs and the median's lowest point -18.6 to -11.9 dB (URMP's
+  clarinettists' shallow quarter); **slurs down across the break landed 442 of 900 without it (80 of 300
+  at mf: the low note stays on the upper one's twelfth) and 898 with it**; a trill between the clarion's
+  vents keeps its fitted share (the keys' times make up for the hand's order); K. 622 in tune both ways, its holes 24
+  to 7 without the tongue and 12 to 5 as printed. Not the player's: G4 to written B4 (the vent, `lvre`),
+  and the clarion's slow tongued start (a stronger attack falsified, C-016). Listening:
+  reports/woodwind/clarinet/break/listen/ (`_today` / `_rule`), .../articulations/listen/ and
+  reports/woodwind/mozart_k622/marks/listen/ (`_before` / `_marks`). The finger tracks at a crossing are `air.perform`'s rebuilt draw for draw in the player
+  (`pressed_tracks`): `air.py` is not edited, and must stay level with it.
+  **The deep reed's pathway, closed by ear (2026-12-14, branch `clarinet-deep-reed`,
+  docs/woodwind/CLARINET_DEEP_REED_PLAN.md, ledger C-001 on; today's clarinet stays until the user says a
+  new one sounds better):** step 0 done, no reed built. The bench (`scripts/woodwind/clarinet_tonguing.py`,
+  reports/woodwind/clarinet/deep_reed/step0/): chalumeau and throat attacks are a player's in periods
+  (11-13; the Philharmonia clarinettist 8-15), **the clarion's are 4-5 times a player's** (B4-C6 63-110 ms
+  against 14-29), so staccato there fails from 6-8 a second (below it holds to 8); the level's range
+  already meets Iowa's in every register. The user on the listening set (step0/listen/): "This is sounding
+  pretty good" (no file named). Then K. 622 without the tongue (`scripts/woodwind/clarinet_k622_gentle.py`,
+  reports/woodwind/mozart_k622/gentle/, C-005: breath starts, every note joined): all in tune, but slurs
+  across the break open a hole of 14-31 dB for 30-105 ms (as printed too); the user: "everything sounds
+  really good". The K. 622 script's swells now read the clarinet's own law (C-006, every take re-rendered,
+  unheard). A player's wander (`scripts/woodwind/clarinet_human.py`, C-008 / C-009): real clarinettists' held
+  notes move 0.3-0.4 dB and under a cent with no vibrato, onsets 7 % of the spacing. The user: the level's
+  wander at the players' size "is good", twice it "too chaotic", the timing "too off beat": halved
+  (`clarinet_human.HUMAN`; that set in mozart_k622/human/ awaits the ear); no lip input wanted (today's
+  engine has one embouchure a take). What is left, the articulations included: the plan's "What is left".
+  **The deep reed is closed for the clarinet (C-010 to C-012; the user, 2026-12-14: "it's worse. It's
+  buzzy sounding. The original is much better. I think we don't need deep reed for this instrument"). The
+  quick test that was heard:** a shell reed as one half of
+  the double reed's pair (the lay is the mirror plane, no engine change; `scripts/woodwind/clarinet_reed_shell.py`,
+  `clarinet_shell_play.py`, `clarinet_shell_k622.py`) on today's tube and player, fitted to Dalmont 2003's
+  flow, one embouchure for all notes, the breath carried over by level: the same pitch and range, loud
+  attacks twice as fast, soft ones and breath starts slower, the break's hole unchanged (not the reed's),
+  the ff 10-12 dB too bright above 4 kHz; K. 622 on both reeds in reports/woodwind/mozart_k622/shell/. Not
+  tried: a lip and breath per note. The break's hole and the clarion's slow start are therefore the tube's
+  or the player's, not the reed's. The breath's noise is a close recording's (C-007); far away it is the room's to model (absolute
+  level kept, a noise floor, the instrument as a source with directions). No reed is built before the ear.
 - **Oboe**: **since 2026-12-14 the oboe is the deep reed with its per-note player** (the user on K. 314:
   "it's now better than the original oboe ... replace the original oboe"; LEDGER O-182): one shell reed
   with a damped lip pad on the tube `dn-e1`, per note a practised line of lip force and breath, practised

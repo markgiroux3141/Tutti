@@ -27,8 +27,9 @@ period practice (provisional: model knowledge of Classical style):
   dying away (the Adagio's last F4 to almost nothing), a crescendo into bar 63;
 - a trill's upper-note start (bar 92's ends in its printed turn); a grace note short, on the
   beat;
-- the lengths: a slur's last note lifted (70 %), staccato 45 %, unmarked 80-88 % in the
-  Allegro, 92 % in the Adagio (legato tonguing);
+- the lengths: a slur's last note lifted (70 %); a dot is the player's fitted staccato (55 %),
+  an unmarked note his non legato (a 29 ms gap whatever the note's length, a fast note keeping
+  80 %), both fitted to the Philharmonia clarinettist (``tutti.woodwind.clarinet_player``);
 - the slur from bar 92's turn into bar 93's F5 (the turn's slur stops at the barline);
 - no vibrato (Classical clarinet playing, and the German / Austrian school today).
 
@@ -40,7 +41,9 @@ voce), for comparison.
 How the articulation becomes physics (``air.perform``): a slurred note's key goes down before
 the last one's comes up (the breath carries on, only the fingers move); every other note is
 tongued (the tongue stops the reed at the release and lets go TONGUE_DELAY_S after the key),
-its key pressed that much early so the attack lands on the beat.
+its key pressed that much early so the attack lands on the beat. A slur into another register is
+the player's practised crossing (``clarinet_player.crossings``: the fingers together, the register
+key last down and first up, the breath pushed through the join).
 
 Every note longer than 80 ms is checked by a pitch track of the mouthpiece (in tune within
 50 c, else the regime it fell into). Writes reports/woodwind/mozart_k622/ (dry + plate, -20
@@ -71,6 +74,7 @@ from tutti.woodwind import (  # noqa: E402
     study,
 )
 from tutti.woodwind import clarinet as cl  # noqa: E402
+from tutti.woodwind import clarinet_player as cp  # noqa: E402
 from tutti.woodwind import dynamics as dy  # noqa: E402
 
 NAME = "mozart_k622"
@@ -287,6 +291,13 @@ EXTRA_SWELLS = {
 }  # fmt: skip
 SLUR_LAST = 0.70
 STACCATO = 0.45
+# The player's fitted sizes on the printed marks (``tutti.woodwind.clarinet_player``, fitted to the
+# Philharmonia clarinettist): a dot is the player's staccato (55 %), an unmarked note his non legato
+# (a 29 ms gap; a fast note keeps 80 %), and a slur into another register is his practised crossing.
+# The takes' way since 2026-12-14 (the user: "let's make these the rule", C-018). False is for the
+# studies' "before" takes only (clarinet_k622_marks.py, clarinet_break.py): ``STACCATO``, the
+# passage's ``detached_*`` and the fingers as they were, so their stored results reproduce.
+MARKS = True
 # Portato: the tongue on the reed this long between the notes (Pamies-Vila, Hofmann &
 # Chatziioannou 2018, Front. Psychol. 9:617, Table 1: T_c 37 (14) ms at every tempo and dynamic):
 # the key is released T_c - air.TONGUE_DELAY_S before the next note.
@@ -358,7 +369,8 @@ def perform(key: str) -> list[Played]:
                 continue
             value = float(n16) * s16
             if tie_from is not None:
-                tie_from.dur_s += value * (1.0 if "~" in marks else ps.detached_short)
+                short = cp.nonleg_share(value) if MARKS else ps.detached_short
+                tie_from.dur_s += value * (1.0 if "~" in marks else short)
                 tie_from = None if "~" not in marks else tie_from
                 t += value
                 pos += n16
@@ -375,7 +387,9 @@ def perform(key: str) -> list[Played]:
                 elif in_slur and ends:
                     frac = SLUR_LAST
                 elif staccato:
-                    frac = STACCATO
+                    frac = cp.PLAIN.stacc if MARKS else STACCATO
+                elif MARKS:
+                    frac = cp.nonleg_share(value)
                 else:
                     frac = ps.detached_long if n16 >= 4 else ps.detached_short
                 if grace is not None:
@@ -470,7 +484,11 @@ def with_dynamics(ctl: air.Controls, played: list[Played], key: str, mode: str) 
     # the breath law the clarinet plays by (these swells were on the old "level" law until the
     # third session of 2026-12-03; the clarinet's law has been "players" since that morning)
     law = loudness.clarinet_gamma if CLARINET == "before" else loudness.clarinet_players_gamma
-    return dy.apply(ctl, shapes, law, None, air.LEGATO_BREATH_S)
+    # inside the clarinet's reed setting: the law reads ``air.REED_CLOSING_PA`` at call time (until
+    # 2026-12-14 this ran outside it, on the chalumeau's 4 kPa: below mf a swell from p to mf asked
+    # 42 % more pressure on C5 where the clarinet's law asks 20 %)
+    with cl.air_reed():
+        return dy.apply(ctl, shapes, law, None, air.LEGATO_BREATH_S)
 
 
 def check(played: list[Played], mouthpiece: np.ndarray) -> list[dict]:
@@ -553,6 +571,8 @@ def _render(args):
     rel = breath_ends(played, key)
     ctl = cl.perform(ev, seconds, seed=seed, law=law, releases=rel)
     ctl = with_dynamics(ctl, played, key, mode)
+    if MARKS:
+        ctl = cp.crossings(ctl, ev, seconds, seed, cp.PLAIN)
     out = cl.simulate(geo, ctl)
     from tutti.woodwind import audit  # the whole-note audit (breaks, wobble), not pitch alone
 

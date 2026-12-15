@@ -25,7 +25,7 @@
   },
   {
    "t_s": 0.5,
-   "dur_s": 0.16,
+   "dur_s": 0.1707,
    "written_a": "G5",
    "fingered_bb": "G5",
    "concert": "F5",
@@ -35,7 +35,7 @@
   },
   {
    "t_s": 0.7,
-   "dur_s": 0.16,
+   "dur_s": 0.1707,
    "written_a": "G5",
    "fingered_bb": "G5",
    "concert": "F5",
@@ -45,7 +45,7 @@
   },
   {
    "t_s": 0.9,
-   "dur_s": 0.16,
+   "dur_s": 0.1707,
    "written_a": "G5",
    "fingered_bb": "G5",
    "concert": "F5",
@@ -155,7 +155,7 @@
   },
   {
    "t_s": 2.9,
-   "dur_s": 0.16,
+   "dur_s": 0.1707,
    "written_a": "A5",
    "fingered_bb": "A5",
    "concert": "G5",
@@ -165,7 +165,7 @@
   },
   {
    "t_s": 3.1,
-   "dur_s": 0.16,
+   "dur_s": 0.1707,
    "written_a": "A5",
    "fingered_bb": "A5",
    "concert": "G5",
@@ -195,7 +195,7 @@
   },
   {
    "t_s": 3.5,
-   "dur_s": 0.09,
+   "dur_s": 0.11,
    "written_a": "F5",
    "fingered_bb": "F5",
    "concert": "D#5",
@@ -275,7 +275,7 @@
   },
   {
    "t_s": 4.7,
-   "dur_s": 0.16,
+   "dur_s": 0.1707,
    "written_a": "D5",
    "fingered_bb": "D5",
    "concert": "C5",
@@ -305,7 +305,7 @@
   },
   {
    "t_s": 5.3,
-   "dur_s": 0.16,
+   "dur_s": 0.1707,
    "written_a": "G5",
    "fingered_bb": "G5",
    "concert": "F5",
@@ -315,7 +315,7 @@
   },
   {
    "t_s": 5.5,
-   "dur_s": 0.16,
+   "dur_s": 0.1707,
    "written_a": "G5",
    "fingered_bb": "G5",
    "concert": "F5",
@@ -325,7 +325,7 @@
   },
   {
    "t_s": 5.7,
-   "dur_s": 0.16,
+   "dur_s": 0.1707,
    "written_a": "G5",
    "fingered_bb": "G5",
    "concert": "F5",
@@ -575,7 +575,7 @@
   },
   {
    "t_s": 9.5429,
-   "dur_s": 0.3771,
+   "dur_s": 0.3993,
    "written_a": "C5",
    "fingered_bb": "C5",
    "concert": "A#4",

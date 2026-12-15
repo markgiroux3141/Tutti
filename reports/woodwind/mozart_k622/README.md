@@ -23,8 +23,11 @@ every note plus hairpins on the long notes (since 2026-12-01, `tutti/woodwind/dy
 voce on the held notes, the largest on the Adagio's G5 and A5 in bars 50-51; the phrase ends dying
 away, the Adagio's last F4 to almost nothing; a crescendo into bar 63); the breath follows each note's
 dynamic; the trill's upper-note start; short grace notes on the
-beat; the lengths (a slur's last note 70 %, staccato 45 %, unmarked notes 80-88 % in the Allegro and
-92 % in the Adagio); the slur from bar 92's turn into bar 93; no vibrato.
+beat; the slur from bar 92's turn into bar 93; no vibrato. The lengths: a slur's last note 70 %; since
+2026-12-14 a dot is the player's fitted staccato (55 %) and an unmarked note his non legato (a 29 ms gap
+whatever the length, a fast note keeping 80 %), both fitted to the Philharmonia clarinettist
+(`tutti/woodwind/clarinet_player.py`); before, staccato was 45 % and unmarked notes 80-88 % in the
+Allegro, 92 % in the Adagio.
 
 ## Files
 
@@ -43,6 +46,22 @@ beat; the lengths (a slur's last note 70 %, staccato 45 %, unmarked notes 80-88 
 | `k622_I_b57-64_flat.wav`, `k622_II_b43-51_flat.wav`, `k622_II_b92-98_flat.wav` | | no dynamics within notes: each note at the velocity it starts with (as before 2026-12-01, without the old messa di voce) |
 
 ## Checked: a pitch track over every note longer than 80 ms (the mouthpiece, YIN)
+
+**2026-12-14: re-rendered with the player's marks and practised crossing** (the user on the comparison in
+`marks/listen/`: "ya, this sounds good, let's make these the rule"; docs/woodwind/CLARINET_DEEP_REED_PLAN.md
+C-017, C-018). A dot is the fitted staccato, an unmarked note the fitted non legato, and a slur into another
+register is the crossing (the fingers together, the register key last down and first up, the breath pushed
+through the join). Every take here (the main set, `_taper`, `_taper_swells`): 45 takes, 2 415 of 2 415 notes
+in tune, no audit fault. The takes as they were are `marks/listen/*_before.wav`. **The Adagio's opening
+without the tongue is kept in `adagio_no_tongue/`** (as first heard and with the crossing); the other takes
+without the tongue are in `gentle/` (as first heard: `gentle/first_heard/`).
+
+**2026-12-14: re-rendered with the swells on the clarinet's own law.** `with_dynamics` had read the breath
+law outside `clarinet.air_reed()` (the chalumeau's 4 kPa in place of the clarinet's 6 kPa): below mf a swell
+from p to mf asked 42 % more pressure on C5 where the law asks 20 %. Every take here is re-rendered (the main
+set, `_taper`, `_taper_swells`): 45 takes, 2 581 of 2 581 notes in tune, no audit fault. The swells below mf
+are smaller than before. The `AB_*` files predate it. The takes without the tongue are in `gentle/`, those
+with a player's wander in `human/` (docs/woodwind/CLARINET_DEEP_REED_PLAN.md, C-005 to C-008).
 
 **2026-12-06: re-rendered with the fingers' soft landing** (`tutti/woodwind/fingers.py`; docs/woodwind/WOODWIND_PLAN.md
 "The fingers' clicks"): the holes seal over 0.5 ms instead of in a corner, so slurred closings no longer click

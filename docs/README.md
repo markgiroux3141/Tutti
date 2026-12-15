@@ -29,6 +29,10 @@ are Fable's answers.
 - [OBOE_DEEP_REED_PLAN.md](woodwind/OBOE_DEEP_REED_PLAN.md): the deep reed with a per-note player,
   the oboe since 2026-12-14 (the three plans above are the earlier oboe's); the clarinet's pathway
   by the same method.
+- [CLARINET_DEEP_REED_PLAN.md](woodwind/CLARINET_DEEP_REED_PLAN.md) (+
+  [handoff](woodwind/CLARINET_DEEP_REED_HANDOFF.md)): the clarinet by that method, branch
+  `clarinet-deep-reed`; the deep reed closed by ear; then the break (a practised crossing) and the
+  marks as a player module (`clarinet_player.py`), both awaiting the ear.
 - [REED_MOUTH_DEEP_PLAN.md](woodwind/REED_MOUTH_DEEP_PLAN.md): a spike, the double reed and the
   mouth simulated in depth (cane shells, the flow through the closing gap, water, lips, mouth).
 - [LISTENING_PLAYER_HANDOFF.md](woodwind/LISTENING_PLAYER_HANDOFF.md),

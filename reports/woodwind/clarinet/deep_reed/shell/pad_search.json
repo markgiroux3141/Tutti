@@ -1,0 +1,6056 @@
+[
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.132620346664325,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 12.293675006752842,
+  "level_db": -24.969964097715472,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.1,
+   -19.9,
+   -19.3,
+   -32.9,
+   -43.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 3.3590949310360836,
+  "level_db": -13.173882539087177,
+  "speak_ms": 0.75,
+  "bands_db": [
+   -0.5,
+   -9.5,
+   -26.8,
+   -36.2,
+   -36.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.909973396553106,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 13.88966059624417,
+  "level_db": -22.07391332355008,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.1,
+   -23.9,
+   -17.2,
+   -35.8,
+   -46.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 1.8872052846917944,
+  "level_db": -11.061225486611452,
+  "speak_ms": 2.916666666666667,
+  "bands_db": [
+   -0.6,
+   -9.3,
+   -20.3,
+   -39.9,
+   -39.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.739461908159385,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -41.37465460352569,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -1.604562316129395,
+  "level_db": -20.206108888070574,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -1.2,
+   -6.4,
+   -20.4,
+   -36.3,
+   -48.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -41.45602000482681,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "twelfth",
+  "cents": null,
+  "level_db": -1.3481846098338777,
+  "speak_ms": 209.5625,
+  "bands_db": [
+   -68.9,
+   -52.9,
+   -0.0,
+   -21.0,
+   -38.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "bare"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 17.838830185474016,
+  "level_db": -8.64500273223408,
+  "speak_ms": 45.875,
+  "bands_db": [
+   -0.4,
+   -10.5,
+   -21.2,
+   -43.4,
+   -50.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.58932956618876,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 5.0299813078711155,
+  "level_db": -25.686377227688766,
+  "speak_ms": 8.375,
+  "bands_db": [
+   -0.0,
+   -26.4,
+   -25.9,
+   -32.2,
+   -42.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.955259508550406,
+  "level_db": -14.424661317016309,
+  "speak_ms": 26.125,
+  "bands_db": [
+   -0.2,
+   -14.0,
+   -33.2,
+   -38.9,
+   -43.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.969344935862814,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 2.7699368027813067,
+  "level_db": -23.755307782587604,
+  "speak_ms": 7.229166666666667,
+  "bands_db": [
+   -0.0,
+   -25.8,
+   -28.4,
+   -34.5,
+   -44.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -11.76755983292686,
+  "level_db": -12.613424887940532,
+  "speak_ms": 17.4375,
+  "bands_db": [
+   -0.2,
+   -13.6,
+   -29.8,
+   -42.0,
+   -48.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.260573692286364,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.63692303842986,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -11.313393838424766,
+  "level_db": -23.73796057450282,
+  "speak_ms": 38.5,
+  "bands_db": [
+   -0.3,
+   -12.2,
+   -24.1,
+   -33.3,
+   -45.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.64680216137007,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.784131203090546,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 7.246835442447632,
+  "level_db": -14.639127842063429,
+  "speak_ms": 51.3125,
+  "bands_db": [
+   -0.1,
+   -17.3,
+   -24.4,
+   -41.7,
+   -53.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -52.660974003103576,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -16.286304848376346,
+  "level_db": -28.908198726387752,
+  "speak_ms": 7.625,
+  "bands_db": [
+   -0.0,
+   -26.5,
+   -25.8,
+   -29.8,
+   -39.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -17.81675735077602,
+  "level_db": -16.272982623585083,
+  "speak_ms": 23.333333333333336,
+  "bands_db": [
+   -0.0,
+   -22.1,
+   -34.9,
+   -38.4,
+   -46.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -51.993600181644545,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "lost",
+  "cents": -23.565269847913143,
+  "level_db": -42.90720889669775,
+  "speak_ms": 4.354166666666667,
+  "bands_db": [
+   -2.0,
+   -7.1,
+   -9.3,
+   -12.9,
+   -22.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -35.968352683563126,
+  "level_db": -15.189724618480799,
+  "speak_ms": 18.895833333333336,
+  "bands_db": [
+   -0.1,
+   -17.4,
+   -35.0,
+   -41.6,
+   -50.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -51.452038390949966,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.35733951510128,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.077440980882216,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -52.91247523686924,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -51.6863396291411,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.45277664126854,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.63194232650923,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 11.796108163079145,
+  "level_db": -25.093768402999977,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.1,
+   -22.8,
+   -22.3,
+   -33.5,
+   -42.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 2.5068295206026425,
+  "level_db": -13.44062317947784,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.4,
+   -10.3,
+   -29.3,
+   -39.1,
+   -37.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.13762470003944,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 13.4096007565702,
+  "level_db": -22.33305637476841,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.0,
+   -24.5,
+   -24.4,
+   -36.4,
+   -45.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.3461950564821624,
+  "level_db": -11.395950508168655,
+  "speak_ms": 1.0416666666666667,
+  "bands_db": [
+   -0.5,
+   -10.2,
+   -26.1,
+   -41.7,
+   -41.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.85625065134329,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.69483541001528,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -2.57399027793252,
+  "level_db": -20.70713378998468,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.9,
+   -7.5,
+   -22.2,
+   -36.9,
+   -47.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.745583887096686,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "lost",
+  "cents": 25.836404290158264,
+  "level_db": -41.87995059002381,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -10.1,
+   -7.3,
+   -1.7,
+   -15.2,
+   -25.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 16.37945477476448,
+  "level_db": -9.232923684086158,
+  "speak_ms": 48.75,
+  "bands_db": [
+   -0.3,
+   -11.2,
+   -32.6,
+   -45.6,
+   -56.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.9717363963685,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 11.259820278166728,
+  "level_db": -25.34351807224769,
+  "speak_ms": 4.666666666666667,
+  "bands_db": [
+   -0.0,
+   -25.8,
+   -24.8,
+   -33.6,
+   -42.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.9973407531977988,
+  "level_db": -13.908513054804029,
+  "speak_ms": 28.5,
+  "bands_db": [
+   -0.3,
+   -12.0,
+   -32.4,
+   -39.2,
+   -40.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.53574805016966,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 11.26456726650774,
+  "level_db": -22.915867162915138,
+  "speak_ms": 5.270833333333333,
+  "bands_db": [
+   -0.0,
+   -25.6,
+   -27.4,
+   -36.3,
+   -45.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.2605441515200226,
+  "level_db": -11.980168985408895,
+  "speak_ms": 18.395833333333332,
+  "bands_db": [
+   -0.3,
+   -11.8,
+   -29.2,
+   -42.3,
+   -44.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.45660434027744,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.60820799791125,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -5.093166641569115,
+  "level_db": -22.251131674346617,
+  "speak_ms": 5.333333333333333,
+  "bands_db": [
+   -0.5,
+   -9.7,
+   -23.7,
+   -35.9,
+   -45.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.761442747170726,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.56932212371516,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 13.624478947457881,
+  "level_db": -11.260767040913537,
+  "speak_ms": 50.270833333333336,
+  "bands_db": [
+   -0.2,
+   -13.5,
+   -26.9,
+   -45.1,
+   -55.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.914442441718585,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 11.915822976205872,
+  "level_db": -25.068132898185876,
+  "speak_ms": 8.083333333333332,
+  "bands_db": [
+   -0.1,
+   -22.2,
+   -21.3,
+   -33.9,
+   -43.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 2.9188216015640642,
+  "level_db": -13.357812393423993,
+  "speak_ms": 28.645833333333332,
+  "bands_db": [
+   -0.5,
+   -10.1,
+   -28.2,
+   -39.0,
+   -38.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.36773808576183,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 13.830928819125305,
+  "level_db": -22.278220086115592,
+  "speak_ms": 8.083333333333332,
+  "bands_db": [
+   -0.0,
+   -24.5,
+   -22.7,
+   -36.8,
+   -46.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 1.2801768934637068,
+  "level_db": -11.305944115055741,
+  "speak_ms": 18.75,
+  "bands_db": [
+   -0.5,
+   -9.9,
+   -24.5,
+   -41.7,
+   -41.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.14213981402952,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -42.91521748456113,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -1.9790301386186655,
+  "level_db": -20.64533347286661,
+  "speak_ms": 37.25,
+  "bands_db": [
+   -1.0,
+   -6.9,
+   -21.5,
+   -37.4,
+   -48.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.68307654678534,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "lost",
+  "cents": 26.50395836252537,
+  "level_db": -39.30905726536682,
+  "speak_ms": 4.5625,
+  "bands_db": [
+   -5.9,
+   -9.0,
+   -2.2,
+   -17.7,
+   -27.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 17.200461123052435,
+  "level_db": -9.101984125071867,
+  "speak_ms": 47.85416666666667,
+  "bands_db": [
+   -0.4,
+   -11.0,
+   -31.8,
+   -45.8,
+   -56.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.37074635530331,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 11.64557566974544,
+  "level_db": -25.223049292426616,
+  "speak_ms": 8.125,
+  "bands_db": [
+   -0.0,
+   -24.4,
+   -22.5,
+   -34.1,
+   -42.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 2.3746874494784462,
+  "level_db": -13.65062109332284,
+  "speak_ms": 28.5625,
+  "bands_db": [
+   -0.4,
+   -11.1,
+   -30.2,
+   -39.1,
+   -40.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.02310710265837,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 13.033149996922816,
+  "level_db": -22.639090503092017,
+  "speak_ms": 7.854166666666667,
+  "bands_db": [
+   -0.0,
+   -25.2,
+   -24.8,
+   -36.8,
+   -45.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.04046602440792342,
+  "level_db": -11.656636040425948,
+  "speak_ms": 18.5,
+  "bands_db": [
+   -0.4,
+   -10.8,
+   -27.3,
+   -42.2,
+   -43.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.548357160574916,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.4682968322968,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -2.319342613127254,
+  "level_db": -21.775833769505525,
+  "speak_ms": 37.208333333333336,
+  "bands_db": [
+   -0.7,
+   -8.4,
+   -21.4,
+   -36.8,
+   -47.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.59105097216846,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.97727046317276,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 16.52834805421845,
+  "level_db": -10.32692076568658,
+  "speak_ms": 49.458333333333336,
+  "bands_db": [
+   -0.3,
+   -12.3,
+   -29.2,
+   -45.7,
+   -56.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.06313548892981,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 10.702019268319727,
+  "level_db": -26.028341585300687,
+  "speak_ms": 7.729166666666666,
+  "bands_db": [
+   -0.0,
+   -26.1,
+   -21.7,
+   -33.4,
+   -42.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 1.067238112462048,
+  "level_db": -14.228456409552448,
+  "speak_ms": 28.479166666666668,
+  "bands_db": [
+   -0.2,
+   -13.0,
+   -30.7,
+   -39.7,
+   -44.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.07300062607333,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 6.939984053815835,
+  "level_db": -24.806564728116705,
+  "speak_ms": 6.9375,
+  "bands_db": [
+   -0.0,
+   -26.4,
+   -22.6,
+   -35.0,
+   -44.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.109783983572378,
+  "level_db": -12.412619205983653,
+  "speak_ms": 18.4375,
+  "bands_db": [
+   -0.3,
+   -12.1,
+   -26.8,
+   -43.8,
+   -50.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.229929666026536,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.190464284720974,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -0.4787349767212066,
+  "level_db": -26.90224679523686,
+  "speak_ms": 31.854166666666668,
+  "bands_db": [
+   -0.5,
+   -10.2,
+   -17.0,
+   -32.0,
+   -42.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.41373064360059,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.86690877640757,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 20.74248622574067,
+  "level_db": -16.821542521829112,
+  "speak_ms": 50.104166666666664,
+  "bands_db": [
+   -0.1,
+   -18.5,
+   -21.6,
+   -41.4,
+   -52.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.97780692513303,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 12.051660989808967,
+  "level_db": -25.016785085017325,
+  "speak_ms": 3.3333333333333335,
+  "bands_db": [
+   -0.1,
+   -21.0,
+   -20.2,
+   -33.7,
+   -43.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 3.181070557534995,
+  "level_db": -13.25151868958768,
+  "speak_ms": 28.666666666666668,
+  "bands_db": [
+   -0.5,
+   -9.7,
+   -27.4,
+   -38.5,
+   -37.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.22000454377096,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 14.035028147444812,
+  "level_db": -22.180599212946813,
+  "speak_ms": 5.375,
+  "bands_db": [
+   -0.1,
+   -24.1,
+   -20.7,
+   -36.6,
+   -46.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 1.6674872414537791,
+  "level_db": -11.170109490336662,
+  "speak_ms": 18.8125,
+  "bands_db": [
+   -0.5,
+   -9.6,
+   -22.2,
+   -40.9,
+   -41.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.35257074424744,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -42.048657708298705,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -1.7313714272354201,
+  "level_db": -20.381657769333877,
+  "speak_ms": 5.854166666666666,
+  "bands_db": [
+   -1.1,
+   -6.6,
+   -20.9,
+   -37.3,
+   -48.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.08733388496125,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "lost",
+  "cents": -34.183147276773425,
+  "level_db": -34.30537048526877,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -2.3,
+   -13.4,
+   -4.5,
+   -23.0,
+   -33.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 17.5811572012829,
+  "level_db": -8.83168695531148,
+  "speak_ms": 47.3125,
+  "bands_db": [
+   -0.4,
+   -10.7,
+   -30.3,
+   -45.7,
+   -56.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.030652979180445,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 11.900199262327531,
+  "level_db": -25.087928105462566,
+  "speak_ms": 8.0625,
+  "bands_db": [
+   -0.1,
+   -22.5,
+   -21.3,
+   -34.0,
+   -43.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 2.9082609110754407,
+  "level_db": -13.392706922982494,
+  "speak_ms": 28.625,
+  "bands_db": [
+   -0.4,
+   -10.2,
+   -28.2,
+   -38.6,
+   -39.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.50954538542084,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 13.7777006763205,
+  "level_db": -22.324566784621148,
+  "speak_ms": 8.041666666666668,
+  "bands_db": [
+   -0.0,
+   -24.7,
+   -22.8,
+   -36.9,
+   -46.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 1.2683660738883042,
+  "level_db": -11.348311287136008,
+  "speak_ms": 18.729166666666668,
+  "bands_db": [
+   -0.5,
+   -10.0,
+   -24.8,
+   -41.3,
+   -42.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.23450117430207,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.023286547066476,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -1.9509463839872405,
+  "level_db": -20.81009181007111,
+  "speak_ms": 37.229166666666664,
+  "bands_db": [
+   -1.0,
+   -7.1,
+   -21.4,
+   -37.4,
+   -48.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.82762790000632,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "lost",
+  "cents": 26.304984142320787,
+  "level_db": -40.73788756850068,
+  "speak_ms": 4.458333333333333,
+  "bands_db": [
+   -9.2,
+   -8.6,
+   -1.4,
+   -16.9,
+   -26.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 17.219047453477508,
+  "level_db": -9.25306163847245,
+  "speak_ms": 47.91666666666667,
+  "bands_db": [
+   -0.4,
+   -11.1,
+   -31.6,
+   -45.8,
+   -56.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.9808019454521,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 11.541110242904418,
+  "level_db": -25.33518458635552,
+  "speak_ms": 7.979166666666667,
+  "bands_db": [
+   -0.0,
+   -24.5,
+   -21.5,
+   -34.0,
+   -43.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 2.348654392994677,
+  "level_db": -13.728992415436325,
+  "speak_ms": 28.5625,
+  "bands_db": [
+   -0.3,
+   -11.3,
+   -30.1,
+   -38.7,
+   -41.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.64839551703553,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 12.80221002662084,
+  "level_db": -22.932426524414716,
+  "speak_ms": 7.6875,
+  "bands_db": [
+   -0.0,
+   -25.5,
+   -23.3,
+   -36.6,
+   -45.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.02671125191869486,
+  "level_db": -11.760754036855941,
+  "speak_ms": 18.5,
+  "bands_db": [
+   -0.4,
+   -10.9,
+   -26.9,
+   -42.1,
+   -45.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.105669421571456,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.985611133488504,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -1.743645267495062,
+  "level_db": -22.70486630359848,
+  "speak_ms": 36.145833333333336,
+  "bands_db": [
+   -0.8,
+   -8.3,
+   -20.0,
+   -36.0,
+   -46.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.9825689559417,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.26562186855754,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 17.43060227205272,
+  "level_db": -11.278192261316914,
+  "speak_ms": 50.125,
+  "bands_db": [
+   -0.2,
+   -13.2,
+   -27.2,
+   -45.2,
+   -56.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.46759255754023,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 12.18022165352925,
+  "level_db": -24.989089563968,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.1,
+   -20.4,
+   -19.7,
+   -33.4,
+   -43.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 3.2902325638023275,
+  "level_db": -13.203194091238363,
+  "speak_ms": 2.6458333333333335,
+  "bands_db": [
+   -0.5,
+   -9.6,
+   -27.0,
+   -37.8,
+   -37.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.47753746960387,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 13.938746070892774,
+  "level_db": -22.12663750513667,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.1,
+   -24.0,
+   -19.0,
+   -36.3,
+   -46.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 1.8099507645281547,
+  "level_db": -11.103057519672054,
+  "speak_ms": 4.041666666666666,
+  "bands_db": [
+   -0.6,
+   -9.4,
+   -21.0,
+   -40.6,
+   -41.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.97189289625918,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -41.630303150915665,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -1.6536177715228155,
+  "level_db": -20.27110464324062,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -1.2,
+   -6.4,
+   -20.6,
+   -37.0,
+   -48.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -42.77372851107333,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -36.56089117348868,
+  "level_db": -12.631805623609807,
+  "speak_ms": 3.125,
+  "bands_db": [
+   -23.1,
+   -34.9,
+   -0.0,
+   -32.4,
+   -55.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 17.734890688768512,
+  "level_db": -8.720631571910875,
+  "speak_ms": 46.58333333333333,
+  "bands_db": [
+   -0.4,
+   -10.5,
+   -28.0,
+   -45.4,
+   -56.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.01671608079846,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 12.051358791074907,
+  "level_db": -25.021478870842493,
+  "speak_ms": 8.020833333333332,
+  "bands_db": [
+   -0.1,
+   -21.1,
+   -20.2,
+   -33.8,
+   -43.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 3.1823496004295997,
+  "level_db": -13.260161831353765,
+  "speak_ms": 28.666666666666668,
+  "bands_db": [
+   -0.5,
+   -9.7,
+   -27.5,
+   -38.4,
+   -38.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.27282101471477,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 14.03531282611507,
+  "level_db": -22.190172194895958,
+  "speak_ms": 7.979166666666667,
+  "bands_db": [
+   -0.1,
+   -24.1,
+   -20.8,
+   -36.7,
+   -46.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 1.6752893583751645,
+  "level_db": -11.18100920077712,
+  "speak_ms": 18.8125,
+  "bands_db": [
+   -0.5,
+   -9.6,
+   -22.4,
+   -40.8,
+   -42.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.379833705838195,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -42.08099918411275,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -1.7302843463230466,
+  "level_db": -20.416128881949547,
+  "speak_ms": 37.208333333333336,
+  "bands_db": [
+   -1.1,
+   -6.6,
+   -20.9,
+   -37.4,
+   -48.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.16315802033019,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "lost",
+  "cents": -33.747709611943286,
+  "level_db": -34.66536842914251,
+  "speak_ms": 5.125,
+  "bands_db": [
+   -2.6,
+   -12.9,
+   -4.0,
+   -22.5,
+   -32.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 17.584817475446417,
+  "level_db": -8.861298113743292,
+  "speak_ms": 47.29166666666667,
+  "bands_db": [
+   -0.4,
+   -10.7,
+   -30.3,
+   -45.7,
+   -56.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.03216966386413,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 11.872893651785843,
+  "level_db": -25.113099774538036,
+  "speak_ms": 8.041666666666668,
+  "bands_db": [
+   -0.1,
+   -22.8,
+   -21.1,
+   -34.0,
+   -43.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 2.8970189862822617,
+  "level_db": -13.429312711387924,
+  "speak_ms": 28.625,
+  "bands_db": [
+   -0.4,
+   -10.3,
+   -28.2,
+   -38.2,
+   -40.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.52280961891507,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 13.713351774529574,
+  "level_db": -22.38836925247034,
+  "speak_ms": 7.916666666666667,
+  "bands_db": [
+   -0.0,
+   -24.8,
+   -22.6,
+   -36.9,
+   -46.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 1.2562742955013468,
+  "level_db": -11.393142422827363,
+  "speak_ms": 18.708333333333332,
+  "bands_db": [
+   -0.5,
+   -10.1,
+   -24.9,
+   -40.9,
+   -43.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.22235422274229,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.01811889280727,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -1.9027565785932763,
+  "level_db": -21.03873153623365,
+  "speak_ms": 37.1875,
+  "bands_db": [
+   -1.0,
+   -7.2,
+   -21.0,
+   -37.3,
+   -48.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.80033017407325,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "lost",
+  "cents": null,
+  "level_db": -41.759060336911006,
+  "speak_ms": 4.416666666666667,
+  "bands_db": [
+   -13.8,
+   -8.7,
+   -1.0,
+   -16.7,
+   -26.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 8.0,
+   "h0_mm": 0.64,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 17.29808854419569,
+  "level_db": -9.463624003197934,
+  "speak_ms": 48.6875,
+  "bands_db": [
+   -0.3,
+   -11.3,
+   -31.0,
+   -45.7,
+   -57.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -42.35744980148817,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 6.609929439050027,
+  "level_db": -18.919319967112926,
+  "speak_ms": 5.416666666666667,
+  "bands_db": [
+   -0.5,
+   -10.1,
+   -21.6,
+   -32.7,
+   -34.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.8788532760949335,
+  "level_db": -11.644340144690208,
+  "speak_ms": 8.041666666666668,
+  "bands_db": [
+   -1.1,
+   -7.5,
+   -21.9,
+   -30.5,
+   -24.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.28081354901545,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 5.154649585583682,
+  "level_db": -16.566381479233574,
+  "speak_ms": 2.4375,
+  "bands_db": [
+   -0.3,
+   -13.6,
+   -18.7,
+   -34.2,
+   -36.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.2430926339071906,
+  "level_db": -9.266075723725644,
+  "speak_ms": 20.791666666666668,
+  "bands_db": [
+   -1.4,
+   -6.5,
+   -12.9,
+   -30.0,
+   -30.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -42.5592558600877,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "lost",
+  "cents": -187.5178300206989,
+  "level_db": -22.6845862855656,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -6.6,
+   -1.1,
+   -20.8,
+   -36.7,
+   -46.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -11.099952876608054,
+  "level_db": -14.472399449479305,
+  "speak_ms": 5.9375,
+  "bands_db": [
+   -0.2,
+   -15.3,
+   -25.1,
+   -34.4,
+   -37.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -41.50173712880963,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 18.807930794587882,
+  "level_db": -14.874582460503404,
+  "speak_ms": 4.770833333333334,
+  "bands_db": [
+   -0.2,
+   -14.5,
+   -18.0,
+   -32.8,
+   -38.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "bare"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 15.449916389277327,
+  "level_db": -7.309384326047123,
+  "speak_ms": 43.458333333333336,
+  "bands_db": [
+   -0.5,
+   -10.4,
+   -20.1,
+   -32.0,
+   -32.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.21455964698681,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -2.0597775836741166,
+  "level_db": -20.13657099491928,
+  "speak_ms": 17.3125,
+  "bands_db": [
+   -0.0,
+   -20.0,
+   -30.7,
+   -36.2,
+   -42.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -6.614911583670814,
+  "level_db": -13.284994620153528,
+  "speak_ms": 28.6875,
+  "bands_db": [
+   -0.4,
+   -10.9,
+   -32.7,
+   -33.5,
+   -40.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.28098043004784,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -8.369899833792502,
+  "level_db": -17.888814023347855,
+  "speak_ms": 13.645833333333332,
+  "bands_db": [
+   -0.1,
+   -18.4,
+   -32.8,
+   -37.3,
+   -43.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -15.317865073706002,
+  "level_db": -11.331127309236264,
+  "speak_ms": 18.958333333333336,
+  "bands_db": [
+   -0.5,
+   -10.0,
+   -30.2,
+   -35.5,
+   -41.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.87264587576595,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -6.673030413152225,
+  "level_db": -34.606622551666575,
+  "speak_ms": 5.916666666666666,
+  "bands_db": [
+   -0.3,
+   -14.4,
+   -15.4,
+   -24.8,
+   -34.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -19.20614221359713,
+  "level_db": -15.853865742889477,
+  "speak_ms": 59.020833333333336,
+  "bands_db": [
+   -0.1,
+   -19.1,
+   -25.6,
+   -35.9,
+   -41.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.33985704719075,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 6.887880067570926,
+  "level_db": -24.034512992696012,
+  "speak_ms": 36.3125,
+  "bands_db": [
+   -0.0,
+   -23.2,
+   -25.0,
+   -35.3,
+   -45.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c1e3"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 1.7033317741002008,
+  "level_db": -9.852615838594557,
+  "speak_ms": 56.791666666666664,
+  "bands_db": [
+   -0.2,
+   -12.9,
+   -32.6,
+   -34.2,
+   -41.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -52.52468927462339,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -17.645124594165857,
+  "level_db": -21.810395638000095,
+  "speak_ms": 14.770833333333334,
+  "bands_db": [
+   -0.0,
+   -29.7,
+   -31.7,
+   -36.0,
+   -43.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -18.70516776420724,
+  "level_db": -15.221724047257513,
+  "speak_ms": 26.0,
+  "bands_db": [
+   -0.1,
+   -18.2,
+   -33.6,
+   -37.2,
+   -42.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -51.77582414936367,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -34.82771318178697,
+  "level_db": -21.081431586801482,
+  "speak_ms": 10.708333333333334,
+  "bands_db": [
+   -0.0,
+   -25.4,
+   -33.3,
+   -37.5,
+   -44.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -38.647100452300016,
+  "level_db": -13.76994868093081,
+  "speak_ms": 18.979166666666664,
+  "bands_db": [
+   -0.1,
+   -15.8,
+   -34.5,
+   -39.5,
+   -44.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -51.27534901883919,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.16497383923258,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -28.794872050290977,
+  "level_db": -27.844856167023483,
+  "speak_ms": 54.10416666666667,
+  "bands_db": [
+   -0.1,
+   -21.5,
+   -24.0,
+   -30.8,
+   -39.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -52.800562148672334,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -51.5732304859269,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad0-25_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.169508957802826,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.53922021602062,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 5.373865293599784,
+  "level_db": -19.471114453786505,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.1,
+   -15.6,
+   -27.2,
+   -35.9,
+   -39.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -0.5875629949029425,
+  "level_db": -12.268926515854478,
+  "speak_ms": 31.458333333333332,
+  "bands_db": [
+   -0.7,
+   -8.3,
+   -24.2,
+   -35.8,
+   -34.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.599783568542215,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 3.3398490024150034,
+  "level_db": -16.938903001063306,
+  "speak_ms": 8.5,
+  "bands_db": [
+   -0.2,
+   -14.8,
+   -24.8,
+   -37.3,
+   -39.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -4.675879871814665,
+  "level_db": -9.995723725687197,
+  "speak_ms": 20.25,
+  "bands_db": [
+   -1.0,
+   -7.2,
+   -20.7,
+   -37.3,
+   -35.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.99470570148314,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 1.0522148123337955,
+  "level_db": -29.432890125041947,
+  "speak_ms": 0.0,
+  "bands_db": [
+   -0.9,
+   -8.0,
+   -17.3,
+   -30.4,
+   -39.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -12.073256685975375,
+  "level_db": -14.722545212925581,
+  "speak_ms": 54.35416666666667,
+  "bands_db": [
+   -0.1,
+   -17.6,
+   -26.2,
+   -36.3,
+   -38.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.30541527032006,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 16.013929971240003,
+  "level_db": -15.941320802236131,
+  "speak_ms": 41.6875,
+  "bands_db": [
+   -0.1,
+   -15.3,
+   -27.2,
+   -37.7,
+   -38.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c3e3"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 12.61694864517866,
+  "level_db": -7.575039212129622,
+  "speak_ms": 47.95833333333333,
+  "bands_db": [
+   -0.4,
+   -10.3,
+   -25.3,
+   -36.7,
+   -35.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.209581453351795,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 1.357342995522478,
+  "level_db": -19.98806785568223,
+  "speak_ms": 17.270833333333332,
+  "bands_db": [
+   -0.1,
+   -19.1,
+   -29.8,
+   -37.3,
+   -41.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.1665593224937676,
+  "level_db": -12.958059356479952,
+  "speak_ms": 28.75,
+  "bands_db": [
+   -0.5,
+   -9.9,
+   -28.6,
+   -38.0,
+   -36.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.34368232178593,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -3.470750478097827,
+  "level_db": -17.692285257918392,
+  "speak_ms": 13.604166666666668,
+  "bands_db": [
+   -0.1,
+   -18.4,
+   -32.1,
+   -39.6,
+   -41.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -9.595150513463569,
+  "level_db": -10.912064883951656,
+  "speak_ms": 20.104166666666664,
+  "bands_db": [
+   -0.6,
+   -9.0,
+   -28.2,
+   -38.5,
+   -40.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.838219171317796,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -2.4085879992080326,
+  "level_db": -33.568015527054534,
+  "speak_ms": 5.375,
+  "bands_db": [
+   -0.3,
+   -13.6,
+   -16.1,
+   -26.2,
+   -35.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -16.89092665253805,
+  "level_db": -15.565039793615206,
+  "speak_ms": 55.5,
+  "bands_db": [
+   -0.1,
+   -18.6,
+   -25.0,
+   -39.8,
+   -39.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.255175914571325,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 11.258535818420096,
+  "level_db": -21.384465087077857,
+  "speak_ms": 39.66666666666667,
+  "bands_db": [
+   -0.1,
+   -20.6,
+   -24.8,
+   -38.2,
+   -47.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad6-10_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 7.698388188779212,
+  "level_db": -8.89557359529546,
+  "speak_ms": 52.395833333333336,
+  "bands_db": [
+   -0.4,
+   -11.1,
+   -36.2,
+   -39.9,
+   -38.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.64450284383949,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 5.957515792773167,
+  "level_db": -19.372438467538093,
+  "speak_ms": 17.395833333333332,
+  "bands_db": [
+   -0.2,
+   -14.4,
+   -25.0,
+   -35.6,
+   -41.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.1064594260887385,
+  "level_db": -12.105808233559944,
+  "speak_ms": 31.479166666666668,
+  "bands_db": [
+   -0.8,
+   -7.9,
+   -23.0,
+   -35.8,
+   -38.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.83657456140863,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 4.187415628643652,
+  "level_db": -16.826080034370946,
+  "speak_ms": 13.770833333333332,
+  "bands_db": [
+   -0.2,
+   -14.4,
+   -21.8,
+   -36.8,
+   -42.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.875166775605306,
+  "level_db": -9.764438771212308,
+  "speak_ms": 20.291666666666668,
+  "bands_db": [
+   -1.1,
+   -6.9,
+   -17.5,
+   -38.0,
+   -38.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.09748941573556,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 2.7531077687280394,
+  "level_db": -28.922273057174902,
+  "speak_ms": 6.75,
+  "bands_db": [
+   -1.1,
+   -6.9,
+   -16.9,
+   -31.1,
+   -40.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -11.607389101173297,
+  "level_db": -14.649415060151716,
+  "speak_ms": 54.22916666666667,
+  "bands_db": [
+   -0.1,
+   -16.7,
+   -25.6,
+   -37.1,
+   -41.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.28394071511333,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 17.409263325848798,
+  "level_db": -15.599541626251456,
+  "speak_ms": 40.895833333333336,
+  "bands_db": [
+   -0.2,
+   -14.9,
+   -25.2,
+   -37.6,
+   -41.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 14.061377652435453,
+  "level_db": -7.461265894149381,
+  "speak_ms": 47.77083333333333,
+  "bands_db": [
+   -0.5,
+   -10.2,
+   -23.1,
+   -37.0,
+   -38.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.71203545727279,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 4.390681260583244,
+  "level_db": -19.69400250540928,
+  "speak_ms": 17.3125,
+  "bands_db": [
+   -0.1,
+   -16.9,
+   -27.8,
+   -36.5,
+   -44.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -0.8074342710051087,
+  "level_db": -12.482678169835623,
+  "speak_ms": 28.895833333333332,
+  "bands_db": [
+   -0.6,
+   -8.7,
+   -24.8,
+   -36.8,
+   -40.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.929331847328285,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 2.4475914701044634,
+  "level_db": -17.261870752975558,
+  "speak_ms": 13.6875,
+  "bands_db": [
+   -0.1,
+   -16.4,
+   -28.0,
+   -38.8,
+   -45.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -4.965407654071474,
+  "level_db": -10.281440563191286,
+  "speak_ms": 20.1875,
+  "bands_db": [
+   -0.9,
+   -7.6,
+   -22.2,
+   -40.8,
+   -42.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.101184339028265,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 0.2848912895799097,
+  "level_db": -31.49148745515393,
+  "speak_ms": 6.375,
+  "bands_db": [
+   -0.5,
+   -10.6,
+   -15.8,
+   -28.7,
+   -37.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -12.346615121312716,
+  "level_db": -15.100995075679082,
+  "speak_ms": 54.3125,
+  "bands_db": [
+   -0.1,
+   -18.0,
+   -24.3,
+   -38.5,
+   -44.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.40734702750232,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 14.855335210595117,
+  "level_db": -17.66997573494061,
+  "speak_ms": 41.729166666666664,
+  "bands_db": [
+   -0.1,
+   -16.6,
+   -26.9,
+   -39.6,
+   -47.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 12.062198202196692,
+  "level_db": -7.9176423922782195,
+  "speak_ms": 49.333333333333336,
+  "bands_db": [
+   -0.5,
+   -10.1,
+   -26.6,
+   -38.7,
+   -43.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.118127446367886,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -1.285963369541697,
+  "level_db": -20.6057754964394,
+  "speak_ms": 14.708333333333334,
+  "bands_db": [
+   -0.0,
+   -23.4,
+   -28.3,
+   -37.1,
+   -45.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.258590749635226,
+  "level_db": -13.342033469292971,
+  "speak_ms": 28.666666666666668,
+  "bands_db": [
+   -0.4,
+   -10.8,
+   -28.6,
+   -35.4,
+   -41.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -50.03804035249274,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": -4.634580802484873,
+  "level_db": -18.66407712225606,
+  "speak_ms": 12.020833333333332,
+  "bands_db": [
+   -0.0,
+   -22.3,
+   -29.8,
+   -39.5,
+   -48.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -9.949928550809524,
+  "level_db": -11.464809694581636,
+  "speak_ms": 18.854166666666668,
+  "bands_db": [
+   -0.4,
+   -10.1,
+   -29.2,
+   -41.5,
+   -48.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.49145801190849,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.61345039668621,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -13.74338640993817,
+  "level_db": -18.59641993851332,
+  "speak_ms": 50.1875,
+  "bands_db": [
+   -0.2,
+   -14.8,
+   -23.7,
+   -38.3,
+   -48.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -49.86892375316962,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.64205154655631,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad10-18_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 11.21870261644748,
+  "level_db": -12.485374005484848,
+  "speak_ms": 52.979166666666664,
+  "bands_db": [
+   -0.2,
+   -13.7,
+   -22.3,
+   -41.8,
+   -51.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.98361164822981,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 6.360047231653975,
+  "level_db": -19.21771526891321,
+  "speak_ms": 17.333333333333332,
+  "bands_db": [
+   -0.3,
+   -12.5,
+   -23.4,
+   -34.7,
+   -40.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.45741615980230976,
+  "level_db": -11.931735700679802,
+  "speak_ms": 31.541666666666668,
+  "bands_db": [
+   -0.9,
+   -7.5,
+   -22.0,
+   -34.9,
+   -38.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.56910202681017,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 4.777119469695351,
+  "level_db": -16.669020610136137,
+  "speak_ms": 13.770833333333332,
+  "bands_db": [
+   -0.2,
+   -14.0,
+   -19.3,
+   -35.6,
+   -41.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.4530072727049914,
+  "level_db": -9.53989730100346,
+  "speak_ms": 20.375,
+  "bands_db": [
+   -1.2,
+   -6.7,
+   -15.1,
+   -34.1,
+   -38.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.787349899546996,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 3.280021623641474,
+  "level_db": -28.00261644196237,
+  "speak_ms": 6.729166666666666,
+  "bands_db": [
+   -1.8,
+   -5.1,
+   -17.1,
+   -32.1,
+   -41.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -11.287245578643024,
+  "level_db": -14.546609664195467,
+  "speak_ms": 53.166666666666664,
+  "bands_db": [
+   -0.1,
+   -15.9,
+   -25.4,
+   -36.0,
+   -41.2
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.53018486459175,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 18.298795234315016,
+  "level_db": -15.159415040684266,
+  "speak_ms": 40.20833333333333,
+  "bands_db": [
+   -0.2,
+   -14.6,
+   -23.1,
+   -34.7,
+   -41.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 15.007659115398367,
+  "level_db": -7.364035239908043,
+  "speak_ms": 47.1875,
+  "bands_db": [
+   -0.5,
+   -10.3,
+   -21.7,
+   -34.6,
+   -37.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.793396054839356,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 5.964808008242421,
+  "level_db": -19.39730534214337,
+  "speak_ms": 17.375,
+  "bands_db": [
+   -0.2,
+   -14.5,
+   -25.1,
+   -35.7,
+   -43.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.1555339609649714,
+  "level_db": -12.122891767269167,
+  "speak_ms": 31.479166666666668,
+  "bands_db": [
+   -0.8,
+   -7.9,
+   -23.0,
+   -36.0,
+   -41.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.98967617538114,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 4.1861101038805035,
+  "level_db": -16.85879033462662,
+  "speak_ms": 13.770833333333332,
+  "bands_db": [
+   -0.2,
+   -14.6,
+   -21.8,
+   -37.0,
+   -44.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.821289550723747,
+  "level_db": -9.77761969100947,
+  "speak_ms": 20.291666666666668,
+  "bands_db": [
+   -1.1,
+   -6.9,
+   -17.5,
+   -38.8,
+   -41.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.22097824641146,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 2.8778231868034982,
+  "level_db": -29.16921717299955,
+  "speak_ms": 6.729166666666666,
+  "bands_db": [
+   -1.1,
+   -7.1,
+   -16.6,
+   -30.9,
+   -40.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -11.595278050666835,
+  "level_db": -14.689485551847776,
+  "speak_ms": 54.22916666666667,
+  "bands_db": [
+   -0.1,
+   -16.7,
+   -25.4,
+   -37.4,
+   -44.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.394652516315844,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 17.407305900818205,
+  "level_db": -15.749856534817292,
+  "speak_ms": 40.895833333333336,
+  "bands_db": [
+   -0.2,
+   -14.9,
+   -25.5,
+   -38.7,
+   -44.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 14.100775670536365,
+  "level_db": -7.4842382754074785,
+  "speak_ms": 47.75,
+  "bands_db": [
+   -0.5,
+   -10.1,
+   -22.9,
+   -37.1,
+   -41.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.58766739990099,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 3.949998025776924,
+  "level_db": -19.794545437429342,
+  "speak_ms": 17.291666666666668,
+  "bands_db": [
+   -0.1,
+   -17.6,
+   -27.6,
+   -36.4,
+   -45.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -0.6899464509674277,
+  "level_db": -12.540442916494989,
+  "speak_ms": 28.875,
+  "bands_db": [
+   -0.6,
+   -8.8,
+   -24.8,
+   -35.5,
+   -39.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -47.98140824120816,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 2.1414235957605,
+  "level_db": -17.401283767463273,
+  "speak_ms": 13.666666666666668,
+  "bands_db": [
+   -0.1,
+   -17.1,
+   -28.6,
+   -38.3,
+   -48.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -4.843544251675102,
+  "level_db": -10.3449083445682,
+  "speak_ms": 20.1875,
+  "bands_db": [
+   -0.9,
+   -7.6,
+   -22.3,
+   -40.7,
+   -44.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.842603709671835,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 0.535916273670879,
+  "level_db": -32.99907950411398,
+  "speak_ms": 6.020833333333334,
+  "bands_db": [
+   -0.6,
+   -11.2,
+   -13.6,
+   -27.2,
+   -36.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -12.299842831307672,
+  "level_db": -15.396924106186722,
+  "speak_ms": 54.27083333333333,
+  "bands_db": [
+   -0.1,
+   -17.6,
+   -23.2,
+   -37.3,
+   -48.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -48.031379295034036,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 15.773238454785238,
+  "level_db": -19.58945325738831,
+  "speak_ms": 40.3125,
+  "bands_db": [
+   -0.1,
+   -18.5,
+   -24.7,
+   -40.3,
+   -49.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad12-20_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 12.342234454796415,
+  "level_db": -8.23465152719404,
+  "speak_ms": 49.375,
+  "bands_db": [
+   -0.4,
+   -10.2,
+   -26.3,
+   -38.7,
+   -49.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.619189024503264,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 6.447635725503722,
+  "level_db": -19.093253777663882,
+  "speak_ms": 17.3125,
+  "bands_db": [
+   -0.4,
+   -11.2,
+   -22.3,
+   -33.6,
+   -39.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.6000965225278756,
+  "level_db": -11.851402690605559,
+  "speak_ms": 31.5625,
+  "bands_db": [
+   -0.9,
+   -7.3,
+   -21.8,
+   -33.9,
+   -36.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.80998534384625,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 5.000358067507502,
+  "level_db": -16.606821553173543,
+  "speak_ms": 13.770833333333332,
+  "bands_db": [
+   -0.2,
+   -13.7,
+   -18.9,
+   -34.9,
+   -40.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.3379588712207484,
+  "level_db": -9.41284690700472,
+  "speak_ms": 20.666666666666668,
+  "bands_db": [
+   -1.3,
+   -6.6,
+   -13.8,
+   -31.5,
+   -37.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.046088626221454,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 3.4571284282939088,
+  "level_db": -27.332288716825914,
+  "speak_ms": 6.4375,
+  "bands_db": [
+   -2.2,
+   -4.2,
+   -17.2,
+   -32.6,
+   -42.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -11.161345966933782,
+  "level_db": -14.503012353691103,
+  "speak_ms": 52.5,
+  "bands_db": [
+   -0.1,
+   -15.5,
+   -25.2,
+   -35.1,
+   -40.5
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.04867959480697,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 18.631063102219116,
+  "level_db": -14.99624143986901,
+  "speak_ms": 39.5625,
+  "bands_db": [
+   -0.2,
+   -14.5,
+   -21.2,
+   -33.2,
+   -40.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 15.300726862043444,
+  "level_db": -7.330395044180511,
+  "speak_ms": 45.66666666666667,
+  "bands_db": [
+   -0.5,
+   -10.3,
+   -20.9,
+   -32.9,
+   -36.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.00962073638686,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 6.373943394368591,
+  "level_db": -19.22169487831315,
+  "speak_ms": 17.333333333333332,
+  "bands_db": [
+   -0.3,
+   -12.5,
+   -23.4,
+   -34.7,
+   -42.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.48664403621732505,
+  "level_db": -11.935306696449985,
+  "speak_ms": 31.520833333333332,
+  "bands_db": [
+   -0.9,
+   -7.5,
+   -22.0,
+   -35.0,
+   -40.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.58968684333872,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 4.800828735732263,
+  "level_db": -16.67436147659383,
+  "speak_ms": 13.791666666666668,
+  "bands_db": [
+   -0.2,
+   -14.0,
+   -19.3,
+   -35.8,
+   -43.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.4184595985652195,
+  "level_db": -9.53717780891981,
+  "speak_ms": 20.395833333333332,
+  "bands_db": [
+   -1.2,
+   -6.6,
+   -15.1,
+   -34.2,
+   -40.3
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -43.81245667973906,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 3.303891257112684,
+  "level_db": -28.059740527220423,
+  "speak_ms": 6.791666666666666,
+  "bands_db": [
+   -1.7,
+   -5.1,
+   -17.0,
+   -32.0,
+   -41.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -11.276232518528346,
+  "level_db": -14.554266192673964,
+  "speak_ms": 52.520833333333336,
+  "bands_db": [
+   -0.1,
+   -15.9,
+   -25.3,
+   -36.2,
+   -42.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -44.54994898883332,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 18.328379749752187,
+  "level_db": -15.182800237726276,
+  "speak_ms": 39.625,
+  "bands_db": [
+   -0.2,
+   -14.6,
+   -23.2,
+   -35.1,
+   -42.7
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c3e4"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 15.039728532213203,
+  "level_db": -7.366924620822738,
+  "speak_ms": 47.16666666666667,
+  "bands_db": [
+   -0.5,
+   -10.2,
+   -21.6,
+   -34.8,
+   -40.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.88066083155932,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 5.968360165346863,
+  "level_db": -19.426965945201673,
+  "speak_ms": 17.375,
+  "bands_db": [
+   -0.2,
+   -14.8,
+   -25.3,
+   -35.7,
+   -44.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G3",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 0.20891771497803124,
+  "level_db": -12.14292735131654,
+  "speak_ms": 31.458333333333332,
+  "bands_db": [
+   -0.8,
+   -7.9,
+   -23.1,
+   -36.3,
+   -40.8
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.101284006597744,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 4.181514854345663,
+  "level_db": -16.896283057019918,
+  "speak_ms": 13.770833333333332,
+  "bands_db": [
+   -0.2,
+   -14.8,
+   -21.7,
+   -36.9,
+   -46.6
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "E4",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -3.748674629455134,
+  "level_db": -9.791968345026019,
+  "speak_ms": 20.291666666666668,
+  "bands_db": [
+   -1.1,
+   -6.9,
+   -17.6,
+   -38.9,
+   -42.1
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -45.27527988640685,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 2.949961501246094,
+  "level_db": -29.498241363240474,
+  "speak_ms": 6.6875,
+  "bands_db": [
+   -1.0,
+   -7.3,
+   -16.2,
+   -30.6,
+   -39.9
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "C5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": -11.583682194891257,
+  "level_db": -14.746487485952922,
+  "speak_ms": 54.22916666666667,
+  "bands_db": [
+   -0.1,
+   -16.8,
+   -25.1,
+   -37.3,
+   -47.0
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.12,
+  "state": "silent",
+  "cents": null,
+  "level_db": -46.400000272730324,
+  "speak_ms": null,
+  "bands_db": null
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.25,
+  "state": "note",
+  "cents": 17.44331956228771,
+  "level_db": -15.96461074811852,
+  "speak_ms": 40.9375,
+  "bands_db": [
+   -0.2,
+   -15.0,
+   -26.0,
+   -39.6,
+   -47.4
+  ]
+ },
+ {
+  "emb": {
+   "lip_mm": 12.0,
+   "h0_mm": 0.64,
+   "scale": 1.3,
+   "pad": "pad14-22_c1e5"
+  },
+  "note": "G5",
+  "vel": 0.6,
+  "state": "note",
+  "cents": 14.16290270501511,
+  "level_db": -7.5238366654591005,
+  "speak_ms": 47.75,
+  "bands_db": [
+   -0.5,
+   -10.1,
+   -22.5,
+   -37.0,
+   -42.4
+  ]
+ }
+]

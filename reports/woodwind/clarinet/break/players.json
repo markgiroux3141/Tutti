@@ -1,0 +1,6610 @@
+{
+ "pieces": [
+  {
+   "piece": "03_Dance_fl_cl",
+   "joins": 33
+  },
+  {
+   "piece": "14_Waltz_fl_fl_cl",
+   "joins": 52
+  },
+  {
+   "piece": "17_Nocturne_vn_fl_cl",
+   "joins": 27
+  },
+  {
+   "piece": "19_Pavane_cl_vn_vc",
+   "joins": 156
+  },
+  {
+   "piece": "21_Rejouissance_cl_tbn_tba",
+   "joins": 99
+  },
+  {
+   "piece": "23_Rejouissance_cl_sax_tba",
+   "joins": 99
+  },
+  {
+   "piece": "28_Fugue_fl_ob_cl_bn",
+   "joins": 130
+  },
+  {
+   "piece": "29_Fugue_fl_fl_ob_cl",
+   "joins": 132
+  },
+  {
+   "piece": "37_Rondeau_fl_vn_va_cl",
+   "joins": 68
+  },
+  {
+   "piece": "40_Miserere_fl_fl_ob_cl_bn",
+   "joins": 18
+  }
+ ],
+ "classes": {
+  "up across the break": {
+   "n": 40,
+   "lowest_db_p90_p75_p50_p25": [
+    -7.7,
+    -14.5,
+    -19.9,
+    -23.4
+   ],
+   "share_under": 0.8,
+   "under_ms_median": 34.0,
+   "rows": [
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A4",
+     "to": "C5",
+     "t_s": 34.857,
+     "hole_db": -16.3,
+     "under_ms": 23
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 43.402,
+     "hole_db": -16.6,
+     "under_ms": 38
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 57.961,
+     "hole_db": -17.4,
+     "under_ms": 38
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 37.883,
+     "hole_db": -7.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#4",
+     "to": "B4",
+     "t_s": 50.666,
+     "hole_db": -9.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#4",
+     "to": "B4",
+     "t_s": 56.024,
+     "hole_db": -9.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 61.806,
+     "hole_db": -8.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "C#5",
+     "t_s": 70.548,
+     "hole_db": -20.2,
+     "under_ms": 39
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#4",
+     "to": "B4",
+     "t_s": 73.666,
+     "hole_db": 0.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#4",
+     "to": "B4",
+     "t_s": 74.014,
+     "hole_db": -0.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#4",
+     "to": "B4",
+     "t_s": 74.309,
+     "hole_db": -4.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 86.28,
+     "hole_db": -7.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 3.988,
+     "hole_db": -20.0,
+     "under_ms": 28
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 4.998,
+     "hole_db": -22.8,
+     "under_ms": 39
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 24.903,
+     "hole_db": -14.4,
+     "under_ms": 9
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 26.14,
+     "hole_db": -24.1,
+     "under_ms": 33
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 37.268,
+     "hole_db": -19.9,
+     "under_ms": 28
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 49.54,
+     "hole_db": -25.4,
+     "under_ms": 34
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 50.84,
+     "hole_db": -18.8,
+     "under_ms": 28
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 3.988,
+     "hole_db": -20.0,
+     "under_ms": 28
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 4.998,
+     "hole_db": -22.8,
+     "under_ms": 39
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 24.903,
+     "hole_db": -14.4,
+     "under_ms": 9
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 26.14,
+     "hole_db": -24.1,
+     "under_ms": 33
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 37.268,
+     "hole_db": -19.9,
+     "under_ms": 28
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 49.54,
+     "hole_db": -25.4,
+     "under_ms": 34
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "A4",
+     "to": "C#5",
+     "t_s": 50.84,
+     "hole_db": -18.8,
+     "under_ms": 28
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "D5",
+     "t_s": 46.353,
+     "hole_db": -18.7,
+     "under_ms": 11
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 67.646,
+     "hole_db": -23.2,
+     "under_ms": 54
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 151.858,
+     "hole_db": -14.5,
+     "under_ms": 24
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G#4",
+     "to": "B4",
+     "t_s": 35.83,
+     "hole_db": -27.3,
+     "under_ms": 56
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A#4",
+     "to": "B4",
+     "t_s": 41.779,
+     "hole_db": -27.4,
+     "under_ms": 49
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A#4",
+     "to": "B4",
+     "t_s": 42.308,
+     "hole_db": -25.0,
+     "under_ms": 36
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A#4",
+     "to": "B4",
+     "t_s": 45.384,
+     "hole_db": -24.5,
+     "under_ms": 37
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "C5",
+     "t_s": 57.801,
+     "hole_db": -19.8,
+     "under_ms": 29
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 80.516,
+     "hole_db": -26.2,
+     "under_ms": 29
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "C5",
+     "t_s": 88.498,
+     "hole_db": -27.8,
+     "under_ms": 44
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 93.125,
+     "hole_db": -22.6,
+     "under_ms": 35
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 133.348,
+     "hole_db": -22.8,
+     "under_ms": 75
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A#4",
+     "to": "B4",
+     "t_s": 154.367,
+     "hole_db": -20.1,
+     "under_ms": 51
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "B4",
+     "t_s": 13.659,
+     "hole_db": -19.1,
+     "under_ms": 86
+    }
+   ]
+  },
+  "down across the break": {
+   "n": 39,
+   "lowest_db_p90_p75_p50_p25": [
+    -4.0,
+    -6.2,
+    -13.0,
+    -18.3
+   ],
+   "share_under": 0.513,
+   "under_ms_median": 29.0,
+   "rows": [
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "C5",
+     "to": "A4",
+     "t_s": 38.145,
+     "hole_db": -15.0,
+     "under_ms": 17
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "B4",
+     "to": "G4",
+     "t_s": 43.706,
+     "hole_db": -6.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C5",
+     "to": "A4",
+     "t_s": 28.756,
+     "hole_db": -5.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C5",
+     "to": "G4",
+     "t_s": 34.08,
+     "hole_db": -19.5,
+     "under_ms": 29
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C5",
+     "to": "A4",
+     "t_s": 34.405,
+     "hole_db": -19.1,
+     "under_ms": 42
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C5",
+     "to": "G4",
+     "t_s": 48.447,
+     "hole_db": -19.6,
+     "under_ms": 38
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C5",
+     "to": "F3",
+     "t_s": 64.006,
+     "hole_db": 2.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "A4",
+     "t_s": 37.535,
+     "hole_db": -10.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "A#4",
+     "t_s": 38.992,
+     "hole_db": -7.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "A#4",
+     "t_s": 49.964,
+     "hole_db": -4.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "A#4",
+     "t_s": 57.806,
+     "hole_db": -15.6,
+     "under_ms": 29
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "A4",
+     "t_s": 63.541,
+     "hole_db": -3.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "A#4",
+     "t_s": 73.442,
+     "hole_db": -6.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "A#4",
+     "t_s": 73.898,
+     "hole_db": -4.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "A#4",
+     "t_s": 74.193,
+     "hole_db": -5.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "A4",
+     "t_s": 85.92,
+     "hole_db": -6.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "A#4",
+     "t_s": 87.551,
+     "hole_db": 1.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "A#4",
+     "t_s": 126.206,
+     "hole_db": -3.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 4.528,
+     "hole_db": -9.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 37.14,
+     "hole_db": -13.7,
+     "under_ms": 12
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 61.933,
+     "hole_db": -23.5,
+     "under_ms": 49
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 4.528,
+     "hole_db": -9.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 37.14,
+     "hole_db": -13.7,
+     "under_ms": 12
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 61.933,
+     "hole_db": -23.5,
+     "under_ms": 49
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 68.714,
+     "hole_db": -17.0,
+     "under_ms": 29
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C5",
+     "to": "A4",
+     "t_s": 150.076,
+     "hole_db": -26.4,
+     "under_ms": 29
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 158.203,
+     "hole_db": -14.8,
+     "under_ms": 19
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "G4",
+     "t_s": 22.35,
+     "hole_db": -16.5,
+     "under_ms": 23
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 36.108,
+     "hole_db": -15.2,
+     "under_ms": 12
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "A#4",
+     "t_s": 42.07,
+     "hole_db": -7.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C5",
+     "to": "G4",
+     "t_s": 58.637,
+     "hole_db": -19.4,
+     "under_ms": 24
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "G4",
+     "t_s": 65.261,
+     "hole_db": -17.5,
+     "under_ms": 33
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 76.755,
+     "hole_db": -11.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 92.887,
+     "hole_db": -13.0,
+     "under_ms": 7
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C5",
+     "to": "A4",
+     "t_s": 94.46,
+     "hole_db": -21.0,
+     "under_ms": 36
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 131.31,
+     "hole_db": -21.4,
+     "under_ms": 26
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C5",
+     "to": "A4",
+     "t_s": 140.377,
+     "hole_db": -20.6,
+     "under_ms": 31
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 8.818,
+     "hole_db": -5.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "B4",
+     "to": "A4",
+     "t_s": 27.916,
+     "hole_db": -9.5,
+     "under_ms": 0
+    }
+   ]
+  },
+  "between the clarion's vents": {
+   "n": 16,
+   "lowest_db_p90_p75_p50_p25": [
+    -2.4,
+    -4.9,
+    -13.4,
+    -18.4
+   ],
+   "share_under": 0.562,
+   "under_ms_median": 29.0,
+   "rows": [
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#5",
+     "to": "G5",
+     "t_s": 44.945,
+     "hole_db": -8.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G5",
+     "to": "F#5",
+     "t_s": 45.078,
+     "hole_db": -2.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#5",
+     "to": "G5",
+     "t_s": 91.83,
+     "hole_db": -8.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A5",
+     "to": "F#5",
+     "t_s": 94.314,
+     "hole_db": 0.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#5",
+     "to": "G5",
+     "t_s": 94.674,
+     "hole_db": -2.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G5",
+     "to": "F#5",
+     "t_s": 96.381,
+     "hole_db": -4.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#5",
+     "to": "G5",
+     "t_s": 96.71,
+     "hole_db": -4.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G5",
+     "to": "E5",
+     "t_s": 97.065,
+     "hole_db": -12.3,
+     "under_ms": 7
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "F#5",
+     "to": "G#5",
+     "t_s": 27.963,
+     "hole_db": -20.4,
+     "under_ms": 33
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "F#5",
+     "to": "G#5",
+     "t_s": 52.686,
+     "hole_db": -14.5,
+     "under_ms": 29
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "F#5",
+     "to": "G#5",
+     "t_s": 27.963,
+     "hole_db": -20.4,
+     "under_ms": 33
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "F#5",
+     "to": "G#5",
+     "t_s": 52.686,
+     "hole_db": -14.5,
+     "under_ms": 29
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E5",
+     "to": "G5",
+     "t_s": 59.647,
+     "hole_db": -18.2,
+     "under_ms": 16
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D5",
+     "to": "G5",
+     "t_s": 83.181,
+     "hole_db": -25.1,
+     "under_ms": 34
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G5",
+     "to": "F#5",
+     "t_s": 86.624,
+     "hole_db": -18.3,
+     "under_ms": 28
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#5",
+     "to": "G5",
+     "t_s": 97.304,
+     "hole_db": -18.7,
+     "under_ms": 40
+    }
+   ]
+  },
+  "inside a register": {
+   "n": 719,
+   "lowest_db_p90_p75_p50_p25": [
+    -3.2,
+    -9.9,
+    -14.5,
+    -18.4
+   ],
+   "share_under": 0.645,
+   "under_ms_median": 29.0,
+   "rows": [
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 18.245,
+     "hole_db": -19.5,
+     "under_ms": 46
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 18.379,
+     "hole_db": -17.0,
+     "under_ms": 34
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "B3",
+     "to": "A#3",
+     "t_s": 18.523,
+     "hole_db": -14.5,
+     "under_ms": 15
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "B3",
+     "to": "A3",
+     "t_s": 25.763,
+     "hole_db": -16.2,
+     "under_ms": 48
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "A3",
+     "to": "G3",
+     "t_s": 25.89,
+     "hole_db": -23.6,
+     "under_ms": 83
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 33.646,
+     "hole_db": -13.9,
+     "under_ms": 19
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 33.773,
+     "hole_db": -14.9,
+     "under_ms": 17
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "E5",
+     "to": "C#5",
+     "t_s": 34.412,
+     "hole_db": -17.2,
+     "under_ms": 22
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "D5",
+     "to": "B4",
+     "t_s": 36.299,
+     "hole_db": -8.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "B4",
+     "to": "D5",
+     "t_s": 36.513,
+     "hole_db": -10.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 44.176,
+     "hole_db": -19.8,
+     "under_ms": 37
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "A3",
+     "to": "D4",
+     "t_s": 47.125,
+     "hole_db": -13.5,
+     "under_ms": 12
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "A3",
+     "to": "D4",
+     "t_s": 54.915,
+     "hole_db": -16.3,
+     "under_ms": 33
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "B3",
+     "to": "E4",
+     "t_s": 56.813,
+     "hole_db": -15.3,
+     "under_ms": 26
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 57.325,
+     "hole_db": -10.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 57.811,
+     "hole_db": -8.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "C5",
+     "to": "B4",
+     "t_s": 63.478,
+     "hole_db": -8.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "B3",
+     "to": "A3",
+     "t_s": 64.052,
+     "hole_db": -20.6,
+     "under_ms": 34
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "A3",
+     "to": "G3",
+     "t_s": 64.163,
+     "hole_db": -17.8,
+     "under_ms": 44
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "G3",
+     "to": "F#3",
+     "t_s": 64.301,
+     "hole_db": -21.7,
+     "under_ms": 65
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "F#3",
+     "to": "E3",
+     "t_s": 64.458,
+     "hole_db": -13.9,
+     "under_ms": 10
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 71.935,
+     "hole_db": -9.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 72.057,
+     "hole_db": -16.7,
+     "under_ms": 32
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "B3",
+     "to": "A#3",
+     "t_s": 72.225,
+     "hole_db": -12.2,
+     "under_ms": 6
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "A3",
+     "to": "G3",
+     "t_s": 79.598,
+     "hole_db": -21.3,
+     "under_ms": 58
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "G3",
+     "to": "F#3",
+     "t_s": 79.732,
+     "hole_db": -17.9,
+     "under_ms": 27
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "F#3",
+     "to": "E3",
+     "t_s": 79.871,
+     "hole_db": -13.6,
+     "under_ms": 13
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 87.18,
+     "hole_db": -27.9,
+     "under_ms": 58
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 87.301,
+     "hole_db": -24.6,
+     "under_ms": 73
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 87.441,
+     "hole_db": -13.9,
+     "under_ms": 26
+    },
+    {
+     "piece": "03_Dance_fl_cl",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 87.585,
+     "hole_db": -13.6,
+     "under_ms": 18
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C4",
+     "to": "G4",
+     "t_s": 8.491,
+     "hole_db": -14.9,
+     "under_ms": 49
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "D#4",
+     "to": "G4",
+     "t_s": 10.215,
+     "hole_db": -16.8,
+     "under_ms": 34
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G4",
+     "to": "E4",
+     "t_s": 10.802,
+     "hole_db": -16.5,
+     "under_ms": 32
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G4",
+     "to": "F4",
+     "t_s": 11.695,
+     "hole_db": -4.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C4",
+     "to": "F4",
+     "t_s": 12.793,
+     "hole_db": -9.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "F4",
+     "to": "E4",
+     "t_s": 13.418,
+     "hole_db": -4.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 27.647,
+     "hole_db": -12.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 28.161,
+     "hole_db": -0.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C5",
+     "to": "E5",
+     "t_s": 28.333,
+     "hole_db": -4.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 28.46,
+     "hole_db": -3.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "D5",
+     "to": "C5",
+     "t_s": 28.594,
+     "hole_db": -3.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 28.913,
+     "hole_db": -6.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 29.058,
+     "hole_db": -6.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 29.183,
+     "hole_db": 0.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G4",
+     "to": "E4",
+     "t_s": 29.325,
+     "hole_db": -4.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "E4",
+     "to": "C4",
+     "t_s": 29.488,
+     "hole_db": -9.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A3",
+     "to": "G#3",
+     "t_s": 30.573,
+     "hole_db": -13.8,
+     "under_ms": 22
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G#3",
+     "to": "G3",
+     "t_s": 30.904,
+     "hole_db": -16.6,
+     "under_ms": 20
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A4",
+     "to": "E4",
+     "t_s": 34.561,
+     "hole_db": -13.0,
+     "under_ms": 13
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "E4",
+     "to": "A4",
+     "t_s": 41.713,
+     "hole_db": -17.4,
+     "under_ms": 23
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "D4",
+     "to": "G4",
+     "t_s": 42.009,
+     "hole_db": -10.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 43.147,
+     "hole_db": -13.9,
+     "under_ms": 16
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 43.764,
+     "hole_db": -8.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A3",
+     "to": "G#3",
+     "t_s": 44.796,
+     "hole_db": -16.3,
+     "under_ms": 27
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G#3",
+     "to": "G3",
+     "t_s": 45.097,
+     "hole_db": -12.6,
+     "under_ms": 12
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A4",
+     "to": "F4",
+     "t_s": 49.051,
+     "hole_db": -16.8,
+     "under_ms": 17
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 50.426,
+     "hole_db": -9.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 50.693,
+     "hole_db": -7.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A3",
+     "to": "G#3",
+     "t_s": 52.063,
+     "hole_db": -11.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G#3",
+     "to": "G3",
+     "t_s": 52.388,
+     "hole_db": -15.4,
+     "under_ms": 16
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 57.694,
+     "hole_db": -23.3,
+     "under_ms": 36
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 58.317,
+     "hole_db": -9.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 59.18,
+     "hole_db": -6.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 59.505,
+     "hole_db": -15.0,
+     "under_ms": 13
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "E4",
+     "to": "F4",
+     "t_s": 59.801,
+     "hole_db": -15.4,
+     "under_ms": 21
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "F4",
+     "to": "G4",
+     "t_s": 60.086,
+     "hole_db": -15.7,
+     "under_ms": 35
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 60.394,
+     "hole_db": -23.4,
+     "under_ms": 44
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "A4",
+     "to": "A#4",
+     "t_s": 60.699,
+     "hole_db": -13.7,
+     "under_ms": 13
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 61.555,
+     "hole_db": -15.8,
+     "under_ms": 27
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "E4",
+     "to": "F4",
+     "t_s": 61.932,
+     "hole_db": -10.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 87.335,
+     "hole_db": -8.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "E4",
+     "to": "F4",
+     "t_s": 90.269,
+     "hole_db": -1.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "F4",
+     "to": "C4",
+     "t_s": 90.434,
+     "hole_db": -5.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "14_Waltz_fl_fl_cl",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 90.574,
+     "hole_db": -15.2,
+     "under_ms": 5
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 11.633,
+     "hole_db": -14.3,
+     "under_ms": 22
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 12.347,
+     "hole_db": -20.5,
+     "under_ms": 44
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 12.997,
+     "hole_db": -13.4,
+     "under_ms": 13
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 15.099,
+     "hole_db": -12.1,
+     "under_ms": 3
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "E4",
+     "to": "A4",
+     "t_s": 16.045,
+     "hole_db": -17.1,
+     "under_ms": 49
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 16.469,
+     "hole_db": -22.1,
+     "under_ms": 45
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 16.8,
+     "hole_db": -17.4,
+     "under_ms": 30
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "A3",
+     "to": "D4",
+     "t_s": 19.215,
+     "hole_db": -17.3,
+     "under_ms": 29
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "B3",
+     "to": "A3",
+     "t_s": 29.35,
+     "hole_db": -12.7,
+     "under_ms": 16
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "A3",
+     "to": "D4",
+     "t_s": 33.419,
+     "hole_db": -14.5,
+     "under_ms": 16
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 39.073,
+     "hole_db": -12.6,
+     "under_ms": 11
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 39.398,
+     "hole_db": -23.2,
+     "under_ms": 42
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 39.724,
+     "hole_db": -13.6,
+     "under_ms": 28
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 47.369,
+     "hole_db": -20.8,
+     "under_ms": 61
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 47.688,
+     "hole_db": -17.4,
+     "under_ms": 33
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 48.013,
+     "hole_db": -17.6,
+     "under_ms": 38
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 49.534,
+     "hole_db": -13.7,
+     "under_ms": 23
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "B3",
+     "to": "C#4",
+     "t_s": 50.202,
+     "hole_db": -23.5,
+     "under_ms": 57
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 53.632,
+     "hole_db": -5.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 54.404,
+     "hole_db": -9.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 68.76,
+     "hole_db": -15.3,
+     "under_ms": 15
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 71.517,
+     "hole_db": -15.0,
+     "under_ms": 19
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "E4",
+     "to": "A4",
+     "t_s": 72.626,
+     "hole_db": -17.4,
+     "under_ms": 37
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 72.98,
+     "hole_db": -26.2,
+     "under_ms": 53
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 73.311,
+     "hole_db": -21.9,
+     "under_ms": 43
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "A3",
+     "to": "D4",
+     "t_s": 75.778,
+     "hole_db": -13.4,
+     "under_ms": 26
+    },
+    {
+     "piece": "17_Nocturne_vn_fl_cl",
+     "from": "B3",
+     "to": "A3",
+     "t_s": 85.989,
+     "hole_db": -10.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "C#4",
+     "t_s": 7.668,
+     "hole_db": -4.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "D4",
+     "t_s": 7.854,
+     "hole_db": -3.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 9.242,
+     "hole_db": -2.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 9.381,
+     "hole_db": -1.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 9.809,
+     "hole_db": -3.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "D4",
+     "t_s": 10.225,
+     "hole_db": -1.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "B3",
+     "t_s": 10.594,
+     "hole_db": -4.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "C#4",
+     "t_s": 11.012,
+     "hole_db": -3.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "D4",
+     "t_s": 12.394,
+     "hole_db": 0.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 12.552,
+     "hole_db": -2.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "B3",
+     "t_s": 12.951,
+     "hole_db": -3.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "C#4",
+     "t_s": 13.34,
+     "hole_db": -4.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "A3",
+     "t_s": 13.723,
+     "hole_db": -7.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 14.153,
+     "hole_db": -2.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "A#3",
+     "t_s": 15.517,
+     "hole_db": -5.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#3",
+     "to": "F#3",
+     "t_s": 15.702,
+     "hole_db": -11.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 23.237,
+     "hole_db": -8.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 26.105,
+     "hole_db": -10.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "A#3",
+     "t_s": 27.58,
+     "hole_db": -8.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 31.852,
+     "hole_db": -6.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 31.988,
+     "hole_db": -0.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 33.402,
+     "hole_db": -13.1,
+     "under_ms": 30
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 33.512,
+     "hole_db": 5.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 33.874,
+     "hole_db": -5.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 34.228,
+     "hole_db": -4.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 34.963,
+     "hole_db": -3.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 36.286,
+     "hole_db": -3.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 36.403,
+     "hole_db": -4.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 36.815,
+     "hole_db": -5.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 37.187,
+     "hole_db": -9.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#4",
+     "to": "F#4",
+     "t_s": 39.34,
+     "hole_db": -9.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 45.43,
+     "hole_db": -4.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 45.778,
+     "hole_db": -1.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#5",
+     "to": "D5",
+     "t_s": 46.115,
+     "hole_db": -8.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 46.463,
+     "hole_db": -8.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 47.659,
+     "hole_db": -1.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#5",
+     "to": "D5",
+     "t_s": 47.851,
+     "hole_db": -6.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 48.216,
+     "hole_db": -4.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 48.558,
+     "hole_db": -1.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "G#4",
+     "t_s": 54.7,
+     "hole_db": -1.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "A#4",
+     "t_s": 54.88,
+     "hole_db": -0.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#4",
+     "to": "G#4",
+     "t_s": 55.583,
+     "hole_db": -3.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "A#4",
+     "t_s": 55.827,
+     "hole_db": -1.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 56.332,
+     "hole_db": -2.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 56.674,
+     "hole_db": -7.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "D5",
+     "t_s": 57.08,
+     "hole_db": -10.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 57.412,
+     "hole_db": -2.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#4",
+     "to": "G#4",
+     "t_s": 58.868,
+     "hole_db": -3.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "F#4",
+     "t_s": 59.246,
+     "hole_db": -11.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "G#4",
+     "t_s": 60.494,
+     "hole_db": -0.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 60.683,
+     "hole_db": -0.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A4",
+     "to": "G#4",
+     "t_s": 61.387,
+     "hole_db": -2.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 61.592,
+     "hole_db": -1.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 62.09,
+     "hole_db": -5.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 62.462,
+     "hole_db": -4.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "D5",
+     "t_s": 62.839,
+     "hole_db": -2.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 63.181,
+     "hole_db": -2.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A4",
+     "to": "G#4",
+     "t_s": 64.615,
+     "hole_db": -2.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "F#4",
+     "t_s": 64.94,
+     "hole_db": -5.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "F4",
+     "t_s": 65.626,
+     "hole_db": -8.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F4",
+     "to": "F#4",
+     "t_s": 65.867,
+     "hole_db": -1.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "G#4",
+     "t_s": 66.078,
+     "hole_db": -2.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 66.322,
+     "hole_db": -2.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "F#4",
+     "t_s": 67.785,
+     "hole_db": -4.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "F4",
+     "t_s": 68.493,
+     "hole_db": -11.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F4",
+     "to": "F#4",
+     "t_s": 68.726,
+     "hole_db": -1.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "G#4",
+     "t_s": 68.946,
+     "hole_db": -0.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 69.194,
+     "hole_db": -2.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A4",
+     "to": "G#4",
+     "t_s": 70.202,
+     "hole_db": -18.2,
+     "under_ms": 37
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 72.696,
+     "hole_db": -4.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 72.928,
+     "hole_db": -1.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 73.172,
+     "hole_db": -2.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 80.486,
+     "hole_db": -1.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 80.655,
+     "hole_db": -1.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 81.961,
+     "hole_db": -3.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 82.094,
+     "hole_db": -1.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 82.42,
+     "hole_db": -0.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 82.762,
+     "hole_db": -2.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 83.487,
+     "hole_db": -2.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 84.688,
+     "hole_db": -5.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 84.846,
+     "hole_db": -4.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 85.235,
+     "hole_db": -2.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 85.577,
+     "hole_db": -7.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#4",
+     "to": "F#4",
+     "t_s": 87.766,
+     "hole_db": -8.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G5",
+     "to": "A5",
+     "t_s": 91.968,
+     "hole_db": -10.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A5",
+     "to": "B5",
+     "t_s": 93.193,
+     "hole_db": -9.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B5",
+     "to": "A5",
+     "t_s": 93.344,
+     "hole_db": -3.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A5",
+     "to": "G5",
+     "t_s": 93.658,
+     "hole_db": 0.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G5",
+     "to": "A5",
+     "t_s": 94.006,
+     "hole_db": -11.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G5",
+     "to": "A5",
+     "t_s": 95.887,
+     "hole_db": -10.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A5",
+     "to": "G5",
+     "t_s": 96.02,
+     "hole_db": 0.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 97.373,
+     "hole_db": -0.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#5",
+     "to": "F5",
+     "t_s": 98.458,
+     "hole_db": -10.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F5",
+     "to": "F#5",
+     "t_s": 99.039,
+     "hole_db": 0.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "C#4",
+     "t_s": 102.986,
+     "hole_db": -5.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "D4",
+     "t_s": 103.142,
+     "hole_db": 0.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 104.321,
+     "hole_db": -5.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 104.484,
+     "hole_db": -0.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 104.855,
+     "hole_db": -2.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "D4",
+     "t_s": 105.208,
+     "hole_db": -0.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "B3",
+     "t_s": 105.529,
+     "hole_db": -4.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "C#4",
+     "t_s": 105.877,
+     "hole_db": -7.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "D4",
+     "t_s": 107.084,
+     "hole_db": -2.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 107.276,
+     "hole_db": -0.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "B3",
+     "t_s": 107.613,
+     "hole_db": -3.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "C#4",
+     "t_s": 107.932,
+     "hole_db": -3.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "A3",
+     "t_s": 108.275,
+     "hole_db": -4.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 108.617,
+     "hole_db": -2.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "A#3",
+     "t_s": 109.656,
+     "hole_db": -3.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#3",
+     "to": "F#3",
+     "t_s": 110.016,
+     "hole_db": -10.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 114.051,
+     "hole_db": -0.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 114.202,
+     "hole_db": -0.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 115.413,
+     "hole_db": -1.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 115.577,
+     "hole_db": -3.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 115.926,
+     "hole_db": -5.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 116.245,
+     "hole_db": -0.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "D4",
+     "t_s": 116.553,
+     "hole_db": -7.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 116.889,
+     "hole_db": -1.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 118.079,
+     "hole_db": -1.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "F#4",
+     "to": "D4",
+     "t_s": 118.277,
+     "hole_db": -6.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 118.654,
+     "hole_db": -1.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#4",
+     "to": "D4",
+     "t_s": 118.979,
+     "hole_db": -1.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D4",
+     "to": "B3",
+     "t_s": 119.293,
+     "hole_db": -2.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "B3",
+     "to": "A#3",
+     "t_s": 120.708,
+     "hole_db": -0.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "A#3",
+     "to": "B3",
+     "t_s": 121.058,
+     "hole_db": -8.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 124.336,
+     "hole_db": -1.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 124.69,
+     "hole_db": -4.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "19_Pavane_cl_vn_vc",
+     "from": "D5",
+     "to": "B4",
+     "t_s": 125.057,
+     "hole_db": -6.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 4.165,
+     "hole_db": -19.7,
+     "under_ms": 45
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 4.32,
+     "hole_db": -16.9,
+     "under_ms": 27
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 6.579,
+     "hole_db": -18.9,
+     "under_ms": 21
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 6.699,
+     "hole_db": -26.0,
+     "under_ms": 54
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 6.879,
+     "hole_db": -13.3,
+     "under_ms": 20
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 7.063,
+     "hole_db": -11.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 7.492,
+     "hole_db": -23.1,
+     "under_ms": 63
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 7.662,
+     "hole_db": -10.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 13.096,
+     "hole_db": -32.9,
+     "under_ms": 71
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 13.264,
+     "hole_db": -25.4,
+     "under_ms": 39
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 15.47,
+     "hole_db": -17.7,
+     "under_ms": 18
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 15.598,
+     "hole_db": -27.2,
+     "under_ms": 67
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 15.755,
+     "hole_db": -14.4,
+     "under_ms": 16
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 16.062,
+     "hole_db": -9.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 16.858,
+     "hole_db": -18.1,
+     "under_ms": 29
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 17.003,
+     "hole_db": -18.1,
+     "under_ms": 33
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 17.641,
+     "hole_db": -16.7,
+     "under_ms": 11
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 17.769,
+     "hole_db": -22.0,
+     "under_ms": 66
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 17.914,
+     "hole_db": -18.4,
+     "under_ms": 44
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 18.041,
+     "hole_db": -23.0,
+     "under_ms": 72
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 18.198,
+     "hole_db": -17.2,
+     "under_ms": 46
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 18.326,
+     "hole_db": -21.7,
+     "under_ms": 44
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 18.628,
+     "hole_db": -16.7,
+     "under_ms": 27
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 18.797,
+     "hole_db": -23.4,
+     "under_ms": 37
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D#5",
+     "t_s": 20.23,
+     "hole_db": -22.9,
+     "under_ms": 37
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D#5",
+     "to": "E5",
+     "t_s": 20.346,
+     "hole_db": -11.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 20.497,
+     "hole_db": -20.0,
+     "under_ms": 49
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "F#5",
+     "to": "D#5",
+     "t_s": 20.683,
+     "hole_db": -14.0,
+     "under_ms": 15
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 23.033,
+     "hole_db": -27.4,
+     "under_ms": 86
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 23.191,
+     "hole_db": -18.9,
+     "under_ms": 44
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 25.072,
+     "hole_db": -18.9,
+     "under_ms": 35
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 26.297,
+     "hole_db": -20.0,
+     "under_ms": 44
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 27.829,
+     "hole_db": -21.7,
+     "under_ms": 38
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "G#5",
+     "to": "A5",
+     "t_s": 28.124,
+     "hole_db": -27.0,
+     "under_ms": 46
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "F#5",
+     "t_s": 29.843,
+     "hole_db": -15.3,
+     "under_ms": 13
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 30.006,
+     "hole_db": -28.1,
+     "under_ms": 34
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "F#5",
+     "t_s": 31.033,
+     "hole_db": -15.2,
+     "under_ms": 35
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 31.227,
+     "hole_db": -21.9,
+     "under_ms": 31
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 33.373,
+     "hole_db": -23.6,
+     "under_ms": 39
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 34.493,
+     "hole_db": -16.8,
+     "under_ms": 42
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 34.621,
+     "hole_db": -13.2,
+     "under_ms": 6
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "E5",
+     "t_s": 34.779,
+     "hole_db": -15.2,
+     "under_ms": 17
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 34.94,
+     "hole_db": -20.6,
+     "under_ms": 28
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 35.724,
+     "hole_db": -11.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 35.863,
+     "hole_db": -14.8,
+     "under_ms": 15
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "D5",
+     "t_s": 35.997,
+     "hole_db": -28.0,
+     "under_ms": 91
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 36.171,
+     "hole_db": -6.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 36.972,
+     "hole_db": -9.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 37.436,
+     "hole_db": -15.2,
+     "under_ms": 20
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 39.7,
+     "hole_db": -27.0,
+     "under_ms": 70
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 39.926,
+     "hole_db": -12.8,
+     "under_ms": 9
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 40.785,
+     "hole_db": -6.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 40.896,
+     "hole_db": -17.3,
+     "under_ms": 43
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 42.22,
+     "hole_db": -18.5,
+     "under_ms": 31
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "C#5",
+     "t_s": 43.302,
+     "hole_db": -19.8,
+     "under_ms": 35
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 43.451,
+     "hole_db": -19.5,
+     "under_ms": 46
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 43.726,
+     "hole_db": -17.0,
+     "under_ms": 35
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 43.862,
+     "hole_db": -21.3,
+     "under_ms": 39
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "E5",
+     "t_s": 44.054,
+     "hole_db": -13.7,
+     "under_ms": 4
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 45.186,
+     "hole_db": -11.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 47.613,
+     "hole_db": -13.3,
+     "under_ms": 6
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 48.477,
+     "hole_db": -12.1,
+     "under_ms": 1
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 49.726,
+     "hole_db": -15.3,
+     "under_ms": 37
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 50.997,
+     "hole_db": -17.2,
+     "under_ms": 33
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 52.553,
+     "hole_db": -18.0,
+     "under_ms": 31
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "G#5",
+     "to": "A5",
+     "t_s": 52.859,
+     "hole_db": -22.7,
+     "under_ms": 33
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "F#5",
+     "t_s": 54.549,
+     "hole_db": -15.7,
+     "under_ms": 25
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "F#5",
+     "t_s": 55.832,
+     "hole_db": -11.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 55.995,
+     "hole_db": -26.3,
+     "under_ms": 36
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 58.09,
+     "hole_db": -20.1,
+     "under_ms": 34
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 59.368,
+     "hole_db": -15.0,
+     "under_ms": 19
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "E5",
+     "t_s": 59.513,
+     "hole_db": -21.0,
+     "under_ms": 52
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 59.669,
+     "hole_db": -16.9,
+     "under_ms": 24
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 60.442,
+     "hole_db": -10.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 60.558,
+     "hole_db": -20.7,
+     "under_ms": 65
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "D5",
+     "t_s": 60.726,
+     "hole_db": -22.9,
+     "under_ms": 77
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 60.877,
+     "hole_db": -14.2,
+     "under_ms": 13
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 61.771,
+     "hole_db": -13.7,
+     "under_ms": 21
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 62.253,
+     "hole_db": -14.7,
+     "under_ms": 26
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 64.522,
+     "hole_db": -22.7,
+     "under_ms": 53
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 64.702,
+     "hole_db": -9.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 65.689,
+     "hole_db": -21.0,
+     "under_ms": 47
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 67.732,
+     "hole_db": -15.2,
+     "under_ms": 7
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 68.365,
+     "hole_db": -17.5,
+     "under_ms": 30
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 68.689,
+     "hole_db": -12.2,
+     "under_ms": 3
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 68.83,
+     "hole_db": -20.5,
+     "under_ms": 40
+    },
+    {
+     "piece": "21_Rejouissance_cl_tbn_tba",
+     "from": "B4",
+     "to": "E5",
+     "t_s": 69.021,
+     "hole_db": -15.4,
+     "under_ms": 10
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 4.165,
+     "hole_db": -19.7,
+     "under_ms": 45
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 4.32,
+     "hole_db": -16.9,
+     "under_ms": 27
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 6.579,
+     "hole_db": -18.9,
+     "under_ms": 21
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 6.699,
+     "hole_db": -26.0,
+     "under_ms": 54
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 6.879,
+     "hole_db": -13.3,
+     "under_ms": 20
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 7.063,
+     "hole_db": -11.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 7.492,
+     "hole_db": -23.1,
+     "under_ms": 63
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 7.662,
+     "hole_db": -10.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 13.096,
+     "hole_db": -32.9,
+     "under_ms": 71
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 13.264,
+     "hole_db": -25.4,
+     "under_ms": 39
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 15.47,
+     "hole_db": -17.7,
+     "under_ms": 18
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 15.598,
+     "hole_db": -27.2,
+     "under_ms": 67
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 15.755,
+     "hole_db": -14.4,
+     "under_ms": 16
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 16.062,
+     "hole_db": -9.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 16.858,
+     "hole_db": -18.1,
+     "under_ms": 29
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 17.003,
+     "hole_db": -18.1,
+     "under_ms": 33
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 17.641,
+     "hole_db": -16.7,
+     "under_ms": 11
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 17.769,
+     "hole_db": -22.0,
+     "under_ms": 66
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 17.914,
+     "hole_db": -18.4,
+     "under_ms": 44
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 18.041,
+     "hole_db": -23.0,
+     "under_ms": 72
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 18.198,
+     "hole_db": -17.2,
+     "under_ms": 46
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 18.326,
+     "hole_db": -21.7,
+     "under_ms": 44
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 18.628,
+     "hole_db": -16.7,
+     "under_ms": 27
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 18.797,
+     "hole_db": -23.4,
+     "under_ms": 37
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D#5",
+     "t_s": 20.23,
+     "hole_db": -22.9,
+     "under_ms": 37
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D#5",
+     "to": "E5",
+     "t_s": 20.346,
+     "hole_db": -11.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 20.497,
+     "hole_db": -20.0,
+     "under_ms": 49
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "F#5",
+     "to": "D#5",
+     "t_s": 20.683,
+     "hole_db": -14.0,
+     "under_ms": 15
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 23.033,
+     "hole_db": -27.4,
+     "under_ms": 86
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 23.191,
+     "hole_db": -18.9,
+     "under_ms": 44
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 25.072,
+     "hole_db": -18.9,
+     "under_ms": 35
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 26.297,
+     "hole_db": -20.0,
+     "under_ms": 44
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 27.829,
+     "hole_db": -21.7,
+     "under_ms": 38
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "G#5",
+     "to": "A5",
+     "t_s": 28.124,
+     "hole_db": -27.0,
+     "under_ms": 46
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "F#5",
+     "t_s": 29.843,
+     "hole_db": -15.3,
+     "under_ms": 13
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 30.006,
+     "hole_db": -28.1,
+     "under_ms": 34
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "F#5",
+     "t_s": 31.033,
+     "hole_db": -15.2,
+     "under_ms": 35
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 31.227,
+     "hole_db": -21.9,
+     "under_ms": 31
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 33.373,
+     "hole_db": -23.6,
+     "under_ms": 39
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 34.493,
+     "hole_db": -16.8,
+     "under_ms": 42
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 34.621,
+     "hole_db": -13.2,
+     "under_ms": 6
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "E5",
+     "t_s": 34.779,
+     "hole_db": -15.2,
+     "under_ms": 17
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 34.94,
+     "hole_db": -20.6,
+     "under_ms": 28
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 35.724,
+     "hole_db": -11.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 35.863,
+     "hole_db": -14.8,
+     "under_ms": 15
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "D5",
+     "t_s": 35.997,
+     "hole_db": -28.0,
+     "under_ms": 91
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 36.171,
+     "hole_db": -6.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 36.972,
+     "hole_db": -9.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 37.436,
+     "hole_db": -15.2,
+     "under_ms": 20
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 39.7,
+     "hole_db": -27.0,
+     "under_ms": 70
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 39.926,
+     "hole_db": -12.8,
+     "under_ms": 9
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 40.785,
+     "hole_db": -6.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 40.896,
+     "hole_db": -17.3,
+     "under_ms": 43
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 42.22,
+     "hole_db": -18.5,
+     "under_ms": 31
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "C#5",
+     "t_s": 43.302,
+     "hole_db": -19.8,
+     "under_ms": 35
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 43.451,
+     "hole_db": -19.5,
+     "under_ms": 46
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 43.726,
+     "hole_db": -17.0,
+     "under_ms": 35
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 43.862,
+     "hole_db": -21.3,
+     "under_ms": 39
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "E5",
+     "t_s": 44.054,
+     "hole_db": -13.7,
+     "under_ms": 4
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 45.186,
+     "hole_db": -11.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 47.613,
+     "hole_db": -13.3,
+     "under_ms": 6
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 48.477,
+     "hole_db": -12.1,
+     "under_ms": 1
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 49.726,
+     "hole_db": -15.3,
+     "under_ms": 37
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 50.997,
+     "hole_db": -17.2,
+     "under_ms": 33
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 52.553,
+     "hole_db": -18.0,
+     "under_ms": 31
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "G#5",
+     "to": "A5",
+     "t_s": 52.859,
+     "hole_db": -22.7,
+     "under_ms": 33
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "F#5",
+     "t_s": 54.549,
+     "hole_db": -15.7,
+     "under_ms": 25
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "F#5",
+     "t_s": 55.832,
+     "hole_db": -11.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 55.995,
+     "hole_db": -26.3,
+     "under_ms": 36
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 58.09,
+     "hole_db": -20.1,
+     "under_ms": 34
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 59.368,
+     "hole_db": -15.0,
+     "under_ms": 19
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "E5",
+     "t_s": 59.513,
+     "hole_db": -21.0,
+     "under_ms": 52
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 59.669,
+     "hole_db": -16.9,
+     "under_ms": 24
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 60.442,
+     "hole_db": -10.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 60.558,
+     "hole_db": -20.7,
+     "under_ms": 65
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "D5",
+     "t_s": 60.726,
+     "hole_db": -22.9,
+     "under_ms": 77
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 60.877,
+     "hole_db": -14.2,
+     "under_ms": 13
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 61.771,
+     "hole_db": -13.7,
+     "under_ms": 21
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 62.253,
+     "hole_db": -14.7,
+     "under_ms": 26
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 64.522,
+     "hole_db": -22.7,
+     "under_ms": 53
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 64.702,
+     "hole_db": -9.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 65.689,
+     "hole_db": -21.0,
+     "under_ms": 47
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "E5",
+     "t_s": 67.732,
+     "hole_db": -15.2,
+     "under_ms": 7
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 68.365,
+     "hole_db": -17.5,
+     "under_ms": 30
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 68.689,
+     "hole_db": -12.2,
+     "under_ms": 3
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 68.83,
+     "hole_db": -20.5,
+     "under_ms": 40
+    },
+    {
+     "piece": "23_Rejouissance_cl_sax_tba",
+     "from": "B4",
+     "to": "E5",
+     "t_s": 69.021,
+     "hole_db": -15.4,
+     "under_ms": 10
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "E4",
+     "t_s": 34.859,
+     "hole_db": -21.9,
+     "under_ms": 44
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "D#4",
+     "t_s": 35.904,
+     "hole_db": -21.1,
+     "under_ms": 44
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 37.513,
+     "hole_db": -21.8,
+     "under_ms": 39
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 38.058,
+     "hole_db": -14.0,
+     "under_ms": 16
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 39.328,
+     "hole_db": -14.0,
+     "under_ms": 14
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 39.583,
+     "hole_db": -18.3,
+     "under_ms": 42
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "F4",
+     "t_s": 39.84,
+     "hole_db": -13.6,
+     "under_ms": 17
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "E4",
+     "t_s": 40.107,
+     "hole_db": -11.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 41.68,
+     "hole_db": -14.8,
+     "under_ms": 24
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "G4",
+     "t_s": 42.202,
+     "hole_db": -13.3,
+     "under_ms": 13
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 43.746,
+     "hole_db": -16.8,
+     "under_ms": 25
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 45.849,
+     "hole_db": -16.1,
+     "under_ms": 26
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 47.841,
+     "hole_db": -14.3,
+     "under_ms": 25
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C5",
+     "to": "B4",
+     "t_s": 48.367,
+     "hole_db": -18.5,
+     "under_ms": 29
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B4",
+     "to": "E5",
+     "t_s": 49.128,
+     "hole_db": -13.3,
+     "under_ms": 10
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "G#4",
+     "t_s": 52.251,
+     "hole_db": -13.1,
+     "under_ms": 10
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 52.498,
+     "hole_db": -12.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F4",
+     "t_s": 55.586,
+     "hole_db": -20.5,
+     "under_ms": 39
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F4",
+     "t_s": 57.947,
+     "hole_db": -20.3,
+     "under_ms": 32
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "E4",
+     "t_s": 58.2,
+     "hole_db": -15.1,
+     "under_ms": 24
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 58.433,
+     "hole_db": -19.5,
+     "under_ms": 50
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 58.723,
+     "hole_db": -14.8,
+     "under_ms": 23
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 59.228,
+     "hole_db": -23.7,
+     "under_ms": 43
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 59.728,
+     "hole_db": -17.7,
+     "under_ms": 45
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "A4",
+     "t_s": 61.289,
+     "hole_db": -23.1,
+     "under_ms": 64
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "F4",
+     "t_s": 61.446,
+     "hole_db": -4.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "E4",
+     "t_s": 61.782,
+     "hole_db": -11.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 63.424,
+     "hole_db": -19.4,
+     "under_ms": 49
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 63.951,
+     "hole_db": -18.2,
+     "under_ms": 41
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 66.577,
+     "hole_db": -18.6,
+     "under_ms": 30
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 66.836,
+     "hole_db": -20.4,
+     "under_ms": 30
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 67.123,
+     "hole_db": -15.7,
+     "under_ms": 23
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 67.396,
+     "hole_db": -24.4,
+     "under_ms": 39
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 68.963,
+     "hole_db": -14.8,
+     "under_ms": 22
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 69.236,
+     "hole_db": -18.6,
+     "under_ms": 36
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 71.663,
+     "hole_db": -17.0,
+     "under_ms": 25
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 71.918,
+     "hole_db": -17.5,
+     "under_ms": 29
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C#4",
+     "to": "B3",
+     "t_s": 72.168,
+     "hole_db": -21.4,
+     "under_ms": 40
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 73.967,
+     "hole_db": -16.1,
+     "under_ms": 24
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 74.212,
+     "hole_db": -14.5,
+     "under_ms": 17
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B3",
+     "to": "C4",
+     "t_s": 74.495,
+     "hole_db": -19.1,
+     "under_ms": 26
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 74.753,
+     "hole_db": -16.6,
+     "under_ms": 25
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B3",
+     "to": "A3",
+     "t_s": 74.983,
+     "hole_db": -19.9,
+     "under_ms": 39
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A3",
+     "to": "G3",
+     "t_s": 75.252,
+     "hole_db": -13.5,
+     "under_ms": 18
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G3",
+     "to": "A3",
+     "t_s": 75.54,
+     "hole_db": -15.1,
+     "under_ms": 21
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 91.405,
+     "hole_db": -13.8,
+     "under_ms": 15
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A3",
+     "to": "G#3",
+     "t_s": 92.508,
+     "hole_db": -17.8,
+     "under_ms": 47
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G#3",
+     "to": "A3",
+     "t_s": 93.589,
+     "hole_db": -17.6,
+     "under_ms": 36
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 94.157,
+     "hole_db": -18.5,
+     "under_ms": 40
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B3",
+     "to": "C4",
+     "t_s": 94.671,
+     "hole_db": -20.1,
+     "under_ms": 42
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 95.875,
+     "hole_db": -10.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 96.096,
+     "hole_db": -18.2,
+     "under_ms": 34
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 96.359,
+     "hole_db": -14.4,
+     "under_ms": 15
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B3",
+     "to": "A3",
+     "t_s": 96.636,
+     "hole_db": -11.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "C4",
+     "t_s": 98.482,
+     "hole_db": -17.5,
+     "under_ms": 18
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "F4",
+     "t_s": 98.772,
+     "hole_db": -11.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "G4",
+     "t_s": 99.817,
+     "hole_db": -16.4,
+     "under_ms": 18
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "A4",
+     "t_s": 100.838,
+     "hole_db": -23.8,
+     "under_ms": 41
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "G4",
+     "t_s": 101.889,
+     "hole_db": -23.4,
+     "under_ms": 36
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B3",
+     "to": "E4",
+     "t_s": 103.933,
+     "hole_db": -17.6,
+     "under_ms": 33
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "D#4",
+     "t_s": 105.951,
+     "hole_db": -16.8,
+     "under_ms": 32
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D#4",
+     "to": "C#4",
+     "t_s": 106.208,
+     "hole_db": -21.8,
+     "under_ms": 47
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C#4",
+     "to": "D#4",
+     "t_s": 106.498,
+     "hole_db": -13.6,
+     "under_ms": 20
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D#4",
+     "to": "E4",
+     "t_s": 106.998,
+     "hole_db": -8.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 107.855,
+     "hole_db": -8.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 108.369,
+     "hole_db": -15.3,
+     "under_ms": 15
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B3",
+     "to": "A3",
+     "t_s": 108.623,
+     "hole_db": -5.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A3",
+     "to": "G#3",
+     "t_s": 108.873,
+     "hole_db": -13.8,
+     "under_ms": 22
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G#3",
+     "to": "A3",
+     "t_s": 109.124,
+     "hole_db": -11.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A3",
+     "to": "C4",
+     "t_s": 109.627,
+     "hole_db": -25.0,
+     "under_ms": 42
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 109.877,
+     "hole_db": -15.7,
+     "under_ms": 24
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "B3",
+     "t_s": 110.928,
+     "hole_db": -18.8,
+     "under_ms": 34
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B3",
+     "to": "E4",
+     "t_s": 111.195,
+     "hole_db": -18.6,
+     "under_ms": 35
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "G#4",
+     "t_s": 112.779,
+     "hole_db": -16.8,
+     "under_ms": 25
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 113.308,
+     "hole_db": -23.9,
+     "under_ms": 48
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "F#4",
+     "t_s": 113.859,
+     "hole_db": -25.6,
+     "under_ms": 40
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "D4",
+     "t_s": 114.08,
+     "hole_db": -14.4,
+     "under_ms": 32
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "G4",
+     "t_s": 114.347,
+     "hole_db": -15.7,
+     "under_ms": 29
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "E4",
+     "t_s": 114.799,
+     "hole_db": -21.3,
+     "under_ms": 52
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "C4",
+     "t_s": 115.072,
+     "hole_db": -25.0,
+     "under_ms": 36
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "A4",
+     "t_s": 115.641,
+     "hole_db": -11.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 116.831,
+     "hole_db": -12.7,
+     "under_ms": 9
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C5",
+     "to": "B4",
+     "t_s": 117.94,
+     "hole_db": -19.5,
+     "under_ms": 29
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "G#4",
+     "t_s": 118.468,
+     "hole_db": -18.7,
+     "under_ms": 28
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 119.524,
+     "hole_db": -14.1,
+     "under_ms": 22
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 119.769,
+     "hole_db": -23.0,
+     "under_ms": 45
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "F4",
+     "t_s": 119.995,
+     "hole_db": -19.2,
+     "under_ms": 38
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "E4",
+     "t_s": 120.239,
+     "hole_db": -12.1,
+     "under_ms": 4
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 120.506,
+     "hole_db": -16.4,
+     "under_ms": 34
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 120.761,
+     "hole_db": -14.5,
+     "under_ms": 13
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F4",
+     "t_s": 121.043,
+     "hole_db": -18.3,
+     "under_ms": 39
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "G4",
+     "t_s": 121.272,
+     "hole_db": -17.2,
+     "under_ms": 41
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "G#4",
+     "t_s": 123.224,
+     "hole_db": -18.2,
+     "under_ms": 32
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "G#4",
+     "t_s": 124.523,
+     "hole_db": -19.2,
+     "under_ms": 42
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 124.83,
+     "hole_db": -19.5,
+     "under_ms": 34
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "D4",
+     "t_s": 125.591,
+     "hole_db": -15.9,
+     "under_ms": 36
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 127.42,
+     "hole_db": -14.3,
+     "under_ms": 19
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 127.972,
+     "hole_db": -13.2,
+     "under_ms": 12
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 128.986,
+     "hole_db": -16.6,
+     "under_ms": 29
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 132.452,
+     "hole_db": -20.5,
+     "under_ms": 32
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F4",
+     "t_s": 132.714,
+     "hole_db": -19.0,
+     "under_ms": 31
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 134.246,
+     "hole_db": -11.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 139.233,
+     "hole_db": -18.1,
+     "under_ms": 30
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A3",
+     "to": "D4",
+     "t_s": 139.494,
+     "hole_db": -12.3,
+     "under_ms": 8
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "G#3",
+     "t_s": 140.225,
+     "hole_db": -16.1,
+     "under_ms": 39
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 141.275,
+     "hole_db": -10.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "E4",
+     "t_s": 144.149,
+     "hole_db": -18.9,
+     "under_ms": 27
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "C4",
+     "t_s": 144.393,
+     "hole_db": -16.7,
+     "under_ms": 16
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C4",
+     "to": "F4",
+     "t_s": 144.66,
+     "hole_db": -16.1,
+     "under_ms": 24
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D#4",
+     "to": "E4",
+     "t_s": 146.152,
+     "hole_db": -16.6,
+     "under_ms": 28
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "A4",
+     "t_s": 146.669,
+     "hole_db": -16.8,
+     "under_ms": 32
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 148.27,
+     "hole_db": -19.6,
+     "under_ms": 28
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "A#4",
+     "t_s": 150.366,
+     "hole_db": -23.0,
+     "under_ms": 36
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A#4",
+     "to": "A4",
+     "t_s": 150.883,
+     "hole_db": -23.1,
+     "under_ms": 36
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "A4",
+     "t_s": 160.473,
+     "hole_db": -10.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "D4",
+     "t_s": 162.586,
+     "hole_db": -11.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 163.666,
+     "hole_db": -12.2,
+     "under_ms": 4
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "C#4",
+     "to": "D4",
+     "t_s": 164.672,
+     "hole_db": -14.6,
+     "under_ms": 26
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 165.187,
+     "hole_db": -16.5,
+     "under_ms": 31
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F4",
+     "t_s": 165.693,
+     "hole_db": -16.9,
+     "under_ms": 28
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "A4",
+     "t_s": 167.155,
+     "hole_db": -13.1,
+     "under_ms": 16
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 167.532,
+     "hole_db": -18.4,
+     "under_ms": 34
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "F4",
+     "t_s": 167.991,
+     "hole_db": -15.9,
+     "under_ms": 33
+    },
+    {
+     "piece": "28_Fugue_fl_ob_cl_bn",
+     "from": "F4",
+     "to": "E4",
+     "t_s": 168.426,
+     "hole_db": -11.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "E4",
+     "t_s": 23.442,
+     "hole_db": -21.7,
+     "under_ms": 47
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "D#4",
+     "t_s": 24.492,
+     "hole_db": -13.7,
+     "under_ms": 21
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D#4",
+     "to": "E4",
+     "t_s": 25.566,
+     "hole_db": -17.1,
+     "under_ms": 31
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 26.089,
+     "hole_db": -16.4,
+     "under_ms": 24
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 26.663,
+     "hole_db": -18.5,
+     "under_ms": 43
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 27.95,
+     "hole_db": -21.1,
+     "under_ms": 41
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 28.225,
+     "hole_db": -22.9,
+     "under_ms": 38
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 28.473,
+     "hole_db": -22.6,
+     "under_ms": 31
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 28.759,
+     "hole_db": -21.6,
+     "under_ms": 73
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B3",
+     "to": "C#4",
+     "t_s": 31.656,
+     "hole_db": -11.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C#4",
+     "to": "D4",
+     "t_s": 31.883,
+     "hole_db": -15.6,
+     "under_ms": 23
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D4",
+     "to": "B3",
+     "t_s": 32.132,
+     "hole_db": -19.9,
+     "under_ms": 39
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C#4",
+     "to": "F#4",
+     "t_s": 33.513,
+     "hole_db": -18.0,
+     "under_ms": 30
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 34.315,
+     "hole_db": -13.7,
+     "under_ms": 23
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 34.557,
+     "hole_db": -19.3,
+     "under_ms": 19
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 34.814,
+     "hole_db": -19.7,
+     "under_ms": 34
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 35.08,
+     "hole_db": -15.0,
+     "under_ms": 15
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "A4",
+     "t_s": 35.325,
+     "hole_db": -13.1,
+     "under_ms": 8
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "G#4",
+     "t_s": 35.603,
+     "hole_db": -20.3,
+     "under_ms": 28
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 38.645,
+     "hole_db": -11.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 38.924,
+     "hole_db": -19.9,
+     "under_ms": 30
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 39.208,
+     "hole_db": -11.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 39.724,
+     "hole_db": -13.9,
+     "under_ms": 18
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 39.98,
+     "hole_db": -12.7,
+     "under_ms": 11
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D4",
+     "to": "G#4",
+     "t_s": 40.247,
+     "hole_db": -15.1,
+     "under_ms": 19
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 40.751,
+     "hole_db": -16.3,
+     "under_ms": 24
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "G#4",
+     "t_s": 41.036,
+     "hole_db": -14.0,
+     "under_ms": 12
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G#4",
+     "to": "A#4",
+     "t_s": 41.297,
+     "hole_db": -17.4,
+     "under_ms": 24
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 42.847,
+     "hole_db": -11.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C5",
+     "to": "B4",
+     "t_s": 43.097,
+     "hole_db": -19.4,
+     "under_ms": 30
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 43.373,
+     "hole_db": -24.0,
+     "under_ms": 38
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 43.904,
+     "hole_db": -5.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 44.126,
+     "hole_db": -21.9,
+     "under_ms": 29
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C#5",
+     "to": "D#5",
+     "t_s": 44.363,
+     "hole_db": -21.4,
+     "under_ms": 46
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D#5",
+     "to": "E5",
+     "t_s": 44.891,
+     "hole_db": -17.2,
+     "under_ms": 23
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 46.927,
+     "hole_db": -19.9,
+     "under_ms": 28
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "F#4",
+     "t_s": 47.707,
+     "hole_db": -32.8,
+     "under_ms": 65
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 47.987,
+     "hole_db": -13.2,
+     "under_ms": 13
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "E4",
+     "t_s": 48.746,
+     "hole_db": -23.8,
+     "under_ms": 48
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 49.024,
+     "hole_db": -12.2,
+     "under_ms": 4
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 49.524,
+     "hole_db": -18.4,
+     "under_ms": 33
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C#4",
+     "to": "D#4",
+     "t_s": 51.096,
+     "hole_db": -12.1,
+     "under_ms": 3
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D#4",
+     "to": "E4",
+     "t_s": 51.59,
+     "hole_db": -13.5,
+     "under_ms": 17
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 52.339,
+     "hole_db": -13.9,
+     "under_ms": 15
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 52.647,
+     "hole_db": -12.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 53.686,
+     "hole_db": -12.8,
+     "under_ms": 10
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 54.748,
+     "hole_db": -17.2,
+     "under_ms": 16
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 54.974,
+     "hole_db": -10.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 55.23,
+     "hole_db": -22.4,
+     "under_ms": 34
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 55.473,
+     "hole_db": -16.7,
+     "under_ms": 13
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 55.735,
+     "hole_db": -15.9,
+     "under_ms": 16
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "G4",
+     "t_s": 55.996,
+     "hole_db": -13.6,
+     "under_ms": 24
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 56.257,
+     "hole_db": -19.0,
+     "under_ms": 19
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 56.501,
+     "hole_db": -22.2,
+     "under_ms": 35
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 66.83,
+     "hole_db": -19.7,
+     "under_ms": 24
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 67.078,
+     "hole_db": -15.9,
+     "under_ms": 19
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 67.356,
+     "hole_db": -17.5,
+     "under_ms": 26
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D4",
+     "to": "E4",
+     "t_s": 67.623,
+     "hole_db": -15.7,
+     "under_ms": 14
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 67.885,
+     "hole_db": -12.4,
+     "under_ms": 10
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D4",
+     "to": "C#4",
+     "t_s": 68.155,
+     "hole_db": -16.6,
+     "under_ms": 24
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C#4",
+     "to": "B3",
+     "t_s": 68.43,
+     "hole_db": -21.3,
+     "under_ms": 28
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B3",
+     "to": "E4",
+     "t_s": 69.464,
+     "hole_db": -14.9,
+     "under_ms": 17
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "D#4",
+     "t_s": 70.439,
+     "hole_db": -11.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G#4",
+     "to": "A4",
+     "t_s": 73.648,
+     "hole_db": -17.1,
+     "under_ms": 27
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 74.63,
+     "hole_db": -14.4,
+     "under_ms": 29
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D5",
+     "to": "C5",
+     "t_s": 76.255,
+     "hole_db": -20.9,
+     "under_ms": 29
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C5",
+     "to": "B4",
+     "t_s": 76.483,
+     "hole_db": -16.2,
+     "under_ms": 20
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 78.352,
+     "hole_db": -13.4,
+     "under_ms": 10
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "E5",
+     "t_s": 81.016,
+     "hole_db": -19.2,
+     "under_ms": 26
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C#5",
+     "to": "D5",
+     "t_s": 82.616,
+     "hole_db": -13.4,
+     "under_ms": 10
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 84.795,
+     "hole_db": -3.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A5",
+     "to": "G5",
+     "t_s": 86.368,
+     "hole_db": -15.1,
+     "under_ms": 13
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#5",
+     "to": "E5",
+     "t_s": 86.89,
+     "hole_db": -22.5,
+     "under_ms": 50
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E5",
+     "to": "D#5",
+     "t_s": 87.123,
+     "hole_db": -15.4,
+     "under_ms": 23
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D#5",
+     "to": "E5",
+     "t_s": 87.428,
+     "hole_db": -20.3,
+     "under_ms": 38
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C5",
+     "to": "B4",
+     "t_s": 89.566,
+     "hole_db": -18.6,
+     "under_ms": 34
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C5",
+     "to": "B4",
+     "t_s": 92.639,
+     "hole_db": -18.1,
+     "under_ms": 24
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 93.63,
+     "hole_db": -17.4,
+     "under_ms": 45
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E5",
+     "to": "F#5",
+     "t_s": 98.889,
+     "hole_db": -7.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#5",
+     "to": "D#5",
+     "t_s": 99.679,
+     "hole_db": -8.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D#5",
+     "to": "E5",
+     "t_s": 99.957,
+     "hole_db": -9.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C#5",
+     "to": "D#5",
+     "t_s": 100.903,
+     "hole_db": -20.5,
+     "under_ms": 50
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E5",
+     "to": "D5",
+     "t_s": 102.239,
+     "hole_db": -19.7,
+     "under_ms": 37
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D5",
+     "to": "C#5",
+     "t_s": 102.496,
+     "hole_db": -17.9,
+     "under_ms": 26
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C#5",
+     "to": "B4",
+     "t_s": 102.738,
+     "hole_db": -19.9,
+     "under_ms": 43
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "C#5",
+     "t_s": 102.993,
+     "hole_db": -17.7,
+     "under_ms": 41
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "D#4",
+     "t_s": 122.892,
+     "hole_db": -14.1,
+     "under_ms": 25
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D#4",
+     "to": "E4",
+     "t_s": 123.914,
+     "hole_db": -15.8,
+     "under_ms": 25
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 124.465,
+     "hole_db": -16.3,
+     "under_ms": 25
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 124.993,
+     "hole_db": -14.4,
+     "under_ms": 20
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 126.329,
+     "hole_db": -18.7,
+     "under_ms": 36
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 126.591,
+     "hole_db": -14.3,
+     "under_ms": 18
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 126.858,
+     "hole_db": -15.6,
+     "under_ms": 17
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 127.125,
+     "hole_db": -15.0,
+     "under_ms": 32
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "F4",
+     "t_s": 128.419,
+     "hole_db": -11.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "F4",
+     "to": "E4",
+     "t_s": 128.657,
+     "hole_db": -13.3,
+     "under_ms": 19
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 128.93,
+     "hole_db": -11.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 129.191,
+     "hole_db": -18.9,
+     "under_ms": 26
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D5",
+     "to": "C5",
+     "t_s": 130.793,
+     "hole_db": -14.8,
+     "under_ms": 21
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C5",
+     "to": "B4",
+     "t_s": 131.018,
+     "hole_db": -16.0,
+     "under_ms": 21
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 139.617,
+     "hole_db": -18.7,
+     "under_ms": 46
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 142.194,
+     "hole_db": -12.3,
+     "under_ms": 9
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "D4",
+     "to": "G4",
+     "t_s": 142.711,
+     "hole_db": -13.8,
+     "under_ms": 16
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "E4",
+     "t_s": 143.93,
+     "hole_db": -22.7,
+     "under_ms": 60
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 144.226,
+     "hole_db": -12.6,
+     "under_ms": 6
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 146.374,
+     "hole_db": -17.5,
+     "under_ms": 27
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B4",
+     "to": "C5",
+     "t_s": 148.435,
+     "hole_db": -16.1,
+     "under_ms": 23
+    },
+    {
+     "piece": "29_Fugue_fl_fl_ob_cl",
+     "from": "B3",
+     "to": "E4",
+     "t_s": 156.55,
+     "hole_db": -8.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 5.492,
+     "hole_db": -17.0,
+     "under_ms": 37
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 6.139,
+     "hole_db": -11.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 6.728,
+     "hole_db": -4.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 7.308,
+     "hole_db": -14.3,
+     "under_ms": 12
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "G3",
+     "to": "A3",
+     "t_s": 9.009,
+     "hole_db": -5.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 12.671,
+     "hole_db": -15.2,
+     "under_ms": 21
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "F#4",
+     "to": "D#4",
+     "t_s": 13.292,
+     "hole_db": -10.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "D#4",
+     "to": "E4",
+     "t_s": 14.413,
+     "hole_db": -13.4,
+     "under_ms": 17
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 15.655,
+     "hole_db": -14.7,
+     "under_ms": 21
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "B3",
+     "to": "C4",
+     "t_s": 16.202,
+     "hole_db": -6.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 16.788,
+     "hole_db": -14.0,
+     "under_ms": 19
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 19.811,
+     "hole_db": -17.4,
+     "under_ms": 32
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 20.486,
+     "hole_db": -19.0,
+     "under_ms": 25
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 21.072,
+     "hole_db": -10.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 21.664,
+     "hole_db": -17.6,
+     "under_ms": 25
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 27.278,
+     "hole_db": -14.3,
+     "under_ms": 19
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "D#4",
+     "to": "E4",
+     "t_s": 29.123,
+     "hole_db": -6.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 30.354,
+     "hole_db": -19.5,
+     "under_ms": 32
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 31.579,
+     "hole_db": -11.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "G4",
+     "t_s": 33.442,
+     "hole_db": -13.0,
+     "under_ms": 7
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 35.357,
+     "hole_db": -14.1,
+     "under_ms": 24
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "C4",
+     "t_s": 36.003,
+     "hole_db": -16.9,
+     "under_ms": 24
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 36.617,
+     "hole_db": -8.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 37.773,
+     "hole_db": -20.3,
+     "under_ms": 36
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 38.417,
+     "hole_db": -11.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 39.004,
+     "hole_db": -12.4,
+     "under_ms": 11
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 40.316,
+     "hole_db": -8.4,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 41.552,
+     "hole_db": -14.5,
+     "under_ms": 23
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "B3",
+     "to": "A3",
+     "t_s": 42.208,
+     "hole_db": -12.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 44.14,
+     "hole_db": -10.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 45.394,
+     "hole_db": -7.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 46.028,
+     "hole_db": -19.2,
+     "under_ms": 26
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 46.597,
+     "hole_db": -6.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 50.567,
+     "hole_db": -16.1,
+     "under_ms": 26
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 51.798,
+     "hole_db": -8.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 53.005,
+     "hole_db": -15.6,
+     "under_ms": 23
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 54.316,
+     "hole_db": -12.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 55.618,
+     "hole_db": -6.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 56.883,
+     "hole_db": -7.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "B3",
+     "to": "A3",
+     "t_s": 57.481,
+     "hole_db": -14.3,
+     "under_ms": 35
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "A3",
+     "to": "D4",
+     "t_s": 58.172,
+     "hole_db": -18.3,
+     "under_ms": 44
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 59.436,
+     "hole_db": -14.5,
+     "under_ms": 18
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 60.702,
+     "hole_db": -10.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 61.382,
+     "hole_db": -18.8,
+     "under_ms": 40
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "D4",
+     "t_s": 61.974,
+     "hole_db": -6.7,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 65.318,
+     "hole_db": -9.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 66.566,
+     "hole_db": -11.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 67.246,
+     "hole_db": -14.7,
+     "under_ms": 30
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 72.858,
+     "hole_db": -8.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "A3",
+     "t_s": 75.349,
+     "hole_db": -10.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 76.01,
+     "hole_db": -11.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 77.293,
+     "hole_db": -11.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D#4",
+     "t_s": 90.645,
+     "hole_db": -6.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 92.746,
+     "hole_db": -15.2,
+     "under_ms": 44
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 92.949,
+     "hole_db": -16.5,
+     "under_ms": 24
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 93.919,
+     "hole_db": -10.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D#4",
+     "t_s": 106.08,
+     "hole_db": -15.7,
+     "under_ms": 23
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "B3",
+     "to": "E4",
+     "t_s": 107.973,
+     "hole_db": -17.8,
+     "under_ms": 28
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 108.269,
+     "hole_db": -16.1,
+     "under_ms": 39
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 109.343,
+     "hole_db": -14.7,
+     "under_ms": 24
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 111.276,
+     "hole_db": -13.0,
+     "under_ms": 15
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "A3",
+     "t_s": 112.553,
+     "hole_db": -10.5,
+     "under_ms": 0
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 113.167,
+     "hole_db": -18.5,
+     "under_ms": 28
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 118.891,
+     "hole_db": -14.6,
+     "under_ms": 15
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "F#4",
+     "to": "D#4",
+     "t_s": 119.456,
+     "hole_db": -15.8,
+     "under_ms": 30
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "A3",
+     "to": "B3",
+     "t_s": 121.998,
+     "hole_db": -17.2,
+     "under_ms": 32
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "B3",
+     "to": "C4",
+     "t_s": 122.624,
+     "hole_db": -18.5,
+     "under_ms": 34
+    },
+    {
+     "piece": "37_Rondeau_fl_vn_va_cl",
+     "from": "C4",
+     "to": "B3",
+     "t_s": 123.275,
+     "hole_db": -12.8,
+     "under_ms": 11
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 9.154,
+     "hole_db": -8.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "F#4",
+     "t_s": 9.496,
+     "hole_db": -4.6,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "G4",
+     "t_s": 10.183,
+     "hole_db": -3.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "A4",
+     "t_s": 10.832,
+     "hole_db": -11.1,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "F#4",
+     "t_s": 18.233,
+     "hole_db": -4.3,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "D4",
+     "t_s": 23.667,
+     "hole_db": -13.8,
+     "under_ms": 21
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "D4",
+     "to": "C4",
+     "t_s": 23.98,
+     "hole_db": -21.4,
+     "under_ms": 52
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "C5",
+     "to": "B4",
+     "t_s": 25.275,
+     "hole_db": -15.8,
+     "under_ms": 25
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "A4",
+     "to": "G4",
+     "t_s": 28.543,
+     "hole_db": -17.2,
+     "under_ms": 40
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "G4",
+     "to": "E4",
+     "t_s": 29.184,
+     "hole_db": -18.4,
+     "under_ms": 38
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 29.803,
+     "hole_db": -10.2,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "F#4",
+     "to": "E4",
+     "t_s": 32.502,
+     "hole_db": -5.0,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "D#4",
+     "t_s": 32.828,
+     "hole_db": -0.8,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "D#4",
+     "to": "E4",
+     "t_s": 33.151,
+     "hole_db": -2.9,
+     "under_ms": 0
+    },
+    {
+     "piece": "40_Miserere_fl_fl_ob_cl_bn",
+     "from": "E4",
+     "to": "F#4",
+     "t_s": 34.673,
+     "hole_db": -3.6,
+     "under_ms": 0
+    }
+   ]
+  }
+ }
+}

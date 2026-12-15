@@ -28,7 +28,8 @@ tutti/                      Python: research and the reference implementations
     engines.py              the Rust engines' build check (tutti_engines.SOURCE_HASH)
   acoustics/bor.py          body-of-revolution BEM (the trumpet's bell)
   woodwind/                 air.py = the shared bore engine (single reed, holes, Event, yin)
-    clarinet, chalumeau, double_reed + oboe + oboe_design, jet + flute*, players, audit,
+    clarinet + clarinet_player (marks by name), chalumeau, double_reed + oboe + oboe_design,
+    jet + flute*, players, audit,
     describe, loudness, dynamics, vibrato, feedback, tract; depth/ (the clarinet / oboe
     taken apart), fable/ (Fable's prototypes)
   brass/                    brass.py on air.py's bore; lips, bell, radiation, steepen, trumpet*, tuba
