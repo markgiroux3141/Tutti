@@ -107,6 +107,11 @@ def manifest(name: str) -> dict:
             "player.perform(gestures=) inside the strings' ATTACK_X_RANGE "
             "(tutti.score.plan.gestures_of; docs/strings/GESTURES_PLAN.md G2)"
         ),
+        "start_x": built(
+            "player.perform(starts=): a start from rest's force over the note's, eased over "
+            "START_EASE_S (tutti.score.plan.starts_of; docs/strings/BOWING_RANGE_PLAN.md "
+            '"The rehearsal")'
+        ),
         "landing_x": built(
             "player.perform(landings=) inside FINGER_CLOSE_MAX_S, on bowed stopped notes "
             "(tutti.score.plan.landings_of; docs/strings/GESTURES_PLAN.md G4)"

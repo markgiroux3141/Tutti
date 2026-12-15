@@ -263,6 +263,30 @@
   "CHORD_KEEP": true,
   "CHORD_STRETCH": 2,
   "BOW_NOISE": 0.02,
+  "DYNAMICS_SOFT": [
+   [
+    0.05,
+    0.35,
+    0.6,
+    1.5
+   ],
+   [
+    0.12,
+    0.7,
+    0.6,
+    1.5
+   ]
+  ],
+  "DYNAMICS_LOUD": [
+   [
+    0.95,
+    1.0,
+    1.0,
+    0.55
+   ]
+  ],
+  "DYNAMICS_LOUD_REF": 0.85,
+  "SOFT_LEAN_EASE_S": 0.25,
   "STICK_NOISE": 0.0,
   "HAIR_NOISE": 0.0,
   "VIBRATO_HZ": 5.49,
@@ -938,6 +962,10 @@
   "CHORD_KEEP": "player.CHORD_KEEP",
   "CHORD_STRETCH": "player.CHORD_STRETCH",
   "BOW_NOISE": "player.BOW_NOISE",
+  "DYNAMICS_SOFT": "tutti.strings.viola.viola.PROFILE",
+  "DYNAMICS_LOUD": "tutti.strings.viola.viola.PROFILE",
+  "DYNAMICS_LOUD_REF": "player.DYNAMICS_LOUD_REF",
+  "SOFT_LEAN_EASE_S": "player.SOFT_LEAN_EASE_S",
   "STICK_NOISE": "player.STICK_NOISE",
   "HAIR_NOISE": "player.HAIR_NOISE",
   "VIBRATO_HZ": "tutti.strings.viola.viola.PROFILE",

@@ -12,6 +12,7 @@ SR6-SR7)."""
 from __future__ import annotations
 
 import json
+from contextlib import nullcontext
 
 import numpy as np
 import pytest
@@ -317,7 +318,58 @@ def _landings(phrase):
     return make
 
 
+def ends(name, dynamic=False):
+    """Notes on the steps past the map's ends (``DYNAMICS_SOFT`` / ``DYNAMICS_LOUD``), under them
+    and between them: from rest on every string, then a slur and a bow change on the soft steps;
+    ``dynamic``: the score's dynamic passing through both ends inside the notes."""
+    om = _open(name)
+    seq, t = [], 0.1
+    for k, v in enumerate((0.03, 0.05, 0.08, 0.12, 0.16, 0.92, 0.95, 1.0)):
+        seq.append((t, t + 0.4, om[k % 4] + 2 + k % 5, v))
+        t += 0.5
+    t0 = t
+    seq += [
+        (t0, t0 + 0.36, om[1] + 2, 0.1),
+        (t0 + 0.35, t0 + 0.71, om[1] + 4, 0.14),
+        (t0 + 0.7, t0 + 1.1, om[1] + 5, 0.07),
+    ]
+    sec = t0 + 1.5
+    dyn = None
+    if dynamic:
+        tt = np.arange(int(round(sec * 96000))) / 96000
+        dyn = np.where(tt < t0 + 1.1, 0.52 + 0.48 * np.sin(2 * np.pi * tt / 1.7), 0.0)
+    return _notes(seq), sec, dict(strokes=[(t0, t0 + 0.7), (t0 + 0.7, t0 + 1.1)]), dyn
+
+
+def ends_dynamic(name):
+    return ends(name, dynamic=True)
+
+
+# a note's own weight at its start from rest (``perform(starts=)``), with its attack_x
+START_FACTORS = (2.0, 0.5, 1.0, 3.5, 1.4)
+
+
+def _starts(phrase):
+    """``phrase`` with every note's start given a weight (START_FACTORS in turn) and a factor on
+    its acceleration (GESTURE_FACTORS)."""
+
+    def make(name):
+        ev, sec, kw, dyn = phrase(name)
+        onsets = sorted({e.t_s for e in ev if e.on})
+        x = [START_FACTORS[k % len(START_FACTORS)] for k in range(len(onsets))]
+        g = [GESTURE_FACTORS[k % len(GESTURE_FACTORS)] for k in range(len(onsets))]
+        kw = {**kw, "starts": list(zip(onsets, x, strict=True))}
+        return ev, sec, {**kw, "gestures": list(zip(onsets, g, strict=True))}, dyn
+
+    return make
+
+
 PHRASES = {
+    "ends": ends,
+    "ends_dynamic": ends_dynamic,
+    "ends_starts": _starts(ends),
+    "legato_starts": _starts(legato),
+    "articulations_starts": _starts(articulations),
     "legato": legato,
     "articulations": articulations,
     "chords": chords,
@@ -594,6 +646,72 @@ def test_gestures_factor_and_limits(name):
             assert not np.array_equal(_attack(name, x, string=2, legato=legato), free)
     with pytest.raises(ValueError, match="attack_x"):
         _attack(name, 0.0)
+
+
+def _start(name, x, vel=0.5, string=0, legato=False, attack_x=None):
+    """``_attack``'s two notes, the second with its own start weight ``x`` (None: no ``starts``):
+    (the bow's speed, its force on ``string``, the second note's onset sample)."""
+    m = _open(name)[string]
+    on = 0.5 if legato else 0.6
+    # (a bow change needs the keys to overlap: joined notes)
+    ev = _notes([(0.1, 0.51 if legato else 0.5, m, vel), (on, 1.9, m + 2, vel)])
+    kw = {"strokes": [(0.1, 0.5), (0.5, 1.9)]} if legato else {}
+    if x is not None:
+        kw["starts"] = [(on, x)]
+    if attack_x is not None:
+        kw["gestures"] = [(on, attack_x)]
+    ctl, _plan = ps.perform(name, ev, 2.2, seed=1, natural=False, vibrato=False, **kw)
+    return np.asarray(ctl.bow_v_m_s), np.asarray(ctl.bow_force_n)[:, string], int(on * 96000)
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_starts_weigh_a_start_from_rest(name):
+    """A note's start_x is its start's force over the note's, eased back once the bow is at speed;
+    it frees the note's attack_x from the string's limits; a bow change is not a start from rest."""
+    # (on the top string: the lower strings' lean by dynamic, ``_force_by_dynamic``, reads a
+    # heavier start as a louder note and adds to it)
+    _v1, f1, i = _start(name, 1.0, string=3)
+    _v2, f2, _ = _start(name, 2.0, string=3)
+    early, late = i + int(0.01 * 96000), i + int(1.2 * 96000)
+    assert f2[early] == pytest.approx(2.0 * f1[early], rel=1e-9)
+    assert f2[late] == pytest.approx(f1[late], rel=1e-9)
+    # the lowest string's limit on attack_x (the cello's C only slower, the bass's E only faster)
+    ax = 0.3 if name == "bass" else 3.0
+    v_lim, _f, _ = _start(name, None, attack_x=ax)
+    v_free, _f, _ = _start(name, 1.0, attack_x=ax)
+    if name in ("cello", "bass"):
+        assert not np.array_equal(v_lim, v_free)
+    base = _start(name, None, legato=True)
+    got = _start(name, 2.0, legato=True)
+    assert np.array_equal(base[0], got[0]) and np.array_equal(base[1], got[1])
+    with pytest.raises(ValueError, match="start_x"):
+        _start(name, 0.0)
+
+
+@pytest.mark.parametrize("name", INSTRUMENTS)
+def test_the_map_past_its_ends(name):
+    """Under pp the steps play softer bowings down to the softest, which holds below it; a soft
+    note from rest leans (its start's force over its own, eased off); above the last point the
+    viola's and the cello's loud step holds, the violin's and the bass's map runs on."""
+    m = ps.instrument_module(name)
+    with m.playing() if hasattr(m, "playing") else nullcontext():
+        d = {v: player.dynamics(v) for v in (0.0, 0.05, 0.12, 0.2, 0.9, 0.95, 1.0)}
+        soft, loud = player.DYNAMICS_SOFT, player.DYNAMICS_LOUD
+    assert d[0.0] == d[0.05]
+    for (u, sx, fx, px), v in zip(soft, (0.05, 0.12), strict=True):
+        assert u == v
+        want = (sx * d[0.2][0], fx * d[0.2][1], px * d[0.2][2])
+        assert d[v] == pytest.approx(want, rel=1e-12)
+    assert (d[1.0] == d[0.95]) == (loud is not None)
+    assert (loud is not None) == (name in ("viola", "cello"))
+    # the level goes as speed / place: every step softer than the one above it
+    drive = [d[v][0] / d[v][2] for v in (0.05, 0.12, 0.2)]
+    assert drive[0] < drive[1] < drive[2]
+    # (against pp's own start: the viola sets its bow down at 0.7 of the note's force)
+    _v, f, i = _start(name, None, vel=0.05, string=2)
+    _v, g, _ = _start(name, None, vel=0.2, string=2)
+    early, late = i + int(0.01 * 96000), i + int(1.2 * 96000)
+    assert f[early] / f[late] > 1.2 * g[early] / g[late] > 0
 
 
 @pytest.mark.parametrize("name", INSTRUMENTS)

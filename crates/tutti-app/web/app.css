@@ -299,6 +299,11 @@ dialog .dbody { padding: 14px 18px; max-height: 60vh; overflow: auto; }
 dialog .dfoot { padding: 12px 18px; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); }
 dialog .file { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 6px 8px; border-radius: 5px; font-family: var(--mono); font-size: 12px; }
 dialog .file:hover { background: var(--raised); color: var(--accent); }
+dialog .rtable { border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+dialog .rtable th, dialog .rtable td { text-align: left; padding: 3px 12px 3px 0; white-space: nowrap; }
+dialog .rtable th { color: var(--mute); font-weight: 500; border-bottom: 1px solid var(--line); }
+dialog .rtable td.better { color: var(--ok); }
+dialog .rtable td.worse { color: var(--warn); }
 .keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 12px; }
 
 @media (max-width: 1180px) { .inspector { width: 300px; } .takestate { display: none; } }

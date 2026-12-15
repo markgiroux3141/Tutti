@@ -68,7 +68,7 @@ pub type Place = (f64, i32, i32, i32, i32, i32, bool);
 
 /// The frozen player on a request, with the level's curve where the take has one. Everything
 /// else a note shapes inside itself is in the request (the player's own inputs).
-fn performed(
+pub fn performed(
     profile: &PlayerProfile,
     request: &Value,
     dynamic: Option<&Dynamic>,

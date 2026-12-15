@@ -923,6 +923,10 @@ fn line_point(doc: &mut Doc, part: &str, op: &Value, key: &str) -> Result<(), St
         Ok(Target::At { bar, beat })
     };
     let here = place(op)?;
+    let from = match op.get("from").filter(|v| !v.is_null()) {
+        Some(from) => Some(place(from)?),
+        None => None,
+    };
     let value = match &op["value"] {
         Value::Null => None,
         v => {
@@ -934,6 +938,20 @@ fn line_point(doc: &mut Doc, part: &str, op: &Value, key: &str) -> Result<(), St
             Some(text)
         }
     };
+    line_set(doc, part, here, from, key, value);
+    Ok(())
+}
+
+/// Set `key` on the part's `\edits` line for `here` (None: take it away), taking it away
+/// at `from` first; lines left empty go, and the block with its last line.
+fn line_set(
+    doc: &mut Doc,
+    part: &str,
+    here: Target,
+    from: Option<Target>,
+    key: &str,
+    value: Option<String>,
+) {
     let is_level = |a: &Attr| a.key == key;
     let mut take = |at: &Target| {
         for t in doc.items.iter_mut() {
@@ -958,12 +976,12 @@ fn line_point(doc: &mut Doc, part: &str, op: &Value, key: &str) -> Result<(), St
             |t| !matches!(t, Top::Edits { part: p, lines } if p == part && lines.is_empty()),
         );
     };
-    if let Some(from) = op.get("from").filter(|v| !v.is_null()) {
-        take(&place(from)?);
+    if let Some(from) = &from {
+        take(from);
     }
     take(&here);
     let Some(text) = value else {
-        return Ok(());
+        return;
     };
     let line = EditLine::Edit {
         target: here.clone(),
@@ -1005,7 +1023,35 @@ fn line_point(doc: &mut Doc, part: &str, op: &Value, key: &str) -> Result<(), St
         })
         .unwrap_or(lines.len());
     lines.insert(k, line);
-    Ok(())
+}
+
+/// A note's field set through the part's `\edits` line for the note (`BAR.N KEY=V`, the
+/// note's address; None: taken away): for a part the line of notes can't hold (tuplets,
+/// grace notes, repeats), where [`edit`]'s "set" is refused.
+pub fn field_line(
+    doc: &Doc,
+    part: &str,
+    address: &str,
+    key: &str,
+    value: Option<f64>,
+) -> Result<Doc, String> {
+    let bad = || format!("{address:?}: a note's address is BAR.N");
+    let (bar, n) = address.split_once('.').ok_or_else(bad)?;
+    let here = Target::Note {
+        bar: bar.parse().map_err(|_| bad())?,
+        n: n.parse().map_err(|_| bad())?,
+    };
+    let value = match value {
+        Some(x) => {
+            let text = format!("{}", (x * 1000.0).round() / 1000.0);
+            vocab::check(key, Some(&text))?;
+            Some(text)
+        }
+        None => None,
+    };
+    let mut out = doc.clone();
+    line_set(&mut out, part, here, None, key, value);
+    Ok(out)
 }
 
 /// Apply an operation to a part of the score: the changed score, or why not.

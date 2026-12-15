@@ -1,0 +1,123 @@
+cello rests seed 1 note 0 start_x 2    +0.00 ms to  +524.98 ms bowing 23.596 -> 23.596 cm/s ['bow_force_n']
+cello rests seed 1 note 0 attack_x 2 no difference bowing 23.596 -> 23.596 cm/s
+cello rests seed 1 note 0 both         +0.00 ms to  +524.98 ms bowing 23.596 -> 23.596 cm/s ['bow_force_n']
+cello rests seed 1 note 2 start_x 2    -0.00 ms to  +311.65 ms bowing 23.596 -> 23.596 cm/s ['bow_force_n']
+cello rests seed 1 note 2 attack_x 2   +5.00 ms to  +191.65 ms bowing 23.596 -> 24.210 cm/s ['bow_v_m_s']
+cello rests seed 1 note 2 both         -0.00 ms to  +498.31 ms bowing 23.596 -> 22.861 cm/s ['bow_v_m_s', 'bow_force_n']
+cello rests seed 1 note 4 start_x 2    +0.00 ms to  +524.98 ms bowing 23.596 -> 23.596 cm/s ['bow_force_n']
+cello rests seed 1 note 4 attack_x 2 no difference bowing 23.596 -> 23.596 cm/s
+cello rests seed 1 note 4 both         +0.00 ms to  +524.98 ms bowing 23.596 -> 23.596 cm/s ['bow_force_n']
+cello rests seed 1 every note both                bowing 23.596 -> 27.434 cm/s
+cello rests seed 2 note 0 start_x 2    +0.00 ms to  +524.98 ms bowing 24.824 -> 24.824 cm/s ['bow_force_n']
+cello rests seed 2 note 0 attack_x 2 no difference bowing 24.824 -> 24.824 cm/s
+cello rests seed 2 note 0 both         +0.00 ms to  +524.98 ms bowing 24.824 -> 24.824 cm/s ['bow_force_n']
+cello rests seed 2 note 2 start_x 2    -0.00 ms to  +311.65 ms bowing 24.824 -> 24.824 cm/s ['bow_force_n']
+cello rests seed 2 note 2 attack_x 2   +5.00 ms to  +191.65 ms bowing 24.824 -> 25.309 cm/s ['bow_v_m_s']
+cello rests seed 2 note 2 both         -0.00 ms to  +498.31 ms bowing 24.824 -> 23.211 cm/s ['bow_v_m_s', 'bow_force_n']
+cello rests seed 2 note 4 start_x 2    +0.00 ms to  +524.98 ms bowing 24.824 -> 24.824 cm/s ['bow_force_n']
+cello rests seed 2 note 4 attack_x 2 no difference bowing 24.824 -> 24.824 cm/s
+cello rests seed 2 note 4 both         +0.00 ms to  +524.98 ms bowing 24.824 -> 24.824 cm/s ['bow_force_n']
+cello rests seed 2 every note both                bowing 24.824 -> 26.605 cm/s
+cello mixed seed 1 note 0 start_x 2    +0.00 ms to  +524.98 ms bowing 26.353 -> 26.353 cm/s ['bow_force_n']
+cello mixed seed 1 note 0 attack_x 2 no difference bowing 26.353 -> 26.353 cm/s
+cello mixed seed 1 note 0 both         +0.00 ms to  +524.98 ms bowing 26.353 -> 26.353 cm/s ['bow_force_n']
+cello mixed seed 1 note 2 start_x 2    -0.00 ms to  +311.65 ms bowing 26.353 -> 26.353 cm/s ['bow_force_n']
+cello mixed seed 1 note 2 attack_x 2   +5.00 ms to  +191.65 ms bowing 26.353 -> 26.469 cm/s ['bow_v_m_s']
+cello mixed seed 1 note 2 both         -0.00 ms to  +498.31 ms bowing 26.353 -> 26.033 cm/s ['bow_v_m_s', 'bow_force_n']
+cello mixed seed 1 note 4 start_x 2    +0.00 ms to  +524.98 ms bowing 26.353 -> 26.353 cm/s ['bow_force_n']
+cello mixed seed 1 note 4 attack_x 2 no difference bowing 26.353 -> 26.353 cm/s
+cello mixed seed 1 note 4 both         +0.00 ms to  +524.98 ms bowing 26.353 -> 26.353 cm/s ['bow_force_n']
+cello mixed seed 1 every note both                bowing 26.353 -> 27.333 cm/s
+cello mixed seed 2 note 0 start_x 2    +0.00 ms to  +524.98 ms bowing 26.022 -> 26.022 cm/s ['bow_force_n']
+cello mixed seed 2 note 0 attack_x 2 no difference bowing 26.022 -> 26.022 cm/s
+cello mixed seed 2 note 0 both         +0.00 ms to  +524.98 ms bowing 26.022 -> 26.022 cm/s ['bow_force_n']
+cello mixed seed 2 note 2 start_x 2    -0.00 ms to  +311.65 ms bowing 26.022 -> 26.022 cm/s ['bow_force_n']
+cello mixed seed 2 note 2 attack_x 2   +5.00 ms to  +191.65 ms bowing 26.022 -> 26.380 cm/s ['bow_v_m_s']
+cello mixed seed 2 note 2 both         -0.00 ms to  +498.31 ms bowing 26.022 -> 25.658 cm/s ['bow_v_m_s', 'bow_force_n']
+cello mixed seed 2 note 4 start_x 2    +0.00 ms to  +524.98 ms bowing 26.022 -> 26.022 cm/s ['bow_force_n']
+cello mixed seed 2 note 4 attack_x 2 no difference bowing 26.022 -> 26.022 cm/s
+cello mixed seed 2 note 4 both         +0.00 ms to  +524.98 ms bowing 26.022 -> 26.022 cm/s ['bow_force_n']
+cello mixed seed 2 every note both                bowing 26.022 -> 27.328 cm/s
+cello long  seed 1 note 0 start_x 2    +0.00 ms to  +524.98 ms bowing 27.690 -> 27.690 cm/s ['bow_force_n']
+cello long  seed 1 note 0 attack_x 2 no difference bowing 27.690 -> 27.690 cm/s
+cello long  seed 1 note 0 both         +0.00 ms to  +524.98 ms bowing 27.690 -> 27.690 cm/s ['bow_force_n']
+cello long  seed 1 note 2 start_x 2    -0.00 ms to  +311.65 ms bowing 27.690 -> 27.690 cm/s ['bow_force_n']
+cello long  seed 1 note 2 attack_x 2   +5.00 ms to  +191.65 ms bowing 27.690 -> 27.688 cm/s ['bow_v_m_s']
+cello long  seed 1 note 2 both         -0.00 ms to  +498.31 ms bowing 27.690 -> 27.635 cm/s ['bow_v_m_s', 'bow_force_n']
+cello long  seed 1 note 4 start_x 2    -0.00 ms to  +524.98 ms bowing 27.690 -> 27.690 cm/s ['bow_force_n']
+cello long  seed 1 note 4 attack_x 2 no difference bowing 27.690 -> 27.690 cm/s
+cello long  seed 1 note 4 both         -0.00 ms to  +524.98 ms bowing 27.690 -> 27.690 cm/s ['bow_force_n']
+cello long  seed 1 every note both                bowing 27.690 -> 27.770 cm/s
+cello long  seed 2 note 0 start_x 2    +0.00 ms to  +524.98 ms bowing 27.256 -> 27.256 cm/s ['bow_force_n']
+cello long  seed 2 note 0 attack_x 2 no difference bowing 27.256 -> 27.256 cm/s
+cello long  seed 2 note 0 both         +0.00 ms to  +524.98 ms bowing 27.256 -> 27.256 cm/s ['bow_force_n']
+cello long  seed 2 note 2 start_x 2    -0.00 ms to  +311.65 ms bowing 27.256 -> 27.256 cm/s ['bow_force_n']
+cello long  seed 2 note 2 attack_x 2   +5.00 ms to  +191.65 ms bowing 27.256 -> 27.288 cm/s ['bow_v_m_s']
+cello long  seed 2 note 2 both         -0.00 ms to  +498.31 ms bowing 27.256 -> 27.174 cm/s ['bow_v_m_s', 'bow_force_n']
+cello long  seed 2 note 4 start_x 2    -0.00 ms to  +524.98 ms bowing 27.256 -> 27.256 cm/s ['bow_force_n']
+cello long  seed 2 note 4 attack_x 2 no difference bowing 27.256 -> 27.256 cm/s
+cello long  seed 2 note 4 both         -0.00 ms to  +524.98 ms bowing 27.256 -> 27.256 cm/s ['bow_force_n']
+cello long  seed 2 every note both                bowing 27.256 -> 27.539 cm/s
+cello: earliest -0.000 ms, latest +524.98 ms from the onset; the kernel's row moved in 7 of 60 cases
+bass  rests seed 1 note 0 start_x 2    +0.00 ms to  +194.98 ms bowing 28.130 -> 28.132 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 1 note 0 attack_x 2   +5.00 ms to  +142.48 ms bowing 28.130 -> 28.129 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 1 note 0 both         +0.00 ms to  +264.98 ms bowing 28.130 -> 28.106 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 1 note 2 start_x 2    -0.00 ms to  +194.98 ms bowing 28.130 -> 28.089 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 1 note 2 attack_x 2   +5.00 ms to  +159.98 ms bowing 28.130 -> 28.140 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 1 note 2 both         -0.00 ms to  +264.98 ms bowing 28.130 -> 28.078 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 1 note 4 start_x 2    +0.00 ms to  +194.98 ms bowing 28.130 -> 28.068 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 1 note 4 attack_x 2   +5.00 ms to  +142.48 ms bowing 28.130 -> 28.135 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 1 note 4 both         +0.00 ms to  +264.98 ms bowing 28.130 -> 28.038 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 1 every note both                bowing 28.130 -> 28.097 cm/s
+bass  rests seed 2 note 0 start_x 2    +0.00 ms to  +194.98 ms bowing 27.478 -> 27.329 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 2 note 0 attack_x 2   +5.00 ms to  +142.48 ms bowing 27.478 -> 27.499 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 2 note 0 both         +0.00 ms to  +264.98 ms bowing 27.478 -> 27.294 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 2 note 2 start_x 2    -0.00 ms to  +194.98 ms bowing 27.478 -> 27.395 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 2 note 2 attack_x 2   +5.00 ms to  +159.98 ms bowing 27.478 -> 27.518 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 2 note 2 both         -0.00 ms to  +264.98 ms bowing 27.478 -> 27.248 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 2 note 4 start_x 2    +0.00 ms to  +194.98 ms bowing 27.478 -> 27.484 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 2 note 4 attack_x 2   +5.00 ms to  +142.48 ms bowing 27.478 -> 27.477 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 2 note 4 both         +0.00 ms to  +264.98 ms bowing 27.478 -> 27.491 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  rests seed 2 every note both                bowing 27.478 -> 27.386 cm/s
+bass  mixed seed 1 note 0 start_x 2    +0.00 ms to  +194.98 ms bowing 27.761 -> 27.764 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 1 note 0 attack_x 2   +5.00 ms to  +142.48 ms bowing 27.761 -> 27.760 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 1 note 0 both         +0.00 ms to  +264.98 ms bowing 27.761 -> 27.717 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 1 note 2 start_x 2    -0.00 ms to  +194.98 ms bowing 27.761 -> 27.763 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 1 note 2 attack_x 2   +5.00 ms to  +159.98 ms bowing 27.761 -> 27.771 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 1 note 2 both         -0.00 ms to  +264.98 ms bowing 27.761 -> 27.739 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 1 note 4 start_x 2    +0.00 ms to  +194.98 ms bowing 27.761 -> 27.694 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 1 note 4 attack_x 2   +5.00 ms to  +142.48 ms bowing 27.761 -> 27.774 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 1 note 4 both         +0.00 ms to  +264.98 ms bowing 27.761 -> 27.603 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 1 every note both                bowing 27.761 -> 27.737 cm/s
+bass  mixed seed 2 note 0 start_x 2    +0.00 ms to  +194.98 ms bowing 28.060 -> 27.969 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 2 note 0 attack_x 2   +5.00 ms to  +142.48 ms bowing 28.060 -> 28.079 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 2 note 0 both         +0.00 ms to  +264.98 ms bowing 28.060 -> 27.975 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 2 note 2 start_x 2    -0.00 ms to  +194.98 ms bowing 28.060 -> 28.005 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 2 note 2 attack_x 2   +5.00 ms to  +159.98 ms bowing 28.060 -> 28.098 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 2 note 2 both         -0.00 ms to  +264.98 ms bowing 28.060 -> 27.965 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 2 note 4 start_x 2    +0.00 ms to  +194.98 ms bowing 28.060 -> 28.030 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 2 note 4 attack_x 2   +5.00 ms to  +142.48 ms bowing 28.060 -> 28.059 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 2 note 4 both         +0.00 ms to  +264.98 ms bowing 28.060 -> 27.890 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  mixed seed 2 every note both                bowing 28.060 -> 28.036 cm/s
+bass  long  seed 1 note 0 start_x 2    +0.00 ms to  +194.98 ms bowing 27.960 -> 27.960 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 1 note 0 attack_x 2   +5.00 ms to  +142.48 ms bowing 27.960 -> 27.960 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 1 note 0 both         +0.00 ms to  +264.98 ms bowing 27.960 -> 27.950 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 1 note 2 start_x 2    -0.00 ms to  +194.98 ms bowing 27.960 -> 27.960 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 1 note 2 attack_x 2   +5.00 ms to  +159.98 ms bowing 27.960 -> 27.959 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 1 note 2 both         -0.00 ms to  +264.98 ms bowing 27.960 -> 27.961 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 1 note 4 start_x 2    -0.00 ms to  +194.98 ms bowing 27.960 -> 27.936 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 1 note 4 attack_x 2   +5.00 ms to  +142.48 ms bowing 27.960 -> 27.962 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 1 note 4 both         -0.00 ms to  +264.98 ms bowing 27.960 -> 27.905 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 1 every note both                bowing 27.960 -> 27.952 cm/s
+bass  long  seed 2 note 0 start_x 2    +0.00 ms to  +194.98 ms bowing 27.744 -> 27.725 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 2 note 0 attack_x 2   +5.00 ms to  +142.48 ms bowing 27.744 -> 27.747 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 2 note 0 both         +0.00 ms to  +264.98 ms bowing 27.744 -> 27.725 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 2 note 2 start_x 2    -0.00 ms to  +194.98 ms bowing 27.744 -> 27.742 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 2 note 2 attack_x 2   +5.00 ms to  +159.98 ms bowing 27.744 -> 27.751 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 2 note 2 both         -0.00 ms to  +264.98 ms bowing 27.744 -> 27.740 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 2 note 4 start_x 2    -0.00 ms to  +194.98 ms bowing 27.744 -> 27.727 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 2 note 4 attack_x 2   +5.00 ms to  +142.48 ms bowing 27.744 -> 27.747 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 2 note 4 both         -0.00 ms to  +264.98 ms bowing 27.744 -> 27.688 cm/s ['bow_v_m_s', 'bow_force_n']
+bass  long  seed 2 every note both                bowing 27.744 -> 27.726 cm/s
+bass: earliest -0.000 ms, latest +264.98 ms from the onset; the kernel's row moved in 1 of 60 cases
+arrays that move: ['bow_force_n', 'bow_v_m_s']

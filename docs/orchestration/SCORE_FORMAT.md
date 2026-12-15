@@ -491,8 +491,10 @@ f'4\<^"dolente, molto vibrato"( d'8\p\>) |                      % 5, Cl I at sou
 - `dyn=niente` is a vocabulary term ("dal niente" prints as a circled hairpin start). It replaces
   the `\pppp` stand-in, so the level the style gives niente is decided once, in the style, not per
   file.
-- `strings.default` has no level for `niente`, `pppp` or `ppppp` yet: fill reports them and holds
-  the level (the Danse arabe's `\pppp` and `\ppppp` are reported today).
+- `strings.default` has no level for `niente` or `ppppp` yet: fill reports them and holds the
+  level (the Danse arabe's `\ppppp` is reported today). `pppp` is the bowed strings' softest
+  step since 2026-12-14 (0.05; `ppp` 0.12, `fff` 0.95: docs/strings/BOWING_RANGE_PLAN.md
+  "Adopted"), so the Danse arabe's `\pppp` now plays there.
 - The "molto vibrato" words fill `vib=molto` for the passage through the lexicon.
 
 ### 2. Tchaikovsky's concerto, the bagpipe (bars 368-369)
@@ -736,7 +738,7 @@ next step is a separate `tutti_score` extension module with its own hash, which 
 | the LilyPond subset, compat against `tutti.performance.score` | every part of `danse_arabe.ly` (17), `danse_arabe_vn_vc.ly` (4), `solo_violin.ly` (3), the reader's own test snippets, and the flute's Mutopia Partita (`bwv1013.ly`, 3786 notes, with voltas): note for note (pitch, onset, value, bar, beat, slur, marks, chord, rest before), with the same bar errors, time, upbeat, transposition, clef and tempo (`tests/performance/test_score_format.py`) |
 | the native reading against compat | the same notes and times; 6 marks move in `solo_violin.ly`, listed: a `\p` after a rest goes to the next note (bar 28), "arco" likewise (bars 32-33), a fermata on a rest (bar 639), and bar 126's `\ff` after a tuplet's opening rest, which the old reader dropped |
 | the violin flags dialect | 106 Pieces from 11 scripts (`violin_vivaldi`, `violin_doublestops`, `violin_timbre`, `violin_spiccato`, `violin_portato`, `violin_articulations_listen`, `cello_` / `viola_` / `bass_articulations`, `violin_meditation` with and without Elman's 1919 timing and vibrato, the three `violin_tchaikovsky` passages) go to score text and back: the same Piece in what the player reads, and the same `score.schedule` (key events, velocities, strokes, tremolo, trills, chords, vibrato, slides, articulations; `tests/performance/test_score_flags.py`). `violin_bach` needs a MIDI file not in the worktree's cache: named, skipped |
-| fill, print, manifests | the Danse arabe arrangement fills with every note's provenance and no error (its `\pppp`, `\ppppp` reported: no level in the style); it prints back to the same notes; it is inside its instruments' manifests (`tests/performance/test_score_fill.py`) |
+| fill, print, manifests | the Danse arabe arrangement fills with every note's provenance and no error (its `\ppppp` reported: no level in the style); it prints back to the same notes; it is inside its instruments' manifests (`tests/performance/test_score_fill.py`) |
 
 **Data:**
 

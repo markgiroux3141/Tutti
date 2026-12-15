@@ -23,6 +23,23 @@ fn log_interp(v: f64, pts: &[(f64, f64)]) -> f64 {
     interp(v, &xs, &ly).exp()
 }
 
+/// `_between(v, nodes)`: log-linear between nodes (velocity, speed, force, beta), held beyond
+/// the outer ones.
+fn between(v: f64, nodes: &[[f64; 4]]) -> (f64, f64, f64) {
+    let v = py_min(py_max(v, nodes[0][0]), nodes[nodes.len() - 1][0]);
+    let mut k = nodes.len() - 2;
+    for i in 0..nodes.len() - 1 {
+        if nodes[i][0] <= v && v <= nodes[i + 1][0] {
+            k = i;
+            break;
+        }
+    }
+    let (a, b) = (nodes[k], nodes[k + 1]);
+    let w = (v - a[0]) / (b[0] - a[0]);
+    let f = |j: usize| ((1.0 - w) * a[j].ln() + w * b[j].ln()).exp();
+    (f(1), f(2), f(3))
+}
+
 /// `np.interp(v, xs, ys)` over (x, y) pairs.
 pub fn lin_interp(v: f64, pts: &[(f64, f64)]) -> f64 {
     let xs: Vec<f64> = pts.iter().map(|p| p.0).collect();
@@ -31,10 +48,51 @@ pub fn lin_interp(v: f64, pts: &[(f64, f64)]) -> f64 {
 }
 
 impl PlayerProfile {
-    /// `dynamics(vel)`: (speed m/s, force N, beta), log-linear between the map's points.
+    /// `past_map(vel)`: the map's nearest end's velocity when `vel` lies on a step past it.
+    pub fn past_map(&self, vel: f64) -> Option<f64> {
+        let c = &self.constants;
+        let v = py_min(py_max(vel, 0.0), 1.0);
+        let pts = &c.dynamics_points;
+        let (first, last) = (pts[0][0], pts[pts.len() - 1][0]);
+        if c.dynamics_soft.is_some() && v < first {
+            return Some(first);
+        }
+        if c.dynamics_loud.is_some() && v > last {
+            return Some(last);
+        }
+        None
+    }
+
+    /// `dynamics(vel)`: (speed m/s, force N, beta) on the map, and past its ends on the steps
+    /// of `DYNAMICS_SOFT` / `DYNAMICS_LOUD`.
     pub fn dynamics(&self, vel: f64) -> (f64, f64, f64) {
         let c = &self.constants;
         let v = py_min(py_max(vel, 0.0), 1.0);
+        let Some(end) = self.past_map(v) else {
+            return self.map(v);
+        };
+        let node = |u: f64, r: (f64, f64, f64)| [u, r.0, r.1, r.2];
+        let steps = |steps: &[[f64; 4]], r: (f64, f64, f64)| -> Vec<[f64; 4]> {
+            steps
+                .iter()
+                .map(|s| [s[0], s[1] * r.0, s[2] * r.1, s[3] * r.2])
+                .collect()
+        };
+        if v < end {
+            let r = self.map(end);
+            let mut nodes = steps(c.dynamics_soft.as_deref().expect("past_map"), r);
+            nodes.push(node(end, r));
+            return between(v, &nodes);
+        }
+        let r = self.map(c.dynamics_loud_ref);
+        let mut nodes = vec![node(end, self.map(end))];
+        nodes.extend(steps(c.dynamics_loud.as_deref().expect("past_map"), r));
+        between(v, &nodes)
+    }
+
+    /// `_map(v)`: the measured map alone, log-linear between its points and beyond the end ones.
+    fn map(&self, v: f64) -> (f64, f64, f64) {
+        let c = &self.constants;
         let pts = &c.dynamics_points;
         let mut k = if v <= pts[0][0] { 0 } else { pts.len() - 2 };
         for i in 0..pts.len() - 1 {

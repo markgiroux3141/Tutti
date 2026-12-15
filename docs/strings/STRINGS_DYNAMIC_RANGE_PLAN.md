@@ -3,6 +3,16 @@
 A brainstorm (2026-12-14). Nothing is built, measured or decided here; every option is the user's
 call.
 
+**Measured since (2026-12-14, [BOWING_RANGE_PLAN.md](BOWING_RANGE_PLAN.md)):** the players' figure
+is Weinzierl 2018's "as soft / as loud as possible" on single notes; the string plays 11-15 dB
+under today's pp with a slower, lighter bow toward and over the fingerboard's end (options 1-2
+below, with the force brought down), a tilted bow is no lever in the model (option 3), and the
+loud end has 2-5 dB on the viola and the cello only. **Adopted by ear (2026-12-14): ppp and a
+softest step (pppp) on all four, fff on the viola and the cello**, as steps of each
+instrument's map past pp and ff (`player.DYNAMICS_SOFT` / `DYNAMICS_LOUD`, Python and Rust;
+BOWING_RANGE_PLAN.md "Adopted"): from the softest step to ff the ladders span 27-30 dB. Where
+pp itself sits is still open.
+
 **The question (the user, 2026-12-14):** our string instruments span about 15-17 dB from pp to ff
 where actual players span about 23-35 dB. Is it known, and how could the gap close?
 

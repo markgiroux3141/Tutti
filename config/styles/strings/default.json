@@ -3,8 +3,8 @@
   "family": "strings",
   "note": "The bowed strings' default reading of a score (docs/orchestration/SCORE_FORMAT.md \"Fill\"): today's glue in scripts/strings/violin_tchaikovsky.py and tutti/strings/violin/score.py, moved here unchanged. Nothing in it is played yet.",
   "levels": {
-    "value": {"ppp": 0.12, "pp": 0.2, "p": 0.3, "mp": 0.4, "mf": 0.5, "f": 0.7, "ff": 0.85, "fff": 0.95},
-    "source": "scripts/strings/violin_tchaikovsky.py VELOCITY (provisional: the Méditation's levels, p 0.3, pp 0.2, più f 0.6, f 0.7, extended evenly)"
+    "value": {"pppp": 0.05, "ppp": 0.12, "pp": 0.2, "p": 0.3, "mp": 0.4, "mf": 0.5, "f": 0.7, "ff": 0.85, "fff": 0.95},
+    "source": "scripts/strings/violin_tchaikovsky.py VELOCITY (provisional: the Méditation's levels, p 0.3, pp 0.2, più f 0.6, f 0.7, extended evenly); pppp since 2026-12-14: the softest step of the players' maps (player.DYNAMICS_SOFT, docs/strings/BOWING_RANGE_PLAN.md), with ppp and fff the steps heard and adopted there"
   },
   "first_level": {
     "value": "mf",

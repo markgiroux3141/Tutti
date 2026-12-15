@@ -84,9 +84,24 @@ impl Performer<'_> {
             factor = 1.0;
         }
         sp *= factor;
-        be = py_max(be * factor.powf(c.beta_per_speed), c.beta_range.0);
+        // (the range's floor holds a slower stroke's place; a step already nearer stays)
+        be = py_max(
+            be * factor.powf(c.beta_per_speed),
+            py_min(c.beta_range.0, be),
+        );
         let cross = if r.ideal { 1e-3 } else { c.cross_s };
         let mut acc = p.attack_accel(vel);
+        // a step past the map's ends: the start keeps the end's time to speed, and under pp it
+        // leans (`SOFT_LEAN_EASE_S`)
+        let mut lean = 1.0;
+        if let Some(v_end) = p.past_map(vel) {
+            let (sp_end, fo_end, _) = p.dynamics(v_end);
+            let (sp_own, fo_own, _) = p.dynamics(vel);
+            acc *= sp_own / sp_end;
+            if fo_own < fo_end {
+                lean = (fo_end / fo_own).sqrt();
+            }
+        }
         if let Some(a_s) = &c.attack_string {
             let lo_s = string.floor() as usize;
             let hi_s = (string.ceil() as usize).min(a_s.len() - 1);
@@ -130,7 +145,11 @@ impl Performer<'_> {
             .get(&fkey(py_round(t, 6)))
             .copied()
             .unwrap_or(1.0);
-        if let Some(lim) = &c.attack_x_range {
+        // the note's own weight at a start from rest (`starts`)
+        let start_x = self.start_x_at.get(&fkey(py_round(t, 6))).copied();
+        if let Some(lim) = &c.attack_x_range
+            && start_x.is_none()
+        {
             let lo_s = string.floor() as usize;
             let hi_s = (string.ceil() as usize).min(lim.len() - 1);
             for s_lim in [lo_s, hi_s] {
@@ -153,7 +172,7 @@ impl Performer<'_> {
             if c.rest_turn_attack && new_stroke && at_rest {
                 self.dir = -self.dir;
                 self.used = 0.0;
-                self.rest_start(t, fo, sp, acc * ax_note, bite_now, string);
+                self.rest_start(t, fo, sp, acc * ax_note, bite_now, string, lean, start_x);
             } else if new_stroke || self.used > c.bow_length_m - 0.05 {
                 self.bow_change(t);
                 self.force
@@ -168,7 +187,7 @@ impl Performer<'_> {
                     None,
                 );
             } else if c.portato_attack && self.speed.at_trunc(t).abs() < 0.3 * sp {
-                self.rest_start(t, fo, sp, acc * ax_note, bite_now, string);
+                self.rest_start(t, fo, sp, acc * ax_note, bite_now, string, lean, start_x);
             } else {
                 self.speed.ramp(t, 0.03, self.dir * sp, Shape::Cos);
                 self.force.ramp(t, 0.03, fo, Shape::Cos);
@@ -206,7 +225,7 @@ impl Performer<'_> {
                 .unwrap_or(1.0);
             self.used = 0.0;
             self.tilt.set_from(t, string);
-            self.rest_start(t, fo, sp, acc * ax_note, bite_now, string);
+            self.rest_start(t, fo, sp, acc * ax_note, bite_now, string, lean, start_x);
         }
         let share = if martele {
             c.martele_share
@@ -261,17 +280,40 @@ impl Performer<'_> {
         self.st_speed = sp;
     }
 
-    /// `rest_start`: a start from rest, the string's own (`START_STRING`) unless a bite is asked.
-    fn rest_start(&mut self, t: f64, fo: f64, sp: f64, acc: f64, bite: Option<f64>, string: f64) {
+    /// `rest_start`: a start from rest, the note's own weight (`start_x`), else the string's own
+    /// (`START_STRING`) with a soft step's `lean`, unless a bite is asked.
+    #[allow(clippy::too_many_arguments)]
+    fn rest_start(
+        &mut self,
+        t: f64,
+        fo: f64,
+        sp: f64,
+        acc: f64,
+        bite: Option<f64>,
+        string: f64,
+        lean: f64,
+        start_x: Option<f64>,
+    ) {
         let c = &self.p.constants;
-        if let Some(ss) = &c.start_string
+        if let Some(x) = start_x
+            && bite.is_none()
+        {
+            self.start(t, fo, sp, acc, x, Some(c.start_ease_s));
+        } else if let Some(ss) = &c.start_string
             && bite.is_none()
         {
             let i = (string.round_ties_even() as i64)
                 .max(0)
                 .min(ss.len() as i64 - 1) as usize;
             let (b, ax) = ss[i];
-            self.start(t, fo, sp, acc * ax, b, Some(c.start_ease_s));
+            let ease = if lean == 1.0 {
+                c.start_ease_s
+            } else {
+                c.soft_lean_ease_s
+            };
+            self.start(t, fo, sp, acc * ax, b * lean, Some(ease));
+        } else if lean != 1.0 && bite.is_none() {
+            self.start(t, fo, sp, acc, c.bite * lean, Some(c.soft_lean_ease_s));
         } else {
             self.start(t, fo, sp, acc, or(bite, c.bite), None);
         }

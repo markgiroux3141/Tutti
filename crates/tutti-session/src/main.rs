@@ -12,6 +12,11 @@
 //!                                                     score text to a 48 kHz take, no Python
 //! tutti play REQUEST.json --instrument NAME -o TAKE.wav [--raw] [--channels WXYZ.wav]
 //!                                                     a given Request (the checks' route)
+//! tutti rehearse FILE [--part P] [--knobs JSON] [--notes I..J] [--write | --save OUT.ly]
+//!                    [--before TODAY.wav] [-o REHEARSED.wav] [--report R.json]
+//!                                                     try each start from rest of the
+//!                                                     notes a few ways and keep the
+//!                                                     cleanest (`rehearse`)
 //! ```
 //!
 //! `--knobs`: some of the take's settings as JSON (`{"seed": 2, "landing_degree": 1}`).
@@ -21,14 +26,16 @@
 //! instrument's frame it is W + u . (X, Y, Z)), for a room (`tutti.rooms.scene`).
 //! `--ring-out`: the take ends where its last note has rung down (60 dB under the loudest, at
 //! most 12 s), not 1.2 s after it: for a room, which answers a ring cut short. `--root`: the
-//! repository (default: where this was built, or `$TUTTI_ROOT`).
+//! repository (default: where this was built, or `$TUTTI_ROOT`). `rehearse` prints what each
+//! start was and became; the score keeps the gestures only with `--write` (its file) or
+//! `--save`; `--before` and `-o` are the whole part before and after, for the ear.
 
 use serde_json::Value;
 use std::process::ExitCode;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use tutti_session::session::merge_knobs;
-use tutti_session::{Library, Session, dsp, lower, render, take};
+use tutti_session::{Library, Session, dsp, lower, rehearse, render, take};
 
 fn flag(args: &[String], name: &str) -> Option<String> {
     args.iter()
@@ -62,7 +69,8 @@ fn write_channels(path: &str, rows: &[Vec<f32>], fs: u32) -> Result<(), String> 
 }
 
 fn run(args: &[String]) -> Result<String, String> {
-    let usage = "usage: tutti parts|view|request|render FILE ... | tutti play REQUEST.json ...";
+    let usage =
+        "usage: tutti parts|view|request|render|rehearse FILE ... | tutti play REQUEST.json ...";
     let cmd = args.first().ok_or(usage)?.as_str();
     let file = args.get(1).ok_or(usage)?;
     let root = flag(args, "--root")
@@ -201,6 +209,80 @@ fn run(args: &[String]) -> Result<String, String> {
                 msg.push_str(&format!(
                     "\n  NOT PLAYED: note {i} ({at}): the player has no place for it"
                 ));
+            }
+            Ok(msg)
+        }
+        "rehearse" => {
+            let id = match part {
+                Some(p) => p,
+                None => s
+                    .parts()
+                    .first()
+                    .map(|p| p.id.clone())
+                    .ok_or("the score has no part with music")?,
+            };
+            let cache = render::TakeCache::new(None);
+            let (cancel, jobs) = (AtomicBool::new(false), render::jobs());
+            let whole = |s: &Session, path: &str| -> Result<(), String> {
+                let p = s.plan(&id)?;
+                let t = render::render(
+                    &p.planned,
+                    &p.instrument,
+                    None,
+                    &p.opts,
+                    &cache,
+                    &|_| {},
+                    &cancel,
+                    false,
+                )?;
+                std::fs::write(path, dsp::wav_f32(&t.samples, t.fs))
+                    .map_err(|e| format!("{path}: {e}"))
+            };
+            if let Some(path) = flag(args, "--before") {
+                whole(&s, &path)?;
+            }
+            let p = s.plan(&id)?;
+            let set = s.lib.rehearsal(&p.instrument.family)?;
+            let (mut report, pins) = rehearse::rehearse(
+                &p.planned,
+                &p.instrument,
+                &set,
+                window(args)?,
+                &p.opts,
+                &cache,
+                &|_| {},
+                &cancel,
+                jobs,
+            )?;
+            if !pins.is_empty() {
+                s.pin(&id, &pins)?;
+            }
+            let p = s.plan(&id)?;
+            rehearse::verify(
+                &mut report,
+                &p.planned,
+                &p.instrument,
+                &set,
+                &p.opts,
+                &cache,
+                &|_| {},
+                &cancel,
+                jobs,
+            )?;
+            let mut msg = rehearse::table(&report);
+            if let Some(path) = flag(args, "--report") {
+                let text = serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?;
+                std::fs::write(&path, text).map_err(|e| format!("{path}: {e}"))?;
+            }
+            if let Some(path) = flag(args, "-o") {
+                whole(&s, &path)?;
+            }
+            let save = flag(args, "--save");
+            if save.is_some() || args.iter().any(|a| a == "--write") {
+                let path = s.save(save.map(Into::into))?;
+                msg.push_str(&format!("\n  written: {}", path.display()));
+            } else if !pins.is_empty() {
+                msg.push_str("\n  the score is as it was (--write keeps the gestures)");
             }
             Ok(msg)
         }

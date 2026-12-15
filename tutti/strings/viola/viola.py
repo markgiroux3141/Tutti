@@ -777,6 +777,13 @@ PROFILE = {
     "BOW_LENGTH_M": BOW_HAIR_M,
     "HAIR_LENGTH_M": BOW_HAIR_M,
     "DYNAMICS_POINTS": DYNAMICS_POINTS,
+    # the steps past the map's ends (``player.DYNAMICS_SOFT`` / ``DYNAMICS_LOUD``,
+    # docs/strings/BOWING_RANGE_PLAN.md; heard on the ladders and adopted, 2026-12-14): ppp and
+    # the softest step -6.6 and -12.7 dB re pp, fff the ff bowing at 0.55 of its distance from
+    # the bridge (15 mm, where the violinists' ff is), +3.1 dB (a further step, faster and
+    # heavier too, was heard as too much). design: the sweeps' clean cells
+    "DYNAMICS_SOFT": ((0.05, 0.35, 0.6, 1.5), (0.12, 0.7, 0.6, 1.5)),
+    "DYNAMICS_LOUD": ((0.95, 1.0, 1.0, 0.55),),
     # the map's fourth column is a distance (the cellist's, scaled by the length): the player clips
     # it to ``BETA_RANGE``, on the cello (0.04, 0.22) m, which never bit there (49-72 mm); on the
     # viola's 26-39 mm it held every dynamic at ~40 mm (the f / ff bow never came nearer the

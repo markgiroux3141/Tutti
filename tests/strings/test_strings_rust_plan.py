@@ -609,6 +609,8 @@ def test_the_gestures_planner_draws_each_bow_start_s_attack(danse_vn, tmp_path):
     man = json.loads((REPO / "config/strings/violin/manifest.json").read_text(encoding="utf-8"))
     assert man["terms"]["attack_x"]["status"] == "built"
     g = rplan.gestures_of(pinned, offset_s=0.25)
+    # a start's weight (a rehearsed passage's ``start_x``) is no planner's: none unless set
+    assert rplan.starts_of(pinned, offset_s=0.25) == []
     assert len(g) == len(has)
     assert g[1] == (pinned["times_s"][k][0] + 0.25, 0.5)
     assert player.CHANGE_ACCEL == 7.6  # the spread's source is this rule's measurement
