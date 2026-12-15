@@ -454,3 +454,4 @@ The trade is an open call for the ear (SO4).**
 `scripts/rooms/serenade.py`: the mid pair, detailed room, at four and at nine channels, loudness
 matched; times measured; the A / B for the user's ear (reports/rooms/serenade/second_order/).
 Keep every earlier Serenade render (the user's rule).
+The handoff with its prompt: [SO4_HANDOFF.md](SO4_HANDOFF.md) (2026-12-15).
