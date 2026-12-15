@@ -26,6 +26,9 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   (this plan's WR2; 2026-12-15: built, the check fails, options with numbers for the user). Moderate; harder only if the check fails and the bell's beaming must be
   modelled (then sourced options first, the user's call). Opus; a failed check is a candidate for
   a Fable handoff.
+- [ ] **SO2b** the clarinet as two sources, the bell with its BEM pattern (option B, the user's call
+  2026-12-15; SECOND_ORDER_PLAN.md "SO2b"), and the oboe's check by the same method. Any time
+  before WR5. Moderate. Opus.
 - [ ] **SO3** the strings at second order: the per-mode leans extended and refitted, Rust,
   re-frozen specs. The hardest piece (a statistical radiation fit carried into new ground, four
   instruments, bit-level agreement tests). Fable 5.2, or Opus in a session of its own.
@@ -65,7 +68,7 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   over its mean where theirs stands 8-12 dB (a monopole bell can't beam); our own bell by the
   trumpet's BEM brings 2.5-8 kHz to within ~3 dB (r 0.42-0.58, ceiling 0.48-0.67); below 2 kHz
   it's the player's body. Options A-D in SECOND_ORDER_PLAN.md "SO2's outcome": **the user's
-  call before WR5 puts the clarinet in a room.** The oboe's check deferred to the option.
+  call before WR5 puts the clarinet in a room.** The user chose **B** (2026-12-15): SO2b.
 - Next: SO3 (the strings), independent of the clarinet's option.
 
 ## What the two have today (the audit, 2026-12-15)

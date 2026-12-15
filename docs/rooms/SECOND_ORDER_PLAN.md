@@ -246,11 +246,31 @@ the options are the user's call.**
   - Recommendation: **B with the BEM bell** (the best match at 2.5-8 kHz with no artefact of
     the displacement; the room already places sources), C afterwards for both families. A
     `docs/fable/` handoff fits C (the body's shadow sourced and sized), not A or B.
+- **The user's call (2026-12-15): option B** (the bell and the holes as two room sources, the
+  bell with its BEM pattern). Built as SO2b, before WR5 puts the clarinet in a room; C (the
+  player's body) is not chosen yet.
 - **The oboe**: not run. Its Python deep-reed take gives each hole's and the bell's flow
   (`depth/shell_rust.simulate`: `hole_flows`, `bell_flow`), so the method carries over
   unchanged, but its notes over the range are ~40 x real time (66 takes ~50 min) and its tube
   radiates through the same monopole line: it would fail the same way. Run it with the option
   chosen (the oboe's bell by the same BEM), or with WR7.
+
+### SO2b. The clarinet as two sources (option B, the user's call 2026-12-15)
+
+- The bell: its flow through our bell's BEM pattern (`tutti/brass/bell.py` on the clarinet's
+  catenoid, as `scripts/woodwind/clarinet_directivity.py`'s `bell_pattern`; the wall and the cut
+  provisional), centred at the bell's mouth, projected onto orders 0-2 about it (a pattern
+  symmetric about the bore: W, X, R, U), frozen as filters in the instrument's spec
+  (`python -m tutti.woodwind.spec --freeze clarinet`), Python reference and Rust to the bit.
+- The holes: their flows' far field centred at the holes' middle, nine channels about it by the
+  SO2 kernel (the taps), W there defined so a listener abeam of the middle still hears today's
+  sound as the sum of the two (or state what moves and why).
+- The room: a wind part is two sources, placed apart along the bore by the hold
+  (`directivity_kinds.WindKind`), turned together; `ensemble.takes`, the take's channels files
+  and `tutti render --channels` carry both. The strings unchanged.
+- The check: `clarinet_directivity.py` on the built sources (its `bellB2` is the estimate:
+  2.5-8 kHz 7.0 / 11.5 dB, r 0.43-0.55 against TU Berlin's 12 / 18, ceiling 0.48-0.67), and the
+  oboe by the same method on its Python deep-reed take with its own bell's BEM (~50 min).
 
 ### SO3. The strings at second order
 
