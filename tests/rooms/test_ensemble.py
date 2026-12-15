@@ -68,3 +68,66 @@ def test_the_cores_to_play_on_are_what_is_asked_or_what_is_free(monkeypatch):
     import os
 
     assert 1 <= en.free_cores() <= (os.cpu_count() or 1)
+
+
+def test_a_wind_is_two_sources_along_its_bore_turned_together(monkeypatch):
+    """SO2b: a wind's 18 channels are the holes' and the bell's nine, each at its centre along
+    the bore as the player holds it, both turned with the player."""
+    monkeypatch.setattr(en.levels, "gain", lambda instrument: 2.0)  # the winds' gains: WR5
+    take = np.random.default_rng(1).standard_normal((18, 64))
+    parts = {"cl": ("clarinet", 2)}
+    seats = {"cl": en.arc([9.0, 8.05], 2.0, 200.0, 1.2)}
+    kind = dk.kind("clarinet")
+    places = kind.places()
+    assert list(places) == ["holes", "bell"]
+    # the bell is at the mouth, half the bore along; the holes' centre between it and the reed
+    assert 0.3 < places["bell"] < 0.35 and -0.1 < places["holes"] < 0.0
+    frame = sc.facing(seats["cl"].faces_deg, kind.hold())
+    holes, bell = en.sources({"cl": take}, parts, seats)
+    assert (holes.name, bell.name) == ("cl:holes", "cl:bell")
+    here = np.array(seats["cl"].place_m)
+    for s, along, rows in ((holes, places["holes"], take[:9]), (bell, places["bell"], take[9:])):
+        assert np.allclose(s.position_m, here + along * frame[:, 0])
+        assert np.allclose(s.signal, sc.seated(2.0 * rows, frame))
+    # the bell's aim: down and forward from where the player faces (Mic#06, 52.6 deg below)
+    aim = (bell.position_m - holes.position_m) / np.linalg.norm(bell.position_m - holes.position_m)
+    a = np.radians(seats["cl"].faces_deg)
+    assert aim[2] < -0.5 and aim[:2] @ [np.cos(a), np.sin(a)] > 0.5
+    # turned: both places swing about the seat, the sound every way (W) stays
+    h2, b2 = en.sources({"cl": take}, parts, seats, turned={"cl": 90.0})
+    for s, s2 in ((holes, h2), (bell, b2)):
+        assert np.isclose(np.linalg.norm(s2.position_m - here), np.linalg.norm(s.position_m - here))
+        assert np.allclose(s2.signal[0], s.signal[0])
+        assert not np.allclose(s2.signal[1:], s.signal[1:])
+    # alike: each sends its top every way, at its own place
+    ah, ab = en.sources({"cl": take}, parts, seats, alike=True)
+    assert np.allclose(ah.signal, 2.0 * (take[0] + take[3] + take[6]))
+    assert np.allclose(ab.signal, 2.0 * (take[9] + take[12] + take[15]))
+    assert np.allclose(ab.position_m, bell.position_m)
+
+
+def test_eighteen_channels_are_a_wind_s_alone(monkeypatch):
+    import pytest
+
+    monkeypatch.setattr(en.levels, "gain", lambda instrument: 1.0)
+    seats = {"vc": en.arc([9.0, 8.05], 1.5, 114.0, 0.6)}
+    with pytest.raises(ValueError, match="wind's two sources"):
+        en.sources({"vc": np.zeros((18, 8))}, {"vc": ("cello", 1)}, seats)
+
+
+def test_a_wind_s_channels_file_is_read_as_its_two_sources(tmp_path):
+    import json
+    import os
+
+    import soundfile as sf
+
+    score = tmp_path / "piece.ly"
+    score.write_text("% a score\n", encoding="utf-8")
+    old = score.stat().st_mtime - 10
+    os.utime(score, (old, old))
+    take = 0.01 * np.random.default_rng(2).standard_normal((18, 480))
+    sf.write(tmp_path / "cl_wxyz.wav", take.T, en.FS, subtype="FLOAT")
+    (tmp_path / "starts.json").write_text(json.dumps({"cl": 0.5}), encoding="utf-8")
+    placed = en.takes(score, {"cl": ("clarinet", 2)}, tmp_path)
+    assert placed["cl"].shape == (18, 480)
+    assert np.allclose(placed["cl"], take, atol=1e-7)

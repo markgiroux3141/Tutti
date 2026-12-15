@@ -2351,6 +2351,19 @@ marked *(proposed)* are the reader's, not the record's.
 
 
 
+### O-183 The oboe toward every side against TU Berlin's: the holes and its own bell as two room sources
+- date: 2026-12-15   instrument: oboe
+- hypothesis: The clarinet's SO2b method (docs/rooms/SECOND_ORDER_PLAN.md: the holes about their mean place and the bell at its mouth through its own BEM pattern, each at order 2) carries over to the deep-reed oboe and moves its pattern toward TU Berlin's Oboe_modern, as it did the clarinet's.
+- family: the passive path (radiation, directivity)
+- depth: passive (the radiation from the take's flows); the adopted player and reed unchanged
+- method: `scripts/woodwind/oboe_directivity.py --jobs 5` (54 takes, 878 s): every note A#3-C6 alone, tongued, 1.2 s, dynamic 0.1 / 0.95 as pp / ff, on tube `dn-e1` with maps `n7`; `shell_rust.simulate` wrapped to return its sources; the oboe's bell by `tutti.brass.bell` (cut at r 9 mm, 100 mm in; a 4 mm wall, provisional); the clarinet's analysis (`clarinet_directivity.py`).
+- result: all 54 notes whole (three 15-18 c off). At 2.5-8 kHz (loudest over the mean / quietest tenth under it, dB; r with TU Berlin): TU Berlin 10.8 / 17.5 (pp), 9.5 / 16.1 (ff); today's monopole line 3.4 / 1.9-2.0, r 0.17-0.21; the two sources 6.1 / 8.5, r 0.44 (pp) and 6.1 / 8.2, r 0.38 (ff), against a ceiling for any pattern symmetric about the bell of 0.52 / 0.48. Abeam over the mean: TU Berlin -3.2 / -2.6 dB, ours -4.0 / -3.9, the line -0.3. Under 2 kHz nothing moves (r 0.18-0.20). 74-77 % of TU Berlin's quietest tenth above 2.5 kHz lies behind the player. The bell's BEM against O-031's reciprocity: abeam -4.7 (O-031 -2) dB at 4-8 kHz, -10.9 (-11) at 8-16 kHz.
+- verdict: verified as a direction (r and the abeam level near TU Berlin's); the spread 4-9 dB short (order 2's limit, the player's body)
+- why: the bell carries 88-89 % of the power above 2.5 kHz and beams; the body is not in the model
+- retry only if: the player's body is modelled (SECOND_ORDER_PLAN.md option C, the user's call)
+- invalidated later?: no
+- links: [reports/woodwind/oboe/directivity/README.md](../../../reports/woodwind/oboe/directivity/README.md); [docs/rooms/SECOND_ORDER_PLAN.md](../../rooms/SECOND_ORDER_PLAN.md) "SO2b's outcome"; O-031
+
 ## The bassoon (B-0xx: B1 to the deep reed's V2, accc25d; B-1xx: from the human-pp handoff, 540b66a, on)
 
 ### B-001 B1: the key-to-hole map inferred from Petersen's measured impedances

@@ -89,8 +89,10 @@ def takes(
     jobs: int | None = None,
 ) -> dict[str, np.ndarray]:
     """Each part's channels (4, n), or (9, n) for a second-order take
-    (docs/rooms/SECOND_ORDER_PLAN.md), at 48 kHz in pascals at 1 m, at its place in the score's
-    time (all of one length). `parts`: the score's part -> (the instrument, the take's seed).
+    (docs/rooms/SECOND_ORDER_PLAN.md), or (18, n) for a wind's two second-order sources (the
+    holes' nine about their centre, then the bell's nine about its mouth: SO2b, ``sources``),
+    at 48 kHz in pascals at 1 m, at its place in the score's time (all of one length).
+    `parts`: the score's part -> (the instrument, the take's seed).
     Kept in `folder` (`<part>.wav` the listening take, `<part>_wxyz.wav`, `starts.json`) and
     played again when the score or its edits have changed since, or `fresh`. A part ends
     where its last note has rung down (`tutti render --ring-out`), so the parts' own lengths
@@ -152,7 +154,7 @@ def takes(
     for part in parts:
         wxyz = folder / f"{part}_wxyz.wav"
         x, fs = sf.read(wxyz, dtype="float64")
-        assert fs == FS and x.shape[1] in (4, 9), (fs, x.shape)
+        assert fs == FS and x.shape[1] in CHANNELS, (fs, x.shape)
         out[part] = (starts[part], x.T)
     first = min(t for t, _ in out.values())
     n = max(int(round((t - first) * FS)) + x.shape[1] for t, x in out.values())
@@ -172,19 +174,43 @@ def sources(
 ) -> list[sc.Source]:
     """The players seated, each at its instrument's level. `alike`: each sends its sound
     toward the top (W + Z, and + R for nine channels) every way. `turned`: degrees added to
-    where a part's player faces."""
+    where a part's player faces.
+
+    A wind's take of 18 channels is two sources (docs/rooms/SECOND_ORDER_PLAN.md SO2b),
+    `<part>:holes` and `<part>:bell`: the seat's place is the bore's middle, each source sits at
+    its centre along the bore as the player holds it (`WindKind.places`, the room's +x of the
+    instrument the bell's aim), and both turn with the player."""
     out = []
     for part, take in placed.items():
         seat, instrument = seats[part], parts[part][0]
         az = seat.faces_deg + (turned or {}).get(part, 0.0)
         ch = levels.gain(instrument) * take
-        if alike:
-            top = ch[0] + ch[3] if len(ch) == 4 else ch[0] + ch[3] + ch[6]  # R's (3 - 1) / 2
-            out.append(sc.Source(part, seat.place_m, top))
+        frame = sc.facing(az, dk.kind(instrument).hold())
+        if len(ch) == 2 * 9:
+            kind = dk.kind(instrument)
+            if not isinstance(kind, dk.WindKind):
+                raise ValueError(
+                    f"{part}: 18 channels are a wind's two sources, not {instrument}'s"
+                )
+            here = np.asarray(seat.place_m, float)
+            for k, (name, along_m) in enumerate(kind.places().items()):
+                one = ch[9 * k : 9 * (k + 1)]
+                place = here + along_m * frame[:, 0]
+                sig = _top(one) if alike else sc.seated(one, frame)
+                out.append(sc.Source(f"{part}:{name}", place, sig))
+        elif alike:
+            out.append(sc.Source(part, seat.place_m, _top(ch)))
         else:
-            hold = dk.kind(instrument).hold()
-            out.append(sc.Source(part, seat.place_m, sc.seated(ch, sc.facing(az, hold))))
+            out.append(sc.Source(part, seat.place_m, sc.seated(ch, frame)))
     return out
+
+
+CHANNELS = (4, 9, 18)  # a take's channels: first order, second order, a wind's two sources
+
+
+def _top(ch: np.ndarray) -> np.ndarray:
+    """The sound toward the instrument's top (W + Z, and + R for nine: R's (3 - 1) / 2)."""
+    return ch[0] + ch[3] if len(ch) == 4 else ch[0] + ch[3] + ch[6]
 
 
 def pair(

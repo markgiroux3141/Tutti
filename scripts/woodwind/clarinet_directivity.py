@@ -20,7 +20,13 @@ Ours: the frozen clarinet (config/woodwind/clarinet/instrument.json) plays every
   the same without the bell's pattern, checks the frequency-domain sum against ``line``);
 - ``bellA2``: ``bell`` at the room's order, nine channels about the bore's middle (option A);
 - ``bellB2``: ``bell`` as two room sources, the bell and the holes, each at order 2 about its own
-  middle (the bell's mouth; the holes' middle), their powers added (option B).
+  middle (the bell's mouth; the holes' middle), their powers added (option B, the estimate);
+- ``B2``: option B as built (SO2b): the frozen instrument's two room sources
+  (``directions.room_channels``: the holes by the time kernels, the bell by its frozen filters),
+  each its pattern W + X mu + c P2(mu) on the rings, put at its centre along the axis (its lead
+  tau mu in the frequency domain) and summed: the two sources' far field, as a far microphone
+  in a free field hears them;
+- ``B2pw``: the same with the two sources' powers added (``bellB2``'s way, to compare).
 
 Each pattern's power per third octave (Hann-windowed 0.4-1.15 s of each note, the notes' energies
 summed as a scale played at one dynamic), placed in TU Berlin's room by the player's hold
@@ -36,7 +42,8 @@ summed as if incoherent).
 
     uv run python scripts/woodwind/clarinet_directivity.py [--notes N] [--out PATH]
 
-Writes reports/woodwind/clarinet/directivity/so2.json and prints the tables.
+Writes reports/woodwind/clarinet/directivity/so2b.json (SO2's run, without B2 and B2pw, is so2.json)
+and prints the tables.
 """
 
 from __future__ import annotations
@@ -58,7 +65,7 @@ NOTE_S = 1.2
 WIN = (0.40, 1.15)  # s of the take analysed (after the tongued start)
 RINGS = 32
 BANDS = (250.0, 10_100.0)
-VARIANTS = ("line", "o1", "o2", "ls2", "ls4", "bell", "bellA2", "bellB2")
+VARIANTS = ("line", "o1", "o2", "ls2", "ls4", "bell", "bellA2", "bellB2", "B2", "B2pw")
 
 
 def legendre(mu: np.ndarray, lmax: int) -> np.ndarray:
@@ -215,6 +222,51 @@ def freq_patterns(holes, bell, src, mu, wl, centers, bp):
     return out, groups
 
 
+def built_patterns(ch2, rooms, src, mu, centers, radiated):
+    """Band powers on the rings (2, ring, band): ``B2`` (the two room sources' far field) and
+    ``B2pw`` (their powers added); and per band (2, band) the two sources heard where today's
+    sound is (1 m abeam of the bore's middle, a free field: each at its distance r and toward
+    its direction, delayed (r - 1) / c and weighted 1 / r) and today's sound there
+    (``radiated``). ``ch2``: ``directions.room_channels`` (2, 9, n)."""
+    from tutti.woodwind import directions as dr
+
+    dt = src["dt"]
+    n = ch2.shape[-1]
+    i0, i1 = int(WIN[0] / dt), int(WIN[1] / dt)
+    win = np.hanning(i1 - i0)
+    f = np.fft.rfftfreq(i1 - i0, dt)
+    p2 = 1.5 * mu * mu - 0.5
+    c_air = src["x_m"][-1] / src["tau_s"][-1]
+    out = np.zeros((2, mu.size, len(centers)))
+    here = np.zeros((2, len(centers)))
+    today = np.fft.rfft(win * radiated[i0:i1])
+    assert n > i1
+    for b, fc in enumerate(centers):
+        sel = np.flatnonzero((f >= fc * 2 ** (-1 / 6)) & (f < fc * 2 ** (1 / 6)))
+        if not sel.size:
+            continue
+        w = 2 * np.pi * f[sel]
+        total = np.zeros((mu.size, sel.size), complex)
+        heard = np.zeros(sel.size, complex)
+        for k, name in enumerate(dr.ROOM_SOURCES):
+            spec_ = np.fft.rfft(win * ch2[k][[0, 1, 6], i0:i1], axis=-1)[:, sel]
+            wk, xk, ck = spec_[0], spec_[1], spec_[2] / dr.ORDER2_R
+            pat = wk[None] + xk[None] * mu[:, None] + ck[None] * p2[:, None]
+            tau = rooms[name]["centre_m"] / c_air
+            total += pat * np.exp(1j * w[None, :] * tau * mu[:, None])
+            out[1, :, b] += (np.abs(pat) ** 2).sum(axis=-1)
+            x = rooms[name]["centre_m"]
+            r = math.hypot(1.0, x)
+            m = -x / r
+            heard += (
+                (wk + xk * m + ck * (1.5 * m * m - 0.5)) * np.exp(-1j * w * (r - 1) / c_air) / r
+            )
+        out[0, :, b] = (np.abs(total) ** 2).sum(axis=-1)
+        here[0, b] = (np.abs(heard) ** 2).sum()
+        here[1, b] = (np.abs(today[sel]) ** 2).sum()
+    return out, here
+
+
 def band_power(sig: np.ndarray, dt: float, centers: np.ndarray) -> np.ndarray:
     """(..., time) -> (..., bands): the windowed spectrum's power per third octave."""
     n = sig.shape[-1]
@@ -228,9 +280,13 @@ def band_power(sig: np.ndarray, dt: float, centers: np.ndarray) -> np.ndarray:
     return np.stack(out, axis=-1)
 
 
+ABEAM_MU = 0.1  # "abeam": the directions within ~6 deg of square to the bell's axis
+
+
 def stats(pw: np.ndarray, axis_room: np.ndarray, dirs: np.ndarray) -> dict:
     i = int(np.argmax(pw))
     mean = float(pw.mean())
+    ring = np.abs(dirs @ axis_room) < ABEAM_MU
     order = np.argsort(pw)
     quiet = order[: max(1, pw.size // 10)]
     q = pw[quiet].mean()
@@ -242,6 +298,7 @@ def stats(pw: np.ndarray, axis_room: np.ndarray, dirs: np.ndarray) -> dict:
         "loudest_dir": [float(v) for v in dirs[i]],
         "max_over_mean_db": float(10 * np.log10(pw.max() / mean)),
         "quiet_tenth_under_mean_db": float(10 * np.log10(mean / q)),
+        "abeam_over_mean_db": float(10 * np.log10(pw[ring].mean() / mean)),
     }
 
 
@@ -262,7 +319,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--notes", type=int, default=0, help="every n-th note only (0: all)")
-    ap.add_argument("--out", type=Path, default=OUT / "so2.json")
+    ap.add_argument("--out", type=Path, default=OUT / "so2b.json")
     ap.add_argument("--report", action="store_true", help="print the tables of --out and stop")
     a = ap.parse_args()
     if a.report:
@@ -271,8 +328,11 @@ def main() -> None:
         summary(result)
         return
 
+    from tutti.woodwind import directions as dr
+
     spec_d = json.loads(spec.frozen_text("clarinet"))
     src = spec_d["radiation"]
+    rooms = spec_d["rooms"]
     dt = src["dt"]
     mu, wl = np.polynomial.legendre.leggauss(RINGS)
     kind = dk.WIND_KINDS["clarinet"]
@@ -301,6 +361,7 @@ def main() -> None:
         acc = np.zeros((len(VARIANTS), RINGS, len(centers)))
         line_f = np.zeros((RINGS, len(centers)))
         groups = np.zeros((2, len(centers)))
+        abeam_acc = np.zeros((2, len(centers)))
         checks, levels = [], []
         for m in notes:
             holes, bell = take(int(m), vel, spec_d)
@@ -309,7 +370,17 @@ def main() -> None:
             acc[:5] += pw
             fp, gr = freq_patterns(holes, bell, src, mu, wl, centers, bp)
             line_f += fp[0]
-            acc[5:] += fp[1:]
+            acc[5:8] += fp[1:]
+            bp2, ab = built_patterns(
+                dr.room_channels(rooms, holes, bell),
+                rooms,
+                src,
+                mu,
+                centers,
+                dr.abeam(src, holes, bell),
+            )
+            acc[8:] += bp2
+            abeam_acc += ab
             groups += gr
             checks.append({"midi": int(m), **ck})
             levels.append(float(10 * np.log10(np.mean(sig[1] ** 2) + 1e-30)))
@@ -321,6 +392,7 @@ def main() -> None:
             row = {
                 "hz": float(fc),
                 "bell_share": float(groups[1, b] / groups[:, b].sum()),
+                "abeam_two_vs_today_db": float(10 * np.log10(abeam_acc[0, b] / abeam_acc[1, b])),
                 "line_f_vs_line_db": float(
                     np.max(np.abs(10 * np.log10(line_f[:, b] / acc[0, :, b])))
                 ),
@@ -366,23 +438,29 @@ def report(result: dict) -> None:
             print(
                 s + f"{r['ceiling_r']:.2f} | bell {r['bell_share']:.2f} | "
                 f"TUB quiet behind {t['quiet_tenth_behind_share']:.2f}"
+                + (
+                    f" | abeam two vs today {r['abeam_two_vs_today_db']:+.1f} dB"
+                    if "abeam_two_vs_today_db" in r
+                    else ""
+                )
             )
 
 
-SHOWN = ("line", "o1", "o2", "ls2", "bell", "bellA2", "bellB2")
+SHOWN = ("line", "o1", "o2", "ls2", "bell", "bellA2", "bellB2", "B2", "B2pw")
 
 
 def summary(result: dict) -> None:
     """The compact table (markdown): per band TU Berlin's spread and each pattern's spread and
     correlation; then the mean over the bands below and from 2.5 kHz."""
+    shown = [v for v in SHOWN if v in result["variants"]]
     for dyn, d in result["dyn"].items():
         print(f"\n{dyn}: max over mean / quiet tenth under mean (dB), r with TU Berlin")
-        print("| Hz | TU Berlin | " + " | ".join(SHOWN) + " | ceiling r | bell share | behind |")
-        print("|---" * (len(SHOWN) + 5) + "|")
+        print("| Hz | TU Berlin | " + " | ".join(shown) + " | ceiling r | bell share | behind |")
+        print("|---" * (len(shown) + 5) + "|")
         for r in d["bands"]:
             t = r["tub"]
             cells = [f"{t['max_over_mean_db']:.1f} / {t['quiet_tenth_under_mean_db']:.1f}"]
-            for v in SHOWN:
+            for v in shown:
                 x = r[v]
                 cells.append(
                     f"{x['max_over_mean_db']:.1f} / {x['quiet_tenth_under_mean_db']:.1f}, "
@@ -402,7 +480,7 @@ def summary(result: dict) -> None:
                     np.mean([r["tub"]["quiet_tenth_under_mean_db"] for r in rows]),
                 )
             ]
-            for v in SHOWN:
+            for v in shown:
                 parts.append(
                     "{} {:.1f} / {:.1f} r {:+.2f}".format(
                         v,
@@ -412,6 +490,27 @@ def summary(result: dict) -> None:
                     )
                 )
             parts.append("ceiling r {:.2f}".format(np.mean([r["ceiling_r"] for r in rows])))
+            if all("abeam_two_vs_today_db" in r for r in rows):
+                ab = [r["abeam_two_vs_today_db"] for r in rows]
+                parts.append(
+                    f"abeam two vs today {np.mean(ab):+.1f} dB ({min(ab):+.1f}..{max(ab):+.1f})"
+                )
+            if all("abeam_over_mean_db" in r["tub"] for r in rows):
+                parts.append(
+                    "abeam over the mean: "
+                    + ", ".join(
+                        "{} {:+.1f}".format(
+                            v,
+                            np.mean(
+                                [
+                                    (r["tub"] if v == "TUB" else r[v])["abeam_over_mean_db"]
+                                    for r in rows
+                                ]
+                            ),
+                        )
+                        for v in ("TUB", *shown)
+                    )
+                )
             print(f"mean {name}: " + "; ".join(parts))
 
 

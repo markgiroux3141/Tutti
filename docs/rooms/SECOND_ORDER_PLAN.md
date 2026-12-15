@@ -272,6 +272,81 @@ the options are the user's call.**
   2.5-8 kHz 7.0 / 11.5 dB, r 0.43-0.55 against TU Berlin's 12 / 18, ceiling 0.48-0.67), and the
   oboe by the same method on its Python deep-reed take with its own bell's BEM (~50 min).
 
+**SO2b's outcome (done 2026-12-15): built as estimated; both winds checked; what is left is the
+player's body (option C, not chosen).**
+
+- **Built.** Python reference `tutti/woodwind/directions.py`: `bell_body` / `bell_grid` /
+  `bell_bem` (the trumpet's `tutti.brass.bell` on the bore's last 0.30 m, cut where the flare
+  passes r 9 mm, a 4 mm wall: the cut and the wall provisional, model knowledge; 96 frequencies
+  every 250 Hz to 24 kHz x 48 Gauss-Legendre rings, 165 s once on 3 workers, cached in
+  cache/brass/bell/), `bell_projection` (the pattern normalized as the estimate: the mean power
+  the monopole's, the order-0 phase nought; projected on orders 0-2 about the mouth by the rings'
+  quadrature), `bell_filters` (each order an FIR on the bell's monopole signal rho / (4 pi) q_b',
+  its response d_l(f) e^{-j omega 1 m / c}, rolled off over 21-24 kHz as `radiation.fir`; 383
+  taps, the cut leaves 1e-7 of the energy), `bell_channels`, `holes_source` (the holes alone,
+  `index`, about their mean place), `order0`, `room_channels` (2, 9, n). The spec
+  (`tutti.woodwind.spec`): `rooms` frozen in config/woodwind/clarinet/instrument.json, `places`,
+  `simulate(directions=True)` gives (2, 9, n). Rust (`crates/tutti-woodwind`): `Radiation.index`,
+  `order0`, `BellFilters`, `bell_channels`, `spec::Rooms`; `play` / `winds_run` return 18 n
+  (the holes' nine, the bell's nine). The room: `ensemble.takes` reads 4, 9 or 18 channels;
+  `ensemble.sources` makes a wind's 18 into `<part>:holes` and `<part>:bell`, the seat the bore's
+  middle, each at its centre along the bore as the player holds it (`WindKind.places`, the
+  frozen spec's), turned together. The strings unchanged.
+- **W of each source is its order-0 projection** (the convention's rule; for a displaced source
+  (q(t + T) - q(t - T)) / 2T, exact for the linear flow, a window under two samples a source at
+  the centre), not the sound abeam. Today's W is the sum heard 1 m abeam, a near field (a hole
+  0.25 m along is 90 us late there, half a period at ~5 kHz); a room source is a far-field
+  pattern about its centre and the room puts the distances in, so the near field's comb would
+  have been sent every way. **What moves:** the two sources heard where today's sound is (1 m
+  abeam of the bore's middle, free field) are within 0.2-0.4 dB of it under 2 kHz and 9.0 / 9.1
+  dB (clarinet pp / ff; oboe 7.8 / 7.5) under it at 2.5-8 kHz (single bands -17 to -2): the bell,
+  89-92 % of the power there, now sends less sideways. TU Berlin agrees: their abeam stands 4.7 /
+  3.2 dB (oboe 3.2 / 2.6) under their mean at 2.5-8 kHz, ours 5.7 / 5.6 (oboe 4.0 / 3.9), today's
+  monopole line 0.3. The listening take (`radiated`) is today's, unchanged.
+- **Order 2 can't hold the bell above ~8 kHz.** The share of the BEM pattern's power it keeps:
+  0.985 at 4 kHz, 0.93 at 6, 0.73 at 8, 0.55 at 10, 0.33 at 12, 0.15 at 16, 0.09 at 20; the
+  pattern within ~2-3 dB of the BEM's to 6 kHz, then on the axis 5-17 dB short and abeam 3-9 dB
+  over (the BEM on the axis +13.5 to +18 dB at 8-16 kHz; order 2 stands at most 9.5 dB over its
+  mean). Kept as the plain projection (the least-squares pattern); rescaling to the full power
+  would make the sideways sound 8-17 dB too loud there. So the room hears the bell's sound
+  above 8 kHz 1.4 dB (8 kHz) to 10 dB (20 kHz) under the monopole's power.
+- **Checked** (tests/woodwind/test_winds_rust.py 8 tests ~16 s; tests/rooms/ 80 passed;
+  `cargo test -p tutti-woodwind` 7): the two sources Rust = Python to the bit; the bell's taps
+  answer d_l(f) e^{-j omega align} on the BEM's grid (< 2e-3), sum to (1, 0, 0) (the monopole at
+  low frequencies); under 400 Hz the two patterns abeam in the far field are the line model's
+  (< 3 %); order 0 is j0(omega T) q' (Rust); one bell tap is the monopole delayed; a wind's 18
+  channels seat as two sources at the frozen places, turned together; a channels file of 18 is
+  read. The test that asked W's sum to be today's sound under 400 Hz failed at 7.7 % and was
+  wrong: a hole 0.25 m out has omega T = 1.8 at 400 Hz (its mean is j0 = 0.53 of its abeam).
+- **Cost**: a 5.1 s take 1.65 s plain, 3.3-3.5 s with both sources (a loaded machine; x 2.1,
+  SO2's one source x 1.9). Only for a room's render.
+- **The check against TU Berlin** (means over the bands; loudest over the mean / quietest tenth
+  under it, dB; r; clarinet: `scripts/woodwind/clarinet_directivity.py` -> reports/woodwind/
+  clarinet/directivity/so2b.json; oboe: `scripts/woodwind/oboe_directivity.py` -> reports/
+  woodwind/oboe/directivity/so2b.json, the adopted deep-reed oboe, all 54 notes whole):
+
+  | | TU Berlin | today's line | B2 as built | estimate (bellB2) | ceiling r |
+  |---|---|---|---|---|---|
+  | clarinet pp 2.5-8 kHz | 12.0 / 18.7 | 2.7 / 1.3, r 0.29 | 7.0 / 11.7, r 0.54 | 7.0 / 11.6, r 0.55 | 0.67 |
+  | clarinet ff 2.5-8 kHz | 11.9 / 17.5 | 3.2 / 1.5, r 0.16 | 7.2 / 11.6, r 0.42 | 7.0 / 11.5, r 0.43 | 0.48 |
+  | oboe pp 2.5-8 kHz | 10.8 / 17.5 | 3.4 / 1.9, r 0.17 | 6.1 / 8.5, r 0.44 | - | 0.52 |
+  | oboe ff 2.5-8 kHz | 9.5 / 16.1 | 3.4 / 2.0, r 0.21 | 6.1 / 8.2, r 0.38 | - | 0.48 |
+
+  Under 2 kHz nothing moves (clarinet r 0.19-0.24, oboe 0.18-0.20; ceilings 0.35-0.59). The
+  loudest direction is 23-24 deg off the bell (TU Berlin 9-39). The coherent sum (B2) and the
+  powers added (B2pw) agree within 0.4 dB and 0.04 in r. The oboe's bell by this BEM against
+  O-031's (`bor.py` by reciprocity): abeam -4.7 (O-031 -2) dB at 4-8 kHz, -10.9 (-11) at 8-16.
+- **What is left is not the model's sources**: above 2.5 kHz 73-77 % of TU Berlin's quietest
+  tenth is behind the player on both instruments (below 2 kHz 53-93 %), which nothing on the
+  bore's axis makes; the correlation is within 0.06-0.14 of the symmetric ceiling. The option is
+  C (the player's body, SO2's list), the user's call, for the winds and the strings together.
+- **Not built here**: `tutti render --channels` for a wind (the session has no winds until WR4;
+  its file is then 18 channels, the holes' nine then the bell's, `ensemble.takes` reads it), the
+  winds' gains to Weinzierl (WR5: `levels.sound_power_db` takes 1, 4 or 9 channels; two
+  coherent sources' power is not the sum of theirs), the oboe frozen (WR7: its two sources come
+  from `directions.holes_source` / `bell_source` on its bore with `bassoon_reed`'s constants, as
+  `oboe_directivity.rooms_of` builds them).
+
 ### SO3. The strings at second order
 
 - The leans per body mode (`modal::BodySpec::leans`, `body::Channels`; Python

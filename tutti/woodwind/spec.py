@@ -7,7 +7,11 @@ instrument is built once, here, from the module as it plays today, and written t
 
 - ``model``: the time loop's model (``reeds.rs``'s ``SingleReed``), as ``reed_rust.
   simulate_single`` builds it for the take (``reed_rust.single_model``);
-- ``radiation``: the radiating points (``tutti.woodwind.directions.sources``);
+- ``radiation``: the radiating points (``tutti.woodwind.directions.sources``), for the sound abeam;
+- ``rooms``: the wind as two room sources (docs/rooms/SECOND_ORDER_PLAN.md SO2b): the holes about
+  their mean place (``directions.holes_source``) and the bell at its mouth through its own BEM
+  pattern as filters (``directions.bell_source``; the BEM cached in cache/brass/bell/, minutes
+  once);
 - ``geometry``: what the model was built from, for reading (the tuned deficit, the bore's length,
   the holes' places).
 
@@ -48,6 +52,10 @@ def build(name: str) -> dict:
     with cl.air_reed():
         model = reed_rust.single_model(bore)
         src = directions.sources(bore, air)
+        rooms = {
+            "holes": directions.holes_source(bore, air),
+            "bell": directions.bell_source(bore, air),
+        }
         fs = float(air.FS_SIM)
     return {
         "name": "clarinet",
@@ -55,6 +63,7 @@ def build(name: str) -> dict:
         "fs": fs,
         "model": model,
         "radiation": src,
+        "rooms": rooms,
         "geometry": {
             "mp_short_m": geo.mp_short_m,
             "length_m": bore.length_m,
@@ -66,6 +75,10 @@ def build(name: str) -> dict:
             "clarinet.air_reed() (the bore: Moers & Kergomard 2011 with the designed vents, "
             "clarinet.py; the reed: clarinet.REED, EMBOUCHURE, REED_ROLL)",
             "radiation": "tutti.woodwind.directions.sources(bore, air)",
+            "rooms": "tutti.woodwind.directions.holes_source(bore, air) and bell_source(bore, "
+            "air): the bell's pattern by tutti.brass.bell's BEM on the bore's last 0.30 m, cut "
+            "at r 9 mm, a 4 mm wall (the wall and the cut provisional: model knowledge), "
+            "projected on orders 0-2 about the mouth",
             "geometry": "tutti.woodwind.clarinet.tune (the mouthpiece's deficit, fitted)",
         },
     }
@@ -95,7 +108,9 @@ def stale(name: str) -> bool:
 def simulate(name: str, ctl, directions: bool = False) -> dict[str, np.ndarray]:
     """The frozen instrument's take on ``ctl`` (``air.Controls``) in Rust: "radiated" (Pa 1 m
     abeam, ``clarinet.simulate``'s), "mouthpiece", "reed", and with ``directions`` "channels"
-    (9, n: W, X, Y, Z, V, T, R, S, U, ``tutti.woodwind.directions.channels``)."""
+    (2, 9, n): the room sources ``directions.ROOM_SOURCES`` (the holes', the bell's), each W, X,
+    Y, Z, V, T, R, S, U about its own centre (``directions.room_channels``; the centres
+    ``places``)."""
     import tutti_engines
 
     n = ctl.mouth_pa.size
@@ -109,8 +124,17 @@ def simulate(name: str, ctl, directions: bool = False) -> dict[str, np.ndarray]:
     )
     out = {"radiated": rad, "mouthpiece": mp, "reed": reed}
     if directions:
-        out["channels"] = ch.reshape(9, n)
+        out["channels"] = ch.reshape(2, 9, n)
     return out
+
+
+def places(name: str) -> dict[str, float]:
+    """Each room source's centre along the bore from its middle, m (x toward the bell), in
+    ``directions.ROOM_SOURCES``' order."""
+    from tutti.woodwind.directions import ROOM_SOURCES
+
+    rooms = json.loads(frozen_text(name))["rooms"]
+    return {k: float(rooms[k]["centre_m"]) for k in ROOM_SOURCES}
 
 
 def main() -> None:

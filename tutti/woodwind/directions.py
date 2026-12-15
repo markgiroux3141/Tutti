@@ -31,6 +31,16 @@ The instrument's frame here: x along the bore, from the mouthpiece toward the be
 The dipole and the order-2 part are aligned with W's mean delay (1 m / c) and carry no 1 / r
 (W's weight for a listener at 1 m is a near field's; they are the far field's).
 
+**In a room a wind is two sources** (SO2b, the user's option B, 2026-12-15; ``room_channels``):
+one expansion about the bore's middle can't beam (every source a monopole) and turns the bell's
+0.33 m from the middle into lobes that aren't there (SECOND_ORDER_PLAN.md "SO2's outcome"). So
+the holes are one source about their mean place (``holes_source``: W the order-0 projection
+``order0``, X ``axial``, the order-2 part ``order2``) and the bell another at its mouth through
+its own pattern from the trumpet's BEM (``bell_source``: orders 0-2 about the mouth as FIRs on
+its monopole's signal, normalized to the monopole's power). The room puts in the two places.
+``abeam`` stays the listening take's sound (``clarinet.simulate``'s "radiated"); ``channels``
+(one source about the middle) stays as SO2's reference and the check's comparison.
+
 New physics (not a port): its check is TU Berlin's measured clarinet and oboe (WR2 / SO2,
 ``scripts/woodwind/clarinet_directivity.py``). The Rust port (``crates/tutti-woodwind/src/
 radiate.rs``) follows ``abeam``, ``axial`` and ``order2`` operation for operation
@@ -67,8 +77,13 @@ def sources(bore, A) -> dict:
     return out
 
 
-def _flows(holes: np.ndarray, bell: np.ndarray) -> list[np.ndarray]:
-    return [holes[:, k] for k in range(holes.shape[1])] + [np.asarray(bell, float)]
+def _flows(holes: np.ndarray, bell: np.ndarray, src: dict | None = None) -> list[np.ndarray]:
+    """The points' flows: every hole then the bell, or the points ``src["index"]`` names (0 to
+    nh - 1 the holes, nh the bell), in that order."""
+    every = [holes[:, k] for k in range(holes.shape[1])] + [np.asarray(bell, float)]
+    if src is None or src.get("index") is None:
+        return every
+    return [every[i] for i in src["index"]]
 
 
 def abeam(src: dict, holes: np.ndarray, bell: np.ndarray) -> np.ndarray:
@@ -77,7 +92,7 @@ def abeam(src: dict, holes: np.ndarray, bell: np.ndarray) -> np.ndarray:
     dt = src["dt"]
     t_s = np.arange(n) * dt
     radiated = np.zeros(n)
-    for fk, d, g in zip(_flows(holes, bell), src["delay_s"], src["gain"], strict=True):
+    for fk, d, g in zip(_flows(holes, bell, src), src["delay_s"], src["gain"], strict=True):
         dk = np.gradient(fk, dt)
         radiated += np.interp(t_s - d, t_s, dk, left=0.0) * g
     return radiated * src["scale"]
@@ -109,12 +124,60 @@ def axial(src: dict, holes: np.ndarray, bell: np.ndarray) -> np.ndarray:
     dt = src["dt"]
     t0 = np.arange(n) * dt - src["align_s"]
     out = np.zeros(n)
-    for fk, tau in zip(_flows(holes, bell), src["tau_s"], strict=True):
+    for fk, tau in zip(_flows(holes, bell, src), src["tau_s"], strict=True):
         if tau == 0.0:
             continue
         hi_v, hi_c = _at(fk, t0 + tau, dt)
         lo_v, lo_c = _at(fk, t0 - tau, dt)
         out += (1.5 / (tau * tau)) * (tau * (hi_v + lo_v) - (hi_c - lo_c))
+    return out * src["scale"]
+
+
+def _value(q: np.ndarray, x: np.ndarray, dt: float) -> np.ndarray:
+    """``_at``'s flow without its integral: linear between samples, nought before the first,
+    held after the last."""
+    n = q.size
+    u = x / dt
+    j = np.floor(u)
+    a = u - j
+    ji = j.astype(np.int64)
+    inside = (ji >= 0) & (ji < n - 1)
+    jc = np.clip(ji, 0, n - 2)
+    q0, q1 = q[jc], q[jc + 1]
+    return np.where(inside, q0 + a * (q1 - q0), np.where(ji < 0, 0.0, q[-1]))
+
+
+ORDER0_MIN_TAU_DT = 1.0  # a window under two samples wide is a source at the middle (``order0``)
+
+
+def order0(src: dict, holes: np.ndarray, bell: np.ndarray) -> np.ndarray:
+    """The sources' mean over the sphere, Pa at 1 m: the convention's order-0 projection
+    (docs/rooms/SECOND_ORDER_PLAN.md: the mean of the pattern), per source
+    (1 / 2) int_{-1}^{1} q_k'(t + tau_k mu) dmu = (q_k(t + T) - q_k(t - T)) / (2 T), T = |tau_k|
+    (j0(omega T) q_k' for a sinusoid): the flow at the window's ends, exact for the flow linear
+    between samples, no derivative and no running sum. A window under two samples wide
+    (T < ``ORDER0_MIN_TAU_DT`` dt) is a source at the middle, its gradient delayed as ``abeam``
+    delays it: there the linear flow's slope sits up to half a sample off the window (a phase
+    error of omega dt / 2, 0.016 rad at 500 Hz). Aligned with W (t = time - 1 m / c), no 1 / r.
+
+    This, not ``abeam``, is a room source's W (SO2b): ``abeam`` is the sum heard 1 m abeam, a
+    near field (a hole 0.25 m along the bore is 90 us late there, half a period at ~5 kHz), and a
+    room source is a far-field pattern about its centre, the room putting in the distances."""
+    n = bell.size
+    dt = src["dt"]
+    t0 = np.arange(n) * dt - src["align_s"]
+    out = np.zeros(n)
+    if n < 2:
+        return out
+    t_s = np.arange(n) * dt
+    for fk, tau in zip(_flows(holes, bell, src), src["tau_s"], strict=True):
+        big_t = abs(tau)
+        if big_t < ORDER0_MIN_TAU_DT * dt:
+            out += np.interp(t_s - src["align_s"], t_s, np.gradient(fk, dt), left=0.0)
+            continue
+        hi = _value(fk, t0 + big_t, dt)
+        lo = _value(fk, t0 - big_t, dt)
+        out += (hi - lo) / (2.0 * big_t)
     return out * src["scale"]
 
 
@@ -204,7 +267,7 @@ def order2(src: dict, holes: np.ndarray, bell: np.ndarray) -> np.ndarray:
     out = np.zeros(n)
     if n < 2:
         return out
-    for fk, tau in zip(_flows(holes, bell), src["tau_s"], strict=True):
+    for fk, tau in zip(_flows(holes, bell, src), src["tau_s"], strict=True):
         if abs(tau) < ORDER2_MIN_TAU_DT * dt:
             continue
         k0, h = order2_taps(tau, dt, src["align_s"])
@@ -221,6 +284,202 @@ def order2(src: dict, holes: np.ndarray, bell: np.ndarray) -> np.ndarray:
 
 ORDER2_R = -0.5  # R's share of c (P2(x) = -R / 2 + (sqrt(3) / 2) U)
 ORDER2_U = math.sqrt(3.0) / 2.0  # U's share of c
+
+
+# --- two room sources: the bell with its own pattern, the holes (SO2b) ----------------------
+#
+# docs/rooms/SECOND_ORDER_PLAN.md "SO2b" (option B, the user's call 2026-12-15): a monopole bell
+# can't beam, and the bell's and the holes' places cut to one expansion about the bore's middle
+# make lobes that aren't there. So a wind is two room sources, each at order 2 about its own
+# middle: the bell at its mouth through its own BEM pattern, the holes about their mean place by
+# the kernels above. The room puts their delays in by its geometry.
+
+BELL_WALL_M = 4e-3  # provisional: model knowledge, a wooden clarinet bell's wall
+BELL_CUT_R_M = 9e-3  # provisional: where the BEM takes over, a plane wave there (the clarinet's
+# bore 7.5 mm, its flare from ~0.53 m: clarinet_directivity.py's estimate cut the same)
+BELL_SPAN_M = 0.30  # the bore given the BEM, back from the mouth (the cut and the tail in it)
+BELL_DF_HZ = 250.0  # the BEM's grid (the pattern's impulse response is ~0.3 ms: no aliasing)
+BELL_TOP_HZ = (21_000.0, 24_000.0)  # the BEM's band (the trumpet's, radiation.TOP_HZ); the
+# pattern rolls off to nothing over this span (the take is heard at 48 kHz)
+BELL_RINGS = 48  # Gauss-Legendre rings in mu = cos(theta): the projections exact for the BEM's
+BELL_ENERGY = 1e-7  # the filters keep their taps until the rest's energy is under this share
+
+
+def bell_body(bore, cut_r_m: float = BELL_CUT_R_M, wall_m: float = BELL_WALL_M):
+    """The bell as ``tutti.brass.bell`` solves it: the bore's last ``BELL_SPAN_M`` as a body of
+    revolution, the mouth at z = 0, cut where the flare's radius is ``cut_r_m``."""
+    from tutti.brass import bell as bl
+
+    x = np.linspace(bore.length_m - BELL_SPAN_M, bore.length_m, 121)
+    r = bore.radius(x)
+    z = x - bore.length_m
+    flare = r > float(r[0]) + 1e-4  # past the straight bore
+    zc = float(np.interp(cut_r_m, r[flare], z[flare]))
+    return bl.Body(tuple(z.tolist()), tuple(r.tolist()), zc, wall_m=wall_m)
+
+
+def bell_grid() -> tuple[np.ndarray, np.ndarray]:
+    """The BEM's frequencies (Hz) and rings (mu ascending, Gauss-Legendre)."""
+    f = np.arange(1, int(BELL_TOP_HZ[1] / BELL_DF_HZ) + 1) * BELL_DF_HZ
+    mu, _w = np.polynomial.legendre.leggauss(BELL_RINGS)
+    return f, mu
+
+
+def bell_bem(body, workers: int = 2) -> dict:
+    """The bell's far field per unit flow through its cut on ``bell_grid`` (cached by
+    ``tutti.brass.bell``: minutes once)."""
+    from tutti.brass import bell as bl
+
+    f, mu = bell_grid()
+    theta = tuple(float(v) for v in np.degrees(np.arccos(mu)))
+    return bl.responses(body, f, theta_deg=theta, workers=workers)
+
+
+def bell_projection(r: dict) -> tuple[np.ndarray, np.ndarray]:
+    """The bell's pattern on orders 0-2 about its mouth, per frequency: (f, d (3, nf)) with the
+    pattern toward mu = cos(angle from the bell's axis) d0 + d1 mu + d2 P2(mu).
+
+    The pattern D(mu) = far / a0 x |a0| / rms (a0 the far field's mean over the sphere, rms its
+    power's root): the mean power one and the order-0 part's phase nought, so it only
+    redistributes the monopole's sound (``clarinet_directivity.bell_pattern``'s normalization,
+    the estimate the user chose on): the bell's flow keeps today's radiated power, sent more
+    forward where the bell beams. d_l = (2 l + 1) / 2 int P_l D dmu by the rings' quadrature."""
+    f = np.asarray(r["f_hz"], float)
+    mu = np.cos(np.radians(np.asarray(r["theta_deg"], float)))
+    order = np.argsort(mu)
+    mu, far = mu[order], np.asarray(r["far"])[:, order]
+    gl_mu, w = np.polynomial.legendre.leggauss(mu.size)
+    if not np.allclose(mu, gl_mu, atol=1e-12):
+        raise ValueError("the BEM's angles are not the Gauss-Legendre rings (bell_grid)")
+    a0 = 0.5 * far @ w
+    pw = 0.5 * (np.abs(far) ** 2) @ w
+    d = far / a0[:, None] * (np.abs(a0) / np.sqrt(pw))[:, None]
+    p = np.stack([np.ones_like(mu), mu, 1.5 * mu * mu - 0.5])
+    proj = np.stack([(2 * l + 1) / 2 * (d * (w * p[l])[None, :]).sum(axis=1) for l in range(3)])  # noqa: E741
+    return f, proj
+
+
+def bell_filters(proj_f: np.ndarray, proj: np.ndarray, dt: float, align_s: float) -> dict:
+    """The bell's three channels as FIRs on its monopole's signal s = rho / (4 pi) q_b'
+    (``abeam``'s, numpy's gradient): y_l[i] = sum_j h_l[j] s[i - k - j], j = -m .. m (s nought
+    before the first sample). Their response is d_l(f) e^{-j omega align}: the pattern heard at
+    1 m (W's alignment), the whole samples ``k`` in the index and the fraction in the taps.
+
+    d_l on the BEM's grid, d(0) = (1, 0, 0) (a monopole at low frequencies), rolled off over
+    ``BELL_TOP_HZ`` (the trumpet's ``radiation.fir``), to the FFT of 1 / ``BELL_DF_HZ`` s; the
+    impulse responses centred and cut where the rest holds under ``BELL_ENERGY`` of the
+    energy (all three cut alike)."""
+    n_fft = int(round(1.0 / (BELL_DF_HZ * dt)))
+    f_fft = np.fft.rfftfreq(n_fft, dt)
+    if not np.allclose(f_fft[1 : proj_f.size + 1], proj_f):
+        raise ValueError("the BEM's grid is not the FFT's (BELL_DF_HZ, dt)")
+    k = int(round(align_s / dt))
+    frac = align_s - k * dt
+    taper = np.where(
+        proj_f <= BELL_TOP_HZ[0],
+        1.0,
+        0.5 * (1 + np.cos(np.pi * (proj_f - BELL_TOP_HZ[0]) / (BELL_TOP_HZ[1] - BELL_TOP_HZ[0]))),
+    )
+    hs = []
+    for l in range(3):  # noqa: E741
+        full = np.zeros(f_fft.size, complex)
+        full[0] = 1.0 if l == 0 else 0.0
+        full[1 : proj_f.size + 1] = proj[l] * taper
+        full *= np.exp(-2j * np.pi * f_fft * frac)
+        hs.append(np.roll(np.fft.irfft(full, n_fft), n_fft // 2))  # tap j at index j + n_fft/2
+    hs = np.stack(hs)
+    e = (hs**2).sum(axis=0)
+    c = n_fft // 2
+    m = 0
+    while m < c - 1 and e[c - m - 1 : c + m + 2].sum() < (1 - BELL_ENERGY) * e.sum():
+        m += 1
+    if m >= k:
+        raise ValueError("the bell's filters reach past W's alignment")
+    taps = hs[:, c - m : c + m + 1]
+    return {
+        "k": k,
+        "m": m,
+        "w": taps[0].tolist(),
+        "x": taps[1].tolist(),
+        "c": taps[2].tolist(),
+        "kept_energy": float(e[c - m : c + m + 1].sum() / e.sum()),
+    }
+
+
+def bell_channels(bf: dict, scale: float, dt: float, bell: np.ndarray) -> np.ndarray:
+    """The bell's nine channels about its mouth (9, n), x along the bore toward the bell: W, X
+    and the order-2 part c by ``bell_filters``' taps on rho / (4 pi) q_b'; R = -c / 2,
+    U = (sqrt(3) / 2) c, the rest nought (the pattern symmetric about the bore)."""
+    n = bell.size
+    s = np.gradient(np.asarray(bell, float), dt) * scale
+    k, m = bf["k"], bf["m"]
+    sp = np.concatenate([np.zeros(k + m), s])  # s[i - k - j] at sp[i + m - j]
+    out = []
+    for name in ("w", "x", "c"):
+        acc = np.zeros(n)
+        for jj, hj in enumerate(bf[name]):  # j = jj - m
+            acc += hj * sp[2 * m - jj : 2 * m - jj + n]
+        out.append(acc)
+    w, x, c = out
+    z = np.zeros(n)
+    return np.stack([w, x, z, z, z, z, ORDER2_R * c, z, ORDER2_U * c])
+
+
+def holes_source(bore, A) -> dict:
+    """The holes as one room source about their mean place (``sources``' numbers re-centred,
+    the bell left out by ``index``): ``centre_m`` from the bore's middle; ``delay_s`` and
+    ``gain`` are 1 m abeam of that centre (``abeam`` about it, for reading: the room source's W
+    is ``order0``)."""
+    if A.LISTENER_M <= 0:
+        raise ValueError("the sources need a listener abeam (LISTENER_M > 0)")
+    mid = bore.length_m / 2
+    xs = [float(x) - mid for x in bore.hole_x_m]
+    centre = float(np.mean(xs))
+    out = {"x_m": [], "delay_s": [], "gain": [], "tau_s": []}
+    for xk in xs:
+        r = math.hypot(A.LISTENER_M, xk - centre)
+        out["x_m"].append(xk - centre)
+        out["delay_s"].append(r / A.C)
+        out["gain"].append(A.LISTENER_M / r)
+        out["tau_s"].append((xk - centre) / A.C)
+    out["scale"] = A.RHO / (4 * math.pi)
+    out["dt"] = 1.0 / A.FS_SIM
+    out["align_s"] = A.LISTENER_M / A.C
+    out["index"] = list(range(len(xs)))
+    out["centre_m"] = centre
+    return out
+
+
+def bell_source(bore, A, body=None, workers: int = 2) -> dict:
+    """The bell as one room source at its mouth: ``centre_m`` from the bore's middle and its
+    filters (``bell_filters`` on ``bell_projection`` of ``bell_bem``)."""
+    r = bell_bem(body if body is not None else bell_body(bore), workers=workers)
+    f, proj = bell_projection(r)
+    dt = 1.0 / A.FS_SIM
+    return {
+        "centre_m": bore.length_m / 2,
+        "scale": A.RHO / (4 * math.pi),
+        "dt": dt,
+        **bell_filters(f, proj, dt, A.LISTENER_M / A.C),
+    }
+
+
+ROOM_SOURCES = ("holes", "bell")  # a wind's room sources, in the channels' order
+
+
+def room_channels(rooms: dict, holes: np.ndarray, bell: np.ndarray) -> np.ndarray:
+    """A wind's two room sources (2, 9, n), the holes' then the bell's, each its nine channels
+    about its own centre (``rooms["holes"]["centre_m"]``, ``rooms["bell"]["centre_m"]`` along the
+    bore from its middle), Pa at 1 m, aligned as W: the holes by ``order0``, ``axial`` and
+    ``order2``, the bell by ``bell_channels``."""
+    h = rooms["holes"]
+    w = order0(h, holes, bell)
+    x = axial(h, holes, bell)
+    c = order2(h, holes, bell)
+    z = np.zeros_like(w)
+    hs = np.stack([w, x, z, z, z, z, ORDER2_R * c, z, ORDER2_U * c])
+    b = rooms["bell"]
+    return np.stack([hs, bell_channels(b, b["scale"], b["dt"], bell)])
 
 
 def channels(src: dict, holes: np.ndarray, bell: np.ndarray, order: int = 2) -> np.ndarray:

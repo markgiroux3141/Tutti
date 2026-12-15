@@ -225,6 +225,14 @@ class WindKind:
     def room_to_instrument(self, u_room: np.ndarray) -> np.ndarray:
         return np.asarray(u_room, dtype=float) @ self.hold()
 
+    def places(self) -> dict[str, float]:
+        """The wind's room sources (SO2b: the holes', the bell's, in the channels' order) and
+        each one's centre along the bore from its middle, m, toward the bell (+x): the frozen
+        instrument's (``tutti.woodwind.spec.places``)."""
+        from tutti.woodwind import spec
+
+        return spec.places(self.name)
+
 
 _WIND_HOLD = (
     'TU Berlin 2017, 0_Documentation_Musical_Instruments.pdf: "Bell aiming at Mic#06, normal of '

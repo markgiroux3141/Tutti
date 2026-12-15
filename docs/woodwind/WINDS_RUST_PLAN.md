@@ -26,9 +26,9 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   (this plan's WR2; 2026-12-15: built, the check fails, options with numbers for the user). Moderate; harder only if the check fails and the bell's beaming must be
   modelled (then sourced options first, the user's call). Opus; a failed check is a candidate for
   a Fable handoff.
-- [ ] **SO2b** the clarinet as two sources, the bell with its BEM pattern (option B, the user's call
-  2026-12-15; SECOND_ORDER_PLAN.md "SO2b"), and the oboe's check by the same method. Any time
-  before WR5. Moderate. Opus.
+- [x] **SO2b** the clarinet as two sources, the bell with its BEM pattern (option B, the user's call
+  2026-12-15; SECOND_ORDER_PLAN.md "SO2b"), and the oboe's check by the same method (2026-12-15:
+  built as estimated, both checked; SECOND_ORDER_PLAN.md "SO2b's outcome").
 - [ ] **SO3** the strings at second order: the per-mode leans extended and refitted, Rust,
   re-frozen specs. The hardest piece (a statistical radiation fit carried into new ground, four
   instruments, bit-level agreement tests). Fable 5.2, or Opus in a session of its own.
@@ -69,7 +69,16 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   trumpet's BEM brings 2.5-8 kHz to within ~3 dB (r 0.42-0.58, ceiling 0.48-0.67); below 2 kHz
   it's the player's body. Options A-D in SECOND_ORDER_PLAN.md "SO2's outcome": **the user's
   call before WR5 puts the clarinet in a room.** The user chose **B** (2026-12-15): SO2b.
-- Next: SO3 (the strings), independent of the clarinet's option.
+- **SO2b: done (2026-12-15).** A wind in a room is two sources: the holes about their mean place
+  (W their order-0 projection, X, the order-2 part) and the bell at its mouth through its own BEM
+  pattern as three frozen FIRs (`config/woodwind/clarinet/instrument.json` `rooms`), Rust to the
+  bit; `winds_run` gives 18 channels, `ensemble.sources` seats them apart along the bore, turned
+  together. Against TU Berlin at 2.5-8 kHz: the clarinet 7.0-7.2 / 11.6-11.7 dB, r 0.42-0.54 (the
+  estimate's numbers), the oboe (its deep-reed take, all 54 notes whole) 6.1 / 8.2-8.5 dB, r
+  0.38-0.44 (today's line r 0.17-0.21); abeam the bell's beaming takes 7.5-9 dB off today's
+  sound there, as TU Berlin's abeam sits 2.6-4.7 dB under their mean (ours 3.9-5.7). What is
+  left is the player's body (option C, the user's call). The listening take is unchanged.
+- Next: SO3 (the strings), independent of the winds.
 
 ## What the two have today (the audit, 2026-12-15)
 

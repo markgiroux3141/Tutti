@@ -148,8 +148,9 @@ fn single_reed_run<'py>(
 
 /// A frozen wind's take (`tutti-woodwind`'s `spec::play`; `spec` the text of
 /// `config/woodwind/<instrument>/instrument.json`, `tutti/woodwind/spec.py`'s `simulate`). `area`
-/// is the holes' open areas, n x nh row-major. Returns (radiated: Pa 1 m abeam, channels: W X Y Z V T
-/// R S U one after the other or empty, mouthpiece, reed). Releases the GIL.
+/// is the holes' open areas, n x nh row-major. Returns (radiated: Pa 1 m abeam, channels: the two
+/// room sources, the holes' then the bell's, each W X Y Z V T R S U, one after the other (18 n) or
+/// empty, mouthpiece, reed). Releases the GIL.
 #[pyfunction]
 fn winds_run<'py>(
     py: Python<'py>,

@@ -5,7 +5,13 @@
 //! - [`abeam`]: the sound 1 m abeam of the bore's middle, `reed_rust._radiate`'s (numpy's
 //!   `gradient` and `interp` followed operation for operation, so the samples are the same);
 //! - [`axial`]: the sources' dipole along the axis, the channel X of the instrument's frame (x
-//!   along the bore toward the bell).
+//!   along the bore toward the bell); [`order0`]: their mean over the sphere (W of a room
+//!   source); [`order2`]: their order-2 part;
+//! - [`bell_channels`]: the bell as a room source at its mouth through its own pattern's
+//!   filters ([`BellFilters`], from the BEM; docs/rooms/SECOND_ORDER_PLAN.md SO2b).
+//!
+//! A [`Radiation`] may name the flows its points are (`index`): the holes' room source is the
+//! holes alone, about their mean place.
 //!
 //! The per-source numbers (the delays and weights to the listener, the leads along the axis) are
 //! frozen by Python (`directions.sources`), so nothing here reproduces Python's `math.hypot`.
@@ -29,12 +35,20 @@ pub struct Radiation {
     pub dt: f64,
     /// the dipole's alignment with the sound abeam, s (1 m / c)
     pub align_s: f64,
+    /// the flows these points are (0 to nh - 1 the holes, nh the bell), in order; absent: every
+    /// hole then the bell (`directions._flows`)
+    #[serde(default)]
+    pub index: Option<Vec<usize>>,
 }
 
 impl Radiation {
-    /// `nh`: the model's holes (the points are those and the bell).
+    /// `nh`: the model's holes (the points are those and the bell, or those `index` names).
     pub fn check(&self, nh: usize) -> Result<(), String> {
-        let np = nh + 1;
+        let np = match &self.index {
+            Some(ix) if ix.iter().all(|&k| k <= nh) => ix.len(),
+            Some(_) => return Err("winds: a radiating point names no hole or bell".into()),
+            None => nh + 1,
+        };
         let ok = [
             self.x_m.len(),
             self.delay_s.len(),
@@ -47,6 +61,23 @@ impl Radiation {
         } else {
             Err("winds: the radiating points don't match the model's holes".into())
         }
+    }
+
+    /// The flows the points are, in order (`directions._flows`).
+    fn points(&self) -> Vec<usize> {
+        match &self.index {
+            Some(ix) => ix.clone(),
+            None => (0..self.tau_s.len()).collect(),
+        }
+    }
+}
+
+/// The holes in a take's row-major `holes` (n x nh) beside its bell (n).
+fn holes_of(holes: &[f64], bell: &[f64], r: &Radiation) -> usize {
+    match (&r.index, bell.len()) {
+        (None, _) => r.tau_s.len() - 1,
+        (Some(_), 0) => 0,
+        (Some(_), n) => holes.len() / n,
     }
 }
 
@@ -80,54 +111,63 @@ fn flow(holes: &[f64], bell: &[f64], nh: usize, k: usize) -> Vec<f64> {
 /// rho / (4 pi). `holes`: n x nh row-major.
 pub fn abeam(r: &Radiation, holes: &[f64], bell: &[f64]) -> Vec<f64> {
     let n = bell.len();
-    let nh = r.delay_s.len() - 1;
+    let nh = holes_of(holes, bell, r);
     let dt = r.dt;
     let t: Vec<f64> = (0..n).map(|i| i as f64 * dt).collect();
     let mut out = vec![0.0; n];
     if n == 0 {
         return out;
     }
-    for k in 0..=nh {
+    for (p, k) in r.points().into_iter().enumerate() {
         let dk = gradient(&flow(holes, bell, nh, k), dt);
-        // numpy precomputes the slopes when there are no more points than queries
-        let slopes: Vec<f64> = (0..n.saturating_sub(1))
-            .map(|j| (dk[j + 1] - dk[j]) / (t[j + 1] - t[j]))
-            .collect();
-        let (d, g) = (r.delay_s[k], r.gain[k]);
-        let mut j = 0usize;
-        for i in 0..n {
-            let x = t[i] - d;
-            let v = if x.is_nan() {
-                x
-            } else if x < t[0] {
-                0.0
-            } else if x >= t[n - 1] {
-                dk[n - 1]
-            } else {
-                while t[j + 1] <= x {
-                    j += 1;
-                }
-                if t[j] == x {
-                    dk[j]
-                } else {
-                    let s = slopes[j];
-                    let mut y = s * (x - t[j]) + dk[j];
-                    if y.is_nan() {
-                        y = s * (x - t[j + 1]) + dk[j + 1];
-                        if y.is_nan() && dk[j] == dk[j + 1] {
-                            y = dk[j];
-                        }
-                    }
-                    y
-                }
-            };
-            out[i] += v * g;
+        let g = r.gain[p];
+        for (o, v) in out.iter_mut().zip(delayed(&dk, &t, r.delay_s[p])) {
+            *o += v * g;
         }
     }
     for o in &mut out {
         *o *= r.scale;
     }
     out
+}
+
+/// numpy's `interp(t - d, t, y, left=0)` on the sample times `t` (operation for operation).
+fn delayed(y: &[f64], t: &[f64], d: f64) -> Vec<f64> {
+    let n = y.len();
+    // numpy precomputes the slopes when there are no more points than queries
+    let slopes: Vec<f64> = (0..n.saturating_sub(1))
+        .map(|j| (y[j + 1] - y[j]) / (t[j + 1] - t[j]))
+        .collect();
+    let mut j = 0usize;
+    (0..n)
+        .map(|i| {
+            let x = t[i] - d;
+            if x.is_nan() {
+                x
+            } else if x < t[0] {
+                0.0
+            } else if x >= t[n - 1] {
+                y[n - 1]
+            } else {
+                while t[j + 1] <= x {
+                    j += 1;
+                }
+                if t[j] == x {
+                    y[j]
+                } else {
+                    let s = slopes[j];
+                    let mut v = s * (x - t[j]) + y[j];
+                    if v.is_nan() {
+                        v = s * (x - t[j + 1]) + y[j + 1];
+                        if v.is_nan() && y[j] == y[j + 1] {
+                            v = y[j];
+                        }
+                    }
+                    v
+                }
+            }
+        })
+        .collect()
 }
 
 /// A flow at time `x` (linear between samples, nought before the first, held after the last)
@@ -157,15 +197,15 @@ fn at(q: &[f64], pre: &[f64], x: f64, dt: f64) -> (f64, f64) {
 /// time less the alignment, summed in order, times rho / (4 pi).
 pub fn axial(r: &Radiation, holes: &[f64], bell: &[f64]) -> Vec<f64> {
     let n = bell.len();
-    let nh = r.tau_s.len() - 1;
+    let nh = holes_of(holes, bell, r);
     let dt = r.dt;
     let mut out = vec![0.0; n];
     if n < 2 {
         return out;
     }
     let half = 0.5 * dt;
-    for k in 0..=nh {
-        let tau = r.tau_s[k];
+    for (p, k) in r.points().into_iter().enumerate() {
+        let tau = r.tau_s[p];
         if tau == 0.0 {
             continue;
         }
@@ -232,15 +272,15 @@ pub fn order2_taps(tau: f64, dt: f64, align: f64) -> (i64, Vec<f64>) {
 /// sources summed in order, times rho / (4 pi).
 pub fn order2(r: &Radiation, holes: &[f64], bell: &[f64]) -> Vec<f64> {
     let n = bell.len();
-    let nh = r.tau_s.len() - 1;
+    let nh = holes_of(holes, bell, r);
     let dt = r.dt;
     let mut out = vec![0.0; n];
     if n < 2 {
         return out;
     }
     let mut acc = vec![0.0; n];
-    for k in 0..=nh {
-        let tau = r.tau_s[k];
+    for (p, k) in r.points().into_iter().enumerate() {
+        let tau = r.tau_s[p];
         if tau.abs() < ORDER2_MIN_TAU_DT * dt {
             continue;
         }
@@ -268,6 +308,132 @@ pub fn order2(r: &Radiation, holes: &[f64], bell: &[f64]) -> Vec<f64> {
     out
 }
 
+/// A flow at time `x`: linear between samples, nought before the first, held after the last
+/// (`directions._value`).
+fn value_at(q: &[f64], x: f64, dt: f64) -> f64 {
+    let n = q.len();
+    let u = x / dt;
+    let j = u.floor();
+    let a = u - j;
+    let ji = j as i64;
+    if ji < 0 {
+        0.0
+    } else if ji >= n as i64 - 1 {
+        q[n - 1]
+    } else {
+        let jc = ji as usize;
+        q[jc] + a * (q[jc + 1] - q[jc])
+    }
+}
+
+/// A window under two samples wide is a source at the middle (`directions.
+/// ORDER0_MIN_TAU_DT`): there the linear flow's slope sits up to half a sample off the window.
+pub const ORDER0_MIN_TAU_DT: f64 = 1.0;
+
+/// The sources' mean over the sphere, Pa at 1 m (`directions.order0`): per source
+/// (q(t0 + T) - q(t0 - T)) / (2 T), T = |tau|, t0 the time less the alignment, or under
+/// `ORDER0_MIN_TAU_DT` samples its gradient delayed by the alignment (`abeam`'s operations),
+/// summed in order, times rho / (4 pi).
+pub fn order0(r: &Radiation, holes: &[f64], bell: &[f64]) -> Vec<f64> {
+    let n = bell.len();
+    let nh = holes_of(holes, bell, r);
+    let dt = r.dt;
+    let mut out = vec![0.0; n];
+    if n < 2 {
+        return out;
+    }
+    let ts: Vec<f64> = (0..n).map(|i| i as f64 * dt).collect();
+    for (p, k) in r.points().into_iter().enumerate() {
+        let t = r.tau_s[p].abs();
+        let q = flow(holes, bell, nh, k);
+        if t < ORDER0_MIN_TAU_DT * dt {
+            let v = delayed(&gradient(&q, dt), &ts, r.align_s);
+            for (o, x) in out.iter_mut().zip(v) {
+                *o += x;
+            }
+            continue;
+        }
+        for (i, o) in out.iter_mut().enumerate() {
+            let t0 = i as f64 * dt - r.align_s;
+            let hi = value_at(&q, t0 + t, dt);
+            let lo = value_at(&q, t0 - t, dt);
+            *o += (hi - lo) / (2.0 * t);
+        }
+    }
+    for o in &mut out {
+        *o *= r.scale;
+    }
+    out
+}
+
+/// The bell as a room source at its mouth (`directions.bell_source`): its pattern's orders 0-2
+/// as FIRs on its monopole's signal (`directions.bell_filters`, from the trumpet's BEM on the
+/// instrument's own bell; frozen by Python).
+#[derive(Clone, Debug, Deserialize)]
+pub struct BellFilters {
+    /// its place from the bore's middle, m (for the room)
+    pub centre_m: f64,
+    /// rho / (4 pi)
+    pub scale: f64,
+    /// the sample time, s
+    pub dt: f64,
+    /// W's alignment in whole samples
+    pub k: usize,
+    /// the taps run j = -m .. m
+    pub m: usize,
+    /// the order-0 part's taps
+    pub w: Vec<f64>,
+    /// the order-1 part's (along the bore)
+    pub x: Vec<f64>,
+    /// the order-2 part's (c, with the pattern c P2(u . axis))
+    pub c: Vec<f64>,
+}
+
+impl BellFilters {
+    pub fn check(&self) -> Result<(), String> {
+        let len = 2 * self.m + 1;
+        if [self.w.len(), self.x.len(), self.c.len()] != [len; 3] || self.m > self.k {
+            return Err("winds: the bell's filters don't match their span".into());
+        }
+        if self.dt <= 0.0 {
+            return Err("winds: the bell's sample time".into());
+        }
+        Ok(())
+    }
+}
+
+/// The bell's nine channels about its mouth, one after the other (9 n; `directions.
+/// bell_channels`): s = rho / (4 pi) q_b' (numpy's gradient), then y[i] = sum_j h[j]
+/// s[i - k - j] (s nought before the first sample), tap by tap, for W, X and c; R = -c / 2,
+/// U = (sqrt(3) / 2) c, the rest nought.
+pub fn bell_channels(b: &BellFilters, bell: &[f64]) -> Vec<f64> {
+    let n = bell.len();
+    let s: Vec<f64> = gradient(bell, b.dt).iter().map(|v| v * b.scale).collect();
+    let (k, m) = (b.k, b.m);
+    let mut sp = vec![0.0; k + m];
+    sp.extend_from_slice(&s);
+    let run = |h: &[f64]| {
+        let mut acc = vec![0.0; n];
+        for (jj, &hj) in h.iter().enumerate() {
+            let st = 2 * m - jj;
+            for (a, &v) in acc.iter_mut().zip(&sp[st..st + n]) {
+                *a += hj * v;
+            }
+        }
+        acc
+    };
+    let (w, x, c) = (run(&b.w), run(&b.x), run(&b.c));
+    let u = order2_u();
+    let mut out = Vec::with_capacity(9 * n);
+    out.extend_from_slice(&w);
+    out.extend_from_slice(&x);
+    out.extend(std::iter::repeat_n(0.0, 4 * n));
+    out.extend(c.iter().map(|v| ORDER2_R * v));
+    out.extend(std::iter::repeat_n(0.0, n));
+    out.extend(c.iter().map(|v| u * v));
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -281,6 +447,7 @@ mod tests {
             scale: 1.0,
             dt: 1.0 / 96_000.0,
             align_s: 1.0 / 343.0,
+            index: None,
         }
     }
 
@@ -349,6 +516,59 @@ mod tests {
         let r = one(2.7e-6);
         let bell: Vec<f64> = (0..4800).map(|i| (i as f64 * 0.1).sin()).collect();
         assert!(order2(&r, &[], &bell).iter().all(|v| *v == 0.0));
+    }
+
+    /// The mean over the sphere of a displaced source is j0(omega T) q' (for a sinusoid), and
+    /// a flow held constant makes none.
+    #[test]
+    fn the_order0_part_is_j0_times_the_slope() {
+        let n = 96_000;
+        for (tau, f) in [
+            (7.1e-4, 1000.0),
+            (-2.0e-4, 3000.0),
+            (3.0e-5, 200.0),
+            (0.0, 500.0),
+        ] {
+            let r = one(tau);
+            let w = 2.0 * std::f64::consts::PI * f;
+            let bell: Vec<f64> = (0..n).map(|i| (w * i as f64 * r.dt).sin()).collect();
+            let a = order0(&r, &[], &bell);
+            let z = w * f64::abs(tau);
+            let j0 = if z == 0.0 { 1.0 } else { z.sin() / z };
+            for i in [n / 3, n / 2, 2 * n / 3] {
+                let t0 = i as f64 * r.dt - r.align_s;
+                let want = j0 * w * (w * t0).cos();
+                // the linear flow's error: (omega dt)^2 / 8 at most
+                assert!((a[i] - want).abs() < 2e-3 * w, "{tau} {f} {} {want}", a[i]);
+            }
+        }
+        let steady = order0(&one(4e-4), &[], &vec![3e-4; 4800]);
+        assert!(steady[1000..3000].iter().all(|v| v.abs() < 1e-9));
+    }
+
+    /// A bell of one tap is its monopole delayed by the whole samples, on W alone.
+    #[test]
+    fn a_bell_of_one_tap_is_the_monopole_delayed() {
+        let b = BellFilters {
+            centre_m: 0.3,
+            scale: 2.0,
+            dt: 1.0 / 96_000.0,
+            k: 5,
+            m: 1,
+            w: vec![0.0, 1.0, 0.0],
+            x: vec![0.0; 3],
+            c: vec![0.0; 3],
+        };
+        b.check().unwrap();
+        let bell: Vec<f64> = (0..200).map(|i| (i as f64 * 0.05).sin()).collect();
+        let n = bell.len();
+        let ch = bell_channels(&b, &bell);
+        let s = gradient(&bell, b.dt);
+        for i in 0..n {
+            let want = if i >= 5 { 2.0 * s[i - 5] } else { 0.0 };
+            assert_eq!(ch[i], want);
+        }
+        assert!(ch[n..].iter().all(|v| *v == 0.0));
     }
 
     /// A flow held constant (the breath's mean) makes no dipole.

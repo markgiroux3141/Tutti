@@ -74,26 +74,78 @@ def test_the_abeam_reference_is_reed_rusts_radiation(take):
     assert np.array_equal(directions.abeam(src, holes, bell), old)
 
 
-def test_the_channels_are_their_python_reference(take):
+def test_the_room_sources_are_their_python_reference(take):
+    """The two room sources (SO2b): the holes' nine channels about their mean place and the
+    bell's through its pattern's filters, Rust = Python to the bit."""
     perf, geo, ref, got = take
     holes, bell = _flows(perf, geo)
-    src = json.loads(spec.frozen_text("clarinet"))["radiation"]
+    rooms = json.loads(spec.frozen_text("clarinet"))["rooms"]
     ch = got["channels"]
-    assert ch.shape == (9, ref["radiated"].size)
-    assert np.array_equal(ch[0], ref["radiated"])
-    assert np.array_equal(ch[1], directions.axial(src, holes, bell))
-    c = directions.order2(src, holes, bell)
-    assert np.array_equal(ch[6], directions.ORDER2_R * c)
-    assert np.array_equal(ch[8], directions.ORDER2_U * c)
-    assert not ch[[2, 3, 4, 5, 7]].any()
-    assert np.array_equal(ch, directions.channels(src, holes, bell))
-    assert np.array_equal(directions.channels(src, holes, bell, order=1), ch[:4])
-    # the dipole is real but smaller than the sound abeam (the sources span ~0.6 m)
-    ratio = float(np.std(ch[1]) / np.std(ch[0]))
-    assert 0.05 < ratio < 1.0, ratio
-    # the order-2 part too, and smaller than the dipole (one power of omega tau up)
-    ratio2 = float(np.std(c) / np.std(ch[1]))
-    assert 0.05 < ratio2 < 1.0, ratio2
+    assert ch.shape == (2, 9, ref["radiated"].size)
+    assert np.array_equal(ch, directions.room_channels(rooms, holes, bell))
+    h, b = ch
+    assert np.array_equal(h[0], directions.order0(rooms["holes"], holes, bell))
+    assert np.array_equal(h[1], directions.axial(rooms["holes"], holes, bell))
+    c = directions.order2(rooms["holes"], holes, bell)
+    assert np.array_equal(h[6], directions.ORDER2_R * c)
+    assert np.array_equal(h[8], directions.ORDER2_U * c)
+    for s in (h, b):
+        assert not s[[2, 3, 4, 5, 7]].any()
+        assert np.array_equal(s[8], -np.sqrt(3.0) * s[6])
+    # the holes' points are the holes alone, about their mean place
+    assert rooms["holes"]["index"] == list(range(holes.shape[1]))
+    assert abs(np.mean(rooms["holes"]["x_m"])) < 1e-12
+    assert spec.places("clarinet") == {
+        "holes": rooms["holes"]["centre_m"],
+        "bell": rooms["bell"]["centre_m"],
+    }
+    # every source sounds; the dipole and the order-2 part smaller than the mean
+    for s in (h, b):
+        assert np.std(s[0]) > 0.0
+        assert 0.02 < float(np.std(s[1]) / np.std(s[0])) < 1.0
+        assert 0.005 < float(np.std(s[6]) / np.std(s[0])) < 1.0
+
+
+def test_the_bell_filters_are_its_projected_pattern():
+    """The bell's taps answer d_l(f) e^{-j omega align} (``bell_filters``) on the BEM's grid,
+    to the cut's error, and d0(0) = 1: at low frequencies the bell's W is its monopole."""
+    b = json.loads(spec.frozen_text("clarinet"))["rooms"]["bell"]
+    geo = cl.tune(verbose=False)
+    f, proj = directions.bell_projection(directions.bell_bem(directions.bell_body(geo.bore())))
+    dt, k, m = b["dt"], b["k"], b["m"]
+    j = np.arange(-m, m + 1)
+    sel = f <= directions.BELL_TOP_HZ[0]
+    for name, d in zip(("w", "x", "c"), proj, strict=True):
+        h = np.asarray(b[name])
+        resp = (h[None, :] * np.exp(-2j * np.pi * f[sel, None] * (k + j)[None, :] * dt)).sum(1)
+        want = d[sel] * np.exp(-2j * np.pi * f[sel] * (1.0 / air.C) * air.LISTENER_M)
+        assert np.max(np.abs(resp - want)) < 2e-3, name
+    assert abs(sum(b["w"]) - 1.0) < 1e-3
+    assert abs(sum(b["x"])) < 1e-3 and abs(sum(b["c"])) < 1e-3
+    # the pattern's power is the monopole's (the normalization) and beams forward up high
+    i = int(np.argmin(np.abs(f - 6000.0)))
+    assert abs(proj[0, i]) < 0.8 and abs(proj[1, i]) > 0.8
+
+
+def test_the_sources_add_to_the_line_abeam_at_low_frequencies(take):
+    """Under 400 Hz the two sources' patterns abeam in the far field (W - c / 2 each, the
+    centres in step there) are the line model's far-field abeam, every source in step (the sum
+    of the q_k'): the order-2 expansion about each centre holds where k T is under ~2 (the
+    farthest hole's next term, 9 P4(0) j4(k T), is ~4 % at 400 Hz)."""
+    perf, geo, _ref, got = take
+    from scipy.signal import butter, sosfiltfilt
+
+    holes, bell = _flows(perf, geo)
+    src = json.loads(spec.frozen_text("clarinet"))["radiation"]
+    far = dict(src, delay_s=[src["align_s"]] * len(src["tau_s"]), gain=[1.0] * len(src["tau_s"]))
+    line = directions.abeam(far, holes, bell)
+    ch = got["channels"]
+    two = (ch[:, 0] - (ch[:, 6] / directions.ORDER2_R) / 2).sum(axis=0)
+    sos = butter(4, 400.0, fs=air.FS_SIM, output="sos")
+    a, r = sosfiltfilt(sos, two), sosfiltfilt(sos, line)
+    i = slice(int(0.1 * air.FS_SIM), int(1.8 * air.FS_SIM))
+    err = np.std(a[i] - r[i]) / np.std(r[i])
+    assert err < 0.03, err
 
 
 def _one(tau: float) -> dict:
