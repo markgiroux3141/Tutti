@@ -5,8 +5,13 @@
 //!   double reed on `double_reed.py`'s;
 //! - [`flute`]: the air jet on `jet.py`'s bore;
 //! - [`shell`]: the bassoon's deep reed (`depth/shell_reed.py`'s reduced blades, with the lip's
-//!   pad) on `bassoon_reed.py`'s tube, checked by `tests/woodwind/test_shell_rust.py`.
+//!   pad) on `bassoon_reed.py`'s tube, checked by `tests/woodwind/test_shell_rust.py`;
+//! - [`spec`]: a wind as frozen data and its take, [`radiate`]: its sound from the tube's
+//!   sources, abeam and toward every side (docs/woodwind/WINDS_RUST_PLAN.md; checked by
+//!   `tests/woodwind/test_winds_rust.py`).
 
 pub mod flute;
+pub mod radiate;
 pub mod reeds;
 pub mod shell;
+pub mod spec;

@@ -1,0 +1,144 @@
+# The clarinet and the oboe in Rust
+
+Started 2026-12-15 on the branch `winds-rust` off main dec0a05, in the main folder (the French horn
+is being built beside it in `../Tutti-horn`: heavy runs throttled, `CARGO_BUILD_JOBS=4`). The
+user's brief: "integrate the clarinet and oboe into the rust app the way we did with the strings.
+This way, we can render some passages in the abbey roads room to see what it sounds like."
+
+The pattern is the strings' (docs/strings/STRINGS_RUST_PLAN.md): the instrument as frozen data,
+the player in Rust checked against its Python reference, the score lowered to the player's
+request in `tutti-session`, `tutti render --channels` for a room. "Fits stay in Python, results are
+frozen as data"; every Rust part keeps its Python reference and a test that they agree
+(CLAUDE.md).
+
+## Status
+
+- **WR0 (this plan): done.** The audit below.
+- WR1-WR8: not started.
+
+## What the two have today (the audit, 2026-12-15)
+
+### The time loops are already Rust
+
+- **The clarinet**: `clarinet.simulate` -> `reed_rust.simulate_single` -> `tutti_engines.
+  single_reed_run` (`crates/tutti-woodwind/src/reeds.rs` `run_single`), the default engine
+  since 2026-12-02 (`reed_rust.ENGINE`), within 1e-9 of `air.simulate`
+  (`tests/woodwind/test_reed_rust.py`). Python builds the model (`reed_rust._tube` plus the
+  reed's constants) from `clarinet.tune()`'s geometry each take, and radiates the holes' and
+  the bell's flows to a listener 1 m abeam (`reed_rust._radiate`).
+- **The oboe** (the deep reed since O-182): `shell.rs`'s `Shell` (the reduced shell blades with
+  the lip's pad; `Live`: the lip's height and the pad's place as inputs per step) stepped on
+  `shell.rs`'s `Bassoon` tube, through `tutti/woodwind/depth/shell_rust.py`. The reed's arrays
+  are built in Python (`reed_shell.py`, ARPACK's reduction), the tube by
+  `shell_rust._tube`. Round-off per step against the Python reference, not bit for bit.
+- **They share the tube**: `reeds::Tube` (the bore's cells with wall loss, the holes' masses
+  and losses, the bell) is the clarinet's and the deep reed's, built by the same expressions
+  (`reed_rust._tube`, `shell_rust._tube`). The deep reed's tube adds the chimneys' branches
+  (`Bassoon`); its flow law is the double reed's.
+
+### The instruments are built per take, in Python
+
+- The clarinet: `clarinet.tune()` (one fitted value, the mouthpiece's deficit, cached by the
+  sources' hash) -> `Geometry.bore()` -> the tube's grid; module constants (`air.*`,
+  `clarinet.REED`, `EMBOUCHURE`, `REED_ROLL`) set by `air_reed()`.
+- The oboe: the tube `dn-e1` (`reports/woodwind/oboe/deep_reed/tubes/`), the reed's build for
+  the live lip (`oboe_shell_live`), the notes' maps `n7` and the practised arrivals
+  (`note/gesture/practice_dn-e1.json`).
+- Nothing changes in a take but the controls, so each is frozen once: the strings' SR4.
+
+### The players
+
+- **The clarinet's is a module**: `clarinet_player.controls(line, habits, seed)` (the marks,
+  the practised crossing) over `clarinet.perform` (the breath law `loudness.
+  clarinet_players_gamma`, the attack's overshoot, the releases, the soft landing
+  `fingers.land_softly`) over `air.perform` (the keys' tracks with numpy's draws, the breath's
+  noise through a 2 kHz Butterworth). numpy arrays throughout, scipy's filters (`butter`,
+  `bilinear`, `lfilter`, `sosfilt`) with fixed designs: the coefficients can be frozen. One
+  piece plays the instrument at run time: `breath_lead` (a breath-started note's lead, measured
+  by playing the note on three seeds and cached per note and velocity).
+- **The K. 622 script adds** what the module doesn't have yet: grace notes, portato, its
+  trills, the score's hairpins as `Note.shape`, the swells' law (C-006), and `MARKS` (dots to
+  `stacc`, unmarked to `nonleg`). The human wander (`clarinet_human.HUMAN`) is a script.
+- **The oboe's is scripts**: `oboe_shell_live` -> `_phrase` -> `_gesture` -> `_k314` (about
+  4 500 lines with the maps' and the tuner's code), reading its tables from
+  `reports/woodwind/oboe/deep_reed/`. CLAUDE.md: "a script player ... (into the package and
+  Rust: the user's call)"; this plan is that call.
+
+### The session is strings-only
+
+`tutti-session` holds a `PlayerProfile` and an `InstrumentSpec` from `tutti-strings` per
+instrument, lowers a part to the strings' `Request`, plays `tutti_strings::take`. The planners
+(`tutti-plan`) are the bowed strings' (fingering, bowing, vibrato) and timing; only timing is a
+wind's. The cache key `TUTTI_TAKE_HASH` hashes `tutti-strings`, `take.rs` and `dsp.rs`: the
+winds get their own key, so the strings' cached pieces don't move.
+
+### The room
+
+`tutti/rooms/ensemble.py` runs `tutti render --channels` per part and seats it by
+`directivity_kinds.Kind.hold()`; the winds' sound power rows are in `levels.WEINZIERL_2018`
+(clarinet 110 / 53 dB, oboe 101 / 80 at ff / pp), no gain yet. **TU Berlin's measured clarinet
+and oboe directivities** (third octaves, pp and ff, the modern instruments) are in the strings'
+zip (`cache/sources/bowed_strings/viola/data_tub_directivities/2_Directivities.zip`): the winds'
+directions get the check the strings' got.
+
+## The architecture
+
+- **The engine as data.** `python -m tutti.woodwind.spec --freeze <instrument>` writes
+  `config/woodwind/<instrument>/instrument.json`: the model the Rust loop runs (the tube and the
+  reed exactly as the Python route builds them today), the radiating points (each hole's and the
+  bell's place on the axis), and the sizes the player needs (the keywork, the chart, the
+  filters' coefficients, the breath laws' tables). A test holds the frozen file against a fresh
+  freeze (stale fails) and the Rust take against `clarinet.simulate`.
+- **The sound toward every side from the tube's own sources.** The engine already gives each
+  open hole's and the bell's flow; today they are summed for one listener abeam. The channels
+  W, X, Y, Z (the strings' convention: toward u the sound is W + u . (X, Y, Z)) come from them:
+  W the sound abeam (today's sound, to the bit), the dipole along the axis each source's
+  first-order projection over the sphere (a ramp kernel over its travel time to the middle,
+  exact at low frequencies, vanishing where one dipole can't hold the holes' pattern). New
+  physics, so a Python reference and a check against TU Berlin's clarinet and oboe.
+- **The player in Rust, bit for bit with Python as the porting gate** (the strings' rule:
+  relaxed to statistical agreement once ported). numpy's generator is already ported exactly
+  (`tutti-strings/src/random.rs`); it moves to a shared crate when the winds' player needs it
+  (that moves the strings' take hash once: their cached pieces re-render once).
+- **One seam in the session**: an instrument is a strings one or a wind one; the lowering, the
+  take and the cache key go by family. The strings' path stays as it is.
+
+## Milestones
+
+- **WR1. The clarinet as data, its take in Rust.** The freeze, `tutti-woodwind`'s `spec` (the
+  frozen model, read and checked) and `radiate` (the abeam sum, numpy's `gradient` and `interp`
+  followed to the bit; the directions), a binding `winds_run`; tests: a fresh freeze equals the
+  frozen file, the frozen spec's take equals `clarinet.simulate` on the same controls (the
+  radiated sound to the bit), the directions against their Python reference.
+- **WR2. The clarinet's directions checked** against TU Berlin's clarinet (pp, ff; the hold as
+  their documentation gives it), per third octave, before any room hears them.
+- **WR3. The clarinet's player in Rust**: `air.perform`, `clarinet.perform` (laws, attacks,
+  releases, soft landing), `clarinet_player.controls` with every mark and the crossing; the
+  shared generator; `breath_lead` from a frozen table where the score's levels are known, else
+  played on demand. Bit for bit on test lines covering each mark and each crossing kind.
+- **WR4. The clarinet in the session**: the family seam; the lowering (a part's notes, slurs,
+  dynamics and hairpins, articulations to the player's marks, trills); the manifest (what is
+  built, what is ignored); `tutti render` and the app list it. Checked: a sketch rendered by the
+  session equals `clarinet_player.controls` + `clarinet.simulate` on the same line.
+- **WR5. The clarinet in the room**: its gain to Weinzierl's ff, how it is held, a passage with
+  the strings or alone at the mid pair. The first listening set.
+- **WR6. The oboe's player into the package**: the scripts' player parts as
+  `tutti/woodwind/oboe_player.py` with its tables as data in `config/woodwind/oboe/`; K. 314's
+  takes sample for sample as today's.
+- **WR7. The oboe as data and its player in Rust**: the reed's arrays and the tube frozen,
+  `Shell` + `Bassoon` from the spec; the player ported; agreement to the loop's round-off (the
+  deep reed is not bit for bit with its own reference).
+- **WR8. The oboe in the session and the room.**
+
+## Decisions (defaults taken, the user's to change)
+
+1. **Order: the clarinet end to end first (WR1-WR5), then the oboe.** The clarinet's player is
+   already a module; the oboe's must first become one (WR6). The room hears a wind sooner.
+2. **Bit for bit as the porting gate** (as the strings), relaxed once ported. The deep reed can't
+   meet it (its own reference is round-off apart): its gate is the loop's tolerance.
+3. **Directions from the tube's sources, in the strings' four channels** (above). Alternative:
+   each radiating group (the bell, the lower and upper holes) its own omni source in the room at
+   its place (exact interference at every frequency; 3-4 sources per wind in the room's cost).
+   Alternative: omni. The first keeps the room's code as it is; TU Berlin decides if it holds.
+4. **The generator moves to a shared crate** when WR3 needs it (one re-render of the strings'
+   cached pieces), rather than a second copy.

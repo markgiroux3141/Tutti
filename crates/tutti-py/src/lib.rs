@@ -28,7 +28,7 @@ macro_rules! controls {
         }
     };
 }
-use tutti_woodwind::{flute, reeds, shell};
+use tutti_woodwind::{flute, reeds, shell, spec as winds_spec};
 
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
 const SOURCE_HASH: &str = env!("TUTTI_SOURCE_HASH");
@@ -144,6 +144,38 @@ fn single_reed_run<'py>(
     }
     let o = py.detach(|| reeds::run_single(&r, mo, tg, ar));
     reed_outputs(py, o)
+}
+
+/// A frozen wind's take (`tutti-woodwind`'s `spec::play`; `spec` the text of
+/// `config/woodwind/<instrument>/instrument.json`, `tutti/woodwind/spec.py`'s `simulate`). `area`
+/// is the holes' open areas, n x nh row-major. Returns (radiated: Pa 1 m abeam, channels: W X Y Z
+/// one after the other or empty, mouthpiece, reed). Releases the GIL.
+#[pyfunction]
+fn winds_run<'py>(
+    py: Python<'py>,
+    spec: &str,
+    mouth: PyReadonlyArray1<'py, f64>,
+    tongue: PyReadonlyArray1<'py, f64>,
+    area: PyReadonlyArray1<'py, f64>,
+    directions: bool,
+) -> PyResult<Bound<'py, PyAny>> {
+    let s = winds_spec::WindSpec::from_json(spec).map_err(invalid)?;
+    let (mo, tg, ar) = (
+        mouth.as_slice().map_err(invalid)?,
+        tongue.as_slice().map_err(invalid)?,
+        area.as_slice().map_err(invalid)?,
+    );
+    let o = py
+        .detach(|| winds_spec::play(&s, mo, tg, ar, directions))
+        .map_err(invalid)?;
+    Ok((
+        o.radiated.into_pyarray(py),
+        o.channels.into_pyarray(py),
+        o.mouthpiece.into_pyarray(py),
+        o.reed.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
 }
 
 /// The double reed's time loop (`reeds.rs`'s `run_double`; built by
@@ -1071,6 +1103,7 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("SOURCE_HASH", SOURCE_HASH)?;
     m.add_function(wrap_pyfunction!(flute_run, m)?)?;
     m.add_function(wrap_pyfunction!(single_reed_run, m)?)?;
+    m.add_function(wrap_pyfunction!(winds_run, m)?)?;
     m.add_function(wrap_pyfunction!(double_reed_run, m)?)?;
     m.add_function(wrap_pyfunction!(brass_run, m)?)?;
     m.add_function(wrap_pyfunction!(brass_tube, m)?)?;
