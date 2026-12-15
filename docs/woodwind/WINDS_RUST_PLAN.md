@@ -11,10 +11,51 @@ request in `tutti-session`, `tutti render --channels` for a room. "Fits stay in 
 frozen as data"; every Rust part keeps its Python reference and a test that they agree
 (CLAUDE.md).
 
+## Sessions (tick as done)
+
+One piece a session, in this order; each starts from the handoff prompt its predecessor leaves
+(or the one written for SO1). The second-order pieces (SO) are in
+[docs/rooms/SECOND_ORDER_PLAN.md](../rooms/SECOND_ORDER_PLAN.md). Difficulty as judged 2026-12-15
+(a suggested model: the user's call).
+
+- [x] **WR0** the plan (2026-12-15).
+- [x] **WR1** the clarinet as frozen data, its take and first-order channels in Rust
+  (2026-12-15, a57f4bb).
+- [ ] **SO1** the room takes nine channels. Moderate: plumbing and one rotation, well specified.
+  Opus.
+- [ ] **SO2** the clarinet (and the oboe's method) at second order, checked against TU Berlin
+  (this plan's WR2). Moderate; harder only if the check fails and the bell's beaming must be
+  modelled (then sourced options first, the user's call). Opus; a failed check is a candidate for
+  a Fable handoff.
+- [ ] **SO3** the strings at second order: the per-mode leans extended and refitted, Rust,
+  re-frozen specs. The hardest piece (a statistical radiation fit carried into new ground, four
+  instruments, bit-level agreement tests). Fable 5.2, or Opus in a session of its own.
+- [ ] **SO4** the Serenade at nine channels, A / B for the ear. Easy. Opus.
+- [ ] **WR3** the clarinet's player in Rust, bit for bit (may take two sessions: `air.perform` and
+  `clarinet.perform` first, then `clarinet_player`'s marks and crossing). Large but mechanical.
+  Opus.
+- [ ] **WR4** the clarinet in the session and the app. Moderate. Opus.
+- [ ] **WR5** the clarinet in the room, the first listening set. Easy-moderate. Opus.
+- [ ] **WR6** the oboe's player into the package. Moderate (4 500 lines of scripts to read, K. 314
+  sample for sample). Opus.
+- [ ] **WR7** the oboe as data and its player in Rust. Moderate-hard (the deep reed's arrays, the
+  live lip, round-off gates). Opus, or Fable for the reed's freeze.
+- [ ] **WR8** the oboe in the session and the room. Moderate. Opus.
+
 ## Status
 
 - **WR0 (this plan): done.** The audit below.
-- WR1-WR8: not started.
+- **WR1: done (2026-12-15, a57f4bb).** `python -m tutti.woodwind.spec --freeze clarinet` writes
+  `config/woodwind/clarinet/instrument.json` (the loop's model from `reed_rust.single_model`, the
+  radiating points from `tutti.woodwind.directions.sources`); `crates/tutti-woodwind`'s `spec`
+  (`WindSpec`, `play`) and `radiate` (`abeam`, `axial`), the binding `tutti_engines.winds_run`,
+  `tutti.woodwind.spec.simulate`. `tests/woodwind/test_winds_rust.py` (4 tests, ~16 s): the frozen
+  file is fresh; the frozen clarinet's take equals `clarinet.simulate` to the bit (the radiated
+  sound, the mouthpiece, the reed) on a phrase with a slur across the break, staccato, an accent, a
+  breath start and a taper; `directions.abeam` equals `reed_rust._radiate` to the bit; the channels
+  are their Python reference to the bit (W the sound abeam, X the axial dipole, Y and Z nought).
+  A 3.2 s line costs 1.4 s of engine and 0.65 s of player in Python today.
+- Next: SO1 (the sessions above).
 
 ## What the two have today (the audit, 2026-12-15)
 
@@ -136,9 +177,10 @@ directions get the check the strings' got.
    already a module; the oboe's must first become one (WR6). The room hears a wind sooner.
 2. **Bit for bit as the porting gate** (as the strings), relaxed once ported. The deep reed can't
    meet it (its own reference is round-off apart): its gate is the loop's tolerance.
-3. **Directions from the tube's sources, in the strings' four channels** (above). Alternative:
-   each radiating group (the bell, the lower and upper holes) its own omni source in the room at
-   its place (exact interference at every frequency; 3-4 sources per wind in the room's cost).
-   Alternative: omni. The first keeps the room's code as it is; TU Berlin decides if it holds.
+3. **Directions from the tube's sources, at second order** (the user, 2026-12-15, for the winds
+   and the strings both: docs/rooms/SECOND_ORDER_PLAN.md). WR1 built first order (W, X); TU
+   Berlin's clarinet and oboe stand 9-11 dB over their mean in their loudest direction at
+   2-4 kHz, past first order's 4.8 dB ceiling. If the check (SO2) fails, the fallback is the bell
+   and the holes as separate room sources, or the bell's own beaming: sourced options first.
 4. **The generator moves to a shared crate** when WR3 needs it (one re-render of the strings'
    cached pieces), rather than a second copy.
