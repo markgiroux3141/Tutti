@@ -98,6 +98,9 @@ are Fable's answers.
   [ROOM_SPEED_HANDOFF.md](rooms/ROOM_SPEED_HANDOFF.md): the recording made faster (the takes
   side by side, the field's rays and its tail in Rust), done 2026-12-14: its outcome is at the
   top, the times in reports/rooms/speed/README.md.
+- [SHOWCASE_VIDEO.md](rooms/SHOWCASE_VIDEO.md): the video posted with a piece (the room,
+  the seats, the microphones, the waves, the levels, the recording as its sound): how to
+  make one, what is measured and what is illustration, what a new piece needs.
 
 ## Orchestration
 

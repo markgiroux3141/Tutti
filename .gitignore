@@ -22,6 +22,7 @@ real instrument samples/
 # are in VST Experiments' history). `git add -f` a plot a README needs to show.
 reports/**/*.png
 *.wav
+*.mp4
 *.mp3
 *.flac
 reports/**/*.log
