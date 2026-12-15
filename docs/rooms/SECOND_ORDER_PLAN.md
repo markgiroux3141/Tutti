@@ -150,6 +150,108 @@ with V-U nought, and a reader that wants four takes the first four.
   room sources (the earlier option 1). The oboe's sources come with WR7 (its tube is the deep
   reed's); until then its check is the clarinet's method on the Python deep-reed take.
 
+**SO2's outcome (2026-12-15): the kernel built and ported; the check against TU Berlin fails;
+the options are the user's call.**
+
+- **Built.** `tutti/woodwind/directions.py` `order2` (the reference; the derivation in its doc)
+  and `crates/tutti-woodwind/src/radiate.rs` `order2`, operation for operation;
+  `directions.channels` and `spec::play` / `winds_run` / `spec.simulate(directions=True)` give
+  nine channels: W and X bit for bit as before, R = -c / 2, U = (sqrt(3) / 2) c, Y Z V T S
+  nought. W stays the sound abeam (the brief), so a four-channel reader still gets today's.
+  - **Not by running integrals.** The by-parts form (q at the window's ends, Q1 and Q2 from
+    the take's start) loses the term to round-off: Q2 grows as the breath's mean flow x t^2 and
+    the bracket is a difference over 2 tau. On the frozen clarinet's points with a breath-sized
+    mean flow, the hole 0.9 mm from the middle (tau 2.7 us) came out 15 x the term itself on a
+    3 s take and 10^4 x on 60 s; tau 42 us 4 x on 60 s. The same integral (exact for the flow
+    linear between samples) is a fixed filter, because the window sits at the same sub-sample
+    offset for every output: `order2_taps` (h_k = (5 / (2 T dt)) (I_{k-1} - I_k), I_m the
+    kernel's integral on each sample interval). Against a direct local sum on 60 s: 5e-12.
+  - **A window under two samples wide makes nothing** (`ORDER2_MIN_TAU_DT` 1): there the linear
+    flow's kinks, not the flow, make the term. Measured on sinusoids against the exact
+    -5 j2(omega tau) q': at tau = 0.26 dt the kernel's error is +25 to +56 dB over the true term
+    (itself -32 dB under the source's own monopole at 16 kHz); at 2 dt 15-18 dB under the term
+    from 2 kHz up, at 4 dt 24-30 dB. On the clarinet only the hole at 0.9 mm is left out (the
+    next is 42 us = 4 dt).
+  - **Checked** (tests/woodwind/test_winds_rust.py, 6 tests ~20 s; `cargo test -p
+    tutti-woodwind`, 3 new): the nine channels Rust = Python to the bit, the four-channel
+    reference their first four; the low-frequency limit tau^2 q''' / 3 and the exact
+    -5 j2(omega tau) q' (to 3e-3 on wide windows; 6 % on the narrowest kept, 4 samples, its kinks
+    27-30 dB under); a quadratic flow makes nothing; the taps equal the integral done directly
+    over each window on the take's bell flow, every point. Over the check's 66 takes the
+    kernel's c and the quadrature of the untruncated field's order 2 agree within 8 % (the
+    residual: np.gradient's derivative and 32 rings at high k tau).
+  - **Cost**: a 4.6 s take 1.0 s without directions, 1.9-2.0 s with nine (the taps: ~1 880 a
+    sample, every hole flows a little even closed, so none is skipped). Paid only for a room's
+    render. A block-restarted prefix would make it O(n) if it ever matters.
+  - `tutti.strings.directivity_kinds.WindKind` / `WIND_KINDS` (clarinet, oboe) with TU Berlin's
+    hold: "Bell aiming at Mic#06, normal of the top of the pipe aiming at Mic#29" (both,
+    0_Documentation_Musical_Instruments.pdf; 79 deg apart, the top made square to the bell);
+    `directivity_kinds.kind()` finds either, as the room asks for one.
+- **The check** (`scripts/woodwind/clarinet_directivity.py` -> reports/woodwind/clarinet/
+  directivity/so2.json, `--report` prints the tables; ~15 min): our 33 notes D3-Bb5 alone,
+  held, at pp and ff, against TU Berlin's Clarinet_modern third octaves (order 4, their player
+  D3-A#6). The means over the bands (loudest over the mean / quietest tenth under the mean, dB;
+  r: the dB patterns' correlation over the sphere; the ceiling: the best any pattern symmetric
+  about the bell can do, TU Berlin's own averaged over rings about the axis):
+
+  | | TU Berlin | ours as built (o2) | first order (o1) | the model untruncated | + our bell's BEM pattern | that at nine channels (A) | bell and holes two sources (B) | ceiling r |
+  |---|---|---|---|---|---|---|---|---|
+  | pp 250 Hz-2 kHz | 8.0 / 12.2 | 1.0 / 1.2, r 0.11 | 1.6 / 1.0, r 0.16 | 1.4 / 2.3, r 0.24 | 1.6 / 2.4, r 0.23 | 1.3 / 1.8, r 0.26 | 1.8 / 1.1, r 0.29 | 0.48 |
+  | pp 2.5-8 kHz | 12.0 / 18.7 | 1.0 / 0.5, r 0.16 | 0.6 / 0.3, r 0.26 | 2.7 / 1.3, r 0.29 | 8.8 / 9.0, r 0.58 | 8.4 / 9.4, r 0.50 | 7.0 / 11.6, r 0.55 | 0.67 |
+  | ff 250 Hz-2 kHz | 8.3 / 14.4 | 0.9 / 1.1, r 0.06 | 1.5 / 0.8, r 0.01 | 1.3 / 1.6, r 0.19 | 1.5 / 1.8, r 0.21 | 1.8 / 1.5, r 0.23 | 1.7 / 1.0, r 0.20 | 0.35 |
+  | ff 2.5-8 kHz | 11.9 / 17.5 | 1.3 / 0.7, r 0.20 | 0.8 / 0.6, r 0.22 | 3.2 / 1.5, r 0.16 | 9.0 / 9.2, r 0.42 | 8.5 / 10.1, r 0.36 | 7.0 / 11.5, r 0.43 | 0.48 |
+
+  Per band in the JSON (`--report`). What it says:
+  - **The model can't beam.** Every source is a monopole on the axis; above 2 kHz the bell
+    carries 76-98 % of the power (the JSON's `bell_share`) and one monopole is the same toward
+    every side at any order. The untruncated field stands 1-5 dB over its mean where TU
+    Berlin's stands 8-14. Second order holds what the model has; the model has almost nothing.
+  - **Truncating the displaced sources about the bore's middle makes lobes that aren't there.**
+    The bell is 0.33 m from the middle (k x ~ 2 at 315 Hz): its delay toward each side becomes
+    magnitude when cut at order 1 or 2. The least-squares order 2 of the model (`ls2`) stands
+    7.4-7.6 dB over its mean at 2.5-8 kHz where the model itself stands 2.7-3.2, its lobes on
+    the bell's axis: right-looking for the wrong reason. TU Berlin removed exactly this delay by
+    acoustic centering below 1 kHz.
+  - **W, the sound abeam, is not the mean over the sphere**: the take's order-0 projection is a
+    median 0.7 dB (pp) / 2.1 dB (ff) under it (quartiles -1.3..-0.2 / -3.6..-1.0, single notes
+    to -16 dB): abeam is where the sources add in step. Kept (the brief: W and X to the bit);
+    with nine channels the abeam direction is W - c / 2, not W.
+  - **Our own bell, solved by the trumpet's BEM** (`tutti/brass/bell.py` on the clarinet's
+    catenoid from `Geometry.bore()`, cut at r 9 mm, a 4 mm wall: provisional; 51 frequencies,
+    204 s once, cached), beams 3.6 / 6.2 / 7.9 / 11.3 / 13.5 dB over its mean at 2 / 3.2 / 4 /
+    6.3 / 8 kHz on its axis, 3-6 dB under behind. With it the 2.5-8 kHz spread is TU Berlin's
+    within ~3 dB and r 0.42-0.58 against a ceiling 0.48-0.67 (pp's r 0.58 of 0.67). At 10 kHz
+    it overshoots (14.7 dB on the axis, TU Berlin's loudest 119-137 deg off it).
+  - **Below 2 kHz nothing symmetric about the bell gets there**: TU Berlin's ceiling is
+    0.20-0.69 (0.35-0.48 on average), and 53-93 % of its quietest tenth lies behind the player
+    (room x < 0): the player's body. No option above changes these bands.
+- **Options, the user's call (nothing changed in the model):**
+  - **A. The bell's own pattern in the channels about the middle.** The bell's flow through its
+    BEM pattern (a filter per direction, frozen as the trumpet's `radiation.fir`), then the
+    channels as now. 2.5-8 kHz 8.4-8.5 / 9.4-10.1 dB, r 0.36-0.50. Cost: the BEM once (~3.5
+    min), a projection of the pattern onto orders 0-2 per band (a few filters on the bell's
+    flow). The middle's truncation lobes stay (they made r 0.47 / 0.34 for the plain model).
+  - **B. The bell and the holes as two room sources**, each at order 2 about its own middle
+    (the bell's mouth with its BEM pattern; the holes' middle), placed apart by the hold:
+    7.0 / 11.5-11.6 dB, r 0.43-0.55; no lobes from the displacement (the delays are the room's
+    geometry). Cost: two sources a wind in the room (x 2 its responses), `ensemble.takes` and
+    the session's channels files carry two sources a part.
+  - **C. The player's body below 2 kHz**: a shadow behind the player (a torso as a rigid
+    cylinder or sphere, scattering in closed form: Morse & Ingard ch. 8), or TU Berlin's own
+    measured low bands as a fixed filter per direction (their data, not physics: against the
+    hard rules unless the user says otherwise). Neither sized yet; it would serve the strings
+    too (their TU Berlin patterns have the player in them).
+  - **D. Leave the clarinet first-order-like** (as built: near omni, ~1 dB) until the room's
+    ear asks for more.
+  - Recommendation: **B with the BEM bell** (the best match at 2.5-8 kHz with no artefact of
+    the displacement; the room already places sources), C afterwards for both families. A
+    `docs/fable/` handoff fits C (the body's shadow sourced and sized), not A or B.
+- **The oboe**: not run. Its Python deep-reed take gives each hole's and the bell's flow
+  (`depth/shell_rust.simulate`: `hole_flows`, `bell_flow`), so the method carries over
+  unchanged, but its notes over the range are ~40 x real time (66 takes ~50 min) and its tube
+  radiates through the same monopole line: it would fail the same way. Run it with the option
+  chosen (the oboe's bell by the same BEM), or with WR7.
+
 ### SO3. The strings at second order
 
 - The leans per body mode (`modal::BodySpec::leans`, `body::Channels`; Python

@@ -48,9 +48,9 @@ impl WindSpec {
 pub struct TakeOut {
     /// Pa 1 m abeam of the bore's middle (`clarinet.simulate`'s "radiated")
     pub radiated: Vec<f64>,
-    /// W, X, Y, Z, each n, one after the other (empty where not asked for): toward the unit
-    /// vector u in the instrument's frame (x along the bore toward the bell) the sound is
-    /// W + u . (X, Y, Z); W is `radiated`
+    /// W, X, Y, Z, V, T, R, S, U, each n, one after the other (empty where not asked for): the
+    /// sound toward the unit vector u in the instrument's frame (x along the bore toward the
+    /// bell) in docs/rooms/SECOND_ORDER_PLAN.md's convention; W is `radiated`
     pub channels: Vec<f64>,
     pub mouthpiece: Vec<f64>,
     /// the reed's opening, m
@@ -73,11 +73,18 @@ pub fn play(
     let o = reeds::run_single(&s.model, mouth, tongue, area);
     let radiated = radiate::abeam(&s.radiation, &o.holes, &o.bell);
     let channels = if directions {
+        // W X Y Z V T R S U (docs/rooms/SECOND_ORDER_PLAN.md "The convention"): the
+        // pattern symmetric about the bore, so Y Z V T S nought
         let x = radiate::axial(&s.radiation, &o.holes, &o.bell);
-        let mut c = Vec::with_capacity(4 * n);
+        let c2 = radiate::order2(&s.radiation, &o.holes, &o.bell);
+        let u = radiate::order2_u();
+        let mut c = Vec::with_capacity(9 * n);
         c.extend_from_slice(&radiated);
         c.extend_from_slice(&x);
-        c.extend(std::iter::repeat_n(0.0, 2 * n));
+        c.extend(std::iter::repeat_n(0.0, 4 * n));
+        c.extend(c2.iter().map(|v| radiate::ORDER2_R * v));
+        c.extend(std::iter::repeat_n(0.0, n));
+        c.extend(c2.iter().map(|v| u * v));
         c
     } else {
         vec![]

@@ -188,6 +188,86 @@ pub fn axial(r: &Radiation, holes: &[f64], bell: &[f64]) -> Vec<f64> {
     out
 }
 
+/// A window under two samples wide makes no order-2 part (`directions.ORDER2_MIN_TAU_DT`: there
+/// the linear flow's kinks, not the flow, make the term).
+pub const ORDER2_MIN_TAU_DT: f64 = 1.0;
+/// R's share of the order-2 part c (P2(x) = -R / 2 + (sqrt(3) / 2) U).
+pub const ORDER2_R: f64 = -0.5;
+
+/// U's share of the order-2 part c (`directions.ORDER2_U`, Python's `math.sqrt(3.0) / 2.0`).
+pub fn order2_u() -> f64 {
+    3.0f64.sqrt() / 2.0
+}
+
+/// One source's order-2 kernel as taps on its flow's samples (`directions.order2_taps`):
+/// c_i = sum_k h_k q_{i + k0 + k}, exact for the flow linear between samples. Returns (k0, h).
+pub fn order2_taps(tau: f64, dt: f64, align: f64) -> (i64, Vec<f64>) {
+    let t = tau.abs();
+    let tt = t * t;
+    let big_g = |s: f64| (s * s * s / tt - s) / 2.0;
+    let m0 = ((-t - align) / dt).floor() as i64 - 1;
+    let m1 = ((t - align) / dt).ceil() as i64 + 1;
+    let ints: Vec<f64> = (m0..=m1)
+        .map(|m| {
+            let b = m as f64 * dt + align;
+            let lo = b.max(-t);
+            let hi = (b + dt).min(t);
+            if hi > lo { big_g(hi) - big_g(lo) } else { 0.0 }
+        })
+        .collect();
+    let w = 2.5 / (t * dt);
+    let h = (0..=ints.len())
+        .map(|j| {
+            let before = if j > 0 { ints[j - 1] } else { 0.0 };
+            let here = if j < ints.len() { ints[j] } else { 0.0 };
+            w * (before - here)
+        })
+        .collect();
+    (m0, h)
+}
+
+/// The sources' order-2 part along the axis, c with the pattern c P2(u . axis), Pa at 1 m
+/// (`directions.order2`): per source (|tau| at least `ORDER2_MIN_TAU_DT` samples) its taps on
+/// the flow (nought before the first sample, held after the last), summed tap by tap, the
+/// sources summed in order, times rho / (4 pi).
+pub fn order2(r: &Radiation, holes: &[f64], bell: &[f64]) -> Vec<f64> {
+    let n = bell.len();
+    let nh = r.tau_s.len() - 1;
+    let dt = r.dt;
+    let mut out = vec![0.0; n];
+    if n < 2 {
+        return out;
+    }
+    let mut acc = vec![0.0; n];
+    for k in 0..=nh {
+        let tau = r.tau_s[k];
+        if tau.abs() < ORDER2_MIN_TAU_DT * dt {
+            continue;
+        }
+        let (k0, h) = order2_taps(tau, dt, r.align_s);
+        let q = flow(holes, bell, nh, k);
+        let left = (-k0).max(0) as usize;
+        let right = (k0 + h.len() as i64 - 1).max(0) as usize;
+        let mut qp = vec![0.0; left];
+        qp.extend_from_slice(&q);
+        qp.extend(std::iter::repeat_n(q[n - 1], right));
+        acc.iter_mut().for_each(|a| *a = 0.0);
+        for (j, &hk) in h.iter().enumerate() {
+            let s = (left as i64 + k0 + j as i64) as usize;
+            for (a, &v) in acc.iter_mut().zip(&qp[s..s + n]) {
+                *a += hk * v;
+            }
+        }
+        for (o, a) in out.iter_mut().zip(&acc) {
+            *o += a;
+        }
+    }
+    for o in &mut out {
+        *o *= r.scale;
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -220,6 +300,55 @@ mod tests {
             "{} {want}",
             d[i]
         );
+    }
+
+    /// At low frequencies the order-2 part of one source is tau^2 q''' / 3 (the module's
+    /// derivation: q'(t + s) = q' + s q'' + s^2 q''' / 2 + ..., int P2 mu^2 = 4 / 15), and for
+    /// a sinusoid -5 j2(omega tau) q' exactly.
+    #[test]
+    fn the_order2_part_is_tau_squared_q_triple_prime_over_three() {
+        let n = 96_000;
+        for (tau, f) in [(9.536e-4, 60.0), (3.0e-4, 200.0), (-7.1e-4, 80.0)] {
+            let r = one(tau);
+            let w = 2.0 * std::f64::consts::PI * f;
+            let bell: Vec<f64> = (0..n).map(|i| (w * i as f64 * r.dt).sin()).collect();
+            let c = order2(&r, &[], &bell);
+            let i = n / 2;
+            let t0 = i as f64 * r.dt - r.align_s;
+            // q''' of sin(w t) is -w^3 cos(w t)
+            let want = -tau * tau * w * w * w * (w * t0).cos() / 3.0;
+            let size = tau * tau * w * w * w / 3.0;
+            assert!((c[i] - want).abs() < 0.02 * size, "{tau} {} {want}", c[i]);
+            // the exact value: -5 j2(z) q', j2(z) = (3 / z^3 - 1 / z) sin z - 3 cos z / z^2
+            let z = w * tau.abs();
+            let j2 = (3.0 / (z * z * z) - 1.0 / z) * z.sin() - 3.0 * z.cos() / (z * z);
+            let exact = -5.0 * j2 * w * (w * t0).cos();
+            // within the linear flow's kinks at the samples (7e-4 at 0.3 ms and 200 Hz)
+            assert!((c[i] - exact).abs() < 2e-3 * size, "{tau} {} {exact}", c[i]);
+        }
+    }
+
+    /// A flow quadratic in time (a breath swelling) makes no order-2 part.
+    #[test]
+    fn a_quadratic_flow_makes_no_order2_part() {
+        let r = one(9.0e-4);
+        let n = 4800;
+        let bell: Vec<f64> = (0..n)
+            .map(|i| {
+                let t = i as f64 * r.dt;
+                3e-4 + 2e-3 * t - 5e-3 * t * t
+            })
+            .collect();
+        let c = order2(&r, &[], &bell);
+        assert!(c[1000..3000].iter().all(|v| v.abs() < 1e-9), "{}", c[2000]);
+    }
+
+    /// A window under two samples wide is left out.
+    #[test]
+    fn a_source_at_the_middle_makes_no_order2_part() {
+        let r = one(2.7e-6);
+        let bell: Vec<f64> = (0..4800).map(|i| (i as f64 * 0.1).sin()).collect();
+        assert!(order2(&r, &[], &bell).iter().all(|v| *v == 0.0));
     }
 
     /// A flow held constant (the breath's mean) makes no dipole.

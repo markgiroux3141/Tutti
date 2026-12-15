@@ -95,7 +95,7 @@ def stale(name: str) -> bool:
 def simulate(name: str, ctl, directions: bool = False) -> dict[str, np.ndarray]:
     """The frozen instrument's take on ``ctl`` (``air.Controls``) in Rust: "radiated" (Pa 1 m
     abeam, ``clarinet.simulate``'s), "mouthpiece", "reed", and with ``directions`` "channels"
-    (4, n: W, X, Y, Z, ``tutti.woodwind.directions``)."""
+    (9, n: W, X, Y, Z, V, T, R, S, U, ``tutti.woodwind.directions.channels``)."""
     import tutti_engines
 
     n = ctl.mouth_pa.size
@@ -109,7 +109,7 @@ def simulate(name: str, ctl, directions: bool = False) -> dict[str, np.ndarray]:
     )
     out = {"radiated": rad, "mouthpiece": mp, "reed": reed}
     if directions:
-        out["channels"] = ch.reshape(4, n)
+        out["channels"] = ch.reshape(9, n)
     return out
 
 

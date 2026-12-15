@@ -22,8 +22,8 @@ One piece a session, in this order; each starts from the handoff prompt its pred
 - [x] **WR1** the clarinet as frozen data, its take and first-order channels in Rust
   (2026-12-15, a57f4bb).
 - [x] **SO1** the room takes nine channels (2026-12-15; SECOND_ORDER_PLAN.md "SO1's outcome").
-- [ ] **SO2** the clarinet (and the oboe's method) at second order, checked against TU Berlin
-  (this plan's WR2). Moderate; harder only if the check fails and the bell's beaming must be
+- [x] **SO2** the clarinet (and the oboe's method) at second order, checked against TU Berlin
+  (this plan's WR2; 2026-12-15: built, the check fails, options with numbers for the user). Moderate; harder only if the check fails and the bell's beaming must be
   modelled (then sourced options first, the user's call). Opus; a failed check is a candidate for
   a Fable handoff.
 - [ ] **SO3** the strings at second order: the per-mode leans extended and refitted, Rust,
@@ -58,7 +58,15 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   `scene.seated` turning Q); nothing audible changed (four channels to the bit); the Serenade's
   rooms x 2.2 (basic) and ~x 2.15 on the detailed room's tail, measured under load
   (SECOND_ORDER_PLAN.md "SO1's outcome").
-- Next: SO2 (the sessions above).
+- **SO2 / WR2: the kernel done, the check failed (2026-12-15).** Nine channels from the clarinet's
+  sources, Rust to the bit (`directions.order2`, `radiate::order2`: fixed taps, not running
+  integrals, which lost the term to round-off); TU Berlin's hold as `directivity_kinds.WindKind`.
+  Against TU Berlin's clarinet (`scripts/woodwind/clarinet_directivity.py`): ours stands ~1 dB
+  over its mean where theirs stands 8-12 dB (a monopole bell can't beam); our own bell by the
+  trumpet's BEM brings 2.5-8 kHz to within ~3 dB (r 0.42-0.58, ceiling 0.48-0.67); below 2 kHz
+  it's the player's body. Options A-D in SECOND_ORDER_PLAN.md "SO2's outcome": **the user's
+  call before WR5 puts the clarinet in a room.** The oboe's check deferred to the option.
+- Next: SO3 (the strings), independent of the clarinet's option.
 
 ## What the two have today (the audit, 2026-12-15)
 
