@@ -47,6 +47,11 @@ BIN_S = 0.005  # the traced field's time grid
 KERNEL_POWER = 24  # an arrival's spread over the plane waves: cos^24, 14 degrees to half
 SCATTER_MID_HZ = 707.0
 LATE_SMOOTH = 0.02  # the envelopes smoothed over this share of the time elapsed
+# The field's two loops (the rays' bounces, the tail at the microphones) and the engine's own
+# diffuse tail (`shoebox.responses`) by crates/roomsim ("rust") or by the Python references
+# ("numpy"): the same random draws and the same result, the rays' to the bit and the tails'
+# to round-off (docs/rooms/ROOM_PLAN.md "The big room's field"; `which_engine()`).
+ENGINE = "rust"
 
 
 @dataclass(frozen=True)
@@ -150,6 +155,19 @@ def _lambert(rng, normal: np.ndarray) -> np.ndarray:
     return v / np.maximum(n, 1e-9)[:, None]
 
 
+def which_engine() -> str:
+    """What runs the field's two loops (the rays' bounces here, the tail at the microphones
+    in `shoebox._traced_tail`) and the engine's own diffuse tail (`shoebox.responses`):
+    `ENGINE`, or the Python reference where roomsim is not installed."""
+    if ENGINE == "rust":
+        from tutti.rooms import gpu
+
+        return "rust" if gpu.module() is not None else "numpy"
+    if ENGINE != "numpy":
+        raise ValueError(f"field.ENGINE {ENGINE!r}: rust or numpy")
+    return ENGINE
+
+
 def trace(
     room,
     source_m: np.ndarray,
@@ -167,6 +185,7 @@ def trace(
     n_dirs: int = 96,
     seed: int = 0,
     smooth: bool = True,
+    engine: str | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Rays from a point in a shoebox (the module's doc). Returns
 
@@ -181,29 +200,97 @@ def trace(
     Left out of w: a ray only mirrored so far that has bounced `exact_orders` times or fewer,
     or arrives before `ism_s` (over the `fade_s` before it the count fades in as the images
     fade out). Scattered rays always count.
+
+    `engine` (None: `which_engine()`): the rays' bounces by "rust"
+    (crates/roomsim/src/field.rs, on every core) or by "numpy", the reference
+    (`_bounces_numpy`). Both take the same draws from numpy's generator, in the same order,
+    and what they return is the same (tests/rooms/test_field.py).
     """
     from tutti.rooms.shoebox import fibonacci_sphere
 
     c = SPEED_OF_SOUND_M_S
-    dims = np.array(room.dims_m, float)
     alpha = alphas(room, bands_hz)  # (6, B)
     scat = scatters(room, bands_hz, scatter)  # (6, B)
-    q_wall = scat.mean(axis=1)  # the chance a ray is scattered at each wall
-    nb = len(bands_hz)
     rx = np.asarray(receivers_m, float).reshape(-1, 3)
     radii = np.broadcast_to(np.asarray(radii_m, float), (len(rx),))
     nt = int(np.ceil(t_max_s / BIN_S)) + 1
     rng = np.random.default_rng([seed, zlib.crc32(b"room rays")])
+    plane = fibonacci_sphere(n_dirs)
+    run = _bounces_rust if (engine or which_engine()) == "rust" else _bounces_numpy
+    change, w = run(
+        rng, np.array(room.dims_m, float), np.asarray(source_m, float),
+        fibonacci_sphere(n_rays), rx, radii, alpha, scat, plane, t_max_s, nt,
+        int(exact_orders), float(ism_s), float(fade_s), weights,
+    )  # fmt: skip
 
-    p = np.repeat(np.asarray(source_m, float)[None, :], n_rays, axis=0)
-    d = fibonacci_sphere(n_rays).copy()
+    tb = (np.arange(nt) + 0.5) * BIN_S
+    air = air_absorption_db_per_m(bands_hz, room.temp_c, room.rh_percent)
+    air_t = 10 ** (-air[:, None] * c * tb[None, :] / 10)  # (B, T)
+    remaining = np.clip(1.0 + np.cumsum(change[:, :nt], axis=1) / n_rays, 0.0, None) * air_t
+    for ri in range(len(rx)):
+        w[ri] /= BIN_S * (4.0 / 3.0 * np.pi * radii[ri] ** 3) * n_rays
+    w *= air_t[None, None, None]
+    if smooth:
+        kd = np.clip(plane @ plane.T, 0.0, 1.0) ** KERNEL_POWER
+        kd /= kd.sum(axis=0, keepdims=True)  # each arrival's energy spread, none made
+        # each as one matrix product (over the plane waves, then over time). Written as
+        # `einsum("ij,rcjbt->rcibt")` and a product per receiver, channel and plane wave
+        # (thousands of small ones), the two took most of a trace's time
+        w = np.moveaxis(np.tensordot(kd, w, axes=(1, 2)), 0, 2)
+        w = (w.reshape(-1, nt) @ _late_smoother(nt).T).reshape(w.shape)
+    return tb, remaining, w
+
+
+def _bounces_rust(
+    rng, dims, source_m, first, rx, radii, alpha, scat, plane, t_max_s, nt, exact_orders,
+    ism_s, fade_s, weights,
+):  # fmt: skip
+    """`_bounces_numpy` by crates/roomsim/src/field.rs: every ray stepped a bounce at a time,
+    each bounce's draws taken from `rng` as the reference takes them (a uniform per ray
+    alive, then three normals per scattered ray), so the rays are the reference's own, and
+    the count's sums taken in the reference's order."""
+    from tutti.rooms import gpu
+
+    def flat(x):
+        return np.ascontiguousarray(x, float).ravel()
+
+    nb = alpha.shape[1]
+    tr = gpu.module().FieldRays(
+        flat(dims), flat(source_m), flat(first), flat(rx),
+        flat([radii[ri] ** 2 for ri in range(len(rx))]), nb, flat(alpha), flat(scat),
+        flat(scat.mean(axis=1)), flat(plane), float(t_max_s), int(nt), BIN_S,
+        SPEED_OF_SOUND_M_S, exact_orders, ism_s, fade_s,
+    )  # fmt: skip
+    alive = tr.alive()
+    while alive:
+        scattered = tr.bounce(rng.random(alive))
+        alive = tr.turn(rng.standard_normal((scattered, 3)).ravel())
+    change = np.asarray(tr.change()).reshape(nb, nt + 1)
+    nc = 1 if weights is None else len(weights)
+    w = tr.binned(None if weights is None else flat(weights))
+    return change, np.asarray(w).reshape(len(rx), nc, len(plane), nb, nt)
+
+
+def _bounces_numpy(
+    rng, dims, source_m, first, rx, radii, alpha, scat, plane, t_max_s, nt, exact_orders,
+    ism_s, fade_s, weights,
+):  # fmt: skip
+    """The rays' bounces, the reference: every ray to its next wall at once, until none is
+    left. Returns the change in the energy the rays carry (bands, nt + 1) and the count
+    (receivers, channels, plane waves, bands, nt): each stretch of a ray inside a receiver's
+    sphere, its time (with the hand-over's fade) times the ray's energy and the channel's
+    weight for the ray, summed by the plane wave it arrives as and its time bin."""
+    c = SPEED_OF_SOUND_M_S
+    q_wall = scat.mean(axis=1)  # the chance a ray is scattered at each wall
+    n_rays, nb = len(first), alpha.shape[1]
+    p = np.repeat(source_m[None, :], n_rays, axis=0)
+    d = first.copy()
     a = np.ones((n_rays, nb))  # each ray's energy per band (per unit at the start)
     t = np.zeros(n_rays)
     order = np.zeros(n_rays, np.int32)
     spec = np.ones(n_rays, bool)  # only mirrored so far
     alive = np.arange(n_rays)
     change = np.zeros((nb, nt + 1))  # the change in the energy the rays carry, by time
-    plane = fibonacci_sphere(n_dirs)
     events = [[] for _ in rx]
     while len(alive):
         pp, dd = p[alive], d[alive]
@@ -270,12 +357,8 @@ def trace(
         spec[alive] = sa & ~go
         order[alive] = oa + 1
         alive = alive[(t[alive] < t_max_s) & (e.max(axis=1) > 1e-9)]
-
-    tb = (np.arange(nt) + 0.5) * BIN_S
-    air = air_absorption_db_per_m(bands_hz, room.temp_c, room.rh_percent)
-    air_t = 10 ** (-air[:, None] * c * tb[None, :] / 10)  # (B, T)
-    remaining = np.clip(1.0 + np.cumsum(change[:, :nt], axis=1) / n_rays, 0.0, None) * air_t
     nc = 1 if weights is None else len(weights)
+    n_dirs = len(plane)
     w = np.zeros((len(rx), nc, n_dirs, nb, nt))
     for ri, ev in enumerate(events):
         if not ev:
@@ -291,14 +374,7 @@ def trace(
             ec = e[ok] if weights is None else e[ok] * weights[ci][ray[ok]]
             for b in range(nb):
                 w[ri, ci, :, b, :] = np.bincount(flat, ec[:, b], n_dirs * nt).reshape(n_dirs, nt)
-        w[ri] /= BIN_S * (4.0 / 3.0 * np.pi * radii[ri] ** 3) * n_rays
-    w *= air_t[None, None, None]
-    if smooth:
-        kd = np.clip(plane @ plane.T, 0.0, 1.0) ** KERNEL_POWER
-        kd /= kd.sum(axis=0, keepdims=True)  # each arrival's energy spread, none made
-        w = np.einsum("ij,rcjbt->rcibt", kd, w)
-        w = w @ _late_smoother(nt).T
-    return tb, remaining, w
+    return change, w
 
 
 def at_samples(w: np.ndarray, lead_s: np.ndarray, n: int, fs: float) -> np.ndarray:

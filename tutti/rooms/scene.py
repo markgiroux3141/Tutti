@@ -42,7 +42,7 @@ import numpy as np
 from tutti.core.common import FS, LUFS_TARGET, REPO
 from tutti.rooms import entries, gpu, presets
 from tutti.rooms.directivity import Dipole
-from tutti.rooms.field import Field
+from tutti.rooms.field import Field, which_engine
 from tutti.rooms.polyroom import PolyRoom
 from tutti.rooms.shoebox import SURFACES, Shoebox, aim_vector
 from tutti.rooms.shoebox import Mic as RoomMic
@@ -213,6 +213,9 @@ def _key(scene: Scene, room, places, patterns, seeds, mics: list[RoomMic], kw: d
         h.update((here / f"{f}.py").read_bytes())
     backend = gpu.backend()
     mod = gpu.module()
+    # the tails (and a traced field's rays) are roomsim's or the Python references
+    # (`field.ENGINE`)
+    traced_by = which_engine()
 
     def pat(p):
         if p is None:
@@ -232,8 +235,11 @@ def _key(scene: Scene, room, places, patterns, seeds, mics: list[RoomMic], kw: d
         "fs": scene.fs,
         "kw": kw,
         "field": scene.field.key() if scene.field is not None else None,
+        "field_by": traced_by,
         "backend": backend,
-        "roomsim": getattr(mod, "SOURCE_HASH", None) if backend != "numpy" else None,
+        "roomsim": getattr(mod, "SOURCE_HASH", None)
+        if backend != "numpy" or traced_by == "rust"
+        else None,
     }
     h.update(json.dumps(data, sort_keys=True, default=str).encode())
     return h.hexdigest()[:32]

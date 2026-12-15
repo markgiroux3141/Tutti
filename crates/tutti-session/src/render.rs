@@ -275,6 +275,9 @@ pub struct Piece {
     pub cached: bool,
     /// the rests inside it a cut was tried at and given up, the sound ringing through them
     pub rung_through: usize,
+    /// a ring-out's last piece: how long the engine runs on past the request's end with the
+    /// player held (`take::held`), seconds; 0 for every other piece
+    pub hold_s: f64,
     #[serde(skip)]
     pub lowered: Lowered,
 }
@@ -310,21 +313,32 @@ pub fn pieces(
     let (mut a, mut k) = (first, 0);
     while a < last {
         let mut rung_through = 0;
-        let (b, lowered, key, plain) = loop {
+        let (b, lowered, key, plain, hold_s) = loop {
             let b = ends[k];
             // the piece's own content (seed apart) says which repeat it is
             let mut lowered = lower::lower(p, Some((a, b)), &opts.seeded(0))?;
             let plain = lowered.content().to_string();
             let repeat = seen.get(&plain).copied().unwrap_or(0);
             lowered.request["seed"] = json!(opts.seed + repeat);
-            let key = key(inst, &lowered.content());
+            // a take that rings out: its last piece is the same request, run on past its end
+            // (another sound to keep, so another key)
+            let hold_s = if opts.ring_out && b == last {
+                lower::RING_OUT_MAX_S - lower::TAIL_S
+            } else {
+                0.0
+            };
+            let key = if hold_s > 0.0 {
+                key(inst, &json!({"take": lowered.content(), "hold_s": hold_s}))
+            } else {
+                key(inst, &lowered.content())
+            };
             // its ring reaches the next note: no cut here, the passage goes on through the rest
             if b < last && cache.ring(&key).is_some_and(|r| r > rest(b)) {
                 k += 1;
                 rung_through += 1;
                 continue;
             }
-            break (b, lowered, key, plain);
+            break (b, lowered, key, plain, hold_s);
         };
         *seen.entry(plain).or_default() += 1;
         out.push(Piece {
@@ -332,9 +346,10 @@ pub fn pieces(
             last: b,
             start_s: p.times_s[a].0 - t_origin,
             music_s: p.times_s[b - 1].1 - p.times_s[a].0,
-            take_s: lowered.work_s(),
+            take_s: lowered.work_s() + hold_s * lowered.wear.runs(lowered.seconds) as f64,
             cached: cache.has(&key),
             rung_through,
+            hold_s,
             key,
             lowered,
         });
@@ -384,14 +399,53 @@ pub struct Take {
     pub computed_music_s: f64,
     /// the gain that brought it to -20 LUFS (None: silence)
     pub gain: Option<f64>,
+    /// a take that rings out (`lower::Opts::ring_out`): how long its last note rings before
+    /// the take ends, seconds (infinite: it had not rung down in `lower::RING_OUT_MAX_S`)
+    pub ring_out_s: Option<f64>,
+}
+
+/// A take that rings out ends on a fade this long, seconds: its end is [`RING_DB`] under the
+/// piece's loudest, and the fade takes that last step to nothing.
+pub const RING_OUT_FADE_S: f64 = RING_WINDOW_S;
+
+/// The samples kept of a ring-out's last piece: to its last note's end, then what rings
+/// (`ring_s`, at least `lower::TAIL_S`) and the fade.
+fn rung_out(len: usize, fs: f64, end_s: f64, ring_s: f64) -> usize {
+    if !ring_s.is_finite() {
+        return len;
+    }
+    let keep_s = end_s + (ring_s + RING_OUT_FADE_S).max(lower::TAIL_S);
+    len.min((keep_s * fs).ceil() as usize)
+}
+
+/// The fade that ends a ring-out: the gains of the last samples of `len` (a raised cosine
+/// down to nothing), from the sample they start at.
+fn fade_out(len: usize, fs: f64) -> (usize, Vec<f64>) {
+    let n = ((RING_OUT_FADE_S * fs) as usize).min(len);
+    let gains = (0..n)
+        .map(|i| 0.5 * (1.0 + (std::f64::consts::PI * (i + 1) as f64 / n as f64).cos()))
+        .collect();
+    (len - n, gains)
+}
+
+/// How many pieces a render computes side by side: `$TUTTI_JOBS`, else the machine's cores
+/// (half its threads, where each core has two), at least one. A piece is one core's work.
+pub fn jobs() -> usize {
+    std::env::var("TUTTI_JOBS")
+        .ok()
+        .and_then(|v| v.trim().parse::<usize>().ok())
+        .filter(|n| *n > 0)
+        .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get() / 2))
+        .max(1)
 }
 
 /// Render the notes `window` of a planned part (None: all), computing only the pieces the
-/// cache doesn't hold. `progress` is called before each computed piece and at the end;
-/// `cancel` stops it between pieces. `directions`: the take is going into a room, so every
-/// piece's channels W, X, Y, Z are computed too ([`channels`]); off while composing (the
-/// user's call, 2026-12-14: they cost compute and the listening take is the same sound). A
-/// piece the cache holds without its channels is played again for them.
+/// cache doesn't hold, [`jobs`] of them side by side. `progress` is called before each batch
+/// of computed pieces and at the end; `cancel` stops it between batches. `directions`: the
+/// take is going into a room, so every piece's channels W, X, Y, Z are computed too
+/// ([`channels`]); off while composing (the user's call, 2026-12-14: they cost compute and
+/// the listening take is the same sound). A piece the cache holds without its channels is
+/// played again for them.
 #[allow(clippy::too_many_arguments)]
 pub fn render(
     p: &PlannedPart,
@@ -403,30 +457,47 @@ pub fn render(
     cancel: &AtomicBool,
     directions: bool,
 ) -> Result<Take, String> {
+    render_by(
+        p,
+        inst,
+        window,
+        opts,
+        cache,
+        progress,
+        cancel,
+        directions,
+        jobs(),
+    )
+}
+
+/// [`render`] with `jobs` pieces computed side by side.
+///
+/// The take is the same to the sample whatever `jobs` is. A piece's sound depends on its key
+/// alone (its content and seed), and the plan that ends a render is the one plan in which
+/// every piece is rendered and none rings into the next: at each start the first rest the
+/// passage before it does not ring across, whichever pieces were computed on the way. Side
+/// by side, a piece may be computed that a neighbour's ring then joins to it (one at a time
+/// it would not have been): its cores' time is lost, not the take's.
+#[allow(clippy::too_many_arguments)]
+pub fn render_by(
+    p: &PlannedPart,
+    inst: &Instrument,
+    window: Option<(usize, usize)>,
+    opts: &Opts,
+    cache: &TakeCache,
+    progress: &dyn Fn(&Progress),
+    cancel: &AtomicBool,
+    directions: bool,
+    jobs: usize,
+) -> Result<Take, String> {
     let spec = inst.spec()?;
     let fs = dsp::FS_OUT as f64;
     let mut prog = Progress::default();
     let started = std::time::Instant::now();
     let toward = directions && !spec.body.leans.is_empty();
-    // compute what is missing, a piece at a time: a new piece's ring may join it to the next
-    let pieces = loop {
-        let ps = pieces(p, inst, window, opts, cache)?;
-        let todo: Vec<&Piece> = ps
-            .iter()
-            .filter(|x| !x.cached || (toward && !cache.has_channels(&x.key)))
-            .collect();
-        prog.pieces = prog.done + todo.len();
-        prog.music_s = prog.done_s + todo.iter().map(|x| x.take_s).sum::<f64>();
-        let Some(piece) = todo.first() else {
-            break ps;
-        };
-        if cancel.load(Ordering::Relaxed) {
-            return Err("cancelled".into());
-        }
-        prog.current_s = piece.take_s;
-        progress(&prog);
+    let play = |piece: &Piece| -> Result<(), String> {
         let low = &piece.lowered;
-        let a = take::render(
+        let a = take::render_ringing(
             &inst.profile,
             &spec,
             &low.request,
@@ -434,13 +505,61 @@ pub fn render(
             &low.wear,
             false,
             toward,
+            piece.hold_s,
         )?;
         let end_s = low.notes.last().map_or(0.0, |n| n.2);
         let ring = ring_s(&a.samples, fs, end_s);
         cache.put_channels(&piece.key, a.channels);
         cache.put(&piece.key, a.samples, ring);
-        prog.done += 1;
-        prog.done_s += piece.take_s;
+        Ok(())
+    };
+    // compute what is missing, a batch at a time: a new piece's ring may join it to the next
+    let pieces = loop {
+        let ps = pieces(p, inst, window, opts, cache)?;
+        let mut todo: Vec<&Piece> = vec![];
+        for x in &ps {
+            let lacks = !x.cached || (toward && !cache.has_channels(&x.key));
+            if lacks && !todo.iter().any(|t| t.key == x.key) {
+                todo.push(x);
+            }
+        }
+        prog.pieces = prog.done + todo.len();
+        prog.music_s = prog.done_s + todo.iter().map(|x| x.take_s).sum::<f64>();
+        if todo.is_empty() {
+            break ps;
+        }
+        if cancel.load(Ordering::Relaxed) {
+            return Err("cancelled".into());
+        }
+        let batch = &todo[..todo.len().min(jobs.max(1))];
+        let batch_s: f64 = batch.iter().map(|x| x.take_s).sum();
+        prog.current_s = batch_s;
+        progress(&prog);
+        if let [piece] = batch {
+            play(piece)?;
+        } else {
+            let done: Vec<Result<(), String>> = std::thread::scope(|s| {
+                let playing: Vec<_> = batch
+                    .iter()
+                    .map(|piece| {
+                        let play = &play;
+                        s.spawn(move || play(piece))
+                    })
+                    .collect();
+                playing
+                    .into_iter()
+                    .map(|h| {
+                        h.join()
+                            .unwrap_or_else(|_| Err("a piece's render panicked".into()))
+                    })
+                    .collect()
+            });
+            for d in done {
+                d?;
+            }
+        }
+        prog.done += batch.len();
+        prog.done_s += batch_s;
     };
     let origin_s = pieces[0].start_s - lower::LEAD_S;
     let mut mix: Vec<f64> = vec![];
@@ -448,17 +567,25 @@ pub fn render(
     let mut places = vec![];
     let mut unheard: Vec<String> = vec![];
     let mut skipped = vec![];
-    for piece in &pieces {
+    let mut ring_out_s = None;
+    for (k, piece) in pieces.iter().enumerate() {
         let audio = cache
             .get(&piece.key)
             .ok_or("a rendered piece is gone from the cache")?;
         // the piece's own lead-in sits before its first note: put its first sample there
         let offset_s = piece.start_s - lower::LEAD_S - origin_s;
         let at = (offset_s * fs).round() as usize;
-        if mix.len() < at + audio.len() {
-            mix.resize(at + audio.len(), 0.0);
+        let mut keep = audio.len();
+        if opts.ring_out && k + 1 == pieces.len() {
+            let end_s = piece.lowered.notes.last().map_or(0.0, |n| n.2);
+            let ring = cache.ring(&piece.key).unwrap_or(f64::INFINITY);
+            keep = rung_out(audio.len(), fs, end_s, ring);
+            ring_out_s = Some(ring);
         }
-        for (i, v) in audio.iter().enumerate() {
+        if mix.len() < at + keep {
+            mix.resize(at + keep, 0.0);
+        }
+        for (i, v) in audio[..keep].iter().enumerate() {
             mix[at + i] += *v as f64;
         }
         for (i, t0, t1) in &piece.lowered.notes {
@@ -483,6 +610,12 @@ pub fn render(
     }
     prog.current_s = 0.0;
     progress(&prog);
+    if ring_out_s.is_some() {
+        let (from, gains) = fade_out(mix.len(), fs);
+        for (v, g) in mix[from..].iter_mut().zip(gains) {
+            *v *= g;
+        }
+    }
     let (samples, gain) = match dsp::normalize(&mix, dsp::FS_OUT, dsp::LUFS) {
         Some((y, g)) => (y, Some(g)),
         None => (mix, None),
@@ -501,6 +634,7 @@ pub fn render(
         cost_s: started.elapsed().as_secs_f64(),
         computed_music_s: prog.done_s,
         gain,
+        ring_out_s,
     })
 }
 
@@ -528,9 +662,16 @@ pub fn channels(t: &Take, cache: &TakeCache) -> Result<Vec<Vec<f32>>, String> {
             }
         }
     }
+    // the take's own length (a ring-out's last piece is cut back to what sounds), and its end
     let n = t.samples.len();
     for out in &mut mix {
         out.resize(n, 0.0);
+        if t.ring_out_s.is_some() {
+            let (from, gains) = fade_out(n, fs);
+            for (v, g) in out[from..].iter_mut().zip(gains) {
+                *v = (*v as f64 * g) as f32;
+            }
+        }
     }
     Ok(mix)
 }
@@ -624,6 +765,105 @@ mod tests {
         }
         assert_eq!(go(true).computed, 0);
         assert_eq!(go(false).computed, 0);
+    }
+
+    #[test]
+    fn pieces_side_by_side_are_the_take_one_at_a_time() {
+        // a part cut at its rests, its pieces computed one after another and then four at a
+        // time (each from an empty cache): the same pieces, the same take and the same
+        // channels, to the sample
+        use crate::session::Session;
+        let lib = Arc::new(crate::Library::new(crate::Library::default_root()).unwrap());
+        let file = crate::Library::default_root().join("data/scores/sketches/violin_rests.ly");
+        let s = Session::open(lib, file).unwrap();
+        let id = s.parts()[0].id.clone();
+        let p = s.plan(&id).unwrap();
+        let go = |jobs: usize| {
+            let cache = TakeCache::new(None);
+            let t = render_by(
+                &p.planned,
+                &p.instrument,
+                None,
+                &p.opts,
+                &cache,
+                &|_| {},
+                &AtomicBool::new(false),
+                true,
+                jobs,
+            )
+            .unwrap();
+            let rows = channels(&t, &cache).unwrap();
+            (t, rows)
+        };
+        let (one, one_rows) = go(1);
+        let (four, four_rows) = go(4);
+        assert!(one.pieces.len() >= 2, "{} piece", one.pieces.len());
+        let keys = |t: &Take| t.pieces.iter().map(|x| x.key.clone()).collect::<Vec<_>>();
+        assert_eq!(keys(&one), keys(&four));
+        assert!(one.samples == four.samples);
+        assert!(one_rows == four_rows);
+        assert_eq!(one.gain, four.gain);
+        // side by side, no fewer pieces were computed (one joined to its neighbour is lost)
+        assert!(four.computed >= one.computed);
+    }
+
+    #[test]
+    fn a_take_that_rings_out_is_the_take_and_then_its_ring() {
+        // the same part plain and rung out: the pieces before the last are the same pieces,
+        // the sound is the same to the sample up to where the plain take ends (the request
+        // is the same: the engine runs on with the player held), and the take ends rung
+        // down, on nothing
+        use crate::session::Session;
+        let lib = Arc::new(crate::Library::new(crate::Library::default_root()).unwrap());
+        let file = crate::Library::default_root().join("data/scores/sketches/violin_rests.ly");
+        let s = Session::open(lib, file).unwrap();
+        let id = s.parts()[0].id.clone();
+        let p = s.plan(&id).unwrap();
+        let go = |ring_out: bool| {
+            let cache = TakeCache::new(None);
+            let mut opts = p.opts.clone();
+            opts.ring_out = ring_out;
+            let t = render_by(
+                &p.planned,
+                &p.instrument,
+                None,
+                &opts,
+                &cache,
+                &|_| {},
+                &AtomicBool::new(false),
+                true,
+                4,
+            )
+            .unwrap();
+            let rows = channels(&t, &cache).unwrap();
+            (t, rows)
+        };
+        let (plain, plain_rows) = go(false);
+        let (rung, rung_rows) = go(true);
+        let keys = |t: &Take| t.pieces.iter().map(|x| x.key.clone()).collect::<Vec<_>>();
+        let (a, b) = (keys(&plain), keys(&rung));
+        assert!(a.len() >= 2 && a.len() == b.len());
+        assert_eq!(a[..a.len() - 1], b[..b.len() - 1]);
+        assert_ne!(a.last(), b.last());
+        assert!(plain.ring_out_s.is_none());
+        let ring = rung.ring_out_s.unwrap();
+        assert!(ring.is_finite() && ring > 0.0, "{ring}");
+        // the channels are pascals (no take's gain): equal until the plain take's last 0.1 s,
+        // where its own end is (the resampler's edge) and the rung take's fade may be
+        let fs = plain.fs as usize;
+        let n = plain.samples.len().min(rung.samples.len()) - fs / 10;
+        assert!(n > fs);
+        for (x, y) in plain_rows.iter().zip(&rung_rows) {
+            assert!(x[..n] == y[..n]);
+        }
+        // it ends on nothing, and no sooner than the plain take's ring
+        assert!(rung.samples.len() + fs / 10 >= plain.samples.len());
+        assert_eq!(*rung.samples.last().unwrap(), 0.0);
+        assert!(rung_rows.iter().all(|x| *x.last().unwrap() == 0.0));
+        let keep = rung_out(10 * fs, fs as f64, 2.0, 0.5);
+        assert_eq!(keep, ((2.0 + lower::TAIL_S) * fs as f64).ceil() as usize);
+        assert_eq!(rung_out(10 * fs, fs as f64, 2.0, f64::INFINITY), 10 * fs);
+        assert_eq!(rung_out(3 * fs, fs as f64, 2.0, 4.0), 3 * fs);
     }
 
     #[test]
