@@ -84,6 +84,53 @@ with V-U nought, and a reader that wants four takes the first four.
   times against the table above.
 - Nothing audible changes: the strings still send four channels until SO3.
 
+**SO1's outcome (done 2026-12-15).**
+
+- **The audit, before any change.** Every path takes any `emit`, signed, with no order-1 step:
+  the image sources and the diffraction weight each path by `emit_cap` (signed D toward where
+  it leaves); the basic tail starts from the window's image energy with |D| per band, each
+  channel its own noise; the rays (`_ray_weights`, `field.trace`, roomsim's `binned` and
+  `rays.rs`) start with |D|^2 per channel and count channel by channel. The late fields' powers
+  add up right because the channels' functions are orthogonal over the sphere (a diffuse
+  field's cross terms vanish), at order 2 as at order 1. Order-1 only: the wave solver (a
+  dipole's two points; anything else with an `emit` fell through to unpacking a cap), and two
+  places outside the engine, `levels.sound_power_db` (every channel past W at a third) and
+  `ensemble.sources(alike=True)` (the top as W + Z). Not changed, for every order alike: the
+  late field carries |D|, not D's sign (each channel's late field is its own, by design).
+- **Built.** `tutti/rooms/directivity.py`: `order2`, `harmonics`, `toward`, `q_matrix` /
+  `from_q`, `Order2` (an order-2 channel's pattern, its `emit` the channel's function of the
+  room-frame direction). `tutti/rooms/scene.py`: a `Source` of 1, 4 or 9 channels; `_parts`
+  gives channels 4-8 `Order2` patterns and seeds of their own (`1000 s + 500 + 8 si + k`: the
+  four keep theirs; a scene whose seeds would meet, past ~60 players, is refused); `_key`'s
+  `["order2", channel]`; `seated` turns nine channels (Q -> R Q R^T) and four exactly as
+  before. `tutti/rooms/wave.py` `refuse_order2` (checked first thing in
+  `shoebox.responses`, so such a scene stops before any work). `ensemble.takes` reads 4- or
+  9-channel files; `sources(alike=True)` takes W + Z + R for nine; `levels.sound_power_db`
+  counts V-U at a fifth. Editing `directivity.py` and `shoebox.py` moved every cached
+  response's key (the code is in it): the next render of each scene pays its room once.
+- **Checked** (tests/rooms/test_second_order.py, 8 tests, ~10 s; tests/rooms/ 77 passed): the
+  functions' mean squares (1, 1 / 3, 1 / 5) and orthogonality, the projection rule, exact on a
+  Gauss-Legendre sphere; Q and back; the turn's identity (toward R u the turned source sends
+  what it sent toward u, 20 random rotations x 9 random channels; four channels as before and
+  the nine's first four, to the bit); the direct sound in a free field at 8 directions is the
+  nine channels' pattern (R up 1, sideways -1 / 2) within 0.005; four channels and the same
+  padded to nine print the same to the bit, basic room and detailed (every switch on); the
+  wave solver refuses. On the scoring stage itself (the first violin, the middle pair, both
+  rooms): four channels by the new code equal the old code's responses to the bit, and the
+  nine's first four rows too. **One caveat:** with threaded BLAS the traced field's smoothing
+  (`field.trace`: two matrix products whose shapes grow with the channels) can move the first
+  four by ~1e-17 of the largest value (the Serenade's detailed room: 1.6e-17; with
+  `OPENBLAS_NUM_THREADS=1` none): far below float32, the responses cache's precision.
+- **Measured** (`scripts/rooms/second_order_speed.py` -> reports/rooms/second_order/
+  so1_times.json; the Serenade's 5 players, 6 microphones; each room four, nine, four channels
+  in a row). **Not idle**: the French horn's batches (14 workers) took 55-80 % of the 16 cores
+  throughout, so the times are relative. The basic room 42 / 40 s -> 90 s (x 2.2, the load
+  steady at ~75 %): the estimate's x 2.25, at idle ~31.5 -> ~70 s. The detailed room 239 / 175
+  s -> 292 s: its tail at the microphones (most of it) 122-126 s -> 266 s (x 2.15); the rays
+  are traced once a place for all channels and don't grow (16 s at nine, 44-108 s at four as
+  the load swung); the images 5-9 s. At idle that projects to ~2.5 + 12 + 112 x 2.15 ~ 255 s
+  (the estimate ~285 s); an idle run is still to do when the machine is free.
+
 ### SO2. The clarinet and the oboe at second order (with the winds' WR2)
 
 - `tutti/woodwind/directions.py` (the reference) and `crates/tutti-woodwind/src/radiate.rs`: the

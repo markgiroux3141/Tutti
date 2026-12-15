@@ -21,8 +21,7 @@ One piece a session, in this order; each starts from the handoff prompt its pred
 - [x] **WR0** the plan (2026-12-15).
 - [x] **WR1** the clarinet as frozen data, its take and first-order channels in Rust
   (2026-12-15, a57f4bb).
-- [ ] **SO1** the room takes nine channels. Moderate: plumbing and one rotation, well specified.
-  Opus.
+- [x] **SO1** the room takes nine channels (2026-12-15; SECOND_ORDER_PLAN.md "SO1's outcome").
 - [ ] **SO2** the clarinet (and the oboe's method) at second order, checked against TU Berlin
   (this plan's WR2). Moderate; harder only if the check fails and the bell's beaming must be
   modelled (then sourced options first, the user's call). Opus; a failed check is a candidate for
@@ -55,7 +54,11 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   breath start and a taper; `directions.abeam` equals `reed_rust._radiate` to the bit; the channels
   are their Python reference to the bit (W the sound abeam, X the axial dipole, Y and Z nought).
   A 3.2 s line costs 1.4 s of engine and 0.65 s of player in Python today.
-- Next: SO1 (the sessions above).
+- **SO1: done (2026-12-15).** The room takes 9-channel sources (`directivity.Order2`,
+  `scene.seated` turning Q); nothing audible changed (four channels to the bit); the Serenade's
+  rooms x 2.2 (basic) and ~x 2.15 on the detailed room's tail, measured under load
+  (SECOND_ORDER_PLAN.md "SO1's outcome").
+- Next: SO2 (the sessions above).
 
 ## What the two have today (the audit, 2026-12-15)
 

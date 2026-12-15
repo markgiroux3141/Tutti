@@ -446,12 +446,13 @@ def responses(
     log?}) puts the wave solver under the crossover (tutti.rooms.wave, ROOM_LOOP_PLAN.md
     R10): below it the room's modes, above it this model. `directivity` per source: None
     (omni), (tutti.rooms.directivity.Directivity, its aim as a unit vector) or a
-    tutti.rooms.directivity.Dipole (a first-order source's channel): every image
-    and diffraction path weighted by D in the direction it leaves the source, the rays started
-    with |D|^2, the wave solver's source its body in the grid (a dipole: two opposite
-    points). `log` takes progress lines with ETAs (tutti.rooms.progress). `tail_offsets` per
-    source (sources sharing a seed: a stereo pair's sides): where it sits from the place its seed's
-    field is drawn for, its tail's plane waves delayed by u . offset / c as a mic's are, so
+    tutti.rooms.directivity.Dipole (a first-order source's channel) or Order2 (a second-order
+    source's order-2 channel): every image and diffraction path weighted by D in the direction
+    it leaves the source, signed, the rays started with |D|^2, the wave solver's source its
+    body in the grid (a dipole: two opposite points; an order-2 channel: refused). `log`
+    takes progress lines with ETAs (tutti.rooms.progress). `tail_offsets` per source (sources
+    sharing a seed: a stereo pair's sides): where it sits from the place its seed's field is
+    drawn for, its tail's plane waves delayed by u . offset / c as a mic's are, so
     two sides cohere as the diffuse field's sinc(k d) and at zero spacing are one field.
     `field` (a shoebox's; tutti.rooms.field.Field): a big room's field, each part a switch:
     reflections of the first orders exact whenever they arrive, walls that scatter, the late
@@ -461,6 +462,10 @@ def responses(
     from tutti.rooms.polyroom import RECEIVER_RAYS, PolyRoom, ray_decay, rt60_from_decay
     from tutti.rooms.progress import Step
 
+    if wave:  # before anything is computed: the solver has no order-2 source
+        from tutti.rooms.wave import refuse_order2
+
+        refuse_order2(directivity)
     backend = gpu.resolve(backend)
     c = SPEED_OF_SOUND_M_S
     poly = isinstance(room, PolyRoom)

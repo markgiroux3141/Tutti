@@ -71,10 +71,16 @@ PP_LW_DB = {k: WEINZIERL_2018[k][3] for k in STRINGS}
 
 
 def sound_power_db(channels: np.ndarray) -> float:
-    """L_W of channels (4, n) W, X, Y, Z or (n,) the same every way, Pa at 1 m, over the whole
-    of what is given, dB re 1 pW."""
+    """L_W of channels (4, n) W, X, Y, Z, (9, n) W-Z, V, T, R, S, U or (n,) the same every way,
+    Pa at 1 m, over the whole of what is given, dB re 1 pW: the mean square over the sphere,
+    each channel's own times its function's (1, 1 / 3 for X-Z, 1 / 5 for V-U; the functions
+    are orthogonal, docs/rooms/SECOND_ORDER_PLAN.md "The convention")."""
     ch = np.atleast_2d(np.asarray(channels, float))
-    ms = np.mean(ch[0] ** 2) + (np.mean(ch[1:] ** 2, axis=1).sum() / 3 if len(ch) > 1 else 0.0)
+    if len(ch) not in (1, 4, 9):
+        raise ValueError(f"sound power: 1, 4 or 9 channels, not {len(ch)}")
+    ms = np.mean(ch[0] ** 2) + (np.mean(ch[1:4] ** 2, axis=1).sum() / 3 if len(ch) > 1 else 0.0)
+    if len(ch) == 9:
+        ms += np.mean(ch[4:] ** 2, axis=1).sum() / 5
     return float(10 * np.log10(max(ms, 1e-30) / P_REF**2) + 10 * np.log10(4 * np.pi))
 
 

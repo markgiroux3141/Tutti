@@ -88,7 +88,8 @@ def takes(
     log=print,
     jobs: int | None = None,
 ) -> dict[str, np.ndarray]:
-    """Each part's channels (4, n) at 48 kHz in pascals at 1 m, at its place in the score's
+    """Each part's channels (4, n), or (9, n) for a second-order take
+    (docs/rooms/SECOND_ORDER_PLAN.md), at 48 kHz in pascals at 1 m, at its place in the score's
     time (all of one length). `parts`: the score's part -> (the instrument, the take's seed).
     Kept in `folder` (`<part>.wav` the listening take, `<part>_wxyz.wav`, `starts.json`) and
     played again when the score or its edits have changed since, or `fresh`. A part ends
@@ -151,7 +152,7 @@ def takes(
     for part in parts:
         wxyz = folder / f"{part}_wxyz.wav"
         x, fs = sf.read(wxyz, dtype="float64")
-        assert fs == FS and x.shape[1] == 4, (fs, x.shape)
+        assert fs == FS and x.shape[1] in (4, 9), (fs, x.shape)
         out[part] = (starts[part], x.T)
     first = min(t for t, _ in out.values())
     n = max(int(round((t - first) * FS)) + x.shape[1] for t, x in out.values())
@@ -170,14 +171,16 @@ def sources(
     turned: dict[str, float] | None = None,
 ) -> list[sc.Source]:
     """The players seated, each at its instrument's level. `alike`: each sends its sound
-    toward the top (W + Z) every way. `turned`: degrees added to where a part's player faces."""
+    toward the top (W + Z, and + R for nine channels) every way. `turned`: degrees added to
+    where a part's player faces."""
     out = []
     for part, take in placed.items():
         seat, instrument = seats[part], parts[part][0]
         az = seat.faces_deg + (turned or {}).get(part, 0.0)
         ch = levels.gain(instrument) * take
         if alike:
-            out.append(sc.Source(part, seat.place_m, ch[0] + ch[3]))
+            top = ch[0] + ch[3] if len(ch) == 4 else ch[0] + ch[3] + ch[6]  # R's (3 - 1) / 2
+            out.append(sc.Source(part, seat.place_m, top))
         else:
             hold = dk.kind(instrument).hold()
             out.append(sc.Source(part, seat.place_m, sc.seated(ch, sc.facing(az, hold))))

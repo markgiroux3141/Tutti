@@ -10,11 +10,14 @@ the players is their own). Three kinds:
   channel is the sound on the pattern's axis (a brass bell);
 - four channels **W, X, Y, Z in the room's frame**: toward the unit vector u the instrument
   sends W + u . (X, Y, Z) (the bowed strings, `tutti.strings.violin.directivity`; `seated`
-  turns an instrument's own channels by how it is held and where its player faces).
+  turns an instrument's own channels by how it is held and where its player faces);
+- nine channels **W, X, Y, Z, V, T, R, S, U**: the four and the order-2 functions of u
+  (docs/rooms/SECOND_ORDER_PLAN.md "The convention", `tutti.rooms.directivity.order2`).
 
 The room is linear, so a four-channel source is four sources in one place, an omni fed W and a
-dipole along each of the room's axes fed X, Y and Z: each reflection leaves the instrument in
-its own direction and so carries its own mix of the four. The responses depend on the place
+dipole along each of the room's axes fed X, Y and Z (a nine-channel one adds an order-2
+pattern for each of V-U, `directivity.Order2`): each reflection leaves the instrument in its
+own direction and so carries its own mix of the channels. The responses depend on the place
 only; turning a player changes the signals, not the room (and a player who sways while playing
 is a rotation that changes in time: not built).
 
@@ -41,7 +44,7 @@ import numpy as np
 
 from tutti.core.common import FS, LUFS_TARGET, REPO
 from tutti.rooms import entries, gpu, presets
-from tutti.rooms.directivity import Dipole
+from tutti.rooms.directivity import ORDER2, Dipole, Order2, from_q, q_matrix
 from tutti.rooms.field import Field, which_engine
 from tutti.rooms.polyroom import PolyRoom
 from tutti.rooms.shoebox import SURFACES, Shoebox, aim_vector
@@ -57,12 +60,15 @@ RESPONSE_CODE = (
     "entries", "field",
 )  # fmt: skip
 AXES = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
+# an order-2 channel's seed: its own range beside the order-1 channels' 1000 s + 8 si + ci, so
+# the four keep their seeds (and their tails) and no two channels of a scene share one
+ORDER2_SEEDS = 500
 
 
 @dataclass
 class Source:
-    """An instrument in the room (the module's doc): `signal` (n,) or (4, n) at the scene's
-    rate, Pa at 1 m."""
+    """An instrument in the room (the module's doc): `signal` (n,), (4, n) or (9, n) at the
+    scene's rate, Pa at 1 m."""
 
     name: str
     position_m: np.ndarray
@@ -72,8 +78,10 @@ class Source:
     def __post_init__(self):
         self.position_m = np.asarray(self.position_m, float)
         self.signal = np.atleast_2d(np.asarray(self.signal, float))
-        if self.signal.shape[0] not in (1, 4):
-            raise ValueError(f"source {self.name}: one channel, or four (W, X, Y, Z)")
+        if self.signal.shape[0] not in (1, 4, 9):
+            raise ValueError(
+                f"source {self.name}: one channel, four (W, X, Y, Z) or nine (W-Z, V, T, R, S, U)"
+            )
         if self.pattern is not None and self.signal.shape[0] != 1:
             raise ValueError(f"source {self.name}: a pattern goes with one channel")
 
@@ -159,11 +167,20 @@ def room_from(spec: dict | str):
 
 
 def seated(channels: np.ndarray, frame: np.ndarray) -> np.ndarray:
-    """An instrument's own W, X, Y, Z (4, n) as the room's: `frame` (3, 3) holds the
-    instrument's axes in the room's frame as its columns, so toward the room direction u the
-    sound W + u . (frame (X, Y, Z)) is the instrument's toward frame^T u."""
+    """An instrument's own W, X, Y, Z (4, n), or the nine with V, T, R, S, U (9, n), as the
+    room's: `frame` (3, 3) holds the instrument's axes in the room's frame as its columns, so
+    toward the room direction u the sound W + u . (frame (X, Y, Z)) + u^T (frame Q frame^T) u is
+    the instrument's toward frame^T u (Q the order-2 channels' symmetric traceless matrix,
+    `directivity.q_matrix`; a frame is a rotation)."""
     ch = np.asarray(channels, float)
-    return np.vstack([ch[:1], np.asarray(frame, float) @ ch[1:]])
+    f = np.asarray(frame, float)
+    first = np.vstack([ch[:1], f @ ch[1:4]])
+    if ch.shape[0] == 4:
+        return first
+    if ch.shape[0] != 9:
+        raise ValueError(f"seated: four channels or nine, not {ch.shape[0]}")
+    q = q_matrix(ch[4:])  # (n, 3, 3)
+    return np.vstack([first, from_q(f @ q @ f.T)])
 
 
 def facing(azimuth_deg: float, hold: np.ndarray | None = None) -> np.ndarray:
@@ -183,11 +200,23 @@ def _parts(scene: Scene) -> tuple[list, list, list, list]:
     for si, s in enumerate(scene.sources):
         for ci in range(s.signal.shape[0]):
             places.append(s.position_m)
-            patterns.append(s.pattern if ci == 0 else Dipole(AXES[ci - 1]))
+            if ci == 0:
+                patterns.append(s.pattern)
+            elif ci < 4:
+                patterns.append(Dipole(AXES[ci - 1]))
+            else:
+                patterns.append(Order2(ORDER2[ci - 4]))
             # each channel's late field is its own: a reflection's share of X is not its share
-            # of W, and after many reflections the two are unrelated
-            seeds.append(1000 * scene.seed + 8 * si + ci)
+            # of W, and after many reflections the two are unrelated (the channels' functions
+            # are orthogonal over the sphere, so the unrelated fields' powers add up to the
+            # source's own)
+            if ci < 4:
+                seeds.append(1000 * scene.seed + 8 * si + ci)
+            else:
+                seeds.append(1000 * scene.seed + ORDER2_SEEDS + 8 * si + ci - 4)
             rows.append((si, ci))
+    if len(set(seeds)) != len(seeds):  # past ~60 players the two ranges would meet
+        raise ValueError(f"scene {scene.name}: too many sources for one seed per channel")
     return places, patterns, seeds, rows
 
 
@@ -222,6 +251,8 @@ def _key(scene: Scene, room, places, patterns, seeds, mics: list[RoomMic], kw: d
             return None
         if isinstance(p, Dipole):
             return ["dipole", list(p.axis)]
+        if isinstance(p, Order2):
+            return ["order2", p.channel]
         d, aim = p
         table = hashlib.sha256(np.ascontiguousarray(d.table).tobytes()).hexdigest()
         return [table, float(d.centre_offset_m), float(d.cap_radius_m), np.asarray(aim).tolist()]

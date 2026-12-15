@@ -194,12 +194,112 @@ class Dipole:
     of the three direction channels of a first-order source. An instrument that radiates
     p(u) = W + u . (X, Y, Z) (tutti.strings.violin.directivity) is four sources in one place, an
     omni fed W and a dipole along each of the room's axes fed X, Y, Z turned into the room's
-    frame; the room is linear, so their responses add."""
+    frame; the room is linear, so their responses add (a second-order source: five `Order2`
+    more, fed V, T, R, S, U)."""
 
     axis: tuple[float, float, float]
 
     def emit(self, f_hz, dirs: np.ndarray) -> np.ndarray:
         d = np.asarray(dirs, float) @ np.asarray(self.axis, float)
+        return d[:, None] * np.ones((1, len(np.atleast_1d(f_hz))))
+
+
+# ---- a second-order source's channels (docs/rooms/SECOND_ORDER_PLAN.md "The convention") -------
+#
+# Toward the unit vector u = (x, y, z) a source of nine channels W, X, Y, Z, V, T, R, S, U sends
+#   W + X x + Y y + Z z + V sqrt(3) x y + T sqrt(3) y z + R (3 z^2 - 1) / 2 + S sqrt(3) x z
+#     + U (sqrt(3) / 2) (x^2 - y^2),
+# the real spherical harmonics to order 2, Schmidt semi-normalized (SN3D: an order-l function's
+# mean square over the sphere is 1 / (2 l + 1)). A four-channel source is a nine-channel one
+# with V-U nought.
+
+SQRT3 = float(np.sqrt(3.0))
+ORDER2 = ("V", "T", "R", "S", "U")  # channels 4-8
+CHANNELS = ("W", "X", "Y", "Z", *ORDER2)
+# each channel's l: its function's mean square over the sphere is 1 / (2 l + 1)
+CHANNEL_ORDER = (0, 1, 1, 1, 2, 2, 2, 2, 2)
+
+
+def order2(dirs: np.ndarray) -> np.ndarray:
+    """The order-2 functions V, T, R, S, U toward the unit vectors `dirs` (n, 3): (n, 5)."""
+    d = np.atleast_2d(np.asarray(dirs, float))
+    x, y, z = d[:, 0], d[:, 1], d[:, 2]
+    return np.stack(
+        [
+            SQRT3 * x * y,
+            SQRT3 * y * z,
+            0.5 * (3 * z * z - 1),
+            SQRT3 * x * z,
+            0.5 * SQRT3 * (x * x - y * y),
+        ],
+        axis=1,
+    )
+
+
+def harmonics(dirs: np.ndarray, channels: int = 9) -> np.ndarray:
+    """Every channel's function toward `dirs` (n, 3): (n, channels), channels 1, 4 or 9."""
+    d = np.atleast_2d(np.asarray(dirs, float))
+    out = np.ones((len(d), 1))
+    if channels >= 4:
+        out = np.hstack([out, d])
+    if channels == 9:
+        out = np.hstack([out, order2(d)])
+    if out.shape[1] != channels:
+        raise ValueError(f"{channels} channels: 1, 4 or 9")
+    return out
+
+
+def toward(channels: np.ndarray, dirs: np.ndarray) -> np.ndarray:
+    """What a source of `channels` (1, 4 or 9, n) sends toward each of `dirs` (m, 3): (m, n)."""
+    ch = np.atleast_2d(np.asarray(channels, float))
+    return harmonics(dirs, ch.shape[0]) @ ch
+
+
+def q_matrix(ch2: np.ndarray) -> np.ndarray:
+    """The order-2 channels V, T, R, S, U (5, ...) as the symmetric traceless Q (..., 3, 3)
+    with u^T Q u their sound toward u (the plan's convention)."""
+    v, t, r, s, u = np.asarray(ch2, float)
+    h = 0.5 * SQRT3
+    q = np.empty((*np.shape(v), 3, 3))
+    q[..., 0, 0] = h * u - 0.5 * r
+    q[..., 1, 1] = -h * u - 0.5 * r
+    q[..., 2, 2] = r
+    q[..., 0, 1] = q[..., 1, 0] = h * v
+    q[..., 0, 2] = q[..., 2, 0] = h * s
+    q[..., 1, 2] = q[..., 2, 1] = h * t
+    return q
+
+
+def from_q(q: np.ndarray) -> np.ndarray:
+    """`q_matrix` undone: Q (..., 3, 3) -> V, T, R, S, U (5, ...). Q's trace is taken as nought
+    (a turned Q keeps it; its round-off is dropped with the rest of the isotropic part)."""
+    q = np.asarray(q, float)
+    return np.stack(
+        [
+            2 * q[..., 0, 1] / SQRT3,
+            2 * q[..., 1, 2] / SQRT3,
+            q[..., 2, 2],
+            2 * q[..., 0, 2] / SQRT3,
+            (q[..., 0, 0] - q[..., 1, 1]) / SQRT3,
+        ]
+    )
+
+
+@dataclass(frozen=True)
+class Order2:
+    """A point source whose far field is one of the order-2 functions of the direction u in
+    the room's frame, the same at every frequency (`channel`: V, T, R, S or U): one of the five
+    order-2 channels of a second-order source, as `Dipole` is one of the three order-1 ones.
+    Signed: the room carries each path's sign as it carries a dipole's back lobe."""
+
+    channel: str
+
+    def __post_init__(self):
+        if self.channel not in ORDER2:
+            raise ValueError(f"an order-2 channel: one of {ORDER2}, not {self.channel!r}")
+
+    def emit(self, f_hz, dirs: np.ndarray) -> np.ndarray:
+        d = order2(dirs)[:, ORDER2.index(self.channel)]
         return d[:, None] * np.ones((1, len(np.atleast_1d(f_hz))))
 
 
