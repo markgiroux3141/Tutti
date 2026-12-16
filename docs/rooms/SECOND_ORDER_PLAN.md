@@ -456,7 +456,11 @@ matched; times measured; the A / B for the user's ear (reports/rooms/serenade/se
 Keep every earlier Serenade render (the user's rule).
 The handoff with its prompt: [SO4_HANDOFF.md](SO4_HANDOFF.md) (2026-12-15).
 
-**SO4's outcome (built and screened 2026-12-15; the verdict awaits the ear).**
+**SO4's outcome (2026-12-15): nine channels adopted by ear** (the user on the A / B: "nine sounds
+better, let's adopt it"). Every room render goes nine: `ensemble.takes` at 2, `serenade.py`'s
+default 2, the Serenade's recordings made again at nine (the first-order ones and their takes kept
+in reports/rooms/serenade/first_order/; its takes are the heard viola and cello, which today's
+code no longer plays). SO3's leans are in use.
 reports/rooms/serenade/second_order/README.md has the numbers.
 
 - **Built.** `ensemble.takes(order=1|2)` (default 2) passes `--order` to `tutti render`; a kept
@@ -475,7 +479,5 @@ reports/rooms/serenade/second_order/README.md has the numbers.
   1-2 dB per part and microphone either way, the violins' top 1.7-2.1 dB more room.
 - **Times** (the horn's batch running, 2 cores free): the takes 283 -> 433 s, the room 211 -> 407 s
   (x 1.9; the tail at the mics 1 min 55 s -> 4 min 14 s).
-- **Next: the ear.** Nine adopted: `ensemble.takes` stays at 2, `serenade.py`'s default goes to 2,
-  the Serenade's recordings are made again at nine (the first-order ones kept in
-  reports/rooms/serenade/first_order/). Four kept: `ensemble.takes`' default goes to 1, SO3's leans
-  stay in the specs unused by rooms.
+- **The ear: nine.** What the user heard as better is the A / B's whole difference: the viola's
+  and the cello's low octaves further back, the violins' top more through the room.

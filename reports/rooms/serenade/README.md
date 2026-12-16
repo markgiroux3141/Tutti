@@ -169,7 +169,11 @@ the detailed room 41 min (the rays 3 min, the tail at the six microphones 35 min
 four microphones on the first recording). With the takes and the responses kept, writing a set
 again takes 2-3 min. Making this faster: docs/rooms/ROOM_SPEED_HANDOFF.md.
 
-## Second order (SO4, 2026-12-15)
+## Second order (SO4, 2026-12-15): nine adopted
 
-The recording at four and at nine channels a player, A / B for the ear: second_order/ (its
-README). Its takes are made today, so its viola and cello are not the heard ones (f9b7cc0).
+The recording at four and at nine channels a player, A / B: second_order/ (its README). The
+user: "nine sounds better, let's adopt it". **Every recording here (and steady/'s) is made
+again at nine**, from takes made 2026-12-15, so their viola and cello are not the ones heard
+before (f9b7cc0, the bowing work, moved them). **The recordings heard before are in
+first_order/** (and first_order/steady/), with their takes (`<part>_wxyz.wav` four channels): the
+only copy of that viola and cello. cut_ending/ is as it was.

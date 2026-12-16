@@ -40,6 +40,9 @@ The French horn's 6-worker batch ran throughout (`free_cores` 2 of 8).
 | four channels | 283 s (vn 49-51, va 99, vc 93, cb 136 s) | 211 s (the tail at the mics 1 min 55 s) |
 | nine channels | 433 s (vn 90-94, va 149, vc 157, cb 191 s) | 407 s (the tail at the mics 4 min 14 s) |
 
+Idle, after the adoption (the Serenade made again at nine): steady/'s takes 138 s, five at a
+time (four channels idle: 107 s, ROOM_SPEED_HANDOFF.md), the basic room's diffuse tail 65 s.
+
 Nine: the takes x 1.5 here (SO3's single notes, lightly loaded: 10-24 %), the room x 1.9 (SO1's
 estimate x 2.2). The loaded machine makes the takes' ratio a poor measure; the room's is the
 tail's 45 sources against 20.
@@ -100,5 +103,6 @@ line); the second violins' low octaves 1.9-2.3 dB more direct.
 
 ## Verdict
 
-Awaits the ear. Nothing is a default until then (`serenade.py` without `--order` plays today's
-first order into takes/; `ensemble.takes`' own default is 2).
+The user (2026-12-15): **"nine sounds better, let's adopt it"**. Every room render is nine
+channels a player (`ensemble.takes`, `serenade.py`); the Serenade's recordings made again at
+nine (reports/rooms/serenade/), the first-order ones in ../first_order/.

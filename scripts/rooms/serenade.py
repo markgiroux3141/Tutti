@@ -29,12 +29,12 @@ to a player's level, seated and turned (tutti.rooms.ensemble), and the room
 `--steady` plays the piece without the breath (its own copy of the score with its own edits)
 and writes the three pairs in the basic room into `steady/`: what the breath was heard against.
 
-`--order 1|2` plays the parts with first-order directions (four channels a player: the recordings
-the user heard, and the default until the ear decides SO4) or second order (nine:
-docs/rooms/SECOND_ORDER_PLAN.md). `--ab` is SO4's A / B: the recording (the mid pair, the
-detailed room) at each order, each from its own takes (`takes_o1/`, `takes_o2/`), into
-`second_order/` as `serenade_mid_detailed_o1.wav` and `_o2.wav`, each at -20 LUFS, the times in
-`second_order/times.json`.
+**Each player sends nine channels** (second order, docs/rooms/SECOND_ORDER_PLAN.md; the user on
+SO4's A / B, 2026-12-15: "nine sounds better, let's adopt it"); `--order 1` plays the four of
+first order (the recordings heard before, kept in `first_order/`). `--ab` is SO4's A / B: the
+recording (the mid pair, the detailed room) at each order, each from its own takes
+(`takes_o1/`, `takes_o2/`), into `second_order/` as `serenade_mid_detailed_o1.wav` and
+`_o2.wav`, each at -20 LUFS, the times in `second_order/times.json`.
 
 The room's responses are computed for all three pairs whichever files are asked for (one
 scene a room, kept in the cache).
@@ -118,7 +118,7 @@ def main() -> None:
     ap.add_argument("--takes", action="store_true", help="only play the parts (takes/)")
     ap.add_argument("--all", action="store_true", help="every pair in both rooms")
     ap.add_argument("--steady", action="store_true", help="without the breath, into steady/")
-    ap.add_argument("--order", type=int, choices=(1, 2), default=1, help="the takes' directions")
+    ap.add_argument("--order", type=int, choices=(1, 2), default=2, help="the takes' directions")
     ap.add_argument("--ab", action="store_true", help="the recording at both orders (SO4)")
     args = ap.parse_args()
     if args.ab:

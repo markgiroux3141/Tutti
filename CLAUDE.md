@@ -632,7 +632,9 @@ imported; the instruments are maintained only here. The room engine came over on
 - **The bowed strings' directivity** (2026-12-14, merged to main, the worktree removed;
   docs/strings/VIOLIN_DIRECTIVITY_PLAN.md, docs/strings/DIRECTIVITY_HANDOFF.md):
   - What it is: a lean per body mode, so the sound differs from the front, the sides and behind.
-    Four channels W X Y Z; toward the top it is today's sound exactly.
+    Four channels W X Y Z, or nine at second order (SO3, `body.leans2`; **nine in every room
+    render since SO4**, `tutti render --order 1` the four); toward the top it is today's sound
+    exactly.
   - Fits: the violin's to Weinreich / Bissinger; the viola's, cello's and bass's to TU Berlin's
     played D (`tutti/strings/directivity_kinds.py`).
   - Takes keep their bridge force (`scripts/strings/violin_directivity_take.py`); four violins
@@ -760,12 +762,14 @@ imported; the instruments are maintained only here. The room engine came over on
     should be the default"): two omnis 1 m apart, 3.5 m from the players' middle, 3 m up,
     where the direct sound against the room measures halfway between a close pair at 2.2 m
     ("a little too close to the strings") and omnis at 9 m ("a little too far away").
-  - **Second order in a room (SO4, 2026-12-15, awaits the ear):** `ensemble.takes(order=1|2)`
-    (default 2; a kept file of the other order is played again), `serenade.py --ab` ->
-    reports/rooms/serenade/second_order/ (`_o1` / `_o2`, its README: nine take ~3 dB off the
-    pair's 250 Hz, mostly the viola; the room x 1.9); `serenade.py` stays at order 1 until the
-    verdict. **The viola's and the cello's Serenade takes moved with f9b7cc0** (the bowing work):
-    any Serenade rendered now has another viola and cello than the heard one.
+  - **Nine channels a player in a room (SO4, 2026-12-15, adopted by ear: "nine sounds better,
+    let's adopt it"):** `ensemble.takes(order=2)` the default (a kept file of the other order is
+    played again), `serenade.py` too; the A / B in reports/rooms/serenade/second_order/ (its
+    README: nine take ~3 dB off the pair's 250 Hz, mostly the viola; the violins' top more
+    through the room; the room x 1.9). The Serenade's recordings made again at nine; the
+    first-order ones in reports/rooms/serenade/first_order/ with their takes. **The viola's and
+    the cello's Serenade takes moved with f9b7cc0** (the bowing work): only first_order/takes/
+    holds the viola and cello heard before.
   - Players in a room share `tutti/rooms/ensemble.py` (a score's parts as takes with
     directions, seats, pairs; `scripts/rooms/takes_screen.py` lists a written note that does
     not sound). **Tchaikovsky's Serenade for Strings, Op. 48, I, bars 1-15, one player a
