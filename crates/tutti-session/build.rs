@@ -27,6 +27,10 @@ fn main() {
     let strings = here.join("..").join("tutti-strings");
     paths.push(strings.join("Cargo.toml"));
     files(&strings.join("src"), &mut paths);
+    // numpy's generator and arithmetic, the strings' since WR3 (docs/woodwind/WINDS_RUST_PLAN.md)
+    let numpy = here.join("..").join("tutti-numpy");
+    paths.push(numpy.join("Cargo.toml"));
+    files(&numpy.join("src"), &mut paths);
     paths.sort();
     // FNV-1a, 64 bits, over each file's bytes without carriage returns
     let mut h: u64 = 0xcbf29ce484222325;
@@ -41,5 +45,6 @@ fn main() {
         h = h.wrapping_mul(0x100000001b3);
     }
     println!("cargo:rerun-if-changed={}", strings.join("src").display());
+    println!("cargo:rerun-if-changed={}", numpy.join("src").display());
     println!("cargo:rustc-env=TUTTI_TAKE_HASH={h:016x}");
 }

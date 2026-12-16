@@ -9,6 +9,7 @@ publish.workspace = true
 [dependencies]
 faer = { version = "0.24", default-features = false, features = ["std"] }
 serde.workspace = true
+tutti-numpy = { path = "../tutti-numpy" }
 
 [dev-dependencies]
 serde_json.workspace = true

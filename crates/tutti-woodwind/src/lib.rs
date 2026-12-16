@@ -8,9 +8,13 @@
 //!   pad) on `bassoon_reed.py`'s tube, checked by `tests/woodwind/test_shell_rust.py`;
 //! - [`spec`]: a wind as frozen data and its take, [`radiate`]: its sound from the tube's
 //!   sources, abeam and toward every side (docs/woodwind/WINDS_RUST_PLAN.md; checked by
-//!   `tests/woodwind/test_winds_rust.py`).
+//!   `tests/woodwind/test_winds_rust.py`);
+//! - [`player`]: the clarinet's player (`clarinet_player.controls` over `clarinet.perform` over
+//!   `air.perform`) as frozen data, to the bit (docs/woodwind/WINDS_RUST_PLAN.md WR3; checked by
+//!   `tests/woodwind/test_clarinet_player_rust.py`).
 
 pub mod flute;
+pub mod player;
 pub mod radiate;
 pub mod reeds;
 pub mod shell;

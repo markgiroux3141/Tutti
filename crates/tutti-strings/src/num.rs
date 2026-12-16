@@ -4,42 +4,8 @@
 
 use serde::{Deserialize, Serialize};
 
-/// numpy's sum of a contiguous float64 array (its pairwise summation, 8 accumulators per block of
-/// up to 128, halves above), plus the reduction's initial 0.
-pub fn np_sum(a: &[f64]) -> f64 {
-    0.0 + pairwise(a)
-}
-
-fn pairwise(a: &[f64]) -> f64 {
-    let n = a.len();
-    if n < 8 {
-        let mut res = -0.0;
-        for &x in a {
-            res += x;
-        }
-        res
-    } else if n <= 128 {
-        let mut r = [a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7]];
-        let end = n - n % 8;
-        let mut i = 8;
-        while i < end {
-            for (k, rk) in r.iter_mut().enumerate() {
-                *rk += a[i + k];
-            }
-            i += 8;
-        }
-        let mut res = ((r[0] + r[1]) + (r[2] + r[3])) + ((r[4] + r[5]) + (r[6] + r[7]));
-        while i < n {
-            res += a[i];
-            i += 1;
-        }
-        res
-    } else {
-        let mut n2 = n / 2;
-        n2 -= n2 % 8;
-        pairwise(&a[..n2]) + pairwise(&a[n2..])
-    }
-}
+/// numpy's sum of a contiguous float64 array (its pairwise order): `tutti_numpy::np`'s.
+pub use tutti_numpy::np::np_sum;
 
 /// A sequential dot product (left to right).
 pub fn dot(a: &[f64], b: &[f64]) -> f64 {
@@ -219,18 +185,5 @@ mod tests {
             assert_eq!(a.to_bits(), b.to_bits());
         }
         assert!(m.band(3).is_none()); // too many diagonals: the CSR loop stays
-    }
-
-    #[test]
-    fn np_sum_is_numpys_pairwise_order() {
-        // past 128 the halves split at a multiple of 8: a sum whose order shows in the last bit
-        let a: Vec<f64> = (0..300).map(|i| 1.0 / (i as f64 + 1.0)).collect();
-        let mut seq = 0.0;
-        for x in &a {
-            seq += x;
-        }
-        let p = np_sum(&a);
-        assert!((p - seq).abs() < 1e-13);
-        assert_eq!(np_sum(&[]).to_bits(), 0.0f64.to_bits()); // numpy's empty sum is +0
     }
 }

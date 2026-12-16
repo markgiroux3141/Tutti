@@ -52,6 +52,13 @@ imported; the instruments are maintained only here. The room engine came over on
   reports/woodwind/clarinet/break/listen/ (`_today` / `_rule`), .../articulations/listen/ and
   reports/woodwind/mozart_k622/marks/listen/ (`_before` / `_marks`). The finger tracks at a crossing are `air.perform`'s rebuilt draw for draw in the player
   (`pressed_tracks`): `air.py` is not edited, and must stay level with it.
+  **The player in Rust (WR3, 2026-12-15, branch `winds-rust`; docs/woodwind/WINDS_RUST_PLAN.md):**
+  `crates/tutti-woodwind/src/player/` gives `clarinet_player.controls`' controls to the bit from the
+  frozen `config/woodwind/clarinet/player.json` (`python -m tutti.woodwind.player_spec --freeze
+  clarinet`; tests/woodwind/test_clarinet_player_rust.py, the take end to end included). **An edit to
+  `clarinet_player.py`, `clarinet.perform`, `air.perform`, the players' law or `fingers.py` needs
+  the Rust player brought level and `player.json` re-frozen.** numpy's generator and arithmetic are the
+  shared crate `crates/tutti-numpy` (the strings re-export them; in both hashes).
   **The deep reed's pathway, closed by ear (2026-12-14, branch `clarinet-deep-reed`,
   docs/woodwind/CLARINET_DEEP_REED_PLAN.md, ledger C-001 on; today's clarinet stays until the user says a
   new one sounds better):** step 0 done, no reed built. The bench (`scripts/woodwind/clarinet_tonguing.py`,

@@ -34,10 +34,10 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   "SO3's outcome").
 - [x] **SO4** the Serenade at nine channels, A / B for the ear (2026-12-15: nine adopted by ear;
   SECOND_ORDER_PLAN.md "SO4's outcome").
-- [ ] **WR3** ([WR3_HANDOFF.md](WR3_HANDOFF.md)) the clarinet's player in Rust, bit for bit (may take two sessions: `air.perform` and
-  `clarinet.perform` first, then `clarinet_player`'s marks and crossing). Large but mechanical.
-  Opus.
-- [ ] **WR4** the clarinet in the session and the app. Moderate. Opus.
+- [x] **WR3** ([WR3_HANDOFF.md](WR3_HANDOFF.md)) the clarinet's player in Rust, bit for bit
+  (2026-12-15, one session: "Status" below).
+- [ ] **WR4** ([WR4_HANDOFF.md](WR4_HANDOFF.md)) the clarinet in the session and the app.
+  Moderate. Opus.
 - [ ] **WR5** the clarinet in the room, the first listening set. Easy-moderate. Opus.
 - [ ] **WR6** the oboe's player into the package. Moderate (4 500 lines of scripts to read, K. 314
   sample for sample). Opus.
@@ -93,7 +93,56 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   the heard recording; the A / B is fair (the listening takes the same to the sample).
   Every room render is nine channels a player now; the Serenade's recordings made again at nine
   (the first-order ones in reports/rooms/serenade/first_order/).
-- Next: WR3 ([WR3_HANDOFF.md](WR3_HANDOFF.md)).
+- **WR3: done (2026-12-15).** The clarinet's player in Rust, to the bit:
+  - **The shared generator**: numpy's generator moved from `tutti-strings` into a new crate
+    `crates/tutti-numpy` (`random`, `ziggurat`), with the numpy / scipy / Python arithmetic the
+    players share (`np`: the pairwise sum, `interp`, `linspace`, `clip`, `median`, `sosfilt`,
+    `lfilter` with `zi`, ndimage's `maximum_filter1d` / `uniform_filter1d`, Python's rounding);
+    the strings re-export them, so every path stays. It is in the engines' hash
+    (`tutti-py/build.rs`, `tutti/core/engines.py`, the maturin cache keys) and in the session's
+    `TUTTI_TAKE_HASH`: **that hash moved once, so the strings' cached pieces re-render once**
+    (the sound is the same: the strings' agreement tests pass, 402 of them). The strings'
+    planner test has three failures that are there before WR3 too (the tracked tree stashed:
+    the same three): `test_the_planners_agree_on_every_piece[viola]` / `[cello]` raise in
+    Python (`fingering.schedule_notes`: a `sul` mark's string not in `player.STRING_NAMES`),
+    `test_the_service_times_a_score_as_python_times_its_piece` differs on two Bach pieces by
+    0.3 s. Not WR3's; left for a strings session.
+  - **The player as data**: `python -m tutti.woodwind.player_spec --freeze clarinet` writes
+    `config/woodwind/clarinet/player.json` (beside `instrument.json`, as the strings keep
+    `player.json`): the keywork and the chart, `air`'s sizes and the breath noise's
+    Butterworth as sections, the players' law (`PLAYERS_KPA`, each note's level curve made
+    non-decreasing), the attack and the release, the soft landing's bilinear filter and its
+    `lfilter_zi`, the player's constants, `PLAIN` and `UNPRACTISED`, and the breath starts'
+    leads over the chart's 33 notes at the score's dynamics (pp, p, mf, 0.4, f, ff:
+    `player_spec.LEAD_VELS`; measured by `breath_lead`, ~16 min once).
+  - **The port**: `crates/tutti-woodwind/src/player/` in its reference's layers: `air`
+    (`air.perform`, the keys' tracks with the fingers ordered at a crossing as an option of the
+    same loop, so `pressed_tracks` stays level with it by construction), `clarinet`
+    (`clarinet.perform` as the player calls it: the law, the overshoot, the release, the soft
+    landing), `dynamics` (`curve`'s fp, `apply`), `line` (`clarinet_player`: every mark, the
+    trills written out, the crossing, `controls`), `lead` (the table, else the note played on
+    demand by the frozen instrument and measured as `breath_lead` measures it: scipy 1.18's
+    `uniform_filter1d` keeps a running sum and divides each output). The binding
+    `tutti_engines.winds_controls`, `tutti.woodwind.player_spec.controls`.
+  - **Checked** (`tests/woodwind/test_clarinet_player_rust.py`, 18 tests, ~100 s): the frozen
+    player is fresh; three lines (every mark; slurs up and down across the break, a 20-semitone
+    leap down, up and down between the clarion's vents, a trill between them, breath starts one
+    with a hairpin, a taper; a note's own sizes and the player's own attacks) on seeds 1, 2, 7
+    with `PLAIN`, two with `UNPRACTISED`, one with every crossing size moved, the plain
+    `clarinet.perform` case: mouth, tongue and areas to the bit; a lead the table lacks played
+    on demand equals Python's (and is refused without the instrument); the filters are
+    scipy's; **the take end to end**: the Rust controls on the Rust engine = the Python controls
+    on `clarinet.simulate`, to the bit.
+  - Cost: 1.2 s for a 5.6 s line (Python 2.8 s; the whole-take pass per gesture kept as Python's,
+    not optimised: WR4 can, once the bit-for-bit gate is relaxed for the clarinet).
+  - Not ported (not the player's yet: WR4 decides): the K. 622 script's grace notes, portato,
+    swells' law and `MARKS`; `clarinet_human.HUMAN`; `clarinet.perform`'s other options
+    (`ideal`, `start_midi`, the "level" / "linear" laws, `gestures="measured"`,
+    `releases="breath"`), which no player calls.
+  - **An edit to `clarinet_player.py`, `clarinet.perform` / its helpers, `air.perform`,
+    `loudness`'s players' law or `fingers.py` needs the Rust player brought level and
+    `player.json` re-frozen** (the freshness test fails first where a size moved).
+- Next: WR4 ([WR4_HANDOFF.md](WR4_HANDOFF.md)).
 
 ## What the two have today (the audit, 2026-12-15)
 
@@ -176,9 +225,9 @@ directions get the check the strings' got.
   exact at low frequencies, vanishing where one dipole can't hold the holes' pattern). New
   physics, so a Python reference and a check against TU Berlin's clarinet and oboe.
 - **The player in Rust, bit for bit with Python as the porting gate** (the strings' rule:
-  relaxed to statistical agreement once ported). numpy's generator is already ported exactly
-  (`tutti-strings/src/random.rs`); it moves to a shared crate when the winds' player needs it
-  (that moves the strings' take hash once: their cached pieces re-render once).
+  relaxed to statistical agreement once ported). numpy's generator is ported exactly, in the
+  shared crate `tutti-numpy` since WR3 (moved from `tutti-strings`; the strings' take hash
+  moved once).
 - **One seam in the session**: an instrument is a strings one or a wind one; the lowering, the
   take and the cache key go by family. The strings' path stays as it is.
 

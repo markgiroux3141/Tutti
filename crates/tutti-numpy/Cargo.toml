@@ -1,0 +1,9 @@
+[package]
+name = "tutti-numpy"
+version = "0.1.0"
+description = "numpy's generator (SeedSequence, PCG64, the ziggurat normal) and the numpy / scipy arithmetic the players use, ported to give the same doubles; shared by the strings and the winds"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]

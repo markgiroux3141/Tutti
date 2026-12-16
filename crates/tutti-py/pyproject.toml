@@ -28,4 +28,6 @@ cache-keys = [
     { file = "../tutti-deep/src/**/*.rs" },
     { file = "../tutti-strings/Cargo.toml" },
     { file = "../tutti-strings/src/**/*.rs" },
+    { file = "../tutti-numpy/Cargo.toml" },
+    { file = "../tutti-numpy/src/**/*.rs" },
 ]
