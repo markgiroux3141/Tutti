@@ -1,12 +1,15 @@
 # ruff: noqa: E501  (the tables' prints)
 """The clarinet's lip, played (step 4-5 of docs/woodwind/CLARINET_LIP_HANDOFF.md, 2026-12-16).
 
-The player with the practised lip (``clarinet_player.LIPPED``: ``Habits.lip`` 1, the table
-config/woodwind/clarinet_lip.json from scripts/woodwind/clarinet_lip_map.py) against today's
-(``PLAIN``, the embouchure alone) on invented phrases that isolate the clarion's pitch.
+The player with the practised lip (``PLAIN``, ``Habits.lip`` 1 since 2026-12-16 by ear; the table
+config/woodwind/clarinet_lip.json from scripts/woodwind/clarinet_lip_map.py) against the player
+before it (``BEFORE``, the embouchure alone: the files' ``_today``) on invented phrases that
+isolate the clarion's pitch.
 
     uv run python scripts/woodwind/clarinet_lip.py screen     # each held note's pitch, 3 seeds
     uv run python scripts/woodwind/clarinet_lip.py listen     # the A / B files at -20 LUFS each
+    uv run python scripts/woodwind/clarinet_lip.py evening    # the lipped evening, ~20 min
+    uv run python scripts/woodwind/clarinet_lip.py evening2   # its second pass, ~10 min
 
 -> reports/woodwind/clarinet/lip/screen.json, listen/, listen.json
 """
@@ -30,7 +33,10 @@ from tutti.woodwind import clarinet_player as cp
 FS = air.FS_SIM
 OUT = REPO / "reports" / "woodwind" / "clarinet" / "lip"
 LISTEN = OUT / "listen"
-PLAYERS = {"today": cp.PLAIN, "lip": cp.LIPPED}
+# The player as it was before the lip (its files are `_today`, as heard) and with it (the rule
+# since 2026-12-16).
+BEFORE = replace(cp.PLAIN, lip=0.0)
+PLAYERS = {"today": BEFORE, "lip": cp.PLAIN}
 SEEDS = (1, 2, 3)
 JUDGE_FROM_S = 0.4  # s after a note's beat: its lip has arrived (hold 0.12 + ease 0.2, design)
 MIN_HELD_S = 0.55  # a note judged if its key is down this long (design: 0.15 s of it judged)
@@ -205,7 +211,7 @@ def frozen(h: cp.Habits):
 
 
 def evening() -> None:
-    """clarinet_evening.py's measure and table on the lipped player (``LIPPED`` with ``even`` 0)
+    """clarinet_evening.py's measure and table on the lipped player (``PLAIN`` with ``even`` 0)
     -> ``clarinet_lip.json``'s "evening"; then the lipped player evened, against today's evened
     levels (reports/woodwind/clarinet/evening/levels.json) -> evening_levels.json here."""
     import sys
@@ -213,7 +219,7 @@ def evening() -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import clarinet_evening as ev
 
-    with frozen(replace(cp.LIPPED, even=0.0)):
+    with frozen(replace(cp.PLAIN, even=0.0)):
         meas = ev.measure("lipped, not evened")
     t = ev.table(ev.ints(meas))
     d = json.loads(cp.LIP.read_text(encoding="utf-8"))
@@ -225,7 +231,7 @@ def evening() -> None:
     }
     cp.LIP.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
     cp._LIP.clear()
-    with frozen(cp.LIPPED):
+    with frozen(cp.PLAIN):
         evened = ev.measure("lipped, evened")
     today = json.loads(
         (REPO / "reports/woodwind/clarinet/evening/levels.json").read_text(encoding="utf-8")
@@ -248,12 +254,88 @@ def evening() -> None:
         )
 
 
+# The evening's second pass: each note's velocity moved by its miss from its neighbours' line as
+# evened once, over the level's slope in velocity there (the measured, not evened, levels between
+# the two dynamics around the velocity played), at least SLOPE_MIN dB a unit and at most STEP_MAX
+# of velocity (design: the first pass's adds reach 0.1-0.3; a step bounded to a third of that).
+SLOPE_MIN_DB = 10.0
+STEP_MAX = 0.1
+
+
+def evening2() -> None:
+    """A second pass of the lipped evening from evening_levels.json's first (``measured_lw_db``,
+    ``evened_lw_db``): the table moved, the player measured evened again, and the pass kept only
+    where it is more even (the off-line rms summed over the dynamics), else the first restored."""
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import clarinet_evening as ev
+
+    path = OUT / "evening_levels.json"
+    res = json.loads(path.read_text(encoding="utf-8"))
+    meas, ev1 = ev.ints(res["measured_lw_db"]), ev.ints(res["evened_lw_db"])
+    d = json.loads(cp.LIP.read_text(encoding="utf-8"))
+    first = d["evening"]
+    vels = [float(v) for v in first["vels"]]
+    dyns = list(ev.DYNAMICS)
+    assert [ev.DYNAMICS[k] for k in dyns] == vels
+    lines = {k: ev.neighbours(ev1[k]) for k in dyns}
+    add2 = {}
+    for m_s, row in first["add"].items():
+        m = int(m_s)
+        lv = np.maximum.accumulate([meas[k][m] for k in dyns])
+        new = []
+        for j, k in enumerate(dyns):
+            played = min(max(vels[j] + row[j], 0.0), 1.0)
+            i = int(np.clip(np.searchsorted(vels, played) - 1, 0, len(vels) - 2))
+            slope = max((lv[i + 1] - lv[i]) / (vels[i + 1] - vels[i]), SLOPE_MIN_DB)
+            miss = lines[k][m] - ev1[k][m]
+            step = float(np.clip(miss / slope, -STEP_MAX, STEP_MAX))
+            new.append(round(row[j] + step, 4))
+        add2[m_s] = new
+    d["evening_pass1"] = first
+    d["evening"] = {
+        "vels": vels,
+        "add": add2,
+        "source": first["source"] + "; a second pass (scripts/woodwind/clarinet_lip.py evening2: "
+        f"each note moved by its miss from the line evened once over the level's slope, at least "
+        f"{SLOPE_MIN_DB:g} dB a unit, at most {STEP_MAX:g}; design)",
+    }
+    cp.LIP.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
+    with frozen(cp.PLAIN):
+        ev2 = ev.measure("lipped, evened twice")
+    s1, s2 = res["evened_stats"], ev.stats(ev.ints(ev2))
+    total1 = sum(s1[k]["off_line_rms_db"] for k in dyns)
+    total2 = sum(s2[k]["off_line_rms_db"] for k in dyns)
+    keep = total2 < total1
+    if not keep:
+        d["evening"] = first
+        d.pop("evening_pass1")
+        cp.LIP.write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8", newline="\n")
+    from tutti.woodwind import player_spec
+
+    player_spec.freeze("clarinet")
+    res["evened2_lw_db"] = ev2
+    res["evened2_stats"] = s2
+    res["evened2_kept"] = keep
+    path.write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8", newline="\n")
+    for k in dyns:
+        a, b = s1[k], s2[k]
+        print(f"{k:4} once: rms {a['off_line_rms_db']:.2f} max {a['off_line_max_db']:.2f} "
+              f"mean {a['mean_db']:.1f} | twice: rms {b['off_line_rms_db']:.2f} "
+              f"max {b['off_line_max_db']:.2f} mean {b['mean_db']:.1f}")  # fmt: skip
+    print(f"off-line rms summed: once {total1:.2f}, twice {total2:.2f}: "
+          f"{'the second pass kept' if keep else 'the first pass restored'}")  # fmt: skip
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=("screen", "listen", "evening"))
+    ap.add_argument("cmd", choices=("screen", "listen", "evening", "evening2"))
     ap.add_argument("--workers", type=int, default=12)
     a = ap.parse_args()
     if a.cmd == "evening":
         evening()
+    elif a.cmd == "evening2":
+        evening2()
     else:
         run(a.workers, a.cmd == "listen")

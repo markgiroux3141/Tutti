@@ -54,16 +54,19 @@ imported; the instruments are maintained only here. The room engine came over on
   (reports/rooms/k622_adagio/soft/). A velocity under 0 means under pp. Step 2's sources:
   docs/woodwind/CLARINET_LIP_SOURCES.md; its handoff (the clarion's tuning, a paste-ready prompt):
   docs/woodwind/CLARINET_LIP_HANDOFF.md.
-  **Step 2, the lip as a live control, built 2026-12-16 and awaiting the ear (nothing a default;
+  **Step 2, the lip as a live control, the rule since 2026-12-16 (the user on the set and the
+  Adagio: "everything sounds really good", "the lip should definitely be switched on as default";
   CLARINET_DEPTH_PLAN.md "The lip", reports/woodwind/clarinet/lip/README.md):** a lip track per sample
   in both loops (`air.Controls.lip_pa`, `reeds.rs` `run_single`; Gazengel 2025's lip as a static
   pressure on the reed; None is today's to the bit), a practised lip per note and dynamic
   (`config/woodwind/clarinet_lip.json` from `scripts/woodwind/clarinet_lip_map.py`, with its own
-  settle and evening), the player `Habits.lip` (0 in `PLAIN`, `UNEVEN`, `UNPRACTISED`; the candidate
-  `LIPPED`), Python and Rust to the bit, frozen in `player.json`. The clarion in tune at every
+  settle and evening), the player `Habits.lip` (1 in `PLAIN`, 0 in `UNEVEN`, `UNPRACTISED`), Python
+  and Rust to the bit, frozen in `player.json`. The clarion in tune at every
   dynamic (Bb5 at p -34 -> 0 c); K. 622's Adagio 21 notes over 15 c -> 0
-  (reports/rooms/k622_adagio/lip/); the evening less even at p / pp (0.36 -> 0.94 dB rms); the loud
-  end is not the lip's. Listening: reports/woodwind/clarinet/lip/listen/ (`_today` / `_lip`).
+  (reports/rooms/k622_adagio/lip/); the lipped evening in two passes (off the line at p 0.44 dB rms,
+  pp 1.07; without the lip 0.36 / 1.23); the loud end is not the lip's. K. 622's 45 takes are not
+  yet re-rendered with it. **The clarinet is put down for now (2026-12-16): what is left is
+  docs/woodwind/CLARINET_BACKLOG.md.** Listening: reports/woodwind/clarinet/lip/listen/ (`_today` / `_lip`).
   **The strings tuned by the bow there (2026-12-16, the user heard them out of tune):** the violin
   never was (bowed open strings 8-12 c flat; `violin.TUNE_BY_BOW`, `config/strings/violin/tuning.json`,
   `scripts/strings/violin_tuning.py`), the bass's E re-tuned; the other instruments' scalings read

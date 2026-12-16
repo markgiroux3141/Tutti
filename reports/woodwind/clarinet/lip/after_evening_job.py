@@ -21,7 +21,8 @@ from tutti.woodwind import clarinet_player as cp  # noqa: E402
 
 OUT = REPO / "reports/woodwind/clarinet/lip"
 
-with cl.frozen(cp.PLAIN):
+# As run on 2026-12-16, when PLAIN had no lip (LIPPED was PLAIN with lip 1).
+with cl.frozen(cl.BEFORE):
     plain = ev.measure("today (PLAIN), evened")
 res = json.loads((OUT / "evening_levels.json").read_text(encoding="utf-8"))
 res["plain_evened_lw_db"] = plain
@@ -39,7 +40,7 @@ for dyn, b in res["evened_stats"].items():
         flush=True,
     )
 
-with cl.frozen(cp.LIPPED):
+with cl.frozen(cp.PLAIN):
     subprocess.run(
         [
             sys.executable,

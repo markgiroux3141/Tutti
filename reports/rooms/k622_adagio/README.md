@@ -146,7 +146,7 @@ above are kept.
     uv run python scripts/rooms/k622_adagio_alive.py
     uv run python scripts/rooms/k622_adagio.py --score adagio_1-24_alive.ly --tag alive
 
-## With the lip (2026-12-16, lip/, awaits the ear; not a default)
+## With the lip (2026-12-16, lip/; heard: "everything sounds really good", the lip the rule since)
 
 `lip/adagio_mid_detailed.wav`: alive/'s recording with only the clarinet played again, by the
 lipped player (`clarinet_player.LIPPED`: the lip as a live control, docs/woodwind/

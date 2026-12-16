@@ -503,8 +503,10 @@ its sources gathered (docs/woodwind/CLARINET_LIP_SOURCES.md).**
 
 ## The lip (2026-12-16; docs/woodwind/CLARINET_LIP_HANDOFF.md)
 
-**Status: built, before the user's ear; nothing a default (`PLAIN.lip` 0, every take today's to the
-bit; the candidate is `clarinet_player.LIPPED`). Records: reports/woodwind/clarinet/lip/README.md.**
+**Status: the rule since 2026-12-16 (`PLAIN.lip` 1; the user on the listening set and the Adagio:
+"everything sounds really good", "the lip should definitely be switched on as default"; `UNEVEN`
+and `UNPRACTISED` keep 0). Records: reports/woodwind/clarinet/lip/README.md. What is left for the
+clarinet: docs/woodwind/CLARINET_BACKLOG.md.**
 
 - **The engine.** A lip track per sample in both loops (`air.Controls.lip_pa`, `air.simulate`;
   `reeds.rs` `run_single`, `spec::play`; the session and the player carry it): the lip's static
@@ -531,13 +533,14 @@ bit; the candidate is `clarinet_player.LIPPED`). Records: reports/woodwind/clari
   -> 2; no audit fault.
 - **The loud end is not the lip's**: a looser lip adds 0.3-0.7 dB at the law's top (1.5 dB with
   the breath at Fuks & Sundberg's 5.6 kPa). Not built.
-- **The evening on the lipped player** (`clarinet_lip.json` "evening", one pass): off the
-  neighbours' line as today's from mf up; at p 0.36 -> 0.94 dB rms (max 2.0), at pp 1.23 -> 1.46
-  (max 3.9). Open.
+- **The evening on the lipped player** (`clarinet_lip.json` "evening", two passes:
+  `clarinet_lip.py evening`, `evening2`): off the neighbours' line at p 0.44 dB rms (max 1.6), pp
+  1.07 (max 3.3), mf-fff 0.20-0.78; without the lip 0.36 / 1.23 / 0.26-0.85. One pass left p at
+  0.94.
 - **K. 622's Adagio with the lip** (reports/rooms/k622_adagio/lip/, alive/'s strings): 0 notes over
   15 c (alive 21), the worst 8.8 c (34.4), no fault; the clarinet 0.7-1.2 dB louder at p.
-- **The listening set** (reports/woodwind/clarinet/lip/listen/, today / lip) and the Adagio await
-  the ear. Step 3 (the shell reed) only with the user.
+- **The listening set** (reports/woodwind/clarinet/lip/listen/, today / lip) and the Adagio heard:
+  "everything sounds really good"; the lip made the rule. Step 3 (the shell reed) not needed.
 
 ## Rules (the user's)
 

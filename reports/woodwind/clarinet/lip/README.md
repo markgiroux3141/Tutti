@@ -1,8 +1,9 @@
 # The lip as a live control (2026-12-16; docs/woodwind/CLARINET_LIP_HANDOFF.md)
 
-Step 2 of the range (docs/woodwind/CLARINET_DEPTH_PLAN.md "The lip"). **Nothing here is a default:
-`PLAIN.lip` is 0 and every take is today's to the bit; `clarinet_player.LIPPED` is the candidate.
-It awaits the ear.**
+Step 2 of the range (docs/woodwind/CLARINET_DEPTH_PLAN.md "The lip"). **The rule since 2026-12-16
+(`PLAIN.lip` 1; the user on the listening set and the Adagio: "everything sounds really good",
+"the lip should definitely be switched on as default").** The files' `_today` is the player
+before it (`clarinet_lip.BEFORE`, the lip 0); `UNEVEN` and `UNPRACTISED` keep 0.
 
 Notes are named as they sound (MIDI; the table's A#5 is Bb5, written C6).
 
@@ -84,7 +85,21 @@ today's player (the soft end on) measured the same way (after_evening_job.py):
 | fff | 0.85 / 3.08 | 0.89 / 3.07 | 97.6 / 97.7 |
 
 One pass: as even as today from mf up, less even at p and pp (the lipped settle rows and the lip
-interact with the evening's velocity shift). Open; a second pass of the evening is the cheap try.
+interact with the evening's velocity shift). **A second pass** (`clarinet_lip.py evening2`: each
+note's velocity moved by its miss from the line, evened once, over the level's slope in velocity
+there, at least 10 dB a unit and at most 0.1; design), measured the same way, kept (the first
+pass in `clarinet_lip.json` "evening_pass1"):
+
+| | once rms / max dB | twice rms / max dB |
+|---|---|---|
+| pp | 1.46 / 3.93 | 1.07 / 3.25 |
+| p | 0.94 / 2.00 | 0.44 / 1.59 |
+| mf | 0.34 / 0.70 | 0.20 / 0.39 |
+| f | 0.27 / 0.51 | 0.22 / 0.61 |
+| ff | 0.60 / 2.23 | 0.54 / 2.03 |
+| fff | 0.89 / 3.07 | 0.78 / 2.75 |
+
+The listening set and the Adagio were rendered on the first pass.
 (evening/levels.json's "today" predates the soft end: the first print in evening.log compares
 against that.)
 

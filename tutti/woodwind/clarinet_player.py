@@ -208,8 +208,10 @@ class Habits:
     # seeds): from 30 ms over 80 ms each note speaks as fast as at the embouchure and is within
     # 5 c 80 ms after its beat; the lip there from the start held Bb5's speech 360 ms, half of
     # it 80 ms, and the settle's times (0.12 + 0.2 s) left a 34 c scoop for 0.2 s. A note held
-    # 0.2 s has ~90 ms in tune. 0 until the user's ear (the candidate: ``LIPPED``).
-    lip: float = 0.0
+    # 0.2 s has ~90 ms in tune. 1 since 2026-12-16 (the user on the listening set and K. 622's
+    # Adagio in the room: "everything sounds really good", "the lip should definitely be
+    # switched on as default").
+    lip: float = 1.0
     lip_hold_s: float = 0.03
     lip_ease_s: float = 0.08
     lip_min_s: float = 0.2
@@ -222,10 +224,11 @@ class Habits:
         return getattr(self, name)
 
 
-# The player: the fitted marks, the practised crossing (C-013 to C-018), the evening, the soft end.
+# The player: the fitted marks, the practised crossing (C-013 to C-018), the evening, the soft end,
+# the practised lip.
 PLAIN = Habits()
-# The player before the evening and the soft end (2026-12-16): the studies of the marks and of the
-# crossing play it, so their stored results reproduce.
+# The player before the evening, the soft end and the lip (2026-12-16): the studies of the marks
+# and of the crossing play it, so their stored results reproduce.
 UNEVEN = replace(PLAIN, even=0.0, soft_db=0.0, lip=0.0)
 # The player without the practised crossing, as the clarinet was played until 2026-12-14. The
 # studies of the crossing compare against it (scripts/woodwind/clarinet_break.py), so their
@@ -242,9 +245,6 @@ UNPRACTISED = replace(
     soft_db=0.0,
     lip=0.0,
 )
-# The candidate (docs/woodwind/CLARINET_LIP_HANDOFF.md step 4): the player with the practised lip,
-# for the user's ear before it is the rule.
-LIPPED = replace(PLAIN, lip=1.0)
 
 
 @dataclass(frozen=True)

@@ -113,11 +113,11 @@ def test_the_lip_to_the_bit(name, seed):
     note's own share."""
     if not cp.LIP.exists():
         pytest.skip("the lip is not measured yet")
-    ref = check(LINES[name](), cp.LIPPED, seed)
+    ref = check(LINES[name](), cp.PLAIN, seed)
     assert ref.ctl.lip_pa is not None
     line = LINES[name]()
     line[1] = replace(line[1], own=(("lip", 0.5),))
-    check(line, cp.LIPPED, seed)
+    check(line, cp.PLAIN, seed)
 
 
 def lip_soft_line() -> list[cp.Note]:
@@ -138,9 +138,9 @@ def test_the_lip_under_pp_to_the_bit(seed):
     """The lipped settle (``lip_settle_table``): the breath's share and the lip by level."""
     if not cp.LIP.exists():
         pytest.skip("the lip is not measured yet")
-    ref = check(lip_soft_line(), cp.LIPPED, seed)
+    ref = check(lip_soft_line(), cp.PLAIN, seed)
     assert np.min(ref.ctl.mouth_pa[ref.ctl.mouth_pa > 0]) >= 0.0
-    check(lip_soft_line(), cp.PLAIN, seed)
+    check(lip_soft_line(), replace(cp.PLAIN, lip=0.0), seed)  # the embouchure alone
 
 
 @pytest.mark.parametrize("name", ["joins", "marks"])
@@ -252,8 +252,9 @@ def test_the_take_end_to_end():
     line = joins_line()
     ref = cp.controls(line, seed=3)
     want = cl.simulate(cl.tune(verbose=False), ref.ctl)
-    mouth, tongue, area, _s = player_spec.controls("clarinet", line, seed=3)
-    got = spec.simulate("clarinet", cl.Controls(mouth, tongue, area))
+    mouth, tongue, area, _s, lip = player_spec.controls("clarinet", line, seed=3, lip=True)
+    assert lip is not None  # the practised lip, the rule since 2026-12-16
+    got = spec.simulate("clarinet", cl.Controls(mouth, tongue, area, lip_pa=lip))
     for k in ("radiated", "mouthpiece", "reed"):
         assert np.array_equal(got[k], want[k]), k
     assert np.max(np.abs(got["radiated"])) > 0.01
