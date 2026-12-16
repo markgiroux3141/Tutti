@@ -757,8 +757,9 @@ imported; the instruments are maintained only here. The room engine came over on
   - A worktree's `cache` and `real instrument samples` are junctions into the main folder:
     remove them (`cmd /c rmdir`) before removing the worktree.
 - **French horn** (`tutti/brass/horn*.py`, `config/brass/horn_bore.json`; started 2026-12-14 on
-  the branch `french-horn`, worktree `Tutti-horn`, committed there 2026-12-16, not merged;
-  docs/brass/HORN_PLAN.md, read its
+  the branch `french-horn`, merged to main 2026-12-16, the worktree removed; **the listening
+  takes of the instrument as merged are `reports/brass/horn/listen/`** (README; the other
+  listening folders named below kept only their screens); docs/brass/HORN_PLAN.md, read its
   "Status"): the B flat side of a double horn first, a replica of the one fully measured horn
   (Benoit & Chick 2006: a Paxman 40's bore with its impedance without and with a hand). The
   trumpet's engine, nothing of the trumpet's edited.

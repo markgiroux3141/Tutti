@@ -65,6 +65,14 @@ between the low register's lips and the horn's own, `_before` (the one-width fit
 `_adopted`. **Heard the same day: "this sounds pretty good. Let's commit this"**: those 32
 files are kept, and the horn was committed on the branch `french-horn`.)*
 
+*(2026-12-16, at the merge into main: the user asked to bring over "a subset of our wav files.
+Only ones that represent the current instrument", and to remove the worktree. **The listening
+folders named in this file no longer hold their WAVs** (their screens, `listen.json`, are
+kept). What was kept is `reports/brass/horn/listen/` (58 files, its README says where each
+came from): each take played again on the merged code and found to be the same samples; the
+stopped horn's heard takes predated the player's 12-16 rules, so today's takes are kept
+there.)*
+
 **Open, in the order they matter for the ear:**
 
 1. **The stopped D4, after the F side** ("The F side"): on the F side's first valve it is
