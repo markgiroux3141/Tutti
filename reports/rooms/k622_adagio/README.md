@@ -15,6 +15,7 @@ parts, the clarinet typed from the solo part; data/scores/README.md).
 | `render.json`, `render_cl-8db.json` | the seats, each microphone's and source's level |
 | `screen.json` | the clarinet note by note (`tutti.woodwind.audit`) |
 | `levels.json` | each player's sound power in each section |
+| `before_tuning/` | the recording, the comparison and the takes as first heard (the violins and the bass before their tuning, below) |
 
 **What is played.** Bars 1-8 the clarinet's theme over the strings; bars 9-16 the orchestra's
 tutti, the strings and the bass only (Mozart's flutes, bassoons and horns there are left out:
@@ -72,3 +73,27 @@ the players' 26).
 
 Cost: the takes 19 min with 2 cores free (a 14-worker batch shared the machine; the cello alone
 16 min), the room 4 min (its responses cached after).
+
+## The strings tuned by the bow (2026-12-16, after the first listen)
+
+The user on the first recording: "the strings sounded a little out of tune". They were: every held
+note of the dry takes (a spectral peak per 0.2 s frame, harmonics 1-4, the note's middle; notes
+alone in their window) put violin I a median 9.0 c and violin II 11.5 c under equal temperament,
+the viola 6.8 c under, the cello 3.5 c over, the bass 7.4 c under: the violins ~13 c under the
+cello in every chord (the Serenade's takes the same, so not the dynamic). The violin was the one
+bowed string never tuned by the bow; it now is, and the bass's tuning, stale since its C extension
+(E +6.6 c), is re-done (docs/strings/VIOLIN_PLAN.md "The bowed pitch"). Only the systematic offset:
+each stopped note's own placement error, the vibrato and the wander are a player's as before (the
+user: "keep it realistic with what a professional player could achieve").
+
+| Part | before: median, typical | after: median, typical |
+|---|---|---|
+| violin I (113 notes) | -9.0 c, 10.1 | -1.0 c, 5.1 |
+| violin II (136) | -11.5 c, 11.5 | -2.7 c, 5.4 |
+| viola (72) | -6.8 c, 8.3 | unchanged (its take is the same, sample for sample) |
+| cello (45) | +3.5 c, 8.3 | unchanged (the same) |
+| bass (15) | -7.4 c, 8.6 | -5.7 c, 7.4 |
+
+("typical": the median of each note's distance from pitch.) The clarinet's take is the same too.
+Left: the viola's short notes (eighths) 8 c under while its long notes are at pitch, and the bass's
+stopped notes ~6 c under, both less than the violins were; not chased (the user's call).

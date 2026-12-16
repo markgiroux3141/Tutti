@@ -44,6 +44,12 @@ imported; the instruments are maintained only here. The room engine came over on
   softer in tune (`scripts/woodwind/clarinet_soft_probe.py`). Step 1 start-then-settle (player only),
   step 2 the lip as a live control (engine, Python and Rust; tunes the clarion), the shell reed only
   with the user.
+  **The strings tuned by the bow there (2026-12-16, the user heard them out of tune):** the violin
+  never was (bowed open strings 8-12 c flat; `violin.TUNE_BY_BOW`, `config/strings/violin/tuning.json`,
+  `scripts/strings/violin_tuning.py`), the bass's E re-tuned; the other instruments' scalings read
+  `violin.nominal_tensions_n`, so their specs are unchanged. The Adagio's violins -9 / -12 c -> -1 / -3 c;
+  the heard recording in reports/rooms/k622_adagio/before_tuning/. Only the offset: each note's own
+  placement error stays (the user: realistic, not over-tuned).
   **The player: the practised crossing and the fitted marks are the rule since 2026-12-14
   (CLARINET_DEEP_REED_PLAN.md C-013 to C-018; the instrument untouched; the user on the listening sets:
   "the listen files sound good", then on K. 622 with them: "ya, this sounds good, let's make these the

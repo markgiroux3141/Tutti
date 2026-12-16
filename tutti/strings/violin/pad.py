@@ -163,7 +163,9 @@ def string_ea_n(vn) -> tuple[float, ...]:
     if n == "violin":
         return STRING_EA_N
     if n == "viola":
-        g, d, a = (t / ea for t, ea in zip(_violin.tensions_n()[:3], STRING_EA_N[:3], strict=True))
+        g, d, a = (
+            t / ea for t, ea in zip(_violin.nominal_tensions_n()[:3], STRING_EA_N[:3], strict=True)
+        )
         return tuple(t / e for t, e in zip(vn.tensions_n(), (g, g, d, a), strict=True))
     ei = vn.ei_n_m2() if n == "bass" else [s.ei for s in vn.STRINGS]
     return tuple(2.0 * math.sqrt(math.pi * STEEL_E_PA * x) for x in ei)
@@ -177,7 +179,8 @@ def scale(vn) -> float:
     larger instruments here)."""
     from tutti.strings.violin import violin as _violin
 
-    return float(np.mean(vn.tensions_n()) / np.mean(_violin.tensions_n()))
+    # over the violin's nominal tensions: its tuning by the bow moves no other instrument's hand
+    return float(np.mean(vn.tensions_n()) / np.mean(_violin.nominal_tensions_n()))
 
 
 def hold_force_n(vn) -> float:

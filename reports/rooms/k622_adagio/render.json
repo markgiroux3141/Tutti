@@ -59,8 +59,8 @@
           "mid_L",
           "mid_R"
         ],
-        "gain": 0.4689908941867699,
-        "gain_db": -6.58,
+        "gain": 0.46670368864101547,
+        "gain_db": -6.62,
         "lowered_to_fit": false,
         "files": [
           "adagio_mid_detailed.wav"
@@ -71,26 +71,26 @@
       "mid_L": {
         "pan": -1.0,
         "pattern": "omni",
-        "level_db_spl": 77.92,
+        "level_db_spl": 78.0,
         "sources_db_spl": {
           "cl:holes": 74.76,
           "cl:bell": 62.39,
-          "vn1": 62.96,
-          "vn2": 61.76,
+          "vn1": 63.41,
+          "vn2": 62.08,
           "va": 61.98,
           "vc": 64.16,
-          "cb": 73.42
+          "cb": 73.55
         }
       },
       "mid_R": {
         "pan": 1.0,
         "pattern": "omni",
-        "level_db_spl": 77.14,
+        "level_db_spl": 77.11,
         "sources_db_spl": {
           "cl:holes": 74.88,
           "cl:bell": 61.67,
-          "vn1": 63.36,
-          "vn2": 60.91,
+          "vn1": 62.47,
+          "vn2": 60.9,
           "va": 61.97,
           "vc": 63.4,
           "cb": 70.33

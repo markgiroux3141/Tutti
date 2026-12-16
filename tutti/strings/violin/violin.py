@@ -18,8 +18,10 @@ Sources (docs/strings/VIOLIN_PLAN.md "Sources" has the full citations):
 
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 
@@ -310,8 +312,7 @@ BODY = bd.BodySpec(
 
 def grids(fs: float = en.FS_SIM) -> list[fd.Grid]:
     out = []
-    for s, f0 in zip(STRINGS, OPEN_HZ, strict=True):
-        t = s.rho_l * (2 * LENGTH_M * f0) ** 2
+    for s, f0, t in zip(STRINGS, OPEN_HZ, tensions_n(), strict=True):
         t60_1 = 6.91 * s.q1 / (math.pi * f0)
         out.append(fd.build(LENGTH_M, t, s.rho_l, s.ei, (f0, t60_1, 4000.0, T60_4K_S), fs))
     return out
@@ -332,8 +333,30 @@ def torsion_grids(fs: float = en.FS_SIM, strings=None, torsion=None) -> list[fd.
     return out
 
 
-def tensions_n() -> list[float]:
+def nominal_tensions_n() -> list[float]:
+    """Each string's tension at its free pitch (the ideal string's T = rho_l (2 L f0)^2)."""
     return [s.rho_l * (2 * LENGTH_M * f0) ** 2 for s, f0 in zip(STRINGS, OPEN_HZ, strict=True)]
+
+
+# Tuned by the bow, as a violinist tunes (2026-12-16; the viola's, the cello's and the bass's
+# method): bowed, the model's open strings sounded 6-9 c under their free pitch
+# (docs/strings/VIOLIN_PLAN.md "The bowed pitch"; K. 622's Adagio and the Serenade put the violins
+# ~10 c under the cello, which is tuned so). ``config/strings/violin/tuning.json``
+# (scripts/strings/violin_tuning.py) holds each string's tension factor over the nominal one that
+# puts its bowed mf open string at pitch. Without the file: the nominal tensions, as before.
+TUNE_BY_BOW = True
+TUNING_JSON = Path(__file__).resolve().parents[3] / "config" / "strings" / "violin" / "tuning.json"
+
+
+def bow_tuning() -> tuple[float, ...]:
+    if not TUNE_BY_BOW or not TUNING_JSON.exists():
+        return (1.0,) * 4
+    return tuple(json.loads(TUNING_JSON.read_text(encoding="utf-8"))["tension_factor"])
+
+
+def tensions_n() -> list[float]:
+    """The strings' tensions as tuned (``TUNE_BY_BOW``): the grids' and the player's."""
+    return [t * k for t, k in zip(nominal_tensions_n(), bow_tuning(), strict=True)]
 
 
 # The body: a measured violin's (VN2: config/strings/violin/bodies/, fitted by
