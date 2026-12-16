@@ -1,0 +1,544 @@
+{
+ "slide_m": 0.0154,
+ "rule": "played (scripts/brass/horn_chart.py)",
+ "notes": {
+  "40": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 82.8,
+   "partial": 2,
+   "cents": 7.2,
+   "mohm": 42.6,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "41": {
+   "valves": [],
+   "resonance_hz": 89.0,
+   "partial": 2,
+   "cents": 33.2,
+   "mohm": 49.5,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "42": {
+   "valves": [],
+   "resonance_hz": 89.0,
+   "partial": 2,
+   "cents": -66.8,
+   "mohm": 49.5,
+   "played": {
+    "breaths": 3,
+    "of": 5,
+    "off_c": 16.6
+   }
+  },
+  "43": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 103.0,
+   "partial": 3,
+   "cents": 86.2,
+   "mohm": 31.9,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 8.1
+   }
+  },
+  "44": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 103.0,
+   "partial": 3,
+   "cents": -13.8,
+   "mohm": 31.9,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 12.6
+   }
+  },
+  "45": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 112.2,
+   "partial": 3,
+   "cents": 35.1,
+   "mohm": 35.5,
+   "played": {
+    "breaths": 3,
+    "of": 5,
+    "off_c": 19.4
+   }
+  },
+  "46": {
+   "valves": [
+    1,
+    2
+   ],
+   "resonance_hz": 118.5,
+   "partial": 3,
+   "cents": 28.9,
+   "mohm": 38.1,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 5.3
+   }
+  },
+  "47": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 125.0,
+   "partial": 3,
+   "cents": 21.3,
+   "mohm": 40.9,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 15.6
+   }
+  },
+  "48": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 132.8,
+   "partial": 3,
+   "cents": 25.5,
+   "mohm": 44.6,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 12.7
+   }
+  },
+  "49": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 144.8,
+   "partial": 4,
+   "cents": 75.3,
+   "mohm": 32.0,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "50": {
+   "valves": [
+    1,
+    3
+   ],
+   "resonance_hz": 151.5,
+   "partial": 4,
+   "cents": 54.2,
+   "mohm": 34.1,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "51": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 159.8,
+   "partial": 4,
+   "cents": 46.0,
+   "mohm": 37.6,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "52": {
+   "valves": [
+    1,
+    2
+   ],
+   "resonance_hz": 170.8,
+   "partial": 4,
+   "cents": 61.3,
+   "mohm": 40.0,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "53": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 180.2,
+   "partial": 4,
+   "cents": 55.0,
+   "mohm": 42.5,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "54": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 191.2,
+   "partial": 4,
+   "cents": 57.5,
+   "mohm": 46.3,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "55": {
+   "valves": [],
+   "resonance_hz": 202.8,
+   "partial": 4,
+   "cents": 58.6,
+   "mohm": 49.6,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "56": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 208.5,
+   "partial": 5,
+   "cents": 7.1,
+   "mohm": 38.3,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 9.2
+   }
+  },
+  "57": {
+   "valves": [
+    1,
+    2
+   ],
+   "resonance_hz": 222.2,
+   "partial": 5,
+   "cents": 17.6,
+   "mohm": 42.5,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "58": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 235.2,
+   "partial": 5,
+   "cents": 16.0,
+   "mohm": 46.3,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "59": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 251.0,
+   "partial": 5,
+   "cents": 28.2,
+   "mohm": 48.4,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "60": {
+   "valves": [],
+   "resonance_hz": 269.0,
+   "partial": 5,
+   "cents": 48.1,
+   "mohm": 51.4,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "61": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 280.8,
+   "partial": 7,
+   "cents": 22.1,
+   "mohm": 35.1,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 1.2
+   }
+  },
+  "62": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 294.0,
+   "partial": 6,
+   "cents": 2.0,
+   "mohm": 42.9,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 17.7
+   }
+  },
+  "63": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 313.5,
+   "partial": 6,
+   "cents": 13.2,
+   "mohm": 48.1,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 5.5
+   }
+  },
+  "64": {
+   "valves": [],
+   "resonance_hz": 333.5,
+   "partial": 6,
+   "cents": 20.2,
+   "mohm": 56.3,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "65": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 351.2,
+   "partial": 7,
+   "cents": 10.0,
+   "mohm": 51.6,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 5.1
+   }
+  },
+  "66": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 373.0,
+   "partial": 7,
+   "cents": 14.0,
+   "mohm": 56.9,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.4
+   }
+  },
+  "67": {
+   "valves": [],
+   "resonance_hz": 395.2,
+   "partial": 7,
+   "cents": 14.3,
+   "mohm": 57.9,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.1
+   }
+  },
+  "68": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 428.8,
+   "partial": 8,
+   "cents": 55.2,
+   "mohm": 57.4,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 8.1
+   }
+  },
+  "69": {
+   "valves": [],
+   "resonance_hz": 458.2,
+   "partial": 8,
+   "cents": 70.4,
+   "mohm": 65.9,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 15.2
+   }
+  },
+  "70": {
+   "valves": [
+    1,
+    3
+   ],
+   "resonance_hz": 482.5,
+   "partial": 11,
+   "cents": 59.6,
+   "mohm": 50.7,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 17.0
+   }
+  },
+  "71": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 505.5,
+   "partial": 12,
+   "cents": 40.2,
+   "mohm": 47.5,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 8.8
+   }
+  },
+  "72": {
+   "valves": [
+    1,
+    3
+   ],
+   "resonance_hz": 527.8,
+   "partial": 12,
+   "cents": 14.8,
+   "mohm": 48.5,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "73": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 554.8,
+   "partial": 12,
+   "cents": 1.2,
+   "mohm": 55.6,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0
+   }
+  },
+  "74": {
+   "valves": [],
+   "resonance_hz": 583.0,
+   "partial": 10,
+   "cents": -12.8,
+   "mohm": 62.9,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.3
+   }
+  },
+  "75": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 626.0,
+   "partial": 12,
+   "cents": 10.4,
+   "mohm": 47.3,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.3
+   }
+  },
+  "76": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 656.2,
+   "partial": 14,
+   "cents": -7.9,
+   "mohm": 40.3,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 3.4
+   }
+  },
+  "77": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 704.0,
+   "partial": 15,
+   "cents": 13.7,
+   "mohm": 40.1,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 7.6
+   }
+  }
+ }
+}

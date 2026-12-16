@@ -1,0 +1,3860 @@
+[
+ {
+  "fit": "narrow",
+  "a": "B1",
+  "b": "F#2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    3,
+    4,
+    5,
+    7
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -3.2
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -0.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "B1",
+  "b": "F#2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    3,
+    4,
+    5,
+    7
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -3.4
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -4.2
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "B1",
+  "b": "F#2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    3,
+    4,
+    5,
+    7
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -2.6
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -4.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C2",
+  "b": "G2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.11,
+   "cents": -3.9
+  },
+  "down": {
+   "lands_s": 0.43,
+   "cents": -3.2
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C2",
+  "b": "G2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.09,
+   "cents": -4.0
+  },
+  "down": {
+   "lands_s": 0.34,
+   "cents": -5.3
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C2",
+  "b": "G2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": null,
+   "cents": -3.2
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -5.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D2",
+  "b": "A2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    4,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -0.2
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -5.4
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D2",
+  "b": "A2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    4,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -1.5
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -4.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D2",
+  "b": "A2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    4,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -13.5
+  },
+  "down": {
+   "lands_s": 0.07,
+   "cents": -4.7
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "E2",
+  "b": "A2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -0.7
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": 1.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "E2",
+  "b": "A2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -1.6
+  },
+  "down": {
+   "lands_s": 0.0,
+   "cents": -2.4
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "E2",
+  "b": "A2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -14.0
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -3.7
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "E2",
+  "b": "B2",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.07,
+   "cents": -2.9
+  },
+  "down": {
+   "lands_s": 0.07,
+   "cents": 1.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "E2",
+  "b": "B2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -2.7
+  },
+  "down": {
+   "lands_s": 0.07,
+   "cents": -2.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "E2",
+  "b": "B2",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.07,
+   "cents": -2.1
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -4.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "F2",
+  "b": "A#2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    2,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -1.9
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "F2",
+  "b": "A#2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    2,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -3.9
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -3.5
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "F2",
+  "b": "A#2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    2,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -10.1
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -2.5
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "F2",
+  "b": "C3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.1,
+   "cents": -3.6
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -3.3
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "F2",
+  "b": "C3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -3.1
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -3.6
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "F2",
+  "b": "C3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.1,
+   "cents": -2.9
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -3.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "F2",
+  "b": "F3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -2.2
+  },
+  "down": {
+   "lands_s": 0.07,
+   "cents": -3.2
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "F2",
+  "b": "F3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -1.9
+  },
+  "down": {
+   "lands_s": 0.07,
+   "cents": -3.7
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "F2",
+  "b": "F3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -0.3
+  },
+  "down": {
+   "lands_s": 0.08,
+   "cents": -2.7
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "G2",
+  "b": "C3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -3.2
+  },
+  "down": {
+   "lands_s": 0.16,
+   "cents": -3.7
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "G2",
+  "b": "C3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -3.3
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -3.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "G2",
+  "b": "C3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.11,
+   "cents": -2.7
+  },
+  "down": {
+   "lands_s": 0.12,
+   "cents": -3.4
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "G2",
+  "b": "D3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.07,
+   "cents": -2.1
+  },
+  "down": {
+   "lands_s": 0.39,
+   "cents": -3.6
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "G2",
+  "b": "D3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -1.9
+  },
+  "down": {
+   "lands_s": 0.49,
+   "cents": 3.1
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "G2",
+  "b": "D3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.11,
+   "cents": -1.1
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -2.9
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A2",
+  "b": "D3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -1.5
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -3.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A2",
+  "b": "D3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.07,
+   "cents": -0.5
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -3.3
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A2",
+  "b": "D3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -2.9
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -13.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A2",
+  "b": "E3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -1.0
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -3.4
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A2",
+  "b": "E3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -1.8
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -3.1
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A2",
+  "b": "E3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -1.7
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -13.6
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A#2",
+  "b": "C3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -2.8
+  },
+  "down": {
+   "lands_s": null,
+   "cents": 484.9
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A#2",
+  "b": "C3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -3.2
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -0.3
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A#2",
+  "b": "C3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -2.9
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -9.9
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A#2",
+  "b": "F3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -1.7
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -3.9
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A#2",
+  "b": "F3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": 0.3
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -4.3
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A#2",
+  "b": "F3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.11,
+   "cents": -1.5
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -10.2
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A#2",
+  "b": "A#3",
+  "dyn": "p",
+  "partials": [
+   2,
+   4
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -3.8
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": 0.3
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A#2",
+  "b": "A#3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   4
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -5.3
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -4.2
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "A#2",
+  "b": "A#3",
+  "dyn": "f",
+  "partials": [
+   2,
+   4
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -7.2
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -10.6
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "B2",
+  "b": "C3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -3.3
+  },
+  "down": {
+   "lands_s": 0.01,
+   "cents": -3.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "B2",
+  "b": "C3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -3.1
+  },
+  "down": {
+   "lands_s": 0.01,
+   "cents": -2.5
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "B2",
+  "b": "C3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -3.1
+  },
+  "down": {
+   "lands_s": 0.01,
+   "cents": -2.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "B2",
+  "b": "E3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -1.2
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.9
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "B2",
+  "b": "E3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -1.8
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -1.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "B2",
+  "b": "E3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -2.0
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -1.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "D#3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.9
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -2.9
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "D#3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.8
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -3.3
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "D#3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -6.5
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "E3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.7
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -3.2
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "E3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -2.0
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -3.4
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "E3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.9
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -3.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "F3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -2.0
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -3.2
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "F3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -1.6
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -3.2
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "F3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": 1.5
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -3.1
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "G3",
+  "dyn": "p",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -1.3
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -3.1
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "G3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -1.7
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -3.3
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "C3",
+  "b": "G3",
+  "dyn": "f",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -1.5
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.9
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D3",
+  "b": "G3",
+  "dyn": "p",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -1.6
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -3.4
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D3",
+  "b": "G3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -1.7
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -3.2
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D3",
+  "b": "G3",
+  "dyn": "f",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -1.1
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -3.1
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D#3",
+  "b": "E3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.0
+  },
+  "down": {
+   "lands_s": 0.0,
+   "cents": -2.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D#3",
+  "b": "E3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.9
+  },
+  "down": {
+   "lands_s": 0.0,
+   "cents": -2.0
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D#3",
+  "b": "E3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -2.0
+  },
+  "down": {
+   "lands_s": 0.0,
+   "cents": -6.6
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D#3",
+  "b": "A#3",
+  "dyn": "p",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -3.0
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -2.4
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D#3",
+  "b": "A#3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -4.9
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -2.1
+  }
+ },
+ {
+  "fit": "narrow",
+  "a": "D#3",
+  "b": "A#3",
+  "dyn": "f",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.07,
+   "cents": -7.2
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -6.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "B1",
+  "b": "F#2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    3,
+    4,
+    5,
+    7
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -2.3
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -4.0
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "B1",
+  "b": "F#2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    3,
+    4,
+    5,
+    7
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": 2.4
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -3.0
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "B1",
+  "b": "F#2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    3,
+    4,
+    5,
+    7
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": 0.5
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -2.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C2",
+  "b": "G2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": null,
+   "cents": -3.5
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -4.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C2",
+  "b": "G2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.48,
+   "cents": 2.9
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -4.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C2",
+  "b": "G2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": 4.8
+  },
+  "down": {
+   "lands_s": 0.41,
+   "cents": 0.2
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D2",
+  "b": "A2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    4,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -3.0
+  },
+  "down": {
+   "lands_s": 0.09,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D2",
+  "b": "A2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    4,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -2.6
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D2",
+  "b": "A2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    4,
+    5
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -2.8
+  },
+  "down": {
+   "lands_s": null,
+   "cents": -2.2
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "E2",
+  "b": "A2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -3.1
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -3.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "E2",
+  "b": "A2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -2.5
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.7
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "E2",
+  "b": "A2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -2.8
+  },
+  "down": {
+   "lands_s": 0.09,
+   "cents": -2.5
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "E2",
+  "b": "B2",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.07,
+   "cents": -1.7
+  },
+  "down": {
+   "lands_s": 0.07,
+   "cents": -3.5
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "E2",
+  "b": "B2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.07,
+   "cents": -1.5
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -2.4
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "E2",
+  "b": "B2",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -2.6
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "F2",
+  "b": "A#2",
+  "dyn": "p",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -2.3
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "F2",
+  "b": "A#2",
+  "dyn": "mf",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.9
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -2.6
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "F2",
+  "b": "A#2",
+  "dyn": "f",
+  "partials": [
+   2,
+   2
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -2.8
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -3.6
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "F2",
+  "b": "C3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -2.6
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -2.6
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "F2",
+  "b": "C3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.09,
+   "cents": -2.5
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -2.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "F2",
+  "b": "C3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -2.0
+  },
+  "down": {
+   "lands_s": 0.07,
+   "cents": -3.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "F2",
+  "b": "F3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -1.9
+  },
+  "down": {
+   "lands_s": 0.07,
+   "cents": -2.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "F2",
+  "b": "F3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -1.0
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -2.4
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "F2",
+  "b": "F3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": null,
+   "cents": 331.1
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -3.4
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "G2",
+  "b": "C3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -2.6
+  },
+  "down": {
+   "lands_s": 0.12,
+   "cents": -3.5
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "G2",
+  "b": "C3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -2.2
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": 1.9
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "G2",
+  "b": "C3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -2.0
+  },
+  "down": {
+   "lands_s": null,
+   "cents": 4.5
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "G2",
+  "b": "D3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.09,
+   "cents": -2.3
+  },
+  "down": {
+   "lands_s": 0.45,
+   "cents": -2.2
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "G2",
+  "b": "D3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.1,
+   "cents": -2.1
+  },
+  "down": {
+   "lands_s": 0.33,
+   "cents": 2.7
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "G2",
+  "b": "D3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.09,
+   "cents": -1.5
+  },
+  "down": {
+   "lands_s": null,
+   "cents": 4.4
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A2",
+  "b": "D3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -3.1
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.7
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A2",
+  "b": "D3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.1,
+   "cents": -2.2
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A2",
+  "b": "D3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -2.2
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A2",
+  "b": "E3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.09,
+   "cents": -1.2
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A2",
+  "b": "E3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -1.7
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.6
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A2",
+  "b": "E3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -1.7
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.7
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A#2",
+  "b": "C3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -2.7
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -2.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A#2",
+  "b": "C3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -2.2
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -1.9
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A#2",
+  "b": "C3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -2.1
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -3.0
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A#2",
+  "b": "F3",
+  "dyn": "p",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -2.1
+  },
+  "down": {
+   "lands_s": 0.06,
+   "cents": -2.4
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A#2",
+  "b": "F3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.07,
+   "cents": -1.6
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A#2",
+  "b": "F3",
+  "dyn": "f",
+  "partials": [
+   2,
+   3
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -1.6
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -3.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A#2",
+  "b": "A#3",
+  "dyn": "p",
+  "partials": [
+   2,
+   4
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -4.2
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A#2",
+  "b": "A#3",
+  "dyn": "mf",
+  "partials": [
+   2,
+   4
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -5.3
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "A#2",
+  "b": "A#3",
+  "dyn": "f",
+  "partials": [
+   2,
+   4
+  ],
+  "valves": [
+   [],
+   []
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -7.3
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -3.0
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "B2",
+  "b": "C3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -2.7
+  },
+  "down": {
+   "lands_s": 0.01,
+   "cents": -2.0
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "B2",
+  "b": "C3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -2.4
+  },
+  "down": {
+   "lands_s": 0.01,
+   "cents": -1.9
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "B2",
+  "b": "C3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -2.1
+  },
+  "down": {
+   "lands_s": 0.01,
+   "cents": -2.7
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "B2",
+  "b": "E3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -1.1
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -1.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "B2",
+  "b": "E3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -1.8
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -1.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "B2",
+  "b": "E3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -1.8
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -2.5
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "D#3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -1.6
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -2.6
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "D#3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -2.2
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -2.2
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "D#3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -6.6
+  },
+  "down": {
+   "lands_s": 0.01,
+   "cents": -2.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "E3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.2
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.5
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "E3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.6
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "E3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -1.7
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.0
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "F3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.02,
+   "cents": -2.2
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "F3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -0.2
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "F3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.04,
+   "cents": -1.1
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.2
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "G3",
+  "dyn": "p",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -0.9
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.8
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "G3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.03,
+   "cents": -1.8
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -2.4
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "C3",
+  "b": "G3",
+  "dyn": "f",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -1.3
+  },
+  "down": {
+   "lands_s": 0.05,
+   "cents": -2.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D3",
+  "b": "G3",
+  "dyn": "p",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.08,
+   "cents": -1.2
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.9
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D3",
+  "b": "G3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -1.8
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D3",
+  "b": "G3",
+  "dyn": "f",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.06,
+   "cents": -1.1
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -2.3
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D#3",
+  "b": "E3",
+  "dyn": "p",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.2
+  },
+  "down": {
+   "lands_s": 0.0,
+   "cents": -2.0
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D#3",
+  "b": "E3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -1.9
+  },
+  "down": {
+   "lands_s": 0.0,
+   "cents": -2.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D#3",
+  "b": "E3",
+  "dyn": "f",
+  "partials": [
+   3,
+   3
+  ],
+  "valves": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "up": {
+   "lands_s": 0.01,
+   "cents": -2.2
+  },
+  "down": {
+   "lands_s": 0.02,
+   "cents": -7.1
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D#3",
+  "b": "A#3",
+  "dyn": "p",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": null,
+   "cents": 318.1
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -2.0
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D#3",
+  "b": "A#3",
+  "dyn": "mf",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": 0.05,
+   "cents": -5.3
+  },
+  "down": {
+   "lands_s": 0.03,
+   "cents": -2.4
+  }
+ },
+ {
+  "fit": "adopted",
+  "a": "D#3",
+  "b": "A#3",
+  "dyn": "f",
+  "partials": [
+   3,
+   4
+  ],
+  "valves": [
+   [
+    1
+   ],
+   []
+  ],
+  "up": {
+   "lands_s": null,
+   "cents": 258.6
+  },
+  "down": {
+   "lands_s": 0.04,
+   "cents": -7.0
+  }
+ }
+]

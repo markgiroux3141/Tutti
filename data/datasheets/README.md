@@ -16,5 +16,7 @@ CSV format: one row per point, SI units, a header row, one column per swept vari
 | `fletcher_tarnopolsky_1999_fig1` | trumpet players' threshold pressures: `tutti/brass/trumpet.py`'s lip fit |
 | `petersen_2021_fig2_peaks`, `_fig7_holes`, `_table2` | a Heckel bassoon's measured impedance peaks (20 fingerings), its holes' places and states, ten holes' sizes: `tutti/woodwind/bassoon.py`, `bassoon_design.py` (digitized here: `scripts/woodwind/digitize_petersen_2021.py`) |
 | `matteoli_2022_be994_impedance` | the Besson BE994 tuba's input impedance: `tutti/brass/tuba.py`'s bore fit |
+| `benoit_chick_2006_fig1`, `_fig3_*`, `_fig4_*` | a Paxman 40 horn's B flat bore (`scripts/brass/horn_bore.py` -> `config/brass/horn_bore.json`, `tutti/brass/horn.py`), its and an Alexander 103's input impedance without and with a hand: `scripts/brass/horn_impedance.py` (digitized here: `scripts/brass/horn_digitize/`) |
+| `dell_2010_fig4_*`, `_fig5_*` | a Yamaha 668 horn's input impedance without and with a cast hand: `scripts/brass/horn_impedance.py` |
 
 Digitized in VST Experiments (the scripts that did it came along: `scripts/*/digitize_*.py`).

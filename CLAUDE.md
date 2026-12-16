@@ -753,7 +753,234 @@ imported; the instruments are maintained only here. The room engine came over on
     docs/strings/GESTURES_PLAN.md).
   - A worktree's `cache` and `real instrument samples` are junctions into the main folder:
     remove them (`cmd /c rmdir`) before removing the worktree.
-- **Planned, nothing built:** the trombone and the French horn (docs/brass/TROMBONE_HORN_PLAN.md),
+- **French horn** (`tutti/brass/horn*.py`, `config/brass/horn_bore.json`; started 2026-12-14 on
+  the branch `french-horn`, worktree `Tutti-horn`, committed there 2026-12-16, not merged;
+  docs/brass/HORN_PLAN.md, read its
+  "Status"): the B flat side of a double horn first, a replica of the one fully measured horn
+  (Benoit & Chick 2006: a Paxman 40's bore with its impedance without and with a hand). The
+  trumpet's engine, nothing of the trumpet's edited.
+  - **The bore**: the published bore is 3.5 % short for its own measured impedance (+68 c); with
+    a measured horn mouthpiece as tabulated (`horn.EBNER`, Emmerich 1999 in Wachter 2008) and
+    74 mm more tube at the slide, resonances 2-10 are 4.7 c rms from the measured ones. A funnel
+    mouthpiece without a real one's long throat cost the top register (the bare horn then held
+    E2-D4 only).
+  - **The hand** (`horn_hand.py`: the area it blocks along the bell's axis, a rigid ring inside
+    the bell's boundary-element solution; a state is its own solution, 11-15 min, cached by the
+    blocked area): **normal** on the mean of five measured hands' shifts (within 7 c per
+    resonance), **heavy** 13 c rms from a measured player's on the same horn, **stopped** (a
+    10 cm seal, a 2 % leak) on Wachter's pattern, with its own chart from its impedance.
+  - **The notes** (`scripts/brass/horn_notes.py`): the trumpet's lips at horn players' pressures;
+    with the normal hand 35 of 38 notes in tune at mf (E2-D5, mean -0.5 c), tone within a few dB
+    of Iowa's mf by band at the listening point (the sound power as one signal: 135 deg in
+    front was as dark as Iowa's pp).
+  - **The first listening set was heard** (reports/brass/horn/notes/listen/,
+    `<phrase>_hand_<out|normal|stopped>.wav`; the Philharmonia hornist beside it in
+    .../notes/reference/). The user (2026-12-14): "this is sounding good ... It's promising
+    so far"; no hand "is out of tune but I think this is expected"; the normal hand "sounds
+    good"; the stopped horn "really does sound bright and muted, but this sounds a little saw
+    tooth and artificial", maybe from how even the tone is, "but if you feel some physics here
+    is missing, investigate"; the slur "might get fixed when we create a proper player for the
+    horn". Those files are heard: kept.
+  - **The dynamics: the lips follow the breath** (2026-12-15, `scripts/brass/horn_dynamics.py`
+    -> `config/brass/horn.json`, per hand; the trumpet's method): every note E2-F5 has a path
+    from soft to loud (38 of 38; D#5-F5 hold only from more breath than the mf law gives). The
+    level is sound power; the velocity is pp 0, mf 0.5, ff 1 (mf the model at two players'
+    measured mf pressure, pp and ff half of measured players' 27 dB each way, ff no louder
+    than their loudest note). As played pp 84.8 dB, mf 97.4, ff 109.2, the loudest note 114.2;
+    measured players (Weinzierl 2018) 85, 112, 114: nothing was fitted to those. A cell on
+    the steepened bore costs ~24 s on the horn (17 x the linear bore's): the path is 75 min a
+    hand on 7 cores, estimate before starting one.
+  - **The player** (`tutti/brass/horn_player.py`, `scripts/brass/horn_phrases.py`): the
+    trumpet's player given the horn's dynamics for a call (`playing(hand)`, `Follow`; nothing
+    of the trumpet's edited), with the horn's own slurs and its random part kept inside the
+    horn's slots (all design, set on the 14 lip slurs between open partials at p, mf, f:
+    **168 of 168 land with nothing random, 335 of 336 with it; the trumpet's player 147**):
+    **down across partials the lips go 100 c under the lower note's tension, stay 20 ms,
+    settle** (the first set's slurred call hung on the upper partial); **up, the lips arrive
+    where the note has room** (`reach_cents`: past a note whose partial below is close, C5
+    from B flat 4; under a note played at its slot's top, D4 from F3; each note's room is in
+    the config, `horn_dynamics.room_of`); **the lips' random part** (`in_slot`) never goes
+    to the top of a note's slot, stays off a slurred note until it has landed, and is sized
+    in pitch (the stopped horn's pitch follows the lips 2-10 x more: a D4 went 56 c flat).
+    `glides` rebuilds the trumpet player's rules for which notes the lips glide into: **it
+    must stay level with `trumpet_player.controls`** (a test holds it against the player's
+    own ramps). `PLAIN` is the player with nothing random (studies); every note held at
+    pp-ff through it: the level within 0.3 dB of its target, pitch 8-9 c rms, mf-ff clean.
+  - **The second listening set awaits the ear** (`reports/brass/horn/player/listen/`, HORN_PLAN.md
+    "The second listening set": the normal hand's phrases through the player; the stopped
+    horn even against the player and with the leak's loss, `_leak`). They are the first
+    lips' takes (the trumpet's lip): not to be written over.
+  - **The stopped tone, investigated** (HORN_PLAN.md "The stopped horn's tone"): its top is
+    the steepened wave's upper harmonics let through by the leak, which is the measured
+    mechanism (Ebihara & Yoshikawa 2013: harmonics past 10 kHz from nonlinear propagation).
+    One piece was missing: the leak's own viscous loss (`tutti/brass/horn_leak.py`,
+    `Hand.gap_m`; a 0.5 mm gap takes the 2.7 kHz formant down 4-7 dB to where their
+    measured stopped note has it, the playing unchanged). A switch until heard.
+  - **The horn's lips are its own since 2026-12-15** (`horn_lab.LIP_DEFAULT` "horn",
+    `config/brass/horn_horn.json`, `horn_slurs_horn.json`; HORN_PLAN.md "The horn's lips",
+    `scripts/brass/horn_lips.py`). The user on `reports/brass/horn/lips/listen/` (heard:
+    kept): "the trumpet one sounds a little thinner, and the other one sounds a little
+    rounder and fuller. I like the non trumpet one in it's general sound", then: "the stopped
+    goes flat as the scale ascends, and that's about it actualy. The other ones are pretty
+    well behaved. If we can fix the stopped version a bit, that should be fine, and we can
+    adopt that lip". The lip: the channel 3.5 mm for the trumpet's 2 (design: optimized on a
+    sweep of every lip value; no hornist's lip measurement found), its own slide (15.4 mm).
+    **Lips go by name** (`horn_lab.LIPS`, `--lip NAME` or `$TUTTI_HORN_LIP`): the trumpet's
+    lip, the horn's first, is `--lip trumpet`; its files have no lip in their names
+    (`horn.json`, `player/listen/`: unheard as a set, never written over: a take with the
+    horn's lips carries `_lips_horn`), and every study of it asks for it by name. With the
+    horn's lip: the soft upper-middle register is clear (unsteady notes at pp / p 7 / 10 ->
+    2 / 0), no note off pitch at any dynamic with either hand, slurs 168 of 168 and 335 of
+    336. What it took: **an edge margin on the path** (`horn_dynamics.py path --guard
+    0.025`: a row keeps 0.025 of tension from its slot's edges where the pitch allows, the
+    pass repeated until every row knows both sides; F sharp 2 cracked 0.02 under an edge),
+    **practised lip slurs** (the lip holds a partial to 1.5 x its frequency, the trumpet's
+    1.3: per pair of partials and dynamic a breath dip and an arrival found by
+    `horn_phrases.py practise | table`), **a floor under the player's random part**
+    (`Follow.floor`), and **the stopped horn's fingerings chosen by playing**
+    (`scripts/brass/horn_chart.py`). **Its cost: a weak second oscillation when loud** (side
+    lines on the neighbouring partial; the sound between the harmonics 6-8 dB over the
+    trumpet's lip and over Iowa's hornist with the normal hand); the stopped horn magnifies
+    it (6 notes at f and 6 at ff unsteady, the loud end 2.8 dB lower). No Rust port was
+    needed. If the loud stopped horn is heard as a fault, a 3 mm lip (`t30`) is next.
+  - **The stopped line** (2026-12-15, HORN_PLAN.md "The stopped line"; the set
+    `reports/brass/horn/lips/stopped/listen/`, `_before` the take heard against `_fixed`:
+    unheard, and replaced for the ear by the F side's set below). Stopped, these lips play 25-90 c under a resonance, so a note is in
+    tune where a resonance lies 35-75 c over it. The fix: the chart's pick scores what the
+    path will play (the margin kept; `horn_chart.place_cents`: F4 to 2-3, four more notes),
+    and the slot's edge is looked for finely where the margin costs pitch (`path --refine`,
+    the stopped hand only; an edge counts half a grid step inside the first failing cell).
+    The call's F4 -31 -> +3 c, B flat 3 -16 -> -13, the check's pitch 12 -> 10 c rms, no
+    note off. **Not fixed: the stopped D4, 22-33 c flat with either lip** (single notes to
+    -52 c with the player's random part), D sharp 4 and G sharp 3 13-26 c: the B flat side
+    has no stopped resonance where they need one (the F side, next). A changed stopped
+    fingering needs that note's cells set aside (`dynamics/cells_<hand>_horn.json` is keyed
+    by note, not by fingering). The normal hand's path is not refitted: its heard takes
+    reproduce to the sample.
+  - **The F side, for the stopped horn** (2026-12-15, the user: "ya, we can the f side
+    now"; HORN_PLAN.md "The F side"). The double horn is four more valves in the same tube
+    (`horn.Geometry.f_loops_m`, `horn.F_LOOPS_M`: the thumb's loop and each valve's extra F
+    loop; "F12" = `horn.f_side((1, 2))`; provisional: model knowledge, the loops design:
+    optimized as a maker cuts the slides); the bell and its solutions are the B flat side's.
+    Against Dell 2010's measured Yamaha 668 the interval between the two sides is 17 c rms
+    off about a 13 c offset (its F slide's setting). **The horn's lips play it, the stopped
+    hand first and the normal hand since 2026-12-16** (`horn_lab.DOUBLE`, `geo_for`; a
+    hand's config carries `f_loops_m` and the player builds that horn): a valve left up
+    changes the tube by a part in 1e4, so the trumpet's lip's fits stay on the three-valve
+    horn and reproduce. The stopped chart is chosen by
+    playing on both sides (`horn_chart.py play | pick`, 23 545 linear trials, 51 min; then
+    `loud`: a note whose path misses a breath has its four best fingerings tried on the
+    steepened bore at f and ff: B4, D5, E5; **the B flat side's chart had F sharp 4, D5 and
+    D sharp 5 ending at mf unnoticed**). 17 of 38 stopped notes are on the F side (D4 F1,
+    D sharp 4 F2, G sharp 3 F1). Stopped, every note held: **pitch 4.8 / 2.9 / 4.1 / 7.7 /
+    8.8 c rms from pp to ff (10-11 before), one note over 20 c at one dynamic (17 before),
+    none off; D4 -4, -7, -12, -18, -19 c (-22 to -33)**; the call's D4 as played -8 / -17 c
+    (-29 / -39), the melody's worst D4 -30 (-52). What is left when loud is the lips' second
+    oscillation (tensions over the path unsteady: D4, E4, G sharp 4, C sharp 5 15-25 c flat
+    at f / ff). The set `reports/brass/horn/fside/listen/` (`<phrase>_stopped_bflat`, a copy
+    of the stopped line's `_fixed`, against `_stopped_fside`) **was heard: "f side sounds
+    good, let's do this 75 min refitting now"** (those 24 files are kept).
+    The B flat side's stopped fit is kept as `*_bflat.json` (and
+    `dynamics/config_horn_bflat_stopped.json`). A stopped refit from nothing on the double
+    horn: grid 26 min, path 48 min, check 11 min (a steepened note 40 s for 24).
+  - **The normal hand on the double horn** (2026-12-16, overnight; HORN_PLAN.md "The normal
+    hand on the double horn"; `horn_lab.DOUBLE` "horn": stopped and normal). The chart chosen
+    by playing on both sides (`notes/chart_normal_horn.json`: 11 notes move, B3 F2, C sharp 4
+    F23, D sharp 5 F1; the open horn's flat fifth resonance is no longer played), the path
+    refitted (grid 25 min, path 111 min, check 13 min). Every note held: **pitch 4.5 / 3.7 /
+    3.5 / 4.6 / 6.5 c rms from pp to ff over 43 notes (10.4-14.0 on the B flat side), none
+    off, C4 and D4 in tune (13-32 c flat before)**; over 20 c only D sharp 5 at pp (+25) and
+    A2 at ff (-21); sound power pp 83.5, mf 96.6, ff 108.6 dB, the loudest note 114.2. The
+    lip slurs re-practised on it (10 open pairs, none on the fifth partial): 120 of 120 with
+    nothing random, 240 of 240 with it. **Two player rules found by the first render**
+    (`horn_player.Habits`, both on; off they reproduce the takes before 2026-12-16):
+    `slur_by_tube` (a slur between two fingerings is judged on the new note's tube: the
+    melody's C4 went a partial up on the practised table's row for a lip slur) and
+    `lips_floor_played` (the random part's floor is taken at the breath as played: a tongued
+    B flat 4 at p fell a partial). The stopped takes with them are within 2 c of the heard
+    ones. **The set `reports/brass/horn/fside/normal/listen/` was heard** (48 files, kept:
+    ten phrases `_normal_bflat` against `_normal_double`, four `under_e2*_normal_double`;
+    the user, 2026-12-16: "double and wide sound good, let's adopt": the double horn is the
+    horn for both hands).
+    The B flat side's normal fit is kept as `*_bflat.json`. Not done: slurs between the
+    sides as their own gesture (the rule above only keeps the table off them).
+  - **The notes under E2** (2026-12-16; HORN_PLAN.md "The notes under E2"). **B1 to E flat 2
+    always played: they had been read an octave high** (`lip_soft.line_hz` looks from 80 Hz
+    up, the trumpet's floor, so a fundamental under it was read on its second harmonic).
+    **`horn_lab.measure` is the horn's reading** (under E2 the line near the note is the
+    pitch where it is within 15 dB of the cup's strongest; from E2 up it is `lip_soft.measure`
+    itself, so stored fits reproduce): every horn script measures through it. On the F side
+    (B1 F13, C2 F23, C sharp 2 F12, D2 F1, D sharp 2 F2: **a semitone shorter than a
+    hornist's fingerings**, where the second resonance is on the note) all five have a path
+    from pp to ff within 1 c, checked by the autocorrelation's period; their breath is the
+    law extended a twelfth down (provisional). **The low register's tone is not a
+    hornist's, and it is the whole horn under about 160 Hz, not the new notes**: against
+    Iowa's and the Philharmonia's hornists (who agree within 4 dB there) ours has 7-16 dB
+    too much in every harmonic under 160 Hz (`notes/tone_scan_*.json`). The bell's transfer
+    is right (B1's fundamental leaves 23 dB under its fifth harmonic); **the pressure in our
+    mouthpiece is close to a sine** (5-7 dB a harmonic, the lips shut 8 % of the cycle).
+    **The lever is the flow the lips pass, not how long they stay shut** (three pilots,
+    `notes/low_lip_pilot*.json`: 14 dials; the shut share stays 7-10 %). **Two trial lips by
+    name** (both the horn's lip with
+    the opening 17.5 mm wide, the mouthpiece's rim, for 10 mm, and half the mass; design:
+    optimized on the pilots, no hornist's lip measurement found): `--lip low`
+    (`horn_low.json`, B1-F2 on a hornist's own fingerings: playable, flat when loud, pitch
+    11 / 4 / 10 / 17 / 24 c rms, only 1-3 dB less fundamental) and **`--lip wide`**
+    (`horn_wide.json`, B1-B2 on its own played chart, the horn's lip's but for F2 and
+    G sharp 2: **pitch 0.7 / 0.6 / 1.7 / 2.8 / 7.4 c rms from pp to ff, none off; sound
+    power pp 81.5, mf 95.0, ff 107.8 dB, on the rest of the horn's scale (the horn's lip's
+    low notes: mf 80-85); the fundamental at mf 8-19 dB under the strongest harmonic,
+    Iowa's 12-19, the horn's lip 1-11**; B1 to C sharp 2 end at 2-2.5 x the mf breath, the
+    ten harmonics as a whole nearer Iowa's by under 1 dB). **The three-way set
+    `reports/brass/horn/lowlip/listen/` was heard** (28 files, kept: `under_e2*` as
+    `_lips_horn` / `_lips_low` / `_lips_wide`, `low_loud` `_lips_horn` / `_lips_wide`):
+    "double and wide sound good, let's adopt". The low lip stays a trial by name.
+  - **The low register's embouchure, adopted by ear** (2026-12-16; HORN_PLAN.md "The low
+    register's embouchure"). With the horn's lips and the normal hand the lips' width and
+    mass law go by the note (`horn_lab.embouchure_of`, `lip_for`, `EMBOUCHURES`): **B1 to B2
+    the wide lip's (17.5 mm, mass x 0.5), C3 to D sharp 3 in four even steps (16 / 14.5 / 13 /
+    11.5 mm, x 0.6-0.9; design), E3 and up the lip's own 10 mm**; the stopped hand keeps one
+    width. By the note and not by the lips' tension, so both heard fits are played as heard:
+    B1-B2 are the wide lip's chart, cells and path moved into the horn's lips' files (the
+    heard `lowlip/listen/` takes reproduce to the sample), E3 and up the one-width fit's rows
+    value for value; only C3 to D sharp 3 were fitted (grid 5 min, path 14 min). A config row
+    carries its `"embouchure": [width_m, mu_hz]`. **A line that crosses the join is played
+    with the two values per sample**: an option of the Rust brass loop
+    (`BrassInputs.embouchure`, `brass_run(..., embouchure=)`; without it the loop is what it
+    was, the trumpet bit for bit), its Python side and reference
+    `tutti/brass/horn_embouchure.py` (`lips._run_python` copied, `lips.py` not edited;
+    `tests/brass/test_horn_embouchure.py`); the player moves the embouchure with the lips'
+    glide into a note, or sets it over 20 ms before a note's breath (`horn_player.embouchure`).
+    Every note held: pitch 4.5 / 3.7 / 3.6 / 4.5 / 6.3 c rms from pp to ff over 43 notes,
+    none off; sound power pp 86.4, mf 99.6, ff 111.3 dB (players 85, 112); the low notes at
+    mf 89-100 dB where they were 80-92, falling evenly into E3. **The low end's excess over
+    the two hornists' under 160 Hz: 9-16 dB -> 2-7 dB.** The one-width fit is kept as
+    `*_narrow.json` beside each file. **Two slur rules came with it** (`horn_player.Habits`,
+    both on; off they reproduce the takes before): `slur_down_under` (a slur down by the
+    valves onto a lower-numbered partial takes the lips under the note: slurred descents
+    from F sharp 3 or G3 into F3 hung 330-400 c over, and on down, on the one-width fit too;
+    57 of 57 land, 30 before) and `slur_table_near_cents` (the practised table only where
+    the old note is within 100 c of the new tube's partial: F2 to F3 was played by the row
+    for a fifth). With them 201 of 204 slurred notes land on 34 pairs at p, mf, f; left: F3
+    to C4 at p and mf, D4 to A4 at p (above the low register, older than it). **The set
+    `reports/brass/horn/lowlip/join/listen/` was heard** (32 files, kept: phrases across the
+    join, `_before` the one-width fit against `_adopted`, both with the new slur rules; the
+    user, 2026-12-16: "this sounds pretty good. Let's commit this"). The study's scripts:
+    `scripts/brass/horn_join/`.
+  - Open: the stopped D4 loud (the lips' second oscillation), the low end still 2-7 dB over
+    the hornists' under 160 Hz (the narrowing lips give it back by D sharp 3), slurs by the
+    valves up over two partials when soft (F3 to C4, D4 to A4), the normal hand's D sharp 5
+    13-25 c sharp, E5 and F5 unsteady at p, C2 17 c sharp and unsteady at ff, B1 to C sharp 2
+    ending at 2-2.5 x the mf breath, the low notes' fingerings a semitone shorter than a
+    hornist's and their breath an extrapolation, the low register's embouchure not tried
+    stopped,
+    the stopped C3 10-16 c flat at p and mf on its F side fingering, the Habits are a
+    trumpeter's, the stopped tone above 5 kHz has no reference, mutes, a hand moving inside
+    a note.
+  - **Solve a lossy-leak bell on 3 workers at most** (8 took 32 GB and stalled the machine).
+  - **Never edit `horn_bell.py` while a bell is being solved or a pool is playing** (its syntax
+    tree keys every bell solution).
+- **Planned, nothing built:** the trombone (docs/brass/TROMBONE_HORN_PLAN.md),
   the English horn (docs/woodwind/ENGLISH_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
 

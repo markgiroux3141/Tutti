@@ -56,7 +56,10 @@ are Fable's answers.
 - [BRASS_PLAN.md](brass/BRASS_PLAN.md): what the brass still lacks (BR0-BR9); the tuba is in
   WOODWIND_PLAN.md's "The tuba".
 - [TROMBONE_HORN_PLAN.md](brass/TROMBONE_HORN_PLAN.md): the trombone (the moving slide) and the
-  French horn (the hand in the bell) from the trumpet (S0-S4, TB0-TB6, HN0-HN7, nothing built).
+  French horn (the hand in the bell) from the trumpet (S0-S4, TB0-TB6, HN0-HN7; the trombone
+  not built).
+- [HORN_PLAN.md](brass/HORN_PLAN.md): the horn as built (a measured Paxman's B flat side, the
+  hand in the bell's boundary-element solution, the checks against measured impedances).
 
 ## Strings
 

@@ -1,0 +1,358 @@
+{
+ "slide_m": 0.0305,
+ "notes": {
+  "40": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 82.0,
+   "partial": 2,
+   "cents": -8.6,
+   "mohm": 41.8
+  },
+  "41": {
+   "valves": [],
+   "resonance_hz": 88.2,
+   "partial": 2,
+   "cents": 18.6,
+   "mohm": 48.8
+  },
+  "42": {
+   "valves": [],
+   "resonance_hz": 88.2,
+   "partial": 2,
+   "cents": -81.4,
+   "mohm": 48.8
+  },
+  "43": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 102.0,
+   "partial": 3,
+   "cents": 69.3,
+   "mohm": 31.6
+  },
+  "44": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 102.0,
+   "partial": 3,
+   "cents": -30.7,
+   "mohm": 31.6
+  },
+  "45": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 111.2,
+   "partial": 3,
+   "cents": 19.6,
+   "mohm": 35.2
+  },
+  "46": {
+   "valves": [
+    1,
+    2
+   ],
+   "resonance_hz": 117.2,
+   "partial": 3,
+   "cents": 10.5,
+   "mohm": 37.7
+  },
+  "47": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 123.5,
+   "partial": 3,
+   "cents": 0.4,
+   "mohm": 40.4
+  },
+  "48": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 131.2,
+   "partial": 3,
+   "cents": 5.8,
+   "mohm": 44.1
+  },
+  "49": {
+   "valves": [],
+   "resonance_hz": 139.5,
+   "partial": 3,
+   "cents": 11.3,
+   "mohm": 48.4
+  },
+  "50": {
+   "valves": [
+    1,
+    3
+   ],
+   "resonance_hz": 150.0,
+   "partial": 4,
+   "cents": 37.0,
+   "mohm": 33.7
+  },
+  "51": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 158.0,
+   "partial": 4,
+   "cents": 26.9,
+   "mohm": 37.1
+  },
+  "52": {
+   "valves": [
+    1,
+    2
+   ],
+   "resonance_hz": 168.5,
+   "partial": 4,
+   "cents": 38.3,
+   "mohm": 39.4
+  },
+  "53": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 178.2,
+   "partial": 4,
+   "cents": 35.7,
+   "mohm": 41.9
+  },
+  "54": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 187.8,
+   "partial": 5,
+   "cents": 25.6,
+   "mohm": 34.2
+  },
+  "55": {
+   "valves": [
+    1,
+    3
+   ],
+   "resonance_hz": 196.8,
+   "partial": 5,
+   "cents": 6.6,
+   "mohm": 35.9
+  },
+  "56": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 206.5,
+   "partial": 5,
+   "cents": -9.6,
+   "mohm": 37.5
+  },
+  "57": {
+   "valves": [
+    1,
+    2
+   ],
+   "resonance_hz": 219.5,
+   "partial": 5,
+   "cents": -3.9,
+   "mohm": 41.5
+  },
+  "58": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 232.5,
+   "partial": 5,
+   "cents": -4.3,
+   "mohm": 45.2
+  },
+  "59": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 248.0,
+   "partial": 5,
+   "cents": 7.4,
+   "mohm": 47.5
+  },
+  "60": {
+   "valves": [],
+   "resonance_hz": 265.8,
+   "partial": 5,
+   "cents": 27.1,
+   "mohm": 51.0
+  },
+  "61": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 278.0,
+   "partial": 7,
+   "cents": 5.1,
+   "mohm": 34.8
+  },
+  "62": {
+   "valves": [
+    1,
+    3
+   ],
+   "resonance_hz": 292.0,
+   "partial": 7,
+   "cents": -9.8,
+   "mohm": 35.8
+  },
+  "63": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 309.5,
+   "partial": 6,
+   "cents": -9.1,
+   "mohm": 48.1
+  },
+  "64": {
+   "valves": [],
+   "resonance_hz": 329.5,
+   "partial": 6,
+   "cents": -0.7,
+   "mohm": 55.7
+  },
+  "65": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 347.0,
+   "partial": 7,
+   "cents": -11.1,
+   "mohm": 51.3
+  },
+  "66": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 368.0,
+   "partial": 7,
+   "cents": -9.4,
+   "mohm": 55.9
+  },
+  "67": {
+   "valves": [],
+   "resonance_hz": 390.8,
+   "partial": 7,
+   "cents": -5.5,
+   "mohm": 56.1
+  },
+  "68": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 410.8,
+   "partial": 10,
+   "cents": -19.1,
+   "mohm": 42.5
+  },
+  "69": {
+   "valves": [
+    1,
+    3
+   ],
+   "resonance_hz": 430.5,
+   "partial": 10,
+   "cents": -37.8,
+   "mohm": 42.9
+  },
+  "70": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 455.5,
+   "partial": 9,
+   "cents": -40.1,
+   "mohm": 56.8
+  },
+  "71": {
+   "valves": [
+    1,
+    2,
+    3
+   ],
+   "resonance_hz": 500.5,
+   "partial": 12,
+   "cents": 23.0,
+   "mohm": 49.1
+  },
+  "72": {
+   "valves": [
+    1,
+    3
+   ],
+   "resonance_hz": 523.0,
+   "partial": 12,
+   "cents": -0.8,
+   "mohm": 48.8
+  },
+  "73": {
+   "valves": [
+    2,
+    3
+   ],
+   "resonance_hz": 548.8,
+   "partial": 12,
+   "cents": -17.6,
+   "mohm": 54.2
+  },
+  "74": {
+   "valves": [
+    1,
+    2
+   ],
+   "resonance_hz": 586.8,
+   "partial": 12,
+   "cents": -1.7,
+   "mohm": 52.4
+  },
+  "75": {
+   "valves": [
+    1
+   ],
+   "resonance_hz": 619.5,
+   "partial": 12,
+   "cents": -7.7,
+   "mohm": 45.8
+  },
+  "76": {
+   "valves": [
+    2
+   ],
+   "resonance_hz": 658.8,
+   "partial": 12,
+   "cents": -1.3,
+   "mohm": 49.2
+  },
+  "77": {
+   "valves": [],
+   "resonance_hz": 700.5,
+   "partial": 12,
+   "cents": 5.1,
+   "mohm": 46.5
+  }
+ }
+}

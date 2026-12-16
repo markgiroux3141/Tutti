@@ -163,6 +163,11 @@ pub struct BrassInputs<'a> {
     pub port_mass: &'a [f64],
     pub port_k: &'a [f64],
     pub shut: &'a [u8],
+    /// The lips' width (m) and mass law (`Lip.mu_hz`) per sample, in place of the lip's own:
+    /// an embouchure that changes inside a take (the horn's low register,
+    /// `tutti/brass/horn_embouchure.py`, whose Python loop is the reference). None: the
+    /// lip's own, bit for bit.
+    pub embouchure: Option<(&'a [f64], &'a [f64])>,
 }
 
 pub struct BrassOutputs {
@@ -182,14 +187,18 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
     let np = m.pc.len();
     let dt = m.dt;
     let lip = &m.lip;
-    let gflow = lip.width_m * (2.0 / RHO).sqrt();
+    // The lips' width and mass law: the lip's own, or the take's per sample (`embouchure`).
+    let g0 = (2.0 / RHO).sqrt();
+    let mut width = lip.width_m;
+    let mut mu_hz = lip.mu_hz;
+    let mut gflow = width * g0;
     let kp0 = m.kp[0];
     let exp2 = lip.area_exp == 2.0;
     let ex1 = lip.area_exp - 1.0;
     let hs = lip.smooth_m;
-    let sw = lip.width_m * lip.swept_m / dt;
+    let mut sw = width * lip.swept_m / dt;
     let two = lip.swing_len_m > 0.0;
-    let swx = lip.width_m * lip.swing_sweep_m / dt;
+    let mut swx = width * lip.swing_sweep_m / dt;
     let qx = if lip.q_swing > 0.0 {
         lip.q_swing
     } else {
@@ -254,6 +263,13 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
     for i in 0..n {
         let fl = inp.lip_hz[i];
         let w = tau * fl;
+        if let Some((ws, ms)) = inp.embouchure {
+            width = ws[i];
+            mu_hz = ms[i];
+            gflow = width * g0;
+            sw = width * lip.swept_m / dt;
+            swx = width * lip.swing_sweep_m / dt;
+        }
         let mut hrest = (lip.k_m_hz / fl.max(1.0)).min(lip.h_max_m);
         if lip.h_offset_m != 0.0 {
             hrest += lip.h_offset_m;
@@ -298,8 +314,8 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
         // The lips, from the pressure difference at step i.
         let p0 = p[0];
         let pm = inp.pm[i] * (1.0 - inp.tongue[i]);
-        if lip.mu_hz > 0.0 {
-            mu = lip.mu_hz / fl.max(1.0);
+        if mu_hz > 0.0 {
+            mu = mu_hz / fl.max(1.0);
         }
         let mut force;
         // The aperture at step i: the opening, and what the swing opens (swing_open).
@@ -402,7 +418,7 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
         let u_lip = if unsteady {
             // a v|v| + b v = c for the jet's velocity (a = rho / 2), implicit
             if hh > 1e-9 {
-                let sa = lip.width_m * hh;
+                let sa = width * hh;
                 let b = kp0 * sa + inert + visc / (hh * hh);
                 let c = d + inert * v_jet;
                 v_jet = (2.0 * c.abs() / (b + (b * b + 2.0 * RHO * c.abs()).sqrt())).copysign(c);

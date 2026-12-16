@@ -1,0 +1,354 @@
+[
+ {
+  "take": "under_e2_hand_normal_player_lips_low",
+  "seconds": 9.4,
+  "notes": [
+   {
+    "note": "E2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": -9.4,
+    "cyc_sd_db": 0.378,
+    "alt_db": 0.118
+   },
+   {
+    "note": "D#2",
+    "t": 1.11,
+    "short": false,
+    "speaks": true,
+    "cents": -22.3,
+    "cyc_sd_db": 0.155,
+    "alt_db": 0.064
+   },
+   {
+    "note": "D2",
+    "t": 2.07,
+    "short": false,
+    "speaks": true,
+    "cents": -4.3,
+    "cyc_sd_db": 0.125,
+    "alt_db": 0.048
+   },
+   {
+    "note": "C#2",
+    "t": 3.11,
+    "short": false,
+    "speaks": true,
+    "cents": -9.2,
+    "cyc_sd_db": 0.233,
+    "alt_db": 0.077
+   },
+   {
+    "note": "C2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -3.5,
+    "cyc_sd_db": 0.067,
+    "alt_db": 0.056
+   },
+   {
+    "note": "B1",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": 2.1,
+    "cyc_sd_db": 0.071,
+    "alt_db": 0.016
+   },
+   {
+    "note": "C2",
+    "t": 6.13,
+    "short": false,
+    "speaks": true,
+    "cents": -1.9,
+    "cyc_sd_db": 0.231,
+    "alt_db": 0.053
+   },
+   {
+    "note": "D2",
+    "t": 7.11,
+    "short": false,
+    "speaks": true,
+    "cents": -23.6,
+    "cyc_sd_db": 0.184,
+    "alt_db": 0.019
+   },
+   {
+    "note": "E2",
+    "t": 8.11,
+    "short": false,
+    "speaks": true,
+    "cents": -14.7,
+    "cyc_sd_db": 0.175,
+    "alt_db": 0.02
+   }
+  ]
+ },
+ {
+  "take": "under_e2_soft_hand_normal_player_lips_low",
+  "seconds": 9.4,
+  "lowered_db": -1.3,
+  "lowered_plate_db": -1.1,
+  "notes": [
+   {
+    "note": "E2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 4.9,
+    "cyc_sd_db": 1.466,
+    "alt_db": 0.425
+   },
+   {
+    "note": "D#2",
+    "t": 1.11,
+    "short": false,
+    "speaks": true,
+    "cents": -13.2,
+    "cyc_sd_db": 0.164,
+    "alt_db": 0.083
+   },
+   {
+    "note": "D2",
+    "t": 2.07,
+    "short": false,
+    "speaks": true,
+    "cents": -1.2,
+    "cyc_sd_db": 0.127,
+    "alt_db": 0.076
+   },
+   {
+    "note": "C#2",
+    "t": 3.11,
+    "short": false,
+    "speaks": true,
+    "cents": -3.5,
+    "cyc_sd_db": 0.219,
+    "alt_db": 0.018
+   },
+   {
+    "note": "C2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -3.0,
+    "cyc_sd_db": 0.047,
+    "alt_db": 0.074
+   },
+   {
+    "note": "B1",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": 1.5,
+    "cyc_sd_db": 0.136,
+    "alt_db": 0.037
+   },
+   {
+    "note": "C2",
+    "t": 6.13,
+    "short": false,
+    "speaks": true,
+    "cents": -2.2,
+    "cyc_sd_db": 0.199,
+    "alt_db": 0.01
+   },
+   {
+    "note": "D2",
+    "t": 7.11,
+    "short": false,
+    "speaks": true,
+    "cents": -17.8,
+    "cyc_sd_db": 0.183,
+    "alt_db": 0.028
+   },
+   {
+    "note": "E2",
+    "t": 8.11,
+    "short": false,
+    "speaks": true,
+    "cents": -2.5,
+    "cyc_sd_db": 0.416,
+    "alt_db": 0.084
+   }
+  ]
+ },
+ {
+  "take": "under_e2_loud_hand_normal_player_lips_low",
+  "seconds": 9.4,
+  "lowered_db": -2.1,
+  "lowered_plate_db": -1.8,
+  "notes": [
+   {
+    "note": "E2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": -13.9,
+    "cyc_sd_db": 0.543,
+    "alt_db": 0.19
+   },
+   {
+    "note": "D#2",
+    "t": 1.11,
+    "short": false,
+    "speaks": true,
+    "cents": -31.4,
+    "cyc_sd_db": 0.102,
+    "alt_db": 0.024
+   },
+   {
+    "note": "D2",
+    "t": 2.07,
+    "short": false,
+    "speaks": true,
+    "cents": -10.7,
+    "cyc_sd_db": 0.105,
+    "alt_db": 0.015
+   },
+   {
+    "note": "C#2",
+    "t": 3.11,
+    "short": false,
+    "speaks": true,
+    "cents": -18.2,
+    "cyc_sd_db": 0.309,
+    "alt_db": 0.032
+   },
+   {
+    "note": "C2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -8.7,
+    "cyc_sd_db": 0.068,
+    "alt_db": 0.044
+   },
+   {
+    "note": "B1",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": 2.3,
+    "cyc_sd_db": 0.086,
+    "alt_db": 0.016
+   },
+   {
+    "note": "C2",
+    "t": 6.13,
+    "short": false,
+    "speaks": true,
+    "cents": -6.3,
+    "cyc_sd_db": 0.217,
+    "alt_db": 0.039
+   },
+   {
+    "note": "D2",
+    "t": 7.11,
+    "short": false,
+    "speaks": true,
+    "cents": -34.0,
+    "cyc_sd_db": 0.214,
+    "alt_db": 0.018
+   },
+   {
+    "note": "E2",
+    "t": 8.11,
+    "short": false,
+    "speaks": true,
+    "cents": -19.2,
+    "cyc_sd_db": 0.19,
+    "alt_db": 0.017
+   }
+  ]
+ },
+ {
+  "take": "under_e2_slur_hand_normal_player_lips_low",
+  "seconds": 9.5,
+  "notes": [
+   {
+    "note": "E2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": -7.0,
+    "cyc_sd_db": 0.325,
+    "alt_db": 0.063
+   },
+   {
+    "note": "D#2",
+    "t": 1.11,
+    "short": false,
+    "speaks": true,
+    "cents": -21.9,
+    "cyc_sd_db": 0.092,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D2",
+    "t": 2.07,
+    "short": false,
+    "speaks": true,
+    "cents": -4.0,
+    "cyc_sd_db": 0.197,
+    "alt_db": 0.009
+   },
+   {
+    "note": "C#2",
+    "t": 3.11,
+    "short": false,
+    "speaks": true,
+    "cents": -9.0,
+    "cyc_sd_db": 0.327,
+    "alt_db": 0.131
+   },
+   {
+    "note": "C2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -3.3,
+    "cyc_sd_db": 0.074,
+    "alt_db": 0.041
+   },
+   {
+    "note": "B1",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": -0.8,
+    "cyc_sd_db": 0.083,
+    "alt_db": 0.062
+   },
+   {
+    "note": "C2",
+    "t": 6.13,
+    "short": false,
+    "speaks": true,
+    "cents": -1.3,
+    "cyc_sd_db": 0.204,
+    "alt_db": 0.039
+   },
+   {
+    "note": "D2",
+    "t": 7.11,
+    "short": false,
+    "speaks": true,
+    "cents": -24.5,
+    "cyc_sd_db": 0.135,
+    "alt_db": 0.045
+   },
+   {
+    "note": "E2",
+    "t": 8.11,
+    "short": false,
+    "speaks": true,
+    "cents": -20.0,
+    "cyc_sd_db": 0.171,
+    "alt_db": 0.056
+   }
+  ]
+ }
+]

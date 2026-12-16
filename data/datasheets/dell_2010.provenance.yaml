@@ -1,0 +1,26 @@
+device: "Yamaha 668 double horn, Marcinkiewicz 7 mouthpiece (room temperature, dry air)"
+curve: "Figs. 4 and 5: the input impedance of the open F side and the open B flat side, without
+  a hand and with a cast (gelatin) hand in the bell"
+document: "The effect of hand and mute on the impedance spectra of the horn (Proc. 20th
+  International Symposium on Music Acoustics, ISMA 2010, Sydney and Katoomba)"
+publisher: "Dell, James, Davidson, Wolfe (University of New South Wales)"
+date: 2010
+figure: "Figs. 4 and 5 (p. 3)"
+scan_source: "web: the ISMA 2010 proceedings (local copy
+  cache/woodwind/sources/horn/dell_2010_horn_hand_mute_isma.pdf,
+  sha256 a5b652ec8b2213cb2a7305cadf3986dfcf804209c8d9ba5020051416563f8ed8)"
+digitized_with: "scripts/brass/horn_digitize/ (pdfvec.py: the page's vector paths, pymupdf;
+  dell_extract.py with dell_cal.json)"
+digitized_by: "Claude (Fable 5.2)"
+digitized_on: 2026-12-14
+axis_calibration: "the axes' tick marks on the page (dell_cal.json): x 0-1000 Hz, y linear
+  0-60 MPa s / m^3"
+estimated_error: "the paths are the plotted data, a point every 1.35 Hz: a peak's frequency to
+  ~0.5 Hz, its height to the path's sampling (~0.2 dB)"
+files:
+  - dell_2010_fig4_open_f_nohand.csv
+  - dell_2010_fig4_open_f_hand.csv
+  - dell_2010_fig5_open_bb_nohand.csv
+  - dell_2010_fig5_open_bb_hand.csv
+notes: "The two curves of a figure are told apart by their stroke colour (the hand's is red).
+  The paper does not give the cast hands' dimensions or their place in the bell."

@@ -1,0 +1,448 @@
+{
+ "model_peaks": [
+  [
+   116.25,
+   45.19116882982308
+  ],
+  [
+   176.75,
+   47.959163826306316
+  ],
+  [
+   236.5,
+   48.10476089658096
+  ],
+  [
+   295.0,
+   50.41760099179821
+  ],
+  [
+   355.75,
+   53.780630076135246
+  ],
+  [
+   417.5,
+   52.85281177941068
+  ],
+  [
+   475.5,
+   47.43030631648103
+  ],
+  [
+   534.5,
+   37.35065792368584
+  ],
+  [
+   594.25,
+   31.81025377881029
+  ],
+  [
+   661.0,
+   28.875070143022402
+  ],
+  [
+   721.5,
+   30.44226719409443
+  ],
+  [
+   779.5,
+   22.98636067850403
+  ],
+  [
+   844.0,
+   17.5946547240019
+  ],
+  [
+   909.25,
+   13.951563862751174
+  ],
+  [
+   967.5,
+   12.140410680684758
+  ]
+ ],
+ "paxman_bare": {
+  "rows": [
+   {
+    "f_hz": 116.2,
+    "z": 45.2,
+    "measured_hz": 116.2,
+    "measured_z": 35.7,
+    "cents": 0.0,
+    "db": 2.1
+   },
+   {
+    "f_hz": 176.8,
+    "z": 48.0,
+    "measured_hz": 176.2,
+    "measured_z": 41.9,
+    "cents": 4.9,
+    "db": 1.2
+   },
+   {
+    "f_hz": 236.5,
+    "z": 48.1,
+    "measured_hz": 237.2,
+    "measured_z": 41.1,
+    "cents": -5.5,
+    "db": 1.4
+   },
+   {
+    "f_hz": 295.0,
+    "z": 50.4,
+    "measured_hz": 293.8,
+    "measured_z": 41.6,
+    "cents": 7.4,
+    "db": 1.7
+   },
+   {
+    "f_hz": 355.8,
+    "z": 53.8,
+    "measured_hz": 355.8,
+    "measured_z": 45.2,
+    "cents": 0.0,
+    "db": 1.5
+   },
+   {
+    "f_hz": 417.5,
+    "z": 52.9,
+    "measured_hz": 419.0,
+    "measured_z": 36.6,
+    "cents": -6.2,
+    "db": 3.2
+   },
+   {
+    "f_hz": 475.5,
+    "z": 47.4,
+    "measured_hz": 476.8,
+    "measured_z": 37.1,
+    "cents": -4.5,
+    "db": 2.1
+   },
+   {
+    "f_hz": 534.5,
+    "z": 37.4,
+    "measured_hz": 533.0,
+    "measured_z": 34.3,
+    "cents": 4.9,
+    "db": 0.8
+   },
+   {
+    "f_hz": 594.2,
+    "z": 31.8,
+    "measured_hz": 593.5,
+    "measured_z": 23.6,
+    "cents": 2.2,
+    "db": 2.6
+   },
+   {
+    "f_hz": 661.0,
+    "z": 28.9,
+    "measured_hz": 671.0,
+    "measured_z": 17.7,
+    "cents": -26.0,
+    "db": 4.3
+   },
+   {
+    "f_hz": 721.5,
+    "z": 30.4,
+    "measured_hz": 731.5,
+    "measured_z": 23.2,
+    "cents": -23.8,
+    "db": 2.3
+   },
+   {
+    "f_hz": 779.5,
+    "z": 23.0,
+    "measured_hz": 787.2,
+    "measured_z": 21.8,
+    "cents": -17.1,
+    "db": 0.5
+   },
+   {
+    "f_hz": 844.0,
+    "z": 17.6,
+    "measured_hz": null
+   },
+   {
+    "f_hz": 909.2,
+    "z": 14.0,
+    "measured_hz": 924.0,
+    "measured_z": 12.6,
+    "cents": -27.9,
+    "db": 0.9
+   },
+   {
+    "f_hz": 967.5,
+    "z": 12.1,
+    "measured_hz": 962.5,
+    "measured_z": 14.0,
+    "cents": 9.0,
+    "db": -1.2
+   }
+  ],
+  "summary": {
+   "matched": 14,
+   "of": 15,
+   "cents_mean": -5.9,
+   "cents_rms_about_mean": 12.3,
+   "db_mean": 1.7,
+   "db_rms": 2.1
+  }
+ },
+ "alexander_bare": {
+  "rows": [
+   {
+    "f_hz": 116.2,
+    "z": 45.2,
+    "measured_hz": 119.2,
+    "measured_z": 32.1,
+    "cents": -44.1,
+    "db": 3.0
+   },
+   {
+    "f_hz": 176.8,
+    "z": 48.0,
+    "measured_hz": 178.5,
+    "measured_z": 37.6,
+    "cents": -17.1,
+    "db": 2.1
+   },
+   {
+    "f_hz": 236.5,
+    "z": 48.1,
+    "measured_hz": 239.5,
+    "measured_z": 43.8,
+    "cents": -21.8,
+    "db": 0.8
+   },
+   {
+    "f_hz": 295.0,
+    "z": 50.4,
+    "measured_hz": 299.0,
+    "measured_z": 38.0,
+    "cents": -23.3,
+    "db": 2.5
+   },
+   {
+    "f_hz": 355.8,
+    "z": 53.8,
+    "measured_hz": 358.8,
+    "measured_z": 49.7,
+    "cents": -14.5,
+    "db": 0.7
+   },
+   {
+    "f_hz": 417.5,
+    "z": 52.9,
+    "measured_hz": 418.0,
+    "measured_z": 41.2,
+    "cents": -2.1,
+    "db": 2.2
+   },
+   {
+    "f_hz": 475.5,
+    "z": 47.4,
+    "measured_hz": 478.0,
+    "measured_z": 44.9,
+    "cents": -9.1,
+    "db": 0.5
+   },
+   {
+    "f_hz": 534.5,
+    "z": 37.4,
+    "measured_hz": 540.8,
+    "measured_z": 27.7,
+    "cents": -20.1,
+    "db": 2.6
+   },
+   {
+    "f_hz": 594.2,
+    "z": 31.8,
+    "measured_hz": 590.0,
+    "measured_z": 24.6,
+    "cents": 12.4,
+    "db": 2.2
+   },
+   {
+    "f_hz": 661.0,
+    "z": 28.9,
+    "measured_hz": 651.8,
+    "measured_z": 17.3,
+    "cents": 24.4,
+    "db": 4.4
+   },
+   {
+    "f_hz": 721.5,
+    "z": 30.4,
+    "measured_hz": 724.5,
+    "measured_z": 17.4,
+    "cents": -7.2,
+    "db": 4.9
+   },
+   {
+    "f_hz": 779.5,
+    "z": 23.0,
+    "measured_hz": 796.8,
+    "measured_z": 15.9,
+    "cents": -37.9,
+    "db": 3.2
+   },
+   {
+    "f_hz": 844.0,
+    "z": 17.6,
+    "measured_hz": 866.0,
+    "measured_z": 13.7,
+    "cents": -44.5,
+    "db": 2.2
+   },
+   {
+    "f_hz": 909.2,
+    "z": 14.0,
+    "measured_hz": 915.8,
+    "measured_z": 12.7,
+    "cents": -12.3,
+    "db": 0.8
+   },
+   {
+    "f_hz": 967.5,
+    "z": 12.1,
+    "measured_hz": 915.8,
+    "measured_z": 12.7,
+    "cents": 95.2,
+    "db": -0.4
+   }
+  ],
+  "summary": {
+   "matched": 15,
+   "of": 15,
+   "cents_mean": -8.1,
+   "cents_rms_about_mean": 33.1,
+   "db_mean": 2.1,
+   "db_rms": 2.5
+  }
+ },
+ "yamaha_bare": {
+  "rows": [
+   {
+    "f_hz": 116.2,
+    "z": 45.2,
+    "measured_hz": 118.5,
+    "measured_z": 42.3,
+    "cents": -33.2,
+    "db": 0.6
+   },
+   {
+    "f_hz": 176.8,
+    "z": 48.0,
+    "measured_hz": 177.2,
+    "measured_z": 51.8,
+    "cents": -4.9,
+    "db": -0.7
+   },
+   {
+    "f_hz": 236.5,
+    "z": 48.1,
+    "measured_hz": 237.0,
+    "measured_z": 57.7,
+    "cents": -3.7,
+    "db": -1.6
+   },
+   {
+    "f_hz": 295.0,
+    "z": 50.4,
+    "measured_hz": 292.8,
+    "measured_z": 58.9,
+    "cents": 13.3,
+    "db": -1.4
+   },
+   {
+    "f_hz": 355.8,
+    "z": 53.8,
+    "measured_hz": 351.2,
+    "measured_z": 52.4,
+    "cents": 22.0,
+    "db": 0.2
+   },
+   {
+    "f_hz": 417.5,
+    "z": 52.9,
+    "measured_hz": 409.2,
+    "measured_z": 47.3,
+    "cents": 34.6,
+    "db": 1.0
+   },
+   {
+    "f_hz": 475.5,
+    "z": 47.4,
+    "measured_hz": 466.5,
+    "measured_z": 40.9,
+    "cents": 33.1,
+    "db": 1.3
+   },
+   {
+    "f_hz": 534.5,
+    "z": 37.4,
+    "measured_hz": 524.5,
+    "measured_z": 29.0,
+    "cents": 32.7,
+    "db": 2.2
+   },
+   {
+    "f_hz": 594.2,
+    "z": 31.8,
+    "measured_hz": 584.2,
+    "measured_z": 19.5,
+    "cents": 29.4,
+    "db": 4.3
+   },
+   {
+    "f_hz": 661.0,
+    "z": 28.9,
+    "measured_hz": 645.0,
+    "measured_z": 18.3,
+    "cents": 42.4,
+    "db": 4.0
+   },
+   {
+    "f_hz": 721.5,
+    "z": 30.4,
+    "measured_hz": 689.0,
+    "measured_z": 16.4,
+    "cents": 79.8,
+    "db": 5.4
+   },
+   {
+    "f_hz": 779.5,
+    "z": 23.0,
+    "measured_hz": null
+   },
+   {
+    "f_hz": 844.0,
+    "z": 17.6,
+    "measured_hz": 831.0,
+    "measured_z": 11.7,
+    "cents": 26.9,
+    "db": 3.6
+   },
+   {
+    "f_hz": 909.2,
+    "z": 14.0,
+    "measured_hz": null
+   },
+   {
+    "f_hz": 967.5,
+    "z": 12.1,
+    "measured_hz": null
+   }
+  ],
+  "summary": {
+   "matched": 12,
+   "of": 15,
+   "cents_mean": 22.7,
+   "cents_rms_about_mean": 27.0,
+   "db_mean": 1.6,
+   "db_rms": 2.7
+  }
+ }
+}
