@@ -8,3 +8,5 @@ publish.workspace = true
 
 [dependencies]
 serde.workspace = true
+tutti-numpy = { path = "../tutti-numpy" }
+serde_json.workspace = true

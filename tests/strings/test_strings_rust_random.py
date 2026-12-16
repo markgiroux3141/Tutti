@@ -1,4 +1,4 @@
-"""numpy's random generator ported to Rust (crates/tutti-strings/src/random.rs,
+"""numpy's random generator ported to Rust (crates/tutti-numpy/src/random.rs, shared since WR3;
 docs/strings/STRINGS_RUST_PLAN.md SR6, the user's decision 2): ``np.random.default_rng(ints)`` and
 the player's ``player.rng(seed, name)`` against numpy, bit for bit. The seed sequence's pool and
 state, PCG64's seeded state, its raw u64s and doubles, the ziggurat's normals (its wedges and tail

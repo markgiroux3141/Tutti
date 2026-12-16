@@ -158,20 +158,23 @@ def _body(make) -> tuple[dict, en.Body]:
     return spec, built
 
 
-def _leans(name: str, body: dict) -> tuple[int, list[list[float]]]:
-    """(the unit, each mode's lean b as [x, y, z] m^2) for the body ``body`` (``_body``'s): the
+def _leans(name: str, body: dict) -> tuple[int, list[list[float]], list[list[float]]]:
+    """(the unit, each mode's lean b as [x, y, z] m^2, each mode's order-2 lean c as [V, T, R,
+    S, U] m^2 or none where the law has no order 2) for the body ``body`` (``_body``'s): the
     instrument's own draw on the modes the spec holds (``directivity_kinds.Kind.default_unit``,
-    the instrument's law)."""
+    the instrument's law; ``directivity.leans2``, docs/rooms/SECOND_ORDER_PLAN.md SO3)."""
     from tutti.strings import directivity_kinds as dk
     from tutti.strings.violin import directivity as dv
 
     k = dk.kind(name)
     unit = k.default_unit()
+    lw = dv.law(name)
     modes = [
         bd.Mode(m["name"], m["f_hz"], m["q"], m["mass_kg"], m["area_m2"]) for m in body["modes"]
     ]
-    b, _a = dv.leans(modes, unit, dv.law(name), stream=k.stream)
-    return unit, [[float(x) for x in row] for row in b]
+    b, a = dv.leans(modes, unit, lw, stream=k.stream)
+    c = dv.leans2(modes, unit, lw, a, stream=k.stream) if lw.second_order else np.zeros((0, 5))
+    return unit, [[float(x) for x in row] for row in b], [[float(x) for x in row] for row in c]
 
 
 def _friction(f: en.Friction) -> dict:
@@ -296,8 +299,11 @@ def _build(name: str, thermal: dict | None = None, fit: bool = True) -> tuple[di
         m._BODY_CACHE.clear()
     flat, body_flat = _body(lambda: m.body(vertical=False))
     assert flat["vertical"] is None and {**body, "vertical": None} == flat, name
-    # each mode's lean, the body's own draw (a take's channels W X Y Z, ``directions``)
-    lean_unit, body["leans"] = _leans(name, body)
+    # each mode's lean, the body's own draw (a take's channels W X Y Z, ``directions``), and its
+    # order-2 lean where the law has one (V T R S U: nine channels)
+    lean_unit, body["leans"], leans2 = _leans(name, body)
+    if leans2:
+        body["leans2"] = leans2
     speed_fn = vn.bowing_speed if violin else ce.bowing_speed
     still = speed_fn(SimpleNamespace(bow_v_m_s=np.zeros(1)))
     if violin and vn.THERMAL_SPEED_SCALE != 1.0:
@@ -408,6 +414,10 @@ def _build(name: str, thermal: dict | None = None, fit: bool = True) -> tuple[di
         "body": f"{mod}.body (its modes, bridge and vertical answer)",
         "body.leans": f"tutti.strings.violin.directivity.leans (unit {lean_unit}, the stream "
         f"'{name} leans', config/strings/{name}/directivity.json)",
+        "body.leans2": f"tutti.strings.violin.directivity.leans2 (unit {lean_unit}, the stream "
+        f"'{name} leans order 2', config/strings/{name}/directivity.json's order2)"
+        if "leans2" in body
+        else None,
         "mute": f"{mod}.MUTE_KG / MUTE_F_HZ / MUTE_Q",
         "friction": f"{mod}.FRICTION",
         "tratto_friction": f"{mod}.tratto_friction" if hasattr(m, "tratto_friction")
@@ -456,13 +466,18 @@ def text(name: str) -> str:
 NH = 4  # the four instruments' strings
 
 
-def _take(ctl: en.Controls, torsion, bow, mute_kg, tratto, probes, directions=False) -> str:
+def _take(
+    ctl: en.Controls, torsion, bow, mute_kg, tratto, probes, directions=False, order=2
+) -> str:
+    if order not in (1, 2):
+        raise ValueError(f"order {order}: 1 (W X Y Z, today's) or 2 (nine where the body has)")
     return json.dumps({
         "torsion": torsion,
         "bow": bow,
         "mute_kg": float(mute_kg),
         "tratto": bool(tratto),
         "directions": bool(directions),
+        "first_order": order == 1,
         "strikes": [
             (int(i), int(s), float(x), float(v))
             for i, s, x, v in (ctl.strikes or ())
@@ -491,12 +506,15 @@ def simulate(
     tratto: bool = False,
     probes: tuple[int, ...] = (),
     directions: bool = False,
+    order: int = 2,
 ) -> dict[str, np.ndarray]:
     """A take of the frozen instrument ``name`` in Rust: ``<instrument>.simulate``'s options and
-    outputs (``torsion`` / ``bow`` None: the instrument's own)."""
+    outputs (``torsion`` / ``bow`` None: the instrument's own). ``directions``: the sound's
+    channels beside it, ``channels`` (W X Y Z, and V T R S U where the body has order-2 leans;
+    ``order`` 1: the four alone, today's to the bit)."""
     from tutti.strings.violin import engine_rust
 
-    take = _take(ctl, torsion, bow, mute_kg, tratto, probes, directions)
+    take = _take(ctl, torsion, bow, mute_kg, tratto, probes, directions, order)
     out = _engines().strings_run(
         text(name), take, *engine_rust.controls(ctl, NH), **engine_rust.pad_controls(ctl)
     )
@@ -513,11 +531,12 @@ def model(
     tratto: bool = False,
     probes: tuple[int, ...] = (),
     directions: bool = False,
+    order: int = 2,
 ) -> dict:
     """The engine's model Rust builds for ``simulate``'s take (``engine_rust``'s shape)."""
     from tutti.strings.violin import engine_rust
 
-    take = _take(ctl, torsion, bow, mute_kg, tratto, probes, directions)
+    take = _take(ctl, torsion, bow, mute_kg, tratto, probes, directions, order)
     return json.loads(
         _engines().strings_model(
             text(name), take, *engine_rust.controls(ctl, NH), **engine_rust.pad_controls(ctl)
@@ -571,7 +590,7 @@ def _kernel_row(name: str, m, s: dict, ctl: en.Controls, kind: str) -> dict | No
 
 
 def _play(
-    name, ctl, torsion, bow, mute_kg, tratto, probes, directions=False
+    name, ctl, torsion, bow, mute_kg, tratto, probes, directions=False, order=2
 ) -> tuple[str, str, str | None]:
     """(the live spec, the take, numpy's body step) as JSON, for ``strings_run``; with
     ``directions`` the step None: Rust's own, which carries the channels' output rows (numpy's
@@ -596,7 +615,7 @@ def _play(
     vertical = any(a["body_vertical"] for a in active)
     body = bd.with_mute(bodies[vertical], mute_kg, s["mute"]["f_hz"], s["mute"]["q"])
     step = None if directions else engine_rust.body_model(body, 1.0 / s["fs"], vertical)
-    take = _take(ctl, torsion, bow, mute_kg, tratto, probes, directions)
+    take = _take(ctl, torsion, bow, mute_kg, tratto, probes, directions, order)
     return json.dumps(s), take, None if step is None else json.dumps(step)
 
 
@@ -609,12 +628,13 @@ def play(
     tratto: bool = False,
     probes: tuple[int, ...] = (),
     directions: bool = False,
+    order: int = 2,
 ) -> dict[str, np.ndarray]:
     """A take of the instrument ``name`` as its module stands, in Rust (``simulate``'s options
     and outputs); raises ``Unrepresentable`` for what the spec can't hold."""
     from tutti.strings.violin import engine_rust
 
-    s, take, body = _play(name, ctl, torsion, bow, mute_kg, tratto, probes, directions)
+    s, take, body = _play(name, ctl, torsion, bow, mute_kg, tratto, probes, directions, order)
     out = _engines().strings_run(
         s, take, *engine_rust.controls(ctl, NH), body=body, **engine_rust.pad_controls(ctl)
     )
@@ -631,11 +651,12 @@ def play_model(
     tratto: bool = False,
     probes: tuple[int, ...] = (),
     directions: bool = False,
+    order: int = 2,
 ) -> dict:
     """The engine's model ``play`` runs (``engine_rust``'s shape)."""
     from tutti.strings.violin import engine_rust
 
-    s, take, body = _play(name, ctl, torsion, bow, mute_kg, tratto, probes, directions)
+    s, take, body = _play(name, ctl, torsion, bow, mute_kg, tratto, probes, directions, order)
     return json.loads(
         _engines().strings_model(
             s, take, *engine_rust.controls(ctl, NH), body=body, **engine_rust.pad_controls(ctl)

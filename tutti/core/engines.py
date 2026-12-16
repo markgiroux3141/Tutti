@@ -15,7 +15,14 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 CRATES = REPO / "crates"
-ENGINE_CRATES = ("tutti-brass", "tutti-deep", "tutti-py", "tutti-strings", "tutti-woodwind")
+ENGINE_CRATES = (
+    "tutti-brass",
+    "tutti-deep",
+    "tutti-numpy",
+    "tutti-py",
+    "tutti-strings",
+    "tutti-woodwind",
+)
 
 MISSING = (
     "the Rust engines (tutti_engines) aren't installed: run `uv sync` (it builds crates/tutti-py "

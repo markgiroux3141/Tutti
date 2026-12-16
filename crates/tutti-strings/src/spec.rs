@@ -170,9 +170,13 @@ pub struct Take {
     /// (sample, string, factor): the state-scaling study
     pub scales: Vec<(usize, usize, f64)>,
     pub probes: Vec<usize>,
-    /// the sound's four channels W, X, Y, Z beside it (the body's leans; docs/strings/
-    /// VIOLIN_DIRECTIVITY_PLAN.md): false, the sound toward u0 only, as before
+    /// the sound's channels beside it (the body's leans; docs/strings/
+    /// VIOLIN_DIRECTIVITY_PLAN.md): W, X, Y, Z, and V, T, R, S, U where the body has order-2
+    /// leans (docs/rooms/SECOND_ORDER_PLAN.md SO3); false, the sound toward u0 only, as before
     pub directions: bool,
+    /// with `directions`, the four channels alone: the body's order-2 leans dropped, today's
+    /// W, X, Y, Z to the bit
+    pub first_order: bool,
 }
 
 impl InstrumentSpec {
@@ -355,7 +359,11 @@ pub fn prebuilt(body: Body, bs: &BodySpec) -> Result<Body, String> {
             },
         ));
     }
-    let want = if bs.leans.is_empty() { 0 } else { 4 };
+    let want = match (bs.leans.is_empty(), bs.leans2.is_empty()) {
+        (true, _) => 0,
+        (false, true) => 4,
+        (false, false) => 9,
+    };
     if body.channels() != want {
         return Err(format!(
             "the prebuilt body step has {} channels, the take {want}",
@@ -441,7 +449,11 @@ pub fn build_with(
     }
     if !t.directions {
         bs.leans.clear();
-    } else if bs.leans.is_empty() {
+        bs.leans2.clear();
+    } else if t.first_order {
+        bs.leans2.clear();
+    }
+    if t.directions && bs.leans.is_empty() {
         return Err(format!(
             "{}: the take asks for directions, the body has no leans",
             s.name
@@ -625,6 +637,7 @@ mod tests {
             }),
             distance_m: 1.0,
             leans: Vec::new(),
+            leans2: Vec::new(),
         }
     }
 

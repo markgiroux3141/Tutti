@@ -47,7 +47,10 @@ real (then: build the first four and hear them).
   (`tutti/rooms/measures.py`): see "The room".
 - **Each instrument's level** (`tutti/rooms/levels.py`, `config/rooms/source_levels.json`): one
   gain per instrument to players' measured sound power at ff (Weinzierl et al. 2018). See
-  "Levels".
+  "Levels". The four strings and, since 2026-12-15 (WR5), the clarinet.
+- **The first wind in the room** (2026-12-15, WR5): the clarinet as two sources (the holes, the
+  bell; docs/rooms/SECOND_ORDER_PLAN.md SO2b), alone and in a quintet with the quartet sketch
+  (`scripts/rooms/clarinet_room.py` -> reports/rooms/clarinet/). **Awaits the ear.**
 - **The first test**: `scripts/rooms/quartet.py` -> reports/rooms/quartet/ (its README lists
   the files and the numbers). **Awaits the ear.**
 - **A big room's field** (`tutti/rooms/field.py`, 2026-12-14, the user: "do the first 4 ways
@@ -205,6 +208,34 @@ too) is `levels.WEINZIERL_2018`, for when those instruments come into the room.
   from the lowest string up two octaves. A string instrument's notes spread +- 6 dB in the
   paper's data.
 - Run the script again after anything that changes an instrument's output.
+
+**The first wind, the clarinet (2026-12-15, WR5; docs/woodwind/WINDS_RUST_PLAN.md "Status"):**
+`scripts/rooms/wind_levels.py` plays `data/scores/sketches/wind_level_scales.ly` (a two-octave
+scale at ff, concert F3-F5: written G3-G5 on the B-flat, the chalumeau, the throat and the clarion)
+through the session's 18 channels and writes only the winds' entries (the strings' stay). A wind
+is two coherent sources 0.38 m apart along the bore (the holes and the bell, SO2b), so its power
+is their far field's over the sphere with the interference (`levels.sources_power_db`: the cross
+spectra by Welch, the sphere's mean of the phased functions; checked in
+tests/rooms/test_second_order.py against +3 dB for two in one place, 1 + sinc kd for two omnis,
+the sign of a moved source and a brute-force far field). On the scale the interference moves the
+power 0.01 dB from the plain sum of the two (96.41 against 96.42 dB): the two sources share
+little of a band (the bell carries the top, the holes the rest).
+
+| dB re 1 pW | clarinet |
+|---|---|
+| ours at ff | 96.4 |
+| the players' ff (`LW_ff_av`) | 102 |
+| gain, dB | + 5.6 |
+| ours at pp, with the gain | 88.8 |
+| the players' pp (`LW_pp_av`) | 69 |
+| our range pp to ff, dB | 13.2 |
+| the players' | 33 |
+
+As the strings', our range is under half the players' (13 against 33 dB), so our pp is 20 dB
+over theirs: the clarinet's own question (its breath law's pp, `loudness.PLAYERS_KPA`'s
+provisional pp), not the room's. The first listening set: reports/rooms/clarinet/
+(`scripts/rooms/clarinet_room.py`: the clarinet alone and a quintet with the quartet sketch, the
+mid pair, the detailed room; awaits the ear).
 
 ## The big room's field (built 2026-12-14, adopted by ear the same day)
 

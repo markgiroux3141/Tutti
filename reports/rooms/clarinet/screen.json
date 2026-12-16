@@ -1,0 +1,130 @@
+{
+  "clarinet_alone": {
+    "summary": {
+      "notes": 35,
+      "audited": 35,
+      "notes_broken": 0,
+      "notes_faulted": 9,
+      "faults": {
+        "break": 0,
+        "near_octave": 0,
+        "near_twelfth": 0,
+        "range": 9,
+        "wrong_start": 0,
+        "aperiodic": 0
+      },
+      "breaks": 0,
+      "off_pct": 0.0,
+      "wobble_c": 1.1,
+      "jitter_c": 0.4,
+      "pulse_db": 0.26,
+      "off_harmonic_db": -33.9,
+      "range_c": 0.7,
+      "odd_db_p5": -0.1,
+      "aperiodic_db": -32.3
+    },
+    "cents_median_abs_max": 27.1,
+    "notes_out_of_tune_15c": 5,
+    "faulted": [
+      {
+        "midi": 64,
+        "onset_s": 9.47,
+        "faults": [
+          "range"
+        ]
+      },
+      {
+        "midi": 60,
+        "onset_s": 13.63,
+        "faults": [
+          "range"
+        ]
+      },
+      {
+        "midi": 62,
+        "onset_s": 14.05,
+        "faults": [
+          "range"
+        ]
+      },
+      {
+        "midi": 64,
+        "onset_s": 14.47,
+        "faults": [
+          "range"
+        ]
+      },
+      {
+        "midi": 65,
+        "onset_s": 14.88,
+        "faults": [
+          "range"
+        ]
+      },
+      {
+        "midi": 67,
+        "onset_s": 15.3,
+        "faults": [
+          "range"
+        ]
+      },
+      {
+        "midi": 69,
+        "onset_s": 15.72,
+        "faults": [
+          "range"
+        ]
+      },
+      {
+        "midi": 70,
+        "onset_s": 16.13,
+        "faults": [
+          "range"
+        ]
+      },
+      {
+        "midi": 67,
+        "onset_s": 45.3,
+        "faults": [
+          "range"
+        ]
+      }
+    ]
+  },
+  "quintet": {
+    "summary": {
+      "notes": 21,
+      "audited": 21,
+      "notes_broken": 0,
+      "notes_faulted": 1,
+      "faults": {
+        "break": 0,
+        "near_octave": 0,
+        "near_twelfth": 0,
+        "range": 1,
+        "wrong_start": 0,
+        "aperiodic": 0
+      },
+      "breaks": 0,
+      "off_pct": 0.0,
+      "wobble_c": 2.5,
+      "jitter_c": 0.3,
+      "pulse_db": 1.18,
+      "off_harmonic_db": -35.0,
+      "range_c": 5.2,
+      "odd_db_p5": -0.1,
+      "aperiodic_db": -30.9
+    },
+    "cents_median_abs_max": 15.7,
+    "notes_out_of_tune_15c": 1,
+    "faulted": [
+      {
+        "midi": 66,
+        "onset_s": 1.13,
+        "faults": [
+          "range"
+        ]
+      }
+    ]
+  }
+}

@@ -38,7 +38,9 @@ monopole and dipole fit of the pattern was tried first: a cabinet at ka ~ 2 need
 first order, 1-4 dB off.) **A first-order source's direction channel**
 (tutti.rooms.directivity.Dipole: the bowed strings' X, Y, Z) is a point dipole: two opposite
 impulses a cell either side of the source along the channel's axis, the response divided by
-their far field on the axis, 2j sin(k X).
+their far field on the axis, 2j sin(k X). **An order-2 channel** (tutti.rooms.directivity.Order2:
+a second-order source's V-U) has no stencil here: `refuse_order2` stops such a scene before
+anything is computed (the adopted room, tutti.rooms.ensemble.FIELD, has the solver off).
 
 **The zero-frequency mode.** A pressure impulse is a step of volume velocity: a sealed room
 keeps the volume it was given, a pressure offset the walls' admittance doesn't drain (the
@@ -247,6 +249,20 @@ def voxelize(room, dx_m: float, spheres: list | None = None) -> Voxels:
     )
 
 
+def refuse_order2(directivity: list | None) -> None:
+    """The solver drives a monopole, a dipole (two opposite points) or a cap on its sphere: a
+    second-order source's order-2 channel (tutti.rooms.directivity.Order2) is none of them."""
+    from tutti.rooms.directivity import Order2
+
+    if directivity and any(isinstance(p, Order2) for p in directivity):
+        raise ValueError(
+            "the wave solver has no source for an order-2 channel (V, T, R, S, U of a "
+            "second-order source: only a monopole, a dipole's two points or a cap on a sphere): "
+            "render this scene with the solver off (wave_crossover_hz=None; the adopted room, "
+            "tutti.rooms.ensemble.FIELD, has it off) or send the source's first four channels"
+        )
+
+
 def first_order_entries(table) -> tuple[np.ndarray, np.ndarray]:
     """A capsule's entries to first order in the plane wave's angle: per entry (front, rear)
     A(f), B(f) on the table's grid, (2, grid) each, by least squares over the sphere."""
@@ -311,6 +327,7 @@ def responses(
     from tutti.rooms.directivity import Dipole
     from tutti.rooms.shoebox import band_weights_at
 
+    refuse_order2(directivity)
     b = gpu.resolve(backend)
     if b == "numpy":
         b = "cpu"  # the wave solver has no numpy reference: roomsim's f64 one

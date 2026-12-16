@@ -9,12 +9,12 @@ use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use tutti_brass::brass;
 use tutti_deep::flow2d;
+use tutti_numpy::random;
 use tutti_strings::body::Body as StepBody;
 use tutti_strings::engine as bowed;
 use tutti_strings::grid as string_grid;
 use tutti_strings::modal;
 use tutti_strings::pad;
-use tutti_strings::random;
 use tutti_strings::spec as instrument;
 use tutti_strings::take;
 
@@ -28,7 +28,7 @@ macro_rules! controls {
         }
     };
 }
-use tutti_woodwind::{flute, reeds, shell};
+use tutti_woodwind::{flute, player as winds_player, reeds, shell, spec as winds_spec};
 
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
 const SOURCE_HASH: &str = env!("TUTTI_SOURCE_HASH");
@@ -119,14 +119,17 @@ fn reed_outputs<'py>(py: Python<'py>, o: reeds::Outputs) -> PyResult<Bound<'py, 
 /// The single reed's time loop (`reeds.rs`'s `run_single`; `tutti/woodwind/reed_rust.py`
 /// builds `model`, a `reeds::SingleReed` as JSON, from `air.simulate`'s grid). `area` is the
 /// holes' open areas, n x nh row-major. Returns (holes n x nh, bell, mouthpiece, reed, mouth: the
-/// tract's mouth pressure, empty without a tract). Releases the GIL.
+/// tract's mouth pressure, empty without a tract). `lip`: the lip's static pressure on the reed
+/// (Pa, n; `air.Controls.lip_pa`), None the embouchure alone. Releases the GIL.
 #[pyfunction]
+#[pyo3(signature = (model, mouth, tongue, area, lip=None))]
 fn single_reed_run<'py>(
     py: Python<'py>,
     model: &str,
     mouth: PyReadonlyArray1<'py, f64>,
     tongue: PyReadonlyArray1<'py, f64>,
     area: PyReadonlyArray1<'py, f64>,
+    lip: Option<PyReadonlyArray1<'py, f64>>,
 ) -> PyResult<Bound<'py, PyAny>> {
     let r: reeds::SingleReed =
         serde_json::from_str(model).map_err(|e| invalid(format!("single_reed_run: {e}")))?;
@@ -139,11 +142,119 @@ fn single_reed_run<'py>(
         tongue.as_slice().map_err(invalid)?,
         area.as_slice().map_err(invalid)?,
     );
-    if tg.len() != mo.len() || ar.len() != mo.len() * r.tube.nh {
+    let lp = match &lip {
+        Some(l) => Some(l.as_slice().map_err(invalid)?),
+        None => None,
+    };
+    if tg.len() != mo.len()
+        || ar.len() != mo.len() * r.tube.nh
+        || lp.is_some_and(|l| l.len() != mo.len())
+    {
         return Err(invalid("single_reed_run: inputs don't match"));
     }
-    let o = py.detach(|| reeds::run_single(&r, mo, tg, ar));
+    let o = py.detach(|| reeds::run_single(&r, mo, tg, ar, lp));
     reed_outputs(py, o)
+}
+
+/// A frozen wind's take (`tutti-woodwind`'s `spec::play`; `spec` the text of
+/// `config/woodwind/<instrument>/instrument.json`, `tutti/woodwind/spec.py`'s `simulate`). `area`
+/// is the holes' open areas, n x nh row-major. Returns (radiated: Pa 1 m abeam, channels: the two
+/// room sources, the holes' then the bell's, each W X Y Z V T R S U, one after the other (18 n) or
+/// empty, mouthpiece, reed). `lip`: the lip's static pressure on the reed (Pa, n), None the
+/// embouchure alone. Releases the GIL.
+#[pyfunction]
+#[pyo3(signature = (spec, mouth, tongue, area, directions, lip=None))]
+fn winds_run<'py>(
+    py: Python<'py>,
+    spec: &str,
+    mouth: PyReadonlyArray1<'py, f64>,
+    tongue: PyReadonlyArray1<'py, f64>,
+    area: PyReadonlyArray1<'py, f64>,
+    directions: bool,
+    lip: Option<PyReadonlyArray1<'py, f64>>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let s = winds_spec::WindSpec::from_json(spec).map_err(invalid)?;
+    let (mo, tg, ar) = (
+        mouth.as_slice().map_err(invalid)?,
+        tongue.as_slice().map_err(invalid)?,
+        area.as_slice().map_err(invalid)?,
+    );
+    let lp = match &lip {
+        Some(l) => Some(l.as_slice().map_err(invalid)?),
+        None => None,
+    };
+    let o = py
+        .detach(|| winds_spec::play(&s, mo, tg, ar, directions, lp))
+        .map_err(invalid)?;
+    Ok((
+        o.radiated.into_pyarray(py),
+        o.channels.into_pyarray(py),
+        o.mouthpiece.into_pyarray(py),
+        o.reed.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// A line of notes played by a frozen wind's player (`tutti-woodwind`'s `player::controls`, the
+/// port of `clarinet_player.controls`; `tutti/woodwind/player_spec.py`'s `controls`). `player`:
+/// the text of `config/woodwind/<instrument>/player.json`; `instrument`: its `instrument.json`
+/// for a breath start's lead the player's table lacks (empty: such a lead is an error);
+/// `request`: JSON {"line": [notes as `player_spec.note_dict`], "habits": the `Habits`' fields,
+/// "seed", "tail_s"}. Returns (mouth Pa, tongue, the holes' areas n x nh row-major, seconds,
+/// the lip Pa: empty with none). Releases the GIL.
+#[pyfunction]
+fn winds_controls<'py>(
+    py: Python<'py>,
+    player: &str,
+    instrument: &str,
+    request: &str,
+) -> PyResult<Bound<'py, PyAny>> {
+    #[derive(serde::Deserialize)]
+    struct Request {
+        line: Vec<winds_player::Note>,
+        habits: winds_player::Habits,
+        seed: u64,
+        tail_s: f64,
+    }
+    let p = winds_player::PlayerSpec::from_json(player).map_err(invalid)?;
+    let inst = if instrument.is_empty() {
+        None
+    } else {
+        Some(winds_spec::WindSpec::from_json(instrument).map_err(invalid)?)
+    };
+    let r: Request =
+        serde_json::from_str(request).map_err(|e| invalid(format!("winds_controls: {e}")))?;
+    let perf = py
+        .detach(|| winds_player::controls(&p, inst.as_ref(), &r.line, &r.habits, r.seed, r.tail_s))
+        .map_err(invalid)?;
+    let area = perf.ctl.area_rows();
+    let lip = perf.ctl.lip.clone().unwrap_or_default();
+    Ok((
+        perf.ctl.mouth.into_pyarray(py),
+        perf.ctl.tongue.into_pyarray(py),
+        area.into_pyarray(py),
+        perf.seconds,
+        lip.into_pyarray(py),
+    )
+        .into_pyobject(py)?
+        .into_any())
+}
+
+/// scipy.ndimage's `maximum_filter1d(x, size)` and `uniform_filter1d(x, size)` (mode
+/// "reflect") as `tutti_numpy::np` ports them, for the agreement tests.
+#[pyfunction]
+fn numpy_filters<'py>(
+    py: Python<'py>,
+    x: PyReadonlyArray1<'py, f64>,
+    size: usize,
+) -> PyResult<Bound<'py, PyAny>> {
+    let x = x.as_slice().map_err(invalid)?;
+    let m = tutti_numpy::np::maximum_filter1d(x, size);
+    let u = tutti_numpy::np::uniform_filter1d(x, size);
+    Ok((m.into_pyarray(py), u.into_pyarray(py))
+        .into_pyobject(py)?
+        .into_any())
 }
 
 /// The double reed's time loop (`reeds.rs`'s `run_double`; built by
@@ -327,7 +438,8 @@ fn deep_flow2d_run<'py>(
 /// events are in the model. Returns (radiated, bridge, slip, bow, probe, temperature, hair,
 /// stick, pluck, releases, normal, (strike, strike_bow, board, ...)), the 2-D ones row-major, the
 /// absent ones empty; the last tuple also holds (tension, finger, channels): the stretch's rise
-/// per string, the pads' forces (n x fingers x 3) and the sound's channels W X Y Z (4 x n, a take
+/// per string, the pads' forces (n x fingers x 3) and the sound's channels W X Y Z (4 x n; 9 x n
+/// with the body's order-2 leans, V T R S U after them; a take
 /// with `directions`). `finger_force`, `finger_v`: the pads' controls
 /// (n x fingers; a model with a pad). Releases the GIL.
 #[pyfunction]
@@ -703,7 +815,7 @@ fn strings_body_step<'py>(py: Python<'py>, spec: &str, k: f64) -> PyResult<Bound
         .into_any())
 }
 
-/// The generator `np.random.default_rng(ints)` ported to Rust (`tutti_strings::random`), or the
+/// The generator `np.random.default_rng(ints)` ported to Rust (`tutti_numpy::random`), or the
 /// player's `player.rng(ints[0], name)` when `name` is given. For the agreement tests.
 fn rng_of(ints: &[u64], name: Option<&str>) -> PyResult<random::Generator> {
     match name {
@@ -1083,6 +1195,9 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("SOURCE_HASH", SOURCE_HASH)?;
     m.add_function(wrap_pyfunction!(flute_run, m)?)?;
     m.add_function(wrap_pyfunction!(single_reed_run, m)?)?;
+    m.add_function(wrap_pyfunction!(winds_run, m)?)?;
+    m.add_function(wrap_pyfunction!(winds_controls, m)?)?;
+    m.add_function(wrap_pyfunction!(numpy_filters, m)?)?;
     m.add_function(wrap_pyfunction!(double_reed_run, m)?)?;
     m.add_function(wrap_pyfunction!(brass_run, m)?)?;
     m.add_function(wrap_pyfunction!(brass_tube, m)?)?;

@@ -995,7 +995,7 @@ FORCE_SCALE = 1.3
 
 
 def _dynamics_points() -> tuple:
-    zv = math.sqrt(vn.tensions_n()[2] * vn.STRINGS[2].rho_l)
+    zv = math.sqrt(vn.nominal_tensions_n()[2] * vn.STRINGS[2].rho_l)
     r = impedances()[3] / zv
     pts = player.DYNAMICS_POINTS
     out = [(v, s, f * r, x) for (v, s, f, _), x in zip(pts, BOW_X_M, strict=True)]
@@ -1016,7 +1016,7 @@ VIBRATO_CENTS = 13.5  # ditto, half the swing (W18: "a width of 28 cents")
 # cm +0.15 with the open strings' decay x 1.19). Its forces the violin's times the tension.
 PIZZ_X_M = 0.13
 PIZZ_FORCE = tuple(
-    (v, f * float(np.mean(tensions_n())) / float(np.mean(vn.tensions_n())))
+    (v, f * float(np.mean(tensions_n())) / float(np.mean(vn.nominal_tensions_n())))
     for v, f in player.PIZZ_FORCE
 )
 

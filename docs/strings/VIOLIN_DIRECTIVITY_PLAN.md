@@ -6,7 +6,10 @@ good, I think even subtle difference will be useful to give the instruments a un
 in a room". The user's call: nothing becomes a default until the room engine arrives; second order
 waits for the room too (judged on a section in a room) (docs/strings/DIRECTIVITY_HANDOFF.md).
 Since 2026-12-14 the room is here: a take carries its channels when a room's render asks for
-them, and not while composing (the user's call; docs/rooms/ROOM_PLAN.md).** On main
+them, and not while composing (the user's call; docs/rooms/ROOM_PLAN.md). Second order is
+built for all four (2026-12-15, branch `winds-rust`: five order-2 numbers a mode, nine channels,
+`--order 1` today's four; docs/rooms/SECOND_ORDER_PLAN.md "SO3's outcome"); the A / B in a room is
+SO4.** On main
 since 2026-12-14 (branch `directivity`, its worktree removed). The record:
 reports/strings/violin/directivity/README.md.
 - DM0: Weinreich's Fig. 4 digitized from the scan (`scripts/strings/digitize_weinreich_1997.py`),

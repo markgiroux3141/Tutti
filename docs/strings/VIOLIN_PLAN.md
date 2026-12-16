@@ -1432,6 +1432,22 @@ the model's bowed string sits a constant ~10 c under the real one's relative to 
 pitches have vibrato (and may be stopped): neither separates. Candidates, not studied: the sticking hair's and the ribbon's
 effect on the Helmholtz period, the thermal contact. Not changed.
 
+**Tuned by the bow (2026-12-16, the user's call).** On K. 622's Adagio in the room the user heard the strings
+out of tune: every held note of the dry takes measured (a spectral peak per 0.2 s frame, harmonics 1-4, the
+note's middle) put the violins a median 9-12 c under equal temperament at p and in the Serenade at f / ff,
+the cello +2-4 c: the violins ~13 c under the cello in every chord. The viola, the cello and the bass were
+tuned by the bow (each open string bowed at mf until its Helmholtz period is at pitch, as a player tunes);
+the violin never was. Now it is, by the same method (`scripts/strings/violin_tuning.py`,
+`config/strings/violin/tuning.json`, `violin.TUNE_BY_BOW`; `nominal_tensions_n` the free-pitch tensions):
+bowed open strings -8.9 / -8.9 / -12.2 / -8.1 c -> within 0.2 c, tension x 1.009-1.016, the free strings
+then 5-8 c sharp (the viola's 3-5, the cello's to 13). The other instruments' forces and strings scaled from
+the violin's read its nominal tensions (`pad.string_ea_n` / `scale`, the viola's, cello's and bass's
+`_dynamics_points`, `PIZZ_FORCE`, `SNAP_PULL`), so their frozen specs are unchanged. Their stored tunings
+re-measured: viola and cello within 2 c; the bass's E +6.6 c (the C extension came after its tuning), so the
+bass re-tuned (all four within 1.1 c). Only the systematic offset is removed: each stopped note's
+placement error (`INTONATION_CENTS` 10.6 c, a real violinist's), the vibrato and the wander stay (the user:
+"keep it realistic with what a professional player could achieve").
+
 ## The E string's stop (2026-12-01, thirteenth session; tried, off)
 
 Built: one stop per string (`engine.simulate(finger=)` takes four; `violin.fingers()`, `FINGER_E`, and the player's

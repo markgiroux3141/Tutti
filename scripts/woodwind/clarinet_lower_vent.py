@@ -6,7 +6,7 @@ from silence at 2.3 / 2.5 / 3.3 / 4.6 kPa (level dB SPL, "!" = faulted by the wh
 the tongued clarion B4 C#5 E5 F5 E5 C#5 B4 (quarter = 240) at p and mf, seeds 1-5 (notes not "ok"
 on the phrase bench's measure, settle times, ms in a wrong regime). The geometry is pinned
 (``clarinet.tune()``'s), nothing cached. Chosen: b 1.05 mm, chimney 6.0 mm
-(``clarinet.LOWER_VENT`` "redesigned").
+(``clarinet.LOWER_VENT`` "redesigned"; the clarinet's designed vent since 2026-12-15).
 
     uv run python scripts/woodwind/clarinet_lower_vent.py 1.05,1.25,1.5 5,6,7.5,9 [measured]
 

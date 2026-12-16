@@ -42,15 +42,15 @@ pub const RING_WINDOW_S: f64 = 0.05;
 pub const COST_PER_S: f64 = 1.3;
 
 /// What a cached piece's sound depends on beside its content (the request, the level's curve,
-/// what the instrument wears): the code (the build's hash) and the instrument's frozen data.
+/// what the instrument wears): the code (the build's hash: its family's, so neither family's
+/// pieces move with the other's code) and the instrument's frozen data.
 pub fn key(inst: &Instrument, content: &serde_json::Value) -> String {
-    let text = format!(
-        "{}|{}|{}|{}",
-        env!("TUTTI_TAKE_HASH"),
-        inst.name,
-        inst.frozen_hash,
-        content
-    );
+    let code = if inst.is_wind() {
+        env!("TUTTI_WIND_HASH")
+    } else {
+        env!("TUTTI_TAKE_HASH")
+    };
+    let text = format!("{}|{}|{}|{}", code, inst.name, inst.frozen_hash, content);
     let fnv = |seed: u64| {
         let mut h = seed;
         for b in text.bytes() {
@@ -88,8 +88,10 @@ pub fn ring_s(samples: &[f32], fs: f64, end_s: f64) -> f64 {
 }
 
 /// The pieces' sound, raw (48 kHz, as the engine radiates it), with each piece's ring, in
-/// memory and on disk; and each piece's channels W, X, Y, Z (`take::Audio::channels`), on disk
-/// where there is one (a room asks for them, the listening take never does), else in memory.
+/// memory and on disk; and each piece's channels (`take::Audio::channels`: W, X, Y, Z, and V,
+/// T, R, S, U at second order), on disk where there is one (a room asks for them, the
+/// listening take never does), else in memory. Four and nine are kept apart (`<key>.wxyz`,
+/// `<key>.ch9`): the same piece's sound, two orders of its directions.
 pub struct TakeCache {
     dir: Option<PathBuf>,
     mem: Mutex<HashMap<String, Arc<Vec<f32>>>>,
@@ -108,15 +110,25 @@ impl TakeCache {
         }
     }
 
-    /// Whether a piece's channels are kept.
-    pub fn has_channels(&self, key: &str) -> bool {
-        match self.path(key, "wxyz") {
+    /// A piece's channels' name beside its key: `wxyz` for four (as before), `ch9` for nine.
+    fn channels_ext(rows: usize) -> String {
+        if rows == 4 {
+            "wxyz".into()
+        } else {
+            format!("ch{rows}")
+        }
+    }
+
+    /// Whether a piece's channels are kept, `rows` of them (4 or 9).
+    pub fn has_channels(&self, key: &str, rows: usize) -> bool {
+        let ext = Self::channels_ext(rows);
+        match self.path(key, &ext) {
             Some(p) => p.is_file(),
             None => self
                 .channels
                 .lock()
                 .unwrap_or_else(|e| e.into_inner())
-                .contains_key(key),
+                .contains_key(&format!("{key}.{ext}")),
         }
     }
 
@@ -127,11 +139,12 @@ impl TakeCache {
         if rows.is_empty() {
             return;
         }
-        let Some(p) = self.path(key, "wxyz") else {
+        let ext = Self::channels_ext(rows.len());
+        let Some(p) = self.path(key, &ext) else {
             self.channels
                 .lock()
                 .unwrap_or_else(|e| e.into_inner())
-                .insert(key.to_string(), Arc::new(rows));
+                .insert(format!("{key}.{ext}"), Arc::new(rows));
             return;
         };
         if let Some(d) = p.parent() {
@@ -146,21 +159,22 @@ impl TakeCache {
         let _ = std::fs::write(p, bytes);
     }
 
-    /// A rendered piece's channels W, X, Y, Z (48 kHz, Pa at 1 m). None: the instrument's body
-    /// has no leans, or the piece isn't rendered with them.
-    pub fn channels(&self, key: &str) -> Option<Arc<Vec<Vec<f32>>>> {
-        let Some(p) = self.path(key, "wxyz") else {
+    /// A rendered piece's `rows` channels (4: W, X, Y, Z; 9: and V, T, R, S, U; 48 kHz, Pa at
+    /// 1 m). None: the instrument's body has no leans, or the piece isn't rendered with them.
+    pub fn channels(&self, key: &str, rows: usize) -> Option<Arc<Vec<Vec<f32>>>> {
+        let ext = Self::channels_ext(rows);
+        let Some(p) = self.path(key, &ext) else {
             return self
                 .channels
                 .lock()
                 .unwrap_or_else(|e| e.into_inner())
-                .get(key)
+                .get(&format!("{key}.{ext}"))
                 .cloned();
         };
         let bytes = std::fs::read(p).ok()?;
         let (head, body) = bytes.split_at_checked(4)?;
         let k = u32::from_le_bytes([head[0], head[1], head[2], head[3]]) as usize;
-        if k == 0 || body.len() % (4 * k) != 0 {
+        if k != rows || body.len() % (4 * k) != 0 {
             return None;
         }
         let all: Vec<f32> = body
@@ -316,13 +330,14 @@ pub fn pieces(
         let (b, lowered, key, plain, hold_s) = loop {
             let b = ends[k];
             // the piece's own content (seed apart) says which repeat it is
-            let mut lowered = lower::lower(p, Some((a, b)), &opts.seeded(0))?;
+            let mut lowered = lowered(p, inst, Some((a, b)), &opts.seeded(0))?;
             let plain = lowered.content().to_string();
             let repeat = seen.get(&plain).copied().unwrap_or(0);
             lowered.request["seed"] = json!(opts.seed + repeat);
             // a take that rings out: its last piece is the same request, run on past its end
-            // (another sound to keep, so another key)
-            let hold_s = if opts.ring_out && b == last {
+            // (another sound to keep, so another key); a wind's breath has stopped there and
+            // its tube has rung down inside the take's tail: nothing to hold (`wind`)
+            let hold_s = if opts.ring_out && b == last && !inst.is_wind() {
                 lower::RING_OUT_MAX_S - lower::TAIL_S
             } else {
                 0.0
@@ -357,6 +372,22 @@ pub fn pieces(
         k += 1;
     }
     Ok(out)
+}
+
+/// The notes `window` of a part lowered for its instrument: a bowed string's `Request`, a wind's
+/// line.
+pub fn lowered(
+    p: &PlannedPart,
+    inst: &Instrument,
+    window: Option<(usize, usize)>,
+    opts: &Opts,
+) -> Result<Lowered, String> {
+    if inst.is_wind() {
+        let player = inst.wind_player()?;
+        crate::lower_wind::lower(p, window, opts, &player)
+    } else {
+        lower::lower(p, window, opts)
+    }
 }
 
 /// Where a render is.
@@ -402,6 +433,8 @@ pub struct Take {
     /// a take that rings out (`lower::Opts::ring_out`): how long its last note rings before
     /// the take ends, seconds (infinite: it had not rung down in `lower::RING_OUT_MAX_S`)
     pub ring_out_s: Option<f64>,
+    /// its pieces' channels, how many (0: not asked for, or the body has no leans; 4 or 9)
+    pub channel_rows: usize,
 }
 
 /// A take that rings out ends on a fade this long, seconds: its end is [`RING_DB`] under the
@@ -442,8 +475,9 @@ pub fn jobs() -> usize {
 /// Render the notes `window` of a planned part (None: all), computing only the pieces the
 /// cache doesn't hold, [`jobs`] of them side by side. `progress` is called before each batch
 /// of computed pieces and at the end; `cancel` stops it between batches. `directions`: the
-/// take is going into a room, so every piece's channels W, X, Y, Z are computed too
-/// ([`channels`]); off while composing (the user's call, 2026-12-14: they cost compute and
+/// take is going into a room, so every piece's channels are computed too ([`channels`]: W, X,
+/// Y, Z, and V, T, R, S, U where the body has order-2 leans and `opts.first_order` is off);
+/// off while composing (the user's call, 2026-12-14: they cost compute and
 /// the listening take is the same sound). A piece the cache holds without its channels is
 /// played again for them.
 #[allow(clippy::too_many_arguments)]
@@ -490,23 +524,65 @@ pub fn render_by(
     directions: bool,
     jobs: usize,
 ) -> Result<Take, String> {
-    let spec = inst.spec()?;
     let fs = dsp::FS_OUT as f64;
     let mut prog = Progress::default();
     let started = std::time::Instant::now();
-    let toward = directions && !spec.body.leans.is_empty();
+    // the instrument's player and engine: a bowed string's, or a wind's
+    enum Engine<'a> {
+        Strings(
+            Arc<tutti_strings::spec::InstrumentSpec>,
+            &'a tutti_strings::player::profile::PlayerProfile,
+        ),
+        Wind(
+            Arc<tutti_woodwind::player::PlayerSpec>,
+            Arc<tutti_woodwind::spec::WindSpec>,
+        ),
+    }
+    let (engine, toward, rows) = if inst.is_wind() {
+        if directions && opts.first_order {
+            return Err(
+                "a wind's channels are its two sources at second order (18): no --order 1".into(),
+            );
+        }
+        let rows = if directions { crate::wind::CHANNELS } else { 0 };
+        (
+            Engine::Wind(inst.wind_player()?, inst.wind_spec()?),
+            directions,
+            rows,
+        )
+    } else {
+        let mut spec = inst.spec()?;
+        let toward = directions && !spec.body.leans.is_empty();
+        if toward && opts.first_order && !spec.body.leans2.is_empty() {
+            // today's four (`tutti_strings::spec::Take::first_order`): the sound is the same
+            let mut s = (*spec).clone();
+            s.body.leans2.clear();
+            spec = std::sync::Arc::new(s);
+        }
+        let rows = match (toward, spec.body.leans2.is_empty()) {
+            (false, _) => 0,
+            (true, true) => 4,
+            (true, false) => 9,
+        };
+        (Engine::Strings(spec, inst.profile()?), toward, rows)
+    };
     let play = |piece: &Piece| -> Result<(), String> {
         let low = &piece.lowered;
-        let a = take::render_ringing(
-            &inst.profile,
-            &spec,
-            &low.request,
-            low.dynamic.as_ref(),
-            &low.wear,
-            false,
-            toward,
-            piece.hold_s,
-        )?;
+        let a = match &engine {
+            Engine::Strings(spec, profile) => take::render_ringing(
+                profile,
+                spec,
+                &low.request,
+                low.dynamic.as_ref(),
+                &low.wear,
+                false,
+                toward,
+                piece.hold_s,
+            )?,
+            Engine::Wind(player, spec) => {
+                crate::wind::render(player, spec, &low.request, false, toward)?
+            }
+        };
         let end_s = low.notes.last().map_or(0.0, |n| n.2);
         let ring = ring_s(&a.samples, fs, end_s);
         cache.put_channels(&piece.key, a.channels);
@@ -518,7 +594,7 @@ pub fn render_by(
         let ps = pieces(p, inst, window, opts, cache)?;
         let mut todo: Vec<&Piece> = vec![];
         for x in &ps {
-            let lacks = !x.cached || (toward && !cache.has_channels(&x.key));
+            let lacks = !x.cached || (toward && !cache.has_channels(&x.key, rows));
             if lacks && !todo.iter().any(|t| t.key == x.key) {
                 todo.push(x);
             }
@@ -597,9 +673,16 @@ pub fn render_by(
             }
         }
         // the player's plan, asked again from the player alone (no engine), which is cheap;
-        // a note it holds no place for was not played
+        // a note it holds no place for was not played (a wind's: no fingering, the lowering's)
         let low = &piece.lowered;
-        if let Ok(pl) = take::places(&inst.profile, &low.request, low.dynamic.as_ref()) {
+        skipped.extend(
+            low.skipped
+                .iter()
+                .map(|&i| (i, p.part.notes[i].address.clone())),
+        );
+        if let Engine::Strings(_, profile) = &engine
+            && let Ok(pl) = take::places(profile, &low.request, low.dynamic.as_ref())
+        {
             let (played, left) = played(&low.notes, &pl);
             places.extend(played);
             skipped.extend(
@@ -635,20 +718,22 @@ pub fn render_by(
         computed_music_s: prog.done_s,
         gain,
         ring_out_s,
+        channel_rows: rows,
     })
 }
 
-/// A finished take's channels W, X, Y, Z from its pieces' (48 kHz, Pa at 1 m: as the engine
-/// radiates them, never brought to a loudness), laid out as the take's own samples are. Toward
-/// the unit vector u in the instrument's frame the take sounds as W + u . (X, Y, Z); toward the
-/// top, W + Z, it is the take's own sound before its gain. For a room, which places the
-/// instrument and turns it (`tutti.rooms.scene`).
+/// A finished take's channels from its pieces' (48 kHz, Pa at 1 m: as the engine radiates
+/// them, never brought to a loudness), laid out as the take's own samples are: W, X, Y, Z, and
+/// V, T, R, S, U at second order (`Take::channel_rows`). Toward the unit vector u in the
+/// instrument's frame the take sounds as W + u . (X, Y, Z) (+ Y2(u) . (V, T, R, S, U),
+/// `tutti_strings::modal::order2`); toward the top, W + Z (+ R), it is the take's own sound
+/// before its gain. For a room, which places the instrument and turns it (`tutti.rooms.scene`).
 pub fn channels(t: &Take, cache: &TakeCache) -> Result<Vec<Vec<f32>>, String> {
     let fs = t.fs as f64;
     let origin_s = t.pieces.first().map_or(0.0, |p| p.start_s) - lower::LEAD_S;
     let mut mix: Vec<Vec<f32>> = vec![];
     for piece in &t.pieces {
-        let rows = cache.channels(&piece.key).ok_or(
+        let rows = cache.channels(&piece.key, t.channel_rows).ok_or(
             "a piece has no channels: the take was not asked for them, or the body has no leans",
         )?;
         let at = ((piece.start_s - lower::LEAD_S - origin_s) * fs).round() as usize;
@@ -713,6 +798,13 @@ mod tests {
             let s = Session::open(lib.clone(), &name).unwrap();
             for part in s.parts() {
                 let p = s.plan(&part.id).unwrap();
+                if p.instrument.is_wind() {
+                    // a wind's: every note has a fingering
+                    let low = lowered(&p.planned, &p.instrument, None, &p.opts).unwrap();
+                    assert!(low.skipped.is_empty(), "{name} {}", part.id);
+                    seen += low.notes.len();
+                    continue;
+                }
                 let low = lower::lower(&p.planned, None, &p.opts).unwrap();
                 let plan = take::places(&p.instrument.profile, &low.request, low.dynamic.as_ref())
                     .unwrap();
@@ -735,12 +827,14 @@ mod tests {
         let s = Session::open(lib, file).unwrap();
         let p = s.plan("violin").unwrap();
         let cache = TakeCache::new(None);
-        let go = |directions: bool| {
+        let go_by = |directions: bool, first_order: bool| {
+            let mut opts = p.opts.clone();
+            opts.first_order = first_order;
             render(
                 &p.planned,
                 &p.instrument,
                 Some((0, 2)),
-                &p.opts,
+                &opts,
                 &cache,
                 &|_| {},
                 &AtomicBool::new(false),
@@ -748,6 +842,7 @@ mod tests {
             )
             .unwrap()
         };
+        let go = |directions: bool| go_by(directions, false);
         let composed = go(false);
         assert_eq!(composed.computed, 1);
         assert!(channels(&composed, &cache).is_err());
@@ -755,16 +850,38 @@ mod tests {
         assert_eq!(for_a_room.computed, 1);
         assert!(for_a_room.samples == composed.samples);
         let rows = channels(&for_a_room, &cache).unwrap();
-        assert_eq!(rows.len(), 4);
+        let nine = !p.instrument.spec().unwrap().body.leans2.is_empty();
+        assert_eq!(rows.len(), if nine { 9 } else { 4 });
+        assert_eq!(rows.len(), for_a_room.channel_rows);
         assert!(rows.iter().all(|r| r.len() == for_a_room.samples.len()));
-        // toward the top, W + Z, the channels are the take before its gain
+        // toward the top, W + Z (+ R with nine), the channels are the take before its gain
         let g = for_a_room.gain.unwrap() as f32;
         let peak = composed.samples.iter().fold(0.0f32, |a, v| a.max(v.abs()));
+        let top = |rows: &[Vec<f32>], i: usize| {
+            rows[0][i] + rows[3][i] + if rows.len() == 9 { rows[6][i] } else { 0.0 }
+        };
         for (i, v) in for_a_room.samples.iter().enumerate() {
-            assert!(((rows[0][i] + rows[3][i]) * g - v).abs() < 1e-4 * peak);
+            assert!((top(&rows, i) * g - v).abs() < 1e-4 * peak);
         }
         assert_eq!(go(true).computed, 0);
         assert_eq!(go(false).computed, 0);
+        // today's four beside the nine: the piece is played once more for them (its own
+        // channels file), the same sound; X, Y, Z are the nine's, toward the top again the take
+        if nine {
+            let four = go_by(true, true);
+            assert_eq!((four.computed, four.channel_rows), (1, 4));
+            assert!(four.samples == composed.samples);
+            let r4 = channels(&four, &cache).unwrap();
+            assert_eq!(r4.len(), 4);
+            for c in 1..4 {
+                assert!(r4[c] == rows[c], "{c}");
+            }
+            for (i, v) in four.samples.iter().enumerate() {
+                assert!((top(&r4, i) * g - v).abs() < 1e-4 * peak);
+            }
+            assert_eq!(go_by(true, true).computed, 0);
+            assert_eq!(go(true).computed, 0);
+        }
     }
 
     #[test]

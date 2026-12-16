@@ -3,7 +3,7 @@
 //! (a part filled and planned, each field with where it came from), and the take's knobs.
 //! Nothing the session knows lives anywhere but the score's text and the knobs.
 
-use crate::library::{Instrument, Library, Planners};
+use crate::library::{self as lib, Instrument, Library, Planners};
 use crate::lower;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -129,6 +129,28 @@ impl Knobs {
             vibrato,
             timing,
             gestures,
+            tell: true,
+        })
+    }
+
+    /// A wind's planners' options: the timing alone (the fingering, bowing, vibrato and
+    /// gestures knobs are the bowed strings' and are not read).
+    pub fn wind_options(&self, pl: &Planners) -> Result<Options, String> {
+        let timing = match self.timing.as_str() {
+            "player" => None,
+            name => Some(TimingChoice {
+                style: pl.timing.get(name, self.timing_amount)?,
+                noise: self.timing_noise.clone(),
+                seed: self.seed,
+            }),
+        };
+        Ok(Options {
+            fingering: None,
+            bowing: false,
+            slides: self.slides.clone(),
+            vibrato: None,
+            timing,
+            gestures: None,
             tell: true,
         })
     }
@@ -479,7 +501,7 @@ impl Session {
         let mut info = self.part_info(part)?;
         let instrument = self.lib.instrument(&info.instrument)?;
         if info.style.is_empty() {
-            info.style = format!("{}.default", instrument.family);
+            info.style = self.lib.default_style(&instrument.family, &instrument.name);
         }
         let style = self.lib.style(&info.style)?;
         let filled = fill::fill(
@@ -491,8 +513,16 @@ impl Session {
             Some(&instrument.constants),
         )?;
         let planners = self.lib.planners(&instrument.family)?;
-        let opts = self.knobs.options(&planners)?;
-        let planned = service::plan_part(&filled, &instrument.profile, &opts, None)?;
+        let planned = match &instrument.kind {
+            lib::Kind::Strings { .. } => {
+                let opts = self.knobs.options(&planners)?;
+                service::plan_part(&filled, instrument.profile()?, &opts, None)?
+            }
+            // a wind's only planner is the timing (the strings' knobs are theirs)
+            lib::Kind::Wind { .. } => {
+                service::plan_timed(&filled, &self.knobs.wind_options(&planners)?, None)?
+            }
+        };
         Ok(Planned {
             info,
             instrument,
@@ -541,17 +571,34 @@ impl Session {
             locked,
             instrument: instrument_info(&p.instrument),
             knobs: self.knobs.clone(),
-            choices: Choices {
-                fingering: planners.fingering_names.clone(),
-                vibrato: planners.vibrato_names.clone(),
-                timing: planners.timing.0.keys().cloned().collect(),
-                gestures: planners.gestures.styles.keys().cloned().collect(),
+            // a wind chooses its timing alone
+            choices: if p.instrument.is_wind() {
+                Choices {
+                    fingering: vec![],
+                    vibrato: vec![],
+                    timing: planners.timing.0.keys().cloned().collect(),
+                    gestures: vec![],
+                }
+            } else {
+                Choices {
+                    fingering: planners.fingering_names.clone(),
+                    vibrato: planners.vibrato_names.clone(),
+                    timing: planners.timing.0.keys().cloned().collect(),
+                    gestures: planners.gestures.styles.keys().cloned().collect(),
+                }
             },
             can_undo: !self.undo.is_empty(),
             can_redo: !self.redo.is_empty(),
             text: self.text(),
             dynamics: p.levels,
-            lowered_marks: lower::LOWERED_MARKS.iter().map(|m| m.to_string()).collect(),
+            lowered_marks: if p.instrument.is_wind() {
+                crate::lower_wind::LOWERED_MARKS
+            } else {
+                lower::LOWERED_MARKS
+            }
+            .iter()
+            .map(|m| m.to_string())
+            .collect(),
         })
     }
 
@@ -706,7 +753,11 @@ fn instrument_info(inst: &Instrument) -> InstrumentInfo {
             values: st.values.clone(),
             range: st.range,
             fallback: st.fallback.clone(),
-            lowered: lower::LOWERED.contains(&t.key),
+            lowered: if inst.is_wind() {
+                crate::lower_wind::LOWERED.contains(&t.key)
+            } else {
+                lower::LOWERED.contains(&t.key)
+            },
         });
     }
     InstrumentInfo {

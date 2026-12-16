@@ -667,7 +667,7 @@ FORCE_SCALE = ce.FORCE_SCALE
 
 
 def _dynamics_points() -> tuple:
-    zv = math.sqrt(vn.tensions_n()[2] * vn.STRINGS[2].rho_l)
+    zv = math.sqrt(vn.nominal_tensions_n()[2] * vn.STRINGS[2].rho_l)
     r = impedances()[3] / zv
     pts = player.DYNAMICS_POINTS
     out = [(v, s, f * r, x) for (v, s, f, _), x in zip(pts, BOW_X_M, strict=True)]
@@ -763,7 +763,7 @@ VIBRATO_CENTS = 14.7
 # (provisional; VA6 fits it with the slip on Iowa's plucks)
 PIZZ_X_M = player.PIZZ_X_M * LENGTH_M / vn.LENGTH_M
 PIZZ_FORCE = tuple(
-    (v, f * float(np.mean(tensions_n())) / float(np.mean(vn.tensions_n())))
+    (v, f * float(np.mean(tensions_n())) / float(np.mean(vn.nominal_tensions_n())))
     for v, f in player.PIZZ_FORCE
 )
 

@@ -13,6 +13,7 @@ to a player's level, seated and turned (tutti.rooms.ensemble), and the room
     uv run python scripts/rooms/serenade.py --takes    # only play the parts
     uv run python scripts/rooms/serenade.py --all      # every pair in both rooms
     uv run python scripts/rooms/serenade.py --steady   # the same without the breath -> steady/
+    uv run python scripts/rooms/serenade.py --ab       # the recording at four and at nine
 
 -> reports/rooms/serenade/, `serenade_<pair>_<room>.wav`, each at -20 LUFS, and `render.json`.
 
@@ -27,6 +28,13 @@ to a player's level, seated and turned (tutti.rooms.ensemble), and the room
 
 `--steady` plays the piece without the breath (its own copy of the score with its own edits)
 and writes the three pairs in the basic room into `steady/`: what the breath was heard against.
+
+**Each player sends nine channels** (second order, docs/rooms/SECOND_ORDER_PLAN.md; the user on
+SO4's A / B, 2026-12-15: "nine sounds better, let's adopt it"); `--order 1` plays the four of
+first order (the recordings heard before, kept in `first_order/`). `--ab` is SO4's A / B: the
+recording (the mid pair, the detailed room) at each order, each from its own takes
+(`takes_o1/`, `takes_o2/`), into `second_order/` as `serenade_mid_detailed_o1.wav` and
+`_o2.wav`, each at -20 LUFS, the times in `second_order/times.json`.
 
 The room's responses are computed for all three pairs whichever files are asked for (one
 scene a room, kept in the cache).
@@ -110,7 +118,12 @@ def main() -> None:
     ap.add_argument("--takes", action="store_true", help="only play the parts (takes/)")
     ap.add_argument("--all", action="store_true", help="every pair in both rooms")
     ap.add_argument("--steady", action="store_true", help="without the breath, into steady/")
+    ap.add_argument("--order", type=int, choices=(1, 2), default=2, help="the takes' directions")
+    ap.add_argument("--ab", action="store_true", help="the recording at both orders (SO4)")
     args = ap.parse_args()
+    if args.ab:
+        ab(args.fresh)
+        return
     t0 = time.time()
 
     def log(line: str) -> None:
@@ -128,7 +141,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     if se.write(score.with_name(se.SIDECAR.name), breath=not args.steady):
         log("the edits written again (scripts/rooms/serenade_edits.py)")
-    placed = en.takes(score, PARTS, out / "takes", args.fresh, log)
+    placed = en.takes(score, PARTS, out / "takes", args.fresh, log, order=args.order)
     if args.takes:
         return
     seats = {p: {"place_m": list(a.place_m), "faces_deg": a.faces_deg} for p, a in SEATS.items()}
@@ -151,6 +164,55 @@ def main() -> None:
             json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
     print(f"{time.time() - t0:.0f} s")
+
+
+AB = OUT / "second_order"
+
+
+def scene(placed: dict, room: str = "detailed") -> sc.Scene:
+    """The recording's scene: the players seated in the room, every pair's microphones."""
+    return sc.Scene(
+        f"serenade_{room}",
+        {"preset": ROOM},
+        en.sources(placed, PARTS, SEATS),
+        mics(),
+        ism_s=ISM_S,
+        field=ROOMS[room],
+    )
+
+
+def ab(fresh: bool) -> None:
+    """SO4's A / B: the recording at first and at second order, each from its own takes."""
+    AB.mkdir(parents=True, exist_ok=True)
+    if se.write(SCORE.with_name(se.SIDECAR.name), breath=True):
+        print("the edits written again (scripts/rooms/serenade_edits.py)")
+    times_path = AB / "times.json"
+    times = json.loads(times_path.read_text(encoding="utf-8")) if times_path.exists() else {}
+    for order in (1, 2):
+        t0 = time.time()
+        lines: list[str] = []
+
+        def log(line: str, t0=t0, lines=lines, order=order) -> None:
+            lines.append(line)
+            print(f"[o{order} {time.time() - t0:6.0f} s] {line}", flush=True)
+
+        placed = en.takes(SCORE, PARTS, AB / f"takes_o{order}", fresh, log, order=order)
+        t_takes = time.time() - t0
+        name = f"serenade_mid_detailed_o{order}"
+        summary = sc.render(
+            scene(placed), AB, mixes={name: ["mid_L", "mid_R"]}, summary_file=False, log=log
+        )
+        t_room = time.time() - t0 - t_takes
+        (AB / f"render_o{order}.json").write_text(
+            json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
+        times[f"o{order}"] = {
+            "takes_s": round(t_takes, 1),
+            "room_s": round(t_room, 1),
+            "free_cores": en.free_cores(),
+            "log": lines,
+        }
+        times_path.write_text(json.dumps(times, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,722 @@
+{
+ "01_pp_held_per_register": {
+  "today": [
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.14,
+    "off_harmonic_db": -31.3,
+    "range_c": 0.2,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -30.0
+   },
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.15,
+    "off_harmonic_db": -31.3,
+    "range_c": 0.2,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -30.2
+   },
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.3,
+    "pulse_db": 0.15,
+    "off_harmonic_db": -31.3,
+    "range_c": 0.2,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -29.9
+   }
+  ],
+  "soft": [
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 1.0,
+    "jitter_c": 0.4,
+    "pulse_db": 0.15,
+    "off_harmonic_db": -25.9,
+    "range_c": 2.9,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -25.3
+   },
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 1.0,
+    "jitter_c": 0.4,
+    "pulse_db": 0.15,
+    "off_harmonic_db": -25.5,
+    "range_c": 2.8,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -25.2
+   },
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 1.0,
+    "jitter_c": 0.4,
+    "pulse_db": 0.16,
+    "off_harmonic_db": -25.6,
+    "range_c": 3.0,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -24.9
+   }
+  ]
+ },
+ "02_p_line_clarion": {
+  "today": [
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.05,
+    "jitter_c": 0.05,
+    "pulse_db": 0.11,
+    "off_harmonic_db": -34.0,
+    "range_c": 0.1,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -34.85
+   },
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.1,
+    "pulse_db": 0.09,
+    "off_harmonic_db": -34.0,
+    "range_c": 0.15,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -35.05
+   },
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.1,
+    "pulse_db": 0.1,
+    "off_harmonic_db": -33.95,
+    "range_c": 0.15,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -35.05
+   }
+  ],
+  "soft": [
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.0,
+    "jitter_c": 0.0,
+    "pulse_db": 0.1,
+    "off_harmonic_db": -32.8,
+    "range_c": 0.15,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -33.45
+   },
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.0,
+    "jitter_c": 0.0,
+    "pulse_db": 0.11,
+    "off_harmonic_db": -32.85,
+    "range_c": 0.15,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -33.6
+   },
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.0,
+    "jitter_c": 0.0,
+    "pulse_db": 0.09,
+    "off_harmonic_db": -32.85,
+    "range_c": 0.1,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -33.6
+   }
+  ]
+ },
+ "03_pp_line_clarion": {
+  "today": [
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.05,
+    "jitter_c": 0.0,
+    "pulse_db": 0.1,
+    "off_harmonic_db": -33.1,
+    "range_c": 0.15,
+    "odd_db_p5": -0.05,
+    "aperiodic_db": -33.5
+   },
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.0,
+    "jitter_c": 0.0,
+    "pulse_db": 0.08,
+    "off_harmonic_db": -33.05,
+    "range_c": 0.1,
+    "odd_db_p5": -0.05,
+    "aperiodic_db": -33.65
+   },
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.0,
+    "jitter_c": 0.0,
+    "pulse_db": 0.09,
+    "off_harmonic_db": -33.05,
+    "range_c": 0.1,
+    "odd_db_p5": -0.05,
+    "aperiodic_db": -33.65
+   }
+  ],
+  "soft": [
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.05,
+    "pulse_db": 0.06,
+    "off_harmonic_db": -29.8,
+    "range_c": 0.2,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -29.75
+   },
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.0,
+    "pulse_db": 0.07,
+    "off_harmonic_db": -29.65,
+    "range_c": 0.2,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -29.65
+   },
+   {
+    "notes": 16,
+    "audited": 16,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.05,
+    "pulse_db": 0.06,
+    "off_harmonic_db": -29.55,
+    "range_c": 0.2,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -29.55
+   }
+  ]
+ },
+ "04_swell_pp_ff_pp": {
+  "today": [
+   {
+    "notes": 2,
+    "audited": 2,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 2.35,
+    "jitter_c": 0.15,
+    "pulse_db": 0.1,
+    "off_harmonic_db": -34.65,
+    "range_c": 7.8,
+    "odd_db_p5": -0.3,
+    "aperiodic_db": -39.05
+   },
+   {
+    "notes": 2,
+    "audited": 2,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 2.35,
+    "jitter_c": 0.2,
+    "pulse_db": 0.1,
+    "off_harmonic_db": -34.65,
+    "range_c": 7.8,
+    "odd_db_p5": -0.3,
+    "aperiodic_db": -39.05
+   },
+   {
+    "notes": 2,
+    "audited": 2,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 2.35,
+    "jitter_c": 0.15,
+    "pulse_db": 0.1,
+    "off_harmonic_db": -34.65,
+    "range_c": 7.8,
+    "odd_db_p5": -0.3,
+    "aperiodic_db": -39.05
+   }
+  ],
+  "soft": [
+   {
+    "notes": 2,
+    "audited": 2,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 2.45,
+    "jitter_c": 0.15,
+    "pulse_db": 0.12,
+    "off_harmonic_db": -34.65,
+    "range_c": 7.75,
+    "odd_db_p5": -0.3,
+    "aperiodic_db": -39.05
+   },
+   {
+    "notes": 2,
+    "audited": 2,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 2.45,
+    "jitter_c": 0.2,
+    "pulse_db": 0.12,
+    "off_harmonic_db": -34.65,
+    "range_c": 7.75,
+    "odd_db_p5": -0.3,
+    "aperiodic_db": -38.95
+   },
+   {
+    "notes": 2,
+    "audited": 2,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 2.45,
+    "jitter_c": 0.15,
+    "pulse_db": 0.12,
+    "off_harmonic_db": -34.65,
+    "range_c": 7.8,
+    "odd_db_p5": -0.3,
+    "aperiodic_db": -39.05
+   }
+  ]
+ },
+ "05_pp_line_chalumeau": {
+  "today": [
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.1,
+    "pulse_db": 0.04,
+    "off_harmonic_db": -29.7,
+    "range_c": 0.2,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -22.2
+   },
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.1,
+    "pulse_db": 0.04,
+    "off_harmonic_db": -29.7,
+    "range_c": 0.2,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -22.2
+   },
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.1,
+    "pulse_db": 0.04,
+    "off_harmonic_db": -29.7,
+    "range_c": 0.2,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -22.0
+   }
+  ],
+  "soft": [
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.1,
+    "pulse_db": 0.05,
+    "off_harmonic_db": -23.6,
+    "range_c": 0.4,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -21.9
+   },
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.1,
+    "pulse_db": 0.04,
+    "off_harmonic_db": -23.6,
+    "range_c": 0.4,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -21.2
+   },
+   {
+    "notes": 9,
+    "audited": 9,
+    "notes_broken": 0,
+    "notes_faulted": 0,
+    "faults": {
+     "break": 0,
+     "near_octave": 0,
+     "near_twelfth": 0,
+     "range": 0,
+     "wrong_start": 0,
+     "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.1,
+    "jitter_c": 0.1,
+    "pulse_db": 0.04,
+    "off_harmonic_db": -23.6,
+    "range_c": 0.5,
+    "odd_db_p5": 0.0,
+    "aperiodic_db": -21.4
+   }
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "summary": {
+    "notes": 53,
+    "audited": 51,
+    "notes_broken": 0,
+    "notes_faulted": 1,
+    "faults": {
+      "break": 0,
+      "near_octave": 0,
+      "near_twelfth": 0,
+      "range": 1,
+      "wrong_start": 0,
+      "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.1,
+    "wobble_c": 0.3,
+    "jitter_c": 0.2,
+    "pulse_db": 0.26,
+    "off_harmonic_db": -34.0,
+    "range_c": 0.6,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -28.2
+  },
+  "cents_median_abs_max": 34.4,
+  "notes_out_of_tune_15c": 21,
+  "faulted": [
+    {
+      "midi": 75,
+      "onset_s": 81.31,
+      "faults": [
+        "range"
+      ]
+    }
+  ]
+}

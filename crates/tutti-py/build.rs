@@ -9,9 +9,10 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-const CRATES: [&str; 5] = [
+const CRATES: [&str; 6] = [
     "tutti-brass",
     "tutti-deep",
+    "tutti-numpy",
     "tutti-py",
     "tutti-strings",
     "tutti-woodwind",

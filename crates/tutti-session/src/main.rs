@@ -8,10 +8,12 @@
 //!                                                     (--take: with the level's curve and
 //!                                                     what the instrument wears)
 //! tutti render FILE -o TAKE.wav [--part P] [--knobs JSON] [--notes I..J] [--raw]
-//!                    [--channels WXYZ.wav] [--ring-out]
+//!                    [--channels WXYZ.wav [--order 1]] [--ring-out]
 //!                                                     score text to a 48 kHz take, no Python
-//! tutti play REQUEST.json --instrument NAME -o TAKE.wav [--raw] [--channels WXYZ.wav]
-//!                                                     a given Request (the checks' route)
+//! tutti play REQUEST.json --instrument NAME -o TAKE.wav [--raw] [--channels WXYZ.wav
+//!            [--order 1]] [--native SOUND.f64]
+//!                                                     a given Request (the checks' route; a
+//!                                                     wind's: its line, `request`'s output)
 //! tutti rehearse FILE [--part P] [--knobs JSON] [--notes I..J] [--write | --save OUT.ly]
 //!                    [--before TODAY.wav] [-o REHEARSED.wav] [--report R.json]
 //!                                                     try each start from rest of the
@@ -21,11 +23,17 @@
 //!
 //! `--knobs`: some of the take's settings as JSON (`{"seed": 2, "landing_degree": 1}`).
 //! `--notes I..J`: only the part's notes I to J-1. `--raw`: as the engine radiates it at
-//! 48 kHz, not brought to -20 LUFS. `--channels`: the take's sound toward every side as four
+//! 48 kHz, not brought to -20 LUFS. `--channels`: the take's sound toward every side as
 //! channels W, X, Y, Z (Pa at 1 m, never brought to a loudness; toward the unit vector u in the
-//! instrument's frame it is W + u . (X, Y, Z)), for a room (`tutti.rooms.scene`).
+//! instrument's frame it is W + u . (X, Y, Z)), and V, T, R, S, U where the body has order-2
+//! leans (nine: + Y2(u) . (V, T, R, S, U), docs/rooms/SECOND_ORDER_PLAN.md), for a room
+//! (`tutti.rooms.scene`); `--order 1`: the four alone, today's (the order-2 leans dropped).
 //! `--ring-out`: the take ends where its last note has rung down (60 dB under the loudest, at
-//! most 12 s), not 1.2 s after it: for a room, which answers a ring cut short. `--root`: the
+//! most 12 s), not 1.2 s after it: for a room, which answers a ring cut short. A wind
+//! (WINDS_RUST_PLAN.md WR4): `request` gives its player's line, `--channels` its two sources'
+//! 18 channels (the holes' nine, the bell's nine; second order only), and `play --native`
+//! writes the sound at the engine's rate before the resampler (little-endian f64, Pa: the
+//! checks' bit-for-bit route, scripts/woodwind/clarinet_session_check.py). `--root`: the
 //! repository (default: where this was built, or `$TUTTI_ROOT`). `rehearse` prints what each
 //! start was and became; the score keeps the gestures only with `--write` (its file) or
 //! `--save`; `--before` and `-o` are the whole part before and after, for the ear.
@@ -59,13 +67,22 @@ fn write_wav(path: &str, a: &take::Audio) -> Result<(), String> {
     std::fs::write(path, dsp::wav_f32(&a.samples, a.fs)).map_err(|e| format!("{path}: {e}"))
 }
 
-/// The take's channels W, X, Y, Z as one 4-channel file (`--channels`).
+/// The take's channels as one 4- or 9-channel file (`--channels`).
 fn write_channels(path: &str, rows: &[Vec<f32>], fs: u32) -> Result<(), String> {
     if rows.is_empty() {
         return Err("--channels: the instrument's body has no leans".into());
     }
     let rows: Vec<&[f32]> = rows.iter().map(Vec::as_slice).collect();
     std::fs::write(path, dsp::wav_f32_rows(&rows, fs)).map_err(|e| format!("{path}: {e}"))
+}
+
+/// `--order 1`: the four channels alone; 2 (the default): all the body's.
+fn first_order(args: &[String]) -> Result<bool, String> {
+    match flag(args, "--order").as_deref() {
+        None | Some("2") => Ok(false),
+        Some("1") => Ok(true),
+        Some(o) => Err(format!("--order {o}: 1 or 2")),
+    }
 }
 
 fn run(args: &[String]) -> Result<String, String> {
@@ -83,6 +100,30 @@ fn run(args: &[String]) -> Result<String, String> {
         let out = flag(args, "-o").ok_or("play needs -o TAKE.wav")?;
         let text = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
         let v: Value = serde_json::from_str(&text).map_err(|e| format!("{file}: {e}"))?;
+        let inst = lib.instrument(&name)?;
+        if inst.is_wind() {
+            // the line, bare or as `request --take` writes it
+            let req = v.get("request").cloned().unwrap_or(v);
+            let directions = flag(args, "--channels").is_some();
+            if directions && flag(args, "--order").as_deref() == Some("1") {
+                return Err("a wind's channels are its two sources at second order".into());
+            }
+            let (player, spec) = (inst.wind_player()?, inst.wind_spec()?);
+            if let Some(path) = flag(args, "--native") {
+                let rows = tutti_session::wind::radiate(&player, &spec, &req, false)?;
+                let bytes: Vec<u8> = rows[0].iter().flat_map(|v| v.to_le_bytes()).collect();
+                std::fs::write(&path, bytes).map_err(|e| format!("{path}: {e}"))?;
+            }
+            let a = tutti_session::wind::render(&player, &spec, &req, !raw, directions)?;
+            write_wav(&out, &a)?;
+            if let Some(path) = flag(args, "--channels") {
+                write_channels(&path, &a.channels, a.fs)?;
+            }
+            return Ok(format!(
+                "{out}: {:.2} s",
+                a.samples.len() as f64 / a.fs as f64
+            ));
+        }
         // a bare Request, or `request --take`'s: the request with its level curve and wear
         let (req, dynamic, wear) = if v.get("request").is_some() {
             let d: Option<lower::Dynamic> = serde_json::from_value(v["dynamic"].clone())
@@ -97,10 +138,13 @@ fn run(args: &[String]) -> Result<String, String> {
         } else {
             (v, None, lower::Wear::default())
         };
-        let inst = lib.instrument(&name)?;
+        let mut spec = (*inst.spec()?).clone();
+        if first_order(args)? {
+            spec.body.leans2.clear();
+        }
         let a = take::render(
             &inst.profile,
-            &*inst.spec()?,
+            &spec,
             &req,
             dynamic.as_ref(),
             &wear,
@@ -137,7 +181,7 @@ fn run(args: &[String]) -> Result<String, String> {
             };
             let p = s.plan(&id)?;
             if cmd == "request" {
-                let low = lower::lower(&p.planned, window(args)?, &p.opts)?;
+                let low = render::lowered(&p.planned, &p.instrument, window(args)?, &p.opts)?;
                 return Ok(if args.iter().any(|a| a == "--take") {
                     low.content().to_string()
                 } else {
@@ -148,6 +192,7 @@ fn run(args: &[String]) -> Result<String, String> {
             let cache = render::TakeCache::new(None);
             let mut opts = p.opts.clone();
             opts.ring_out = args.iter().any(|a| a == "--ring-out");
+            opts.first_order = first_order(args)?;
             let t = render::render(
                 &p.planned,
                 &p.instrument,

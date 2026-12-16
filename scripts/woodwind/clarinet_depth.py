@@ -652,9 +652,9 @@ CLARINETS = {  # name: (depth reed or None = the clarinet's own, breath law[, va
     "lv250": (None, "players", {"lower_vent": "y250"}),  # the lower vent at the Y250's size
     "damp14": (None, "players", {"damping_x": 1.4}),  # the lip's damping 1.4 x (q_r 1.33)
     "lv250_swept": (None, "players", {"lower_vent": "y250", "swept_m": 7.5e-3}),
-    "lvre": (None, "players", {"lower_vent": "redesigned"}),  # scripts/woodwind/clarinet_lower_vent.py
+    "lvre": (None, "players", {}),  # the redesigned lower vent: the clarinet's since 2026-12-15
     "gestures": (None, "players", {"gestures": "measured"}),  # step 4: Pàmies-Vilà's breath
-    "lvre_gestures": (None, "players", {"lower_vent": "redesigned", "gestures": "measured"}),
+    "lvre_gestures": (None, "players", {"gestures": "measured"}),  # its vent the clarinet's now
 }
 
 

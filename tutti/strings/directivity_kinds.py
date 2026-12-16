@@ -1,5 +1,6 @@
 """The bowed strings heard from every side: what each instrument's directions need
-(docs/strings/VIOLIN_DIRECTIVITY_PLAN.md DM6; the method is ``tutti.strings.violin.directivity``).
+(docs/strings/VIOLIN_DIRECTIVITY_PLAN.md DM6; the method is ``tutti.strings.violin.directivity``);
+and the winds' holds (``WindKind``, docs/rooms/SECOND_ORDER_PLAN.md SO2).
 
 Each instrument (``KINDS``): its body's modes with their areas for a draw ``unit`` and the body
 built from them (the violin and the viola drive the modes directly, ``body.direct_state_space``;
@@ -199,8 +200,52 @@ KINDS = {
 }
 
 
-def kind(name: str) -> Kind:
-    return KINDS[name]
+@dataclass(frozen=True)
+class WindKind:
+    """A wind heard from every side (docs/rooms/SECOND_ORDER_PLAN.md SO2): its channels come from
+    the tube's own sources (``tutti.woodwind.directions``), in the wind's frame: x along the bore
+    from the mouthpiece toward the bell, z out of the pipe's top (the tone holes' side), y = z x x.
+    ``bell_mic`` and ``top_mic``: TU Berlin's microphones the player's hold aims them at."""
+
+    name: str
+    tub: str  # TU Berlin's file prefix (``2_Directivities/ThirdOctaves/<tub>_modern_et_ff.mat``)
+    bell_mic: int
+    top_mic: int
+    hold_source: str
+
+    def hold(self) -> np.ndarray:
+        """The wind's axes in TU Berlin's room, (3, 3), columns x, y, z: x the bell's aim, z the
+        top's normal made square to it."""
+        x = mic(self.bell_mic)
+        z = mic(self.top_mic)
+        z = z - (z @ x) * x
+        z = z / np.linalg.norm(z)
+        return np.stack([x, np.cross(z, x), z], axis=1)
+
+    def room_to_instrument(self, u_room: np.ndarray) -> np.ndarray:
+        return np.asarray(u_room, dtype=float) @ self.hold()
+
+    def places(self) -> dict[str, float]:
+        """The wind's room sources (SO2b: the holes', the bell's, in the channels' order) and
+        each one's centre along the bore from its middle, m, toward the bell (+x): the frozen
+        instrument's (``tutti.woodwind.spec.places``)."""
+        from tutti.woodwind import spec
+
+        return spec.places(self.name)
+
+
+_WIND_HOLD = (
+    'TU Berlin 2017, 0_Documentation_Musical_Instruments.pdf: "Bell aiming at Mic#06, normal of '
+    'the top of the pipe aiming at Mic#29" (79 deg apart: the top made square to the bell)'
+)
+WIND_KINDS = {
+    "clarinet": WindKind("clarinet", "Clarinet", 6, 29, _WIND_HOLD + ", Clarinet_modern"),
+    "oboe": WindKind("oboe", "Oboe", 6, 29, _WIND_HOLD + ", Oboe_modern"),
+}
+
+
+def kind(name: str) -> Kind | WindKind:
+    return KINDS[name] if name in KINDS else WIND_KINDS[name]
 
 
 def f_t_hz(k: Kind, violin_f_t_hz: float) -> float:

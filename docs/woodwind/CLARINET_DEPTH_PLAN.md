@@ -355,6 +355,15 @@ mf, seeds 1-5): 2.5 mm leaves B4 weak at any radius, 12.5 mm growls, 5-7.5 mm do
 (today 446 / 9 / 1): B4's tongued attacks 48-56 -> 23-24 ms at mf, F5's first 31-33 -> 50-53 ms (just over the 50 ms line;
 chimney 5.0 mm: 0 of 70 late on the grid, B4 3 dB weaker). The E4 squeak is unchanged by it (its own cause, above).
 
+**Settled 2026-12-16 (the user's ear, after the room's first set: "a lot of the notes seem really inconsistent volume
+wise"):** the 6.0 mm vent adopted, then K. 622's Rondo lost its repeated tongued F5 an octave down on both seeds; a
+probe of the chimney put **4.0 mm** between (the Rondo clean, A4 / A#4 4.7 dB under their neighbours against 6.5 at
+2.5 mm and 3.5 at 6.0), and the user chose it with **a player who evens out what is left** (`clarinet_player.evened`,
+`Habits.even`, measured per note and dynamic: reports/woodwind/clarinet/evening/; on since 2026-12-16, the user: "B sounds better").
+`DESIGN_VENTS[24]` is b 1.05 x chimney 4.0 mm, its tuning and `clarinet_loudness.json` fitted on it; the
+"redesigned" switch is gone (reports/woodwind/clarinet/vent/README.md "The user's call"). Left: the throat's and
+the clarion's slow tongued start (a staccato A4 / A#4 8-13 dB weak with any vent).
+
 ### Step 4 (D7), the players' breath between tongued notes (2026-12-03, third session): built behind a switch
 
 `clarinet.GESTURES` ("smooth" the clarinet's, bit for bit: `pv_smooth/` reproduces `pv_now/` row for row; "measured")
@@ -456,6 +465,82 @@ https://www.frontiersin.org/articles/10.3389/fpsyg.2018.00617/full
 The rest are in docs/fable/REEDS_FINDINGS.md "Sources the user must fetch" (Chatziioannou & van Walstijn
 2012, Muñoz Arancón 2016, Taillard's reed measurements). Read here, on arXiv: Taillard & Kergomard 2015
 (arXiv 1307.6325v2, HTML) and Silva et al. 2008 (arXiv 0810.2870v1, HTML), up to their Sec. 4.2 / 3.1.
+
+## The range (2026-12-16; docs/woodwind/CLARINET_RANGE_HANDOFF.md)
+
+**Status: step 1 (start, then settle) is the rule since 2026-12-16 (`PLAIN.soft_db` 8; the user
+on the set: "this sounds good and should be the new pp-ff range"); step 2 (the lip) built, before the ear ("The lip" below),
+its sources gathered (docs/woodwind/CLARINET_LIP_SOURCES.md).**
+
+**The faults.**
+- Our pp to ff was 14.5 dB in sound power through the session (Weinzierl et al. 2018's
+  clarinettists 33), the gap at the soft end.
+- The clarion's pitch follows the breath at p: Bb5 -34 c, Ab5 -16 c; the lip's job.
+
+**Step 1** (`clarinet_player.Habits.soft_db`, `settle_hold_s`, `settle_s`, `settle_min_s`;
+`softened`, `settled`; Rust `crates/tutti-woodwind/src/player/line.rs`, to the bit):
+
+- **The rule.** A note softer than the law's pp starts at pp's breath, then eases to a share of
+  it. Per note, the share comes from `config/woodwind/clarinet_settle.json`, built by
+  `scripts/woodwind/clarinet_soft_probe.py sweep` and `settle-table` (2 772 whole-note takes).
+- **The reach.** Each note holds 3.5-11 dB under pp once started (median 6.4; written D5 1.6), its
+  pitch within 4 c; past the floor the notes flip register.
+- **The stretch.** `soft_db` 8 (design) stretches the soft end linearly in velocity to nothing at
+  mf, after the evening, each note capped at its floor.
+- **Slurs.** A slur into the other register rises back to pp's breath before the join and settles
+  after it (arriving settled lost written G4 -> F5 on one seed in 20; with the rise, 220 of 220
+  land).
+- **Measured** (`scripts/woodwind/clarinet_soft_end.py`; reports/woodwind/clarinet/soft_end/):
+  - every note at pp 6.6 dB softer and p 4.0 (medians), the pitch moved +2-3 c, no take lost;
+  - every break study slur lands at pp and p;
+  - pp to ff 14.5 -> 20.6 dB, p to ff 10.4 -> 14.1;
+  - K. 622's Adagio in the room: the clarinet 2.4 dB softer at p
+    (reports/rooms/k622_adagio/soft/).
+- **Open.**
+  - The soft step is today's pp / p (adopted with it; ppp / pppp still map to pp).
+  - The clarion's pitch (step 2).
+  - 12 dB of the range.
+
+## The lip (2026-12-16; docs/woodwind/CLARINET_LIP_HANDOFF.md)
+
+**Status: the rule since 2026-12-16 (`PLAIN.lip` 1; the user on the listening set and the Adagio:
+"everything sounds really good", "the lip should definitely be switched on as default"; `UNEVEN`
+and `UNPRACTISED` keep 0). Records: reports/woodwind/clarinet/lip/README.md. What is left for the
+clarinet: docs/woodwind/CLARINET_BACKLOG.md.**
+
+- **The engine.** A lip track per sample in both loops (`air.Controls.lip_pa`, `air.simulate`;
+  `reeds.rs` `run_single`, `spec::play`; the session and the player carry it): the lip's static
+  pressure on the reed over today's embouchure, added to the pressure across it (Gazengel et al.
+  2025: a lip force acts as F / A_r at the same stiffness and lay). None is today's loop, bit for
+  bit; Rust against Python to 1e-9 (`tests/woodwind/test_reed_rust.py`). 1 kPa is about 0.1 mm of
+  opening, about 0.3 N of lip (Almeida's players 0.25-1.5 N).
+- **The cheap check first** (`scripts/woodwind/clarinet_lip_reach.py`): Bb5 at p, 34 c flat today,
+  is -0.8 c at H0 0.42 mm with K held at Gazengel's (4 of 4 seeds, +3.2 dB, about 0.54 N more lip);
+  Dalmont & Frappé's table reaches only -9 c.
+- **The map and the practised lip** (`scripts/woodwind/clarinet_lip_map.py` `map`, `soft`, `table`
+  -> `config/woodwind/clarinet_lip.json`): per note and played velocity the lip that puts a held
+  note on its equal-tempered pitch, inside the lips that hold (500 Pa margin, design); the soft end
+  folded in (a lipped settle row per note). The clarion A4-A#5 and G#4 within about 1 c at every
+  dynamic; the chalumeau and throat lipped down at f; F5 (+10 c at p), A4 at mf-ff (a firmer lip
+  pinches) and D3 / D#3 (the bore) out of reach.
+- **The player** (`Habits.lip`, `lip_hold_s` 0.03, `lip_ease_s` 0.08, `lip_min_s` 0.2, design from a
+  start probe; `clarinet_player.lipped`, Rust `player/line.rs`, to the bit; frozen in `player.json`):
+  a note starts at the embouchure and firms to its lip after the start (a lip held from the start
+  slowed Bb5's tongued start to 0.5 s); short tongued notes keep the embouchure; a slur across the
+  break returns to it first. The lipped player has its own settle and evening.
+- **Screened** (`scripts/woodwind/clarinet_lip.py screen`, 3 seeds): held notes' median |c| per
+  clarion phrase 9.4-23.8 -> 0.0-0.7, the slur from the chalumeau 12.8 -> 3.9; notes over 15 c 22
+  -> 2; no audit fault.
+- **The loud end is not the lip's**: a looser lip adds 0.3-0.7 dB at the law's top (1.5 dB with
+  the breath at Fuks & Sundberg's 5.6 kPa). Not built.
+- **The evening on the lipped player** (`clarinet_lip.json` "evening", two passes:
+  `clarinet_lip.py evening`, `evening2`): off the neighbours' line at p 0.44 dB rms (max 1.6), pp
+  1.07 (max 3.3), mf-fff 0.20-0.78; without the lip 0.36 / 1.23 / 0.26-0.85. One pass left p at
+  0.94.
+- **K. 622's Adagio with the lip** (reports/rooms/k622_adagio/lip/, alive/'s strings): 0 notes over
+  15 c (alive 21), the worst 8.8 c (34.4), no fault; the clarinet 0.7-1.2 dB louder at p.
+- **The listening set** (reports/woodwind/clarinet/lip/listen/, today / lip) and the Adagio heard:
+  "everything sounds really good"; the lip made the rule. Step 3 (the shell reed) not needed.
 
 ## Rules (the user's)
 

@@ -779,7 +779,7 @@ VIBRATO_CENTS = 9.5
 # (README topic 5; Guettler's note): the cello's 13 cm on 0.69 m scaled (provisional; fitted later)
 PIZZ_X_M = 0.13 * LENGTH_M / ce.LENGTH_M
 PIZZ_FORCE = tuple(
-    (v, f * float(np.mean(tensions_n())) / float(np.mean(vn.tensions_n())))
+    (v, f * float(np.mean(tensions_n())) / float(np.mean(vn.nominal_tensions_n())))
     for v, f in player.PIZZ_FORCE
 )
 # Snap pizzicato's pull (the pad's displacement, ``player.SNAP_PULL``): the violin's times the
@@ -791,7 +791,7 @@ PIZZ_FORCE = tuple(
 # (89-93 impacts, whatever the contact's stiffness or loss), so it falls 54 dB/s faster than the
 # pizzicato where his falls 8.5 dB/s slower; open for the plucked group
 SNAP_PULL = tuple(
-    (v, y * float(np.mean(tensions_n())) / float(np.mean(vn.tensions_n())))
+    (v, y * float(np.mean(tensions_n())) / float(np.mean(vn.nominal_tensions_n())))
     for v, y in player.SNAP_PULL
 )
 

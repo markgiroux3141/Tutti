@@ -1,0 +1,94 @@
+{
+  "cores": 16,
+  "detailed_4ch": {
+    "seconds": 238.6,
+    "steps": {
+      "early reflections": 7.9,
+      "traced field": 108.14,
+      "traced tail at the mics": 121.52
+    },
+    "engine_sources": 20,
+    "load": {
+      "others_mean_percent": 80.9,
+      "others_min_percent": 53.3,
+      "others_max_percent": 99.5
+    }
+  },
+  "detailed_9ch": {
+    "seconds": 291.5,
+    "steps": {
+      "early reflections": 8.72,
+      "traced field": 16.09,
+      "traced tail at the mics": 266.41
+    },
+    "engine_sources": 45,
+    "load": {
+      "others_mean_percent": 55.5,
+      "others_min_percent": 0.0,
+      "others_max_percent": 74.4
+    }
+  },
+  "detailed_4ch_again": {
+    "seconds": 175.2,
+    "steps": {
+      "early reflections": 5.09,
+      "traced field": 44.22,
+      "traced tail at the mics": 125.6
+    },
+    "engine_sources": 20,
+    "load": {
+      "others_mean_percent": 76.9,
+      "others_min_percent": 64.8,
+      "others_max_percent": 96.8
+    }
+  },
+  "detailed_ratio": 1.41,
+  "detailed_first_four": {
+    "same": false,
+    "largest_difference_re_largest": 1.601680530966332e-17
+  },
+  "basic_4ch": {
+    "seconds": 42.0,
+    "steps": {
+      "early reflections": 41.91,
+      "diffuse tail": 41.7
+    },
+    "engine_sources": 20,
+    "load": {
+      "others_mean_percent": 78.9,
+      "others_min_percent": 76.3,
+      "others_max_percent": 82.8
+    }
+  },
+  "basic_9ch": {
+    "seconds": 90.2,
+    "steps": {
+      "early reflections": 90.1,
+      "diffuse tail": 89.9
+    },
+    "engine_sources": 45,
+    "load": {
+      "others_mean_percent": 77.8,
+      "others_min_percent": 71.4,
+      "others_max_percent": 82.2
+    }
+  },
+  "basic_4ch_again": {
+    "seconds": 40.0,
+    "steps": {
+      "early reflections": 39.88,
+      "diffuse tail": 39.7
+    },
+    "engine_sources": 20,
+    "load": {
+      "others_mean_percent": 73.2,
+      "others_min_percent": 0.0,
+      "others_max_percent": 81.0
+    }
+  },
+  "basic_ratio": 2.2,
+  "basic_first_four": {
+    "same": true,
+    "largest_difference_re_largest": 0.0
+  }
+}

@@ -630,6 +630,27 @@ pub const TERMS: &[Term] = &[
         "the mute",
         Some("\"con sord.\" / \"senza sord.\""),
     ),
+    // ---- the woodwinds (docs/woodwind/WR4_HANDOFF.md; the clarinet player's marks the
+    // written layer has no word for: `clarinet_player.MARKS`) ----
+    t(
+        "tongue",
+        "woodwind",
+        Extended,
+        Words(&["tongued", "breath", "leg", "flz"]),
+        "how the note is started and carried: tongued (the player's own), by the breath alone \
+         (a soft entrance, the tongue off the reed), legato-tongued (joined to the note before, \
+         the tongue dabbing the reed), flutter-tongued",
+        Some("\"flz.\" (flutter); the others unprinted"),
+    ),
+    t(
+        "release",
+        "woodwind",
+        Extended,
+        Words(&["tongue", "taper"]),
+        "how the note ends: stopped by the tongue (the player's own), or tapered by the breath \
+         (a note before a silence fading out)",
+        None,
+    ),
 ];
 
 /// The written marks (a bare name adds one, `-name` suppresses its reading).

@@ -19,7 +19,8 @@
 //! - [`take`]: a take's glue between the player and the engine (the bodies' steps kept, the
 //!   pads' controls, the run), shared by the Python binding and the Rust-only render;
 //! - [`random`]: numpy's `default_rng` (SeedSequence, PCG64, the ziggurat normal) ported
-//!   exactly, for the player's draws ([`ziggurat`]: numpy's tables).
+//!   exactly, for the player's draws ([`ziggurat`]: numpy's tables); since WR3 the shared
+//!   crate `tutti-numpy`'s, re-exported (docs/woodwind/WINDS_RUST_PLAN.md decision 4).
 //! - [`player`]: the player (`player.perform` and the instruments' `perform_plan`), its
 //!   instrument as data (`config/strings/<instrument>/player.json`).
 
@@ -35,8 +36,8 @@ pub mod num;
 pub mod pad;
 pub mod player;
 pub mod pluck;
-pub mod random;
+pub use tutti_numpy::random;
 pub mod spec;
 pub mod strike;
 pub mod take;
-pub mod ziggurat;
+pub use tutti_numpy::ziggurat;

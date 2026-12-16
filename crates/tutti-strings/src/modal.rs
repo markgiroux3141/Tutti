@@ -86,14 +86,33 @@ pub struct BodySpec {
     /// out of the top. Empty: the body heard toward u0 only (no channels)
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub leans: Vec<[f64; 3]>,
+    /// each mode's order-2 lean c (m^2 on V, T, R, S, U: `directivity.leans2`, docs/rooms/
+    /// SECOND_ORDER_PLAN.md SO3): its area toward u gains c . (Y2(u) - Y2(u0)). Empty: four
+    /// channels (today's); else nine, and W is A - b . u0 - c . Y2(u0), the pattern's mean
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub leans2: Vec<[f64; 5]>,
 }
 
 /// The direction the sound `p` is heard toward (`directivity.U0`): out of the top.
 pub const U0: [f64; 3] = [0.0, 0.0, 1.0];
 
+/// The order-2 functions V, T, R, S, U toward the unit vector `u` (the room's convention,
+/// `tutti.rooms.directivity.order2`: SN3D, docs/rooms/SECOND_ORDER_PLAN.md).
+pub fn order2(u: [f64; 3]) -> [f64; 5] {
+    let s3 = 3f64.sqrt();
+    let [x, y, z] = u;
+    [
+        s3 * x * y,
+        s3 * y * z,
+        0.5 * (3.0 * z * z - 1.0),
+        s3 * x * z,
+        0.5 * s3 * (x * x - y * y),
+    ]
+}
+
 /// The continuous system (`engine.Body`): A dense row-major `dim` x `dim`; `bv` / `cv` the
 /// vertical drive and the top's vertical displacement (empty without `vertical`); `channels` the
-/// output rows (cp, dp) of W, X, Y, Z (empty without leans).
+/// output rows (cp, dp) of W, X, Y, Z, and V, T, R, S, U with `leans2` (empty without leans).
 #[derive(Clone, Debug)]
 pub struct StateSpace {
     pub dim: usize,
@@ -168,12 +187,19 @@ impl BodySpec {
         {
             return Err("body: one finite lean per mode".into());
         }
+        if !self.leans2.is_empty()
+            && (self.leans.is_empty()
+                || self.leans2.len() != self.modes.len()
+                || !self.leans2.iter().flatten().all(|x| x.is_finite()))
+        {
+            return Err("body: one finite order-2 lean per mode, beside the leans".into());
+        }
         Ok(())
     }
 
-    /// The continuous system: the construction, then the mute; with leans, the four channels'
-    /// output rows (`directivity.channels`: the same construction and mute on each channel's
-    /// areas, so only the output row differs).
+    /// The continuous system: the construction, then the mute; with leans, the four (nine with
+    /// `leans2`) channels' output rows (`directivity.channels`: the same construction and mute on
+    /// each channel's areas, so only the output row differs).
     pub fn state_space(&self) -> StateSpace {
         let mut ss = self.construct(&self.modes);
         if !self.leans.is_empty() {
@@ -198,17 +224,32 @@ impl BodySpec {
         ss
     }
 
-    /// The four channels' areas per mode (`directivity.channel_areas`): W's A - b . u0, then b
-    /// along x, y, z; toward u the sound is W + u . (X, Y, Z).
-    pub fn channel_areas(&self) -> [Vec<f64>; 4] {
+    /// The channels' areas per mode (`directivity.channel_areas`): W's A - b . u0, then b along
+    /// x, y, z; toward u the sound is W + u . (X, Y, Z). With `leans2` nine: W's A - b . u0 -
+    /// c . Y2(u0), b, then c's V, T, R, S, U; toward u, + Y2(u) . (V, T, R, S, U).
+    pub fn channel_areas(&self) -> Vec<Vec<f64>> {
+        let y0 = order2(U0);
         let w = self
             .modes
             .iter()
             .zip(&self.leans)
-            .map(|(m, b)| m.area_m2 - (b[0] * U0[0] + b[1] * U0[1] + b[2] * U0[2]))
+            .enumerate()
+            .map(|(i, (m, b))| {
+                let a = m.area_m2 - (b[0] * U0[0] + b[1] * U0[1] + b[2] * U0[2]);
+                match self.leans2.get(i) {
+                    Some(c) => a - c.iter().zip(&y0).map(|(c, y)| c * y).sum::<f64>(),
+                    None => a,
+                }
+            })
             .collect();
-        let along = |c: usize| self.leans.iter().map(|b| b[c]).collect();
-        [w, along(0), along(1), along(2)]
+        let mut out = vec![w];
+        out.extend((0..3).map(|c| self.leans.iter().map(|b| b[c]).collect()));
+        out.extend(
+            (0..5)
+                .filter(|_| !self.leans2.is_empty())
+                .map(|c| self.leans2.iter().map(|b| b[c]).collect()),
+        );
+        out
     }
 
     /// The construction on `modes` (this body's otherwise), then the mute.
@@ -649,6 +690,7 @@ mod tests {
             mute: None,
             distance_m: 1.0,
             leans: Vec::new(),
+            leans2: Vec::new(),
         };
         let k = 1.0 / 96_000.0;
         let body = spec.step(k).expect("step");
@@ -694,6 +736,7 @@ mod tests {
             }),
             distance_m: 1.0,
             leans: Vec::new(),
+            leans2: Vec::new(),
         };
         spec.check().expect("valid");
         let ss = spec.state_space();
@@ -749,31 +792,100 @@ mod tests {
                     [-1e-3, 0.5e-3, 2e-3],
                     [0.0, 1e-3, -1e-3],
                 ],
+                leans2: Vec::new(),
             };
-            spec.check().expect("valid");
-            let body = spec.step(1.0 / 96_000.0).expect("step");
-            let ch = body.channels.as_ref().expect("the channels");
-            body.check().expect("sizes");
-            let n = body.modes();
-            assert_eq!(ch.dp.len(), 4);
-            let scale = body
-                .cp_re
-                .iter()
-                .chain(&body.cp_im)
-                .fold(0.0f64, |a, x| a.max(x.abs()));
-            for j in 0..n {
-                for (re, own) in [(true, body.cp_re[j]), (false, body.cp_im[j])] {
-                    let part = if re { &ch.cp_re } else { &ch.cp_im };
-                    let toward = part[j] + part[3 * n + j];
-                    assert!((toward - own).abs() <= 1e-9 * scale, "{toward} vs {own}");
+            let four = toward_u0(&spec, 4);
+            // nine: toward u0 (Y2(u0) = R's 1) W + Z + R is still the body's own sound, and the
+            // first-order rows X, Y, Z are the four's
+            spec.leans2 = vec![
+                [0.5e-3, -1e-3, 2e-3, 0.3e-3, -0.7e-3],
+                [-0.2e-3, 0.4e-3, -1.5e-3, 1e-3, 0.1e-3],
+                [1e-3, 0.0, 0.6e-3, -0.4e-3, 0.9e-3],
+            ];
+            let nine = toward_u0(&spec, 9);
+            let n = four.modes();
+            let (c4, c9) = (four.channels.unwrap(), nine.channels.unwrap());
+            for c in 1..4 {
+                for j in 0..n {
+                    assert_eq!(c4.cp_re[c * n + j], c9.cp_re[c * n + j]);
+                    assert_eq!(c4.cp_im[c * n + j], c9.cp_im[c * n + j]);
                 }
+                assert_eq!(c4.dp[c], c9.dp[c]);
             }
-            assert!((ch.dp[0] + ch.dp[3] - body.dp).abs() <= 1e-12 * body.dp.abs().max(1e-30));
-            // no leans, no channels
+            // order 2 without order 1 is refused; one per mode
+            spec.leans2.pop();
+            assert!(spec.check().is_err(), "one order-2 lean per mode");
+            spec.leans2 = vec![[0.0; 5]; 3];
             spec.leans.clear();
+            assert!(spec.check().is_err(), "order 2 beside order 1 only");
+            spec.leans2.clear();
+            // no leans, no channels
             assert!(spec.step(1.0 / 96_000.0).unwrap().channels.is_none());
             spec.leans = vec![[0.0; 3]; 2];
             assert!(spec.check().is_err(), "one lean per mode");
+        }
+    }
+
+    /// The body's step with its channels, checked: toward u0 (W + Z, + R with nine) they are
+    /// the body's own sound row.
+    fn toward_u0(spec: &BodySpec, rows: usize) -> Body {
+        spec.check().expect("valid");
+        let body = spec.step(1.0 / 96_000.0).expect("step");
+        let ch = body.channels.as_ref().expect("the channels");
+        body.check().expect("sizes");
+        let n = body.modes();
+        assert_eq!(ch.dp.len(), rows);
+        let y0 = order2(U0);
+        let weight = |c: usize| match c {
+            0 => 1.0,
+            1..=3 => U0[c - 1],
+            _ => y0[c - 4],
+        };
+        let scale = body
+            .cp_re
+            .iter()
+            .chain(&body.cp_im)
+            .fold(0.0f64, |a, x| a.max(x.abs()));
+        for j in 0..n {
+            for (re, own) in [(true, body.cp_re[j]), (false, body.cp_im[j])] {
+                let part = if re { &ch.cp_re } else { &ch.cp_im };
+                let toward: f64 = (0..rows).map(|c| weight(c) * part[c * n + j]).sum();
+                assert!((toward - own).abs() <= 1e-9 * scale, "{toward} vs {own}");
+            }
+        }
+        let dp: f64 = (0..rows).map(|c| weight(c) * ch.dp[c]).sum();
+        assert!((dp - body.dp).abs() <= 1e-12 * body.dp.abs().max(1e-30));
+        body
+    }
+
+    /// The order-2 functions: SN3D (each's mean square over the sphere 1 / 5, mutually
+    /// orthogonal), the addition theorem's sum of squares 1 at every direction.
+    #[test]
+    fn the_order2_functions_are_sn3d() {
+        let (nt, np) = (60, 120);
+        let mut gram = [[0.0f64; 5]; 5];
+        let mut wsum = 0.0;
+        for i in 0..nt {
+            let th = std::f64::consts::PI * (i as f64 + 0.5) / nt as f64;
+            for k in 0..np {
+                let ph = 2.0 * std::f64::consts::PI * k as f64 / np as f64;
+                let u = [th.sin() * ph.cos(), th.sin() * ph.sin(), th.cos()];
+                let y = order2(u);
+                let w = th.sin();
+                wsum += w;
+                for a in 0..5 {
+                    for b in 0..5 {
+                        gram[a][b] += w * y[a] * y[b];
+                    }
+                }
+                assert!((y.iter().map(|v| v * v).sum::<f64>() - 1.0).abs() < 1e-12);
+            }
+        }
+        for (a, row) in gram.iter().enumerate() {
+            for (b, g) in row.iter().enumerate() {
+                let want = if a == b { 0.2 } else { 0.0 };
+                assert!((g / wsum - want).abs() < 2e-3, "{a} {b}: {}", g / wsum);
+            }
         }
     }
 }

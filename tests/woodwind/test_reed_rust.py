@@ -67,6 +67,30 @@ def test_the_single_reeds_hole_variants_run_alike(monkeypatch, radiation, viscou
     _close(cl.simulate(geo, ctl, engine="rust"), cl.simulate(geo, ctl, engine="python"))
 
 
+def test_the_lip_on_the_reed_runs_alike():
+    """``air.Controls.lip_pa`` (docs/woodwind/CLARINET_LIP_HANDOFF.md): the lip firmer than the
+    embouchure, then looser, moving through the phrase's slur and re-attack."""
+    geo, ctl = _clarinet_phrase()
+    t = np.arange(ctl.mouth_pa.size) / air.FS_SIM
+    lip = 1800.0 * np.cos(2 * np.pi * t / 0.3)  # Pa: +1.8 kPa (firmer) to -1.8 kPa (looser)
+    ctl = air.Controls(ctl.mouth_pa, ctl.tongue, ctl.hole_area_m2, lip_pa=lip)
+    a = cl.simulate(geo, ctl, engine="rust")
+    _close(a, cl.simulate(geo, ctl, engine="python"))
+    b = cl.simulate(geo, air.Controls(ctl.mouth_pa, ctl.tongue, ctl.hole_area_m2), engine="rust")
+    assert not np.allclose(a["mouthpiece"], b["mouthpiece"])  # the lip is heard
+
+
+def test_no_lip_is_the_embouchure_alone():
+    """A lip of nought everywhere plays the take without a lip, sample for sample."""
+    geo, ctl = _clarinet_phrase()
+    zero = air.Controls(
+        ctl.mouth_pa, ctl.tongue, ctl.hole_area_m2, lip_pa=np.zeros(ctl.mouth_pa.size)
+    )
+    a, b = cl.simulate(geo, zero, engine="rust"), cl.simulate(geo, ctl, engine="rust")
+    for k in b:
+        assert np.array_equal(a[k], b[k]), k
+
+
 def test_the_clarinet_with_a_vocal_tract_runs_alike():
     from tutti.woodwind import tract
 

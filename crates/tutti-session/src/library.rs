@@ -1,7 +1,12 @@
 //! What a session reads from the repository's `config/`: each instrument's manifest, frozen
 //! player and frozen engine spec, the styles that fill a score, and the planners' styles. All
 //! of it is data frozen from the Python references (`python -m tutti.strings.spec --freeze`,
-//! `python -m tutti.strings.player_spec --freeze`); nothing here calls Python.
+//! `python -m tutti.strings.player_spec --freeze`; a wind's `python -m tutti.woodwind.spec
+//! --freeze`, `python -m tutti.woodwind.player_spec --freeze`); nothing here calls Python.
+//!
+//! An instrument is a bowed string or a wind ([`Kind`], by its manifest's family: `strings` or
+//! `woodwind`; docs/woodwind/WR4_HANDOFF.md): each has its own player, engine, lowering and
+//! take, and the strings' path is as it was.
 
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -12,37 +17,111 @@ use tutti_score::fill::Style;
 use tutti_score::manifest::Manifest;
 use tutti_strings::player::profile::PlayerProfile;
 use tutti_strings::spec::InstrumentSpec;
+use tutti_woodwind::player::PlayerSpec;
+use tutti_woodwind::spec::WindSpec;
+
+/// The player and engine an instrument is played by.
+pub enum Kind {
+    /// a bowed string: `tutti_strings`' player ([`Instrument::profile`]) and engine
+    Strings {
+        spec: Mutex<Option<Arc<InstrumentSpec>>>,
+    },
+    /// a wind: `tutti_woodwind`'s player (`player.json`) and engine (`instrument.json`)
+    Wind {
+        player: Arc<PlayerSpec>,
+        spec: Mutex<Option<Arc<WindSpec>>>,
+    },
+}
+
+/// A bowed string's frozen player, as the strings' code reads it (`inst.profile.fs`); a wind
+/// has none (reading it is a fault: the session asks [`Instrument::profile`] first).
+pub struct Profile(Option<PlayerProfile>);
+
+impl std::ops::Deref for Profile {
+    type Target = PlayerProfile;
+    fn deref(&self) -> &PlayerProfile {
+        self.0
+            .as_ref()
+            .expect("a wind has no strings player (Instrument::profile says so)")
+    }
+}
 
 /// One instrument's frozen data.
 pub struct Instrument {
     pub name: String,
     pub family: String,
     pub manifest: Manifest,
-    pub profile: PlayerProfile,
-    /// the player's numeric constants (`player.json`'s "constants"), for fill's rules
+    /// a bowed string's player (none for a wind)
+    pub profile: Profile,
+    pub kind: Kind,
+    /// the player's numeric constants (`player.json`'s "constants"), for fill's rules (none for
+    /// a wind)
     pub constants: BTreeMap<String, f64>,
-    /// sounding range (lowest open string, the highest stop the frozen table holds)
+    /// sounding range (a string's: the lowest open string to the highest stop the frozen table
+    /// holds; a wind's: its fingering chart's lowest and highest notes)
     pub range: (i32, i32),
     /// a hash of the frozen player and engine spec (a cached take holds while it does)
     pub frozen_hash: String,
     dir: PathBuf,
-    spec: Mutex<Option<Arc<InstrumentSpec>>>,
+}
+
+/// A frozen spec read on first use (it is large).
+fn lazy<T>(
+    slot: &Mutex<Option<Arc<T>>>,
+    path: &Path,
+    parse: impl Fn(&str) -> Result<T, String>,
+) -> Result<Arc<T>, String> {
+    let mut slot = slot.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(s) = slot.as_ref() {
+        return Ok(s.clone());
+    }
+    let s = Arc::new(parse(&read(path)?).map_err(|e| format!("{}: {e}", path.display()))?);
+    *slot = Some(s.clone());
+    Ok(s)
 }
 
 impl Instrument {
-    /// The frozen engine spec (`instrument.json`), read on first use (it is large).
+    /// A wind (the woodwinds' player and engine), not a bowed string.
+    pub fn is_wind(&self) -> bool {
+        matches!(self.kind, Kind::Wind { .. })
+    }
+
+    /// The bowed string's frozen player.
+    pub fn profile(&self) -> Result<&PlayerProfile, String> {
+        self.profile
+            .0
+            .as_ref()
+            .ok_or_else(|| format!("the {} is a wind: no strings player", self.name))
+    }
+
+    /// The bowed string's frozen engine spec (`instrument.json`), read on first use.
     pub fn spec(&self) -> Result<Arc<InstrumentSpec>, String> {
-        let mut slot = self.spec.lock().unwrap_or_else(|e| e.into_inner());
-        if let Some(s) = slot.as_ref() {
-            return Ok(s.clone());
+        match &self.kind {
+            Kind::Strings { spec, .. } => lazy(spec, &self.dir.join("instrument.json"), |t| {
+                let s: InstrumentSpec = serde_json::from_str(t).map_err(|e| e.to_string())?;
+                s.check()?;
+                Ok(s)
+            }),
+            Kind::Wind { .. } => Err(format!("the {} is a wind: no strings engine", self.name)),
         }
-        let path = self.dir.join("instrument.json");
-        let s: InstrumentSpec =
-            serde_json::from_str(&read(&path)?).map_err(|e| format!("{}: {e}", path.display()))?;
-        s.check()?;
-        let s = Arc::new(s);
-        *slot = Some(s.clone());
-        Ok(s)
+    }
+
+    /// The wind's frozen player (`player.json`).
+    pub fn wind_player(&self) -> Result<Arc<PlayerSpec>, String> {
+        match &self.kind {
+            Kind::Wind { player, .. } => Ok(player.clone()),
+            Kind::Strings { .. } => Err(format!("the {} is not a wind", self.name)),
+        }
+    }
+
+    /// The wind's frozen instrument (`instrument.json`), read on first use.
+    pub fn wind_spec(&self) -> Result<Arc<WindSpec>, String> {
+        match &self.kind {
+            Kind::Wind { spec, .. } => {
+                lazy(spec, &self.dir.join("instrument.json"), WindSpec::from_json)
+            }
+            Kind::Strings { .. } => Err(format!("the {} is not a wind", self.name)),
+        }
     }
 }
 
@@ -149,6 +228,44 @@ impl Library {
             .map_err(|e| format!("{}: {e}", mpath.display()))?;
         let ppath = dir.join("player.json");
         let ptext = read(&ppath)?;
+        let frozen_hash = |ptext: &str| -> Result<String, String> {
+            let mut h: u64 = 0xcbf29ce484222325;
+            let spec_bytes = std::fs::read(dir.join("instrument.json"))
+                .map_err(|e| format!("{}: {e}", dir.join("instrument.json").display()))?;
+            for b in ptext.bytes().chain(spec_bytes).filter(|b| *b != b'\r') {
+                h ^= b as u64;
+                h = h.wrapping_mul(0x100000001b3);
+            }
+            Ok(format!("{h:016x}"))
+        };
+        if manifest.family == "woodwind" {
+            let player =
+                PlayerSpec::from_json(&ptext).map_err(|e| format!("{}: {e}", ppath.display()))?;
+            let midis: Vec<i32> = player.chart.keys().filter_map(|k| k.parse().ok()).collect();
+            let range = (
+                midis.iter().copied().min().unwrap_or(0),
+                midis.iter().copied().max().unwrap_or(0),
+            );
+            let inst = Arc::new(Instrument {
+                name: name.to_string(),
+                family,
+                manifest,
+                profile: Profile(None),
+                kind: Kind::Wind {
+                    player: Arc::new(player),
+                    spec: Mutex::new(None),
+                },
+                constants: BTreeMap::new(),
+                range,
+                frozen_hash: frozen_hash(&ptext)?,
+                dir,
+            });
+            self.instruments
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .insert(name.to_string(), inst.clone());
+            return Ok(inst);
+        }
         let profile: PlayerProfile =
             serde_json::from_str(&ptext).map_err(|e| format!("{}: {e}", ppath.display()))?;
         let pv: Value = serde_json::from_str(&ptext).map_err(|e| e.to_string())?;
@@ -184,29 +301,42 @@ impl Library {
             !fingering::candidates(&profile, &n).is_empty()
         };
         let top = (low..low + 96).rev().find(|&m| has_place(m)).unwrap_or(low);
-        let mut h: u64 = 0xcbf29ce484222325;
-        let spec_bytes = std::fs::read(dir.join("instrument.json"))
-            .map_err(|e| format!("{}: {e}", dir.join("instrument.json").display()))?;
-        for b in ptext.bytes().chain(spec_bytes).filter(|b| *b != b'\r') {
-            h ^= b as u64;
-            h = h.wrapping_mul(0x100000001b3);
-        }
+        let frozen_hash = frozen_hash(&ptext)?;
         let inst = Arc::new(Instrument {
             name: name.to_string(),
             family,
             manifest,
-            profile,
+            profile: Profile(Some(profile)),
+            kind: Kind::Strings {
+                spec: Mutex::new(None),
+            },
             constants,
             range: (low, top),
-            frozen_hash: format!("{h:016x}"),
+            frozen_hash,
             dir,
-            spec: Mutex::new(None),
         });
         self.instruments
             .lock()
             .unwrap_or_else(|e| e.into_inner())
             .insert(name.to_string(), inst.clone());
         Ok(inst)
+    }
+
+    /// The style a part plays with when it names none: the instrument's own where there is one
+    /// (`woodwind.clarinet`: the winds' dynamics are each player's own scale), else the
+    /// family's `default`.
+    pub fn default_style(&self, family: &str, instrument: &str) -> String {
+        let own = self
+            .root
+            .join("config")
+            .join("styles")
+            .join(family)
+            .join(format!("{instrument}.json"));
+        if own.is_file() {
+            format!("{family}.{instrument}")
+        } else {
+            format!("{family}.default")
+        }
     }
 
     /// A style by its dotted name (`strings.default` is `config/styles/strings/default.json`).
@@ -256,7 +386,9 @@ impl Library {
         {
             return Ok(p.clone());
         }
-        if family != "strings" {
+        // a wind's only planner is the timing, whose rules are the players' (the violin's
+        // file holds them): it reads the same files, and its other styles go unused
+        if family != "strings" && family != "woodwind" {
             return Err(format!("no planners for the {family} yet"));
         }
         let vn = self.root.join("config").join("strings").join("violin");

@@ -1,0 +1,93 @@
+{
+  "scene": "serenade_detailed",
+  "fs": 48000,
+  "seconds": 58.9,
+  "mixes": {
+    "serenade_mid_detailed_o2": {
+      "mics": [
+        "mid_L",
+        "mid_R"
+      ],
+      "gain": 0.3249716813032285,
+      "gain_db": -9.76,
+      "lowered_to_fit": false,
+      "files": [
+        "serenade_mid_detailed_o2.wav"
+      ]
+    }
+  },
+  "mics": {
+    "ortf_L": {
+      "pan": -1.0,
+      "pattern": "cardioid",
+      "level_db_spl": 78.71,
+      "sources_db_spl": {
+        "vn1": 72.9,
+        "vn2": 71.55,
+        "va": 70.68,
+        "vc": 68.99,
+        "cb": 73.15
+      }
+    },
+    "ortf_R": {
+      "pan": 1.0,
+      "pattern": "cardioid",
+      "level_db_spl": 78.67,
+      "sources_db_spl": {
+        "vn1": 71.8,
+        "vn2": 69.87,
+        "va": 71.54,
+        "vc": 69.14,
+        "cb": 74.17
+      }
+    },
+    "mid_L": {
+      "pan": -1.0,
+      "pattern": "omni",
+      "level_db_spl": 79.73,
+      "sources_db_spl": {
+        "vn1": 72.62,
+        "vn2": 72.32,
+        "va": 71.67,
+        "vc": 69.92,
+        "cb": 75.31
+      }
+    },
+    "mid_R": {
+      "pan": 1.0,
+      "pattern": "omni",
+      "level_db_spl": 80.37,
+      "sources_db_spl": {
+        "vn1": 72.17,
+        "vn2": 71.68,
+        "va": 72.21,
+        "vc": 70.97,
+        "cb": 76.83
+      }
+    },
+    "far_L": {
+      "pan": -1.0,
+      "pattern": "omni",
+      "level_db_spl": 78.96,
+      "sources_db_spl": {
+        "vn1": 69.79,
+        "vn2": 71.76,
+        "va": 70.0,
+        "vc": 68.35,
+        "cb": 75.7
+      }
+    },
+    "far_R": {
+      "pan": 1.0,
+      "pattern": "omni",
+      "level_db_spl": 79.04,
+      "sources_db_spl": {
+        "vn1": 71.81,
+        "vn2": 69.75,
+        "va": 70.21,
+        "vc": 70.01,
+        "cb": 75.48
+      }
+    }
+  }
+}

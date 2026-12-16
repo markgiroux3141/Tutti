@@ -75,6 +75,12 @@ pub struct PlannedPart {
 
 /// The notes timed at the printed tempo (each note at the tempo in force at its written
 /// position), from the first onset; an error when the part has no tempo.
+///
+/// The time from one note to the next (and from the start to the first) follows every tempo
+/// mark between them, a mark on a rest included, where the written positions run on as the
+/// played ones do; across a repeat's jump it is the earlier note's tempo, as before 2026-12-16
+/// (when a mark on a rest was lost: K. 622's clarinet, resting through a tutti, came back 1.7 s
+/// late).
 pub fn nominal_times(it: &Interpreted) -> Result<Vec<(f64, f64)>, String> {
     if it.tempo.is_empty() {
         return Err(
@@ -90,19 +96,44 @@ pub fn nominal_times(it: &Interpreted) -> Result<Vec<(f64, f64)>, String> {
             .unwrap_or(&it.tempo[0])
             .value
     };
+    // seconds over the written positions [a, b), each stretch at the tempo in force there
+    let span = |a: f64, b: f64| -> f64 {
+        let mut cuts: Vec<f64> = it
+            .tempo
+            .iter()
+            .map(|p| p.at)
+            .filter(|&x| x > a + 1e-9 && x < b - 1e-9)
+            .collect();
+        cuts.sort_by(f64::total_cmp);
+        let mut s = 0.0;
+        let mut x = a;
+        for c in cuts.into_iter().chain(std::iter::once(b)) {
+            s += (c - x) * 60.0 / bpm(x);
+            x = c;
+        }
+        s
+    };
     let mut out = vec![];
     let mut t = 0.0;
-    let mut last: Option<(f64, f64)> = None; // (onset, its bpm)
+    let mut last: Option<(f64, f64, f64)> = None; // (onset, written position, its bpm)
     for n in &it.notes {
-        let on = n.onset.to_f64();
-        let b = bpm(n.wpos.to_f64());
-        if let Some((o, ob)) = last {
-            t += (on - o) * 60.0 / ob;
+        let (on, w) = (n.onset.to_f64(), n.wpos.to_f64());
+        let b = bpm(w);
+        if let Some((o, ow, ob)) = last {
+            t += if ((on - o) - (w - ow)).abs() < 1e-9 {
+                span(ow, w)
+            } else {
+                (on - o) * 60.0 / ob
+            };
         } else {
-            t = on * 60.0 / b;
+            t = if (on - w).abs() < 1e-9 {
+                span(0.0, w)
+            } else {
+                on * 60.0 / b
+            };
         }
         out.push((t, t + n.beats.to_f64() * 60.0 / b));
-        last = Some((on, b));
+        last = Some((on, w, b));
     }
     Ok(out)
 }
@@ -195,48 +226,7 @@ pub fn plan_part(
         findings: &mut findings,
         part: it.part.clone(),
     };
-    let pinned: Vec<Option<(f64, f64)>> = it
-        .notes
-        .iter()
-        .map(|n| match (pin(n, "on_s"), pin(n, "end_s")) {
-            (Some(a), Some(b)) => Some((a.as_f64()?, b.as_f64()?)),
-            _ => None,
-        })
-        .collect();
-    let all_pinned = !pinned.is_empty() && pinned.iter().all(Option::is_some);
-    let (times, timing) = match times {
-        Some(t) => (t, "given".to_string()),
-        None if all_pinned => (
-            pinned.into_iter().flatten().collect(),
-            "the score's: every note's on_s / end_s (a recording's timing, kept)".into(),
-        ),
-        None => match &opts.timing {
-            Some(_) if pinned.iter().any(Option::is_some) => {
-                w.part_finding(
-                    "warning",
-                    "some notes pin on_s / end_s, not all: not timed (pins are never written \
-                     over; pin every note or none), the printed tempo used"
-                        .into(),
-                );
-                (
-                    nominal_times(it)?,
-                    "nominal: some notes pin their seconds, not all".into(),
-                )
-            }
-            Some(tc) => plan_timing(it, tc, &mut out.notes, &mut w)?,
-            None => (
-                nominal_times(it)?,
-                "nominal: the printed tempo, no rubato (the player times it at render)".into(),
-            ),
-        },
-    };
-    if times.len() != it.notes.len() {
-        return Err(format!(
-            "{} times for {} notes",
-            times.len(),
-            it.notes.len()
-        ));
-    }
+    let (times, timing) = timed(it, opts, times, &mut out.notes, &mut w)?;
     // the strokes: slurs, then any division
     let mut stroke: Vec<i64> = vec![];
     for (i, n) in it.notes.iter().enumerate() {
@@ -286,6 +276,89 @@ pub fn plan_part(
         times_s: times,
         timing,
     })
+}
+
+/// A part whose only planner is the timing (a wind's: docs/woodwind/WR4_HANDOFF.md): the notes'
+/// seconds as [`plan_part`] times them, nothing else planned. The bowed strings' planners are
+/// refused here (they need a strings player).
+pub fn plan_timed(
+    it: &Interpreted,
+    opts: &Options,
+    times: Option<Vec<(f64, f64)>>,
+) -> Result<PlannedPart, String> {
+    if opts.bowing || opts.gestures.is_some() || opts.vibrato.is_some() || opts.fingering.is_some()
+    {
+        return Err(
+            "only the timing planner plans this part (the others are the bowed strings')".into(),
+        );
+    }
+    let mut out = it.clone();
+    let mut findings = vec![];
+    let mut w = Writer {
+        tell: opts.tell,
+        findings: &mut findings,
+        part: it.part.clone(),
+    };
+    let (times, timing) = timed(it, opts, times, &mut out.notes, &mut w)?;
+    out.findings.extend(findings);
+    Ok(PlannedPart {
+        part: out,
+        times_s: times,
+        timing,
+    })
+}
+
+/// The notes' seconds: given, pinned by every note, the timing planner's, or nominal.
+fn timed(
+    it: &Interpreted,
+    opts: &Options,
+    times: Option<Vec<(f64, f64)>>,
+    notes: &mut [INote],
+    w: &mut Writer,
+) -> Result<(Vec<(f64, f64)>, String), String> {
+    let pinned: Vec<Option<(f64, f64)>> = it
+        .notes
+        .iter()
+        .map(|n| match (pin(n, "on_s"), pin(n, "end_s")) {
+            (Some(a), Some(b)) => Some((a.as_f64()?, b.as_f64()?)),
+            _ => None,
+        })
+        .collect();
+    let all_pinned = !pinned.is_empty() && pinned.iter().all(Option::is_some);
+    let (times, timing) = match times {
+        Some(t) => (t, "given".to_string()),
+        None if all_pinned => (
+            pinned.into_iter().flatten().collect(),
+            "the score's: every note's on_s / end_s (a recording's timing, kept)".into(),
+        ),
+        None => match &opts.timing {
+            Some(_) if pinned.iter().any(Option::is_some) => {
+                w.part_finding(
+                    "warning",
+                    "some notes pin on_s / end_s, not all: not timed (pins are never written \
+                     over; pin every note or none), the printed tempo used"
+                        .into(),
+                );
+                (
+                    nominal_times(it)?,
+                    "nominal: some notes pin their seconds, not all".into(),
+                )
+            }
+            Some(tc) => plan_timing(it, tc, notes, w)?,
+            None => (
+                nominal_times(it)?,
+                "nominal: the printed tempo, no rubato (the player times it at render)".into(),
+            ),
+        },
+    };
+    if times.len() != it.notes.len() {
+        return Err(format!(
+            "{} times for {} notes",
+            times.len(),
+            it.notes.len()
+        ));
+    }
+    Ok((times, timing))
 }
 
 /// A note's printed bar, the number the score's bar marks use (`phrase=`, `rall=`, `tonic=`);

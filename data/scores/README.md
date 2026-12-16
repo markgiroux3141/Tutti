@@ -149,3 +149,23 @@ introduction's first 15 bars (Andante non troppo), the five string parts.
 Every file was opened and counted after download (parts, bars, notes, slurs, articulations,
 dynamics). These are crowd transcriptions: much cleaner than OCR, but spot-check a passage
 against a PDF of the edition before treating it as ground truth.
+
+## Mozart: Clarinet Concerto in A, K. 622 (the clarinet with the strings in a room)
+
+`mozart/k622/mutopia/` (the orchestral parts as LilyPond source: `Mvt{1,2,3}/<part>-<n>.ily`,
+`Global.ily` the tempi and keys as macros, `Fonctions.ily` the edition's macros, `Score-<n>.ly`
+the full scores' entries)
+
+- Source: the Mutopia Project, piece 1635, "Clarinet concerto, KV 622", Mutopia-2009/06/03-1635,
+  typeset by M. Leménager, "Orchestral parts only" (flutes, bassoons, horns, strings: no solo
+  part), from Breitkopf & Härtel's Mozart edition (Leipzig 1877-1910, plate B.517), web:
+  https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/MozartWA/KV622/MozartK622/MozartK622-lys
+  (fetched 2026-12-16; the files byte for byte the repository's, `Midi-*.ly` not copied).
+- Licence: CC0 1.0 (`Mutopia-Header.ly`: placed in the public domain by the typesetter).
+- Relative pitches with Dutch note names, a part a movement, no bar numbers: not read directly.
+  `scripts/scores/mozart_k622_adagio.py` reads it with `ly_relative.py`'s reader (the names made
+  English first) and writes `mozart/k622/adagio_1-24.ly` (the Adagio's bars 1-24, the strings and
+  the solo clarinet, the clarinet typed from the solo part, see that script) with its playing
+  `adagio_1-24.edits.ly`. Generated, never hand-edited. Not checked against Mutopia's MIDI (not
+  fetched): checked by every bar complete in every part and the parts' harmony against each other
+  bar by bar (the solo's cadences on A and D, its notes in the strings' chords).

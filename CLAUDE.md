@@ -18,8 +18,61 @@ imported; the instruments are maintained only here. The room engine came over on
 - **Clarinet** (`tutti/woodwind/clarinet.py`): the designed Y250 (four switched register vents)
   with Dalmont's embouchure, the lay's roll and players' pressures, the holes sealing softly
   (`fingers.py`: no finger clicks); K. 622 508 of 508 in tune. Open: the squeak's player fix,
-  written B4's vent, the breath taper by ear (docs/woodwind/CLARINET_DEPTH_PLAN.md); the tongued
-  attacks' click (WOODWIND_PLAN.md "The fingers' clicks").
+  the breath taper by ear (docs/woodwind/CLARINET_DEPTH_PLAN.md); the tongued attacks' click
+  (WOODWIND_PLAN.md "The fingers' clicks").
+  **Written B4's vent, settled 2026-12-16 (the user's ear on the room's set: "a lot of the notes
+  seem really inconsistent volume wise"):** the lower vent (hole 24) is b 1.05 x chimney 4.0 mm
+  (2.5 mm left A4 / A#4 8-13 dB under their neighbours; 6.0 mm lost the Rondo's repeated F5 an
+  octave down), its tuning and `clarinet_loudness.json` fitted on it, both specs re-frozen; K. 622
+  805 of 805 in tune on its 15 takes (reports/woodwind/clarinet/vent/README.md). **The player's
+  evening** (the user's idea: a player hears a note louder or softer than its neighbours and plays
+  it the other way; `clarinet_player.evened`, `Habits.even` / `even_min_s`, the table
+  `config/woodwind/clarinet_evening.json` from `scripts/woodwind/clarinet_evening.py`, frozen in
+  `player.json`, Python and Rust to the bit): held notes from p to f within 1 dB of their
+  neighbours' line (as played up to 3.8); short tongued notes kept as written (more breath slows
+  A4's start). **On since 2026-12-16 (the user on reports/woodwind/clarinet/evening/listen/: "B sounds
+  better"); `UNEVEN` is the player before it, which the marks' and the crossing's studies play.**
+  **K. 622's Adagio, bars 1-24, with the strings in the room** (2026-12-16,
+  reports/rooms/k622_adagio/, awaits the ear; Mutopia's orchestral parts in data/scores/mozart/k622/,
+  `scripts/scores/mozart_k622_adagio.py`, `scripts/rooms/k622_adagio.py`): the clarion at p is out of
+  tune (Bb5 33 c flat; its pitch follows the breath, no player lips it) and the clarinet ~8 dB too
+  loud against the strings (its soft end); a `	empo` on a rest was lost in the session (fixed,
+  `tutti-plan` `nominal_times`).
+  **Next (the user, 2026-12-16): the range and the clarion's pitch, cheapest first**
+  (docs/woodwind/CLARINET_RANGE_HANDOFF.md, with a paste-ready prompt): ours pp-ff 13 dB against
+  Weinzierl's players' 33, the gap at the soft end; a pp start backed off 2-4 % settles 5-10 dB
+  softer in tune (`scripts/woodwind/clarinet_soft_probe.py`). Step 1 start-then-settle (player only),
+  step 2 the lip as a live control (engine, Python and Rust; tunes the clarion), the shell reed only
+  with the user.
+  **Step 1, the soft end, is the rule since 2026-12-16 (the user: "this sounds good and should be the
+  new pp-ff range"; CLARINET_DEPTH_PLAN.md "The range", reports/woodwind/clarinet/soft_end/):**
+  `Habits.soft_db` 8 in `PLAIN` (0 in `UNEVEN`, `UNPRACTISED`): a note under the law's pp starts at pp's breath and settles to its share
+  (`config/woodwind/clarinet_settle.json` from `clarinet_soft_probe.py sweep` / `settle-table`: each
+  note 3.5-11 dB under pp once started, its floor); a slur across the break rises to pp's breath
+  first; Python and Rust to the bit, the table frozen in `player.json`. pp to ff 14.5 -> 20.6 dB
+  (Weinzierl 33), every slur lands, K. 622's Adagio in the room 2.4 dB softer at p
+  (reports/rooms/k622_adagio/soft/). A velocity under 0 means under pp. Step 2's sources:
+  docs/woodwind/CLARINET_LIP_SOURCES.md; its handoff (the clarion's tuning, a paste-ready prompt):
+  docs/woodwind/CLARINET_LIP_HANDOFF.md.
+  **Step 2, the lip as a live control, the rule since 2026-12-16 (the user on the set and the
+  Adagio: "everything sounds really good", "the lip should definitely be switched on as default";
+  CLARINET_DEPTH_PLAN.md "The lip", reports/woodwind/clarinet/lip/README.md):** a lip track per sample
+  in both loops (`air.Controls.lip_pa`, `reeds.rs` `run_single`; Gazengel 2025's lip as a static
+  pressure on the reed; None is today's to the bit), a practised lip per note and dynamic
+  (`config/woodwind/clarinet_lip.json` from `scripts/woodwind/clarinet_lip_map.py`, with its own
+  settle and evening), the player `Habits.lip` (1 in `PLAIN`, 0 in `UNEVEN`, `UNPRACTISED`), Python
+  and Rust to the bit, frozen in `player.json`. The clarion in tune at every
+  dynamic (Bb5 at p -34 -> 0 c); K. 622's Adagio 21 notes over 15 c -> 0
+  (reports/rooms/k622_adagio/lip/); the lipped evening in two passes (off the line at p 0.44 dB rms,
+  pp 1.07; without the lip 0.36 / 1.23); the loud end is not the lip's. K. 622's 45 takes are not
+  yet re-rendered with it. **The clarinet is put down for now (2026-12-16): what is left is
+  docs/woodwind/CLARINET_BACKLOG.md.** Listening: reports/woodwind/clarinet/lip/listen/ (`_today` / `_lip`).
+  **The strings tuned by the bow there (2026-12-16, the user heard them out of tune):** the violin
+  never was (bowed open strings 8-12 c flat; `violin.TUNE_BY_BOW`, `config/strings/violin/tuning.json`,
+  `scripts/strings/violin_tuning.py`), the bass's E re-tuned; the other instruments' scalings read
+  `violin.nominal_tensions_n`, so their specs are unchanged. The Adagio's violins -9 / -12 c -> -1 / -3 c;
+  the heard recording in reports/rooms/k622_adagio/before_tuning/. Only the offset: each note's own
+  placement error stays (the user: realistic, not over-tuned). The user on it: "that sounds good".
   **The player: the practised crossing and the fitted marks are the rule since 2026-12-14
   (CLARINET_DEEP_REED_PLAN.md C-013 to C-018; the instrument untouched; the user on the listening sets:
   "the listen files sound good", then on K. 622 with them: "ya, this sounds good, let's make these the
@@ -47,11 +100,34 @@ imported; the instruments are maintained only here. The room engine came over on
   clarinettists' shallow quarter); **slurs down across the break landed 442 of 900 without it (80 of 300
   at mf: the low note stays on the upper one's twelfth) and 898 with it**; a trill between the clarion's
   vents keeps its fitted share (the keys' times make up for the hand's order); K. 622 in tune both ways, its holes 24
-  to 7 without the tongue and 12 to 5 as printed. Not the player's: G4 to written B4 (the vent, `lvre`),
+  to 7 without the tongue and 12 to 5 as printed. Not the player's: G4 to written B4 (the vent: 4.0 mm since 2026-12-16),
   and the clarion's slow tongued start (a stronger attack falsified, C-016). Listening:
   reports/woodwind/clarinet/break/listen/ (`_today` / `_rule`), .../articulations/listen/ and
   reports/woodwind/mozart_k622/marks/listen/ (`_before` / `_marks`). The finger tracks at a crossing are `air.perform`'s rebuilt draw for draw in the player
   (`pressed_tracks`): `air.py` is not edited, and must stay level with it.
+  **The player in Rust (WR3, 2026-12-15, branch `winds-rust`; docs/woodwind/WINDS_RUST_PLAN.md):**
+  `crates/tutti-woodwind/src/player/` gives `clarinet_player.controls`' controls to the bit from the
+  frozen `config/woodwind/clarinet/player.json` (`python -m tutti.woodwind.player_spec --freeze
+  clarinet`; tests/woodwind/test_clarinet_player_rust.py, the take end to end included). **An edit to
+  `clarinet_player.py`, `clarinet.perform`, `air.perform`, the players' law or `fingers.py` needs
+  the Rust player brought level and `player.json` re-frozen.** numpy's generator and arithmetic are the
+  shared crate `crates/tutti-numpy` (the strings re-export them; in both hashes).
+  **The clarinet in the composer's session and app (WR4, 2026-12-15, `winds-rust`):** `tutti
+  render` / the app play a clarinet part Rust end to end (`crates/tutti-session/src/lower_wind.rs`
+  the lowering to the player's marks, `wind.rs` the take, its own cache key `TUTTI_WIND_HASH`; the
+  style `config/styles/woodwind/clarinet.json`; `--channels` 18). The user's calls: an unmarked
+  note is `nonleg` (the style's `unmarked`), grace notes on the beat slurred in, the woodwinds'
+  own score terms `tongue` / `release`. The session's line is `clarinet_player.controls` +
+  `clarinet.simulate` to the bit (`scripts/woodwind/clarinet_session_check.py`,
+  `tests/woodwind/test_clarinet_session.py`); the strings' takes and keys untouched.
+  **The clarinet in the room (WR5, 2026-12-15, `winds-rust`; WINDS_RUST_PLAN.md "Status"):** its
+  gain + 5.39 dB (5.59 on the 2.5 mm vent) to Weinzierl's ff (`scripts/rooms/wind_levels.py`; the holes' and the bell's
+  interference `levels.sources_power_db`, 0.01 dB on the scale), seated in the quartet's arc behind
+  violin II / viola; the first listening set (alone, and a quintet on the quartet sketch, the mid
+  pair, the detailed room) in reports/rooms/clarinet/ **awaits the ear**. Found: our clarinet's mp
+  in the clarion sits near the players' ff (range 13 dB against their 33), 14-20 dB over each
+  string at mp in the quintet (not corrected: the user's call); a pp breath start on written B4
+  stays breath 2.5 s. Next WR6, the oboe's player into the package (docs/woodwind/WR6_HANDOFF.md).
   **The deep reed's pathway, closed by ear (2026-12-14, branch `clarinet-deep-reed`,
   docs/woodwind/CLARINET_DEEP_REED_PLAN.md, ledger C-001 on; today's clarinet stays until the user says a
   new one sounds better):** step 0 done, no reed built. The bench (`scripts/woodwind/clarinet_tonguing.py`,
@@ -635,7 +711,9 @@ imported; the instruments are maintained only here. The room engine came over on
 - **The bowed strings' directivity** (2026-12-14, merged to main, the worktree removed;
   docs/strings/VIOLIN_DIRECTIVITY_PLAN.md, docs/strings/DIRECTIVITY_HANDOFF.md):
   - What it is: a lean per body mode, so the sound differs from the front, the sides and behind.
-    Four channels W X Y Z; toward the top it is today's sound exactly.
+    Four channels W X Y Z, or nine at second order (SO3, `body.leans2`; **nine in every room
+    render since SO4**, `tutti render --order 1` the four); toward the top it is today's sound
+    exactly.
   - Fits: the violin's to Weinreich / Bissinger; the viola's, cello's and bass's to TU Berlin's
     played D (`tutti/strings/directivity_kinds.py`).
   - Takes keep their bridge force (`scripts/strings/violin_directivity_take.py`); four violins
@@ -715,7 +793,8 @@ imported; the instruments are maintained only here. The room engine came over on
     viola + 19.2, cello + 1.5, bass + 5.2). Run the script again after anything that changes
     an instrument's output. **Our pp to ff is 15-17 dB where the players' is 23-35** (anchored
     at ff, our pp is 6-20 dB too loud): each instrument's own question, not corrected. The
-    winds have no gain yet (their rows are there).
+    clarinet's since WR5 (`scripts/rooms/wind_levels.py`, + 5.4 dB on the 4.0 mm vent, its range 13 against 33);
+    the other winds have no gain yet (their rows are there).
   - The first test: a quartet (`scripts/rooms/quartet.py`, data/scores/sketches/
     quartet_room.ly) -> reports/rooms/quartet/ (README: the files, the numbers). **Awaits the
     ear.**
@@ -763,6 +842,14 @@ imported; the instruments are maintained only here. The room engine came over on
     should be the default"): two omnis 1 m apart, 3.5 m from the players' middle, 3 m up,
     where the direct sound against the room measures halfway between a close pair at 2.2 m
     ("a little too close to the strings") and omnis at 9 m ("a little too far away").
+  - **Nine channels a player in a room (SO4, 2026-12-15, adopted by ear: "nine sounds better,
+    let's adopt it"):** `ensemble.takes(order=2)` the default (a kept file of the other order is
+    played again), `serenade.py` too; the A / B in reports/rooms/serenade/second_order/ (its
+    README: nine take ~3 dB off the pair's 250 Hz, mostly the viola; the violins' top more
+    through the room; the room x 1.9). The Serenade's recordings made again at nine; the
+    first-order ones in reports/rooms/serenade/first_order/ with their takes. **The viola's and
+    the cello's Serenade takes moved with f9b7cc0** (the bowing work): only first_order/takes/
+    holds the viola and cello heard before.
   - Players in a room share `tutti/rooms/ensemble.py` (a score's parts as takes with
     directions, seats, pairs; `scripts/rooms/takes_screen.py` lists a written note that does
     not sound). **Tchaikovsky's Serenade for Strings, Op. 48, I, bars 1-15, one player a
@@ -1101,6 +1188,8 @@ uv run python scripts/woodwind/clarinet_mozart_k622.py --help   # scripts: scrip
   removes the digitizers).
 - Never run `ruff --fix` / `ruff format` on a `$VAR` file list set after a step that can fail.
   Empty means the whole repo.
+- **The woodwinds' instrument freeze is the other way round:** `python -m tutti.woodwind.spec --freeze`
+  and `tests/woodwind/test_winds_rust.py` unpinned (frozen unpinned, it reads stale under the pin).
 - **The strings' agreement tests and both freezes need `OPENBLAS_NUM_THREADS=1`**
   (`tests/strings/test_strings_rust_spec.py`, `test_strings_rust_player.py`; `spec --freeze`,
   `player_spec --freeze`): the cello's and the bass's tensions and the struck bow's modes come out

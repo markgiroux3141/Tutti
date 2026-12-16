@@ -176,8 +176,10 @@ refuses those; toward u0 they are the take's sound. What doesn't use it yet:
 
 ## Gaps
 
-- First order only. The swings are about half a real instrument's; second order only if the ear
-  asks for it.
+- The swings are about half a real instrument's at first order. Second order is built (2026-12-15,
+  docs/rooms/SECOND_ORDER_PLAN.md "SO3's outcome"; fits in `<inst>/directivity/fit2.json`, the
+  check in so3.json): the partials' swings 1-2 dB nearer TU Berlin's, D down up to 9 %, the band
+  shapes no nearer; the room's A / B is SO4.
 - The lengths are provisional (model knowledge) except the bass's. The cello's turn toward Mic 29
   and the bass's hold are provisional.
 - D falls short where beta is at its bound: the viola at 2-4 kHz, the cello at 2 kHz, the bass at

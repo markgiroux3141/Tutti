@@ -169,10 +169,13 @@ def test_a_saved_take_replays_its_layers(stoppani, tmp_path) -> None:
     err = np.max(np.abs(dv.toward(ch, dv.U0) - radiated)) / np.max(np.abs(radiated))
     assert err < 1e-5
     # another direction differs, and the splice holds there too (each layer's own channels)
-    b, _ = dv.leans(modes, unit, dv.law())
+    lw = dv.law()
+    b, a = dv.leans(modes, unit, lw)
+    c = dv.leans2(modes, unit, lw, a) if lw.second_order else None
+    assert ch.shape[0] == (9 if lw.second_order else 4)
     u = dv.room_to_violin(dv.room_direction(-90.0))
-    want = (1 - w) * dv.toward(dv.channels(modes, b, f0), u) + w * dv.toward(
-        dv.channels(modes, b, f1, (vn.MUTE_KG, vn.MUTE_F_HZ, vn.MUTE_Q)), u
+    want = (1 - w) * dv.toward(dv.channels(modes, b, f0, c=c), u) + w * dv.toward(
+        dv.channels(modes, b, f1, (vn.MUTE_KG, vn.MUTE_F_HZ, vn.MUTE_Q), c=c), u
     )
     assert np.max(np.abs(dv.toward(ch, u) - want)) < 1e-5 * np.max(np.abs(want))
     assert np.max(np.abs(dv.toward(ch, u) - radiated)) > 1e-2 * np.max(np.abs(radiated))
@@ -252,18 +255,21 @@ def test_rusts_channels_are_the_python_references(name) -> None:
 
     out = _rust_take(name)
     ch, rad = out["channels"], out["radiated"]
-    assert ch.shape == (4, rad.size)
-    assert np.max(np.abs(ch[0] + ch[3] - rad)) < 1e-9 * np.max(np.abs(rad))
     k = dk.kind(name)
+    lw = dv.law(name)
+    rows = 9 if lw.second_order else 4
+    assert ch.shape == (rows, rad.size)
+    assert np.max(np.abs(dv.toward(ch, dv.U0) - rad)) < 1e-9 * np.max(np.abs(rad))
     unit = k.default_unit()
     modes = k.modes(unit)
-    b, _ = dv.leans(modes, unit, dv.law(name), stream=k.stream)
-    ref = dv.channels(modes, b, out["bridge_n"], build=k.build(unit))
+    b, a = dv.leans(modes, unit, lw, stream=k.stream)
+    c2 = dv.leans2(modes, unit, lw, a, stream=k.stream) if lw.second_order else None
+    ref = dv.channels(modes, b, out["bridge_n"], build=k.build(unit), c=c2)
     sos = k.output_sos()
     if sos is not None:
         ref = signal.sosfilt(sos, ref, axis=1)
-    for c in range(4):
-        assert np.max(np.abs(ch[c] - ref[c])) < 1e-6 * np.max(np.abs(ref[c])), "WXYZ"[c]
+    for c in range(rows):
+        assert np.max(np.abs(ch[c] - ref[c])) < 1e-6 * np.max(np.abs(ref[c])), "WXYZVTRSU"[c]
 
 
 def test_rusts_channels_hold_a_vertical_drive() -> None:
@@ -275,7 +281,7 @@ def test_rusts_channels_hold_a_vertical_drive() -> None:
     out = _rust_take("violin", battuto=[(0.0, 1.0)])
     ch, rad = out["channels"], out["radiated"]
     assert np.max(np.abs(rad)) > 0.0
-    assert np.max(np.abs(ch[0] + ch[3] - rad)) < 1e-9 * np.max(np.abs(rad))
+    assert np.max(np.abs(dv.toward(ch, dv.U0) - rad)) < 1e-9 * np.max(np.abs(rad))
     from tutti.strings import directivity_kinds as dk
     from tutti.woodwind.air import Event
 
@@ -308,3 +314,88 @@ def test_beta_inverts_bissingers_d() -> None:
     for beta in (0.0, 0.2, 0.5, 0.9):
         d = math.sqrt((1 + beta + beta**2 / 3) / (1 - beta + beta**2 / 3))
         assert abs(float(dv.beta_from_d(np.array([d]))[0]) - beta) < 1e-9
+
+
+# ---- second order (docs/rooms/SECOND_ORDER_PLAN.md SO3) -------------------------------------
+
+
+def _law2(**kw):
+    import dataclasses
+
+    base = dict(gamma_hz=(500.0, 2000.0), gamma=(0.2, -0.3), share_hz=(1000.0,), share=(0.8,))
+    base.update(kw)
+    return dataclasses.replace(dv.law(), **base)
+
+
+def test_order2_keeps_the_top_and_the_first_order(stoppani) -> None:
+    """Nine channels: toward u0 today's areas (so today's sound), X Y Z the four's to the bit
+    (``leans``' draws don't move), W the pattern's mean (W of four minus c . Y2(u0)); toward any
+    direction the channels' functions give ``areas_toward``."""
+    from tutti.rooms import directivity as rd
+
+    modes, unit = stoppani
+    lw = _law2()
+    b, a = dv.leans(modes, unit, lw)
+    b1, a1 = dv.leans(modes, unit, dv.first_order(lw))
+    assert np.array_equal(b, b1) and np.array_equal(a, a1)
+    c = dv.leans2(modes, unit, lw, a)
+    assert c.shape == (len(modes), 5) and np.any(c != 0)
+    assert np.array_equal(c, dv.leans2(modes, unit, lw, a))  # the same every time
+    four, nine = dv.channel_areas(modes, b), dv.channel_areas(modes, b, c=c)
+    assert np.array_equal(four[1:], nine[1:4])
+    assert np.allclose(nine[0], four[0] - c[:, 2], rtol=0, atol=1e-18)  # Y2(+z) = R's 1
+    area = np.array([m.area_m2 for m in modes])
+    assert np.allclose(rd.toward(nine, dv.U0[None, :])[0], area, rtol=0, atol=1e-15)
+    dirs = np.array([[0.6, 0.0, 0.8], [0.0, -1.0, 0.0], [0.48, 0.6, -0.64]])
+    for u in dirs:
+        assert np.allclose(rd.toward(nine, u[None, :])[0], dv.areas_toward(modes, b, u, c=c))
+    f = np.geomspace(150.0, 12000.0, 200)
+    r = dv.radiativity(modes, b, f, dirs, c=c)
+    for j, u in enumerate(dirs):
+        assert np.allclose(r[:, j], dv.radiativity(modes, b, f, u, c=c))
+    assert np.allclose(dv.radiativity(modes, b, f, dv.U0, c=c), dv.radiativity(modes, b, f, dv.U0))
+    # no order 2 in the law: no order-2 leans
+    assert not np.any(dv.leans2(modes, unit, dv.first_order(lw), a))
+
+
+def test_the_order2_lean_is_round_on_average() -> None:
+    """With no shared lean, every direction is as loud as every other on average: the random
+    order-2 lean's part along Y2(u0) is drawn given the all-round part (drawn freely, the pinned
+    direction gets none of its variance and the edges three times it)."""
+    import dataclasses
+
+    law = _law2(gamma=(0.0, 0.0), share=(1.2,), rho_inf=0.6, f_t_hz=300.0, onset=1.0)
+    law = dataclasses.replace(law, beta=tuple(0.0 for _ in law.beta))
+    dirs = np.array([[0, 0, 1.0], [0, 0, -1.0], [1.0, 0, 0], [0, 1.0, 0], [0.6, 0, 0.8]])
+    acc = np.zeros(len(dirs))
+    for unit in range(120):
+        modes = _modes(80, seed=300 + unit)
+        b, a = dv.leans(modes, unit, law)
+        c = dv.leans2(modes, unit, law, a)
+        acc += np.array([np.sum(dv.areas_toward(modes, b, u, c=c) ** 2) for u in dirs])
+    assert np.all(np.abs(10 * np.log10(acc / acc.mean())) < 0.5), acc / acc.mean()
+
+
+def test_rust_first_order_is_todays_four() -> None:
+    """``order=1`` on a body with order-2 leans: the four channels the take had before them,
+    the Python reference's four (the order-2 leans dropped) and the nine's X Y Z."""
+    from tutti.strings import directivity_kinds as dk
+    from tutti.strings import spec as sp
+    from tutti.woodwind.air import Event
+
+    if not dv.law("violin").second_order:
+        pytest.skip("the violin has no order 2 fitted")
+    ev = [Event(0.02, RUST_NOTES["violin"], True, 0.6), Event(0.2, RUST_NOTES["violin"], False)]
+    ctl = dk.kind("violin").module().perform(ev, 0.25, seed=12)
+    nine = sp.simulate("violin", ctl, directions=True)
+    four = sp.simulate("violin", ctl, directions=True, order=1)
+    assert nine["channels"].shape[0] == 9 and four["channels"].shape[0] == 4
+    assert np.array_equal(nine["radiated"], four["radiated"])
+    assert np.array_equal(nine["channels"][1:4], four["channels"][1:4])
+    k = dk.kind("violin")
+    unit = k.default_unit()
+    modes = k.modes(unit)
+    b, _ = dv.leans(modes, unit, dv.law("violin"), stream=k.stream)
+    ref = dv.channels(modes, b, four["bridge_n"], build=k.build(unit))
+    for c in range(4):
+        assert np.max(np.abs(four["channels"][c] - ref[c])) < 1e-6 * np.max(np.abs(ref[c]))

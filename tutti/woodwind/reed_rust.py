@@ -6,8 +6,8 @@ tuning, the trumpet's and tuba's, the oboe's design searches). This module build
 and constants with the references' own expressions, reading every module constant at call
 time (scripts set them), runs the Rust engines' ``single_reed_run`` / ``double_reed_run``
 (``crates/tutti-woodwind/src/reeds.rs``), and radiates the holes' and the bell's flows as the
-references do. ``tests/woodwind/test_reed_rust.py`` checks both against the references (within 1e-9 of
-each output's peak). The instruments pick the engine: ``clarinet.simulate`` and
+references do. ``tests/woodwind/test_reed_rust.py`` checks both against the references
+(within 1e-9 of each output's peak). The instruments pick the engine: ``clarinet.simulate`` and
 ``oboe_design.simulate`` take ``engine`` ("rust", the default ``ENGINE``, or "python").
 """
 
@@ -157,10 +157,10 @@ def _col(x, n: int) -> np.ndarray:
     return np.ascontiguousarray(np.broadcast_to(np.asarray(x, dtype=float), (n,)))
 
 
-def simulate_single(bore, ctl, tract=None) -> dict[str, np.ndarray]:
-    """``air.simulate`` in Rust: the same outputs."""
-    import tutti_engines
-
+def single_model(bore, tract=None) -> dict:
+    """The Rust loop's model (``reeds.rs``'s ``SingleReed``) for ``air.simulate`` on ``bore``,
+    from ``air``'s constants as they stand (the clarinet's inside ``clarinet.air_reed()``). The
+    winds' frozen specs hold it (``tutti.woodwind.spec``)."""
     A = air
     tube, v = _tube(bore, A, viscous=bool(A.HOLE_VISCOUS), radiation=bool(A.HOLE_RADIATION))
     w2 = (2 * math.pi * A.REED_F_HZ) ** 2
@@ -178,10 +178,25 @@ def simulate_single(bore, ctl, tract=None) -> dict[str, np.ndarray]:
     }  # fmt: skip
     if tract is not None:
         model["tract"] = _tract_model(tract, v["dx"], v["dt"], v["alpha0"], v["alpha_k"])
+    return model
+
+
+def simulate_single(bore, ctl, tract=None) -> dict[str, np.ndarray]:
+    """``air.simulate`` in Rust: the same outputs."""
+    import tutti_engines
+
+    A = air
+    model = single_model(bore, tract)
+    tube = model["tube"]
     n = ctl.mouth_pa.size
     area = np.ascontiguousarray(np.asarray(ctl.hole_area_m2, dtype=float)).ravel()
+    lip = getattr(ctl, "lip_pa", None)
     holes, bell, mp, reed, mouth = tutti_engines.single_reed_run(
-        json.dumps(model), _col(ctl.mouth_pa, n), _col(ctl.tongue, n), area
+        json.dumps(model),
+        _col(ctl.mouth_pa, n),
+        _col(ctl.tongue, n),
+        area,
+        None if lip is None else _col(lip, n),
     )
     holes = holes.reshape(n, tube["nh"])
     out = {"radiated": _radiate(bore, holes, bell, A), "mouthpiece": mp, "reed": reed}

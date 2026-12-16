@@ -158,6 +158,17 @@ pub struct Opts {
     /// the chord at [`TAIL_S`]); off while composing, where it costs every render the
     /// longer ring.
     pub ring_out: bool,
+    /// With the take's channels (a room's render), the four W, X, Y, Z alone where the body
+    /// has order-2 leans too (`tutti_strings::spec::Take::first_order`: today's four to the
+    /// bit, docs/rooms/SECOND_ORDER_PLAN.md SO3), not the nine. The sound is the same either
+    /// way, so it is in no piece's key; the cache keeps each order's channels apart.
+    pub first_order: bool,
+    /// A wind's unmarked tongued note: the player's mark it is played with (the style's
+    /// `unmarked`; None: the player's own length)
+    pub unmarked: Option<String>,
+    /// the style's levels, by the dynamic's name (a wind's forte-piano is played from its
+    /// forte)
+    pub levels: BTreeMap<String, f64>,
 }
 
 impl Opts {
@@ -170,6 +181,9 @@ impl Opts {
             accent_vel: style.accent_vel.value,
             accent_s: style.accent_s.value,
             ring_out: false,
+            first_order: false,
+            unmarked: style.unmarked.as_ref().map(|u| u.value.clone()),
+            levels: style.levels.value.clone(),
         }
     }
 
@@ -329,6 +343,9 @@ pub struct Lowered {
     pub notes: Vec<(usize, f64, f64)>,
     /// what the score asks that this take doesn't play yet
     pub unheard: Vec<String>,
+    /// the notes (indices in the part) the player has no fingering for, left out (a wind's;
+    /// a string's are its player's plan's, `take::places`)
+    pub skipped: Vec<usize>,
 }
 
 impl Lowered {
@@ -715,6 +732,7 @@ pub fn lower(p: &PlannedPart, window: Option<(usize, usize)>, o: &Opts) -> Resul
             .into_iter()
             .map(|(k, n)| format!("{k} on {n} note{}", if n == 1 { "" } else { "s" }))
             .collect(),
+        skipped: vec![],
     })
 }
 
@@ -775,6 +793,26 @@ mod tests {
         s.set_knobs(merge_knobs(&Knobs::default(), &knobs).unwrap());
         let p = s.plan("vn").unwrap();
         lower(&p.planned, None, &p.opts).unwrap()
+    }
+
+    #[test]
+    fn a_tempo_mark_on_a_rest_times_the_rest() {
+        // a bar at 60 (4 s), a bar's rest at 120 (2 s): the next note 6 s after the first
+        let text = "\\tutti {\n  format = \"tutti-score 1.0\"\n  part vn violin solo\n}\n\n\
+            vn = {\n  \\time 4/4 \\tempo 4 = 60\n  e'4\\mf r2. |\n  \\tempo 4 = 120 r1 |\n  \
+            g'1 |\n}\n";
+        let low = lowered(text, json!({}));
+        let on = |midi: i64| -> f64 {
+            low.request["events"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|e| e["on"] == json!(true) && e["midi"] == json!(midi))
+                .unwrap()["t_s"]
+                .as_f64()
+                .unwrap()
+        };
+        assert!((on(67) - on(64) - 6.0).abs() < 1e-9, "{}", on(67) - on(64));
     }
 
     #[test]
