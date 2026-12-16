@@ -97,3 +97,7 @@ user: "keep it realistic with what a professional player could achieve").
 ("typical": the median of each note's distance from pitch.) The clarinet's take is the same too.
 Left: the viola's short notes (eighths) 8 c under while its long notes are at pitch, and the bass's
 stopped notes ~6 c under, both less than the violins were; not chased (the user's call).
+
+The user on the tuned recording (2026-12-16): "that sounds good". On the first one: "not too bad",
+the clarinet a little loud, "pretty mechanical sounding as far as dynamics, timing, and articulation
+... but that's expected".
