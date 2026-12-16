@@ -38,6 +38,12 @@ imported; the instruments are maintained only here. The room engine came over on
   tune (Bb5 33 c flat; its pitch follows the breath, no player lips it) and the clarinet ~8 dB too
   loud against the strings (its soft end); a `	empo` on a rest was lost in the session (fixed,
   `tutti-plan` `nominal_times`).
+  **Next (the user, 2026-12-16): the range and the clarion's pitch, cheapest first**
+  (docs/woodwind/CLARINET_RANGE_HANDOFF.md, with a paste-ready prompt): ours pp-ff 13 dB against
+  Weinzierl's players' 33, the gap at the soft end; a pp start backed off 2-4 % settles 5-10 dB
+  softer in tune (`scripts/woodwind/clarinet_soft_probe.py`). Step 1 start-then-settle (player only),
+  step 2 the lip as a live control (engine, Python and Rust; tunes the clarion), the shell reed only
+  with the user.
   **The player: the practised crossing and the fitted marks are the rule since 2026-12-14
   (CLARINET_DEEP_REED_PLAN.md C-013 to C-018; the instrument untouched; the user on the listening sets:
   "the listen files sound good", then on K. 622 with them: "ya, this sounds good, let's make these the
