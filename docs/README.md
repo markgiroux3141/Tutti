@@ -58,8 +58,11 @@ are Fable's answers.
 - [TROMBONE_HORN_PLAN.md](brass/TROMBONE_HORN_PLAN.md): the trombone (the moving slide) and the
   French horn (the hand in the bell) from the trumpet (S0-S4, TB0-TB6, HN0-HN7; the trombone
   not built).
-- [HORN_PLAN.md](brass/HORN_PLAN.md): the horn as built (a measured Paxman's B flat side, the
-  hand in the bell's boundary-element solution, the checks against measured impedances).
+- [HORN_PLAN.md](brass/HORN_PLAN.md): the horn as built (a measured Paxman's double horn, the
+  hand in the bell's boundary-element solution, its own lips and player, the low register's
+  embouchure; the checks against measured impedances and players).
+- [TUBA_PLAYBOOK.md](brass/TUBA_PLAYBOOK.md): the horn's process as stages for the tuba (T0-T9,
+  the traps, where to stop and ask), with a paste-ready prompt; nothing built.
 
 ## Strings
 

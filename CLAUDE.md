@@ -225,7 +225,10 @@ imported; the instruments are maintained only here. The room engine came over on
   TRUMPET_PLAN.md "Status"** (2026-12-14, the user: "I'll pick up the remaining work later").
   On main since 2026-12-14 (759bbd9, merged f03a173; the `trumpet` worktree removed).
 - **Tuba**: fitted to the BE994's impedance; the one-mode lip's faults are open
-  (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md).
+  (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md). The next pass is the horn's
+  process on it (the door lip, the bell by boundary elements, dynamics, a player):
+  docs/brass/TUBA_PLAYBOOK.md (2026-12-16, stages T0-T9 and a paste-ready prompt; nothing
+  built).
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
   (docs/strings/VIOLIN_HANDOFF.md). Session 25 (2026-12-09) carried over the cello's articulations
   and refitted each to the Philharmonia violinist: col legno battuto (the real bow, the body's
