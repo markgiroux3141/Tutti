@@ -547,7 +547,7 @@ remained real sounding". So far the per-note part is the embouchure alone. Open,
 5. **The tick on descending slurs** (G4-F#4, E4-D4; 4-7 dB over the crest above 4 kHz for one 5 ms frame). Not
    the embouchure's move (5 / 30 / 80 ms alike): the closing hole's; today's oboe with the same fingers has none.
 6. **The top above 7.5 kHz** (loud +11..+13 dB over the Iowa oboist at 7.5-13 kHz on D4; O-173) and the medium
-   and loud notes steadier than a player (sd 0.05 dB). A labelled roll-off was rendered once as a hack (O-172).
+   and loud notes steadier than a player (sd 0.05 dB). A labelled roll-off was rendered once as a hack (O-172). Ideas not yet tried (2026-12-16, unrun): [OBOE_TONE_IDEAS.md](../OBOE_TONE_IDEAS.md).
 7. **The dynamic range:** with looser lips and more breath (maps `n7`, O-180) 10.5-18.0 dB per note's line
    (median 15.4; 11.9 before), 12.9 dB in the levels files (the Iowa oboist's median 14.4; today's oboe 5.9).
    The loud ends run 10-14 c flat (21 of 27 notes), F#4 13-18 c sharp at soft and medium: a tuning pass over

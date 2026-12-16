@@ -1,5 +1,8 @@
 # The oboe's brightness (parked 2026-12-06)
 
+**For the deep-reed oboe (the project's oboe since 2026-12-14) read [OBOE_TONE_IDEAS.md](OBOE_TONE_IDEAS.md)
+first** (2026-12-16): this plan was written for the earlier lumped oboe.
+
 **Status: parked by the user** ("I want to get some more instruments done first"). Nothing built. This collects
 what is known and what to try first, so the work can pick up cold.
 
