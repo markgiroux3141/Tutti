@@ -1,0 +1,91 @@
+{
+ "slide_m": 0.0154,
+ "rule": "a hornist's own fingerings (provisional: model knowledge), for the trial low lip",
+ "notes": {
+  "35": {
+   "valves": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "resonance_hz": 58.5,
+   "partial": 2,
+   "cents": -93.2,
+   "mohm": 25.1
+  },
+  "36": {
+   "valves": [
+    1,
+    3,
+    4,
+    5,
+    7
+   ],
+   "resonance_hz": 61.5,
+   "partial": 2,
+   "cents": -106.6,
+   "mohm": 26.2
+  },
+  "37": {
+   "valves": [
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "resonance_hz": 65.2,
+   "partial": 2,
+   "cents": -104.1,
+   "mohm": 27.5
+  },
+  "38": {
+   "valves": [
+    1,
+    2,
+    4,
+    5,
+    6
+   ],
+   "resonance_hz": 69.8,
+   "partial": 2,
+   "cents": -88.7,
+   "mohm": 28.8
+  },
+  "39": {
+   "valves": [
+    1,
+    4,
+    5
+   ],
+   "resonance_hz": 74.0,
+   "partial": 2,
+   "cents": -86.3,
+   "mohm": 30.2
+  },
+  "40": {
+   "valves": [
+    2,
+    4,
+    6
+   ],
+   "resonance_hz": 79.0,
+   "partial": 2,
+   "cents": -73.1,
+   "mohm": 31.8
+  },
+  "41": {
+   "valves": [
+    4
+   ],
+   "resonance_hz": 84.5,
+   "partial": 2,
+   "cents": -56.6,
+   "mohm": 33.5
+  }
+ }
+}

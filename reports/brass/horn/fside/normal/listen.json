@@ -1,0 +1,2022 @@
+[
+ {
+  "take": "fifth_line_normal_bflat",
+  "what": "new: A sharp 3 up to D sharp 4 and back by semitones, tongued, mf (B3 to D4 were the B flat side's flat fifth resonance) (the B flat side alone)",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "A#3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 1.7,
+    "cyc_sd_db": 0.074,
+    "alt_db": 0.003
+   },
+   {
+    "note": "B3",
+    "t": 0.81,
+    "short": false,
+    "speaks": true,
+    "cents": -11.6,
+    "cyc_sd_db": 0.118,
+    "alt_db": 0.002
+   },
+   {
+    "note": "C4",
+    "t": 1.47,
+    "short": false,
+    "speaks": true,
+    "cents": -30.6,
+    "cyc_sd_db": 0.138,
+    "alt_db": 0.009
+   },
+   {
+    "note": "C#4",
+    "t": 2.21,
+    "short": false,
+    "speaks": true,
+    "cents": -25.4,
+    "cyc_sd_db": 0.116,
+    "alt_db": 0.045
+   },
+   {
+    "note": "D4",
+    "t": 2.89,
+    "short": false,
+    "speaks": true,
+    "cents": -22.6,
+    "cyc_sd_db": 0.076,
+    "alt_db": 0.001
+   },
+   {
+    "note": "D#4",
+    "t": 3.59,
+    "short": false,
+    "speaks": true,
+    "cents": -0.1,
+    "cyc_sd_db": 0.115,
+    "alt_db": 0.008
+   },
+   {
+    "note": "D4",
+    "t": 4.33,
+    "short": false,
+    "speaks": true,
+    "cents": -20.2,
+    "cyc_sd_db": 0.07,
+    "alt_db": 0.015
+   },
+   {
+    "note": "C#4",
+    "t": 5.01,
+    "short": false,
+    "speaks": true,
+    "cents": -33.6,
+    "cyc_sd_db": 0.096,
+    "alt_db": 0.009
+   },
+   {
+    "note": "C4",
+    "t": 5.71,
+    "short": false,
+    "speaks": true,
+    "cents": -34.7,
+    "cyc_sd_db": 0.095,
+    "alt_db": 0.014
+   },
+   {
+    "note": "B3",
+    "t": 6.43,
+    "short": false,
+    "speaks": true,
+    "cents": -13.4,
+    "cyc_sd_db": 0.156,
+    "alt_db": 0.036
+   },
+   {
+    "note": "A#3",
+    "t": 7.09,
+    "short": false,
+    "speaks": true,
+    "cents": 0.9,
+    "cyc_sd_db": 0.138,
+    "alt_db": 0.063
+   }
+  ]
+ },
+ {
+  "take": "fifth_line_normal_double",
+  "what": "new: A sharp 3 up to D sharp 4 and back by semitones, tongued, mf (B3 to D4 were the B flat side's flat fifth resonance) (the double horn)",
+  "lufs": -20.0,
+  "lowered": null,
+  "notes": [
+   {
+    "note": "A#3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": -2.6,
+    "cyc_sd_db": 0.107,
+    "alt_db": 0.011
+   },
+   {
+    "note": "B3",
+    "t": 0.81,
+    "short": false,
+    "speaks": true,
+    "cents": -9.1,
+    "cyc_sd_db": 0.138,
+    "alt_db": 0.023
+   },
+   {
+    "note": "C4",
+    "t": 1.47,
+    "short": false,
+    "speaks": true,
+    "cents": -3.5,
+    "cyc_sd_db": 0.24,
+    "alt_db": 0.008
+   },
+   {
+    "note": "C#4",
+    "t": 2.21,
+    "short": false,
+    "speaks": true,
+    "cents": -4.3,
+    "cyc_sd_db": 0.072,
+    "alt_db": 0.034
+   },
+   {
+    "note": "D4",
+    "t": 2.89,
+    "short": false,
+    "speaks": true,
+    "cents": -4.4,
+    "cyc_sd_db": 0.069,
+    "alt_db": 0.004
+   },
+   {
+    "note": "D#4",
+    "t": 3.59,
+    "short": false,
+    "speaks": true,
+    "cents": -4.6,
+    "cyc_sd_db": 0.107,
+    "alt_db": 0.004
+   },
+   {
+    "note": "D4",
+    "t": 4.33,
+    "short": false,
+    "speaks": true,
+    "cents": -1.9,
+    "cyc_sd_db": 0.047,
+    "alt_db": 0.012
+   },
+   {
+    "note": "C#4",
+    "t": 5.01,
+    "short": false,
+    "speaks": true,
+    "cents": -16.0,
+    "cyc_sd_db": 0.065,
+    "alt_db": 0.002
+   },
+   {
+    "note": "C4",
+    "t": 5.71,
+    "short": false,
+    "speaks": true,
+    "cents": -7.3,
+    "cyc_sd_db": 0.08,
+    "alt_db": 0.006
+   },
+   {
+    "note": "B3",
+    "t": 6.43,
+    "short": false,
+    "speaks": true,
+    "cents": -11.5,
+    "cyc_sd_db": 0.16,
+    "alt_db": 0.009
+   },
+   {
+    "note": "A#3",
+    "t": 7.09,
+    "short": false,
+    "speaks": true,
+    "cents": -3.4,
+    "cyc_sd_db": 0.153,
+    "alt_db": 0.02
+   }
+  ]
+ },
+ {
+  "take": "low_loud_normal_bflat",
+  "what": "new: the lowest notes at ff, tongued: A#2 A2 G#2 G2 F#2 F2 G2 A#2 (the B flat side alone)",
+  "lufs": -23.06,
+  "notes": [
+   {
+    "note": "A#2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": -10.9,
+    "cyc_sd_db": 0.591,
+    "alt_db": 0.145
+   },
+   {
+    "note": "A2",
+    "t": 0.91,
+    "short": false,
+    "speaks": true,
+    "cents": -19.8,
+    "cyc_sd_db": 0.09,
+    "alt_db": 0.042
+   },
+   {
+    "note": "G#2",
+    "t": 1.67,
+    "short": false,
+    "speaks": true,
+    "cents": -20.6,
+    "cyc_sd_db": 0.512,
+    "alt_db": 0.057
+   },
+   {
+    "note": "G2",
+    "t": 2.51,
+    "short": false,
+    "speaks": true,
+    "cents": -15.8,
+    "cyc_sd_db": 0.25,
+    "alt_db": 0.162
+   },
+   {
+    "note": "F#2",
+    "t": 3.29,
+    "short": false,
+    "speaks": true,
+    "cents": -31.9,
+    "cyc_sd_db": 0.369,
+    "alt_db": 0.167
+   },
+   {
+    "note": "F2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -23.3,
+    "cyc_sd_db": 0.108,
+    "alt_db": 0.146
+   },
+   {
+    "note": "G2",
+    "t": 4.93,
+    "short": false,
+    "speaks": true,
+    "cents": -17.5,
+    "cyc_sd_db": 0.174,
+    "alt_db": 0.008
+   },
+   {
+    "note": "A#2",
+    "t": 5.71,
+    "short": false,
+    "speaks": true,
+    "cents": -28.4,
+    "cyc_sd_db": 0.098,
+    "alt_db": 0.017
+   }
+  ]
+ },
+ {
+  "take": "low_loud_normal_double",
+  "what": "new: the lowest notes at ff, tongued: A#2 A2 G#2 G2 F#2 F2 G2 A#2 (the double horn)",
+  "lufs": -23.06,
+  "lowered": {
+   "file": "low_loud_normal_double.wav",
+   "db": 1.97
+  },
+  "notes": [
+   {
+    "note": "A#2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": -6.4,
+    "cyc_sd_db": 0.979,
+    "alt_db": 0.126
+   },
+   {
+    "note": "A2",
+    "t": 0.91,
+    "short": false,
+    "speaks": true,
+    "cents": -19.9,
+    "cyc_sd_db": 0.109,
+    "alt_db": 0.104
+   },
+   {
+    "note": "G#2",
+    "t": 1.67,
+    "short": false,
+    "speaks": true,
+    "cents": 3.7,
+    "cyc_sd_db": 0.144,
+    "alt_db": 0.032
+   },
+   {
+    "note": "G2",
+    "t": 2.51,
+    "short": false,
+    "speaks": true,
+    "cents": 7.0,
+    "cyc_sd_db": 0.1,
+    "alt_db": 0.052
+   },
+   {
+    "note": "F#2",
+    "t": 3.29,
+    "short": false,
+    "speaks": true,
+    "cents": -1.6,
+    "cyc_sd_db": 0.047,
+    "alt_db": 0.005
+   },
+   {
+    "note": "F2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -6.3,
+    "cyc_sd_db": 0.084,
+    "alt_db": 0.003
+   },
+   {
+    "note": "G2",
+    "t": 4.93,
+    "short": false,
+    "speaks": true,
+    "cents": 4.7,
+    "cyc_sd_db": 0.054,
+    "alt_db": 0.026
+   },
+   {
+    "note": "A#2",
+    "t": 5.71,
+    "short": false,
+    "speaks": true,
+    "cents": -29.4,
+    "cyc_sd_db": 0.142,
+    "alt_db": 0.012
+   }
+  ]
+ },
+ {
+  "take": "top_line_normal_bflat",
+  "what": "new: the top at f, tongued: A#4 C5 D5 D#5 E5 F5 D#5 D5 A#4 (the B flat side alone)",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "A#4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 6.5,
+    "cyc_sd_db": 0.064,
+    "alt_db": 0.01
+   },
+   {
+    "note": "C5",
+    "t": 0.81,
+    "short": false,
+    "speaks": true,
+    "cents": 2.2,
+    "cyc_sd_db": 0.052,
+    "alt_db": 0.009
+   },
+   {
+    "note": "D5",
+    "t": 1.47,
+    "short": false,
+    "speaks": true,
+    "cents": -3.8,
+    "cyc_sd_db": 0.132,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D#5",
+    "t": 2.21,
+    "short": false,
+    "speaks": true,
+    "cents": 29.8,
+    "cyc_sd_db": 0.079,
+    "alt_db": 0.02
+   },
+   {
+    "note": "E5",
+    "t": 2.89,
+    "short": false,
+    "speaks": true,
+    "cents": 26.0,
+    "cyc_sd_db": 0.073,
+    "alt_db": 0.001
+   },
+   {
+    "note": "F5",
+    "t": 3.59,
+    "short": false,
+    "speaks": true,
+    "cents": 35.4,
+    "cyc_sd_db": 0.117,
+    "alt_db": 0.0
+   },
+   {
+    "note": "D#5",
+    "t": 4.33,
+    "short": false,
+    "speaks": true,
+    "cents": 22.3,
+    "cyc_sd_db": 0.09,
+    "alt_db": 0.0
+   },
+   {
+    "note": "D5",
+    "t": 5.01,
+    "short": false,
+    "speaks": true,
+    "cents": -9.4,
+    "cyc_sd_db": 0.104,
+    "alt_db": 0.008
+   },
+   {
+    "note": "A#4",
+    "t": 5.71,
+    "short": false,
+    "speaks": true,
+    "cents": -7.3,
+    "cyc_sd_db": 0.07,
+    "alt_db": 0.008
+   }
+  ]
+ },
+ {
+  "take": "top_line_normal_double",
+  "what": "new: the top at f, tongued: A#4 C5 D5 D#5 E5 F5 D#5 D5 A#4 (the double horn)",
+  "lufs": -20.0,
+  "lowered": null,
+  "notes": [
+   {
+    "note": "A#4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 7.3,
+    "cyc_sd_db": 0.057,
+    "alt_db": 0.007
+   },
+   {
+    "note": "C5",
+    "t": 0.81,
+    "short": false,
+    "speaks": true,
+    "cents": 2.2,
+    "cyc_sd_db": 0.043,
+    "alt_db": 0.008
+   },
+   {
+    "note": "D5",
+    "t": 1.47,
+    "short": false,
+    "speaks": true,
+    "cents": -3.7,
+    "cyc_sd_db": 0.133,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D#5",
+    "t": 2.21,
+    "short": false,
+    "speaks": true,
+    "cents": 23.2,
+    "cyc_sd_db": 0.054,
+    "alt_db": 0.013
+   },
+   {
+    "note": "E5",
+    "t": 2.89,
+    "short": false,
+    "speaks": true,
+    "cents": -3.1,
+    "cyc_sd_db": 0.071,
+    "alt_db": 0.006
+   },
+   {
+    "note": "F5",
+    "t": 3.59,
+    "short": false,
+    "speaks": true,
+    "cents": 7.3,
+    "cyc_sd_db": 0.104,
+    "alt_db": 0.014
+   },
+   {
+    "note": "D#5",
+    "t": 4.33,
+    "short": false,
+    "speaks": true,
+    "cents": 17.0,
+    "cyc_sd_db": 0.038,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D5",
+    "t": 5.01,
+    "short": false,
+    "speaks": true,
+    "cents": -10.2,
+    "cyc_sd_db": 0.109,
+    "alt_db": 0.003
+   },
+   {
+    "note": "A#4",
+    "t": 5.71,
+    "short": false,
+    "speaks": true,
+    "cents": -8.1,
+    "cyc_sd_db": 0.076,
+    "alt_db": 0.009
+   }
+  ]
+ },
+ {
+  "take": "slur_call_normal_bflat",
+  "what": "the slurred call: F3 B flat 3 D4 F4 D4 B flat 3 F3 (the B flat side alone)",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.05,
+    "short": false,
+    "speaks": true,
+    "cents": 5.1,
+    "cyc_sd_db": 0.117,
+    "alt_db": 0.016
+   },
+   {
+    "note": "A#3",
+    "t": 0.61,
+    "short": false,
+    "speaks": true,
+    "cents": -1.3,
+    "cyc_sd_db": 0.163,
+    "alt_db": 0.033
+   },
+   {
+    "note": "D4",
+    "t": 1.12,
+    "short": false,
+    "speaks": true,
+    "cents": -19.4,
+    "cyc_sd_db": 0.5,
+    "alt_db": 0.03
+   },
+   {
+    "note": "F4",
+    "t": 1.71,
+    "short": false,
+    "speaks": true,
+    "cents": 1.9,
+    "cyc_sd_db": 0.149,
+    "alt_db": 0.006
+   },
+   {
+    "note": "D4",
+    "t": 2.24,
+    "short": false,
+    "speaks": true,
+    "cents": -18.9,
+    "cyc_sd_db": 0.08,
+    "alt_db": 0.02
+   },
+   {
+    "note": "A#3",
+    "t": 2.79,
+    "short": false,
+    "speaks": true,
+    "cents": -6.2,
+    "cyc_sd_db": 0.067,
+    "alt_db": 0.038
+   },
+   {
+    "note": "F3",
+    "t": 3.38,
+    "short": false,
+    "speaks": true,
+    "cents": -4.5,
+    "cyc_sd_db": 0.084,
+    "alt_db": 0.006
+   }
+  ]
+ },
+ {
+  "take": "slur_call_normal_double",
+  "what": "the slurred call: F3 B flat 3 D4 F4 D4 B flat 3 F3 (the double horn)",
+  "lufs": -20.0,
+  "lowered": null,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.05,
+    "short": false,
+    "speaks": true,
+    "cents": 5.4,
+    "cyc_sd_db": 0.14,
+    "alt_db": 0.001
+   },
+   {
+    "note": "A#3",
+    "t": 0.61,
+    "short": false,
+    "speaks": true,
+    "cents": -5.1,
+    "cyc_sd_db": 0.127,
+    "alt_db": 0.007
+   },
+   {
+    "note": "D4",
+    "t": 1.12,
+    "short": false,
+    "speaks": true,
+    "cents": -2.6,
+    "cyc_sd_db": 0.077,
+    "alt_db": 0.007
+   },
+   {
+    "note": "F4",
+    "t": 1.71,
+    "short": false,
+    "speaks": true,
+    "cents": 1.2,
+    "cyc_sd_db": 0.138,
+    "alt_db": 0.004
+   },
+   {
+    "note": "D4",
+    "t": 2.24,
+    "short": false,
+    "speaks": true,
+    "cents": -1.3,
+    "cyc_sd_db": 0.073,
+    "alt_db": 0.028
+   },
+   {
+    "note": "A#3",
+    "t": 2.79,
+    "short": false,
+    "speaks": true,
+    "cents": -10.2,
+    "cyc_sd_db": 0.069,
+    "alt_db": 0.011
+   },
+   {
+    "note": "F3",
+    "t": 3.38,
+    "short": false,
+    "speaks": true,
+    "cents": -4.3,
+    "cyc_sd_db": 0.098,
+    "alt_db": 0.001
+   }
+  ]
+ },
+ {
+  "take": "melody_normal_bflat",
+  "what": "the slow melody at mf (D4 and C4 in it) (the B flat side alone)",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 1.7,
+    "cyc_sd_db": 0.193,
+    "alt_db": 0.016
+   },
+   {
+    "note": "A#3",
+    "t": 1.02,
+    "short": false,
+    "speaks": true,
+    "cents": -6.0,
+    "cyc_sd_db": 0.118,
+    "alt_db": 0.008
+   },
+   {
+    "note": "D4",
+    "t": 1.89,
+    "short": false,
+    "speaks": true,
+    "cents": -16.3,
+    "cyc_sd_db": 0.093,
+    "alt_db": 0.007
+   },
+   {
+    "note": "C4",
+    "t": 3.29,
+    "short": true,
+    "speaks": true,
+    "cents": -27.1,
+    "cyc_sd_db": 0.455,
+    "alt_db": 0.025
+   },
+   {
+    "note": "A#3",
+    "t": 3.73,
+    "short": false,
+    "speaks": true,
+    "cents": -9.4,
+    "cyc_sd_db": 0.094,
+    "alt_db": 0.031
+   },
+   {
+    "note": "F4",
+    "t": 4.63,
+    "short": false,
+    "speaks": true,
+    "cents": -13.4,
+    "cyc_sd_db": 0.073,
+    "alt_db": 0.002
+   },
+   {
+    "note": "D#4",
+    "t": 7.4,
+    "short": false,
+    "speaks": true,
+    "cents": -5.5,
+    "cyc_sd_db": 0.145,
+    "alt_db": 0.001
+   },
+   {
+    "note": "D4",
+    "t": 8.3,
+    "short": false,
+    "speaks": true,
+    "cents": -31.0,
+    "cyc_sd_db": 0.059,
+    "alt_db": 0.018
+   },
+   {
+    "note": "C4",
+    "t": 9.2,
+    "short": false,
+    "speaks": true,
+    "cents": -32.5,
+    "cyc_sd_db": 0.127,
+    "alt_db": 0.012
+   },
+   {
+    "note": "G3",
+    "t": 10.13,
+    "short": false,
+    "speaks": true,
+    "cents": -1.7,
+    "cyc_sd_db": 0.157,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A#3",
+    "t": 11.0,
+    "short": false,
+    "speaks": true,
+    "cents": -1.8,
+    "cyc_sd_db": 0.295,
+    "alt_db": 0.021
+   },
+   {
+    "note": "C4",
+    "t": 12.35,
+    "short": false,
+    "speaks": true,
+    "cents": -31.4,
+    "cyc_sd_db": 0.385,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D4",
+    "t": 12.82,
+    "short": false,
+    "speaks": true,
+    "cents": -21.1,
+    "cyc_sd_db": 0.132,
+    "alt_db": 0.0
+   },
+   {
+    "note": "F3",
+    "t": 13.72,
+    "short": false,
+    "speaks": true,
+    "cents": -11.5,
+    "cyc_sd_db": 0.059,
+    "alt_db": 0.028
+   },
+   {
+    "note": "A#3",
+    "t": 14.67,
+    "short": false,
+    "speaks": true,
+    "cents": 1.4,
+    "cyc_sd_db": 0.127,
+    "alt_db": 0.022
+   }
+  ]
+ },
+ {
+  "take": "melody_normal_double",
+  "what": "the slow melody at mf (D4 and C4 in it) (the double horn)",
+  "lufs": -20.0,
+  "lowered": null,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 2.1,
+    "cyc_sd_db": 0.209,
+    "alt_db": 0.007
+   },
+   {
+    "note": "A#3",
+    "t": 1.02,
+    "short": false,
+    "speaks": true,
+    "cents": -9.5,
+    "cyc_sd_db": 0.12,
+    "alt_db": 0.023
+   },
+   {
+    "note": "D4",
+    "t": 1.89,
+    "short": false,
+    "speaks": true,
+    "cents": 1.2,
+    "cyc_sd_db": 0.079,
+    "alt_db": 0.02
+   },
+   {
+    "note": "C4",
+    "t": 3.29,
+    "short": true,
+    "speaks": true,
+    "cents": 0.2,
+    "cyc_sd_db": 0.435,
+    "alt_db": 0.349
+   },
+   {
+    "note": "A#3",
+    "t": 3.73,
+    "short": false,
+    "speaks": true,
+    "cents": -13.4,
+    "cyc_sd_db": 0.112,
+    "alt_db": 0.038
+   },
+   {
+    "note": "F4",
+    "t": 4.63,
+    "short": false,
+    "speaks": true,
+    "cents": -11.4,
+    "cyc_sd_db": 0.062,
+    "alt_db": 0.005
+   },
+   {
+    "note": "D#4",
+    "t": 7.4,
+    "short": false,
+    "speaks": true,
+    "cents": -10.2,
+    "cyc_sd_db": 0.143,
+    "alt_db": 0.014
+   },
+   {
+    "note": "D4",
+    "t": 8.3,
+    "short": false,
+    "speaks": true,
+    "cents": -12.1,
+    "cyc_sd_db": 0.06,
+    "alt_db": 0.007
+   },
+   {
+    "note": "C4",
+    "t": 9.2,
+    "short": false,
+    "speaks": true,
+    "cents": -5.1,
+    "cyc_sd_db": 0.14,
+    "alt_db": 0.006
+   },
+   {
+    "note": "G3",
+    "t": 10.13,
+    "short": false,
+    "speaks": true,
+    "cents": -1.5,
+    "cyc_sd_db": 0.178,
+    "alt_db": 0.018
+   },
+   {
+    "note": "A#3",
+    "t": 11.0,
+    "short": false,
+    "speaks": true,
+    "cents": -6.2,
+    "cyc_sd_db": 0.294,
+    "alt_db": 0.013
+   },
+   {
+    "note": "C4",
+    "t": 12.35,
+    "short": false,
+    "speaks": true,
+    "cents": -5.0,
+    "cyc_sd_db": 0.371,
+    "alt_db": 0.026
+   },
+   {
+    "note": "D4",
+    "t": 12.82,
+    "short": false,
+    "speaks": true,
+    "cents": -3.3,
+    "cyc_sd_db": 0.107,
+    "alt_db": 0.003
+   },
+   {
+    "note": "F3",
+    "t": 13.72,
+    "short": false,
+    "speaks": true,
+    "cents": -10.9,
+    "cyc_sd_db": 0.064,
+    "alt_db": 0.012
+   },
+   {
+    "note": "A#3",
+    "t": 14.67,
+    "short": false,
+    "speaks": true,
+    "cents": -2.7,
+    "cyc_sd_db": 0.108,
+    "alt_db": 0.002
+   }
+  ]
+ },
+ {
+  "take": "fanfare_normal_bflat",
+  "what": "loud, tongued: staccato, accents, a held top note (the B flat side alone)",
+  "lufs": -20.9,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": true,
+    "speaks": true,
+    "cents": -0.9,
+    "cyc_sd_db": 2.033,
+    "alt_db": 1.112
+   },
+   {
+    "note": "A#3",
+    "t": 0.73,
+    "short": true,
+    "speaks": true,
+    "cents": -5.2,
+    "cyc_sd_db": 0.449,
+    "alt_db": 0.168
+   },
+   {
+    "note": "A#3",
+    "t": 1.35,
+    "short": true,
+    "speaks": true,
+    "cents": 1.2,
+    "cyc_sd_db": 0.722,
+    "alt_db": 1.058
+   },
+   {
+    "note": "D4",
+    "t": 1.65,
+    "short": true,
+    "speaks": true,
+    "cents": -21.7,
+    "cyc_sd_db": 0.919,
+    "alt_db": 0.837
+   },
+   {
+    "note": "F4",
+    "t": 1.99,
+    "short": true,
+    "speaks": true,
+    "cents": -1.5,
+    "cyc_sd_db": 0.128,
+    "alt_db": 0.137
+   },
+   {
+    "note": "D4",
+    "t": 3.55,
+    "short": true,
+    "speaks": true,
+    "cents": -20.6,
+    "cyc_sd_db": 0.933,
+    "alt_db": 1.096
+   },
+   {
+    "note": "F4",
+    "t": 3.85,
+    "short": true,
+    "speaks": true,
+    "cents": 6.1,
+    "cyc_sd_db": 1.383,
+    "alt_db": 0.843
+   },
+   {
+    "note": "A#4",
+    "t": 4.18,
+    "short": true,
+    "speaks": true,
+    "cents": -9.1,
+    "cyc_sd_db": 0.132,
+    "alt_db": 0.079
+   },
+   {
+    "note": "F4",
+    "t": 4.47,
+    "short": true,
+    "speaks": true,
+    "cents": -2.5,
+    "cyc_sd_db": 0.113,
+    "alt_db": 0.025
+   },
+   {
+    "note": "D4",
+    "t": 4.77,
+    "short": true,
+    "speaks": true,
+    "cents": -19.6,
+    "cyc_sd_db": 0.216,
+    "alt_db": 0.035
+   },
+   {
+    "note": "A#3",
+    "t": 5.1,
+    "short": true,
+    "speaks": true,
+    "cents": -5.6,
+    "cyc_sd_db": 0.36,
+    "alt_db": 0.007
+   },
+   {
+    "note": "F3",
+    "t": 5.4,
+    "short": true,
+    "speaks": true,
+    "cents": -13.1,
+    "cyc_sd_db": 1.661,
+    "alt_db": 0.536
+   }
+  ]
+ },
+ {
+  "take": "fanfare_normal_double",
+  "what": "loud, tongued: staccato, accents, a held top note (the double horn)",
+  "lufs": -20.9,
+  "lowered": {
+   "file": "fanfare_normal_double.wav",
+   "db": 0.48
+  },
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": true,
+    "speaks": true,
+    "cents": -6.2,
+    "cyc_sd_db": 2.187,
+    "alt_db": 1.506
+   },
+   {
+    "note": "A#3",
+    "t": 0.73,
+    "short": true,
+    "speaks": true,
+    "cents": -6.9,
+    "cyc_sd_db": 0.62,
+    "alt_db": 0.119
+   },
+   {
+    "note": "A#3",
+    "t": 1.35,
+    "short": true,
+    "speaks": true,
+    "cents": -2.2,
+    "cyc_sd_db": 0.758,
+    "alt_db": 1.256
+   },
+   {
+    "note": "D4",
+    "t": 1.65,
+    "short": true,
+    "speaks": true,
+    "cents": -4.3,
+    "cyc_sd_db": 0.675,
+    "alt_db": 0.756
+   },
+   {
+    "note": "F4",
+    "t": 1.99,
+    "short": true,
+    "speaks": true,
+    "cents": -1.9,
+    "cyc_sd_db": 0.102,
+    "alt_db": 0.147
+   },
+   {
+    "note": "D4",
+    "t": 3.55,
+    "short": true,
+    "speaks": true,
+    "cents": -4.1,
+    "cyc_sd_db": 0.873,
+    "alt_db": 0.896
+   },
+   {
+    "note": "F4",
+    "t": 3.85,
+    "short": true,
+    "speaks": true,
+    "cents": 4.0,
+    "cyc_sd_db": 1.355,
+    "alt_db": 0.797
+   },
+   {
+    "note": "A#4",
+    "t": 4.18,
+    "short": true,
+    "speaks": true,
+    "cents": -9.6,
+    "cyc_sd_db": 0.11,
+    "alt_db": 0.108
+   },
+   {
+    "note": "F4",
+    "t": 4.47,
+    "short": true,
+    "speaks": true,
+    "cents": -2.5,
+    "cyc_sd_db": 0.165,
+    "alt_db": 0.023
+   },
+   {
+    "note": "D4",
+    "t": 4.77,
+    "short": true,
+    "speaks": true,
+    "cents": -0.3,
+    "cyc_sd_db": 0.705,
+    "alt_db": 0.051
+   },
+   {
+    "note": "A#3",
+    "t": 5.1,
+    "short": true,
+    "speaks": true,
+    "cents": -6.9,
+    "cyc_sd_db": 0.691,
+    "alt_db": 0.048
+   },
+   {
+    "note": "F3",
+    "t": 5.4,
+    "short": true,
+    "speaks": true,
+    "cents": -12.4,
+    "cyc_sd_db": 1.786,
+    "alt_db": 0.589
+   }
+  ]
+ },
+ {
+  "take": "soft_top_normal_bflat",
+  "what": "the soft upper-middle register, tongued, p (the B flat side alone)",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 1.7,
+    "cyc_sd_db": 0.054,
+    "alt_db": 0.01
+   },
+   {
+    "note": "G4",
+    "t": 1.01,
+    "short": false,
+    "speaks": true,
+    "cents": 5.9,
+    "cyc_sd_db": 0.077,
+    "alt_db": 0.002
+   },
+   {
+    "note": "A4",
+    "t": 1.87,
+    "short": false,
+    "speaks": true,
+    "cents": 1.0,
+    "cyc_sd_db": 0.194,
+    "alt_db": 0.011
+   },
+   {
+    "note": "A#4",
+    "t": 2.81,
+    "short": false,
+    "speaks": true,
+    "cents": 4.0,
+    "cyc_sd_db": 0.08,
+    "alt_db": 0.004
+   },
+   {
+    "note": "C5",
+    "t": 3.69,
+    "short": false,
+    "speaks": true,
+    "cents": 7.0,
+    "cyc_sd_db": 0.068,
+    "alt_db": 0.004
+   },
+   {
+    "note": "A#4",
+    "t": 4.59,
+    "short": false,
+    "speaks": true,
+    "cents": 0.1,
+    "cyc_sd_db": 0.079,
+    "alt_db": 0.002
+   },
+   {
+    "note": "G4",
+    "t": 5.53,
+    "short": false,
+    "speaks": true,
+    "cents": 5.9,
+    "cyc_sd_db": 0.126,
+    "alt_db": 0.002
+   },
+   {
+    "note": "F4",
+    "t": 6.41,
+    "short": false,
+    "speaks": true,
+    "cents": -14.1,
+    "cyc_sd_db": 0.17,
+    "alt_db": 0.007
+   }
+  ]
+ },
+ {
+  "take": "soft_top_normal_double",
+  "what": "the soft upper-middle register, tongued, p (the double horn)",
+  "lufs": -20.0,
+  "lowered": null,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 1.1,
+    "cyc_sd_db": 0.061,
+    "alt_db": 0.008
+   },
+   {
+    "note": "G4",
+    "t": 1.01,
+    "short": false,
+    "speaks": true,
+    "cents": -1.3,
+    "cyc_sd_db": 0.081,
+    "alt_db": 0.0
+   },
+   {
+    "note": "A4",
+    "t": 1.87,
+    "short": false,
+    "speaks": true,
+    "cents": -1.8,
+    "cyc_sd_db": 0.189,
+    "alt_db": 0.015
+   },
+   {
+    "note": "A#4",
+    "t": 2.81,
+    "short": false,
+    "speaks": true,
+    "cents": 0.9,
+    "cyc_sd_db": 0.081,
+    "alt_db": 0.004
+   },
+   {
+    "note": "C5",
+    "t": 3.69,
+    "short": false,
+    "speaks": true,
+    "cents": 5.0,
+    "cyc_sd_db": 0.067,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A#4",
+    "t": 4.59,
+    "short": false,
+    "speaks": true,
+    "cents": -5.4,
+    "cyc_sd_db": 0.093,
+    "alt_db": 0.001
+   },
+   {
+    "note": "G4",
+    "t": 5.53,
+    "short": false,
+    "speaks": true,
+    "cents": -1.8,
+    "cyc_sd_db": 0.119,
+    "alt_db": 0.009
+   },
+   {
+    "note": "F4",
+    "t": 6.41,
+    "short": false,
+    "speaks": true,
+    "cents": -12.6,
+    "cyc_sd_db": 0.178,
+    "alt_db": 0.006
+   }
+  ]
+ },
+ {
+  "take": "soft_top_slur_normal_bflat",
+  "what": "the same line slurred (the B flat side alone)",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 1.8,
+    "cyc_sd_db": 0.057,
+    "alt_db": 0.01
+   },
+   {
+    "note": "G4",
+    "t": 0.91,
+    "short": false,
+    "speaks": true,
+    "cents": 8.0,
+    "cyc_sd_db": 0.068,
+    "alt_db": 0.002
+   },
+   {
+    "note": "A4",
+    "t": 1.67,
+    "short": false,
+    "speaks": true,
+    "cents": 0.8,
+    "cyc_sd_db": 0.295,
+    "alt_db": 0.0
+   },
+   {
+    "note": "A#4",
+    "t": 2.51,
+    "short": false,
+    "speaks": true,
+    "cents": 3.0,
+    "cyc_sd_db": 0.131,
+    "alt_db": 0.001
+   },
+   {
+    "note": "C5",
+    "t": 3.29,
+    "short": false,
+    "speaks": true,
+    "cents": 7.6,
+    "cyc_sd_db": 0.099,
+    "alt_db": 0.008
+   },
+   {
+    "note": "A#4",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": 0.5,
+    "cyc_sd_db": 0.049,
+    "alt_db": 0.003
+   },
+   {
+    "note": "G4",
+    "t": 4.93,
+    "short": false,
+    "speaks": true,
+    "cents": 7.8,
+    "cyc_sd_db": 0.13,
+    "alt_db": 0.004
+   },
+   {
+    "note": "F4",
+    "t": 5.71,
+    "short": false,
+    "speaks": true,
+    "cents": -13.9,
+    "cyc_sd_db": 0.038,
+    "alt_db": 0.009
+   }
+  ]
+ },
+ {
+  "take": "soft_top_slur_normal_double",
+  "what": "the same line slurred (the double horn)",
+  "lufs": -20.0,
+  "lowered": null,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 1.1,
+    "cyc_sd_db": 0.056,
+    "alt_db": 0.02
+   },
+   {
+    "note": "G4",
+    "t": 0.91,
+    "short": false,
+    "speaks": true,
+    "cents": 1.6,
+    "cyc_sd_db": 0.051,
+    "alt_db": 0.003
+   },
+   {
+    "note": "A4",
+    "t": 1.67,
+    "short": false,
+    "speaks": true,
+    "cents": -2.1,
+    "cyc_sd_db": 0.302,
+    "alt_db": 0.003
+   },
+   {
+    "note": "A#4",
+    "t": 2.51,
+    "short": false,
+    "speaks": true,
+    "cents": -0.5,
+    "cyc_sd_db": 0.13,
+    "alt_db": 0.003
+   },
+   {
+    "note": "C5",
+    "t": 3.29,
+    "short": false,
+    "speaks": true,
+    "cents": 5.5,
+    "cyc_sd_db": 0.098,
+    "alt_db": 0.005
+   },
+   {
+    "note": "A#4",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -5.4,
+    "cyc_sd_db": 0.051,
+    "alt_db": 0.009
+   },
+   {
+    "note": "G4",
+    "t": 4.93,
+    "short": false,
+    "speaks": true,
+    "cents": 2.3,
+    "cyc_sd_db": 0.132,
+    "alt_db": 0.005
+   },
+   {
+    "note": "F4",
+    "t": 5.71,
+    "short": false,
+    "speaks": true,
+    "cents": -11.9,
+    "cyc_sd_db": 0.054,
+    "alt_db": 0.007
+   }
+  ]
+ },
+ {
+  "take": "swell_f4_normal_bflat",
+  "what": "F4 from soft to loud and back (the B flat side alone)",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 9.6,
+    "cyc_sd_db": 0.094,
+    "alt_db": 0.015
+   }
+  ]
+ },
+ {
+  "take": "swell_f4_normal_double",
+  "what": "F4 from soft to loud and back (the double horn)",
+  "lufs": -20.0,
+  "lowered": null,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 8.2,
+    "cyc_sd_db": 0.096,
+    "alt_db": 0.014
+   }
+  ]
+ },
+ {
+  "take": "terraced_f4_normal_bflat",
+  "what": "F4 at pp, p, mf, f, ff (the B flat side alone)",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 6.6,
+    "cyc_sd_db": 0.162,
+    "alt_db": 0.004
+   },
+   {
+    "note": "F4",
+    "t": 1.61,
+    "short": false,
+    "speaks": true,
+    "cents": -4.6,
+    "cyc_sd_db": 0.704,
+    "alt_db": 0.018
+   },
+   {
+    "note": "F4",
+    "t": 3.07,
+    "short": false,
+    "speaks": true,
+    "cents": 6.8,
+    "cyc_sd_db": 0.354,
+    "alt_db": 0.006
+   },
+   {
+    "note": "F4",
+    "t": 4.61,
+    "short": false,
+    "speaks": true,
+    "cents": 7.1,
+    "cyc_sd_db": 0.254,
+    "alt_db": 0.003
+   },
+   {
+    "note": "F4",
+    "t": 6.09,
+    "short": false,
+    "speaks": true,
+    "cents": -3.6,
+    "cyc_sd_db": 0.325,
+    "alt_db": 0.006
+   }
+  ]
+ },
+ {
+  "take": "terraced_f4_normal_double",
+  "what": "F4 at pp, p, mf, f, ff (the double horn)",
+  "lufs": -20.0,
+  "lowered": null,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 5.7,
+    "cyc_sd_db": 0.179,
+    "alt_db": 0.007
+   },
+   {
+    "note": "F4",
+    "t": 1.61,
+    "short": false,
+    "speaks": true,
+    "cents": -4.0,
+    "cyc_sd_db": 0.722,
+    "alt_db": 0.019
+   },
+   {
+    "note": "F4",
+    "t": 3.07,
+    "short": false,
+    "speaks": true,
+    "cents": 5.5,
+    "cyc_sd_db": 0.359,
+    "alt_db": 0.006
+   },
+   {
+    "note": "F4",
+    "t": 4.61,
+    "short": false,
+    "speaks": true,
+    "cents": 5.8,
+    "cyc_sd_db": 0.252,
+    "alt_db": 0.006
+   },
+   {
+    "note": "F4",
+    "t": 6.09,
+    "short": false,
+    "speaks": true,
+    "cents": -3.1,
+    "cyc_sd_db": 0.338,
+    "alt_db": 0.005
+   }
+  ]
+ },
+ {
+  "take": "under_e2_normal_double",
+  "what": "the notes under E2, tongued, mf: E2 D#2 D2 C#2 C2 B1 C2 D2 E2 (the F side alone has them: no B flat side take)",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "E2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 3.5,
+    "cyc_sd_db": 0.09,
+    "alt_db": 0.091
+   },
+   {
+    "note": "D#2",
+    "t": 1.11,
+    "short": false,
+    "speaks": true,
+    "cents": -5.2,
+    "cyc_sd_db": 0.082,
+    "alt_db": 0.007
+   },
+   {
+    "note": "D2",
+    "t": 2.07,
+    "short": false,
+    "speaks": true,
+    "cents": 4.2,
+    "cyc_sd_db": 0.199,
+    "alt_db": 0.061
+   },
+   {
+    "note": "C#2",
+    "t": 3.11,
+    "short": false,
+    "speaks": true,
+    "cents": 4.1,
+    "cyc_sd_db": 0.067,
+    "alt_db": 0.041
+   },
+   {
+    "note": "C2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -3.6,
+    "cyc_sd_db": 0.066,
+    "alt_db": 0.007
+   },
+   {
+    "note": "B1",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": 2.7,
+    "cyc_sd_db": 0.205,
+    "alt_db": 0.075
+   },
+   {
+    "note": "C2",
+    "t": 6.13,
+    "short": false,
+    "speaks": true,
+    "cents": -3.2,
+    "cyc_sd_db": 0.158,
+    "alt_db": 0.028
+   },
+   {
+    "note": "D2",
+    "t": 7.11,
+    "short": false,
+    "speaks": true,
+    "cents": -12.6,
+    "cyc_sd_db": 0.124,
+    "alt_db": 0.01
+   },
+   {
+    "note": "E2",
+    "t": 8.11,
+    "short": false,
+    "speaks": true,
+    "cents": -3.0,
+    "cyc_sd_db": 0.069,
+    "alt_db": 0.059
+   }
+  ]
+ },
+ {
+  "take": "under_e2_soft_normal_double",
+  "what": "the same line at p",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "E2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 4.1,
+    "cyc_sd_db": 0.094,
+    "alt_db": 0.054
+   },
+   {
+    "note": "D#2",
+    "t": 1.11,
+    "short": false,
+    "speaks": true,
+    "cents": -3.9,
+    "cyc_sd_db": 0.086,
+    "alt_db": 0.004
+   },
+   {
+    "note": "D2",
+    "t": 2.07,
+    "short": false,
+    "speaks": true,
+    "cents": 2.1,
+    "cyc_sd_db": 0.229,
+    "alt_db": 0.043
+   },
+   {
+    "note": "C#2",
+    "t": 3.11,
+    "short": false,
+    "speaks": true,
+    "cents": 2.9,
+    "cyc_sd_db": 0.09,
+    "alt_db": 0.057
+   },
+   {
+    "note": "C2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -2.7,
+    "cyc_sd_db": 0.068,
+    "alt_db": 0.006
+   },
+   {
+    "note": "B1",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": 1.8,
+    "cyc_sd_db": 0.223,
+    "alt_db": 0.081
+   },
+   {
+    "note": "C2",
+    "t": 6.13,
+    "short": false,
+    "speaks": true,
+    "cents": -3.2,
+    "cyc_sd_db": 0.145,
+    "alt_db": 0.061
+   },
+   {
+    "note": "D2",
+    "t": 7.11,
+    "short": false,
+    "speaks": true,
+    "cents": -8.4,
+    "cyc_sd_db": 0.134,
+    "alt_db": 0.003
+   },
+   {
+    "note": "E2",
+    "t": 8.11,
+    "short": false,
+    "speaks": true,
+    "cents": -3.4,
+    "cyc_sd_db": 0.088,
+    "alt_db": 0.021
+   }
+  ]
+ },
+ {
+  "take": "under_e2_loud_normal_double",
+  "what": "the same line at f",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "E2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 3.1,
+    "cyc_sd_db": 0.124,
+    "alt_db": 0.006
+   },
+   {
+    "note": "D#2",
+    "t": 1.11,
+    "short": false,
+    "speaks": true,
+    "cents": -5.2,
+    "cyc_sd_db": 0.075,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D2",
+    "t": 2.07,
+    "short": false,
+    "speaks": true,
+    "cents": 5.0,
+    "cyc_sd_db": 0.176,
+    "alt_db": 0.039
+   },
+   {
+    "note": "C#2",
+    "t": 3.11,
+    "short": false,
+    "speaks": true,
+    "cents": 4.4,
+    "cyc_sd_db": 0.057,
+    "alt_db": 0.025
+   },
+   {
+    "note": "C2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -2.9,
+    "cyc_sd_db": 0.059,
+    "alt_db": 0.015
+   },
+   {
+    "note": "B1",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": 3.6,
+    "cyc_sd_db": 0.155,
+    "alt_db": 0.043
+   },
+   {
+    "note": "C2",
+    "t": 6.13,
+    "short": false,
+    "speaks": true,
+    "cents": -3.0,
+    "cyc_sd_db": 0.122,
+    "alt_db": 0.055
+   },
+   {
+    "note": "D2",
+    "t": 7.11,
+    "short": false,
+    "speaks": true,
+    "cents": -13.0,
+    "cyc_sd_db": 0.114,
+    "alt_db": 0.022
+   },
+   {
+    "note": "E2",
+    "t": 8.11,
+    "short": false,
+    "speaks": true,
+    "cents": -2.7,
+    "cyc_sd_db": 0.058,
+    "alt_db": 0.043
+   }
+  ]
+ },
+ {
+  "take": "under_e2_slur_normal_double",
+  "what": "the same line slurred, mf",
+  "lufs": -20.0,
+  "notes": [
+   {
+    "note": "E2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 4.4,
+    "cyc_sd_db": 0.191,
+    "alt_db": 0.027
+   },
+   {
+    "note": "D#2",
+    "t": 1.11,
+    "short": false,
+    "speaks": true,
+    "cents": -3.1,
+    "cyc_sd_db": 0.12,
+    "alt_db": 0.016
+   },
+   {
+    "note": "D2",
+    "t": 2.07,
+    "short": false,
+    "speaks": true,
+    "cents": 3.5,
+    "cyc_sd_db": 0.305,
+    "alt_db": 0.019
+   },
+   {
+    "note": "C#2",
+    "t": 3.11,
+    "short": false,
+    "speaks": true,
+    "cents": 5.9,
+    "cyc_sd_db": 0.054,
+    "alt_db": 0.052
+   },
+   {
+    "note": "C2",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -3.1,
+    "cyc_sd_db": 0.056,
+    "alt_db": 0.032
+   },
+   {
+    "note": "B1",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": -0.4,
+    "cyc_sd_db": 0.115,
+    "alt_db": 0.035
+   },
+   {
+    "note": "C2",
+    "t": 6.13,
+    "short": false,
+    "speaks": true,
+    "cents": -2.7,
+    "cyc_sd_db": 0.196,
+    "alt_db": 0.026
+   },
+   {
+    "note": "D2",
+    "t": 7.11,
+    "short": false,
+    "speaks": true,
+    "cents": -14.5,
+    "cyc_sd_db": 0.067,
+    "alt_db": 0.006
+   },
+   {
+    "note": "E2",
+    "t": 8.11,
+    "short": false,
+    "speaks": true,
+    "cents": -8.1,
+    "cyc_sd_db": 0.125,
+    "alt_db": 0.045
+   }
+  ]
+ }
+]

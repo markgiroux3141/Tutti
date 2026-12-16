@@ -1,0 +1,709 @@
+[
+ {
+  "take": "melody_hand_stopped_player_lips_horn",
+  "seconds": 17.77,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 5.0,
+    "cyc_sd_db": 0.163,
+    "alt_db": 0.104
+   },
+   {
+    "note": "A#3",
+    "t": 1.02,
+    "short": false,
+    "speaks": true,
+    "cents": -18.5,
+    "cyc_sd_db": 0.091,
+    "alt_db": 0.024
+   },
+   {
+    "note": "D4",
+    "t": 1.89,
+    "short": false,
+    "speaks": true,
+    "cents": -31.1,
+    "cyc_sd_db": 0.133,
+    "alt_db": 0.008
+   },
+   {
+    "note": "C4",
+    "t": 3.29,
+    "short": true,
+    "speaks": true,
+    "cents": -4.0,
+    "cyc_sd_db": 0.514,
+    "alt_db": 0.008
+   },
+   {
+    "note": "A#3",
+    "t": 3.73,
+    "short": false,
+    "speaks": true,
+    "cents": -23.3,
+    "cyc_sd_db": 0.095,
+    "alt_db": 0.007
+   },
+   {
+    "note": "F4",
+    "t": 4.63,
+    "short": false,
+    "speaks": true,
+    "cents": -48.5,
+    "cyc_sd_db": 0.153,
+    "alt_db": 0.002
+   },
+   {
+    "note": "D#4",
+    "t": 7.4,
+    "short": false,
+    "speaks": true,
+    "cents": -32.8,
+    "cyc_sd_db": 0.107,
+    "alt_db": 0.007
+   },
+   {
+    "note": "D4",
+    "t": 8.3,
+    "short": false,
+    "speaks": true,
+    "cents": -50.7,
+    "cyc_sd_db": 0.125,
+    "alt_db": 0.033
+   },
+   {
+    "note": "C4",
+    "t": 9.2,
+    "short": false,
+    "speaks": true,
+    "cents": -6.0,
+    "cyc_sd_db": 0.08,
+    "alt_db": 0.016
+   },
+   {
+    "note": "G3",
+    "t": 10.13,
+    "short": false,
+    "speaks": true,
+    "cents": -0.2,
+    "cyc_sd_db": 0.176,
+    "alt_db": 0.029
+   },
+   {
+    "note": "A#3",
+    "t": 11.0,
+    "short": false,
+    "speaks": true,
+    "cents": -12.2,
+    "cyc_sd_db": 0.236,
+    "alt_db": 0.012
+   },
+   {
+    "note": "C4",
+    "t": 12.35,
+    "short": false,
+    "speaks": true,
+    "cents": -5.2,
+    "cyc_sd_db": 0.088,
+    "alt_db": 0.014
+   },
+   {
+    "note": "D4",
+    "t": 12.82,
+    "short": false,
+    "speaks": true,
+    "cents": -34.4,
+    "cyc_sd_db": 0.192,
+    "alt_db": 0.006
+   },
+   {
+    "note": "F3",
+    "t": 13.72,
+    "short": false,
+    "speaks": true,
+    "cents": -18.7,
+    "cyc_sd_db": 0.09,
+    "alt_db": 0.001
+   },
+   {
+    "note": "A#3",
+    "t": 14.67,
+    "short": false,
+    "speaks": true,
+    "cents": -3.2,
+    "cyc_sd_db": 0.14,
+    "alt_db": 0.014
+   }
+  ],
+  "file": "melody_stopped_before.wav",
+  "what": "the take heard 2026-12-15 (a copy of lips/listen/melody_hand_stopped_player_lips_horn.wav)"
+ },
+ {
+  "take": "call_hand_stopped_player_lips_horn",
+  "seconds": 3.95,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 10.9,
+    "cyc_sd_db": 0.382,
+    "alt_db": 0.648
+   },
+   {
+    "note": "A#3",
+    "t": 0.61,
+    "short": true,
+    "speaks": true,
+    "cents": -15.8,
+    "cyc_sd_db": 0.321,
+    "alt_db": 0.175
+   },
+   {
+    "note": "D4",
+    "t": 1.07,
+    "short": false,
+    "speaks": true,
+    "cents": -31.1,
+    "cyc_sd_db": 0.096,
+    "alt_db": 0.023
+   },
+   {
+    "note": "F4",
+    "t": 1.61,
+    "short": true,
+    "speaks": true,
+    "cents": -30.7,
+    "cyc_sd_db": 0.552,
+    "alt_db": 0.013
+   },
+   {
+    "note": "D4",
+    "t": 2.09,
+    "short": true,
+    "speaks": true,
+    "cents": -39.0,
+    "cyc_sd_db": 0.549,
+    "alt_db": 0.065
+   },
+   {
+    "note": "A#3",
+    "t": 2.59,
+    "short": false,
+    "speaks": true,
+    "cents": -15.4,
+    "cyc_sd_db": 0.076,
+    "alt_db": 0.024
+   },
+   {
+    "note": "F3",
+    "t": 3.13,
+    "short": true,
+    "speaks": true,
+    "cents": -3.3,
+    "cyc_sd_db": 0.583,
+    "alt_db": 0.205
+   }
+  ],
+  "file": "call_stopped_before.wav",
+  "what": "the take heard 2026-12-15 (a copy of lips/listen/call_hand_stopped_player_lips_horn.wav)"
+ },
+ {
+  "take": "swell_f4_hand_stopped_player_lips_horn",
+  "seconds": 4.5,
+  "lowered_db": -0.4,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": -8.7,
+    "cyc_sd_db": 0.383,
+    "alt_db": 0.0
+   }
+  ],
+  "file": "swell_f4_stopped_before.wav",
+  "what": "the take heard 2026-12-15 (a copy of lips/listen/swell_f4_hand_stopped_player_lips_horn.wav)"
+ },
+ {
+  "take": "call_hand_stopped_player_lips_horn",
+  "seconds": 3.95,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 10.9,
+    "cyc_sd_db": 0.382,
+    "alt_db": 0.648
+   },
+   {
+    "note": "A#3",
+    "t": 0.61,
+    "short": true,
+    "speaks": true,
+    "cents": -12.8,
+    "cyc_sd_db": 0.321,
+    "alt_db": 0.133
+   },
+   {
+    "note": "D4",
+    "t": 1.07,
+    "short": false,
+    "speaks": true,
+    "cents": -29.4,
+    "cyc_sd_db": 0.086,
+    "alt_db": 0.002
+   },
+   {
+    "note": "F4",
+    "t": 1.61,
+    "short": true,
+    "speaks": true,
+    "cents": 2.9,
+    "cyc_sd_db": 0.423,
+    "alt_db": 0.033
+   },
+   {
+    "note": "D4",
+    "t": 2.09,
+    "short": true,
+    "speaks": true,
+    "cents": -39.3,
+    "cyc_sd_db": 0.297,
+    "alt_db": 0.086
+   },
+   {
+    "note": "A#3",
+    "t": 2.59,
+    "short": false,
+    "speaks": true,
+    "cents": -11.4,
+    "cyc_sd_db": 0.074,
+    "alt_db": 0.051
+   },
+   {
+    "note": "F3",
+    "t": 3.13,
+    "short": true,
+    "speaks": true,
+    "cents": -3.4,
+    "cyc_sd_db": 0.582,
+    "alt_db": 0.309
+   }
+  ],
+  "file": "call_stopped_fixed.wav",
+  "what": "the stopped chart picked with the margin, the edges looked for finely"
+ },
+ {
+  "take": "slur_call_hand_stopped_player_lips_horn",
+  "seconds": 4.3,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.05,
+    "short": false,
+    "speaks": true,
+    "cents": 10.1,
+    "cyc_sd_db": 0.235,
+    "alt_db": 0.255
+   },
+   {
+    "note": "A#3",
+    "t": 0.61,
+    "short": false,
+    "speaks": true,
+    "cents": -6.9,
+    "cyc_sd_db": 0.152,
+    "alt_db": 0.025
+   },
+   {
+    "note": "D4",
+    "t": 1.12,
+    "short": false,
+    "speaks": true,
+    "cents": -34.7,
+    "cyc_sd_db": 0.108,
+    "alt_db": 0.003
+   },
+   {
+    "note": "F4",
+    "t": 1.71,
+    "short": false,
+    "speaks": true,
+    "cents": 2.0,
+    "cyc_sd_db": 0.252,
+    "alt_db": 0.0
+   },
+   {
+    "note": "D4",
+    "t": 2.24,
+    "short": false,
+    "speaks": true,
+    "cents": -32.6,
+    "cyc_sd_db": 0.122,
+    "alt_db": 0.02
+   },
+   {
+    "note": "A#3",
+    "t": 2.79,
+    "short": false,
+    "speaks": true,
+    "cents": -14.0,
+    "cyc_sd_db": 0.061,
+    "alt_db": 0.007
+   },
+   {
+    "note": "F3",
+    "t": 3.38,
+    "short": false,
+    "speaks": true,
+    "cents": -5.3,
+    "cyc_sd_db": 0.074,
+    "alt_db": 0.004
+   }
+  ],
+  "file": "slur_call_stopped_fixed.wav",
+  "what": "the stopped chart picked with the margin, the edges looked for finely"
+ },
+ {
+  "take": "melody_hand_stopped_player_lips_horn",
+  "seconds": 17.77,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 5.0,
+    "cyc_sd_db": 0.163,
+    "alt_db": 0.104
+   },
+   {
+    "note": "A#3",
+    "t": 1.02,
+    "short": false,
+    "speaks": true,
+    "cents": -14.1,
+    "cyc_sd_db": 0.095,
+    "alt_db": 0.032
+   },
+   {
+    "note": "D4",
+    "t": 1.89,
+    "short": false,
+    "speaks": true,
+    "cents": -27.5,
+    "cyc_sd_db": 0.13,
+    "alt_db": 0.015
+   },
+   {
+    "note": "C4",
+    "t": 3.29,
+    "short": true,
+    "speaks": true,
+    "cents": -4.0,
+    "cyc_sd_db": 0.262,
+    "alt_db": 0.054
+   },
+   {
+    "note": "A#3",
+    "t": 3.73,
+    "short": false,
+    "speaks": true,
+    "cents": -18.5,
+    "cyc_sd_db": 0.087,
+    "alt_db": 0.043
+   },
+   {
+    "note": "F4",
+    "t": 4.63,
+    "short": false,
+    "speaks": true,
+    "cents": -10.6,
+    "cyc_sd_db": 0.124,
+    "alt_db": 0.005
+   },
+   {
+    "note": "D#4",
+    "t": 7.4,
+    "short": false,
+    "speaks": true,
+    "cents": -27.8,
+    "cyc_sd_db": 0.123,
+    "alt_db": 0.001
+   },
+   {
+    "note": "D4",
+    "t": 8.3,
+    "short": false,
+    "speaks": true,
+    "cents": -52.0,
+    "cyc_sd_db": 0.201,
+    "alt_db": 0.004
+   },
+   {
+    "note": "C4",
+    "t": 9.2,
+    "short": false,
+    "speaks": true,
+    "cents": -5.9,
+    "cyc_sd_db": 0.089,
+    "alt_db": 0.0
+   },
+   {
+    "note": "G3",
+    "t": 10.13,
+    "short": false,
+    "speaks": true,
+    "cents": -0.1,
+    "cyc_sd_db": 0.193,
+    "alt_db": 0.034
+   },
+   {
+    "note": "A#3",
+    "t": 11.0,
+    "short": false,
+    "speaks": true,
+    "cents": -7.7,
+    "cyc_sd_db": 0.271,
+    "alt_db": 0.018
+   },
+   {
+    "note": "C4",
+    "t": 12.35,
+    "short": false,
+    "speaks": true,
+    "cents": -4.9,
+    "cyc_sd_db": 0.07,
+    "alt_db": 0.016
+   },
+   {
+    "note": "D4",
+    "t": 12.82,
+    "short": false,
+    "speaks": true,
+    "cents": -34.7,
+    "cyc_sd_db": 0.19,
+    "alt_db": 0.002
+   },
+   {
+    "note": "F3",
+    "t": 13.72,
+    "short": false,
+    "speaks": true,
+    "cents": -18.8,
+    "cyc_sd_db": 0.089,
+    "alt_db": 0.007
+   },
+   {
+    "note": "A#3",
+    "t": 14.67,
+    "short": false,
+    "speaks": true,
+    "cents": -1.1,
+    "cyc_sd_db": 0.145,
+    "alt_db": 0.01
+   }
+  ],
+  "file": "melody_stopped_fixed.wav",
+  "what": "the stopped chart picked with the margin, the edges looked for finely"
+ },
+ {
+  "take": "swell_f4_hand_stopped_player_lips_horn",
+  "seconds": 4.5,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 9.4,
+    "cyc_sd_db": 0.464,
+    "alt_db": 0.001
+   }
+  ],
+  "file": "swell_f4_stopped_fixed.wav",
+  "what": "the stopped chart picked with the margin, the edges looked for finely"
+ },
+ {
+  "take": "terraced_f4_hand_stopped_player_lips_horn",
+  "seconds": 7.8,
+  "lowered_db": -1.0,
+  "lowered_plate_db": -0.7,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 14.1,
+    "cyc_sd_db": 0.136,
+    "alt_db": 0.001
+   },
+   {
+    "note": "F4",
+    "t": 1.61,
+    "short": false,
+    "speaks": true,
+    "cents": -3.1,
+    "cyc_sd_db": 0.627,
+    "alt_db": 0.011
+   },
+   {
+    "note": "F4",
+    "t": 3.07,
+    "short": false,
+    "speaks": true,
+    "cents": 8.9,
+    "cyc_sd_db": 0.295,
+    "alt_db": 0.003
+   },
+   {
+    "note": "F4",
+    "t": 4.61,
+    "short": false,
+    "speaks": true,
+    "cents": 2.6,
+    "cyc_sd_db": 0.379,
+    "alt_db": 0.055
+   },
+   {
+    "note": "F4",
+    "t": 6.09,
+    "short": false,
+    "speaks": true,
+    "cents": -6.5,
+    "cyc_sd_db": 0.554,
+    "alt_db": 0.012
+   }
+  ],
+  "file": "terraced_f4_stopped_fixed.wav",
+  "what": "the stopped chart picked with the margin, the edges looked for finely"
+ },
+ {
+  "take": "fanfare_hand_stopped_player_lips_horn",
+  "seconds": 7.06,
+  "lowered_db": -3.7,
+  "lowered_plate_db": -3.2,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": true,
+    "speaks": true,
+    "cents": 6.9,
+    "cyc_sd_db": 0.817,
+    "alt_db": 0.952
+   },
+   {
+    "note": "A#3",
+    "t": 0.73,
+    "short": true,
+    "speaks": true,
+    "cents": -5.7,
+    "cyc_sd_db": 0.296,
+    "alt_db": 0.169
+   },
+   {
+    "note": "A#3",
+    "t": 1.35,
+    "short": true,
+    "speaks": true,
+    "cents": -17.5,
+    "cyc_sd_db": 0.597,
+    "alt_db": 0.847
+   },
+   {
+    "note": "D4",
+    "t": 1.65,
+    "short": true,
+    "speaks": true,
+    "cents": -37.0,
+    "cyc_sd_db": 1.162,
+    "alt_db": 0.301
+   },
+   {
+    "note": "F4",
+    "t": 1.99,
+    "short": true,
+    "speaks": true,
+    "cents": -6.6,
+    "cyc_sd_db": 0.396,
+    "alt_db": 0.059
+   },
+   {
+    "note": "D4",
+    "t": 3.55,
+    "short": true,
+    "speaks": true,
+    "cents": -37.7,
+    "cyc_sd_db": 1.256,
+    "alt_db": 0.782
+   },
+   {
+    "note": "F4",
+    "t": 3.85,
+    "short": true,
+    "speaks": true,
+    "cents": 3.3,
+    "cyc_sd_db": 0.847,
+    "alt_db": 0.532
+   },
+   {
+    "note": "A#4",
+    "t": 4.18,
+    "short": true,
+    "speaks": true,
+    "cents": 1.2,
+    "cyc_sd_db": 0.284,
+    "alt_db": 0.021
+   },
+   {
+    "note": "F4",
+    "t": 4.47,
+    "short": true,
+    "speaks": true,
+    "cents": -8.1,
+    "cyc_sd_db": 0.316,
+    "alt_db": 0.028
+   },
+   {
+    "note": "D4",
+    "t": 4.77,
+    "short": true,
+    "speaks": true,
+    "cents": -29.5,
+    "cyc_sd_db": 0.616,
+    "alt_db": 0.003
+   },
+   {
+    "note": "A#3",
+    "t": 5.1,
+    "short": true,
+    "speaks": true,
+    "cents": -7.1,
+    "cyc_sd_db": 0.266,
+    "alt_db": 0.011
+   },
+   {
+    "note": "F3",
+    "t": 5.4,
+    "short": true,
+    "speaks": true,
+    "cents": -14.8,
+    "cyc_sd_db": 0.498,
+    "alt_db": 0.567
+   }
+  ],
+  "file": "fanfare_stopped_fixed.wav",
+  "what": "the stopped chart picked with the margin, the edges looked for finely"
+ }
+]

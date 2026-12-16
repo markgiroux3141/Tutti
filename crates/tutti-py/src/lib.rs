@@ -198,8 +198,11 @@ fn double_reed_run<'py>(
 /// The brass time loop (`brass.rs`'s `run`; `tutti/brass/lips.py` builds `model`, a
 /// `brass::BrassModel` as JSON). `per_sample` holds pm, tongue, lip_hz stacked (3 x n);
 /// `port_mass`, `port_k`, `shut` are n x ports, row-major. Returns (bell, mouthpiece, lips, h,
-/// flow, swing). Releases the GIL.
+/// flow, swing). `embouchure`: the lips' width (m) and mass law (`Lip.mu_hz`) per sample,
+/// stacked (2 x n), in place of the lip's own (`tutti/brass/horn_embouchure.py`); None: the
+/// lip's own, bit for bit. Releases the GIL.
 #[pyfunction]
+#[pyo3(signature = (model, per_sample, port_mass, port_k, shut, embouchure=None))]
 fn brass_run<'py>(
     py: Python<'py>,
     model: &str,
@@ -207,6 +210,7 @@ fn brass_run<'py>(
     port_mass: PyReadonlyArray1<'py, f64>,
     port_k: PyReadonlyArray1<'py, f64>,
     shut: PyReadonlyArray1<'py, u8>,
+    embouchure: Option<PyReadonlyArray1<'py, f64>>,
 ) -> PyResult<Bound<'py, PyAny>> {
     let m: brass::BrassModel =
         serde_json::from_str(model).map_err(|e| invalid(format!("brass_run: {e}")))?;
@@ -223,6 +227,13 @@ fn brass_run<'py>(
     if pmass.len() != n * np || pk.len() != n * np || sh.len() != n * np {
         return Err(invalid("brass_run: port arrays don't match"));
     }
+    let emb = match &embouchure {
+        Some(a) => Some(a.as_slice().map_err(invalid)?),
+        None => None,
+    };
+    if emb.is_some_and(|e| e.len() != 2 * n) {
+        return Err(invalid("brass_run: embouchure isn't 2 x n"));
+    }
     let inp = brass::BrassInputs {
         pm: &ps[..n],
         tongue: &ps[n..2 * n],
@@ -230,6 +241,7 @@ fn brass_run<'py>(
         port_mass: pmass,
         port_k: pk,
         shut: sh,
+        embouchure: emb.map(|e| (&e[..n], &e[n..])),
     };
     let o = py.detach(|| brass::run(&m, &inp));
     Ok((

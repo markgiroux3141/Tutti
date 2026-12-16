@@ -1,0 +1,928 @@
+[
+ {
+  "take": "call_hand_stopped_player_lips_horn",
+  "seconds": 3.95,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 10.8,
+    "cyc_sd_db": 0.417,
+    "alt_db": 0.763
+   },
+   {
+    "note": "A#3",
+    "t": 0.61,
+    "short": true,
+    "speaks": true,
+    "cents": -6.5,
+    "cyc_sd_db": 0.789,
+    "alt_db": 0.422
+   },
+   {
+    "note": "D4",
+    "t": 1.07,
+    "short": false,
+    "speaks": true,
+    "cents": -8.4,
+    "cyc_sd_db": 0.181,
+    "alt_db": 0.039
+   },
+   {
+    "note": "F4",
+    "t": 1.61,
+    "short": true,
+    "speaks": true,
+    "cents": 2.6,
+    "cyc_sd_db": 0.51,
+    "alt_db": 0.017
+   },
+   {
+    "note": "D4",
+    "t": 2.09,
+    "short": true,
+    "speaks": true,
+    "cents": -16.7,
+    "cyc_sd_db": 0.471,
+    "alt_db": 0.162
+   },
+   {
+    "note": "A#3",
+    "t": 2.59,
+    "short": false,
+    "speaks": true,
+    "cents": -7.0,
+    "cyc_sd_db": 0.148,
+    "alt_db": 0.052
+   },
+   {
+    "note": "F3",
+    "t": 3.13,
+    "short": true,
+    "speaks": true,
+    "cents": -3.6,
+    "cyc_sd_db": 0.345,
+    "alt_db": 0.032
+   }
+  ]
+ },
+ {
+  "take": "call_hand_stopped_even_lips_horn",
+  "seconds": 3.95,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 0.7,
+    "cyc_sd_db": 0.226,
+    "alt_db": 0.375
+   },
+   {
+    "note": "A#3",
+    "t": 0.6,
+    "short": false,
+    "speaks": true,
+    "cents": -0.6,
+    "cyc_sd_db": 0.15,
+    "alt_db": 0.009
+   },
+   {
+    "note": "D4",
+    "t": 1.1,
+    "short": false,
+    "speaks": true,
+    "cents": -11.3,
+    "cyc_sd_db": 0.212,
+    "alt_db": 0.027
+   },
+   {
+    "note": "F4",
+    "t": 1.6,
+    "short": false,
+    "speaks": true,
+    "cents": -0.2,
+    "cyc_sd_db": 0.102,
+    "alt_db": 0.004
+   },
+   {
+    "note": "D4",
+    "t": 2.1,
+    "short": false,
+    "speaks": true,
+    "cents": -11.2,
+    "cyc_sd_db": 0.167,
+    "alt_db": 0.013
+   },
+   {
+    "note": "A#3",
+    "t": 2.6,
+    "short": false,
+    "speaks": true,
+    "cents": -0.9,
+    "cyc_sd_db": 0.309,
+    "alt_db": 0.02
+   },
+   {
+    "note": "F3",
+    "t": 3.1,
+    "short": false,
+    "speaks": true,
+    "cents": 0.6,
+    "cyc_sd_db": 0.193,
+    "alt_db": 0.233
+   }
+  ]
+ },
+ {
+  "take": "slur_call_hand_stopped_player_lips_horn",
+  "seconds": 4.3,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.05,
+    "short": false,
+    "speaks": true,
+    "cents": 9.9,
+    "cyc_sd_db": 0.165,
+    "alt_db": 0.249
+   },
+   {
+    "note": "A#3",
+    "t": 0.61,
+    "short": false,
+    "speaks": true,
+    "cents": -1.7,
+    "cyc_sd_db": 0.364,
+    "alt_db": 0.005
+   },
+   {
+    "note": "D4",
+    "t": 1.12,
+    "short": false,
+    "speaks": true,
+    "cents": -13.5,
+    "cyc_sd_db": 0.235,
+    "alt_db": 0.025
+   },
+   {
+    "note": "F4",
+    "t": 1.71,
+    "short": false,
+    "speaks": true,
+    "cents": 2.2,
+    "cyc_sd_db": 0.197,
+    "alt_db": 0.001
+   },
+   {
+    "note": "D4",
+    "t": 2.24,
+    "short": false,
+    "speaks": true,
+    "cents": -11.2,
+    "cyc_sd_db": 0.117,
+    "alt_db": 0.008
+   },
+   {
+    "note": "A#3",
+    "t": 2.79,
+    "short": false,
+    "speaks": true,
+    "cents": -8.5,
+    "cyc_sd_db": 0.063,
+    "alt_db": 0.002
+   },
+   {
+    "note": "F3",
+    "t": 3.38,
+    "short": false,
+    "speaks": true,
+    "cents": -5.1,
+    "cyc_sd_db": 0.101,
+    "alt_db": 0.052
+   }
+  ]
+ },
+ {
+  "take": "slur_call_hand_stopped_even_lips_horn",
+  "seconds": 4.3,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.05,
+    "short": false,
+    "speaks": true,
+    "cents": -0.4,
+    "cyc_sd_db": 0.171,
+    "alt_db": 0.157
+   },
+   {
+    "note": "A#3",
+    "t": 0.6,
+    "short": false,
+    "speaks": true,
+    "cents": -0.3,
+    "cyc_sd_db": 0.219,
+    "alt_db": 0.024
+   },
+   {
+    "note": "D4",
+    "t": 1.15,
+    "short": false,
+    "speaks": true,
+    "cents": -11.3,
+    "cyc_sd_db": 0.24,
+    "alt_db": 0.024
+   },
+   {
+    "note": "F4",
+    "t": 1.7,
+    "short": false,
+    "speaks": true,
+    "cents": -0.6,
+    "cyc_sd_db": 0.158,
+    "alt_db": 0.011
+   },
+   {
+    "note": "D4",
+    "t": 2.25,
+    "short": false,
+    "speaks": true,
+    "cents": -11.4,
+    "cyc_sd_db": 0.13,
+    "alt_db": 0.001
+   },
+   {
+    "note": "A#3",
+    "t": 2.8,
+    "short": false,
+    "speaks": true,
+    "cents": -0.3,
+    "cyc_sd_db": 0.39,
+    "alt_db": 0.016
+   },
+   {
+    "note": "F3",
+    "t": 3.35,
+    "short": false,
+    "speaks": true,
+    "cents": -0.7,
+    "cyc_sd_db": 0.085,
+    "alt_db": 0.037
+   }
+  ]
+ },
+ {
+  "take": "melody_hand_stopped_player_lips_horn",
+  "seconds": 17.77,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 4.9,
+    "cyc_sd_db": 0.185,
+    "alt_db": 0.139
+   },
+   {
+    "note": "A#3",
+    "t": 1.02,
+    "short": false,
+    "speaks": true,
+    "cents": -7.2,
+    "cyc_sd_db": 0.16,
+    "alt_db": 0.009
+   },
+   {
+    "note": "D4",
+    "t": 1.89,
+    "short": false,
+    "speaks": true,
+    "cents": -6.8,
+    "cyc_sd_db": 0.11,
+    "alt_db": 0.027
+   },
+   {
+    "note": "C4",
+    "t": 3.29,
+    "short": true,
+    "speaks": true,
+    "cents": -3.9,
+    "cyc_sd_db": 1.025,
+    "alt_db": 0.215
+   },
+   {
+    "note": "A#3",
+    "t": 3.73,
+    "short": false,
+    "speaks": true,
+    "cents": -12.8,
+    "cyc_sd_db": 0.127,
+    "alt_db": 0.008
+   },
+   {
+    "note": "F4",
+    "t": 4.63,
+    "short": false,
+    "speaks": true,
+    "cents": -11.7,
+    "cyc_sd_db": 0.128,
+    "alt_db": 0.012
+   },
+   {
+    "note": "D#4",
+    "t": 7.4,
+    "short": false,
+    "speaks": true,
+    "cents": -7.3,
+    "cyc_sd_db": 0.181,
+    "alt_db": 0.025
+   },
+   {
+    "note": "D4",
+    "t": 8.3,
+    "short": false,
+    "speaks": true,
+    "cents": -30.0,
+    "cyc_sd_db": 0.155,
+    "alt_db": 0.002
+   },
+   {
+    "note": "C4",
+    "t": 9.2,
+    "short": false,
+    "speaks": true,
+    "cents": -5.9,
+    "cyc_sd_db": 0.089,
+    "alt_db": 0.011
+   },
+   {
+    "note": "G3",
+    "t": 10.13,
+    "short": false,
+    "speaks": true,
+    "cents": -0.1,
+    "cyc_sd_db": 0.162,
+    "alt_db": 0.033
+   },
+   {
+    "note": "A#3",
+    "t": 11.0,
+    "short": false,
+    "speaks": true,
+    "cents": -2.2,
+    "cyc_sd_db": 0.611,
+    "alt_db": 0.006
+   },
+   {
+    "note": "C4",
+    "t": 12.35,
+    "short": false,
+    "speaks": true,
+    "cents": -5.0,
+    "cyc_sd_db": 0.056,
+    "alt_db": 0.001
+   },
+   {
+    "note": "D4",
+    "t": 12.82,
+    "short": false,
+    "speaks": true,
+    "cents": -13.9,
+    "cyc_sd_db": 0.254,
+    "alt_db": 0.004
+   },
+   {
+    "note": "F3",
+    "t": 13.72,
+    "short": false,
+    "speaks": true,
+    "cents": -18.4,
+    "cyc_sd_db": 0.088,
+    "alt_db": 0.031
+   },
+   {
+    "note": "A#3",
+    "t": 14.67,
+    "short": false,
+    "speaks": true,
+    "cents": 7.4,
+    "cyc_sd_db": 0.203,
+    "alt_db": 0.013
+   }
+  ]
+ },
+ {
+  "take": "melody_hand_stopped_even_lips_horn",
+  "seconds": 17.77,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 0.3,
+    "cyc_sd_db": 0.094,
+    "alt_db": 0.058
+   },
+   {
+    "note": "A#3",
+    "t": 1.01,
+    "short": false,
+    "speaks": true,
+    "cents": -0.3,
+    "cyc_sd_db": 0.179,
+    "alt_db": 0.01
+   },
+   {
+    "note": "D4",
+    "t": 1.92,
+    "short": false,
+    "speaks": true,
+    "cents": -11.7,
+    "cyc_sd_db": 0.139,
+    "alt_db": 0.024
+   },
+   {
+    "note": "C4",
+    "t": 3.28,
+    "short": false,
+    "speaks": true,
+    "cents": 0.1,
+    "cyc_sd_db": 0.052,
+    "alt_db": 0.013
+   },
+   {
+    "note": "A#3",
+    "t": 3.74,
+    "short": false,
+    "speaks": true,
+    "cents": -0.4,
+    "cyc_sd_db": 0.146,
+    "alt_db": 0.002
+   },
+   {
+    "note": "F4",
+    "t": 4.65,
+    "short": false,
+    "speaks": true,
+    "cents": -0.3,
+    "cyc_sd_db": 0.094,
+    "alt_db": 0.002
+   },
+   {
+    "note": "D#4",
+    "t": 7.37,
+    "short": false,
+    "speaks": true,
+    "cents": -0.3,
+    "cyc_sd_db": 0.1,
+    "alt_db": 0.013
+   },
+   {
+    "note": "D4",
+    "t": 8.28,
+    "short": false,
+    "speaks": true,
+    "cents": -11.8,
+    "cyc_sd_db": 0.115,
+    "alt_db": 0.056
+   },
+   {
+    "note": "C4",
+    "t": 9.19,
+    "short": false,
+    "speaks": true,
+    "cents": -0.2,
+    "cyc_sd_db": 0.056,
+    "alt_db": 0.013
+   },
+   {
+    "note": "G3",
+    "t": 10.1,
+    "short": false,
+    "speaks": true,
+    "cents": -0.4,
+    "cyc_sd_db": 0.086,
+    "alt_db": 0.016
+   },
+   {
+    "note": "A#3",
+    "t": 11.01,
+    "short": false,
+    "speaks": true,
+    "cents": -0.5,
+    "cyc_sd_db": 0.083,
+    "alt_db": 0.006
+   },
+   {
+    "note": "C4",
+    "t": 12.37,
+    "short": false,
+    "speaks": true,
+    "cents": 0.2,
+    "cyc_sd_db": 0.059,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D4",
+    "t": 12.83,
+    "short": false,
+    "speaks": true,
+    "cents": -11.7,
+    "cyc_sd_db": 0.141,
+    "alt_db": 0.026
+   },
+   {
+    "note": "F3",
+    "t": 13.74,
+    "short": false,
+    "speaks": true,
+    "cents": 0.2,
+    "cyc_sd_db": 0.116,
+    "alt_db": 0.02
+   },
+   {
+    "note": "A#3",
+    "t": 14.65,
+    "short": false,
+    "speaks": true,
+    "cents": -0.3,
+    "cyc_sd_db": 0.075,
+    "alt_db": 0.005
+   }
+  ]
+ },
+ {
+  "take": "swell_f4_hand_stopped_player_lips_horn",
+  "seconds": 4.5,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 1.8,
+    "cyc_sd_db": 0.444,
+    "alt_db": 0.026
+   }
+  ]
+ },
+ {
+  "take": "swell_f4_hand_stopped_even_lips_horn",
+  "seconds": 4.5,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": -6.5,
+    "cyc_sd_db": 0.113,
+    "alt_db": 0.014
+   }
+  ]
+ },
+ {
+  "take": "terraced_f4_hand_stopped_player_lips_horn",
+  "seconds": 7.8,
+  "lowered_db": -1.1,
+  "lowered_plate_db": -0.9,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 6.9,
+    "cyc_sd_db": 0.129,
+    "alt_db": 0.01
+   },
+   {
+    "note": "F4",
+    "t": 1.61,
+    "short": false,
+    "speaks": true,
+    "cents": -4.8,
+    "cyc_sd_db": 0.577,
+    "alt_db": 0.028
+   },
+   {
+    "note": "F4",
+    "t": 3.07,
+    "short": false,
+    "speaks": true,
+    "cents": 8.8,
+    "cyc_sd_db": 0.336,
+    "alt_db": 0.009
+   },
+   {
+    "note": "F4",
+    "t": 4.61,
+    "short": false,
+    "speaks": true,
+    "cents": -0.6,
+    "cyc_sd_db": 0.465,
+    "alt_db": 0.025
+   },
+   {
+    "note": "F4",
+    "t": 6.09,
+    "short": false,
+    "speaks": true,
+    "cents": -8.3,
+    "cyc_sd_db": 0.539,
+    "alt_db": 0.002
+   }
+  ]
+ },
+ {
+  "take": "terraced_f4_hand_stopped_even_lips_horn",
+  "seconds": 7.8,
+  "lowered_db": -1.1,
+  "lowered_plate_db": -0.1,
+  "notes": [
+   {
+    "note": "F4",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 3.2,
+    "cyc_sd_db": 0.09,
+    "alt_db": 0.002
+   },
+   {
+    "note": "F4",
+    "t": 1.6,
+    "short": false,
+    "speaks": true,
+    "cents": -0.2,
+    "cyc_sd_db": 0.074,
+    "alt_db": 0.008
+   },
+   {
+    "note": "F4",
+    "t": 3.1,
+    "short": false,
+    "speaks": true,
+    "cents": -0.4,
+    "cyc_sd_db": 0.084,
+    "alt_db": 0.002
+   },
+   {
+    "note": "F4",
+    "t": 4.6,
+    "short": false,
+    "speaks": true,
+    "cents": -6.9,
+    "cyc_sd_db": 0.096,
+    "alt_db": 0.004
+   },
+   {
+    "note": "F4",
+    "t": 6.1,
+    "short": false,
+    "speaks": true,
+    "cents": -5.9,
+    "cyc_sd_db": 0.28,
+    "alt_db": 0.003
+   }
+  ]
+ },
+ {
+  "take": "fanfare_hand_stopped_player_lips_horn",
+  "seconds": 7.06,
+  "lowered_db": -3.3,
+  "lowered_plate_db": -3.0,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": true,
+    "speaks": true,
+    "cents": 4.6,
+    "cyc_sd_db": 0.932,
+    "alt_db": 0.763
+   },
+   {
+    "note": "A#3",
+    "t": 0.73,
+    "short": true,
+    "speaks": true,
+    "cents": 9.1,
+    "cyc_sd_db": 0.155,
+    "alt_db": 0.166
+   },
+   {
+    "note": "A#3",
+    "t": 1.35,
+    "short": true,
+    "speaks": true,
+    "cents": 7.2,
+    "cyc_sd_db": 0.78,
+    "alt_db": 0.929
+   },
+   {
+    "note": "D4",
+    "t": 1.65,
+    "short": true,
+    "speaks": true,
+    "cents": -19.8,
+    "cyc_sd_db": 1.556,
+    "alt_db": 0.833
+   },
+   {
+    "note": "F4",
+    "t": 1.99,
+    "short": true,
+    "speaks": true,
+    "cents": -10.3,
+    "cyc_sd_db": 0.393,
+    "alt_db": 0.115
+   },
+   {
+    "note": "D4",
+    "t": 3.55,
+    "short": true,
+    "speaks": true,
+    "cents": -20.1,
+    "cyc_sd_db": 1.306,
+    "alt_db": 0.927
+   },
+   {
+    "note": "F4",
+    "t": 3.85,
+    "short": true,
+    "speaks": true,
+    "cents": 1.4,
+    "cyc_sd_db": 0.823,
+    "alt_db": 0.62
+   },
+   {
+    "note": "A#4",
+    "t": 4.18,
+    "short": true,
+    "speaks": true,
+    "cents": -18.0,
+    "cyc_sd_db": 0.147,
+    "alt_db": 0.098
+   },
+   {
+    "note": "F4",
+    "t": 4.47,
+    "short": true,
+    "speaks": true,
+    "cents": -11.2,
+    "cyc_sd_db": 0.225,
+    "alt_db": 0.025
+   },
+   {
+    "note": "D4",
+    "t": 4.77,
+    "short": true,
+    "speaks": true,
+    "cents": -18.6,
+    "cyc_sd_db": 0.366,
+    "alt_db": 0.249
+   },
+   {
+    "note": "A#3",
+    "t": 5.1,
+    "short": true,
+    "speaks": true,
+    "cents": -1.9,
+    "cyc_sd_db": 0.335,
+    "alt_db": 0.077
+   },
+   {
+    "note": "F3",
+    "t": 5.4,
+    "short": true,
+    "speaks": true,
+    "cents": -14.1,
+    "cyc_sd_db": 0.624,
+    "alt_db": 0.563
+   }
+  ]
+ },
+ {
+  "take": "fanfare_hand_stopped_even_lips_horn",
+  "seconds": 7.06,
+  "lowered_db": -3.9,
+  "lowered_plate_db": -3.3,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": true,
+    "speaks": true,
+    "cents": 8.3,
+    "cyc_sd_db": 0.958,
+    "alt_db": 1.197
+   },
+   {
+    "note": "A#3",
+    "t": 0.72,
+    "short": true,
+    "speaks": true,
+    "cents": -0.6,
+    "cyc_sd_db": 0.198,
+    "alt_db": 0.031
+   },
+   {
+    "note": "A#3",
+    "t": 1.35,
+    "short": true,
+    "speaks": true,
+    "cents": 2.7,
+    "cyc_sd_db": 0.848,
+    "alt_db": 0.914
+   },
+   {
+    "note": "D4",
+    "t": 1.66,
+    "short": true,
+    "speaks": true,
+    "cents": -12.7,
+    "cyc_sd_db": 0.936,
+    "alt_db": 0.893
+   },
+   {
+    "note": "F4",
+    "t": 1.98,
+    "short": true,
+    "speaks": true,
+    "cents": -10.2,
+    "cyc_sd_db": 0.382,
+    "alt_db": 0.226
+   },
+   {
+    "note": "D4",
+    "t": 3.54,
+    "short": true,
+    "speaks": true,
+    "cents": -12.4,
+    "cyc_sd_db": 1.071,
+    "alt_db": 1.066
+   },
+   {
+    "note": "F4",
+    "t": 3.85,
+    "short": true,
+    "speaks": true,
+    "cents": 5.5,
+    "cyc_sd_db": 0.859,
+    "alt_db": 0.694
+   },
+   {
+    "note": "A#4",
+    "t": 4.16,
+    "short": true,
+    "speaks": true,
+    "cents": -8.2,
+    "cyc_sd_db": 0.327,
+    "alt_db": 0.073
+   },
+   {
+    "note": "F4",
+    "t": 4.47,
+    "short": true,
+    "speaks": true,
+    "cents": -8.8,
+    "cyc_sd_db": 0.175,
+    "alt_db": 0.002
+   },
+   {
+    "note": "D4",
+    "t": 4.79,
+    "short": true,
+    "speaks": true,
+    "cents": -19.1,
+    "cyc_sd_db": 0.518,
+    "alt_db": 0.03
+   },
+   {
+    "note": "A#3",
+    "t": 5.1,
+    "short": true,
+    "speaks": true,
+    "cents": -0.1,
+    "cyc_sd_db": 0.372,
+    "alt_db": 0.11
+   },
+   {
+    "note": "F3",
+    "t": 5.41,
+    "short": true,
+    "speaks": true,
+    "cents": -1.0,
+    "cyc_sd_db": 0.449,
+    "alt_db": 0.529
+   }
+  ]
+ }
+]

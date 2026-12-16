@@ -1,0 +1,40 @@
+device: "Paxman model 40 B flat / F alto horn (open B flat tubing, with its mouthpiece); Alexander
+  model 103 F / B flat horn (open B flat tubing)"
+curve: "Fig. 1: the Paxman's internal bore profile (radius against the distance from the
+  mouthpiece's rim; pulse reflectometry for the tubing, mechanical for the mouthpiece and the
+  bell). Fig. 3: the Alexander's input impedance with two players' hands and without a hand.
+  Fig. 4: the Paxman's input impedance measured without and with a hand, and the authors' 1-D
+  transmission-line prediction from the Fig. 1 bore"
+document: "Computer Simulation of the Acoustic Impedance of Modern Orchestral Horns (Parallel
+  Computing: Current & Future Issues of High-End Computing, Proc. ParCo 2005, NIC Series 33,
+  pp. 423-430, 2006)"
+publisher: "Benoit, Chick (University of Edinburgh); John von Neumann Institute for Computing"
+date: 2006
+figure: "Figs. 1 (p. 425), 3 and 4 (p. 427)"
+scan_source: "web: https://audioroundtable.com (a copy of the NIC Series PDF; local copy
+  cache/woodwind/sources/horn/audioroundtable_computer_simulation_orchestral_horn_impedance.pdf,
+  sha256 be0e83115f1fdac455472d50e90147f0cfb7b472303741c4dea9fb588853cbc3)"
+digitized_with: "scripts/brass/horn_digitize/ (pdfvec.py: the page's vector paths, pymupdf;
+  benoit_axes.py, benoit_extract.py: Fig. 1; benoit_imp.py, benoit_imp2.py, save_imp.py: Figs. 3-4)"
+digitized_by: "Claude (Fable 5.2)"
+digitized_on: 2026-12-14
+axis_calibration: "the axes' tick marks on the page: Fig. 1 x 0-2500, y 0-160; Figs. 3-4 x
+  0-1200 Hz, y log 1-10 MOhm"
+estimated_error: "the paths are the plotted data. Fig. 1: 0.97 mm in x, 0.11 mm in radius (the
+  plot's own steps). Figs. 3-4: ~0.3 Hz; broken lines are sampled only where a dash or a dot is
+  drawn (a peak's top can fall in a gap: its height is a lower bound to ~0.3 dB)"
+files:
+  - benoit_chick_2006_fig1_paxman40_bflat_bore.csv
+  - benoit_chick_2006_fig3_alexander103_open_bflat_no_hand.csv
+  - benoit_chick_2006_fig3_alexander103_open_bflat_hand_player_a.csv
+  - benoit_chick_2006_fig3_alexander103_open_bflat_hand_player_b.csv
+  - benoit_chick_2006_fig4_paxman40_open_bflat_measured_no_hand.csv
+  - benoit_chick_2006_fig4_paxman40_open_bflat_measured_hand.csv
+  - benoit_chick_2006_fig4_paxman40_open_bflat_predicted_1d_tl.csv
+notes: "Fig. 1's axis labels are wrong in the paper (they read Frequency (Hz) / Impedance (MOhm));
+  the caption says bore profile, and the numbers are a horn's in mm (2735 long, 155 at the rim:
+  a 310 mm bell), so x is read as the axial distance and y as the radius, both in mm. Figs. 3-4:
+  the three curves are told apart by the paths' dash lengths (solid, 0.66 pt dashes, 0.26 pt
+  dots) and named by the legends; the impedance unit is the paper's MOhm, taken as MPa s / m^3.
+  The published bore's resonances are 49-100 c above the same horn's measured ones (the paper's
+  own prediction: 19-74 c above): docs/brass/HORN_PLAN.md."

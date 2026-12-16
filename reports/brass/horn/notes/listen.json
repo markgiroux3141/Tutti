@@ -1,0 +1,1372 @@
+[
+ {
+  "take": "open_notes_hand_out",
+  "seconds": 7.17,
+  "notes": [
+   {
+    "note": "A#2",
+    "speaks": true,
+    "cents": -0.5,
+    "cyc_sd_db": 0.02,
+    "alt_db": 0.007
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 0.7,
+    "cyc_sd_db": 0.022,
+    "alt_db": 0.007
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 24.0,
+    "cyc_sd_db": 0.053,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -3.6,
+    "cyc_sd_db": 0.022,
+    "alt_db": 0.004
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 38.1,
+    "cyc_sd_db": 0.025,
+    "alt_db": 0.002
+   },
+   {
+    "note": "A#4",
+    "speaks": true,
+    "cents": 23.5,
+    "cyc_sd_db": 0.024,
+    "alt_db": 0.002
+   }
+  ]
+ },
+ {
+  "take": "scale_hand_out",
+  "seconds": 6.87,
+  "notes": [
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 24.7,
+    "cyc_sd_db": 0.104,
+    "alt_db": 0.016
+   },
+   {
+    "note": "C4",
+    "speaks": true,
+    "cents": -0.4,
+    "cyc_sd_db": 0.055,
+    "alt_db": 0.011
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -4.1,
+    "cyc_sd_db": 0.035,
+    "alt_db": 0.001
+   },
+   {
+    "note": "D#4",
+    "speaks": true,
+    "cents": 3.4,
+    "cyc_sd_db": 0.136,
+    "alt_db": 0.024
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 37.5,
+    "cyc_sd_db": 0.041,
+    "alt_db": 0.009
+   },
+   {
+    "note": "G4",
+    "speaks": true,
+    "cents": 12.1,
+    "cyc_sd_db": 0.095,
+    "alt_db": 0.02
+   },
+   {
+    "note": "A4",
+    "speaks": true,
+    "cents": 17.1,
+    "cyc_sd_db": 0.079,
+    "alt_db": 0.032
+   },
+   {
+    "note": "A#4",
+    "speaks": true,
+    "cents": 23.8,
+    "cyc_sd_db": 0.037,
+    "alt_db": 0.013
+   },
+   {
+    "note": "A4",
+    "speaks": true,
+    "cents": 17.0,
+    "cyc_sd_db": 0.094,
+    "alt_db": 0.019
+   },
+   {
+    "note": "G4",
+    "speaks": true,
+    "cents": 12.1,
+    "cyc_sd_db": 0.079,
+    "alt_db": 0.021
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 37.4,
+    "cyc_sd_db": 0.061,
+    "alt_db": 0.005
+   },
+   {
+    "note": "D#4",
+    "speaks": true,
+    "cents": 3.4,
+    "cyc_sd_db": 0.115,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -4.1,
+    "cyc_sd_db": 0.051,
+    "alt_db": 0.01
+   },
+   {
+    "note": "C4",
+    "speaks": true,
+    "cents": -0.4,
+    "cyc_sd_db": 0.065,
+    "alt_db": 0.011
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 24.7,
+    "cyc_sd_db": 0.093,
+    "alt_db": 0.016
+   }
+  ]
+ },
+ {
+  "take": "low_scale_hand_out",
+  "seconds": 7.32,
+  "notes": [
+   {
+    "note": "A#2",
+    "speaks": true,
+    "cents": -2.0,
+    "cyc_sd_db": 0.035,
+    "alt_db": 0.038
+   },
+   {
+    "note": "C3",
+    "speaks": true,
+    "cents": 3.5,
+    "cyc_sd_db": 0.057,
+    "alt_db": 0.004
+   },
+   {
+    "note": "D3",
+    "speaks": true,
+    "cents": 2.0,
+    "cyc_sd_db": 0.043,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D#3",
+    "speaks": true,
+    "cents": -2.3,
+    "cyc_sd_db": 0.052,
+    "alt_db": 0.007
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 0.3,
+    "cyc_sd_db": 0.028,
+    "alt_db": 0.017
+   },
+   {
+    "note": "G3",
+    "speaks": true,
+    "cents": 19.0,
+    "cyc_sd_db": 0.049,
+    "alt_db": 0.024
+   },
+   {
+    "note": "A3",
+    "speaks": true,
+    "cents": 16.1,
+    "cyc_sd_db": 0.055,
+    "alt_db": 0.012
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 24.3,
+    "cyc_sd_db": 0.042,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A3",
+    "speaks": true,
+    "cents": 16.1,
+    "cyc_sd_db": 0.061,
+    "alt_db": 0.003
+   },
+   {
+    "note": "G3",
+    "speaks": true,
+    "cents": 19.0,
+    "cyc_sd_db": 0.072,
+    "alt_db": 0.019
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 0.3,
+    "cyc_sd_db": 0.05,
+    "alt_db": 0.03
+   },
+   {
+    "note": "D#3",
+    "speaks": true,
+    "cents": -2.4,
+    "cyc_sd_db": 0.114,
+    "alt_db": 0.0
+   },
+   {
+    "note": "D3",
+    "speaks": true,
+    "cents": 2.0,
+    "cyc_sd_db": 0.081,
+    "alt_db": 0.017
+   },
+   {
+    "note": "C3",
+    "speaks": true,
+    "cents": 3.5,
+    "cyc_sd_db": 0.035,
+    "alt_db": 0.002
+   },
+   {
+    "note": "A#2",
+    "speaks": true,
+    "cents": -2.1,
+    "cyc_sd_db": 0.037,
+    "alt_db": 0.019
+   }
+  ]
+ },
+ {
+  "take": "call_hand_out",
+  "seconds": 7.07,
+  "notes": [
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 1.3,
+    "cyc_sd_db": 0.033,
+    "alt_db": 0.005
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 24.2,
+    "cyc_sd_db": 0.046,
+    "alt_db": 0.007
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -3.8,
+    "cyc_sd_db": 0.022,
+    "alt_db": 0.004
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 38.2,
+    "cyc_sd_db": 0.039,
+    "alt_db": 0.0
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -3.8,
+    "cyc_sd_db": 0.025,
+    "alt_db": 0.004
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 24.1,
+    "cyc_sd_db": 0.055,
+    "alt_db": 0.006
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 1.3,
+    "cyc_sd_db": 0.026,
+    "alt_db": 0.016
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 0.8,
+    "cyc_sd_db": 0.029,
+    "alt_db": 0.012
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 26.0,
+    "cyc_sd_db": 0.023,
+    "alt_db": 0.005
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 41.2,
+    "cyc_sd_db": 0.031,
+    "alt_db": 0.001
+   }
+  ]
+ },
+ {
+  "take": "slur_hand_out",
+  "seconds": 4.5,
+  "notes": [
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 0.2,
+    "cyc_sd_db": 0.025,
+    "alt_db": 0.018
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 24.4,
+    "cyc_sd_db": 0.108,
+    "alt_db": 0.011
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -318.1,
+    "cyc_sd_db": 0.107,
+    "alt_db": 0.01
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 37.7,
+    "cyc_sd_db": 0.026,
+    "alt_db": 0.0
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -3.7,
+    "cyc_sd_db": 0.027,
+    "alt_db": 0.003
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 24.4,
+    "cyc_sd_db": 0.068,
+    "alt_db": 0.005
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 0.4,
+    "cyc_sd_db": 0.026,
+    "alt_db": 0.006
+   }
+  ]
+ },
+ {
+  "take": "dynamics_a3_hand_out",
+  "seconds": 5.05,
+  "notes": [
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 20.6,
+    "cyc_sd_db": 0.038,
+    "alt_db": 0.001
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 24.2,
+    "cyc_sd_db": 0.042,
+    "alt_db": 0.001
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 28.6,
+    "cyc_sd_db": 0.042,
+    "alt_db": 0.004
+   }
+  ]
+ },
+ {
+  "take": "dynamics_f4_hand_out",
+  "seconds": 5.05,
+  "notes": [
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 32.9,
+    "cyc_sd_db": 0.017,
+    "alt_db": 0.017
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 38.0,
+    "cyc_sd_db": 0.024,
+    "alt_db": 0.001
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 45.3,
+    "cyc_sd_db": 0.026,
+    "alt_db": 0.001
+   }
+  ]
+ },
+ {
+  "take": "open_notes_hand_normal",
+  "seconds": 7.17,
+  "notes": [
+   {
+    "note": "A#2",
+    "speaks": true,
+    "cents": -5.7,
+    "cyc_sd_db": 0.029,
+    "alt_db": 0.041
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -1.9,
+    "cyc_sd_db": 0.039,
+    "alt_db": 0.009
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 0.6,
+    "cyc_sd_db": 0.045,
+    "alt_db": 0.007
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -20.1,
+    "cyc_sd_db": 0.027,
+    "alt_db": 0.005
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 0.1,
+    "cyc_sd_db": 0.028,
+    "alt_db": 0.002
+   },
+   {
+    "note": "A#4",
+    "speaks": true,
+    "cents": -1.4,
+    "cyc_sd_db": 0.03,
+    "alt_db": 0.003
+   }
+  ]
+ },
+ {
+  "take": "scale_hand_normal",
+  "seconds": 6.87,
+  "notes": [
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 0.3,
+    "cyc_sd_db": 0.146,
+    "alt_db": 0.016
+   },
+   {
+    "note": "C4",
+    "speaks": true,
+    "cents": -27.3,
+    "cyc_sd_db": 0.106,
+    "alt_db": 0.007
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -19.4,
+    "cyc_sd_db": 0.095,
+    "alt_db": 0.001
+   },
+   {
+    "note": "D#4",
+    "speaks": true,
+    "cents": 2.6,
+    "cyc_sd_db": 0.202,
+    "alt_db": 0.017
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 0.3,
+    "cyc_sd_db": 0.071,
+    "alt_db": 0.001
+   },
+   {
+    "note": "G4",
+    "speaks": true,
+    "cents": 1.0,
+    "cyc_sd_db": 0.063,
+    "alt_db": 0.001
+   },
+   {
+    "note": "A4",
+    "speaks": true,
+    "cents": 1.9,
+    "cyc_sd_db": 0.092,
+    "alt_db": 0.005
+   },
+   {
+    "note": "A#4",
+    "speaks": true,
+    "cents": -1.4,
+    "cyc_sd_db": 0.039,
+    "alt_db": 0.007
+   },
+   {
+    "note": "A4",
+    "speaks": true,
+    "cents": 1.9,
+    "cyc_sd_db": 0.079,
+    "alt_db": 0.002
+   },
+   {
+    "note": "G4",
+    "speaks": true,
+    "cents": 0.9,
+    "cyc_sd_db": 0.051,
+    "alt_db": 0.007
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 0.4,
+    "cyc_sd_db": 0.072,
+    "alt_db": 0.002
+   },
+   {
+    "note": "D#4",
+    "speaks": true,
+    "cents": 2.6,
+    "cyc_sd_db": 0.17,
+    "alt_db": 0.021
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -19.4,
+    "cyc_sd_db": 0.06,
+    "alt_db": 0.001
+   },
+   {
+    "note": "C4",
+    "speaks": true,
+    "cents": -27.3,
+    "cyc_sd_db": 0.111,
+    "alt_db": 0.004
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 0.2,
+    "cyc_sd_db": 0.153,
+    "alt_db": 0.002
+   }
+  ]
+ },
+ {
+  "take": "low_scale_hand_normal",
+  "seconds": 7.32,
+  "notes": [
+   {
+    "note": "A#2",
+    "speaks": true,
+    "cents": -7.1,
+    "cyc_sd_db": 0.031,
+    "alt_db": 0.029
+   },
+   {
+    "note": "C3",
+    "speaks": true,
+    "cents": -5.0,
+    "cyc_sd_db": 0.041,
+    "alt_db": 0.006
+   },
+   {
+    "note": "D3",
+    "speaks": true,
+    "cents": -4.6,
+    "cyc_sd_db": 0.14,
+    "alt_db": 0.007
+   },
+   {
+    "note": "D#3",
+    "speaks": true,
+    "cents": -3.5,
+    "cyc_sd_db": 0.023,
+    "alt_db": 0.002
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -1.7,
+    "cyc_sd_db": 0.054,
+    "alt_db": 0.026
+   },
+   {
+    "note": "G3",
+    "speaks": true,
+    "cents": -2.0,
+    "cyc_sd_db": 0.071,
+    "alt_db": 0.038
+   },
+   {
+    "note": "A3",
+    "speaks": true,
+    "cents": -0.1,
+    "cyc_sd_db": 0.075,
+    "alt_db": 0.0
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 1.0,
+    "cyc_sd_db": 0.091,
+    "alt_db": 0.005
+   },
+   {
+    "note": "A3",
+    "speaks": true,
+    "cents": 0.1,
+    "cyc_sd_db": 0.046,
+    "alt_db": 0.008
+   },
+   {
+    "note": "G3",
+    "speaks": true,
+    "cents": -1.9,
+    "cyc_sd_db": 0.086,
+    "alt_db": 0.014
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -1.7,
+    "cyc_sd_db": 0.051,
+    "alt_db": 0.007
+   },
+   {
+    "note": "D#3",
+    "speaks": true,
+    "cents": -3.5,
+    "cyc_sd_db": 0.065,
+    "alt_db": 0.006
+   },
+   {
+    "note": "D3",
+    "speaks": true,
+    "cents": -4.6,
+    "cyc_sd_db": 0.045,
+    "alt_db": 0.005
+   },
+   {
+    "note": "C3",
+    "speaks": true,
+    "cents": -5.1,
+    "cyc_sd_db": 0.027,
+    "alt_db": 0.005
+   },
+   {
+    "note": "A#2",
+    "speaks": true,
+    "cents": -7.1,
+    "cyc_sd_db": 0.045,
+    "alt_db": 0.012
+   }
+  ]
+ },
+ {
+  "take": "call_hand_normal",
+  "seconds": 7.07,
+  "notes": [
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -1.2,
+    "cyc_sd_db": 0.049,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 0.3,
+    "cyc_sd_db": 0.059,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -20.3,
+    "cyc_sd_db": 0.041,
+    "alt_db": 0.004
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 0.3,
+    "cyc_sd_db": 0.03,
+    "alt_db": 0.004
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -20.2,
+    "cyc_sd_db": 0.038,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 0.3,
+    "cyc_sd_db": 0.055,
+    "alt_db": 0.012
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -1.2,
+    "cyc_sd_db": 0.039,
+    "alt_db": 0.006
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 0.6,
+    "cyc_sd_db": 0.046,
+    "alt_db": 0.004
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 5.1,
+    "cyc_sd_db": 0.036,
+    "alt_db": 0.003
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 1.7,
+    "cyc_sd_db": 0.024,
+    "alt_db": 0.001
+   }
+  ]
+ },
+ {
+  "take": "slur_hand_normal",
+  "seconds": 4.5,
+  "notes": [
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -2.1,
+    "cyc_sd_db": 0.036,
+    "alt_db": 0.004
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 1.1,
+    "cyc_sd_db": 0.073,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -20.2,
+    "cyc_sd_db": 0.065,
+    "alt_db": 0.006
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 0.3,
+    "cyc_sd_db": 0.218,
+    "alt_db": 0.001
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": 213.4,
+    "cyc_sd_db": 1.761,
+    "alt_db": 3.522
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 267.5,
+    "cyc_sd_db": 1.241,
+    "alt_db": 2.484
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -2.2,
+    "cyc_sd_db": 0.036,
+    "alt_db": 0.006
+   }
+  ]
+ },
+ {
+  "take": "dynamics_a3_hand_normal",
+  "seconds": 5.05,
+  "notes": [
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -4.9,
+    "cyc_sd_db": 0.011,
+    "alt_db": 0.001
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 0.6,
+    "cyc_sd_db": 0.049,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 9.0,
+    "cyc_sd_db": 0.056,
+    "alt_db": 0.008
+   }
+  ]
+ },
+ {
+  "take": "dynamics_f4_hand_normal",
+  "seconds": 5.05,
+  "notes": [
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -3.1,
+    "cyc_sd_db": 0.022,
+    "alt_db": 0.029
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -0.0,
+    "cyc_sd_db": 0.024,
+    "alt_db": 0.001
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 4.1,
+    "cyc_sd_db": 0.018,
+    "alt_db": 0.001
+   }
+  ]
+ },
+ {
+  "take": "open_notes_hand_stopped",
+  "seconds": 7.17,
+  "notes": [
+   {
+    "note": "A#2",
+    "speaks": true,
+    "cents": 0.9,
+    "cyc_sd_db": 0.008,
+    "alt_db": 0.001
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -3.5,
+    "cyc_sd_db": 0.034,
+    "alt_db": 0.003
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -3.5,
+    "cyc_sd_db": 0.034,
+    "alt_db": 0.002
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -34.5,
+    "cyc_sd_db": 0.136,
+    "alt_db": 0.0
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -26.0,
+    "cyc_sd_db": 0.104,
+    "alt_db": 0.001
+   },
+   {
+    "note": "A#4",
+    "speaks": true,
+    "cents": -52.9,
+    "cyc_sd_db": 0.059,
+    "alt_db": 0.006
+   }
+  ]
+ },
+ {
+  "take": "scale_hand_stopped",
+  "seconds": 6.87,
+  "lowered_db": -0.8,
+  "notes": [
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -3.4,
+    "cyc_sd_db": 0.155,
+    "alt_db": 0.01
+   },
+   {
+    "note": "C4",
+    "speaks": true,
+    "cents": -2.2,
+    "cyc_sd_db": 0.099,
+    "alt_db": 0.013
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -34.8,
+    "cyc_sd_db": 0.205,
+    "alt_db": 0.032
+   },
+   {
+    "note": "D#4",
+    "speaks": true,
+    "cents": -23.3,
+    "cyc_sd_db": 0.213,
+    "alt_db": 0.02
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -25.7,
+    "cyc_sd_db": 0.158,
+    "alt_db": 0.014
+   },
+   {
+    "note": "G4",
+    "speaks": true,
+    "cents": -14.8,
+    "cyc_sd_db": 0.127,
+    "alt_db": 0.005
+   },
+   {
+    "note": "A4",
+    "speaks": true,
+    "cents": -49.9,
+    "cyc_sd_db": 0.267,
+    "alt_db": 0.0
+   },
+   {
+    "note": "A#4",
+    "speaks": true,
+    "cents": -52.9,
+    "cyc_sd_db": 0.279,
+    "alt_db": 0.002
+   },
+   {
+    "note": "A4",
+    "speaks": true,
+    "cents": -49.9,
+    "cyc_sd_db": 0.366,
+    "alt_db": 0.019
+   },
+   {
+    "note": "G4",
+    "speaks": true,
+    "cents": -14.8,
+    "cyc_sd_db": 0.172,
+    "alt_db": 0.005
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -25.5,
+    "cyc_sd_db": 0.165,
+    "alt_db": 0.014
+   },
+   {
+    "note": "D#4",
+    "speaks": true,
+    "cents": -23.2,
+    "cyc_sd_db": 0.251,
+    "alt_db": 0.039
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -34.9,
+    "cyc_sd_db": 0.366,
+    "alt_db": 0.017
+   },
+   {
+    "note": "C4",
+    "speaks": true,
+    "cents": -1.9,
+    "cyc_sd_db": 0.1,
+    "alt_db": 0.013
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -3.6,
+    "cyc_sd_db": 0.131,
+    "alt_db": 0.014
+   }
+  ]
+ },
+ {
+  "take": "low_scale_hand_stopped",
+  "seconds": 7.32,
+  "lowered_db": -1.6,
+  "lowered_plate_db": -0.8,
+  "notes": [
+   {
+    "note": "A#2",
+    "speaks": true,
+    "cents": 0.6,
+    "cyc_sd_db": 0.132,
+    "alt_db": 0.026
+   },
+   {
+    "note": "C3",
+    "speaks": true,
+    "cents": 9.2,
+    "cyc_sd_db": 0.225,
+    "alt_db": 0.047
+   },
+   {
+    "note": "D3",
+    "speaks": true,
+    "cents": 0.0,
+    "cyc_sd_db": 0.348,
+    "alt_db": 0.509
+   },
+   {
+    "note": "D#3",
+    "speaks": true,
+    "cents": -7.0,
+    "cyc_sd_db": 0.09,
+    "alt_db": 0.098
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -3.0,
+    "cyc_sd_db": 0.093,
+    "alt_db": 0.129
+   },
+   {
+    "note": "G3",
+    "speaks": true,
+    "cents": 8.7,
+    "cyc_sd_db": 0.576,
+    "alt_db": 0.052
+   },
+   {
+    "note": "A3",
+    "speaks": true,
+    "cents": -2.5,
+    "cyc_sd_db": 0.612,
+    "alt_db": 0.041
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -2.8,
+    "cyc_sd_db": 0.076,
+    "alt_db": 0.003
+   },
+   {
+    "note": "A3",
+    "speaks": true,
+    "cents": -2.7,
+    "cyc_sd_db": 0.493,
+    "alt_db": 0.067
+   },
+   {
+    "note": "G3",
+    "speaks": true,
+    "cents": 8.8,
+    "cyc_sd_db": 0.44,
+    "alt_db": 0.041
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -3.1,
+    "cyc_sd_db": 0.06,
+    "alt_db": 0.024
+   },
+   {
+    "note": "D#3",
+    "speaks": true,
+    "cents": -6.7,
+    "cyc_sd_db": 0.105,
+    "alt_db": 0.125
+   },
+   {
+    "note": "D3",
+    "speaks": true,
+    "cents": -0.2,
+    "cyc_sd_db": 0.072,
+    "alt_db": 0.047
+   },
+   {
+    "note": "C3",
+    "speaks": true,
+    "cents": 9.7,
+    "cyc_sd_db": 0.176,
+    "alt_db": 0.017
+   },
+   {
+    "note": "A#2",
+    "speaks": true,
+    "cents": 0.2,
+    "cyc_sd_db": 0.111,
+    "alt_db": 0.026
+   }
+  ]
+ },
+ {
+  "take": "call_hand_stopped",
+  "seconds": 7.07,
+  "notes": [
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -3.0,
+    "cyc_sd_db": 0.079,
+    "alt_db": 0.101
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -4.0,
+    "cyc_sd_db": 0.048,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -34.4,
+    "cyc_sd_db": 0.15,
+    "alt_db": 0.013
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -25.7,
+    "cyc_sd_db": 0.151,
+    "alt_db": 0.025
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -34.0,
+    "cyc_sd_db": 0.181,
+    "alt_db": 0.014
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -3.7,
+    "cyc_sd_db": 0.069,
+    "alt_db": 0.0
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -2.7,
+    "cyc_sd_db": 0.147,
+    "alt_db": 0.21
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": 3.9,
+    "cyc_sd_db": 0.04,
+    "alt_db": 0.001
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 15.8,
+    "cyc_sd_db": 0.121,
+    "alt_db": 0.001
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -14.7,
+    "cyc_sd_db": 0.066,
+    "alt_db": 0.008
+   }
+  ]
+ },
+ {
+  "take": "slur_hand_stopped",
+  "seconds": 4.5,
+  "lowered_db": -1.8,
+  "lowered_plate_db": -0.6,
+  "notes": [
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -3.7,
+    "cyc_sd_db": 0.046,
+    "alt_db": 0.034
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -3.3,
+    "cyc_sd_db": 0.05,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -34.6,
+    "cyc_sd_db": 0.123,
+    "alt_db": 0.003
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -26.1,
+    "cyc_sd_db": 0.108,
+    "alt_db": 0.006
+   },
+   {
+    "note": "D4",
+    "speaks": true,
+    "cents": -34.8,
+    "cyc_sd_db": 0.139,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -3.2,
+    "cyc_sd_db": 0.046,
+    "alt_db": 0.001
+   },
+   {
+    "note": "F3",
+    "speaks": true,
+    "cents": -3.8,
+    "cyc_sd_db": 0.042,
+    "alt_db": 0.017
+   }
+  ]
+ },
+ {
+  "take": "dynamics_a3_hand_stopped",
+  "seconds": 5.05,
+  "notes": [
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -13.3,
+    "cyc_sd_db": 0.026,
+    "alt_db": 0.003
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": -3.3,
+    "cyc_sd_db": 0.036,
+    "alt_db": 0.003
+   },
+   {
+    "note": "A#3",
+    "speaks": true,
+    "cents": 60.8,
+    "cyc_sd_db": 0.098,
+    "alt_db": 0.003
+   }
+  ]
+ },
+ {
+  "take": "dynamics_f4_hand_stopped",
+  "seconds": 5.05,
+  "notes": [
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -28.4,
+    "cyc_sd_db": 0.046,
+    "alt_db": 0.001
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": -26.0,
+    "cyc_sd_db": 0.138,
+    "alt_db": 0.005
+   },
+   {
+    "note": "F4",
+    "speaks": true,
+    "cents": 1.8,
+    "cyc_sd_db": 0.027,
+    "alt_db": 0.002
+   }
+  ]
+ }
+]

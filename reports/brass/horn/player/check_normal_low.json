@@ -1,0 +1,261 @@
+{
+ "35": {
+  "pp": {
+   "speaks": true,
+   "cents": 0.9,
+   "steady": true,
+   "lw": 73.05,
+   "want_lw": 72.92
+  },
+  "p": {
+   "speaks": true,
+   "cents": 0.8,
+   "steady": true,
+   "lw": 78.45,
+   "want_lw": 78.32
+  },
+  "mf": {
+   "speaks": true,
+   "cents": 0.6,
+   "steady": true,
+   "lw": 86.55,
+   "want_lw": 86.42
+  },
+  "f": {
+   "speaks": true,
+   "cents": 0.9,
+   "steady": true,
+   "lw": 90.35,
+   "want_lw": 90.33
+  },
+  "ff": {
+   "speaks": true,
+   "cents": 0.6,
+   "steady": true,
+   "lw": 94.45,
+   "want_lw": 94.23
+  }
+ },
+ "36": {
+  "pp": {
+   "speaks": true,
+   "cents": -15.0,
+   "steady": true,
+   "lw": 72.15,
+   "want_lw": 71.96
+  },
+  "p": {
+   "speaks": true,
+   "cents": -0.2,
+   "steady": true,
+   "lw": 77.45,
+   "want_lw": 77.36
+  },
+  "mf": {
+   "speaks": true,
+   "cents": -0.5,
+   "steady": true,
+   "lw": 85.55,
+   "want_lw": 85.46
+  },
+  "f": {
+   "speaks": true,
+   "cents": -5.7,
+   "steady": true,
+   "lw": 90.45,
+   "want_lw": 90.41
+  },
+  "ff": {
+   "speaks": true,
+   "cents": -13.9,
+   "steady": true,
+   "lw": 95.45,
+   "want_lw": 95.35
+  }
+ },
+ "37": {
+  "pp": {
+   "speaks": true,
+   "cents": -20.7,
+   "steady": true,
+   "lw": 73.05,
+   "want_lw": 72.85
+  },
+  "p": {
+   "speaks": true,
+   "cents": -6.1,
+   "steady": true,
+   "lw": 78.35,
+   "want_lw": 78.25
+  },
+  "mf": {
+   "speaks": true,
+   "cents": -12.8,
+   "steady": true,
+   "lw": 86.45,
+   "want_lw": 86.35
+  },
+  "f": {
+   "speaks": true,
+   "cents": -22.2,
+   "steady": true,
+   "lw": 93.25,
+   "want_lw": 93.1
+  },
+  "ff": {
+   "speaks": true,
+   "cents": -31.7,
+   "steady": false,
+   "lw": 99.95,
+   "want_lw": 99.85
+  }
+ },
+ "38": {
+  "pp": {
+   "speaks": true,
+   "cents": -11.3,
+   "steady": true,
+   "lw": 74.05,
+   "want_lw": 73.85
+  },
+  "p": {
+   "speaks": true,
+   "cents": -3.4,
+   "steady": true,
+   "lw": 79.35,
+   "want_lw": 79.25
+  },
+  "mf": {
+   "speaks": true,
+   "cents": -7.8,
+   "steady": true,
+   "lw": 87.55,
+   "want_lw": 87.35
+  },
+  "f": {
+   "speaks": true,
+   "cents": -15.6,
+   "steady": true,
+   "lw": 94.15,
+   "want_lw": 94.1
+  },
+  "ff": {
+   "speaks": true,
+   "cents": -25.3,
+   "steady": true,
+   "lw": 100.95,
+   "want_lw": 100.85
+  }
+ },
+ "39": {
+  "pp": {
+   "speaks": true,
+   "cents": -8.7,
+   "steady": true,
+   "lw": 75.95,
+   "want_lw": 75.75
+  },
+  "p": {
+   "speaks": true,
+   "cents": -5.7,
+   "steady": true,
+   "lw": 81.25,
+   "want_lw": 81.15
+  },
+  "mf": {
+   "speaks": true,
+   "cents": -16.7,
+   "steady": true,
+   "lw": 89.35,
+   "want_lw": 89.25
+  },
+  "f": {
+   "speaks": true,
+   "cents": -26.2,
+   "steady": true,
+   "lw": 96.05,
+   "want_lw": 96.0
+  },
+  "ff": {
+   "speaks": true,
+   "cents": -31.5,
+   "steady": true,
+   "lw": 102.95,
+   "want_lw": 102.75
+  }
+ },
+ "40": {
+  "pp": {
+   "speaks": true,
+   "cents": -6.7,
+   "steady": true,
+   "lw": 77.05,
+   "want_lw": 76.95
+  },
+  "p": {
+   "speaks": true,
+   "cents": -0.5,
+   "steady": true,
+   "lw": 82.45,
+   "want_lw": 82.35
+  },
+  "mf": {
+   "speaks": true,
+   "cents": -12.0,
+   "steady": true,
+   "lw": 90.65,
+   "want_lw": 90.45
+  },
+  "f": {
+   "speaks": true,
+   "cents": -17.1,
+   "steady": true,
+   "lw": 96.35,
+   "want_lw": 96.2
+  },
+  "ff": {
+   "speaks": true,
+   "cents": -27.0,
+   "steady": true,
+   "lw": 102.15,
+   "want_lw": 101.95
+  }
+ },
+ "41": {
+  "pp": {
+   "speaks": true,
+   "cents": 1.0,
+   "steady": true,
+   "lw": 77.95,
+   "want_lw": 77.86
+  },
+  "p": {
+   "speaks": true,
+   "cents": -2.9,
+   "steady": true,
+   "lw": 83.25,
+   "want_lw": 83.26
+  },
+  "mf": {
+   "speaks": true,
+   "cents": -9.8,
+   "steady": true,
+   "lw": 91.45,
+   "want_lw": 91.36
+  },
+  "f": {
+   "speaks": true,
+   "cents": -16.8,
+   "steady": true,
+   "lw": 98.15,
+   "want_lw": 98.11
+  },
+  "ff": {
+   "speaks": true,
+   "cents": -23.0,
+   "steady": true,
+   "lw": 104.95,
+   "want_lw": 104.86
+  }
+ }
+}

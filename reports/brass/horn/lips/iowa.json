@@ -1,0 +1,452 @@
+{
+ "pp": [
+  {
+   "note": "C4",
+   "midi": 60,
+   "alt_db": 0.002,
+   "cyc_sd_db": 0.252
+  },
+  {
+   "note": "C#4",
+   "midi": 61,
+   "alt_db": 0.023,
+   "cyc_sd_db": 0.252
+  },
+  {
+   "note": "D4",
+   "midi": 62,
+   "alt_db": 0.02,
+   "cyc_sd_db": 0.188
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.159
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "alt_db": 0.012,
+   "cyc_sd_db": 0.089
+  },
+  {
+   "note": "F4",
+   "midi": 65,
+   "alt_db": 0.002,
+   "cyc_sd_db": 0.261
+  },
+  {
+   "note": "F#4",
+   "midi": 66,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.168
+  },
+  {
+   "note": "G4",
+   "midi": 67,
+   "alt_db": 0.006,
+   "cyc_sd_db": 0.09
+  },
+  {
+   "note": "G#4",
+   "midi": 68,
+   "alt_db": 0.01,
+   "cyc_sd_db": 0.067
+  },
+  {
+   "note": "A4",
+   "midi": 69,
+   "alt_db": 0.005,
+   "cyc_sd_db": 0.07
+  },
+  {
+   "note": "A#4",
+   "midi": 70,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.09
+  },
+  {
+   "note": "B4",
+   "midi": 71,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.089
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "alt_db": 0.002,
+   "cyc_sd_db": 0.093
+  },
+  {
+   "note": "C#5",
+   "midi": 73,
+   "alt_db": 0.004,
+   "cyc_sd_db": 0.075
+  },
+  {
+   "note": "D5",
+   "midi": 74,
+   "alt_db": 0.003,
+   "cyc_sd_db": 0.064
+  },
+  {
+   "note": "D#5",
+   "midi": 75,
+   "alt_db": 0.002,
+   "cyc_sd_db": 0.077
+  },
+  {
+   "note": "E5",
+   "midi": 76,
+   "alt_db": 0.006,
+   "cyc_sd_db": 0.426
+  },
+  {
+   "note": "F5",
+   "midi": 77,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.129
+  }
+ ],
+ "mf": [
+  {
+   "note": "E2",
+   "midi": 40,
+   "alt_db": 0.018,
+   "cyc_sd_db": 0.282
+  },
+  {
+   "note": "F2",
+   "midi": 41,
+   "alt_db": 0.722,
+   "cyc_sd_db": 2.545
+  },
+  {
+   "note": "F#2",
+   "midi": 42,
+   "alt_db": 0.004,
+   "cyc_sd_db": 0.318
+  },
+  {
+   "note": "G2",
+   "midi": 43,
+   "alt_db": 0.034,
+   "cyc_sd_db": 0.215
+  },
+  {
+   "note": "G#2",
+   "midi": 44,
+   "alt_db": 0.008,
+   "cyc_sd_db": 0.28
+  },
+  {
+   "note": "A2",
+   "midi": 45,
+   "alt_db": 0.002,
+   "cyc_sd_db": 0.185
+  },
+  {
+   "note": "A#2",
+   "midi": 46,
+   "alt_db": 0.003,
+   "cyc_sd_db": 0.181
+  },
+  {
+   "note": "B2",
+   "midi": 47,
+   "alt_db": 0.016,
+   "cyc_sd_db": 0.141
+  },
+  {
+   "note": "C4",
+   "midi": 60,
+   "alt_db": 0.002,
+   "cyc_sd_db": 0.097
+  },
+  {
+   "note": "C#4",
+   "midi": 61,
+   "alt_db": 0.013,
+   "cyc_sd_db": 0.062
+  },
+  {
+   "note": "D4",
+   "midi": 62,
+   "alt_db": 0.01,
+   "cyc_sd_db": 0.111
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "alt_db": 0.006,
+   "cyc_sd_db": 0.098
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "alt_db": 0.005,
+   "cyc_sd_db": 0.108
+  },
+  {
+   "note": "F4",
+   "midi": 65,
+   "alt_db": 0.004,
+   "cyc_sd_db": 0.139
+  },
+  {
+   "note": "F#4",
+   "midi": 66,
+   "alt_db": 0.003,
+   "cyc_sd_db": 0.116
+  },
+  {
+   "note": "G4",
+   "midi": 67,
+   "alt_db": 0.007,
+   "cyc_sd_db": 0.105
+  },
+  {
+   "note": "G#4",
+   "midi": 68,
+   "alt_db": 0.022,
+   "cyc_sd_db": 0.13
+  },
+  {
+   "note": "A4",
+   "midi": 69,
+   "alt_db": 0.004,
+   "cyc_sd_db": 0.088
+  },
+  {
+   "note": "A#4",
+   "midi": 70,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.057
+  },
+  {
+   "note": "B4",
+   "midi": 71,
+   "alt_db": 0.005,
+   "cyc_sd_db": 0.069
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "alt_db": 0.007,
+   "cyc_sd_db": 0.079
+  },
+  {
+   "note": "C#5",
+   "midi": 73,
+   "alt_db": 0.009,
+   "cyc_sd_db": 0.079
+  },
+  {
+   "note": "D5",
+   "midi": 74,
+   "alt_db": 0.003,
+   "cyc_sd_db": 0.053
+  },
+  {
+   "note": "D#5",
+   "midi": 75,
+   "alt_db": 0.003,
+   "cyc_sd_db": 0.069
+  },
+  {
+   "note": "E5",
+   "midi": 76,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.118
+  },
+  {
+   "note": "F5",
+   "midi": 77,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.114
+  }
+ ],
+ "ff": [
+  {
+   "note": "C3",
+   "midi": 48,
+   "alt_db": 0.006,
+   "cyc_sd_db": 0.085
+  },
+  {
+   "note": "C#3",
+   "midi": 49,
+   "alt_db": 0.007,
+   "cyc_sd_db": 0.07
+  },
+  {
+   "note": "D3",
+   "midi": 50,
+   "alt_db": 0.03,
+   "cyc_sd_db": 0.095
+  },
+  {
+   "note": "D#3",
+   "midi": 51,
+   "alt_db": 0.296,
+   "cyc_sd_db": 1.578
+  },
+  {
+   "note": "E3",
+   "midi": 52,
+   "alt_db": 0.011,
+   "cyc_sd_db": 0.096
+  },
+  {
+   "note": "F3",
+   "midi": 53,
+   "alt_db": 0.002,
+   "cyc_sd_db": 0.088
+  },
+  {
+   "note": "F#3",
+   "midi": 54,
+   "alt_db": 0.007,
+   "cyc_sd_db": 0.098
+  },
+  {
+   "note": "G3",
+   "midi": 55,
+   "alt_db": 0.02,
+   "cyc_sd_db": 0.115
+  },
+  {
+   "note": "G#3",
+   "midi": 56,
+   "alt_db": 0.167,
+   "cyc_sd_db": 1.079
+  },
+  {
+   "note": "A3",
+   "midi": 57,
+   "alt_db": 0.003,
+   "cyc_sd_db": 0.079
+  },
+  {
+   "note": "A#3",
+   "midi": 58,
+   "alt_db": 0.014,
+   "cyc_sd_db": 0.065
+  },
+  {
+   "note": "B3",
+   "midi": 59,
+   "alt_db": 0.015,
+   "cyc_sd_db": 0.073
+  },
+  {
+   "note": "C4",
+   "midi": 60,
+   "alt_db": 0.006,
+   "cyc_sd_db": 0.076
+  },
+  {
+   "note": "C#4",
+   "midi": 61,
+   "alt_db": 0.0,
+   "cyc_sd_db": 0.064
+  },
+  {
+   "note": "D4",
+   "midi": 62,
+   "alt_db": 0.025,
+   "cyc_sd_db": 0.069
+  },
+  {
+   "note": "D#4",
+   "midi": 63,
+   "alt_db": 0.014,
+   "cyc_sd_db": 0.073
+  },
+  {
+   "note": "E4",
+   "midi": 64,
+   "alt_db": 0.007,
+   "cyc_sd_db": 0.076
+  },
+  {
+   "note": "F4",
+   "midi": 65,
+   "alt_db": 0.009,
+   "cyc_sd_db": 0.091
+  },
+  {
+   "note": "F#4",
+   "midi": 66,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.064
+  },
+  {
+   "note": "G4",
+   "midi": 67,
+   "alt_db": 0.003,
+   "cyc_sd_db": 0.052
+  },
+  {
+   "note": "G#4",
+   "midi": 68,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.061
+  },
+  {
+   "note": "A4",
+   "midi": 69,
+   "alt_db": 0.001,
+   "cyc_sd_db": 0.071
+  },
+  {
+   "note": "A#4",
+   "midi": 70,
+   "alt_db": 0.004,
+   "cyc_sd_db": 0.07
+  },
+  {
+   "note": "B4",
+   "midi": 71,
+   "alt_db": 0.004,
+   "cyc_sd_db": 0.059
+  },
+  {
+   "note": "C5",
+   "midi": 72,
+   "alt_db": 0.0,
+   "cyc_sd_db": 0.061
+  },
+  {
+   "note": "C#5",
+   "midi": 73,
+   "alt_db": 0.004,
+   "cyc_sd_db": 0.061
+  },
+  {
+   "note": "D5",
+   "midi": 74,
+   "alt_db": 0.006,
+   "cyc_sd_db": 0.065
+  },
+  {
+   "note": "D#5",
+   "midi": 75,
+   "alt_db": 0.002,
+   "cyc_sd_db": 0.086
+  },
+  {
+   "note": "E5",
+   "midi": 76,
+   "alt_db": 0.0,
+   "cyc_sd_db": 0.122
+  },
+  {
+   "note": "F5",
+   "midi": 77,
+   "alt_db": 0.003,
+   "cyc_sd_db": 0.117
+  }
+ ]
+}
