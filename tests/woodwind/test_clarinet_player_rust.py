@@ -82,11 +82,16 @@ LINES = {"marks": marks_line, "joins": joins_line, "own": own_line}
 
 def check(line, habits, seed: int) -> cp.Performance:
     ref = cp.controls(line, habits, seed)
-    mouth, tongue, area, seconds = player_spec.controls("clarinet", line, habits, seed)
+    mouth, tongue, area, seconds, lip = player_spec.controls(
+        "clarinet", line, habits, seed, lip=True
+    )
     assert seconds == ref.seconds
     assert np.array_equal(mouth, ref.ctl.mouth_pa)
     assert np.array_equal(tongue, ref.ctl.tongue)
     assert np.array_equal(area, ref.ctl.hole_area_m2)
+    assert (lip is None) == (ref.ctl.lip_pa is None)
+    if lip is not None:
+        assert np.array_equal(lip, ref.ctl.lip_pa)
     return ref
 
 
@@ -98,6 +103,44 @@ def test_the_frozen_player_is_fresh():
 @pytest.mark.parametrize("seed", [1, 2, 7])
 def test_the_line_is_clarinet_player_controls_to_the_bit(name, seed):
     check(LINES[name](), cp.PLAIN, seed)
+
+
+@pytest.mark.parametrize("name", list(LINES))
+@pytest.mark.parametrize("seed", [1, 5])
+def test_the_lip_to_the_bit(name, seed):
+    """``Habits.lip`` (the frozen practised lip, ``clarinet_player.lipped``): tongued and breath
+    starts, slurs inside a register and across the break, shapes, a forte-piano, trills; a
+    note's own share."""
+    if not cp.LIP.exists():
+        pytest.skip("the lip is not measured yet")
+    ref = check(LINES[name](), cp.LIPPED, seed)
+    assert ref.ctl.lip_pa is not None
+    line = LINES[name]()
+    line[1] = replace(line[1], own=(("lip", 0.5),))
+    check(line, cp.LIPPED, seed)
+
+
+def lip_soft_line() -> list[cp.Note]:
+    """Under pp (the soft end's stretch): held clarion notes with a lipped settle, a slur across
+    the break at pp, a hairpin down to pp, a short tongued note at pp."""
+    return [
+        cp.Note(w("C6"), 0.10, 1.00, vel=0.0),
+        cp.Note(w("A5"), 1.10, 0.80, slurred=True, vel=0.0),
+        cp.Note(w("E4"), 1.90, 0.80, slurred=True, vel=0.0),
+        cp.Note(w("D5"), 2.70, 0.30, vel=0.0),
+        cp.Note(w("B4"), 3.10, 1.20, vel=0.25, shape=((0, 0.25), (1, 0.0))),
+        cp.Note(w("G5"), 4.40, 1.00, vel=0.0, art="breath"),
+    ]
+
+
+@pytest.mark.parametrize("seed", [1, 3])
+def test_the_lip_under_pp_to_the_bit(seed):
+    """The lipped settle (``lip_settle_table``): the breath's share and the lip by level."""
+    if not cp.LIP.exists():
+        pytest.skip("the lip is not measured yet")
+    ref = check(lip_soft_line(), cp.LIPPED, seed)
+    assert np.min(ref.ctl.mouth_pa[ref.ctl.mouth_pa > 0]) >= 0.0
+    check(lip_soft_line(), cp.PLAIN, seed)
 
 
 @pytest.mark.parametrize("name", ["joins", "marks"])

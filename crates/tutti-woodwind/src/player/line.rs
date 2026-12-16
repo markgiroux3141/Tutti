@@ -122,6 +122,18 @@ pub struct Habits {
     /// a tongued note whose key is down for less than this keeps the law's pp
     #[serde(default)]
     pub settle_min_s: f64,
+    /// the lip: the share of the practised lip played (0: the embouchure alone)
+    #[serde(default)]
+    pub lip: f64,
+    /// a note started from the tongue or the breath holds the embouchure this long after its
+    /// beat, then eases to its lip over `lip_ease_s`
+    #[serde(default)]
+    pub lip_hold_s: f64,
+    #[serde(default)]
+    pub lip_ease_s: f64,
+    /// a tongued note whose key is down for less than this stays at the embouchure
+    #[serde(default)]
+    pub lip_min_s: f64,
 }
 
 impl Habits {
@@ -159,6 +171,10 @@ impl Habits {
             "settle_hold_s" => self.settle_hold_s,
             "settle_s" => self.settle_s,
             "settle_min_s" => self.settle_min_s,
+            "lip" => self.lip,
+            "lip_hold_s" => self.lip_hold_s,
+            "lip_ease_s" => self.lip_ease_s,
+            "lip_min_s" => self.lip_min_s,
             _ => panic!("no habit {name:?}"),
         };
         Some(v)
@@ -277,11 +293,16 @@ pub fn trilled(p: &PlayerSpec, note: &Note, h: &Habits) -> Vec<Note> {
 /// `written_out`: the line in time order, its trills written out.
 /// `clarinet_player.evened_vel`: `vel` evened `even` of the way (the frozen table's velocity
 /// added at `vel`, linear between its velocities, its ends held), within [0, 1].
-pub fn evened_vel(p: &PlayerSpec, midi: i64, vel: f64, even: f64) -> f64 {
+pub fn evened_vel(p: &PlayerSpec, midi: i64, vel: f64, even: f64, lip: bool) -> f64 {
     if even == 0.0 {
         return vel;
     }
-    let ev = &p.player.evening;
+    // the lipped player's evening where it is measured (`clarinet_player.lip_evening`)
+    let ev = if lip && !p.player.lip.evening.vels.is_empty() {
+        &p.player.lip.evening
+    } else {
+        &p.player.evening
+    };
     match ev.add.get(&midi.to_string()) {
         None => vel,
         Some(row) => py_min(py_max(vel + even * interp(vel, &ev.vels, row), 0.0), 1.0),
@@ -300,17 +321,18 @@ pub fn evened(p: &PlayerSpec, line: &[Note], keys: &[(f64, f64)], h: &Habits) ->
                 return n.clone();
             }
             let mut own = n.own.clone();
+            let lip = h.of(n, "lip") > 0.0;
             if n.has("fp") {
-                let piano = evened_vel(p, n.midi, h.of(n, "fp_piano"), even);
+                let piano = evened_vel(p, n.midi, h.of(n, "fp_piano"), even, lip);
                 own.retain(|(k, _)| k != "fp_piano");
                 own.push(("fp_piano".to_string(), piano));
             }
             Note {
-                vel: evened_vel(p, n.midi, n.vel, even),
+                vel: evened_vel(p, n.midi, n.vel, even, lip),
                 shape: n
                     .shape
                     .iter()
-                    .map(|&(s, v)| (s, evened_vel(p, n.midi, v, even)))
+                    .map(|&(s, v)| (s, evened_vel(p, n.midi, v, even, lip)))
                     .collect(),
                 own,
                 ..n.clone()
@@ -334,16 +356,18 @@ pub fn softened_vel(p: &PlayerSpec, written: f64, played: f64, soft_db: f64) -> 
 /// `clarinet_player.settle_share`: the share of pp's breath at which `midi` settles at `vel`
 /// (under 0: under pp; capped at the note's floor); 1 at pp and over, or for a note the frozen
 /// table lacks.
-pub fn settle_share(p: &PlayerSpec, midi: i64, vel: f64) -> f64 {
+pub fn settle_share(p: &PlayerSpec, midi: i64, vel: f64, lip: bool) -> f64 {
     if vel >= 0.0 {
         return 1.0;
     }
-    match p.player.settle.get(&midi.to_string()) {
+    let key = midi.to_string();
+    let target = -p.clarinet.pp_db / p.clarinet.mf_vel * vel;
+    if lip && let Some(row) = p.player.lip.settle.get(&key) {
+        return interp(target, &row.level_db, &row.share);
+    }
+    match p.player.settle.get(&key) {
         None => 1.0,
-        Some(row) => {
-            let target = -p.clarinet.pp_db / p.clarinet.mf_vel * vel;
-            interp(target, &row.level_db, &row.share)
-        }
+        Some(row) => interp(target, &row.level_db, &row.share),
     }
 }
 
@@ -448,6 +472,7 @@ fn settled(p: &PlayerSpec, mouth: &mut [f64], line: &[Note], keys: &[(f64, f64)]
         };
         let t0 = n.onset_s + h.of(n, "settle_hold_s");
         let settle_s = h.of(n, "settle_s");
+        let lipped = h.of(n, "lip") > 0.0;
         // a slur into the other register: through the break at pp's breath, settled after
         let across = joined(n) && k > 0 && crossing(p, line[k - 1].midi, n.midi) == Crossing::Break;
         for (i, gi) in gain.iter_mut().enumerate().take(i1).skip(i0) {
@@ -457,7 +482,7 @@ fn settled(p: &PlayerSpec, mouth: &mut [f64], line: &[Note], keys: &[(f64, f64)]
             } else {
                 interp(t, &kt, &kv)
             };
-            let g = settle_share(p, n.midi, v);
+            let g = settle_share(p, n.midi, v, lipped);
             *gi = if joined(n) && !across {
                 g_end + (g - g_end) * rc((t - n.onset_s) / p.air.legato_breath_s)
             } else {
@@ -477,6 +502,110 @@ fn settled(p: &PlayerSpec, mouth: &mut [f64], line: &[Note], keys: &[(f64, f64)]
     for (m, g) in mouth.iter_mut().zip(&gain) {
         *m *= g;
     }
+}
+
+/// `clarinet_player.lip_of`: the practised lip (Pa) of `midi` at the played velocity `vel`
+/// (linear between the table's velocities, its ends held; 0 for a note the table lacks).
+pub fn lip_of(p: &PlayerSpec, midi: i64, vel: f64) -> f64 {
+    let key = midi.to_string();
+    let Some(row) = p.player.lip.lip_pa.get(&key) else {
+        return 0.0;
+    };
+    let lip = interp(vel, &p.player.lip.vels, row);
+    match p.player.lip.settle.get(&key) {
+        Some(s) if vel < 0.0 => {
+            let target = -p.clarinet.pp_db / p.clarinet.mf_vel * vel;
+            interp(target, &s.level_db, &s.lip_pa)
+        }
+        _ => lip,
+    }
+}
+
+/// `clarinet_player.lipped`: the lip on the reed, each note's practised lip along its played
+/// velocity, reached as the settle reaches its breath (a note started by the tongue or the
+/// breath from the embouchure, `lip_hold_s` after its beat over `lip_ease_s`, back to the
+/// embouchure from the note before's over the tongue's delay from its key; a joined note over
+/// the legato breath's time from the note before's; a slur into the other register through the
+/// embouchure); a tongued note whose key is down for less than `lip_min_s` at the embouchure.
+/// None with no lip.
+fn lipped(
+    p: &PlayerSpec,
+    size: usize,
+    line: &[Note],
+    keys: &[(f64, f64)],
+    h: &Habits,
+) -> Option<Vec<f64>> {
+    if line.iter().all(|n| h.of(n, "lip") == 0.0) {
+        return None;
+    }
+    let fs = p.fs;
+    let mut lip = vec![0.0; size];
+    let mut l_end = 0.0;
+    for (k, (n, &(on, off))) in line.iter().zip(keys).enumerate() {
+        let a = if joined(n) { n.onset_s } else { on };
+        let b = match line.get(k + 1) {
+            Some(nxt) if joined(nxt) => nxt.onset_s,
+            Some(_) => keys[k + 1].0,
+            None => size as f64 / fs,
+        };
+        // a slur out into the other register: back to the embouchure before it
+        let rise = line
+            .get(k + 1)
+            .is_some_and(|nxt| joined(nxt) && crossing(p, n.midi, nxt.midi) == Crossing::Break);
+        let i0 = round_int(a * fs).clamp(0, size as i64) as usize;
+        let i1 = (round_int(b * fs).max(i0 as i64)).min(size as i64) as usize;
+        if i1 <= i0 {
+            continue;
+        }
+        let (kt, kv): (Vec<f64>, Vec<f64>) = if n.shape.is_empty() {
+            (vec![], vec![])
+        } else {
+            let t1 = py_max(off, n.onset_s + 0.02);
+            n.shape
+                .iter()
+                .map(|&(s, v)| (n.onset_s + s * (t1 - n.onset_s), v))
+                .unzip()
+        };
+        let flat = if n.has("fp") {
+            h.of(n, "fp_piano")
+        } else {
+            n.vel
+        };
+        let share = h.of(n, "lip");
+        let short = !joined(n) && off - n.onset_s < h.of(n, "lip_min_s");
+        let across = joined(n) && k > 0 && crossing(p, line[k - 1].midi, n.midi) == Crossing::Break;
+        let t0 = n.onset_s + h.of(n, "lip_hold_s");
+        let ease = h.of(n, "lip_ease_s");
+        let t_back = if across {
+            p.air.legato_breath_s
+        } else {
+            p.air.tongue_delay_s
+        };
+        for (i, li) in lip.iter_mut().enumerate().take(i1).skip(i0) {
+            let t = i as f64 / fs;
+            let target = if short {
+                0.0
+            } else {
+                let v = if kt.is_empty() {
+                    flat
+                } else {
+                    interp(t, &kt, &kv)
+                };
+                share * lip_of(p, n.midi, v)
+            };
+            *li = if joined(n) && !across {
+                l_end + (target - l_end) * rc((t - n.onset_s) / p.air.legato_breath_s)
+            } else {
+                let base = l_end * (1.0 - rc((t - a) / t_back));
+                base + target * rc((t - t0) / ease)
+            };
+            if rise {
+                *li *= 1.0 - rc((t - (b - ease)) / ease);
+            }
+        }
+        l_end = lip[i1 - 1];
+    }
+    Some(lip)
 }
 
 pub fn written_out(p: &PlayerSpec, line: &[Note], h: &Habits) -> Vec<Note> {
@@ -954,6 +1083,7 @@ pub fn controls(
         dynamics::apply(p, &mut ctl.mouth, &sh, &law, p.air.legato_breath_s);
     }
     settled(p, &mut ctl.mouth, &played, &keys, h);
+    ctl.lip = lipped(p, ctl.mouth.len(), &played, &keys, h);
     tongue_dabs(p, &mut ctl.tongue, &played, h);
     flutter(p, &mut ctl.mouth, &played, &keys, h);
     breath_starts(&cx, &mut ctl, &written, &keys, h)?;

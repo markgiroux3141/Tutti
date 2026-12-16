@@ -114,6 +114,34 @@ pub struct PlayerSizes {
     /// the soft end's table (`clarinet_player.settle_table`)
     #[serde(default)]
     pub settle: BTreeMap<String, SettleRow>,
+    /// the practised lip (`clarinet_player.lip_table`)
+    #[serde(default)]
+    pub lip: LipTable,
+}
+
+/// The practised lip (`clarinet_player.lip_table`): the played velocities it was measured at
+/// and, per concert MIDI (as text), the lip's static pressure on the reed over the embouchure's
+/// (Pa) at each.
+#[derive(Deserialize, Clone, Debug, Default)]
+pub struct LipTable {
+    pub vels: Vec<f64>,
+    pub lip_pa: BTreeMap<String, Vec<f64>>,
+    /// the soft end with the lip (`clarinet_player.lip_settle_table`)
+    #[serde(default)]
+    pub settle: BTreeMap<String, LipSettleRow>,
+    /// the evening measured on the lipped player (`clarinet_player.lip_evening`; empty: the
+    /// player's own)
+    #[serde(default)]
+    pub evening: Evening,
+}
+
+/// One note's soft end with the lip: its settled levels (dB re its pp in tune, ascending, from
+/// its floor to 0), the breath's share of pp's and the lip (Pa) at each.
+#[derive(Deserialize, Clone, Debug, Default)]
+pub struct LipSettleRow {
+    pub level_db: Vec<f64>,
+    pub share: Vec<f64>,
+    pub lip_pa: Vec<f64>,
 }
 
 /// One note's settles (`clarinet_player.settle_table`): its settled levels (dB re pp,
@@ -210,12 +238,14 @@ impl PlayerSpec {
 }
 
 /// The engine's controls at `fs`: the mouth's pressure (Pa), the tongue (0 free .. 1 on the
-/// reed), each hole's open area (m^2) as columns, one a hole.
+/// reed), each hole's open area (m^2) as columns, one a hole, and the lip's static pressure on
+/// the reed over the embouchure's (Pa; None: the embouchure alone, `air.Controls.lip_pa`).
 #[derive(Clone, Debug)]
 pub struct Controls {
     pub mouth: Vec<f64>,
     pub tongue: Vec<f64>,
     pub area: Vec<Vec<f64>>,
+    pub lip: Option<Vec<f64>>,
 }
 
 impl Controls {

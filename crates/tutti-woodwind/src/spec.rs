@@ -80,19 +80,21 @@ pub struct TakeOut {
 }
 
 /// The frozen instrument played on its controls: the mouth's pressure (Pa), the tongue (0 free
-/// .. 1 on the reed), each hole's open area (m^2, n x nh row-major), per sample at `fs`.
+/// .. 1 on the reed), each hole's open area (m^2, n x nh row-major), per sample at `fs`; `lip`
+/// the lip's static pressure on the reed over the embouchure's (Pa, n; None: the embouchure's).
 pub fn play(
     s: &WindSpec,
     mouth: &[f64],
     tongue: &[f64],
     area: &[f64],
     directions: bool,
+    lip: Option<&[f64]>,
 ) -> Result<TakeOut, String> {
     let n = mouth.len();
-    if tongue.len() != n || area.len() != n * s.holes() {
+    if tongue.len() != n || area.len() != n * s.holes() || lip.is_some_and(|l| l.len() != n) {
         return Err("winds: the controls don't match the take or the instrument's holes".into());
     }
-    let o = reeds::run_single(&s.model, mouth, tongue, area);
+    let o = reeds::run_single(&s.model, mouth, tongue, area, lip);
     let radiated = radiate::abeam(&s.radiation, &o.holes, &o.bell);
     let channels = if directions {
         let r = s

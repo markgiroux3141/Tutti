@@ -119,8 +119,14 @@ def simulate(name: str, ctl, directions: bool = False) -> dict[str, np.ndarray]:
         return np.ascontiguousarray(np.broadcast_to(np.asarray(x, dtype=float), (n,)))
 
     area = np.ascontiguousarray(np.asarray(ctl.hole_area_m2, dtype=float)).ravel()
+    lip = getattr(ctl, "lip_pa", None)
     rad, ch, mp, reed = tutti_engines.winds_run(
-        frozen_text(name), col(ctl.mouth_pa), col(ctl.tongue), area, directions
+        frozen_text(name),
+        col(ctl.mouth_pa),
+        col(ctl.tongue),
+        area,
+        directions,
+        None if lip is None else col(lip),
     )
     out = {"radiated": rad, "mouthpiece": mp, "reed": reed}
     if directions:

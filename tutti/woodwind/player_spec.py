@@ -16,7 +16,8 @@ The player is three layers, each frozen here from the module as it plays today:
 - ``clarinet_player`` (``player``): its constants, ``PLAIN`` and ``UNPRACTISED`` (``Habits``), the
   dynamics' accent curve (``dynamics.FP_*``), the evening's table (``clarinet_player.evening``,
   empty before it is measured), the soft end's settles (``clarinet_player.settle_table``,
-  ``Habits.soft_db``), and the breath starts' leads (``breath_lead``) over
+  ``Habits.soft_db``), the practised lip (``clarinet_player.lip_table``, ``Habits.lip``), and the
+  breath starts' leads (``breath_lead``) over
   the chart's notes at the score's dynamics (``LEAD_VELS``); a lead the table lacks is played on
   demand by the Rust engine, as ``breath_lead`` plays it.
 
@@ -98,6 +99,23 @@ def build(name: str) -> dict:
         str(m): {"level_db": [float(x) for x in lv], "share": [float(x) for x in sh]}
         for m, (lv, sh) in sorted(cp.settle_table().items())
     }
+    lip_vels, lip_rows = cp.lip_table()
+    lip = {
+        "vels": [float(x) for x in lip_vels],
+        "lip_pa": {str(m): [float(x) for x in r] for m, r in sorted(lip_rows.items())},
+        "settle": {
+            str(m): {
+                "level_db": [float(x) for x in lv],
+                "share": [float(x) for x in sh],
+                "lip_pa": [float(x) for x in lp],
+            }
+            for m, (lv, sh, lp) in sorted(cp.lip_settle_table().items())
+        },  # fmt: skip
+        "evening": {"vels": [], "add": {}},
+    }
+    if cp.lip_evening() is not None:
+        lvels, ladd = cp.lip_evening()
+        lip["evening"] = {"vels": lvels, "add": {str(m): r for m, r in sorted(ladd.items())}}
     return {
         "name": "clarinet",
         "family": "woodwind",
@@ -161,6 +179,7 @@ def build(name: str) -> dict:
             "leads": leads,
             "evening": evening,
             "settle": settle,
+            "lip": lip,
         },
         "sources": {
             "air": "tutti.woodwind.air (the fingers: provisional, after Almeida et al. 2009; the "
@@ -212,11 +231,19 @@ def note_dict(n) -> dict:
     }
 
 
-def controls(name: str, line, habits=None, seed: int = 1, tail_s: float = 0.6, leads: bool = True):
+def controls(
+    name: str,
+    line,
+    habits=None,
+    seed: int = 1,
+    tail_s: float = 0.6,
+    leads: bool = True,
+    lip: bool = False,
+):
     """``clarinet_player.controls`` in Rust (``tutti_engines.winds_controls``): (mouth Pa, tongue,
-    the holes' areas n x holes, seconds). ``habits``: a ``Habits`` (None: ``PLAIN``). ``leads``:
-    a breath start's lead the table lacks played on demand by the frozen instrument (False: an
-    error)."""
+    the holes' areas n x holes, seconds), and with ``lip`` the lip's track (Pa; None: the
+    embouchure alone) after them. ``habits``: a ``Habits`` (None: ``PLAIN``). ``leads``: a breath
+    start's lead the table lacks played on demand by the frozen instrument (False: an error)."""
     import numpy as np
     import tutti_engines
 
@@ -227,8 +254,11 @@ def controls(name: str, line, habits=None, seed: int = 1, tail_s: float = 0.6, l
     req = json.dumps({"line": [note_dict(n) for n in line], "habits": h, "seed": int(seed),
                       "tail_s": float(tail_s)})  # fmt: skip
     inst = spec.frozen_text(name) if leads else ""
-    mouth, tongue, area, seconds = tutti_engines.winds_controls(frozen_text(name), inst, req)
-    return mouth, tongue, np.asarray(area).reshape(mouth.size, -1), seconds
+    mouth, tongue, area, seconds, lips = tutti_engines.winds_controls(frozen_text(name), inst, req)
+    area = np.asarray(area).reshape(mouth.size, -1)
+    if lip:
+        return mouth, tongue, area, seconds, (lips if lips.size else None)
+    return mouth, tongue, area, seconds
 
 
 def main() -> None:

@@ -145,3 +145,17 @@ above are kept.
 
     uv run python scripts/rooms/k622_adagio_alive.py
     uv run python scripts/rooms/k622_adagio.py --score adagio_1-24_alive.ly --tag alive
+
+## With the lip (2026-12-16, lip/, awaits the ear; not a default)
+
+`lip/adagio_mid_detailed.wav`: alive/'s recording with only the clarinet played again, by the
+lipped player (`clarinet_player.LIPPED`: the lip as a live control, docs/woodwind/
+CLARINET_DEPTH_PLAN.md "The lip", reports/woodwind/clarinet/lip/). The strings' takes are alive/'s,
+copied. alive/ stays the A side.
+
+- **The screen:** 0 of 53 notes over 15 c (alive 21), the worst note's median 8.8 c (alive 34.4),
+  no fault (alive 1 range flag).
+- **The levels:** the clarinet 93.3 / 94.1 dB at p (alive 92.6 / 92.9): the firmer lip is louder in
+  the clarion.
+
+    uv run python reports/woodwind/clarinet/lip/after_evening_job.py   # (player.json frozen with PLAIN = LIPPED for the run)

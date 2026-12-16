@@ -213,6 +213,12 @@ class Controls:
     tongue: np.ndarray
     hole_area_m2: np.ndarray
     hole_h_m: np.ndarray = field(default_factory=lambda: np.zeros((0, 0)))
+    # The lip's static pressure on the reed (Pa, per sample), over the embouchure's own: added to
+    # the pressure difference across it (Gazengel, Dalmont, Gaillard, Brasseur & Taillard 2025,
+    # Acta Acustica 9, 5: every lip force's characteristic falls on one curve of the opening
+    # against dp + F / A_r), so a firmer lip (> 0) closes the reed at the same stiffness and lay.
+    # None: the embouchure alone (the engine as before, bit for bit).
+    lip_pa: np.ndarray | None = None
 
 
 def hole_area(h_m: np.ndarray, b: float | np.ndarray) -> np.ndarray:
@@ -340,6 +346,7 @@ def simulate(bore: Bore, ctl: Controls, tract=None) -> dict[str, np.ndarray]:
     out_mp = np.zeros(n)
     out_h = np.zeros(n)
     pm_arr, tongue_arr = ctl.mouth_pa, ctl.tongue
+    lip_arr = getattr(ctl, "lip_pa", None)
     for i in range(n):
         # Flows from the pressures at step i (half step ahead).
         dq = q - m
@@ -387,7 +394,10 @@ def simulate(bore: Bore, ctl: Controls, tract=None) -> dict[str, np.ndarray]:
         p0 = p[0]
         pm = pm_arr[i] if tract is None else pt[-1]
         tg = tongue_arr[i]
-        force = -(pm - p0) / mu - w2 * x
+        dp = pm - p0
+        if lip_arr is not None:  # the lip's static pressure on the reed
+            dp += lip_arr[i]
+        force = -dp / mu - w2 * x
         g = REED_DAMPING_S
         shut = x + REED_OPENING_M
         if shut < 0:

@@ -260,5 +260,6 @@ pub fn perform(p: &PlayerSpec, events: &[Event], seconds: f64, seed: u64) -> Con
         mouth,
         tongue,
         area,
+        lip: None,
     }
 }

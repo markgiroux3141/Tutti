@@ -67,7 +67,14 @@ pub fn played(cx: &Ctx, midi: i64, vel: f64, rise_s: f64) -> Result<f64, String>
         n.own = vec![("breath_lead_s".into(), 0.0), ("length".into(), 1.0)];
         let perf = controls(p, cx.inst, &[n], &h, seed, 0.6)?;
         let c = &perf.ctl;
-        let out = spec::play(inst, &c.mouth, &c.tongue, &c.area_rows(), false)?;
+        let out = spec::play(
+            inst,
+            &c.mouth,
+            &c.tongue,
+            &c.area_rows(),
+            false,
+            c.lip.as_deref(),
+        )?;
         let x: Vec<f64> = out.radiated.iter().map(|v| v.abs()).collect();
         let w = round_int(2.0 * fs / hz(midi)).max((0.002 * fs) as i64) as usize;
         let env = uniform_filter1d(&maximum_filter1d(&x, w), w);

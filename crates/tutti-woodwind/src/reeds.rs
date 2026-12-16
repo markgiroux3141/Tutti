@@ -295,8 +295,17 @@ impl State {
     }
 }
 
-/// `air.simulate`'s loop. ``mouth``, ``tongue``: n; ``area``: n x nh, row-major.
-pub fn run_single(r: &SingleReed, mouth: &[f64], tongue: &[f64], area: &[f64]) -> Outputs {
+/// `air.simulate`'s loop. ``mouth``, ``tongue``: n; ``area``: n x nh, row-major. ``lip``: n,
+/// the lip's static pressure on the reed over the embouchure's own (Pa, `air.Controls.lip_pa`:
+/// added to the pressure difference across the reed); None: the embouchure alone, bit for bit
+/// the loop before it.
+pub fn run_single(
+    r: &SingleReed,
+    mouth: &[f64],
+    tongue: &[f64],
+    area: &[f64],
+    lip: Option<&[f64]>,
+) -> Outputs {
     let t = &r.tube;
     let n = mouth.len();
     let nh = t.nh;
@@ -358,7 +367,11 @@ pub fn run_single(r: &SingleReed, mouth: &[f64], tongue: &[f64], area: &[f64]) -
         let p0 = st.p[0];
         let pm = if tr.is_none() { mouth[i] } else { pt[nt - 1] };
         let tg = tongue[i];
-        let mut force = -(pm - p0) / r.mu - r.w2 * x;
+        let mut dp = pm - p0;
+        if let Some(l) = lip {
+            dp += l[i]; // the lip's static pressure on the reed
+        }
+        let mut force = -dp / r.mu - r.w2 * x;
         let mut g = r.damping;
         let shut = x + r.opening_m;
         if shut < 0.0 {

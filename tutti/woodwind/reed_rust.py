@@ -190,8 +190,13 @@ def simulate_single(bore, ctl, tract=None) -> dict[str, np.ndarray]:
     tube = model["tube"]
     n = ctl.mouth_pa.size
     area = np.ascontiguousarray(np.asarray(ctl.hole_area_m2, dtype=float)).ravel()
+    lip = getattr(ctl, "lip_pa", None)
     holes, bell, mp, reed, mouth = tutti_engines.single_reed_run(
-        json.dumps(model), _col(ctl.mouth_pa, n), _col(ctl.tongue, n), area
+        json.dumps(model),
+        _col(ctl.mouth_pa, n),
+        _col(ctl.tongue, n),
+        area,
+        None if lip is None else _col(lip, n),
     )
     holes = holes.reshape(n, tube["nh"])
     out = {"radiated": _radiate(bore, holes, bell, A), "mouthpiece": mp, "reed": reed}

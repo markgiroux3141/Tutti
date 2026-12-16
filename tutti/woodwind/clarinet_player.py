@@ -61,6 +61,7 @@ MARKS = (
 )
 EVENING = loudness.CONFIG / "clarinet_evening.json"  # the evening's measured offsets (``evened``)
 SETTLE = loudness.CONFIG / "clarinet_settle.json"  # the soft end's measured settles (``settled``)
+LIP = loudness.CONFIG / "clarinet_lip.json"  # the practised lip per note and dynamic (``lipped``)
 SLUR_OVERLAP_S = 0.01  # a joined note's key goes down this long before the last is released
 BREATH_FINGERS_AHEAD_S = 0.08  # a breath start: the fingers are set this long before the breath
 
@@ -191,6 +192,27 @@ class Habits:
     settle_hold_s: float = 0.12
     settle_s: float = 0.2
     settle_min_s: float = 0.5  # design: the hold and the ease, then a settled tenth of a second
+    # --- the lip (``lipped``; docs/woodwind/CLARINET_DEPTH_PLAN.md "The lip"): a clarinettist lips
+    # each note into tune at its dynamic, where ours held one embouchure a take (the clarion's top
+    # 16-34 c flat at p). ``lip``: the share of the practised lip played (``LIP``: per note, the
+    # lip's static pressure on the reed over the embouchure's at each played velocity that puts the
+    # held note in tune, measured on the clarinet, scripts/woodwind/clarinet_lip_map.py); 0: the
+    # embouchure alone (the clarinet before). A note started by the tongue or the breath starts at
+    # the embouchure (a firm lip from the start slows the clarion's tongued start: Bb5 at +2 kPa
+    # took ~0.5 s to speak), holds it ``lip_hold_s`` after its beat, then eases to its lip over
+    # ``lip_ease_s``; a joined note moves there over the legato breath's time from the note
+    # before's; a slur into the other register goes through the embouchure (back to it over
+    # ``lip_ease_s`` before the join, as the settle goes through pp's breath), lipped after as a
+    # start. A tongued note whose key is down for less than ``lip_min_s`` stays at the embouchure.
+    # The times (design, scripts/woodwind/clarinet_lip.py's start probe on Bb5 / G#5 / G5 / D5, two
+    # seeds): from 30 ms over 80 ms each note speaks as fast as at the embouchure and is within
+    # 5 c 80 ms after its beat; the lip there from the start held Bb5's speech 360 ms, half of
+    # it 80 ms, and the settle's times (0.12 + 0.2 s) left a 34 c scoop for 0.2 s. A note held
+    # 0.2 s has ~90 ms in tune. 0 until the user's ear (the candidate: ``LIPPED``).
+    lip: float = 0.0
+    lip_hold_s: float = 0.03
+    lip_ease_s: float = 0.08
+    lip_min_s: float = 0.2
 
     def of(self, note: Note, name: str) -> float:
         """This habit for ``note``: its own value where it has one."""
@@ -204,7 +226,7 @@ class Habits:
 PLAIN = Habits()
 # The player before the evening and the soft end (2026-12-16): the studies of the marks and of the
 # crossing play it, so their stored results reproduce.
-UNEVEN = replace(PLAIN, even=0.0, soft_db=0.0)
+UNEVEN = replace(PLAIN, even=0.0, soft_db=0.0, lip=0.0)
 # The player without the practised crossing, as the clarinet was played until 2026-12-14. The
 # studies of the crossing compare against it (scripts/woodwind/clarinet_break.py), so their
 # stored results reproduce; performances play ``PLAIN``.
@@ -218,7 +240,11 @@ UNPRACTISED = replace(
     leap_dab_semitones=0,
     even=0.0,
     soft_db=0.0,
+    lip=0.0,
 )
+# The candidate (docs/woodwind/CLARINET_LIP_HANDOFF.md step 4): the player with the practised lip,
+# for the user's ear before it is the rule.
+LIPPED = replace(PLAIN, lip=1.0)
 
 
 @dataclass(frozen=True)
@@ -295,13 +321,27 @@ def evening() -> tuple[list[float], dict[int, list[float]]]:
     return _EVENING[tag]
 
 
-def evened_vel(midi: int, vel: float, even: float) -> float:
+def lip_evening() -> tuple[list[float], dict[int, list[float]]] | None:
+    """The evening measured on the lipped player (``LIP``'s "evening"); None before it is."""
+    import json
+
+    lip_table()  # its vent checked
+    if LIP.exists():
+        d = json.loads(LIP.read_text(encoding="utf-8")).get("evening")
+        if d:
+            return ([float(v) for v in d["vels"]],
+                    {int(m): [float(x) for x in r] for m, r in d["add"].items()})  # fmt: skip
+    return None
+
+
+def evened_vel(midi: int, vel: float, even: float, lip: bool = False) -> float:
     """``vel`` evened ``even`` of the way: the velocity at which ``midi`` sounds at the level
     its neighbours' smooth line has at ``vel`` (linear between the table's velocities, its ends
-    held), within [0, 1]."""
+    held), within [0, 1]. ``lip``: the note lipped (``Habits.lip``), the lipped player's evening
+    where it is measured (``lip_evening``)."""
     if even == 0.0:
         return vel
-    vels, add = evening()
+    vels, add = (lip and lip_evening()) or evening()
     row = add.get(midi)
     if row is None:
         return vel
@@ -320,11 +360,12 @@ def evened(line: list[Note], keys: list[tuple[float, float]], h: Habits = PLAIN)
             out.append(n)
             continue
         own = n.own
+        lip = h.of(n, "lip") > 0.0
         if n.has("fp"):
-            piano = evened_vel(n.midi, h.of(n, "fp_piano"), even)
+            piano = evened_vel(n.midi, h.of(n, "fp_piano"), even, lip)
             own = tuple((k, v) for k, v in own if k != "fp_piano") + (("fp_piano", piano),)
-        shape = tuple((s, evened_vel(n.midi, v, even)) for s, v in n.shape)
-        out.append(replace(n, vel=evened_vel(n.midi, n.vel, even), shape=shape, own=own))
+        shape = tuple((s, evened_vel(n.midi, v, even, lip)) for s, v in n.shape)
+        out.append(replace(n, vel=evened_vel(n.midi, n.vel, even, lip), shape=shape, own=own))
     return out
 
 
@@ -362,13 +403,15 @@ def softened_vel(written: float, played: float, soft_db: float) -> float:
     return played - k * max(1.0 - written / mf, 0.0)
 
 
-def settle_share(midi: int, vel: float) -> float:
+def settle_share(midi: int, vel: float, lip: bool = False) -> float:
     """The share of pp's breath at which ``midi`` settles at ``vel`` (under 0: under pp, the level
     falling the law's ``CLARINET_PP_DB`` per mf of velocity; capped at the note's floor); 1 at
-    pp and over, or for a note the table lacks."""
+    pp and over, or for a note the table lacks. ``lip``: the note lipped (``Habits.lip``), its
+    lipped settle where it has one (``lip_settle_table``)."""
     if vel >= 0.0:
         return 1.0
-    row = settle_table().get(midi)
+    srow = lip_settle_table().get(midi) if lip else None
+    row = settle_table().get(midi) if srow is None else srow[:2]
     if row is None:
         return 1.0
     target = -loudness.CLARINET_PP_DB / loudness.CLARINET_MF_VEL * vel
@@ -401,6 +444,65 @@ def softened(
         shape = tuple((s, sv(wv, pv)) for (_, wv), (s, pv) in zip(w.shape, n.shape, strict=True))
         out.append(replace(n, vel=sv(w.vel, n.vel), shape=shape, own=own))
     return out
+
+
+_LIP: dict[str, tuple[np.ndarray, dict[int, np.ndarray]]] = {}
+_LIP_SETTLE: dict[str, dict[int, tuple[np.ndarray, np.ndarray, np.ndarray]]] = {}
+
+
+def lip_table() -> tuple[np.ndarray, dict[int, np.ndarray]]:
+    """The practised lip: the played velocities it was measured at and, per concert MIDI, the
+    lip's static pressure on the reed (Pa over the embouchure's) at each (``LIP``, measured on
+    the clarinet with today's lower vent; empty before it is measured)."""
+    import json
+
+    tag = cl.lower_vent_tag()
+    if tag not in _LIP:
+        vels, out = np.zeros(0), {}
+        if LIP.exists():
+            d = json.loads(LIP.read_text(encoding="utf-8"))
+            if d["lower_vent"] != tag:
+                raise ValueError(f"{LIP.name} was measured on {d['lower_vent']!r}, not {tag!r}")
+            vels = np.asarray(d["vels"], float)
+            out = {int(m): np.asarray(r, float) for m, r in d["lip_pa"].items()}
+        _LIP[tag] = (vels, out)
+    return _LIP[tag]
+
+
+def lip_settle_table() -> dict[int, tuple[np.ndarray, np.ndarray, np.ndarray]]:
+    """The soft end with the lip (``LIP``'s "settle"): per concert MIDI of the notes the lip
+    firms at pp, its settled levels (dB re its pp in tune, ascending, from its floor up to 0),
+    the breath's shares of pp's and the lip (Pa) at each; empty before it is measured."""
+    import json
+
+    tag = cl.lower_vent_tag()
+    if tag not in _LIP_SETTLE:
+        out = {}
+        if LIP.exists():
+            d = json.loads(LIP.read_text(encoding="utf-8"))
+            for m, r in d.get("settle", {}).items():
+                out[int(m)] = tuple(
+                    np.asarray(r[k], float) for k in ("level_db", "share", "lip_pa")
+                )
+        lip_table()  # its vent checked
+        _LIP_SETTLE[tag] = out
+    return _LIP_SETTLE[tag]
+
+
+def lip_of(midi: int, vel: np.ndarray) -> np.ndarray:
+    """The practised lip (Pa) of ``midi`` at the played velocities ``vel`` (linear between the
+    table's, its ends held; 0 for a note the table lacks); under 0, for a note with a lipped
+    settle (``lip_settle_table``), the lip at the settled level the velocity asks for."""
+    vels, rows = lip_table()
+    row = rows.get(midi)
+    if row is None:
+        return np.zeros(np.shape(vel))
+    lip = np.interp(vel, vels, row)
+    srow = lip_settle_table().get(midi)
+    if srow is None:
+        return lip
+    target = -loudness.CLARINET_PP_DB / loudness.CLARINET_MF_VEL * np.asarray(vel, float)
+    return np.where(np.asarray(vel) < 0.0, np.interp(target, srow[0], srow[2]), lip)
 
 
 def _rc(x: np.ndarray) -> np.ndarray:
@@ -448,7 +550,8 @@ def settled(
             v = np.interp(ts, n.onset_s + share * (t1 - n.onset_s), vel)
         else:
             v = np.full(ts.size, h.of(n, "fp_piano") if n.has("fp") else n.vel)
-        g = np.array([settle_share(n.midi, float(x)) for x in v])
+        lipped_ = h.of(n, "lip") > 0.0
+        g = np.array([settle_share(n.midi, float(x), lipped_) for x in v])
         across = _joined(n) and k > 0 and crossing(line[k - 1].midi, n.midi) == "break"
         if _joined(n) and not across:
             seg = g_end + (g - g_end) * _rc((ts - n.onset_s) / air.LEGATO_BREATH_S)
@@ -465,6 +568,61 @@ def settled(
         gain[i0:i1] = seg
         g_end = float(seg[-1])
     return replace(ctl, mouth_pa=ctl.mouth_pa * gain)
+
+
+def lipped(
+    ctl: air.Controls, line: list[Note], keys: list[tuple[float, float]], h: Habits
+) -> air.Controls:
+    """The lip on the reed (``Habits.lip``; ``air.Controls.lip_pa``): each note's practised lip
+    (``lip_of``) along its played velocity (its shape's, a forte-piano's piano), reached as the
+    settle reaches its breath: a note started by the tongue or the breath from the embouchure,
+    ``lip_hold_s`` after its beat over ``lip_ease_s`` (back to the embouchure from the note
+    before's over the tongue's delay from its key); a joined note over the legato breath's time
+    from the note before's; a slur into the other register through the embouchure (back to it
+    over ``lip_ease_s`` before the join, lipped after as a start). A tongued note whose key is
+    down for less than ``lip_min_s`` stays at the embouchure. With no lip: ``ctl`` itself."""
+    if all(h.of(n, "lip") == 0.0 for n in line):
+        return ctl
+    size = ctl.mouth_pa.size
+    lip = np.zeros(size)
+    l_end = 0.0
+    for k, (n, (on, off)) in enumerate(zip(line, keys, strict=True)):
+        a = n.onset_s if _joined(n) else on
+        rise = False  # a slur out into the other register: back to the embouchure before it
+        if k + 1 < len(line):
+            nxt = line[k + 1]
+            b = nxt.onset_s if _joined(nxt) else keys[k + 1][0]
+            rise = _joined(nxt) and crossing(n.midi, nxt.midi) == "break"
+        else:
+            b = size / FS
+        i0 = min(max(int(round(a * FS)), 0), size)
+        i1 = min(max(int(round(b * FS)), i0), size)
+        if i1 <= i0:
+            continue
+        ts = np.arange(i0, i1) / FS
+        if n.shape:
+            share, vel = (np.array(v, dtype=float) for v in zip(*n.shape, strict=True))
+            t1 = max(off, n.onset_s + 0.02)
+            v = np.interp(ts, n.onset_s + share * (t1 - n.onset_s), vel)
+        else:
+            v = np.full(ts.size, h.of(n, "fp_piano") if n.has("fp") else n.vel)
+        target = h.of(n, "lip") * lip_of(n.midi, v)
+        if not _joined(n) and off - n.onset_s < h.of(n, "lip_min_s"):
+            target = np.zeros(ts.size)
+        across = _joined(n) and k > 0 and crossing(line[k - 1].midi, n.midi) == "break"
+        if _joined(n) and not across:
+            seg = l_end + (target - l_end) * _rc((ts - n.onset_s) / air.LEGATO_BREATH_S)
+        else:
+            t_back = air.LEGATO_BREATH_S if across else air.TONGUE_DELAY_S
+            base = l_end * (1.0 - _rc((ts - a) / t_back))
+            t0 = n.onset_s + h.of(n, "lip_hold_s")
+            seg = base + target * _rc((ts - t0) / h.of(n, "lip_ease_s"))
+        if rise:
+            pre = h.of(n, "lip_ease_s")
+            seg = seg * (1.0 - _rc((ts - (b - pre)) / pre))
+        lip[i0:i1] = seg
+        l_end = float(seg[-1])
+    return replace(ctl, lip_pa=lip)
 
 
 def written_out(line: list[Note], h: Habits = PLAIN) -> list[Note]:
@@ -907,6 +1065,7 @@ def controls(
         with cl.air_reed():
             ctl = dy.apply(ctl, sh, loudness.clarinet_players_gamma, None, air.LEGATO_BREATH_S)
     ctl = settled(ctl, played, keys, h)
+    ctl = lipped(ctl, played, keys, h)
     ctl = tongue_dabs(ctl, played, h)
     ctl = flutter(ctl, played, keys, h)
     ctl = breath_starts(ctl, written, keys, h)

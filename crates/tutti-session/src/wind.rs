@@ -71,7 +71,14 @@ pub fn radiate(
 ) -> Result<Vec<Vec<f64>>, String> {
     let perf = performed(p, s, request)?;
     let c = &perf.ctl;
-    let o = spec::play(s, &c.mouth, &c.tongue, &c.area_rows(), directions)?;
+    let o = spec::play(
+        s,
+        &c.mouth,
+        &c.tongue,
+        &c.area_rows(),
+        directions,
+        c.lip.as_deref(),
+    )?;
     let n = o.radiated.len();
     let mut rows = vec![o.radiated];
     if n > 0 && !o.channels.is_empty() {

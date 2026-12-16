@@ -119,14 +119,17 @@ fn reed_outputs<'py>(py: Python<'py>, o: reeds::Outputs) -> PyResult<Bound<'py, 
 /// The single reed's time loop (`reeds.rs`'s `run_single`; `tutti/woodwind/reed_rust.py`
 /// builds `model`, a `reeds::SingleReed` as JSON, from `air.simulate`'s grid). `area` is the
 /// holes' open areas, n x nh row-major. Returns (holes n x nh, bell, mouthpiece, reed, mouth: the
-/// tract's mouth pressure, empty without a tract). Releases the GIL.
+/// tract's mouth pressure, empty without a tract). `lip`: the lip's static pressure on the reed
+/// (Pa, n; `air.Controls.lip_pa`), None the embouchure alone. Releases the GIL.
 #[pyfunction]
+#[pyo3(signature = (model, mouth, tongue, area, lip=None))]
 fn single_reed_run<'py>(
     py: Python<'py>,
     model: &str,
     mouth: PyReadonlyArray1<'py, f64>,
     tongue: PyReadonlyArray1<'py, f64>,
     area: PyReadonlyArray1<'py, f64>,
+    lip: Option<PyReadonlyArray1<'py, f64>>,
 ) -> PyResult<Bound<'py, PyAny>> {
     let r: reeds::SingleReed =
         serde_json::from_str(model).map_err(|e| invalid(format!("single_reed_run: {e}")))?;
@@ -139,10 +142,17 @@ fn single_reed_run<'py>(
         tongue.as_slice().map_err(invalid)?,
         area.as_slice().map_err(invalid)?,
     );
-    if tg.len() != mo.len() || ar.len() != mo.len() * r.tube.nh {
+    let lp = match &lip {
+        Some(l) => Some(l.as_slice().map_err(invalid)?),
+        None => None,
+    };
+    if tg.len() != mo.len()
+        || ar.len() != mo.len() * r.tube.nh
+        || lp.is_some_and(|l| l.len() != mo.len())
+    {
         return Err(invalid("single_reed_run: inputs don't match"));
     }
-    let o = py.detach(|| reeds::run_single(&r, mo, tg, ar));
+    let o = py.detach(|| reeds::run_single(&r, mo, tg, ar, lp));
     reed_outputs(py, o)
 }
 
@@ -150,8 +160,10 @@ fn single_reed_run<'py>(
 /// `config/woodwind/<instrument>/instrument.json`, `tutti/woodwind/spec.py`'s `simulate`). `area`
 /// is the holes' open areas, n x nh row-major. Returns (radiated: Pa 1 m abeam, channels: the two
 /// room sources, the holes' then the bell's, each W X Y Z V T R S U, one after the other (18 n) or
-/// empty, mouthpiece, reed). Releases the GIL.
+/// empty, mouthpiece, reed). `lip`: the lip's static pressure on the reed (Pa, n), None the
+/// embouchure alone. Releases the GIL.
 #[pyfunction]
+#[pyo3(signature = (spec, mouth, tongue, area, directions, lip=None))]
 fn winds_run<'py>(
     py: Python<'py>,
     spec: &str,
@@ -159,6 +171,7 @@ fn winds_run<'py>(
     tongue: PyReadonlyArray1<'py, f64>,
     area: PyReadonlyArray1<'py, f64>,
     directions: bool,
+    lip: Option<PyReadonlyArray1<'py, f64>>,
 ) -> PyResult<Bound<'py, PyAny>> {
     let s = winds_spec::WindSpec::from_json(spec).map_err(invalid)?;
     let (mo, tg, ar) = (
@@ -166,8 +179,12 @@ fn winds_run<'py>(
         tongue.as_slice().map_err(invalid)?,
         area.as_slice().map_err(invalid)?,
     );
+    let lp = match &lip {
+        Some(l) => Some(l.as_slice().map_err(invalid)?),
+        None => None,
+    };
     let o = py
-        .detach(|| winds_spec::play(&s, mo, tg, ar, directions))
+        .detach(|| winds_spec::play(&s, mo, tg, ar, directions, lp))
         .map_err(invalid)?;
     Ok((
         o.radiated.into_pyarray(py),
@@ -184,8 +201,8 @@ fn winds_run<'py>(
 /// the text of `config/woodwind/<instrument>/player.json`; `instrument`: its `instrument.json`
 /// for a breath start's lead the player's table lacks (empty: such a lead is an error);
 /// `request`: JSON {"line": [notes as `player_spec.note_dict`], "habits": the `Habits`' fields,
-/// "seed", "tail_s"}. Returns (mouth Pa, tongue, the holes' areas n x nh row-major, seconds).
-/// Releases the GIL.
+/// "seed", "tail_s"}. Returns (mouth Pa, tongue, the holes' areas n x nh row-major, seconds,
+/// the lip Pa: empty with none). Releases the GIL.
 #[pyfunction]
 fn winds_controls<'py>(
     py: Python<'py>,
@@ -212,11 +229,13 @@ fn winds_controls<'py>(
         .detach(|| winds_player::controls(&p, inst.as_ref(), &r.line, &r.habits, r.seed, r.tail_s))
         .map_err(invalid)?;
     let area = perf.ctl.area_rows();
+    let lip = perf.ctl.lip.clone().unwrap_or_default();
     Ok((
         perf.ctl.mouth.into_pyarray(py),
         perf.ctl.tongue.into_pyarray(py),
         area.into_pyarray(py),
         perf.seconds,
+        lip.into_pyarray(py),
     )
         .into_pyobject(py)?
         .into_any())
