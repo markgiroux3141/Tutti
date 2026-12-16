@@ -204,10 +204,11 @@ def test_the_lower_vent_switch_rebuilds_the_hole_and_keeps_its_caches_apart():
     from tutti.woodwind import clarinet as cl
 
     try:
-        cl.use_lower_vent("redesigned")
-        assert [r for r in cl.HOLES if r[0] == 24] == [cl.LOWER_VENTS["redesigned"]]
-        assert cl.loudness_table_name() == "clarinet_loudness_lowerredesigned.json"
+        assert cl.DESIGN_VENTS[24][4] == 4.00  # the chimney since 2026-12-16
+        assert cl.lower_vent_tag() == "designed:1.05x4.00"
         cl.use_lower_vent("y250")
+        assert cl.loudness_table_name() == "clarinet_loudness_lowery250.json"
+        assert cl.lower_vent_tag() == "y250"
         assert [r for r in cl.HOLES if r[0] == 24] == [cl.Y250_HOLES[0]]
     finally:
         cl.use_lower_vent("designed")

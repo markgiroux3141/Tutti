@@ -108,6 +108,17 @@ pub struct PlayerSizes {
     pub unpractised: Habits,
     pub lead_tag: String,
     pub leads: BTreeMap<String, f64>,
+    /// the evening's table (`clarinet_player.evening`)
+    #[serde(default)]
+    pub evening: Evening,
+}
+
+/// The evening's table: the velocities it was measured at, and per concert MIDI (as text)
+/// the velocity to add at each.
+#[derive(Deserialize, Clone, Debug, Default)]
+pub struct Evening {
+    pub vels: Vec<f64>,
+    pub add: BTreeMap<String, Vec<f64>>,
 }
 
 /// The frozen player (`tutti.woodwind.player_spec.build`).

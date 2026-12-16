@@ -14,7 +14,8 @@ The player is three layers, each frozen here from the module as it plays today:
   attack's overshoot, the breath's release, the soft landing's filter (``fingers.SEAL_S`` by the
   bilinear transform, its ``lfilter_zi``);
 - ``clarinet_player`` (``player``): its constants, ``PLAIN`` and ``UNPRACTISED`` (``Habits``), the
-  dynamics' accent curve (``dynamics.FP_*``), and the breath starts' leads (``breath_lead``) over
+  dynamics' accent curve (``dynamics.FP_*``), the evening's table (``clarinet_player.evening``,
+  empty before it is measured), and the breath starts' leads (``breath_lead``) over
   the chart's notes at the score's dynamics (``LEAD_VELS``); a lead the table lacks is played on
   demand by the Rust engine, as ``breath_lead`` plays it.
 
@@ -55,7 +56,7 @@ def lead_tag() -> str:
     vent."""
     from tutti.woodwind import clarinet as cl
 
-    return f"{cl.reed_tag()}|{cl.VENTS}|{cl.LOWER_VENT}"
+    return f"{cl.reed_tag()}|{cl.VENTS}|{cl.lower_vent_tag()}"
 
 
 def build(name: str) -> dict:
@@ -88,6 +89,10 @@ def build(name: str) -> dict:
             leads[f"{tag}|{LEAD_RISE_S:.3f}|{m}|{round(v, 2):.2f}"] = cp.breath_lead(
                 m, v, LEAD_RISE_S
             )
+    evening = {"vels": [], "add": {}}
+    if cp.EVENING.exists():
+        vels, add = cp.evening()
+        evening = {"vels": vels, "add": {str(m): r for m, r in sorted(add.items())}}
     return {
         "name": "clarinet",
         "family": "woodwind",
@@ -149,6 +154,7 @@ def build(name: str) -> dict:
             "unpractised": _habits(cp.UNPRACTISED),
             "lead_tag": tag,
             "leads": leads,
+            "evening": evening,
         },
         "sources": {
             "air": "tutti.woodwind.air (the fingers: provisional, after Almeida et al. 2009; the "
@@ -159,7 +165,8 @@ def build(name: str) -> dict:
             "al. 2018), loudness.PLAYERS_KPA and config/woodwind/clarinet_loudness.json, "
             "fingers.SEAL_S",
             "player": "tutti.woodwind.clarinet_player (PLAIN, UNPRACTISED: each size's source at "
-            "Habits); leads: clarinet_player.breath_lead played on the clarinet",
+            "Habits); leads: clarinet_player.breath_lead played on the clarinet; evening: "
+            "config/woodwind/clarinet_evening.json (scripts/woodwind/clarinet_evening.py)",
         },
     }
 

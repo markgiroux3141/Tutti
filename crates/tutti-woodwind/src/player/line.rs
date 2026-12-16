@@ -10,7 +10,7 @@ use crate::spec::WindSpec;
 use serde::Deserialize;
 use std::collections::HashMap;
 use std::f64::consts::PI;
-use tutti_numpy::np::{clip, maximum, py_max, py_min, round_int};
+use tutti_numpy::np::{clip, interp, maximum, py_max, py_min, round_int};
 
 /// The marks a note can carry (`clarinet_player.MARKS`); `tr` also as `trN`.
 pub const MARKS: [&str; 12] = [
@@ -105,6 +105,12 @@ pub struct Habits {
     pub leap_dab_s: f64,
     pub leap_dab_after_s: f64,
     pub leap_dab_semitones: i64,
+    /// evening: the share of each note's measured difference from its neighbours taken out
+    #[serde(default)]
+    pub even: f64,
+    /// a tongued note sounding shorter than this keeps its written velocity
+    #[serde(default)]
+    pub even_min_s: f64,
 }
 
 impl Habits {
@@ -136,6 +142,8 @@ impl Habits {
             "trill_upper_share" => self.trill_upper_share,
             "breath_rise_s" => self.breath_rise_s,
             "breath_lead_s" => return self.breath_lead_s,
+            "even" => self.even,
+            "even_min_s" => self.even_min_s,
             _ => panic!("no habit {name:?}"),
         };
         Some(v)
@@ -252,6 +260,50 @@ pub fn trilled(p: &PlayerSpec, note: &Note, h: &Habits) -> Vec<Note> {
 }
 
 /// `written_out`: the line in time order, its trills written out.
+/// `clarinet_player.evened_vel`: `vel` evened `even` of the way (the frozen table's velocity
+/// added at `vel`, linear between its velocities, its ends held), within [0, 1].
+pub fn evened_vel(p: &PlayerSpec, midi: i64, vel: f64, even: f64) -> f64 {
+    if even == 0.0 {
+        return vel;
+    }
+    let ev = &p.player.evening;
+    match ev.add.get(&midi.to_string()) {
+        None => vel,
+        Some(row) => py_min(py_max(vel + even * interp(vel, &ev.vels, row), 0.0), 1.0),
+    }
+}
+
+/// `clarinet_player.evened`: each note's velocities evened (`Habits.even`): its own, its
+/// shape's and a forte-piano's piano (as its own `fp_piano`); a note not joined to the one
+/// before whose key is down for less than `even_min_s` after its beat is left as written.
+pub fn evened(p: &PlayerSpec, line: &[Note], keys: &[(f64, f64)], h: &Habits) -> Vec<Note> {
+    line.iter()
+        .zip(keys)
+        .map(|(n, &(_on, off))| {
+            let even = h.of(n, "even");
+            if even == 0.0 || (!joined(n) && off - n.onset_s < h.of(n, "even_min_s")) {
+                return n.clone();
+            }
+            let mut own = n.own.clone();
+            if n.has("fp") {
+                let piano = evened_vel(p, n.midi, h.of(n, "fp_piano"), even);
+                own.retain(|(k, _)| k != "fp_piano");
+                own.push(("fp_piano".to_string(), piano));
+            }
+            Note {
+                vel: evened_vel(p, n.midi, n.vel, even),
+                shape: n
+                    .shape
+                    .iter()
+                    .map(|&(s, v)| (s, evened_vel(p, n.midi, v, even)))
+                    .collect(),
+                own,
+                ..n.clone()
+            }
+        })
+        .collect()
+}
+
 pub fn written_out(p: &PlayerSpec, line: &[Note], h: &Habits) -> Vec<Note> {
     let mut sorted = line.to_vec();
     sorted.sort_by(|a, b| {
@@ -681,8 +733,10 @@ pub fn controls(
             }
         }
     }
-    let played = written_out(p, line, h);
-    let keys = key_times(&cx, &played, h)?;
+    let written = written_out(p, line, h);
+    // a breath start's lead: the written dynamic's
+    let keys = key_times(&cx, &written, h)?;
+    let played = evened(p, &written, &keys, h);
     let ev = events(&played, &keys);
     let seconds = seconds_of(&played, tail_s);
     let tapers: Vec<f64> = played
@@ -726,7 +780,7 @@ pub fn controls(
     }
     tongue_dabs(p, &mut ctl.tongue, &played, h);
     flutter(p, &mut ctl.mouth, &played, &keys, h);
-    breath_starts(&cx, &mut ctl, &played, &keys, h)?;
+    breath_starts(&cx, &mut ctl, &written, &keys, h)?;
     crossings(p, &mut ctl, &ev, seconds, seed, h);
     Ok(Performance {
         ctl,

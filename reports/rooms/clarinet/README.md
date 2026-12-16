@@ -73,3 +73,7 @@ plays from the same seat.
 The clarinet's takes 12-17 s (alone) on an idle machine; the strings' quintet takes 172-614 s
 (the cello's one piece 614 s, a shared machine); the detailed room ~2 min a recording, its
 responses cached for a second run.
+
+**Made on the 2.5 mm lower vent** (gain + 5.59 dB). Since 2026-12-16 the vent is 4.0 mm (gain
++ 5.39 dB; reports/woodwind/clarinet/vent/README.md "The user's call"), and the player's evening is
+built, off until heard (reports/woodwind/clarinet/evening/). These files are kept as heard.

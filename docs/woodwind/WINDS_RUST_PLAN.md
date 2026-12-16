@@ -232,6 +232,12 @@ One piece a session, in this order; each starts from the handoff prompt its pred
     law) or the score's dynamics, the user's call.
   - Cost: a clarinet take 12-17 s; the quintet's strings 3-10 min each on a shared machine; the
     detailed room ~2 min a recording.
+- **After WR5 (2026-12-16), the user on the set:** the clarinet loud and its notes uneven. The
+  lower vent is 4.0 mm now (reports/woodwind/clarinet/vent/README.md), both specs re-frozen, the
+  gain measured again; and the player's evening (`clarinet_player.evened`, `Habits.even` /
+  `even_min_s`; its table `player.json`'s `player.evening`, the Rust player's `line::evened`,
+  tests/woodwind/test_clarinet_player_rust.py `test_the_evening_to_the_bit`) is built, off
+  until heard (reports/woodwind/clarinet/evening/).
 - Next: WR6 ([WR6_HANDOFF.md](WR6_HANDOFF.md)).
 
 ## What the two have today (the audit, 2026-12-15)

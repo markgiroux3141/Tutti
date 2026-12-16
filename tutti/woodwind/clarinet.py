@@ -178,7 +178,7 @@ LINKS = {
 VENTS = "designed"
 DESIGN_VENTS = {
     25: (25, 106.50, 0.90, 7.53, 2.00),  # the upper vent
-    24: (24, 156.50, 1.05, 7.53, 2.50),  # the lower vent
+    24: (24, 156.50, 1.05, 7.53, 4.00),  # the lower vent (the chimney 2.5 mm until 2026-12-15)
     26: (26, 166.50, 1.50, 7.53, 12.50),  # the throat vent
     27: (27, 191.50, 1.20, 7.53, 2.50),  # the second lower vent
 }
@@ -426,17 +426,18 @@ def open_holes(concert_midi: int) -> list[int]:
     return out
 
 
-# The designed lower vent's size (2026-12-03, docs/woodwind/CLARINET_DEPTH_PLAN.md "Written B4"): "designed"
-# (``DESIGN_VENTS[24]``, the clarinet's: b 1.05 mm, chimney 2.5 mm, sized on the attacks under the
-# 4 kPa reed) or "y250" (hole 24 as measured, Moers & Kergomard's Table 1: b 1.5 mm, chimney
-# 12.5 mm). Under Dalmont's embouchure with the roll the narrowed vent leaves written B4 weak (it
-# speaks from 2.6 kPa, 8 dB under its neighbours at mf, falling above 4 kPa); the measured one
-# doesn't, but brings back the growl on tongued E5 / F5 (the phrase bench: 31 late). "redesigned"
-# (b 1.05 mm, chimney 6.0 mm; design: optimized under today's reed by
-# scripts/woodwind/clarinet_lower_vent.py: B4 speaks from 2.5 kPa, 78 dB at mf, rising to ff; the tongued
-# B4-F5 attacks 1 of 70 over 50 ms). Candidates, not the default: the user's ear first.
+# The lower vent's size (docs/woodwind/CLARINET_DEPTH_PLAN.md "Written B4"): "designed"
+# (``DESIGN_VENTS[24]``, the clarinet's: b 1.05 mm, chimney 4.0 mm) or "y250" (hole 24 as
+# measured, Moers & Kergomard's Table 1: b 1.5 mm, chimney 12.5 mm: written B4 full, but the growl
+# on tongued E5 / F5 comes back, the phrase bench 31 late). The vent sized first (chimney 2.5 mm,
+# under the 4 kPa reed) left written B4 and C5 8-15 dB under their neighbours. A 6.0 mm chimney
+# (design: optimized under today's reed by scripts/woodwind/clarinet_lower_vent.py, 2026-12-03) was
+# adopted by ear on 2026-12-15 (the dip 6.5 -> 3.5 dB median, 15 -> 5 dB at worst; A4 ~15 c flat;
+# reports/woodwind/clarinet/vent/README.md), but K. 622's Rondo (bars 0-8) then dropped a fast
+# repeated tongued written F5 an octave on both seeds (5.0 mm: one seed). 4.0 mm, the widest that
+# keeps it, is the user's pick (2026-12-16): the dip 4.7 dB median, 8.7 at worst, A4 ~11 c flat;
+# the player evens out what is left (``clarinet_player`` "even").
 LOWER_VENT = "designed"
-LOWER_VENTS = {"redesigned": (24, 156.50, 1.05, 7.53, 6.00)}
 
 
 def _holes(vents: str) -> list[tuple]:
@@ -448,8 +449,6 @@ def _holes(vents: str) -> list[tuple]:
     design = dict(DESIGN_VENTS)
     if LOWER_VENT == "y250":
         design.pop(24)
-    elif LOWER_VENT in LOWER_VENTS:
-        design[24] = LOWER_VENTS[LOWER_VENT]
     elif LOWER_VENT != "designed":
         raise ValueError(f"unknown lower vent {LOWER_VENT!r}")
     rows = [design.get(r[0], r) for r in Y250_HOLES]
@@ -500,6 +499,15 @@ def use_vents(vents: str, throat: str | None = None) -> None:
     KEYWORK = _keywork(HOLES, vents)
     CHART = _chart()
     NOTES = tuple(sorted(w - WRITTEN_SHIFT for w in CHART))
+
+
+def lower_vent_tag() -> str:
+    """The lower vent as caches key it: its name and, for the designed one, its size (the size
+    moved on 2026-12-15 under the same name)."""
+    if LOWER_VENT != "designed" or VENTS != "designed":
+        return LOWER_VENT
+    _, _, b_mm, _, chimney_mm = DESIGN_VENTS[24]
+    return f"designed:{b_mm:.2f}x{chimney_mm:.2f}"
 
 
 def use_lower_vent(name: str = "designed") -> None:

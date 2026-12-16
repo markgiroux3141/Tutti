@@ -59,6 +59,7 @@ MARKS = (
     "breath",
     "taper",
 )
+EVENING = loudness.CONFIG / "clarinet_evening.json"  # the evening's measured offsets (``evened``)
 SLUR_OVERLAP_S = 0.01  # a joined note's key goes down this long before the last is released
 BREATH_FINGERS_AHEAD_S = 0.08  # a breath start: the fingers are set this long before the breath
 
@@ -157,6 +158,15 @@ class Habits:
     leap_dab_s: float = 0.04
     leap_dab_after_s: float = 0.0
     leap_dab_semitones: int = 9
+    # --- evening (``evened``): a note sounding louder or softer than its neighbours at a written
+    # dynamic is played that much softer or louder, as a player who hears it does. ``even``: the
+    # share of the measured difference taken out (0: none, the clarinet as it was; 1: all of it).
+    # The differences: ``EVENING``, measured on the clarinet (scripts/woodwind/clarinet_evening.py).
+    # ``even_min_s``: a tongued note sounding shorter than this keeps its written velocity (the
+    # ear follows a held level, not a short note's; and more breath slows the throat notes'
+    # tongued start, so a short A4 evened up sounded weaker; design, 2026-12-16)
+    even: float = 0.0
+    even_min_s: float = 0.3
 
     def of(self, note: Note, name: str) -> float:
         """This habit for ``note``: its own value where it has one."""
@@ -235,6 +245,57 @@ def trilled(note: Note, h: Habits = PLAIN) -> list[Note]:
     last = out[-1]
     keep = " ".join(m for m in plain.marks() if m == "taper")
     out[-1] = replace(last, dur_s=note.onset_s + note.dur_s - last.onset_s, art=keep)
+    return out
+
+
+_EVENING: dict[str, tuple[list[float], dict[int, list[float]]]] = {}
+
+
+def evening() -> tuple[list[float], dict[int, list[float]]]:
+    """The evening's table: the velocities it was measured at, and per concert MIDI the
+    velocity to add at each (``EVENING``, measured on the clarinet with today's lower vent)."""
+    import json
+
+    tag = cl.lower_vent_tag()
+    if tag not in _EVENING:
+        d = json.loads(EVENING.read_text(encoding="utf-8"))
+        if d["lower_vent"] != tag:
+            raise ValueError(f"{EVENING.name} was measured on {d['lower_vent']!r}, not {tag!r}")
+        _EVENING[tag] = ([float(v) for v in d["vels"]],
+                         {int(m): [float(x) for x in r] for m, r in d["add"].items()})  # fmt: skip
+    return _EVENING[tag]
+
+
+def evened_vel(midi: int, vel: float, even: float) -> float:
+    """``vel`` evened ``even`` of the way: the velocity at which ``midi`` sounds at the level
+    its neighbours' smooth line has at ``vel`` (linear between the table's velocities, its ends
+    held), within [0, 1]."""
+    if even == 0.0:
+        return vel
+    vels, add = evening()
+    row = add.get(midi)
+    if row is None:
+        return vel
+    return min(max(vel + even * float(np.interp(vel, vels, row)), 0.0), 1.0)
+
+
+def evened(line: list[Note], keys: list[tuple[float, float]], h: Habits = PLAIN) -> list[Note]:
+    """A written-out line with each note's velocities evened (``Habits.even``): its own, its
+    shape's and a forte-piano's piano (as its own ``fp_piano``). The accents' sizes are over the
+    evened velocity. A note not joined to the one before whose key is down for less than
+    ``even_min_s`` after its beat is left as written."""
+    out = []
+    for n, (_on, off) in zip(line, keys, strict=True):
+        even = h.of(n, "even")
+        if even == 0.0 or (not _joined(n) and off - n.onset_s < h.of(n, "even_min_s")):
+            out.append(n)
+            continue
+        own = n.own
+        if n.has("fp"):
+            piano = evened_vel(n.midi, h.of(n, "fp_piano"), even)
+            own = tuple((k, v) for k, v in own if k != "fp_piano") + (("fp_piano", piano),)
+        shape = tuple((s, evened_vel(n.midi, v, even)) for s, v in n.shape)
+        out.append(replace(n, vel=evened_vel(n.midi, n.vel, even), shape=shape, own=own))
     return out
 
 
@@ -462,7 +523,7 @@ def breath_lead(midi: int, vel: float, rise_s: float, seeds: tuple[int, ...] = (
 
     from scipy import ndimage
 
-    tag = f"{cl.reed_tag()}|{cl.VENTS}|{cl.LOWER_VENT}|{rise_s:.3f}"
+    tag = f"{cl.reed_tag()}|{cl.VENTS}|{cl.lower_vent_tag()}|{rise_s:.3f}"
     key = (tag, midi, round(vel, 2))
     if key in _LEADS:
         return _LEADS[key]
@@ -653,8 +714,9 @@ def controls(
         for m in n.marks():
             if m not in MARKS and trill_interval(replace(n, art=m)) is None:
                 raise ValueError(f"unknown mark {m!r}")
-    played = written_out(line, h)
-    keys = key_times(played, h)
+    written = written_out(line, h)
+    keys = key_times(written, h)  # a breath start's lead: the written dynamic's
+    played = evened(written, keys, h)
     ev = events(played, keys)
     seconds = seconds_of(played, tail_s)
     tapers = [off for n, (_on, off) in zip(played, keys, strict=True) if n.has("taper")]
@@ -677,6 +739,6 @@ def controls(
             ctl = dy.apply(ctl, sh, loudness.clarinet_players_gamma, None, air.LEGATO_BREATH_S)
     ctl = tongue_dabs(ctl, played, h)
     ctl = flutter(ctl, played, keys, h)
-    ctl = breath_starts(ctl, played, keys, h)
+    ctl = breath_starts(ctl, written, keys, h)
     ctl = crossings(ctl, ev, seconds, seed, h)
     return Performance(ctl, seconds, tuple(played), tuple(keys))

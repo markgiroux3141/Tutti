@@ -122,6 +122,20 @@ def test_the_players_own_sizes_to_the_bit():
     check(marks_line(), h, 4)
 
 
+@pytest.mark.parametrize("name", list(LINES))
+def test_the_evening_to_the_bit(name):
+    """``Habits.even`` (the frozen evening's table): every velocity of the line evened, a
+    shape's, a forte-piano's piano and an accent's base; a note's own degree."""
+    if not cp.EVENING.exists():
+        pytest.skip("the evening is not measured yet")
+    line = LINES[name]()
+    line[1] = replace(line[1], own=line[1].own + (("even", 0.5),))
+    ref = check(line, replace(cp.PLAIN, even=1.0), 5)
+    assert any(
+        n.vel != m.vel for n, m in zip(ref.line, cp.written_out(line, cp.PLAIN), strict=True)
+    )
+
+
 def test_a_line_with_nothing_to_play_differently():
     """No marks, no crossing: the player is ``clarinet.perform`` (the Python test's case)."""
     line = [cp.Note(w(n), 0.3 + 0.3 * k, 0.3) for k, n in enumerate(["G4", "C5", "E5", "B4"])]

@@ -355,6 +355,15 @@ mf, seeds 1-5): 2.5 mm leaves B4 weak at any radius, 12.5 mm growls, 5-7.5 mm do
 (today 446 / 9 / 1): B4's tongued attacks 48-56 -> 23-24 ms at mf, F5's first 31-33 -> 50-53 ms (just over the 50 ms line;
 chimney 5.0 mm: 0 of 70 late on the grid, B4 3 dB weaker). The E4 squeak is unchanged by it (its own cause, above).
 
+**Settled 2026-12-16 (the user's ear, after the room's first set: "a lot of the notes seem really inconsistent volume
+wise"):** the 6.0 mm vent adopted, then K. 622's Rondo lost its repeated tongued F5 an octave down on both seeds; a
+probe of the chimney put **4.0 mm** between (the Rondo clean, A4 / A#4 4.7 dB under their neighbours against 6.5 at
+2.5 mm and 3.5 at 6.0), and the user chose it with **a player who evens out what is left** (`clarinet_player.evened`,
+`Habits.even`, measured per note and dynamic: reports/woodwind/clarinet/evening/, awaits the ear).
+`DESIGN_VENTS[24]` is b 1.05 x chimney 4.0 mm, its tuning and `clarinet_loudness.json` fitted on it; the
+"redesigned" switch is gone (reports/woodwind/clarinet/vent/README.md "The user's call"). Left: the throat's and
+the clarion's slow tongued start (a staccato A4 / A#4 8-13 dB weak with any vent).
+
 ### Step 4 (D7), the players' breath between tongued notes (2026-12-03, third session): built behind a switch
 
 `clarinet.GESTURES` ("smooth" the clarinet's, bit for bit: `pv_smooth/` reproduces `pv_now/` row for row; "measured")
