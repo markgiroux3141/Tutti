@@ -227,8 +227,16 @@ imported; the instruments are maintained only here. The room engine came over on
 - **Tuba**: fitted to the BE994's impedance; the one-mode lip's faults are open
   (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md). The next pass is the horn's
   process on it (the door lip, the bell by boundary elements, dynamics, a player):
-  docs/brass/TUBA_PLAYBOOK.md (2026-12-16, stages T0-T9 and a paste-ready prompt; nothing
-  built).
+  docs/brass/TUBA_PLAYBOOK.md (2026-12-16, stages T0-T9 and a paste-ready prompt).
+  **Being rebuilt by it (2026-12-16, branch `tuba`, the worktree `Tutti-tuba`; the record
+  docs/brass/TUBA_PLAN.md).** The user: the BE994 again, TinySOL's bass tuba as the second
+  player (`real instrument samples/TinySOL tuba/`). T0 done: the tube frozen as data
+  (`config/brass/tuba_bore.json`: the first tuba's cache keys all miss on today's code, its fits
+  reproduce to 0.005 c), `tutti/brass/tuba_lab.py` (the door lip through `lips.simulate` inside
+  `tuba.engine()`: the piston stroke is read at call time; its own pitch reader and tone measure:
+  the trumpet's and the horn's readers misread a tuba's weak fundamental), the first tuba's
+  faults split between the tube and the lips (reports/brass/tuba2/t0/). Next: T1-T2 (the
+  mouthpiece, the bell by boundary elements), then T3 the lips.
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
   (docs/strings/VIOLIN_HANDOFF.md). Session 25 (2026-12-09) carried over the cello's articulations
   and refitted each to the Philharmonia violinist: col legno battuto (the real bow, the body's
