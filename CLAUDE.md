@@ -59,6 +59,15 @@ imported; the instruments are maintained only here. The room engine came over on
   `clarinet_player.py`, `clarinet.perform`, `air.perform`, the players' law or `fingers.py` needs
   the Rust player brought level and `player.json` re-frozen.** numpy's generator and arithmetic are the
   shared crate `crates/tutti-numpy` (the strings re-export them; in both hashes).
+  **The clarinet in the composer's session and app (WR4, 2026-12-15, `winds-rust`):** `tutti
+  render` / the app play a clarinet part Rust end to end (`crates/tutti-session/src/lower_wind.rs`
+  the lowering to the player's marks, `wind.rs` the take, its own cache key `TUTTI_WIND_HASH`; the
+  style `config/styles/woodwind/clarinet.json`; `--channels` 18). The user's calls: an unmarked
+  note is `nonleg` (the style's `unmarked`), grace notes on the beat slurred in, the woodwinds'
+  own score terms `tongue` / `release`. The session's line is `clarinet_player.controls` +
+  `clarinet.simulate` to the bit (`scripts/woodwind/clarinet_session_check.py`,
+  `tests/woodwind/test_clarinet_session.py`); the strings' takes and keys untouched. Next WR5,
+  the clarinet in the room (docs/woodwind/WR5_HANDOFF.md).
   **The deep reed's pathway, closed by ear (2026-12-14, branch `clarinet-deep-reed`,
   docs/woodwind/CLARINET_DEEP_REED_PLAN.md, ledger C-001 on; today's clarinet stays until the user says a
   new one sounds better):** step 0 done, no reed built. The bench (`scripts/woodwind/clarinet_tonguing.py`,

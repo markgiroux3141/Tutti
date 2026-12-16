@@ -1,0 +1,76 @@
+{
+  "style": "woodwind.clarinet",
+  "family": "woodwind",
+  "note": "The clarinet's reading of a score (docs/woodwind/WINDS_RUST_PLAN.md WR4): the levels are the clarinet player's velocities (clarinet_player.Note), the lowering is crates/tutti-session/src/lower_wind.rs. The strings' constants a wind's lowering doesn't read are kept for the format (tenuto_vel, accent_vel, accent_s, short_dots, marcato, dots_under_slur, chords): the player's own marks play them.",
+  "levels": {
+    "value": {"pppp": 0.0, "ppp": 0.0, "pp": 0.0, "p": 0.12, "mp": 0.185, "mf": 0.25, "f": 0.6, "ff": 0.85, "fff": 1.0, "fp": 0.12},
+    "source": "pp 0, p 0.12, mf 0.25, f 0.6, ff 0.85, fff 1.0: tutti/woodwind/loudness.py PLAYERS_KPA's velocities (pp provisional, p and f Pamies-Vila, Hofmann & Chatziioannou 2018 Table 1, mf their geometric mean, ff and the top extrapolated), the clarinet player's scale (clarinet_player.Note); ppp and pppp: the law's floor, pp (design: the players' softest attacks are pp's ~2.1 kPa); mp: design, midway between p and mf; fp: the piano after a forte-piano (design: the note itself is played from the forte and falls to Habits.fp_piano 0.10 inside it, crates/tutti-session/src/lower_wind.rs)"
+  },
+  "first_level": {
+    "value": "mf",
+    "source": "as strings.default: no dynamic yet, mf (provisional)"
+  },
+  "hairpin_step": {
+    "value": 0.15,
+    "source": "provisional: as strings.default's step (a hairpin's change when no dynamic ends it); on the clarinet's scale about one written dynamic below mf"
+  },
+  "level_clamp": {
+    "value": [0.0, 1.0],
+    "source": "clarinet_player.Note: velocities 0 (pp) to 1 (the law's top, PLAYERS_KPA)"
+  },
+  "grace_s": {
+    "value": 0.07,
+    "source": "scripts/woodwind/clarinet_mozart_k622.py GRACE_S: on the beat, slurred into its note (the user's call for the session, 2026-12-15)"
+  },
+  "tenuto_vel": {
+    "value": 0.0,
+    "source": "not read by a wind's lowering: a tenuto is the player's ten (its length), no level"
+  },
+  "accent_vel": {
+    "value": 0.15,
+    "source": "not read by a wind's lowering: an accent is the player's acc (Habits.acc_vel 0.15, design)"
+  },
+  "accent_s": {
+    "value": 0.15,
+    "source": "not read by a wind's lowering (the player's own accent curve, dynamics.FP_*)"
+  },
+  "short_dots": {
+    "value": {"policy": "staccato", "stop_s": "", "share": ""},
+    "source": "a wind keeps every dot: the player's stacc is a share of the note (Habits.stacc), no stop to fall short of"
+  },
+  "marcato": {
+    "value": "acc",
+    "source": "design: a marcato is played as the player's accent (lower_wind.rs; not the stronger sfz)"
+  },
+  "dots_under_slur": {
+    "value": "leg",
+    "source": "design: dots under a slur are the tongued slur, clarinet_player's leg, as K. 622's portato is played tongued between the notes (scripts/woodwind/clarinet_mozart_k622.py PORTATO_TC_S)"
+  },
+  "chords": {
+    "value": {"solo": "top", "section": "top", "rolled_from": 99},
+    "source": "a wind plays one note: a written chord's top note (lower_wind.rs, reported)"
+  },
+  "trill": {
+    "value": {"from_key": true, "fallback_semitones": 2},
+    "source": "as strings.default: the key's next note, moved by \\trillflat / \\trillsharp / \\trillnatural; without a key a whole tone (clarinet_player's tr)"
+  },
+  "tempo_words": {
+    "value": {},
+    "source": "none yet: a tempo word without a metronome mark is reported"
+  },
+  "lexicon": {
+    "value": [
+      {"match": "contains", "words": ["flatt", "flz", "flutter"], "set": {"tongue": "flz"}},
+      {"match": "starts", "words": ["ord", "nat"], "set": {"tongue": ""}}
+    ],
+    "source": "provisional: model knowledge (Flatterzunge / flz. / flutter-tongue, ord. its end)"
+  },
+  "planners": {
+    "value": {"timing": "player"},
+    "source": "a wind's only planner is the timing (crates/tutti-plan service::plan_timed)"
+  },
+  "unmarked": {
+    "value": "nonleg",
+    "source": "scripts/woodwind/clarinet_mozart_k622.py MARKS: an unmarked note is the player's fitted non legato (Habits.nonleg, fitted to the Philharmonia clarinettist, C-018; the user, 2026-12-14: 'let's make these the rule'), made the session's rule by the user 2026-12-15"
+  }
+}

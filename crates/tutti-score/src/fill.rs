@@ -96,6 +96,11 @@ pub struct Style {
     pub tempo_words: Sourced<BTreeMap<String, f64>>,
     pub lexicon: Sourced<Vec<LexEntry>>,
     pub planners: Sourced<Value>,
+    /// A wind's tongued note with no length mark and not slurred into the next: the player's
+    /// mark it is played with (the woodwinds' styles: K. 622's `nonleg`; the user, 2026-12-15,
+    /// docs/woodwind/WR4_HANDOFF.md). None for the bowed strings.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unmarked: Option<Sourced<String>>,
 }
 
 /// Where a value came from.
@@ -765,7 +770,10 @@ pub fn fill(
             _ => None,
         }
     });
-    if short_s.is_none() && eff.iter().any(|(m, _)| m.contains("staccato")) {
+    // the bow's stroke is the bowed strings' reading of the marks; a wind's lowering reads the
+    // marks themselves (docs/woodwind/WR4_HANDOFF.md)
+    let bowed = style.family == "strings";
+    if bowed && short_s.is_none() && eff.iter().any(|(m, _)| m.contains("staccato")) {
         warn(
             "info",
             None,
@@ -833,7 +841,7 @@ pub fn fill(
         }
         // the stroke: the words' passage (pizz., col legno) unless a mark says more
         let slur = in_slur[i];
-        if !f.contains_key("stroke") {
+        if bowed && !f.contains_key("stroke") {
             let (v, from) = if marks.contains("staccato") {
                 let secs = tempo_at(n.wpos.to_f64()).map(|b| n.beats.to_f64() * 60.0 / b);
                 let short = matches!((secs, short_s), (Some(s), Some(lim)) if s < lim);

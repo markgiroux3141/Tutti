@@ -36,9 +36,10 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   SECOND_ORDER_PLAN.md "SO4's outcome").
 - [x] **WR3** ([WR3_HANDOFF.md](WR3_HANDOFF.md)) the clarinet's player in Rust, bit for bit
   (2026-12-15, one session: "Status" below).
-- [ ] **WR4** ([WR4_HANDOFF.md](WR4_HANDOFF.md)) the clarinet in the session and the app.
-  Moderate. Opus.
-- [ ] **WR5** the clarinet in the room, the first listening set. Easy-moderate. Opus.
+- [x] **WR4** ([WR4_HANDOFF.md](WR4_HANDOFF.md)) the clarinet in the session and the app
+  (2026-12-15, one session: "Status" below).
+- [ ] **WR5** ([WR5_HANDOFF.md](WR5_HANDOFF.md)) the clarinet in the room, the first listening
+  set. Easy-moderate. Opus.
 - [ ] **WR6** the oboe's player into the package. Moderate (4 500 lines of scripts to read, K. 314
   sample for sample). Opus.
 - [ ] **WR7** the oboe as data and its player in Rust. Moderate-hard (the deep reed's arrays, the
@@ -142,7 +143,60 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   - **An edit to `clarinet_player.py`, `clarinet.perform` / its helpers, `air.perform`,
     `loudness`'s players' law or `fingers.py` needs the Rust player brought level and
     `player.json` re-frozen** (the freshness test fails first where a size moved).
-- Next: WR4 ([WR4_HANDOFF.md](WR4_HANDOFF.md)).
+- **WR4: done (2026-12-15).** The clarinet in the composer's session and app, Rust end to end:
+  - **The family seam** (`tutti-session`'s `library.rs`): an instrument is `Kind::Strings` or
+    `Kind::Wind` by its manifest's family; the clarinet reads `config/woodwind/clarinet/`
+    (`player.json` at once, `instrument.json` on first use). The strings' path is untouched:
+    `take.rs`, `dsp.rs`, `tutti-strings` and `tutti-numpy` not edited, so `TUTTI_TAKE_HASH` and
+    every cached strings piece are where they were. A wind's pieces have their own key,
+    `TUTTI_WIND_HASH` (`build.rs`: `wind.rs`, `dsp.rs`, `tutti-woodwind`, `tutti-numpy`). A
+    wind's style is `config/styles/woodwind/clarinet.json` (`library::default_style`: an
+    instrument's own style where there is one, else the family's default); its only planner is
+    the timing (`tutti-plan`'s `service::plan_timed`, the strings' `plan_part` refactored around
+    the same `timed`, their plans the same).
+  - **The lowering** (`crates/tutti-session/src/lower_wind.rs`, `LOWERED`, `LOWERED_MARKS`; the
+    rest named "not lowered yet"): a part to `{"line": [player::Note], "habits": "plain", "seed",
+    "tail_s"}`. The planners' seconds; slurs to `slurred`; the written dynamics, hairpins and
+    level points to the clarinet's velocities (the style's `levels`, `loudness.PLAYERS_KPA`'s
+    scale) and inside a note to `shape`; staccato `stacc`, staccatissimo `stmo`, tenuto `ten`,
+    accent and marcato `acc`, sfz / sf / fz / rfz `sfz`, fp / sfp `fp`, a trill `tr` / `trN` to
+    the key's note; dots under a slur and portato the tongued slur `leg`. Two woodwind terms in
+    the score's vocabulary (`tutti-score`'s `vocab.rs`, the user's call): `tongue`
+    (`tongued` / `breath` / `leg` / `flz`; the style's lexicon reads "flz.", "flatt.", "flutter",
+    "ord.") and `release` (`tongue` / `taper`). **The user's calls (2026-12-15):** an unmarked
+    note is the player's fitted `nonleg` as in K. 622 (the style's `unmarked`; not on a slurred,
+    trilled, graced or joined note, nor one with a length mark); grace notes on the beat,
+    `grace_s` 0.07 s each (K. 622's `GRACE_S`, at most half the note), slurred into their note.
+    A chord plays its top note, reported; a note outside the chart is not played and named
+    (`Take.skipped`, "outside its chart"). Unplayed and reported: fermata, glissando, the
+    ornaments, `\breathe`, arpeggio, espressivo, `\flageolet`, stopped. Not the session's (not
+    ported): K. 622's swells' law (C-006: a hairpin here is the session's level curve), its
+    trills' own timing, `clarinet_human.HUMAN`. `config/woodwind/clarinet/manifest.json`
+    (`scripts/scores/wind_manifests.py`) says the same to the score's checks.
+  - **The take** (`crates/tutti-session/src/wind.rs`): `player::controls` (the frozen player,
+    the lead table, the instrument for a lead the table lacks), `spec::play`, 96 -> 48 kHz and
+    -20 LUFS by the strings' `dsp.rs`. Cut at rests as the strings' takes (the measured ring).
+    `--ring-out` holds nothing for a wind: the breath has stopped at the line's end and the
+    tube rings down inside the take's 1.2 s tail.
+  - **`tutti`**: `render` / `request` / `view` on a clarinet part; `render --channels` writes the
+    18 channels (the holes' nine, the bell's nine: SO2b) at 48 kHz, Pa at 1 m, and refuses
+    `--order 1`; `play` takes a wind's line (`--native` writes the engine's samples). The app
+    lists the clarinet, renders it with directions off, and shows a wind the timing planner
+    alone (its other knobs are the strings'); the rehearsal refuses a wind (it tries bow starts).
+  - **Checked** (`scripts/woodwind/clarinet_session_check.py`; `tests/woodwind/
+    test_clarinet_session.py`, 3 tests, ~25 s): on `data/scores/sketches/clarinet_marks.ly`
+    (13 bars, every mark the lowering reads, 32 notes) the session's line played by the session
+    is `clarinet_player.controls` + `clarinet.simulate` **to the bit** before the resampler; the
+    take as heard (3 pieces, the resampler and the meter scipy's and pyloudnorm's) to -142 dB re
+    the peak; the manifest current. The lowering's rules: 7 tests in `lower_wind`
+    (`cargo test -p tutti-session`, 42 pass). The strings' sound check
+    (`scripts/strings/composer_check.py`) on the violin's phrase and the cello's rests: the
+    session against the frozen instrument -148.9 dB, as before (the module's route -41 dB from
+    1.05 s on the violin: numpy's body step, as recorded in COMPOSER_APP.md).
+  - Cost: the sketch's 34 s take renders in about 12 s (its three pieces side by side).
+  - Unheard: nothing audible moved (the clarinet's sound is the Python path's to the bit, the
+    strings' to the bit), so there is no listening set for WR4; the first is WR5's.
+- Next: WR5 ([WR5_HANDOFF.md](WR5_HANDOFF.md)).
 
 ## What the two have today (the audit, 2026-12-15)
 
@@ -193,6 +247,8 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   Rust: the user's call)"; this plan is that call.
 
 ### The session is strings-only
+
+(The audit before WR4; since WR4 the session plays the clarinet too: "Status", WR4.)
 
 `tutti-session` holds a `PlayerProfile` and an `InstrumentSpec` from `tutti-strings` per
 instrument, lowers a part to the strings' `Request`, plays `tutti_strings::take`. The planners

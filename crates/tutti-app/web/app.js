@@ -1079,6 +1079,8 @@ function takeInspector() {
     p.append(r, n);
     kvRow(tg, label, p, title);
   };
+  // a wind's take reads only the seed: its player draws its own variation
+  if (v.instrument.family === 'strings') {
   deg('attack_degree', 'bow starts vary', 'How much each bow start differs from the player\'s rule: 0 every start by the rule, 1 the measured spread (attack_x, per note in the inspector)');
   deg('landing_degree', 'landings vary', 'How much each finger landing\'s time differs: 0 the player\'s 8 ms on every note, 1 the measured spread (landing_x)');
   const chk = (key, label, title) => {
@@ -1088,6 +1090,7 @@ function takeInspector() {
   };
   chk('natural', 'the player\'s wander', 'The bow\'s wander and each note\'s intonation (the player\'s own variation)');
   chk('player_vibrato', 'the player\'s vibrato', 'The player\'s own vibrato');
+  }
   const cost = el('div', 'hint');
   cost.style.marginTop = '8px';
   const todo = S.pieces.filter((p) => !p.cached);
@@ -1098,17 +1101,23 @@ function takeInspector() {
   // the planners
   const pg = el('div', 'kv');
   const c = v.choices;
-  kvRow(pg, 'fingering', choice(k.fingering, ['player', 'default', ...c.fingering], (x) => knob({ fingering: x })), 'Who chooses strings and fingers: the player at render, or a planner whose reasons show on each note');
-  kvRow(pg, 'bowing', choice(k.bowing, ['player', 'plan'], (x) => knob({ bowing: x })));
-  kvRow(pg, 'slides', choice(k.slides, ['style', 'all', 'none'], (x) => knob({ slides: x })));
-  kvRow(pg, 'vibrato', choice(k.vibrato, ['player', ...c.vibrato], (x) => knob({ vibrato: x })));
+  // a wind's only planner is the timing (the session's plan_timed)
+  const bowed = v.instrument.family === 'strings';
+  if (bowed) {
+    kvRow(pg, 'fingering', choice(k.fingering, ['player', 'default', ...c.fingering], (x) => knob({ fingering: x })), 'Who chooses strings and fingers: the player at render, or a planner whose reasons show on each note');
+    kvRow(pg, 'bowing', choice(k.bowing, ['player', 'plan'], (x) => knob({ bowing: x })));
+    kvRow(pg, 'slides', choice(k.slides, ['style', 'all', 'none'], (x) => knob({ slides: x })));
+    kvRow(pg, 'vibrato', choice(k.vibrato, ['player', ...c.vibrato], (x) => knob({ vibrato: x })));
+  }
   kvRow(pg, 'timing', choice(k.timing, ['player', ...c.timing], (x) => knob({ timing: x })), 'player: the printed tempo, no rubato');
   kvRow(pg, 'timing noise', choice(k.timing_noise, ['style', 'white', 'none'], (x) => knob({ timing_noise: x })));
   const ph = el('div', 'hint');
   ph.style.marginTop = '8px';
   ph.append('A planner\'s choices show on each note with their reasons. ');
   const g = el('span', 'tag', 'not lowered yet');
-  ph.append(g, ' The timing, the bowing (its strokes and directions) and the gestures (bow starts, landings) reach the take. A planned fingering and a planned vibrato don\'t yet: the player decides those at the render.');
+  ph.append(g, bowed
+    ? ' The timing, the bowing (its strokes and directions) and the gestures (bow starts, landings) reach the take. A planned fingering and a planned vibrato don\'t yet: the player decides those at the render.'
+    : ' A wind\'s only planner is the timing: the player decides its keys, tongue and breath at the render.');
   out.push(section('Planners', '', [pg, ph], false));
 
   // the last take
@@ -1123,7 +1132,9 @@ function takeInspector() {
     }
     if (m.skipped && m.skipped.length) {
       const u = el('div', 'finding');
-      u.textContent = `Not played: the player has no place for ${m.skipped.map(([, at]) => at).join(', ')} (no string reaches the note with what else is held).`;
+      u.textContent = v.instrument.family === 'strings'
+        ? `Not played: the player has no place for ${m.skipped.map(([, at]) => at).join(', ')} (no string reaches the note with what else is held).`
+        : `Not played: the ${v.instrument.name} has no fingering for ${m.skipped.map(([, at]) => at).join(', ')} (outside its chart).`;
       b.append(u);
     }
     out.push(section('The last take', takeCurrent() ? 'current' : 'older than the score', [b], true));

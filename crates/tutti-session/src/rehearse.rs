@@ -479,7 +479,8 @@ fn prepare(
     window: (usize, usize),
 ) -> Result<Prepared, String> {
     let low = &piece.lowered;
-    let (profile, fs) = (&inst.profile, inst.profile.fs);
+    let profile = inst.profile()?;
+    let fs = profile.fs;
     let gestures = set.gestures(&inst.name)?;
     let perform = |r: &Value| take::performed(profile, r, low.dynamic.as_ref());
     let own = perform(&low.request)?;
@@ -617,8 +618,8 @@ fn tried(
     sc: &Score,
     keep: bool,
 ) -> Result<Made, String> {
-    let fs = inst.profile.fs;
-    let perf = take::performed(&inst.profile, request, dynamic)?;
+    let fs = inst.profile()?.fs;
+    let perf = take::performed(inst.profile()?, request, dynamic)?;
     let o = tutti_strings::take::play(spec, &perf, mute, false)?;
     if let Some(i) = o.radiated.iter().position(|v| !v.is_finite()) {
         return Err(format!(
@@ -696,6 +697,17 @@ fn touched(
         .collect())
 }
 
+/// A rehearsal tries bow starts: a wind has none to try.
+fn bowed(inst: &Instrument) -> Result<(), String> {
+    if inst.is_wind() {
+        return Err(format!(
+            "the rehearsal tries bow starts: the {} is a wind and has none",
+            inst.name
+        ));
+    }
+    Ok(())
+}
+
 /// What a rehearsal of the notes `window` computes at most: (pieces, takes, seconds of sound),
 /// the last take of each piece being the one that is kept ([`verify`]).
 pub fn estimate(
@@ -706,6 +718,7 @@ pub fn estimate(
     opts: &Opts,
     cache: &TakeCache,
 ) -> Result<(usize, usize, f64), String> {
+    bowed(inst)?;
     let window = window.unwrap_or((0, p.part.notes.len()));
     let pieces = touched(p, inst, window, opts, cache)?;
     let takes = set.gestures(&inst.name)?.len() + 2;
@@ -729,6 +742,7 @@ pub fn rehearse(
     cancel: &AtomicBool,
     jobs: usize,
 ) -> Result<(Report, Vec<Pin>), String> {
+    bowed(inst)?;
     let started = std::time::Instant::now();
     let window = window.unwrap_or((0, p.part.notes.len()));
     let spec = inst.spec()?;

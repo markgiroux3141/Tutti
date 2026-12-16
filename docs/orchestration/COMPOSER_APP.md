@@ -635,6 +635,29 @@ to clean up a passage". So it is an action, never a setting:
   (the plan: docs/strings/START_FORK_PLAN.md; a fraction of the takes; an engine refactor,
   the user's call).
 
+### The clarinet (2026-12-15, docs/woodwind/WINDS_RUST_PLAN.md WR4)
+
+The session's first wind, Rust end to end (the player `tutti-woodwind`'s `player`, the frozen
+`config/woodwind/clarinet/player.json` and `instrument.json`):
+
+- **The library** holds a strings instrument or a wind (`library::Kind`, by the manifest's
+  family). A wind has the timing planner alone (`tutti-plan`'s `plan_timed`), its own style
+  (`config/styles/woodwind/clarinet.json`), its own lowering (`lower_wind.rs`: the line of the
+  player's notes and marks; WINDS_RUST_PLAN.md "Status", WR4, for every rule) and its own take
+  (`wind.rs`), its pieces under their own key (`TUTTI_WIND_HASH`): the strings' code, takes and
+  cached pieces are untouched.
+- **In the window** the clarinet is listed with the strings; a part plays with directions off,
+  as the strings'. The knobs a wind doesn't read (fingering, bowing, slides, vibrato, the bow
+  starts' and landings' degrees, the player's wander and vibrato) are not shown for it; the
+  seed is. "Rehearse starts" is refused (it tries bow starts). A note outside the chart is
+  named under the take. A part with grace notes is edited in the score text, not the grid, as for the strings.
+- **From the command line**: `tutti render SCORE.ly --part P` (mono), `--channels F.wav` (the
+  18 channels: the holes' nine, the bell's nine), `tutti request` (the player's line), `tutti
+  play LINE.json --instrument clarinet [--native F64]`.
+- **Checked**: the session's line is `clarinet_player.controls` + `clarinet.simulate` to the
+  bit, the take as heard to -142 dB (`scripts/woodwind/clarinet_session_check.py`,
+  `data/scores/sketches/clarinet_marks.ly`). Not heard in the window yet.
+
 ## What exists to stand on
 
 | piece | where | state |

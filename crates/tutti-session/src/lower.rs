@@ -163,6 +163,12 @@ pub struct Opts {
     /// bit, docs/rooms/SECOND_ORDER_PLAN.md SO3), not the nine. The sound is the same either
     /// way, so it is in no piece's key; the cache keeps each order's channels apart.
     pub first_order: bool,
+    /// A wind's unmarked tongued note: the player's mark it is played with (the style's
+    /// `unmarked`; None: the player's own length)
+    pub unmarked: Option<String>,
+    /// the style's levels, by the dynamic's name (a wind's forte-piano is played from its
+    /// forte)
+    pub levels: BTreeMap<String, f64>,
 }
 
 impl Opts {
@@ -176,6 +182,8 @@ impl Opts {
             accent_s: style.accent_s.value,
             ring_out: false,
             first_order: false,
+            unmarked: style.unmarked.as_ref().map(|u| u.value.clone()),
+            levels: style.levels.value.clone(),
         }
     }
 
@@ -335,6 +343,9 @@ pub struct Lowered {
     pub notes: Vec<(usize, f64, f64)>,
     /// what the score asks that this take doesn't play yet
     pub unheard: Vec<String>,
+    /// the notes (indices in the part) the player has no fingering for, left out (a wind's;
+    /// a string's are its player's plan's, `take::places`)
+    pub skipped: Vec<usize>,
 }
 
 impl Lowered {
@@ -721,6 +732,7 @@ pub fn lower(p: &PlannedPart, window: Option<(usize, usize)>, o: &Opts) -> Resul
             .into_iter()
             .map(|(k, n)| format!("{k} on {n} note{}", if n == 1 { "" } else { "s" }))
             .collect(),
+        skipped: vec![],
     })
 }
 

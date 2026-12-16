@@ -42,15 +42,15 @@ pub const RING_WINDOW_S: f64 = 0.05;
 pub const COST_PER_S: f64 = 1.3;
 
 /// What a cached piece's sound depends on beside its content (the request, the level's curve,
-/// what the instrument wears): the code (the build's hash) and the instrument's frozen data.
+/// what the instrument wears): the code (the build's hash: its family's, so neither family's
+/// pieces move with the other's code) and the instrument's frozen data.
 pub fn key(inst: &Instrument, content: &serde_json::Value) -> String {
-    let text = format!(
-        "{}|{}|{}|{}",
-        env!("TUTTI_TAKE_HASH"),
-        inst.name,
-        inst.frozen_hash,
-        content
-    );
+    let code = if inst.is_wind() {
+        env!("TUTTI_WIND_HASH")
+    } else {
+        env!("TUTTI_TAKE_HASH")
+    };
+    let text = format!("{}|{}|{}|{}", code, inst.name, inst.frozen_hash, content);
     let fnv = |seed: u64| {
         let mut h = seed;
         for b in text.bytes() {
@@ -330,13 +330,14 @@ pub fn pieces(
         let (b, lowered, key, plain, hold_s) = loop {
             let b = ends[k];
             // the piece's own content (seed apart) says which repeat it is
-            let mut lowered = lower::lower(p, Some((a, b)), &opts.seeded(0))?;
+            let mut lowered = lowered(p, inst, Some((a, b)), &opts.seeded(0))?;
             let plain = lowered.content().to_string();
             let repeat = seen.get(&plain).copied().unwrap_or(0);
             lowered.request["seed"] = json!(opts.seed + repeat);
             // a take that rings out: its last piece is the same request, run on past its end
-            // (another sound to keep, so another key)
-            let hold_s = if opts.ring_out && b == last {
+            // (another sound to keep, so another key); a wind's breath has stopped there and
+            // its tube has rung down inside the take's tail: nothing to hold (`wind`)
+            let hold_s = if opts.ring_out && b == last && !inst.is_wind() {
                 lower::RING_OUT_MAX_S - lower::TAIL_S
             } else {
                 0.0
@@ -371,6 +372,22 @@ pub fn pieces(
         k += 1;
     }
     Ok(out)
+}
+
+/// The notes `window` of a part lowered for its instrument: a bowed string's `Request`, a wind's
+/// line.
+pub fn lowered(
+    p: &PlannedPart,
+    inst: &Instrument,
+    window: Option<(usize, usize)>,
+    opts: &Opts,
+) -> Result<Lowered, String> {
+    if inst.is_wind() {
+        let player = inst.wind_player()?;
+        crate::lower_wind::lower(p, window, opts, &player)
+    } else {
+        lower::lower(p, window, opts)
+    }
 }
 
 /// Where a render is.
@@ -507,34 +524,65 @@ pub fn render_by(
     directions: bool,
     jobs: usize,
 ) -> Result<Take, String> {
-    let mut spec = inst.spec()?;
     let fs = dsp::FS_OUT as f64;
     let mut prog = Progress::default();
     let started = std::time::Instant::now();
-    let toward = directions && !spec.body.leans.is_empty();
-    if toward && opts.first_order && !spec.body.leans2.is_empty() {
-        // today's four (`tutti_strings::spec::Take::first_order`): the sound is the same
-        let mut s = (*spec).clone();
-        s.body.leans2.clear();
-        spec = std::sync::Arc::new(s);
+    // the instrument's player and engine: a bowed string's, or a wind's
+    enum Engine<'a> {
+        Strings(
+            Arc<tutti_strings::spec::InstrumentSpec>,
+            &'a tutti_strings::player::profile::PlayerProfile,
+        ),
+        Wind(
+            Arc<tutti_woodwind::player::PlayerSpec>,
+            Arc<tutti_woodwind::spec::WindSpec>,
+        ),
     }
-    let rows = match (toward, spec.body.leans2.is_empty()) {
-        (false, _) => 0,
-        (true, true) => 4,
-        (true, false) => 9,
+    let (engine, toward, rows) = if inst.is_wind() {
+        if directions && opts.first_order {
+            return Err(
+                "a wind's channels are its two sources at second order (18): no --order 1".into(),
+            );
+        }
+        let rows = if directions { crate::wind::CHANNELS } else { 0 };
+        (
+            Engine::Wind(inst.wind_player()?, inst.wind_spec()?),
+            directions,
+            rows,
+        )
+    } else {
+        let mut spec = inst.spec()?;
+        let toward = directions && !spec.body.leans.is_empty();
+        if toward && opts.first_order && !spec.body.leans2.is_empty() {
+            // today's four (`tutti_strings::spec::Take::first_order`): the sound is the same
+            let mut s = (*spec).clone();
+            s.body.leans2.clear();
+            spec = std::sync::Arc::new(s);
+        }
+        let rows = match (toward, spec.body.leans2.is_empty()) {
+            (false, _) => 0,
+            (true, true) => 4,
+            (true, false) => 9,
+        };
+        (Engine::Strings(spec, inst.profile()?), toward, rows)
     };
     let play = |piece: &Piece| -> Result<(), String> {
         let low = &piece.lowered;
-        let a = take::render_ringing(
-            &inst.profile,
-            &spec,
-            &low.request,
-            low.dynamic.as_ref(),
-            &low.wear,
-            false,
-            toward,
-            piece.hold_s,
-        )?;
+        let a = match &engine {
+            Engine::Strings(spec, profile) => take::render_ringing(
+                profile,
+                spec,
+                &low.request,
+                low.dynamic.as_ref(),
+                &low.wear,
+                false,
+                toward,
+                piece.hold_s,
+            )?,
+            Engine::Wind(player, spec) => {
+                crate::wind::render(player, spec, &low.request, false, toward)?
+            }
+        };
         let end_s = low.notes.last().map_or(0.0, |n| n.2);
         let ring = ring_s(&a.samples, fs, end_s);
         cache.put_channels(&piece.key, a.channels);
@@ -625,9 +673,16 @@ pub fn render_by(
             }
         }
         // the player's plan, asked again from the player alone (no engine), which is cheap;
-        // a note it holds no place for was not played
+        // a note it holds no place for was not played (a wind's: no fingering, the lowering's)
         let low = &piece.lowered;
-        if let Ok(pl) = take::places(&inst.profile, &low.request, low.dynamic.as_ref()) {
+        skipped.extend(
+            low.skipped
+                .iter()
+                .map(|&i| (i, p.part.notes[i].address.clone())),
+        );
+        if let Engine::Strings(_, profile) = &engine
+            && let Ok(pl) = take::places(profile, &low.request, low.dynamic.as_ref())
+        {
             let (played, left) = played(&low.notes, &pl);
             places.extend(played);
             skipped.extend(
@@ -743,6 +798,13 @@ mod tests {
             let s = Session::open(lib.clone(), &name).unwrap();
             for part in s.parts() {
                 let p = s.plan(&part.id).unwrap();
+                if p.instrument.is_wind() {
+                    // a wind's: every note has a fingering
+                    let low = lowered(&p.planned, &p.instrument, None, &p.opts).unwrap();
+                    assert!(low.skipped.is_empty(), "{name} {}", part.id);
+                    seen += low.notes.len();
+                    continue;
+                }
                 let low = lower::lower(&p.planned, None, &p.opts).unwrap();
                 let plan = take::places(&p.instrument.profile, &low.request, low.dynamic.as_ref())
                     .unwrap();

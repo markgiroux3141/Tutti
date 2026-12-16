@@ -340,6 +340,32 @@ terms, against today's forms ("built": the Rust player plays it; "partly": a par
 The woodwinds, brass and harp add their own terms (tongue syllables, breath groups, key paths,
 valves, pedals: COMPOSER_SCOPE.md) when their players read the format (open choice 4).
 
+**The woodwinds (2026-12-15, the clarinet in the session: docs/woodwind/WINDS_RUST_PLAN.md WR4).**
+The written marks above are read by a wind's own lowering
+(`crates/tutti-session/src/lower_wind.rs`) to its player's marks, with two terms of the
+woodwinds' own (the user's call: a term, not a reuse of a strings' one):
+
+| term | written form | lowers to (`clarinet_player`'s marks) | built | prints as |
+|---|---|---|---|---|
+| staccato / staccatissimo / tenuto | `-.` / `-!` / `--` | `stacc` / `stmo` / `ten` | built | as written |
+| accent, marcato | `->`, `-^` | `acc` (the style's `marcato`) | built | as written |
+| sfz, sf, fz, rfz / fp, sfp | `\sfz` ... / `\fp` | `sfz` / `fp` | built | as written |
+| portato, dots under a slur | `-_`, `-.` in a slur | `leg`, the tongued slur | built | as written |
+| an unmarked note (the style's `unmarked`) | none | `nonleg`, the fitted non legato (K. 622's rule, the user's call) | built | none |
+| trill | `\trill` (+ accidental) | `tr` / `trN` to the key's note | built | "tr" |
+| grace notes | `\grace`, `\acciaccatura`, `\appoggiatura` | on the beat, `grace_s` each, slurred in | built | small notes |
+| hairpins, level points inside a note | `\<`, `\>`, `level` | the note's `shape` | built | as written |
+| `tongue` (note) | "flz." / "flatt." / "flutter" (`flz`; "ord." ends it), the rest unprinted | `tongued` (the default), `breath` (a breath start), `leg` (the tongued slur), `flz` | built | "flz." / none |
+| `release` (note) | none | `tongue` (the default), `taper` (the breath let go) | built | none |
+| chords | `<c e g>` | the top note, reported | partly | chord |
+| fermata, glissando, ornaments, `\breathe`, arpeggio, `\flageolet`, stopped | as written | none | kept, reported | as written |
+
+A wind's manifest has no `strings` and its family is `woodwind`
+(`config/woodwind/clarinet/manifest.json`, written by `scripts/scores/wind_manifests.py`); its
+style is `config/styles/woodwind/clarinet.json` (the levels on the clarinet's velocity scale,
+`grace_s`, `unmarked`; the fill's strings-only steps, the détaché of short dots and the
+`stroke` rule, run only for `family` "strings").
+
 ### Capability manifests
 
 Each instrument has a manifest, `config/<family>/<instrument>/manifest.json`. It says which

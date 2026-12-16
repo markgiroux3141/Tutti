@@ -1,0 +1,110 @@
+{
+  "instrument": "clarinet",
+  "family": "woodwind",
+  "vocabulary": "tutti-score 1.0",
+  "strings": [],
+  "terms": {
+    "dyn": {
+      "status": "built",
+      "source": "crates/tutti-score fill (the style's reading); sfz, sf, fz, rfz the player's sfz, fp and sfp its fp (crates/tutti-session lower_wind.rs)"
+    },
+    "hairpin": {
+      "status": "built",
+      "source": "crates/tutti-score fill (the style's reading); inside a note the player's Note.shape (crates/tutti-session lower_wind.rs)"
+    },
+    "level": {
+      "status": "built",
+      "source": "crates/tutti-session lower_wind.rs: the velocity on the player's scale (clarinet_player.Note)",
+      "range": [
+        0.0,
+        1.0
+      ]
+    },
+    "on_s": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one a wind shares)"
+    },
+    "end_s": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one a wind shares)"
+    },
+    "on_ms": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "no per-note onset shift in the player (the timing rules')"
+    },
+    "len": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "the player's own note lengths (Habits: detached, nonleg, stacc ...)"
+    },
+    "phrase": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one a wind shares): the timing rules' arcs"
+    },
+    "section": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one a wind shares)"
+    },
+    "first_bar": {
+      "status": "built",
+      "source": "crates/tutti-score unfold (addresses)"
+    },
+    "tempo": {
+      "status": "built",
+      "source": "crates/tutti-score print"
+    },
+    "tempo_bpm": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one a wind shares)"
+    },
+    "rall": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one a wind shares)"
+    },
+    "tonic": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one a wind shares)"
+    },
+    "rubato": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one a wind shares)"
+    },
+    "swell_vel": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "K. 622's swells' law (C-006) is the script's, not the player's yet (docs/woodwind/WINDS_RUST_PLAN.md WR3 'Not ported')"
+    },
+    "swell_min_s": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "as swell_vel"
+    },
+    "grace_s": {
+      "status": "built",
+      "source": "crates/tutti-session lower_wind.rs: on the beat, slurred into the note (scripts/woodwind/clarinet_mozart_k622.py GRACE_S; the user, 2026-12-15)"
+    },
+    "tongue": {
+      "status": "built",
+      "source": "crates/tutti-session lower_wind.rs: clarinet_player's breath, leg, flz (tongued: the player's own)",
+      "values": [
+        "tongued",
+        "breath",
+        "leg",
+        "flz"
+      ]
+    },
+    "release": {
+      "status": "built",
+      "source": "crates/tutti-session lower_wind.rs: clarinet_player's taper (tongue: the player's own)",
+      "values": [
+        "tongue",
+        "taper"
+      ]
+    }
+  },
+  "sources": {
+    "player": "config/woodwind/clarinet/player.json (python -m tutti.woodwind.player_spec --freeze)",
+    "instrument": "config/woodwind/clarinet/instrument.json (python -m tutti.woodwind.spec --freeze)"
+  }
+}
