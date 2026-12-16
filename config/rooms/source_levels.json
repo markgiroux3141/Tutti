@@ -38,6 +38,18 @@
       "players_pp_db": 70.0,
       "range_db": 14.78,
       "players_range_db": 26.0
+    },
+    "clarinet": {
+      "measured_lw_db": 96.41,
+      "plain_sum_lw_db": 96.42,
+      "target_lw_db": 102.0,
+      "gain_db": 5.59,
+      "pp_db": 88.75,
+      "players_pp_db": 69.0,
+      "range_db": 13.25,
+      "players_range_db": 33.0
     }
-  }
+  },
+  "wind_score": "data/scores/sketches/wind_level_scales.ly",
+  "wind_measure": "the winds: sound power over the scale's 16 s of both sources (the holes' and the bell's, SO2b) with their interference in the far field (tutti.rooms.levels.sources_power_db); plain_sum_lw_db the sum of their powers"
 }

@@ -66,8 +66,15 @@ imported; the instruments are maintained only here. The room engine came over on
   note is `nonleg` (the style's `unmarked`), grace notes on the beat slurred in, the woodwinds'
   own score terms `tongue` / `release`. The session's line is `clarinet_player.controls` +
   `clarinet.simulate` to the bit (`scripts/woodwind/clarinet_session_check.py`,
-  `tests/woodwind/test_clarinet_session.py`); the strings' takes and keys untouched. Next WR5,
-  the clarinet in the room (docs/woodwind/WR5_HANDOFF.md).
+  `tests/woodwind/test_clarinet_session.py`); the strings' takes and keys untouched.
+  **The clarinet in the room (WR5, 2026-12-15, `winds-rust`; WINDS_RUST_PLAN.md "Status"):** its
+  gain + 5.59 dB to Weinzierl's ff (`scripts/rooms/wind_levels.py`; the holes' and the bell's
+  interference `levels.sources_power_db`, 0.01 dB on the scale), seated in the quartet's arc behind
+  violin II / viola; the first listening set (alone, and a quintet on the quartet sketch, the mid
+  pair, the detailed room) in reports/rooms/clarinet/ **awaits the ear**. Found: our clarinet's mp
+  in the clarion sits near the players' ff (range 13 dB against their 33), 14-20 dB over each
+  string at mp in the quintet (not corrected: the user's call); a pp breath start on written B4
+  stays breath 2.5 s. Next WR6, the oboe's player into the package (docs/woodwind/WR6_HANDOFF.md).
   **The deep reed's pathway, closed by ear (2026-12-14, branch `clarinet-deep-reed`,
   docs/woodwind/CLARINET_DEEP_REED_PLAN.md, ledger C-001 on; today's clarinet stays until the user says a
   new one sounds better):** step 0 done, no reed built. The bench (`scripts/woodwind/clarinet_tonguing.py`,
@@ -730,7 +737,8 @@ imported; the instruments are maintained only here. The room engine came over on
     viola + 19.2, cello + 1.5, bass + 5.2). Run the script again after anything that changes
     an instrument's output. **Our pp to ff is 15-17 dB where the players' is 23-35** (anchored
     at ff, our pp is 6-20 dB too loud): each instrument's own question, not corrected. The
-    winds have no gain yet (their rows are there).
+    clarinet's since WR5 (`scripts/rooms/wind_levels.py`, + 5.6 dB, its range 13 against 33);
+    the other winds have no gain yet (their rows are there).
   - The first test: a quartet (`scripts/rooms/quartet.py`, data/scores/sketches/
     quartet_room.ly) -> reports/rooms/quartet/ (README: the files, the numbers). **Awaits the
     ear.**

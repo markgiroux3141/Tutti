@@ -38,9 +38,9 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   (2026-12-15, one session: "Status" below).
 - [x] **WR4** ([WR4_HANDOFF.md](WR4_HANDOFF.md)) the clarinet in the session and the app
   (2026-12-15, one session: "Status" below).
-- [ ] **WR5** ([WR5_HANDOFF.md](WR5_HANDOFF.md)) the clarinet in the room, the first listening
-  set. Easy-moderate. Opus.
-- [ ] **WR6** the oboe's player into the package. Moderate (4 500 lines of scripts to read, K. 314
+- [x] **WR5** ([WR5_HANDOFF.md](WR5_HANDOFF.md)) the clarinet in the room, the first listening
+  set (2026-12-15, one session: "Status" below).
+- [ ] **WR6** ([WR6_HANDOFF.md](WR6_HANDOFF.md)) the oboe's player into the package. Moderate (4 500 lines of scripts to read, K. 314
   sample for sample). Opus.
 - [ ] **WR7** the oboe as data and its player in Rust. Moderate-hard (the deep reed's arrays, the
   live lip, round-off gates). Opus, or Fable for the reed's freeze.
@@ -196,7 +196,43 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   - Cost: the sketch's 34 s take renders in about 12 s (its three pieces side by side).
   - Unheard: nothing audible moved (the clarinet's sound is the Python path's to the bit, the
     strings' to the bit), so there is no listening set for WR4; the first is WR5's.
-- Next: WR5 ([WR5_HANDOFF.md](WR5_HANDOFF.md)).
+- **WR5: done (2026-12-15).** The clarinet in the scoring stage, the first listening set
+  (reports/rooms/clarinet/README.md; docs/rooms/ROOM_PLAN.md "Levels"):
+  - **The gain**: `scripts/rooms/wind_levels.py` plays `data/scores/sketches/wind_level_scales.ly`
+    (two octaves at ff, concert F3-F5: written G3-G5, the chalumeau, the throat, the clarion)
+    through the session's 18 channels, and writes the winds' entries alone to
+    config/rooms/source_levels.json (the strings' untouched): 96.4 dB re 1 pW, Weinzierl 2018's
+    ff average 102, **gain + 5.59 dB**. `levels.WINDS`, `FF_LW_DB` / `PP_LW_DB` carry the
+    clarinet. **The two sources' power with their interference** (`levels.sources_power_db`:
+    the far field of sources of nine channels at their places along x, the cross spectra by
+    Welch against the sphere's mean of the phased functions; a test in
+    tests/rooms/test_second_order.py: + 3 dB for two in one place, 1 + sinc kd for two omnis,
+    the sign of a moved source, a brute-force far field to 1e-3 dB): on the scale 0.01 dB from
+    the plain sum of their powers. The pp scale: 88.8 dB with the gain against the players' 69,
+    our range 13 dB against 33 (the strings' 15-17 against 23-35): a check, not corrected.
+  - **The seat** (the user's pick): in the quartet's arc (`quartet.py`'s, the Serenade's) on the
+    middle line between violin II and the viola, 0.5 m behind it, facing the pair, the bore's
+    middle 0.95 m up (provisional); TU Berlin's hold.
+  - **The passages** (the user's pick): the clarinet alone on an invented phrase
+    (`data/scores/sketches/clarinet_room.ly`) and the quartet sketch with a clarinet line
+    (`quintet_room.ly`, the strings' notes the quartet's), at the mid pair in the detailed room
+    (`scripts/rooms/clarinet_room.py`): `clarinet_alone_mid_detailed.wav`,
+    `quintet_mid_detailed.wav`, the dry takes beside them, the screen in `screen.json`.
+    **Awaits the ear.**
+  - **Screened**: every clarinet note in tune within 50 c (the quintet's within 16 c), no break
+    or regime fault; D3 27 c flat, the throat's G4 13-16 c sharp. The audit's "range" flags are
+    staccato releases inside the written length and slurs' last notes read as they die.
+    **Found**: a pp breath start on concert A4 (written B4) stays breath for 2.55 s (the
+    clarion's slow start, C-016): the phrase's ending moved to the throat's G4 (0.18 s).
+  - **Found: the balance.** With the gain at ff and our compressed range, the clarinet's mp in
+    the clarion is about the players' ff: in the quintet's chorale at mp the clarinet's power is
+    96.8 dB against the strings' 77-83 (14-20 dB over each), at f 102-103 against 78-89. Part
+    real (Weinzierl's clarinettists' ff 11 dB over a violinist's), part ours (our soft end
+    20 dB over theirs). Not corrected: if the ear hears it, the clarinet's soft end (its breath
+    law) or the score's dynamics, the user's call.
+  - Cost: a clarinet take 12-17 s; the quintet's strings 3-10 min each on a shared machine; the
+    detailed room ~2 min a recording.
+- Next: WR6 ([WR6_HANDOFF.md](WR6_HANDOFF.md)).
 
 ## What the two have today (the audit, 2026-12-15)
 

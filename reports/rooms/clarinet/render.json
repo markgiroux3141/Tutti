@@ -1,0 +1,132 @@
+{
+  "seats": {
+    "vn1": {
+      "place_m": [
+        8.3898950353863,
+        6.679681813536099,
+        1.1
+      ],
+      "faces_deg": 66.0
+    },
+    "vn2": {
+      "place_m": [
+        7.609224218149819,
+        7.488090109876133,
+        1.1
+      ],
+      "faces_deg": 22.0
+    },
+    "va": {
+      "place_m": [
+        7.609224218149819,
+        8.611909890123869,
+        1.1
+      ],
+      "faces_deg": -22.0
+    },
+    "vc": {
+      "place_m": [
+        8.3898950353863,
+        9.420318186463902,
+        0.6
+      ],
+      "faces_deg": -66.0
+    },
+    "cl": {
+      "place_m": [
+        7.0,
+        8.05,
+        0.95
+      ],
+      "faces_deg": 0.0
+    }
+  },
+  "pieces": {
+    "clarinet_alone": {
+      "scene": "clarinet_clarinet_alone",
+      "fs": 48000,
+      "seconds": 54.65,
+      "mixes": {
+        "clarinet_alone_mid_detailed": {
+          "mics": [
+            "mid_L",
+            "mid_R"
+          ],
+          "gain": 0.5490075354398228,
+          "gain_db": -5.21,
+          "lowered_to_fit": false,
+          "files": [
+            "clarinet_alone_mid_detailed.wav"
+          ]
+        }
+      },
+      "mics": {
+        "mid_L": {
+          "pan": -1.0,
+          "pattern": "omni",
+          "level_db_spl": 74.64,
+          "sources_db_spl": {
+            "cl:holes": 73.98,
+            "cl:bell": 67.22
+          }
+        },
+        "mid_R": {
+          "pan": 1.0,
+          "pattern": "omni",
+          "level_db_spl": 75.13,
+          "sources_db_spl": {
+            "cl:holes": 74.49,
+            "cl:bell": 65.63
+          }
+        }
+      }
+    },
+    "quintet": {
+      "scene": "clarinet_quintet",
+      "fs": 48000,
+      "seconds": 84.0,
+      "mixes": {
+        "quintet_mid_detailed": {
+          "mics": [
+            "mid_L",
+            "mid_R"
+          ],
+          "gain": 0.41778258067563795,
+          "gain_db": -7.58,
+          "lowered_to_fit": false,
+          "files": [
+            "quintet_mid_detailed.wav"
+          ]
+        }
+      },
+      "mics": {
+        "mid_L": {
+          "pan": -1.0,
+          "pattern": "omni",
+          "level_db_spl": 75.25,
+          "sources_db_spl": {
+            "vn1": 59.56,
+            "vn2": 59.6,
+            "va": 61.58,
+            "vc": 63.79,
+            "cl:holes": 74.12,
+            "cl:bell": 64.11
+          }
+        },
+        "mid_R": {
+          "pan": 1.0,
+          "pattern": "omni",
+          "level_db_spl": 76.61,
+          "sources_db_spl": {
+            "vn1": 60.06,
+            "vn2": 59.39,
+            "va": 63.56,
+            "vc": 63.85,
+            "cl:holes": 75.63,
+            "cl:bell": 62.86
+          }
+        }
+      }
+    }
+  }
+}

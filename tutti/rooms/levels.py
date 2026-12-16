@@ -12,6 +12,11 @@ under that point stay its own; the same scale at pp is held against the players'
 check of the instrument's range, never corrected. The gains are in
 config/rooms/source_levels.json.
 
+A wind is measured the same way (data/scores/sketches/wind_level_scales.ly, played by
+scripts/rooms/wind_levels.py), its take two sources of nine channels (the holes', the bell's:
+docs/rooms/SECOND_ORDER_PLAN.md SO2b) whose power is their far field's with the interference
+(`sources_power_db`).
+
 The measures differ and that is accepted: the players' value is the mean over single notes
 across the instrument's chromatic range, weighted by how often each pitch occurs in
 Beethoven's symphonies; ours is the power of a two-octave scale from the lowest string. The
@@ -66,8 +71,9 @@ WEINZIERL_2018 = {
     "timpani": (108.0, 58.0, None, None),
 }
 STRINGS = ("violin", "viola", "cello", "bass")
-FF_LW_DB = {k: WEINZIERL_2018[k][2] for k in STRINGS}
-PP_LW_DB = {k: WEINZIERL_2018[k][3] for k in STRINGS}
+WINDS = ("clarinet",)  # the winds with a gain (scripts/rooms/wind_levels.py); the oboe at WR8
+FF_LW_DB = {k: WEINZIERL_2018[k][2] for k in (*STRINGS, *WINDS)}
+PP_LW_DB = {k: WEINZIERL_2018[k][3] for k in (*STRINGS, *WINDS)}
 
 
 def sound_power_db(channels: np.ndarray) -> float:
@@ -82,6 +88,80 @@ def sound_power_db(channels: np.ndarray) -> float:
     if len(ch) == 9:
         ms += np.mean(ch[4:] ** 2, axis=1).sum() / 5
     return float(10 * np.log10(max(ms, 1e-30) / P_REF**2) + 10 * np.log10(4 * np.pi))
+
+
+def sphere(n_polar: int = 160, n_azimuth: int = 16) -> tuple[np.ndarray, np.ndarray]:
+    """Directions (n, 3) and weights (n,) summing to 1 over the sphere: Gauss-Legendre in x
+    (the bore's axis) times even steps about it. Exact for a pattern whose azimuthal orders
+    are under `n_azimuth` and, in x, a polynomial of degree under 2 `n_polar`."""
+    x, wx = np.polynomial.legendre.leggauss(n_polar)
+    phi = 2 * np.pi * np.arange(n_azimuth) / n_azimuth
+    xx, pp = np.meshgrid(x, phi, indexing="ij")
+    r = np.sqrt(1 - xx**2)
+    dirs = np.stack([xx, r * np.cos(pp), r * np.sin(pp)], axis=-1).reshape(-1, 3)
+    w = np.repeat(wx / 2, n_azimuth) / n_azimuth
+    return dirs, w
+
+
+def sources_power_db(
+    channels: np.ndarray, along_m, fs: float, coherent: bool = True, nfft: int = 4096
+) -> float:
+    """L_W, dB re 1 pW, of sources of nine channels each ((9 k, n), Pa at 1 m about each
+    source's centre, aligned alike: a wind's take, the holes' nine then the bell's, SO2b) whose
+    centres sit `along_m` along x (the channels' own frame: a wind's bore toward the bell).
+
+    The far field toward u is the sum of each source's pattern, the one nearer the listener by
+    u . r heard that much earlier: P(u, f) = sum_s Y(u) . C_s(f) e^{+j omega x_s u_x / c}
+    (numpy's transform, a delay e^{-j omega tau}). Its power over the sphere is
+    sum_f C(f)^H M(f) C(f) with M the sphere's mean of the phased functions: inside a source
+    the plain orthogonal weights (1, 1 / 3, 1 / 5: `sound_power_db`), between two the
+    interference, a function of omega times their spacing alone. The cross spectra by Welch
+    (Hann, half overlap); the result is the plain sum of the sources' powers (each by
+    `sound_power_db`, the whole signal) moved by the ratio of the two over the spectra.
+    `coherent=False`: the plain sum of powers."""
+    from tutti.rooms.air import SPEED_OF_SOUND_M_S
+    from tutti.rooms.directivity import harmonics
+
+    ch = np.atleast_2d(np.asarray(channels, float))
+    along = np.asarray(along_m, float)
+    k = len(along)
+    if ch.shape[0] != 9 * k:
+        raise ValueError(f"{k} sources of nine channels: {9 * k} channels, not {ch.shape[0]}")
+    own = [10 ** (sound_power_db(ch[9 * s : 9 * s + 9]) / 10) for s in range(k)]
+    plain = float(10 * np.log10(sum(own)))
+    if not coherent or k == 1:
+        return plain
+    # the cross spectra (f, 9 k, 9 k) by Welch
+    hop = nfft // 2
+    win = np.hanning(nfft)
+    n_seg = max(1, (ch.shape[1] - nfft) // hop + 1)
+    x = np.pad(ch, ((0, 0), (0, max(0, nfft - ch.shape[1]))))
+    S = np.zeros((nfft // 2 + 1, 9 * k, 9 * k), complex)
+    for i in range(n_seg):
+        X = np.fft.rfft(x[:, i * hop : i * hop + nfft] * win, axis=1).T  # (f, ch)
+        S += X[:, :, None] * X[:, None, :].conj()
+    f = np.fft.rfftfreq(nfft, 1 / fs)
+    dirs, w = sphere()
+    Y = harmonics(dirs, 9)  # (d, 9)
+    weights = np.array([1.0] + [1 / 3] * 3 + [1 / 5] * 5)
+    inside = sum(
+        np.einsum("fii,i->f", S[:, 9 * s : 9 * s + 9, 9 * s : 9 * s + 9], weights).real
+        for s in range(k)
+    )
+    cross = np.zeros(len(f))
+    for a in range(k):
+        for b in range(a + 1, k):
+            # M_ab(f) = sum_u w Y_c(u) Y_c'(u) e^{j omega (x_a - x_b) u_x / c}
+            ph = 2j * np.pi * (along[a] - along[b]) / SPEED_OF_SOUND_M_S
+            for lo in range(0, len(f), 256):
+                fb = f[lo : lo + 256]
+                e = np.exp(ph * fb[:, None] * dirs[None, :, 0]) * w  # (f, d)
+                M = np.einsum("fd,dc,de->fce", e, Y, Y)
+                # P conj(P) summed: C_a^T M C_b^* + its conjugate
+                Sab = S[lo : lo + 256, 9 * a : 9 * a + 9, 9 * b : 9 * b + 9]
+                cross[lo : lo + 256] += 2 * np.einsum("fce,fce->f", M, Sab).real
+    ratio = (inside.sum() + cross.sum()) / inside.sum()
+    return float(plain + 10 * np.log10(max(ratio, 1e-12)))
 
 
 def gains_db() -> dict[str, float]:

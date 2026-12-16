@@ -185,6 +185,59 @@ def test_the_wave_solver_refuses_an_order_2_channel(tmp_path, monkeypatch):
         sc.responses(scene)
 
 
+def test_two_sources_power_with_their_interference():
+    """A wind's two sources (SO2b) as one sound power (WR5, `levels.sources_power_db`): two
+    alike in one place are 3 dB over their powers summed; two omnis 0.38 m apart at 150 Hz
+    1 + sinc(kd); a source sounding as if moved by a (X = a / c W') beside one moved there is
+    coherent (+3 dB), the opposite sign less; nine random channels each, against the far field
+    summed toward the points of another sphere (its own nodes, its poles on the sources' axis:
+    e^{j k d u_x} at k d ~170 needs hundreds of steps about any other axis)."""
+    rng = np.random.default_rng(11)
+    z = np.zeros((8, FS))
+    s = rng.standard_normal(FS)
+    two = np.vstack([s, z, s, z])
+    plain = levels.sources_power_db(two, [0.0, 0.0], FS, coherent=False)
+    assert levels.sources_power_db(two, [0.0, 0.0], FS) - plain == pytest.approx(
+        10 * np.log10(2), abs=1e-6
+    )
+    tone = np.sin(2 * np.pi * 150 * np.arange(FS) / FS)
+    two = np.vstack([tone, z, tone, z])
+    kd = 2 * np.pi * 150 * 0.382 / C
+    moved = levels.sources_power_db(two, [-0.055, 0.327], FS)
+    want = 10 * np.log10(1 + np.sin(kd) / kd)
+    assert moved - levels.sources_power_db(two, [0, 0], FS, coherent=False) == pytest.approx(
+        want, abs=0.01
+    )
+    a = 0.02
+    low = np.convolve(rng.standard_normal(FS), np.ones(64) / 64, "same")
+    d = np.gradient(low, 1 / FS)
+    for sign, near in ((1, 3.0), (-1, 2.88)):
+        here = np.vstack([low, sign * a / C * d, np.zeros((7, FS)), low, np.zeros((8, FS))])
+        gain = levels.sources_power_db(here, [0.0, a], FS) - levels.sources_power_db(
+            here, [0.0, a], FS, coherent=False
+        )
+        assert gain == pytest.approx(near, abs=0.04)
+    # one Welch segment: the far field summed toward every point of another sphere
+    n = 4096
+    ch = rng.standard_normal((18, n))
+    along = [-0.055, 0.327]
+    X = np.fft.rfft(ch * np.hanning(n), axis=1)
+    f = np.fft.rfftfreq(n, 1 / FS)
+    pts, w = _sphere(220, 12)
+    pts = pts[:, [2, 0, 1]]  # the poles on x
+    Y = dv.harmonics(pts, 9)
+    P = sum(
+        (Y @ X[9 * k : 9 * k + 9]) * np.exp(2j * np.pi * f[None, :] * along[k] * pts[:, :1] / C)
+        for k in range(2)
+    )
+    total = float(w @ (np.abs(P) ** 2).sum(axis=1))
+    inside = float(sum(w @ (np.abs(Y @ X[9 * k : 9 * k + 9]) ** 2).sum(axis=1) for k in range(2)))
+    got = levels.sources_power_db(ch, along, FS) - levels.sources_power_db(
+        ch, along, FS, coherent=False
+    )
+    assert got == pytest.approx(10 * np.log10(total / inside), abs=1e-3)
+
+
 def test_sound_power_and_the_top_of_nine_channels():
     """L_W counts an order-2 channel at a fifth of its square (1 Pa rms of R alone: 1 / 5 of
     an omni's power), the four as before; the top (u = z) of nine channels is W + Z + R."""
