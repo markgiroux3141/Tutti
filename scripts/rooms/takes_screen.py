@@ -41,7 +41,10 @@ def run(*args: str) -> str:
 
 def notes(score: Path, part: str) -> list[tuple[float, float, int]]:
     """(on, off, midi) of every note the part's request asks for, s into the take."""
-    events = json.loads(run("request", str(score), "--part", part))["events"]
+    req = json.loads(run("request", str(score), "--part", part))
+    if "events" not in req:
+        return []  # a wind's line (its own screen: scripts/rooms/clarinet_room.py)
+    events = req["events"]
     held, out = {}, []
     for e in sorted(events, key=lambda e: (e["t_s"], e["on"])):
         if e["on"]:

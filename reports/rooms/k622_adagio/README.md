@@ -101,3 +101,47 @@ stopped notes ~6 c under, both less than the violins were; not chased (the user'
 The user on the tuned recording (2026-12-16): "that sounds good". On the first one: "not too bad",
 the clarinet a little loud, "pretty mechanical sounding as far as dynamics, timing, and articulation
 ... but that's expected".
+
+## The clarinet's soft end (2026-12-16, soft/, awaits the ear)
+
+`soft/adagio_mid_detailed.wav`: the same recording with the clarinet's soft end
+(reports/woodwind/clarinet/soft_end/README.md: start, then settle, `soft_db` 8, frozen into
+`player.json` for the run only), the strings' takes copied unchanged, the recording above kept.
+
+- **The level.** The clarinet's sound power at p is 92.9 / 93.2 dB (bars 1-8 / 17-24) against
+  95.3 / 95.5: 2.4 dB of the ~8 dB it stood over the strings.
+- **The screen.** No note broken, 13 range flags (12).
+- **The pitch.** Each clarion note 1-3 c flatter (A5 -14 -> -16 c, written C6 -34 c both).
+
+`python scripts/rooms/k622_adagio.py --tag soft` with `player.json` frozen with the soft player
+makes it again.
+
+## With more life (2026-12-16, alive/, awaits the ear)
+
+The user, on the soft end's recording: "try making this sound less mechanical": the clarinet's
+phrases fading in and out instead of tongued starts and stops, the strings starting more gently,
+swelling and fading with the music, more vibrato on longer held notes, "inject more life into it".
+`alive/adagio_mid_detailed.wav`: all six parts played again from `adagio_1-24_alive.ly` and its
+generated sidecar (`scripts/rooms/k622_adagio_alive.py`: the rules and every size there, design,
+after the Serenade's), the clarinet with the soft end (the rule since 2026-12-16). The recordings
+above are kept.
+
+- **The clarinet.**
+  - A phrase after a rest starts on the breath, its last note is let go by the breath, and a
+    note re-tongued inside a phrase is the legato tongue.
+  - The screen: 1 note flagged (the tapers replaced the slurs' dying ends that were read as 12-13
+    flags), 21 over 15 c (the clarion's pitch, step 2's).
+- **The strings.**
+  - Each bow start swells in from 0.55 of its level over 0.45 s (quicker notes quicker). The time
+    to 90 % of the held level on notes of 0.8 s or more is now a median 152 / 228 / 232 ms on
+    violin I / viola / cello, against 60 / 1 / 12 ms in the heard takes.
+  - Two-bar phrases arch about 1 dB each way, held notes bloom and ease, and phrase ends fall to
+    0.6 of their level.
+  - Notes of a beat or longer start with less vibrato than the player's own and grow past it
+    (x 1.45, two beats or longer x 1.7).
+  - `takes_screen.py`: every written note sounds.
+- **The levels** (`alive/levels.json`): the clarinet 92.6 / 92.9 dB at p, the strings within
+  ~1.5 dB of before.
+
+    uv run python scripts/rooms/k622_adagio_alive.py
+    uv run python scripts/rooms/k622_adagio.py --score adagio_1-24_alive.ly --tag alive

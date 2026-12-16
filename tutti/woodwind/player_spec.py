@@ -15,7 +15,8 @@ The player is three layers, each frozen here from the module as it plays today:
   bilinear transform, its ``lfilter_zi``);
 - ``clarinet_player`` (``player``): its constants, ``PLAIN`` and ``UNPRACTISED`` (``Habits``), the
   dynamics' accent curve (``dynamics.FP_*``), the evening's table (``clarinet_player.evening``,
-  empty before it is measured), and the breath starts' leads (``breath_lead``) over
+  empty before it is measured), the soft end's settles (``clarinet_player.settle_table``,
+  ``Habits.soft_db``), and the breath starts' leads (``breath_lead``) over
   the chart's notes at the score's dynamics (``LEAD_VELS``); a lead the table lacks is played on
   demand by the Rust engine, as ``breath_lead`` plays it.
 
@@ -93,6 +94,10 @@ def build(name: str) -> dict:
     if cp.EVENING.exists():
         vels, add = cp.evening()
         evening = {"vels": vels, "add": {str(m): r for m, r in sorted(add.items())}}
+    settle = {
+        str(m): {"level_db": [float(x) for x in lv], "share": [float(x) for x in sh]}
+        for m, (lv, sh) in sorted(cp.settle_table().items())
+    }
     return {
         "name": "clarinet",
         "family": "woodwind",
@@ -155,6 +160,7 @@ def build(name: str) -> dict:
             "lead_tag": tag,
             "leads": leads,
             "evening": evening,
+            "settle": settle,
         },
         "sources": {
             "air": "tutti.woodwind.air (the fingers: provisional, after Almeida et al. 2009; the "
@@ -166,7 +172,8 @@ def build(name: str) -> dict:
             "fingers.SEAL_S",
             "player": "tutti.woodwind.clarinet_player (PLAIN, UNPRACTISED: each size's source at "
             "Habits); leads: clarinet_player.breath_lead played on the clarinet; evening: "
-            "config/woodwind/clarinet_evening.json (scripts/woodwind/clarinet_evening.py)",
+            "config/woodwind/clarinet_evening.json (scripts/woodwind/clarinet_evening.py); settle: "
+            "config/woodwind/clarinet_settle.json (scripts/woodwind/clarinet_soft_probe.py)",
         },
     }
 

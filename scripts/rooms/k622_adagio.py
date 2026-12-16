@@ -105,6 +105,18 @@ def main() -> None:
         help="the clarinet's level in the mix moved by this (a comparison only: the clarinet's "
         "own level is its gain's)",
     )
+    ap.add_argument(
+        "--tag",
+        default="",
+        help="write into this subfolder (its own takes/, the strings' copied from today's takes/ "
+        "when it has none, so only the clarinet is played; the recordings beside it untouched)",
+    )
+    ap.add_argument(
+        "--score",
+        default="",
+        help="another score beside adagio_1-24.ly (its own sidecar), e.g. adagio_1-24_alive.ly "
+        "(scripts/rooms/k622_adagio_alive.py); with it, --tag, and no takes copied",
+    )
     args = ap.parse_args()
     t0 = time.time()
 
@@ -113,11 +125,19 @@ def main() -> None:
 
     import clarinet_room as cr  # the clarinet's screen (scripts/rooms/)
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    folder = OUT / "takes"
-    placed = en.takes(SCORE, PARTS, folder, args.fresh, log)
-    shutil.copyfile(folder / "cl.wav", OUT / "adagio_cl_dry.wav")
-    screen = cr.screen(SCORE, "cl", folder / "cl.wav")
+    out = OUT / args.tag if args.tag else OUT
+    out.mkdir(parents=True, exist_ok=True)
+    folder = out / "takes"
+    if args.tag and not args.score and not folder.exists():
+        folder.mkdir()
+        for f in (OUT / "takes").iterdir():
+            if f.is_file() and not f.name.startswith("cl"):
+                shutil.copy2(f, folder / f.name)
+        log(f"the strings' takes copied from {OUT / 'takes'}")
+    score = SCORE.with_name(args.score) if args.score else SCORE
+    placed = en.takes(score, PARTS, folder, args.fresh, log)
+    shutil.copyfile(folder / "cl.wav", out / "adagio_cl_dry.wav")
+    screen = cr.screen(score, "cl", folder / "cl.wav")
     s = screen["summary"]
     log(
         f"the clarinet's {s['notes']} notes, {s.get('notes_faulted')} faulted, "
@@ -143,15 +163,15 @@ def main() -> None:
     seats = {p: {"place_m": list(a.place_m), "faces_deg": a.faces_deg} for p, a in SEATS.items()}
     summary = {"seats": seats}
     summary["render"] = sc.render(
-        scene, OUT, mixes={name: ["mid_L", "mid_R"]}, summary_file=False, log=log
+        scene, out, mixes={name: ["mid_L", "mid_R"]}, summary_file=False, log=log
     )
-    (OUT / f"render{tag}.json").write_text(
+    (out / f"render{tag}.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
-    (OUT / "screen.json").write_text(
+    (out / "screen.json").write_text(
         json.dumps(screen, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
-    (OUT / "levels.json").write_text(
+    (out / "levels.json").write_text(
         json.dumps(lv, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     log("done")

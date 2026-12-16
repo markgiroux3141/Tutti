@@ -1,0 +1,120 @@
+{
+  "summary": {
+    "notes": 53,
+    "audited": 51,
+    "notes_broken": 0,
+    "notes_faulted": 13,
+    "faults": {
+      "break": 0,
+      "near_octave": 0,
+      "near_twelfth": 0,
+      "range": 13,
+      "wrong_start": 0,
+      "aperiodic": 0
+    },
+    "breaks": 0,
+    "off_pct": 0.0,
+    "wobble_c": 0.3,
+    "jitter_c": 0.2,
+    "pulse_db": 0.17,
+    "off_harmonic_db": -34.0,
+    "range_c": 0.6,
+    "odd_db_p5": -0.1,
+    "aperiodic_db": -29.6
+  },
+  "cents_median_abs_max": 34.4,
+  "notes_out_of_tune_15c": 21,
+  "faulted": [
+    {
+      "midi": 79,
+      "onset_s": 3.3,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 77,
+      "onset_s": 4.5,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 82,
+      "onset_s": 10.5,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 80,
+      "onset_s": 11.7,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 82,
+      "onset_s": 17.7,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 79,
+      "onset_s": 21.3,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 70,
+      "onset_s": 25.34,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 75,
+      "onset_s": 68.63,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 77,
+      "onset_s": 75.83,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 80,
+      "onset_s": 77.03,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 79,
+      "onset_s": 79.43,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 77,
+      "onset_s": 80.99,
+      "faults": [
+        "range"
+      ]
+    },
+    {
+      "midi": 75,
+      "onset_s": 83.54,
+      "faults": [
+        "range"
+      ]
+    }
+  ]
+}

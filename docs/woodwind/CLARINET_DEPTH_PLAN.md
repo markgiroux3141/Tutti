@@ -466,6 +466,41 @@ The rest are in docs/fable/REEDS_FINDINGS.md "Sources the user must fetch" (Chat
 2012, Muñoz Arancón 2016, Taillard's reed measurements). Read here, on arXiv: Taillard & Kergomard 2015
 (arXiv 1307.6325v2, HTML) and Silva et al. 2008 (arXiv 0810.2870v1, HTML), up to their Sec. 4.2 / 3.1.
 
+## The range (2026-12-16; docs/woodwind/CLARINET_RANGE_HANDOFF.md)
+
+**Status: step 1 (start, then settle) is the rule since 2026-12-16 (`PLAIN.soft_db` 8; the user
+on the set: "this sounds good and should be the new pp-ff range"); step 2 (the lip) not started,
+its sources gathered (docs/woodwind/CLARINET_LIP_SOURCES.md).**
+
+**The faults.**
+- Our pp to ff was 14.5 dB in sound power through the session (Weinzierl et al. 2018's
+  clarinettists 33), the gap at the soft end.
+- The clarion's pitch follows the breath at p: Bb5 -34 c, Ab5 -16 c; the lip's job.
+
+**Step 1** (`clarinet_player.Habits.soft_db`, `settle_hold_s`, `settle_s`, `settle_min_s`;
+`softened`, `settled`; Rust `crates/tutti-woodwind/src/player/line.rs`, to the bit):
+
+- **The rule.** A note softer than the law's pp starts at pp's breath, then eases to a share of
+  it. Per note, the share comes from `config/woodwind/clarinet_settle.json`, built by
+  `scripts/woodwind/clarinet_soft_probe.py sweep` and `settle-table` (2 772 whole-note takes).
+- **The reach.** Each note holds 3.5-11 dB under pp once started (median 6.4; written D5 1.6), its
+  pitch within 4 c; past the floor the notes flip register.
+- **The stretch.** `soft_db` 8 (design) stretches the soft end linearly in velocity to nothing at
+  mf, after the evening, each note capped at its floor.
+- **Slurs.** A slur into the other register rises back to pp's breath before the join and settles
+  after it (arriving settled lost written G4 -> F5 on one seed in 20; with the rise, 220 of 220
+  land).
+- **Measured** (`scripts/woodwind/clarinet_soft_end.py`; reports/woodwind/clarinet/soft_end/):
+  - every note at pp 6.6 dB softer and p 4.0 (medians), the pitch moved +2-3 c, no take lost;
+  - every break study slur lands at pp and p;
+  - pp to ff 14.5 -> 20.6 dB, p to ff 10.4 -> 14.1;
+  - K. 622's Adagio in the room: the clarinet 2.4 dB softer at p
+    (reports/rooms/k622_adagio/soft/).
+- **Open.**
+  - The soft step is today's pp / p (adopted with it; ppp / pppp still map to pp).
+  - The clarion's pitch (step 2).
+  - 12 dB of the range.
+
 ## Rules (the user's)
 
 - Emergence: physical parameters with sources (or `provisional: ...`), never tuned to make a sound;

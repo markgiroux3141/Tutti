@@ -1,0 +1,3965 @@
+{
+"soft_db": 8.0,
+"rows": [
+{
+"midi": 50,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -26.521834524070055,
+"cents": -20.835425014095172,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -34.58897489933188,
+"cents": -18.397341338276657,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -26.52392094425658,
+"cents": -20.844435665652444,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -34.59097696963822,
+"cents": -18.427773848851036,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -26.527539845207436,
+"cents": -20.81853534714456,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -34.601948759330675,
+"cents": -18.50246679897115,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -21.73778550684475,
+"cents": -25.977729302701988,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -25.88953713498084,
+"cents": -21.57051920643575,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -21.738554302029836,
+"cents": -25.975704760892224,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -25.891081501660935,
+"cents": -21.463549332132082,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -21.736994707768428,
+"cents": -25.976033998735037,
+"dead": false,
+"flip": false
+},
+{
+"midi": 50,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -25.893154039696128,
+"cents": -21.564067719415778,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -26.238374631441246,
+"cents": -21.75581209979842,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -34.27614105204562,
+"cents": -18.704151562631296,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -26.238188702388246,
+"cents": -21.71501301422835,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -34.27444985301116,
+"cents": -18.63542757074152,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -26.245286496548786,
+"cents": -21.692342015198957,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -34.29529456769411,
+"cents": -18.699302948408317,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -20.755272826303994,
+"cents": -26.3014354639114,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -24.921900991781275,
+"cents": -23.003302299747244,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -20.757748737539465,
+"cents": -26.294064382655744,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -24.927509579709447,
+"cents": -23.012280229355632,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -20.761207241431872,
+"cents": -26.301209735400022,
+"dead": false,
+"flip": false
+},
+{
+"midi": 51,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -24.925900257061397,
+"cents": -23.02527576223892,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -25.947271796920287,
+"cents": -6.103355774430077,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -33.99657890838044,
+"cents": -3.3327970715832707,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -25.955255605807057,
+"cents": -6.102097619290518,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -34.016348004329224,
+"cents": -3.381359542931637,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -25.959950060494744,
+"cents": -6.138234733187517,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -34.007338157931585,
+"cents": -3.3779686832261753,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -20.687712631449166,
+"cents": -10.63952639195681,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -24.80936979461933,
+"cents": -7.229506032972127,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -20.681436673632966,
+"cents": -10.652961093707914,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -24.803372841335726,
+"cents": -7.270374359482844,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -20.689420169337204,
+"cents": -10.679323223734398,
+"dead": false,
+"flip": false
+},
+{
+"midi": 52,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -24.809608683109943,
+"cents": -7.233219481398188,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -25.89222820731756,
+"cents": 5.903540178875377,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -33.882416403507435,
+"cents": 8.284603271508983,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -25.894674442826062,
+"cents": 5.953052747772288,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -33.86700697034837,
+"cents": 8.219769726483985,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -25.894361974282095,
+"cents": 5.982730419396468,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -33.89692604853737,
+"cents": 8.120258607440341,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -20.777536193156184,
+"cents": 1.2917659680385256,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -24.934723791451535,
+"cents": 5.056518560089974,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -20.779582927934097,
+"cents": 1.3009553256987485,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -24.93750289973848,
+"cents": 5.049102588924865,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -20.781249702378666,
+"cents": 1.2940666060272712,
+"dead": false,
+"flip": false
+},
+{
+"midi": 53,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -24.94159235158785,
+"cents": 5.030380773338222,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -25.68134394292865,
+"cents": 11.054376441830533,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -33.706972754388154,
+"cents": 13.25843261102139,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -25.68753604542321,
+"cents": 11.119051124052936,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -33.67614314671929,
+"cents": 13.33229220650738,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -25.684812577384136,
+"cents": 11.13326095195833,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -33.68933830544946,
+"cents": 13.25898047136879,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -20.590435878326137,
+"cents": 6.472487248462736,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -24.71249967430269,
+"cents": 10.197508055700217,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -20.589023499952823,
+"cents": 6.478051138772536,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -24.711932428587787,
+"cents": 10.222332645875964,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -20.587188263127377,
+"cents": 6.469920342481682,
+"dead": false,
+"flip": false
+},
+{
+"midi": 54,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -24.71986389708064,
+"cents": 10.21429095336541,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -25.427198324387202,
+"cents": 7.551694769747465,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -33.34414012261574,
+"cents": 9.852737885115433,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -25.42966801682909,
+"cents": 7.595534538226443,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -33.36611688450064,
+"cents": 9.75604063445023,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -25.43065530766025,
+"cents": 7.618062678109624,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -33.37275571746625,
+"cents": 9.826896129682497,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -20.22532644149894,
+"cents": 2.7894961008388357,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -24.38977058740769,
+"cents": 6.583680006623785,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -20.225717759465102,
+"cents": 2.754167071503811,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -24.396206029474733,
+"cents": 6.550005662616874,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -20.226785553755654,
+"cents": 2.750877653287664,
+"dead": false,
+"flip": false
+},
+{
+"midi": 55,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -24.396112949474652,
+"cents": 6.573907852813833,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -24.962154881695774,
+"cents": 6.614021947361953,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -32.92111924734771,
+"cents": 8.93678419262167,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -24.965573532885795,
+"cents": 6.5985600642884545,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -32.92495756990776,
+"cents": 9.010836645222525,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -24.968902123340087,
+"cents": 6.616454517617568,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -32.92429174160925,
+"cents": 8.945924995112657,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -20.09590866789374,
+"cents": 1.9033548244518572,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -24.214564953132196,
+"cents": 5.888330613520584,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -20.099963143447496,
+"cents": 1.9127263767010905,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -24.21750984538017,
+"cents": 5.934707327591396,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -20.10195242550992,
+"cents": 1.9048618380924345,
+"dead": false,
+"flip": false
+},
+{
+"midi": 56,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -24.21917545270579,
+"cents": 5.90655702828313,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -24.41868930461655,
+"cents": 6.2067771837324095,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -32.41702531329487,
+"cents": 8.841025390371872,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -24.42338458724821,
+"cents": 6.1743668581324505,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -32.40053347358411,
+"cents": 8.934107037253977,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -24.424894240786937,
+"cents": 6.230865349990513,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -32.43462902880918,
+"cents": 8.824644191529314,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -20.085511130905964,
+"cents": 1.6212597040580017,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -24.19441231239086,
+"cents": 5.97801269371413,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -20.08240425964508,
+"cents": 1.5899144953801256,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -24.19771598150635,
+"cents": 5.996868477619096,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -20.085847885131884,
+"cents": 1.5850771466114382,
+"dead": false,
+"flip": false
+},
+{
+"midi": 57,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -24.19885817299263,
+"cents": 5.965741180121209,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -24.84108565699939,
+"cents": 13.65876399946201,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -32.776924860289924,
+"cents": 15.718246284363824,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -24.845302194599288,
+"cents": 13.651584154274994,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -32.80056748731923,
+"cents": 15.744054867736743,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -24.84533430152195,
+"cents": 13.666122181712401,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -32.77780116157161,
+"cents": 15.71583336555389,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -20.082605073433413,
+"cents": 8.255656368639857,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -24.19223477753254,
+"cents": 13.185925110053834,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -20.087757149788782,
+"cents": 8.281522358336604,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -24.20072396335362,
+"cents": 13.185021537270822,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -20.089768068555077,
+"cents": 8.245079569383037,
+"dead": false,
+"flip": false
+},
+{
+"midi": 58,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -24.19912054477445,
+"cents": 13.215055322452962,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -24.5511207472221,
+"cents": 14.07236040035887,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -32.45387114691009,
+"cents": 17.824478247040656,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -24.55660124271874,
+"cents": 14.015096114367823,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -32.48470714537303,
+"cents": 17.7528984880584,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -24.556519178859674,
+"cents": 14.047088339419245,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -32.48072758060164,
+"cents": 17.956667240401007,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -19.40625361728924,
+"cents": 7.167770721182326,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -23.51070422401947,
+"cents": 12.761020316290494,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -19.408674993252003,
+"cents": 7.18246165716102,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -23.508188236485616,
+"cents": 12.758213213420316,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -19.410464409103806,
+"cents": 7.197978049254582,
+"dead": false,
+"flip": false
+},
+{
+"midi": 59,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -23.51007748952511,
+"cents": 12.776581270660484,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -24.47370851243199,
+"cents": 6.809616316830361,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -31.535124608688477,
+"cents": 8.665980524524018,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -24.478421291496456,
+"cents": 6.890981044323076,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -31.512828126015577,
+"cents": 8.65882697530198,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -24.489291487539635,
+"cents": 6.808420722679216,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -31.5169310025866,
+"cents": 8.666777971917199,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -19.25905745113049,
+"cents": 0.8589335396011358,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -23.314991112644975,
+"cents": 6.000212675933107,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -19.26285531775771,
+"cents": 0.8607391230830596,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -23.320978469155065,
+"cents": 6.068134808549692,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -19.26079318383961,
+"cents": 0.8520928622615697,
+"dead": false,
+"flip": false
+},
+{
+"midi": 60,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -23.31917161725635,
+"cents": 6.004130298411595,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -24.14131364383131,
+"cents": 3.444407570726615,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -30.714541412095322,
+"cents": 5.555362252641094,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -24.147554669596346,
+"cents": 3.3672437600950826,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -30.720100258664914,
+"cents": 5.617614899359567,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -24.14997441847017,
+"cents": 3.463161082684256,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -30.7340390443396,
+"cents": 5.672306221975655,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.957357628483788,
+"cents": -2.6435105644322126,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -23.016064644147043,
+"cents": 2.558054267740287,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.95804656893016,
+"cents": -2.6371156209952495,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -23.01806271339722,
+"cents": 2.5479921296385846,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.960997997767283,
+"cents": -2.628268528432815,
+"dead": false,
+"flip": false
+},
+{
+"midi": 61,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -23.023310482562103,
+"cents": 2.5856588843079438,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -23.739100588592336,
+"cents": 4.964034243586004,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -30.142392049532557,
+"cents": 7.20293607086967,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -23.74169950755362,
+"cents": 4.993623365775042,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -30.14186527974397,
+"cents": 7.247853037151802,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -23.74623308589412,
+"cents": 5.036130013294462,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -30.14264490133618,
+"cents": 7.166473603547689,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.738569616093965,
+"cents": -0.8803196609548993,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -22.761487560181312,
+"cents": 4.245855047231273,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.746868421662906,
+"cents": -0.8797337792769818,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -22.7644074875912,
+"cents": 4.247446887667801,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.742792725162253,
+"cents": -0.896885671070116,
+"dead": false,
+"flip": false
+},
+{
+"midi": 62,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -22.76551607167739,
+"cents": 4.252626955220322,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -23.60491251638915,
+"cents": 7.935824441381092,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -31.351034472478002,
+"cents": 9.753071025688971,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -23.605208066925435,
+"cents": 7.957025519337655,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -31.388841624670118,
+"cents": 9.798550406016663,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -23.61085491311158,
+"cents": 7.913763325498172,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -31.406086829242525,
+"cents": 9.83615118333384,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.438568310062436,
+"cents": 2.833764799915766,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -22.49234091335483,
+"cents": 7.261721133420364,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.441694186408363,
+"cents": 2.854316450480988,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -22.493187053915147,
+"cents": 7.288284361887239,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.441019801352112,
+"cents": 2.8315505272600103,
+"dead": false,
+"flip": false
+},
+{
+"midi": 63,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -22.4916879800384,
+"cents": 7.297842196247601,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -23.33538166755815,
+"cents": 0.8049848384101971,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -28.927462432250422,
+"cents": 2.6413513599324494,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -23.34318611254407,
+"cents": 0.8511487731345921,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -28.928995381719346,
+"cents": 2.6629579891360144,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -23.350631392975664,
+"cents": 0.8454819899341759,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -28.9252105943558,
+"cents": 2.6972285818845236,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.182900603421352,
+"cents": -4.168300381510731,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -22.216996879868105,
+"cents": 0.13142416634403367,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.185469892568687,
+"cents": -4.139049829825133,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -22.225149840288026,
+"cents": 0.06968937988291336,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.18555426346994,
+"cents": -4.099684949091565,
+"dead": false,
+"flip": false
+},
+{
+"midi": 64,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -22.226422938348005,
+"cents": 0.09688384184187222,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -22.052745514042194,
+"cents": 6.995197498881112,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -29.78862123022568,
+"cents": 8.902493018821264,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -22.056125862733307,
+"cents": 7.0236086392457056,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -29.792789079464008,
+"cents": 8.814774377113036,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -22.061126791306535,
+"cents": 7.050897664369532,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -29.81756723962927,
+"cents": 8.809348103899206,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.71608262014486,
+"cents": 4.143457321226873,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -22.681970753519153,
+"cents": 7.304344174286369,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.720064882221816,
+"cents": 4.138420444206315,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -22.681800486121872,
+"cents": 7.365054602140085,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.718711318522168,
+"cents": 4.156284916322312,
+"dead": false,
+"flip": false
+},
+{
+"midi": 65,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -22.691979528586337,
+"cents": 7.329278270534179,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -22.695422737294322,
+"cents": 9.796446602237042,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -29.44601735876766,
+"cents": 11.50484924910585,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -22.70384572713062,
+"cents": 9.798535426554231,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -29.469738389260385,
+"cents": 11.468093082746007,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -22.703168397224726,
+"cents": 9.79563000345782,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -29.455151549057945,
+"cents": 11.412018956209149,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.26835469088358,
+"cents": 6.823025332890074,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -22.282129310684944,
+"cents": 9.607516658354056,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.271193170342535,
+"cents": 6.829151418156491,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -22.29142718098039,
+"cents": 9.586894278795178,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.272527227514523,
+"cents": 6.810978685357809,
+"dead": false,
+"flip": false
+},
+{
+"midi": 66,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -22.29209509848357,
+"cents": 9.582702934164901,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -21.636393259470932,
+"cents": 17.219176935945534,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -27.166942214229095,
+"cents": 18.791333416560747,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -21.64523460022107,
+"cents": 17.252131181085225,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -27.166499817348075,
+"cents": 18.85471581760091,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -21.63871999408048,
+"cents": 17.146007873697215,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -27.18969656701407,
+"cents": 18.831720336591545,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.24931120370443,
+"cents": 15.62760026795684,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -22.266911907921237,
+"cents": 17.521940861985478,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.252888512004898,
+"cents": 15.622037773633538,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -22.275291560718614,
+"cents": 17.518208722176208,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.25333121641603,
+"cents": 15.608816889891408,
+"dead": false,
+"flip": false
+},
+{
+"midi": 67,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -22.273521553489847,
+"cents": 17.541925830266134,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -22.64612416444799,
+"cents": -9.676903185727493,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -27.33258481277064,
+"cents": -8.434890524412923,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -22.649648404115915,
+"cents": -9.685762217623349,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -27.361646621425827,
+"cents": -8.427259462947507,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -22.65395213787771,
+"cents": -9.688955667797273,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -27.373645838473255,
+"cents": -8.305136313813438,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.14752683671419,
+"cents": -11.195366426714045,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -22.149957304693586,
+"cents": -9.929078173150765,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.148053403115853,
+"cents": -11.144990651850604,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -22.149589149944568,
+"cents": -9.87305006161602,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.148788203121015,
+"cents": -11.214745451899628,
+"dead": false,
+"flip": false
+},
+{
+"midi": 68,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -22.15749914163778,
+"cents": -9.898487405472297,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -26.791338212839698,
+"cents": -6.846711659416923,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -32.69841808661535,
+"cents": -3.2902355783108375,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -26.794854322068595,
+"cents": -6.856303606379845,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -32.72547581896783,
+"cents": -3.171494802979054,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -26.815023057955187,
+"cents": -6.720335383841663,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -32.70451717352471,
+"cents": -3.2930051727927796,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -20.277961029685088,
+"cents": -11.34583051000038,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -24.427313754644402,
+"cents": -9.041406427832838,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -20.278913560985835,
+"cents": -11.318308848896049,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -24.43415659622329,
+"cents": -8.968615693269996,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -20.27962646358016,
+"cents": -11.33246252953181,
+"dead": false,
+"flip": false
+},
+{
+"midi": 69,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -24.428420307904048,
+"cents": -9.00344276442054,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -23.79592542292267,
+"cents": -12.012879186725264,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -31.054532207960097,
+"cents": -9.345791022031525,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -23.79209853889758,
+"cents": -12.058847833605194,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -31.00768197331829,
+"cents": -9.455585036047058,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -23.799364154414427,
+"cents": -12.033050847451177,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -31.01524406517897,
+"cents": -9.374562073053019,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -19.14324980031326,
+"cents": -12.519750942963588,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -23.27061942676751,
+"cents": -12.25157713941723,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -19.146413900625085,
+"cents": -12.515163560756509,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -23.26730361158407,
+"cents": -12.229048260170714,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -19.14945872898739,
+"cents": -12.54293695679305,
+"dead": false,
+"flip": false
+},
+{
+"midi": 70,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -23.273386511688138,
+"cents": -12.251797045728326,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -22.07960695794665,
+"cents": -5.922710638027171,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -28.02471922509271,
+"cents": -4.890498024705058,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -22.091145021455464,
+"cents": -5.867755130236449,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -27.997532550023926,
+"cents": -4.974435671406104,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -22.094392146417704,
+"cents": -5.8743018289611255,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -28.015514482946216,
+"cents": -4.9588275791904,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.33642517766144,
+"cents": -5.561293449194396,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -22.196002866850343,
+"cents": -5.894542684703901,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.339739224422917,
+"cents": -5.57848380825579,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -22.20784015742467,
+"cents": -5.825121162135679,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.34060898416785,
+"cents": -5.583652512089689,
+"dead": false,
+"flip": false
+},
+{
+"midi": 71,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -22.210780949617757,
+"cents": -5.873679684216633,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -20.172447296597028,
+"cents": -0.010347071358468192,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -24.33513900783388,
+"cents": 0.260860207605783,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -20.182272204196,
+"cents": 0.027608460855281184,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -24.329430898941446,
+"cents": 0.34251333158611164,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -20.182244042688964,
+"cents": 0.03338362022780313,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -24.323015753264773,
+"cents": 0.2511486681886008,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -17.050272844099446,
+"cents": 0.6340940248358595,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -20.715936814121967,
+"cents": 0.07810135068058037,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -17.049791188426045,
+"cents": 0.632809496308205,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -20.723289714448455,
+"cents": 0.061723761652298544,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -17.051675193653033,
+"cents": 0.6170859376269427,
+"dead": false,
+"flip": false
+},
+{
+"midi": 72,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -20.723162153435588,
+"cents": 0.11361561137368816,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -18.7247632525635,
+"cents": 0.781012835331885,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -23.969983481629875,
+"cents": 1.004479078056894,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -18.730081333494947,
+"cents": 0.7402367615696289,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -23.979081804309843,
+"cents": 0.9747084204976586,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -18.731818657380288,
+"cents": 0.7530932219419103,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -24.004100514277127,
+"cents": 0.9296552747378117,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -18.13038968358726,
+"cents": 0.9307824769860817,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -19.832353669109338,
+"cents": 0.7335886709672925,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -18.131752125492426,
+"cents": 0.9097909426394524,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -19.84180123897865,
+"cents": 0.7436004276949021,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -18.136553973434992,
+"cents": 0.8948002079888041,
+"dead": false,
+"flip": false
+},
+{
+"midi": 73,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -19.843067232219287,
+"cents": 0.7149351699682811,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -18.629382637949135,
+"cents": -8.979049324800785,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -23.71225022213272,
+"cents": -8.760248292389921,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -18.657873060541586,
+"cents": -8.959195855302644,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -23.787751532247363,
+"cents": -8.705054891595502,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -18.65065012292706,
+"cents": -8.998240391642115,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -23.75240046205468,
+"cents": -8.69663220902449,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -16.89923536411516,
+"cents": -8.797143520008063,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -19.23974577781655,
+"cents": -8.968233941291228,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -16.904818474458594,
+"cents": -8.782299631737475,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -19.271956101836455,
+"cents": -8.869607929758466,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -16.904439022122762,
+"cents": -8.76747751520963,
+"dead": false,
+"flip": false
+},
+{
+"midi": 74,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -19.26332036456483,
+"cents": -8.955167033189367,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -18.28753784755294,
+"cents": -9.835214834279066,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -21.958317943509847,
+"cents": -9.605816088396407,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -18.28773806562363,
+"cents": -9.790896141497758,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -21.941984233377866,
+"cents": -9.571502022441916,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -18.29414914892472,
+"cents": -9.79481473406559,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -21.99244984023288,
+"cents": -9.644590221153619,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -16.169826709110655,
+"cents": -9.675471687254696,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -18.46534865502408,
+"cents": -9.799629564307832,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -16.16976022760886,
+"cents": -9.589843993689597,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -18.464974605300128,
+"cents": -9.76200357304655,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -16.17620951206409,
+"cents": -9.673085891758376,
+"dead": false,
+"flip": false
+},
+{
+"midi": 75,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -18.472905415152375,
+"cents": -9.79079386932198,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -16.019730825705057,
+"cents": -9.63066027480737,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -21.77709798842494,
+"cents": -9.395544461616634,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -16.021936838179794,
+"cents": -9.62215817912688,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -21.798072994144533,
+"cents": -9.33490502616146,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -16.022208997387256,
+"cents": -9.621232969411377,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -21.77299653753186,
+"cents": -9.371097725049825,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -16.019730825705047,
+"cents": -9.630660274796545,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -17.541446355861478,
+"cents": -9.636394684824115,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -16.021936838179812,
+"cents": -9.622158179127457,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -17.544491362271962,
+"cents": -9.635670018650247,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -16.022208997387256,
+"cents": -9.62123296940983,
+"dead": false,
+"flip": false
+},
+{
+"midi": 76,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -17.54466312369759,
+"cents": -9.64111819516578,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -19.203635197614126,
+"cents": 9.550871415035104,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -25.854988080863237,
+"cents": 12.315691112415966,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -19.20548781645937,
+"cents": 9.598503321488455,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -25.914835074293954,
+"cents": 12.34818030194327,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -19.209693363547103,
+"cents": 9.559580627251538,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -25.940348995926872,
+"cents": 12.372132181443245,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -15.737138285147694,
+"cents": 9.882387050780652,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -19.20363519761413,
+"cents": 9.550871415035104,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -15.735265322352955,
+"cents": 9.892319560483626,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -19.20548781645936,
+"cents": 9.598503321488835,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -15.737410634727969,
+"cents": 9.870372049461078,
+"dead": false,
+"flip": false
+},
+{
+"midi": 77,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -19.209693363547128,
+"cents": 9.559580627251538,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -18.322763386652227,
+"cents": 0.8686824735572521,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -24.624102080736755,
+"cents": 2.5942203505604837,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -18.320087839533848,
+"cents": 0.9567469414484222,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -24.662232251358212,
+"cents": 2.6435410814118585,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -18.334373976446283,
+"cents": 0.880259688079195,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -24.65366289519978,
+"cents": 2.671095187258224,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -15.037980774221166,
+"cents": 1.847677303569851,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -18.322763386652223,
+"cents": 0.8686824735695471,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -15.04538688549983,
+"cents": 1.810934414312289,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -18.32008783953384,
+"cents": 0.9567469414484222,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -15.04114172204771,
+"cents": 1.7977069210248628,
+"dead": false,
+"flip": false
+},
+{
+"midi": 78,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -18.33437397644627,
+"cents": 0.880259688079195,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -17.44912512416502,
+"cents": -16.30037477248668,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -20.984290820509635,
+"cents": -15.68848297213582,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -17.459552959725613,
+"cents": -16.29332180762997,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -21.019157360342287,
+"cents": -15.725848180741213,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -17.468217324636004,
+"cents": -16.295948545155312,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -20.99109973988575,
+"cents": -15.71951794485214,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -15.050815538770232,
+"cents": -15.990625107506352,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -17.449125124165032,
+"cents": -16.300374772493083,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -15.056221492797786,
+"cents": -15.96567868295917,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -17.459552959725627,
+"cents": -16.293321807623563,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -15.05616256599911,
+"cents": -15.990837346891325,
+"dead": false,
+"flip": false
+},
+{
+"midi": 79,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -17.468217324636015,
+"cents": -16.295948545155312,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -17.333300223732277,
+"cents": -23.797759191061587,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -20.86525382001655,
+"cents": -23.432678950480504,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -17.34463544147744,
+"cents": -23.802346511459817,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -20.827594462498276,
+"cents": -23.517750644057166,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -17.33394915232177,
+"cents": -23.84472429808723,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -20.86449449107665,
+"cents": -23.514856567074737,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -14.786518439407644,
+"cents": -23.71786447740969,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -17.333300223732262,
+"cents": -23.797759191075034,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -14.786900326282911,
+"cents": -23.73829107827909,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -17.344635441477397,
+"cents": -23.802346511459817,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -14.787256988772858,
+"cents": -23.745608066880827,
+"dead": false,
+"flip": false
+},
+{
+"midi": 80,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -17.333949152321797,
+"cents": -23.84472429808723,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -14.936696848332215,
+"cents": -29.076295490348464,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -18.778717766322252,
+"cents": -28.47823529489855,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -14.945705238476188,
+"cents": -29.147218868291848,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -18.874744311020375,
+"cents": -28.49713431467409,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -14.956083511289764,
+"cents": -29.074561808468815,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -18.81746896357772,
+"cents": -28.510540533351477,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -14.936696848332172,
+"cents": -29.07629549034651,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -17.426666180393543,
+"cents": -28.70702332496246,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -14.945705238476183,
+"cents": -29.147218868291848,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -17.498651258211176,
+"cents": -28.70778754300724,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -14.956083511289757,
+"cents": -29.074561808482887,
+"dead": false,
+"flip": false
+},
+{
+"midi": 81,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -17.47570179201331,
+"cents": -28.681788856812737,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "pp",
+"seed": 1,
+"who": "today",
+"level_db": -14.070286410301204,
+"cents": -34.534037450372864,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "pp",
+"seed": 1,
+"who": "soft",
+"level_db": -17.999524452490125,
+"cents": -34.15091735659518,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "pp",
+"seed": 2,
+"who": "today",
+"level_db": -14.079082956041216,
+"cents": -34.53542427689377,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "pp",
+"seed": 2,
+"who": "soft",
+"level_db": -17.917550531391687,
+"cents": -34.11845804394953,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "pp",
+"seed": 3,
+"who": "today",
+"level_db": -14.061442361094507,
+"cents": -34.54743159031458,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "pp",
+"seed": 3,
+"who": "soft",
+"level_db": -17.93731141691039,
+"cents": -34.14054738333347,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "p",
+"seed": 1,
+"who": "today",
+"level_db": -14.070286410301161,
+"cents": -34.53403745035777,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "p",
+"seed": 1,
+"who": "soft",
+"level_db": -17.098245734350076,
+"cents": -34.248409969365106,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "p",
+"seed": 2,
+"who": "today",
+"level_db": -14.079082956041196,
+"cents": -34.53542427689377,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "p",
+"seed": 2,
+"who": "soft",
+"level_db": -17.05257047582603,
+"cents": -34.21137914584466,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "p",
+"seed": 3,
+"who": "today",
+"level_db": -14.061442361094459,
+"cents": -34.54743159031458,
+"dead": false,
+"flip": false
+},
+{
+"midi": 82,
+"dyn": "p",
+"seed": 3,
+"who": "soft",
+"level_db": -17.042775432135247,
+"cents": -34.19411428935068,
+"dead": false,
+"flip": false
+}
+]
+}

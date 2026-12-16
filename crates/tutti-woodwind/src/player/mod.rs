@@ -111,6 +111,17 @@ pub struct PlayerSizes {
     /// the evening's table (`clarinet_player.evening`)
     #[serde(default)]
     pub evening: Evening,
+    /// the soft end's table (`clarinet_player.settle_table`)
+    #[serde(default)]
+    pub settle: BTreeMap<String, SettleRow>,
+}
+
+/// One note's settles (`clarinet_player.settle_table`): its settled levels (dB re pp,
+/// ascending, from its floor to 0 at pp) and the breath's share of pp's at each.
+#[derive(Deserialize, Clone, Debug, Default)]
+pub struct SettleRow {
+    pub level_db: Vec<f64>,
+    pub share: Vec<f64>,
 }
 
 /// The evening's table: the velocities it was measured at, and per concert MIDI (as text)

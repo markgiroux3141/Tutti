@@ -44,6 +44,15 @@ imported; the instruments are maintained only here. The room engine came over on
   softer in tune (`scripts/woodwind/clarinet_soft_probe.py`). Step 1 start-then-settle (player only),
   step 2 the lip as a live control (engine, Python and Rust; tunes the clarion), the shell reed only
   with the user.
+  **Step 1, the soft end, is the rule since 2026-12-16 (the user: "this sounds good and should be the
+  new pp-ff range"; CLARINET_DEPTH_PLAN.md "The range", reports/woodwind/clarinet/soft_end/):**
+  `Habits.soft_db` 8 in `PLAIN` (0 in `UNEVEN`, `UNPRACTISED`): a note under the law's pp starts at pp's breath and settles to its share
+  (`config/woodwind/clarinet_settle.json` from `clarinet_soft_probe.py sweep` / `settle-table`: each
+  note 3.5-11 dB under pp once started, its floor); a slur across the break rises to pp's breath
+  first; Python and Rust to the bit, the table frozen in `player.json`. pp to ff 14.5 -> 20.6 dB
+  (Weinzierl 33), every slur lands, K. 622's Adagio in the room 2.4 dB softer at p
+  (reports/rooms/k622_adagio/soft/). A velocity under 0 means under pp. Step 2's sources:
+  docs/woodwind/CLARINET_LIP_SOURCES.md.
   **The strings tuned by the bow there (2026-12-16, the user heard them out of tune):** the violin
   never was (bowed open strings 8-12 c flat; `violin.TUNE_BY_BOW`, `config/strings/violin/tuning.json`,
   `scripts/strings/violin_tuning.py`), the bass's E re-tuned; the other instruments' scalings read

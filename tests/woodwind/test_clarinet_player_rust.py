@@ -136,6 +136,38 @@ def test_the_evening_to_the_bit(name):
     )
 
 
+def soft_line() -> list[cp.Note]:
+    """The soft end's cases: long pp notes settled (tongued, after a rest and back to back),
+    a short one kept at the law's pp, a slurred pp line across the break (arrivals at the
+    settled breath), a swell from pp (a shape under 0), a forte-piano falling under pp, a
+    breath start at pp and a taper, a p note (softer, not settled), a note's own depth."""
+    return [
+        cp.Note(w("E3"), 0.10, 0.80, vel=0.0),
+        cp.Note(w("G3"), 0.95, 0.60, vel=0.0),
+        cp.Note(w("C4"), 1.60, 0.20, vel=0.0),
+        cp.Note(w("G4"), 1.85, 0.50, vel=0.0),
+        cp.Note(w("C5"), 2.35, 0.50, slurred=True, vel=0.0),
+        cp.Note(w("E5"), 2.85, 0.40, slurred=True, vel=0.05),
+        cp.Note(w("A4"), 3.25, 0.40, slurred=True, vel=0.0),
+        cp.Note(w("D4"), 3.80, 1.20, vel=0.0, shape=((0, 0.0), (0.5, 0.6), (1, 0.0))),
+        cp.Note(w("F5"), 5.10, 0.80, vel=0.6, art="fp", own=(("fp_piano", 0.02),)),
+        cp.Note(w("C4"), 6.10, 0.90, vel=0.0, art="breath taper"),
+        cp.Note(w("G5"), 7.20, 0.70, vel=0.12),
+        cp.Note(w("E4"), 8.00, 0.80, vel=0.0, own=(("soft_db", 3.0),)),
+    ]
+
+
+@pytest.mark.parametrize("seed", [1, 6])
+def test_the_soft_end_to_the_bit(seed):
+    """``Habits.soft_db`` (the frozen settle table): the soft end stretched, notes under the law's
+    pp started at pp's breath and settled; evened and not."""
+    if not cp.SETTLE.exists():
+        pytest.skip("the soft end is not measured yet")
+    ref = check(soft_line(), replace(cp.PLAIN, soft_db=8.0), seed)
+    assert any(n.vel < 0 for n in ref.line)
+    check(soft_line(), replace(cp.UNEVEN, soft_db=6.0, settle_s=0.3), seed)
+
+
 def test_a_line_with_nothing_to_play_differently():
     """No marks, no crossing: the player is ``clarinet.perform`` (the Python test's case)."""
     line = [cp.Note(w(n), 0.3 + 0.3 * k, 0.3) for k, n in enumerate(["G4", "C5", "E5", "B4"])]
