@@ -164,8 +164,9 @@ class Habits:
     # The differences: ``EVENING``, measured on the clarinet (scripts/woodwind/clarinet_evening.py).
     # ``even_min_s``: a tongued note sounding shorter than this keeps its written velocity (the
     # ear follows a held level, not a short note's; and more breath slows the throat notes'
-    # tongued start, so a short A4 evened up sounded weaker; design, 2026-12-16)
-    even: float = 0.0
+    # tongued start, so a short A4 evened up sounded weaker; design, 2026-12-16). On (1) since
+    # 2026-12-16, the user on reports/woodwind/clarinet/evening/listen/: "B sounds better".
+    even: float = 1.0
     even_min_s: float = 0.3
 
     def of(self, note: Note, name: str) -> float:
@@ -176,8 +177,11 @@ class Habits:
         return getattr(self, name)
 
 
-# The player: the fitted marks and the practised crossing (C-013 to C-018).
+# The player: the fitted marks, the practised crossing (C-013 to C-018) and the evening.
 PLAIN = Habits()
+# The player before the evening (2026-12-16): the studies of the marks and of the crossing play it,
+# so their stored results reproduce.
+UNEVEN = replace(PLAIN, even=0.0)
 # The player without the practised crossing, as the clarinet was played until 2026-12-14. The
 # studies of the crossing compare against it (scripts/woodwind/clarinet_break.py), so their
 # stored results reproduce; performances play ``PLAIN``.
@@ -189,6 +193,7 @@ UNPRACTISED = replace(
     break_push=0.0,
     leap_dab=0.0,
     leap_dab_semitones=0,
+    even=0.0,
 )
 
 
@@ -545,7 +550,8 @@ def breath_lead(midi: int, vel: float, rise_s: float, seeds: tuple[int, ...] = (
                     own=(("breath_lead_s", 0.0), ("length", 1.0)),
                 )
             ]
-            out = cl.simulate(geo, controls(line, replace(PLAIN, breath_rise_s=rise_s), seed).ctl)
+            # the written dynamic's note, not evened (the cached leads were measured so)
+            out = cl.simulate(geo, controls(line, replace(UNEVEN, breath_rise_s=rise_s), seed).ctl)
             x = np.abs(np.asarray(out["radiated"], float))
             w = max(int(round(2 * FS / air.hz(midi))), int(0.002 * FS))
             env = ndimage.uniform_filter1d(ndimage.maximum_filter1d(x, w), w)

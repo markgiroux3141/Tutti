@@ -58,6 +58,7 @@ pub fn played(cx: &Ctx, midi: i64, vel: f64, rise_s: f64) -> Result<f64, String>
     let (a, hold) = (0.2, 1.4);
     let mut h = p.player.plain.clone();
     h.breath_rise_s = rise_s;
+    h.even = 0.0; // the written dynamic's note, not evened (`UNEVEN`)
     let mut got = vec![];
     for seed in SEEDS {
         let mut n = Note::new(midi, a, hold, false, vel);

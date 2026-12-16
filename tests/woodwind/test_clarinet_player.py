@@ -32,12 +32,13 @@ def test_a_plain_line_is_clarinet_perform():
     # the player itself, where no slur goes into another register
     line = _line(["G4", "C5", "E5", "B4", "A5"])
     line[2] = replace(line[2], slurred=True)
-    perf = cp.controls(line, seed=3)
+    perf = cp.controls(line, cp.UNEVEN, seed=3)
     ev = cp.events(list(perf.line), list(perf.keys))
     ref = cl.perform(ev, perf.seconds, seed=3, law="players")
     for name in ("mouth_pa", "tongue", "hole_area_m2"):
         assert np.array_equal(getattr(perf.ctl, name), getattr(ref, name)), name
     assert cp.PLAIN == cp.Habits() and cp.PLAIN.break_rule_s > 0 and cp.PLAIN.leap_dab > 0
+    assert cp.PLAIN.even == 1 and cp.UNEVEN.even == 0 and cp.UNPRACTISED.even == 0
 
 
 def test_lengths_follow_the_marks():

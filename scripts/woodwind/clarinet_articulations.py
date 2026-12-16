@@ -178,7 +178,7 @@ def phrase_line(m: int, mark: str, rate: float, count: int = 8, vel: float = 0.2
 def _fit_job(job: tuple) -> dict:
     mark, note, rate, over, seed = job
     m = _midi(note)
-    h = replace(cp.PLAIN, **over)
+    h = replace(cp.UNEVEN, **over)
     line = phrase_line(m, mark, rate)
     perf = cp.controls(line, h, seed)
     out = cl.simulate(cl.tune(verbose=False), perf.ctl)
@@ -246,7 +246,7 @@ FLZ_DEPTHS = (0.12, 0.17, 0.23, 0.3, 0.4, 0.5)
 def _flz_job(job: tuple) -> dict:
     note, depth, seed = job
     m = _midi(note)
-    h = replace(cp.PLAIN, flz_depth=depth)
+    h = replace(cp.UNEVEN, flz_depth=depth)
     line = [cp.Note(m, 0.3, 1.6, vel=0.25, art="flz", own=(("length", 1.0),))]
     out = cl.simulate(cl.tune(verbose=False), cp.controls(line, h, seed).ctl)
     y = study.to48(out["radiated"])
@@ -370,7 +370,7 @@ def _level(x: np.ndarray) -> np.ndarray:
 
 def _ours_job(job: tuple) -> tuple:
     name, k, line, seed = job
-    perf = cp.controls(line, cp.PLAIN, seed)
+    perf = cp.controls(line, cp.UNEVEN, seed)
     out = cl.simulate(cl.tune(verbose=False), perf.ctl)
     y = study.to48(out["radiated"])
     from tutti.woodwind import audit

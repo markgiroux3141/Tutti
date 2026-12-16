@@ -119,7 +119,7 @@ PLAYER = {
     "crossing+hand30": replace(
         cp.UNPRACTISED, break_tight=True, break_rule_s=0.02, break_push=0.15, vent_hand_s=0.030
     ),
-    "practised": cp.PLAIN,  # the player (crossing+hand15, and the brush at a wide leap down)
+    "practised": cp.UNEVEN,  # the player (crossing+hand15, and the brush at a wide leap down)
 }
 
 
@@ -601,10 +601,10 @@ LEAPS = (("F5", "E4"), ("C5", "E4"), ("F5", "G4"), ("E5", "E4"), ("D5", "E4"), (
          ("C#5", "F4"), ("D5", "F#4"), ("B4", "D#4"), ("B4", "D4"), ("C5", "D#4"), ("C#5", "E4"), ("D5", "F4"),
          ("B4", "C#4"), ("C5", "D4"), ("E5", "F#4"), ("B4", "C4"), ("C5", "C#4"), ("E5", "F4"),
          ("E5", "G4"), ("F5", "G#4"), ("F#5", "G4"), ("F#5", "A4"))  # fmt: skip
-FINGERS = replace(cp.PLAIN, leap_dab=0.0)  # the fingers' order and the push, no brush
+FINGERS = replace(cp.UNEVEN, leap_dab=0.0)  # the fingers' order and the push, no brush
 LEAP_HABITS = {
     "today": cp.UNPRACTISED,
-    "practised": cp.PLAIN,
+    "practised": cp.UNEVEN,
     "fingers": FINGERS,
     "rule30": replace(FINGERS, break_rule_s=0.03),
     "rule45": replace(FINGERS, break_rule_s=0.045),

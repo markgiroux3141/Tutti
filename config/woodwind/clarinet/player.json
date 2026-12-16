@@ -3102,7 +3102,7 @@
    "leap_dab_s": 0.04,
    "leap_dab_after_s": 0.0,
    "leap_dab_semitones": 9,
-   "even": 0.0,
+   "even": 1.0,
    "even_min_s": 0.3
   },
   "unpractised": {

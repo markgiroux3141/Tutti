@@ -206,7 +206,8 @@ def main() -> None:
     if a.step == "measure":
         if player_spec.stale("clarinet"):
             raise SystemExit("player.json is stale: freeze it first")
-        d = {"lower_vent": cl.lower_vent_tag(), "measured_lw_db": measure("measured")}
+        with with_even(0.0):  # as played, before the evening (the player's default since 12-16)
+            d = {"lower_vent": cl.lower_vent_tag(), "measured_lw_db": measure("measured")}
         d["measured_stats"] = stats(ints(d["measured_lw_db"]))
         save(d)
         print(json.dumps(d["measured_stats"], indent=1))

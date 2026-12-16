@@ -60,5 +60,8 @@ played: the top and bottom notes to 27-34 c, the same both ways).
   arpeggio at f.
 - `chromatic_mf_*`, `chromatic_p_*`: every note D3-A#5 held 2 s, a 2 s rest between.
 
-**Awaits the ear.** If adopted, `PLAIN.even` becomes 1 (`UNPRACTISED` keeps 0) and the frozen
-player is re-frozen.
+**Adopted (2026-12-16, the user on these pairs: "B sounds better").** `PLAIN.even` is 1;
+`UNEVEN` (`PLAIN` with `even` 0) is the player before it, which the marks' and the crossing's
+studies play so their stored results reproduce, and `UNPRACTISED` keeps 0. A breath start's lead
+is measured on the written dynamic (`breath_lead` plays `UNEVEN`; the Rust player's
+`lead::played` sets `even` 0), as the cached leads were. The `_A_played` files are kept as heard.

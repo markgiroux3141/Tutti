@@ -30,7 +30,8 @@ imported; the instruments are maintained only here. The room engine came over on
   `config/woodwind/clarinet_evening.json` from `scripts/woodwind/clarinet_evening.py`, frozen in
   `player.json`, Python and Rust to the bit): held notes from p to f within 1 dB of their
   neighbours' line (as played up to 3.8); short tongued notes kept as written (more breath slows
-  A4's start). **Off (`even` 0) until the user's ear on reports/woodwind/clarinet/evening/listen/.**
+  A4's start). **On since 2026-12-16 (the user on reports/woodwind/clarinet/evening/listen/: "B sounds
+  better"); `UNEVEN` is the player before it, which the marks' and the crossing's studies play.**
   **The player: the practised crossing and the fitted marks are the rule since 2026-12-14
   (CLARINET_DEEP_REED_PLAN.md C-013 to C-018; the instrument untouched; the user on the listening sets:
   "the listen files sound good", then on K. 622 with them: "ya, this sounds good, let's make these the

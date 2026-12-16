@@ -359,7 +359,7 @@ chimney 5.0 mm: 0 of 70 late on the grid, B4 3 dB weaker). The E4 squeak is unch
 wise"):** the 6.0 mm vent adopted, then K. 622's Rondo lost its repeated tongued F5 an octave down on both seeds; a
 probe of the chimney put **4.0 mm** between (the Rondo clean, A4 / A#4 4.7 dB under their neighbours against 6.5 at
 2.5 mm and 3.5 at 6.0), and the user chose it with **a player who evens out what is left** (`clarinet_player.evened`,
-`Habits.even`, measured per note and dynamic: reports/woodwind/clarinet/evening/, awaits the ear).
+`Habits.even`, measured per note and dynamic: reports/woodwind/clarinet/evening/; on since 2026-12-16, the user: "B sounds better").
 `DESIGN_VENTS[24]` is b 1.05 x chimney 4.0 mm, its tuning and `clarinet_loudness.json` fitted on it; the
 "redesigned" switch is gone (reports/woodwind/clarinet/vent/README.md "The user's call"). Left: the throat's and
 the clarion's slow tongued start (a staccato A4 / A#4 8-13 dB weak with any vent).
