@@ -32,6 +32,12 @@ imported; the instruments are maintained only here. The room engine came over on
   neighbours' line (as played up to 3.8); short tongued notes kept as written (more breath slows
   A4's start). **On since 2026-12-16 (the user on reports/woodwind/clarinet/evening/listen/: "B sounds
   better"); `UNEVEN` is the player before it, which the marks' and the crossing's studies play.**
+  **K. 622's Adagio, bars 1-24, with the strings in the room** (2026-12-16,
+  reports/rooms/k622_adagio/, awaits the ear; Mutopia's orchestral parts in data/scores/mozart/k622/,
+  `scripts/scores/mozart_k622_adagio.py`, `scripts/rooms/k622_adagio.py`): the clarion at p is out of
+  tune (Bb5 33 c flat; its pitch follows the breath, no player lips it) and the clarinet ~8 dB too
+  loud against the strings (its soft end); a `	empo` on a rest was lost in the session (fixed,
+  `tutti-plan` `nominal_times`).
   **The player: the practised crossing and the fitted marks are the rule since 2026-12-14
   (CLARINET_DEEP_REED_PLAN.md C-013 to C-018; the instrument untouched; the user on the listening sets:
   "the listen files sound good", then on K. 622 with them: "ya, this sounds good, let's make these the

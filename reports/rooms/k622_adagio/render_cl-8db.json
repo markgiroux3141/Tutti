@@ -1,0 +1,101 @@
+{
+  "seats": {
+    "vn1": {
+      "place_m": [
+        8.3898950353863,
+        6.679681813536099,
+        1.1
+      ],
+      "faces_deg": 66.0
+    },
+    "vn2": {
+      "place_m": [
+        7.609224218149819,
+        7.488090109876133,
+        1.1
+      ],
+      "faces_deg": 22.0
+    },
+    "va": {
+      "place_m": [
+        7.609224218149819,
+        8.611909890123869,
+        1.1
+      ],
+      "faces_deg": -22.0
+    },
+    "vc": {
+      "place_m": [
+        8.3898950353863,
+        9.420318186463902,
+        0.6
+      ],
+      "faces_deg": -66.0
+    },
+    "cb": {
+      "place_m": [
+        7.43425987028191,
+        10.371305203154117,
+        0.9
+      ],
+      "faces_deg": -56.0
+    },
+    "cl": {
+      "place_m": [
+        9.6,
+        7.3,
+        1.3
+      ],
+      "faces_deg": 0.0
+    }
+  },
+  "render": {
+    "scene": "k622_adagio",
+    "fs": 48000,
+    "seconds": 91.45,
+    "mixes": {
+      "adagio_mid_detailed_cl-8db": {
+        "mics": [
+          "mid_L",
+          "mid_R"
+        ],
+        "gain": 0.687560640490197,
+        "gain_db": -3.25,
+        "lowered_to_fit": false,
+        "files": [
+          "adagio_mid_detailed_cl-8db.wav"
+        ]
+      }
+    },
+    "mics": {
+      "mid_L": {
+        "pan": -1.0,
+        "pattern": "omni",
+        "level_db_spl": 75.4,
+        "sources_db_spl": {
+          "cl:holes": 66.76,
+          "cl:bell": 54.39,
+          "vn1": 62.96,
+          "vn2": 61.76,
+          "va": 61.98,
+          "vc": 64.16,
+          "cb": 73.42
+        }
+      },
+      "mid_R": {
+        "pan": 1.0,
+        "pattern": "omni",
+        "level_db_spl": 73.68,
+        "sources_db_spl": {
+          "cl:holes": 66.88,
+          "cl:bell": 53.67,
+          "vn1": 63.36,
+          "vn2": 60.91,
+          "va": 61.97,
+          "vc": 63.4,
+          "cb": 70.33
+        }
+      }
+    }
+  }
+}

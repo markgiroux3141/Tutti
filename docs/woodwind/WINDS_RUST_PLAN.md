@@ -238,6 +238,14 @@ One piece a session, in this order; each starts from the handoff prompt its pred
   `even_min_s`; its table `player.json`'s `player.evening`, the Rust player's `line::evened`,
   tests/woodwind/test_clarinet_player_rust.py `test_the_evening_to_the_bit`), on since
   2026-12-16 (the user: "B sounds better"; reports/woodwind/clarinet/evening/).
+- **K. 622's Adagio, bars 1-24, in the room (2026-12-16; reports/rooms/k622_adagio/README.md,
+  awaits the ear):** the clarinet with the strings, one player a part, from Mutopia's orchestral
+  parts (data/scores/mozart/k622/, `scripts/scores/mozart_k622_adagio.py`, the winds of the
+  tutti left out) and `scripts/rooms/k622_adagio.py`. Found and fixed: a `	empo` on a rest was
+  lost in the session's timing (`tutti-plan` `nominal_times`). Found, open: the clarion's pitch at
+  p (Bb5 33 c flat, F5 13 c sharp: no player lips it) and the balance (the clarinet ~8 dB over a
+  player's p against the strings; `_cl-8db` the comparison mix). Both point at the clarinet's
+  embouchure as a live control.
 - Next: WR6 ([WR6_HANDOFF.md](WR6_HANDOFF.md)).
 
 ## What the two have today (the audit, 2026-12-15)

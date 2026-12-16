@@ -75,6 +75,12 @@ pub struct PlannedPart {
 
 /// The notes timed at the printed tempo (each note at the tempo in force at its written
 /// position), from the first onset; an error when the part has no tempo.
+///
+/// The time from one note to the next (and from the start to the first) follows every tempo
+/// mark between them, a mark on a rest included, where the written positions run on as the
+/// played ones do; across a repeat's jump it is the earlier note's tempo, as before 2026-12-16
+/// (when a mark on a rest was lost: K. 622's clarinet, resting through a tutti, came back 1.7 s
+/// late).
 pub fn nominal_times(it: &Interpreted) -> Result<Vec<(f64, f64)>, String> {
     if it.tempo.is_empty() {
         return Err(
@@ -90,19 +96,44 @@ pub fn nominal_times(it: &Interpreted) -> Result<Vec<(f64, f64)>, String> {
             .unwrap_or(&it.tempo[0])
             .value
     };
+    // seconds over the written positions [a, b), each stretch at the tempo in force there
+    let span = |a: f64, b: f64| -> f64 {
+        let mut cuts: Vec<f64> = it
+            .tempo
+            .iter()
+            .map(|p| p.at)
+            .filter(|&x| x > a + 1e-9 && x < b - 1e-9)
+            .collect();
+        cuts.sort_by(f64::total_cmp);
+        let mut s = 0.0;
+        let mut x = a;
+        for c in cuts.into_iter().chain(std::iter::once(b)) {
+            s += (c - x) * 60.0 / bpm(x);
+            x = c;
+        }
+        s
+    };
     let mut out = vec![];
     let mut t = 0.0;
-    let mut last: Option<(f64, f64)> = None; // (onset, its bpm)
+    let mut last: Option<(f64, f64, f64)> = None; // (onset, written position, its bpm)
     for n in &it.notes {
-        let on = n.onset.to_f64();
-        let b = bpm(n.wpos.to_f64());
-        if let Some((o, ob)) = last {
-            t += (on - o) * 60.0 / ob;
+        let (on, w) = (n.onset.to_f64(), n.wpos.to_f64());
+        let b = bpm(w);
+        if let Some((o, ow, ob)) = last {
+            t += if ((on - o) - (w - ow)).abs() < 1e-9 {
+                span(ow, w)
+            } else {
+                (on - o) * 60.0 / ob
+            };
         } else {
-            t = on * 60.0 / b;
+            t = if (on - w).abs() < 1e-9 {
+                span(0.0, w)
+            } else {
+                on * 60.0 / b
+            };
         }
         out.push((t, t + n.beats.to_f64() * 60.0 / b));
-        last = Some((on, b));
+        last = Some((on, w, b));
     }
     Ok(out)
 }

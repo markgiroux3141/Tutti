@@ -796,6 +796,26 @@ mod tests {
     }
 
     #[test]
+    fn a_tempo_mark_on_a_rest_times_the_rest() {
+        // a bar at 60 (4 s), a bar's rest at 120 (2 s): the next note 6 s after the first
+        let text = "\\tutti {\n  format = \"tutti-score 1.0\"\n  part vn violin solo\n}\n\n\
+            vn = {\n  \\time 4/4 \\tempo 4 = 60\n  e'4\\mf r2. |\n  \\tempo 4 = 120 r1 |\n  \
+            g'1 |\n}\n";
+        let low = lowered(text, json!({}));
+        let on = |midi: i64| -> f64 {
+            low.request["events"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|e| e["on"] == json!(true) && e["midi"] == json!(midi))
+                .unwrap()["t_s"]
+                .as_f64()
+                .unwrap()
+        };
+        assert!((on(67) - on(64) - 6.0).abs() < 1e-9, "{}", on(67) - on(64));
+    }
+
+    #[test]
     fn a_note_s_shapes_go_to_the_player_in_the_take_s_seconds() {
         // no shape: nothing beside what the request had
         let low = lowered(PHRASE, json!({}));
