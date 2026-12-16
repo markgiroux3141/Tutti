@@ -36,7 +36,7 @@ OUT = ROOT / "reports" / "brass" / "tuba2" / "t0"
 
 def save(name: str, obj) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(json.dumps(obj, indent=1), encoding="utf-8")
+    (OUT / name).write_text(json.dumps(obj, indent=1), encoding="utf-8", newline="\n")
     print(f"-> {OUT / name}", flush=True)
 
 
