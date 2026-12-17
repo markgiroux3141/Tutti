@@ -1,0 +1,363 @@
+diff --git a/tutti/strings/harp/finger.py b/tutti/strings/harp/finger.py
+index 1713329..477274a 100644
+--- a/tutti/strings/harp/finger.py
++++ b/tutti/strings/harp/finger.py
+@@ -120,6 +120,9 @@ class Pad:
+     curvature; inside 0-6 mm, the round end of the robotic fingertip that reproduced harpists'
+     plucks (Chadefaux et al., IROS 2012, Fig. 3 and Sec. V: "cylindrical with round-fingertip"
+     against flat ends)."""
++    tip_scale: float = 1.0
++    """A factor on the per-string end radius (``tip_radius``, when ``tip_radius_m`` is None): a
++    larger fingertip's loaded edge (the thumb's, ``FINGERS``)."""
+ 
+ 
+ @dataclass(frozen=True)
+@@ -169,6 +172,11 @@ class Gesture:
+     """The placing's loss fades in over this from the placing's start, on into the gesture if it
+     is longer than ``place_s`` (the finger settling into the string; a step in the loss is a force
+     step R v, a click). design: fitted with ``Pad.place_z_frac`` to RWC's damps."""
++    mirror: bool = False
++    """The gesture's mirror image across the strings' plane (the sideways polarization's sign
++    reversed throughout: the pull, the turn, the release): the thumb, which pulls the other way
++    from the fingers (``FINGERS``). The same gesture on the string alone; on the harp the two
++    polarizations reach the body by different paths, so the sound differs."""
+ 
+ 
+ DYNAMICS = {
+@@ -239,6 +247,81 @@ at Chadefaux's position stays inside his measured kinetic share (it needs p <= 1
+ f <= 4.3 mm). The step at 27 / 28 is the plucking position's (players move the hand down)."""
+ 
+ 
++@dataclass(frozen=True)
++class Finger:
++    """One finger's own pluck, as its differences from the pooled finger (``Gesture`` and
++    ``Pad``'s defaults with ``DYNAMICS``: Chadefaux's harpists' fingers pooled). The sources:
++    ``scripts/strings/harp_finger_sources.py`` -> reports/strings/harp/fingers/sources.json."""
++
++    grip: float = 1.0
++    """A factor on the dynamic's grip (the slide moves with it, ``player.SLIDE_PER_N``)."""
++    angle_deg: float = 0.0
++    """Added to the pull's direction from the strings' plane."""
++    angle_sd_deg: float | None = None
++    """The finger's own pluck-to-pluck spread of the pull's direction, in place of the player's
++    pooled ``player.DRIFT['angle_deg']`` (None: the pooled)."""
++    mirror: bool = False
++    """It pulls as the fingers' mirror image (``Gesture.mirror``)."""
++    width: float = 1.0
++    """A factor on the contact's width along the string (``Pad.width_m``)."""
++    tip: float = 1.0
++    """A factor on the end's radius (``Pad.tip_scale``)."""
++
++
++FMAX_RING_OVER_FORE = 1.309
++"""The ring finger's force at the slip over the forefinger's: Chadefaux et al. 2013 Table V, the
++median of 12 pairs (one harpist, one context), 10 higher (sign test p 0.04); "a compensation of
++the weaker control possible with the annular" (sources.json)."""
++ANGLE_RING_MINUS_FORE_DEG = -8.0
++"""The release's polarization, the ring finger's less the forefinger's: Chadefaux et al. 2012
++Table VI, the median of 17 pairs, 14 lower (p 0.013): "slightly higher when the string is released
++by a forefinger than by an annular finger" (sources.json)."""
++FINGERS = {
++    "1": Finger(mirror=True, width=1.2, tip=1.2),
++    "2": Finger(
++        grip=FMAX_RING_OVER_FORE**-0.5,
++        angle_deg=-0.5 * ANGLE_RING_MINUS_FORE_DEG,
++        angle_sd_deg=3.24,
++    ),
++    "3": Finger(),
++    "4": Finger(
++        grip=FMAX_RING_OVER_FORE**0.5, angle_deg=0.5 * ANGLE_RING_MINUS_FORE_DEG, angle_sd_deg=5.41
++    ),
++}
++"""The harp's fingers by the method's numbers (1 the thumb, 2 the forefinger, 3 the middle, 4 the
++ring finger: Rensch 1969, quoted in Chadefaux's thesis Sec. 2.2; the fifth is not used).
++
++- **2 and 4**, measured against each other (Chadefaux 2012 / 2013, ten harpists, string 30, the
++  right hand): the two differences that hold over the harpists, the force at the slip
++  (``FMAX_RING_OVER_FORE``) and the release's direction (``ANGLE_RING_MINUS_FORE_DEG``), each
++  finger half of it from the pooled finger, which stays between them; their own spreads of the
++  direction (Table VI's 95 % CIs, the median per finger: 3.24 / 5.41 deg). The sticking and
++  slipping times, the turn, the pulp's stiffness and damping, the friction and the slide differ
++  between the two by no more than between the harpists (sign tests p 0.3-1): pooled.
++- **3**, not measured: the pooled finger (provisional: it lies between the two measured ones).
++- **1, the thumb**, not measured on the harp (its plucking position is the fingers', within 1 %:
++  2012 Sec. IV.A.4): it pulls the other way from the fingers, their mirror image (the harp
++  method: web: https://www.learningtheharp.com/?p=4246), with the side of a broader pad ("plucked
++  by the sides rather than the centre tips of the thumbs", Rensch 1969): the contact 1.2 x wider
++  and the loaded edge 1.2 x larger (provisional: model knowledge, the thumb's distal breadth
++  ~20-23 mm against the forefinger's ~16-19; Greiner 1991 NATICK/TR-92/011 to source).
++
++The left hand plays from the other side of the strings' plane, so each of its fingers is the
++right hand's mirror (``fingered``): a geometric necessity, provisional in that Chadefaux measured
++the right hand only."""
++
++
++def fingered(g: Gesture, pad: Pad, finger: str, hand: str) -> tuple[Gesture, Pad]:
++    """``g`` and ``pad`` as played by ``finger`` (``FINGERS``' key) of ``hand`` ('left' or
++    'right'): its pad and its mirror. The grip and the direction are the player's (they go
++    through the level and the drift: ``player.plan``)."""
++    f = FINGERS[finger]
++    mirror = f.mirror != (hand == "left")
++    if f.width != 1.0 or f.tip != 1.0:
++        pad = replace(pad, width_m=pad.width_m * f.width, tip_scale=pad.tip_scale * f.tip)
++    return (replace(g, mirror=mirror) if mirror != g.mirror else g), pad
++
++
+ def plucking_position(label: str) -> float:
+     i = -1 if label == "00" else int(label)
+     xs, ys = zip(*POSITION_POINTS, strict=True)
+@@ -294,10 +377,33 @@ def play(
+ ) -> Window:
+     """Simulate the gesture on the string's modes ``m`` (rigid ends), from its state (q0, v0:
+     (2, K), at rest if None) to the release."""
++    if g.mirror:  # the mirror image: the sideways polarization reversed going in and coming out
++        flip = np.array([[1.0], [-1.0]])
++        w = play(
++            m,
++            replace(g, mirror=False),
++            pad,
++            None if q0 is None else np.asarray(q0, float) * flip,
++            None if v0 is None else np.asarray(v0, float) * flip,
++            fs_out,
++            max_s,
++            trace,
++        )
++        w.q, w.v, w.end_force = w.q * flip, w.v * flip, w.end_force * flip
++        w.release = dict(w.release)
++        for k in ("angle_deg", "velocity_angle_deg"):
++            w.release[k] = -w.release[k]
++        if w.trace:
++            w.trace["x_b"] = -w.trace["x_b"]
++        return w
+     s = m.string
+     h = 1.0 / FS_SIM
+     pos = g.position if g.position is not None else plucking_position(s.label)
+-    r_tip = pad.tip_radius_m if pad.tip_radius_m is not None else tip_radius(s.label, g.grip_n)
++    r_tip = (
++        pad.tip_radius_m
++        if pad.tip_radius_m is not None
++        else tip_radius(s.label, g.grip_n) * pad.tip_scale
++    )
+     sw = m.spread_weights(pos * s.length_m, pad.width_m)
+     mass = m.modal_mass_kg
+     lam = -m.sigma + 1j * m.omega_d
+diff --git a/tutti/strings/harp/player.py b/tutti/strings/harp/player.py
+index 604f6fd..ae0970a 100644
+--- a/tutti/strings/harp/player.py
++++ b/tutti/strings/harp/player.py
+@@ -100,6 +100,10 @@ class Habits:
+     level_slow_db: float = 1.35
+     slow_drift_s: float = 4.0
+     """The slow wander's span: about two bars of an Allegro (design)."""
++    fingers: bool = False
++    """Each note played by its own finger (``Note.finger``, ``finger.FINGERS``; '' the pooled
++    finger) and the left hand the right's mirror (``finger.fingered``). Off: one pooled finger for
++    every note, the player before the fingers (docs/strings/HARP_FINGERS_HANDOFF.md F1)."""
+ 
+ 
+ EXACT = Habits(drift=0.0)
+@@ -117,6 +121,9 @@ class Note:
+     dyn: str = "mf"
+     level_db: float = 0.0
+     own: tuple[tuple[str, float], ...] = ()
++    finger: str = ""
++    """The finger that plays it (``finger.FINGERS``' key: 1 the thumb to 4 the ring finger; ''
++    the pooled finger), read when ``Habits.fingers`` is on."""
+ 
+ 
+ @dataclass
+@@ -200,12 +207,15 @@ def shaped(g: hf.Gesture, label: str, level_db: float, factors: dict) -> hf.Gest
+     return out
+ 
+ 
+-def drifted(note: Note, h: Habits, seed: int) -> dict:
++def drifted(note: Note, h: Habits, seed: int, f: hf.Finger | None = None) -> dict:
+     """The note's drawn gestures: name -> (how, the factor or the offset). Its own values are set
+-    after (``_own``)."""
++    after (``_own``). ``f``: the finger, whose own spread of the pull's direction replaces the
++    pooled one."""
+     if not h.drift:
+         return {}
+     sd_of = dict(h.drift_sd)
++    if f is not None and f.angle_sd_deg is not None and "angle_deg" not in sd_of:
++        sd_of["angle_deg"] = f.angle_sd_deg
+     out = {}
+     for name, (how, sd, _, _) in DRIFT.items():
+         a = h.drift * sd_of.get(name, sd) * _draw(seed, name, note)
+@@ -219,11 +229,19 @@ def _own(g: hf.Gesture, note: Note) -> hf.Gesture:
+ 
+ 
+ def plan_repeat(
+-    m, gap_s: float, prev: hf.Window, gestures: list, window, h: Habits, tol_m: float
++    m,
++    gap_s: float,
++    prev: hf.Window,
++    gestures: list,
++    window,
++    h: Habits,
++    tol_m: float,
++    pad: hf.Pad | None = None,
+ ) -> tuple | None:
+     """The placing for a string played again ``gap_s`` after its last release (``prev``: that
+     release, from rest): (the gesture with its placing, the tier), or None. ``gestures``: the full
+-    and the quick pull; ``window``: a gesture's window from rest (s)."""
++    and the quick pull; ``window``: a gesture's window from rest (s); ``pad``: the placing
++    finger's."""
+     lam = -m.sigma + 1j * m.omega_d
+     z0 = prev.q - 1j * (prev.v + m.sigma * prev.q) / m.omega_d
+     firms, f = [], 1.0
+@@ -241,7 +259,7 @@ def plan_repeat(
+                 if avail < h.place_min_s:
+                     continue
+                 gf = dataclasses.replace(gest, place_firm=firm)
+-                t_set = hf.settle_time(m, q, v, gf, max_s=avail, tol_m=tol_m)
++                t_set = hf.settle_time(m, q, v, gf, pad or hf.Pad(), max_s=avail, tol_m=tol_m)
+                 if t_set is not None:
+                     return dataclasses.replace(gf, place_s=max(t_set, h.place_min_s)), tier
+     return None
+@@ -264,25 +282,29 @@ class _Strings:
+         return self.modes[lab]
+ 
+     def pad(self, g: hf.Gesture) -> hf.Pad:
++        """The pooled finger's pad for ``g``: the soft one for a flick, else the pulp."""
+         return self.soft if g.flick else hf.Pad()
+ 
+-    def solo(self, lab: str, g: hf.Gesture) -> hf.Window:
+-        if (lab, g) not in self.windows:
+-            self.windows[lab, g] = hf.play(self.m(lab), g, self.pad(g), fs_out=self.fs)
+-        return self.windows[lab, g]
++    def solo(self, lab: str, g: hf.Gesture, pad: hf.Pad | None = None) -> hf.Window:
++        pad = pad or self.pad(g)
++        if (lab, g, pad) not in self.windows:
++            self.windows[lab, g, pad] = hf.play(self.m(lab), g, pad, fs_out=self.fs)
++        return self.windows[lab, g, pad]
+ 
+-    def window(self, lab: str, g: hf.Gesture) -> float:
+-        return self.solo(lab, g).seconds
++    def window(self, lab: str, g: hf.Gesture, pad: hf.Pad | None = None) -> float:
++        return self.solo(lab, g, pad).seconds
+ 
+-    def quick_of(self, lab: str, g: hf.Gesture) -> hf.Gesture:
+-        if (lab, g) not in self.quick:
+-            self.quick[lab, g] = hf.quick_gesture(self.m(lab), g)
+-        return self.quick[lab, g]
++    def quick_of(self, lab: str, g: hf.Gesture, pad: hf.Pad | None = None) -> hf.Gesture:
++        pad = pad or hf.Pad()
++        if (lab, g, pad) not in self.quick:
++            self.quick[lab, g, pad] = hf.quick_gesture(self.m(lab), g, pad)
++        return self.quick[lab, g, pad]
+ 
+-    def flick_of(self, lab: str, g: hf.Gesture) -> hf.Gesture:
+-        if (lab, g) not in self.flicks:
+-            self.flicks[lab, g] = hf.flick_gesture(self.m(lab), g, self.soft)
+-        return self.flicks[lab, g]
++    def flick_of(self, lab: str, g: hf.Gesture, pad: hf.Pad | None = None) -> hf.Gesture:
++        pad = pad or self.soft
++        if (lab, g, pad) not in self.flicks:
++            self.flicks[lab, g, pad] = hf.flick_gesture(self.m(lab), g, pad)
++        return self.flicks[lab, g, pad]
+ 
+ 
+ def plan(
+@@ -309,30 +331,59 @@ def plan(
+     for n, w in played:
+         lab = by_pitch[n.midi]
+         t = n.t_s
++        # the finger: its grip through the level, its direction and spread through the drift,
++        # its pad, and its mirror (the thumb's, the left hand's)
++        fk = n.finger if h.fingers else ""
++        fin = hf.FINGERS[fk] if fk else hf.Finger()
++        mirror = fin.mirror != (h.fingers and n.hand == "left")
+         base = hf.DYNAMICS[n.dyn]
+-        fac = drifted(w, h, seed)
+-
+-        def made(g: hf.Gesture, lab=lab, w=w, fac=fac) -> hf.Gesture:
+-            return _own(shaped(g, lab, lv[w], fac), w)
++        if fin.angle_deg:
++            base = replace(base, angle_deg=base.angle_deg + fin.angle_deg)
++        f_db = 20.0 * math.log10(fin.grip)
++        fac = drifted(w, h, seed, fin)
++        pads = {
++            False: hf.fingered(base, hf.Pad(), fk, "")[1] if fk else hf.Pad(),
++            True: hf.fingered(base, st.soft, fk, "")[1] if fk else st.soft,
++        }
++
++        def made(g: hf.Gesture, lab=lab, w=w, fac=fac, f_db=f_db, mirror=mirror) -> hf.Gesture:
++            out = _own(shaped(g, lab, lv[w] + f_db, fac), w)
++            return replace(out, mirror=True) if mirror else out
++
++        def pad_of(g: hf.Gesture, pads=pads) -> hf.Pad:
++            return pads[g.flick]
+ 
+         g = made(base)
+         tier, ring = "", None
+         if lab in last and h.repluck == "flick" and int(lab) <= h.flick_lowest:
+-            g, tier = made(st.flick_of(lab, base)), "flick"
+-            ring = t - last[lab][0] - st.window(lab, g)
++            g, tier = made(st.flick_of(lab, base, pads[True])), "flick"
++            ring = t - last[lab][0] - st.window(lab, g, pad_of(g))
+         elif lab in last:
+-            t_prev, g_prev = last[lab]
++            t_prev, g_prev, pad_prev = last[lab]
+             gap = t - t_prev
+-            prev = st.solo(lab, dataclasses.replace(g_prev, place_s=0.0))
++            prev = st.solo(lab, dataclasses.replace(g_prev, place_s=0.0), pad_prev)
+             # a placed finger pulls from the string: its approach was the placing
+-            tol = max(hf.LAND_TOL_M, hf.LAND_TOL_FRAC * st.solo(lab, g).release["displacement_m"])
+-            placed = [dataclasses.replace(x, gap_m=tol) for x in (g, made(st.quick_of(lab, base)))]
++            tol = max(
++                hf.LAND_TOL_M,
++                hf.LAND_TOL_FRAC * st.solo(lab, g, pad_of(g)).release["displacement_m"],
++            )
++            placed = [
++                dataclasses.replace(x, gap_m=tol)
++                for x in (g, made(st.quick_of(lab, base, pads[False])))
++            ]
+             got = plan_repeat(
+-                st.m(lab), gap, prev, placed, lambda x, lab=lab: st.window(lab, x), h, tol
++                st.m(lab),
++                gap,
++                prev,
++                placed,
++                lambda x, lab=lab: st.window(lab, x, pad_of(x)),
++                h,
++                tol,
++                pads[False],
+             )
+             if (got is None or got[1] == "handover") and int(lab) <= h.flick_lowest:
+                 # too quick to damp, high enough to flick: a soft flick through the ringing string
+-                got = (made(st.flick_of(lab, base)), "flick")
++                got = (made(st.flick_of(lab, base, pads[True])), "flick")
+             if got is None:  # no finger could: the ringing string stands for the note
+                 merged.append(
+                     {
+@@ -344,9 +395,9 @@ def plan(
+                 )
+                 continue
+             g, tier = got
+-            ring = gap - st.window(lab, g)
+-        last[lab] = (t, g)
+-        chosen.append((t, lab, g))
++            ring = gap - st.window(lab, g, pad_of(g))
++        last[lab] = (t, g, pad_of(g))
++        chosen.append((t, lab, g, pad_of(g)))
+         records.append(
+             {
+                 "t_s": round(t, 4),
+@@ -367,10 +418,14 @@ def plan(
+                 "flick_m_s": round(g.land_speed_m_s, 3) if g.flick else None,
+             }
+         )
++        if h.fingers:
++            records[-1].update(finger=fk, mirror=g.mirror)
+     if not chosen:
+         return Plan([], [], merged, 0.0, 0.0)
+-    lead = LEAD_S + max(st.window(lab, g) for _, lab, g in chosen)
+-    events = [hc.FingerAt(lead + t - st.window(lab, g), lab, g, st.pad(g)) for t, lab, g in chosen]
++    lead = LEAD_S + max(st.window(lab, g, pad) for _, lab, g, pad in chosen)
++    events = [
++        hc.FingerAt(lead + t - st.window(lab, g, pad), lab, g, pad) for t, lab, g, pad in chosen
++    ]
+     for x in records:
+         x["t_s"] = round(x["t_s"] + lead, 4)
+     seconds = max(x["t_s"] for x in records) + TAIL_S

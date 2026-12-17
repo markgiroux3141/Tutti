@@ -1,0 +1,20 @@
+{
+ "player": "harp",
+ "source": "python -m tutti.strings.harp.spec --player (tutti/strings/harp/player.py Habits, coupled.HARP_TUNING)",
+ "habits": {
+  "ring_min_frac": 0.5,
+  "handover_ring_s": 0.015,
+  "flick_lowest": 14,
+  "place_min_s": 0.02,
+  "repluck": "place",
+  "drift": 1.0,
+  "drift_sd": [],
+  "onset_drift": 0.022,
+  "onset_drift_max_s": 0.03,
+  "level_drift_db": 1.35,
+  "level_slow_db": 1.35,
+  "slow_drift_s": 4.0
+ },
+ "tuning_seed": 0,
+ "tuning_scatter_cents": 3.0
+}

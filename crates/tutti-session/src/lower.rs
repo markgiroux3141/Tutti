@@ -169,6 +169,8 @@ pub struct Opts {
     /// the style's levels, by the dynamic's name (a wind's forte-piano is played from its
     /// forte)
     pub levels: BTreeMap<String, f64>,
+    /// the harpist's drift's degree (None: the frozen player's)
+    pub drift_degree: Option<f64>,
 }
 
 impl Opts {
@@ -184,6 +186,7 @@ impl Opts {
             first_order: false,
             unmarked: style.unmarked.as_ref().map(|u| u.value.clone()),
             levels: style.levels.value.clone(),
+            drift_degree: knobs.drift_degree,
         }
     }
 

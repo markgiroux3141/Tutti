@@ -5,6 +5,7 @@
 *.wav binary
 *.npy binary
 *.npz binary
+*.bin binary
 *.png binary
 *.pdf binary
 *.mxl binary

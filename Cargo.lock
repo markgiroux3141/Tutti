@@ -1506,6 +1506,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "tutti-harp"
+version = "0.1.0"
+dependencies = [
+ "faer",
+ "rustfft",
+ "serde",
+ "serde_json",
+ "tutti-numpy",
+]
+
+[[package]]
 name = "tutti-numpy"
 version = "0.1.0"
 
@@ -1529,6 +1540,7 @@ dependencies = [
  "serde_json",
  "tutti-brass",
  "tutti-deep",
+ "tutti-harp",
  "tutti-numpy",
  "tutti-strings",
  "tutti-woodwind",
@@ -1548,6 +1560,7 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
+ "tutti-harp",
  "tutti-plan",
  "tutti-score",
  "tutti-strings",

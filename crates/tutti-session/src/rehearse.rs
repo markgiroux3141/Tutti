@@ -697,11 +697,11 @@ fn touched(
         .collect())
 }
 
-/// A rehearsal tries bow starts: a wind has none to try.
+/// A rehearsal tries bow starts: a wind and the harp have none to try.
 fn bowed(inst: &Instrument) -> Result<(), String> {
-    if inst.is_wind() {
+    if inst.is_wind() || inst.is_harp() {
         return Err(format!(
-            "the rehearsal tries bow starts: the {} is a wind and has none",
+            "the rehearsal tries bow starts: the {} has none",
             inst.name
         ));
     }

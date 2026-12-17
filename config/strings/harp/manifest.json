@@ -1,0 +1,104 @@
+{
+  "instrument": "harp",
+  "family": "strings",
+  "vocabulary": "tutti-score 1.0",
+  "strings": [],
+  "terms": {
+    "dyn": {
+      "status": "built",
+      "source": "crates/tutti-score fill (the style's reading); sfz, sf, fz, rfz +6 dB, fp and sfp at the forte (crates/tutti-session lower_harp.rs)"
+    },
+    "hairpin": {
+      "status": "partly",
+      "source": "crates/tutti-score fill (the style's reading), read at the onsets: a plucked note has no level inside it (crates/tutti-session lower_harp.rs)"
+    },
+    "level": {
+      "status": "built",
+      "source": "crates/tutti-session lower_harp.rs: dB re mf on the finger's grip (player.Note's dyn and level_db)",
+      "range": [
+        -10.8,
+        10.46
+      ]
+    },
+    "on_s": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one the harp shares)"
+    },
+    "end_s": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one the harp shares)"
+    },
+    "on_ms": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "no per-note onset shift in the lowering (the player's drift moves the onsets)"
+    },
+    "len": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "a harp's note rings until the string is damped: the player damps only to replay a string (player.Habits)"
+    },
+    "phrase": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one the harp shares): the timing rules' arcs"
+    },
+    "section": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one the harp shares)"
+    },
+    "first_bar": {
+      "status": "built",
+      "source": "crates/tutti-score unfold (addresses)"
+    },
+    "tempo": {
+      "status": "built",
+      "source": "crates/tutti-score print"
+    },
+    "tempo_bpm": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one the harp shares)"
+    },
+    "rall": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one the harp shares)"
+    },
+    "tonic": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one the harp shares)"
+    },
+    "rubato": {
+      "status": "built",
+      "source": "crates/tutti-plan service (the timing planner, the only one the harp shares)"
+    },
+    "swell_vel": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "a plucked note has no swell"
+    },
+    "swell_min_s": {
+      "status": "not_built",
+      "fallback": "ignored",
+      "source": "a plucked note has no swell"
+    },
+    "grace_s": {
+      "status": "built",
+      "source": "crates/tutti-session lower_harp.rs: on the beat, the main note after it"
+    },
+    "chord": {
+      "status": "built",
+      "values": [
+        "double_stop",
+        "rolled"
+      ],
+      "source": "crates/tutti-session lower_harp.rs: every note together, or rolled from the lowest up"
+    },
+    "roll_s": {
+      "status": "built",
+      "source": "crates/tutti-session lower_harp.rs: a rolled chord's step from one note to the next up (0.045 s where none is set, provisional)"
+    }
+  },
+  "sources": {
+    "player": "config/strings/harp/player.json (python -m tutti.strings.harp.spec --player)",
+    "instrument": "config/strings/harp/atlantide.json; cache/harp/rust/ (python -m tutti.strings.harp.spec --freeze --directions)"
+  }
+}

@@ -18,6 +18,7 @@ CRATES = REPO / "crates"
 ENGINE_CRATES = (
     "tutti-brass",
     "tutti-deep",
+    "tutti-harp",
     "tutti-numpy",
     "tutti-py",
     "tutti-strings",

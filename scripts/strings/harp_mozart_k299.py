@@ -13,6 +13,9 @@ part). In the ignored ``cache/strings/harp/sources/mozart_k299/`` (fetched with 
   C major). Bar 64 goes on with an F natural and an F sharp in the same bar, a pedal change (HP5,
   not built), so the passage stops on its downbeat.
 
+The player is ``tutti.strings.harp.player`` (its rules, below, and its drift: ``--drift``, 0
+the rules exactly; docs/strings/HARP_RUST_PLAN.md HR1).
+
 What the harp can't do yet, so this player doesn't:
 - the player is mechanical (HP7's rules aren't built): every note at one dynamic (``mf``,
   provisional: the edition prints none at bar 58), on the beat grid, the edition's grace notes
@@ -27,19 +30,19 @@ bounce clicked, reports/strings/harp/damp/README.md). The player places as late 
 allows (the old note rings as long as it can) and only as long as the string needs to settle
 under the finger for a clean landing (``finger.settle_time``), by these rules (provisional: model
 knowledge, harp technique):
-- the old note rings at least ``RING_MIN_FRAC`` of the gap;
+- the old note rings at least ``Habits.ring_min_frac`` of the gap;
 - the gentlest placing that settles the string in time (``Gesture.place_firm`` 1, the fit to
   RWC's damps), with the full pull, else the quick pull (``finger.QUICK``: a ~54 ms contact,
   Chadefaux et al. 2012 Table II's shortest, at the grip that keeps the release energy), else
   firmer (x2 at a time, up to the skin's whole loss);
-- a repeat too fast for that, from string ``FLICK_LOWEST`` up (beat 12's G5 sixteenth, 125 ms;
-  the edition's grace G5, 96 ms; trills), is a soft flick through the ringing string
-  (``finger.flick_gesture``, ``finger.SOFT_PAD``, at the pull's loudness; the user, 2026-12-06:
-  "use it in places where a note would need to be played too quick for damping in the higher
-  register"); below it, a handover: the next finger is placed ``HANDOVER_RING_S`` after the
-  last one lets go (harpists alternate fingers on fast repeated notes), so the old note barely
-  rings;
-- at least ``PLACE_MIN_S`` of placing; the placed finger's pull starts from the string (its
+- a repeat too fast for that, from string ``Habits.flick_lowest`` up (beat 12's G5
+  sixteenth, 125 ms; the edition's grace G5, 96 ms; trills), is a soft flick through the ringing
+  string (``finger.flick_gesture``, ``finger.SOFT_PAD``, at the pull's loudness; the user,
+  2026-12-06: "use it in places where a note would need to be played too quick for damping in the
+  higher register"); below it, a handover: the next finger is placed ``Habits.handover_ring_s``
+  after the last one lets go (harpists alternate fingers on fast repeated notes), so the old note
+  barely rings;
+- at least ``Habits.place_min_s`` of placing; the placed finger's pull starts from the string (its
   ``gap_m`` the landing's tolerance, ``finger.LAND_TOL_M``: the placing was its approach).
 
 The tempo is provisional (``--tempo``, default 120 beats a minute: model knowledge, an Allegro in
@@ -71,23 +74,12 @@ import harp_string_listen as h1  # noqa: E402
 from tutti.core.common import REPO  # noqa: E402
 from tutti.strings.harp import coupled as hc  # noqa: E402
 from tutti.strings.harp import finger as hf  # noqa: E402
+from tutti.strings.harp import player as hp  # noqa: E402
 
 SRC = REPO / "cache" / "strings" / "harp" / "sources" / "mozart_k299" / "Mozart-Concerto-mids"
 OUT = REPO / "reports" / "strings" / "harp" / "pieces"
 CACHE = REPO / "cache" / "harp" / "pieces"
 FS = 48_000.0
-LEAD_S = 0.3  # silence before the first landing
-TAIL_S = 3.0  # after the last note
-RING_MIN_FRAC = 0.5
-HANDOVER_RING_S = 0.015
-FLICK_LOWEST = 14
-"""The lowest string a soft flick replays (too quick to damp, or every replay with ``--repluck
-flick``); below it, placed. design:
-probed (scratch flick_scan.py: strings 00-14 flick within 0.3-2.1 dB and 2.3 ms at every arrival
-phase, 0.25-1 s after a pluck; from string 17 down, once the swing at the finger passes ~0.5 mm,
-9-15 dB and releases 28 ms late; the user, 2026-12-06: "it can only be for higher notes")."""
-PLACE_MIN_S = 0.02
-
 NAT = hc.NATURAL
 PASSAGES = {
     "entry": {
@@ -125,35 +117,6 @@ def notes(spec: dict, bars: tuple[int, int]) -> list[tuple[float, int, str]]:
     return [(t - t0, p, h) for t, p, h in out]
 
 
-def plan_repeat(
-    m, gap_s: float, prev: hf.Window, gestures: list, window, tol_m: float = hf.LAND_TOL_M
-) -> tuple | None:
-    """The placing for a string played again ``gap_s`` after its last release (``prev``: that
-    release, from rest): (the gesture with its placing, the tier), or None. ``gestures``: the full
-    and the quick pull; ``window``: a gesture's window from rest (s)."""
-    lam = -m.sigma + 1j * m.omega_d
-    z0 = prev.q - 1j * (prev.v + m.sigma * prev.q) / m.omega_d
-    firms, f = [], 1.0
-    while True:
-        firms.append(f)
-        if f >= hf.max_firm(m):
-            break
-        f = min(2.0 * f, hf.max_firm(m))
-    for tier, ring_min in (("ring", RING_MIN_FRAC * gap_s), ("handover", HANDOVER_RING_S)):
-        z = z0 * np.exp(lam * ring_min)  # the earliest the placing may start
-        q, v = z.real, (lam * z).real
-        for firm in firms:
-            for gest in gestures:
-                avail = gap_s - ring_min - window(gest)
-                if avail < PLACE_MIN_S:
-                    continue
-                gf = dataclasses.replace(gest, place_firm=firm)
-                t_set = hf.settle_time(m, q, v, gf, max_s=avail, tol_m=tol_m)
-                if t_set is not None:
-                    return dataclasses.replace(gf, place_s=max(t_set, PLACE_MIN_S)), tier
-    return None
-
-
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("passage", choices=sorted(PASSAGES))
@@ -163,14 +126,21 @@ def main() -> None:
         "--bars", type=int, nargs=2, help="bars A to B's downbeat (a sub-range, for timing runs)"
     )
     ap.add_argument("--name")
+    ap.add_argument(
+        "--drift",
+        type=float,
+        default=0.0,
+        help="the player's drift (harp player.Habits.drift; 0 the rules exactly)",
+    )
+    ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--plan", action="store_true", help="print the placing plan, don't render")
     ap.add_argument(
         "--repluck",
         default="place",
         choices=("place", "flick"),
         help="a ringing string played again: placed first (the rules above), or from string"
-        " FLICK_LOWEST up a soft flick through it (finger.flick_gesture with finger.SOFT_PAD, at"
-        " the pull's loudness)",
+        " Habits.flick_lowest up a soft flick through it (finger.flick_gesture with"
+        " finger.SOFT_PAD, at the pull's loudness)",
     )
     a = ap.parse_args()
     spec = PASSAGES[a.passage]
@@ -181,105 +151,33 @@ def main() -> None:
     missing = sorted({p for _, p, _ in ns if p not in by_pitch})
     if missing:
         raise SystemExit(f"no string plays MIDI {missing} in this pedal setting")
-    g = hf.DYNAMICS[a.dyn]
     spb = 60.0 / a.tempo
-    modes = {lab: hc._string_modes(tuning, lab) for lab in {by_pitch[p] for _, p, _ in ns}}
-    windows: dict = {}
-    soft = dataclasses.replace(hf.Pad(), **hf.SOFT_PAD)
-
-    def pad_of(gest: hf.Gesture) -> hf.Pad:
-        return soft if gest.flick else hf.Pad()
-
-    def solo(lab: str, gest: hf.Gesture) -> hf.Window:
-        if (lab, gest) not in windows:
-            windows[lab, gest] = hf.play(modes[lab], gest, pad_of(gest), fs_out=FS)
-        return windows[lab, gest]
-
-    def window(lab: str, gest: hf.Gesture) -> float:
-        return solo(lab, gest).seconds
-
-    quick: dict = {}
-    flicks: dict = {}
-    chosen, plan, merged = [], [], []
-    last: dict = {}  # string -> (its previous note's time, s from the passage's start; gesture)
-    for beat, p, hand in ns:
-        lab = by_pitch[p]
-        t = beat * spb
-        gest, tier, ring = g, "", None
-        if lab in last and a.repluck == "flick" and int(lab) <= FLICK_LOWEST:
-            if lab not in flicks:
-                flicks[lab] = hf.flick_gesture(modes[lab], g, soft)
-            gest, tier = flicks[lab], "flick"
-            ring = t - last[lab][0] - window(lab, gest)
-        elif lab in last:
-            t_prev, g_prev = last[lab]
-            gap = t - t_prev
-            if lab not in quick:
-                quick[lab] = hf.quick_gesture(modes[lab], g)
-            prev = solo(lab, dataclasses.replace(g_prev, place_s=0.0))
-            # a placed finger pulls from the string: its approach was the placing
-            tol = max(hf.LAND_TOL_M, hf.LAND_TOL_FRAC * solo(lab, g).release["displacement_m"])
-            placed = [dataclasses.replace(x, gap_m=tol) for x in (g, quick[lab])]
-            got = plan_repeat(modes[lab], gap, prev, placed, lambda x, lab=lab: window(lab, x), tol)
-            if (got is None or got[1] == "handover") and int(lab) <= FLICK_LOWEST:
-                # too quick to damp, high enough to flick: a soft flick through the ringing string
-                if lab not in flicks:
-                    flicks[lab] = hf.flick_gesture(modes[lab], g, soft)
-                got = (flicks[lab], "flick")
-            if got is None:  # no finger could: the ringing string stands for the note
-                merged.append(
-                    {
-                        "beat": round(beat, 3),
-                        "midi": p,
-                        "string": lab,
-                        "gap_ms": round(gap * 1e3, 1),
-                    }
-                )
-                continue
-            gest, tier = got
-            ring = gap - window(lab, gest)
-        last[lab] = (t, gest)
-        chosen.append((t, lab, gest))
-        plan.append(
-            {
-                "t_s": round(t, 4),
-                "midi": p,
-                "string": lab,
-                "hand": hand,
-                "place_ms": round(gest.place_s * 1e3, 1),
-                "place_firm": round(gest.place_firm, 2),
-                "ring_ms": round(ring * 1e3, 1) if ring is not None else None,
-                "tier": tier,
-                "stick_ms": round(gest.stick_s * 1e3),
-                "grip_n": round(gest.grip_n, 2),
-                "flick_m_s": round(gest.land_speed_m_s, 3) if gest.flick else None,
-            }
-        )
-    lead = LEAD_S + max(window(lab, gest) for _, lab, gest in chosen)
-    events = [
-        hc.FingerAt(lead + t - window(lab, gest), lab, gest, pad_of(gest))
-        for t, lab, gest in chosen
-    ]
-    for x in plan:
-        x["t_s"] = round(x["t_s"] + lead, 4)
+    hab = hp.Habits(repluck=a.repluck, drift=a.drift)
+    pl = hp.plan(
+        [hp.Note(beat * spb, p, hand, a.dyn) for beat, p, hand in ns], tuning, hab, a.seed, FS
+    )
+    plan, events, merged = pl.notes, pl.events, pl.merged
     if merged:
         print(f"merged into the ringing string (too fast to replay): {merged}")
     if a.plan:
         for x in plan:
-            if x["tier"]:
+            if x["tier"] or a.drift:
                 print(
-                    f"  {x['t_s']:7.3f} s string {x['string']:>2s} ring {x['ring_ms']:6.1f} ms"
+                    f"  {x['t_s']:7.3f} s string {x['string']:>2s} {x['level_db']:+5.1f} dB"
+                    f" grip {x['grip_n']:5.2f} N ring {x['ring_ms'] or 0:6.1f} ms"
                     f" place {x['place_ms']:5.1f} ms x{x['place_firm']:<5g} {x['tier']:8s}"
                     f" stick {x['stick_ms']} ms"
                 )
         return
-    seconds = max(x["t_s"] for x in plan) + TAIL_S
+    seconds = pl.seconds
     name = a.name or (
         f"k299_{a.passage}"
         + (f"_bars{bars[0]}-{bars[1]}" if a.bars else "")
         + ("_flick" if a.repluck == "flick" else "")
+        + (f"_drift{a.drift:g}_seed{a.seed}" if a.drift else "")
     )
-    print(f"{name}: {len(plan)} notes on {len(modes)} strings, {seconds:.1f} s, tempo {a.tempo:g}")
+    n_str = len({x["string"] for x in plan})
+    print(f"{name}: {len(plan)} notes on {n_str} strings, {seconds:.1f} s, tempo {a.tempo:g}")
     t0 = time.time()
     perf = hc.perform(events, seconds, fs=FS, tuning=tuning)
     t1 = time.time()
@@ -300,16 +198,13 @@ def main() -> None:
             "pedals": spec["pedals"],
             "lufs": h1.LUFS,
             "render_s": round(t2 - t0, 1),
+            "habits": dataclasses.asdict(hab),
+            "seed": a.seed,
             "rules": {
-                "repluck": a.repluck,
-                "ring_min_frac": RING_MIN_FRAC,
-                "handover_ring_s": HANDOVER_RING_S,
-                "place_min_s": PLACE_MIN_S,
                 "place_z_frac": hf.Pad().place_z_frac,
                 "place_ramp_s": hf.Gesture().place_ramp_s,
                 "land_tol_m": hf.LAND_TOL_M,
                 "land_tol_frac": hf.LAND_TOL_FRAC,
-                "flick_lowest": FLICK_LOWEST,
                 "quick": hf.QUICK,
             },
             "notes": plan,

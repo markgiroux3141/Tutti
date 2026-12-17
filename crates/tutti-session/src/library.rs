@@ -4,9 +4,10 @@
 //! `python -m tutti.strings.player_spec --freeze`; a wind's `python -m tutti.woodwind.spec
 //! --freeze`, `python -m tutti.woodwind.player_spec --freeze`); nothing here calls Python.
 //!
-//! An instrument is a bowed string or a wind ([`Kind`], by its manifest's family: `strings` or
-//! `woodwind`; docs/woodwind/WR4_HANDOFF.md): each has its own player, engine, lowering and
-//! take, and the strings' path is as it was.
+//! An instrument is a bowed string, a wind or the harp ([`Kind`]: by its manifest's family,
+//! `strings` or `woodwind`, docs/woodwind/WR4_HANDOFF.md; the harp is a `strings` instrument whose
+//! `player.json` names its player `harp`, docs/strings/HARP_RUST_PLAN.md HR4): each has its own
+//! player, engine, lowering and take, and the bowed strings' path is as it was.
 
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -20,6 +21,8 @@ use tutti_strings::spec::InstrumentSpec;
 use tutti_woodwind::player::PlayerSpec;
 use tutti_woodwind::spec::WindSpec;
 
+use crate::harp::HarpPlayer;
+
 /// The player and engine an instrument is played by.
 pub enum Kind {
     /// a bowed string: `tutti_strings`' player ([`Instrument::profile`]) and engine
@@ -31,7 +34,23 @@ pub enum Kind {
         player: Arc<PlayerSpec>,
         spec: Mutex<Option<Arc<WindSpec>>>,
     },
+    /// the harp: `tutti_harp`'s player (`player.json`) and engine (`atlantide.json` and the body
+    /// frozen in `config/strings/harp/frozen/`)
+    Harp {
+        player: Arc<HarpPlayer>,
+        engine: Mutex<Option<Arc<tutti_harp::take::Instrument>>>,
+    },
 }
+
+/// The harp's frozen engine files beside its config (`python -m tutti.strings.harp.spec
+/// --freeze --directions`): the body, the listening microphone's transfer (its head and its
+/// numbers), the room's leans.
+pub const HARP_FROZEN: [&str; 4] = [
+    "config/strings/harp/frozen/body.json",
+    "config/strings/harp/frozen/transfer_listening.json",
+    "config/strings/harp/frozen/transfer_listening.bin",
+    "config/strings/harp/frozen/leans.json",
+];
 
 /// A bowed string's frozen player, as the strings' code reads it (`inst.profile.fs`); a wind
 /// has none (reading it is a fault: the session asks [`Instrument::profile`] first).
@@ -86,12 +105,17 @@ impl Instrument {
         matches!(self.kind, Kind::Wind { .. })
     }
 
+    /// The harp (its own player and engine), not a bowed string.
+    pub fn is_harp(&self) -> bool {
+        matches!(self.kind, Kind::Harp { .. })
+    }
+
     /// The bowed string's frozen player.
     pub fn profile(&self) -> Result<&PlayerProfile, String> {
         self.profile
             .0
             .as_ref()
-            .ok_or_else(|| format!("the {} is a wind: no strings player", self.name))
+            .ok_or_else(|| format!("the {} has no bowed strings' player", self.name))
     }
 
     /// The bowed string's frozen engine spec (`instrument.json`), read on first use.
@@ -102,7 +126,9 @@ impl Instrument {
                 s.check()?;
                 Ok(s)
             }),
-            Kind::Wind { .. } => Err(format!("the {} is a wind: no strings engine", self.name)),
+            Kind::Wind { .. } | Kind::Harp { .. } => {
+                Err(format!("the {} has no bowed strings' engine", self.name))
+            }
         }
     }
 
@@ -110,7 +136,7 @@ impl Instrument {
     pub fn wind_player(&self) -> Result<Arc<PlayerSpec>, String> {
         match &self.kind {
             Kind::Wind { player, .. } => Ok(player.clone()),
-            Kind::Strings { .. } => Err(format!("the {} is not a wind", self.name)),
+            _ => Err(format!("the {} is not a wind", self.name)),
         }
     }
 
@@ -120,8 +146,45 @@ impl Instrument {
             Kind::Wind { spec, .. } => {
                 lazy(spec, &self.dir.join("instrument.json"), WindSpec::from_json)
             }
-            Kind::Strings { .. } => Err(format!("the {} is not a wind", self.name)),
+            _ => Err(format!("the {} is not a wind", self.name)),
         }
+    }
+
+    /// The harp's frozen player (`player.json`).
+    pub fn harp_player(&self) -> Result<Arc<HarpPlayer>, String> {
+        match &self.kind {
+            Kind::Harp { player, .. } => Ok(player.clone()),
+            _ => Err(format!("the {} is not the harp", self.name)),
+        }
+    }
+
+    /// The harp's frozen engine, read on first use (the body's transfer is 10 MB).
+    pub fn harp_engine(&self) -> Result<Arc<tutti_harp::take::Instrument>, String> {
+        let Kind::Harp { engine, .. } = &self.kind else {
+            return Err(format!("the {} is not the harp", self.name));
+        };
+        let mut slot = engine.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(e) = slot.as_ref() {
+            return Ok(e.clone());
+        }
+        let root = self.dir.join("..").join("..").join("..");
+        let text = |rel: &str| -> Result<String, String> {
+            read(&root.join(rel)).map_err(|e| {
+                format!("{e} (the harp's frozen engine: python -m tutti.strings.harp.spec --freeze --directions)")
+            })
+        };
+        let raw = std::fs::read(root.join(HARP_FROZEN[2]))
+            .map_err(|e| format!("{}: {e}", HARP_FROZEN[2]))?;
+        let leans = text(HARP_FROZEN[3]).ok();
+        let e = Arc::new(tutti_harp::take::Instrument::from_parts(
+            &read(&self.dir.join("atlantide.json"))?,
+            &text(HARP_FROZEN[0])?,
+            &text(HARP_FROZEN[1])?,
+            &raw,
+            leans.as_deref(),
+        )?);
+        *slot = Some(e.clone());
+        Ok(e)
     }
 }
 
@@ -238,6 +301,50 @@ impl Library {
             }
             Ok(format!("{h:016x}"))
         };
+        let pv: Value =
+            serde_json::from_str(&ptext).map_err(|e| format!("{}: {e}", ppath.display()))?;
+        if pv["player"] == "harp" {
+            let player =
+                HarpPlayer::from_json(&ptext).map_err(|e| format!("{}: {e}", ppath.display()))?;
+            let htext = read(&dir.join("atlantide.json"))?;
+            let harp = tutti_harp::strings::Harp::from_json(&htext)?;
+            let n = harp.strings.len();
+            // the lowest string flat to the highest sharp
+            let range = (
+                (harp.natural_midi(0) - 1) as i32,
+                (harp.natural_midi(n - 1) + 1) as i32,
+            );
+            // the player, the harp and every frozen file of its engine
+            let mut h: u64 = 0xcbf29ce484222325;
+            let root = dir.join("..").join("..").join("..");
+            let mut bytes: Vec<u8> = ptext.bytes().chain(htext.bytes()).collect();
+            for f in HARP_FROZEN {
+                bytes.extend(std::fs::read(root.join(f)).unwrap_or_default());
+            }
+            for b in bytes.into_iter().filter(|b| *b != b'\r') {
+                h ^= b as u64;
+                h = h.wrapping_mul(0x100000001b3);
+            }
+            let inst = Arc::new(Instrument {
+                name: name.to_string(),
+                family,
+                manifest,
+                profile: Profile(None),
+                kind: Kind::Harp {
+                    player: Arc::new(player),
+                    engine: Mutex::new(None),
+                },
+                constants: BTreeMap::new(),
+                range,
+                frozen_hash: format!("{h:016x}"),
+                dir,
+            });
+            self.instruments
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .insert(name.to_string(), inst.clone());
+            return Ok(inst);
+        }
         if manifest.family == "woodwind" {
             let player =
                 PlayerSpec::from_json(&ptext).map_err(|e| format!("{}: {e}", ppath.display()))?;
@@ -268,7 +375,6 @@ impl Library {
         }
         let profile: PlayerProfile =
             serde_json::from_str(&ptext).map_err(|e| format!("{}: {e}", ppath.display()))?;
-        let pv: Value = serde_json::from_str(&ptext).map_err(|e| e.to_string())?;
         let constants: BTreeMap<String, f64> = pv["constants"]
             .as_object()
             .map(|c| {

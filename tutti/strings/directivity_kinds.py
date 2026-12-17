@@ -244,8 +244,36 @@ WIND_KINDS = {
 }
 
 
-def kind(name: str) -> Kind | WindKind:
-    return KINDS[name] if name in KINDS else WIND_KINDS[name]
+@dataclass(frozen=True)
+class HarpKind:
+    """The harp heard from every side (docs/strings/HARP_RUST_PLAN.md HR5): its nine channels
+    are its body's modes leaned by the BEM box (``tutti.strings.harp.spec.leans``), already in
+    the player's frame, x forward (the soundboard toward the audience), y the player's left, z
+    up: the room's frame for a player looking along +x, so the hold is the identity."""
+
+    name: str
+    hold_source: str
+
+    def hold(self) -> np.ndarray:
+        return np.eye(3)
+
+    def room_to_instrument(self, u_room: np.ndarray) -> np.ndarray:
+        return np.asarray(u_room, dtype=float) @ self.hold()
+
+
+OTHER_KINDS = {
+    "harp": HarpKind(
+        "harp",
+        "provisional: model knowledge (the harpist sits behind the box, the board toward the "
+        "audience; tutti.strings.harp.spec.player_to_world)",
+    ),
+}
+
+
+def kind(name: str) -> Kind | WindKind | HarpKind:
+    if name in KINDS:
+        return KINDS[name]
+    return WIND_KINDS[name] if name in WIND_KINDS else OTHER_KINDS[name]
 
 
 def f_t_hz(k: Kind, violin_f_t_hz: float) -> float:

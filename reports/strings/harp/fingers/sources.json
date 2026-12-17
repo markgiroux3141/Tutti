@@ -1,0 +1,125 @@
+{
+ "source": "**Measured, the forefinger (2) against the ring finger (4, \"annular\")**, ten harpists plucking\nstring 30 of a Camac Atlantide in chords and arpeggios, mezzo-forte, the right hand:\n\n- Chadefaux, Le Carrou, Fabre & Daudet, JASA 131(1), 844-855 (2012): Table II the sticking phase\n  (ms), Table III the slipping phase (ms), Table IV the string's largest angular deviation (the\n  finger's turn, deg), Table VI the release's polarization angle from the strings' plane (deg);\n  per harpist and context the mean and a 95 % CI (Tables II, IV and VI as transcribed in\n  ``scripts/strings/harp_drift_sources.py``). The text: the turn \"44 vs 45 on average\" (no\n  difference), the polarization \"slightly higher when the string is released by a forefinger\n  than by an annular finger\"; Fig. 8, the release's displacement and speed: \"the behavior of the\n  string plucked by the annular finger is usually close to the values for the forefinger\".\n- Chadefaux, Le Carrou, Vitrani, Billout & Quartier, JASA 133(4), 2444-2455 (2013), Table V:\n  the plucking model fitted per harpist and context (Arp-Ann, Arp-For, Ch-Ann, Ch-For): the\n  pulp's stiffness k_f^a and damping c_f^a, c_f^b, the force at the slip F_max, the friction mu,\n  the slide delta_s. The text: \"the maximum force applied by the finger to the string appears to\n  be higher while plucking with the annular than the forefinger ... a compensation of the weaker\n  control possible with the annular due to morphological reason\".\n\nEach comparison is paired (one harpist, one context, both fingers); the summary is the median\nover pairs of the ring finger's ratio to the forefinger's (or its difference, for angles), with\nhow many pairs went each way.\n\n**The thumb and the middle finger: no harp measurement of their own.** Chadefaux 2012 Sec.\nIV.A.4 measured the thumb, forefinger and ring finger's plucking positions within 1 % of the\nlength and pooled them; the thesis's protocol (Annexe, 2010) recorded the fingerings 2, 4, 1 on\nisolated notes but reports no per-finger result. The harp method's rules (Rensch 1969, quoted in\nChadefaux's thesis Sec. 2.2): \"Only the thumb, the index finger, the middle finger, and the ring\nfinger of either hand are used\"; \"the harpist's thumb placed in a relatively upright position on\nthe strings; strings are thus plucked by the sides rather than the centre tips of the thumbs\";\nLabarre 1844 (thesis Sec. 2.2): a glissando down by the thumb, up by the forefinger alone or the\nmiddle and ring fingers together. The thumb pulls the other way from the fingers (the fingers\nclose into the palm under it): web: https://www.learningtheharp.com/?p=4246 (a teacher's rules,\n\"the thumb gives leverage, and the other finger plucks in the opposite direction\"). The thumb's\nfingertip is broader than the fingers' (Greiner 1991, NATICK/TR-92/011, and Laing 2022, Oxf. J.\nArchaeol., both walled from here: the size ratio is provisional, model knowledge).",
+ "ring_vs_fore": {
+  "stick_s (2012 Table II)": {
+   "n_pairs": 18,
+   "ring_higher": 9,
+   "ring_lower": 8,
+   "sign_test_p": 1.0,
+   "median_ratio_ring_over_fore": 1.0248064746586465,
+   "q25": 0.9232966722564868,
+   "q75": 1.11084108022378
+  },
+  "slip_s (2012 Table III)": {
+   "n_pairs": 18,
+   "ring_higher": 8,
+   "ring_lower": 8,
+   "sign_test_p": 1.0,
+   "median_ratio_ring_over_fore": 1.0,
+   "q25": 0.9313471921916006,
+   "q75": 1.4031101550940428
+  },
+  "turn_deg (2012 Table IV)": {
+   "n_pairs": 16,
+   "ring_higher": 5,
+   "ring_lower": 10,
+   "sign_test_p": 0.30175781249999994,
+   "median_ratio_ring_over_fore": 0.9001820405104719,
+   "q25": 0.7796583072368155,
+   "q75": 1.0754120018573758
+  },
+  "release_angle_deg (2012 Table VI)": {
+   "n_pairs": 17,
+   "ring_higher": 3,
+   "ring_lower": 14,
+   "sign_test_p": 0.012725830078125,
+   "median_diff_ring_minus_fore": -8,
+   "q25": -13.600000000000001,
+   "q75": -1.0
+  },
+  "kf (2013 Table V)": {
+   "n_pairs": 14,
+   "ring_higher": 9,
+   "ring_lower": 5,
+   "sign_test_p": 0.4239501953125,
+   "median_ratio_ring_over_fore": 1.0779889014054709,
+   "q25": 0.7374213061772743,
+   "q75": 1.6609155577672872
+  },
+  "cfa (2013 Table V)": {
+   "n_pairs": 14,
+   "ring_higher": 6,
+   "ring_lower": 8,
+   "sign_test_p": 0.79052734375,
+   "median_ratio_ring_over_fore": 0.8646931268245369,
+   "q25": 0.7441634662925116,
+   "q75": 1.5858614655179064
+  },
+  "fmax (2013 Table V)": {
+   "n_pairs": 12,
+   "ring_higher": 10,
+   "ring_lower": 2,
+   "sign_test_p": 0.03857421875,
+   "median_ratio_ring_over_fore": 1.3086691218599171,
+   "q25": 1.1294849999488434,
+   "q75": 1.5414766817397767
+  },
+  "mu (2013 Table V)": {
+   "n_pairs": 12,
+   "ring_higher": 6,
+   "ring_lower": 4,
+   "sign_test_p": 0.75390625,
+   "median_ratio_ring_over_fore": 1.0408329997330665,
+   "q25": 0.9125674195909078,
+   "q75": 1.2468255277315996
+  },
+  "ds (2013 Table V)": {
+   "n_pairs": 11,
+   "ring_higher": 7,
+   "ring_lower": 3,
+   "sign_test_p": 0.34375,
+   "median_ratio_ring_over_fore": 1.4,
+   "q25": 0.8181818181818181,
+   "q75": 1.5
+  }
+ },
+ "own_spread": {
+  "stick_s": {
+   "fore": 0.07457582962798093,
+   "ring": 0.06835825564399466,
+   "relative": true
+  },
+  "turn_deg": {
+   "fore": 0.15434549437360134,
+   "ring": 0.15950284489990602,
+   "relative": true
+  },
+  "release_angle_deg": {
+   "fore": 3.2437841720696676,
+   "ring": 5.4063069534494455,
+   "relative": false
+  }
+ },
+ "release_ring_vs_fore (2012 Fig. 8, read by eye)": {
+  "displacement": {
+   "median_ratio_ring_over_fore": 1.2822802197802199,
+   "q25": 1.1064935064935066,
+   "q75": 1.744607420189819,
+   "n_pairs": 16,
+   "ring_higher": 15
+  },
+  "speed": {
+   "median_ratio_ring_over_fore": 1.2747326203208555,
+   "q25": 0.9364468864468865,
+   "q75": 1.7415789473684211,
+   "n_pairs": 16,
+   "ring_higher": 11
+  }
+ },
+ "thumb": {
+  "size_ratio": 1.2,
+  "size_ratio_source": "provisional: model knowledge (adult thumb distal breadth ~20-23 mm against the forefinger's ~16-19 mm; Greiner 1991 NATICK/TR-92/011 Table digit 1 / digit 2, to source when fetched)",
+  "pull_sense": "the other way in the strings' plane (web: https://www.learningtheharp.com/?p=4246)"
+ },
+ "middle": "not measured: between the two measured fingers (provisional: the pooled finger)"
+}

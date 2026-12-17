@@ -1,6 +1,6 @@
 //! Embeds a hash of what makes a take's sound beside its request (the strings' player and
-//! engine, the take's own glue and resampler) as `TUTTI_TAKE_HASH`, and a wind's as
-//! `TUTTI_WIND_HASH`: a cached take is kept only while its family's holds (`render::key`).
+//! engine, the take's own glue and resampler) as `TUTTI_TAKE_HASH`, a wind's as
+//! `TUTTI_WIND_HASH` and the harp's as `TUTTI_HARP_HASH`: a cached take is kept only while its family's holds (`render::key`).
 
 use std::path::{Path, PathBuf};
 
@@ -67,4 +67,19 @@ fn main() {
     let h = hash(&mut paths);
     println!("cargo:rerun-if-changed={}", winds.join("src").display());
     println!("cargo:rustc-env=TUTTI_WIND_HASH={h:016x}");
+
+    // the harp's take (docs/strings/HARP_RUST_PLAN.md HR4): its player and engine, the take's
+    // glue; its own key
+    let mut paths = vec![
+        here.join("src").join("harp.rs"),
+        here.join("src").join("dsp.rs"),
+    ];
+    let harp = here.join("..").join("tutti-harp");
+    paths.push(harp.join("Cargo.toml"));
+    files(&harp.join("src"), &mut paths);
+    paths.push(numpy.join("Cargo.toml"));
+    files(&numpy.join("src"), &mut paths);
+    let h = hash(&mut paths);
+    println!("cargo:rerun-if-changed={}", harp.join("src").display());
+    println!("cargo:rustc-env=TUTTI_HARP_HASH={h:016x}");
 }
