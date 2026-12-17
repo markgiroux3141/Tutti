@@ -102,6 +102,8 @@ Each note gets a finger, and the timings obey the hand.
     stick phase; the window before the release is planned per note). What could vary with the
     player is how long the finger holds the string drawn back before the release (a placed
     note's `place_s` and the stick phase are the levers).
+  - **The user, 2026-12-16: "let's do this additional harp work that would improve the fingers
+    and add a thumb"**: the plan and a paste-ready prompt are `HARP_FINGERS_HANDOFF.md`.
 
 ### P2. Hand damping (HP6)
 
