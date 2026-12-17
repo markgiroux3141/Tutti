@@ -49,6 +49,9 @@ pub struct Knobs {
     pub natural: bool,
     /// the player's vibrato
     pub player_vibrato: bool,
+    /// the harpist's drift's degree (0 the rules alone, 1 the measured amounts; None: the
+    /// frozen player's, `config/strings/harp/player.json`)
+    pub drift_degree: Option<f64>,
 }
 
 impl Default for Knobs {
@@ -70,6 +73,7 @@ impl Default for Knobs {
             landing_degree: 0.0,
             natural: true,
             player_vibrato: true,
+            drift_degree: None,
         }
     }
 }
@@ -518,8 +522,8 @@ impl Session {
                 let opts = self.knobs.options(&planners)?;
                 service::plan_part(&filled, instrument.profile()?, &opts, None)?
             }
-            // a wind's only planner is the timing (the strings' knobs are theirs)
-            lib::Kind::Wind { .. } => {
+            // a wind's and the harp's only planner is the timing (the strings' knobs are theirs)
+            lib::Kind::Wind { .. } | lib::Kind::Harp { .. } => {
                 service::plan_timed(&filled, &self.knobs.wind_options(&planners)?, None)?
             }
         };
@@ -571,8 +575,8 @@ impl Session {
             locked,
             instrument: instrument_info(&p.instrument),
             knobs: self.knobs.clone(),
-            // a wind chooses its timing alone
-            choices: if p.instrument.is_wind() {
+            // a wind and the harp choose their timing alone
+            choices: if p.instrument.is_wind() || p.instrument.is_harp() {
                 Choices {
                     fingering: vec![],
                     vibrato: vec![],
@@ -593,6 +597,8 @@ impl Session {
             dynamics: p.levels,
             lowered_marks: if p.instrument.is_wind() {
                 crate::lower_wind::LOWERED_MARKS
+            } else if p.instrument.is_harp() {
+                crate::lower_harp::LOWERED_MARKS
             } else {
                 lower::LOWERED_MARKS
             }
@@ -755,6 +761,8 @@ fn instrument_info(inst: &Instrument) -> InstrumentInfo {
             fallback: st.fallback.clone(),
             lowered: if inst.is_wind() {
                 crate::lower_wind::LOWERED.contains(&t.key)
+            } else if inst.is_harp() {
+                crate::lower_harp::LOWERED.contains(&t.key)
             } else {
                 lower::LOWERED.contains(&t.key)
             },

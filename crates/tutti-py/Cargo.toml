@@ -18,5 +18,6 @@ numpy = "0.29"
 tutti-woodwind = { path = "../tutti-woodwind" }
 tutti-brass = { path = "../tutti-brass" }
 tutti-deep = { path = "../tutti-deep" }
+tutti-harp = { path = "../tutti-harp" }
 tutti-strings = { path = "../tutti-strings" }
 tutti-numpy = { path = "../tutti-numpy" }

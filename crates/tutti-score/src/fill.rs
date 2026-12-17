@@ -770,9 +770,10 @@ pub fn fill(
             _ => None,
         }
     });
-    // the bow's stroke is the bowed strings' reading of the marks; a wind's lowering reads the
-    // marks themselves (docs/woodwind/WR4_HANDOFF.md)
-    let bowed = style.family == "strings";
+    // the bow's stroke is the bowed strings' reading of the marks (a style that plans the
+    // bowing); a wind's lowering and the harp's read the marks themselves
+    // (docs/woodwind/WR4_HANDOFF.md, docs/strings/HARP_RUST_PLAN.md HR4)
+    let bowed = style.family == "strings" && style.planners.value.get("bowing").is_some();
     if bowed && short_s.is_none() && eff.iter().any(|(m, _)| m.contains("staccato")) {
         warn(
             "info",

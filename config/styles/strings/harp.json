@@ -1,0 +1,69 @@
+{
+  "style": "strings.harp",
+  "family": "strings",
+  "note": "The harp's reading of a score (docs/strings/HARP_RUST_PLAN.md HR4): the levels are dB re mf, the finger's grip (finger.DYNAMICS), the lowering is crates/tutti-session/src/lower_harp.rs. The bowed strings' constants the harp's lowering doesn't read are kept for the format (tenuto_vel, accent_s, short_dots, marcato, dots_under_slur, trill).",
+  "levels": {
+    "value": {"pppp": -10.8, "ppp": -10.8, "pp": -9.5, "p": -3.52, "mp": -1.76, "mf": 0.0, "f": 6.94, "ff": 9.5, "fff": 10.46, "fp": -3.52},
+    "source": "dB re mf on the finger's grip (tutti/strings/harp/finger.py DYNAMICS: p 3.0 N, mf 4.5, f 10.0, so p -3.52 dB and f +6.94); pp -9.5 (1.5 N) and ff +9.5 (13.4 N): design, about p and f again as far; fff +10.46: the player's largest grip (player.GRIP_MAX_N 15 N); ppp and pppp -10.8: its smallest (GRIP_MIN_N 1.3 N); mp: design, midway between p and mf; fp: the piano after a forte-piano (the note itself is played at the forte, lower_harp.rs)"
+  },
+  "first_level": {
+    "value": "mf",
+    "source": "as strings.default: no dynamic yet, mf (provisional)"
+  },
+  "hairpin_step": {
+    "value": 3.5,
+    "source": "design: a hairpin with no dynamic to end it moves about a written dynamic (p to mf is 3.52 dB); read at the onsets (a plucked note has no level inside it)"
+  },
+  "level_clamp": {
+    "value": [-10.8, 10.46],
+    "source": "the player's grips: player.GRIP_MIN_N 1.3 N to GRIP_MAX_N 15 N re mf's 4.5 N"
+  },
+  "grace_s": {
+    "value": 0.07,
+    "source": "as the winds' (woodwind.clarinet): on the beat, the main note after it (design for the harp; a harpist's grace note is often before the beat: open)"
+  },
+  "tenuto_vel": {
+    "value": 0.0,
+    "source": "not read by the harp's lowering (a tenuto is reported as not played)"
+  },
+  "accent_vel": {
+    "value": 3.0,
+    "source": "design: an accent or a marcato is played 3 dB over its note (about half a written dynamic on the grip's scale)"
+  },
+  "accent_s": {
+    "value": 0.0,
+    "source": "not read by the harp's lowering (a pluck's accent is its strength)"
+  },
+  "short_dots": {
+    "value": {"policy": "staccato", "stop_s": "", "share": ""},
+    "source": "not read by the harp's lowering: a dot (the harp's étouffé, a hand damping the string) is reported as not played"
+  },
+  "marcato": {
+    "value": "accent",
+    "source": "design: a marcato is played as an accent (lower_harp.rs)"
+  },
+  "dots_under_slur": {
+    "value": "portato",
+    "source": "not read by the harp's lowering"
+  },
+  "chords": {
+    "value": {"solo": "double_stop", "section": "double_stop", "rolled_from": 99},
+    "source": "every note of a chord is played together (lower_harp.rs); rolled where the score asks (an \\arpeggio, the chord field rolled), from the lowest up"
+  },
+  "trill": {
+    "value": {"from_key": true, "fallback_semitones": 2},
+    "source": "as strings.default (a trill is reported as not played on the harp yet)"
+  },
+  "tempo_words": {
+    "value": {},
+    "source": "none yet: a tempo word without a metronome mark is reported"
+  },
+  "lexicon": {
+    "value": [],
+    "source": "none yet (près de la table, étouffé, bisbigliando, sons harmoniques: not played)"
+  },
+  "planners": {
+    "value": {"timing": "player"},
+    "source": "the harp's only planner is the timing (crates/tutti-plan service::plan_timed), as a wind's"
+  }
+}

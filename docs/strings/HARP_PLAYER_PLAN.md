@@ -90,6 +90,18 @@ Each note gets a finger, and the timings obey the hand.
 - **What the passage asks** (measured): the right hand's broken octaves near 12.2 s span 8
   strings every 125 ms (one hand position: thumb and 3rd or 4th finger); the left hand has up to
   2 notes at once, chords 7 strings wide, notes every 250 ms.
+- **The user's ideas (2026-12-16, on the drift ladder: drift 1 "not bad", but still a "midi"
+  quality, every note plucked by one generic finger):**
+  - each finger and the thumb its own pluck (the thumb's pad wider and softer, plucking from
+    above with another release angle; the 2nd-4th fingers' pads and strengths; Chadefaux 2012
+    measured two fingers, `docs/strings/HARP_RUST_PLAN.md` HR1), so who plays a note changes
+    its sound;
+  - the fingering inferred from the passage, as a harpist would choose it (the search above).
+  - The pull back and the hold before the release is already the model's: the finger grips,
+    sticks, pulls the string with it and lets it go (`finger.Gesture`: the grip, the slide, the
+    stick phase; the window before the release is planned per note). What could vary with the
+    player is how long the finger holds the string drawn back before the release (a placed
+    note's `place_s` and the stick phase are the levers).
 
 ### P2. Hand damping (HP6)
 

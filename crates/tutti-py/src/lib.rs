@@ -30,6 +30,8 @@ macro_rules! controls {
 }
 use tutti_woodwind::{flute, player as winds_player, reeds, shell, spec as winds_spec};
 
+mod harp;
+
 /// The engine crates' source hash (build.rs), checked by `tutti/core/engines.py`.
 const SOURCE_HASH: &str = env!("TUTTI_SOURCE_HASH");
 
@@ -1216,5 +1218,6 @@ fn tutti_engines(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(strings_perform, m)?)?;
     m.add_function(wrap_pyfunction!(shell_reed_run, m)?)?;
     m.add_function(wrap_pyfunction!(bassoon_shell_run, m)?)?;
+    harp::register(m)?;
     Ok(())
 }

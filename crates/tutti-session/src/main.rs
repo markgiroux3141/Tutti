@@ -33,7 +33,9 @@
 //! (WINDS_RUST_PLAN.md WR4): `request` gives its player's line, `--channels` its two sources'
 //! 18 channels (the holes' nine, the bell's nine; second order only), and `play --native`
 //! writes the sound at the engine's rate before the resampler (little-endian f64, Pa: the
-//! checks' bit-for-bit route, scripts/woodwind/clarinet_session_check.py). `--root`: the
+//! checks' bit-for-bit route, scripts/woodwind/clarinet_session_check.py). The harp
+//! (docs/strings/HARP_RUST_PLAN.md HR4): `request` gives the harpist's notes and pedals,
+//! `--channels` its nine (second order only). `--root`: the
 //! repository (default: where this was built, or `$TUTTI_ROOT`). `rehearse` prints what each
 //! start was and became; the score keeps the gestures only with `--write` (its file) or
 //! `--save`; `--before` and `-o` are the whole part before and after, for the ear.
@@ -101,6 +103,24 @@ fn run(args: &[String]) -> Result<String, String> {
         let text = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
         let v: Value = serde_json::from_str(&text).map_err(|e| format!("{file}: {e}"))?;
         let inst = lib.instrument(&name)?;
+        if inst.is_harp() {
+            // the harpist's notes, bare or as `request --take` writes it
+            let req = v.get("request").cloned().unwrap_or(v);
+            let directions = flag(args, "--channels").is_some();
+            if directions && flag(args, "--order").as_deref() == Some("1") {
+                return Err("the harp's channels are second order (9)".into());
+            }
+            let (player, engine) = (inst.harp_player()?, inst.harp_engine()?);
+            let a = tutti_session::harp::render(&engine, &player, &req, !raw, directions, 0.0)?;
+            write_wav(&out, &a)?;
+            if let Some(path) = flag(args, "--channels") {
+                write_channels(&path, &a.channels, a.fs)?;
+            }
+            return Ok(format!(
+                "{out}: {:.2} s",
+                a.samples.len() as f64 / a.fs as f64
+            ));
+        }
         if inst.is_wind() {
             // the line, bare or as `request --take` writes it
             let req = v.get("request").cloned().unwrap_or(v);

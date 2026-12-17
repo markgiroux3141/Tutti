@@ -88,12 +88,14 @@ def takes(
     log=print,
     jobs: int | None = None,
     order: int = 2,
+    knobs: dict | None = None,
 ) -> dict[str, np.ndarray]:
     """Each part's channels (4, n), or (9, n) for a second-order take
     (docs/rooms/SECOND_ORDER_PLAN.md), or (18, n) for a wind's two second-order sources (the
     holes' nine about their centre, then the bell's nine about its mouth: SO2b, ``sources``),
     at 48 kHz in pascals at 1 m, at its place in the score's time (all of one length).
-    `parts`: the score's part -> (the instrument, the take's seed).
+    `parts`: the score's part -> (the instrument, the take's seed). `knobs`: the session's other
+    knobs for every part (`tutti render --knobs`; the harp's `drift_degree`).
     Kept in `folder` (`<part>.wav` the listening take, `<part>_wxyz.wav`, `starts.json`) and
     played again when the score or its edits have changed since, or `fresh`. A part ends
     where its last note has rung down (`tutti render --ring-out`), so the parts' own lengths
@@ -136,7 +138,8 @@ def takes(
             t0 = time.time()
             wav, wxyz = folder / f"{part}.wav", folder / f"{part}_wxyz.wav"
             cmd = [str(TUTTI), "render", str(score), "--part", part, "-o", str(wav)]
-            cmd += ["--channels", str(wxyz), "--knobs", json.dumps({"seed": parts[part][1]})]
+            kn = {**(knobs or {}), "seed": parts[part][1]}
+            cmd += ["--channels", str(wxyz), "--knobs", json.dumps(kn)]
             cmd += ["--order", str(order)]
             # a room answers a ring cut short: each part ends where its last note has died
             cmd += ["--ring-out"]

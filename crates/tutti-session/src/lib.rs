@@ -7,6 +7,8 @@
 //! - [`lower`]: a planned part to the player's `Request` (STRINGS_RUST_PLAN.md SR8);
 //! - [`take`]: a `Request` to sound (the player, the engine, 48 kHz at -20 LUFS);
 //! - [`lower_wind`], [`wind`]: the same for a wind (its player's line; WINDS_RUST_PLAN.md WR4);
+//! - [`lower_harp`], [`harp`]: the same for the harp (the harpist's notes and pedals;
+//!   docs/strings/HARP_RUST_PLAN.md HR4);
 //! - [`dsp`]: the resampler, the loudness meter and the WAV writer the take needs;
 //! - [`rehearse`]: a passage's starts from rest tried a few ways and the best kept as pins
 //!   (docs/strings/BOWING_RANGE_PLAN.md "The rehearsal").
@@ -16,8 +18,10 @@
 
 pub mod dsp;
 pub mod edit;
+pub mod harp;
 pub mod library;
 pub mod lower;
+pub mod lower_harp;
 pub mod lower_wind;
 pub mod rehearse;
 pub mod render;

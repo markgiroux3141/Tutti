@@ -47,6 +47,8 @@ pub const COST_PER_S: f64 = 1.3;
 pub fn key(inst: &Instrument, content: &serde_json::Value) -> String {
     let code = if inst.is_wind() {
         env!("TUTTI_WIND_HASH")
+    } else if inst.is_harp() {
+        env!("TUTTI_HARP_HASH")
     } else {
         env!("TUTTI_TAKE_HASH")
     };
@@ -385,6 +387,9 @@ pub fn lowered(
     if inst.is_wind() {
         let player = inst.wind_player()?;
         crate::lower_wind::lower(p, window, opts, &player)
+    } else if inst.is_harp() {
+        let engine = inst.harp_engine()?;
+        crate::lower_harp::lower(p, window, opts, &engine.harp, tutti_harp::player::TAIL_S)
     } else {
         lower::lower(p, window, opts)
     }
@@ -537,8 +542,22 @@ pub fn render_by(
             Arc<tutti_woodwind::player::PlayerSpec>,
             Arc<tutti_woodwind::spec::WindSpec>,
         ),
+        Harp(
+            Arc<crate::harp::HarpPlayer>,
+            Arc<tutti_harp::take::Instrument>,
+        ),
     }
-    let (engine, toward, rows) = if inst.is_wind() {
+    let (engine, toward, rows) = if inst.is_harp() {
+        if directions && opts.first_order {
+            return Err("the harp's channels are second order (9): no --order 1".into());
+        }
+        let rows = if directions { crate::harp::CHANNELS } else { 0 };
+        (
+            Engine::Harp(inst.harp_player()?, inst.harp_engine()?),
+            directions,
+            rows,
+        )
+    } else if inst.is_wind() {
         if directions && opts.first_order {
             return Err(
                 "a wind's channels are its two sources at second order (18): no --order 1".into(),
@@ -581,6 +600,9 @@ pub fn render_by(
             )?,
             Engine::Wind(player, spec) => {
                 crate::wind::render(player, spec, &low.request, false, toward)?
+            }
+            Engine::Harp(player, engine) => {
+                crate::harp::render(engine, player, &low.request, false, toward, piece.hold_s)?
             }
         };
         let end_s = low.notes.last().map_or(0.0, |n| n.2);
@@ -798,8 +820,9 @@ mod tests {
             let s = Session::open(lib.clone(), &name).unwrap();
             for part in s.parts() {
                 let p = s.plan(&part.id).unwrap();
-                if p.instrument.is_wind() {
-                    // a wind's: every note has a fingering
+                if p.instrument.is_wind() || p.instrument.is_harp() {
+                    // a wind's: every note has a fingering; the harp's: a string, the pedals
+                    // set
                     let low = lowered(&p.planned, &p.instrument, None, &p.opts).unwrap();
                     assert!(low.skipped.is_empty(), "{name} {}", part.id);
                     seen += low.notes.len();

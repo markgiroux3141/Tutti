@@ -414,6 +414,21 @@ imported; the instruments are maintained only here. The room engine came over on
   (`scripts/strings/harp_mozart_k299.py`). The player is parked by the user:
   docs/strings/HARP_PLAYER_PLAN.md (next: fingers and hands, hand damping, pedal changes);
   the tone's open calls in docs/strings/HARP_PLAN.md.
+  **The player's drift, the harp in Rust, in the session and the room (2026-12-16, branch
+  `harp`; docs/strings/HARP_RUST_PLAN.md "Status"):** the player is `tutti/strings/harp/player.py`
+  (`Habits.drift`: onsets, levels, the gestures, sized from Chadefaux's harpists; the drift
+  ladder at 0 / 0.5 / 1 in reports/strings/harp/pieces/; **degree 1 is the player's** by the
+  user's ear on the room takes, 2026-12-16: "drift 1 sounds better"); the engine and the player in Rust (`crates/tutti-harp`, the bindings
+  `tutti_engines.harp_*`, tests/strings/test_harp_rust.py: pieces to round-off, whole takes
+  statistically); the frozen data in config/strings/harp/frozen/ (11 MB, kept in git) and
+  config/strings/harp/player.json (`python -m tutti.strings.harp.spec --freeze --directions
+  --player`). In the session as a `strings` instrument whose player is `harp`
+  (`lower_harp.rs`, `harp.rs`, `TUTTI_HARP_HASH`, the style `strings.harp`: levels in dB re mf,
+  one pedal setting a part, chords together or rolled; the knob `drift_degree`); nine channels
+  from the BEM box (`spec.leans`); its level on Weinzierl's loudest ff note
+  (`scripts/rooms/harp_levels.py`); K. 299's entry in the room (`scripts/rooms/k299_entry.py`,
+  reports/rooms/k299_entry/, heard). Open: our pp 15-22 dB under a harpist's softest, C1 24 dB
+  under G1 at ff (the box at 32.7 Hz).
 - **Cello** (`tutti/strings/violin/cello.py`, `config/strings/cello/`; merged
   2026-12-09, the `cello` worktree removed): the violin's engine and player through `cello.playing()` (no
   refactor); Mansour's strings, a body from the sources' peaks (the wolf at 175.1 Hz, F3), tuned

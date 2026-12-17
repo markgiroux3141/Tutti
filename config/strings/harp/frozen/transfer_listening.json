@@ -1,0 +1,14 @@
+{
+ "name": "listening",
+ "kind": "box",
+ "mic_world_m": [
+  1.715954480425051,
+  1.4,
+  0.0
+ ],
+ "df_hz": 10.0,
+ "n_grid": 2401,
+ "n_modes": 272,
+ "r_ref_m": 2.215163591320962,
+ "sha256": "29c8d148203c2f528500a4af76398bc2af8be9540775c3f8416ecf8d50bd5e6a"
+}
