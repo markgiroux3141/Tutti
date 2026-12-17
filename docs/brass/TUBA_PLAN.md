@@ -727,3 +727,30 @@ Fable's mass floor (3 kg/m^2, T5) widens the hold by about 1.5 x. A question abo
 model, not about the player's values: written up for a stronger model in
 docs/fable/HANDOFF_TUBA_SLURS.md. Nothing of the player is adopted past the screen; the
 listening set (`tuba_phrases.py listen`) is not rendered.
+
+## The answer to stop point 2 (2026-12-17)
+
+[docs/fable/TUBA_SLURS_FABLE.md](../fable/TUBA_SLURS_FABLE.md), by Claude Fable 5.2. Nothing of
+it is adopted: the candidate is a wrapper (`scripts/brass/fable_tuba_release.py`), and its
+listening set (`reports/brass/tuba2/fable_slurs/listen/`, `_today` against `_release`) awaits
+the ear.
+
+- **The lip is not the fault.** It has the two broad resonances measured on players and feeds
+  every partial between them about evenly; a sounding partial holds until its own loop gain is
+  under 1 (D3: the lips +550 c). The open tube's 5th resonance rings 106 ms, and at F3's own
+  tension the lips feed the 5th partial as strongly as the 6th, so what still rings wins.
+- **The player was missing a release.** Horn players' upward slurs are a collapse of the lips'
+  opening and a restart with a dip, 80-100 ms between the steady notes (Logie et al. 2009,
+  2010). The candidate: on a slur up the lips go 1100 c over the old note for 35-50 ms, then
+  relax to the new note's own tension, a push of the breath when soft; on slurs by the valves
+  too, and behind the tongue on tongued notes up inside a line to mf. Every size is design:
+  optimized.
+- **The screen above, steepened bore: 145 / 142 / 141 -> 156 of 156, 150 of 150, 149 of 150.**
+  The seven lip slurs up between open partials at pp, p, mf, f: 18 -> 28 of 28, a median
+  0.16 s. Slurs down are unchanged. The cost: the sound dips a median 14.5 dB (10-35) in the
+  slur.
+- A correction to "The screen" above: its tongued lines are tongued with the tongue stopping
+  the air (`tongue_depth` 1, `legato_ease` None: `glides` gives no glide), not a soft tongue.
+  They failed for the same reason: the tube still rings on the old note when the tongue opens.
+- If the ear takes it: the write-up's section 9 (the release into `tuba_player.controls` as
+  habits, seeds and `Habits()`, a recorded tubist's slur for the sizes, short notes).

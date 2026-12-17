@@ -282,6 +282,14 @@ imported; the instruments are maintained only here. The room engine came over on
   D3-F3 and B flat 3-C4 cannot be lip-slurred at p / mf; no player lever (arrival, ease, slur
   length, opening, breath) gets past it. Handoff with a paste-ready prompt:
   docs/fable/HANDOFF_TUBA_SLURS.md (the user's call). No listening set of the player yet.
+  **Answered (docs/fable/TUBA_SLURS_FABLE.md, 2026-12-17; nothing adopted):** the lip is not
+  the fault (two broad resonances as on players; the tube's 5th resonance rings 106 ms and the
+  lips feed whatever still rings); the player lacked a release. The candidate, a wrapper
+  (`scripts/brass/fable_tuba_release.py`): on a slur up the lips go 1100 c over the old note
+  for 35-50 ms, then relax to the new note's own tension (Logie's horn players: a collapse of
+  the opening and a restart; sizes design: optimized). The screen 145 / 142 / 141 -> 156 of
+  156, 150 of 150, 149 of 150, at the cost of a dip of 10-35 dB.
+  `reports/brass/tuba2/fable_slurs/listen/` (`_today` / `_release`) **awaits the ear**.
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
   (docs/strings/VIOLIN_HANDOFF.md). Session 25 (2026-12-09) carried over the cello's articulations
   and refitted each to the Philharmonia violinist: col legno battuto (the real bow, the body's
