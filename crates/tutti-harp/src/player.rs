@@ -12,7 +12,7 @@ use tutti_numpy::random::player_rng;
 use crate::finger::{
     self, Gesture, LAND_TOL_FRAC, LAND_TOL_M, Levels, Pad, Window, max_firm, settle_time,
 };
-use crate::perform::FingerAt;
+use crate::perform::{FingerAt, PedalAt};
 use crate::strings::{F_MAX_HZ, Harp, Modes, Tuning};
 
 pub const GRIP_MIN_N: f64 = 1.3;
@@ -21,6 +21,8 @@ pub const SLIDE_PER_N: f64 = 0.133e-3;
 pub const DRIFT_CUT_SD: f64 = 2.0;
 pub const LEAD_S: f64 = 0.3;
 pub const TAIL_S: f64 = 3.0;
+/// `player.PEDAL_CLEAR_S`: a pedal change's distance from a finger on its letter (s).
+pub const PEDAL_CLEAR_S: f64 = 0.02;
 
 /// How a gesture's draw acts: a factor (the sd of its log) or added.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -139,7 +141,17 @@ pub struct Merged {
     pub gap_ms: f64,
 }
 
-/// What the player does (`player.Plan`).
+/// A pedal change as played (`player.Plan.pedals`' records).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PedalRecord {
+    pub t_s: f64,
+    pub written_s: f64,
+    pub letter: String,
+    pub notch: i8,
+}
+
+/// What the player does (`player.Plan`): the fingers' events and the pedals' (the reference's
+/// one list of events, split).
 #[derive(Clone, Debug, Serialize)]
 pub struct Plan {
     pub events: Vec<FingerAt>,
@@ -147,6 +159,8 @@ pub struct Plan {
     pub merged: Vec<Merged>,
     pub seconds: f64,
     pub lead_s: f64,
+    pub pedals: Vec<PedalRecord>,
+    pub pedal_events: Vec<PedalAt>,
 }
 
 /// Python's `round(x, nd)` (correctly rounded, ties to even on the exact value).
@@ -382,7 +396,7 @@ fn key(lab: usize, g: &Gesture) -> String {
 /// The strings' modes and the gestures' windows from rest, built once (`player._Strings`).
 struct Strings<'a> {
     harp: &'a Harp,
-    tuning: &'a Tuning,
+    tuning: Tuning,
     fs: f64,
     modes: HashMap<usize, Modes>,
     windows: HashMap<String, Window>,
@@ -393,7 +407,7 @@ struct Strings<'a> {
 
 impl Strings<'_> {
     fn m(&mut self, s: usize) -> &Modes {
-        let (harp, tuning) = (self.harp, self.tuning);
+        let (harp, tuning) = (self.harp, &self.tuning);
         self.modes
             .entry(s)
             .or_insert_with(|| tuning.string(harp, s).modes(&harp.air, F_MAX_HZ))
@@ -492,7 +506,8 @@ fn label_number(harp: &Harp, s: usize) -> i64 {
     harp.strings[s].label.parse().expect("a numeric label")
 }
 
-/// The player's gestures for `notes` on the harp tuned `tuning` (`player.plan`).
+/// The player's gestures for `notes` on the harp tuned `tuning` (its pedals set at the start),
+/// with the pedal changes `pedals` at the notes' written times (`player.plan`).
 pub fn plan(
     harp: &Harp,
     notes: &[Note],
@@ -500,21 +515,38 @@ pub fn plan(
     h: &Habits,
     seed: u64,
     fs: f64,
+    pedals: &[PedalAt],
 ) -> Result<Plan, String> {
-    let mut by_pitch: HashMap<i64, usize> = HashMap::new();
-    for s in 0..harp.strings.len() {
-        by_pitch.insert(tuning.midi(harp, s), s);
+    let mut changes = pedals.to_vec();
+    changes.sort_by(|a, b| a.t_s.partial_cmp(&b.t_s).expect("finite"));
+    // the tuning after the first k changes, and its strings by pitch
+    let mut tunings = vec![tuning.clone()];
+    for x in &changes {
+        let t = tunings
+            .last()
+            .expect("a tuning")
+            .with_pedal(harp, &x.letter, x.notch)?;
+        tunings.push(t);
     }
+    let at = |t_s: f64| changes.iter().filter(|x| x.t_s <= t_s).count();
+    let by_pitch: Vec<HashMap<i64, usize>> = tunings
+        .iter()
+        .map(|tu| {
+            (0..harp.strings.len())
+                .map(|s| (tu.midi(harp, s), s))
+                .collect()
+        })
+        .collect();
     let mut missing: Vec<i64> = notes
         .iter()
+        .filter(|n| !by_pitch[at(n.t_s)].contains_key(&n.midi))
         .map(|n| n.midi)
-        .filter(|m| !by_pitch.contains_key(m))
         .collect();
     missing.sort_unstable();
     missing.dedup();
     if !missing.is_empty() {
         return Err(format!(
-            "no string plays MIDI {missing:?} in this pedal setting"
+            "no string plays MIDI {missing:?} in the pedal setting of its time"
         ));
     }
     let mut written = notes.to_vec();
@@ -535,23 +567,29 @@ pub fn plan(
             .expect("finite")
             .then(tm[a].midi.cmp(&tm[b].midi))
     });
-    let mut st = Strings {
-        harp,
-        tuning,
-        fs,
-        modes: HashMap::new(),
-        windows: HashMap::new(),
-        quick: HashMap::new(),
-        flicks: HashMap::new(),
-        levels: Levels::default(),
-    };
-    let mut chosen: Vec<(f64, usize, Gesture)> = Vec::new();
+    let mut sts: Vec<Strings> = tunings
+        .iter()
+        .map(|tu| Strings {
+            harp,
+            tuning: tu.clone(),
+            fs,
+            modes: HashMap::new(),
+            windows: HashMap::new(),
+            quick: HashMap::new(),
+            flicks: HashMap::new(),
+            levels: Levels::default(),
+        })
+        .collect();
+    // (the played time, the string, the gesture, its tuning's index, the written time)
+    let mut chosen: Vec<(f64, usize, Gesture, usize, f64)> = Vec::new();
     let mut records: Vec<Record> = Vec::new();
     let mut merged = Vec::new();
     let mut last: HashMap<usize, (f64, Gesture)> = HashMap::new();
     for &i in &played {
         let (n, w) = (&tm[i], &written[i]);
-        let s = by_pitch[&n.midi];
+        let k = at(w.t_s);
+        let st = &mut sts[k];
+        let s = by_pitch[k][&n.midi];
         let lab = harp.strings[s].label.clone();
         let t = n.t_s;
         let base = finger::dynamic(&n.dyn_)?;
@@ -607,7 +645,7 @@ pub fn plan(
             ring = Some(gap - st.window(s, &g)?);
         }
         last.insert(s, (t, g.clone()));
-        chosen.push((t, s, g.clone()));
+        chosen.push((t, s, g.clone(), k, w.t_s));
         records.push(Record {
             t_s: round_to(t, 4),
             written_s: round_to(w.t_s, 4),
@@ -634,20 +672,62 @@ pub fn plan(
             merged,
             seconds: 0.0,
             lead_s: 0.0,
+            pedals: Vec::new(),
+            pedal_events: Vec::new(),
         });
     }
     let mut widest = f64::NEG_INFINITY;
-    for (_, s, g) in &chosen {
-        widest = widest.max(st.window(*s, g)?);
+    for (_, s, g, k, _) in &chosen {
+        widest = widest.max(sts[*k].window(*s, g)?);
     }
     let lead = LEAD_S + widest;
     let mut events = Vec::with_capacity(chosen.len());
-    for (t, s, g) in &chosen {
+    for (t, s, g, k, _) in &chosen {
         events.push(FingerAt {
-            t_s: lead + t - st.window(*s, g)?,
+            t_s: lead + t - sts[*k].window(*s, g)?,
             string: *s,
             gesture: g.clone(),
             pad: Strings::pad(g),
+        });
+    }
+    // each change at its written time, kept clear of the fingers on its letter
+    let mut pedal_events = Vec::with_capacity(changes.len());
+    let mut pedal_records = Vec::with_capacity(changes.len());
+    for x in &changes {
+        let mut lo = f64::NEG_INFINITY;
+        let mut hi = f64::INFINITY;
+        for (t, s, g, k, wt) in &chosen {
+            if Tuning::letter_name(harp, *s) != x.letter {
+                continue;
+            }
+            if *wt < x.t_s {
+                lo = lo.max(*t);
+            } else {
+                hi = hi.min(t - sts[*k].window(*s, g)?);
+            }
+        }
+        let (lo, hi) = (lo + PEDAL_CLEAR_S, hi - PEDAL_CLEAR_S);
+        if lo > hi {
+            return Err(format!(
+                "pedal {} to {} at {} s: its letter's fingers leave it no time ({:.3} s to {:.3} s)",
+                x.letter,
+                x.notch,
+                x.t_s,
+                lo - PEDAL_CLEAR_S,
+                hi + PEDAL_CLEAR_S
+            ));
+        }
+        let t_p = x.t_s.max(lo).min(hi).max(-lead);
+        pedal_events.push(PedalAt {
+            t_s: lead + t_p,
+            letter: x.letter.clone(),
+            notch: x.notch,
+        });
+        pedal_records.push(PedalRecord {
+            t_s: round_to(lead + t_p, 4),
+            written_s: round_to(x.t_s, 4),
+            letter: x.letter.clone(),
+            notch: x.notch,
         });
     }
     for x in &mut records {
@@ -664,5 +744,7 @@ pub fn plan(
         merged,
         seconds,
         lead_s: lead,
+        pedals: pedal_records,
+        pedal_events,
     })
 }

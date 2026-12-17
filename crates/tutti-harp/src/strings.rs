@@ -323,6 +323,32 @@ impl Tuning {
         })
     }
 
+    /// This tuning with one pedal moved (`Tuning.with_pedal`): every string of `letter` gets
+    /// `notch` + 1 discs (-1 flat, 0 natural, 1 sharp), the other strings' discs as they were.
+    pub fn with_pedal(&self, harp: &Harp, letter: &str, notch: i8) -> Result<Tuning, String> {
+        if !PEDAL_LETTERS.contains(&letter) {
+            return Err(format!("no pedal for {letter:?}"));
+        }
+        if !(-1..=1).contains(&notch) {
+            return Err(format!("a pedal has no notch {notch}"));
+        }
+        let mut discs = self.discs.clone();
+        for (i, d) in discs.iter_mut().enumerate() {
+            if NOTE_NAMES[harp.letter(i)] == letter {
+                *d = (notch + 1) as u8;
+            }
+        }
+        Ok(Tuning {
+            cents: self.cents.clone(),
+            discs,
+        })
+    }
+
+    /// The letter's name of string `i` (`coupled.letter`).
+    pub fn letter_name(harp: &Harp, i: usize) -> &'static str {
+        NOTE_NAMES[harp.letter(i)]
+    }
+
     /// The string under this tuning (`Tuning.string`).
     pub fn string(&self, harp: &Harp, i: usize) -> HarpString {
         let mut s = harp.strings[i].clone();

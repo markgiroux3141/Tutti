@@ -8,7 +8,7 @@ use pyo3::prelude::*;
 use pyo3::types::PyDict;
 use tutti_harp::coupled::{Body, Coupled};
 use tutti_harp::finger::{self, Gesture, Levels, Pad};
-use tutti_harp::perform::Request;
+use tutti_harp::perform::{PedalAt, Request};
 use tutti_harp::player::{self, Habits, Note};
 use tutti_harp::sound::{self, Transfer};
 use tutti_harp::strings::{F_MAX_HZ, Harp, Tuning};
@@ -196,9 +196,10 @@ fn harp_sound<'py>(
 }
 
 /// The harpist's plan for a line of notes (`player.plan`): `notes_json` a list of
-/// `tutti_harp::player::Note`, `habits_json` a `Habits`; the plan as JSON.
+/// `tutti_harp::player::Note`, `habits_json` a `Habits`, `pedals_json` a list of
+/// `tutti_harp::perform::PedalAt` (the changes, at the notes' written times); the plan as JSON.
 #[pyfunction]
-#[pyo3(signature = (harp_json, notes_json, cents, discs, habits_json, seed=1, fs=48_000.0))]
+#[pyo3(signature = (harp_json, notes_json, cents, discs, habits_json, seed=1, fs=48_000.0, pedals_json="[]"))]
 #[allow(clippy::too_many_arguments)]
 fn harp_plan(
     py: Python<'_>,
@@ -209,13 +210,15 @@ fn harp_plan(
     habits_json: &str,
     seed: u64,
     fs: f64,
+    pedals_json: &str,
 ) -> PyResult<String> {
     let harp = Harp::from_json(harp_json).map_err(invalid)?;
     let notes: Vec<Note> = serde_json::from_str(notes_json).map_err(invalid)?;
     let h: Habits = serde_json::from_str(habits_json).map_err(invalid)?;
+    let pedals: Vec<PedalAt> = serde_json::from_str(pedals_json).map_err(invalid)?;
     let t = Tuning { cents, discs };
     let p = py
-        .detach(|| player::plan(&harp, &notes, &t, &h, seed, fs))
+        .detach(|| player::plan(&harp, &notes, &t, &h, seed, fs, &pedals))
         .map_err(invalid)?;
     serde_json::to_string(&p).map_err(invalid)
 }

@@ -131,6 +131,18 @@ class Tuning:
         )
         return replace(self, discs=discs)
 
+    def with_pedal(self, letter_name: str, notch: int) -> Tuning:
+        """This tuning with one pedal moved: every string of ``letter_name`` gets ``notch`` + 1
+        discs (``FLAT`` / ``NATURAL`` / ``SHARP``), the other strings' discs as they were."""
+        if letter_name not in PEDAL_LETTERS:
+            raise ValueError(f"no pedal for {letter_name}")
+        if notch not in (FLAT, NATURAL, SHARP):
+            raise ValueError(f"a pedal has no notch {notch}")
+        d = {lab: n for lab, n in self.discs if letter(lab) != letter_name}
+        if notch != FLAT:
+            d.update({lab: notch + 1 for lab in labels() if letter(lab) == letter_name})
+        return replace(self, discs=tuple((lab, d[lab]) for lab in labels() if lab in d))
+
     def midi(self, label: str) -> int:
         """The string's sounding pitch (MIDI note) under the discs, the cents scatter aside."""
         return natural_midi(label) - 1 + dict(self.discs).get(label, 0)
@@ -478,6 +490,53 @@ class DampAt:
     labels: frozenset
 
 
+@dataclass(frozen=True)
+class PedalAt:
+    """From ``t_s`` on, pedal ``letter`` is at ``notch`` (``FLAT`` / ``NATURAL`` / ``SHARP``):
+    every string of that letter has that many discs engaged (``Tuning.with_pedal``). A string of
+    the letter that is ringing goes on from the disc's grip (``disc_map``); one a finger holds at
+    that moment is an error (the player times a change between the letter's notes), and a loud
+    window ends before the change, as before a string's next gesture."""
+
+    t_s: float
+    letter: str
+    notch: int
+
+
+def disc_map(old: hs.Modes, new: hs.Modes) -> np.ndarray:
+    """(K_new, K_old): a string's modal displacements (or velocities) after its speaking length
+    changes from ``old``'s to ``new``'s at the neck end (x from the board, the shapes sin(n pi x /
+    L)), the tension as the discs leave it (``Tuning``).
+
+    Shortened (a disc engages): the disc's pins take the string at its point L_new and hold it on
+    the line; the string stays whole, so the part below is the old shape less the straight line
+    from the board's end to the displacement the pins took away (a point held on a string bends it
+    straight to its ends, the static shape: a kink at the disc, not a step), projected on the new
+    modes; the bit above the disc is out of the speaking length, as the static discs leave it.
+    Lengthened (a disc lets go): the string was held at 0 at the old end, so the old shape
+    continues at rest out to the new end (0 there, moving 0), projected.
+
+    The grip as instant and rigid: design (the disc's rotation and its pins' stiffness aren't
+    published, docs/strings/HARP_PLAN.md "Discs, pedals and buzz"); a click at the change, the
+    string's own, is then the most the grip can give. HARP_PLAN.md calls the slide a contact: this
+    is its rigid, instant limit."""
+    l1, l2 = old.string.length_m, new.string.length_m
+    a = min(l1, l2)
+    al = old.n * math.pi / l1  # (K_old,)
+    be = new.n * math.pi / l2  # (K_new,)
+    d = be[:, None] - al[None, :]
+    s_ = be[:, None] + al[None, :]
+    same = np.abs(d) < 1e-9 * s_
+    d_safe = np.where(same, 1.0, d)
+    integ = 0.5 * (np.where(same, a, np.sin(d * a) / d_safe) - np.sin(s_ * a) / s_)
+    p = (2.0 / l2) * integ
+    if l2 < l1:  # the pins take the displacement at L_new away, by a straight line from the board
+        # (2 / L) int_0^L (x / L) sin(m pi x / L) dx
+        b = 2.0 * (-1.0) ** (new.n + 1) / (new.n * math.pi)
+        p = p - np.outer(b, np.sin(al * l2))
+    return p
+
+
 def pluck_state(c: Coupled, label: str, p: hs.Pluck) -> np.ndarray:
     """The item-space state (N,) a pluck leaves: HP1's release (the slip phase on the string's
     own modes), split into the polarizations by the pull's angle from the board's plane."""
@@ -544,10 +603,11 @@ def perform(
     render: bool = True,
     loud: hl.Loud | None = LOUD,
 ) -> Performance:
-    """Play ``events`` (``PluckAt``, ``FingerAt``, ``DampAt``) for ``seconds``: piecewise between
-    events, each piece a modal sum of the current coupled modes (modes below -140 dB of the
-    largest are not rendered). A ``FingerAt`` takes its string out at ``t_s`` and puts it back at
-    its release (a later event, known once ``finger.play`` has run); its end forces over the
+    """Play ``events`` (``PluckAt``, ``FingerAt``, ``DampAt``, ``PedalAt``) for ``seconds``:
+    piecewise between events, each piece a modal sum of the current coupled modes (modes below
+    -140 dB of the largest are not rendered). A ``FingerAt`` takes its string out at ``t_s`` and
+    puts it back at its release (a later event, known once ``finger.play`` has run); its end
+    forces over the
     window are added to the string's ports, and its axial force there as the stretch's static
     part, built up quasi-statically with the pull (``window_axial``), so the axial force is
     continuous through the release. ``render=False`` keeps only the pieces'
@@ -556,7 +616,9 @@ def perform(
     string stays out for the loud window (the air's quadratic drag, tension modulation), its end
     and axial forces driving the body and its state driving the other strings' forced motion
     (``others``), and comes back on its own modes when the window ends (``own_modes``), its
-    axial force going on from the window's (``axial_force``'s ``pre``)."""
+    axial force going on from the window's (``axial_force``'s ``pre``). A ``PedalAt`` moves a
+    pedal: the coupled modes rebuilt on the new tuning, its letter's strings carried across the
+    disc's grip (``disc_map``)."""
     n_out = int(round(seconds * fs)) if render else 0
     t = np.arange(n_out) / fs
     damped: frozenset = frozenset()
@@ -600,7 +662,12 @@ def perform(
                     # the window ends before the string's next gesture lands (a string plucked
                     # again inside it: its drag still runs, but the finger takes the string)
                     nxt = next(
-                        (q.t_s for q in queue if isinstance(q, FingerAt) and q.label == e.label),
+                        (
+                            q.t_s
+                            for q in queue
+                            if (isinstance(q, FingerAt) and q.label == e.label)
+                            or (isinstance(q, PedalAt) and q.letter == letter(e.label))
+                        ),
                         None,
                     )
                     lo = loud
@@ -608,8 +675,8 @@ def perform(
                         n_cap = math.floor((nxt - i_rel / fs) * fs) - 1
                         if n_cap < 1:
                             raise ValueError(
-                                f"string {e.label}: the gesture at {nxt} s lands before the one"
-                                f" at {e.t_s} s is released ({t_rel:.4f} s)"
+                                f"string {e.label}: the gesture or pedal at {nxt} s comes before"
+                                f" the one at {e.t_s} s is released ({t_rel:.4f} s)"
                             )
                         lo = replace(loud, max_s=min(loud.max_s, n_cap / fs))
                     si = c.tuning.string(e.label).index
@@ -631,6 +698,36 @@ def perform(
                 rel = _Release(t_rel + (r.seconds if r is not None else 0.0), e.label)
                 queue.append(rel)
                 queue.sort(key=lambda x: x.t_s)
+            elif isinstance(e, PedalAt):
+                new_t = tuning.with_pedal(e.letter, e.notch)
+                if new_t != tuning:
+                    labs = [
+                        lab
+                        for lab in labels()
+                        if letter(lab) == e.letter and (only is None or lab in only)
+                    ]
+                    busy = sorted(lab for lab in labs if lab in held)
+                    if busy:
+                        raise ValueError(
+                            f"pedal {e.letter} moved at {e.t_s} s while a finger holds {busy}"
+                        )
+                    z = z + c.right @ back  # the strings handed back at this instant
+                    states = {
+                        lab: take_string(c, z, lab)
+                        for lab in labels()
+                        if only is None or lab in only
+                    }
+                    for lab in labs:
+                        pm = disc_map(_string_modes(tuning, lab), _string_modes(new_t, lab))
+                        q, v = states[lab]
+                        states[lab] = (q @ pm.T, v @ pm.T)
+                        hist.pop(lab, None)  # its axial force starts afresh on the new length
+                    tuning = new_t
+                    c = coupled(tuning, damped, only, body_opt)
+                    back = np.zeros(c.items.n.size, dtype=complex)
+                    z = np.zeros(c.items.n.size, dtype=complex)
+                    for lab, (q, v) in states.items():
+                        z = z + put_string(c, lab, q, v)
             elif isinstance(e, _Release):
                 w = held.pop(e.label)
                 back = back + own_modes(c, e.label, put_string(c, e.label, w.q, w.v))

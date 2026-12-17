@@ -1,7 +1,12 @@
 """The harp's Rust engine (`crates/tutti-harp`) against its Python reference (`tutti/strings/harp`):
 the coupled modes, a finger's window, a whole take's port and axial forces and its sound, to
 round-off (docs/strings/HARP_RUST_PLAN.md HR2). The frozen body and transfer
-(`python -m tutti.strings.harp.spec --freeze`) are made here when missing."""
+(`python -m tutti.strings.harp.spec --freeze`) are made here when missing.
+
+Run with `OPENBLAS_NUM_THREADS=2` (as the frozen body was made): the body's Ritz modes come out of
+a solve whose shapes move with the BLAS thread count, and the statistical modes above 2.5 kHz
+follow them; on another count the Python reference's body differs from the frozen one and four
+cases fail at ~1e-5."""
 
 from __future__ import annotations
 
@@ -167,3 +172,112 @@ def test_player_plan(frozen):
         assert a["string"] == hc.labels().index(b.label)
         assert a["gesture"] == pytest.approx(asdict(b.gesture), abs=1e-12)
         assert a["pad"] == asdict(b.pad)
+
+
+def _f_strings() -> list[str]:
+    return [x for x in hc.labels() if hc.letter(x) == "F"]
+
+
+@pytest.fixture(scope="module")
+def pedal_take(frozen):
+    """Pedal changes under ringing strings: an F plucked, the F pedal down a notch inside its loud
+    window (the string lengthened), another F after it, then the B pedal up (the B plucked before
+    it shortened) and a C plucked across both: the Rust take is the Python take."""
+    f1, f2 = _f_strings()[2], _f_strings()[3]
+    b = next(x for x in hc.labels() if hc.letter(x) == "B" and 15 <= int(x) <= 25)
+    events = [
+        hc.FingerAt(0.05, f1, hf.Gesture()),
+        hc.FingerAt(0.10, b, hf.DYNAMICS["f"]),
+        hc.PedalAt(0.45, "F", hc.NATURAL),
+        hc.FingerAt(0.60, f2, hf.Gesture()),
+        hc.PedalAt(0.75, "B", hc.SHARP),
+        hc.FingerAt(0.80, "20", hf.Gesture()),
+    ]
+    seconds, loud = 1.4, hl.Loud()
+    cents, discs = _arrays(TUNING)
+    req = {
+        "cents": cents,
+        "discs": discs,
+        "events": [
+            {
+                "t_s": e.t_s,
+                "string": hc.labels().index(e.label),
+                "gesture": asdict(e.gesture),
+                "pad": asdict(e.pad),
+            }
+            for e in events
+            if isinstance(e, hc.FingerAt)
+        ],
+        "pedals": [asdict(e) for e in events if isinstance(e, hc.PedalAt)],
+        "seconds": seconds,
+        "fs": 48_000.0,
+        "loud": asdict(loud),
+        "axial": True,
+    }
+    r = te.harp_perform(frozen["harp"], frozen["body"], json.dumps(req))
+    p = hc.perform(events, seconds, tuning=TUNING, loud=loud)
+    return r, p
+
+
+def test_pedal_take_forces(pedal_take):
+    r, p = pedal_take
+    assert [w[2] for w in r["windows"]] == [w.seconds for _, _, w in p.windows]
+    assert _rel(r["forces"], p.forces) < TOL
+    assert _rel(r["axial"], p.axial) < TOL
+
+
+def test_player_plan_pedals(frozen):
+    """A line that needs the F pedal moved and back, a change written on a note of its letter's
+    (kept clear of the finger) and one far from any: the Rust plan is the Python plan."""
+    from tutti.strings.harp import player as hp
+
+    notes = [
+        hp.Note(0.0, 65, "RH", "mf"),
+        hp.Note(0.5, 69, "RH", "mf"),
+        hp.Note(1.0, 66, "RH", "mf"),
+        hp.Note(1.5, 77, "RH", "p"),
+        hp.Note(2.0, 65, "RH", "mf"),
+        hp.Note(2.5, 58, "LH", "mf"),
+    ]
+    pedals = (
+        hc.PedalAt(0.8, "F", hc.SHARP),
+        hc.PedalAt(1.5, "F", hc.NATURAL),  # on the F's own onset: moved clear of its finger
+        hc.PedalAt(2.2, "B", hc.FLAT),
+    )
+    tuning = hc.HARP_TUNING.with_pedals({k: hc.NATURAL for k in hc.PEDAL_LETTERS})
+    cents, discs = _arrays(tuning)
+    habits = hp.Habits(drift=0.7)
+    p = hp.plan(notes, tuning, habits, seed=3, pedals=pedals)
+    js = json.dumps([{**asdict(n), "own": [list(x) for x in n.own]} for n in notes])
+    r = json.loads(
+        te.harp_plan(
+            frozen["harp"],
+            js,
+            cents,
+            discs,
+            json.dumps(asdict(habits)),
+            3,
+            48_000.0,
+            json.dumps([asdict(x) for x in pedals]),
+        )
+    )
+    assert r["notes"] == p.notes
+    assert r["pedals"] == p.pedals
+    fingers = [e for e in p.events if isinstance(e, hc.FingerAt)]
+    moved = [e for e in p.events if isinstance(e, hc.PedalAt)]
+    assert len(r["events"]) == len(fingers)
+    for a, b in zip(r["events"], fingers, strict=True):
+        assert a["t_s"] == pytest.approx(b.t_s, abs=1e-12)
+        assert a["string"] == hc.labels().index(b.label)
+    for a, b in zip(r["pedal_events"], moved, strict=True):
+        assert a["t_s"] == pytest.approx(b.t_s, abs=1e-12)
+        assert (a["letter"], a["notch"]) == (b.letter, b.notch)
+    # the change written on the F's onset went before its finger's gesture
+    f_on = next(e for e in fingers if hc.letter(e.label) == "F" and e.t_s > moved[0].t_s + 0.3)
+    assert moved[1].t_s <= f_on.t_s - hp.PEDAL_CLEAR_S + 1e-12
+    assert [x["string"] for x in p.notes if x["midi"] in (65, 66, 77)] == [
+        [x for x in hc.labels() if tuning.midi(x) == 65][0],
+        [x for x in hc.labels() if tuning.with_pedal("F", hc.SHARP).midi(x) == 66][0],
+        [x for x in hc.labels() if tuning.midi(x) == 77][0],
+        [x for x in hc.labels() if tuning.midi(x) == 65][0],
+    ]

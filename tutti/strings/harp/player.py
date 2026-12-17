@@ -5,8 +5,12 @@ A note sounds at its finger's release, so each gesture starts its window before 
 rules (moved here from ``scripts/strings/harp_mozart_k299.py``, unchanged; provisional: model
 knowledge, harp technique, unless said):
 
-- **pitches to strings** by the tuning's pedal setting (``coupled.Tuning.with_pedals``); a pitch
-  no string plays is an error;
+- **pitches to strings** by the tuning's pedal setting (``coupled.Tuning.with_pedals``) and the
+  changes the score asks for (``coupled.PedalAt`` at its written time: a note at or after it is on
+  the new setting); a pitch no string plays is an error;
+- **a pedal change** goes at its written time, kept ``PEDAL_CLEAR_S`` clear of the fingers on its
+  letter's strings: after the last release before it, before the first gesture after it (the
+  played onsets drift); a letter needed at two notches inside one finger's window is an error;
 - **a string played again while it rings is placed** (``finger.Gesture.place_s``): the finger
   set on it lets it die, as harpists place. The player places as late as the gap allows (the old
   note rings at least ``Habits.ring_min_frac`` of the gap) and only as long as the string needs
@@ -60,6 +64,10 @@ SLIDE_PER_N = 0.133e-3
 newton); a drawn grip moves the dynamic's slide by this."""
 DRIFT_CUT_SD = 2.0
 LEAD_S = 0.3  # silence before the first landing
+PEDAL_CLEAR_S = 0.02
+"""A pedal change's distance from a finger on its letter (s): after the last release, before the
+next gesture's start. design: a margin, so a played onset's drift never puts the change inside a
+finger's window (the engine refuses that) and a loud window ends a few samples before it."""
 TAIL_S = 3.0  # after the last note
 
 # A gesture made anew on every pluck: how its draw acts ("x": a factor, the sd of its log; "+":
@@ -129,6 +137,7 @@ class Plan:
     merged: list
     seconds: float
     lead_s: float
+    pedals: list = dataclasses.field(default_factory=list)  # a record per pedal change
 
 
 def _draw(seed: int, name: str, note: Note) -> float:
@@ -291,23 +300,42 @@ def plan(
     habits: Habits | None = None,
     seed: int = 1,
     fs: float = 48_000.0,
+    pedals: tuple = (),
 ) -> Plan:
-    """The player's gestures for ``notes`` on the harp tuned ``tuning`` (its pedals set)."""
+    """The player's gestures for ``notes`` on the harp tuned ``tuning`` (its pedals set at the
+    start), with the pedal changes ``pedals`` (``coupled.PedalAt``, at the notes' written times)."""
     h = habits or Habits()
-    by_pitch = {tuning.midi(lab): lab for lab in hc.labels()}
-    missing = sorted({n.midi for n in notes if n.midi not in by_pitch})
+    changes = sorted(pedals, key=lambda x: x.t_s)
+
+    def tuning_at(t_s: float) -> hc.Tuning:
+        tu = tuning
+        for x in changes:
+            if x.t_s <= t_s:
+                tu = tu.with_pedal(x.letter, x.notch)
+        return tu
+
+    by_pitch: dict = {}
+
+    def pitches(tu: hc.Tuning) -> dict:
+        if tu not in by_pitch:
+            by_pitch[tu] = {tu.midi(lab): lab for lab in hc.labels()}
+        return by_pitch[tu]
+
+    missing = sorted({n.midi for n in notes if n.midi not in pitches(tuning_at(n.t_s))})
     if missing:
-        raise ValueError(f"no string plays MIDI {missing} in this pedal setting")
+        raise ValueError(f"no string plays MIDI {missing} in the pedal setting of its time")
     written = sorted(notes, key=lambda n: (n.t_s, n.midi, n.hand))
     lv = dict(zip(written, levels(written, h, seed), strict=True))
     played = sorted(
         zip(timed(written, h, seed), written, strict=True), key=lambda x: (x[0].t_s, x[0].midi)
     )
-    st = _Strings(tuning, fs)
+    strings: dict = {}
     chosen, records, merged = [], [], []
     last: dict = {}  # string -> (its previous note's time, gesture)
     for n, w in played:
-        lab = by_pitch[n.midi]
+        tu = tuning_at(w.t_s)
+        st = strings.setdefault(tu, _Strings(tu, fs))
+        lab = pitches(tu)[n.midi]
         t = n.t_s
         base = hf.DYNAMICS[n.dyn]
         fac = drifted(w, h, seed)
@@ -328,7 +356,7 @@ def plan(
             tol = max(hf.LAND_TOL_M, hf.LAND_TOL_FRAC * st.solo(lab, g).release["displacement_m"])
             placed = [dataclasses.replace(x, gap_m=tol) for x in (g, made(st.quick_of(lab, base)))]
             got = plan_repeat(
-                st.m(lab), gap, prev, placed, lambda x, lab=lab: st.window(lab, x), h, tol
+                st.m(lab), gap, prev, placed, lambda x, lab=lab, st=st: st.window(lab, x), h, tol
             )
             if (got is None or got[1] == "handover") and int(lab) <= h.flick_lowest:
                 # too quick to damp, high enough to flick: a soft flick through the ringing string
@@ -346,7 +374,7 @@ def plan(
             g, tier = got
             ring = gap - st.window(lab, g)
         last[lab] = (t, g)
-        chosen.append((t, lab, g))
+        chosen.append((t, lab, g, st, w.t_s))
         records.append(
             {
                 "t_s": round(t, 4),
@@ -369,9 +397,37 @@ def plan(
         )
     if not chosen:
         return Plan([], [], merged, 0.0, 0.0)
-    lead = LEAD_S + max(st.window(lab, g) for _, lab, g in chosen)
-    events = [hc.FingerAt(lead + t - st.window(lab, g), lab, g, st.pad(g)) for t, lab, g in chosen]
+    lead = LEAD_S + max(st.window(lab, g) for _, lab, g, st, _ in chosen)
+    events = [
+        hc.FingerAt(lead + t - st.window(lab, g), lab, g, st.pad(g)) for t, lab, g, st, _ in chosen
+    ]
+    moved = []
+    for x in changes:
+        on = [c for c in chosen if hc.letter(c[1]) == x.letter]
+        lo = max((t for t, _, _, _, wt in on if wt < x.t_s), default=-math.inf) + PEDAL_CLEAR_S
+        hi = (
+            min(
+                (t - st.window(lab, g) for t, lab, g, st, wt in on if wt >= x.t_s),
+                default=math.inf,
+            )
+            - PEDAL_CLEAR_S
+        )
+        if lo > hi:
+            raise ValueError(
+                f"pedal {x.letter} to {x.notch} at {x.t_s} s: its letter's fingers leave it no time"
+                f" ({lo - PEDAL_CLEAR_S:.3f} s to {hi + PEDAL_CLEAR_S:.3f} s)"
+            )
+        t_p = max(min(max(x.t_s, lo), hi), -lead)
+        events.append(hc.PedalAt(lead + t_p, x.letter, x.notch))
+        moved.append(
+            {
+                "t_s": round(lead + t_p, 4),
+                "written_s": round(x.t_s, 4),
+                "letter": x.letter,
+                "notch": x.notch,
+            }
+        )
     for x in records:
         x["t_s"] = round(x["t_s"] + lead, 4)
     seconds = max(x["t_s"] for x in records) + TAIL_S
-    return Plan(events, records, merged, seconds, lead)
+    return Plan(events, records, merged, seconds, lead, moved)

@@ -104,6 +104,13 @@ Each note gets a finger, and the timings obey the hand.
     note's `place_s` and the stick phase are the levers).
   - **The user, 2026-12-16: "let's do this additional harp work that would improve the fingers
     and add a thumb"**: the plan and a paste-ready prompt are `HARP_FINGERS_HANDOFF.md`.
+  - **F0-F1 built and heard, parked (2026-12-16):** each finger its own pluck from Chadefaux's
+    paired measurements (the ring finger's release 8 deg lower and its force x 1.31 against the
+    forefinger's, the only differences that hold over his ten harpists), the thumb a broader pad
+    and the fingers' mirror, the left hand the right's mirror. The user: "I don't notice much
+    difference at all, maybe this is a complexity we don't need for now." The code is a patch,
+    not in the player: reports/strings/harp/fingers/ (README, `fingers_f1.patch`, the heard set).
+    The user's next guess at the "midi" quality: the concerto's speed (a slow piece next).
 
 ### P2. Hand damping (HP6)
 
@@ -133,6 +140,12 @@ downbeat.
   - the buzz, as an off-by-default condition.
 - **Listen:** a pedal change against a ringing string, a pedal slide against
   `Commons harp techniques/`'s.
+- **Built and heard (2026-12-16; reports/strings/harp/pedals/README.md):** `PedalAt` in the
+  engine (Python and Rust: the modes rebuilt, the letter's strings carried across the disc's
+  grip, instant and rigid by design), the player keeping a change 20 ms clear of its letter's
+  fingers, the session's `pedal_plan` (the fewest pedals moved, the setting that lasts). The
+  pedal slides and the Méditation's 8 changes in the room (reports/rooms/meditation/): the user,
+  "this all sounds good to me". Not built: the feet (one per side), buzz, the grip's tension.
 
 ### P4. Expression (HP7)
 

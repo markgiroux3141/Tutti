@@ -19,6 +19,7 @@ use crate::lower::LEAD_S;
 use crate::take::Audio;
 use serde::Deserialize;
 use serde_json::Value;
+use tutti_harp::perform::PedalAt;
 use tutti_harp::player::{Habits, Note};
 use tutti_harp::strings::Tuning;
 use tutti_harp::take::{Instrument, Opts, played};
@@ -48,8 +49,11 @@ impl HarpPlayer {
 pub struct Request {
     /// the written notes, the first at 0 s (`player.Note`)
     pub notes: Vec<Note>,
-    /// the pedals: each letter's notch (-1 flat, 0 natural, 1 sharp)
+    /// the pedals at the start: each letter's notch (-1 flat, 0 natural, 1 sharp)
     pub pedals: Vec<(String, i8)>,
+    /// the pedal changes, at the notes' times (the player keeps them clear of the fingers)
+    #[serde(default)]
+    pub changes: Vec<PedalAt>,
     pub seed: u64,
     /// the player's own variation (the drift at the player's degree); off: the rules alone
     pub natural: bool,
@@ -106,7 +110,9 @@ pub fn sounded(
     };
     // the plan's draws don't depend on the take's length: the take is played from the plan's
     // own lead to the request's end
-    let pl = tutti_harp::player::plan(&inst.harp, &r.notes, &tuning, &o.habits, o.seed, fs)?;
+    let pl = tutti_harp::player::plan(
+        &inst.harp, &r.notes, &tuning, &o.habits, o.seed, fs, &r.changes,
+    )?;
     if pl.events.is_empty() {
         return Err("nothing to play: no note has a string".into());
     }

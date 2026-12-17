@@ -6,6 +6,11 @@ the same every time". The ask: "improve the fingers and add a thumb if you think
 the sound", and infer the fingering a harpist would use from the passage. This is P1 of
 `HARP_PLAYER_PLAN.md` (read its P1 section and "The user's ideas").
 
+## Status (2026-12-16)
+
+F0-F1 built and heard; **parked** at the user's ear ("I don't notice much difference at all"):
+reports/strings/harp/fingers/README.md, the code in `fingers_f1.patch` there. F2-F5 not built.
+
 ## Where the harp is
 
 - Branch `harp`, a3f9525 (not merged to main, not pushed): the player's drift (degree 1 by ear),

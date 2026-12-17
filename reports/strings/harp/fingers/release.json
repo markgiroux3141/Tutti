@@ -1,0 +1,553 @@
+{
+ "source": "Each finger (``finger.FINGERS``, the right hand) at p / mf / f on string 30 at Chadefaux's\nplucking position (0.36, his Fig. 7), the condition of his measurements, and on strings 38 / 30 /\n10 at the player's positions:",
+ "chadefaux_string30": {
+  "p": {
+   "1": {
+    "grip_n": 3.0,
+    "displacement_mm": 1.492,
+    "speed_m_s": 1.201,
+    "angle_deg": -44.13,
+    "slip_ms": 3.052,
+    "kinetic_share": 0.16,
+    "energy_mj": 1.8706,
+    "force_at_slip_n": 2.73
+   },
+   "2": {
+    "grip_n": 2.622,
+    "displacement_mm": 1.311,
+    "speed_m_s": 1.05,
+    "angle_deg": 48.1,
+    "slip_ms": 3.073,
+    "kinetic_share": 0.154,
+    "energy_mj": 1.4266,
+    "force_at_slip_n": 2.387
+   },
+   "3": {
+    "grip_n": 3.0,
+    "displacement_mm": 1.549,
+    "speed_m_s": 1.211,
+    "angle_deg": 43.29,
+    "slip_ms": 2.958,
+    "kinetic_share": 0.133,
+    "energy_mj": 1.9233,
+    "force_at_slip_n": 2.732
+   },
+   "4": {
+    "grip_n": 3.432,
+    "displacement_mm": 1.775,
+    "speed_m_s": 1.389,
+    "angle_deg": 39.15,
+    "slip_ms": 2.917,
+    "kinetic_share": 0.135,
+    "energy_mj": 2.5402,
+    "force_at_slip_n": 3.125
+   },
+   "ring_vs_fore": {
+    "angle_diff_deg": -8.95,
+    "displacement_ratio": 1.354,
+    "speed_ratio": 1.323,
+    "force_at_slip_ratio": 1.309
+   },
+   "inside_cloud": {
+    "1": true,
+    "2": true,
+    "3": false,
+    "4": false
+   }
+  },
+  "mf": {
+   "1": {
+    "grip_n": 4.5,
+    "displacement_mm": 2.273,
+    "speed_m_s": 1.815,
+    "angle_deg": -43.66,
+    "slip_ms": 2.948,
+    "kinetic_share": 0.155,
+    "energy_mj": 4.3098,
+    "force_at_slip_n": 4.097
+   },
+   "2": {
+    "grip_n": 3.933,
+    "displacement_mm": 2.044,
+    "speed_m_s": 1.596,
+    "angle_deg": 47.0,
+    "slip_ms": 2.885,
+    "kinetic_share": 0.133,
+    "energy_mj": 3.3611,
+    "force_at_slip_n": 3.582
+   },
+   "3": {
+    "grip_n": 4.5,
+    "displacement_mm": 2.34,
+    "speed_m_s": 1.829,
+    "angle_deg": 42.9,
+    "slip_ms": 2.854,
+    "kinetic_share": 0.136,
+    "energy_mj": 4.4295,
+    "force_at_slip_n": 4.097
+   },
+   "4": {
+    "grip_n": 5.149,
+    "displacement_mm": 2.742,
+    "speed_m_s": 2.104,
+    "angle_deg": 38.4,
+    "slip_ms": 2.771,
+    "kinetic_share": 0.119,
+    "energy_mj": 5.9031,
+    "force_at_slip_n": 4.687
+   },
+   "ring_vs_fore": {
+    "angle_diff_deg": -8.6,
+    "displacement_ratio": 1.341,
+    "speed_ratio": 1.318,
+    "force_at_slip_ratio": 1.308
+   },
+   "inside_cloud": {
+    "1": true,
+    "2": false,
+    "3": false,
+    "4": false
+   }
+  },
+  "f": {
+   "1": {
+    "grip_n": 10.0,
+    "displacement_mm": 5.494,
+    "speed_m_s": 4.127,
+    "angle_deg": -41.5,
+    "slip_ms": 2.604,
+    "kinetic_share": 0.104,
+    "energy_mj": 23.2046,
+    "force_at_slip_n": 9.105
+   },
+   "2": {
+    "grip_n": 8.74,
+    "displacement_mm": 4.865,
+    "speed_m_s": 3.617,
+    "angle_deg": 45.24,
+    "slip_ms": 2.583,
+    "kinetic_share": 0.094,
+    "energy_mj": 17.8635,
+    "force_at_slip_n": 7.963
+   },
+   "3": {
+    "grip_n": 10.0,
+    "displacement_mm": 5.634,
+    "speed_m_s": 4.149,
+    "angle_deg": 41.01,
+    "slip_ms": 2.531,
+    "kinetic_share": 0.085,
+    "energy_mj": 23.6029,
+    "force_at_slip_n": 9.107
+   },
+   "4": {
+    "grip_n": 11.441,
+    "displacement_mm": 6.503,
+    "speed_m_s": 4.759,
+    "angle_deg": 36.75,
+    "slip_ms": 2.49,
+    "kinetic_share": 0.081,
+    "energy_mj": 31.2822,
+    "force_at_slip_n": 10.422
+   },
+   "ring_vs_fore": {
+    "angle_diff_deg": -8.49,
+    "displacement_ratio": 1.337,
+    "speed_ratio": 1.316,
+    "force_at_slip_ratio": 1.309
+   },
+   "inside_cloud": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false
+   }
+  }
+ },
+ "player": {
+  "38": {
+   "p": {
+    "1": {
+     "grip_n": 3.0,
+     "displacement_mm": 1.321,
+     "speed_m_s": 0.421,
+     "angle_deg": -39.6,
+     "slip_ms": 4.094,
+     "kinetic_share": 0.101,
+     "energy_mj": 1.5774,
+     "force_at_slip_n": 2.67
+    },
+    "2": {
+     "grip_n": 2.622,
+     "displacement_mm": 1.153,
+     "speed_m_s": 0.368,
+     "angle_deg": 43.62,
+     "slip_ms": 4.135,
+     "kinetic_share": 0.102,
+     "energy_mj": 1.2015,
+     "force_at_slip_n": 2.335
+    },
+    "3": {
+     "grip_n": 3.0,
+     "displacement_mm": 1.344,
+     "speed_m_s": 0.423,
+     "angle_deg": 39.35,
+     "slip_ms": 3.979,
+     "kinetic_share": 0.09,
+     "energy_mj": 1.6023,
+     "force_at_slip_n": 2.671
+    },
+    "4": {
+     "grip_n": 3.432,
+     "displacement_mm": 1.544,
+     "speed_m_s": 0.484,
+     "angle_deg": 35.29,
+     "slip_ms": 3.927,
+     "kinetic_share": 0.089,
+     "energy_mj": 2.1115,
+     "force_at_slip_n": 3.056
+    }
+   },
+   "mf": {
+    "1": {
+     "grip_n": 4.5,
+     "displacement_mm": 2.007,
+     "speed_m_s": 0.634,
+     "angle_deg": -39.44,
+     "slip_ms": 3.937,
+     "kinetic_share": 0.096,
+     "energy_mj": 3.6129,
+     "force_at_slip_n": 4.006
+    },
+    "2": {
+     "grip_n": 3.933,
+     "displacement_mm": 1.781,
+     "speed_m_s": 0.556,
+     "angle_deg": 43.23,
+     "slip_ms": 3.865,
+     "kinetic_share": 0.084,
+     "energy_mj": 2.7889,
+     "force_at_slip_n": 3.502
+    },
+    "3": {
+     "grip_n": 4.5,
+     "displacement_mm": 2.04,
+     "speed_m_s": 0.637,
+     "angle_deg": 39.2,
+     "slip_ms": 3.833,
+     "kinetic_share": 0.086,
+     "energy_mj": 3.6698,
+     "force_at_slip_n": 4.008
+    },
+    "4": {
+     "grip_n": 5.149,
+     "displacement_mm": 2.365,
+     "speed_m_s": 0.731,
+     "angle_deg": 35.05,
+     "slip_ms": 3.729,
+     "kinetic_share": 0.077,
+     "energy_mj": 4.8598,
+     "force_at_slip_n": 4.586
+    }
+   },
+   "f": {
+    "1": {
+     "grip_n": 10.0,
+     "displacement_mm": 4.705,
+     "speed_m_s": 1.428,
+     "angle_deg": -38.8,
+     "slip_ms": 3.49,
+     "kinetic_share": 0.064,
+     "energy_mj": 18.8614,
+     "force_at_slip_n": 8.911
+    },
+    "2": {
+     "grip_n": 8.74,
+     "displacement_mm": 4.133,
+     "speed_m_s": 1.251,
+     "angle_deg": 42.7,
+     "slip_ms": 3.469,
+     "kinetic_share": 0.061,
+     "energy_mj": 14.4664,
+     "force_at_slip_n": 7.789
+    },
+    "3": {
+     "grip_n": 10.0,
+     "displacement_mm": 4.761,
+     "speed_m_s": 1.434,
+     "angle_deg": 38.65,
+     "slip_ms": 3.406,
+     "kinetic_share": 0.056,
+     "energy_mj": 19.0578,
+     "force_at_slip_n": 8.911
+    },
+    "4": {
+     "grip_n": 11.441,
+     "displacement_mm": 5.49,
+     "speed_m_s": 1.644,
+     "angle_deg": 34.57,
+     "slip_ms": 3.333,
+     "kinetic_share": 0.052,
+     "energy_mj": 25.1571,
+     "force_at_slip_n": 10.196
+    }
+   }
+  },
+  "30": {
+   "p": {
+    "1": {
+     "grip_n": 3.0,
+     "displacement_mm": 1.055,
+     "speed_m_s": 1.065,
+     "angle_deg": -47.05,
+     "slip_ms": 3.229,
+     "kinetic_share": 0.194,
+     "energy_mj": 1.2277,
+     "force_at_slip_n": 2.617
+    },
+    "2": {
+     "grip_n": 2.622,
+     "displacement_mm": 0.924,
+     "speed_m_s": 0.931,
+     "angle_deg": 51.01,
+     "slip_ms": 3.26,
+     "kinetic_share": 0.191,
+     "energy_mj": 0.9368,
+     "force_at_slip_n": 2.288
+    },
+    "3": {
+     "grip_n": 3.0,
+     "displacement_mm": 1.105,
+     "speed_m_s": 1.078,
+     "angle_deg": 46.02,
+     "slip_ms": 3.115,
+     "kinetic_share": 0.162,
+     "energy_mj": 1.2734,
+     "force_at_slip_n": 2.617
+    },
+    "4": {
+     "grip_n": 3.432,
+     "displacement_mm": 1.269,
+     "speed_m_s": 1.238,
+     "angle_deg": 41.86,
+     "slip_ms": 3.073,
+     "kinetic_share": 0.163,
+     "energy_mj": 1.6852,
+     "force_at_slip_n": 2.996
+    }
+   },
+   "mf": {
+    "1": {
+     "grip_n": 4.5,
+     "displacement_mm": 1.615,
+     "speed_m_s": 1.617,
+     "angle_deg": -46.54,
+     "slip_ms": 3.094,
+     "kinetic_share": 0.186,
+     "energy_mj": 2.8435,
+     "force_at_slip_n": 3.926
+    },
+    "2": {
+     "grip_n": 3.933,
+     "displacement_mm": 1.456,
+     "speed_m_s": 1.424,
+     "angle_deg": 49.74,
+     "slip_ms": 3.031,
+     "kinetic_share": 0.166,
+     "energy_mj": 2.2336,
+     "force_at_slip_n": 3.432
+    },
+    "3": {
+     "grip_n": 4.5,
+     "displacement_mm": 1.674,
+     "speed_m_s": 1.634,
+     "angle_deg": 45.61,
+     "slip_ms": 2.99,
+     "kinetic_share": 0.164,
+     "energy_mj": 2.9478,
+     "force_at_slip_n": 3.926
+    },
+    "4": {
+     "grip_n": 5.149,
+     "displacement_mm": 1.957,
+     "speed_m_s": 1.882,
+     "angle_deg": 41.08,
+     "slip_ms": 2.917,
+     "kinetic_share": 0.152,
+     "energy_mj": 3.9482,
+     "force_at_slip_n": 4.495
+    }
+   },
+   "f": {
+    "1": {
+     "grip_n": 10.0,
+     "displacement_mm": 4.005,
+     "speed_m_s": 3.71,
+     "angle_deg": -43.94,
+     "slip_ms": 2.698,
+     "kinetic_share": 0.121,
+     "energy_mj": 15.7044,
+     "force_at_slip_n": 8.727
+    },
+    "2": {
+     "grip_n": 8.74,
+     "displacement_mm": 3.547,
+     "speed_m_s": 3.255,
+     "angle_deg": 47.64,
+     "slip_ms": 2.677,
+     "kinetic_share": 0.112,
+     "energy_mj": 12.1195,
+     "force_at_slip_n": 7.63
+    },
+    "3": {
+     "grip_n": 10.0,
+     "displacement_mm": 4.11,
+     "speed_m_s": 3.738,
+     "angle_deg": 43.39,
+     "slip_ms": 2.635,
+     "kinetic_share": 0.104,
+     "energy_mj": 16.0557,
+     "force_at_slip_n": 8.733
+    },
+    "4": {
+     "grip_n": 11.441,
+     "displacement_mm": 4.781,
+     "speed_m_s": 4.296,
+     "angle_deg": 39.03,
+     "slip_ms": 2.573,
+     "kinetic_share": 0.094,
+     "energy_mj": 21.3663,
+     "force_at_slip_n": 9.992
+    }
+   }
+  },
+  "10": {
+   "p": {
+    "1": {
+     "grip_n": 3.0,
+     "displacement_mm": 0.651,
+     "speed_m_s": 4.882,
+     "angle_deg": -63.76,
+     "slip_ms": 2.854,
+     "kinetic_share": 0.48,
+     "energy_mj": 0.8038,
+     "force_at_slip_n": 2.58
+    },
+    "2": {
+     "grip_n": 2.622,
+     "displacement_mm": 0.558,
+     "speed_m_s": 4.317,
+     "angle_deg": 67.61,
+     "slip_ms": 2.885,
+     "kinetic_share": 0.498,
+     "energy_mj": 0.6293,
+     "force_at_slip_n": 2.259
+    },
+    "3": {
+     "grip_n": 3.0,
+     "displacement_mm": 0.735,
+     "speed_m_s": 5.084,
+     "angle_deg": 58.44,
+     "slip_ms": 2.781,
+     "kinetic_share": 0.409,
+     "energy_mj": 0.9058,
+     "force_at_slip_n": 2.586
+    },
+    "4": {
+     "grip_n": 3.432,
+     "displacement_mm": 0.915,
+     "speed_m_s": 5.896,
+     "angle_deg": 51.19,
+     "slip_ms": 2.687,
+     "kinetic_share": 0.355,
+     "energy_mj": 1.282,
+     "force_at_slip_n": 2.957
+    }
+   },
+   "mf": {
+    "1": {
+     "grip_n": 4.5,
+     "displacement_mm": 1.256,
+     "speed_m_s": 7.808,
+     "angle_deg": -53.26,
+     "slip_ms": 2.594,
+     "kinetic_share": 0.326,
+     "energy_mj": 2.3074,
+     "force_at_slip_n": 3.87
+    },
+    "2": {
+     "grip_n": 3.933,
+     "displacement_mm": 1.134,
+     "speed_m_s": 6.839,
+     "angle_deg": 56.58,
+     "slip_ms": 2.604,
+     "kinetic_share": 0.301,
+     "energy_mj": 1.7952,
+     "force_at_slip_n": 3.388
+    },
+    "3": {
+     "grip_n": 4.5,
+     "displacement_mm": 1.374,
+     "speed_m_s": 7.911,
+     "angle_deg": 50.66,
+     "slip_ms": 2.542,
+     "kinetic_share": 0.264,
+     "energy_mj": 2.475,
+     "force_at_slip_n": 3.879
+    },
+    "4": {
+     "grip_n": 5.149,
+     "displacement_mm": 1.622,
+     "speed_m_s": 9.129,
+     "angle_deg": 45.31,
+     "slip_ms": 2.479,
+     "kinetic_share": 0.247,
+     "energy_mj": 3.379,
+     "force_at_slip_n": 4.437
+    }
+   },
+   "f": {
+    "1": {
+     "grip_n": 10.0,
+     "displacement_mm": 3.581,
+     "speed_m_s": 17.885,
+     "angle_deg": -45.92,
+     "slip_ms": 2.281,
+     "kinetic_share": 0.151,
+     "energy_mj": 13.9795,
+     "force_at_slip_n": 8.607
+    },
+    "2": {
+     "grip_n": 8.74,
+     "displacement_mm": 3.09,
+     "speed_m_s": 15.64,
+     "angle_deg": 49.84,
+     "slip_ms": 2.292,
+     "kinetic_share": 0.173,
+     "energy_mj": 10.8598,
+     "force_at_slip_n": 7.535
+    },
+    "3": {
+     "grip_n": 10.0,
+     "displacement_mm": 3.66,
+     "speed_m_s": 17.917,
+     "angle_deg": 45.28,
+     "slip_ms": 2.24,
+     "kinetic_share": 0.145,
+     "energy_mj": 14.4649,
+     "force_at_slip_n": 8.618
+    },
+    "4": {
+     "grip_n": 11.441,
+     "displacement_mm": 4.211,
+     "speed_m_s": 20.509,
+     "angle_deg": 40.91,
+     "slip_ms": 2.208,
+     "kinetic_share": 0.147,
+     "energy_mj": 19.2682,
+     "force_at_slip_n": 9.866
+    }
+   }
+  }
+ }
+}

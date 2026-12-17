@@ -12,7 +12,7 @@ use serde::Deserialize;
 
 use crate::coupled::Body;
 use crate::loud::Loud;
-use crate::perform::{Performance, perform};
+use crate::perform::{PedalAt, Performance, perform};
 use crate::player::{Habits, Note, Plan, plan};
 use crate::sound::{Transfer, sound_leaned};
 use crate::strings::{Harp, Tuning};
@@ -117,9 +117,16 @@ pub struct Take {
     pub performance: Performance,
 }
 
-/// Plan, play and sound `notes` on `tuning`.
-pub fn play(inst: &Instrument, notes: &[Note], tuning: &Tuning, o: &Opts) -> Result<Take, String> {
-    let p = plan(&inst.harp, notes, tuning, &o.habits, o.seed, o.fs)?;
+/// Plan, play and sound `notes` on `tuning` (its pedals at the start) with the pedal changes
+/// `pedals` (at the notes' written times).
+pub fn play(
+    inst: &Instrument,
+    notes: &[Note],
+    tuning: &Tuning,
+    pedals: &[PedalAt],
+    o: &Opts,
+) -> Result<Take, String> {
+    let p = plan(&inst.harp, notes, tuning, &o.habits, o.seed, o.fs, pedals)?;
     let seconds = p.seconds + o.extra_s.max(0.0);
     played(inst, p, tuning, o, seconds)
 }
@@ -140,6 +147,7 @@ pub fn played(
         &inst.body,
         tuning,
         &p.events,
+        &p.pedal_events,
         seconds,
         o.fs,
         o.loud.as_ref(),

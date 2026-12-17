@@ -60,6 +60,15 @@ in the room at 0.5 and 1: "drift 1 sounds better"; `player.Habits.drift`, `playe
 "midi" quality the user heard on the ladder is left to the fingers (`HARP_PLAYER_PLAN.md` P1).
 Open: the pp level and C1 (HR5 below), the user's call.
 
+Then (2026-12-16/17): pedal changes in the engine, the player and the session
+(`HARP_PLAYER_PLAN.md` P3), and Massenet's Méditation, bars 1-21, with the solo violin and the
+strings in the room (`scripts/rooms/meditation.py`, reports/rooms/meditation/; the user: "this
+all sounds good to me"). There the harp's take cost 33 x real time (94 s in 3091 s, two parts
+at a time), not looked into. **The agreement tests need `OPENBLAS_NUM_THREADS=2`**
+(tests/strings/test_harp_rust.py): the frozen body's Ritz modes were solved on two BLAS
+threads, and its statistical modes above 2.5 kHz follow them; on one thread or all of them the
+Python reference's body differs and four cases fail at 1e-5.
+
 ### HR2-HR3: the harp in Rust
 
 - `crates/tutti-harp`: `strings` (the strings' modes, the tuning, the pedals), `coupled` (the

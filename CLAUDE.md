@@ -429,6 +429,16 @@ imported; the instruments are maintained only here. The room engine came over on
   (`scripts/rooms/harp_levels.py`); K. 299's entry in the room (`scripts/rooms/k299_entry.py`,
   reports/rooms/k299_entry/, heard). Open: our pp 15-22 dB under a harpist's softest, C1 24 dB
   under G1 at ff (the box at 32.7 Hz).
+  **Pedal changes and the Méditation (2026-12-16/17, merged to main; the user on both: "this all
+  sounds good to me"):** a pedal moves mid-take (`coupled.PedalAt`, Rust `perform.rs`: the modes
+  rebuilt, the letter's strings carried across the disc's grip by `disc_map`, instant and rigid:
+  design), the player keeps it 20 ms clear of its letter's fingers, the session plans the changes
+  (`lower_harp.rs` `pedal_plan`: one setting where one gives every note, else the fewest pedals
+  moved); reports/strings/harp/pedals/. Massenet's Méditation, bars 1-21, solo violin, harp and
+  one player a string part in the room (data/scores/massenet/thais/meditation.ly from Fazzi's
+  typeset by `scripts/scores/finale_glyphs.py`; `scripts/rooms/meditation.py`,
+  reports/rooms/meditation/; 8 pedal changes). The harp's take there 33 x real time, not looked
+  into. The fingers and thumb (F0-F1) are parked as a patch (reports/strings/harp/fingers/).
 - **Cello** (`tutti/strings/violin/cello.py`, `config/strings/cello/`; merged
   2026-12-09, the `cello` worktree removed): the violin's engine and player through `cello.playing()` (no
   refactor); Mansour's strings, a body from the sources' peaks (the wolf at 175.1 Hz, F3), tuned
@@ -1209,6 +1219,9 @@ uv run python scripts/woodwind/clarinet_mozart_k622.py --help   # scripts: scrip
   (`tests/strings/test_strings_rust_spec.py`, `test_strings_rust_player.py`; `spec --freeze`,
   `player_spec --freeze`): the cello's and the bass's tensions and the struck bow's modes come out
   of solves whose last bits move with the thread count. Without the pin 29 cases fail as "stale".
+- **The harp's agreement tests need `OPENBLAS_NUM_THREADS=2`** (`tests/strings/test_harp_rust.py`,
+  as its frozen body was made, and as the harp's compared renders are): on one thread or all of
+  them the Python reference's body modes differ above 2.5 kHz and four cases fail at ~1e-5.
 - Pin BLAS to one thread (`OPENBLAS_NUM_THREADS=1`) when another job saturates the cores. Not for
   `tests/woodwind/test_shell_rust.py`: its tolerance is round-off (1e-9) and two cases miss it by 10 %
   on one thread (the Python reference's sums change).

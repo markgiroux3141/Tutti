@@ -29,6 +29,45 @@ pub struct FingerAt {
     pub pad: Pad,
 }
 
+/// From `t_s` on, pedal `letter` is at `notch` (-1 flat, 0 natural, 1 sharp): every string of
+/// the letter has that many discs engaged (`coupled.PedalAt`).
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+pub struct PedalAt {
+    pub t_s: f64,
+    pub letter: String,
+    pub notch: i8,
+}
+
+/// (K_new, K_old) row-major: a string's modal displacements (or velocities) after its speaking
+/// length changes from `old`'s to `new`'s at the neck end (`coupled.disc_map`): shortened, the
+/// disc's pins hold the string at the new end, the old shape less the straight line from the
+/// board to the displacement they took away; lengthened, the old shape at rest out to the new end.
+pub fn disc_map(old: &Modes, new: &Modes) -> Vec<Vec<f64>> {
+    let (l1, l2) = (old.string.length_m, new.string.length_m);
+    let a = l1.min(l2);
+    let al: Vec<f64> = old.n.iter().map(|n| n * PI / l1).collect();
+    new.n
+        .iter()
+        .map(|m| {
+            let be = m * PI / l2;
+            let b = 2.0 * (-1f64).powf(m + 1.0) / (m * PI);
+            al.iter()
+                .map(|&alpha| {
+                    let d = be - alpha;
+                    let s = be + alpha;
+                    let same = d.abs() < 1e-9 * s;
+                    let first = if same { a } else { (d * a).sin() / d };
+                    let mut p = (2.0 / l2) * (0.5 * (first - (s * a).sin() / s));
+                    if l2 < l1 {
+                        p -= b * (alpha * l2).sin();
+                    }
+                    p
+                })
+                .collect()
+        })
+        .collect()
+}
+
 /// The ports' forces over the take.
 pub struct Performance {
     /// (94, n): the strings' transverse end forces.
@@ -45,9 +84,13 @@ pub fn sample_at(t_s: f64, fs: f64) -> i64 {
     (t_s * fs - 1e-6).ceil() as i64
 }
 
+/// A value per polarization.
+type Pair = [Vec<f64>; 2];
+
 enum Ev {
     Finger(Box<FingerAt>),
     Release { t_s: f64, string: usize },
+    Pedal(PedalAt),
 }
 
 impl Ev {
@@ -55,6 +98,7 @@ impl Ev {
         match self {
             Ev::Finger(f) => f.t_s,
             Ev::Release { t_s, .. } => *t_s,
+            Ev::Pedal(p) => p.t_s,
         }
     }
 }
@@ -387,29 +431,34 @@ fn axial_join(pre: &Rows, n_pre: usize, rows: &Rows, n: usize) -> Rows {
     out
 }
 
-/// Play `events` for `seconds` (`coupled.perform` with `FingerAt`s): the ports' forces.
+/// Play `events` and `pedals` for `seconds` (`coupled.perform` with `FingerAt`s and `PedalAt`s):
+/// the ports' forces.
 #[allow(clippy::too_many_arguments)]
 pub fn perform(
     harp: &Harp,
     body: &Body,
     tuning: &Tuning,
     events: &[FingerAt],
+    pedals: &[PedalAt],
     seconds: f64,
     fs: f64,
     loud: Option<&Loud>,
     with_axial: bool,
 ) -> Result<Performance, String> {
     let n_out = tutti_numpy::np::round_int(seconds * fs).max(0) as usize;
-    let c = Coupled::build(harp, body, tuning, &[]);
+    let mut tuning = tuning.clone();
+    let mut c = Coupled::build(harp, body, &tuning, &[]);
     let n_items = c.items.len();
     let mut amp = vec![c64::new(0.0, 0.0); n_items];
     let mut back = vec![c64::new(0.0, 0.0); n_items];
     let mut t0 = 0.0f64;
     let mut forces = vec![vec![0.0; n_out]; c.n_ports];
     let mut ax = vec![vec![0.0; n_out]; harp.strings.len()];
+    // in the reference's order: the fingers, then the pedals, sorted stably by time
     let mut queue: Vec<Ev> = events
         .iter()
         .map(|e| Ev::Finger(Box::new(e.clone())))
+        .chain(pedals.iter().map(|p| Ev::Pedal(p.clone())))
         .collect();
     queue.sort_by(|a, b| a.t().partial_cmp(&b.t()).expect("finite times"));
     let mut held: HashMap<usize, Held> = HashMap::new();
@@ -463,8 +512,10 @@ pub fn perform(
                     let mut ring_s = 0.0;
                     let mut r: Option<Ring> = None;
                     if let Some(lo) = loud {
+                        let name = Tuning::letter_name(harp, si);
                         let nxt = queue.iter().find_map(|q| match q {
                             Ev::Finger(f) if f.string == si => Some(f.t_s),
+                            Ev::Pedal(p) if p.letter == name => Some(p.t_s),
                             _ => None,
                         });
                         let mut lo = lo.clone();
@@ -472,7 +523,7 @@ pub fn perform(
                             let n_cap = ((nx - i_rel as f64 / fs) * fs).floor() as i64 - 1;
                             if n_cap < 1 {
                                 return Err(format!(
-                                    "string {si}: the gesture at {nx} s lands before the one at {} s is released ({t_rel:.4} s)",
+                                    "string {si}: the gesture or pedal at {nx} s comes before the one at {} s is released ({t_rel:.4} s)",
                                     e.t_s
                                 ));
                             }
@@ -566,6 +617,62 @@ pub fn perform(
                         .unwrap_or(queue.len());
                     queue.insert(at, rel);
                 }
+                Ev::Pedal(pe) => {
+                    let new_t = tuning.with_pedal(harp, &pe.letter, pe.notch)?;
+                    if new_t != tuning {
+                        let ns = harp.strings.len();
+                        let labs: Vec<usize> = (0..ns)
+                            .filter(|&i| Tuning::letter_name(harp, i) == pe.letter)
+                            .collect();
+                        let busy: Vec<usize> = labs
+                            .iter()
+                            .copied()
+                            .filter(|i| held.contains_key(i))
+                            .collect();
+                        if !busy.is_empty() {
+                            return Err(format!(
+                                "pedal {} moved at {} s while a finger holds strings {busy:?}",
+                                pe.letter, pe.t_s
+                            ));
+                        }
+                        // the strings handed back at this instant
+                        let rb = c.r_times(&back);
+                        for (x, y) in z.iter_mut().zip(&rb) {
+                            *x += y;
+                        }
+                        let mut states: Vec<(Pair, Pair)> =
+                            (0..ns).map(|si| take_string(&c, &mut z, si)).collect();
+                        let nc = Coupled::build(harp, body, &new_t, &[]);
+                        for &si in &labs {
+                            let pm = disc_map(&c.modes[si], &nc.modes[si]);
+                            let (q, v) = &states[si];
+                            let map = |x: &[Vec<f64>; 2]| -> [Vec<f64>; 2] {
+                                [0, 1].map(|p| {
+                                    pm.iter()
+                                        .map(|row| row.iter().zip(&x[p]).map(|(a, b)| a * b).sum())
+                                        .collect()
+                                })
+                            };
+                            states[si] = (map(q), map(v));
+                            hist.remove(&si);
+                        }
+                        tuning = new_t;
+                        c = nc;
+                        owns.clear();
+                        back = vec![c64::new(0.0, 0.0); c.items.len()];
+                        z = vec![c64::new(0.0, 0.0); c.items.len()];
+                        for (si, (q, v)) in states.iter().enumerate() {
+                            let zs = put_string(&c.modes[si], q, v);
+                            let k = c.modes[si].len();
+                            for (j, a) in c.items.of(si, IN_PLANE).enumerate() {
+                                z[a] += zs[j];
+                            }
+                            for (j, a) in c.items.of(si, SIDEWAYS).enumerate() {
+                                z[a] += zs[k + j];
+                            }
+                        }
+                    }
+                }
                 Ev::Release { string: si, .. } => {
                     let h = held.remove(&si).expect("a held string");
                     held_order.retain(|x| *x != si);
@@ -635,6 +742,9 @@ pub struct Request {
     pub cents: Vec<f64>,
     pub discs: Vec<u8>,
     pub events: Vec<FingerAt>,
+    /// The pedal changes (none: the tuning's pedals throughout).
+    #[serde(default)]
+    pub pedals: Vec<PedalAt>,
     pub seconds: f64,
     #[serde(default = "default_fs")]
     pub fs: f64,
@@ -666,6 +776,7 @@ impl Request {
             body,
             &self.tuning(),
             &self.events,
+            &self.pedals,
             self.seconds,
             self.fs,
             self.loud.as_ref(),
