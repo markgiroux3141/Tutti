@@ -570,3 +570,160 @@ B2 -20, C3 -19, E flat 3 -12, F sharp 3 -19, C sharp 4 -16 c at mf: a chart by p
 (`horn_chart.py`'s method, the fourth valve first); (5) a tension per dynamic for the 5 c fall
 toward ff; (6) still open: B flat 3's mf, the mf's shape from F3 up, the ff dark on F sharp 1-B
 flat 2, the bottom's fundamental 9-19 dB strong with harmonics 6-8 weak at mf, G sharp 3's pp.
+
+## T5-T6. The lip adopted, the compensating valves, the fingerings by playing, the dynamics
+
+*(2026-12-16, the user: "let's keep working on this instrument until it reaches a point we can
+call done". Fable's order (its section 8) run with the playbook's T5 and T6 merged: the
+fingerings are chosen before the expensive dynamics path, so that the path is run once.)*
+
+### The lip, in a module (`tutti/brass/tuba_horn.py`)
+
+`tuba_horn.LIP` is T3's lip with `contact_k` 0 and `q_closed` 1, its mass law T3's; the floor
+(3.0 kg/m^2) is carried per sample by the Rust loop's opt-in embouchure input
+(`horn_embouchure.simulate`, the horn's): the mass law per sample is
+max(T3's `mu_hz`, 3.0 x f_lip), so the mass is max(T3's law, the floor) at every step, inside a
+line whose lips glide too. **No engine change: of the two ways the write-up named, this is the
+one that needs none** (a floor inside the loop would be an engine change and the user's call).
+A held note played so is the write-up's per-note lip (`fable_tuba_lip.lip_for`) to 1e-9 of the
+cup's pressure, over the floor (F3) and under it (C2): tests/brass/test_tuba_horn.py.
+
+### The compensating valves (`tuba_horn.Tube.comp_loops_m`, `scripts/brass/tuba_comp.py`)
+
+The BE994 is a 3 + 1 compensating tuba; the first tuba had four plain valves (the user's call
+then, 2026-11-29). As the horn's F side: three more valves in the valve section
+(`COMP_SPANS_M`, between the four's spans; provisional: the section is a cylinder at the valve
+bore), pressed with valve k when valve 4 is down (`keys_down`; the player gives each the lesser
+travel of its valve and the fourth, `tuba_player.compensated`). Without them the horn is the
+refitted tube's to the bit (the test). Cut as a maker cuts the slides (the plain loops' rule:
+4 + k puts the 4th resonance 5 + its interval semitones under the open horn's; design:
+optimized): 243.6 / 112.9 / 433.6 mm (`config/brass/tuba_comp.json`). Resonances 2-6 against
+equal temperament from the open horn's (`reports/brass/tuba2/t6/comp.json`; plain -> compensating):
+
+| keys | semitones | res. 2 | res. 3 | res. 4 | res. 5 | res. 6 |
+|---|---|---|---|---|---|---|
+| 1 4 | 7 | +125 -> +96 | +52 -> +6 | +39 -> 0 | +44 -> -2 | +21 -> -22 |
+| 2 4 | 6 | +85 -> +76 | +45 -> +26 | +16 -> 0 | +27 -> +10 | +9 -> -10 |
+| 3 4 | 8 | +165 -> +102 | +64 -> -18 | +69 -> 0 | +63 -> -21 | +47 -> -24 |
+| 1 3 4 | 10 | +237 -> +131 | +113 -> +15 | +137 -> +32 | +107 -> +1 | +112 -> +6 |
+| 1 2 3 4 | 11 | +271 -> +148 | +149 -> +49 | +172 -> +52 | +140 -> +29 | +147 -> +26 |
+
+The second resonance lies far from equal temperament with every valve (open: +13 c over B flat 1;
+valve 1 alone -32 c), so the low notes' pitch is the lips' more than the tube's there.
+
+### The fingerings chosen by playing (`scripts/brass/tuba_chart.py play | pick | slide`)
+
+The horn's method (`horn_chart.py`): every fingering of the 16 (keys 1-4, the compensating loops
+going with 4) with a resonance inside a note's window (-40 to +130 c on resonances 4-12; -160 to
++160 c on 2 and 3, which these lips pull far) is played, the four nearest and the chart's own,
+B0 to F4, on the linear bore at the write-up's slide (-30.5 mm): 15 tensions (0.95-1.30) x 5
+breaths (0.1-1.6 x `tuba_lab.breath_mf_pa`, a unit of pressure), 2 s each; 2 475 tensions, 12 375
+held notes, 64 min on 12 workers (`reports/brass/tuba2/t6/chart_played.json`). A note's place at a
+breath is where the dynamics' path would play it (`horn_dynamics.zero_of` and `guarded`, the
+0.025 margin from the slot's edges); a fingering scores the breaths with a place within 20 c,
+then the nearest, then the fewest keys; the chart's own kept within 5 c of the best.
+
+**A fault found and fixed on the way:** on 34, 134, 234 and 1234 the pedal lies under the scan's
+15 Hz, so their first peak found is the second resonance and every one of their resonances was
+numbered one low (`tuba_chart.numbered` reads the number off the spacing of the next six). That
+is why B0 to C sharp 1 had no fingering; the comp cut was not touched (it picks resonances by
+nearness). Relabelled, 180 tensions more were played (5 min).
+
+**The chart** (`config/brass/tuba_chart.json`, 43 notes B0-F4): from B0 to A1 a tubist's
+fingerings on a compensating B flat tuba, each played well under its second resonance (B0 1234
++146 c, C1 134 +132, C sharp 1 234 +124, D1 34 +103, E flat 1 14 +94, E1 24 +74, F1 4 +47: the
+second resonance is a semitone sharp of the note on the long fingerings and the lips pull it
+down); B1 to B flat 2 the tuba's chart unchanged. Three notes move: **B2 1 2 -> 2 4** (the 6th
+resonance, +2 c, for the 5th's -30) and **C3 1 -> 4** (the 6th, +13, for the 5th's -25): two of the
+write-up's six notes that played off pitch, on a fifth resonance 25-30 c flat; and **G3 1 2 ->
+1 3 4 on its 12th resonance** (1 2 on the 8th plays 7-12 c flat at the margin; an alternate a
+tubist would not reach for first: open, and to be heard). The chart's every note has a place at
+4-5 of the 5 breaths up to B3 (the softest breath, 0.1 x, does not speak from F sharp 3 up), C4-D sharp 4
+at 3, E4 at 2, F4 at 1: the top needs more breath than the grid's lowest, which the dynamics'
+grid (from 0.07 to 2.26 x) covers. Pitch at the places: 0 c on nearly every breath to F3; C sharp 3,
+D sharp 3, F sharp 3, G sharp 3 and D sharp 4 3-15 c flat at the margin (D sharp 3 -22 at the softest).
+
+**The main slide stays** (`slide`): the mean place at the players' mf level over the notes a
+tubist tunes on (resonances 2, 3, 4, 6, 8; 33 notes) is -0.4 c, a pull of -0.7 mm; the
+write-up's -30.5 mm is kept and nothing is re-run.
+
+### The dynamics: the lips follow the breath (`scripts/brass/tuba_dynamics.py grid | path`, reports/brass/tuba2/t5/)
+
+The horn's method on the chart above (`horn_dynamics`' zero, margin 0.025, refine, secant
+passes; nothing of the horn's edited). The grid on the linear bore: 43 notes x 11 breaths (0.07 to
+2.26 x the breath unit) x 15 tensions, 3 870 cells (20 min, `grid.json`). The path on the
+steepened bore: 2 041 cells in six passes, 3 h 10 min on 12 workers (a steepened cell 40-60 s).
+The level is sound power (the "power" point + `fable_tuba_lip.POWER_DB`); the players' targets
+are `fable_tuba_lip.lw_db` (pp 13 dB under mf, ff 13 over: Fable's write-up from Iowa / TinySOL
+and Weinzierl 2018).
+
+**37 of 43 notes reach the players' pp, mf and ff in tune**; as played pp a mean 90.2 dB (softest
+77.6), mf 100.5, ff 112.8 (loudest 121.5). Weinzierl 2018's tubas: loudest 122, softest 71 (their
+table has no means for the tuba). The worst pitch on a note's used run: D2 22 c, D sharp 3 24,
+D sharp 2 18, G sharp 3 17, C sharp 4 16, F sharp 3 15, G1 15 (the rest under 12). Short:
+- **B0, C1, C sharp 1 stop 6 dB under ff** (99-100 dB against 105-106): their steady run ends at
+  1.13 x the breath unit; more breath breaks the note. D1 and D sharp 1 reach to 1.6 x, 1 dB short.
+- **D sharp 4, E4, F4 cannot play soft**: their softest steady breath is 0.56 / 0.8 / 1.13 x, so
+  pp 105.4 / 110.7 / 116.1 dB against the players' 100-101 (E4 and F4 also miss mf by 2.6 and
+  7.6 dB). On the 12th resonance the slot is narrow and soft breaths do not speak there; the tuba's
+  top, which the player rarely asks soft.
+
+**The check** (`tuba_dynamics.py write check`, `config/brass/tuba_play.json`,
+`reports/brass/tuba2/t5/check.json`; every note held 2.5 s on the steepened bore at velocities 0,
+0.25, 0.5, 0.75, 1; 215 notes, 25 min): **43 of 43 speak and hold steady at every dynamic, none
+off; pitch 3.2 / 2.7 / 2.3 / 2.3 / 2.7 c rms from pp to ff** (mean -0.4 to -1.0 c), the level
+within 0.04-0.17 dB rms of its target; over 10 c only D sharp 3 and C sharp 4 at pp (-11 c each).
+
+## T7. The player: the slurs, and stop point 2 (2026-12-17)
+
+`tutti/brass/tuba_player.py` (the horn's player on the tuba's tables, T5's `Follow`),
+`scripts/brass/tuba_phrases.py slurs` (the screen: 26 pairs a b a slurred at 0.6 s a note, a
+fourth to an octave and the open horn's lip slurs, and 8 lines slurred and tongued at 0.5 s, at
+p, mf, f, the even player `PLAIN`; a note lands within 40 c, `tuba_phrases.landing`),
+`scripts/brass/tuba_slurs.py practise | table` (the horn's practised lip slurs on the open tuba's
+16 pairs of partials 2-12: `config/brass/tuba_slurs.json`), `scripts/brass/tuba_hold.py` (below).
+
+**A fault found and fixed:** `tuba_player.compensated` read `brass.Controls.valves` as valves x
+samples; it is samples x valves. Every sample of a line past the fourth was overwritten with its
+minimum against the line's start, so only valves already down on the first note could be
+pressed (a valve line hung on its first fingering). Held notes have a constant track: T5's
+check is untouched. The test now holds the right layout.
+
+**The screen** (126 takes, 12 min on 12 workers; `reports/brass/tuba2/t7/slurs.json`):
+
+| | the rules alone | with the practised table |
+|---|---|---|
+| pairs a b a, slurred | 128 of 156 | 145 of 156 |
+| lines, slurred | 131 of 150 | 142 of 150 |
+| lines, tongued (a soft tongue: `glides` plays it as a slur) | 141 of 150 | 141 of 150 |
+
+Every slur down lands. The practised table (3 648 two-note slurs on the linear bore, 15 min)
+lands the lip slurs up whose two own tensions are far apart: B flat 2 to D3 (the lips +513 c),
+F3 to B flat 3 (+528 c) arrive within 0.1 s. **What does not land, at any arrival up to +480 c
+past the note's own tension, any ease of the breath to 0.8, and any slur length 40-120 ms
+(`tuba_slurs.py`; a 54-take grid on the steepened bore): D3 to F3 and B flat 3 to C4 at p and
+mf** (and the same slurs inside lines, slurred or tongued; G3 to C4, D2 to A2, D sharp 2 to
+B flat 2 by the valves; D sharp 3 to F3 tongued). Only a breath dipped 90 % with a slur of 80-120 ms
+and an arrival 160-320 c past lands them, 0.26-0.35 s late: a gap, not a slur.
+
+**Why: a sounding partial holds far past the next note's tension** (`tuba_hold.py`,
+`reports/brass/tuba2/t7/hold.json`: a note held at mf, the lips glided up 900 c over 1.5 s,
+the pitch by `tuba_lab.pitch_hz` in 50 ms windows; the pitch moves about 5 c for every 100 c
+of the lips while it holds). The lips over their own tension at which the partial lets go:
+
+| note | the lip as played (Fable's) | without the mass floor | T3's lip | the next note's own tension |
+|---|---|---|---|---|
+| D3 (5th) | +585 c | +405 | +345 | F3 +187 |
+| B flat 3 (8th) | +675 | +225 | +285 | C4 +259 |
+| B flat 2 (4th) | +855 | +525 | +495 | D3 +513 |
+| F3 (6th) | +675 | +405 | +435 | B flat 3 +528 |
+
+When it lets go it jumps past the next partial (D3 to the 7th). Coming down, the upper partial
+holds to about +200 c. Narrowing the lips' opening to 0.4 x or doubling the breath with the rise
+moves the hold by under 100 c either way. **This is the playbook's stop point 2**: the model's
+tuba cannot lip-slur between neighbouring partials at p and mf, which a tubist does, and the
+second measure (the hold) agrees with the first (the landings). Every lip tried holds D3 past F3;
+Fable's mass floor (3 kg/m^2, T5) widens the hold by about 1.5 x. A question about the lip
+model, not about the player's values: written up for a stronger model in
+docs/fable/HANDOFF_TUBA_SLURS.md. Nothing of the player is adopted past the screen; the
+listening set (`tuba_phrases.py listen`) is not rendered.

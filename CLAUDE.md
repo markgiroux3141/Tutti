@@ -267,6 +267,21 @@ imported; the instruments are maintained only here. The room engine came over on
   module (the mass floor in a moving line: the horn's embouchure input or a floor in the loop,
   the user's call), the slide and table refitted, six notes off by fingering. The first
   listening set (reports/brass/tuba2/t4/listen/) is at the provisional breath, an ff: unheard.
+  **T5-T7 (2026-12-16/17, TUBA_PLAN.md "T5-T6" and "T7"):** Fable's lip in
+  `tutti/brass/tuba_horn.py` (the mass floor per sample through the horn's embouchure input, no
+  engine change); the BE994's compensating valves (`Tube.comp_loops_m`, `scripts/brass/tuba_comp.py`);
+  the chart chosen by playing (`scripts/brass/tuba_chart.py`, `config/brass/tuba_chart.json`,
+  B0-F4: a tubist's fingerings at the bottom, B2 2 4, C3 4, G3 1 3 4; the slide stays); the
+  dynamics (`scripts/brass/tuba_dynamics.py`, `config/brass/tuba_play.json`): every note held
+  pp-ff in tune, 2.3-3.2 c rms, 37 of 43 reach the tubists' levels (B0-C sharp 1 6 dB short of ff,
+  D sharp 4-F4 not soft), loudest 121.5 dB (Weinzierl 122). The player
+  (`tutti/brass/tuba_player.py`, the horn's on the tuba's tables; `scripts/brass/tuba_phrases.py`,
+  practised lip slurs `scripts/brass/tuba_slurs.py`, `config/brass/tuba_slurs.json`): slurs down
+  and wide slurs land. **Stop point 2 (2026-12-17): a sounding partial holds while the lips rise
+  345-855 c past it** (`scripts/brass/tuba_hold.py`; Fable's mass floor 1.5 x wider than T3's), so
+  D3-F3 and B flat 3-C4 cannot be lip-slurred at p / mf; no player lever (arrival, ease, slur
+  length, opening, breath) gets past it. Handoff with a paste-ready prompt:
+  docs/fable/HANDOFF_TUBA_SLURS.md (the user's call). No listening set of the player yet.
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
   (docs/strings/VIOLIN_HANDOFF.md). Session 25 (2026-12-09) carried over the cello's articulations
   and refitted each to the Philharmonia violinist: col legno battuto (the real bow, the body's

@@ -1,0 +1,9 @@
+{
+ "about": "The BE994's three compensating loops (tutti/brass/tuba_horn.py, scripts/brass/tuba_comp.py cut): each cut so that valve 4 with that valve puts the input impedance's 4th resonance 5 + its interval semitones under the open horn's, the solved bell as the end (design: optimized, as a maker cuts the slides, the plain loops' rule; on the refitted tube, config/brass/tuba_bore_bem.json, at slide 0).",
+ "comp_loops_m": [
+  0.243570363208237,
+  0.11287677669878053,
+  0.4336256497620289
+ ],
+ "open_4th_hz": 115.56268984361306
+}
