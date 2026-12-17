@@ -235,8 +235,38 @@ imported; the instruments are maintained only here. The room engine came over on
   reproduce to 0.005 c), `tutti/brass/tuba_lab.py` (the door lip through `lips.simulate` inside
   `tuba.engine()`: the piston stroke is read at call time; its own pitch reader and tone measure:
   the trumpet's and the horn's readers misread a tuba's weak fundamental), the first tuba's
-  faults split between the tube and the lips (reports/brass/tuba2/t0/). Next: T1-T2 (the
-  mouthpiece, the bell by boundary elements), then T3 the lips.
+  faults split between the tube and the lips (reports/brass/tuba2/t0/). T1 done: no provisional
+  mouthpiece dimension moves the top resonances more than 5 c (the backbore's exit 19 c), kept.
+  T2 (`tutti/brass/tuba_radiation.py`, `scripts/brass/tuba_bell.py`, reports/brass/tuba2/t2/): the
+  bell cut at r = 80 mm (two cuts agree within 1.8 c), solved to 8.5 kHz only (a tuba radiates
+  -54 dB above 5.7 kHz; `horn_bell`'s 12 kHz band would take ~11 GB a worker); with it as the end
+  the 12 resonances are 20.5 c rms (the 1D end's 12.4: the bore's fit absorbed the 1D bell's
+  error), the heights above 300 Hz +5 -> +2.8 dB. The user chose the refit: the bore's 1D part
+  refitted with the solved bell as its end, the bell held (`tutti/brass/tuba_bore.py`,
+  `scripts/brass/tuba_refit.py`, `config/brass/tuba_bore_bem.json`): 12.35 c rms, the loops
+  re-tuned; T2 done. T3, the lips (`scripts/brass/tuba_notes.py`, `tuba_lips.py`,
+  reports/brass/tuba2/t3/): the horn's wide low lip holds 36 of 36 notes; a sweep around it picked
+  the lip "tuba" (cup-wide 33 mm, outward resonance x 0.8, channel 2 mm, mass x 0.35; design):
+  the flat 5th / 8th partials reach their pitch. The bottom's fundamental depends on where it is
+  heard by up to 8 dB (on the axis C2, C sharp 2 in the players' band; F sharp 1-G sharp 1 5-7 dB too
+  strong; the sound power 3-4 dB further out): the listening point is T4's question. On the main
+  slide pushed in 6.3 mm every note holds at mf, -0.3 +- 6.3 c (T3 passes). **T4 hit the
+  playbook's first stop point (2026-12-16):** from B flat 2 up the top at mf is 15-30 dB brighter
+  above 1.5 kHz than TinySOL's tubist (Iowa agrees in direction; its top is hiss), at every
+  breath and every lip tried; made at the lips (shut ~6 % of every cycle at every level); the
+  trumpet's fix (a soft contact) brightens it on the tuba. Handoff with a paste-ready prompt:
+  docs/fable/HANDOFF_TUBA_TOP.md. **Answered (docs/fable/TUBA_TOP_FABLE.md, 2110910): mostly
+  the level** (`tuba_lab.breath_mf_pa` plays a tubist's ff, 110-120 dB of sound power; TU
+  Berlin's calibrated anechoic tubist added, `reports/brass/tuba2/fable/tuberlin.json`), **the
+  rest the lip's mass falling as 1 / f** (a floor at 3.0 kg/m^2) **and T3's contact spring
+  period-doubling** (`contact_k` 0, `q_closed` 1). The candidate (`scripts/brass/fable_tuba_lip.py`,
+  held notes, no engine change, slide -30.5 mm, dynamics by sound power): 36 of 36 at pp / mf /
+  ff, the mf band within 2-6 dB of TinySOL's (B flat 3 14 dB bright). Heard
+  (reports/brass/tuba2/fable/listen/, kept): "they sound pretty good to me"; not adopted. Next,
+  TUBA_PLAN.md "The answer to stop point 1": dynamics by sound power, the lip in a `tuba_*`
+  module (the mass floor in a moving line: the horn's embouchure input or a floor in the loop,
+  the user's call), the slide and table refitted, six notes off by fingering. The first
+  listening set (reports/brass/tuba2/t4/listen/) is at the provisional breath, an ff: unheard.
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
   (docs/strings/VIOLIN_HANDOFF.md). Session 25 (2026-12-09) carried over the cello's articulations
   and refitted each to the Philharmonia violinist: col legno battuto (the real bow, the body's
