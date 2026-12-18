@@ -38,7 +38,6 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.brass import lips
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
@@ -134,9 +133,10 @@ def _model(seed: int):
     line = tp.from_phrase(ph.passages()["ode"].notes)
     for n in line:
         n.vel = tension.VEL
-    ctl = tp.controls(line, tension.chart(), tp.seconds_of(line), tp.EXACT, seed=seed)
+    moves: list = []
+    ctl = tp.controls(line, tension.chart(), tp.seconds_of(line), tp.EXACT, seed=seed, moves=moves)
     horn, net = lab.net_for()
-    y = study.to48(lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)["radiated"])
+    y = study.to48(tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)["radiated"])
     nn = gapped([(n.onset_s, n.midi, n.dur_s) for n in line])
     return f"model_s{seed}", [r for on, m, d in nn if (r := note_onset(y, 48_000, on, d, m))]
 

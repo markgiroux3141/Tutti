@@ -219,15 +219,15 @@ def _ours(args):
     m, dyn, seed = args
     from dataclasses import replace
 
-    from tutti.brass import lips
     from tutti.brass import trumpet_player as tp
     from tutti.woodwind import study
 
     ln = [tp.LineNote(m, 0.2, 1.6, False, lab.DYNAMICS[dyn])]
     hab = replace(tp.EXACT, swell_db=0.0)
-    ctl = tp.controls(ln, tension.chart(), 2.1, hab, seed)
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), 2.1, hab, seed, moves=moves)
     horn, net = lab.net_for()
-    y = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD_AXIS)["radiated"]
+    y = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD_AXIS)["radiated"]
     y48 = np.asarray(study.to48(y), dtype=float)
     seg = held(y48, 48000.0)
     if seg is None or not np.all(np.isfinite(y)):
@@ -322,15 +322,15 @@ def _angle(args):
     m, dyn, seed, balance = args
     from dataclasses import replace
 
-    from tutti.brass import lips
     from tutti.brass import trumpet_player as tp
     from tutti.woodwind import study
 
     db = balance_db(m, lab.DYNAMICS[dyn]) if balance else 0.0
     ln = [tp.LineNote(m, 0.2, 1.6, False, lab.DYNAMICS[dyn], db)]
-    ctl = tp.controls(ln, tension.chart(), 2.1, replace(tp.EXACT, swell_db=0.0), seed)
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), 2.1, replace(tp.EXACT, swell_db=0.0), seed, moves=moves)
     horn, net = lab.net_for()
-    sim = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD_AXIS)
+    sim = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD_AXIS)
     row = {}
     for view, prep in views(horn).items():
         y = np.asarray(study.to48(prep.radiate(sim["bell"])), dtype=float)
@@ -421,7 +421,6 @@ def _listen(args):
     import soundfile as sf
     from scipy import signal
 
-    from tutti.brass import lips
     from tutti.brass import trumpet_player as tp
     from tutti.core import common
     from tutti.woodwind import study
@@ -441,9 +440,12 @@ def _listen(args):
     if balance:
         line = [replace(n, dyn_db=n.dyn_db + balance_db(n.midi, n.vel)) for n in line]
         take += "_balanced"
-    ctl = tp.controls(line, tension.chart(), seconds, replace(habits, drift=drift), seed)
+    moves: list = []
+    ctl = tp.controls(
+        line, tension.chart(), seconds, replace(habits, drift=drift), seed, moves=moves
+    )
     horn, net = lab.net_for()
-    sim = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD_AXIS)
+    sim = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD_AXIS)
     preps = views(horn)
     heard = {v: np.asarray(study.to48(preps[v].radiate(sim["bell"])), float) for v in preps}
     for label, view in LISTEN_VIEWS.items():

@@ -81,10 +81,10 @@ def _cell(args):
     pa = min(over * 7.0 * hz(m), BREATH_MAX_PA)
     o = pa / (7.0 * hz(m))
     if not point:
-        r = ls.held(lab.LIP, m, ry, o, seconds=1.0, nl=nl, bands=False)
+        r = ls.held(lab.lip_for(m), m, ry, o, seconds=1.0, nl=nl, bands=False)
         r["steady"] = ls.steady(r)
         return m, ry, over, r
-    r = ls.held(lab.LIP, m, ry, o, seconds=1.2, nl=nl, rad=FT_POINT, keep=True, bands=False)
+    r = ls.held(lab.lip_for(m), m, ry, o, seconds=1.2, nl=nl, rad=FT_POINT, keep=True, bands=False)
     out = r.pop("out")
     x = out["radiated"][int(0.5 * FS_SIM) :]
     df = _load("df", "trumpet_door_fit.py")
@@ -252,6 +252,47 @@ def secant(cs: list[tuple[float, dict]]) -> float | None:
     return round(ra + float(np.clip(step, -0.04, 0.04)), 5)
 
 
+# The soft end's search (step_path; design): a softest in-tune row more than SOFT_PP_DB over
+# GC's range carried on to ppp has a breath tried under it, at most SOFT_STEPS times, not where
+# a row below that didn't play is within SOFT_GAP of it, nor under SOFT_OVER_MIN x 7 Pa/Hz x f.
+SOFT_PP_DB = 0.5
+SOFT_STEPS = 4
+SOFT_GAP = 1.06
+SOFT_OVER_MIN = 0.2
+
+
+def refine(cells: dict, rows_of: dict, workers: int) -> None:
+    for _ in range(4):  # the secant, where the steepened bore's pitch isn't bracketed
+        want = []
+        for m, by in rows_of.items():
+            for o in by:
+                cs = cells_of(cells, m, o)
+                z = zero_of(cs)
+                if z is not None and abs(z[1]["cents"]) > CLOSE_C:
+                    nxt = secant(cs)
+                    if nxt is not None:
+                        want.append((m, nxt, o))
+        if not want:
+            break
+        cells_run(cells, want, workers)
+
+
+def path_rows(m: int, by: dict, cells: dict) -> list[dict]:
+    rows = []
+    for o, p in sorted(by.items()):
+        cs = cells_of(cells, m, o)
+        z = zero_of(cs)
+        row = {"over": o, "grid_ratio": p["grid_ratio"], "steady": z is not None,
+               "cells": [[ry, c["cents"], c["dba"], c["steady"]] for ry, c in cs]}  # fmt: skip
+        if z is not None:
+            row.update({"ratio": round(z[0], 5), "cents": round(z[1]["cents"], 1),
+                        "dba": round(z[1]["dba"], 2)})  # fmt: skip
+        else:
+            row["ratio"] = p["grid_ratio"]
+        rows.append(row)
+    return rows
+
+
 def step_path(notes, workers: int) -> None:
     grid = load("grid")["notes"]
     try:
@@ -267,33 +308,41 @@ def step_path(notes, workers: int) -> None:
     rows_of = {m: {eff_over(m, p["over"]): p for p in path} for m, path in paths.items()}
     cells_run(cells, [(m, p["grid_ratio"] + d, o) for m, by in rows_of.items()
                       for o, p in by.items() for d in (-0.0125, 0.0, 0.0125)], workers)  # fmt: skip
-    for _ in range(4):  # the secant, where the steepened bore's pitch isn't bracketed
-        want = []
+    refine(cells, rows_of, workers)
+    t_soft = {}
+    for m in rows_of:
+        t = lab.config()["breath"][str(m)]["target_dba"]
+        t_soft[m] = t[0] + lab.DYNAMICS["ppp"] * (t[-1] - t[0])
+    for _ in range(SOFT_STEPS):
+        # the soft end: a note whose softest in-tune row is over GC's range carried on to ppp
+        # (trumpet_lab.breath_pa holds the breath at that row, so ppp would be no softer) has a
+        # breath tried under it, the row found there as the others are: halfway (in log) to a
+        # row below that didn't play, else a grid step down. The wide, light lips radiate
+        # 10-25 dB more at 0.40 x than the one-width lips on the low notes, and C#4 at 0.40 x
+        # wavers where 0.45 x is in tune.
+        more = {}
         for m, by in rows_of.items():
-            for o in by:
-                cs = cells_of(cells, m, o)
-                z = zero_of(cs)
-                if z is not None and abs(z[1]["cents"]) > CLOSE_C:
-                    nxt = secant(cs)
-                    if nxt is not None:
-                        want.append((m, nxt, o))
-        if not want:
+            rows = path_rows(m, by, cells)
+            kept = curve(rows)
+            if not kept or kept[0]["dba"] <= t_soft[m] + SOFT_PP_DB:
+                continue
+            lo = kept[0]
+            below = [r["over"] for r in rows if r["over"] < lo["over"]]
+            if below and lo["over"] / max(below) < SOFT_GAP:
+                continue  # a hole under the row: the note plays no softer in tune
+            o = math.sqrt(lo["over"] * max(below)) if below else lo["over"] * OVERS[0] / OVERS[1]
+            o = eff_over(m, o)
+            if o in by or o < SOFT_OVER_MIN:
+                continue
+            more[m] = o
+            by[o] = {"over": o, "grid_ratio": lo["ratio"]}
+        if not more:
             break
-        cells_run(cells, want, workers)
+        cells_run(cells, [(m, rows_of[m][o]["grid_ratio"] + d, o) for m, o in more.items()
+                          for d in (-0.0125, 0.0, 0.0125)], workers)  # fmt: skip
+        refine(cells, {m: {o: rows_of[m][o]} for m, o in more.items()}, workers)
     for m, by in rows_of.items():
-        rows = []
-        for o, p in by.items():
-            cs = cells_of(cells, m, o)
-            z = zero_of(cs)
-            row = {"over": o, "grid_ratio": p["grid_ratio"], "steady": z is not None,
-                   "cells": [[ry, c["cents"], c["dba"], c["steady"]] for ry, c in cs]}  # fmt: skip
-            if z is not None:
-                row.update({"ratio": round(z[0], 5), "cents": round(z[1]["cents"], 1),
-                            "dba": round(z[1]["dba"], 2)})  # fmt: skip
-            else:
-                row["ratio"] = p["grid_ratio"]
-            rows.append(row)
-        res[str(m)] = rows
+        res[str(m)] = path_rows(m, by, cells)
     save("path", {"overs": OVERS, "notes": dict(sorted(res.items(), key=lambda kv: int(kv[0])))})
     step_report(notes)
 
@@ -387,14 +436,14 @@ def _played(args):
     who, m, dyn, seed = args
     from dataclasses import replace
 
-    from tutti.brass import lips
     from tutti.brass import trumpet_player as tp
 
     over, _seeds = PLAYERS[who]
     ln = [tp.LineNote(m, 0.2, 1.2, False, lab.DYNAMICS[dyn])]
-    ctl = tp.controls(ln, tension.chart(), 1.7, replace(tp.EXACT, **over), seed)
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), 1.7, replace(tp.EXACT, **over), seed, moves)
     horn, net = lab.net_for()
-    y = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=FT_POINT)["radiated"]
+    y = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=FT_POINT)["radiated"]
     if not np.all(np.isfinite(y)):
         return who, m, dyn, seed, None
     df = _load("df", "trumpet_door_fit.py")

@@ -85,7 +85,9 @@ def test_short_marks_cut_the_note_and_connected_ones_keep_the_air():
         assert ctl.tongue[at(0.5) : at(0.9)].max() < 1e-6
         w = at(0.004)
         breath = np.convolve(ctl.mouth_pa, np.ones(w) / w, "same")
-        held = breath[at(0.55)]
+        # the share of the entered note's breath (G4 and A4 blow different breaths at mf since
+        # the low register's embouchure, trumpet_lab.embouchure_of)
+        held = breath[at(0.95)]
         assert abs(breath[at(0.6) : at(0.8)].min() / held - (1 - ease)) < 0.03
         assert abs(int(np.argmin(breath[at(0.6) : at(0.8)])) + at(0.6) - at(0.7)) < at(0.01)
         assert abs(breath[at(0.78)] / breath[at(0.95)] - 1) < 0.03

@@ -39,7 +39,6 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.brass import lips
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
@@ -137,9 +136,12 @@ def measure(y: np.ndarray, fs: float, notes: list[tuple[float, int, float]]) -> 
 def _run(args):
     vname, pair, art_, dyn = args
     ln = line(pair, art_ == "slurred", dyn)
-    ctl = tp.controls(ln, tension.chart(), tp.seconds_of(ln), habits_of(VARIANTS[vname]), seed=1)
+    moves: list = []
+    ctl = tp.controls(
+        ln, tension.chart(), tp.seconds_of(ln), habits_of(VARIANTS[vname]), seed=1, moves=moves
+    )
     horn, net = lab.net_for()
-    out = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)
+    out = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)
     y = study.to48(out["radiated"])
     notes = [(n.onset_s, n.midi, n.dur_s) for n in ln]
     if not np.all(np.isfinite(y)):

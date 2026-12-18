@@ -53,7 +53,8 @@ from dataclasses import dataclass, replace
 import numpy as np
 from scipy import signal
 
-from tutti.brass import brass
+from tutti.brass import brass, horn_embouchure
+from tutti.brass import lips as lip_engine
 from tutti.brass import trumpet_lab as lab
 from tutti.brass.brass import FS_SIM
 from tutti.core.common import rng
@@ -567,10 +568,12 @@ def _note_habits(h: Habits, line: list[LineNote], seed: int) -> list[Habits]:
 
 def controls(
     line: list[LineNote], chart: brass.Chart, seconds: float, habits: Habits | None = None,
-    seed: int = 1,
+    seed: int = 1, moves: list | None = None,
 ) -> brass.Controls:  # fmt: skip
     """The controls for the line (concert pitches; the chart gives each note's valves and lip
-    tension, as for ``brass.perform``; ``habits`` default: ``Habits()``)."""
+    tension, as for ``brass.perform``; ``habits`` default: ``Habits()``). ``moves``: a list
+    given is filled with each note's (the note whose embouchure it is played with, the
+    lips' move into it from, to; s), for ``simulate``. The controls are the same either way."""
     h = habits or Habits()
     line = timed(line, h, seed)
     hs = _note_habits(h, line, seed)
@@ -752,6 +755,8 @@ def controls(
 
     sounding = False
     anchor_off = 1.0
+    anchor_midi = line[0].midi
+    emb: list[tuple[int, float, float]] = []  # per note: its embouchure's note, the move
     lip_own = np.ones(len(line))  # each note's draw as played (a trill's notes: its first's)
     cut_t = None  # the note before's own sounding end, where its mark sets one
     starts: list[float] = []  # per note: from when the lips are this note's
@@ -765,6 +770,7 @@ def controls(
             f_l = f_nom * anchor_off
         else:
             anchor_off = float(lip_off[k])
+            anchor_midi = note.midi
             f_l = f_nom * anchor_off
         lip_own[k] = anchor_off
         nxt = line[k + 1] if k + 1 < len(line) else None
@@ -799,6 +805,7 @@ def controls(
             # 3 with this and slur_share 0.2 (docs/brass/TRUMPET_PLAN.md TP5 "Upward lip slurs")
             t_lip = t0 + h.slur_lip_start_s
             starts.append(t_lip)
+            emb.append((anchor_midi, t_lip, t_lip + slur))
             if h.slur_overshoot_cents and up and "tr" not in marks:
                 lips.ramp(t_lip, slur, f_nom * 2 ** (h.slur_overshoot_cents / 1200))
             else:
@@ -843,10 +850,13 @@ def controls(
                 slur = min(h.slur_s, h.slur_share * spacing) if h.slur_share else h.slur_s
                 lips.ramp(t_on, slur, f_l)
                 starts.append(t_on)
+                emb.append((anchor_midi, t_on, t_on + slur))
             else:
                 lips.ramp(t_on - h.breath_on_s, 3e-4, f_l * 2 ** (hn.onset_cents / 1200))
                 lips.ramp(t_on, hn.settle_s, f_l)
                 starts.append(t_on - h.breath_on_s)
+                t_set = t_on - h.breath_on_s
+                emb.append((anchor_midi, t_set - EMBOUCHURE_SET_S, t_set))
             tongue.ramp(t_on, hn.tongue_release_s, 0.0, "release")
             sounding = True
             t_shape = note.onset_s + 0.02
@@ -970,7 +980,59 @@ def controls(
         )
         lip_hz = lip_hz * follow
     valves = np.stack([t.a for t in pistons], axis=1)
+    if moves is not None:
+        moves.extend(emb)
     return brass.Controls(mouth, tongue.a, lip_hz, valves)
+
+
+# Where two notes of a line have different embouchures (trumpet_lab.embouchure_of: the low
+# register's wider, lighter lips) and the lips don't glide between them (a note tongued from
+# the breath's start), the embouchure is set over this long, ending where the lips take the
+# note's tension (the horn's horn_player.EMBOUCHURE_SET_S; design). Into a slurred or
+# legato-tongued note it moves with the lips' glide.
+EMBOUCHURE_SET_S = 0.02
+
+
+def embouchure(moves: list[tuple[int, float, float]], n: int):
+    """The lips' width (m) and mass law (``Lip.mu_hz``) through a take from ``controls``'
+    ``moves``: one (width_m, mu_hz) where every note has the same, else two tracks of ``n``
+    samples at FS_SIM."""
+    vals = [lab.embouchure_of(m) for m, _t0, _t1 in moves]
+    if len(set(vals)) <= 1:
+        return vals[0] if vals else (lab.LIP.width_m, lab.LIP.mu_hz)
+    ts, ws, ms = [0.0], [vals[0][0]], [vals[0][1]]
+    for k in range(1, len(moves)):
+        if vals[k] == vals[k - 1]:
+            continue
+        t0 = max(moves[k][1], ts[-1])
+        t1 = max(moves[k][2], t0 + 1.0 / FS_SIM)
+        ts += [t0, t1]
+        ws += [vals[k - 1][0], vals[k][0]]
+        ms += [vals[k - 1][1], vals[k][1]]
+    t = np.arange(n) / FS_SIM
+    return np.interp(t, ts, ws), np.interp(t, ts, ms)
+
+
+def simulate(
+    horn: brass.Horn, ctl: brass.Controls, moves: list[tuple[int, float, float]],
+    net: brass.Network | None = None, nl: float = 0.0, radiation=None,
+    engine: str | None = None, lip: lip_engine.Lip | None = None,
+) -> dict:  # fmt: skip
+    """``lips.simulate`` with each note's own lips (``trumpet_lab.lip_for``): the one lip
+    where the line has one embouchure (from B flat 4 up ``trumpet_lab.LIP``, the take as it
+    was), the two as tracks where it crosses between them (``horn_embouchure.simulate``, the
+    Rust loop's ``embouchure``). ``moves``: ``controls``' for this line. ``lip``: the lip the
+    embouchure is set on (a study's variant of ``trumpet_lab.LIP``; its width and mass law are
+    the note's)."""
+    base = lab.LIP if lip is None else lip
+    emb = embouchure(moves, ctl.lip_hz.size)
+    if isinstance(emb[0], float):
+        own = (lab.LIP.width_m, lab.LIP.mu_hz)
+        one = base if emb == own else replace(base, width_m=emb[0], mu_hz=emb[1])
+        return lip_engine.simulate(horn, ctl, one, net, engine=engine, nl=nl, radiation=radiation)
+    return horn_embouchure.simulate(
+        horn, ctl, base, emb[0], emb[1], net, engine=engine, nl=nl, radiation=radiation
+    )
 
 
 def seconds_of(line: list[LineNote], tail_s: float = 0.4) -> float:

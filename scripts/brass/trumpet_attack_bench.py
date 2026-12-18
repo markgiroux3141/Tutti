@@ -34,7 +34,6 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.brass import lips
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
@@ -74,9 +73,10 @@ def take(args):
             n.slurred = True
     habits = replace(tp.LYRICAL_EXACT, **VARIANTS[name])
     seconds = tp.seconds_of(line)
-    ctl = tp.controls(line, tension.chart(), seconds, habits, seed=1)
+    moves: list = []
+    ctl = tp.controls(line, tension.chart(), seconds, habits, seed=1, moves=moves)
     horn, net = lab.net_for()
-    y = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)["radiated"]
+    y = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)["radiated"]
     return name, dynamic, study.to48(y), [art.NoteIn(n.onset_s, n.midi, n.dur_s) for n in line]
 
 

@@ -96,7 +96,7 @@ def cell(args):
     ctl = brass.perform(chart, [Event(0.01, m, True, 0.5), Event(2.0, m, False)], 0.7, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / max(float(ctl.mouth_pa.max()), 1e-9) * p_kpa * 1e3
     horn, net = lab.net_for()
-    out = lips.simulate(horn, ctl, lab.LIP, net, nl=nl, radiation=FT_POINT)
+    out = lips.simulate(horn, ctl, lab.lip_for(m), net, nl=nl, radiation=FT_POINT)
     y = out["radiated"][int(0.35 * FS_SIM) :]
     cup = out["mouthpiece"][int(0.35 * FS_SIM) :]
     ok = bool(np.all(np.isfinite(y)))

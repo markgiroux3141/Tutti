@@ -32,8 +32,12 @@ worktree's fitted caches (cache/brass/); every other take is one command of its 
 
 **Picked up again 2026-12-17** (the user: the second oscillation "might be what I meant" by
 synthesized; "let's pick this up as well as any other tone issues"; branch `trumpet-tone`).
-Gap 2 is found, fixed and adopted by ear (the user, 2026-12-17: "after breath sounds better, let's adopt it"):
-"The noise between the harmonics", below. Next there: gaps 1 and 3.
+Gap 2 is found, fixed and adopted by ear (the user, 2026-12-17: "after breath sounds better,
+let's adopt it"): "The noise between the harmonics", below. Gaps 4 and 5 were measured again
+on the adopted lip (unchanged, below). Gaps 1 and 3: the wide, light lips heard better
+("wide_light sounds better", 2026-12-18) and the low register refitted on them, by the note
+("The low register's embouchure"); adopted by ear on its phrase set. The throat's loss (gap 6)
+was judged not to help and is not done.
 
 ### The gaps
 
@@ -47,6 +51,12 @@ Gap 2 is found, fixed and adopted by ear (the user, 2026-12-17: "after breath so
    player's spectrum (the steepening was checked against F&T's Fig. 9 on the top only), the
    lips' opening and closure there at ff.
    "The loud tone" (Open), "The dynamic range" (the crescendo).
+   **Looked at 2026-12-18 ("The low notes' source"): one fault with gap 3, made in the
+   mouthpiece (its pressure's harmonics fall too fast); lips half as heavy and as wide as the
+   rim give most of the loud top back at the same loudness, at half to two thirds of the
+   breath.** **Heard and refitted 2026-12-18 ("The low register's embouchure"): 2-8 kHz
+   6.5-10 dB nearer the players at every dynamic; the loud 4-8 kHz still 7.5 dB short at ff;
+   new, 8-16 kHz at pp and mf 9-10 dB over. Adopted by ear on the phrase set.**
 2. *A second oscillation on the loud top notes.* D5-B♭5 at ff carry lines 0.65 of the way
    between the harmonics, with every random part off: -28 / -25 / -17 dB re the whole on the
    axis (players -35); off the axis most of it goes with the top (+1 to +6 dB over the
@@ -58,11 +68,24 @@ Gap 2 is found, fixed and adopted by ear (the user, 2026-12-17: "after breath so
    adopted by ear, 2026-12-17. "The noise between the harmonics". Closed.**
 3. *The low notes' fundamental* (the old "h1 excess"): -12 dB re the whole at ff on E3-D4
    against the players' -15 to -30, +12 to +20 dB at pp and mf. "The loud tone".
+   **2026-12-18: gap 1's fault ("The low notes' source"); the refit on the wide, light
+   lips takes 3-3.5 dB of it (+9 to +19 dB over the players left, "The low register's
+   embouchure").**
 4. *The joins.* Every join carries 8-13 dB more between the harmonics than the players'
    (-22 to -26 dB against -31 to -36) and a flash of +3 to +6 dB where theirs is under +2.
-   TRUMPET_LEGATO_PLAN.md "Results".
+   TRUMPET_LEGATO_PLAN.md "Results". **Measured again 2026-12-18 on the lip with its contact
+   timed (`trumpet_legato.py run legato40 --seeds 1 2`): not the contact's noise.** Between
+   the harmonics -21.8 dB tongued, -21.1 slurred (before -22.2, -20.2); the flash + 3.5 and
+   + 2.1 dB (before + 4.5, + 3.4). Open as it was.
 5. *The low register doubles now and then at soft* (period doubling on written B3-E4, A4:
    the Air 7 of 249 soft notes, the Arioso 4 of 310). "The third slide" / the table's margin.
+   **Measured again 2026-12-18 (`trumpet_second.py doubles`: written B3-E4 and A4 tongued at
+   pp, p, mp, 0.25 / 0.5 / 1 s, the player as it performs, four seeds; the trumpet before
+   2026-12-17 against the trumpet since): not the contact's noise.** Notes of 0.5 s and 1 s
+   whose alternate cycles differ by over 0.3 dB: 14 of 168 before, 14 of 168 since (pp 9 -> 11,
+   p 3 -> 3, mp 2 -> 0); concert C4 (written D4, 1 + 3 with the kicked slide) has 17-19 of the
+   49 counted over every length, G4 none. (The 0.25 s notes read doubled 35 of 84 either
+   way: 30 cycles of a note still settling, not a count of doubling.) Open as it was.
 
 **The two ends.**
 
@@ -70,9 +93,14 @@ Gap 2 is found, fixed and adopted by ear (the user, 2026-12-17: "after breath so
    throat at ff). It bends the level's curve toward GC's and takes the impossible air away,
    and does not darken the tone; the price is an engine change in Python and Rust, the lips'
    path and the breath's map fitted again, every render moved. "The two ends' physics".
+   **2026-12-18: judged not to help the low register (brighter at ff at equal level, nothing
+   at mf; "The low register's embouchure"); not done.**
 7. *The loud start* spikes about 3 dB for 10 ms more than the Philharmonia trumpeter's (ours
    2.8-5.9 dB of overshoot, his 1.8); no player's gesture fixes it but on E3 and F5. Heard in
    La Réjouissance's first 10-20 ms of each note (35-65 c sharp there). "The two ends' physics".
+   Measured again 2026-12-18 on the adopted lip and breath noise: unchanged from B♭3 up
+   (2.9-5.2 dB); E3's is smaller with the breath's noise (0.8 dB, one take). The timed contact
+   moves nothing here; open.
 8. *The pp of the top notes.* From B♭4 up the path ends at GC's pp, and A5 / B♭5 at pp
    are unsteady in some takes: the door's narrowest window. What would move it is the lip
    near its threshold (ours 1.6-1.9 Pa/Hz, F&T's players 4-8: "The lip near its threshold",
@@ -1702,6 +1730,17 @@ held). What a player could do about it (`attacks`: the tongue's release over 20-
 breath pushed up with the tongue, the lips started at the note's pitch) fixes it on E3 and
 F5 only. A spike of about 3 dB for 10 ms more than his; left open.
 
+Measured again 2026-12-18 with the contact timed and the breath's noise at players' size
+(`trumpet_ends.py attacks`, one take a note; `ends/attacks.json` now holds these, the earlier
+numbers are in git at d000206). The plain ff start, rise / overshoot: E3 46 ms / 0.8 dB (before
+24 / 3.2), B♭3 21 / 4.1 (14 / 3.7), F4 9 / 2.9 (9 / 2.8), B♭4 7 / 5.2 (5 / 4.9), F5 4 / 3.7
+(4 / 3.8). The spike is the same from B♭3 up. The longer rises on E3 and B♭3 are the measure,
+not the start: the breath's noise is heard before the note (25 dB under the held level where it
+was 37-40), so the -30 dB point comes earlier; the level reaches -6 dB at the same moment as
+before, and the timed contact alone moves nothing (24 / 3.1, 14 / 3.7). E3's spike is smaller with
+the noise (the loudest 10 ms +3.0 -> +0.2 dB re the held level; one take). The pp starts read a
+few ms longer the same way (E3 91 -> 101 ms), every one steady and on pitch.
+
 **The soft start (fine).** His pianissimo starts take 28 ms (low 39 (22-69), middle 27, high
 23) with 0.2 dB of overshoot. Ours at pp: 14-29 ms on B♭3-B♭5, G3 52, E3 91; 4 dB under pp
 19-63 (E3 116), 8 dB under 33-111. A kick of air at the start shortens E3's (91 -> 53-55 ms)
@@ -2200,6 +2239,160 @@ the soft low notes' doubling (gap 5) were measured on the noisy lip: to measure 
 that this is adopted. The horn, the trombone and the tuba play the same loop (the horn's "weak
 second oscillation when loud" with its own lips is a likely relative): theirs to check, each
 with its own ear, not touched here.
+
+### The low notes' source (2026-12-18)
+
+Gaps 1 and 3 of "Status" (E3-F4: the loud top short of the recorded players', the fundamental
+too strong), on the trumpet as adopted on 2026-12-17. `scripts/brass/trumpet_low.py` (`now`,
+`lips`, `level`, `listen`); reports/brass/trumpet/low/ (its README has the tables and the
+listening guide). **Nothing is a default: the held-note set awaits the ear, and a fit of the
+low register on a chosen lip is the user's call.**
+
+**One fault, made in the mouthpiece.** Each low note held through the player at pp, mf, f, ff,
+harmonic by harmonic at the listening point and in the cup (`now`), against Iowa's and the
+Philharmonia trumpeter's (`trumpet_loud.py refs`): the fundamental is 11-26 dB over Iowa's
+and 1-19 dB over the Philharmonia's re the whole note, the 6th to 12th harmonics mostly
+10-25 dB short at pp and mf and 3-15 at ff (B flat 4, the control, is within 7 dB of both at
+ff). The
+cup's pressure is a flat top at 0.9 of the breath with a trough to -2.3 to -3.4 x the breath a
+quarter of the cycle wide (the measured shape: Boutin et al. 2015 on a trombone, a plateau near
+the mouth pressure and a trough of about -2.3 x it), so its harmonics fall fast: the 3rd 8-18
+dB under the fundamental at mf and ff, the 5th and up 24 dB and more. The horn's impedance at
+those harmonics is higher than at the fundamental (E3 on 1-2-3: 30 MOhm at the fundamental,
+42-77 at harmonics 3-5), so the flow through the lips is close to a raised cosine. The bell's
+transfer is as it should be (about 20 dB up from the fundamental to the 6th harmonic, 6-7 dB
+an octave: the standing wave's flow radiating as a point source). The lips shut 7-9 % of the
+cycle (measured players' 6-10 %): not the lever. The two recordings disagree with each other
+by 10-20 dB on E3's and B flat 3's middle harmonics (the Philharmonia's has a comb's marks, a
+room; Iowa's is anechoic), and both ask for less fundamental and more top than ours.
+
+**The lever: the lips' mass and width.** 27 trial lips (the trumpet's with one or two values
+moved) on E3, B flat 3 and F4 at mf and ff, at today's breath over a ladder of tensions, the
+steady cell nearest today's pitch (`lips`, `lips_pilot1.json`): half the mass, the opening as
+wide as the cup's rim (16.5 mm for 10; provisional: model knowledge, a 7C's inner diameter),
+a sharper opening law (`smooth_m` 0.3 mm), a lower swing (x 0.85) and a softer contact enrich
+the note; the lips' Q, the swing's Q and length, the lever, the channel's length and the swept
+flow move it under 3 dB or the wrong way. The softer contact (the tuba's `contact_k` 0,
+`q_closed` 1) keeps the lips shut 13-21 % of the cycle, twice the measured: set aside.
+
+**At today's loudness and pitch** (`level`: breath x tension, the tone read at today's level
+at the listening point), re today's lip:
+
+| | the fundamental's share, dB (E3 G3 B♭3 D4 F4) | 2-4 kHz | 4-8 kHz | the breath |
+|---|---|---|---|---|
+| half the mass, mf | -3.6 -3.6 -2.7 -2.1 -2.5 | +4 +4 +12 +5 +7 | +1 +3 +18 +11 +18 | x 0.58-0.70 |
+| half the mass, ff | -3.2 -3.0 -2.8 -1.8 -2.4 | +13 +9 +7 +2 +3 | +5 +2 +8 +5 +9 | x 0.63-0.76 |
+| wide and half the mass, mf | -5.0 -4.3 -3.9 -3.1 -3.1 | +8 +9 +15 +6 +7 | +4 +6 +17 +13 +21 | x 0.48-0.61 |
+| wide and half the mass, ff | -5.4 -4.4 -3.8 -3.5 -3.2 | +17 +12 +7 +3 +3 | +15 +10 +9 +11 +10 | x 0.51-0.67 |
+| asked at ff (today's less Iowa's / the Philharmonia's) | 11-19 / 5-10 less | 1-17 / 3-19 more | 3-14 / 5-18 more | |
+
+The horn's low register's lesson carries over: wide and light, the low notes get most of the
+loud top the recordings ask for and a quarter to a half of the fundamental's excess. Each
+note's centroid at ff, E3 to F4: today 697-1118 Hz, wide and light 1046-1387, Iowa's
+1384-1470, the Philharmonia's fortissimo 1106-1846.
+
+**Its cost is the breath, and the throat's loss answers half of it.** The wide, light lip
+plays today's loudness at half to two thirds of today's pressure, and today's pressures are
+the measured trumpeter's (F&T's GC on F3: 1.6 kPa at his softest, 4.4 at his ff; ours on E3
+1.2 and 4.7). Today's lip has the opposite fault: 1.0 l/s on E3 at ff (a trumpeter's air is
+0.1-0.6; gap 9 on the low notes). With the mouthpiece throat's loss ("The two ends' physics";
+`trumpet_ends.throat_loss`, K 0.66; `level_eq2.json`) the wide, light lip needs 0.74 / 0.83 /
+0.93 of today's pressure at ff on E3 / B flat 3 / F4, passes 0.7-1.0 l/s, and keeps its tone
+(2-4 kHz +17 / +7 / +3 dB, 4-8 kHz +14 / +7 / +8); K 1.0 gives 0.84 / 0.99 / 1.15. At mf the
+throat's loss does nothing (the flow is small): the mf breath stays at 0.5-0.65 of today's,
+under GC's softest pressure, where the model already speaks too easily (gap 8). On today's
+lip the throat's loss alone moves the low notes' bands under 4 dB (K 0.66 at ff), but for
+E3's 2-4 kHz (+6) and F4's 8-16 kHz (+8).
+
+**For the ear** (`listen`, reports/brass/trumpet/low/listen/, -20 LUFS, dry and with the
+plate): E3, G3, B flat 3, D4, F4 held in turn at mf and at ff, `held_<dynamic>_today`,
+`_light` (half the mass) and `_wide_light`, every note within 1.2 c and 0.6 dB of today's.
+Held notes with plain starts: a trial lip has no fitted tensions, so no phrase yet.
+
+**If one is chosen** (the user's call: a fit, and every low-register render moved): the lip's
+width and mass by the note as on the horn (`horn_lab.embouchure_of`, the Rust loop's
+embouchure input), today's lip from about B flat 4 up with a join of a few steps; the tension
+table, the breath's map and the lips' path for the low notes fitted again. The throat's loss
+is a separate call (gap 6: an engine option and the whole range's breath map).
+
+### The low register's embouchure (2026-12-18)
+
+**Heard** (the user on reports/brass/trumpet/low/listen/, 2026-12-18): "wide_light sounds
+better, we can do 2 (the refit) and 3 (the throat loss) if you think it will help". The refit
+is done; the throat's loss is not (below). **Adopted** (the user on the phrase set
+reports/brass/trumpet/low/join/listen/, 2026-12-18: "let's adopt wide"); its files are
+kept, `_narrow` beside `_wide`.
+
+**The lips by the note** (`trumpet_lab.embouchure_of`, `lip_for`; the horn's way,
+`horn_lab.embouchure_of`): up to concert F4 the wide, light lips (16.5 mm, the mass law
+`mu_hz` x 0.5: design, optimized on the pilot and the ear; 16.5 mm just inside the model's cup,
+whose rim is 16.8 mm across, `trumpet.PROFILE`), from concert B flat 4 the lip's own (10 mm),
+F sharp 4 to A4 in even steps (15.2 / 13.9 / 12.6 / 11.3 mm, x 0.6 / 0.7 / 0.8 / 0.9; design).
+By the note, so every note from B flat 4 up plays as before, to the sample. A table row carries
+its `"embouchure": [width_m, mu_hz]`. **A line that crosses the join is played with the two
+values per sample** through the Rust loop's embouchure input (`horn_embouchure.simulate`, its
+Python reference brought level with the timed contact): `trumpet_player.controls(..., moves=)`
+reports where the lips move into each note (with the glide of a slur or a soft tongue, else over
+`EMBOUCHURE_SET_S` 20 ms before the breath), `trumpet_player.simulate(horn, ctl, moves, ...)`
+plays it (`lip=` a study's variant of the lip; `tests/brass/test_trumpet_embouchure.py`). Every
+script that plays the trumpet goes through it.
+
+**The refit** (concert E3 to A4, MIDI 52-69): the door's
+tension table, its level and map twice over, then the lips' path on the steepened bore
+(`trumpet_dynamics.py grid`, `path`, `write`, `check`; about 95 min on 14 workers, shared). The
+one-width fit is kept beside each file as `*_narrow.json` (`config/brass/trumpet_narrow.json`,
+`door_fit/{level,map,table}_narrow.json`, `dynamics/{cells,grid,path,check}_narrow.json`);
+`trumpet_low.py --fit narrow` plays it.
+
+**The soft end needed one rule** (`trumpet_dynamics.py` `SOFT_*`, design): the wide, light lips
+radiate 10-25 dB more at the grid's softest breath (0.40 x 7 Pa/Hz x f) than the one-width lips
+on the low notes (E3 60 dB(A) against 35), so the path ended at about GC's pp and ppp (pp - 4
+dB, "Past ff and under pp") played no softer. A note whose softest in-tune row is more than
+0.5 dB over GC's range carried on to ppp has a breath tried under it, halfway (in log) to a row
+below that didn't play, else a grid step down (x 0.8), at most four times, not under 0.2 x. E3,
+F sharp 3 to B flat 3 now reach ppp at 0.32 x; B3 (written C sharp 4) wavers at 0.40 x and is in
+tune at 0.42 x, 1.9 dB short of ppp. Run on the refitted notes only: C5 to D5's ppp, short since
+2026-12-13, is as it was.
+
+**The check** (every note held through the player, `check`): with the lips following the
+breath, all 31 notes pp to ff within +0.2 to +0.3 dB of GC's level (worst +0.5), the low notes
+0.2-0.9 c rms (the one-width fit 0.4-1.7), none off pitch; the range pp to ff 24.6 dB (GC's
+24.8). **The player's draws spread the low notes more**: 13.3 c rms at mf (the one-width fit
+9.2, the top half of the range 14.5 as before; URMP's trumpeters 10-12). The draws are in the
+lips' tension, and the light lips move the pitch 1.9 x as far per cent of tension at mf (the
+config's slope 0.11-0.23 -> 0.19-0.30 c per cent): the low notes now spread as the top does.
+Not changed (open).
+
+**Against the players** (`trumpet_low.py now --fit wide`, `now_wide.json`; E3, G3, B flat 3,
+D4, F4 held through the player at the listening point; ours less Iowa's and the Philharmonia
+trumpeter's, the mean over the notes and both players, dB):
+
+| | the fundamental | 1-2 kHz | 2-4 kHz | 4-8 kHz | 8-16 kHz |
+|---|---|---|---|---|---|
+| pp, one width / refit | +13.1 / +10.7 | -12.8 / -6.5 | -9.3 / -1.2 | -2.5 / +4.8 | +3.3 / +10.2 |
+| mf | +22.0 / +18.8 | -10.9 / -7.7 | -19.1 / -12.5 | -21.6 / -11.1 | -1.6 / +8.6 |
+| f | +10.9 / +7.4 | -4.3 / -1.3 | -17.0 / -9.3 | -20.4 / -13.4 | -17.6 / -9.3 |
+| ff | +12.6 / +9.2 | -1.9 / -0.7 | -9.9 / -3.3 | -14.2 / -7.5 | -9.0 / -6.7 |
+
+The fundamental's excess 3-3.5 dB less, 2-8 kHz 6.5-10 dB nearer, at every dynamic; what is
+left is the fundamental (gap 3) and the loud 4-8 kHz. **New: 8-16 kHz at pp and mf 9-10 dB over
+the players** (it was even): a thing to listen for.
+
+**The phrase set** (`trumpet_low.py phrases --fit narrow | wide`, reports/brass/trumpet/low/
+join/listen/ `<phrase>_<narrow|wide>.wav`, -20 LUFS, dry and with the plate; invented phrases
+across the join, seed 1): `arpeggio_mf` (F3 to D5 slurred up, tongued down), `call_ff`,
+`melody_p` (lyrical), `join_scale_mp` (F4 to C5 and back), `swell_pp_ff` (B flat 3, F3). Screened
+(`phrases.json`): the one-width fit's arpeggio loses its last F3 (20 dB under the line, off
+pitch); the refit plays every note on pitch. Both flag F sharp 4 and B4 in the scale as unsteady
+(the same on both); the refit's B flat 4 in the arpeggio, slurred up from F4 across the join,
+wavers at its arrival (on pitch).
+
+**The throat's loss: not done.** It would not help the low register. At ff, at GC's level, it
+made the loud tone brighter, not darker (4-8 kHz +2.7 to +3.8 dB on C4-C5; C5's 8-16 kHz +15),
+and at mf it does nothing (the flow is small), so it cannot lift the soft notes' breath back to
+the measured trumpeter's. Its one gain is the loud breath (0.74-0.93 of the one-width lip's at
+ff on the wide, light lips, against 0.51-0.67), at the price of an engine option and the whole
+range fitted again. Gap 6 stands as it was.
 
 ### Articulations (2026-12-13)
 

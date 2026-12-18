@@ -121,7 +121,6 @@ def _held(args):
     m, k_loss, pa, seed, keep = args
     from dataclasses import replace
 
-    from tutti.brass import lips
     from tutti.brass import trumpet_player as tp
     from tutti.performance import align
 
@@ -131,9 +130,10 @@ def _held(args):
     vel, db = lab.dynamic_of(m, pa / (BREATH_K_PA_HZ * hz(m)))
     ln = [tp.LineNote(m, 0.2, 1.4, False, vel, db)]
     hab = replace(tp.EXACT, **(CALM if seed == 0 else {"swell_db": 0.0}))
-    ctl = tp.controls(ln, tension.chart(), 1.9, hab, max(seed, 1))
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), 1.9, hab, max(seed, 1), moves=moves)
     horn, net = lab.net_for()
-    sim = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=FT_POINT)
+    sim = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=FT_POINT)
     y = sim["radiated"]
     if not np.all(np.isfinite(y)):
         return m, k_loss, pa, seed, None, None
@@ -372,7 +372,7 @@ def _attack(args):
     hab = replace(tp.EXACT, **CALM, **hab_over)
     ctl = tp.controls(ln, tension.chart(), 1.9, hab, 1)
     horn, net = lab.net_for()
-    lip = replace(lab.LIP, **lip_over) if lip_over else lab.LIP
+    lip = replace(lab.lip_for(m), **lip_over) if lip_over else lab.lip_for(m)
     sim = lips.simulate(horn, ctl, lip, net, nl=1.0, radiation=FT_POINT)
     y = sim["radiated"]
     if not np.all(np.isfinite(y)):
@@ -450,7 +450,6 @@ def _bound(args):
     kind, m = args
     from dataclasses import replace
 
-    from tutti.brass import lips
     from tutti.brass import trumpet_player as tp
     from tutti.core import common
     from tutti.woodwind import study
@@ -472,9 +471,10 @@ def _bound(args):
                 t += beats * 0.36
             t += 0.5
     hab = tp.EXACT if kind == "fanfare" else replace(tp.EXACT, **CALM)
-    ctl = tp.controls(ln, tension.chart(), tp.seconds_of(ln), hab, 1)
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), tp.seconds_of(ln), hab, 1, moves=moves)
     horn, net = lab.net_for()
-    sim = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=FT_POINT)
+    sim = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=FT_POINT)
     y = sim["radiated"]
     health = tension.note_health(y, FS_SIM, [(a, mm, b - a) for _d, mm, a, b in spans])
     rows = []
@@ -534,14 +534,16 @@ def _draw(job: tuple) -> dict:
     m, vel, way, seed = job
     from dataclasses import replace
 
-    from tutti.brass import lips
     from tutti.brass import trumpet_player as tp
     from tutti.performance import align
 
     ln = [tp.LineNote(m, 0.3, 1.5, False, vel)]
-    ctl = tp.controls(ln, tension.chart(), 2.1, replace(tp.LYRICAL_EXACT, **DRAW_WAYS[way]), seed)
+    moves: list = []
+    ctl = tp.controls(
+        ln, tension.chart(), 2.1, replace(tp.LYRICAL_EXACT, **DRAW_WAYS[way]), seed, moves=moves
+    )
     horn, net = lab.net_for()
-    y = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)["radiated"]
+    y = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)["radiated"]
     tk = align.pitch_track(y, FS_SIM, fmin=140.0, fmax=1500.0, hop_s=0.01)
     sel = (tk.t_s >= 0.4) & (tk.t_s <= 1.7) & np.isfinite(tk.midi)
     c = 100 * (tk.midi[sel] - m)

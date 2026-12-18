@@ -126,6 +126,47 @@ LIP_WIDE = replace(LIP_DOOR, smooth_m=0.75e-3, swing_open=1.0)
 # as it was, which the horn's, the trombone's and the tuba's lips are still built from (each
 # to be checked with its own ear).
 LIP = replace(LIP_WIDE, contact_timed=1.0)
+# The low register's embouchure (2026-12-18; docs/brass/TRUMPET_PLAN.md "The low notes' source";
+# the user on reports/brass/trumpet/low/listen/: "wide_light sounds better"). On E3-F4 the
+# pressure in our mouthpiece was nearly a sine (its harmonics falling fast: at ff 2-22 dB short
+# of the recorded players' 2-8 kHz, the fundamental 11-26 dB over Iowa's), and of 27 trial lips
+# the levers were the lips' mass and width: up to F4 the opening as wide as the mouthpiece's
+# rim (16.5 mm for 10) with half the mass, the horn's low register's lesson (horn_lab
+# EMBOUCHURE_LOW). From B flat 4 up the lip's own (B flat 4 was the study's control, within
+# 7 dB of the players), and between them even steps a semitone (F sharp 4 15.2 mm and 0.6 of
+# the mass, G4 13.9 and 0.7, G sharp 4 12.6 and 0.8, A4 11.3 and 0.9). Design: optimized on the
+# pilot (reports/brass/trumpet/low/lips_pilot1.json, level_eq*.json) and the ear; provisional:
+# no trumpeter's lip measurement was found; 16.5 mm is just inside the model's own cup (16.8 mm
+# across at the rim, trumpet.PROFILE).
+# The tension per note, the breath's map and the lips' path are fitted on each note's own
+# embouchure (scripts/brass/trumpet_door_fit.py, trumpet_dynamics.py); a line that crosses the
+# join is played with the two per sample (trumpet_player.simulate, horn_embouchure's loop).
+EMBOUCHURE_LOW = (16.5e-3, 0.5)  # the width, m, and the mass's share, at and under ...
+EMBOUCHURE_LOW_TOP = 65  # ... concert F4
+EMBOUCHURE_OWN_FROM = 70  # concert B flat 4: from here up the lip's own
+
+
+def embouchure_of(midi: int) -> tuple[float, float]:
+    """(the lips' width, m, their mass law, ``Lip.mu_hz``) a concert note is played with."""
+    own = (LIP.width_m, LIP.mu_hz)
+    if midi >= EMBOUCHURE_OWN_FROM:
+        return own
+    wide, share = EMBOUCHURE_LOW
+    if midi <= EMBOUCHURE_LOW_TOP:
+        return wide, round(share * LIP.mu_hz, 4)
+    s = (EMBOUCHURE_OWN_FROM - midi) / (EMBOUCHURE_OWN_FROM - EMBOUCHURE_LOW_TOP)
+    return (round(own[0] + s * (wide - own[0]), 6),
+            round(own[1] * (1.0 + s * (share - 1.0)), 4))  # fmt: skip
+
+
+def lip_for(midi: int) -> lips.Lip:
+    """The lips a concert note is played with: ``LIP`` with the note's embouchure."""
+    width_m, mu_hz = embouchure_of(midi)
+    if (width_m, mu_hz) == (LIP.width_m, LIP.mu_hz):
+        return LIP
+    return replace(LIP, width_m=width_m, mu_hz=mu_hz)
+
+
 # The third slide kicked (2026-12-04; docs/brass/TRUMPET_PLAN.md TP5 "The third slide"): the horn plays
 # 1-2-3 ~24 c sharp, as a trumpet does (each loop tuned alone: trumpet.py's docstring), and the
 # table could pull concert B3 (written C#4) into tune only onto a narrow lip-tension island between

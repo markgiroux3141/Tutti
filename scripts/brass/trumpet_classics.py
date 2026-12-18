@@ -529,7 +529,6 @@ def _render(args):
     )
     from dataclasses import replace
 
-    from tutti.brass import lips
     from tutti.core import common
     from tutti.woodwind import study
 
@@ -539,12 +538,13 @@ def _render(args):
     if drift is not None:  # None: the player's own degree
         habits = replace(habits, drift=drift)
     seconds = tp.seconds_of(line, TAIL_S)
-    ctl = tp.controls(line, tension.chart(), seconds, habits, seed)
+    moves: list = []
+    ctl = tp.controls(line, tension.chart(), seconds, habits, seed, moves=moves)
     line = tp.timed(line, habits, seed)
     for r, n in zip(rows, line, strict=True):
         r["onset_s"], r["dur_s"] = round(n.onset_s, 3), round(n.dur_s, 3)
     horn, net = lab.net_for()
-    y = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)["radiated"]
+    y = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)["radiated"]
     health = tension.note_health(y, FS_SIM, [(n.onset_s, n.midi, n.dur_s) for n in line])
     spec = importlib.util.spec_from_file_location(
         "df", ROOT / "scripts" / "brass" / "trumpet_door_fit.py"

@@ -42,7 +42,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.brass import brass, lips  # noqa: E402
+from tutti.brass import brass  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
@@ -323,11 +323,17 @@ def _run(args):
     over.pop("_arts", None)
     brass.port_areas = leaky_ports(leak) if leak else _PORTS  # set on every job
     ln = line(pair, art_ == "slurred", dyn)
+    moves: list = []
     ctl = tp.controls(
-        ln, tension.chart(), tp.seconds_of(ln), replace(tp.LYRICAL_EXACT, **{**OLD, **over}), seed
+        ln,
+        tension.chart(),
+        tp.seconds_of(ln),
+        replace(tp.LYRICAL_EXACT, **{**OLD, **over}),
+        seed,
+        moves=moves,
     )
     horn, net = lab.net_for()
-    out = lips.simulate(horn, ctl, lab.LIP, net, nl=nl, radiation=lab.RAD)
+    out = tp.simulate(horn, ctl, moves, net, nl=nl, radiation=lab.RAD)
     y = study.to48(out["radiated"])
     key = (vname, pair, art_, dyn, seed)
     if not np.all(np.isfinite(y)):
@@ -488,11 +494,17 @@ def _phrase(args):
     vname, over, dyn, seed = args
     over = {k: v for k, v in over.items() if not k.startswith("_")}
     ln = phrase(dyn)
+    moves: list = []
     ctl = tp.controls(
-        ln, tension.chart(), tp.seconds_of(ln), replace(tp.LYRICAL_EXACT, **{**OLD, **over}), seed
+        ln,
+        tension.chart(),
+        tp.seconds_of(ln),
+        replace(tp.LYRICAL_EXACT, **{**OLD, **over}),
+        seed,
+        moves=moves,
     )
     horn, net = lab.net_for()
-    y = study.to48(lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)["radiated"])
+    y = study.to48(tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)["radiated"])
     notes = [(n.onset_s, n.midi, n.dur_s) for n in ln]
     rows = joins_of(y, FS, notes)
     health = tension.note_health(y, FS, notes)

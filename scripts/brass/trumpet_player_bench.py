@@ -32,14 +32,15 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.brass import lips
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
 from tutti.performance import articulation as art  # noqa: E402
 from tutti.woodwind import study  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("ph", ROOT / "scripts" / "brass" / "trumpet_phrases.py")
+_spec = importlib.util.spec_from_file_location(
+    "ph", ROOT / "scripts" / "brass" / "trumpet_phrases.py"
+)
 ph = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ph)
 OUT = ROOT / "reports" / "brass" / "trumpet" / "player_bench"
@@ -116,9 +117,10 @@ def render(args) -> dict:
     table = tension.table(1, verbose=False)
     chart = tension.chart(table)
     seconds = tp.seconds_of(line)
-    ctl = tp.controls(line, chart, seconds, habits, seed)
+    moves: list = []
+    ctl = tp.controls(line, chart, seconds, habits, seed, moves=moves)
     horn, net = lab.net_for()
-    y = lips.simulate(horn, ctl, lab.LIP, net, radiation=lab.RAD)["radiated"]
+    y = tp.simulate(horn, ctl, moves, net, radiation=lab.RAD)["radiated"]
     y48 = study.to48(y)
     notes = [art.NoteIn(n.onset_s, n.midi, n.dur_s) for n in line]
     rows = art.measure(y48, 48_000, notes)

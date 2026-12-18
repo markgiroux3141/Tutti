@@ -19,6 +19,9 @@ kick twice a cycle; ``lips.Lip.contact_timed`` times it inside the step.
              and the law fitted to them (``BREATH_LAW``).
     listen   one performance of six takes three ways: before, the contact timed (``_after``),
              and with the breath's noise at the players' size (``_after_breath``).
+    doubles  gap 5 measured again (the low register's soft notes doubling their period now
+             and then: written B3-E4 and A4 at pp, p, mp, short and long, the player as it
+             performs, several seeds), on the trumpet before 2026-12-17 and since.
 
     uv run python scripts/brass/trumpet_second.py lines range breath listen
 
@@ -146,12 +149,12 @@ def analyse(out: dict, m: int, t0: float, t1: float) -> dict:
 def _line(args):
     m, vel, nl = args
     over, ratio = ff_cell(m, vel)
-    got = play(m, over, ratio, 2.0, nl, lab.LIP)
+    got = play(m, over, ratio, 2.0, nl, lab.lip_for(m))
     row = analyse(got["out"], m, 0.9, 1.9)
     row |= {"over": round(over, 3), "ratio": round(ratio, 4), **got["res"]}
     z = ls.impedance(m, geo=lab.GEO)
     row["peaks"] = [(round(f, 1), round(a / 1e6, 1), round(q, 1)) for f, a, q in ls.peaks(z)]
-    ms, s = ls.modes(lab.LIP, ratio * hz(m), over * 7.0 * hz(m), z)
+    ms, s = ls.modes(lab.lip_for(m), ratio * hz(m), over * 7.0 * hz(m), z)
     row["modes"] = [
         (round(md.f_hz, 1), round(md.gain, 2), round(md.lip_deg, 0)) for md in (ms or [])[:8]
     ]
@@ -226,7 +229,7 @@ def _cell(args):
     m, over, ratio, nl, kw = args
     kw = dict(kw)
     throat_loss(kw.pop("_throat", None))
-    lip = replace(lab.LIP, **kw) if kw else lab.LIP
+    lip = replace(lab.lip_for(m), **kw) if kw else lab.lip_for(m)
     try:
         got = play(m, over, ratio, 1.6, nl, lip)
     except Exception as e:  # a cell that blows up is a cell that doesn't play
@@ -304,10 +307,15 @@ def _ranged(args):
     spec.loader.exec_module(df)
     over, _seeds = WHO[who]
     ln = [tp.LineNote(m, 0.2, 1.2, False, lab.DYNAMICS[dyn])]
-    ctl = tp.controls(ln, tension.chart(), 1.7, replace(tp.EXACT, **BREATH_BEFORE, **over), seed)
+    moves: list = []
+    ctl = tp.controls(
+        ln, tension.chart(), 1.7, replace(tp.EXACT, **BREATH_BEFORE, **over), seed, moves=moves
+    )
     horn, net = lab.net_for()
     lip = replace(lab.LIP, contact_timed=timed)
-    sim = lips.simulate(horn, ctl, lip, net, nl=1.0, radiation=radiation.Radiation(point="ft_1m"))
+    sim = tp.simulate(
+        horn, ctl, moves, net, lip=lip, nl=1.0, radiation=radiation.Radiation(point="ft_1m")
+    )
     y = sim["radiated"]
     key = (who, m, dyn, seed, timed)
     if not np.all(np.isfinite(y)):
@@ -412,10 +420,11 @@ def _breath(args):
     else:
         brass.BREATH_NOISE = noise
     ln = [tp.LineNote(m, 0.2, 1.6, False, lab.DYNAMICS[dyn])]
-    ctl = tp.controls(ln, tension.chart(), 2.1, habits, 1)
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), 2.1, habits, 1, moves=moves)
     horn, net = lab.net_for()
     lip = replace(lab.LIP, contact_timed=timed)
-    y = lips.simulate(horn, ctl, lip, net, nl=1.0, radiation=lab.RAD)["radiated"]
+    y = tp.simulate(horn, ctl, moves, net, lip=lip, nl=1.0, radiation=lab.RAD)["radiated"]
     seg = tl.held(np.asarray(study.to48(y), dtype=float), 48000.0)
     st = tl.tone_stats(seg, 48000.0, hz(m)) if seg is not None else None
     keep = ("cyc_sd_db", "pitch_sd_c", "level_sd_db", *NOISE_KEYS)
@@ -524,9 +533,10 @@ def _listen(args):
     rows = {}
     for label, (timed, breath) in LABELS.items():
         hab = replace(habits, **(BREATH_LAW if breath else BREATH_BEFORE))
-        ctl = tp.controls(written, tension.chart(), seconds, hab, seed)
+        moves: list = []
+        ctl = tp.controls(written, tension.chart(), seconds, hab, seed, moves=moves)
         lip = replace(lab.LIP, contact_timed=timed)
-        y = lips.simulate(horn, ctl, lip, net, nl=1.0, radiation=lab.RAD)["radiated"]
+        y = tp.simulate(horn, ctl, moves, net, lip=lip, nl=1.0, radiation=lab.RAD)["radiated"]
         health = tension.note_health(y, FS_SIM, [(n.onset_s, n.midi, n.dur_s) for n in line])
         long = [h for h, n in zip(health, line, strict=True) if n.dur_s >= 0.25]
         rows[label] = {
@@ -562,11 +572,78 @@ def step_listen(workers: int, seed: int) -> None:
     print("->", OUT / "listen")
 
 
+# --- doubles --------------------------------------------------------------------------------
+
+DOUBLE_NOTES = (57, 58, 59, 60, 61, 62, 67)  # written B3 .. E4 and A4, concert
+DOUBLE_VELS = ("pp", "p", "mp")
+DOUBLE_DURS = (0.25, 0.5, 1.0)
+
+
+def _doubles(args):
+    dyn, dur, seed, label = args
+    from tutti.brass import trumpet_player as tp
+
+    vel = lab.DYNAMICS[dyn]
+    ln = [tp.LineNote(m, 0.3 + k * (dur + 0.3), dur, False, vel)
+          for k, m in enumerate(DOUBLE_NOTES)]  # fmt: skip
+    timed, breath = LABELS[label]
+    hab = replace(tp.Habits(), **(BREATH_LAW if breath else BREATH_BEFORE))
+    seconds = tp.seconds_of(ln, 0.3)
+    line = tp.timed(ln, hab, seed)
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), seconds, hab, seed, moves=moves)
+    horn, net = lab.net_for()
+    lip = replace(lab.LIP, contact_timed=timed)
+    y = tp.simulate(horn, ctl, moves, net, lip=lip, nl=1.0, radiation=lab.RAD)["radiated"]
+    health = tension.note_health(y, FS_SIM, [(n.onset_s, n.midi, n.dur_s) for n in line])
+    rows = [{"midi": n.midi, "on_pitch": h["on_pitch"], "alt_db": h["alt_db"],
+             "cyc_sd_db": h["cyc_sd_db"]} for h, n in zip(health, line, strict=True)]  # fmt: skip
+    return dyn, dur, seed, label, rows
+
+
+def step_doubles(workers: int, seeds: list[int]) -> None:
+    jobs = [(d, dur, s, lb) for lb in ("before", "after_breath") for d in DOUBLE_VELS
+            for dur in DOUBLE_DURS for s in seeds]  # fmt: skip
+    res: dict = {}
+    with ProcessPoolExecutor(workers) as ex:
+        for dyn, dur, seed, label, rows in ex.map(_doubles, jobs):
+            take = {"dyn": dyn, "dur_s": dur, "seed": seed, "notes": rows}
+            res.setdefault(label, []).append(take)
+    save("doubles", res)
+    show_doubles()
+
+
+def show_doubles() -> None:
+    res = load("doubles")
+    print(
+        "== gap 5: soft low notes that double their period (alternate cycles over "
+        f"{tension.STEADY_ALT_DB} dB apart), off pitch, of all"
+    )
+    for label, takes in res.items():
+        for dyn in DOUBLE_VELS:
+            cells = []
+            for dur in DOUBLE_DURS:
+                notes = [n for t in takes if t["dyn"] == dyn and t["dur_s"] == dur
+                         for n in t["notes"]]  # fmt: skip
+                dbl = sum(n["alt_db"] > tension.STEADY_ALT_DB for n in notes)
+                off = sum(n["on_pitch"] < tension.ON_PITCH for n in notes)
+                cells.append(f"{dur:g} s: {dbl} doubled, {off} off, of {len(notes)}")
+            print(f"   {label:12s} {dyn:2s}  " + ";  ".join(cells))
+        allv = [n for t in takes for n in t["notes"]]
+        by = {m: sum(n["alt_db"] > tension.STEADY_ALT_DB for n in allv if n["midi"] == m)
+              for m in DOUBLE_NOTES}  # fmt: skip
+        notes = " ".join(f"{name(m)} {k}" for m, k in by.items())
+        print(f"   {label:12s} by note (concert): {notes}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument(
-        "steps", nargs="+", choices=("lines", "cells", "show", "range", "listen", "breath")
+        "steps",
+        nargs="+",
+        choices=("lines", "cells", "show", "range", "listen", "breath", "doubles", "show-doubles"),
     )
+    ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4])
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--notes", type=int, nargs="+", default=[74, 77, 82])
     ap.add_argument("--vels", type=float, nargs="+", default=[0.65, 1.0])
@@ -590,6 +667,10 @@ def main() -> None:
             step_listen(args.workers, args.seed)
         elif step == "range":
             step_range(args.workers, args.who, args.timed)
+        elif step == "doubles":
+            step_doubles(args.workers, args.seeds)
+        elif step == "show-doubles":
+            show_doubles()
         else:
             show_lines()
 
