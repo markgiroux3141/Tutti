@@ -1,0 +1,263 @@
+{
+ "geo": "88h",
+ "length_m": 2.7238,
+ "slide_m": 1.39439,
+ "cup_cm3": 11.0,
+ "pop_hz": 521.5,
+ "cut_x_m": 2.5388,
+ "tmm_mouth": {
+  "rows": [
+   {
+    "n": 2,
+    "hz": 111.78,
+    "efp": -73.0,
+    "efp_re4": -66.4,
+    "meas_efp_re4": -64.0,
+    "efp_re4_off": -2.4,
+    "db_over": 2.8
+   },
+   {
+    "n": 3,
+    "hz": 174.79,
+    "efp": -1.1,
+    "efp_re4": 5.5,
+    "meas_efp_re4": -3.8,
+    "efp_re4_off": 9.3,
+    "db_over": 2.6
+   },
+   {
+    "n": 4,
+    "hz": 232.32,
+    "efp": -6.6,
+    "efp_re4": 0.0,
+    "meas_efp_re4": 0.0,
+    "efp_re4_off": 0.0,
+    "db_over": 4.8
+   },
+   {
+    "n": 5,
+    "hz": 291.09,
+    "efp": -2.5,
+    "efp_re4": 4.1,
+    "meas_efp_re4": 34.3,
+    "efp_re4_off": -30.2,
+    "db_over": 2.1
+   },
+   {
+    "n": 6,
+    "hz": 351.72,
+    "efp": 9.5,
+    "efp_re4": 16.0,
+    "meas_efp_re4": 18.3,
+    "efp_re4_off": -2.3,
+    "db_over": -0.4
+   },
+   {
+    "n": 7,
+    "hz": 408.84,
+    "efp": 3.1,
+    "efp_re4": 9.7,
+    "meas_efp_re4": 15.2,
+    "efp_re4_off": -5.5,
+    "db_over": 0.0
+   },
+   {
+    "n": 8,
+    "hz": 465.01,
+    "efp": -5.2,
+    "efp_re4": 1.4,
+    "meas_efp_re4": 23.8,
+    "efp_re4_off": -22.4,
+    "db_over": -1.6
+   },
+   {
+    "n": 9,
+    "hz": 531.94,
+    "efp": 23.7,
+    "efp_re4": 30.3,
+    "meas_efp_re4": 27.2,
+    "efp_re4_off": 3.1,
+    "db_over": -3.2
+   },
+   {
+    "n": 10,
+    "hz": 598.25,
+    "efp": 44.7,
+    "efp_re4": 51.3,
+    "meas_efp_re4": 37.2,
+    "efp_re4_off": 14.1,
+    "db_over": -1.0
+   }
+  ]
+ },
+ "tmm_bem": {
+  "rows": [
+   {
+    "n": 2,
+    "hz": 111.78,
+    "efp": -73.1,
+    "efp_re4": -65.5,
+    "meas_efp_re4": -64.0,
+    "efp_re4_off": -1.5,
+    "db_over": 2.9
+   },
+   {
+    "n": 3,
+    "hz": 174.75,
+    "efp": -1.5,
+    "efp_re4": 6.0,
+    "meas_efp_re4": -3.8,
+    "efp_re4_off": 9.8,
+    "db_over": 2.7
+   },
+   {
+    "n": 4,
+    "hz": 232.18,
+    "efp": -7.6,
+    "efp_re4": 0.0,
+    "meas_efp_re4": 0.0,
+    "efp_re4_off": 0.0,
+    "db_over": 4.9
+   },
+   {
+    "n": 5,
+    "hz": 290.82,
+    "efp": -4.0,
+    "efp_re4": 3.5,
+    "meas_efp_re4": 34.3,
+    "efp_re4_off": -30.8,
+    "db_over": 2.2
+   },
+   {
+    "n": 6,
+    "hz": 351.12,
+    "efp": 6.5,
+    "efp_re4": 14.1,
+    "meas_efp_re4": 18.3,
+    "efp_re4_off": -4.2,
+    "db_over": -0.2
+   },
+   {
+    "n": 7,
+    "hz": 407.47,
+    "efp": -2.7,
+    "efp_re4": 4.9,
+    "meas_efp_re4": 15.2,
+    "efp_re4_off": -10.3,
+    "db_over": 0.2
+   },
+   {
+    "n": 8,
+    "hz": 463.46,
+    "efp": -10.9,
+    "efp_re4": -3.4,
+    "meas_efp_re4": 23.8,
+    "efp_re4_off": -27.2,
+    "db_over": -1.5
+   },
+   {
+    "n": 9,
+    "hz": 530.19,
+    "efp": 18.0,
+    "efp_re4": 25.6,
+    "meas_efp_re4": 27.2,
+    "efp_re4_off": -1.6,
+    "db_over": -3.4
+   },
+   {
+    "n": 10,
+    "hz": 594.82,
+    "efp": 34.7,
+    "efp_re4": 42.3,
+    "meas_efp_re4": 37.2,
+    "efp_re4_off": 5.1,
+    "db_over": -1.9
+   }
+  ]
+ },
+ "net_bem": {
+  "rows": [
+   {
+    "n": 2,
+    "hz": 114.07,
+    "efp": -38.0,
+    "efp_re4": -53.6,
+    "meas_efp_re4": -64.0,
+    "efp_re4_off": 10.4,
+    "db_over": 3.2
+   },
+   {
+    "n": 3,
+    "hz": 177.45,
+    "efp": 25.1,
+    "efp_re4": 9.5,
+    "meas_efp_re4": -3.8,
+    "efp_re4_off": 13.3,
+    "db_over": 2.7
+   },
+   {
+    "n": 4,
+    "hz": 235.31,
+    "efp": 15.6,
+    "efp_re4": 0.0,
+    "meas_efp_re4": 0.0,
+    "efp_re4_off": 0.0,
+    "db_over": 4.8
+   },
+   {
+    "n": 5,
+    "hz": 294.44,
+    "efp": 17.4,
+    "efp_re4": 1.8,
+    "meas_efp_re4": 34.3,
+    "efp_re4_off": -32.5,
+    "db_over": 2.0
+   },
+   {
+    "n": 6,
+    "hz": 355.08,
+    "efp": 25.9,
+    "efp_re4": 10.4,
+    "meas_efp_re4": 18.3,
+    "efp_re4_off": -7.9,
+    "db_over": -0.4
+   },
+   {
+    "n": 7,
+    "hz": 411.56,
+    "efp": 14.6,
+    "efp_re4": -1.0,
+    "meas_efp_re4": 15.2,
+    "efp_re4_off": -16.2,
+    "db_over": 0.2
+   },
+   {
+    "n": 8,
+    "hz": 468.09,
+    "efp": 6.3,
+    "efp_re4": -9.3,
+    "meas_efp_re4": 23.8,
+    "efp_re4_off": -33.1,
+    "db_over": -1.6
+   },
+   {
+    "n": 9,
+    "hz": 535.28,
+    "efp": 34.6,
+    "efp_re4": 19.0,
+    "meas_efp_re4": 27.2,
+    "efp_re4_off": -8.2,
+    "db_over": -3.5
+   },
+   {
+    "n": 10,
+    "hz": 599.99,
+    "efp": 49.7,
+    "efp_re4": 34.2,
+    "meas_efp_re4": 37.2,
+    "efp_re4_off": -3.0,
+    "db_over": -2.1
+   }
+  ]
+ }
+}

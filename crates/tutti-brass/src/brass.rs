@@ -102,6 +102,61 @@ pub struct BrassModel {
     /// The bell's fitted admittance in place of the L || R (`tutti/brass/radiation.py`).
     #[serde(default)]
     pub load: Option<EndLoad>,
+    /// A slide: cells and nodes whose coefficients follow a per-sample extension
+    /// (`tutti/brass/trombone_slide.py`, whose Python loop is the reference). None: the horn's
+    /// own coefficients, bit for bit.
+    #[serde(default)]
+    pub slide: Option<SlideModel>,
+}
+
+/// The slide's coefficients tabulated over its extension (a uniform grid `ext0 + k dext`,
+/// k < `nk_ext`), linearly interpolated per sample: the slide's cells' c0, c1, c2 and its
+/// nodes' kp (the stretched cells' masses, volumes and loss scales at each extension).
+#[derive(Deserialize)]
+pub struct SlideModel {
+    pub cells: Vec<usize>,
+    pub nodes: Vec<usize>,
+    pub ext0: f64,
+    pub dext: f64,
+    pub nk_ext: usize,
+    /// nk_ext x cells, row-major.
+    pub c0: Vec<f64>,
+    pub c1: Vec<f64>,
+    /// nk_ext x nk x cells, row-major.
+    pub c2: Vec<f64>,
+    /// nk_ext x nodes, row-major.
+    pub kp: Vec<f64>,
+    /// The slide's cell length (m) per extension (nk_ext), for the steepening's lengths
+    /// (`SteepModel::slide_n`); empty: the steepening's layout is held.
+    #[serde(default)]
+    pub lens: Vec<f64>,
+}
+
+impl SlideModel {
+    fn check(&self, nn: usize, nc: usize, nk: usize, end: usize) -> Result<(), String> {
+        let ncs = self.cells.len();
+        let nns = self.nodes.len();
+        let k = self.nk_ext;
+        if k < 2 || self.dext.is_nan() || self.dext <= 0.0 {
+            return Err("brass_run: the slide's grid needs two extensions and a step".into());
+        }
+        if self.c0.len() != k * ncs
+            || self.c1.len() != k * ncs
+            || self.c2.len() != k * nk * ncs
+            || self.kp.len() != k * nns
+            || (!self.lens.is_empty() && self.lens.len() != k)
+        {
+            return Err("brass_run: the slide's tables don't match".into());
+        }
+        if self.cells.iter().any(|&c| c >= nc)
+            || self.nodes.iter().any(|&j| j >= nn || j == 0 || j == end)
+        {
+            return Err(
+                "brass_run: a slide index past the network (or the cup's, the end's)".into(),
+            );
+        }
+        Ok(())
+    }
 }
 
 /// The end node's load as a trapezoidal state space (`radiation.Load.discrete`):
@@ -151,6 +206,9 @@ impl BrassModel {
         {
             return Err("brass_run: an index past the network".into());
         }
+        if let Some(sl) = &self.slide {
+            sl.check(self.nn, nc, nk, self.end)?;
+        }
         Ok(())
     }
 }
@@ -168,6 +226,8 @@ pub struct BrassInputs<'a> {
     /// `tutti/brass/horn_embouchure.py`, whose Python loop is the reference). None: the
     /// lip's own, bit for bit.
     pub embouchure: Option<(&'a [f64], &'a [f64])>,
+    /// The slide's extension (m) per sample, with the model's `slide` (None: no slide).
+    pub slide: Option<&'a [f64]>,
 }
 
 pub struct BrassOutputs {
@@ -216,7 +276,7 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
 
     // Per cell, packed: its nodes, coefficients and loss states side by side (the reference's
     // rows padded with zeros to NK: + 0 * dq leaves the sums unchanged).
-    let cells: Vec<Cell> = (0..nc)
+    let mut cells: Vec<Cell> = (0..nc)
         .map(|c| {
             let mut c2 = [0.0; NK];
             for (k, v) in c2.iter_mut().enumerate().take(nk) {
@@ -233,6 +293,13 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
         .collect();
     let mut km = [0.0; NK];
     km[..nk].copy_from_slice(&m.km);
+    // The nodes' kp (the slide's follow its extension).
+    let mut kpv = m.kp.clone();
+    let slide = match (&m.slide, inp.slide) {
+        (Some(sm), Some(tr)) => Some((sm, tr)),
+        _ => None,
+    };
+    let mut ext_now = f64::NAN;
     let mut p = vec![0.0f64; nn];
     let mut q = vec![0.0f64; nc];
     let mut q_new = vec![0.0f64; nc];
@@ -277,6 +344,35 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
         if h.is_nan() {
             h = hrest;
             h_prev = hrest;
+        }
+        // The slide at this step: its cells' and nodes' coefficients at the extension.
+        if let Some((sm, tr)) = slide {
+            let ext = tr[i];
+            if ext != ext_now {
+                ext_now = ext;
+                let t = ((ext - sm.ext0) / sm.dext).clamp(0.0, (sm.nk_ext - 1) as f64);
+                let k = (t.floor() as usize).min(sm.nk_ext - 2);
+                let f = t - k as f64;
+                let ncs = sm.cells.len();
+                let nns = sm.nodes.len();
+                for (a, &c) in sm.cells.iter().enumerate() {
+                    let (i0, i1) = (k * ncs + a, (k + 1) * ncs + a);
+                    let cl = &mut cells[c];
+                    cl.c0 = sm.c0[i0] + f * (sm.c0[i1] - sm.c0[i0]);
+                    cl.c1 = sm.c1[i0] + f * (sm.c1[i1] - sm.c1[i0]);
+                    for j in 0..nk {
+                        let (j0, j1) = ((k * nk + j) * ncs + a, ((k + 1) * nk + j) * ncs + a);
+                        cl.c2[j] = sm.c2[j0] + f * (sm.c2[j1] - sm.c2[j0]);
+                    }
+                }
+                for (a, &jn) in sm.nodes.iter().enumerate() {
+                    let (i0, i1) = (k * nns + a, (k + 1) * nns + a);
+                    kpv[jn] = sm.kp[i0] + f * (sm.kp[i1] - sm.kp[i0]);
+                }
+                if let (false, Some(st)) = (sm.lens.is_empty(), steep.as_mut()) {
+                    st.slide_len(sm.lens[k] + f * (sm.lens[k + 1] - sm.lens[k]));
+                }
+            }
         }
         // Flows from the pressures at step i.
         for (((cl, s), (qn, dpc)), &qc) in cells
@@ -374,7 +470,7 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
             div[cl.r] += qc;
             dl[cl.l] += qc;
         }
-        for ((pj, &kpj), (&a, &b)) in p.iter_mut().zip(&m.kp).zip(div.iter().zip(&dl)) {
+        for ((pj, &kpj), (&a, &b)) in p.iter_mut().zip(&kpv).zip(div.iter().zip(&dl)) {
             *pj += kpj * (a - b);
         }
         let pn1 = if let Some(ld) = &m.load {
@@ -524,6 +620,13 @@ pub struct SteepModel {
     /// The step, for `tube_run` only (`run` takes the model's).
     #[serde(default)]
     pub dt_tube: f64,
+    /// A slide's entries (`trombone_slide.steep_slide`): how many of each entry's two cells
+    /// are the slide's, and the other's length, so its 1 / length follows the slide's cell
+    /// length per sample (`Steep::slide_len`). Empty: the lengths are held.
+    #[serde(default)]
+    pub slide_n: Vec<f64>,
+    #[serde(default)]
+    pub fixed_len: Vec<f64>,
 }
 
 impl SteepModel {
@@ -539,7 +642,11 @@ impl SteepModel {
             self.ub.len(),
             self.face.len(),
         ];
-        if same.iter().any(|&n| n != k) || self.ck.len() != self.cells.len() {
+        if same.iter().any(|&n| n != k)
+            || self.ck.len() != self.cells.len()
+            || self.slide_n.len() != self.fixed_len.len()
+            || (!self.slide_n.is_empty() && self.slide_n.len() != k)
+        {
             return Err("brass_run: the steepening's arrays differ in length".into());
         }
         let bad = self.node.iter().any(|&j| j >= nn)
@@ -564,6 +671,8 @@ impl SteepModel {
 struct Steep<'a> {
     m: &'a SteepModel,
     dt: f64,
+    /// Each entry's 1 / length: the model's, or following a slide (`slide_len`).
+    inv_len: Vec<f64>,
     wbar: [Vec<f64>; 2],
     w: Vec<f64>,
     w1: Vec<f64>,
@@ -629,6 +738,7 @@ impl<'a> Steep<'a> {
         Steep {
             m,
             dt,
+            inv_len: m.inv_len.clone(),
             wbar: [z(), z()],
             w: z(),
             w1: z(),
@@ -675,10 +785,20 @@ impl<'a> Steep<'a> {
         for j in 0..k {
             self.r[j] = if m.interior[j] != 0 {
                 let prev = if j > 0 { self.fc[j - 1] } else { 0.0 };
-                -m.inv_len[j] * (self.fc[j] - prev)
+                -self.inv_len[j] * (self.fc[j] - prev)
             } else {
                 0.0
             };
+        }
+    }
+
+    /// The slide's entries at a slide cell length `ls` (m): 2 / (n ls + the other's length).
+    fn slide_len(&mut self, ls: f64) {
+        let m = self.m;
+        for (j, &n) in m.slide_n.iter().enumerate() {
+            if n > 0.0 {
+                self.inv_len[j] = 2.0 / (n * ls + m.fixed_len[j]);
+            }
         }
     }
 

@@ -1,0 +1,15 @@
+56 takes on 4 workers
+D5c: D5 at 0.45 x the mf breath, lips -25.0 c re the row (ratio 1.2761)
+  raise c       -37.5    -25.0    -12.5     +0.0    +12.5    +25.0    +37.5
+  silence       -199      -22      -22      -21      -20      -19      -18 
+  below_t       -200     -197      -21      -21      -20      -19      -18 
+  above_t       -199      -23      -22      -21      -20      -19      -17 
+  below_s       -199     -197     -196      -23      -20      -19      -18 
+  window -18.8..+37.5 c (56.2 wide, open at the ladder end); sound power from silence 99.0-99.6 dB (the row's target 97.8)
+D5d: D5 at 0.33 x the mf breath, lips -50.0 c re the row (ratio 1.2578)
+  raise c       -37.5    -25.0    -12.5     +0.0    +12.5    +25.0    +37.5
+  silence        -29      -24    -1222      -21      -18      -16     +111 
+  below_t       -199      -24      -22d     -21      -19      -17      -15 
+  above_t        -27      -24    -1222      -21      -19      -16       -4 
+  below_s       -199     -189     -100      -27      -19      -16       -8 
+  window -6.2..+31.2 c (37.5 wide); sound power from silence 92.8-94.1 dB (the row's target 97.8)

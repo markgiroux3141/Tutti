@@ -1,0 +1,18 @@
+{
+ "cut_z_m": -0.1823,
+ "cut_r_m": 0.02,
+ "nodes": 646,
+ "m_rest": 3.249231275152579,
+ "load_report": {
+  "unconstrained_rel_err_median": 0.0019051687476281146,
+  "unconstrained_re_min": -0.0034730824340434116,
+  "poles": 80,
+  "states": 81,
+  "rel_err_median": 0.0020844024893665793,
+  "rel_err_p95": 0.0037068377022425473,
+  "rel_err_max": 0.012214986402424128,
+  "re_y_min": 9.330244406992545e-18,
+  "max_pole_re": -0.00044188911463918025
+ },
+ "seconds": 336.7
+}

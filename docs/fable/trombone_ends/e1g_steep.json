@@ -1,0 +1,164 @@
+[
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": -0.3,
+  "cents": -230.5
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": -0.3,
+  "cents": -227.2
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": -0.3,
+  "cents": 10.8
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": -1.2,
+  "cents": -265.8
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": -1.2,
+  "cents": -1.6
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": -1.2,
+  "cents": 4.2
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": 0.8,
+  "cents": -230.7
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": 0.8,
+  "cents": -226.1
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": 0.8,
+  "cents": 10.3
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": 4.0,
+  "cents": -211.6
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": 4.0,
+  "cents": 5.0
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": 4.0,
+  "cents": 7.4
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": 1.0,
+  "cents": -216.5
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": 1.0,
+  "cents": 0.9
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": 1.0,
+  "cents": 3.2
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": 4.1,
+  "cents": -190.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": 4.1,
+  "cents": -187.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": 4.1,
+  "cents": -171.1
+ }
+]

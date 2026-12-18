@@ -1,0 +1,86 @@
+[
+ {
+  "depth_x": 1.0,
+  "throat_mm": 3.2,
+  "cup_cm3": 5.63,
+  "pop_hz": 560.0,
+  "q": 33.9
+ },
+ {
+  "depth_x": 1.0,
+  "throat_mm": 3.5,
+  "cup_cm3": 5.65,
+  "pop_hz": 570.0,
+  "q": 34.5
+ },
+ {
+  "depth_x": 1.25,
+  "throat_mm": 3.2,
+  "cup_cm3": 7.04,
+  "pop_hz": 502.0,
+  "q": 32.4
+ },
+ {
+  "depth_x": 1.25,
+  "throat_mm": 3.5,
+  "cup_cm3": 7.06,
+  "pop_hz": 512.0,
+  "q": 33.0
+ },
+ {
+  "depth_x": 1.5,
+  "throat_mm": 3.2,
+  "cup_cm3": 8.45,
+  "pop_hz": 457.5,
+  "q": 30.5
+ },
+ {
+  "depth_x": 1.5,
+  "throat_mm": 3.5,
+  "cup_cm3": 8.47,
+  "pop_hz": 467.0,
+  "q": 32.2
+ },
+ {
+  "depth_x": 1.75,
+  "throat_mm": 3.2,
+  "cup_cm3": 9.86,
+  "pop_hz": 422.0,
+  "q": 29.1
+ },
+ {
+  "depth_x": 1.75,
+  "throat_mm": 3.5,
+  "cup_cm3": 9.88,
+  "pop_hz": 431.0,
+  "q": 29.7
+ },
+ {
+  "depth_x": 2.0,
+  "throat_mm": 3.2,
+  "cup_cm3": 11.27,
+  "pop_hz": 392.5,
+  "q": 28.0
+ },
+ {
+  "depth_x": 2.0,
+  "throat_mm": 3.5,
+  "cup_cm3": 11.29,
+  "pop_hz": 401.5,
+  "q": 29.7
+ },
+ {
+  "depth_x": 2.25,
+  "throat_mm": 3.2,
+  "cup_cm3": 12.68,
+  "pop_hz": 367.5,
+  "q": 27.2
+ },
+ {
+  "depth_x": 2.25,
+  "throat_mm": 3.5,
+  "cup_cm3": 12.71,
+  "pop_hz": 376.5,
+  "q": 29.0
+ }
+]

@@ -1,0 +1,20 @@
+48 takes on 3 workers
+40 of 48
+D4 -> F4 s p   (reach: 0 100 200 300)
+   ease 0.3 dwell  0 ms        -260  -260  -260    +1
+   ease 0.6 dwell  0 ms        -260    +3    +3    +4
+D4 -> F4 s mf   (reach: 0 100 200 300)
+   ease 0.3 dwell  0 ms        -235  -234    +5    +5
+   ease 0.6 dwell  0 ms        -233    +5    +5    +5
+F4 -> G4 s p   (reach: 0 100 200 300)
+   ease 0.3 dwell  0 ms        -225  -224   +11    +8
+   ease 0.6 dwell  0 ms        -225  -224   +13   +10
+F4 -> G4 s mf   (reach: 0 100 200 300)
+   ease 0.3 dwell  0 ms        -205  -205    +3  +195
+   ease 0.6 dwell  0 ms        -205    +4    +4    +3
+G4 -> A4 s p   (reach: 0 100 200 300)
+   ease 0.3 dwell  0 ms        -187  -188    +5    +6
+   ease 0.6 dwell  0 ms        -187  -188    +6    +7
+G4 -> A4 s mf   (reach: 0 100 200 300)
+   ease 0.3 dwell  0 ms        -170  -170    +6    +6
+   ease 0.6 dwell  0 ms        -170    +6    +6    +6

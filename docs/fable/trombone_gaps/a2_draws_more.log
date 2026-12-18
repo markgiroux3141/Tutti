@@ -1,0 +1,36 @@
+7 joins x 4 variants = 28 takes
+F4 -> G4 t p seed 1
+   lips+level      +9.3 c  breath  1344.8 Pa  lips +349.7 c  slide  70.40 mm  onset 0.7500  scoop -10.4  stop 30.0 ms
+   lips_half     -224.0 c  breath  1308.3 Pa  lips +349.2 c  slide  70.45 mm  onset 0.7591  scoop -10.4  stop 28.2 ms
+   room20          +7.3 c  breath  1308.3 Pa  lips +359.2 c  slide  70.45 mm  onset 0.7591  scoop -0.4  stop 28.2 ms
+   room30         +10.1 c  breath  1308.3 Pa  lips +360.8 c  slide  70.45 mm  onset 0.7591  scoop -0.0  stop 28.2 ms
+G4 -> A4 t p seed 1
+   lips+level      +4.3 c  breath  1374.5 Pa  lips +290.2 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   lips_half     -188.2 c  breath  1337.1 Pa  lips +291.5 c  slide  79.85 mm  onset 0.7591  scoop -22.5  stop 28.2 ms
+   room20          +5.3 c  breath  1337.1 Pa  lips +301.5 c  slide  79.85 mm  onset 0.7591  scoop -12.5  stop 28.2 ms
+   room30          +5.9 c  breath  1337.1 Pa  lips +307.5 c  slide  79.85 mm  onset 0.7591  scoop -2.5  stop 28.2 ms
+G4 -> A4 t p seed 2
+   lips+level      +5.5 c  breath  1594.3 Pa  lips +319.6 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   lips_half     -185.3 c  breath  1580.1 Pa  lips +327.6 c  slide  78.76 mm  onset 0.7551  scoop -22.5  stop 27.7 ms
+   room20          +7.3 c  breath  1580.1 Pa  lips +320.4 c  slide  78.76 mm  onset 0.7551  scoop -12.5  stop 27.7 ms
+   room30          +8.1 c  breath  1580.1 Pa  lips +328.9 c  slide  78.76 mm  onset 0.7551  scoop -2.5  stop 27.7 ms
+D4 -> F4 s p seed 3
+   lips+level    -262.2 c  breath  1510.0 Pa  lips +265.4 c  slide  13.00 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   lips_half       -1.0 c  breath  1569.5 Pa  lips +275.2 c  slide  14.14 mm  onset 0.7478  scoop -33.9  stop 34.0 ms
+   room20        -262.2 c  breath  1569.5 Pa  lips +265.1 c  slide  14.14 mm  onset 0.7478  scoop -33.9  stop 34.0 ms
+   room30        -262.8 c  breath  1569.5 Pa  lips +265.1 c  slide  14.14 mm  onset 0.7478  scoop -33.9  stop 34.0 ms
+F4 -> G4 s p seed 1
+   lips+level      +5.3 c  breath  1344.8 Pa  lips +349.7 c  slide  70.40 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   lips_half       -5.3 c  breath  1308.3 Pa  lips +349.2 c  slide  70.46 mm  onset 0.7591  scoop -31.2  stop 28.2 ms
+   room20         -56.4 c  breath  1308.3 Pa  lips +359.2 c  slide  70.46 mm  onset 0.7591  scoop -31.2  stop 28.2 ms
+   room30          +2.4 c  breath  1308.3 Pa  lips +360.8 c  slide  70.46 mm  onset 0.7591  scoop -31.2  stop 28.2 ms
+G4 -> A4 leg pp seed 2
+   lips+level     -43.1 c  breath  1063.8 Pa  lips +258.3 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   lips_half     -184.4 c  breath  1064.5 Pa  lips +258.5 c  slide  78.71 mm  onset 0.7551  scoop -29.1  stop 27.7 ms
+   room20        -187.7 c  breath  1064.5 Pa  lips +260.8 c  slide  78.71 mm  onset 0.7551  scoop -29.1  stop 27.7 ms
+   room30        -189.4 c  breath  1064.5 Pa  lips +260.8 c  slide  78.71 mm  onset 0.7551  scoop -29.1  stop 27.7 ms
+G4 -> A4 leg p seed 1
+   lips+level      +4.0 c  breath  1374.5 Pa  lips +290.2 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   lips_half     -185.5 c  breath  1337.1 Pa  lips +291.5 c  slide  79.86 mm  onset 0.7591  scoop -31.2  stop 28.2 ms
+   room20          +5.2 c  breath  1337.1 Pa  lips +301.5 c  slide  79.86 mm  onset 0.7591  scoop -31.2  stop 28.2 ms
+   room30          +4.7 c  breath  1337.1 Pa  lips +307.5 c  slide  79.86 mm  onset 0.7591  scoop -31.2  stop 28.2 ms

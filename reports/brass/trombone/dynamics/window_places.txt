@@ -1,0 +1,65 @@
+F4   0.0    -25.0..+100.0 w 125.0 place  +37.5 pitch  +4.5 floor 62.5 room 62.5 
+F4   0.25   -12.5..+100.0 w 112.5 place  +43.8 pitch  +2.8 floor 56.2 room 56.2 
+F4   0.5    -25.0..+100.0 w 125.0 place  +37.5 pitch  +5.6 floor 62.5 room 62.5 
+F4   0.75   -25.0.. +75.0 w 100.0 place  +25.0 pitch  +5.4 floor 50.0 room 50.0 
+F4   1.0    -25.0.. +75.0 w 100.0 place  +25.0 pitch  +4.7 floor 50.0 room 50.0 
+F#4  0.0    -25.0.. +87.5 w 112.5 place  +31.2 pitch  +3.4 floor 56.2 room 56.2 
+F#4  0.25   -12.5..+100.0 w 112.5 place  +43.8 pitch  +2.4 floor 56.2 room 56.2 
+F#4  0.5    -25.0..+100.0 w 125.0 place  +37.5 pitch  +1.5 floor 62.5 room 62.5 
+F#4  0.75   -25.0.. +75.0 w 100.0 place  +25.0 pitch  +5.3 floor 50.0 room 50.0 
+F#4  1.0    -25.0.. +75.0 w 100.0 place  +25.0 pitch  +4.8 floor 50.0 room 50.0 
+G4   0.0    +18.8.. +68.8 w  50.0 place  +43.8 pitch  +4.6 floor 25.0 room 25.0 
+G4   0.25   +31.2.. +68.8 w  37.5 place  +50.0 pitch  +8.1 floor 18.8 room 18.8 
+G4   0.5     +6.2..+100.0 w  93.8 place  +53.1 pitch  +3.5 floor 46.9 room 46.9 
+G4   0.75   -25.0.. +75.0 w 100.0 place  +25.0 pitch  +5.1 floor 50.0 room 50.0 
+G4   1.0    -25.0.. +75.0 w 100.0 place  +25.0 pitch  +6.4 floor 50.0 room 50.0 
+G#4  0.0    -25.0.. +56.2 w  81.2 place  +15.6 pitch  +0.7 floor 40.6 room 40.6 
+G#4  0.25   -25.0.. +56.2 w  81.2 place  +15.6 pitch  +0.9 floor 40.6 room 40.6 
+G#4  0.5    -25.0..+100.0 w 125.0 place  +37.5 pitch  +3.2 floor 62.5 room 62.5 
+G#4  0.75   -25.0.. +75.0 w 100.0 place  +25.0 pitch  +3.4 floor 50.0 room 50.0 
+G#4  1.0    -25.0.. +75.0 w 100.0 place  +25.0 pitch  +5.1 floor 50.0 room 50.0 
+A4   0.0     +6.2.. +31.2 w  25.0 place  +18.8 pitch  +2.0 floor 12.5 room 12.5 
+A4   0.25   +18.8..+100.0 w  81.2 place  +59.4 pitch  +8.2 floor 40.6 room 40.6 
+A4   0.5     +6.2..+100.0 w  93.8 place  +53.1 pitch  +6.2 floor 46.9 room 46.9 
+A4   0.75   +12.5.. +75.0 w  62.5 place  +43.8 pitch  +4.4 floor 31.2 room 31.2 
+A4   1.0    -25.0.. +75.0 w 100.0 place  +25.0 pitch  +3.9 floor 50.0 room 50.0 
+A#4  0.0    -12.5.. +87.5 w 100.0 place  +37.5 pitch  +4.1 floor 50.0 room 50.0 
+A#4  0.25   +18.8..+100.0 w  81.2 place  +59.4 pitch  +8.2 floor 40.6 room 40.6 
+A#4  0.5     +6.2..+100.0 w  93.8 place  +53.1 pitch  +6.4 floor 46.9 room 46.9 
+A#4  0.75   -12.5.. +75.0 w  87.5 place  +31.2 pitch  +6.5 floor 43.8 room 43.8 
+A#4  1.0    -12.5.. +75.0 w  87.5 place  +31.2 pitch  +7.2 floor 43.8 room 43.8 
+B4   0.0    -62.5.. -12.5 w  50.0 place  -37.5 pitch  -5.3 floor 25.0 room 25.0 
+B4   0.25   -75.0.. +18.8 w  93.8 place  -28.1 pitch  -2.0 floor 46.9 room 46.9 
+B4   0.5    -25.0..+100.0 w 125.0 place  +37.5 pitch  +6.0 floor 62.5 room 62.5 
+B4   0.75   -25.0.. +75.0 w 100.0 place  +25.0 pitch  +5.3 floor 50.0 room 50.0 
+B4   1.0    -25.0.. +75.0 w 100.0 place  +25.0 pitch  +7.4 floor 50.0 room 50.0 
+C5   0.0    -25.0.. +56.2 w  81.2 place  +15.6 pitch  +2.1 floor 40.6 room 40.6 
+C5   0.25   -25.0.. +87.5 w 112.5 place  +31.2 pitch  +3.1 floor 56.2 room 56.2 
+C5   0.5    -25.0..+100.0 w 125.0 place  +37.5 pitch  +6.2 floor 62.5 room 62.5 
+C5   0.75   -25.0.. +75.0 w 100.0 place  +25.0 pitch  +5.5 floor 50.0 room 50.0 
+C5   1.0    -25.0.. +75.0 w 100.0 place  +25.0 pitch  +6.7 floor 50.0 room 50.0 
+D#5  0.0    -75.0.. +18.8 w  93.8 place  -28.1 pitch  -1.5 floor 46.9 room 46.9 
+D#5  0.25   -75.0.. +18.8 w  93.8 place  -28.1 pitch  -1.5 floor 46.9 room 46.9 
+D#5  0.5    -75.0.. +18.8 w  93.8 place  -28.1 pitch  -2.1 floor 46.9 room 46.9 
+D#5  0.75   -25.0.. +37.5 w  62.5 place   +6.2 pitch  +2.0 floor 31.2 room 31.2 
+D#5  1.0    -25.0.. +62.5 w  87.5 place  +18.8 pitch  +3.2 floor 43.8 room 43.8 
+E5   0.0    -25.0.. +56.2 w  81.2 place  +15.6 pitch  -1.2 floor 40.6 room 40.6 
+E5   0.25   +56.2.. +68.8 w  12.5 place  +62.5 pitch  +6.6 floor 6.2 room 6.2   <-- NARROW
+E5   0.5    -25.0.. +56.2 w  81.2 place  +15.6 pitch  -0.7 floor 40.6 room 40.6 
+E5   0.75   -25.0.. +37.5 w  62.5 place   +6.2 pitch  +1.5 floor 31.2 room 31.2 
+E5   1.0    -25.0.. +62.5 w  87.5 place  +18.8 pitch  +2.6 floor 43.8 room 43.8 
+F5   0.0     +6.2.. +18.8 w  12.5 place  +12.5 pitch +17.4 floor 6.2 room 6.2   <-- NARROW
+F5   0.25    +6.2.. +18.8 w  12.5 place  +12.5 pitch +17.4 floor 6.2 room 6.2   <-- NARROW
+F5   0.5    -75.0..  +6.2 w  81.2 place  -34.4 pitch  -4.2 floor 40.6 room 40.6 
+F5   0.75   -25.0.. +37.5 w  62.5 place   +6.2 pitch  +1.5 floor 31.2 room 31.2 
+F5   1.0    -25.0.. +62.5 w  87.5 place  +18.8 pitch  +2.8 floor 43.8 room 43.8 
+C#5  0.0    -75.0..  +6.2 w  81.2 place  -34.4 pitch -16.4 floor 40.6 room 40.6 
+C#5  0.25   -75.0.. +18.8 w  93.8 place  -28.1 pitch -11.6 floor 46.9 room 46.9 
+C#5  0.5    -25.0.. +56.2 w  81.2 place  +15.6 pitch  +3.0 floor 40.6 room 40.6 
+C#5  0.75   -25.0.. +62.5 w  87.5 place  +18.8 pitch  +3.7 floor 43.8 room 43.8 
+C#5  1.0    -25.0.. +62.5 w  87.5 place  +18.8 pitch  +4.9 floor 43.8 room 43.8 
+D5   0.0    -62.5.. +18.8 w  81.2 place  -21.9 pitch -20.1 floor 40.6 room 40.6 
+D5   0.25  NONE   <-- NARROW
+D5   0.5    -75.0..  +6.2 w  81.2 place  -34.4 pitch  -9.1 floor 40.6 room 40.6 
+D5   0.75   -75.0.. +12.5 w  87.5 place  -31.2 pitch  -7.1 floor 43.8 room 43.8 
+D5   1.0    -75.0.. +12.5 w  87.5 place  -31.2 pitch  -6.1 floor 43.8 room 43.8 

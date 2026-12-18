@@ -1,0 +1,284 @@
+{
+ "lip": "trombone",
+ "takes": [
+  {
+   "take": "dyn_E2_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.02
+    },
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.5,
+     "cyc_sd_db": 0.058
+    },
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -5.2,
+     "cyc_sd_db": 0.016
+    }
+   ]
+  },
+  {
+   "take": "dyn_As2_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.2,
+     "cyc_sd_db": 0.026
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.3,
+     "cyc_sd_db": 0.022
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.1,
+     "cyc_sd_db": 0.041
+    }
+   ]
+  },
+  {
+   "take": "dyn_F3_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.3,
+     "cyc_sd_db": 0.012
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.044
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.1,
+     "cyc_sd_db": 0.032
+    }
+   ]
+  },
+  {
+   "take": "dyn_As3_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.6,
+     "cyc_sd_db": 0.018
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.7,
+     "cyc_sd_db": 0.071
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.9,
+     "cyc_sd_db": 0.078
+    }
+   ]
+  },
+  {
+   "take": "dyn_D4_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.7,
+     "cyc_sd_db": 0.029
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.3,
+     "cyc_sd_db": 0.092
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.085
+    }
+   ]
+  },
+  {
+   "take": "dyn_F4_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.4,
+     "cyc_sd_db": 0.043
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.0,
+     "cyc_sd_db": 0.069
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.7,
+     "cyc_sd_db": 0.094
+    }
+   ]
+  },
+  {
+   "take": "dyn_As4_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -3.8,
+     "cyc_sd_db": 0.913
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.1,
+     "cyc_sd_db": 0.038
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.7,
+     "cyc_sd_db": 0.038
+    }
+   ]
+  },
+  {
+   "take": "dyn_line_axis",
+   "seconds": 8.24,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.6,
+     "cyc_sd_db": 0.028
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.2,
+     "cyc_sd_db": 0.032
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.2,
+     "cyc_sd_db": 0.019
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.5,
+     "cyc_sd_db": 0.029
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.6,
+     "cyc_sd_db": 0.096
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.8,
+     "cyc_sd_db": 0.074
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.4,
+     "cyc_sd_db": 0.038
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.08
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.7,
+     "cyc_sd_db": 0.094
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.046
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.6,
+     "cyc_sd_db": 0.046
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.8,
+     "cyc_sd_db": 0.086
+    }
+   ]
+  }
+ ]
+}

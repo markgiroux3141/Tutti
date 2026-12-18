@@ -1,0 +1,957 @@
+{
+ "lip": "trombone",
+ "takes": [
+  {
+   "take": "series_axis",
+   "seconds": 6.84,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.9,
+     "cyc_sd_db": 0.041
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.8,
+     "cyc_sd_db": 0.041
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.4,
+     "cyc_sd_db": 0.057
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.3,
+     "cyc_sd_db": 0.116
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.1,
+     "cyc_sd_db": 0.068
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.0,
+     "cyc_sd_db": 0.04
+    }
+   ]
+  },
+  {
+   "take": "scale_axis",
+   "seconds": 7.14,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.4,
+     "cyc_sd_db": 0.192
+    },
+    {
+     "note": "C3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.453
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.4,
+     "cyc_sd_db": 0.476
+    },
+    {
+     "note": "D#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.133
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.042
+    },
+    {
+     "note": "G3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.7,
+     "cyc_sd_db": 0.222
+    },
+    {
+     "note": "A3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.1,
+     "cyc_sd_db": 0.153
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.1,
+     "cyc_sd_db": 0.15
+    },
+    {
+     "note": "A3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.0,
+     "cyc_sd_db": 0.241
+    },
+    {
+     "note": "G3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.109
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.06
+    },
+    {
+     "note": "D#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.244
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.3,
+     "cyc_sd_db": 0.33
+    },
+    {
+     "note": "C3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.09
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.3,
+     "cyc_sd_db": 0.424
+    }
+   ]
+  },
+  {
+   "take": "low_axis",
+   "seconds": 6.78,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.1,
+     "cyc_sd_db": 0.045
+    },
+    {
+     "note": "A2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.7,
+     "cyc_sd_db": 0.051
+    },
+    {
+     "note": "G2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.062
+    },
+    {
+     "note": "F2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.082
+    },
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.7,
+     "cyc_sd_db": 0.027
+    }
+   ]
+  },
+  {
+   "take": "lip_slurs_axis",
+   "seconds": 6.6,
+   "notes": [
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.6,
+     "cyc_sd_db": 0.065
+    },
+    {
+     "note": "A#3",
+     "how": "slur",
+     "speaks": true,
+     "cents": -0.9,
+     "cyc_sd_db": 0.897
+    },
+    {
+     "note": "D4",
+     "how": "slur",
+     "speaks": true,
+     "cents": -4.4,
+     "cyc_sd_db": 2.278
+    },
+    {
+     "note": "F4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 13.4,
+     "cyc_sd_db": 0.264
+    },
+    {
+     "note": "D4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 11.1,
+     "cyc_sd_db": 0.611
+    },
+    {
+     "note": "A#3",
+     "how": "slur",
+     "speaks": true,
+     "cents": -0.8,
+     "cyc_sd_db": 0.341
+    },
+    {
+     "note": "F3",
+     "how": "slur",
+     "speaks": true,
+     "cents": 0.6,
+     "cyc_sd_db": 0.132
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.2,
+     "cyc_sd_db": 0.087
+    },
+    {
+     "note": "G3@4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 11.3,
+     "cyc_sd_db": 0.568
+    },
+    {
+     "note": "B3",
+     "how": "slur",
+     "speaks": true,
+     "cents": -6.1,
+     "cyc_sd_db": 1.655
+    },
+    {
+     "note": "D4@4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 25.0,
+     "cyc_sd_db": 0.774
+    },
+    {
+     "note": "B3",
+     "how": "slur",
+     "speaks": true,
+     "cents": -1.9,
+     "cyc_sd_db": 0.449
+    },
+    {
+     "note": "G3@4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 11.5,
+     "cyc_sd_db": 0.239
+    },
+    {
+     "note": "D3",
+     "how": "slur",
+     "speaks": true,
+     "cents": 2.1,
+     "cyc_sd_db": 0.42
+    }
+   ]
+  },
+  {
+   "take": "gliss_axis",
+   "seconds": 6.6,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.4,
+     "cyc_sd_db": 0.063
+    },
+    {
+     "note": "E2",
+     "how": "gliss",
+     "speaks": true,
+     "cents": -0.9,
+     "cyc_sd_db": 0.041
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.7,
+     "cyc_sd_db": 0.042
+    },
+    {
+     "note": "C3",
+     "how": "gliss",
+     "speaks": true,
+     "cents": -2.8,
+     "cyc_sd_db": 0.034
+    },
+    {
+     "note": "F3",
+     "how": "gliss",
+     "speaks": true,
+     "cents": 0.7,
+     "cyc_sd_db": 0.036
+    }
+   ]
+  },
+  {
+   "take": "melody_axis",
+   "seconds": 7.1,
+   "notes": [
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.047
+    },
+    {
+     "note": "A3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.5,
+     "cyc_sd_db": 0.169
+    },
+    {
+     "note": "C4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.2,
+     "cyc_sd_db": 0.216
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.2,
+     "cyc_sd_db": 0.145
+    },
+    {
+     "note": "A3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.4,
+     "cyc_sd_db": 0.052
+    },
+    {
+     "note": "G3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.3,
+     "cyc_sd_db": 0.16
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.051
+    },
+    {
+     "note": "E3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.2,
+     "cyc_sd_db": 0.071
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.1,
+     "cyc_sd_db": 0.066
+    },
+    {
+     "note": "C4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.1,
+     "cyc_sd_db": 0.129
+    }
+   ]
+  },
+  {
+   "take": "top_axis",
+   "seconds": 5.74,
+   "notes": [
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.075
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.166
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.1,
+     "cyc_sd_db": 0.079
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.0,
+     "cyc_sd_db": 0.039
+    },
+    {
+     "note": "C5",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.024
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.0,
+     "cyc_sd_db": 0.046
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.0,
+     "cyc_sd_db": 0.087
+    }
+   ]
+  },
+  {
+   "take": "series_45",
+   "seconds": 6.84,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.9,
+     "cyc_sd_db": 0.041
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.8,
+     "cyc_sd_db": 0.038
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.4,
+     "cyc_sd_db": 0.055
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.3,
+     "cyc_sd_db": 0.113
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.1,
+     "cyc_sd_db": 0.065
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.0,
+     "cyc_sd_db": 0.036
+    }
+   ]
+  },
+  {
+   "take": "scale_45",
+   "seconds": 7.14,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.4,
+     "cyc_sd_db": 0.19
+    },
+    {
+     "note": "C3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.434
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.4,
+     "cyc_sd_db": 0.437
+    },
+    {
+     "note": "D#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.124
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.041
+    },
+    {
+     "note": "G3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.7,
+     "cyc_sd_db": 0.209
+    },
+    {
+     "note": "A3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.1,
+     "cyc_sd_db": 0.142
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.1,
+     "cyc_sd_db": 0.138
+    },
+    {
+     "note": "A3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.0,
+     "cyc_sd_db": 0.228
+    },
+    {
+     "note": "G3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.106
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.058
+    },
+    {
+     "note": "D#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.225
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.3,
+     "cyc_sd_db": 0.303
+    },
+    {
+     "note": "C3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.083
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.3,
+     "cyc_sd_db": 0.417
+    }
+   ]
+  },
+  {
+   "take": "low_45",
+   "seconds": 6.78,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.1,
+     "cyc_sd_db": 0.045
+    },
+    {
+     "note": "A2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.7,
+     "cyc_sd_db": 0.051
+    },
+    {
+     "note": "G2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.061
+    },
+    {
+     "note": "F2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.083
+    },
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.7,
+     "cyc_sd_db": 0.027
+    }
+   ]
+  },
+  {
+   "take": "lip_slurs_45",
+   "seconds": 6.6,
+   "notes": [
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.6,
+     "cyc_sd_db": 0.061
+    },
+    {
+     "note": "A#3",
+     "how": "slur",
+     "speaks": true,
+     "cents": -0.9,
+     "cyc_sd_db": 0.822
+    },
+    {
+     "note": "D4",
+     "how": "slur",
+     "speaks": true,
+     "cents": -4.4,
+     "cyc_sd_db": 2.166
+    },
+    {
+     "note": "F4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 13.4,
+     "cyc_sd_db": 0.242
+    },
+    {
+     "note": "D4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 11.1,
+     "cyc_sd_db": 0.592
+    },
+    {
+     "note": "A#3",
+     "how": "slur",
+     "speaks": true,
+     "cents": -0.8,
+     "cyc_sd_db": 0.316
+    },
+    {
+     "note": "F3",
+     "how": "slur",
+     "speaks": true,
+     "cents": 0.6,
+     "cyc_sd_db": 0.114
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.2,
+     "cyc_sd_db": 0.081
+    },
+    {
+     "note": "G3@4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 11.3,
+     "cyc_sd_db": 0.554
+    },
+    {
+     "note": "B3",
+     "how": "slur",
+     "speaks": true,
+     "cents": -6.1,
+     "cyc_sd_db": 1.558
+    },
+    {
+     "note": "D4@4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 25.0,
+     "cyc_sd_db": 0.757
+    },
+    {
+     "note": "B3",
+     "how": "slur",
+     "speaks": true,
+     "cents": -1.9,
+     "cyc_sd_db": 0.416
+    },
+    {
+     "note": "G3@4",
+     "how": "slur",
+     "speaks": true,
+     "cents": 11.5,
+     "cyc_sd_db": 0.233
+    },
+    {
+     "note": "D3",
+     "how": "slur",
+     "speaks": true,
+     "cents": 2.1,
+     "cyc_sd_db": 0.385
+    }
+   ]
+  },
+  {
+   "take": "gliss_45",
+   "seconds": 6.6,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.4,
+     "cyc_sd_db": 0.062
+    },
+    {
+     "note": "E2",
+     "how": "gliss",
+     "speaks": true,
+     "cents": -0.9,
+     "cyc_sd_db": 0.041
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.7,
+     "cyc_sd_db": 0.04
+    },
+    {
+     "note": "C3",
+     "how": "gliss",
+     "speaks": true,
+     "cents": -2.8,
+     "cyc_sd_db": 0.033
+    },
+    {
+     "note": "F3",
+     "how": "gliss",
+     "speaks": true,
+     "cents": 0.7,
+     "cyc_sd_db": 0.034
+    }
+   ]
+  },
+  {
+   "take": "melody_45",
+   "seconds": 7.1,
+   "notes": [
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.044
+    },
+    {
+     "note": "A3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.5,
+     "cyc_sd_db": 0.155
+    },
+    {
+     "note": "C4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.2,
+     "cyc_sd_db": 0.205
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.2,
+     "cyc_sd_db": 0.134
+    },
+    {
+     "note": "A3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.4,
+     "cyc_sd_db": 0.048
+    },
+    {
+     "note": "G3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.3,
+     "cyc_sd_db": 0.158
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.0,
+     "cyc_sd_db": 0.047
+    },
+    {
+     "note": "E3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.2,
+     "cyc_sd_db": 0.065
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.1,
+     "cyc_sd_db": 0.058
+    },
+    {
+     "note": "C4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.1,
+     "cyc_sd_db": 0.123
+    }
+   ]
+  },
+  {
+   "take": "top_45",
+   "seconds": 5.74,
+   "notes": [
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.073
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.161
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.1,
+     "cyc_sd_db": 0.076
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.0,
+     "cyc_sd_db": 0.035
+    },
+    {
+     "note": "C5",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.021
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.0,
+     "cyc_sd_db": 0.04
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.0,
+     "cyc_sd_db": 0.083
+    }
+   ]
+  }
+ ]
+}

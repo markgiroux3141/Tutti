@@ -313,9 +313,11 @@ fn double_reed_run<'py>(
 /// `port_mass`, `port_k`, `shut` are n x ports, row-major. Returns (bell, mouthpiece, lips, h,
 /// flow, swing). `embouchure`: the lips' width (m) and mass law (`Lip.mu_hz`) per sample,
 /// stacked (2 x n), in place of the lip's own (`tutti/brass/horn_embouchure.py`); None: the
-/// lip's own, bit for bit. Releases the GIL.
+/// lip's own, bit for bit. `slide`: the slide's extension (m) per sample, with the model's
+/// `slide` tables (`tutti/brass/trombone_slide.py`); None: no slide. Releases the GIL.
 #[pyfunction]
-#[pyo3(signature = (model, per_sample, port_mass, port_k, shut, embouchure=None))]
+#[pyo3(signature = (model, per_sample, port_mass, port_k, shut, embouchure=None, slide=None))]
+#[allow(clippy::too_many_arguments)]
 fn brass_run<'py>(
     py: Python<'py>,
     model: &str,
@@ -324,6 +326,7 @@ fn brass_run<'py>(
     port_k: PyReadonlyArray1<'py, f64>,
     shut: PyReadonlyArray1<'py, u8>,
     embouchure: Option<PyReadonlyArray1<'py, f64>>,
+    slide: Option<PyReadonlyArray1<'py, f64>>,
 ) -> PyResult<Bound<'py, PyAny>> {
     let m: brass::BrassModel =
         serde_json::from_str(model).map_err(|e| invalid(format!("brass_run: {e}")))?;
@@ -347,6 +350,18 @@ fn brass_run<'py>(
     if emb.is_some_and(|e| e.len() != 2 * n) {
         return Err(invalid("brass_run: embouchure isn't 2 x n"));
     }
+    let sl = match &slide {
+        Some(a) => Some(a.as_slice().map_err(invalid)?),
+        None => None,
+    };
+    if sl.is_some_and(|e| e.len() != n) {
+        return Err(invalid("brass_run: the slide's track isn't n"));
+    }
+    if sl.is_some() != m.slide.is_some() {
+        return Err(invalid(
+            "brass_run: a slide track needs the model's slide, and the other way",
+        ));
+    }
     let inp = brass::BrassInputs {
         pm: &ps[..n],
         tongue: &ps[n..2 * n],
@@ -355,6 +370,7 @@ fn brass_run<'py>(
         port_k: pk,
         shut: sh,
         embouchure: emb.map(|e| (&e[..n], &e[n..])),
+        slide: sl,
     };
     let o = py.detach(|| brass::run(&m, &inp));
     Ok((

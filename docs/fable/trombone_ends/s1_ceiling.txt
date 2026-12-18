@@ -1,0 +1,40 @@
+F#4  0.50  three bounds   -25.0..+100.0 (125.0) place  +37.5 pitch  +1.5
+           slurred ceiling  -25.0.. +87.5 (112.5) place  +31.2 pitch  +0.6
+F#4  0.75  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +5.3
+           slurred ceiling  -25.0.. +62.5 ( 87.5) place  +18.8 pitch  +4.2
+F#4  1.00  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +4.8
+           slurred ceiling  -25.0.. +37.5 ( 62.5) place   +6.2 pitch  +0.5
+G4   0.25  three bounds   +31.2.. +68.8 ( 37.5) place  +50.0 pitch  +8.1
+           slurred ceiling  +31.2.. +56.2 ( 25.0) place  +43.8 pitch  +7.5
+G4   0.50  three bounds    +6.2..+100.0 ( 93.8) place  +53.1 pitch  +3.5
+           slurred ceiling   +6.2.. +31.2 ( 25.0) place  +18.8 pitch  -0.5
+G4   0.75  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +5.1
+           slurred ceiling  -25.0.. +62.5 ( 87.5) place  +18.8 pitch  +4.2
+G4   1.00  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +6.4
+           slurred ceiling  -25.0.. +37.5 ( 62.5) place   +6.2 pitch  +3.0
+G#4  0.50  three bounds   -25.0..+100.0 (125.0) place  +37.5 pitch  +3.2
+           slurred ceiling  -25.0.. -12.5 ( 12.5) place  -18.8 pitch  -3.8 NARROW
+G#4  0.75  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +3.4
+           slurred ceiling  -25.0.. -12.5 ( 12.5) place  -18.8 pitch  -3.4 NARROW
+G#4  1.00  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +5.1
+           slurred ceiling NONE
+A4   0.50  three bounds    +6.2..+100.0 ( 93.8) place  +53.1 pitch  +6.2
+           slurred ceiling   +6.2.. +87.5 ( 81.2) place  +46.9 pitch  +5.3
+A4   1.00  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +3.9
+           slurred ceiling  -25.0.. +62.5 ( 87.5) place  +18.8 pitch  +2.7
+A#4  1.00  three bounds   -12.5.. +75.0 ( 87.5) place  +31.2 pitch  +7.2
+           slurred ceiling  -12.5.. +62.5 ( 75.0) place  +25.0 pitch  +6.0
+B4   0.50  three bounds   -25.0..+100.0 (125.0) place  +37.5 pitch  +6.0
+           slurred ceiling  -25.0.. +31.2 ( 56.2) place   +3.1 pitch  -0.2
+B4   0.75  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +5.3
+           slurred ceiling  -25.0.. +62.5 ( 87.5) place  +18.8 pitch  +4.0
+B4   1.00  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +7.4
+           slurred ceiling  -25.0.. +62.5 ( 87.5) place  +18.8 pitch  +6.0
+C5   0.50  three bounds   -25.0..+100.0 (125.0) place  +37.5 pitch  +6.2
+           slurred ceiling  -25.0.. +56.2 ( 81.2) place  +15.6 pitch  +1.8
+C5   0.75  three bounds   -25.0.. +75.0 (100.0) place  +25.0 pitch  +5.5
+           slurred ceiling  -25.0.. +62.5 ( 87.5) place  +18.8 pitch  +4.1
+C#5  0.25  three bounds   -75.0.. +18.8 ( 93.8) place  -28.1 pitch -11.6
+           slurred ceiling  -75.0.. -12.5 ( 62.5) place  -43.8 pitch -13.6
+C#5  0.50  three bounds   -25.0.. +56.2 ( 81.2) place  +15.6 pitch  +3.0
+           slurred ceiling  -25.0.. +43.8 ( 68.8) place   +9.4 pitch  +1.7

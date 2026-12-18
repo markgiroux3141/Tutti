@@ -1,0 +1,6 @@
+44 takes on 6 workers
+                              R2b       R2    up200    up250  down200  down250  no_lips no_level no_slide no_onset   room50
+ F4 -> G4  s   mf seed 2     +194       +3       +3       +3     +194     +194       +6       +4     +192       +3       +5
+ F4 -> G4  leg mf seed 2     +194     +193       +3       +3     +194     +194       +6       +3     +192       +2     +195
+ A4 -> G4  s   p  seed 3     +200      +16     +200     +200      +11       +9     +203     +201      +26      +18     +195
+ A4 -> G4  leg p  seed 3     +200      +10     +200     +200       +9       +9     +194     +202     +197     +200     +201
