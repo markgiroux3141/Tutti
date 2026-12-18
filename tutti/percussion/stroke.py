@@ -330,11 +330,32 @@ def build(
 
 @dataclass(frozen=True)
 class Mallet:
-    """Rhaouti 1999 Table I and Sec. IV.A: their hard felt (Vibrawell FC7)."""
+    """Rhaouti 1999 Table I and Sec. IV.A: their hard felt (Vibrawell FC7).
+
+    Two options, both off by default (Rhaouti's model, which the first listening set played):
+
+    - **The felt's hysteresis** (``eps`` > 0): Stulov's hereditary felt (Stulov 1995, JASA 97,
+      2577: the piano hammer's), F = K [u^alpha - (eps / tau) int_0^t u^alpha(s) e^{(s - t) / tau}
+      ds], K then the instantaneous stiffness, K (1 - eps) the relaxed one. Off the head the felt
+      recovers on its own (F = 0 fixes its compression), so the force can end while the felt is
+      still compressed: the measured stroke's straight fall to zero (Rhaouti 1999 Fig. 11).
+    - **A contact patch growing from a point** (``head_radius_m`` set): the window is a Hertz
+      pressure disc sqrt(1 - rho^2 / a^2) (Johnson, Contact Mechanics, 1985, ch. 4) whose radius
+      follows the contact: a^2 = R u (the felt's sphere of radius R compressed by u) + F R / (2 pi
+      T0) (the head wrapping round it: a membrane's slope F / (2 pi T0 a) under a ring load meets
+      the sphere's a / R). On the high modes it is exact (Graf's addition theorem: the disc's mean
+      of J_m(alpha r) cos(m phi) is J_m(alpha r0) 3 j_1(alpha a) / (alpha a)); the coupled modes
+      (under 800 Hz, wavelengths over 12 cm) keep the built window. The patch spreads the force
+      only: the felt's compression is read against the head averaged over Rhaouti's window (not
+      reciprocal on the high modes: a provisional split, see the loop).
+    """
 
     mass_kg: float = 0.028  # effective, 20 % over the head's static mass
     K: float = 1.6e8  # N / m^alpha
     alpha: float = 2.54
+    eps: float = 0.0  # Stulov's hysteresis; 0 = Rhaouti's elastic felt
+    tau_s: float = 1e-5  # Stulov's relaxation time
+    head_radius_m: float | None = None  # the felt ball's radius for the growing patch
 
 
 @dataclass
@@ -348,6 +369,65 @@ class Stroke:
     mallet_acc: np.ndarray  # m/s^2 at the contact's rate
     glide: np.ndarray  # dT / T0 at fs
     power_db: dict
+    felt_u: np.ndarray | None = None  # the felt's compression (m) at the contact's rate
+    patch_m: np.ndarray | None = None  # the patch's radius (m) at the contact's rate
+
+
+def _solve_force_h(d: float, C: float, K: float, alpha: float, kb: float, h: float):
+    """Stulov's felt over one step: F = K (kb (d - C F)_+^alpha - h), F >= 0. Returns (F, u):
+    u the felt's compression (d - C F in contact, else the free felt's own (h / kb)^(1 / alpha))."""
+    u_free = (h / kb) ** (1.0 / alpha) if h > 0 else 0.0
+    if d <= u_free:
+        return 0.0, u_free
+    lo, hi = 0.0, min(d / C, K * kb * d**alpha)
+    f = hi
+    for _ in range(80):
+        u = d - C * f
+        if u <= 0:
+            hi = f
+            f = 0.5 * (lo + hi)
+            continue
+        g = f - K * (kb * u**alpha - h)
+        if g > 0:
+            hi = f
+        else:
+            lo = f
+        dg = 1 + K * kb * alpha * u ** (alpha - 1) * C
+        fn = f - g / dg
+        f = fn if lo < fn < hi else 0.5 * (lo + hi)
+        if hi - lo < 1e-13 * max(1.0, hi):
+            break
+    return f, d - C * f
+
+
+def _high_point(md: Modes) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """For the high modes: their indices, wavenumbers alpha and phi_k(r0) (the point's window)."""
+    hi = np.nonzero(~md.coupled)[0]
+    a = md.head.radius_m
+    r0 = md.info["r0_m"]
+    alpha = np.zeros(len(hi))
+    by_m: dict[int, list[tuple[int, int]]] = {}
+    for j, i in enumerate(hi):
+        m, n = (int(s) for s in md.label[i][1:].split("_"))
+        by_m.setdefault(m, []).append((j, n))
+    for m, rows in by_m.items():
+        zs = jn_zeros(m, max(n for _, n in rows))
+        for j, n in rows:
+            alpha[j] = zs[n - 1] / a
+    mm = md.m[hi]
+    norm = 1.0 / np.sqrt(md.head.sigma * a**2 / 2 * jv(mm + 1, alpha * a) ** 2)
+    return hi, alpha, jv(mm, alpha * r0) * norm
+
+
+def hertz_disc(x: np.ndarray) -> np.ndarray:
+    """3 j_1(x) / x: a Hertz pressure disc's mean of J_0(alpha rho), x = alpha a."""
+    x = np.asarray(x, float)
+    s = np.ones_like(x)
+    big = x > 1e-3
+    xb = x[big]
+    s[big] = 3 * (np.sin(xb) - xb * np.cos(xb)) / xb**3
+    s[~big] = 1 - x[~big] ** 2 / 10
+    return s
 
 
 def _solve_force(delta_free: float, C: float, mal: Mallet) -> float:
@@ -397,6 +477,25 @@ def strike(
     phi_c = (Ec - 1) / om  # z += drive F phi for a force held over the step
     S_win = float(np.sum(2 * np.real(md.win * md.drive * phi_c)))
     C = -S_win + dt**2 / (2 * mal.mass_kg)
+    # the contact's options (Mallet's docstring); off, the loop below is Rhaouti's to the bit
+    hyst = mal.eps > 0
+    patch = mal.head_radius_m is not None
+    win, drive = md.win, md.drive
+    if hyst:
+        E_h = np.exp(-dt / mal.tau_s)
+        q_h = dt / mal.tau_s
+        c2 = mal.tau_s * (1 - (1 - E_h) / q_h)  # int_0^dt (s / dt) e^{(s - dt) / tau} ds
+        c1 = mal.tau_s * (1 - E_h) - c2
+        kb = 1 - mal.eps * c2 / mal.tau_s
+        I_h, b_prev = 0.0, 0.0
+    if patch:
+        win, drive = md.win.copy(), md.drive.copy()
+        hi_i, al_hi, wp_hi = _high_point(md)
+        d_per_w = md.drive[hi_i] / md.win[hi_i]
+        T0p = md.head.tension_n_m
+        Rb = mal.head_radius_m
+    u_rec, a_rec = [], []
+    u_now, F_prev = 0.0, 0.0
     z = np.zeros(len(om), complex)
     y, v = 0.0, -v0_m_s
     co = md.coupled
@@ -424,15 +523,34 @@ def strike(
     i_out = 0
     # the contact phase, oversampled
     while True:
-        wf = float(np.sum(2 * np.real(md.win * z * Ec)))
+        if patch:
+            a_p = np.sqrt(max(Rb * u_now + F_prev * Rb / (2 * np.pi * T0p), 0.0))
+            # the force spread over the patch; the felt's compression still read against the head
+            # averaged over Rhaouti's measured window (his K and alpha, and the fit to his Fig.
+            # 11, are against it; read over the patch itself, the patch's mean of the dimple
+            # under it fed back into the force and chattered at ff: 28 contacts at E2)
+            drive[hi_i] = d_per_w * wp_hi * hertz_disc(al_hi * a_p)
+            C = -float(np.sum(2 * np.real(win * drive * phi_c))) + dt**2 / (2 * mal.mass_kg)
+            a_rec.append(a_p)
+        wf = float(np.sum(2 * np.real(win * z * Ec)))
         yf = y + dt * v
-        F = _solve_force(wf - yf, C, mal)
+        if hyst:
+            h_h = mal.eps / mal.tau_s * (E_h * I_h + c1 * b_prev)
+            F, u_now = _solve_force_h(wf - yf, C, mal.K, mal.alpha, kb, h_h)
+            b_now = u_now**mal.alpha
+            I_h = E_h * I_h + c1 * b_prev + c2 * b_now
+            b_prev = b_now
+        else:
+            F = _solve_force(wf - yf, C, mal)
+            u_now = max(wf - yf - C * F, 0.0)
+        u_rec.append(u_now)
+        F_prev = F
         ft = np.zeros(len(cidx), complex)
         g = 0.0
         if tension and len(cidx):
             fh, g = tension_force(z[cidx])
             ft = 1j * (Lc @ fh)
-        z = Ec * z + md.drive * phi_c * F
+        z = Ec * z + drive * phi_c * F
         if len(cidx):
             z[cidx] += ft * phi_c[cidx]
         y = yf + dt**2 / (2 * mal.mass_kg) * F
@@ -444,7 +562,7 @@ def strike(
             p[i_out] = float(np.sum(2 * np.real(md.listen * z)))
             glide[i_out] = g
             i_out += 1
-        w_now = float(np.sum(2 * np.real(md.win * z)))
+        w_now = float(np.sum(2 * np.real(win * z)))
         if F == 0 and step > 10:
             if t_sep is None:
                 t_sep = step * dt
@@ -515,7 +633,19 @@ def strike(
             pw[f"lw_{T_win:g}s_db"] = float(
                 10 * np.log10(max(e / T_win, 1e-30) / (20e-6) ** 2) + 10 * np.log10(4 * np.pi)
             )
-    return Stroke(p, fs, force, t_force, contact, float(force.max()), np.array(accs), glide, pw)
+    return Stroke(
+        p,
+        fs,
+        force,
+        t_force,
+        contact,
+        float(force.max()),
+        np.array(accs),
+        glide,
+        pw,
+        felt_u=np.array(u_rec),
+        patch_m=np.array(a_rec) if patch else None,
+    )
 
 
 # --- a tuning's modes, kept on disk -------------------------------------------------------------

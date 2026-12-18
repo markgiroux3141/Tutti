@@ -1,5 +1,27 @@
 # Timpani handoff: from the coupled modes to the first stroke (2026-12-17)
 
+**2026-12-18, the attack's top** (reports/percussion/timpani/top/README.md, TIMPANI_PLAN.md
+"Status"):
+- **Where:** the top was lost in the force pulse (Rhaouti's elastic felt ends smoothly).
+- **The felt:** Stulov's hysteretic felt, fitted to his measured Fig. 11 (whose force ends on a
+  kink), with a patch growing from a point, puts 1.5-6 kHz near VCSL and TU Berlin's at pp and mf.
+- **The set:** the second listening set (`top/listen/`, `_felt` against the heard `_before` and
+  VCSL, -27.8 LUFS) **was heard (2026-12-18), kept, not adopted:** "this sound is still very off, especially in our loud dynamic. There's sounds like a very loud strike at ff and ours sounds like it's barely tapping it. The sound in the reference sounds like it has something to do with the material of the drum skin maybe."
+  `stroke.Mallet()` stays Rhaouti's. **Next: the outside opinion,
+  docs/fable/HANDOFF_TIMPANI_FF.md** (the user's call); the "If adopted" below waits on it.
+- **If adopted:**
+  - the new contact becomes `Mallet`'s default and `timpani_first.py`'s velocities move
+    (`top/set.json`);
+  - the felt's values (outside the piano felt's sourced ranges) go into the config with their
+    "design: fitted" tags.
+- **Open:** ff at A2 / D3 7-25 dB short on top; 6-12 kHz short (k_top 600 / m); then items 2-4
+  below.
+- **Run times:**
+  - `timpani_top.py felt`: ~25 min on 12 workers;
+  - `screen`: ~10 min for 4 contacts;
+  - `render`: ~15 min;
+  - the modes are cached again for E2 / A2 / D3 and Rhaouti's drum.
+
 **Done 2026-12-18** (TIMPANI_PLAN.md "Status"): steps 1-5 below are built and the first listening
 set is in reports/percussion/timpani/first/. **The user on it (2026-12-18): "pitch and decay seem
 ok, but the sound is still very off ... almost no top end and it sounds a bit like someone tapping

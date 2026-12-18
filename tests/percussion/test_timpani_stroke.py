@@ -61,3 +61,57 @@ def test_linear_felt_against_two_masses():
     err = np.abs(s.force[on][sel] - F_exact[sel]) / F_exact.max()
     assert err.max() < 0.01
     assert abs(s.peak_force_n / F_exact.max() - 1) < 0.005
+
+
+def test_stulov_felt_against_exact():
+    """Stulov's felt, alpha = 1, on one head mode: with I = int u e^{(s - t) / tau} ds, I' = u - I /
+    tau, the contact is linear in (y, q, y', q', I): F = K (u - eps I / tau), u = g q - y, until the
+    force first comes back to zero (the hysteresis ends it with a finite slope)."""
+    g, f_hz, K, mm, v0, eps, tau = 3.0, 110.0, 2e4, 0.028, 1.4, 0.6, 4e-4
+    md = _one_mode(f_hz, g)
+    s = st.strike(
+        md,
+        v0,
+        mal=st.Mallet(mass_kg=mm, K=K, alpha=1.0, eps=eps, tau_s=tau),
+        seconds=0.05,
+        oversample=32,
+        tension=False,
+    )
+    W2 = (2 * np.pi * f_hz) ** 2
+    M = np.pi
+    A = np.zeros((5, 5))
+    A[0, 2] = A[1, 3] = 1.0
+    # F = K (g q - y) - K eps I / tau
+    A[2, 0], A[2, 1], A[2, 4] = -K / mm, K * g / mm, -K * eps / tau / mm
+    A[3, 0], A[3, 1], A[3, 4] = g * K / M, -W2 - g * g * K / M, g * K * eps / tau / M
+    A[4, 0], A[4, 1], A[4, 4] = -1.0, g, -1.0 / tau
+    x0 = np.array([0.0, 0.0, -v0, 0.0, 0.0])
+    t = s.t_force
+    xs = np.array([expm(A * ti) @ x0 for ti in t])
+    F_exact = K * (g * xs[:, 1] - xs[:, 0]) - K * eps / tau * xs[:, 4]
+    end = int(np.argmax((F_exact < 0) & (t > 1e-4)))
+    sel = slice(1, end - 1)
+    err = np.abs(s.force[sel] - F_exact[sel]) / F_exact.max()
+    assert err.max() < 0.01
+    # the contact ends at the same time, on a finite slope
+    on = np.nonzero(s.force > 0)[0]
+    assert abs(t[on[-1]] - t[end]) < 0.02 * t[end]
+
+
+def test_patch_and_zero_hysteresis_reduce():
+    """eps = 0 through the hereditary solver is the elastic felt; a vanishing Hertz disc is the
+    point; the disc's factor is the weighted mean of J_0 by quadrature."""
+    from scipy.special import j0
+
+    mal = st.Mallet()
+    for d, C in ((1e-3, 1e-4), (5e-3, 1e-5)):
+        f0 = st._solve_force(d, C, mal)
+        f1, u = st._solve_force_h(d, C, mal.K, mal.alpha, 1.0, 0.0)
+        assert abs(f1 - f0) < 1e-9 * f0 and abs(u - (d - C * f1)) < 1e-15
+    x = np.array([0.0, 1e-4, 0.5, 3.0, 20.0])
+    s = st.hertz_disc(x)
+    assert abs(s[0] - 1) < 1e-15 and abs(s[1] - 1) < 1e-8
+    rho = np.linspace(0, 1, 20001)
+    w = np.sqrt(1 - rho**2) * rho
+    for xi, si in zip(x[2:], s[2:], strict=True):
+        assert abs(np.trapezoid(j0(xi * rho) * w, rho) / np.trapezoid(w, rho) - si) < 1e-5

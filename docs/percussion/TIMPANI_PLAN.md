@@ -51,6 +51,27 @@ the performance; docs/ARCHITECTURE.md).
     **above 1.5 kHz the strokes are nearly empty** (Rhaouti's contact model: no hysteresis, no
     stick, a fixed patch); no clean glide in VCSL to compare. Next: the
     attack's top (docs/percussion/TIMPANI_HANDOFF.md).
+- **2026-12-18, the attack's top (reports/percussion/timpani/top/README.md; the second listening
+  set heard, nothing a default):**
+  - **Where it was lost:** the force pulse. Rhaouti's elastic felt starts and ends smoothly and
+    is -88 dB at 2 kHz re its DC at mf; the drum struck by an impulse keeps 3-6 kHz at -20 dB. The
+    window costs 2-20 dB, the high modes' loss 5-15.
+  - **Rhaouti's measured stroke** (Fig. 11, read off its pixels) ends on a straight fall into zero
+    at 7.1 ms, a kink his model lacks. Stulov's hereditary felt (`stroke.Mallet.eps`, `tau_s`;
+    tested against an exact solution) fitted to it: alpha 3.5, eps 0.79, tau 18 ms. Fig. 11 rms
+    75 -> 38 m/s^2, contact 8.5 -> 7.3 ms, the end's slope -80 -> -202 per ms (measured -219).
+    Alpha is at the top of piano hammers' 2.2-3.5 and tau far slower than the piano felt's; no
+    timpani felt measured.
+  - **A patch growing from a point** (`Mallet.head_radius_m`: a Hertz disc, exact on the high
+    modes by Graf's theorem) spreads the force. The compression is still read over Rhaouti's
+    window (read over the patch it chattered).
+  - **On the replica:** 1.5-3 / 3-6 kHz and the attack go from 20-60 dB short to within ~+-10-15 dB
+    of VCSL and TU Berlin's anechoic D2 at pp and mf. ff at A2 / D3 is still 7-25 dB short.
+  - **The second set** (`top/listen/`: `_felt`, `_before`, VCSL, one loudness, -27.8 LUFS),
+    screened (pitches, decays unmoved, one contact, no clicks).
+  - **Heard (2026-12-18), kept, not adopted:** "this sound is still very off, especially in our loud dynamic. There's sounds like a very loud strike at ff and ours sounds like it's barely tapping it. The sound in the reference sounds like it has something to do with the material of the drum skin maybe." The user's call: an outside
+    opinion, docs/fable/HANDOFF_TIMPANI_FF.md (the measures behind it:
+    `scripts/percussion/timpani_ff_gap.py`, reports/percussion/timpani/ff_gap/).
 
 ## What makes a timpano
 
