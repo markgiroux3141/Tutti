@@ -1,0 +1,107 @@
+{
+ "about": "The B flat tuba's tube: the first tuba's bore fitted to the Besson BE994's measured input impedance (Matteoli et al. 2022, Fig. 3a; tuba.fit_bore, the kept fit with the pedal resonance, 2026-11-29) and its four plain valves' loops tuned on the 4th resonance (tuba.tune). Frozen 2026-12-16 by scripts/brass/tuba_tube.py from the stored fits, checked on today's code (check, below). first_tuba: the rest of the first tuba's instrument (its breath law, the lips' ratio per note, the slide), so its faults can be measured again; nothing of the new tuba uses it.",
+ "source_cache": {
+  "bore": "tuba_bore_fd8ef8189ede_0f1cf0b05c7a0311.json",
+  "rest": "cd93f5012f2e_0f1cf0b05c7a0311"
+ },
+ "branch": {
+  "length_m": 4.6595034085981215,
+  "knots_r_m": [
+   0.015079442507531009,
+   0.025969172991939196,
+   0.043703163918101556,
+   0.07471227970076572,
+   0.10432354930415333
+  ],
+  "leadpipe_m": 0.3624457936797385,
+  "valve_section_m": 0.5256252957424379
+ },
+ "loops_m": [
+  0.8479490096258804,
+  0.450364024789819,
+  1.2269417486357366,
+  2.0212995789947854
+ ],
+ "check": {
+  "resonance_cents_today": [
+   -17.02,
+   -9.2,
+   24.95,
+   9.81,
+   -10.23,
+   -4.8,
+   9.19,
+   -3.69,
+   -0.82,
+   19.82,
+   0.33,
+   -9.47
+  ],
+  "resonance_cents_stored": [
+   -17.02,
+   -9.2,
+   24.95,
+   9.81,
+   -10.23,
+   -4.8,
+   9.19,
+   -3.69,
+   -0.82,
+   19.82,
+   0.33,
+   -9.47
+  ],
+  "max_abs_change_c": 0.005,
+  "rms_today_c": 12.25,
+  "open_4th_hz_today": 115.688,
+  "open_4th_hz_stored": 115.688,
+  "loop_error_c_today": [
+   0.01,
+   0.01,
+   -0.07,
+   0.18
+  ],
+  "length_m": 5.6376
+ },
+ "first_tuba": {
+  "slide_m": 0.022282073170671168,
+  "breath_k_pa_hz": 9.85027142902087,
+  "breath_exp": 1.2946871697077487,
+  "slots": {
+   "29": 0.86,
+   "30": 0.87,
+   "31": 0.86,
+   "32": 0.87,
+   "33": 0.87,
+   "34": 0.83,
+   "35": 0.87,
+   "36": 0.9,
+   "37": 0.88,
+   "38": 0.88,
+   "39": 0.87,
+   "40": 0.88,
+   "41": 0.89,
+   "42": 0.88,
+   "43": 0.87,
+   "44": 0.87,
+   "45": 0.87,
+   "46": 0.87,
+   "47": 0.85,
+   "48": 0.85,
+   "49": 0.85,
+   "50": 0.85,
+   "51": 0.86,
+   "52": 0.86,
+   "53": 0.86,
+   "54": 0.86,
+   "55": 0.86,
+   "56": 0.86,
+   "57": 0.86,
+   "58": 0.89,
+   "59": 0.88,
+   "60": 0.91,
+   "61": 0.89,
+   "62": 0.91
+  }
+ }
+}

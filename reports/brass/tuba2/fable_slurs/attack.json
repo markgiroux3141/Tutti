@@ -1,0 +1,194 @@
+[
+{
+"note": "A#1",
+"dyn": "p",
+"nl": 0.0,
+"pitch_s": 0.04,
+"cents": -2.1,
+"level_s": 0.06
+},
+{
+"note": "A#1",
+"dyn": "mf",
+"nl": 0.0,
+"pitch_s": 0.01,
+"cents": -0.8,
+"level_s": 0.06
+},
+{
+"note": "A#1",
+"dyn": "f",
+"nl": 0.0,
+"pitch_s": 0.01,
+"cents": 0.6,
+"level_s": 0.055
+},
+{
+"note": "F2",
+"dyn": "p",
+"nl": 0.0,
+"pitch_s": 0.04,
+"cents": -3.4,
+"level_s": 0.085
+},
+{
+"note": "F2",
+"dyn": "mf",
+"nl": 0.0,
+"pitch_s": 0.02,
+"cents": -2.2,
+"level_s": 0.06
+},
+{
+"note": "F2",
+"dyn": "f",
+"nl": 0.0,
+"pitch_s": 0.02,
+"cents": -0.3,
+"level_s": 0.045
+},
+{
+"note": "A#2",
+"dyn": "p",
+"nl": 0.0,
+"pitch_s": 0.1,
+"cents": -3.1,
+"level_s": 0.085
+},
+{
+"note": "A#2",
+"dyn": "mf",
+"nl": 0.0,
+"pitch_s": 0.03,
+"cents": -2.8,
+"level_s": 0.06
+},
+{
+"note": "A#2",
+"dyn": "f",
+"nl": 0.0,
+"pitch_s": 0.03,
+"cents": -0.9,
+"level_s": 0.05
+},
+{
+"note": "D3",
+"dyn": "p",
+"nl": 0.0,
+"pitch_s": 0.04,
+"cents": -1.1,
+"level_s": 0.14
+},
+{
+"note": "D3",
+"dyn": "mf",
+"nl": 0.0,
+"pitch_s": 0.05,
+"cents": -0.7,
+"level_s": 0.085
+},
+{
+"note": "D3",
+"dyn": "f",
+"nl": 0.0,
+"pitch_s": 0.06,
+"cents": 0.3,
+"level_s": 0.055
+},
+{
+"note": "F3",
+"dyn": "p",
+"nl": 0.0,
+"pitch_s": 0.08,
+"cents": -1.6,
+"level_s": 0.13
+},
+{
+"note": "F3",
+"dyn": "mf",
+"nl": 0.0,
+"pitch_s": 0.04,
+"cents": -1.0,
+"level_s": 0.08
+},
+{
+"note": "F3",
+"dyn": "f",
+"nl": 0.0,
+"pitch_s": 0.0,
+"cents": -0.8,
+"level_s": 0.05
+},
+{
+"note": "A#3",
+"dyn": "p",
+"nl": 0.0,
+"pitch_s": 0.04,
+"cents": 1.9,
+"level_s": 0.14
+},
+{
+"note": "A#3",
+"dyn": "mf",
+"nl": 0.0,
+"pitch_s": 0.04,
+"cents": -1.7,
+"level_s": 0.075
+},
+{
+"note": "A#3",
+"dyn": "f",
+"nl": 0.0,
+"pitch_s": 0.0,
+"cents": 0.4,
+"level_s": 0.035
+},
+{
+"note": "C4",
+"dyn": "p",
+"nl": 0.0,
+"pitch_s": 0.04,
+"cents": 7.3,
+"level_s": 0.195
+},
+{
+"note": "C4",
+"dyn": "mf",
+"nl": 0.0,
+"pitch_s": 0.02,
+"cents": 7.5,
+"level_s": 0.095
+},
+{
+"note": "C4",
+"dyn": "f",
+"nl": 0.0,
+"pitch_s": 0.0,
+"cents": 3.8,
+"level_s": 0.04
+},
+{
+"note": "D4",
+"dyn": "p",
+"nl": 0.0,
+"pitch_s": 0.08,
+"cents": -1.7,
+"level_s": 0.41
+},
+{
+"note": "D4",
+"dyn": "mf",
+"nl": 0.0,
+"pitch_s": 0.04,
+"cents": 1.0,
+"level_s": 0.205
+},
+{
+"note": "D4",
+"dyn": "f",
+"nl": 0.0,
+"pitch_s": 0.01,
+"cents": 1.2,
+"level_s": 0.05
+}
+]

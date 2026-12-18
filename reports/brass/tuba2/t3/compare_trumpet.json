@@ -1,0 +1,367 @@
+{
+ "summary": {
+  "lip": "trumpet",
+  "notes_held": "28 / 36",
+  "cents_mean": -4.7,
+  "cents_sd": 16.9,
+  "cents_within_10": 19,
+  "h1_within_players_3db": "14 / 27",
+  "h1_8_rms_db_median": 12.0
+ },
+ "notes": {
+  "D#1": {
+   "holds": false
+  },
+  "E1": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 51.7,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    32.5,
+    32.5
+   ],
+   "h1_outside_db": -29.5,
+   "h1_8_rms_db_nearer_player": 19.5
+  },
+  "F1": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 19.5,
+   "h1_under_db": -0.0
+  },
+  "F#1": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": 3.0,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    21.6,
+    24.6
+   ],
+   "h1_outside_db": -18.6,
+   "h1_8_rms_db_nearer_player": 13.9
+  },
+  "G1": {
+   "holds": true,
+   "ratio": 1.2,
+   "cents": 0.1,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    19.0,
+    21.7
+   ],
+   "h1_outside_db": -16.0,
+   "h1_8_rms_db_nearer_player": 12.0
+  },
+  "G#1": {
+   "holds": true,
+   "ratio": 1.225,
+   "cents": -0.5,
+   "h1_under_db": 1.1,
+   "players_h1_under_db": [
+    20.4,
+    24.1
+   ],
+   "h1_outside_db": -16.3,
+   "h1_8_rms_db_nearer_player": 11.8
+  },
+  "A1": {
+   "holds": true,
+   "ratio": 1.2,
+   "cents": -1.0,
+   "h1_under_db": 7.9,
+   "players_h1_under_db": [
+    18.4,
+    20.2
+   ],
+   "h1_outside_db": -7.5,
+   "h1_8_rms_db_nearer_player": 7.8
+  },
+  "A#1": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": -0.3,
+   "h1_under_db": 8.8,
+   "players_h1_under_db": [
+    13.5,
+    17.7
+   ],
+   "h1_outside_db": -1.7,
+   "h1_8_rms_db_nearer_player": 12.5
+  },
+  "B1": {
+   "holds": true,
+   "ratio": 1.05,
+   "cents": 1.8,
+   "h1_under_db": 3.5,
+   "players_h1_under_db": [
+    15.4,
+    16.1
+   ],
+   "h1_outside_db": -8.9,
+   "h1_8_rms_db_nearer_player": 16.4
+  },
+  "C2": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": 2.4,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    15.0,
+    17.7
+   ],
+   "h1_outside_db": -12.0,
+   "h1_8_rms_db_nearer_player": 17.1
+  },
+  "C#2": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 0.1,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    13.8,
+    13.9
+   ],
+   "h1_outside_db": -10.8,
+   "h1_8_rms_db_nearer_player": 18.5
+  },
+  "D2": {
+   "holds": true,
+   "ratio": 1.2,
+   "cents": 1.8,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    10.0,
+    15.5
+   ],
+   "h1_outside_db": -7.0,
+   "h1_8_rms_db_nearer_player": 17.2
+  },
+  "D#2": {
+   "holds": true,
+   "ratio": 1.25,
+   "cents": -1.8,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    6.9,
+    14.1
+   ],
+   "h1_outside_db": -3.9,
+   "h1_8_rms_db_nearer_player": 12.8
+  },
+  "E2": {
+   "holds": true,
+   "ratio": 1.275,
+   "cents": 2.5,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    4.3,
+    10.3
+   ],
+   "h1_outside_db": -1.3,
+   "h1_8_rms_db_nearer_player": 7.7
+  },
+  "F2": {
+   "holds": true,
+   "ratio": 1.2,
+   "cents": 0.3,
+   "h1_under_db": 1.4,
+   "players_h1_under_db": [
+    0.5,
+    12.7
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 11.5
+  },
+  "F#2": {
+   "holds": true,
+   "ratio": 1.2,
+   "cents": -7.9,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    11.5
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 12.8
+  },
+  "G2": {
+   "holds": true,
+   "ratio": 1.2,
+   "cents": -7.2,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    3.9,
+    11.2
+   ],
+   "h1_outside_db": -0.9,
+   "h1_8_rms_db_nearer_player": 24.8
+  },
+  "G#2": {
+   "holds": true,
+   "ratio": 1.175,
+   "cents": -11.4,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    8.5
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 11.6
+  },
+  "A2": {
+   "holds": true,
+   "ratio": 1.2,
+   "cents": -8.1,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    1.7,
+    7.6
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 11.0
+  },
+  "A#2": {
+   "holds": true,
+   "ratio": 1.2,
+   "cents": -5.8,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    0.3,
+    7.6
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 12.6
+  },
+  "B2": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": -40.8,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    8.7
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 7.8
+  },
+  "C3": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": -37.3,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    8.7
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 10.7
+  },
+  "C#3": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": -24.4,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    5.4
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 5.3
+  },
+  "D3": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": -20.4,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    4.0
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 12.7
+  },
+  "D#3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -30.3,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    2.2
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 9.5
+  },
+  "E3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -15.2,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    5.5
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 10.4
+  },
+  "F3": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": 0.6,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    5.8
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 13.8
+  },
+  "F#3": {
+   "holds": false
+  },
+  "G3": {
+   "holds": false
+  },
+  "G#3": {
+   "holds": false
+  },
+  "A3": {
+   "holds": false
+  },
+  "A#3": {
+   "holds": false
+  },
+  "B3": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": -1.8,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    -0.0
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 6.1
+  },
+  "C4": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -1.1,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    2.8
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 6.6
+  },
+  "C#4": {
+   "holds": false
+  },
+  "D4": {
+   "holds": false
+  }
+ }
+}

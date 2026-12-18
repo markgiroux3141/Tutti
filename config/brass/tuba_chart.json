@@ -1,0 +1,955 @@
+{
+ "about": "The tuba's fingerings chosen by playing (scripts/brass/tuba_chart.py pick): keys 1-4, the compensating loops going with 4 (tutti/brass/tuba_horn.py).",
+ "slide_m": -0.0305,
+ "notes": {
+  "23": {
+   "name": "B0",
+   "keys": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "partial": 2,
+   "resonance_hz": 33.6,
+   "cents": 146.3,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 12.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     null
+    ]
+   },
+   "chart": null
+  },
+  "24": {
+   "name": "C1",
+   "keys": [
+    1,
+    3,
+    4
+   ],
+   "partial": 2,
+   "resonance_hz": 35.3,
+   "cents": 132.3,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 12.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     null
+    ]
+   },
+   "chart": null
+  },
+  "25": {
+   "name": "C#1",
+   "keys": [
+    2,
+    3,
+    4
+   ],
+   "partial": 2,
+   "resonance_hz": 37.2,
+   "cents": 124.0,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 8.1,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     40.6
+    ]
+   },
+   "chart": null
+  },
+  "26": {
+   "name": "D1",
+   "keys": [
+    3,
+    4
+   ],
+   "partial": 2,
+   "resonance_hz": 39.0,
+   "cents": 102.6,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": null
+  },
+  "27": {
+   "name": "D#1",
+   "keys": [
+    1,
+    4
+   ],
+   "partial": 2,
+   "resonance_hz": 41.0,
+   "cents": 93.5,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.1,
+    "places_c": [
+     0.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "14"
+  },
+  "28": {
+   "name": "E1",
+   "keys": [
+    2,
+    4
+   ],
+   "partial": 2,
+   "resonance_hz": 43.0,
+   "cents": 73.9,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.7,
+    "places_c": [
+     3.4,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "24"
+  },
+  "29": {
+   "name": "F1",
+   "keys": [
+    4
+   ],
+   "partial": 2,
+   "resonance_hz": 44.9,
+   "cents": 46.8,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "4"
+  },
+  "30": {
+   "name": "F#1",
+   "keys": [
+    2,
+    3
+   ],
+   "partial": 2,
+   "resonance_hz": 46.6,
+   "cents": 13.1,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "23"
+  },
+  "31": {
+   "name": "G1",
+   "keys": [
+    1,
+    2
+   ],
+   "partial": 2,
+   "resonance_hz": 48.6,
+   "cents": -12.4,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "12"
+  },
+  "32": {
+   "name": "G#1",
+   "keys": [
+    1
+   ],
+   "partial": 2,
+   "resonance_hz": 51.1,
+   "cents": -25.6,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "1"
+  },
+  "33": {
+   "name": "A1",
+   "keys": [
+    2
+   ],
+   "partial": 2,
+   "resonance_hz": 54.5,
+   "cents": -15.5,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "2"
+  },
+  "34": {
+   "name": "A#1",
+   "keys": [],
+   "partial": 2,
+   "resonance_hz": 58.7,
+   "cents": 12.7,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "0"
+  },
+  "35": {
+   "name": "B1",
+   "keys": [
+    2,
+    4
+   ],
+   "partial": 3,
+   "resonance_hz": 62.5,
+   "cents": 21.3,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "24"
+  },
+  "36": {
+   "name": "C2",
+   "keys": [
+    4
+   ],
+   "partial": 3,
+   "resonance_hz": 66.5,
+   "cents": 29.7,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "4"
+  },
+  "37": {
+   "name": "C#2",
+   "keys": [
+    2,
+    3
+   ],
+   "partial": 3,
+   "resonance_hz": 70.1,
+   "cents": 20.5,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "23"
+  },
+  "38": {
+   "name": "D2",
+   "keys": [
+    1,
+    2
+   ],
+   "partial": 3,
+   "resonance_hz": 73.7,
+   "cents": 6.0,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "12"
+  },
+  "39": {
+   "name": "D#2",
+   "keys": [
+    1
+   ],
+   "partial": 3,
+   "resonance_hz": 77.5,
+   "cents": -7.4,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "1"
+  },
+  "40": {
+   "name": "E2",
+   "keys": [
+    2
+   ],
+   "partial": 3,
+   "resonance_hz": 81.9,
+   "cents": -9.8,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "2"
+  },
+  "41": {
+   "name": "F2",
+   "keys": [],
+   "partial": 3,
+   "resonance_hz": 87.5,
+   "cents": 2.8,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "0"
+  },
+  "42": {
+   "name": "F#2",
+   "keys": [
+    2,
+    3
+   ],
+   "partial": 4,
+   "resonance_hz": 92.5,
+   "cents": -0.9,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "23"
+  },
+  "43": {
+   "name": "G2",
+   "keys": [
+    1,
+    2
+   ],
+   "partial": 4,
+   "resonance_hz": 98.0,
+   "cents": -0.9,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "12"
+  },
+  "44": {
+   "name": "G#2",
+   "keys": [
+    1
+   ],
+   "partial": 4,
+   "resonance_hz": 103.8,
+   "cents": -0.9,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "1"
+  },
+  "45": {
+   "name": "A2",
+   "keys": [
+    2
+   ],
+   "partial": 4,
+   "resonance_hz": 110.0,
+   "cents": -0.3,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "2"
+  },
+  "46": {
+   "name": "A#2",
+   "keys": [],
+   "partial": 4,
+   "resonance_hz": 116.7,
+   "cents": 3.0,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.0,
+    "places_c": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "0"
+  },
+  "47": {
+   "name": "B2",
+   "keys": [
+    2,
+    4
+   ],
+   "partial": 6,
+   "resonance_hz": 123.6,
+   "cents": 2.4,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.1,
+    "places_c": [
+     0.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "12"
+  },
+  "48": {
+   "name": "C3",
+   "keys": [
+    4
+   ],
+   "partial": 6,
+   "resonance_hz": 131.8,
+   "cents": 12.6,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.9,
+    "places_c": [
+     -4.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "1"
+  },
+  "49": {
+   "name": "C#3",
+   "keys": [
+    2
+   ],
+   "partial": 5,
+   "resonance_hz": 137.8,
+   "cents": -10.0,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 4.6,
+    "places_c": [
+     -9.6,
+     -3.7,
+     -3.4,
+     -5.1,
+     -1.3
+    ]
+   },
+   "chart": "2"
+  },
+  "50": {
+   "name": "D3",
+   "keys": [],
+   "partial": 5,
+   "resonance_hz": 146.5,
+   "cents": -4.0,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.8,
+    "places_c": [
+     -4.2,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "0"
+  },
+  "51": {
+   "name": "D#3",
+   "keys": [
+    1
+   ],
+   "partial": 6,
+   "resonance_hz": 154.3,
+   "cents": -13.7,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 10.9,
+    "places_c": [
+     -22.0,
+     -10.8,
+     -9.4,
+     -5.3,
+     -7.1
+    ]
+   },
+   "chart": "1"
+  },
+  "52": {
+   "name": "E3",
+   "keys": [
+    2
+   ],
+   "partial": 6,
+   "resonance_hz": 165.2,
+   "cents": 3.5,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 1.0,
+    "places_c": [
+     -5.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "2"
+  },
+  "53": {
+   "name": "F3",
+   "keys": [],
+   "partial": 6,
+   "resonance_hz": 176.6,
+   "cents": 19.8,
+   "played": {
+    "breaths": 5,
+    "of": 5,
+    "off_c": 0.7,
+    "places_c": [
+     3.6,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "0"
+  },
+  "54": {
+   "name": "F#3",
+   "keys": [
+    2,
+    3
+   ],
+   "partial": 8,
+   "resonance_hz": 185.0,
+   "cents": -0.1,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 16.5,
+    "places_c": [
+     null,
+     -4.2,
+     -3.9,
+     -7.7,
+     -6.5
+    ]
+   },
+   "chart": "23"
+  },
+  "55": {
+   "name": "G3",
+   "keys": [
+    1,
+    3,
+    4
+   ],
+   "partial": 12,
+   "resonance_hz": 197.7,
+   "cents": 14.7,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 12.0,
+    "places_c": [
+     null,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "12"
+  },
+  "56": {
+   "name": "G#3",
+   "keys": [
+    1
+   ],
+   "partial": 8,
+   "resonance_hz": 207.7,
+   "cents": 0.5,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 16.1,
+    "places_c": [
+     null,
+     -5.8,
+     -2.7,
+     -2.8,
+     -9.4
+    ]
+   },
+   "chart": "1"
+  },
+  "57": {
+   "name": "A3",
+   "keys": [
+    2
+   ],
+   "partial": 8,
+   "resonance_hz": 220.9,
+   "cents": 6.8,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 12.0,
+    "places_c": [
+     null,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "2"
+  },
+  "58": {
+   "name": "A#3",
+   "keys": [],
+   "partial": 8,
+   "resonance_hz": 236.0,
+   "cents": 21.4,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 13.3,
+    "places_c": [
+     null,
+     2.9,
+     3.7,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "0"
+  },
+  "59": {
+   "name": "B3",
+   "keys": [
+    2
+   ],
+   "partial": 9,
+   "resonance_hz": 248.8,
+   "cents": 12.9,
+   "played": {
+    "breaths": 4,
+    "of": 5,
+    "off_c": 12.0,
+    "places_c": [
+     null,
+     0.1,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "2"
+  },
+  "60": {
+   "name": "C4",
+   "keys": [],
+   "partial": 9,
+   "resonance_hz": 264.7,
+   "cents": 20.2,
+   "played": {
+    "breaths": 3,
+    "of": 5,
+    "off_c": 26.2,
+    "places_c": [
+     null,
+     null,
+     7.0,
+     3.8,
+     0.0
+    ]
+   },
+   "chart": "0"
+  },
+  "61": {
+   "name": "C#4",
+   "keys": [
+    2
+   ],
+   "partial": 10,
+   "resonance_hz": 276.0,
+   "cents": -7.2,
+   "played": {
+    "breaths": 3,
+    "of": 5,
+    "off_c": 26.5,
+    "places_c": [
+     null,
+     null,
+     -5.6,
+     -1.6,
+     -5.1
+    ]
+   },
+   "chart": "2"
+  },
+  "62": {
+   "name": "D4",
+   "keys": [],
+   "partial": 10,
+   "resonance_hz": 293.4,
+   "cents": -1.4,
+   "played": {
+    "breaths": 3,
+    "of": 5,
+    "off_c": 24.6,
+    "places_c": [
+     null,
+     null,
+     -3.2,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": "0"
+  },
+  "63": {
+   "name": "D#4",
+   "keys": [
+    1
+   ],
+   "partial": 12,
+   "resonance_hz": 310.3,
+   "cents": -4.5,
+   "played": {
+    "breaths": 3,
+    "of": 5,
+    "off_c": 28.0,
+    "places_c": [
+     null,
+     null,
+     -14.6,
+     -4.8,
+     -0.6
+    ]
+   },
+   "chart": null
+  },
+  "64": {
+   "name": "E4",
+   "keys": [
+    2
+   ],
+   "partial": 12,
+   "resonance_hz": 329.3,
+   "cents": -1.6,
+   "played": {
+    "breaths": 2,
+    "of": 5,
+    "off_c": 36.0,
+    "places_c": [
+     null,
+     null,
+     null,
+     0.0,
+     0.0
+    ]
+   },
+   "chart": null
+  },
+  "65": {
+   "name": "F4",
+   "keys": [],
+   "partial": 12,
+   "resonance_hz": 351.2,
+   "cents": 9.8,
+   "played": {
+    "breaths": 1,
+    "of": 5,
+    "off_c": 48.9,
+    "places_c": [
+     null,
+     null,
+     null,
+     null,
+     4.5
+    ]
+   },
+   "chart": null
+  }
+ }
+}

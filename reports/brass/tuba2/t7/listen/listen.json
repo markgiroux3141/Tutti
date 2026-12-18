@@ -1,0 +1,1847 @@
+[
+ {
+  "take": "scale_player",
+  "seconds": 10.79,
+  "notes": [
+   {
+    "note": "A#1",
+    "t": 0.1,
+    "short": true,
+    "speaks": true,
+    "cents": 3.4,
+    "comb_c": 0.0,
+    "cyc_sd_db": NaN,
+    "alt_db": NaN
+   },
+   {
+    "note": "C2",
+    "t": 0.56,
+    "short": true,
+    "speaks": true,
+    "cents": -9.3,
+    "comb_c": -10.0,
+    "cyc_sd_db": 1.516,
+    "alt_db": 0.344
+   },
+   {
+    "note": "D2",
+    "t": 0.98,
+    "short": true,
+    "speaks": true,
+    "cents": 2.7,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.633,
+    "alt_db": 0.714
+   },
+   {
+    "note": "D#2",
+    "t": 1.46,
+    "short": true,
+    "speaks": true,
+    "cents": -4.5,
+    "comb_c": -6.0,
+    "cyc_sd_db": 1.449,
+    "alt_db": 0.049
+   },
+   {
+    "note": "F2",
+    "t": 1.9,
+    "short": true,
+    "speaks": true,
+    "cents": 4.2,
+    "comb_c": 4.0,
+    "cyc_sd_db": 0.947,
+    "alt_db": 0.199
+   },
+   {
+    "note": "G2",
+    "t": 2.34,
+    "short": true,
+    "speaks": true,
+    "cents": -11.2,
+    "comb_c": -8.0,
+    "cyc_sd_db": 1.765,
+    "alt_db": 1.697
+   },
+   {
+    "note": "A2",
+    "t": 2.83,
+    "short": true,
+    "speaks": true,
+    "cents": -7.2,
+    "comb_c": -8.0,
+    "cyc_sd_db": 0.577,
+    "alt_db": 0.434
+   },
+   {
+    "note": "A#2",
+    "t": 3.26,
+    "short": true,
+    "speaks": true,
+    "cents": -21.1,
+    "comb_c": -22.0,
+    "cyc_sd_db": 0.757,
+    "alt_db": 0.605
+   },
+   {
+    "note": "C3",
+    "t": 3.71,
+    "short": true,
+    "speaks": true,
+    "cents": -2.6,
+    "comb_c": 0.0,
+    "cyc_sd_db": 1.451,
+    "alt_db": 0.069
+   },
+   {
+    "note": "D3",
+    "t": 4.18,
+    "short": true,
+    "speaks": true,
+    "cents": -8.9,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.773,
+    "alt_db": 0.942
+   },
+   {
+    "note": "D#3",
+    "t": 4.59,
+    "short": true,
+    "speaks": true,
+    "cents": -12.5,
+    "comb_c": -10.0,
+    "cyc_sd_db": 2.239,
+    "alt_db": 0.04
+   },
+   {
+    "note": "F3",
+    "t": 5.03,
+    "short": true,
+    "speaks": true,
+    "cents": 0.8,
+    "comb_c": 4.0,
+    "cyc_sd_db": 2.934,
+    "alt_db": 1.14
+   },
+   {
+    "note": "D#3",
+    "t": 5.5,
+    "short": true,
+    "speaks": true,
+    "cents": -9.2,
+    "comb_c": 84.0,
+    "cyc_sd_db": 4.349,
+    "alt_db": 0.451
+   },
+   {
+    "note": "D3",
+    "t": 5.94,
+    "short": true,
+    "speaks": true,
+    "cents": -12.8,
+    "comb_c": -12.0,
+    "cyc_sd_db": 0.414,
+    "alt_db": 0.045
+   },
+   {
+    "note": "C3",
+    "t": 6.42,
+    "short": true,
+    "speaks": true,
+    "cents": 3.9,
+    "comb_c": 4.0,
+    "cyc_sd_db": 1.488,
+    "alt_db": 0.179
+   },
+   {
+    "note": "A#2",
+    "t": 6.85,
+    "short": true,
+    "speaks": true,
+    "cents": -18.6,
+    "comb_c": -22.0,
+    "cyc_sd_db": 3.302,
+    "alt_db": 1.752
+   },
+   {
+    "note": "A2",
+    "t": 7.3,
+    "short": true,
+    "speaks": true,
+    "cents": 6.3,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.797,
+    "alt_db": 0.295
+   },
+   {
+    "note": "G2",
+    "t": 7.74,
+    "short": true,
+    "speaks": true,
+    "cents": -16.6,
+    "comb_c": -16.0,
+    "cyc_sd_db": 1.278,
+    "alt_db": 0.192
+   },
+   {
+    "note": "F2",
+    "t": 8.17,
+    "short": true,
+    "speaks": true,
+    "cents": 13.6,
+    "comb_c": 10.0,
+    "cyc_sd_db": 1.095,
+    "alt_db": 0.447
+   },
+   {
+    "note": "D#2",
+    "t": 8.63,
+    "short": true,
+    "speaks": true,
+    "cents": -16.4,
+    "comb_c": -24.0,
+    "cyc_sd_db": 1.162,
+    "alt_db": 1.803
+   },
+   {
+    "note": "D2",
+    "t": 9.1,
+    "short": true,
+    "speaks": true,
+    "cents": 8.2,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.249,
+    "alt_db": 0.027
+   },
+   {
+    "note": "C2",
+    "t": 9.56,
+    "short": true,
+    "speaks": true,
+    "cents": -6.7,
+    "comb_c": -10.0,
+    "cyc_sd_db": 0.837,
+    "alt_db": 1.908
+   },
+   {
+    "note": "A#1",
+    "t": 10.0,
+    "short": true,
+    "speaks": true,
+    "cents": -3.8,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.756,
+    "alt_db": 2.172
+   }
+  ]
+ },
+ {
+  "take": "scale_slur_player",
+  "seconds": 10.85,
+  "notes": [
+   {
+    "note": "A#1",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 8.5,
+    "comb_c": 10.0,
+    "cyc_sd_db": 0.068,
+    "alt_db": 0.046
+   },
+   {
+    "note": "C2",
+    "t": 0.56,
+    "short": true,
+    "speaks": true,
+    "cents": -33.8,
+    "comb_c": -26.0,
+    "cyc_sd_db": 1.773,
+    "alt_db": 0.773
+   },
+   {
+    "note": "D2",
+    "t": 0.98,
+    "short": false,
+    "speaks": true,
+    "cents": 3.6,
+    "comb_c": 6.0,
+    "cyc_sd_db": 0.177,
+    "alt_db": 0.057
+   },
+   {
+    "note": "D#2",
+    "t": 1.46,
+    "short": true,
+    "speaks": true,
+    "cents": 5.0,
+    "comb_c": 0.0,
+    "cyc_sd_db": 1.135,
+    "alt_db": 1.325
+   },
+   {
+    "note": "F2",
+    "t": 1.9,
+    "short": true,
+    "speaks": true,
+    "cents": -12.4,
+    "comb_c": -12.0,
+    "cyc_sd_db": 1.316,
+    "alt_db": 1.292
+   },
+   {
+    "note": "G2",
+    "t": 2.34,
+    "short": false,
+    "speaks": true,
+    "cents": -1.3,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.579,
+    "alt_db": 0.135
+   },
+   {
+    "note": "A2",
+    "t": 2.83,
+    "short": true,
+    "speaks": true,
+    "cents": -1.4,
+    "comb_c": 0.0,
+    "cyc_sd_db": 1.718,
+    "alt_db": 1.324
+   },
+   {
+    "note": "A#2",
+    "t": 3.26,
+    "short": true,
+    "speaks": true,
+    "cents": -7.3,
+    "comb_c": -10.0,
+    "cyc_sd_db": 1.542,
+    "alt_db": 0.75
+   },
+   {
+    "note": "C3",
+    "t": 3.71,
+    "short": false,
+    "speaks": true,
+    "cents": 4.7,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.993,
+    "alt_db": 0.11
+   },
+   {
+    "note": "D3",
+    "t": 4.18,
+    "short": true,
+    "speaks": true,
+    "cents": -7.5,
+    "comb_c": -16.0,
+    "cyc_sd_db": 2.247,
+    "alt_db": 0.445
+   },
+   {
+    "note": "D#3",
+    "t": 4.59,
+    "short": true,
+    "speaks": true,
+    "cents": -6.5,
+    "comb_c": -10.0,
+    "cyc_sd_db": 2.171,
+    "alt_db": 0.848
+   },
+   {
+    "note": "F3",
+    "t": 5.03,
+    "short": false,
+    "speaks": true,
+    "cents": 2.4,
+    "comb_c": 2.0,
+    "cyc_sd_db": 0.503,
+    "alt_db": 0.022
+   },
+   {
+    "note": "D#3",
+    "t": 5.5,
+    "short": true,
+    "speaks": true,
+    "cents": -16.7,
+    "comb_c": -10.0,
+    "cyc_sd_db": 2.866,
+    "alt_db": 0.145
+   },
+   {
+    "note": "D3",
+    "t": 5.94,
+    "short": false,
+    "speaks": true,
+    "cents": -12.1,
+    "comb_c": -12.0,
+    "cyc_sd_db": 0.232,
+    "alt_db": 0.041
+   },
+   {
+    "note": "C3",
+    "t": 6.42,
+    "short": true,
+    "speaks": true,
+    "cents": -5.9,
+    "comb_c": 46.0,
+    "cyc_sd_db": 1.418,
+    "alt_db": 0.42
+   },
+   {
+    "note": "A#2",
+    "t": 6.85,
+    "short": false,
+    "speaks": true,
+    "cents": -15.3,
+    "comb_c": -14.0,
+    "cyc_sd_db": 0.123,
+    "alt_db": 0.015
+   },
+   {
+    "note": "A2",
+    "t": 7.3,
+    "short": true,
+    "speaks": true,
+    "cents": 0.5,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.574,
+    "alt_db": 0.129
+   },
+   {
+    "note": "G2",
+    "t": 7.74,
+    "short": true,
+    "speaks": true,
+    "cents": -7.3,
+    "comb_c": -4.0,
+    "cyc_sd_db": 1.034,
+    "alt_db": 0.314
+   },
+   {
+    "note": "F2",
+    "t": 8.17,
+    "short": false,
+    "speaks": true,
+    "cents": 11.9,
+    "comb_c": 18.0,
+    "cyc_sd_db": 0.274,
+    "alt_db": 0.056
+   },
+   {
+    "note": "D#2",
+    "t": 8.63,
+    "short": false,
+    "speaks": true,
+    "cents": -16.3,
+    "comb_c": -18.0,
+    "cyc_sd_db": 0.206,
+    "alt_db": 0.191
+   },
+   {
+    "note": "D2",
+    "t": 9.1,
+    "short": false,
+    "speaks": true,
+    "cents": 5.5,
+    "comb_c": 6.0,
+    "cyc_sd_db": 0.141,
+    "alt_db": 0.048
+   },
+   {
+    "note": "C2",
+    "t": 9.56,
+    "short": true,
+    "speaks": true,
+    "cents": -5.7,
+    "comb_c": -2.0,
+    "cyc_sd_db": 1.259,
+    "alt_db": 0.613
+   },
+   {
+    "note": "A#1",
+    "t": 10.0,
+    "short": false,
+    "speaks": true,
+    "cents": 4.3,
+    "comb_c": 6.0,
+    "cyc_sd_db": 0.139,
+    "alt_db": 0.202
+   }
+  ]
+ },
+ {
+  "take": "call_player",
+  "seconds": 5.39,
+  "notes": [
+   {
+    "note": "A#1",
+    "t": 0.1,
+    "short": true,
+    "speaks": true,
+    "cents": 3.6,
+    "comb_c": 2.0,
+    "cyc_sd_db": NaN,
+    "alt_db": NaN
+   },
+   {
+    "note": "F2",
+    "t": 0.56,
+    "short": true,
+    "speaks": true,
+    "cents": -0.2,
+    "comb_c": -12.0,
+    "cyc_sd_db": 1.214,
+    "alt_db": 1.465
+   },
+   {
+    "note": "A#2",
+    "t": 0.98,
+    "short": true,
+    "speaks": true,
+    "cents": -4.4,
+    "comb_c": -6.0,
+    "cyc_sd_db": 1.49,
+    "alt_db": 0.678
+   },
+   {
+    "note": "D3",
+    "t": 1.46,
+    "short": true,
+    "speaks": true,
+    "cents": -10.9,
+    "comb_c": -2.0,
+    "cyc_sd_db": 2.699,
+    "alt_db": 0.046
+   },
+   {
+    "note": "F3",
+    "t": 1.9,
+    "short": true,
+    "speaks": true,
+    "cents": -7.4,
+    "comb_c": -12.0,
+    "cyc_sd_db": 2.157,
+    "alt_db": 0.668
+   },
+   {
+    "note": "A#3",
+    "t": 2.34,
+    "short": true,
+    "speaks": true,
+    "cents": 2.3,
+    "comb_c": 2.0,
+    "cyc_sd_db": 1.319,
+    "alt_db": 0.164
+   },
+   {
+    "note": "F3",
+    "t": 2.83,
+    "short": true,
+    "speaks": true,
+    "cents": -4.4,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.754,
+    "alt_db": 0.276
+   },
+   {
+    "note": "D3",
+    "t": 3.26,
+    "short": true,
+    "speaks": true,
+    "cents": -12.7,
+    "comb_c": -14.0,
+    "cyc_sd_db": 0.641,
+    "alt_db": 0.364
+   },
+   {
+    "note": "A#2",
+    "t": 3.71,
+    "short": true,
+    "speaks": true,
+    "cents": 1.5,
+    "comb_c": 2.0,
+    "cyc_sd_db": 1.104,
+    "alt_db": 0.163
+   },
+   {
+    "note": "F2",
+    "t": 4.18,
+    "short": true,
+    "speaks": true,
+    "cents": -5.4,
+    "comb_c": -12.0,
+    "cyc_sd_db": 0.584,
+    "alt_db": 1.439
+   },
+   {
+    "note": "A#1",
+    "t": 4.59,
+    "short": true,
+    "speaks": true,
+    "cents": 0.9,
+    "comb_c": -4.0,
+    "cyc_sd_db": NaN,
+    "alt_db": NaN
+   }
+  ]
+ },
+ {
+  "take": "call_slur_player",
+  "seconds": 6.0,
+  "notes": [
+   {
+    "note": "A#1",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 12.0,
+    "comb_c": 10.0,
+    "cyc_sd_db": 0.062,
+    "alt_db": 0.011
+   },
+   {
+    "note": "F2",
+    "t": 0.61,
+    "short": false,
+    "speaks": true,
+    "cents": 2.7,
+    "comb_c": 2.0,
+    "cyc_sd_db": 0.518,
+    "alt_db": 0.159
+   },
+   {
+    "note": "A#2",
+    "t": 1.07,
+    "short": false,
+    "speaks": true,
+    "cents": -0.6,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.495,
+    "alt_db": 0.134
+   },
+   {
+    "note": "D3",
+    "t": 1.61,
+    "short": false,
+    "speaks": true,
+    "cents": -3.5,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.713,
+    "alt_db": 0.121
+   },
+   {
+    "note": "F3",
+    "t": 2.09,
+    "short": false,
+    "speaks": true,
+    "cents": -7.4,
+    "comb_c": -8.0,
+    "cyc_sd_db": 0.731,
+    "alt_db": 0.042
+   },
+   {
+    "note": "A#3",
+    "t": 2.59,
+    "short": false,
+    "speaks": true,
+    "cents": -5.2,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.413,
+    "alt_db": 0.059
+   },
+   {
+    "note": "F3",
+    "t": 3.13,
+    "short": false,
+    "speaks": true,
+    "cents": -3.4,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.059,
+    "alt_db": 0.014
+   },
+   {
+    "note": "D3",
+    "t": 3.61,
+    "short": false,
+    "speaks": true,
+    "cents": -4.2,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.225,
+    "alt_db": 0.029
+   },
+   {
+    "note": "A#2",
+    "t": 4.11,
+    "short": false,
+    "speaks": true,
+    "cents": -7.4,
+    "comb_c": -8.0,
+    "cyc_sd_db": 0.273,
+    "alt_db": 0.032
+   },
+   {
+    "note": "F2",
+    "t": 4.63,
+    "short": false,
+    "speaks": true,
+    "cents": 5.4,
+    "comb_c": 6.0,
+    "cyc_sd_db": 0.203,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A#1",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": 6.7,
+    "comb_c": 4.0,
+    "cyc_sd_db": 0.157,
+    "alt_db": 0.101
+   }
+  ]
+ },
+ {
+  "take": "oompah_player",
+  "seconds": 8.54,
+  "notes": [
+   {
+    "note": "A#1",
+    "t": 0.1,
+    "short": true,
+    "speaks": true,
+    "cents": 3.3,
+    "comb_c": 0.0,
+    "cyc_sd_db": NaN,
+    "alt_db": NaN
+   },
+   {
+    "note": "F2",
+    "t": 0.64,
+    "short": true,
+    "speaks": true,
+    "cents": -2.8,
+    "comb_c": -12.0,
+    "cyc_sd_db": 0.872,
+    "alt_db": 0.513
+   },
+   {
+    "note": "A#1",
+    "t": 1.14,
+    "short": true,
+    "speaks": true,
+    "cents": 4.9,
+    "comb_c": 2.0,
+    "cyc_sd_db": NaN,
+    "alt_db": NaN
+   },
+   {
+    "note": "D#2",
+    "t": 2.26,
+    "short": true,
+    "speaks": true,
+    "cents": -2.6,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.921,
+    "alt_db": 1.332
+   },
+   {
+    "note": "A#1",
+    "t": 2.77,
+    "short": true,
+    "speaks": true,
+    "cents": -1.6,
+    "comb_c": -6.0,
+    "cyc_sd_db": NaN,
+    "alt_db": NaN
+   },
+   {
+    "note": "D#2",
+    "t": 3.3,
+    "short": true,
+    "speaks": true,
+    "cents": -8.1,
+    "comb_c": -10.0,
+    "cyc_sd_db": 0.882,
+    "alt_db": 1.385
+   },
+   {
+    "note": "F2",
+    "t": 4.42,
+    "short": true,
+    "speaks": true,
+    "cents": -1.5,
+    "comb_c": -12.0,
+    "cyc_sd_db": 0.817,
+    "alt_db": 0.442
+   },
+   {
+    "note": "C2",
+    "t": 4.93,
+    "short": true,
+    "speaks": true,
+    "cents": -23.5,
+    "comb_c": -26.0,
+    "cyc_sd_db": 1.322,
+    "alt_db": 3.552
+   },
+   {
+    "note": "F2",
+    "t": 5.46,
+    "short": true,
+    "speaks": true,
+    "cents": 6.8,
+    "comb_c": 6.0,
+    "cyc_sd_db": 0.67,
+    "alt_db": 1.023
+   },
+   {
+    "note": "A#1",
+    "t": 6.56,
+    "short": true,
+    "speaks": true,
+    "cents": 4.2,
+    "comb_c": 0.0,
+    "cyc_sd_db": NaN,
+    "alt_db": NaN
+   },
+   {
+    "note": "F2",
+    "t": 7.06,
+    "short": true,
+    "speaks": true,
+    "cents": -2.3,
+    "comb_c": -12.0,
+    "cyc_sd_db": 0.717,
+    "alt_db": 0.915
+   },
+   {
+    "note": "A#1",
+    "t": 7.57,
+    "short": true,
+    "speaks": true,
+    "cents": -2.9,
+    "comb_c": -14.0,
+    "cyc_sd_db": NaN,
+    "alt_db": NaN
+   }
+  ]
+ },
+ {
+  "take": "melody_player",
+  "seconds": 15.5,
+  "notes": [
+   {
+    "note": "F2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 5.0,
+    "comb_c": 4.0,
+    "cyc_sd_db": 0.05,
+    "alt_db": 0.048
+   },
+   {
+    "note": "A#2",
+    "t": 0.94,
+    "short": false,
+    "speaks": true,
+    "cents": -5.1,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.113,
+    "alt_db": 0.016
+   },
+   {
+    "note": "C3",
+    "t": 1.74,
+    "short": false,
+    "speaks": true,
+    "cents": -5.5,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.228,
+    "alt_db": 0.027
+   },
+   {
+    "note": "D3",
+    "t": 2.61,
+    "short": false,
+    "speaks": true,
+    "cents": 0.4,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.043,
+    "alt_db": 0.01
+   },
+   {
+    "note": "C3",
+    "t": 4.26,
+    "short": false,
+    "speaks": true,
+    "cents": -2.2,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.079,
+    "alt_db": 0.013
+   },
+   {
+    "note": "A#2",
+    "t": 5.09,
+    "short": false,
+    "speaks": true,
+    "cents": -0.9,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.187,
+    "alt_db": 0.023
+   },
+   {
+    "note": "A2",
+    "t": 5.96,
+    "short": false,
+    "speaks": true,
+    "cents": -2.4,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.123,
+    "alt_db": 0.031
+   },
+   {
+    "note": "A#2",
+    "t": 6.78,
+    "short": false,
+    "speaks": true,
+    "cents": -24.4,
+    "comb_c": -26.0,
+    "cyc_sd_db": 0.12,
+    "alt_db": 0.011
+   },
+   {
+    "note": "F3",
+    "t": 7.61,
+    "short": false,
+    "speaks": true,
+    "cents": -3.3,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.04,
+    "alt_db": 0.006
+   },
+   {
+    "note": "D#3",
+    "t": 9.3,
+    "short": false,
+    "speaks": true,
+    "cents": -11.4,
+    "comb_c": -12.0,
+    "cyc_sd_db": 0.223,
+    "alt_db": 0.03
+   },
+   {
+    "note": "D3",
+    "t": 10.09,
+    "short": false,
+    "speaks": true,
+    "cents": -1.0,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.158,
+    "alt_db": 0.003
+   },
+   {
+    "note": "C3",
+    "t": 10.91,
+    "short": false,
+    "speaks": true,
+    "cents": -0.5,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.225,
+    "alt_db": 0.014
+   },
+   {
+    "note": "A#2",
+    "t": 11.76,
+    "short": false,
+    "speaks": true,
+    "cents": -7.7,
+    "comb_c": -8.0,
+    "cyc_sd_db": 0.128,
+    "alt_db": 0.0
+   },
+   {
+    "note": "F2",
+    "t": 12.59,
+    "short": false,
+    "speaks": true,
+    "cents": -22.8,
+    "comb_c": -24.0,
+    "cyc_sd_db": 0.059,
+    "alt_db": 0.008
+   }
+  ]
+ },
+ {
+  "take": "low_player",
+  "seconds": 9.4,
+  "notes": [
+   {
+    "note": "F1",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 5.6,
+    "comb_c": 2.0,
+    "cyc_sd_db": 0.043,
+    "alt_db": 0.108
+   },
+   {
+    "note": "E1",
+    "t": 1.01,
+    "short": false,
+    "speaks": true,
+    "cents": -4.0,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.076,
+    "alt_db": 0.059
+   },
+   {
+    "note": "D#1",
+    "t": 1.87,
+    "short": false,
+    "speaks": true,
+    "cents": -1.2,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.178,
+    "alt_db": 0.088
+   },
+   {
+    "note": "D1",
+    "t": 2.81,
+    "short": false,
+    "speaks": true,
+    "cents": 1.2,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.087,
+    "alt_db": 0.066
+   },
+   {
+    "note": "C#1",
+    "t": 3.69,
+    "short": false,
+    "speaks": true,
+    "cents": -10.5,
+    "comb_c": -10.0,
+    "cyc_sd_db": 0.089,
+    "alt_db": 0.025
+   },
+   {
+    "note": "C1",
+    "t": 4.59,
+    "short": false,
+    "speaks": true,
+    "cents": -4.5,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.051,
+    "alt_db": 0.081
+   },
+   {
+    "note": "B0",
+    "t": 5.53,
+    "short": false,
+    "speaks": true,
+    "cents": -4.2,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.152,
+    "alt_db": 0.084
+   },
+   {
+    "note": "C1",
+    "t": 6.41,
+    "short": false,
+    "speaks": true,
+    "cents": -16.4,
+    "comb_c": -18.0,
+    "cyc_sd_db": 0.097,
+    "alt_db": 0.248
+   },
+   {
+    "note": "D1",
+    "t": 7.31,
+    "short": false,
+    "speaks": true,
+    "cents": -7.9,
+    "comb_c": -10.0,
+    "cyc_sd_db": 0.072,
+    "alt_db": 0.108
+   },
+   {
+    "note": "F1",
+    "t": 8.23,
+    "short": false,
+    "speaks": true,
+    "cents": -2.4,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.099,
+    "alt_db": 0.006
+   }
+  ]
+ },
+ {
+  "take": "low_slur_player",
+  "seconds": 9.5,
+  "notes": [
+   {
+    "note": "F1",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 3.3,
+    "comb_c": 4.0,
+    "cyc_sd_db": 0.043,
+    "alt_db": 0.049
+   },
+   {
+    "note": "E1",
+    "t": 1.01,
+    "short": false,
+    "speaks": true,
+    "cents": -6.5,
+    "comb_c": -8.0,
+    "cyc_sd_db": 0.081,
+    "alt_db": 0.057
+   },
+   {
+    "note": "D#1",
+    "t": 1.87,
+    "short": false,
+    "speaks": true,
+    "cents": 1.6,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.213,
+    "alt_db": 0.087
+   },
+   {
+    "note": "D1",
+    "t": 2.81,
+    "short": false,
+    "speaks": true,
+    "cents": 2.4,
+    "comb_c": 4.0,
+    "cyc_sd_db": 0.084,
+    "alt_db": 0.031
+   },
+   {
+    "note": "C#1",
+    "t": 3.69,
+    "short": false,
+    "speaks": true,
+    "cents": -12.4,
+    "comb_c": -14.0,
+    "cyc_sd_db": 0.156,
+    "alt_db": 0.071
+   },
+   {
+    "note": "C1",
+    "t": 4.59,
+    "short": false,
+    "speaks": true,
+    "cents": -5.7,
+    "comb_c": 2.0,
+    "cyc_sd_db": 0.087,
+    "alt_db": 0.018
+   },
+   {
+    "note": "B0",
+    "t": 5.53,
+    "short": false,
+    "speaks": true,
+    "cents": -8.4,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.045,
+    "alt_db": 0.052
+   },
+   {
+    "note": "C1",
+    "t": 6.41,
+    "short": false,
+    "speaks": true,
+    "cents": -16.0,
+    "comb_c": -10.0,
+    "cyc_sd_db": 0.063,
+    "alt_db": 0.193
+   },
+   {
+    "note": "D1",
+    "t": 7.31,
+    "short": false,
+    "speaks": true,
+    "cents": -7.5,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.112,
+    "alt_db": 0.119
+   },
+   {
+    "note": "F1",
+    "t": 8.23,
+    "short": false,
+    "speaks": true,
+    "cents": -9.7,
+    "comb_c": -12.0,
+    "cyc_sd_db": 0.123,
+    "alt_db": 0.085
+   }
+  ]
+ },
+ {
+  "take": "low_loud_player",
+  "seconds": 9.4,
+  "notes": [
+   {
+    "note": "F1",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 5.7,
+    "comb_c": 6.0,
+    "cyc_sd_db": 0.066,
+    "alt_db": 0.094
+   },
+   {
+    "note": "E1",
+    "t": 1.01,
+    "short": false,
+    "speaks": true,
+    "cents": -3.7,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.101,
+    "alt_db": 0.046
+   },
+   {
+    "note": "D#1",
+    "t": 1.87,
+    "short": false,
+    "speaks": true,
+    "cents": -1.4,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.166,
+    "alt_db": 0.172
+   },
+   {
+    "note": "D1",
+    "t": 2.81,
+    "short": false,
+    "speaks": true,
+    "cents": 1.1,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.16,
+    "alt_db": 0.101
+   },
+   {
+    "note": "C#1",
+    "t": 3.69,
+    "short": false,
+    "speaks": true,
+    "cents": -9.9,
+    "comb_c": -10.0,
+    "cyc_sd_db": 0.12,
+    "alt_db": 0.006
+   },
+   {
+    "note": "C1",
+    "t": 4.59,
+    "short": false,
+    "speaks": true,
+    "cents": -4.4,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.061,
+    "alt_db": 0.079
+   },
+   {
+    "note": "B0",
+    "t": 5.53,
+    "short": false,
+    "speaks": true,
+    "cents": -4.1,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.064,
+    "alt_db": 0.024
+   },
+   {
+    "note": "C1",
+    "t": 6.41,
+    "short": false,
+    "speaks": true,
+    "cents": -14.6,
+    "comb_c": -18.0,
+    "cyc_sd_db": 0.091,
+    "alt_db": 0.208
+   },
+   {
+    "note": "D1",
+    "t": 7.31,
+    "short": false,
+    "speaks": true,
+    "cents": -8.0,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.256,
+    "alt_db": 0.044
+   },
+   {
+    "note": "F1",
+    "t": 8.23,
+    "short": false,
+    "speaks": true,
+    "cents": -2.1,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.135,
+    "alt_db": 0.056
+   }
+  ]
+ },
+ {
+  "take": "top_player",
+  "seconds": 7.64,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 8.2,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.064,
+    "alt_db": 0.01
+   },
+   {
+    "note": "G3",
+    "t": 0.71,
+    "short": false,
+    "speaks": true,
+    "cents": -0.9,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.224,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A3",
+    "t": 1.27,
+    "short": false,
+    "speaks": true,
+    "cents": -2.8,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.052,
+    "alt_db": 0.012
+   },
+   {
+    "note": "A#3",
+    "t": 1.91,
+    "short": false,
+    "speaks": true,
+    "cents": -2.7,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.052,
+    "alt_db": 0.017
+   },
+   {
+    "note": "C4",
+    "t": 2.49,
+    "short": false,
+    "speaks": true,
+    "cents": 6.0,
+    "comb_c": 6.0,
+    "cyc_sd_db": 0.406,
+    "alt_db": 0.048
+   },
+   {
+    "note": "D4",
+    "t": 3.09,
+    "short": false,
+    "speaks": true,
+    "cents": -5.0,
+    "comb_c": -4.0,
+    "cyc_sd_db": 2.017,
+    "alt_db": 0.283
+   },
+   {
+    "note": "D#4",
+    "t": 3.73,
+    "short": false,
+    "speaks": true,
+    "cents": -2.8,
+    "comb_c": -10.0,
+    "cyc_sd_db": 0.578,
+    "alt_db": 0.277
+   },
+   {
+    "note": "F4",
+    "t": 4.31,
+    "short": false,
+    "speaks": true,
+    "cents": 1.7,
+    "comb_c": 2.0,
+    "cyc_sd_db": 0.581,
+    "alt_db": 0.195
+   },
+   {
+    "note": "D#4",
+    "t": 4.91,
+    "short": false,
+    "speaks": true,
+    "cents": -4.8,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.09,
+    "alt_db": 0.003
+   },
+   {
+    "note": "D4",
+    "t": 5.53,
+    "short": false,
+    "speaks": true,
+    "cents": -0.3,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.046,
+    "alt_db": 0.0
+   },
+   {
+    "note": "C4",
+    "t": 6.09,
+    "short": false,
+    "speaks": true,
+    "cents": 6.4,
+    "comb_c": 6.0,
+    "cyc_sd_db": 0.074,
+    "alt_db": 0.002
+   },
+   {
+    "note": "A#3",
+    "t": 6.67,
+    "short": false,
+    "speaks": true,
+    "cents": -2.5,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.058,
+    "alt_db": 0.001
+   }
+  ]
+ },
+ {
+  "take": "top_slur_player",
+  "seconds": 7.7,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 8.0,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.062,
+    "alt_db": 0.015
+   },
+   {
+    "note": "G3",
+    "t": 0.71,
+    "short": false,
+    "speaks": true,
+    "cents": -1.7,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.266,
+    "alt_db": 0.033
+   },
+   {
+    "note": "A3",
+    "t": 1.27,
+    "short": false,
+    "speaks": true,
+    "cents": -2.4,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.087,
+    "alt_db": 0.002
+   },
+   {
+    "note": "A#3",
+    "t": 1.91,
+    "short": false,
+    "speaks": true,
+    "cents": -3.3,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.092,
+    "alt_db": 0.004
+   },
+   {
+    "note": "C4",
+    "t": 2.49,
+    "short": false,
+    "speaks": true,
+    "cents": 4.9,
+    "comb_c": 4.0,
+    "cyc_sd_db": 0.253,
+    "alt_db": 0.032
+   },
+   {
+    "note": "D4",
+    "t": 3.09,
+    "short": false,
+    "speaks": true,
+    "cents": -5.0,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.551,
+    "alt_db": 0.152
+   },
+   {
+    "note": "D#4",
+    "t": 3.73,
+    "short": false,
+    "speaks": true,
+    "cents": -6.9,
+    "comb_c": -12.0,
+    "cyc_sd_db": 0.681,
+    "alt_db": 0.185
+   },
+   {
+    "note": "F4",
+    "t": 4.31,
+    "short": false,
+    "speaks": true,
+    "cents": 2.1,
+    "comb_c": 2.0,
+    "cyc_sd_db": 0.911,
+    "alt_db": 0.138
+   },
+   {
+    "note": "D#4",
+    "t": 4.91,
+    "short": false,
+    "speaks": true,
+    "cents": -4.4,
+    "comb_c": -6.0,
+    "cyc_sd_db": 0.183,
+    "alt_db": 0.005
+   },
+   {
+    "note": "D4",
+    "t": 5.53,
+    "short": false,
+    "speaks": true,
+    "cents": -1.7,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.082,
+    "alt_db": 0.011
+   },
+   {
+    "note": "C4",
+    "t": 6.09,
+    "short": false,
+    "speaks": true,
+    "cents": 6.6,
+    "comb_c": 6.0,
+    "cyc_sd_db": 0.045,
+    "alt_db": 0.002
+   },
+   {
+    "note": "A#3",
+    "t": 6.67,
+    "short": false,
+    "speaks": true,
+    "cents": -3.2,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.057,
+    "alt_db": 0.01
+   }
+  ]
+ },
+ {
+  "take": "soft_player",
+  "seconds": 7.64,
+  "notes": [
+   {
+    "note": "A#1",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 5.5,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.028,
+    "alt_db": 0.075
+   },
+   {
+    "note": "D2",
+    "t": 0.91,
+    "short": false,
+    "speaks": true,
+    "cents": 0.3,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.09,
+    "alt_db": 0.016
+   },
+   {
+    "note": "F2",
+    "t": 1.67,
+    "short": false,
+    "speaks": true,
+    "cents": 0.8,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.172,
+    "alt_db": 0.014
+   },
+   {
+    "note": "A#2",
+    "t": 2.51,
+    "short": false,
+    "speaks": true,
+    "cents": 3.0,
+    "comb_c": 2.0,
+    "cyc_sd_db": 0.195,
+    "alt_db": 0.053
+   },
+   {
+    "note": "D3",
+    "t": 3.29,
+    "short": false,
+    "speaks": true,
+    "cents": -3.3,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.122,
+    "alt_db": 0.028
+   },
+   {
+    "note": "F3",
+    "t": 4.09,
+    "short": false,
+    "speaks": true,
+    "cents": -9.6,
+    "comb_c": -10.0,
+    "cyc_sd_db": 0.218,
+    "alt_db": 0.0
+   },
+   {
+    "note": "D3",
+    "t": 4.93,
+    "short": false,
+    "speaks": true,
+    "cents": -0.1,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.274,
+    "alt_db": 0.006
+   },
+   {
+    "note": "A#2",
+    "t": 5.71,
+    "short": false,
+    "speaks": true,
+    "cents": -22.2,
+    "comb_c": -22.0,
+    "cyc_sd_db": 0.052,
+    "alt_db": 0.02
+   },
+   {
+    "note": "F2",
+    "t": 6.51,
+    "short": false,
+    "speaks": true,
+    "cents": -0.1,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.083,
+    "alt_db": 0.025
+   }
+  ]
+ },
+ {
+  "take": "swell_f2_player",
+  "seconds": 4.5,
+  "notes": [
+   {
+    "note": "F2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 9.9,
+    "comb_c": 10.0,
+    "cyc_sd_db": 0.08,
+    "alt_db": 0.055
+   }
+  ]
+ },
+ {
+  "take": "swell_a#2_player",
+  "seconds": 4.5,
+  "notes": [
+   {
+    "note": "A#2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 9.6,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.078,
+    "alt_db": 0.04
+   }
+  ]
+ },
+ {
+  "take": "terraced_f1_player",
+  "seconds": 7.8,
+  "lowered_db": -2.2,
+  "lowered_plate_db": -2.0,
+  "notes": [
+   {
+    "note": "F1",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 10.4,
+    "comb_c": 10.0,
+    "cyc_sd_db": 0.105,
+    "alt_db": 0.018
+   },
+   {
+    "note": "F1",
+    "t": 1.61,
+    "short": false,
+    "speaks": true,
+    "cents": -3.5,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.372,
+    "alt_db": 0.123
+   },
+   {
+    "note": "F1",
+    "t": 3.07,
+    "short": false,
+    "speaks": true,
+    "cents": 7.6,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.222,
+    "alt_db": 0.013
+   },
+   {
+    "note": "F1",
+    "t": 4.61,
+    "short": false,
+    "speaks": true,
+    "cents": 8.8,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.212,
+    "alt_db": 0.02
+   },
+   {
+    "note": "F1",
+    "t": 6.09,
+    "short": false,
+    "speaks": true,
+    "cents": -3.4,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.331,
+    "alt_db": 0.074
+   }
+  ]
+ },
+ {
+  "take": "terraced_f2_player",
+  "seconds": 7.8,
+  "lowered_db": -0.2,
+  "notes": [
+   {
+    "note": "F2",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 9.3,
+    "comb_c": 10.0,
+    "cyc_sd_db": 0.114,
+    "alt_db": 0.016
+   },
+   {
+    "note": "F2",
+    "t": 1.61,
+    "short": false,
+    "speaks": true,
+    "cents": -3.4,
+    "comb_c": 0.0,
+    "cyc_sd_db": 0.5,
+    "alt_db": 0.066
+   },
+   {
+    "note": "F2",
+    "t": 3.07,
+    "short": false,
+    "speaks": true,
+    "cents": 7.9,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.218,
+    "alt_db": 0.002
+   },
+   {
+    "note": "F2",
+    "t": 4.61,
+    "short": false,
+    "speaks": true,
+    "cents": 9.2,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.226,
+    "alt_db": 0.01
+   },
+   {
+    "note": "F2",
+    "t": 6.09,
+    "short": false,
+    "speaks": true,
+    "cents": -4.1,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.344,
+    "alt_db": 0.03
+   }
+  ]
+ },
+ {
+  "take": "terraced_f3_player",
+  "seconds": 7.8,
+  "notes": [
+   {
+    "note": "F3",
+    "t": 0.1,
+    "short": false,
+    "speaks": true,
+    "cents": 9.6,
+    "comb_c": 10.0,
+    "cyc_sd_db": 0.099,
+    "alt_db": 0.01
+   },
+   {
+    "note": "F3",
+    "t": 1.61,
+    "short": false,
+    "speaks": true,
+    "cents": -4.3,
+    "comb_c": -2.0,
+    "cyc_sd_db": 0.509,
+    "alt_db": 0.03
+   },
+   {
+    "note": "F3",
+    "t": 3.07,
+    "short": false,
+    "speaks": true,
+    "cents": 7.5,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.201,
+    "alt_db": 0.0
+   },
+   {
+    "note": "F3",
+    "t": 4.61,
+    "short": false,
+    "speaks": true,
+    "cents": 9.2,
+    "comb_c": 8.0,
+    "cyc_sd_db": 0.217,
+    "alt_db": 0.008
+   },
+   {
+    "note": "F3",
+    "t": 6.09,
+    "short": false,
+    "speaks": true,
+    "cents": -4.8,
+    "comb_c": -4.0,
+    "cyc_sd_db": 0.317,
+    "alt_db": 0.008
+   }
+  ]
+ }
+]

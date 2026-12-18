@@ -1,0 +1,439 @@
+{
+ "summary": {
+  "lip": "tuba",
+  "notes_held": "36 / 36",
+  "cents_mean": -2.0,
+  "cents_sd": 7.3,
+  "cents_within_10": 29,
+  "h1_within_players_3db": "25 / 35",
+  "h1_8_rms_db_median": 5.4
+ },
+ "notes": {
+  "D#1": {
+   "holds": true,
+   "ratio": 1.075,
+   "cents": 13.9,
+   "h1_under_db": 7.5,
+   "players_h1_under_db": [
+    33.6,
+    33.6
+   ],
+   "h1_outside_db": -23.1,
+   "h1_8_rms_db_nearer_player": 11.0
+  },
+  "E1": {
+   "holds": true,
+   "ratio": 1.075,
+   "cents": 2.9,
+   "h1_under_db": 7.3,
+   "players_h1_under_db": [
+    32.5,
+    32.5
+   ],
+   "h1_outside_db": -22.2,
+   "h1_8_rms_db_nearer_player": 9.9
+  },
+  "F1": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": 0.6,
+   "h1_under_db": 7.9
+  },
+  "F#1": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": -3.9,
+   "h1_under_db": 8.8,
+   "players_h1_under_db": [
+    21.6,
+    24.6
+   ],
+   "h1_outside_db": -9.8,
+   "h1_8_rms_db_nearer_player": 5.6
+  },
+  "G1": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 3.3,
+   "h1_under_db": 12.4,
+   "players_h1_under_db": [
+    19.0,
+    21.7
+   ],
+   "h1_outside_db": -3.6,
+   "h1_8_rms_db_nearer_player": 5.1
+  },
+  "G#1": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 2.2,
+   "h1_under_db": 16.0,
+   "players_h1_under_db": [
+    20.4,
+    24.1
+   ],
+   "h1_outside_db": -1.4,
+   "h1_8_rms_db_nearer_player": 4.6
+  },
+  "A1": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": -2.7,
+   "h1_under_db": 24.9,
+   "players_h1_under_db": [
+    18.4,
+    20.2
+   ],
+   "h1_outside_db": 1.7,
+   "h1_8_rms_db_nearer_player": 4.0
+  },
+  "A#1": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": 5.1,
+   "h1_under_db": 18.1,
+   "players_h1_under_db": [
+    13.5,
+    17.7
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 2.8
+  },
+  "B1": {
+   "holds": true,
+   "ratio": 1.075,
+   "cents": 0.6,
+   "h1_under_db": 11.0,
+   "players_h1_under_db": [
+    15.4,
+    16.1
+   ],
+   "h1_outside_db": -1.4,
+   "h1_8_rms_db_nearer_player": 2.1
+  },
+  "C2": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": 2.9,
+   "h1_under_db": 8.2,
+   "players_h1_under_db": [
+    15.0,
+    17.7
+   ],
+   "h1_outside_db": -3.8,
+   "h1_8_rms_db_nearer_player": 4.7
+  },
+  "C#2": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": -1.5,
+   "h1_under_db": 7.3,
+   "players_h1_under_db": [
+    13.8,
+    13.9
+   ],
+   "h1_outside_db": -3.5,
+   "h1_8_rms_db_nearer_player": 5.7
+  },
+  "D2": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 2.1,
+   "h1_under_db": 7.5,
+   "players_h1_under_db": [
+    10.0,
+    15.5
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 6.3
+  },
+  "D#2": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -0.4,
+   "h1_under_db": 10.9,
+   "players_h1_under_db": [
+    6.9,
+    14.1
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 6.0
+  },
+  "E2": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": -4.4,
+   "h1_under_db": 17.0,
+   "players_h1_under_db": [
+    4.3,
+    10.3
+   ],
+   "h1_outside_db": 3.7,
+   "h1_8_rms_db_nearer_player": 3.0
+  },
+  "F2": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": 3.2,
+   "h1_under_db": 10.7,
+   "players_h1_under_db": [
+    0.5,
+    12.7
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 2.9
+  },
+  "F#2": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 2.4,
+   "h1_under_db": 7.1,
+   "players_h1_under_db": [
+    -0.0,
+    11.5
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 4.1
+  },
+  "G2": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 1.7,
+   "h1_under_db": 5.6,
+   "players_h1_under_db": [
+    3.9,
+    11.2
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 4.2
+  },
+  "G#2": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 2.9,
+   "h1_under_db": 8.2,
+   "players_h1_under_db": [
+    -0.0,
+    8.5
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 4.7
+  },
+  "A2": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 4.9,
+   "h1_under_db": 10.4,
+   "players_h1_under_db": [
+    1.7,
+    7.6
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 3.7
+  },
+  "A#2": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": -3.4,
+   "h1_under_db": 6.0,
+   "players_h1_under_db": [
+    0.3,
+    7.6
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 4.4
+  },
+  "B2": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -13.8,
+   "h1_under_db": 2.5,
+   "players_h1_under_db": [
+    -0.0,
+    8.7
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 5.3
+  },
+  "C3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -13.3,
+   "h1_under_db": 5.1,
+   "players_h1_under_db": [
+    -0.0,
+    8.7
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 5.4
+  },
+  "C#3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -4.8,
+   "h1_under_db": 7.9,
+   "players_h1_under_db": [
+    -0.0,
+    5.4
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 4.8
+  },
+  "D3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -3.3,
+   "h1_under_db": 2.2,
+   "players_h1_under_db": [
+    -0.0,
+    4.0
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 4.3
+  },
+  "D#3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -9.7,
+   "h1_under_db": 4.2,
+   "players_h1_under_db": [
+    -0.0,
+    2.2
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 3.0
+  },
+  "E3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -2.4,
+   "h1_under_db": 6.8,
+   "players_h1_under_db": [
+    -0.0,
+    5.5
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 7.6
+  },
+  "F3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": 5.4,
+   "h1_under_db": 3.3,
+   "players_h1_under_db": [
+    -0.0,
+    5.8
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 6.3
+  },
+  "F#3": {
+   "holds": true,
+   "ratio": 1.1,
+   "cents": -22.9,
+   "h1_under_db": 4.6,
+   "players_h1_under_db": [
+    -0.0,
+    5.6
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 7.7
+  },
+  "G3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -12.7,
+   "h1_under_db": 5.3,
+   "players_h1_under_db": [
+    4.8,
+    6.8
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 6.1
+  },
+  "G#3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -12.5,
+   "h1_under_db": 3.8,
+   "players_h1_under_db": [
+    0.6,
+    5.4
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 7.4
+  },
+  "A3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -10.8,
+   "h1_under_db": 3.7,
+   "players_h1_under_db": [
+    -0.0,
+    5.8
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 8.3
+  },
+  "A#3": {
+   "holds": true,
+   "ratio": 1.125,
+   "cents": -5.7,
+   "h1_under_db": 1.8,
+   "players_h1_under_db": [
+    -0.0,
+    0.3
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 7.6
+  },
+  "B3": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": 5.7,
+   "h1_under_db": 0.7,
+   "players_h1_under_db": [
+    -0.0,
+    -0.0
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 6.2
+  },
+  "C4": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": 8.4,
+   "h1_under_db": 1.6,
+   "players_h1_under_db": [
+    -0.0,
+    2.8
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 5.8
+  },
+  "C#4": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": -6.9,
+   "h1_under_db": 0.1,
+   "players_h1_under_db": [
+    -0.0,
+    -0.0
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 27.0
+  },
+  "D4": {
+   "holds": true,
+   "ratio": 1.15,
+   "cents": -5.9,
+   "h1_under_db": -0.0,
+   "players_h1_under_db": [
+    -0.0,
+    -0.0
+   ],
+   "h1_outside_db": 0.0,
+   "h1_8_rms_db_nearer_player": 29.8
+  }
+ }
+}
