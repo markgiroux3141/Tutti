@@ -169,3 +169,42 @@ the full scores' entries)
   `adagio_1-24.edits.ly`. Generated, never hand-edited. Not checked against Mutopia's MIDI (not
   fetched): checked by every bar complete in every part and the parts' harmony against each other
   bar by bar (the solo's cadences on A and D, its notes in the strings' chords).
+
+## Dvořák: Symphony No. 9 "From the New World", Op. 95, II. Largo (the brass chorale)
+
+`dvorak/symphony_9/Dvorak_Op.95_2.mxl`
+
+- Source: the Symbolic Symphony Set (S3) of the MCTL symphony dataset, as for Tchaikovsky's
+  Sixth, web: https://github.com/iis-mctl/mctl-symphony-dataset
+  (`symbolic_symphony_set/dv2/sheet.xml`, last changed in commit
+  437adbb6db6ec7bf9210395c71bbeac0d5464146, 2024-10-04; fetched 2026-12-17). We packed the
+  uncompressed `sheet.xml` into an `.mxl` (content unchanged; 2.9 MB -> 0.14 MB).
+- Licence: the dataset is MIT ("Copyright (c) 2024 Chia"). The file names its origin as a
+  MuseScore user's transcription, web: https://musescore.com/score/4602736 (exported by
+  MuseScore 4.3.2, 2024-09-10); the edition it was taken from isn't stated.
+- Part names are lower-case ids (`horn1`-`horn4`, `trumpet1`, `trombone1`-`trombone3`, `tuba`,
+  `englishhorn`, ...), one staff a player. 127 bars, Largo, crotchet = 52.
+- The target passage is bars 1-6: the chorale (clarinets, bassoons, four horns, two trumpets in
+  E, three trombones, tuba; ppp swelling to an accented f in bar 4, a timpani stroke there),
+  then the muted strings at ppp; the cor anglais solo starts in bar 7. Trombone 3 goes down to
+  D2 and D flat 2, under the tenor trombone's E2 and over its pedals: the tuba doubles it at
+  pitch.
+
+## Holst: The Planets, Op. 32, I. Mars (a scan, not yet transcribed)
+
+`holst/The Planets 1. Mars (full score) - Orchestra.pdf`
+
+- The user's download (2026-12-17); its metadata names `Holst_-_THE_PLANETS_-_Suite_for_Large_
+  Orchestra_-_Partitur.pdf`, made with PrimoPDF on 2007-10-12. 31 pages, 1-bit scans at about
+  450 dpi, no text layer. The edition: Goodwin & Tabb, London, copyright 1921, printed by
+  arrangement with Boosey & Hawkes, plate B. & H. 15970 (page 1).
+- Licence: public domain (published 1921; Holst died 1934). Not checked against IMSLP's entry.
+- Legible: a clean engraving; accidentals, dots, ties and hairpins read at 400 dpi. The tools in
+  `scripts/scores/` find the staves and barlines (page 4: 28 staves, 7 bars), but
+  `noteheads.py` misreads the half notes there (slurs and hairpins merge into them), so pitches
+  must be read by eye. A first look (2026-12-17) counted the bars as page 1 bars 1-5, page 2
+  6-11, page 3 12-17 (rehearsal I at bar 17), page 4 18-24, page 5 25-30; read off the pages,
+  not checked against another edition.
+- A typeset alternative exists: OpenScore's edition (CC0, MuseScore 2018, after the Boosey &
+  Hawkes reprint; IMSLP #757891), web: https://musescore.com/openscore/scores/5271023. It blocks
+  automated downloads.
