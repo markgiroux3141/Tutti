@@ -1,0 +1,584 @@
+{
+ "A#1": {
+  "ext_m": 0.0,
+  "rows": [
+   {
+    "breath_x": 0.1,
+    "mass": 0.35,
+    "ratio": 1.15,
+    "cents": -2.3,
+    "lw": 70.45
+   },
+   {
+    "breath_x": 0.15,
+    "mass": 0.5,
+    "ratio": 1.2,
+    "cents": -1.7,
+    "lw": 72.75
+   },
+   {
+    "breath_x": 0.2,
+    "mass": 0.5,
+    "ratio": 1.15,
+    "cents": -4.5,
+    "lw": 77.05
+   },
+   {
+    "breath_x": 0.3,
+    "mass": 0.5,
+    "ratio": 1.125,
+    "cents": 2.6,
+    "lw": 82.35
+   },
+   {
+    "breath_x": 0.5,
+    "mass": 0.5,
+    "ratio": 1.1,
+    "cents": 0.4,
+    "lw": 89.25
+   },
+   {
+    "breath_x": 0.7,
+    "mass": 0.7,
+    "ratio": 1.125,
+    "cents": 3.9,
+    "lw": 89.25
+   },
+   {
+    "breath_x": 1.0,
+    "mass": 0.7,
+    "ratio": 1.1,
+    "cents": -1.8,
+    "lw": 94.85
+   },
+   {
+    "breath_x": 1.4,
+    "mass": 1.0,
+    "ratio": 1.125,
+    "cents": -3.5,
+    "lw": 93.65
+   },
+   {
+    "breath_x": 1.8,
+    "mass": 1.0,
+    "ratio": 1.1,
+    "cents": -5.7,
+    "lw": 99.05
+   },
+   {
+    "breath_x": 2.2,
+    "mass": 1.4,
+    "ratio": 1.1,
+    "cents": -15.0,
+    "lw": 99.65
+   },
+   {
+    "breath_x": 2.6,
+    "mass": 1.4,
+    "ratio": 1.1,
+    "cents": -11.7,
+    "lw": 101.15
+   },
+   {
+    "breath_x": 3.6,
+    "mass": 1.4,
+    "ratio": 1.1,
+    "cents": -7.4,
+    "lw": 104.75
+   },
+   {
+    "breath_x": 4.5,
+    "mass": 2.0,
+    "ratio": 1.1,
+    "cents": -14.9,
+    "lw": 105.05
+   },
+   {
+    "breath_x": 5.5,
+    "mass": 2.0,
+    "ratio": 1.1,
+    "cents": -12.1,
+    "lw": 107.35
+   }
+  ],
+  "tu_pp": 72.1,
+  "tu_ff": 103.1
+ },
+ "A1": {
+  "ext_m": 0.0656,
+  "rows": [
+   {
+    "breath_x": 0.1,
+    "mass": 0.35,
+    "ratio": 1.15,
+    "cents": -2.6,
+    "lw": 68.95
+   },
+   {
+    "breath_x": 0.15,
+    "mass": 0.5,
+    "ratio": 1.2,
+    "cents": 1.3,
+    "lw": 71.35
+   },
+   {
+    "breath_x": 0.2,
+    "mass": 0.5,
+    "ratio": 1.15,
+    "cents": -1.5,
+    "lw": 76.25
+   },
+   {
+    "breath_x": 0.3,
+    "mass": 0.7,
+    "ratio": 1.2,
+    "cents": 1.7,
+    "lw": 77.05
+   },
+   {
+    "breath_x": 0.5,
+    "mass": 0.7,
+    "ratio": 1.125,
+    "cents": 1.2,
+    "lw": 86.45
+   },
+   {
+    "breath_x": 0.7,
+    "mass": 0.7,
+    "ratio": 1.1,
+    "cents": -0.8,
+    "lw": 91.55
+   },
+   {
+    "breath_x": 1.0,
+    "mass": 1.0,
+    "ratio": 1.125,
+    "cents": 0.6,
+    "lw": 91.95
+   },
+   {
+    "breath_x": 1.4,
+    "mass": 1.0,
+    "ratio": 1.1,
+    "cents": 0.1,
+    "lw": 97.25
+   },
+   {
+    "breath_x": 1.8,
+    "mass": 1.4,
+    "ratio": 1.125,
+    "cents": -4.6,
+    "lw": 95.65
+   },
+   {
+    "breath_x": 2.2,
+    "mass": 1.4,
+    "ratio": 1.125,
+    "cents": 1.5,
+    "lw": 97.05
+   },
+   {
+    "breath_x": 2.6,
+    "mass": 1.4,
+    "ratio": 1.1,
+    "cents": 0.2,
+    "lw": 101.85
+   },
+   {
+    "breath_x": 3.6,
+    "mass": 2.0,
+    "ratio": 1.1,
+    "cents": -6.7,
+    "lw": 103.55
+   },
+   {
+    "breath_x": 4.5,
+    "mass": 2.0,
+    "ratio": 1.125,
+    "cents": 0.1,
+    "lw": 101.75
+   },
+   {
+    "breath_x": 5.5,
+    "mass": 2.0,
+    "ratio": 1.1,
+    "cents": 2.3,
+    "lw": 107.35
+   }
+  ],
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "G#1": {
+  "ext_m": 0.1426,
+  "rows": [
+   {
+    "breath_x": 0.1,
+    "mass": 0.35,
+    "ratio": 1.175,
+    "cents": 6.8,
+    "lw": 67.45
+   },
+   {
+    "breath_x": 0.15,
+    "mass": 0.35,
+    "ratio": 1.125,
+    "cents": -1.2,
+    "lw": 73.85
+   },
+   {
+    "breath_x": 0.2,
+    "mass": 0.5,
+    "ratio": 1.175,
+    "cents": 4.9,
+    "lw": 74.45
+   },
+   {
+    "breath_x": 0.3,
+    "mass": 0.5,
+    "ratio": 1.125,
+    "cents": 2.9,
+    "lw": 81.15
+   },
+   {
+    "breath_x": 0.5,
+    "mass": 0.7,
+    "ratio": 1.125,
+    "cents": -2.3,
+    "lw": 85.45
+   },
+   {
+    "breath_x": 0.7,
+    "mass": 0.7,
+    "ratio": 1.1,
+    "cents": -3.3,
+    "lw": 90.55
+   },
+   {
+    "breath_x": 1.0,
+    "mass": 1.0,
+    "ratio": 1.125,
+    "cents": -0.1,
+    "lw": 91.35
+   },
+   {
+    "breath_x": 1.4,
+    "mass": 1.0,
+    "ratio": 1.1,
+    "cents": 0.7,
+    "lw": 96.55
+   },
+   {
+    "breath_x": 1.8,
+    "mass": 1.4,
+    "ratio": 1.125,
+    "cents": -3.0,
+    "lw": 95.15
+   },
+   {
+    "breath_x": 2.2,
+    "mass": 1.4,
+    "ratio": 1.1,
+    "cents": -2.4,
+    "lw": 99.65
+   },
+   {
+    "breath_x": 2.6,
+    "mass": 1.4,
+    "ratio": 1.1,
+    "cents": 3.2,
+    "lw": 101.45
+   },
+   {
+    "breath_x": 3.6,
+    "mass": 2.0,
+    "ratio": 1.1,
+    "cents": -5.1,
+    "lw": 102.95
+   },
+   {
+    "breath_x": 4.5,
+    "mass": 2.0,
+    "ratio": 1.1,
+    "cents": 2.8,
+    "lw": 105.05
+   },
+   {
+    "breath_x": 5.5,
+    "mass": 2.8,
+    "ratio": 1.1,
+    "cents": -9.8,
+    "lw": 105.45
+   }
+  ],
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "G1": {
+  "ext_m": 0.2536,
+  "rows": [
+   {
+    "breath_x": 0.1,
+    "mass": null
+   },
+   {
+    "breath_x": 0.15,
+    "mass": null
+   },
+   {
+    "breath_x": 0.2,
+    "mass": null
+   },
+   {
+    "breath_x": 0.3,
+    "mass": null
+   },
+   {
+    "breath_x": 0.5,
+    "mass": 0.7,
+    "ratio": 1.175,
+    "cents": -11.2,
+    "lw": 79.05
+   },
+   {
+    "breath_x": 0.7,
+    "mass": null
+   },
+   {
+    "breath_x": 1.0,
+    "mass": null
+   },
+   {
+    "breath_x": 1.4,
+    "mass": null
+   },
+   {
+    "breath_x": 1.8,
+    "mass": null
+   },
+   {
+    "breath_x": 2.2,
+    "mass": 1.4,
+    "ratio": 1.1,
+    "cents": -29.0,
+    "lw": 96.65
+   },
+   {
+    "breath_x": 2.6,
+    "mass": null
+   },
+   {
+    "breath_x": 3.6,
+    "mass": null
+   },
+   {
+    "breath_x": 4.5,
+    "mass": null
+   },
+   {
+    "breath_x": 5.5,
+    "mass": null
+   }
+  ],
+  "tu_pp": 68.2,
+  "tu_ff": 100.6
+ },
+ "F#1": {
+  "ext_m": 0.3425,
+  "rows": [
+   {
+    "breath_x": 0.1,
+    "mass": null
+   },
+   {
+    "breath_x": 0.15,
+    "mass": null
+   },
+   {
+    "breath_x": 0.2,
+    "mass": null
+   },
+   {
+    "breath_x": 0.3,
+    "mass": null
+   },
+   {
+    "breath_x": 0.5,
+    "mass": 0.7,
+    "ratio": 1.175,
+    "cents": -16.1,
+    "lw": 77.95
+   },
+   {
+    "breath_x": 0.7,
+    "mass": null
+   },
+   {
+    "breath_x": 1.0,
+    "mass": null
+   },
+   {
+    "breath_x": 1.4,
+    "mass": null
+   },
+   {
+    "breath_x": 1.8,
+    "mass": null
+   },
+   {
+    "breath_x": 2.2,
+    "mass": null
+   },
+   {
+    "breath_x": 2.6,
+    "mass": null
+   },
+   {
+    "breath_x": 3.6,
+    "mass": null
+   },
+   {
+    "breath_x": 4.5,
+    "mass": null
+   },
+   {
+    "breath_x": 5.5,
+    "mass": null
+   }
+  ],
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "F1": {
+  "ext_m": 0.4337,
+  "rows": [
+   {
+    "breath_x": 0.1,
+    "mass": null
+   },
+   {
+    "breath_x": 0.15,
+    "mass": null
+   },
+   {
+    "breath_x": 0.2,
+    "mass": null
+   },
+   {
+    "breath_x": 0.3,
+    "mass": null
+   },
+   {
+    "breath_x": 0.5,
+    "mass": 0.7,
+    "ratio": 1.175,
+    "cents": -15.6,
+    "lw": 77.15
+   },
+   {
+    "breath_x": 0.7,
+    "mass": null
+   },
+   {
+    "breath_x": 1.0,
+    "mass": null
+   },
+   {
+    "breath_x": 1.4,
+    "mass": null
+   },
+   {
+    "breath_x": 1.8,
+    "mass": null
+   },
+   {
+    "breath_x": 2.2,
+    "mass": null
+   },
+   {
+    "breath_x": 2.6,
+    "mass": null
+   },
+   {
+    "breath_x": 3.6,
+    "mass": null
+   },
+   {
+    "breath_x": 4.5,
+    "mass": null
+   },
+   {
+    "breath_x": 5.5,
+    "mass": null
+   }
+  ],
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "E1": {
+  "ext_m": 0.5287,
+  "rows": [
+   {
+    "breath_x": 0.1,
+    "mass": null
+   },
+   {
+    "breath_x": 0.15,
+    "mass": null
+   },
+   {
+    "breath_x": 0.2,
+    "mass": null
+   },
+   {
+    "breath_x": 0.3,
+    "mass": null
+   },
+   {
+    "breath_x": 0.5,
+    "mass": 0.7,
+    "ratio": 1.175,
+    "cents": -15.8,
+    "lw": 76.45
+   },
+   {
+    "breath_x": 0.7,
+    "mass": null
+   },
+   {
+    "breath_x": 1.0,
+    "mass": null
+   },
+   {
+    "breath_x": 1.4,
+    "mass": null
+   },
+   {
+    "breath_x": 1.8,
+    "mass": null
+   },
+   {
+    "breath_x": 2.2,
+    "mass": null
+   },
+   {
+    "breath_x": 2.6,
+    "mass": null
+   },
+   {
+    "breath_x": 3.6,
+    "mass": null
+   },
+   {
+    "breath_x": 4.5,
+    "mass": null
+   },
+   {
+    "breath_x": 5.5,
+    "mass": null
+   }
+  ],
+  "tu_pp": null,
+  "tu_ff": null
+ }
+}

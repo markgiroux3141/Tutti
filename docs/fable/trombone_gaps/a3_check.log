@@ -1,0 +1,10 @@
+ F4 -> G4  t   p  seed 1: stored -221.5, here -221.5
+ E4 -> G4  t   p  seed 0: stored 9.3, here 9.3
+ F4 -> A4  t   pp seed 3: stored 0.9, here 0.9
+ E4 -> G4  s   pp seed 2: stored 3.4, here 3.4
+ F4 -> G4  s   pp seed 1: stored 2.4, here 2.4
+ G4 -> F4  s   pp seed 0: stored 4.6, here 4.6
+A#4 -> G#4 s   mf seed 3: stored 0.4, here 0.4
+ D4 -> F4  leg mf seed 2: stored 2.5, here 2.5
+ G4 -> A4  leg mf seed 1: stored 2.9, here 2.9
+ A4 -> G4  leg mf seed 0: stored -204.9, here -204.9

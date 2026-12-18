@@ -1,0 +1,11973 @@
+{
+ "E2": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.434,
+    "cents": 1.8,
+    "lw": 57.85,
+    "closed": 0.059
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.375,
+    "cents": 0.3,
+    "lw": 67.25,
+    "closed": 0.0765
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.325,
+    "cents": 0.7,
+    "lw": 73.75,
+    "closed": 0.08
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2,
+    "cents": -1.1,
+    "lw": 83.65,
+    "closed": 0.0811
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.15,
+    "cents": -1.3,
+    "lw": 87.75,
+    "closed": 0.081
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.125,
+    "cents": 2.9,
+    "lw": 91.65,
+    "closed": 0.0802
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.0911,
+    "cents": 1.3,
+    "lw": 95.65,
+    "closed": 0.0794
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.075,
+    "cents": 2.0,
+    "lw": 101.25,
+    "closed": 0.0772
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.0712,
+    "cents": 1.3,
+    "lw": 108.75,
+    "closed": 0.0774
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.0974,
+    "cents": 2.0,
+    "lw": 111.35,
+    "closed": 0.0879
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.4,
+     {
+      "speaks": true,
+      "cents": -5.1,
+      "closed": 0.0646,
+      "rad_db": 43.8,
+      "steady": true,
+      "lw": 58.45
+     }
+    ],
+    [
+     1.434,
+     {
+      "speaks": true,
+      "cents": 1.8,
+      "closed": 0.059,
+      "rad_db": 43.2,
+      "steady": true,
+      "lw": 57.85
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.375,
+     {
+      "speaks": true,
+      "cents": 0.3,
+      "closed": 0.0765,
+      "rad_db": 52.6,
+      "steady": true,
+      "lw": 67.25
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.325,
+     {
+      "speaks": true,
+      "cents": 0.7,
+      "closed": 0.08,
+      "rad_db": 59.1,
+      "steady": true,
+      "lw": 73.75
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0811,
+      "rad_db": 69.0,
+      "steady": true,
+      "lw": 83.65
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -1.3,
+      "closed": 0.081,
+      "rad_db": 73.1,
+      "steady": true,
+      "lw": 87.75
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": 2.9,
+      "closed": 0.0802,
+      "rad_db": 77.0,
+      "steady": true,
+      "lw": 91.65
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -5.9,
+      "closed": 0.0802,
+      "rad_db": 80.9,
+      "steady": true,
+      "lw": 95.55
+     }
+    ],
+    [
+     1.1143,
+     {
+      "speaks": true,
+      "cents": 8.5,
+      "closed": 0.0798,
+      "rad_db": 81.1,
+      "steady": true,
+      "lw": 95.75
+     }
+    ],
+    [
+     1.0911,
+     {
+      "speaks": true,
+      "cents": 1.3,
+      "closed": 0.0794,
+      "rad_db": 81.0,
+      "steady": true,
+      "lw": 95.65
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": 2.0,
+      "closed": 0.0772,
+      "rad_db": 86.6,
+      "steady": true,
+      "lw": 101.25
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.05,
+     {
+      "speaks": true,
+      "cents": -6.4,
+      "closed": 0.077,
+      "rad_db": 93.8,
+      "steady": true,
+      "lw": 108.45
+     }
+    ],
+    [
+     1.0927,
+     {
+      "speaks": true,
+      "cents": 6.5,
+      "closed": 0.0799,
+      "rad_db": 93.3,
+      "steady": true,
+      "lw": 107.95
+     }
+    ],
+    [
+     1.0712,
+     {
+      "speaks": true,
+      "cents": 1.3,
+      "closed": 0.0774,
+      "rad_db": 94.1,
+      "steady": true,
+      "lw": 108.75
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.025,
+     {
+      "speaks": true,
+      "cents": -23.0,
+      "closed": 0.0784,
+      "rad_db": 99.3,
+      "steady": true,
+      "lw": 113.95
+     }
+    ],
+    [
+     1.1783,
+     {
+      "speaks": true,
+      "cents": 25.7,
+      "closed": 0.0992,
+      "rad_db": 86.3,
+      "steady": false,
+      "lw": 100.95
+     }
+    ],
+    [
+     1.0974,
+     {
+      "speaks": true,
+      "cents": 2.0,
+      "closed": 0.0879,
+      "rad_db": 96.7,
+      "steady": true,
+      "lw": 111.35
+     }
+    ]
+   ]
+  },
+  "tu_pp": 70.6,
+  "tu_ff": 105.6
+ },
+ "F2": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.4078,
+    "cents": -1.5,
+    "lw": 59.05,
+    "closed": 0.063
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.375,
+    "cents": 1.7,
+    "lw": 67.85,
+    "closed": 0.0769
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.324,
+    "cents": 1.4,
+    "lw": 74.25,
+    "closed": 0.0805
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2,
+    "cents": -1.9,
+    "lw": 84.35,
+    "closed": 0.0816
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.15,
+    "cents": -2.5,
+    "lw": 88.65,
+    "closed": 0.0811
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.125,
+    "cents": 0.8,
+    "lw": 92.65,
+    "closed": 0.0802
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.0974,
+    "cents": 0.9,
+    "lw": 97.45,
+    "closed": 0.0784
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.0957,
+    "cents": 2.8,
+    "lw": 103.85,
+    "closed": 0.0788
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.0988,
+    "cents": -0.1,
+    "lw": 108.35,
+    "closed": 0.0841
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1115,
+    "cents": -2.5,
+    "lw": 110.15,
+    "closed": 0.093
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.4,
+     {
+      "speaks": true,
+      "cents": -3.3,
+      "closed": 0.0644,
+      "rad_db": 44.5,
+      "steady": true,
+      "lw": 59.15
+     }
+    ],
+    [
+     1.422,
+     {
+      "speaks": true,
+      "cents": 6.0,
+      "closed": 0.0354,
+      "rad_db": 45.9,
+      "steady": true,
+      "lw": 60.55
+     }
+    ],
+    [
+     1.4078,
+     {
+      "speaks": true,
+      "cents": -1.5,
+      "closed": 0.063,
+      "rad_db": 44.4,
+      "steady": true,
+      "lw": 59.05
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.375,
+     {
+      "speaks": true,
+      "cents": 1.7,
+      "closed": 0.0769,
+      "rad_db": 53.2,
+      "steady": true,
+      "lw": 67.85
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": -3.6,
+      "closed": 0.0808,
+      "rad_db": 60.1,
+      "steady": true,
+      "lw": 74.75
+     }
+    ],
+    [
+     1.324,
+     {
+      "speaks": true,
+      "cents": 1.4,
+      "closed": 0.0805,
+      "rad_db": 59.6,
+      "steady": true,
+      "lw": 74.25
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -1.9,
+      "closed": 0.0816,
+      "rad_db": 69.7,
+      "steady": true,
+      "lw": 84.35
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -2.5,
+      "closed": 0.0811,
+      "rad_db": 74.0,
+      "steady": true,
+      "lw": 88.65
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": 0.8,
+      "closed": 0.0802,
+      "rad_db": 78.0,
+      "steady": true,
+      "lw": 92.65
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -7.2,
+      "closed": 0.078,
+      "rad_db": 82.7,
+      "steady": true,
+      "lw": 97.35
+     }
+    ],
+    [
+     1.123,
+     {
+      "speaks": true,
+      "cents": 8.2,
+      "closed": 0.0788,
+      "rad_db": 82.5,
+      "steady": true,
+      "lw": 97.15
+     }
+    ],
+    [
+     1.0974,
+     {
+      "speaks": true,
+      "cents": 0.9,
+      "closed": 0.0784,
+      "rad_db": 82.8,
+      "steady": true,
+      "lw": 97.45
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -3.1,
+      "closed": 0.0775,
+      "rad_db": 89.5,
+      "steady": true,
+      "lw": 104.15
+     }
+    ],
+    [
+     1.0957,
+     {
+      "speaks": true,
+      "cents": 2.8,
+      "closed": 0.0788,
+      "rad_db": 89.2,
+      "steady": true,
+      "lw": 103.85
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.05,
+     {
+      "speaks": true,
+      "cents": -12.8,
+      "closed": 0.0768,
+      "rad_db": 95.7,
+      "steady": true,
+      "lw": 110.35
+     }
+    ],
+    [
+     1.1353,
+     {
+      "speaks": true,
+      "cents": 9.6,
+      "closed": 0.0891,
+      "rad_db": 89.5,
+      "steady": true,
+      "lw": 104.15
+     }
+    ],
+    [
+     1.0988,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0841,
+      "rad_db": 93.7,
+      "steady": true,
+      "lw": 108.35
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.025,
+     {
+      "speaks": true,
+      "cents": -30.8,
+      "closed": 0.0793,
+      "rad_db": 99.5,
+      "steady": true,
+      "lw": 114.15
+     }
+    ],
+    [
+     1.2303,
+     {
+      "speaks": true,
+      "cents": 42.3,
+      "closed": 0.1013,
+      "rad_db": 91.7,
+      "steady": false,
+      "lw": 106.35
+     }
+    ],
+    [
+     1.1115,
+     {
+      "speaks": true,
+      "cents": -2.5,
+      "closed": 0.093,
+      "rad_db": 95.5,
+      "steady": true,
+      "lw": 110.15
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "F#2": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.4,
+    "cents": -0.3,
+    "lw": 59.05,
+    "closed": 0.063
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.35,
+    "cents": -1.3,
+    "lw": 68.85,
+    "closed": 0.0767
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.3,
+    "cents": -1.8,
+    "lw": 75.45,
+    "closed": 0.0797
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2,
+    "cents": -2.4,
+    "lw": 85.45,
+    "closed": 0.082
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.174,
+    "cents": 1.0,
+    "lw": 89.55,
+    "closed": 0.0814
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.125,
+    "cents": -1.7,
+    "lw": 94.25,
+    "closed": 0.0801
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1,
+    "cents": -2.9,
+    "lw": 99.55,
+    "closed": 0.079
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1181,
+    "cents": 0.1,
+    "lw": 103.65,
+    "closed": 0.084
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.1282,
+    "cents": -0.6,
+    "lw": 105.35,
+    "closed": 0.0907
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1274,
+    "cents": -4.6,
+    "lw": 107.35,
+    "closed": 0.0968
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.4,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.063,
+      "rad_db": 44.4,
+      "steady": true,
+      "lw": 59.05
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.35,
+     {
+      "speaks": true,
+      "cents": -1.3,
+      "closed": 0.0767,
+      "rad_db": 54.2,
+      "steady": true,
+      "lw": 68.85
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": -1.8,
+      "closed": 0.0797,
+      "rad_db": 60.8,
+      "steady": true,
+      "lw": 75.45
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -2.4,
+      "closed": 0.082,
+      "rad_db": 70.8,
+      "steady": true,
+      "lw": 85.45
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -3.6,
+      "closed": 0.0814,
+      "rad_db": 75.3,
+      "steady": true,
+      "lw": 89.95
+     }
+    ],
+    [
+     1.174,
+     {
+      "speaks": true,
+      "cents": 1.0,
+      "closed": 0.0814,
+      "rad_db": 74.9,
+      "steady": true,
+      "lw": 89.55
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -1.7,
+      "closed": 0.0801,
+      "rad_db": 79.6,
+      "steady": true,
+      "lw": 94.25
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -2.9,
+      "closed": 0.079,
+      "rad_db": 84.9,
+      "steady": true,
+      "lw": 99.55
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -9.1,
+      "closed": 0.078,
+      "rad_db": 91.2,
+      "steady": true,
+      "lw": 105.85
+     }
+    ],
+    [
+     1.1357,
+     {
+      "speaks": true,
+      "cents": 3.7,
+      "closed": 0.0857,
+      "rad_db": 87.3,
+      "steady": true,
+      "lw": 101.95
+     }
+    ],
+    [
+     1.1181,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.084,
+      "rad_db": 89.0,
+      "steady": true,
+      "lw": 103.65
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.05,
+     {
+      "speaks": true,
+      "cents": -21.3,
+      "closed": 0.079,
+      "rad_db": 96.8,
+      "steady": true,
+      "lw": 111.45
+     }
+    ],
+    [
+     1.192,
+     {
+      "speaks": true,
+      "cents": 17.4,
+      "closed": 0.0947,
+      "rad_db": 85.2,
+      "steady": false,
+      "lw": 99.85
+     }
+    ],
+    [
+     1.1282,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0907,
+      "rad_db": 90.7,
+      "steady": true,
+      "lw": 105.35
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.05,
+     {
+      "speaks": true,
+      "cents": -29.6,
+      "closed": 0.0836,
+      "rad_db": 99.5,
+      "steady": true,
+      "lw": 114.15
+     }
+    ],
+    [
+     1.2473,
+     {
+      "speaks": true,
+      "cents": 45.9,
+      "closed": 0.098,
+      "rad_db": 93.6,
+      "steady": false,
+      "lw": 108.25
+     }
+    ],
+    [
+     1.1274,
+     {
+      "speaks": true,
+      "cents": -4.6,
+      "closed": 0.0968,
+      "rad_db": 92.7,
+      "steady": true,
+      "lw": 107.35
+     }
+    ],
+    [
+     1.1383,
+     {
+      "speaks": true,
+      "cents": -1.4,
+      "closed": 0.0977,
+      "rad_db": 90.2,
+      "steady": false,
+      "lw": 104.85
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "G2": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.375,
+    "cents": -0.6,
+    "lw": 60.65,
+    "closed": 0.0668
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.325,
+    "cents": -2.3,
+    "lw": 70.85,
+    "closed": 0.0781
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.3,
+    "cents": 0.2,
+    "lw": 76.95,
+    "closed": 0.081
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2,
+    "cents": -2.7,
+    "lw": 86.55,
+    "closed": 0.081
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.1847,
+    "cents": 0.7,
+    "lw": 90.35,
+    "closed": 0.0821
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1597,
+    "cents": 0.8,
+    "lw": 94.35,
+    "closed": 0.0824
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1607,
+    "cents": 2.4,
+    "lw": 97.25,
+    "closed": 0.0864
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1478,
+    "cents": -1.0,
+    "lw": 100.45,
+    "closed": 0.0886
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.075,
+    "cents": -23.1,
+    "lw": 111.25,
+    "closed": 0.0849
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1442,
+    "cents": -5.9,
+    "lw": 104.15,
+    "closed": 0.0976
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.375,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0668,
+      "rad_db": 46.0,
+      "steady": true,
+      "lw": 60.65
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.325,
+     {
+      "speaks": true,
+      "cents": -2.3,
+      "closed": 0.0781,
+      "rad_db": 56.2,
+      "steady": true,
+      "lw": 70.85
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": 0.2,
+      "closed": 0.081,
+      "rad_db": 62.3,
+      "steady": true,
+      "lw": 76.95
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -2.7,
+      "closed": 0.081,
+      "rad_db": 71.9,
+      "steady": true,
+      "lw": 86.55
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -5.2,
+      "closed": 0.08,
+      "rad_db": 76.4,
+      "steady": true,
+      "lw": 91.05
+     }
+    ],
+    [
+     1.1847,
+     {
+      "speaks": true,
+      "cents": 0.7,
+      "closed": 0.0821,
+      "rad_db": 75.7,
+      "steady": true,
+      "lw": 90.35
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -5.2,
+      "closed": 0.0794,
+      "rad_db": 80.9,
+      "steady": true,
+      "lw": 95.55
+     }
+    ],
+    [
+     1.1597,
+     {
+      "speaks": true,
+      "cents": 0.8,
+      "closed": 0.0824,
+      "rad_db": 79.7,
+      "steady": true,
+      "lw": 94.35
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -9.1,
+      "closed": 0.0795,
+      "rad_db": 86.6,
+      "steady": true,
+      "lw": 101.25
+     }
+    ],
+    [
+     1.1607,
+     {
+      "speaks": true,
+      "cents": 2.4,
+      "closed": 0.0864,
+      "rad_db": 82.6,
+      "steady": true,
+      "lw": 97.25
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -17.8,
+      "closed": 0.0803,
+      "rad_db": 92.6,
+      "steady": true,
+      "lw": 107.25
+     }
+    ],
+    [
+     1.1937,
+     {
+      "speaks": true,
+      "cents": 11.2,
+      "closed": 0.0923,
+      "rad_db": 82.7,
+      "steady": false,
+      "lw": 97.35
+     }
+    ],
+    [
+     1.1478,
+     {
+      "speaks": true,
+      "cents": -1.0,
+      "closed": 0.0886,
+      "rad_db": 85.8,
+      "steady": true,
+      "lw": 100.45
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -23.1,
+      "closed": 0.0849,
+      "rad_db": 96.6,
+      "steady": true,
+      "lw": 111.25
+     }
+    ],
+    [
+     1.229,
+     {
+      "speaks": true,
+      "cents": 26.9,
+      "closed": 0.0961,
+      "rad_db": 87.9,
+      "steady": false,
+      "lw": 102.55
+     }
+    ],
+    [
+     1.1461,
+     {
+      "speaks": true,
+      "cents": -3.0,
+      "closed": 0.0929,
+      "rad_db": 87.1,
+      "steady": false,
+      "lw": 101.75
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.05,
+     {
+      "speaks": true,
+      "cents": -38.9,
+      "closed": 0.0864,
+      "rad_db": 100.0,
+      "steady": true,
+      "lw": 114.65
+     }
+    ],
+    [
+     1.3093,
+     {
+      "speaks": true,
+      "cents": 104.8,
+      "closed": 0.0659,
+      "rad_db": 96.6,
+      "steady": false,
+      "lw": 111.25
+     }
+    ],
+    [
+     1.1202,
+     {
+      "speaks": true,
+      "cents": -15.2,
+      "closed": 0.096,
+      "rad_db": 93.8,
+      "steady": true,
+      "lw": 108.45
+     }
+    ],
+    [
+     1.1442,
+     {
+      "speaks": true,
+      "cents": -5.9,
+      "closed": 0.0976,
+      "rad_db": 89.5,
+      "steady": true,
+      "lw": 104.15
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "G#2": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.35,
+    "cents": 0.3,
+    "lw": 63.95,
+    "closed": 0.069
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.3,
+    "cents": -2.7,
+    "lw": 73.45,
+    "closed": 0.0775
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.275,
+    "cents": -1.2,
+    "lw": 79.05,
+    "closed": 0.0797
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2233,
+    "cents": 0.7,
+    "lw": 87.25,
+    "closed": 0.0818
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.2,
+    "cents": 1.0,
+    "lw": 90.85,
+    "closed": 0.0829
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.191,
+    "cents": 2.4,
+    "lw": 93.75,
+    "closed": 0.0865
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1674,
+    "cents": -1.7,
+    "lw": 97.05,
+    "closed": 0.0876
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1653,
+    "cents": -2.3,
+    "lw": 98.85,
+    "closed": 0.091
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.1659,
+    "cents": -2.2,
+    "lw": 101.05,
+    "closed": 0.0942
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1649,
+    "cents": -2.4,
+    "lw": 106.25,
+    "closed": 0.098
+   },
+   {
+    "breath_x": 5.5,
+    "ratio": 1.1652,
+    "cents": -0.9,
+    "lw": 110.35,
+    "closed": 0.1015
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.35,
+     {
+      "speaks": true,
+      "cents": 0.3,
+      "closed": 0.069,
+      "rad_db": 49.3,
+      "steady": true,
+      "lw": 63.95
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": -2.7,
+      "closed": 0.0775,
+      "rad_db": 58.8,
+      "steady": true,
+      "lw": 73.45
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -1.2,
+      "closed": 0.0797,
+      "rad_db": 64.4,
+      "steady": true,
+      "lw": 79.05
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -3.5,
+      "closed": 0.0821,
+      "rad_db": 73.1,
+      "steady": true,
+      "lw": 87.75
+     }
+    ],
+    [
+     1.2233,
+     {
+      "speaks": true,
+      "cents": 0.7,
+      "closed": 0.0818,
+      "rad_db": 72.6,
+      "steady": true,
+      "lw": 87.25
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -7.5,
+      "closed": 0.0816,
+      "rad_db": 77.6,
+      "steady": true,
+      "lw": 92.25
+     }
+    ],
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": 1.0,
+      "closed": 0.0829,
+      "rad_db": 76.2,
+      "steady": true,
+      "lw": 90.85
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -9.9,
+      "closed": 0.0818,
+      "rad_db": 82.0,
+      "steady": true,
+      "lw": 96.65
+     }
+    ],
+    [
+     1.191,
+     {
+      "speaks": true,
+      "cents": 2.4,
+      "closed": 0.0865,
+      "rad_db": 79.1,
+      "steady": true,
+      "lw": 93.75
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -15.8,
+      "closed": 0.0814,
+      "rad_db": 87.3,
+      "steady": true,
+      "lw": 101.95
+     }
+    ],
+    [
+     1.2053,
+     {
+      "speaks": true,
+      "cents": 8.9,
+      "closed": 0.0899,
+      "rad_db": 81.1,
+      "steady": true,
+      "lw": 95.75
+     }
+    ],
+    [
+     1.1674,
+     {
+      "speaks": true,
+      "cents": -1.7,
+      "closed": 0.0876,
+      "rad_db": 82.4,
+      "steady": true,
+      "lw": 97.05
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -19.4,
+      "closed": 0.0856,
+      "rad_db": 91.3,
+      "steady": true,
+      "lw": 105.95
+     }
+    ],
+    [
+     1.2293,
+     {
+      "speaks": true,
+      "cents": 19.0,
+      "closed": 0.0937,
+      "rad_db": 85.0,
+      "steady": false,
+      "lw": 99.65
+     }
+    ],
+    [
+     1.1653,
+     {
+      "speaks": true,
+      "cents": -2.3,
+      "closed": 0.091,
+      "rad_db": 84.2,
+      "steady": true,
+      "lw": 98.85
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -31.0,
+      "closed": 0.0858,
+      "rad_db": 96.6,
+      "steady": true,
+      "lw": 111.25
+     }
+    ],
+    [
+     1.2817,
+     {
+      "speaks": true,
+      "cents": 55.0,
+      "closed": 0.0891,
+      "rad_db": 91.9,
+      "steady": false,
+      "lw": 106.55
+     }
+    ],
+    [
+     1.1495,
+     {
+      "speaks": true,
+      "cents": -7.8,
+      "closed": 0.0953,
+      "rad_db": 87.0,
+      "steady": true,
+      "lw": 101.65
+     }
+    ],
+    [
+     1.1659,
+     {
+      "speaks": true,
+      "cents": -2.2,
+      "closed": 0.0942,
+      "rad_db": 86.4,
+      "steady": true,
+      "lw": 101.05
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -38.9,
+      "closed": 0.0926,
+      "rad_db": 99.2,
+      "steady": true,
+      "lw": 113.85
+     }
+    ],
+    [
+     1.3343,
+     {
+      "speaks": true,
+      "cents": 489.5,
+      "closed": 0.082,
+      "rad_db": 97.4,
+      "steady": false,
+      "lw": 112.05
+     }
+    ],
+    [
+     1.2047,
+     {
+      "speaks": true,
+      "cents": 17.2,
+      "closed": 0.0991,
+      "rad_db": 94.0,
+      "steady": false,
+      "lw": 108.65
+     }
+    ],
+    [
+     1.1649,
+     {
+      "speaks": true,
+      "cents": -2.4,
+      "closed": 0.098,
+      "rad_db": 91.6,
+      "steady": true,
+      "lw": 106.25
+     }
+    ]
+   ],
+   "5.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -46.0,
+      "closed": 0.0971,
+      "rad_db": 100.5,
+      "steady": true,
+      "lw": 115.15
+     }
+    ],
+    [
+     1.3817,
+     {
+      "speaks": true,
+      "cents": 511.7,
+      "closed": 0.0834,
+      "rad_db": 101.5,
+      "steady": false,
+      "lw": 116.15
+     }
+    ],
+    [
+     1.2283,
+     {
+      "speaks": true,
+      "cents": 42.5,
+      "closed": 0.0979,
+      "rad_db": 98.5,
+      "steady": false,
+      "lw": 113.15
+     }
+    ],
+    [
+     1.1547,
+     {
+      "speaks": true,
+      "cents": -7.1,
+      "closed": 0.1016,
+      "rad_db": 95.8,
+      "steady": false,
+      "lw": 110.45
+     }
+    ],
+    [
+     1.1652,
+     {
+      "speaks": true,
+      "cents": -0.9,
+      "closed": 0.1015,
+      "rad_db": 95.7,
+      "steady": true,
+      "lw": 110.35
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "A2": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.3,
+    "cents": -2.0,
+    "lw": 66.75,
+    "closed": 0.0729
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.275,
+    "cents": -2.4,
+    "lw": 75.05,
+    "closed": 0.0789
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.25,
+    "cents": -2.5,
+    "lw": 80.25,
+    "closed": 0.0807
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2267,
+    "cents": 1.6,
+    "lw": 87.45,
+    "closed": 0.0844
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.2157,
+    "cents": 2.8,
+    "lw": 90.65,
+    "closed": 0.0859
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1905,
+    "cents": -0.3,
+    "lw": 93.95,
+    "closed": 0.0884
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1797,
+    "cents": -1.8,
+    "lw": 96.55,
+    "closed": 0.0902
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1809,
+    "cents": -0.2,
+    "lw": 99.15,
+    "closed": 0.0938
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.173,
+    "cents": -2.5,
+    "lw": 102.55,
+    "closed": 0.0958
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": null
+   },
+   {
+    "breath_x": 5.5,
+    "ratio": 1.1705,
+    "cents": 0.4,
+    "lw": 111.85,
+    "closed": 0.1017
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": -2.0,
+      "closed": 0.0729,
+      "rad_db": 52.1,
+      "steady": true,
+      "lw": 66.75
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -2.4,
+      "closed": 0.0789,
+      "rad_db": 60.4,
+      "steady": true,
+      "lw": 75.05
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -2.5,
+      "closed": 0.0807,
+      "rad_db": 65.6,
+      "steady": true,
+      "lw": 80.25
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -4.0,
+      "closed": 0.0831,
+      "rad_db": 73.5,
+      "steady": true,
+      "lw": 88.15
+     }
+    ],
+    [
+     1.2267,
+     {
+      "speaks": true,
+      "cents": 1.6,
+      "closed": 0.0844,
+      "rad_db": 72.8,
+      "steady": true,
+      "lw": 87.45
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -6.1,
+      "closed": 0.0842,
+      "rad_db": 77.2,
+      "steady": true,
+      "lw": 91.85
+     }
+    ],
+    [
+     1.2157,
+     {
+      "speaks": true,
+      "cents": 2.8,
+      "closed": 0.0859,
+      "rad_db": 76.0,
+      "steady": true,
+      "lw": 90.65
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -9.8,
+      "closed": 0.0852,
+      "rad_db": 81.1,
+      "steady": true,
+      "lw": 95.75
+     }
+    ],
+    [
+     1.2153,
+     {
+      "speaks": true,
+      "cents": 6.0,
+      "closed": 0.0878,
+      "rad_db": 78.7,
+      "steady": true,
+      "lw": 93.35
+     }
+    ],
+    [
+     1.1905,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0884,
+      "rad_db": 79.3,
+      "steady": true,
+      "lw": 93.95
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -15.5,
+      "closed": 0.0855,
+      "rad_db": 85.6,
+      "steady": true,
+      "lw": 100.25
+     }
+    ],
+    [
+     1.2283,
+     {
+      "speaks": true,
+      "cents": 13.8,
+      "closed": 0.0909,
+      "rad_db": 81.7,
+      "steady": false,
+      "lw": 96.35
+     }
+    ],
+    [
+     1.1797,
+     {
+      "speaks": true,
+      "cents": -1.8,
+      "closed": 0.0902,
+      "rad_db": 81.9,
+      "steady": true,
+      "lw": 96.55
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -24.8,
+      "closed": 0.0868,
+      "rad_db": 91.2,
+      "steady": true,
+      "lw": 105.85
+     }
+    ],
+    [
+     1.2653,
+     {
+      "speaks": true,
+      "cents": 34.2,
+      "closed": 0.0936,
+      "rad_db": 86.5,
+      "steady": false,
+      "lw": 101.15
+     }
+    ],
+    [
+     1.1695,
+     {
+      "speaks": true,
+      "cents": -4.6,
+      "closed": 0.0926,
+      "rad_db": 84.4,
+      "steady": true,
+      "lw": 99.05
+     }
+    ],
+    [
+     1.1809,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0938,
+      "rad_db": 84.5,
+      "steady": true,
+      "lw": 99.15
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -29.6,
+      "closed": 0.0904,
+      "rad_db": 94.2,
+      "steady": true,
+      "lw": 108.85
+     }
+    ],
+    [
+     1.2973,
+     {
+      "speaks": true,
+      "cents": 75.6,
+      "closed": 0.0783,
+      "rad_db": 93.8,
+      "steady": false,
+      "lw": 108.45
+     }
+    ],
+    [
+     1.1555,
+     {
+      "speaks": true,
+      "cents": -10.6,
+      "closed": 0.0956,
+      "rad_db": 87.5,
+      "steady": true,
+      "lw": 102.15
+     }
+    ],
+    [
+     1.173,
+     {
+      "speaks": true,
+      "cents": -2.5,
+      "closed": 0.0958,
+      "rad_db": 87.9,
+      "steady": true,
+      "lw": 102.55
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -44.8,
+      "closed": 0.0927,
+      "rad_db": 99.4,
+      "steady": true,
+      "lw": 114.05
+     }
+    ],
+    [
+     1.3737,
+     {
+      "speaks": true,
+      "cents": 503.9,
+      "closed": 0.0834,
+      "rad_db": 98.2,
+      "steady": false,
+      "lw": 112.85
+     }
+    ],
+    [
+     1.2243,
+     {
+      "speaks": true,
+      "cents": 26.9,
+      "closed": 0.0978,
+      "rad_db": 95.9,
+      "steady": false,
+      "lw": 110.55
+     }
+    ],
+    [
+     1.1683,
+     {
+      "speaks": true,
+      "cents": -4.1,
+      "closed": 0.099,
+      "rad_db": 93.4,
+      "steady": false,
+      "lw": 108.05
+     }
+    ],
+    [
+     1.1757,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0987,
+      "rad_db": 93.6,
+      "steady": false,
+      "lw": 108.25
+     }
+    ]
+   ],
+   "5.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -51.7,
+      "closed": 0.0978,
+      "rad_db": 100.8,
+      "steady": true,
+      "lw": 115.45
+     }
+    ],
+    [
+     1.4197,
+     {
+      "speaks": true,
+      "cents": 614.3,
+      "closed": 0.0809,
+      "rad_db": 103.5,
+      "steady": false,
+      "lw": 118.15
+     }
+    ],
+    [
+     1.2473,
+     {
+      "speaks": true,
+      "cents": 198.3,
+      "closed": 0.0749,
+      "rad_db": 106.1,
+      "steady": false,
+      "lw": 120.75
+     }
+    ],
+    [
+     1.1612,
+     {
+      "speaks": true,
+      "cents": -7.2,
+      "closed": 0.1024,
+      "rad_db": 97.3,
+      "steady": false,
+      "lw": 111.95
+     }
+    ],
+    [
+     1.1751,
+     {
+      "speaks": true,
+      "cents": 3.6,
+      "closed": 0.1013,
+      "rad_db": 97.0,
+      "steady": false,
+      "lw": 111.65
+     }
+    ],
+    [
+     1.1705,
+     {
+      "speaks": true,
+      "cents": 0.4,
+      "closed": 0.1017,
+      "rad_db": 97.2,
+      "steady": true,
+      "lw": 111.85
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "A#2": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.275,
+    "cents": -1.6,
+    "lw": 67.75,
+    "closed": 0.0732
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.275,
+    "cents": 1.0,
+    "lw": 75.65,
+    "closed": 0.0787
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.25,
+    "cents": -0.0,
+    "lw": 80.85,
+    "closed": 0.0814
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2233,
+    "cents": 1.3,
+    "lw": 88.15,
+    "closed": 0.0846
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.2031,
+    "cents": -0.4,
+    "lw": 91.55,
+    "closed": 0.0863
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1909,
+    "cents": -1.5,
+    "lw": 94.65,
+    "closed": 0.0884
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1833,
+    "cents": -2.4,
+    "lw": 97.25,
+    "closed": 0.0909
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1859,
+    "cents": -0.3,
+    "lw": 100.45,
+    "closed": 0.0934
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.1776,
+    "cents": -2.8,
+    "lw": 104.05,
+    "closed": 0.0961
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.171,
+    "cents": -4.9,
+    "lw": 109.35,
+    "closed": 0.0996
+   },
+   {
+    "breath_x": 5.5,
+    "ratio": 1.1678,
+    "cents": -4.5,
+    "lw": 112.85,
+    "closed": 0.1024
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -1.6,
+      "closed": 0.0732,
+      "rad_db": 53.1,
+      "steady": true,
+      "lw": 67.75
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": 1.0,
+      "closed": 0.0787,
+      "rad_db": 61.0,
+      "steady": true,
+      "lw": 75.65
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -0.0,
+      "closed": 0.0814,
+      "rad_db": 66.2,
+      "steady": true,
+      "lw": 80.85
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -3.5,
+      "closed": 0.084,
+      "rad_db": 74.2,
+      "steady": true,
+      "lw": 88.85
+     }
+    ],
+    [
+     1.2233,
+     {
+      "speaks": true,
+      "cents": 1.3,
+      "closed": 0.0846,
+      "rad_db": 73.5,
+      "steady": true,
+      "lw": 88.15
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -6.3,
+      "closed": 0.0852,
+      "rad_db": 77.9,
+      "steady": true,
+      "lw": 92.55
+     }
+    ],
+    [
+     1.217,
+     {
+      "speaks": true,
+      "cents": 3.1,
+      "closed": 0.0867,
+      "rad_db": 76.6,
+      "steady": true,
+      "lw": 91.25
+     }
+    ],
+    [
+     1.2031,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0863,
+      "rad_db": 76.9,
+      "steady": true,
+      "lw": 91.55
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -10.3,
+      "closed": 0.0854,
+      "rad_db": 81.7,
+      "steady": true,
+      "lw": 96.35
+     }
+    ],
+    [
+     1.2187,
+     {
+      "speaks": true,
+      "cents": 7.0,
+      "closed": 0.0886,
+      "rad_db": 79.4,
+      "steady": true,
+      "lw": 94.05
+     }
+    ],
+    [
+     1.1909,
+     {
+      "speaks": true,
+      "cents": -1.5,
+      "closed": 0.0884,
+      "rad_db": 80.0,
+      "steady": true,
+      "lw": 94.65
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -17.5,
+      "closed": 0.0867,
+      "rad_db": 86.3,
+      "steady": true,
+      "lw": 100.95
+     }
+    ],
+    [
+     1.2417,
+     {
+      "speaks": true,
+      "cents": 17.5,
+      "closed": 0.0912,
+      "rad_db": 83.0,
+      "steady": false,
+      "lw": 97.65
+     }
+    ],
+    [
+     1.1833,
+     {
+      "speaks": true,
+      "cents": -2.4,
+      "closed": 0.0909,
+      "rad_db": 82.6,
+      "steady": true,
+      "lw": 97.25
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -20.6,
+      "closed": 0.0905,
+      "rad_db": 89.0,
+      "steady": true,
+      "lw": 103.65
+     }
+    ],
+    [
+     1.2623,
+     {
+      "speaks": true,
+      "cents": 32.8,
+      "closed": 0.0931,
+      "rad_db": 87.3,
+      "steady": false,
+      "lw": 101.95
+     }
+    ],
+    [
+     1.178,
+     {
+      "speaks": true,
+      "cents": -3.4,
+      "closed": 0.0935,
+      "rad_db": 85.5,
+      "steady": true,
+      "lw": 100.15
+     }
+    ],
+    [
+     1.1859,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0934,
+      "rad_db": 85.8,
+      "steady": true,
+      "lw": 100.45
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -31.9,
+      "closed": 0.0924,
+      "rad_db": 95.0,
+      "steady": true,
+      "lw": 109.65
+     }
+    ],
+    [
+     1.3127,
+     {
+      "speaks": true,
+      "cents": 487.9,
+      "closed": 0.0828,
+      "rad_db": 94.9,
+      "steady": false,
+      "lw": 109.55
+     }
+    ],
+    [
+     1.2063,
+     {
+      "speaks": true,
+      "cents": 11.8,
+      "closed": 0.0952,
+      "rad_db": 90.1,
+      "steady": false,
+      "lw": 104.75
+     }
+    ],
+    [
+     1.1776,
+     {
+      "speaks": true,
+      "cents": -2.8,
+      "closed": 0.0961,
+      "rad_db": 89.4,
+      "steady": true,
+      "lw": 104.05
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -38.2,
+      "closed": 0.0963,
+      "rad_db": 97.9,
+      "steady": true,
+      "lw": 112.55
+     }
+    ],
+    [
+     1.3547,
+     {
+      "speaks": true,
+      "cents": 495.0,
+      "closed": 0.0823,
+      "rad_db": 98.9,
+      "steady": false,
+      "lw": 113.55
+     }
+    ],
+    [
+     1.2273,
+     {
+      "speaks": true,
+      "cents": 30.3,
+      "closed": 0.0973,
+      "rad_db": 95.3,
+      "steady": false,
+      "lw": 109.95
+     }
+    ],
+    [
+     1.171,
+     {
+      "speaks": true,
+      "cents": -4.9,
+      "closed": 0.0996,
+      "rad_db": 94.7,
+      "steady": true,
+      "lw": 109.35
+     }
+    ],
+    [
+     1.1788,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0984,
+      "rad_db": 94.8,
+      "steady": false,
+      "lw": 109.45
+     }
+    ]
+   ],
+   "5.5": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -43.1,
+      "closed": 0.1006,
+      "rad_db": 100.0,
+      "steady": true,
+      "lw": 114.65
+     }
+    ],
+    [
+     1.3873,
+     {
+      "speaks": true,
+      "cents": 507.8,
+      "closed": 0.0839,
+      "rad_db": 102.9,
+      "steady": false,
+      "lw": 117.55
+     }
+    ],
+    [
+     1.2437,
+     {
+      "speaks": true,
+      "cents": 72.6,
+      "closed": 0.0979,
+      "rad_db": 99.1,
+      "steady": false,
+      "lw": 113.75
+     }
+    ],
+    [
+     1.1535,
+     {
+      "speaks": true,
+      "cents": -13.7,
+      "closed": 0.1021,
+      "rad_db": 98.1,
+      "steady": true,
+      "lw": 112.75
+     }
+    ],
+    [
+     1.1678,
+     {
+      "speaks": true,
+      "cents": -4.5,
+      "closed": 0.1024,
+      "rad_db": 98.2,
+      "steady": true,
+      "lw": 112.85
+     }
+    ],
+    [
+     1.1748,
+     {
+      "speaks": true,
+      "cents": 1.3,
+      "closed": 0.102,
+      "rad_db": 98.1,
+      "steady": false,
+      "lw": 112.75
+     }
+    ]
+   ]
+  },
+  "tu_pp": 76.8,
+  "tu_ff": 108.9
+ },
+ "B2": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.15,
+    "cents": -1.8,
+    "lw": 67.05,
+    "closed": 0.0744
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.15,
+    "cents": -1.2,
+    "lw": 74.75,
+    "closed": 0.0795
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.15,
+    "cents": -0.2,
+    "lw": 80.05,
+    "closed": 0.081
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.125,
+    "cents": -1.3,
+    "lw": 88.85,
+    "closed": 0.0815
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.1313,
+    "cents": 1.6,
+    "lw": 92.95,
+    "closed": 0.0811
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1273,
+    "cents": 1.4,
+    "lw": 97.55,
+    "closed": 0.0816
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1275,
+    "cents": -0.2,
+    "lw": 102.05,
+    "closed": 0.0839
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.135,
+    "cents": -1.4,
+    "lw": 104.95,
+    "closed": 0.0882
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.146,
+    "cents": -1.1,
+    "lw": 106.35,
+    "closed": 0.0919
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1489,
+    "cents": -2.0,
+    "lw": 110.15,
+    "closed": 0.0953
+   },
+   {
+    "breath_x": 5.5,
+    "ratio": 1.15,
+    "cents": -1.3,
+    "lw": 113.85,
+    "closed": 0.0975
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -1.8,
+      "closed": 0.0744,
+      "rad_db": 52.4,
+      "steady": true,
+      "lw": 67.05
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -1.2,
+      "closed": 0.0795,
+      "rad_db": 60.1,
+      "steady": true,
+      "lw": 74.75
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.081,
+      "rad_db": 65.4,
+      "steady": true,
+      "lw": 80.05
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -1.3,
+      "closed": 0.0815,
+      "rad_db": 74.2,
+      "steady": true,
+      "lw": 88.85
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -4.7,
+      "closed": 0.0813,
+      "rad_db": 78.7,
+      "steady": true,
+      "lw": 93.35
+     }
+    ],
+    [
+     1.1313,
+     {
+      "speaks": true,
+      "cents": 1.6,
+      "closed": 0.0811,
+      "rad_db": 78.3,
+      "steady": true,
+      "lw": 92.95
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -4.1,
+      "closed": 0.081,
+      "rad_db": 83.6,
+      "steady": true,
+      "lw": 98.25
+     }
+    ],
+    [
+     1.1273,
+     {
+      "speaks": true,
+      "cents": 1.4,
+      "closed": 0.0816,
+      "rad_db": 82.9,
+      "steady": true,
+      "lw": 97.55
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -10.5,
+      "closed": 0.0799,
+      "rad_db": 89.6,
+      "steady": true,
+      "lw": 104.25
+     }
+    ],
+    [
+     1.145,
+     {
+      "speaks": true,
+      "cents": 3.5,
+      "closed": 0.0854,
+      "rad_db": 85.9,
+      "steady": true,
+      "lw": 100.55
+     }
+    ],
+    [
+     1.1275,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0839,
+      "rad_db": 87.4,
+      "steady": true,
+      "lw": 102.05
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -14.7,
+      "closed": 0.0815,
+      "rad_db": 94.7,
+      "steady": true,
+      "lw": 109.35
+     }
+    ],
+    [
+     1.173,
+     {
+      "speaks": true,
+      "cents": 9.3,
+      "closed": 0.0902,
+      "rad_db": 85.7,
+      "steady": true,
+      "lw": 100.35
+     }
+    ],
+    [
+     1.135,
+     {
+      "speaks": true,
+      "cents": -1.4,
+      "closed": 0.0882,
+      "rad_db": 90.3,
+      "steady": true,
+      "lw": 104.95
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.05,
+     {
+      "speaks": true,
+      "cents": -27.3,
+      "closed": 0.0818,
+      "rad_db": 98.9,
+      "steady": true,
+      "lw": 113.55
+     }
+    ],
+    [
+     1.232,
+     {
+      "speaks": true,
+      "cents": 33.0,
+      "closed": 0.093,
+      "rad_db": 87.5,
+      "steady": false,
+      "lw": 102.15
+     }
+    ],
+    [
+     1.1324,
+     {
+      "speaks": true,
+      "cents": -5.2,
+      "closed": 0.0915,
+      "rad_db": 93.5,
+      "steady": true,
+      "lw": 108.15
+     }
+    ],
+    [
+     1.146,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0919,
+      "rad_db": 91.7,
+      "steady": true,
+      "lw": 106.35
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.05,
+     {
+      "speaks": true,
+      "cents": -36.7,
+      "closed": 0.0853,
+      "rad_db": 101.4,
+      "steady": true,
+      "lw": 116.05
+     }
+    ],
+    [
+     1.2947,
+     {
+      "speaks": true,
+      "cents": 445.4,
+      "closed": 0.0819,
+      "rad_db": 100.9,
+      "steady": false,
+      "lw": 115.55
+     }
+    ],
+    [
+     1.1723,
+     {
+      "speaks": true,
+      "cents": 8.7,
+      "closed": 0.0961,
+      "rad_db": 93.6,
+      "steady": true,
+      "lw": 108.25
+     }
+    ],
+    [
+     1.1489,
+     {
+      "speaks": true,
+      "cents": -2.0,
+      "closed": 0.0953,
+      "rad_db": 95.5,
+      "steady": true,
+      "lw": 110.15
+     }
+    ]
+   ],
+   "5.5": [
+    [
+     1.05,
+     {
+      "speaks": true,
+      "cents": -46.4,
+      "closed": 0.0892,
+      "rad_db": 103.1,
+      "steady": true,
+      "lw": 117.75
+     }
+    ],
+    [
+     1.3593,
+     {
+      "speaks": true,
+      "cents": 453.9,
+      "closed": 0.0831,
+      "rad_db": 101.8,
+      "steady": false,
+      "lw": 116.45
+     }
+    ],
+    [
+     1.2047,
+     {
+      "speaks": true,
+      "cents": 34.9,
+      "closed": 0.0976,
+      "rad_db": 97.1,
+      "steady": true,
+      "lw": 111.75
+     }
+    ],
+    [
+     1.1383,
+     {
+      "speaks": true,
+      "cents": -7.5,
+      "closed": 0.0988,
+      "rad_db": 100.2,
+      "steady": true,
+      "lw": 114.85
+     }
+    ],
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -1.3,
+      "closed": 0.0975,
+      "rad_db": 99.2,
+      "steady": true,
+      "lw": 113.85
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "C3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.2,
+    "cents": 0.9,
+    "lw": 68.65,
+    "closed": 0.0689
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.175,
+    "cents": -1.2,
+    "lw": 76.65,
+    "closed": 0.0775
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.175,
+    "cents": 0.3,
+    "lw": 81.85,
+    "closed": 0.0791
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.159,
+    "cents": 0.9,
+    "lw": 90.25,
+    "closed": 0.0812
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.1523,
+    "cents": 0.9,
+    "lw": 94.25,
+    "closed": 0.0819
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1627,
+    "cents": 2.8,
+    "lw": 97.25,
+    "closed": 0.0845
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1534,
+    "cents": -0.2,
+    "lw": 100.95,
+    "closed": 0.0871
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1597,
+    "cents": -0.3,
+    "lw": 102.95,
+    "closed": 0.0907
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.075,
+    "cents": -28.0,
+    "lw": 113.65,
+    "closed": 0.0851
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": null
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": 0.9,
+      "closed": 0.0689,
+      "rad_db": 54.0,
+      "steady": true,
+      "lw": 68.65
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -1.2,
+      "closed": 0.0775,
+      "rad_db": 62.0,
+      "steady": true,
+      "lw": 76.65
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": 0.3,
+      "closed": 0.0791,
+      "rad_db": 67.2,
+      "steady": true,
+      "lw": 81.85
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -5.1,
+      "closed": 0.0816,
+      "rad_db": 76.2,
+      "steady": true,
+      "lw": 90.85
+     }
+    ],
+    [
+     1.159,
+     {
+      "speaks": true,
+      "cents": 0.9,
+      "closed": 0.0812,
+      "rad_db": 75.6,
+      "steady": true,
+      "lw": 90.25
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -4.1,
+      "closed": 0.0812,
+      "rad_db": 80.3,
+      "steady": true,
+      "lw": 94.95
+     }
+    ],
+    [
+     1.1523,
+     {
+      "speaks": true,
+      "cents": 0.9,
+      "closed": 0.0819,
+      "rad_db": 79.6,
+      "steady": true,
+      "lw": 94.25
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -9.4,
+      "closed": 0.0816,
+      "rad_db": 85.4,
+      "steady": true,
+      "lw": 100.05
+     }
+    ],
+    [
+     1.1627,
+     {
+      "speaks": true,
+      "cents": 2.8,
+      "closed": 0.0845,
+      "rad_db": 82.6,
+      "steady": true,
+      "lw": 97.25
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -11.7,
+      "closed": 0.083,
+      "rad_db": 90.2,
+      "steady": true,
+      "lw": 104.85
+     }
+    ],
+    [
+     1.178,
+     {
+      "speaks": true,
+      "cents": 5.4,
+      "closed": 0.0892,
+      "rad_db": 84.2,
+      "steady": true,
+      "lw": 98.85
+     }
+    ],
+    [
+     1.1534,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0871,
+      "rad_db": 86.3,
+      "steady": true,
+      "lw": 100.95
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -21.5,
+      "closed": 0.0828,
+      "rad_db": 95.7,
+      "steady": true,
+      "lw": 110.35
+     }
+    ],
+    [
+     1.2183,
+     {
+      "speaks": true,
+      "cents": 19.4,
+      "closed": 0.0917,
+      "rad_db": 85.5,
+      "steady": true,
+      "lw": 100.15
+     }
+    ],
+    [
+     1.1503,
+     {
+      "speaks": true,
+      "cents": -3.1,
+      "closed": 0.0901,
+      "rad_db": 89.3,
+      "steady": true,
+      "lw": 103.95
+     }
+    ],
+    [
+     1.1597,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0907,
+      "rad_db": 88.3,
+      "steady": true,
+      "lw": 102.95
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -28.0,
+      "closed": 0.0851,
+      "rad_db": 99.0,
+      "steady": true,
+      "lw": 113.65
+     }
+    ],
+    [
+     1.2617,
+     {
+      "speaks": true,
+      "cents": 371.8,
+      "closed": 0.0829,
+      "rad_db": 95.5,
+      "steady": false,
+      "lw": 110.15
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.05,
+     {
+      "speaks": true,
+      "cents": -44.7,
+      "closed": 0.0867,
+      "rad_db": 101.8,
+      "steady": true,
+      "lw": 116.45
+     }
+    ],
+    [
+     1.348,
+     {
+      "speaks": true,
+      "cents": 453.5,
+      "closed": 0.0819,
+      "rad_db": 101.5,
+      "steady": false,
+      "lw": 116.15
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "C#3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.175,
+    "cents": -1.7,
+    "lw": 70.05,
+    "closed": 0.0709
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.175,
+    "cents": 0.1,
+    "lw": 77.65,
+    "closed": 0.0767
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.15,
+    "cents": -1.8,
+    "lw": 83.15,
+    "closed": 0.0796
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.151,
+    "cents": 0.1,
+    "lw": 91.25,
+    "closed": 0.0817
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.1523,
+    "cents": 0.5,
+    "lw": 94.85,
+    "closed": 0.0834
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1518,
+    "cents": -0.2,
+    "lw": 98.25,
+    "closed": 0.0854
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1554,
+    "cents": -1.1,
+    "lw": 100.95,
+    "closed": 0.0885
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1574,
+    "cents": -2.5,
+    "lw": 103.45,
+    "closed": 0.0915
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.165,
+    "cents": -1.4,
+    "lw": 105.75,
+    "closed": 0.0943
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1675,
+    "cents": -0.8,
+    "lw": 109.75,
+    "closed": 0.0969
+   },
+   {
+    "breath_x": 5.5,
+    "ratio": 1.1653,
+    "cents": 0.3,
+    "lw": 112.75,
+    "closed": 0.0986
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -1.7,
+      "closed": 0.0709,
+      "rad_db": 55.4,
+      "steady": true,
+      "lw": 70.05
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.0767,
+      "rad_db": 63.0,
+      "steady": true,
+      "lw": 77.65
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -1.8,
+      "closed": 0.0796,
+      "rad_db": 68.5,
+      "steady": true,
+      "lw": 83.15
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -3.9,
+      "closed": 0.0817,
+      "rad_db": 77.1,
+      "steady": true,
+      "lw": 91.75
+     }
+    ],
+    [
+     1.151,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.0817,
+      "rad_db": 76.6,
+      "steady": true,
+      "lw": 91.25
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -4.1,
+      "closed": 0.0825,
+      "rad_db": 81.0,
+      "steady": true,
+      "lw": 95.65
+     }
+    ],
+    [
+     1.1523,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0834,
+      "rad_db": 80.2,
+      "steady": true,
+      "lw": 94.85
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -10.2,
+      "closed": 0.0822,
+      "rad_db": 85.9,
+      "steady": true,
+      "lw": 100.55
+     }
+    ],
+    [
+     1.168,
+     {
+      "speaks": true,
+      "cents": 3.2,
+      "closed": 0.0864,
+      "rad_db": 82.6,
+      "steady": true,
+      "lw": 97.25
+     }
+    ],
+    [
+     1.1518,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0854,
+      "rad_db": 83.6,
+      "steady": true,
+      "lw": 98.25
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -13.7,
+      "closed": 0.0841,
+      "rad_db": 90.4,
+      "steady": true,
+      "lw": 105.05
+     }
+    ],
+    [
+     1.1913,
+     {
+      "speaks": true,
+      "cents": 8.9,
+      "closed": 0.0897,
+      "rad_db": 83.7,
+      "steady": true,
+      "lw": 98.35
+     }
+    ],
+    [
+     1.1554,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0885,
+      "rad_db": 86.3,
+      "steady": true,
+      "lw": 100.95
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -18.6,
+      "closed": 0.0861,
+      "rad_db": 94.4,
+      "steady": true,
+      "lw": 109.05
+     }
+    ],
+    [
+     1.224,
+     {
+      "speaks": true,
+      "cents": 21.6,
+      "closed": 0.0922,
+      "rad_db": 86.2,
+      "steady": true,
+      "lw": 100.85
+     }
+    ],
+    [
+     1.1574,
+     {
+      "speaks": true,
+      "cents": -2.5,
+      "closed": 0.0915,
+      "rad_db": 88.8,
+      "steady": true,
+      "lw": 103.45
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -31.0,
+      "closed": 0.0868,
+      "rad_db": 99.1,
+      "steady": true,
+      "lw": 113.75
+     }
+    ],
+    [
+     1.2817,
+     {
+      "speaks": true,
+      "cents": 378.4,
+      "closed": 0.0841,
+      "rad_db": 96.4,
+      "steady": false,
+      "lw": 111.05
+     }
+    ],
+    [
+     1.1783,
+     {
+      "speaks": true,
+      "cents": 4.6,
+      "closed": 0.0941,
+      "rad_db": 90.4,
+      "steady": true,
+      "lw": 105.05
+     }
+    ],
+    [
+     1.165,
+     {
+      "speaks": true,
+      "cents": -1.4,
+      "closed": 0.0943,
+      "rad_db": 91.1,
+      "steady": true,
+      "lw": 105.75
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -39.7,
+      "closed": 0.0905,
+      "rad_db": 101.3,
+      "steady": true,
+      "lw": 115.95
+     }
+    ],
+    [
+     1.3397,
+     {
+      "speaks": true,
+      "cents": 452.5,
+      "closed": 0.082,
+      "rad_db": 102.8,
+      "steady": false,
+      "lw": 117.45
+     }
+    ],
+    [
+     1.2073,
+     {
+      "speaks": true,
+      "cents": 22.9,
+      "closed": 0.0972,
+      "rad_db": 93.5,
+      "steady": true,
+      "lw": 108.15
+     }
+    ],
+    [
+     1.1589,
+     {
+      "speaks": true,
+      "cents": -4.9,
+      "closed": 0.0975,
+      "rad_db": 95.5,
+      "steady": true,
+      "lw": 110.15
+     }
+    ],
+    [
+     1.1675,
+     {
+      "speaks": true,
+      "cents": -0.8,
+      "closed": 0.0969,
+      "rad_db": 95.1,
+      "steady": true,
+      "lw": 109.75
+     }
+    ]
+   ],
+   "5.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -47.2,
+      "closed": 0.095,
+      "rad_db": 102.8,
+      "steady": true,
+      "lw": 117.45
+     }
+    ],
+    [
+     1.3897,
+     {
+      "speaks": true,
+      "cents": 456.0,
+      "closed": 0.0867,
+      "rad_db": 104.0,
+      "steady": false,
+      "lw": 118.65
+     }
+    ],
+    [
+     1.2323,
+     {
+      "speaks": true,
+      "cents": 64.1,
+      "closed": 0.0946,
+      "rad_db": 102.3,
+      "steady": false,
+      "lw": 116.95
+     }
+    ],
+    [
+     1.1417,
+     {
+      "speaks": true,
+      "cents": -14.2,
+      "closed": 0.0993,
+      "rad_db": 99.3,
+      "steady": true,
+      "lw": 113.95
+     }
+    ],
+    [
+     1.1582,
+     {
+      "speaks": true,
+      "cents": -4.3,
+      "closed": 0.0999,
+      "rad_db": 98.4,
+      "steady": true,
+      "lw": 113.05
+     }
+    ],
+    [
+     1.1653,
+     {
+      "speaks": true,
+      "cents": 0.3,
+      "closed": 0.0986,
+      "rad_db": 98.1,
+      "steady": true,
+      "lw": 112.75
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "D3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.175,
+    "cents": -0.7,
+    "lw": 70.25,
+    "closed": 0.0705
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.15,
+    "cents": -2.1,
+    "lw": 78.25,
+    "closed": 0.0775
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.15,
+    "cents": -0.7,
+    "lw": 83.55,
+    "closed": 0.0797
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.125,
+    "cents": -3.0,
+    "lw": 92.35,
+    "closed": 0.0808
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.154,
+    "cents": 1.1,
+    "lw": 95.15,
+    "closed": 0.0839
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1521,
+    "cents": -0.3,
+    "lw": 98.55,
+    "closed": 0.086
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1568,
+    "cents": -0.8,
+    "lw": 101.15,
+    "closed": 0.089
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1588,
+    "cents": -2.1,
+    "lw": 103.75,
+    "closed": 0.092
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.1648,
+    "cents": -1.5,
+    "lw": 106.45,
+    "closed": 0.0945
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1676,
+    "cents": -0.9,
+    "lw": 110.35,
+    "closed": 0.0975
+   },
+   {
+    "breath_x": 5.5,
+    "ratio": 1.1649,
+    "cents": -0.1,
+    "lw": 112.95,
+    "closed": 0.0999
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0705,
+      "rad_db": 55.6,
+      "steady": true,
+      "lw": 70.25
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -2.1,
+      "closed": 0.0775,
+      "rad_db": 63.6,
+      "steady": true,
+      "lw": 78.25
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0797,
+      "rad_db": 68.9,
+      "steady": true,
+      "lw": 83.55
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -3.0,
+      "closed": 0.0808,
+      "rad_db": 77.7,
+      "steady": true,
+      "lw": 92.35
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -8.1,
+      "closed": 0.0821,
+      "rad_db": 82.2,
+      "steady": true,
+      "lw": 96.85
+     }
+    ],
+    [
+     1.154,
+     {
+      "speaks": true,
+      "cents": 1.1,
+      "closed": 0.0839,
+      "rad_db": 80.5,
+      "steady": true,
+      "lw": 95.15
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -10.9,
+      "closed": 0.0837,
+      "rad_db": 86.5,
+      "steady": true,
+      "lw": 101.15
+     }
+    ],
+    [
+     1.1727,
+     {
+      "speaks": true,
+      "cents": 4.3,
+      "closed": 0.0871,
+      "rad_db": 82.6,
+      "steady": true,
+      "lw": 97.25
+     }
+    ],
+    [
+     1.1521,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.086,
+      "rad_db": 83.9,
+      "steady": true,
+      "lw": 98.55
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -15.0,
+      "closed": 0.0851,
+      "rad_db": 90.6,
+      "steady": true,
+      "lw": 105.25
+     }
+    ],
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": 11.4,
+      "closed": 0.0901,
+      "rad_db": 83.8,
+      "steady": true,
+      "lw": 98.45
+     }
+    ],
+    [
+     1.1568,
+     {
+      "speaks": true,
+      "cents": -0.8,
+      "closed": 0.089,
+      "rad_db": 86.5,
+      "steady": true,
+      "lw": 101.15
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -19.9,
+      "closed": 0.0878,
+      "rad_db": 94.3,
+      "steady": true,
+      "lw": 108.95
+     }
+    ],
+    [
+     1.2327,
+     {
+      "speaks": true,
+      "cents": 25.0,
+      "closed": 0.0927,
+      "rad_db": 87.2,
+      "steady": true,
+      "lw": 101.85
+     }
+    ],
+    [
+     1.1588,
+     {
+      "speaks": true,
+      "cents": -2.1,
+      "closed": 0.092,
+      "rad_db": 89.1,
+      "steady": true,
+      "lw": 103.75
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -34.0,
+      "closed": 0.0873,
+      "rad_db": 98.9,
+      "steady": true,
+      "lw": 113.55
+     }
+    ],
+    [
+     1.3017,
+     {
+      "speaks": true,
+      "cents": 384.0,
+      "closed": 0.0848,
+      "rad_db": 97.2,
+      "steady": false,
+      "lw": 111.85
+     }
+    ],
+    [
+     1.1883,
+     {
+      "speaks": true,
+      "cents": 8.9,
+      "closed": 0.0944,
+      "rad_db": 91.0,
+      "steady": true,
+      "lw": 105.65
+     }
+    ],
+    [
+     1.1648,
+     {
+      "speaks": true,
+      "cents": -1.5,
+      "closed": 0.0945,
+      "rad_db": 91.8,
+      "steady": true,
+      "lw": 106.45
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -42.3,
+      "closed": 0.0926,
+      "rad_db": 101.1,
+      "steady": true,
+      "lw": 115.75
+     }
+    ],
+    [
+     1.357,
+     {
+      "speaks": true,
+      "cents": 454.4,
+      "closed": 0.0832,
+      "rad_db": 103.8,
+      "steady": false,
+      "lw": 118.45
+     }
+    ],
+    [
+     1.216,
+     {
+      "speaks": true,
+      "cents": 27.9,
+      "closed": 0.0973,
+      "rad_db": 94.1,
+      "steady": false,
+      "lw": 108.75
+     }
+    ],
+    [
+     1.16,
+     {
+      "speaks": true,
+      "cents": -4.4,
+      "closed": 0.0969,
+      "rad_db": 96.0,
+      "steady": true,
+      "lw": 110.65
+     }
+    ],
+    [
+     1.1676,
+     {
+      "speaks": true,
+      "cents": -0.9,
+      "closed": 0.0975,
+      "rad_db": 95.7,
+      "steady": true,
+      "lw": 110.35
+     }
+    ]
+   ],
+   "5.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -50.3,
+      "closed": 0.0959,
+      "rad_db": 102.8,
+      "steady": true,
+      "lw": 117.45
+     }
+    ],
+    [
+     1.4103,
+     {
+      "speaks": true,
+      "cents": 458.6,
+      "closed": 0.0886,
+      "rad_db": 105.2,
+      "steady": false,
+      "lw": 119.85
+     }
+    ],
+    [
+     1.2427,
+     {
+      "speaks": true,
+      "cents": 71.5,
+      "closed": 0.0953,
+      "rad_db": 103.2,
+      "steady": false,
+      "lw": 117.85
+     }
+    ],
+    [
+     1.1442,
+     {
+      "speaks": true,
+      "cents": -13.2,
+      "closed": 0.0995,
+      "rad_db": 99.1,
+      "steady": true,
+      "lw": 113.75
+     }
+    ],
+    [
+     1.1596,
+     {
+      "speaks": true,
+      "cents": -3.4,
+      "closed": 0.1001,
+      "rad_db": 98.5,
+      "steady": true,
+      "lw": 113.15
+     }
+    ],
+    [
+     1.1649,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0999,
+      "rad_db": 98.3,
+      "steady": true,
+      "lw": 112.95
+     }
+    ]
+   ]
+  },
+  "tu_pp": 75.3,
+  "tu_ff": 109.1
+ },
+ "D#3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.175,
+    "cents": 0.5,
+    "lw": 72.45,
+    "closed": 0.0711
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.15,
+    "cents": -1.2,
+    "lw": 80.15,
+    "closed": 0.0778
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.15,
+    "cents": 0.0,
+    "lw": 85.15,
+    "closed": 0.0794
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.125,
+    "cents": -2.7,
+    "lw": 93.75,
+    "closed": 0.0812
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.1527,
+    "cents": 1.2,
+    "lw": 96.65,
+    "closed": 0.0836
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1508,
+    "cents": -0.4,
+    "lw": 100.05,
+    "closed": 0.0859
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1577,
+    "cents": -0.7,
+    "lw": 102.45,
+    "closed": 0.0891
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1654,
+    "cents": -0.3,
+    "lw": 104.45,
+    "closed": 0.092
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.1668,
+    "cents": -0.9,
+    "lw": 107.45,
+    "closed": 0.0944
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1698,
+    "cents": -0.3,
+    "lw": 111.25,
+    "closed": 0.0975
+   },
+   {
+    "breath_x": 5.5,
+    "ratio": 1.1617,
+    "cents": -3.0,
+    "lw": 113.75,
+    "closed": 0.0999
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0711,
+      "rad_db": 57.8,
+      "steady": true,
+      "lw": 72.45
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -1.2,
+      "closed": 0.0778,
+      "rad_db": 65.5,
+      "steady": true,
+      "lw": 80.15
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": 0.0,
+      "closed": 0.0794,
+      "rad_db": 70.5,
+      "steady": true,
+      "lw": 85.15
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -2.7,
+      "closed": 0.0812,
+      "rad_db": 79.1,
+      "steady": true,
+      "lw": 93.75
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -7.9,
+      "closed": 0.0824,
+      "rad_db": 83.6,
+      "steady": true,
+      "lw": 98.25
+     }
+    ],
+    [
+     1.1527,
+     {
+      "speaks": true,
+      "cents": 1.2,
+      "closed": 0.0836,
+      "rad_db": 82.0,
+      "steady": true,
+      "lw": 96.65
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -10.4,
+      "closed": 0.0836,
+      "rad_db": 87.9,
+      "steady": true,
+      "lw": 102.55
+     }
+    ],
+    [
+     1.1693,
+     {
+      "speaks": true,
+      "cents": 3.8,
+      "closed": 0.0867,
+      "rad_db": 84.2,
+      "steady": true,
+      "lw": 98.85
+     }
+    ],
+    [
+     1.1508,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0859,
+      "rad_db": 85.4,
+      "steady": true,
+      "lw": 100.05
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -14.8,
+      "closed": 0.0851,
+      "rad_db": 92.0,
+      "steady": true,
+      "lw": 106.65
+     }
+    ],
+    [
+     1.1987,
+     {
+      "speaks": true,
+      "cents": 10.5,
+      "closed": 0.0898,
+      "rad_db": 85.4,
+      "steady": true,
+      "lw": 100.05
+     }
+    ],
+    [
+     1.1577,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0891,
+      "rad_db": 87.8,
+      "steady": true,
+      "lw": 102.45
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -26.8,
+      "closed": 0.0851,
+      "rad_db": 96.8,
+      "steady": true,
+      "lw": 111.45
+     }
+    ],
+    [
+     1.2537,
+     {
+      "speaks": true,
+      "cents": 32.9,
+      "closed": 0.0922,
+      "rad_db": 88.3,
+      "steady": true,
+      "lw": 102.95
+     }
+    ],
+    [
+     1.1552,
+     {
+      "speaks": true,
+      "cents": -3.8,
+      "closed": 0.0919,
+      "rad_db": 90.7,
+      "steady": true,
+      "lw": 105.35
+     }
+    ],
+    [
+     1.1654,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.092,
+      "rad_db": 89.8,
+      "steady": true,
+      "lw": 104.45
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -34.3,
+      "closed": 0.0875,
+      "rad_db": 99.8,
+      "steady": true,
+      "lw": 114.45
+     }
+    ],
+    [
+     1.3037,
+     {
+      "speaks": true,
+      "cents": 383.8,
+      "closed": 0.0855,
+      "rad_db": 98.4,
+      "steady": false,
+      "lw": 113.05
+     }
+    ],
+    [
+     1.1893,
+     {
+      "speaks": true,
+      "cents": 8.4,
+      "closed": 0.0945,
+      "rad_db": 92.1,
+      "steady": true,
+      "lw": 106.75
+     }
+    ],
+    [
+     1.1668,
+     {
+      "speaks": true,
+      "cents": -0.9,
+      "closed": 0.0944,
+      "rad_db": 92.8,
+      "steady": true,
+      "lw": 107.45
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -43.0,
+      "closed": 0.092,
+      "rad_db": 101.8,
+      "steady": true,
+      "lw": 116.45
+     }
+    ],
+    [
+     1.3617,
+     {
+      "speaks": true,
+      "cents": 447.0,
+      "closed": 0.0839,
+      "rad_db": 104.2,
+      "steady": false,
+      "lw": 118.85
+     }
+    ],
+    [
+     1.2183,
+     {
+      "speaks": true,
+      "cents": 27.9,
+      "closed": 0.0971,
+      "rad_db": 94.9,
+      "steady": false,
+      "lw": 109.55
+     }
+    ],
+    [
+     1.1619,
+     {
+      "speaks": true,
+      "cents": -4.5,
+      "closed": 0.0975,
+      "rad_db": 96.9,
+      "steady": true,
+      "lw": 111.55
+     }
+    ],
+    [
+     1.1698,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0975,
+      "rad_db": 96.6,
+      "steady": true,
+      "lw": 111.25
+     }
+    ]
+   ],
+   "5.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -51.1,
+      "closed": 0.0962,
+      "rad_db": 103.4,
+      "steady": true,
+      "lw": 118.05
+     }
+    ],
+    [
+     1.4157,
+     {
+      "speaks": true,
+      "cents": 451.8,
+      "closed": 0.0895,
+      "rad_db": 105.2,
+      "steady": false,
+      "lw": 119.85
+     }
+    ],
+    [
+     1.2453,
+     {
+      "speaks": true,
+      "cents": 67.7,
+      "closed": 0.0966,
+      "rad_db": 102.2,
+      "steady": false,
+      "lw": 116.85
+     }
+    ],
+    [
+     1.1483,
+     {
+      "speaks": true,
+      "cents": -10.9,
+      "closed": 0.0993,
+      "rad_db": 99.7,
+      "steady": true,
+      "lw": 114.35
+     }
+    ],
+    [
+     1.1617,
+     {
+      "speaks": true,
+      "cents": -3.0,
+      "closed": 0.0999,
+      "rad_db": 99.1,
+      "steady": true,
+      "lw": 113.75
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "E3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.15,
+    "cents": -1.6,
+    "lw": 73.95,
+    "closed": 0.0732
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.15,
+    "cents": -0.9,
+    "lw": 81.25,
+    "closed": 0.0787
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.15,
+    "cents": -0.2,
+    "lw": 86.25,
+    "closed": 0.0802
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.147,
+    "cents": -0.3,
+    "lw": 94.15,
+    "closed": 0.0826
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.158,
+    "cents": 1.0,
+    "lw": 97.25,
+    "closed": 0.0844
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1573,
+    "cents": -0.4,
+    "lw": 100.45,
+    "closed": 0.0868
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1611,
+    "cents": -1.2,
+    "lw": 103.05,
+    "closed": 0.0897
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1624,
+    "cents": -2.6,
+    "lw": 105.75,
+    "closed": 0.0926
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.1687,
+    "cents": -1.7,
+    "lw": 108.45,
+    "closed": 0.095
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1713,
+    "cents": -0.9,
+    "lw": 112.15,
+    "closed": 0.0978
+   },
+   {
+    "breath_x": 5.5,
+    "ratio": 1.17,
+    "cents": 0.7,
+    "lw": 114.25,
+    "closed": 0.1
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -1.6,
+      "closed": 0.0732,
+      "rad_db": 59.3,
+      "steady": true,
+      "lw": 73.95
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -0.9,
+      "closed": 0.0787,
+      "rad_db": 66.6,
+      "steady": true,
+      "lw": 81.25
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0802,
+      "rad_db": 71.6,
+      "steady": true,
+      "lw": 86.25
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -3.3,
+      "closed": 0.0818,
+      "rad_db": 80.0,
+      "steady": true,
+      "lw": 94.65
+     }
+    ],
+    [
+     1.147,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0826,
+      "rad_db": 79.5,
+      "steady": true,
+      "lw": 94.15
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -8.7,
+      "closed": 0.0819,
+      "rad_db": 84.6,
+      "steady": true,
+      "lw": 99.25
+     }
+    ],
+    [
+     1.158,
+     {
+      "speaks": true,
+      "cents": 1.0,
+      "closed": 0.0844,
+      "rad_db": 82.6,
+      "steady": true,
+      "lw": 97.25
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -11.8,
+      "closed": 0.0828,
+      "rad_db": 88.8,
+      "steady": true,
+      "lw": 103.45
+     }
+    ],
+    [
+     1.1787,
+     {
+      "speaks": true,
+      "cents": 4.4,
+      "closed": 0.0877,
+      "rad_db": 84.5,
+      "steady": true,
+      "lw": 99.15
+     }
+    ],
+    [
+     1.1573,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0868,
+      "rad_db": 85.8,
+      "steady": true,
+      "lw": 100.45
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -16.1,
+      "closed": 0.0854,
+      "rad_db": 92.9,
+      "steady": true,
+      "lw": 107.55
+     }
+    ],
+    [
+     1.2073,
+     {
+      "speaks": true,
+      "cents": 12.2,
+      "closed": 0.0902,
+      "rad_db": 86.2,
+      "steady": true,
+      "lw": 100.85
+     }
+    ],
+    [
+     1.1611,
+     {
+      "speaks": true,
+      "cents": -1.2,
+      "closed": 0.0897,
+      "rad_db": 88.4,
+      "steady": true,
+      "lw": 103.05
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -21.1,
+      "closed": 0.0876,
+      "rad_db": 96.6,
+      "steady": true,
+      "lw": 111.25
+     }
+    ],
+    [
+     1.2407,
+     {
+      "speaks": true,
+      "cents": 26.5,
+      "closed": 0.0922,
+      "rad_db": 89.3,
+      "steady": true,
+      "lw": 103.95
+     }
+    ],
+    [
+     1.1624,
+     {
+      "speaks": true,
+      "cents": -2.6,
+      "closed": 0.0926,
+      "rad_db": 91.1,
+      "steady": true,
+      "lw": 105.75
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -35.2,
+      "closed": 0.0879,
+      "rad_db": 100.7,
+      "steady": true,
+      "lw": 115.35
+     }
+    ],
+    [
+     1.3097,
+     {
+      "speaks": true,
+      "cents": 437.8,
+      "closed": 0.0841,
+      "rad_db": 101.1,
+      "steady": false,
+      "lw": 115.75
+     }
+    ],
+    [
+     1.1923,
+     {
+      "speaks": true,
+      "cents": 8.9,
+      "closed": 0.0947,
+      "rad_db": 93.0,
+      "steady": true,
+      "lw": 107.65
+     }
+    ],
+    [
+     1.1687,
+     {
+      "speaks": true,
+      "cents": -1.7,
+      "closed": 0.095,
+      "rad_db": 93.8,
+      "steady": true,
+      "lw": 108.45
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -45.3,
+      "closed": 0.0926,
+      "rad_db": 102.2,
+      "steady": true,
+      "lw": 116.85
+     }
+    ],
+    [
+     1.377,
+     {
+      "speaks": true,
+      "cents": 444.1,
+      "closed": 0.0857,
+      "rad_db": 104.0,
+      "steady": false,
+      "lw": 118.65
+     }
+    ],
+    [
+     1.226,
+     {
+      "speaks": true,
+      "cents": 31.7,
+      "closed": 0.0969,
+      "rad_db": 95.8,
+      "steady": false,
+      "lw": 110.45
+     }
+    ],
+    [
+     1.1638,
+     {
+      "speaks": true,
+      "cents": -4.3,
+      "closed": 0.0976,
+      "rad_db": 97.8,
+      "steady": true,
+      "lw": 112.45
+     }
+    ],
+    [
+     1.1713,
+     {
+      "speaks": true,
+      "cents": -0.9,
+      "closed": 0.0978,
+      "rad_db": 97.5,
+      "steady": true,
+      "lw": 112.15
+     }
+    ]
+   ],
+   "5.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -52.8,
+      "closed": 0.0963,
+      "rad_db": 103.5,
+      "steady": true,
+      "lw": 118.15
+     }
+    ],
+    [
+     1.427,
+     {
+      "speaks": true,
+      "cents": 448.0,
+      "closed": 0.0913,
+      "rad_db": 105.2,
+      "steady": false,
+      "lw": 119.85
+     }
+    ],
+    [
+     1.251,
+     {
+      "speaks": true,
+      "cents": 349.2,
+      "closed": 0.0842,
+      "rad_db": 103.8,
+      "steady": false,
+      "lw": 118.45
+     }
+    ],
+    [
+     1.163,
+     {
+      "speaks": true,
+      "cents": -3.9,
+      "closed": 0.1006,
+      "rad_db": 99.7,
+      "steady": true,
+      "lw": 114.35
+     }
+    ],
+    [
+     1.17,
+     {
+      "speaks": true,
+      "cents": 0.7,
+      "closed": 0.1,
+      "rad_db": 99.6,
+      "steady": true,
+      "lw": 114.25
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "F3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.15,
+    "cents": -0.5,
+    "lw": 74.55,
+    "closed": 0.073
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.15,
+    "cents": -0.1,
+    "lw": 82.25,
+    "closed": 0.0784
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.15,
+    "cents": 0.1,
+    "lw": 87.25,
+    "closed": 0.08
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.1477,
+    "cents": -0.3,
+    "lw": 95.25,
+    "closed": 0.0819
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.1557,
+    "cents": 0.3,
+    "lw": 98.45,
+    "closed": 0.0836
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1588,
+    "cents": -0.6,
+    "lw": 101.55,
+    "closed": 0.0865
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1634,
+    "cents": -1.1,
+    "lw": 104.05,
+    "closed": 0.0892
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1645,
+    "cents": -2.6,
+    "lw": 106.95,
+    "closed": 0.092
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.1704,
+    "cents": -1.7,
+    "lw": 109.65,
+    "closed": 0.0943
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.1725,
+    "cents": -0.6,
+    "lw": 113.15,
+    "closed": 0.0971
+   },
+   {
+    "breath_x": 5.5,
+    "ratio": 1.1712,
+    "cents": 0.6,
+    "lw": 115.05,
+    "closed": 0.1002
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -0.5,
+      "closed": 0.073,
+      "rad_db": 59.9,
+      "steady": true,
+      "lw": 74.55
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0784,
+      "rad_db": 67.6,
+      "steady": true,
+      "lw": 82.25
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.08,
+      "rad_db": 72.6,
+      "steady": true,
+      "lw": 87.25
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -3.4,
+      "closed": 0.082,
+      "rad_db": 81.2,
+      "steady": true,
+      "lw": 95.85
+     }
+    ],
+    [
+     1.1477,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0819,
+      "rad_db": 80.6,
+      "steady": true,
+      "lw": 95.25
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -4.6,
+      "closed": 0.0837,
+      "rad_db": 85.0,
+      "steady": true,
+      "lw": 99.65
+     }
+    ],
+    [
+     1.1557,
+     {
+      "speaks": true,
+      "cents": 0.3,
+      "closed": 0.0836,
+      "rad_db": 83.8,
+      "steady": true,
+      "lw": 98.45
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -12.1,
+      "closed": 0.0832,
+      "rad_db": 90.0,
+      "steady": true,
+      "lw": 104.65
+     }
+    ],
+    [
+     1.1807,
+     {
+      "speaks": true,
+      "cents": 4.5,
+      "closed": 0.0877,
+      "rad_db": 85.5,
+      "steady": true,
+      "lw": 100.15
+     }
+    ],
+    [
+     1.1588,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0865,
+      "rad_db": 86.9,
+      "steady": true,
+      "lw": 101.55
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -16.4,
+      "closed": 0.0848,
+      "rad_db": 94.0,
+      "steady": true,
+      "lw": 108.65
+     }
+    ],
+    [
+     1.2093,
+     {
+      "speaks": true,
+      "cents": 11.9,
+      "closed": 0.091,
+      "rad_db": 87.2,
+      "steady": true,
+      "lw": 101.85
+     }
+    ],
+    [
+     1.1634,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0892,
+      "rad_db": 89.4,
+      "steady": true,
+      "lw": 104.05
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -21.7,
+      "closed": 0.0878,
+      "rad_db": 97.7,
+      "steady": true,
+      "lw": 112.35
+     }
+    ],
+    [
+     1.2447,
+     {
+      "speaks": true,
+      "cents": 27.0,
+      "closed": 0.0928,
+      "rad_db": 90.3,
+      "steady": true,
+      "lw": 104.95
+     }
+    ],
+    [
+     1.1645,
+     {
+      "speaks": true,
+      "cents": -2.6,
+      "closed": 0.092,
+      "rad_db": 92.3,
+      "steady": true,
+      "lw": 106.95
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -36.2,
+      "closed": 0.0881,
+      "rad_db": 101.6,
+      "steady": true,
+      "lw": 116.25
+     }
+    ],
+    [
+     1.3163,
+     {
+      "speaks": true,
+      "cents": 439.2,
+      "closed": 0.0844,
+      "rad_db": 101.7,
+      "steady": false,
+      "lw": 116.35
+     }
+    ],
+    [
+     1.1957,
+     {
+      "speaks": true,
+      "cents": 9.6,
+      "closed": 0.0954,
+      "rad_db": 94.0,
+      "steady": true,
+      "lw": 108.65
+     }
+    ],
+    [
+     1.1704,
+     {
+      "speaks": true,
+      "cents": -1.7,
+      "closed": 0.0943,
+      "rad_db": 95.0,
+      "steady": true,
+      "lw": 109.65
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -46.1,
+      "closed": 0.0925,
+      "rad_db": 102.9,
+      "steady": true,
+      "lw": 117.55
+     }
+    ],
+    [
+     1.3823,
+     {
+      "speaks": true,
+      "cents": 444.9,
+      "closed": 0.086,
+      "rad_db": 104.7,
+      "steady": false,
+      "lw": 119.35
+     }
+    ],
+    [
+     1.2287,
+     {
+      "speaks": true,
+      "cents": 32.4,
+      "closed": 0.0974,
+      "rad_db": 96.8,
+      "steady": false,
+      "lw": 111.45
+     }
+    ],
+    [
+     1.1652,
+     {
+      "speaks": true,
+      "cents": -4.2,
+      "closed": 0.0971,
+      "rad_db": 98.7,
+      "steady": true,
+      "lw": 113.35
+     }
+    ],
+    [
+     1.1725,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0971,
+      "rad_db": 98.5,
+      "steady": true,
+      "lw": 113.15
+     }
+    ]
+   ],
+   "5.5": [
+    [
+     1.075,
+     {
+      "speaks": true,
+      "cents": -53.5,
+      "closed": 0.0965,
+      "rad_db": 104.1,
+      "steady": true,
+      "lw": 118.75
+     }
+    ],
+    [
+     1.4317,
+     {
+      "speaks": true,
+      "cents": 450.2,
+      "closed": 0.0914,
+      "rad_db": 105.9,
+      "steady": false,
+      "lw": 120.55
+     }
+    ],
+    [
+     1.2533,
+     {
+      "speaks": true,
+      "cents": 342.2,
+      "closed": 0.0851,
+      "rad_db": 104.7,
+      "steady": false,
+      "lw": 119.35
+     }
+    ],
+    [
+     1.1642,
+     {
+      "speaks": true,
+      "cents": -3.9,
+      "closed": 0.0997,
+      "rad_db": 100.6,
+      "steady": true,
+      "lw": 115.25
+     }
+    ],
+    [
+     1.1712,
+     {
+      "speaks": true,
+      "cents": 0.6,
+      "closed": 0.1002,
+      "rad_db": 100.4,
+      "steady": true,
+      "lw": 115.05
+     }
+    ]
+   ]
+  },
+  "tu_pp": 76.1,
+  "tu_ff": 109.3
+ },
+ "F#3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.2,
+    "cents": -1.1,
+    "lw": 74.05,
+    "closed": 0.0559
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.2,
+    "cents": -0.6,
+    "lw": 81.35,
+    "closed": 0.0729
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.2,
+    "cents": -0.6,
+    "lw": 86.35,
+    "closed": 0.0774
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2037,
+    "cents": 0.1,
+    "lw": 93.75,
+    "closed": 0.0833
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.205,
+    "cents": 1.0,
+    "lw": 96.95,
+    "closed": 0.0847
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1973,
+    "cents": -0.1,
+    "lw": 100.25,
+    "closed": 0.0873
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.15,
+    "cents": -11.4,
+    "lw": 105.95,
+    "closed": 0.0878
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.125,
+    "cents": -21.0,
+    "lw": 110.95,
+    "closed": 0.0897
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.125,
+    "cents": -24.5,
+    "lw": 113.75,
+    "closed": 0.0923
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": null
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0559,
+      "rad_db": 59.4,
+      "steady": true,
+      "lw": 74.05
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0729,
+      "rad_db": 66.7,
+      "steady": true,
+      "lw": 81.35
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0774,
+      "rad_db": 71.7,
+      "steady": true,
+      "lw": 86.35
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -4.3,
+      "closed": 0.0826,
+      "rad_db": 79.8,
+      "steady": true,
+      "lw": 94.45
+     }
+    ],
+    [
+     1.2037,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.0833,
+      "rad_db": 79.1,
+      "steady": true,
+      "lw": 93.75
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -4.5,
+      "closed": 0.0846,
+      "rad_db": 83.3,
+      "steady": true,
+      "lw": 97.95
+     }
+    ],
+    [
+     1.205,
+     {
+      "speaks": true,
+      "cents": 1.0,
+      "closed": 0.0847,
+      "rad_db": 82.3,
+      "steady": true,
+      "lw": 96.95
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -9.6,
+      "closed": 0.0855,
+      "rad_db": 87.8,
+      "steady": true,
+      "lw": 102.45
+     }
+    ],
+    [
+     1.214,
+     {
+      "speaks": true,
+      "cents": 3.4,
+      "closed": 0.087,
+      "rad_db": 85.0,
+      "steady": true,
+      "lw": 99.65
+     }
+    ],
+    [
+     1.1973,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0873,
+      "rad_db": 85.6,
+      "steady": true,
+      "lw": 100.25
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -11.4,
+      "closed": 0.0878,
+      "rad_db": 91.3,
+      "steady": true,
+      "lw": 105.95
+     }
+    ],
+    [
+     1.226,
+     {
+      "speaks": true,
+      "cents": 288.7,
+      "closed": 0.0863,
+      "rad_db": 91.2,
+      "steady": false,
+      "lw": 105.85
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -21.0,
+      "closed": 0.0897,
+      "rad_db": 96.3,
+      "steady": true,
+      "lw": 110.95
+     }
+    ],
+    [
+     1.265,
+     {
+      "speaks": true,
+      "cents": 333.5,
+      "closed": 0.0841,
+      "rad_db": 97.9,
+      "steady": false,
+      "lw": 112.55
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -24.5,
+      "closed": 0.0923,
+      "rad_db": 99.1,
+      "steady": true,
+      "lw": 113.75
+     }
+    ],
+    [
+     1.2883,
+     {
+      "speaks": true,
+      "cents": 332.8,
+      "closed": 0.0839,
+      "rad_db": 101.5,
+      "steady": false,
+      "lw": 116.15
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -38.3,
+      "closed": 0.0937,
+      "rad_db": 102.6,
+      "steady": true,
+      "lw": 117.25
+     }
+    ],
+    [
+     1.3553,
+     {
+      "speaks": true,
+      "cents": 340.8,
+      "closed": 0.09,
+      "rad_db": 103.2,
+      "steady": false,
+      "lw": 117.85
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "G3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.1963,
+    "cents": -0.9,
+    "lw": 74.15,
+    "closed": 0.0554
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.2,
+    "cents": -0.2,
+    "lw": 81.85,
+    "closed": 0.0727
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.2,
+    "cents": -0.6,
+    "lw": 87.15,
+    "closed": 0.0775
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2083,
+    "cents": 0.1,
+    "lw": 94.75,
+    "closed": 0.0834
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.211,
+    "cents": 1.1,
+    "lw": 97.95,
+    "closed": 0.0853
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.15,
+    "cents": -10.5,
+    "lw": 103.75,
+    "closed": 0.0855
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.15,
+    "cents": -12.6,
+    "lw": 107.25,
+    "closed": 0.0881
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.125,
+    "cents": -21.7,
+    "lw": 111.85,
+    "closed": 0.0897
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.125,
+    "cents": -25.1,
+    "lw": 114.95,
+    "closed": 0.0916
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": null
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -3.2,
+      "closed": 0.0601,
+      "rad_db": 59.9,
+      "steady": true,
+      "lw": 74.55
+     }
+    ],
+    [
+     1.1963,
+     {
+      "speaks": true,
+      "cents": -0.9,
+      "closed": 0.0554,
+      "rad_db": 59.5,
+      "steady": true,
+      "lw": 74.15
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0727,
+      "rad_db": 67.2,
+      "steady": true,
+      "lw": 81.85
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0775,
+      "rad_db": 72.5,
+      "steady": true,
+      "lw": 87.15
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -5.0,
+      "closed": 0.0831,
+      "rad_db": 81.0,
+      "steady": true,
+      "lw": 95.65
+     }
+    ],
+    [
+     1.2083,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.0834,
+      "rad_db": 80.1,
+      "steady": true,
+      "lw": 94.75
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -5.4,
+      "closed": 0.0848,
+      "rad_db": 84.6,
+      "steady": true,
+      "lw": 99.25
+     }
+    ],
+    [
+     1.211,
+     {
+      "speaks": true,
+      "cents": 1.1,
+      "closed": 0.0853,
+      "rad_db": 83.3,
+      "steady": true,
+      "lw": 97.95
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -10.5,
+      "closed": 0.0855,
+      "rad_db": 89.1,
+      "steady": true,
+      "lw": 103.75
+     }
+    ],
+    [
+     1.22,
+     {
+      "speaks": true,
+      "cents": 287.1,
+      "closed": 0.0865,
+      "rad_db": 87.7,
+      "steady": false,
+      "lw": 102.35
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -12.6,
+      "closed": 0.0881,
+      "rad_db": 92.6,
+      "steady": true,
+      "lw": 107.25
+     }
+    ],
+    [
+     1.234,
+     {
+      "speaks": true,
+      "cents": 281.9,
+      "closed": 0.0864,
+      "rad_db": 92.1,
+      "steady": false,
+      "lw": 106.75
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -21.7,
+      "closed": 0.0897,
+      "rad_db": 97.2,
+      "steady": true,
+      "lw": 111.85
+     }
+    ],
+    [
+     1.2697,
+     {
+      "speaks": true,
+      "cents": 294.8,
+      "closed": 0.0865,
+      "rad_db": 95.5,
+      "steady": false,
+      "lw": 110.15
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -25.1,
+      "closed": 0.0916,
+      "rad_db": 100.3,
+      "steady": true,
+      "lw": 114.95
+     }
+    ],
+    [
+     1.2923,
+     {
+      "speaks": true,
+      "cents": 338.3,
+      "closed": 0.0846,
+      "rad_db": 102.5,
+      "steady": false,
+      "lw": 117.15
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -37.7,
+      "closed": 0.0935,
+      "rad_db": 104.3,
+      "steady": true,
+      "lw": 118.95
+     }
+    ],
+    [
+     1.3513,
+     {
+      "speaks": true,
+      "cents": 345.8,
+      "closed": 0.0887,
+      "rad_db": 104.5,
+      "steady": false,
+      "lw": 119.15
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "G#3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.175,
+    "cents": 0.8,
+    "lw": 76.25,
+    "closed": 0.0604
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.175,
+    "cents": 0.4,
+    "lw": 83.95,
+    "closed": 0.0743
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.175,
+    "cents": -0.7,
+    "lw": 89.05,
+    "closed": 0.0789
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.175,
+    "cents": -2.5,
+    "lw": 96.95,
+    "closed": 0.0837
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.2027,
+    "cents": 0.9,
+    "lw": 99.35,
+    "closed": 0.0852
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1977,
+    "cents": -0.1,
+    "lw": 102.75,
+    "closed": 0.0873
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.15,
+    "cents": -12.1,
+    "lw": 108.15,
+    "closed": 0.088
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.125,
+    "cents": -21.9,
+    "lw": 112.65,
+    "closed": 0.0897
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.125,
+    "cents": -25.3,
+    "lw": 115.55,
+    "closed": 0.0922
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": null
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": 0.8,
+      "closed": 0.0604,
+      "rad_db": 61.6,
+      "steady": true,
+      "lw": 76.25
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": 0.4,
+      "closed": 0.0743,
+      "rad_db": 69.3,
+      "steady": true,
+      "lw": 83.95
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0789,
+      "rad_db": 74.4,
+      "steady": true,
+      "lw": 89.05
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -2.5,
+      "closed": 0.0837,
+      "rad_db": 82.3,
+      "steady": true,
+      "lw": 96.95
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -7.9,
+      "closed": 0.0843,
+      "rad_db": 86.6,
+      "steady": true,
+      "lw": 101.25
+     }
+    ],
+    [
+     1.2027,
+     {
+      "speaks": true,
+      "cents": 0.9,
+      "closed": 0.0852,
+      "rad_db": 84.7,
+      "steady": true,
+      "lw": 99.35
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -9.9,
+      "closed": 0.0863,
+      "rad_db": 90.2,
+      "steady": true,
+      "lw": 104.85
+     }
+    ],
+    [
+     1.216,
+     {
+      "speaks": true,
+      "cents": 3.8,
+      "closed": 0.0879,
+      "rad_db": 87.4,
+      "steady": true,
+      "lw": 102.05
+     }
+    ],
+    [
+     1.1977,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0873,
+      "rad_db": 88.1,
+      "steady": true,
+      "lw": 102.75
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -12.1,
+      "closed": 0.088,
+      "rad_db": 93.5,
+      "steady": true,
+      "lw": 108.15
+     }
+    ],
+    [
+     1.2307,
+     {
+      "speaks": true,
+      "cents": 286.7,
+      "closed": 0.0862,
+      "rad_db": 93.1,
+      "steady": false,
+      "lw": 107.75
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -21.9,
+      "closed": 0.0897,
+      "rad_db": 98.0,
+      "steady": true,
+      "lw": 112.65
+     }
+    ],
+    [
+     1.271,
+     {
+      "speaks": true,
+      "cents": 294.4,
+      "closed": 0.0868,
+      "rad_db": 96.1,
+      "steady": false,
+      "lw": 110.75
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -25.3,
+      "closed": 0.0922,
+      "rad_db": 100.9,
+      "steady": true,
+      "lw": 115.55
+     }
+    ],
+    [
+     1.2937,
+     {
+      "speaks": true,
+      "cents": 300.2,
+      "closed": 0.0876,
+      "rad_db": 99.3,
+      "steady": false,
+      "lw": 113.95
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -38.5,
+      "closed": 0.0932,
+      "rad_db": 104.5,
+      "steady": true,
+      "lw": 119.15
+     }
+    ],
+    [
+     1.3567,
+     {
+      "speaks": true,
+      "cents": 357.0,
+      "closed": 0.0881,
+      "rad_db": 105.6,
+      "steady": false,
+      "lw": 120.25
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "A3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.175,
+    "cents": 0.2,
+    "lw": 76.35,
+    "closed": 0.0612
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.175,
+    "cents": -0.4,
+    "lw": 84.05,
+    "closed": 0.0753
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.175,
+    "cents": -1.6,
+    "lw": 89.15,
+    "closed": 0.0794
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2003,
+    "cents": 0.1,
+    "lw": 96.25,
+    "closed": 0.0841
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.205,
+    "cents": 0.7,
+    "lw": 99.35,
+    "closed": 0.086
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.2013,
+    "cents": -0.0,
+    "lw": 102.55,
+    "closed": 0.088
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.15,
+    "cents": -12.9,
+    "lw": 108.25,
+    "closed": 0.0888
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.125,
+    "cents": -22.6,
+    "lw": 112.55,
+    "closed": 0.0892
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.125,
+    "cents": -26.9,
+    "lw": 115.55,
+    "closed": 0.0919
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": null
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": 0.2,
+      "closed": 0.0612,
+      "rad_db": 61.7,
+      "steady": true,
+      "lw": 76.35
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0753,
+      "rad_db": 69.4,
+      "steady": true,
+      "lw": 84.05
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -1.6,
+      "closed": 0.0794,
+      "rad_db": 74.5,
+      "steady": true,
+      "lw": 89.15
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -3.8,
+      "closed": 0.0835,
+      "rad_db": 82.3,
+      "steady": true,
+      "lw": 96.95
+     }
+    ],
+    [
+     1.2003,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.0841,
+      "rad_db": 81.6,
+      "steady": true,
+      "lw": 96.25
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -4.5,
+      "closed": 0.085,
+      "rad_db": 85.8,
+      "steady": true,
+      "lw": 100.45
+     }
+    ],
+    [
+     1.205,
+     {
+      "speaks": true,
+      "cents": 0.7,
+      "closed": 0.086,
+      "rad_db": 84.7,
+      "steady": true,
+      "lw": 99.35
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -10.6,
+      "closed": 0.0862,
+      "rad_db": 90.3,
+      "steady": true,
+      "lw": 104.95
+     }
+    ],
+    [
+     1.2207,
+     {
+      "speaks": true,
+      "cents": 4.0,
+      "closed": 0.0874,
+      "rad_db": 87.1,
+      "steady": true,
+      "lw": 101.75
+     }
+    ],
+    [
+     1.2013,
+     {
+      "speaks": true,
+      "cents": -0.0,
+      "closed": 0.088,
+      "rad_db": 87.9,
+      "steady": true,
+      "lw": 102.55
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -12.9,
+      "closed": 0.0888,
+      "rad_db": 93.6,
+      "steady": true,
+      "lw": 108.25
+     }
+    ],
+    [
+     1.236,
+     {
+      "speaks": true,
+      "cents": 295.1,
+      "closed": 0.0869,
+      "rad_db": 92.9,
+      "steady": false,
+      "lw": 107.55
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -22.6,
+      "closed": 0.0892,
+      "rad_db": 97.9,
+      "steady": true,
+      "lw": 112.55
+     }
+    ],
+    [
+     1.2757,
+     {
+      "speaks": true,
+      "cents": 301.8,
+      "closed": 0.0871,
+      "rad_db": 95.9,
+      "steady": false,
+      "lw": 110.55
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -26.9,
+      "closed": 0.0919,
+      "rad_db": 100.9,
+      "steady": true,
+      "lw": 115.55
+     }
+    ],
+    [
+     1.3043,
+     {
+      "speaks": true,
+      "cents": 309.8,
+      "closed": 0.0875,
+      "rad_db": 98.7,
+      "steady": false,
+      "lw": 113.35
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -41.0,
+      "closed": 0.0938,
+      "rad_db": 104.6,
+      "steady": true,
+      "lw": 119.25
+     }
+    ],
+    [
+     1.3733,
+     {
+      "speaks": true,
+      "cents": 368.6,
+      "closed": 0.088,
+      "rad_db": 106.1,
+      "steady": false,
+      "lw": 120.75
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "A#3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.2,
+    "cents": 1.0,
+    "lw": 77.05,
+    "closed": 0.0585
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.175,
+    "cents": -2.1,
+    "lw": 84.85,
+    "closed": 0.0751
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.2,
+    "cents": -0.0,
+    "lw": 89.55,
+    "closed": 0.0788
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2037,
+    "cents": -0.3,
+    "lw": 96.95,
+    "closed": 0.0838
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.2083,
+    "cents": 0.5,
+    "lw": 100.05,
+    "closed": 0.0858
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.2028,
+    "cents": -0.3,
+    "lw": 103.25,
+    "closed": 0.0877
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.2014,
+    "cents": -0.6,
+    "lw": 106.25,
+    "closed": 0.09
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.15,
+    "cents": -15.8,
+    "lw": 111.95,
+    "closed": 0.0909
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.125,
+    "cents": -26.3,
+    "lw": 116.35,
+    "closed": 0.0917
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": null
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": 1.0,
+      "closed": 0.0585,
+      "rad_db": 62.4,
+      "steady": true,
+      "lw": 77.05
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -2.1,
+      "closed": 0.0751,
+      "rad_db": 70.2,
+      "steady": true,
+      "lw": 84.85
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -0.0,
+      "closed": 0.0788,
+      "rad_db": 74.9,
+      "steady": true,
+      "lw": 89.55
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -4.3,
+      "closed": 0.0833,
+      "rad_db": 83.1,
+      "steady": true,
+      "lw": 97.75
+     }
+    ],
+    [
+     1.2037,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0838,
+      "rad_db": 82.3,
+      "steady": true,
+      "lw": 96.95
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -5.0,
+      "closed": 0.0849,
+      "rad_db": 86.6,
+      "steady": true,
+      "lw": 101.25
+     }
+    ],
+    [
+     1.2083,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0858,
+      "rad_db": 85.4,
+      "steady": true,
+      "lw": 100.05
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -11.5,
+      "closed": 0.0868,
+      "rad_db": 91.0,
+      "steady": true,
+      "lw": 105.65
+     }
+    ],
+    [
+     1.2267,
+     {
+      "speaks": true,
+      "cents": 5.2,
+      "closed": 0.0879,
+      "rad_db": 87.7,
+      "steady": true,
+      "lw": 102.35
+     }
+    ],
+    [
+     1.2028,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0877,
+      "rad_db": 88.6,
+      "steady": true,
+      "lw": 103.25
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -13.4,
+      "closed": 0.0888,
+      "rad_db": 94.3,
+      "steady": true,
+      "lw": 108.95
+     }
+    ],
+    [
+     1.2393,
+     {
+      "speaks": true,
+      "cents": 9.9,
+      "closed": 0.0902,
+      "rad_db": 90.5,
+      "steady": true,
+      "lw": 105.15
+     }
+    ],
+    [
+     1.2014,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.09,
+      "rad_db": 91.6,
+      "steady": true,
+      "lw": 106.25
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -15.8,
+      "closed": 0.0909,
+      "rad_db": 97.3,
+      "steady": true,
+      "lw": 111.95
+     }
+    ],
+    [
+     1.2553,
+     {
+      "speaks": true,
+      "cents": 299.7,
+      "closed": 0.0863,
+      "rad_db": 96.5,
+      "steady": false,
+      "lw": 111.15
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -26.3,
+      "closed": 0.0917,
+      "rad_db": 101.7,
+      "steady": true,
+      "lw": 116.35
+     }
+    ],
+    [
+     1.3003,
+     {
+      "speaks": true,
+      "cents": 311.4,
+      "closed": 0.0873,
+      "rad_db": 99.0,
+      "steady": false,
+      "lw": 113.65
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -30.3,
+      "closed": 0.095,
+      "rad_db": 104.6,
+      "steady": true,
+      "lw": 119.25
+     }
+    ],
+    [
+     1.327,
+     {
+      "speaks": true,
+      "cents": 321.8,
+      "closed": 0.0894,
+      "rad_db": 102.7,
+      "steady": false,
+      "lw": 117.35
+     }
+    ]
+   ]
+  },
+  "tu_pp": 79.5,
+  "tu_ff": 111.0
+ },
+ "B3": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.125,
+    "cents": -1.1,
+    "lw": 76.65,
+    "closed": 0.0695
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.125,
+    "cents": -2.1,
+    "lw": 84.45,
+    "closed": 0.0776
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.15,
+    "cents": -0.7,
+    "lw": 89.35,
+    "closed": 0.0798
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.1753,
+    "cents": -0.3,
+    "lw": 97.15,
+    "closed": 0.0836
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.186,
+    "cents": 0.5,
+    "lw": 100.35,
+    "closed": 0.0853
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1869,
+    "cents": -0.4,
+    "lw": 103.95,
+    "closed": 0.0876
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1893,
+    "cents": -0.6,
+    "lw": 107.25,
+    "closed": 0.0897
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.125,
+    "cents": -19.0,
+    "lw": 114.45,
+    "closed": 0.089
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.125,
+    "cents": -22.1,
+    "lw": 117.45,
+    "closed": 0.0911
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.125,
+    "cents": -24.6,
+    "lw": 120.15,
+    "closed": 0.0936
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0695,
+      "rad_db": 62.0,
+      "steady": true,
+      "lw": 76.65
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -2.1,
+      "closed": 0.0776,
+      "rad_db": 69.8,
+      "steady": true,
+      "lw": 84.45
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0798,
+      "rad_db": 74.7,
+      "steady": true,
+      "lw": 89.35
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -3.8,
+      "closed": 0.0833,
+      "rad_db": 83.2,
+      "steady": true,
+      "lw": 97.85
+     }
+    ],
+    [
+     1.1753,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0836,
+      "rad_db": 82.5,
+      "steady": true,
+      "lw": 97.15
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -5.4,
+      "closed": 0.0845,
+      "rad_db": 87.1,
+      "steady": true,
+      "lw": 101.75
+     }
+    ],
+    [
+     1.186,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0853,
+      "rad_db": 85.7,
+      "steady": true,
+      "lw": 100.35
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -7.8,
+      "closed": 0.0867,
+      "rad_db": 91.0,
+      "steady": true,
+      "lw": 105.65
+     }
+    ],
+    [
+     1.202,
+     {
+      "speaks": true,
+      "cents": 3.2,
+      "closed": 0.0876,
+      "rad_db": 88.5,
+      "steady": true,
+      "lw": 103.15
+     }
+    ],
+    [
+     1.1869,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0876,
+      "rad_db": 89.3,
+      "steady": true,
+      "lw": 103.95
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -10.1,
+      "closed": 0.0882,
+      "rad_db": 94.8,
+      "steady": true,
+      "lw": 109.45
+     }
+    ],
+    [
+     1.2173,
+     {
+      "speaks": true,
+      "cents": 7.2,
+      "closed": 0.0899,
+      "rad_db": 91.2,
+      "steady": true,
+      "lw": 105.85
+     }
+    ],
+    [
+     1.1893,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0897,
+      "rad_db": 92.6,
+      "steady": true,
+      "lw": 107.25
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -19.0,
+      "closed": 0.089,
+      "rad_db": 99.8,
+      "steady": true,
+      "lw": 114.45
+     }
+    ],
+    [
+     1.2517,
+     {
+      "speaks": true,
+      "cents": 256.2,
+      "closed": 0.0864,
+      "rad_db": 96.8,
+      "steady": false,
+      "lw": 111.45
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -22.1,
+      "closed": 0.0911,
+      "rad_db": 102.8,
+      "steady": true,
+      "lw": 117.45
+     }
+    ],
+    [
+     1.2723,
+     {
+      "speaks": true,
+      "cents": 260.1,
+      "closed": 0.0874,
+      "rad_db": 100.2,
+      "steady": false,
+      "lw": 114.85
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -24.6,
+      "closed": 0.0936,
+      "rad_db": 105.5,
+      "steady": true,
+      "lw": 120.15
+     }
+    ],
+    [
+     1.289,
+     {
+      "speaks": true,
+      "cents": 263.0,
+      "closed": 0.0896,
+      "rad_db": 103.1,
+      "steady": false,
+      "lw": 117.75
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "C4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.1,
+    "cents": -1.5,
+    "lw": 78.35,
+    "closed": 0.0738
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.125,
+    "cents": -0.4,
+    "lw": 85.85,
+    "closed": 0.0789
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.1457,
+    "cents": -0.2,
+    "lw": 90.75,
+    "closed": 0.0812
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.1787,
+    "cents": 0.4,
+    "lw": 98.05,
+    "closed": 0.0843
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.1947,
+    "cents": 1.7,
+    "lw": 101.05,
+    "closed": 0.0864
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1894,
+    "cents": -0.1,
+    "lw": 104.85,
+    "closed": 0.0876
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1901,
+    "cents": -0.7,
+    "lw": 108.25,
+    "closed": 0.0897
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1882,
+    "cents": -1.0,
+    "lw": 111.75,
+    "closed": 0.0912
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.125,
+    "cents": -24.1,
+    "lw": 118.35,
+    "closed": 0.0912
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.125,
+    "cents": -26.6,
+    "lw": 120.85,
+    "closed": 0.094
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -1.5,
+      "closed": 0.0738,
+      "rad_db": 63.7,
+      "steady": true,
+      "lw": 78.35
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0789,
+      "rad_db": 71.2,
+      "steady": true,
+      "lw": 85.85
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -3.1,
+      "closed": 0.0816,
+      "rad_db": 76.4,
+      "steady": true,
+      "lw": 91.05
+     }
+    ],
+    [
+     1.1457,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0812,
+      "rad_db": 76.1,
+      "steady": true,
+      "lw": 90.75
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -4.3,
+      "closed": 0.0842,
+      "rad_db": 84.3,
+      "steady": true,
+      "lw": 98.95
+     }
+    ],
+    [
+     1.1787,
+     {
+      "speaks": true,
+      "cents": 0.4,
+      "closed": 0.0843,
+      "rad_db": 83.4,
+      "steady": true,
+      "lw": 98.05
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -6.7,
+      "closed": 0.0853,
+      "rad_db": 88.2,
+      "steady": true,
+      "lw": 102.85
+     }
+    ],
+    [
+     1.1947,
+     {
+      "speaks": true,
+      "cents": 1.7,
+      "closed": 0.0864,
+      "rad_db": 86.4,
+      "steady": true,
+      "lw": 101.05
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -8.9,
+      "closed": 0.0871,
+      "rad_db": 92.0,
+      "steady": true,
+      "lw": 106.65
+     }
+    ],
+    [
+     1.2093,
+     {
+      "speaks": true,
+      "cents": 4.5,
+      "closed": 0.0879,
+      "rad_db": 89.3,
+      "steady": true,
+      "lw": 103.95
+     }
+    ],
+    [
+     1.1894,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0876,
+      "rad_db": 90.2,
+      "steady": true,
+      "lw": 104.85
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -11.4,
+      "closed": 0.0887,
+      "rad_db": 95.8,
+      "steady": true,
+      "lw": 110.45
+     }
+    ],
+    [
+     1.226,
+     {
+      "speaks": true,
+      "cents": 10.2,
+      "closed": 0.0896,
+      "rad_db": 91.9,
+      "steady": true,
+      "lw": 106.55
+     }
+    ],
+    [
+     1.1901,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0897,
+      "rad_db": 93.6,
+      "steady": true,
+      "lw": 108.25
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -13.6,
+      "closed": 0.0904,
+      "rad_db": 99.4,
+      "steady": true,
+      "lw": 114.05
+     }
+    ],
+    [
+     1.2407,
+     {
+      "speaks": true,
+      "cents": 18.7,
+      "closed": 0.0908,
+      "rad_db": 94.5,
+      "steady": true,
+      "lw": 109.15
+     }
+    ],
+    [
+     1.1882,
+     {
+      "speaks": true,
+      "cents": -1.0,
+      "closed": 0.0912,
+      "rad_db": 97.1,
+      "steady": true,
+      "lw": 111.75
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -24.1,
+      "closed": 0.0912,
+      "rad_db": 103.7,
+      "steady": true,
+      "lw": 118.35
+     }
+    ],
+    [
+     1.2857,
+     {
+      "speaks": true,
+      "cents": 265.7,
+      "closed": 0.0874,
+      "rad_db": 102.4,
+      "steady": false,
+      "lw": 117.05
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -26.6,
+      "closed": 0.094,
+      "rad_db": 106.2,
+      "steady": true,
+      "lw": 120.85
+     }
+    ],
+    [
+     1.3023,
+     {
+      "speaks": true,
+      "cents": 265.3,
+      "closed": 0.0897,
+      "rad_db": 104.3,
+      "steady": false,
+      "lw": 118.95
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "C#4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.1,
+    "cents": -0.8,
+    "lw": 78.75,
+    "closed": 0.0746
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.125,
+    "cents": -0.1,
+    "lw": 86.75,
+    "closed": 0.079
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.125,
+    "cents": -2.7,
+    "lw": 92.15,
+    "closed": 0.0814
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.1773,
+    "cents": 0.2,
+    "lw": 99.45,
+    "closed": 0.0842
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.1953,
+    "cents": 1.7,
+    "lw": 102.45,
+    "closed": 0.0865
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1897,
+    "cents": -0.3,
+    "lw": 106.25,
+    "closed": 0.088
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1909,
+    "cents": -0.6,
+    "lw": 109.55,
+    "closed": 0.0897
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.188,
+    "cents": -1.3,
+    "lw": 112.95,
+    "closed": 0.0913
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.125,
+    "cents": -24.2,
+    "lw": 119.15,
+    "closed": 0.091
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.125,
+    "cents": -27.0,
+    "lw": 121.35,
+    "closed": 0.0936
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -0.8,
+      "closed": 0.0746,
+      "rad_db": 64.1,
+      "steady": true,
+      "lw": 78.75
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.079,
+      "rad_db": 72.1,
+      "steady": true,
+      "lw": 86.75
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -2.7,
+      "closed": 0.0814,
+      "rad_db": 77.5,
+      "steady": true,
+      "lw": 92.15
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -4.1,
+      "closed": 0.0837,
+      "rad_db": 85.5,
+      "steady": true,
+      "lw": 100.15
+     }
+    ],
+    [
+     1.1773,
+     {
+      "speaks": true,
+      "cents": 0.2,
+      "closed": 0.0842,
+      "rad_db": 84.8,
+      "steady": true,
+      "lw": 99.45
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -6.8,
+      "closed": 0.0855,
+      "rad_db": 89.5,
+      "steady": true,
+      "lw": 104.15
+     }
+    ],
+    [
+     1.1953,
+     {
+      "speaks": true,
+      "cents": 1.7,
+      "closed": 0.0865,
+      "rad_db": 87.8,
+      "steady": true,
+      "lw": 102.45
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -9.1,
+      "closed": 0.0868,
+      "rad_db": 93.3,
+      "steady": true,
+      "lw": 107.95
+     }
+    ],
+    [
+     1.2107,
+     {
+      "speaks": true,
+      "cents": 4.8,
+      "closed": 0.088,
+      "rad_db": 90.6,
+      "steady": true,
+      "lw": 105.25
+     }
+    ],
+    [
+     1.1897,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.088,
+      "rad_db": 91.6,
+      "steady": true,
+      "lw": 106.25
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -11.4,
+      "closed": 0.0886,
+      "rad_db": 97.1,
+      "steady": true,
+      "lw": 111.75
+     }
+    ],
+    [
+     1.226,
+     {
+      "speaks": true,
+      "cents": 9.8,
+      "closed": 0.09,
+      "rad_db": 93.3,
+      "steady": true,
+      "lw": 107.95
+     }
+    ],
+    [
+     1.1909,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0897,
+      "rad_db": 94.9,
+      "steady": true,
+      "lw": 109.55
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -13.4,
+      "closed": 0.0901,
+      "rad_db": 100.6,
+      "steady": true,
+      "lw": 115.25
+     }
+    ],
+    [
+     1.2393,
+     {
+      "speaks": true,
+      "cents": 18.1,
+      "closed": 0.0905,
+      "rad_db": 95.9,
+      "steady": true,
+      "lw": 110.55
+     }
+    ],
+    [
+     1.188,
+     {
+      "speaks": true,
+      "cents": -1.3,
+      "closed": 0.0913,
+      "rad_db": 98.3,
+      "steady": true,
+      "lw": 112.95
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -24.2,
+      "closed": 0.091,
+      "rad_db": 104.5,
+      "steady": true,
+      "lw": 119.15
+     }
+    ],
+    [
+     1.2863,
+     {
+      "speaks": true,
+      "cents": 259.4,
+      "closed": 0.0873,
+      "rad_db": 103.1,
+      "steady": false,
+      "lw": 117.75
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -27.0,
+      "closed": 0.0936,
+      "rad_db": 106.7,
+      "steady": true,
+      "lw": 121.35
+     }
+    ],
+    [
+     1.305,
+     {
+      "speaks": true,
+      "cents": 259.0,
+      "closed": 0.0905,
+      "rad_db": 104.9,
+      "steady": false,
+      "lw": 119.55
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "D4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.1,
+    "cents": 1.0,
+    "lw": 80.25,
+    "closed": 0.0736
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.1,
+    "cents": -2.5,
+    "lw": 88.65,
+    "closed": 0.0804
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.125,
+    "cents": -2.3,
+    "lw": 93.75,
+    "closed": 0.0824
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.1793,
+    "cents": 0.6,
+    "lw": 101.25,
+    "closed": 0.0841
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.196,
+    "cents": 1.9,
+    "lw": 104.45,
+    "closed": 0.0855
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.1906,
+    "cents": -0.4,
+    "lw": 108.25,
+    "closed": 0.0874
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.1921,
+    "cents": -0.4,
+    "lw": 111.55,
+    "closed": 0.0888
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.1897,
+    "cents": -0.9,
+    "lw": 114.75,
+    "closed": 0.0906
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.125,
+    "cents": -25.6,
+    "lw": 120.35,
+    "closed": 0.0899
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.125,
+    "cents": -29.1,
+    "lw": 121.95,
+    "closed": 0.093
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": 1.0,
+      "closed": 0.0736,
+      "rad_db": 65.6,
+      "steady": true,
+      "lw": 80.25
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.1,
+     {
+      "speaks": true,
+      "cents": -2.5,
+      "closed": 0.0804,
+      "rad_db": 74.0,
+      "steady": true,
+      "lw": 88.65
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -2.3,
+      "closed": 0.0824,
+      "rad_db": 79.1,
+      "steady": true,
+      "lw": 93.75
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -4.4,
+      "closed": 0.0843,
+      "rad_db": 87.3,
+      "steady": true,
+      "lw": 101.95
+     }
+    ],
+    [
+     1.1793,
+     {
+      "speaks": true,
+      "cents": 0.6,
+      "closed": 0.0841,
+      "rad_db": 86.6,
+      "steady": true,
+      "lw": 101.25
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -6.9,
+      "closed": 0.0852,
+      "rad_db": 91.3,
+      "steady": true,
+      "lw": 105.95
+     }
+    ],
+    [
+     1.196,
+     {
+      "speaks": true,
+      "cents": 1.9,
+      "closed": 0.0855,
+      "rad_db": 89.8,
+      "steady": true,
+      "lw": 104.45
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -9.0,
+      "closed": 0.0861,
+      "rad_db": 95.1,
+      "steady": true,
+      "lw": 109.75
+     }
+    ],
+    [
+     1.21,
+     {
+      "speaks": true,
+      "cents": 4.3,
+      "closed": 0.0877,
+      "rad_db": 92.8,
+      "steady": true,
+      "lw": 107.45
+     }
+    ],
+    [
+     1.1906,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0874,
+      "rad_db": 93.6,
+      "steady": true,
+      "lw": 108.25
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -12.0,
+      "closed": 0.0881,
+      "rad_db": 98.8,
+      "steady": true,
+      "lw": 113.45
+     }
+    ],
+    [
+     1.23,
+     {
+      "speaks": true,
+      "cents": 10.8,
+      "closed": 0.0889,
+      "rad_db": 95.1,
+      "steady": true,
+      "lw": 109.75
+     }
+    ],
+    [
+     1.1921,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0888,
+      "rad_db": 96.9,
+      "steady": true,
+      "lw": 111.55
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -14.2,
+      "closed": 0.0897,
+      "rad_db": 102.2,
+      "steady": true,
+      "lw": 116.85
+     }
+    ],
+    [
+     1.2447,
+     {
+      "speaks": true,
+      "cents": 19.7,
+      "closed": 0.0905,
+      "rad_db": 97.4,
+      "steady": true,
+      "lw": 112.05
+     }
+    ],
+    [
+     1.1897,
+     {
+      "speaks": true,
+      "cents": -0.9,
+      "closed": 0.0906,
+      "rad_db": 100.1,
+      "steady": true,
+      "lw": 114.75
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -25.6,
+      "closed": 0.0899,
+      "rad_db": 105.7,
+      "steady": true,
+      "lw": 120.35
+     }
+    ],
+    [
+     1.2957,
+     {
+      "speaks": true,
+      "cents": 256.8,
+      "closed": 0.0886,
+      "rad_db": 103.3,
+      "steady": false,
+      "lw": 117.95
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -29.1,
+      "closed": 0.093,
+      "rad_db": 107.3,
+      "steady": true,
+      "lw": 121.95
+     }
+    ],
+    [
+     1.319,
+     {
+      "speaks": true,
+      "cents": 258.2,
+      "closed": 0.0911,
+      "rad_db": 105.1,
+      "steady": false,
+      "lw": 119.75
+     }
+    ]
+   ]
+  },
+  "tu_pp": 82.6,
+  "tu_ff": 110.7
+ },
+ "D#4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.125,
+    "cents": -0.7,
+    "lw": 79.95,
+    "closed": 0.0648
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.15,
+    "cents": 0.8,
+    "lw": 87.55,
+    "closed": 0.0746
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.15,
+    "cents": -2.2,
+    "lw": 93.15,
+    "closed": 0.0796
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.1997,
+    "cents": 0.3,
+    "lw": 100.65,
+    "closed": 0.0836
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.213,
+    "cents": 1.5,
+    "lw": 104.05,
+    "closed": 0.0851
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.2103,
+    "cents": -0.1,
+    "lw": 107.75,
+    "closed": 0.0874
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.208,
+    "cents": -0.5,
+    "lw": 111.15,
+    "closed": 0.0884
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.2017,
+    "cents": -2.2,
+    "lw": 114.45,
+    "closed": 0.0907
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.15,
+    "cents": -21.5,
+    "lw": 118.45,
+    "closed": 0.0908
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.15,
+    "cents": -23.2,
+    "lw": 119.85,
+    "closed": 0.0935
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0648,
+      "rad_db": 65.3,
+      "steady": true,
+      "lw": 79.95
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": 0.8,
+      "closed": 0.0746,
+      "rad_db": 72.9,
+      "steady": true,
+      "lw": 87.55
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -2.2,
+      "closed": 0.0796,
+      "rad_db": 78.5,
+      "steady": true,
+      "lw": 93.15
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -3.7,
+      "closed": 0.0837,
+      "rad_db": 86.7,
+      "steady": true,
+      "lw": 101.35
+     }
+    ],
+    [
+     1.1997,
+     {
+      "speaks": true,
+      "cents": 0.3,
+      "closed": 0.0836,
+      "rad_db": 86.0,
+      "steady": true,
+      "lw": 100.65
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -5.7,
+      "closed": 0.0845,
+      "rad_db": 90.6,
+      "steady": true,
+      "lw": 105.25
+     }
+    ],
+    [
+     1.213,
+     {
+      "speaks": true,
+      "cents": 1.5,
+      "closed": 0.0851,
+      "rad_db": 89.4,
+      "steady": true,
+      "lw": 104.05
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -8.0,
+      "closed": 0.0867,
+      "rad_db": 94.4,
+      "steady": true,
+      "lw": 109.05
+     }
+    ],
+    [
+     1.2283,
+     {
+      "speaks": true,
+      "cents": 4.1,
+      "closed": 0.0872,
+      "rad_db": 92.4,
+      "steady": true,
+      "lw": 107.05
+     }
+    ],
+    [
+     1.2103,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0874,
+      "rad_db": 93.1,
+      "steady": true,
+      "lw": 107.75
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -9.7,
+      "closed": 0.0877,
+      "rad_db": 97.9,
+      "steady": true,
+      "lw": 112.55
+     }
+    ],
+    [
+     1.2397,
+     {
+      "speaks": true,
+      "cents": 9.3,
+      "closed": 0.0889,
+      "rad_db": 95.1,
+      "steady": true,
+      "lw": 109.75
+     }
+    ],
+    [
+     1.208,
+     {
+      "speaks": true,
+      "cents": -0.5,
+      "closed": 0.0884,
+      "rad_db": 96.5,
+      "steady": true,
+      "lw": 111.15
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -19.2,
+      "closed": 0.0891,
+      "rad_db": 101.8,
+      "steady": true,
+      "lw": 116.45
+     }
+    ],
+    [
+     1.278,
+     {
+      "speaks": true,
+      "cents": 28.3,
+      "closed": 0.0891,
+      "rad_db": 96.8,
+      "steady": true,
+      "lw": 111.45
+     }
+    ],
+    [
+     1.2017,
+     {
+      "speaks": true,
+      "cents": -2.2,
+      "closed": 0.0907,
+      "rad_db": 99.8,
+      "steady": true,
+      "lw": 114.45
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -21.5,
+      "closed": 0.0908,
+      "rad_db": 103.8,
+      "steady": true,
+      "lw": 118.45
+     }
+    ],
+    [
+     1.2933,
+     {
+      "speaks": true,
+      "cents": 232.1,
+      "closed": 0.0888,
+      "rad_db": 103.3,
+      "steady": false,
+      "lw": 117.95
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -23.2,
+      "closed": 0.0935,
+      "rad_db": 105.2,
+      "steady": true,
+      "lw": 119.85
+     }
+    ],
+    [
+     1.3047,
+     {
+      "speaks": true,
+      "cents": 230.3,
+      "closed": 0.0914,
+      "rad_db": 105.0,
+      "steady": false,
+      "lw": 119.65
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "E4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.15,
+    "cents": 0.5,
+    "lw": 80.45,
+    "closed": 0.0601
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.15,
+    "cents": -0.6,
+    "lw": 88.25,
+    "closed": 0.0755
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.175,
+    "cents": 0.5,
+    "lw": 93.35,
+    "closed": 0.0788
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.199,
+    "cents": 0.5,
+    "lw": 101.55,
+    "closed": 0.0823
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.211,
+    "cents": 1.1,
+    "lw": 105.05,
+    "closed": 0.0849
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.221,
+    "cents": 3.0,
+    "lw": 108.25,
+    "closed": 0.0867
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.2057,
+    "cents": -0.7,
+    "lw": 112.15,
+    "closed": 0.0887
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.202,
+    "cents": -0.9,
+    "lw": 115.35,
+    "closed": 0.0901
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.1962,
+    "cents": -2.1,
+    "lw": 118.05,
+    "closed": 0.0921
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": null
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0601,
+      "rad_db": 65.8,
+      "steady": true,
+      "lw": 80.45
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0755,
+      "rad_db": 73.6,
+      "steady": true,
+      "lw": 88.25
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0788,
+      "rad_db": 78.7,
+      "steady": true,
+      "lw": 93.35
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -3.6,
+      "closed": 0.0823,
+      "rad_db": 87.4,
+      "steady": true,
+      "lw": 102.05
+     }
+    ],
+    [
+     1.199,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0823,
+      "rad_db": 86.9,
+      "steady": true,
+      "lw": 101.55
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -5.4,
+      "closed": 0.0846,
+      "rad_db": 91.4,
+      "steady": true,
+      "lw": 106.05
+     }
+    ],
+    [
+     1.211,
+     {
+      "speaks": true,
+      "cents": 1.1,
+      "closed": 0.0849,
+      "rad_db": 90.4,
+      "steady": true,
+      "lw": 105.05
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -6.9,
+      "closed": 0.0856,
+      "rad_db": 95.2,
+      "steady": true,
+      "lw": 109.85
+     }
+    ],
+    [
+     1.221,
+     {
+      "speaks": true,
+      "cents": 3.0,
+      "closed": 0.0867,
+      "rad_db": 93.6,
+      "steady": true,
+      "lw": 108.25
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -15.3,
+      "closed": 0.0874,
+      "rad_db": 99.3,
+      "steady": true,
+      "lw": 113.95
+     }
+    ],
+    [
+     1.252,
+     {
+      "speaks": true,
+      "cents": 12.7,
+      "closed": 0.0888,
+      "rad_db": 95.8,
+      "steady": true,
+      "lw": 110.45
+     }
+    ],
+    [
+     1.2057,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0887,
+      "rad_db": 97.5,
+      "steady": true,
+      "lw": 112.15
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -18.2,
+      "closed": 0.0887,
+      "rad_db": 102.4,
+      "steady": true,
+      "lw": 117.05
+     }
+    ],
+    [
+     1.2713,
+     {
+      "speaks": true,
+      "cents": 24.3,
+      "closed": 0.0899,
+      "rad_db": 98.2,
+      "steady": true,
+      "lw": 112.85
+     }
+    ],
+    [
+     1.202,
+     {
+      "speaks": true,
+      "cents": -0.9,
+      "closed": 0.0901,
+      "rad_db": 100.7,
+      "steady": true,
+      "lw": 115.35
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -21.0,
+      "closed": 0.0908,
+      "rad_db": 104.5,
+      "steady": true,
+      "lw": 119.15
+     }
+    ],
+    [
+     1.29,
+     {
+      "speaks": true,
+      "cents": 42.7,
+      "closed": 0.0901,
+      "rad_db": 101.2,
+      "steady": true,
+      "lw": 115.85
+     }
+    ],
+    [
+     1.1962,
+     {
+      "speaks": true,
+      "cents": -2.1,
+      "closed": 0.0921,
+      "rad_db": 103.4,
+      "steady": true,
+      "lw": 118.05
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -36.6,
+      "closed": 0.0929,
+      "rad_db": 105.6,
+      "steady": true,
+      "lw": 120.25
+     }
+    ],
+    [
+     1.369,
+     {
+      "speaks": true,
+      "cents": 252.3,
+      "closed": 0.0918,
+      "rad_db": 106.2,
+      "steady": false,
+      "lw": 120.85
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "F4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.15,
+    "cents": 1.2,
+    "lw": 81.85,
+    "closed": 0.0583
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.15,
+    "cents": 0.2,
+    "lw": 89.45,
+    "closed": 0.0744
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.15,
+    "cents": -2.4,
+    "lw": 94.75,
+    "closed": 0.0793
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.2003,
+    "cents": 0.5,
+    "lw": 102.45,
+    "closed": 0.0828
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.213,
+    "cents": 1.5,
+    "lw": 105.95,
+    "closed": 0.0842
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.2094,
+    "cents": -0.0,
+    "lw": 109.65,
+    "closed": 0.0866
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.2089,
+    "cents": -0.2,
+    "lw": 112.85,
+    "closed": 0.088
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.2041,
+    "cents": -1.6,
+    "lw": 115.75,
+    "closed": 0.0903
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.1991,
+    "cents": -1.9,
+    "lw": 118.15,
+    "closed": 0.0918
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": null
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": 1.2,
+      "closed": 0.0583,
+      "rad_db": 67.2,
+      "steady": true,
+      "lw": 81.85
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": 0.2,
+      "closed": 0.0744,
+      "rad_db": 74.8,
+      "steady": true,
+      "lw": 89.45
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -2.4,
+      "closed": 0.0793,
+      "rad_db": 80.1,
+      "steady": true,
+      "lw": 94.75
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -3.8,
+      "closed": 0.083,
+      "rad_db": 88.3,
+      "steady": true,
+      "lw": 102.95
+     }
+    ],
+    [
+     1.2003,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0828,
+      "rad_db": 87.8,
+      "steady": true,
+      "lw": 102.45
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -5.7,
+      "closed": 0.084,
+      "rad_db": 92.2,
+      "steady": true,
+      "lw": 106.85
+     }
+    ],
+    [
+     1.213,
+     {
+      "speaks": true,
+      "cents": 1.5,
+      "closed": 0.0842,
+      "rad_db": 91.3,
+      "steady": true,
+      "lw": 105.95
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -7.7,
+      "closed": 0.0858,
+      "rad_db": 95.9,
+      "steady": true,
+      "lw": 110.55
+     }
+    ],
+    [
+     1.2263,
+     {
+      "speaks": true,
+      "cents": 3.8,
+      "closed": 0.087,
+      "rad_db": 94.4,
+      "steady": true,
+      "lw": 109.05
+     }
+    ],
+    [
+     1.2094,
+     {
+      "speaks": true,
+      "cents": -0.0,
+      "closed": 0.0866,
+      "rad_db": 95.0,
+      "steady": true,
+      "lw": 109.65
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -9.6,
+      "closed": 0.0873,
+      "rad_db": 99.2,
+      "steady": true,
+      "lw": 113.85
+     }
+    ],
+    [
+     1.239,
+     {
+      "speaks": true,
+      "cents": 8.5,
+      "closed": 0.0883,
+      "rad_db": 97.2,
+      "steady": true,
+      "lw": 111.85
+     }
+    ],
+    [
+     1.2089,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.088,
+      "rad_db": 98.2,
+      "steady": true,
+      "lw": 112.85
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -20.4,
+      "closed": 0.089,
+      "rad_db": 102.3,
+      "steady": true,
+      "lw": 116.95
+     }
+    ],
+    [
+     1.286,
+     {
+      "speaks": true,
+      "cents": 30.9,
+      "closed": 0.0893,
+      "rad_db": 98.8,
+      "steady": true,
+      "lw": 113.45
+     }
+    ],
+    [
+     1.2041,
+     {
+      "speaks": true,
+      "cents": -1.6,
+      "closed": 0.0903,
+      "rad_db": 101.1,
+      "steady": true,
+      "lw": 115.75
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -23.3,
+      "closed": 0.0909,
+      "rad_db": 104.2,
+      "steady": true,
+      "lw": 118.85
+     }
+    ],
+    [
+     1.3053,
+     {
+      "speaks": true,
+      "cents": 50.4,
+      "closed": 0.0899,
+      "rad_db": 101.8,
+      "steady": true,
+      "lw": 116.45
+     }
+    ],
+    [
+     1.1991,
+     {
+      "speaks": true,
+      "cents": -1.9,
+      "closed": 0.0918,
+      "rad_db": 103.5,
+      "steady": true,
+      "lw": 118.15
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.125,
+     {
+      "speaks": true,
+      "cents": -38.4,
+      "closed": 0.0933,
+      "rad_db": 105.6,
+      "steady": true,
+      "lw": 120.25
+     }
+    ],
+    [
+     1.381,
+     {
+      "speaks": true,
+      "cents": 248.2,
+      "closed": 0.0919,
+      "rad_db": 107.3,
+      "steady": false,
+      "lw": 121.95
+     }
+    ]
+   ]
+  },
+  "tu_pp": 83.1,
+  "tu_ff": 113.4
+ },
+ "F#4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.2253,
+    "cents": -0.1,
+    "lw": 81.75,
+    "closed": 0.0135
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.25,
+    "cents": 0.4,
+    "lw": 88.65,
+    "closed": 0.056
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.25,
+    "cents": -0.1,
+    "lw": 93.55,
+    "closed": 0.0703
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.25,
+    "cents": -2.2,
+    "lw": 101.55,
+    "closed": 0.0808
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.25,
+    "cents": -2.6,
+    "lw": 105.15,
+    "closed": 0.084
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.2557,
+    "cents": -0.1,
+    "lw": 108.35,
+    "closed": 0.0857
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.2487,
+    "cents": -0.0,
+    "lw": 111.75,
+    "closed": 0.088
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.2365,
+    "cents": -0.7,
+    "lw": 114.85,
+    "closed": 0.0895
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.2262,
+    "cents": -0.4,
+    "lw": 117.65,
+    "closed": 0.0912
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.175,
+    "cents": -20.3,
+    "lw": 120.15,
+    "closed": 0.0938
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -3.8,
+      "closed": 0.0249,
+      "rad_db": 67.5,
+      "steady": true,
+      "lw": 82.15
+     }
+    ],
+    [
+     1.2253,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0135,
+      "rad_db": 67.1,
+      "steady": true,
+      "lw": 81.75
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": 0.4,
+      "closed": 0.056,
+      "rad_db": 74.0,
+      "steady": true,
+      "lw": 88.65
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0703,
+      "rad_db": 78.9,
+      "steady": true,
+      "lw": 93.55
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -2.2,
+      "closed": 0.0808,
+      "rad_db": 86.9,
+      "steady": true,
+      "lw": 101.55
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -2.6,
+      "closed": 0.084,
+      "rad_db": 90.5,
+      "steady": true,
+      "lw": 105.15
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -7.5,
+      "closed": 0.0863,
+      "rad_db": 94.6,
+      "steady": true,
+      "lw": 109.25
+     }
+    ],
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": 4.7,
+      "closed": 0.085,
+      "rad_db": 93.3,
+      "steady": true,
+      "lw": 107.95
+     }
+    ],
+    [
+     1.2557,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0857,
+      "rad_db": 93.7,
+      "steady": true,
+      "lw": 108.35
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -7.2,
+      "closed": 0.0884,
+      "rad_db": 97.7,
+      "steady": true,
+      "lw": 112.35
+     }
+    ],
+    [
+     1.273,
+     {
+      "speaks": true,
+      "cents": 7.4,
+      "closed": 0.0872,
+      "rad_db": 96.5,
+      "steady": true,
+      "lw": 111.15
+     }
+    ],
+    [
+     1.2487,
+     {
+      "speaks": true,
+      "cents": -0.0,
+      "closed": 0.088,
+      "rad_db": 97.1,
+      "steady": true,
+      "lw": 111.75
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -13.7,
+      "closed": 0.0896,
+      "rad_db": 101.0,
+      "steady": true,
+      "lw": 115.65
+     }
+    ],
+    [
+     1.2913,
+     {
+      "speaks": true,
+      "cents": 20.6,
+      "closed": 0.0877,
+      "rad_db": 99.6,
+      "steady": true,
+      "lw": 114.25
+     }
+    ],
+    [
+     1.2365,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0895,
+      "rad_db": 100.2,
+      "steady": true,
+      "lw": 114.85
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -12.5,
+      "closed": 0.0918,
+      "rad_db": 103.2,
+      "steady": true,
+      "lw": 117.85
+     }
+    ],
+    [
+     1.2833,
+     {
+      "speaks": true,
+      "cents": 27.2,
+      "closed": 0.0892,
+      "rad_db": 103.4,
+      "steady": true,
+      "lw": 118.05
+     }
+    ],
+    [
+     1.2262,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0912,
+      "rad_db": 103.0,
+      "steady": true,
+      "lw": 117.65
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -20.3,
+      "closed": 0.0938,
+      "rad_db": 105.5,
+      "steady": true,
+      "lw": 120.15
+     }
+    ],
+    [
+     1.3103,
+     {
+      "speaks": true,
+      "cents": 182.3,
+      "closed": 0.0914,
+      "rad_db": 107.3,
+      "steady": false,
+      "lw": 121.95
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "G4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": null
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.225,
+    "cents": -1.9,
+    "lw": 90.95,
+    "closed": 0.0494
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.25,
+    "cents": 0.4,
+    "lw": 95.25,
+    "closed": 0.0653
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.25,
+    "cents": -1.6,
+    "lw": 103.05,
+    "closed": 0.0788
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.25,
+    "cents": -2.1,
+    "lw": 106.55,
+    "closed": 0.082
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.25,
+    "cents": -2.0,
+    "lw": 109.95,
+    "closed": 0.0851
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.2505,
+    "cents": -0.1,
+    "lw": 112.95,
+    "closed": 0.0866
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.2399,
+    "cents": -0.6,
+    "lw": 115.95,
+    "closed": 0.0887
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.2281,
+    "cents": -0.3,
+    "lw": 118.75,
+    "closed": 0.0899
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.175,
+    "cents": -18.3,
+    "lw": 122.75,
+    "closed": 0.0931
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": 0.3,
+      "closed": 0.0,
+      "rad_db": 60.8,
+      "steady": false,
+      "lw": 75.45
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -1.9,
+      "closed": 0.0494,
+      "rad_db": 76.3,
+      "steady": true,
+      "lw": 90.95
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": 0.4,
+      "closed": 0.0653,
+      "rad_db": 80.6,
+      "steady": true,
+      "lw": 95.25
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -1.6,
+      "closed": 0.0788,
+      "rad_db": 88.4,
+      "steady": true,
+      "lw": 103.05
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -2.1,
+      "closed": 0.082,
+      "rad_db": 91.9,
+      "steady": true,
+      "lw": 106.55
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -2.0,
+      "closed": 0.0851,
+      "rad_db": 95.3,
+      "steady": true,
+      "lw": 109.95
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -6.6,
+      "closed": 0.0871,
+      "rad_db": 98.8,
+      "steady": true,
+      "lw": 113.45
+     }
+    ],
+    [
+     1.269,
+     {
+      "speaks": true,
+      "cents": 4.8,
+      "closed": 0.0863,
+      "rad_db": 97.9,
+      "steady": true,
+      "lw": 112.55
+     }
+    ],
+    [
+     1.2505,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0866,
+      "rad_db": 98.3,
+      "steady": true,
+      "lw": 112.95
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -13.1,
+      "closed": 0.0891,
+      "rad_db": 102.2,
+      "steady": true,
+      "lw": 116.85
+     }
+    ],
+    [
+     1.2873,
+     {
+      "speaks": true,
+      "cents": 15.6,
+      "closed": 0.0874,
+      "rad_db": 100.6,
+      "steady": true,
+      "lw": 115.25
+     }
+    ],
+    [
+     1.2399,
+     {
+      "speaks": true,
+      "cents": -0.6,
+      "closed": 0.0887,
+      "rad_db": 101.3,
+      "steady": true,
+      "lw": 115.95
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -11.5,
+      "closed": 0.0906,
+      "rad_db": 104.6,
+      "steady": true,
+      "lw": 119.25
+     }
+    ],
+    [
+     1.2767,
+     {
+      "speaks": true,
+      "cents": 19.9,
+      "closed": 0.0888,
+      "rad_db": 103.9,
+      "steady": true,
+      "lw": 118.55
+     }
+    ],
+    [
+     1.2281,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0899,
+      "rad_db": 104.1,
+      "steady": true,
+      "lw": 118.75
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -18.3,
+      "closed": 0.0931,
+      "rad_db": 108.1,
+      "steady": true,
+      "lw": 122.75
+     }
+    ],
+    [
+     1.297,
+     {
+      "speaks": true,
+      "cents": 181.7,
+      "closed": 0.0906,
+      "rad_db": 107.8,
+      "steady": false,
+      "lw": 122.45
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "G#4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.1977,
+    "cents": -0.8,
+    "lw": 75.45,
+    "closed": 0.0
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.175,
+    "cents": -3.7,
+    "lw": 91.55,
+    "closed": 0.0535
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.2,
+    "cents": -1.4,
+    "lw": 95.85,
+    "closed": 0.0663
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.225,
+    "cents": -1.1,
+    "lw": 103.35,
+    "closed": 0.0779
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.225,
+    "cents": -2.5,
+    "lw": 106.95,
+    "closed": 0.082
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.225,
+    "cents": -3.0,
+    "lw": 110.45,
+    "closed": 0.0843
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.2371,
+    "cents": -0.2,
+    "lw": 113.45,
+    "closed": 0.0865
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.2302,
+    "cents": -0.5,
+    "lw": 116.55,
+    "closed": 0.0884
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.2188,
+    "cents": -2.1,
+    "lw": 119.15,
+    "closed": 0.0902
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.2051,
+    "cents": -2.7,
+    "lw": 121.85,
+    "closed": 0.0924
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -3.4,
+      "closed": 0.0005,
+      "rad_db": 67.6,
+      "steady": false,
+      "lw": 82.25
+     }
+    ],
+    [
+     1.1977,
+     {
+      "speaks": true,
+      "cents": -0.8,
+      "closed": 0.0,
+      "rad_db": 60.8,
+      "steady": true,
+      "lw": 75.45
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -3.7,
+      "closed": 0.0535,
+      "rad_db": 76.9,
+      "steady": true,
+      "lw": 91.55
+     }
+    ],
+    [
+     1.1997,
+     {
+      "speaks": true,
+      "cents": -1.0,
+      "closed": 0.0378,
+      "rad_db": 76.7,
+      "steady": false,
+      "lw": 91.35
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -1.4,
+      "closed": 0.0663,
+      "rad_db": 81.2,
+      "steady": true,
+      "lw": 95.85
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0779,
+      "rad_db": 88.7,
+      "steady": true,
+      "lw": 103.35
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -2.5,
+      "closed": 0.082,
+      "rad_db": 92.3,
+      "steady": true,
+      "lw": 106.95
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -3.0,
+      "closed": 0.0843,
+      "rad_db": 95.8,
+      "steady": true,
+      "lw": 110.45
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -8.7,
+      "closed": 0.0862,
+      "rad_db": 99.5,
+      "steady": true,
+      "lw": 114.15
+     }
+    ],
+    [
+     1.258,
+     {
+      "speaks": true,
+      "cents": 4.9,
+      "closed": 0.0865,
+      "rad_db": 98.4,
+      "steady": true,
+      "lw": 113.05
+     }
+    ],
+    [
+     1.2371,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0865,
+      "rad_db": 98.8,
+      "steady": true,
+      "lw": 113.45
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -9.3,
+      "closed": 0.0884,
+      "rad_db": 102.6,
+      "steady": true,
+      "lw": 117.25
+     }
+    ],
+    [
+     1.262,
+     {
+      "speaks": true,
+      "cents": 9.8,
+      "closed": 0.0879,
+      "rad_db": 101.3,
+      "steady": true,
+      "lw": 115.95
+     }
+    ],
+    [
+     1.2302,
+     {
+      "speaks": true,
+      "cents": -0.5,
+      "closed": 0.0884,
+      "rad_db": 101.9,
+      "steady": true,
+      "lw": 116.55
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -16.6,
+      "closed": 0.0899,
+      "rad_db": 105.4,
+      "steady": true,
+      "lw": 120.05
+     }
+    ],
+    [
+     1.2857,
+     {
+      "speaks": true,
+      "cents": 25.3,
+      "closed": 0.0886,
+      "rad_db": 104.0,
+      "steady": true,
+      "lw": 118.65
+     }
+    ],
+    [
+     1.2188,
+     {
+      "speaks": true,
+      "cents": -2.1,
+      "closed": 0.0902,
+      "rad_db": 104.5,
+      "steady": true,
+      "lw": 119.15
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -15.4,
+      "closed": 0.0924,
+      "rad_db": 107.8,
+      "steady": true,
+      "lw": 122.45
+     }
+    ],
+    [
+     1.2777,
+     {
+      "speaks": true,
+      "cents": 37.2,
+      "closed": 0.0901,
+      "rad_db": 107.3,
+      "steady": true,
+      "lw": 121.95
+     }
+    ],
+    [
+     1.2051,
+     {
+      "speaks": true,
+      "cents": -2.7,
+      "closed": 0.0924,
+      "rad_db": 107.2,
+      "steady": true,
+      "lw": 121.85
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "A4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.2,
+    "cents": 0.5,
+    "lw": 76.35,
+    "closed": 0.0
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.2,
+    "cents": -0.7,
+    "lw": 91.05,
+    "closed": 0.0504
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.2,
+    "cents": -1.1,
+    "lw": 95.75,
+    "closed": 0.0681
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.225,
+    "cents": -0.9,
+    "lw": 103.05,
+    "closed": 0.078
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.225,
+    "cents": -2.7,
+    "lw": 106.65,
+    "closed": 0.0821
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.2477,
+    "cents": 1.2,
+    "lw": 109.65,
+    "closed": 0.0839
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.251,
+    "cents": 2.9,
+    "lw": 112.75,
+    "closed": 0.0866
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.2312,
+    "cents": -0.4,
+    "lw": 116.15,
+    "closed": 0.0882
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.2229,
+    "cents": -0.7,
+    "lw": 118.65,
+    "closed": 0.0902
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.2056,
+    "cents": -2.7,
+    "lw": 121.75,
+    "closed": 0.0923
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0,
+      "rad_db": 61.7,
+      "steady": true,
+      "lw": 76.35
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0504,
+      "rad_db": 76.4,
+      "steady": true,
+      "lw": 91.05
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0681,
+      "rad_db": 81.1,
+      "steady": true,
+      "lw": 95.75
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -0.9,
+      "closed": 0.078,
+      "rad_db": 88.4,
+      "steady": true,
+      "lw": 103.05
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -2.7,
+      "closed": 0.0821,
+      "rad_db": 92.0,
+      "steady": true,
+      "lw": 106.65
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -3.4,
+      "closed": 0.0841,
+      "rad_db": 95.4,
+      "steady": true,
+      "lw": 110.05
+     }
+    ],
+    [
+     1.2477,
+     {
+      "speaks": true,
+      "cents": 1.2,
+      "closed": 0.0839,
+      "rad_db": 95.0,
+      "steady": true,
+      "lw": 109.65
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -3.9,
+      "closed": 0.0868,
+      "rad_db": 98.6,
+      "steady": true,
+      "lw": 113.25
+     }
+    ],
+    [
+     1.251,
+     {
+      "speaks": true,
+      "cents": 2.9,
+      "closed": 0.0866,
+      "rad_db": 98.1,
+      "steady": true,
+      "lw": 112.75
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -10.0,
+      "closed": 0.0882,
+      "rad_db": 102.3,
+      "steady": true,
+      "lw": 116.95
+     }
+    ],
+    [
+     1.2667,
+     {
+      "speaks": true,
+      "cents": 11.4,
+      "closed": 0.0877,
+      "rad_db": 100.8,
+      "steady": true,
+      "lw": 115.45
+     }
+    ],
+    [
+     1.2312,
+     {
+      "speaks": true,
+      "cents": -0.4,
+      "closed": 0.0882,
+      "rad_db": 101.5,
+      "steady": true,
+      "lw": 116.15
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -9.1,
+      "closed": 0.0904,
+      "rad_db": 104.6,
+      "steady": true,
+      "lw": 119.25
+     }
+    ],
+    [
+     1.2607,
+     {
+      "speaks": true,
+      "cents": 15.0,
+      "closed": 0.0893,
+      "rad_db": 103.5,
+      "steady": true,
+      "lw": 118.15
+     }
+    ],
+    [
+     1.2229,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0902,
+      "rad_db": 104.0,
+      "steady": true,
+      "lw": 118.65
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -15.8,
+      "closed": 0.0921,
+      "rad_db": 107.9,
+      "steady": true,
+      "lw": 122.55
+     }
+    ],
+    [
+     1.2803,
+     {
+      "speaks": true,
+      "cents": 38.6,
+      "closed": 0.0902,
+      "rad_db": 107.0,
+      "steady": true,
+      "lw": 121.65
+     }
+    ],
+    [
+     1.2056,
+     {
+      "speaks": true,
+      "cents": -2.7,
+      "closed": 0.0923,
+      "rad_db": 107.1,
+      "steady": true,
+      "lw": 121.75
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "A#4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": 1.175,
+    "cents": -2.5,
+    "lw": 80.55,
+    "closed": 0.0
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.15,
+    "cents": -5.7,
+    "lw": 91.75,
+    "closed": 0.0556
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.2,
+    "cents": -0.7,
+    "lw": 95.75,
+    "closed": 0.0656
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.225,
+    "cents": -0.7,
+    "lw": 103.05,
+    "closed": 0.0775
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.225,
+    "cents": -2.7,
+    "lw": 106.75,
+    "closed": 0.0815
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.2503,
+    "cents": 1.4,
+    "lw": 109.75,
+    "closed": 0.0835
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.2421,
+    "cents": -0.2,
+    "lw": 113.15,
+    "closed": 0.0863
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.2349,
+    "cents": -0.1,
+    "lw": 116.35,
+    "closed": 0.0875
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.2247,
+    "cents": -0.5,
+    "lw": 119.15,
+    "closed": 0.0895
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.2117,
+    "cents": -0.7,
+    "lw": 122.35,
+    "closed": 0.0921
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.175,
+     {
+      "speaks": true,
+      "cents": -2.5,
+      "closed": 0.0,
+      "rad_db": 65.9,
+      "steady": true,
+      "lw": 80.55
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.15,
+     {
+      "speaks": true,
+      "cents": -5.7,
+      "closed": 0.0556,
+      "rad_db": 77.1,
+      "steady": true,
+      "lw": 91.75
+     }
+    ],
+    [
+     1.188,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0375,
+      "rad_db": 76.9,
+      "steady": false,
+      "lw": 91.55
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0656,
+      "rad_db": 81.1,
+      "steady": true,
+      "lw": 95.75
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0775,
+      "rad_db": 88.4,
+      "steady": true,
+      "lw": 103.05
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -2.7,
+      "closed": 0.0815,
+      "rad_db": 92.1,
+      "steady": true,
+      "lw": 106.75
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -3.8,
+      "closed": 0.0834,
+      "rad_db": 95.5,
+      "steady": true,
+      "lw": 110.15
+     }
+    ],
+    [
+     1.2503,
+     {
+      "speaks": true,
+      "cents": 1.4,
+      "closed": 0.0835,
+      "rad_db": 95.1,
+      "steady": true,
+      "lw": 109.75
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -4.5,
+      "closed": 0.0865,
+      "rad_db": 98.8,
+      "steady": true,
+      "lw": 113.45
+     }
+    ],
+    [
+     1.255,
+     {
+      "speaks": true,
+      "cents": 3.4,
+      "closed": 0.086,
+      "rad_db": 98.2,
+      "steady": true,
+      "lw": 112.85
+     }
+    ],
+    [
+     1.2421,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0863,
+      "rad_db": 98.5,
+      "steady": true,
+      "lw": 113.15
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -3.2,
+      "closed": 0.0878,
+      "rad_db": 101.9,
+      "steady": true,
+      "lw": 116.55
+     }
+    ],
+    [
+     1.2463,
+     {
+      "speaks": true,
+      "cents": 3.7,
+      "closed": 0.0878,
+      "rad_db": 101.4,
+      "steady": true,
+      "lw": 116.05
+     }
+    ],
+    [
+     1.2349,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0875,
+      "rad_db": 101.7,
+      "steady": true,
+      "lw": 116.35
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -9.8,
+      "closed": 0.0897,
+      "rad_db": 105.3,
+      "steady": true,
+      "lw": 119.95
+     }
+    ],
+    [
+     1.2653,
+     {
+      "speaks": true,
+      "cents": 16.1,
+      "closed": 0.0886,
+      "rad_db": 103.6,
+      "steady": true,
+      "lw": 118.25
+     }
+    ],
+    [
+     1.2247,
+     {
+      "speaks": true,
+      "cents": -0.5,
+      "closed": 0.0895,
+      "rad_db": 104.5,
+      "steady": true,
+      "lw": 119.15
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -5.7,
+      "closed": 0.0921,
+      "rad_db": 108.0,
+      "steady": true,
+      "lw": 122.65
+     }
+    ],
+    [
+     1.238,
+     {
+      "speaks": true,
+      "cents": 12.8,
+      "closed": 0.0914,
+      "rad_db": 107.3,
+      "steady": true,
+      "lw": 121.95
+     }
+    ],
+    [
+     1.2117,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0921,
+      "rad_db": 107.7,
+      "steady": true,
+      "lw": 122.35
+     }
+    ]
+   ]
+  },
+  "tu_pp": 85.0,
+  "tu_ff": 110.1
+ },
+ "B4": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": null
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.2,
+    "cents": -10.0,
+    "lw": 90.95,
+    "closed": 0.0247
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.25,
+    "cents": -5.8,
+    "lw": 95.15,
+    "closed": 0.0446
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.3,
+    "cents": -0.7,
+    "lw": 102.15,
+    "closed": 0.0719
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.3,
+    "cents": 0.1,
+    "lw": 105.85,
+    "closed": 0.0771
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.2963,
+    "cents": 0.8,
+    "lw": 109.55,
+    "closed": 0.0818
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": null
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.266,
+    "cents": 0.1,
+    "lw": 116.95,
+    "closed": 0.0868
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.2498,
+    "cents": -0.2,
+    "lw": 119.75,
+    "closed": 0.0884
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.2291,
+    "cents": -1.1,
+    "lw": 123.15,
+    "closed": 0.091
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.2,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -10.0,
+      "closed": 0.0247,
+      "rad_db": 76.3,
+      "steady": true,
+      "lw": 90.95
+     }
+    ],
+    [
+     1.2667,
+     {
+      "speaks": true,
+      "cents": -0.8,
+      "closed": 0.0003,
+      "rad_db": 74.9,
+      "steady": false,
+      "lw": 89.55
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -5.8,
+      "closed": 0.0446,
+      "rad_db": 80.5,
+      "steady": true,
+      "lw": 95.15
+     }
+    ],
+    [
+     1.2887,
+     {
+      "speaks": true,
+      "cents": -1.0,
+      "closed": 0.0336,
+      "rad_db": 79.9,
+      "steady": false,
+      "lw": 94.55
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.0719,
+      "rad_db": 87.5,
+      "steady": true,
+      "lw": 102.15
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.0771,
+      "rad_db": 91.2,
+      "steady": true,
+      "lw": 105.85
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -3.2,
+      "closed": 0.0822,
+      "rad_db": 95.4,
+      "steady": true,
+      "lw": 110.05
+     }
+    ],
+    [
+     1.2963,
+     {
+      "speaks": true,
+      "cents": 0.8,
+      "closed": 0.0818,
+      "rad_db": 94.9,
+      "steady": true,
+      "lw": 109.55
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -1.0,
+      "closed": 0.0849,
+      "rad_db": 98.9,
+      "steady": false,
+      "lw": 113.55
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -4.8,
+      "closed": 0.0869,
+      "rad_db": 102.7,
+      "steady": true,
+      "lw": 117.35
+     }
+    ],
+    [
+     1.282,
+     {
+      "speaks": true,
+      "cents": 4.8,
+      "closed": 0.0865,
+      "rad_db": 101.8,
+      "steady": false,
+      "lw": 116.45
+     }
+    ],
+    [
+     1.266,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.0868,
+      "rad_db": 102.3,
+      "steady": true,
+      "lw": 116.95
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -8.9,
+      "closed": 0.0886,
+      "rad_db": 105.9,
+      "steady": true,
+      "lw": 120.55
+     }
+    ],
+    [
+     1.2843,
+     {
+      "speaks": true,
+      "cents": 12.4,
+      "closed": 0.088,
+      "rad_db": 104.1,
+      "steady": true,
+      "lw": 118.75
+     }
+    ],
+    [
+     1.2498,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0884,
+      "rad_db": 105.1,
+      "steady": true,
+      "lw": 119.75
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.2,
+     {
+      "speaks": true,
+      "cents": -13.9,
+      "closed": 0.0909,
+      "rad_db": 109.3,
+      "steady": true,
+      "lw": 123.95
+     }
+    ],
+    [
+     1.2927,
+     {
+      "speaks": true,
+      "cents": 30.3,
+      "closed": 0.089,
+      "rad_db": 107.2,
+      "steady": true,
+      "lw": 121.85
+     }
+    ],
+    [
+     1.2291,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.091,
+      "rad_db": 108.5,
+      "steady": true,
+      "lw": 123.15
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "C5": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": null
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": 1.2697,
+    "cents": -1.4,
+    "lw": 84.85,
+    "closed": 0.0
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": 1.225,
+    "cents": -8.3,
+    "lw": 96.45,
+    "closed": 0.0411
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.3,
+    "cents": -1.0,
+    "lw": 103.05,
+    "closed": 0.07
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.3,
+    "cents": -0.2,
+    "lw": 106.85,
+    "closed": 0.0762
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.297,
+    "cents": 0.6,
+    "lw": 110.65,
+    "closed": 0.081
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.275,
+    "cents": -1.1,
+    "lw": 114.55,
+    "closed": 0.0835
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.268,
+    "cents": -0.0,
+    "lw": 117.85,
+    "closed": 0.0861
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.2516,
+    "cents": -0.3,
+    "lw": 120.65,
+    "closed": 0.0878
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.2323,
+    "cents": -0.5,
+    "lw": 123.45,
+    "closed": 0.0901
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.225,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -6.7,
+      "closed": 0.0073,
+      "rad_db": 76.5,
+      "steady": false,
+      "lw": 91.15
+     }
+    ],
+    [
+     1.2697,
+     {
+      "speaks": true,
+      "cents": -1.4,
+      "closed": 0.0,
+      "rad_db": 70.2,
+      "steady": true,
+      "lw": 84.85
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -8.3,
+      "closed": 0.0411,
+      "rad_db": 81.8,
+      "steady": true,
+      "lw": 96.45
+     }
+    ],
+    [
+     1.2803,
+     {
+      "speaks": true,
+      "cents": -1.4,
+      "closed": 0.0299,
+      "rad_db": 80.8,
+      "steady": false,
+      "lw": 95.45
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": -1.0,
+      "closed": 0.07,
+      "rad_db": 88.4,
+      "steady": true,
+      "lw": 103.05
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": -0.2,
+      "closed": 0.0762,
+      "rad_db": 92.2,
+      "steady": true,
+      "lw": 106.85
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -3.3,
+      "closed": 0.0815,
+      "rad_db": 96.4,
+      "steady": true,
+      "lw": 111.05
+     }
+    ],
+    [
+     1.297,
+     {
+      "speaks": true,
+      "cents": 0.6,
+      "closed": 0.081,
+      "rad_db": 96.0,
+      "steady": true,
+      "lw": 110.65
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -1.1,
+      "closed": 0.0835,
+      "rad_db": 99.9,
+      "steady": true,
+      "lw": 114.55
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -5.5,
+      "closed": 0.0868,
+      "rad_db": 103.8,
+      "steady": true,
+      "lw": 118.45
+     }
+    ],
+    [
+     1.2867,
+     {
+      "speaks": true,
+      "cents": 5.7,
+      "closed": 0.0857,
+      "rad_db": 102.7,
+      "steady": false,
+      "lw": 117.35
+     }
+    ],
+    [
+     1.268,
+     {
+      "speaks": true,
+      "cents": -0.0,
+      "closed": 0.0861,
+      "rad_db": 103.2,
+      "steady": true,
+      "lw": 117.85
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -9.2,
+      "closed": 0.0879,
+      "rad_db": 106.8,
+      "steady": true,
+      "lw": 121.45
+     }
+    ],
+    [
+     1.2863,
+     {
+      "speaks": true,
+      "cents": 12.0,
+      "closed": 0.0877,
+      "rad_db": 104.9,
+      "steady": true,
+      "lw": 119.55
+     }
+    ],
+    [
+     1.2516,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0878,
+      "rad_db": 106.0,
+      "steady": true,
+      "lw": 120.65
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.225,
+     {
+      "speaks": true,
+      "cents": -3.2,
+      "closed": 0.0901,
+      "rad_db": 109.0,
+      "steady": true,
+      "lw": 123.65
+     }
+    ],
+    [
+     1.2463,
+     {
+      "speaks": true,
+      "cents": 6.2,
+      "closed": 0.0899,
+      "rad_db": 108.5,
+      "steady": true,
+      "lw": 123.15
+     }
+    ],
+    [
+     1.2323,
+     {
+      "speaks": true,
+      "cents": -0.5,
+      "closed": 0.0901,
+      "rad_db": 108.8,
+      "steady": true,
+      "lw": 123.45
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "D#5": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": null
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": null
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": null
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": null
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": null
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.35,
+    "cents": 0.5,
+    "lw": 112.45,
+    "closed": 0.053
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.325,
+    "cents": -0.1,
+    "lw": 116.65,
+    "closed": 0.0701
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.3,
+    "cents": -0.7,
+    "lw": 119.95,
+    "closed": 0.076
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.275,
+    "cents": -1.4,
+    "lw": 121.85,
+    "closed": 0.0789
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.25,
+    "cents": -2.1,
+    "lw": 123.05,
+    "closed": 0.0829
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.35,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.35,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.35,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.35,
+     {
+      "speaks": true,
+      "cents": 104.5,
+      "closed": 0.0,
+      "rad_db": 87.8,
+      "steady": false,
+      "lw": 102.45
+     }
+    ],
+    [
+     0.9,
+     {
+      "speaks": true,
+      "cents": -565.9,
+      "closed": 0.0775,
+      "rad_db": 90.2,
+      "steady": false,
+      "lw": 104.85
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.35,
+     {
+      "speaks": true,
+      "cents": 1.8,
+      "closed": 0.0267,
+      "rad_db": 93.7,
+      "steady": false,
+      "lw": 108.35
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.35,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.053,
+      "rad_db": 97.8,
+      "steady": true,
+      "lw": 112.45
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.325,
+     {
+      "speaks": true,
+      "cents": -0.1,
+      "closed": 0.0701,
+      "rad_db": 102.0,
+      "steady": true,
+      "lw": 116.65
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": -0.7,
+      "closed": 0.076,
+      "rad_db": 105.3,
+      "steady": true,
+      "lw": 119.95
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -1.4,
+      "closed": 0.0789,
+      "rad_db": 107.2,
+      "steady": true,
+      "lw": 121.85
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -2.1,
+      "closed": 0.0829,
+      "rad_db": 108.4,
+      "steady": true,
+      "lw": 123.05
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "E5": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": null
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": null
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": null
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": 1.325,
+    "cents": -0.3,
+    "lw": 106.45,
+    "closed": 0.0042
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.35,
+    "cents": 1.1,
+    "lw": 110.25,
+    "closed": 0.0308
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.35,
+    "cents": 0.2,
+    "lw": 114.15,
+    "closed": 0.0602
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.325,
+    "cents": 0.5,
+    "lw": 118.15,
+    "closed": 0.0722
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.3,
+    "cents": 0.1,
+    "lw": 121.55,
+    "closed": 0.0773
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.275,
+    "cents": -1.9,
+    "lw": 123.75,
+    "closed": 0.0816
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.25,
+    "cents": -1.5,
+    "lw": 125.65,
+    "closed": 0.0838
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.275,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.275,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.275,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.325,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0042,
+      "rad_db": 91.8,
+      "steady": true,
+      "lw": 106.45
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.35,
+     {
+      "speaks": true,
+      "cents": 1.1,
+      "closed": 0.0308,
+      "rad_db": 95.6,
+      "steady": true,
+      "lw": 110.25
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.35,
+     {
+      "speaks": true,
+      "cents": 0.2,
+      "closed": 0.0602,
+      "rad_db": 99.5,
+      "steady": true,
+      "lw": 114.15
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.325,
+     {
+      "speaks": true,
+      "cents": 0.5,
+      "closed": 0.0722,
+      "rad_db": 103.5,
+      "steady": true,
+      "lw": 118.15
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.0773,
+      "rad_db": 106.9,
+      "steady": true,
+      "lw": 121.55
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -1.9,
+      "closed": 0.0816,
+      "rad_db": 109.1,
+      "steady": true,
+      "lw": 123.75
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -1.5,
+      "closed": 0.0838,
+      "rad_db": 111.0,
+      "steady": true,
+      "lw": 125.65
+     }
+    ]
+   ]
+  },
+  "tu_pp": null,
+  "tu_ff": null
+ },
+ "F5": {
+  "rows": [
+   {
+    "breath_x": 0.3,
+    "ratio": null
+   },
+   {
+    "breath_x": 0.45,
+    "ratio": null
+   },
+   {
+    "breath_x": 0.6,
+    "ratio": null
+   },
+   {
+    "breath_x": 1.0,
+    "ratio": null
+   },
+   {
+    "breath_x": 1.3,
+    "ratio": 1.3297,
+    "cents": -1.3,
+    "lw": 111.25,
+    "closed": 0.0255
+   },
+   {
+    "breath_x": 1.7,
+    "ratio": 1.35,
+    "cents": -0.3,
+    "lw": 115.05,
+    "closed": 0.0478
+   },
+   {
+    "breath_x": 2.2,
+    "ratio": 1.325,
+    "cents": 0.1,
+    "lw": 118.95,
+    "closed": 0.0668
+   },
+   {
+    "breath_x": 2.8,
+    "ratio": 1.3,
+    "cents": -0.8,
+    "lw": 122.35,
+    "closed": 0.0743
+   },
+   {
+    "breath_x": 3.5,
+    "ratio": 1.2869,
+    "cents": -0.0,
+    "lw": 124.55,
+    "closed": 0.08
+   },
+   {
+    "breath_x": 4.5,
+    "ratio": 1.2594,
+    "cents": 0.8,
+    "lw": 126.35,
+    "closed": 0.0818
+   }
+  ],
+  "tries": {
+   "0.3": [
+    [
+     1.4,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "0.45": [
+    [
+     1.4,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "0.6": [
+    [
+     1.4,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "1.0": [
+    [
+     1.4,
+     {
+      "speaks": false,
+      "cents": null,
+      "closed": null,
+      "rad_db": null,
+      "steady": false,
+      "lw": null
+     }
+    ]
+   ],
+   "1.3": [
+    [
+     1.4,
+     {
+      "speaks": true,
+      "cents": 14.0,
+      "closed": 0.0,
+      "rad_db": 94.4,
+      "steady": true,
+      "lw": 109.05
+     }
+    ],
+    [
+     1.3067,
+     {
+      "speaks": true,
+      "cents": -4.6,
+      "closed": 0.0287,
+      "rad_db": 97.0,
+      "steady": true,
+      "lw": 111.65
+     }
+    ],
+    [
+     1.3297,
+     {
+      "speaks": true,
+      "cents": -1.3,
+      "closed": 0.0255,
+      "rad_db": 96.6,
+      "steady": true,
+      "lw": 111.25
+     }
+    ]
+   ],
+   "1.7": [
+    [
+     1.35,
+     {
+      "speaks": true,
+      "cents": -0.3,
+      "closed": 0.0478,
+      "rad_db": 100.4,
+      "steady": true,
+      "lw": 115.05
+     }
+    ]
+   ],
+   "2.2": [
+    [
+     1.325,
+     {
+      "speaks": true,
+      "cents": 0.1,
+      "closed": 0.0668,
+      "rad_db": 104.3,
+      "steady": true,
+      "lw": 118.95
+     }
+    ]
+   ],
+   "2.8": [
+    [
+     1.3,
+     {
+      "speaks": true,
+      "cents": -0.8,
+      "closed": 0.0743,
+      "rad_db": 107.7,
+      "steady": true,
+      "lw": 122.35
+     }
+    ]
+   ],
+   "3.5": [
+    [
+     1.275,
+     {
+      "speaks": true,
+      "cents": -3.4,
+      "closed": 0.0794,
+      "rad_db": 110.0,
+      "steady": true,
+      "lw": 124.65
+     }
+    ],
+    [
+     1.2977,
+     {
+      "speaks": true,
+      "cents": 3.1,
+      "closed": 0.08,
+      "rad_db": 109.8,
+      "steady": true,
+      "lw": 124.45
+     }
+    ],
+    [
+     1.2869,
+     {
+      "speaks": true,
+      "cents": -0.0,
+      "closed": 0.08,
+      "rad_db": 109.9,
+      "steady": true,
+      "lw": 124.55
+     }
+    ]
+   ],
+   "4.5": [
+    [
+     1.25,
+     {
+      "speaks": true,
+      "cents": -3.6,
+      "closed": 0.0825,
+      "rad_db": 111.8,
+      "steady": true,
+      "lw": 126.45
+     }
+    ],
+    [
+     1.274,
+     {
+      "speaks": true,
+      "cents": 5.6,
+      "closed": 0.0831,
+      "rad_db": 111.7,
+      "steady": true,
+      "lw": 126.35
+     }
+    ],
+    [
+     1.2594,
+     {
+      "speaks": true,
+      "cents": 0.8,
+      "closed": 0.0818,
+      "rad_db": 111.7,
+      "steady": true,
+      "lw": 126.35
+     }
+    ]
+   ]
+  },
+  "tu_pp": 93.6,
+  "tu_ff": 105.5
+ }
+}

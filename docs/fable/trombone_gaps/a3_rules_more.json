@@ -1,0 +1,214 @@
+{
+ "R1": {
+  "_what": "every joined note between partials as one gesture: the lips 150 c past (up) or under (down) the note with no dwell, the air eased 0.8, not bounded by the softest breath (design: a1_gesture.py's grids)",
+  "up": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "down": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "leg_up": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "leg_down": [
+   150.0,
+   0.0,
+   0.8
+  ]
+ },
+ "R1b": {
+  "_what": "R1 with nothing taking the lips nearer than 30 c to a slot's edge (the random part, the scoop): Habits.lip_draw_room_cents 10 -> 30 (design: a2_draws.py's room30)",
+  "up": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "down": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "leg_up": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "leg_down": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "habits": {
+   "lip_draw_room_cents": 30.0
+  }
+ },
+ "room30": {
+  "_what": "the player as it is with Habits.lip_draw_room_cents 10 -> 30",
+  "habits": {
+   "lip_draw_room_cents": 30.0
+  }
+ },
+ "R2": {
+  "_what": "every joined note between partials as one gesture: the lips 300 c past (up) or 150 c under (down) the note with no dwell, the air eased 0.8, not bounded by the softest breath (design: a1_gesture.py's grids)",
+  "up": [
+   300.0,
+   0.0,
+   0.8
+  ],
+  "down": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "leg_up": [
+   300.0,
+   0.0,
+   0.8
+  ],
+  "leg_down": [
+   150.0,
+   0.0,
+   0.8
+  ]
+ },
+ "R3": {
+  "_what": "every joined note between partials as one gesture: the lips 300 c past (up) or 150 c under (down) the note with no dwell, the air eased 0.7, not bounded by the softest breath (design: a1_gesture.py's grids)",
+  "up": [
+   300.0,
+   0.0,
+   0.7
+  ],
+  "down": [
+   150.0,
+   0.0,
+   0.7
+  ],
+  "leg_up": [
+   300.0,
+   0.0,
+   0.7
+  ],
+  "leg_down": [
+   150.0,
+   0.0,
+   0.7
+  ]
+ },
+ "R4": {
+  "_what": "every joined note between partials as one gesture: the lips 300 c past (up) or 150 c under (down) the note with no dwell, the air eased 0.6, not bounded by the softest breath (design: a1_gesture.py's grids)",
+  "up": [
+   300.0,
+   0.0,
+   0.6
+  ],
+  "down": [
+   150.0,
+   0.0,
+   0.6
+  ],
+  "leg_up": [
+   300.0,
+   0.0,
+   0.6
+  ],
+  "leg_down": [
+   150.0,
+   0.0,
+   0.6
+  ]
+ },
+ "R2b": {
+  "_what": "every joined note between partials as one gesture: the lips 300 c past (up) or 150 c under (down) the note with no dwell, the air eased 0.8, not bounded by the softest breath (design: a1_gesture.py's grids); Habits.lip_draw_room_cents 10 -> 30",
+  "up": [
+   300.0,
+   0.0,
+   0.8
+  ],
+  "down": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "leg_up": [
+   300.0,
+   0.0,
+   0.8
+  ],
+  "leg_down": [
+   150.0,
+   0.0,
+   0.8
+  ],
+  "habits": {
+   "lip_draw_room_cents": 30.0
+  }
+ },
+ "R3b": {
+  "_what": "every joined note between partials as one gesture: the lips 300 c past (up) or 150 c under (down) the note with no dwell, the air eased 0.7, not bounded by the softest breath (design: a1_gesture.py's grids); Habits.lip_draw_room_cents 10 -> 30",
+  "up": [
+   300.0,
+   0.0,
+   0.7
+  ],
+  "down": [
+   150.0,
+   0.0,
+   0.7
+  ],
+  "leg_up": [
+   300.0,
+   0.0,
+   0.7
+  ],
+  "leg_down": [
+   150.0,
+   0.0,
+   0.7
+  ],
+  "habits": {
+   "lip_draw_room_cents": 30.0
+  }
+ },
+ "R5": {
+  "_what": "R2b with the reaches centred on a4_left.py's and a1_gesture.py's runs: 250 c up; 175 c down at pp and p, 150 c at mp and mf; no dwell, the air eased 0.8; Habits.lip_draw_room_cents 30 (design: found by playing)",
+  "up": [
+   250.0,
+   0.0,
+   0.8
+  ],
+  "down": [
+   {
+    "pp": 175.0,
+    "p": 175.0,
+    "mp": 150.0,
+    "mf": 150.0
+   },
+   0.0,
+   0.8
+  ],
+  "leg_up": [
+   250.0,
+   0.0,
+   0.8
+  ],
+  "leg_down": [
+   {
+    "pp": 175.0,
+    "p": 175.0,
+    "mp": 150.0,
+    "mf": 150.0
+   },
+   0.0,
+   0.8
+  ],
+  "habits": {
+   "lip_draw_room_cents": 30.0
+  }
+ }
+}

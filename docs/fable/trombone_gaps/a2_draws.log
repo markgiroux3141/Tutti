@@ -1,0 +1,85 @@
+7 joins x 11 variants = 77 takes
+F4 -> G4 t p seed 1
+   plain          +11.6 c  breath  1456.9 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -10.4  stop 30.0 ms
+   full          -221.5 c  breath  1308.3 Pa  lips +349.2 c  slide  70.45 mm  onset 0.7591  scoop -10.4  stop 28.2 ms
+   base           +11.6 c  breath  1456.9 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -10.4  stop 30.0 ms
+   level           +9.5 c  breath  1344.8 Pa  lips +360.8 c  slide  70.40 mm  onset 0.7500  scoop -10.4  stop 30.0 ms
+   attack         +10.0 c  breath  1456.9 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -10.4  stop 30.0 ms
+   onset          +11.6 c  breath  1452.6 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7591  scoop -10.4  stop 30.0 ms
+   gestures       +10.6 c  breath  1456.9 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -10.4  stop 28.2 ms
+   lips           +14.3 c  breath  1456.9 Pa  lips +360.2 c  slide  70.40 mm  onset 0.7500  scoop -10.4  stop 30.0 ms
+   breath         +14.4 c  breath  1429.0 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -10.4  stop 30.0 ms
+   slide          +10.2 c  breath  1456.9 Pa  lips +370.4 c  slide  70.45 mm  onset 0.7500  scoop -10.4  stop 30.0 ms
+   swell          +10.0 c  breath  1532.7 Pa  lips +376.4 c  slide  70.40 mm  onset 0.7500  scoop -10.4  stop 30.0 ms
+G4 -> A4 t p seed 1
+   plain           +6.2 c  breath  1492.9 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   full          -188.7 c  breath  1337.1 Pa  lips +291.5 c  slide  79.85 mm  onset 0.7591  scoop -22.5  stop 28.2 ms
+   base            +6.2 c  breath  1492.9 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   level           +5.5 c  breath  1374.5 Pa  lips +307.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   attack          +6.1 c  breath  1492.9 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   onset           +6.7 c  breath  1488.6 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7591  scoop -22.5  stop 30.0 ms
+   gestures        +6.1 c  breath  1492.9 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 28.2 ms
+   lips            +4.1 c  breath  1492.9 Pa  lips +300.3 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   breath          +6.5 c  breath  1464.4 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   slide           +6.0 c  breath  1492.9 Pa  lips +322.5 c  slide  79.85 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   swell           +6.9 c  breath  1573.3 Pa  lips +331.9 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+G4 -> A4 t p seed 2
+   plain           +6.2 c  breath  1488.1 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   full          -186.3 c  breath  1580.1 Pa  lips +320.4 c  slide  78.76 mm  onset 0.7551  scoop -22.5  stop 27.7 ms
+   base            +6.2 c  breath  1488.1 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   level           +7.6 c  breath  1594.3 Pa  lips +334.9 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   attack          +6.3 c  breath  1488.1 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   onset           +6.5 c  breath  1489.1 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7551  scoop -22.5  stop 30.0 ms
+   gestures        +6.5 c  breath  1488.1 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 27.7 ms
+   lips            +4.7 c  breath  1488.1 Pa  lips +307.0 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   breath          +6.5 c  breath  1476.4 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   slide           +7.6 c  breath  1488.1 Pa  lips +322.5 c  slide  78.76 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+   swell           +6.9 c  breath  1568.3 Pa  lips +331.9 c  slide  79.80 mm  onset 0.7500  scoop -22.5  stop 30.0 ms
+D4 -> F4 s p seed 3
+   plain           +2.4 c  breath  1469.2 Pa  lips +284.5 c  slide  13.00 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   full          -262.7 c  breath  1569.5 Pa  lips +265.1 c  slide  14.14 mm  onset 0.7478  scoop -33.9  stop 34.0 ms
+   base            +2.4 c  breath  1469.2 Pa  lips +284.5 c  slide  13.00 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   level           +2.1 c  breath  1510.0 Pa  lips +284.9 c  slide  13.00 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   attack          +2.1 c  breath  1469.2 Pa  lips +284.5 c  slide  13.00 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   onset           +3.5 c  breath  1467.0 Pa  lips +284.5 c  slide  13.00 mm  onset 0.7478  scoop -30.0  stop 30.0 ms
+   gestures        +3.1 c  breath  1469.2 Pa  lips +284.5 c  slide  13.00 mm  onset 0.7500  scoop -33.9  stop 34.0 ms
+   lips          -260.2 c  breath  1469.2 Pa  lips +265.0 c  slide  13.00 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   breath          +2.3 c  breath  1494.1 Pa  lips +284.5 c  slide  13.00 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   slide           -1.2 c  breath  1469.2 Pa  lips +284.5 c  slide  14.14 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   swell           +1.7 c  breath  1533.3 Pa  lips +285.1 c  slide  13.00 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+F4 -> G4 s p seed 1
+   plain           +7.6 c  breath  1456.9 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   full          -217.5 c  breath  1308.3 Pa  lips +349.2 c  slide  70.46 mm  onset 0.7591  scoop -31.2  stop 28.2 ms
+   base            +7.6 c  breath  1456.9 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   level           +4.2 c  breath  1344.8 Pa  lips +360.8 c  slide  70.40 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   attack          +8.1 c  breath  1456.9 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   onset           +9.5 c  breath  1452.6 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7591  scoop -30.0  stop 30.0 ms
+   gestures        +8.7 c  breath  1456.9 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -31.2  stop 28.2 ms
+   lips            +7.8 c  breath  1456.9 Pa  lips +360.2 c  slide  70.40 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   breath         +11.7 c  breath  1429.0 Pa  lips +370.4 c  slide  70.40 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   slide           +8.9 c  breath  1456.9 Pa  lips +370.4 c  slide  70.46 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   swell           +8.4 c  breath  1532.7 Pa  lips +376.4 c  slide  70.40 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+G4 -> A4 leg pp seed 2
+   plain          -30.1 c  breath  1063.8 Pa  lips +260.8 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   full          -186.2 c  breath  1064.5 Pa  lips +258.3 c  slide  78.71 mm  onset 0.7551  scoop -29.1  stop 27.7 ms
+   base           -30.1 c  breath  1063.8 Pa  lips +260.8 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   level          -30.1 c  breath  1063.8 Pa  lips +260.8 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   attack         -30.1 c  breath  1063.8 Pa  lips +260.8 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   onset           -7.3 c  breath  1064.5 Pa  lips +260.8 c  slide  79.80 mm  onset 0.7551  scoop -30.0  stop 30.0 ms
+   gestures       -11.0 c  breath  1063.8 Pa  lips +260.8 c  slide  79.80 mm  onset 0.7500  scoop -29.1  stop 27.7 ms
+   lips           -43.1 c  breath  1063.8 Pa  lips +258.3 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   breath         -17.7 c  breath  1063.8 Pa  lips +260.8 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   slide          -41.2 c  breath  1063.8 Pa  lips +260.8 c  slide  78.71 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   swell          -30.1 c  breath  1063.8 Pa  lips +260.8 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+G4 -> A4 leg p seed 1
+   plain           +6.6 c  breath  1492.9 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   full          -189.3 c  breath  1337.1 Pa  lips +291.5 c  slide  79.86 mm  onset 0.7591  scoop -31.2  stop 28.2 ms
+   base            +6.6 c  breath  1492.9 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   level           +5.6 c  breath  1374.5 Pa  lips +307.5 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   attack          +6.6 c  breath  1492.9 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   onset           +5.9 c  breath  1488.6 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7591  scoop -30.0  stop 30.0 ms
+   gestures        +6.5 c  breath  1492.9 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -31.2  stop 28.2 ms
+   lips            +4.6 c  breath  1492.9 Pa  lips +300.3 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   breath          +6.8 c  breath  1464.4 Pa  lips +322.5 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   slide           +6.4 c  breath  1492.9 Pa  lips +322.5 c  slide  79.86 mm  onset 0.7500  scoop -30.0  stop 30.0 ms
+   swell           +6.9 c  breath  1573.3 Pa  lips +331.9 c  slide  79.80 mm  onset 0.7500  scoop -30.0  stop 30.0 ms

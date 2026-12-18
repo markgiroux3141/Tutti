@@ -1214,7 +1214,73 @@ imported; the instruments are maintained only here. The room engine came over on
   - **Solve a lossy-leak bell on 3 workers at most** (8 took 32 GB and stalled the machine).
   - **Never edit `horn_bell.py` while a bell is being solved or a pool is playing** (its syntax
     tree keys every bell solution).
-- **Planned, nothing built:** the trombone (docs/brass/TROMBONE_HORN_PLAN.md),
+- **Trombone** (`tutti/brass/trombone*.py`; built 2026-12-17 on the branch `trombone`, merged to
+  main the same night; docs/brass/TROMBONE_PLAN.md, read its "Status"): a tenor in B flat from measured
+  pieces (Smyth & Scott's slide and tubes via Willemsen 2021, Hélie 2013's bell; the mouthpiece
+  provisional). **The slide is stretched cells** (`trombone_slide.py`: a fixed number of cells
+  over the slide's air, their masses and volumes tabulated by extension on a 1 cm grid and
+  interpolated per sample; an option of the Rust loop, `brass_run(slide=)`, without it the loop
+  is what it was): Python and Rust to 1e-9, resonances within 0.22 c of an exact transfer
+  matrix at every extension. **The engine's wall loss has no dispersion** (the boundary layer's:
+  a bore plays 15-45 c sharp of its drawing; every brass instrument). The bell by the horn's BEM
+  (no hand), the lip the horn's at trombonists' measured 13 mm width (Boutin 2015: the cup's
+  h2 and the lips' closed share match), every note E2-C5 in tune at mf at the position found by
+  playing. The first set was heard (the user, 2026-12-17: **"45 degrees sounds better, and the
+  sound is pretty close to a trombone"**: `trombone_lab.POINT` "off_45"). The dynamics' set
+  (`.../first/listen_dynamics_steep/`: every note from TU Berlin's trombonist's pp to his ff in
+  tune on the steepened bore, `nl` 1; his ff spectra 16 -> 6.7 dB rms) unheard. **2026-12-17,
+  the gaps** (TROMBONE_PLAN.md T8-T11, TB3): Braden's measured 88H (his thesis, the user's copy
+  in cache/brass/sources/trombone/; `scripts/brass/trombone_braden.py`): **the 5th resonance's
+  +34-40 c is the trombone's** (kept), resonance 2 ~43 c sharp (open). **The pedals** B flat 1 to
+  G sharp 1 play on their own lip (`LIPS["pedal"]`, 25 mm, the mass rising with the breath;
+  checked by the period's autocorrelation: an "in tune" pedal was its octave below), 85-88 to
+  102-104 dB (his ff 103, **pp 13-17 dB over his**); G1-E1 speak only softly (a tenor's, Myers).
+  **The top**: above F4 a lighter lip mass (x (f / F4)^-1.32, design), G4-C5's softest 0-5 dB
+  over his pp, D5-F5 have paths (mf held 3 dB under his ff). **The player**
+  (`tutti/brass/trombone_player.py`: the trumpet's player through the horn's adapter, with the
+  slide and the embouchure as tracks; `scripts/brass/trombone_play.py`): the slide's
+  minimum-jerk moves sized to Ekdahl 2001 and Lisboa 2023, soft-tongued slide legato (joins
+  79-84 ms, energy index 0.61-0.65 against Lisboa's trombonists' 98 ms and 0.59), natural slurs,
+  practised lip slurs, glissando, the slots' floors bounding the downward gestures, the slide
+  missed and put right by ear, the trumpet player's drift; **its set awaits the ear**
+  (`reports/brass/trombone/player/listen/`). **TB3**: a moving take's steepening follows the
+  slide's cell lengths (Python and Rust). Stuck (a Fable handoff,
+  docs/fable/HANDOFF_TROMBONE_ENDS.md): a tongued G4 after F4 at p-mf falls a partial (bistable
+  top), the pedals' pp, resonance 2.
+  **Fable's answer (docs/fable/TROMBONE_ENDS_FABLE.md), three steps (TROMBONE_PLAN.md T12):**
+  - **The top's margin.** Each top row sits inside a window read through the player
+    (`trombone_dynamics.py window`, `path --window`; `Follow` reads the seeded `floor_c` /
+    `room_c`). 61 of 65 rows placed.
+    - The joins with nothing random go from 47 to 71 of 76.
+    - Five still miss, and the listening set's two misses stay with the random part.
+    - Handoff (one for all three gaps): docs/fable/HANDOFF_TROMBONE_GAPS.md (A the joins, the slur's reach keyed by
+      partials; B the soft D5-F5).
+    - The fit has a name: `$TUTTI_TROMBONE_FIT` "" is the placed fit, "floor" the one before.
+    - **The set `player/listen_margin/` was heard** (the user, 2026-12-17: "I like the
+      listen_margin, these sound good to me"). The placed fit stays the default. The fit
+      before and `player/listen/` are kept until Fable's answer; removing them is the user's
+      call.
+  - **The pedals' soft end passes.** pp is on TU Berlin's trombonist's, the loud end unchanged.
+  - **The measured 88H as a second bore** (`trombone.GEO_88H`, checked only) fails on
+    resonance 8 (27 c under). The same handoff's gap C. A refit on it is about 4 h and
+    the user's call.
+  **The gaps' answer (docs/fable/TROMBONE_GAPS_FABLE.md, checks in docs/fable/trombone_gaps/;
+  nothing adopted, each step the user's call; TROMBONE_PLAN.md "Status"):** C, keep today's bore
+  (the 88H's miss is Braden's drawing's own, his models miss it too); B, the soft D5-F5 rows sit in
+  a period-doubling band (0.36-0.48 x the mf breath), a fit-only fix; A, one join gesture (R5,
+  design) with the lips' draw bound at 30 c lands 76 of 76 joins in every draw, but dips deeper
+  (energy index 0.46 against Lisboa's 0.59): for the ear before anything is fitted to it.
+  **Steps 1-2 on the user's word (2026-12-17 night, TROMBONE_PLAN.md T13):** gap B fixed. The
+  fit rejects split cells; D5-F5's soft rows come from a lip ladder (`steep --scan`); a path
+  that crosses a band snaps to a path point (`target_tu` keeps TU Berlin's). One player rule:
+  `Follow.breath_pa` plays a level inside a band at the nearer path point. The soft top through
+  the player 46 -> 5 of 168 notes off (`trombone_softtop_check.py`). The fit before is
+  `$TUTTI_TROMBONE_FIT=margin`. **R5 adopted by ear** (the user on `player/joins_listen/`: "let's
+  go with r5"; T14): the joins between partials among D4-A4 to mf are one gesture
+  (`Habits.joins_r5`), the lips' draws 30 c inside the slot on the placed rows; the 76 joins
+  76 / 76 / 76 / 76, the player's phrases 110 of 110 (`player/listen_r5/`, for the record). Before
+  it: `Habits(joins_r5=False, lip_draw_room_placed_cents=10)` on the fit `margin`.
+- **Planned, nothing built:**
   the English horn (docs/woodwind/ENGLISH_HORN_PLAN.md), the orchestration suite,
   scores, conducting (docs/orchestration/).
 

@@ -1,0 +1,812 @@
+[
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": -0.3,
+  "cents": -230.5
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": -0.3,
+  "cents": -227.2
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": -0.3,
+  "cents": 10.8
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 75.0,
+  "first": -0.3,
+  "cents": 10.1
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 100.0,
+  "first": -0.3,
+  "cents": 208.5
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": 1.0,
+  "cents": -216.5
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": 1.0,
+  "cents": 0.9
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": 1.0,
+  "cents": 3.2
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 75.0,
+  "first": 1.0,
+  "cents": 5.9
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 100.0,
+  "first": 1.0,
+  "cents": 8.9
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": 4.0,
+  "cents": -211.6
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": 4.0,
+  "cents": 5.0
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": 4.0,
+  "cents": 7.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 75.0,
+  "first": 4.0,
+  "cents": 9.0
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "p",
+  "raise_c": 100.0,
+  "first": 4.0,
+  "cents": 11.6
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": -2.7,
+  "cents": -195.3
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": -2.7,
+  "cents": 2.2
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": -2.7,
+  "cents": 5.7
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 75.0,
+  "first": -2.7,
+  "cents": 9.5
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "how": "t",
+  "dyn": "mf",
+  "raise_c": 100.0,
+  "first": -2.7,
+  "cents": 13.6
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": 0.8,
+  "cents": -230.7
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": 0.8,
+  "cents": -226.1
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": 0.8,
+  "cents": 10.3
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 75.0,
+  "first": 0.8,
+  "cents": 25.2
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 100.0,
+  "first": 0.8,
+  "cents": 49.5
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": 0.9,
+  "cents": -2.8
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": 0.9,
+  "cents": 1.3
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": 0.9,
+  "cents": 194.4
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 75.0,
+  "first": 0.9,
+  "cents": 197.2
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 100.0,
+  "first": 0.9,
+  "cents": 199.9
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": -1.2,
+  "cents": -265.8
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": -1.2,
+  "cents": -1.6
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": -1.2,
+  "cents": 4.2
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 75.0,
+  "first": -1.2,
+  "cents": 6.7
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 100.0,
+  "first": -1.2,
+  "cents": 8.4
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": 0.8,
+  "cents": 0.8
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": 0.8,
+  "cents": 3.8
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": 0.8,
+  "cents": 6.7
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 75.0,
+  "first": 0.8,
+  "cents": 10.0
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 100.0,
+  "first": 0.8,
+  "cents": 13.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": 4.1,
+  "cents": -190.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": 4.1,
+  "cents": -187.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": 4.1,
+  "cents": -171.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 75.0,
+  "first": 4.1,
+  "cents": 8.9
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 100.0,
+  "first": 4.1,
+  "cents": 10.9
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": -2.5,
+  "cents": -1.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": -2.5,
+  "cents": 2.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": -2.5,
+  "cents": 5.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 75.0,
+  "first": -2.5,
+  "cents": 9.0
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 100.0,
+  "first": -2.5,
+  "cents": 200.7
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": 2.4,
+  "cents": 8.6
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": 2.4,
+  "cents": 12.0
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": 2.4,
+  "cents": 204.0
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 75.0,
+  "first": 2.4,
+  "cents": 206.4
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "raise_c": 100.0,
+  "first": 2.4,
+  "cents": 208.4
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": -1.1,
+  "cents": -2.7
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": -1.1,
+  "cents": -0.3
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": -1.1,
+  "cents": 194.4
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 75.0,
+  "first": -1.1,
+  "cents": 197.1
+ },
+ {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "raise_c": 100.0,
+  "first": -1.1,
+  "cents": 199.7
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": 0.8,
+  "cents": -230.1
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": 0.8,
+  "cents": -227.3
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": 0.8,
+  "cents": 11.2
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 75.0,
+  "first": 0.8,
+  "cents": 13.9
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 100.0,
+  "first": 0.8,
+  "cents": 204.7
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": 0.9,
+  "cents": -2.1
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": 0.9,
+  "cents": 0.3
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": 0.9,
+  "cents": 2.9
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 75.0,
+  "first": 0.9,
+  "cents": 6.4
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 100.0,
+  "first": 0.9,
+  "cents": 199.9
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": -1.2,
+  "cents": -265.6
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": -1.2,
+  "cents": -262.1
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": -1.2,
+  "cents": 4.2
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 75.0,
+  "first": -1.2,
+  "cents": 6.7
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 100.0,
+  "first": -1.2,
+  "cents": 8.4
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": 0.8,
+  "cents": 0.9
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": 0.8,
+  "cents": 3.7
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": 0.8,
+  "cents": 6.6
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 75.0,
+  "first": 0.8,
+  "cents": 9.6
+ },
+ {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 100.0,
+  "first": 0.8,
+  "cents": 13.2
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 0.0,
+  "first": 4.1,
+  "cents": -190.0
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 25.0,
+  "first": 4.1,
+  "cents": -186.9
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 50.0,
+  "first": 4.1,
+  "cents": 6.0
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 75.0,
+  "first": 4.1,
+  "cents": 8.5
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "raise_c": 100.0,
+  "first": 4.1,
+  "cents": 10.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 0.0,
+  "first": -2.5,
+  "cents": -0.9
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 25.0,
+  "first": -2.5,
+  "cents": 2.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 50.0,
+  "first": -2.5,
+  "cents": 5.4
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 75.0,
+  "first": -2.5,
+  "cents": 8.9
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "raise_c": 100.0,
+  "first": -2.5,
+  "cents": 13.1
+ }
+]

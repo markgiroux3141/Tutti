@@ -1,0 +1,24 @@
+76 takes on 5 workers, rule R4
+40 of 76
+ F4 -> G4  t    pp:+5  p:+12  mp:+7  mf:+4
+ G4 -> A#4 t    pp:+4  p:+8  mp:+7  mf:+6
+ E4 -> G4  t    pp:+5  p:+9  mp:+7  mf:+4
+ G4 -> A4  t    pp:+2  p:+6  mp:+6  mf:+6
+ F4 -> A4  t    pp:+2  p:+6  mp:+6  mf:+6
+ D4 -> F4  s    pp:+4  p:+4  mp:+3  mf:+5
+ E4 -> G4  s    pp:+4  p:+8  mp:+6  mf:+3
+ G4 -> A4  s    pp:+0  p:+7  mp:+7  mf:+6
+ F4 -> G4  s    pp:+4  p:+10  mp:+7  mf:+3
+ A4 -> G4  s    pp:+12  p:+27  mp:+8  mf:+4
+ G4 -> F4  s    pp:+5  p:+4  mp:+3  mf:+5
+A#4 -> G#4 s    pp:+1  p:+1  mp:+2  mf:+3
+ G4 -> E4  s    pp:+1  p:+1  mp:+0  mf:+1
+ D4 -> F4  leg  pp:+5  p:+4  mp:+4  mf:+5
+ E4 -> G4  leg  pp:+4  p:+11  mp:+7  mf:+3
+ G4 -> A4  leg  pp:+1  p:+6  mp:+7  mf:+6
+ F4 -> G4  leg  pp:+4  p:+10  mp:+7  mf:+3
+ A4 -> G4  leg  pp:+10  p:+13  mp:+8  mf:+4
+ G4 -> F4  leg  pp:+4  p:+3  mp:+3  mf:+5
+nothing random: 76 of 76 land
+the slurs that land, nothing random: dip -15.1 dB (median), transition 86 ms, energy index 0.51
+the soft-tongued joins that land, nothing random: dip -17.7 dB (median), transition 104 ms, energy index 0.48

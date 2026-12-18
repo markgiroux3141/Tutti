@@ -1,0 +1,575 @@
+{
+ "lip": "trombone",
+ "takes": [
+  {
+   "take": "dyn_E2_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.4,
+     "cyc_sd_db": 0.064
+    },
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.028
+    },
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.6,
+     "cyc_sd_db": 0.074
+    }
+   ]
+  },
+  {
+   "take": "dyn_As2_axis",
+   "seconds": 5.4,
+   "lowered_db": -9.3,
+   "lowered_plate_db": -8.7,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.8,
+     "cyc_sd_db": 0.033
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.5,
+     "cyc_sd_db": 0.081
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -4.7,
+     "cyc_sd_db": 0.383
+    }
+   ]
+  },
+  {
+   "take": "dyn_F3_axis",
+   "seconds": 5.4,
+   "lowered_db": -2.4,
+   "lowered_plate_db": -2.7,
+   "notes": [
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.0,
+     "cyc_sd_db": 0.013
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.1,
+     "cyc_sd_db": 0.079
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.8,
+     "cyc_sd_db": 0.15
+    }
+   ]
+  },
+  {
+   "take": "dyn_As3_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.017
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.2,
+     "cyc_sd_db": 0.127
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -13.1,
+     "cyc_sd_db": 0.144
+    }
+   ]
+  },
+  {
+   "take": "dyn_D4_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.3,
+     "cyc_sd_db": 0.014
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.4,
+     "cyc_sd_db": 0.126
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.075
+    }
+   ]
+  },
+  {
+   "take": "dyn_F4_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.3,
+     "cyc_sd_db": 0.039
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.5,
+     "cyc_sd_db": 0.109
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.111
+    }
+   ]
+  },
+  {
+   "take": "dyn_As4_axis",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -3.6,
+     "cyc_sd_db": 0.61
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.7,
+     "cyc_sd_db": 0.028
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.2,
+     "cyc_sd_db": 0.113
+    }
+   ]
+  },
+  {
+   "take": "dyn_line_axis",
+   "seconds": 8.24,
+   "lowered_db": -8.6,
+   "lowered_plate_db": -8.1,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.3,
+     "cyc_sd_db": 0.041
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.6,
+     "cyc_sd_db": 0.032
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.4,
+     "cyc_sd_db": 0.021
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.032
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.9,
+     "cyc_sd_db": 0.13
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -4.1,
+     "cyc_sd_db": 0.138
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.4,
+     "cyc_sd_db": 0.122
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.3,
+     "cyc_sd_db": 0.142
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -5.1,
+     "cyc_sd_db": 1.161
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -5.1,
+     "cyc_sd_db": 0.297
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.9,
+     "cyc_sd_db": 0.198
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -12.9,
+     "cyc_sd_db": 0.181
+    }
+   ]
+  },
+  {
+   "take": "dyn_E2_45",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.4,
+     "cyc_sd_db": 0.065
+    },
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.028
+    },
+    {
+     "note": "E2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 2.6,
+     "cyc_sd_db": 0.052
+    }
+   ]
+  },
+  {
+   "take": "dyn_As2_45",
+   "seconds": 5.4,
+   "lowered_db": -3.8,
+   "lowered_plate_db": -3.2,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.8,
+     "cyc_sd_db": 0.032
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.5,
+     "cyc_sd_db": 0.084
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -4.7,
+     "cyc_sd_db": 0.307
+    }
+   ]
+  },
+  {
+   "take": "dyn_F3_45",
+   "seconds": 5.4,
+   "lowered_db": -0.5,
+   "lowered_plate_db": -1.2,
+   "notes": [
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.0,
+     "cyc_sd_db": 0.012
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.1,
+     "cyc_sd_db": 0.074
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.8,
+     "cyc_sd_db": 0.11
+    }
+   ]
+  },
+  {
+   "take": "dyn_As3_45",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.015
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.2,
+     "cyc_sd_db": 0.121
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -13.1,
+     "cyc_sd_db": 0.117
+    }
+   ]
+  },
+  {
+   "take": "dyn_D4_45",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.3,
+     "cyc_sd_db": 0.013
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.4,
+     "cyc_sd_db": 0.115
+    },
+    {
+     "note": "D4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.6,
+     "cyc_sd_db": 0.062
+    }
+   ]
+  },
+  {
+   "take": "dyn_F4_45",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.3,
+     "cyc_sd_db": 0.035
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.5,
+     "cyc_sd_db": 0.099
+    },
+    {
+     "note": "F4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.5,
+     "cyc_sd_db": 0.118
+    }
+   ]
+  },
+  {
+   "take": "dyn_As4_45",
+   "seconds": 5.4,
+   "notes": [
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -3.6,
+     "cyc_sd_db": 0.538
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.7,
+     "cyc_sd_db": 0.025
+    },
+    {
+     "note": "A#4",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 1.2,
+     "cyc_sd_db": 0.091
+    }
+   ]
+  },
+  {
+   "take": "dyn_line_45",
+   "seconds": 8.24,
+   "lowered_db": -3.8,
+   "lowered_plate_db": -3.4,
+   "notes": [
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.3,
+     "cyc_sd_db": 0.04
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.6,
+     "cyc_sd_db": 0.03
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.4,
+     "cyc_sd_db": 0.02
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.2,
+     "cyc_sd_db": 0.03
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": 0.9,
+     "cyc_sd_db": 0.133
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -4.1,
+     "cyc_sd_db": 0.125
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.4,
+     "cyc_sd_db": 0.115
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -0.3,
+     "cyc_sd_db": 0.135
+    },
+    {
+     "note": "A#2",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -5.1,
+     "cyc_sd_db": 0.88
+    },
+    {
+     "note": "D3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -5.1,
+     "cyc_sd_db": 0.227
+    },
+    {
+     "note": "F3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -1.9,
+     "cyc_sd_db": 0.164
+    },
+    {
+     "note": "A#3",
+     "how": "tongue",
+     "speaks": true,
+     "cents": -12.9,
+     "cyc_sd_db": 0.144
+    }
+   ]
+  }
+ ]
+}

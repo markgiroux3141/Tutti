@@ -1,0 +1,292 @@
+{
+ "rows": [
+  {
+   "note": "A#1",
+   "vel": 0.0,
+   "seed": 0,
+   "acf_cents": -1.4,
+   "cents": -1.0,
+   "lw": 72.4
+  },
+  {
+   "note": "A#1",
+   "vel": 0.0,
+   "seed": 1,
+   "acf_cents": -0.0,
+   "cents": -0.2,
+   "lw": 72.5
+  },
+  {
+   "note": "A#1",
+   "vel": 0.0,
+   "seed": 2,
+   "acf_cents": 1.1,
+   "cents": 0.4,
+   "lw": 72.5
+  },
+  {
+   "note": "A#1",
+   "vel": 0.0,
+   "seed": 3,
+   "acf_cents": -5.1,
+   "cents": -7.0,
+   "lw": 75.3
+  },
+  {
+   "note": "A#1",
+   "vel": 0.0,
+   "seed": 4,
+   "acf_cents": 1.4,
+   "cents": 0.3,
+   "lw": 73.3
+  },
+  {
+   "note": "A#1",
+   "vel": 0.0,
+   "seed": 5,
+   "acf_cents": 2.5,
+   "cents": 1.7,
+   "lw": 72.7
+  },
+  {
+   "note": "A#1",
+   "vel": 0.25,
+   "seed": 0,
+   "acf_cents": 3.6,
+   "cents": 3.1,
+   "lw": 83.7
+  },
+  {
+   "note": "A#1",
+   "vel": 0.25,
+   "seed": 1,
+   "acf_cents": 7.0,
+   "cents": 5.1,
+   "lw": 83.6
+  },
+  {
+   "note": "A#1",
+   "vel": 0.25,
+   "seed": 2,
+   "acf_cents": 9.6,
+   "cents": 8.1,
+   "lw": 83.1
+  },
+  {
+   "note": "A#1",
+   "vel": 0.25,
+   "seed": 3,
+   "acf_cents": -10.2,
+   "cents": -11.4,
+   "lw": 87.6
+  },
+  {
+   "note": "A#1",
+   "vel": 0.25,
+   "seed": 4,
+   "acf_cents": 0.9,
+   "cents": 1.0,
+   "lw": 85.2
+  },
+  {
+   "note": "A#1",
+   "vel": 0.25,
+   "seed": 5,
+   "acf_cents": 12.6,
+   "cents": 11.6,
+   "lw": 83.2
+  },
+  {
+   "note": "A1",
+   "vel": 0.0,
+   "seed": 0,
+   "acf_cents": 2.3,
+   "cents": 1.4,
+   "lw": 71.1
+  },
+  {
+   "note": "A1",
+   "vel": 0.0,
+   "seed": 1,
+   "acf_cents": 3.1,
+   "cents": 2.3,
+   "lw": 71.4
+  },
+  {
+   "note": "A1",
+   "vel": 0.0,
+   "seed": 2,
+   "acf_cents": 3.9,
+   "cents": 2.5,
+   "lw": 71.4
+  },
+  {
+   "note": "A1",
+   "vel": 0.0,
+   "seed": 3,
+   "acf_cents": 10.3,
+   "cents": 7.3,
+   "lw": 74.9
+  },
+  {
+   "note": "A1",
+   "vel": 0.0,
+   "seed": 4,
+   "acf_cents": 8.5,
+   "cents": 5.3,
+   "lw": 72.4
+  },
+  {
+   "note": "A1",
+   "vel": 0.0,
+   "seed": 5,
+   "acf_cents": 7.3,
+   "cents": 4.6,
+   "lw": 71.7
+  },
+  {
+   "note": "A1",
+   "vel": 0.25,
+   "seed": 0,
+   "acf_cents": 5.0,
+   "cents": 4.5,
+   "lw": 80.9
+  },
+  {
+   "note": "A1",
+   "vel": 0.25,
+   "seed": 1,
+   "acf_cents": 6.0,
+   "cents": 5.4,
+   "lw": 81.0
+  },
+  {
+   "note": "A1",
+   "vel": 0.25,
+   "seed": 2,
+   "acf_cents": 6.7,
+   "cents": 5.8,
+   "lw": 80.4
+  },
+  {
+   "note": "A1",
+   "vel": 0.25,
+   "seed": 3,
+   "acf_cents": 7.7,
+   "cents": 5.8,
+   "lw": 84.6
+  },
+  {
+   "note": "A1",
+   "vel": 0.25,
+   "seed": 4,
+   "acf_cents": 7.0,
+   "cents": 5.1,
+   "lw": 82.2
+  },
+  {
+   "note": "A1",
+   "vel": 0.25,
+   "seed": 5,
+   "acf_cents": 11.6,
+   "cents": 9.4,
+   "lw": 80.6
+  },
+  {
+   "note": "G#1",
+   "vel": 0.0,
+   "seed": 0,
+   "acf_cents": 2.5,
+   "cents": 2.0,
+   "lw": 69.8
+  },
+  {
+   "note": "G#1",
+   "vel": 0.0,
+   "seed": 1,
+   "acf_cents": 3.3,
+   "cents": 2.7,
+   "lw": 70.1
+  },
+  {
+   "note": "G#1",
+   "vel": 0.0,
+   "seed": 2,
+   "acf_cents": 4.7,
+   "cents": 3.5,
+   "lw": 70.1
+  },
+  {
+   "note": "G#1",
+   "vel": 0.0,
+   "seed": 3,
+   "acf_cents": 1.2,
+   "cents": -2.2,
+   "lw": 73.2
+  },
+  {
+   "note": "G#1",
+   "vel": 0.0,
+   "seed": 4,
+   "acf_cents": 5.9,
+   "cents": 4.2,
+   "lw": 71.1
+  },
+  {
+   "note": "G#1",
+   "vel": 0.0,
+   "seed": 5,
+   "acf_cents": 7.6,
+   "cents": 6.2,
+   "lw": 70.3
+  },
+  {
+   "note": "G#1",
+   "vel": 0.25,
+   "seed": 0,
+   "acf_cents": 3.0,
+   "cents": 2.6,
+   "lw": 80.1
+  },
+  {
+   "note": "G#1",
+   "vel": 0.25,
+   "seed": 1,
+   "acf_cents": 7.8,
+   "cents": 6.2,
+   "lw": 80.3
+  },
+  {
+   "note": "G#1",
+   "vel": 0.25,
+   "seed": 2,
+   "acf_cents": 11.0,
+   "cents": 8.4,
+   "lw": 80.0
+  },
+  {
+   "note": "G#1",
+   "vel": 0.25,
+   "seed": 3,
+   "acf_cents": 7.3,
+   "cents": 4.1,
+   "lw": 84.2
+  },
+  {
+   "note": "G#1",
+   "vel": 0.25,
+   "seed": 4,
+   "acf_cents": 7.3,
+   "cents": 5.2,
+   "lw": 81.6
+  },
+  {
+   "note": "G#1",
+   "vel": 0.25,
+   "seed": 5,
+   "acf_cents": 16.4,
+   "cents": 14.7,
+   "lw": 80.3
+  }
+ ]
+}

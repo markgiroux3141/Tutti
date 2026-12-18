@@ -1,0 +1,5483 @@
+{
+ "source": "scripts/brass/trombone_play.py practise (design: found by playing)",
+ "table": {
+  "up": {
+   "2-3": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     115.0,
+     80.0,
+     60.0
+    ],
+    "notes": [
+     "A#2",
+     "F3"
+    ]
+   },
+   "3-4": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     115.0,
+     60.0,
+     40.0
+    ],
+    "notes": [
+     "F3",
+     "A#3"
+    ]
+   },
+   "4-5": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     250.0,
+     115.0,
+     80.0
+    ],
+    "notes": [
+     "A#3",
+     "D4"
+    ]
+   },
+   "5-6": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     300.0,
+     250.0,
+     150.0
+    ],
+    "notes": [
+     "D4",
+     "F4"
+    ]
+   },
+   "6-8": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     115.0,
+     80.0,
+     80.0
+    ],
+    "notes": [
+     "F4",
+     "A#4"
+    ]
+   },
+   "8-9": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     115.0,
+     115.0,
+     115.0
+    ],
+    "notes": [
+     "A#4",
+     "C5"
+    ]
+   },
+   "9-10": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     115.0,
+     60.0,
+     60.0
+    ],
+    "notes": [
+     "C5",
+     "D5"
+    ]
+   },
+   "6-7": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     300.0,
+     250.0,
+     150.0
+    ],
+    "notes": [
+     "E4",
+     "G4"
+    ]
+   },
+   "7-8": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     300.0,
+     300.0,
+     250.0
+    ],
+    "notes": [
+     "G4",
+     "A4"
+    ]
+   }
+  },
+  "down": {
+   "3-2": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     75.0,
+     75.0,
+     75.0
+    ],
+    "notes": [
+     "F3",
+     "A#2"
+    ]
+   },
+   "4-3": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     75.0,
+     75.0,
+     75.0
+    ],
+    "notes": [
+     "A#3",
+     "F3"
+    ]
+   },
+   "5-4": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     150.0,
+     150.0,
+     150.0
+    ],
+    "notes": [
+     "D4",
+     "A#3"
+    ]
+   },
+   "6-5": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     75.0,
+     100.0,
+     100.0
+    ],
+    "notes": [
+     "F4",
+     "D4"
+    ]
+   },
+   "8-6": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     50.0,
+     50.0,
+     75.0
+    ],
+    "notes": [
+     "A#4",
+     "F4"
+    ]
+   },
+   "9-8": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     50.0,
+     50.0,
+     50.0
+    ],
+    "notes": [
+     "C5",
+     "A#4"
+    ]
+   },
+   "10-9": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     175.0,
+     150.0,
+     100.0
+    ],
+    "notes": [
+     "D5",
+     "C5"
+    ]
+   },
+   "7-6": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     50.0,
+     125.0,
+     150.0
+    ],
+    "notes": [
+     "G4",
+     "E4"
+    ]
+   },
+   "8-7": {
+    "vels": [
+     0.2,
+     0.5,
+     0.8
+    ],
+    "cents": [
+     175.0,
+     150.0,
+     150.0
+    ],
+    "notes": [
+     "A4",
+     "G4"
+    ]
+   }
+  }
+ },
+ "rows": [
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -0.1
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -0.1
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -0.1
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -0.1
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -0.1
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -0.1
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    1.5,
+    -0.3
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    1.5,
+    -0.3
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    1.5,
+    -0.4
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    1.5,
+    -0.3
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    1.5,
+    -0.3
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    1.5,
+    350.6
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -2.2,
+    -1.3
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    -2.2,
+    -1.3
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    -2.2,
+    -1.3
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -2.2,
+    -1.2
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 250.0,
+   "lands": false,
+   "heard": [
+    -2.2,
+    335.9
+   ]
+  },
+  {
+   "from": "A#2",
+   "to": "F3",
+   "p": [
+    2,
+    3
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    -2.2,
+    335.8
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    0.7
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    0.8
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    0.7
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    0.7
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    0.7
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    0.7
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    1.7
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    1.7
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    1.5
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    1.5
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    1.8
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    1.4
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -1.4,
+    -1.8
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    -1.4,
+    -2.1
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    -1.4,
+    -2.1
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    -1.4,
+    -1.9
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -1.4,
+    -2.0
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#2",
+   "p": [
+    3,
+    2
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    -1.4,
+    -2.1
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    -0.5
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    -0.5
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    -0.6
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    -0.5
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    -0.6
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    -0.3,
+    -0.5
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    -0.4
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    -0.3
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    -0.4
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -0.4,
+    -0.4
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 250.0,
+   "lands": false,
+   "heard": [
+    -0.4,
+    326.6
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    -0.4,
+    326.8
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -1.4,
+    -2.8
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    -1.4,
+    -2.9
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    -1.4,
+    -2.9
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": false,
+   "heard": [
+    -1.4,
+    291.1
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 250.0,
+   "lands": false,
+   "heard": [
+    -1.4,
+    291.2
+   ]
+  },
+  {
+   "from": "F3",
+   "to": "A#3",
+   "p": [
+    3,
+    4
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    -1.4,
+    291.1
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -0.6,
+    -0.2
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    -0.6,
+    -0.2
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    -0.6,
+    -0.2
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    -0.6,
+    -0.1
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -0.6,
+    -0.1
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    -0.6,
+    -0.1
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    -0.3
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    -0.3
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    -0.3
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    -0.4
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    -0.3
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    -0.3
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    -1.4
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    -1.2
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    -1.4
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    -1.2
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    -1.3
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "F3",
+   "p": [
+    4,
+    3
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    -1.3
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    -0.6,
+    -385.1
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 40.0,
+   "lands": false,
+   "heard": [
+    -0.6,
+    -385.1
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 80.0,
+   "lands": false,
+   "heard": [
+    -0.6,
+    -385.2
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -0.6,
+    -2.0
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    -0.6,
+    -2.0
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    -0.6,
+    -2.0
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    0.4
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    0.6
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    0.6
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    0.5
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    0.5
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    -0.2,
+    0.6
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    0.4
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    0.6
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    0.6
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    0.6
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    -2.9,
+    0.6
+   ]
+  },
+  {
+   "from": "A#3",
+   "to": "D4",
+   "p": [
+    4,
+    5
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    -2.9,
+    246.2
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    -2.1,
+    355.7
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    -2.1,
+    355.5
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 50.0,
+   "lands": false,
+   "heard": [
+    -2.1,
+    355.6
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    -2.1,
+    -0.5
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -2.1,
+    -0.6
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    -2.1,
+    -0.5
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    0.6,
+    326.6
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    0.6,
+    326.8
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 50.0,
+   "lands": false,
+   "heard": [
+    0.6,
+    326.8
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    0.6,
+    -0.3
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    0.6,
+    -0.4
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    0.6,
+    -0.3
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    291.1
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    291.1
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 50.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    291.2
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    0.2,
+    -2.5
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    0.2,
+    -2.6
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "A#3",
+   "p": [
+    5,
+    4
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    0.2,
+    -2.7
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    -2.1,
+    -260.6
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 40.0,
+   "lands": false,
+   "heard": [
+    -2.1,
+    -260.6
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 80.0,
+   "lands": false,
+   "heard": [
+    -2.1,
+    -260.6
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": false,
+   "heard": [
+    -2.1,
+    -260.6
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    -2.1,
+    3.2
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    -2.1,
+    3.1
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    -235.3
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 40.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    -235.1
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 80.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    -235.1
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    0.2,
+    4.9
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    0.2,
+    4.8
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    0.2,
+    4.9
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    0.3,
+    -211.8
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    0.3,
+    4.4
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    0.3,
+    4.3
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    0.3,
+    4.4
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    0.3,
+    4.7
+   ]
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "p": [
+    5,
+    6
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    0.3,
+    4.3
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    -2.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    -2.0
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    -2.0
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    -1.9
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    -2.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    -2.0
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    4.9,
+    254.0
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    0.4
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    0.5
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    0.4
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    0.6
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    0.5
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    4.2,
+    246.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    4.2,
+    0.6
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    4.2,
+    0.5
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    4.2,
+    0.7
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    4.2,
+    0.5
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "D4",
+   "p": [
+    6,
+    5
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    4.2,
+    0.6
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    7.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    7.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    7.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    7.0
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    7.0
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    3.1,
+    7.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    6.0
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    6.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    6.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    6.0
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    4.9,
+    6.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    4.9,
+    194.3
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    4.4,
+    6.2
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    4.4,
+    6.3
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    4.4,
+    6.1
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    4.4,
+    6.4
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    4.4,
+    6.0
+   ]
+  },
+  {
+   "from": "F4",
+   "to": "A#4",
+   "p": [
+    6,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    4.4,
+    191.7
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    3.2
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    3.1
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    3.1
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    3.2
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    3.1
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 200.0,
+   "lands": false,
+   "heard": [
+    7.2,
+    -260.6
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    5.1
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    5.0
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    4.9
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    4.9
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    5.0
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 200.0,
+   "lands": false,
+   "heard": [
+    6.2,
+    -235.1
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    4.2
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    4.5
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    4.3
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    4.5
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    4.4
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "F4",
+   "p": [
+    8,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    4.7
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    0.6
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    0.7
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    0.5
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    0.7
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    0.6
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    7.2,
+    0.5
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    5.7
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    5.9
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    5.7
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    6.2
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    6.0
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    6.2,
+    9.4
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    5.6
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    5.3
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    5.3
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    5.4
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    12.8
+   ]
+  },
+  {
+   "from": "A#4",
+   "to": "C5",
+   "p": [
+    8,
+    9
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    6.3,
+    5.6
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    7.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    7.0
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    7.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    7.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    7.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 200.0,
+   "lands": false,
+   "heard": [
+    0.7,
+    -206.0
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    6.1,
+    6.0
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    6.1,
+    6.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    6.1,
+    6.0
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    6.1,
+    6.0
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    6.1,
+    6.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 200.0,
+   "lands": false,
+   "heard": [
+    6.1,
+    -184.5
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    5.6,
+    6.2
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    5.6,
+    6.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    5.6,
+    6.3
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    5.6,
+    6.3
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    5.6,
+    6.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "A#4",
+   "p": [
+    9,
+    8
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 200.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    -173.8
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -18.0
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -18.0
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -18.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -18.0
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -18.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    0.7,
+    -18.1
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    6.1,
+    -160.8
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    6.1,
+    -9.2
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    6.1,
+    -9.2
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": false,
+   "heard": [
+    6.1,
+    129.9
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 250.0,
+   "lands": false,
+   "heard": [
+    6.1,
+    129.8
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    6.1,
+    129.9
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    -152.2
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 40.0,
+   "lands": true,
+   "heard": [
+    5.6,
+    -7.2
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 80.0,
+   "lands": true,
+   "heard": [
+    5.6,
+    -7.2
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    129.9
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 250.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    129.8
+   ]
+  },
+  {
+   "from": "C5",
+   "to": "D5",
+   "p": [
+    9,
+    10
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    129.9
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    -17.9,
+    182.9
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    -17.9,
+    182.8
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 50.0,
+   "lands": false,
+   "heard": [
+    -17.9,
+    182.8
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 100.0,
+   "lands": false,
+   "heard": [
+    -17.9,
+    180.9
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -17.9,
+    0.6
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    -17.9,
+    0.5
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    -9.1,
+    176.8
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    -9.1,
+    174.7
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 50.0,
+   "lands": false,
+   "heard": [
+    -9.1,
+    174.8
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    -9.1,
+    5.8
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -9.1,
+    5.8
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    -9.1,
+    5.6
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    -7.4,
+    171.0
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    -7.4,
+    174.6
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    -7.4,
+    5.5
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    -7.4,
+    5.5
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    -7.4,
+    5.5
+   ]
+  },
+  {
+   "from": "D5",
+   "to": "C5",
+   "p": [
+    10,
+    9
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 200.0,
+   "lands": false,
+   "heard": [
+    -7.4,
+    -139.3
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    0.4,
+    -224.9
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 40.0,
+   "lands": false,
+   "heard": [
+    0.4,
+    -225.0
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 80.0,
+   "lands": false,
+   "heard": [
+    0.4,
+    -225.0
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": false,
+   "heard": [
+    0.4,
+    -225.0
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    0.4,
+    6.4
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    0.4,
+    6.5
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    -205.3
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 40.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    -204.9
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 80.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    -205.3
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    -205.2
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    0.2,
+    3.1
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    0.2,
+    194.6
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    1.1,
+    -184.5
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 40.0,
+   "lands": false,
+   "heard": [
+    1.1,
+    -184.6
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 80.0,
+   "lands": false,
+   "heard": [
+    1.1,
+    -184.9
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    1.1,
+    4.6
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 250.0,
+   "lands": false,
+   "heard": [
+    1.1,
+    190.7
+   ]
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "p": [
+    6,
+    7
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 350.0,
+   "lands": false,
+   "heard": [
+    1.1,
+    190.6
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": true,
+   "heard": [
+    6.4,
+    0.8
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 25.0,
+   "lands": true,
+   "heard": [
+    6.4,
+    0.8
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    6.4,
+    0.7
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    6.4,
+    0.7
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    6.4,
+    0.8
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 200.0,
+   "lands": false,
+   "heard": [
+    6.4,
+    -271.9
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    3.3,
+    237.7
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    3.3,
+    234.3
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 50.0,
+   "lands": true,
+   "heard": [
+    3.3,
+    0.4
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    3.3,
+    0.5
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    3.3,
+    0.5
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    3.3,
+    0.5
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    4.7,
+    234.4
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    4.7,
+    234.1
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 50.0,
+   "lands": false,
+   "heard": [
+    4.7,
+    230.1
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 100.0,
+   "lands": true,
+   "heard": [
+    4.7,
+    1.9
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    4.7,
+    1.7
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "p": [
+    7,
+    6
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    4.7,
+    1.6
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    6.4,
+    -187.9
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 40.0,
+   "lands": false,
+   "heard": [
+    6.4,
+    -187.9
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 80.0,
+   "lands": false,
+   "heard": [
+    6.4,
+    -187.9
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": false,
+   "heard": [
+    6.4,
+    -187.9
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    6.4,
+    6.0
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.2,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    6.4,
+    5.9
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    3.3,
+    -170.0
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 40.0,
+   "lands": false,
+   "heard": [
+    3.3,
+    -170.0
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 80.0,
+   "lands": false,
+   "heard": [
+    3.3,
+    -170.2
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": false,
+   "heard": [
+    3.3,
+    -170.0
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    3.3,
+    5.6
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.5,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    3.3,
+    5.6
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    4.7,
+    -163.4
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 40.0,
+   "lands": false,
+   "heard": [
+    4.7,
+    -163.5
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 80.0,
+   "lands": false,
+   "heard": [
+    4.7,
+    -163.0
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    4.7,
+    4.1
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 250.0,
+   "lands": true,
+   "heard": [
+    4.7,
+    3.8
+   ]
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "p": [
+    7,
+    8
+   ],
+   "up": true,
+   "vel": 0.8,
+   "cents": 350.0,
+   "lands": true,
+   "heard": [
+    4.7,
+    3.9
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    6.0,
+    203.5
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    6.0,
+    203.5
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 50.0,
+   "lands": false,
+   "heard": [
+    6.0,
+    203.5
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 100.0,
+   "lands": false,
+   "heard": [
+    6.0,
+    203.5
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    6.0,
+    6.5
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.2,
+   "cents": 200.0,
+   "lands": true,
+   "heard": [
+    6.0,
+    6.5
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    194.7
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    194.6
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 50.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    194.6
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 100.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    194.6
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    5.6,
+    3.2
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.5,
+   "cents": 200.0,
+   "lands": false,
+   "heard": [
+    5.6,
+    -205.3
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 0.0,
+   "lands": false,
+   "heard": [
+    4.0,
+    190.7
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 25.0,
+   "lands": false,
+   "heard": [
+    4.0,
+    190.6
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 50.0,
+   "lands": false,
+   "heard": [
+    4.0,
+    190.7
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 100.0,
+   "lands": false,
+   "heard": [
+    4.0,
+    190.7
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 150.0,
+   "lands": true,
+   "heard": [
+    4.0,
+    4.7
+   ]
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "p": [
+    8,
+    7
+   ],
+   "up": false,
+   "vel": 0.8,
+   "cents": 200.0,
+   "lands": false,
+   "heard": [
+    4.0,
+    -184.3
+   ]
+  }
+ ]
+}

@@ -1,0 +1,612 @@
+{
+ "meta": {
+  "source": "TU Berlin anechoic microphone array database, doi 10.14279/depositonce-5861.2, 1_Tenor_trombone_modern.zip (CC BY-NC 4.0)",
+  "instrument": "Tenor trombone (Bb/F), Vincent Bach model 42 G (documentation's table)",
+  "player": "Daniel Ploeger, 2009-05-13",
+  "tuning_a4_hz": 443.0,
+  "lw": "32 microphones at r 2.1 m, mean square over the steady part (markers #2-#3), averaged in energy, + 10 log10(54.63 m^2)",
+  "tone": "Welch power spectra averaged over the 32 channels; h_db re the strongest of 1-10; bands re 20 Hz-16 kHz"
+ },
+ "notes": {
+  "A#1": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_ak1.wav",
+    "lw_db": 103.1,
+    "lp_2m1_db": 85.7,
+    "f0_hz": 57.99,
+    "cents_443": -20.1,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     -18.6,
+     -15.2,
+     -10.4,
+     -6.4,
+     -7.0,
+     -7.0,
+     -1.6,
+     -3.0,
+     -2.8,
+     0.0
+    ],
+    "db_per_harmonic": 1.9,
+    "b15_4k_db": -9.8,
+    "b4_8k_db": -24.8
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_ak1.wav",
+    "lw_db": 72.1,
+    "lp_2m1_db": 54.7,
+    "f0_hz": 57.32,
+    "cents_443": -40.2,
+    "seconds": 2.32,
+    "main_mic": 4,
+    "h_db": [
+     -0.8,
+     -2.6,
+     -0.7,
+     0.0,
+     -3.9,
+     -6.6,
+     -5.0,
+     -9.0,
+     -12.5,
+     -13.2
+    ],
+    "db_per_harmonic": -1.2,
+    "b15_4k_db": -30.8,
+    "b4_8k_db": -35.3
+   }
+  },
+  "A#2": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_ak2.wav",
+    "lw_db": 108.9,
+    "lp_2m1_db": 91.5,
+    "f0_hz": 116.78,
+    "cents_443": -8.2,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     -15.9,
+     -6.3,
+     -5.7,
+     -1.9,
+     -1.3,
+     0.0,
+     -2.2,
+     -2.9,
+     -3.7,
+     -5.8
+    ],
+    "db_per_harmonic": 0.7,
+    "b15_4k_db": -8.3,
+    "b4_8k_db": -17.5
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_ak2.wav",
+    "lw_db": 76.8,
+    "lp_2m1_db": 59.4,
+    "f0_hz": 116.73,
+    "cents_443": -9.0,
+    "seconds": 2.63,
+    "main_mic": 4,
+    "h_db": [
+     -2.4,
+     0.0,
+     -5.8,
+     -8.8,
+     -13.1,
+     -16.0,
+     -21.2,
+     -29.5,
+     -38.2,
+     -41.2
+    ],
+    "db_per_harmonic": -4.5,
+    "b15_4k_db": -38.0,
+    "b4_8k_db": -40.2
+   }
+  },
+  "A#3": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_ak3.wav",
+    "lw_db": 111.0,
+    "lp_2m1_db": 93.6,
+    "f0_hz": 235.28,
+    "cents_443": 4.5,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     -3.8,
+     -0.6,
+     0.0,
+     -1.3,
+     -5.8,
+     -8.2,
+     -10.1,
+     -13.3,
+     -13.9,
+     -14.8
+    ],
+    "db_per_harmonic": -2.3,
+    "b15_4k_db": -11.2,
+    "b4_8k_db": -23.6
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_ak3.wav",
+    "lw_db": 79.5,
+    "lp_2m1_db": 62.2,
+    "f0_hz": 234.08,
+    "cents_443": -4.4,
+    "seconds": 2.24,
+    "main_mic": 4,
+    "h_db": [
+     0.0,
+     -8.5,
+     -14.5,
+     -26.1,
+     -37.1,
+     -45.2,
+     -49.3,
+     -55.8,
+     -58.9,
+     -58.4
+    ],
+    "db_per_harmonic": -8.2,
+    "b15_4k_db": -41.2,
+    "b4_8k_db": -42.9
+   }
+  },
+  "A#4": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_ak4.wav",
+    "lw_db": 110.1,
+    "lp_2m1_db": 92.7,
+    "f0_hz": 472.32,
+    "cents_443": 10.9,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     0.0,
+     -1.9,
+     -10.6,
+     -15.8,
+     -17.8,
+     -20.7,
+     -24.6,
+     -27.4,
+     -31.5,
+     -34.4
+    ],
+    "db_per_harmonic": -3.9,
+    "b15_4k_db": -14.4,
+    "b4_8k_db": -30.1
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_ak4.wav",
+    "lw_db": 85.0,
+    "lp_2m1_db": 67.6,
+    "f0_hz": 477.25,
+    "cents_443": 28.9,
+    "seconds": 1.72,
+    "main_mic": 4,
+    "h_db": [
+     0.0,
+     -12.8,
+     -42.1,
+     -50.6,
+     -55.3,
+     -58.8,
+     -63.2,
+     -67.7,
+     -68.0,
+     -67.1
+    ],
+    "db_per_harmonic": -7.7,
+    "b15_4k_db": -45.0,
+    "b4_8k_db": -48.2
+   }
+  },
+  "D3": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_d3.wav",
+    "lw_db": 109.1,
+    "lp_2m1_db": 91.7,
+    "f0_hz": 148.29,
+    "cents_443": 5.4,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     -10.9,
+     -5.2,
+     -2.1,
+     -0.2,
+     0.0,
+     -1.9,
+     -2.5,
+     -6.0,
+     -7.5,
+     -8.9
+    ],
+    "db_per_harmonic": -0.2,
+    "b15_4k_db": -9.3,
+    "b4_8k_db": -15.7
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_d3.wav",
+    "lw_db": 75.3,
+    "lp_2m1_db": 57.9,
+    "f0_hz": 147.93,
+    "cents_443": 1.1,
+    "seconds": 2.4,
+    "main_mic": 4,
+    "h_db": [
+     0.0,
+     -7.0,
+     -11.1,
+     -12.3,
+     -20.3,
+     -29.3,
+     -34.2,
+     -36.1,
+     -39.8,
+     -45.3
+    ],
+    "db_per_harmonic": -5.4,
+    "b15_4k_db": -37.5,
+    "b4_8k_db": -38.7
+   }
+  },
+  "D4": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_d4.wav",
+    "lw_db": 110.7,
+    "lp_2m1_db": 93.4,
+    "f0_hz": 296.38,
+    "cents_443": 4.2,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     -5.8,
+     0.0,
+     -1.1,
+     -5.1,
+     -8.2,
+     -9.9,
+     -11.6,
+     -13.4,
+     -16.5,
+     -18.8
+    ],
+    "db_per_harmonic": -2.4,
+    "b15_4k_db": -10.3,
+    "b4_8k_db": -21.7
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_d4.wav",
+    "lw_db": 82.6,
+    "lp_2m1_db": 65.2,
+    "f0_hz": 296.03,
+    "cents_443": 2.1,
+    "seconds": 2.03,
+    "main_mic": 32,
+    "h_db": [
+     0.0,
+     -1.7,
+     -15.4,
+     -32.3,
+     -38.5,
+     -49.7,
+     -47.6,
+     -52.7,
+     -56.9,
+     -59.8
+    ],
+    "db_per_harmonic": -8.4,
+    "b15_4k_db": -42.8,
+    "b4_8k_db": -46.0
+   }
+  },
+  "D5": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_d5.wav",
+    "lw_db": 108.8,
+    "lp_2m1_db": 91.4,
+    "f0_hz": 594.02,
+    "cents_443": 7.8,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     0.0,
+     -12.4,
+     -19.8,
+     -25.7,
+     -32.9,
+     -40.7,
+     -45.8,
+     -55.7,
+     -59.4,
+     -60.9
+    ],
+    "db_per_harmonic": -7.0,
+    "b15_4k_db": -19.4,
+    "b4_8k_db": -45.1
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_d5.wav",
+    "lw_db": 89.7,
+    "lp_2m1_db": 72.4,
+    "f0_hz": 603.09,
+    "cents_443": 34.1,
+    "seconds": 1.55,
+    "main_mic": 32,
+    "h_db": [
+     0.0,
+     -17.8,
+     -39.5,
+     -45.5,
+     -46.9,
+     -51.7,
+     -55.6,
+     -62.5,
+     -63.7,
+     -64.7
+    ],
+    "db_per_harmonic": -6.2,
+    "b15_4k_db": -37.1,
+    "b4_8k_db": -49.1
+   }
+  },
+  "E2": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_e2.wav",
+    "lw_db": 105.6,
+    "lp_2m1_db": 88.2,
+    "f0_hz": 83.29,
+    "cents_443": 6.8,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     -18.4,
+     -8.1,
+     -5.5,
+     -5.5,
+     -0.8,
+     -1.0,
+     -0.7,
+     -1.1,
+     0.0,
+     -1.9
+    ],
+    "db_per_harmonic": 1.3,
+    "b15_4k_db": -8.2,
+    "b4_8k_db": -16.0
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_e2.wav",
+    "lw_db": 70.6,
+    "lp_2m1_db": 53.3,
+    "f0_hz": 84.35,
+    "cents_443": 28.7,
+    "seconds": 2.75,
+    "main_mic": 7,
+    "h_db": [
+     -4.1,
+     0.0,
+     -3.2,
+     -8.2,
+     -9.4,
+     -15.2,
+     -19.6,
+     -24.3,
+     -31.5,
+     -35.6
+    ],
+    "db_per_harmonic": -4.0,
+    "b15_4k_db": -31.7,
+    "b4_8k_db": -34.0
+   }
+  },
+  "F3": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_f3.wav",
+    "lw_db": 109.3,
+    "lp_2m1_db": 92.0,
+    "f0_hz": 175.02,
+    "cents_443": -7.7,
+    "seconds": 1.05,
+    "main_mic": 4,
+    "h_db": [
+     -9.6,
+     -7.1,
+     -3.2,
+     0.0,
+     -3.3,
+     -6.6,
+     -8.7,
+     -10.3,
+     -11.7,
+     -13.3
+    ],
+    "db_per_harmonic": -1.0,
+    "b15_4k_db": -8.7,
+    "b4_8k_db": -17.7
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_f3.wav",
+    "lw_db": 76.1,
+    "lp_2m1_db": 58.8,
+    "f0_hz": 175.98,
+    "cents_443": 1.7,
+    "seconds": 2.01,
+    "main_mic": 4,
+    "h_db": [
+     0.0,
+     -6.9,
+     -12.2,
+     -17.1,
+     -32.2,
+     -41.4,
+     -44.7,
+     -44.3,
+     -50.2,
+     -53.2
+    ],
+    "db_per_harmonic": -7.2,
+    "b15_4k_db": -37.9,
+    "b4_8k_db": -39.5
+   }
+  },
+  "F4": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_f4.wav",
+    "lw_db": 113.4,
+    "lp_2m1_db": 96.0,
+    "f0_hz": 353.58,
+    "cents_443": 9.7,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     -7.4,
+     0.0,
+     -5.4,
+     -10.1,
+     -12.0,
+     -14.9,
+     -14.7,
+     -17.1,
+     -18.2,
+     -19.1
+    ],
+    "db_per_harmonic": -2.7,
+    "b15_4k_db": -9.7,
+    "b4_8k_db": -17.4
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_f4.wav",
+    "lw_db": 83.1,
+    "lp_2m1_db": 65.7,
+    "f0_hz": 354.55,
+    "cents_443": 14.4,
+    "seconds": 1.45,
+    "main_mic": 2,
+    "h_db": [
+     0.0,
+     -1.8,
+     -25.0,
+     -40.4,
+     -49.1,
+     -52.5,
+     -58.6,
+     -58.9,
+     -61.2,
+     -63.5
+    ],
+    "db_per_harmonic": -9.0,
+    "b15_4k_db": -44.4,
+    "b4_8k_db": -46.5
+   }
+  },
+  "F5": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_f5.wav",
+    "lw_db": 105.5,
+    "lp_2m1_db": 88.2,
+    "f0_hz": 707.42,
+    "cents_443": 10.3,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     0.0,
+     -27.0,
+     -30.2,
+     -44.6,
+     -49.2,
+     -54.1,
+     -58.7,
+     -70.1,
+     -65.4,
+     -58.7
+    ],
+    "db_per_harmonic": -7.0,
+    "b15_4k_db": -30.6,
+    "b4_8k_db": -49.4
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_f5.wav",
+    "lw_db": 93.6,
+    "lp_2m1_db": 76.2,
+    "f0_hz": 711.18,
+    "cents_443": 19.5,
+    "seconds": 1.14,
+    "main_mic": 4,
+    "h_db": [
+     0.0,
+     -16.5,
+     -49.6,
+     -46.3,
+     -52.7,
+     -56.8,
+     -62.0,
+     -59.8,
+     -64.1,
+     -64.9
+    ],
+    "db_per_harmonic": -5.9,
+    "b15_4k_db": -43.7,
+    "b4_8k_db": -50.9
+   }
+  },
+  "G1": {
+   "ff": {
+    "file": "Tenor_trombone_modern_et_ff_g1.wav",
+    "lw_db": 100.6,
+    "lp_2m1_db": 83.2,
+    "f0_hz": 49.36,
+    "cents_443": 1.1,
+    "seconds": 0.63,
+    "main_mic": 4,
+    "h_db": [
+     -14.4,
+     -15.8,
+     -8.9,
+     -4.5,
+     -4.6,
+     -4.4,
+     -4.2,
+     0.0,
+     -0.1,
+     -0.0
+    ],
+    "db_per_harmonic": 2.0,
+    "b15_4k_db": -9.8,
+    "b4_8k_db": -23.8
+   },
+   "pp": {
+    "file": "Tenor_trombone_modern_et_pp_g1.wav",
+    "lw_db": 68.2,
+    "lp_2m1_db": 50.8,
+    "f0_hz": 48.3,
+    "cents_443": -36.6,
+    "seconds": 2.32,
+    "main_mic": 4,
+    "h_db": [
+     0.0,
+     -7.3,
+     -5.8,
+     -4.7,
+     -9.4,
+     -11.3,
+     -12.3,
+     -9.9,
+     -13.9,
+     -15.7
+    ],
+    "db_per_harmonic": -1.0,
+    "b15_4k_db": -27.1,
+    "b4_8k_db": -31.3
+   }
+  }
+ }
+}

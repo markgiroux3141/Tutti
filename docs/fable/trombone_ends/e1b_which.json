@@ -1,0 +1,146 @@
+[
+ {
+  "case": "as played",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": -230.5
+ },
+ {
+  "case": "as played",
+  "dyn": "p",
+  "nl": 0.0,
+  "cents": -230.6
+ },
+ {
+  "case": "stop +30 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": 5.1
+ },
+ {
+  "case": "stop +60 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": 4.3
+ },
+ {
+  "case": "stop +100 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": 5.0
+ },
+ {
+  "case": "stop +150 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": 5.1
+ },
+ {
+  "case": "accent +3 dB 30+50 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": -230.6
+ },
+ {
+  "case": "accent +6 dB 30+50 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": 5.3
+ },
+ {
+  "case": "accent +6 dB 60+100 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": 5.1
+ },
+ {
+  "case": "accent +9 dB 30+50 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": 4.8
+ },
+ {
+  "case": "accent +9 dB 60+100 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": 5.0
+ },
+ {
+  "case": "accent +12 dB 60+100 ms",
+  "dyn": "p",
+  "nl": 1.0,
+  "cents": 4.1
+ },
+ {
+  "case": "as played",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -216.5
+ },
+ {
+  "case": "as played",
+  "dyn": "mf",
+  "nl": 0.0,
+  "cents": 0.5
+ },
+ {
+  "case": "stop +30 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -1.9
+ },
+ {
+  "case": "stop +60 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -2.2
+ },
+ {
+  "case": "stop +100 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -2.6
+ },
+ {
+  "case": "stop +150 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -2.5
+ },
+ {
+  "case": "accent +3 dB 30+50 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -1.9
+ },
+ {
+  "case": "accent +6 dB 30+50 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -2.2
+ },
+ {
+  "case": "accent +6 dB 60+100 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -2.2
+ },
+ {
+  "case": "accent +9 dB 30+50 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -2.0
+ },
+ {
+  "case": "accent +9 dB 60+100 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -2.3
+ },
+ {
+  "case": "accent +12 dB 60+100 ms",
+  "dyn": "mf",
+  "nl": 1.0,
+  "cents": -1.7
+ }
+]

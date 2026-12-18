@@ -1,0 +1,58 @@
+46 takes on 3 workers
+40 of 46
+D4 -> F4 s p   (reach: 300)
+   ease 0.8 dwell  0 ms -50      -1
+   ease 0.8 dwell  0 ms -25      +1
+   ease 0.8 dwell  0 ms          +3
+   ease 0.8 dwell  0 ms +25      +6
+   ease 0.8 dwell  0 ms +50      +8
+   ease 0.8 dwell  0 ms +75     +10
+D4 -> F4 s mf   (reach: 300)
+   ease 0.8 dwell  0 ms -50      -0
+   ease 0.8 dwell  0 ms -25      +2
+   ease 0.8 dwell  0 ms          +5
+   ease 0.8 dwell  0 ms +25      +8
+   ease 0.8 dwell  0 ms +50     +11
+   ease 0.8 dwell  0 ms +75     +15
+F4 -> G4 s p   (reach: 300)
+   ease 0.8 dwell  0 ms -50      +7
+   ease 0.8 dwell  0 ms -25      +7
+   ease 0.8 dwell  0 ms          +9
+   ease 0.8 dwell  0 ms +25     +13
+   ease 0.8 dwell  0 ms +50    +203
+   ease 0.8 dwell  0 ms +75    +210
+F4 -> G4 s mf   (reach: 300)
+   ease 0.8 dwell  0 ms -50      -2
+   ease 0.8 dwell  0 ms -25      +0
+   ease 0.8 dwell  0 ms          +4
+   ease 0.8 dwell  0 ms +25      +7
+   ease 0.8 dwell  0 ms +50    +200
+   ease 0.8 dwell  0 ms +75    +203
+G4 -> G#4 s p   (reach: 300)
+   ease 0.8 dwell  0 ms -50      -3
+   ease 0.8 dwell  0 ms -25      -1
+   ease 0.8 dwell  0 ms          +1
+   ease 0.8 dwell  0 ms +25      +3
+   ease 0.8 dwell  0 ms +50      +4
+   ease 0.8 dwell  0 ms +75      +8
+G4 -> G#4 s mf   (reach: 300)
+   ease 0.8 dwell  0 ms -50      -3
+   ease 0.8 dwell  0 ms -25      +1
+   ease 0.8 dwell  0 ms          +4
+   ease 0.8 dwell  0 ms +25      +8
+   ease 0.8 dwell  0 ms +50    +188
+   ease 0.8 dwell  0 ms +75    +190
+G4 -> A4 s p   (reach: 300)
+   ease 0.8 dwell  0 ms -50    -189
+   ease 0.8 dwell  0 ms -25      +4
+   ease 0.8 dwell  0 ms          +6
+   ease 0.8 dwell  0 ms +25      +9
+   ease 0.8 dwell  0 ms +50     +10
+   ease 0.8 dwell  0 ms +75     +13
+G4 -> A4 s mf   (reach: 300)
+   ease 0.8 dwell  0 ms -50      -0
+   ease 0.8 dwell  0 ms -25      +2
+   ease 0.8 dwell  0 ms          +6
+   ease 0.8 dwell  0 ms +25     +10
+   ease 0.8 dwell  0 ms +50     +14
+   ease 0.8 dwell  0 ms +75     +17

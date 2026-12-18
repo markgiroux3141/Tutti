@@ -1,0 +1,11 @@
+bore                             | off re 4:   2    3    5    6    7    8    9   10 | rms 2-10 | the 4th, Hz
+88H drawing                      |             -2  +10  -31   -4  -10  -27   -2   +5 |    14.7  |  232.18
++2 cm at the neckpipe start      |             -5   +9  -32   -4  -10  -28   -3   +4 |    15.3  |  230.66
++4 cm at the neckpipe start      |             -9   +9  -34   -4  -10  -29   -5   +2 |    16.1  |  229.15
++8 cm at the neckpipe start      |            -16   +8  -37   -4   -9  -30   -8   -2 |    17.6  |  226.18
++2 cm at the neckpipe middle     |             -5   +9  -32   -4  -10  -28   -3   +4 |    15.3  |  230.66
++4 cm at the neckpipe middle     |             -9   +9  -34   -4  -10  -29   -5   +2 |    16.1  |  229.15
++8 cm at the neckpipe middle     |            -16   +8  -37   -4   -9  -30   -8   -2 |    17.6  |  226.18
++2 cm at the neckpipe end        |             -5   +9  -32   -4  -10  -28   -3   +4 |    15.3  |  230.66
++4 cm at the neckpipe end        |             -9   +9  -34   -4  -10  -29   -5   +2 |    16.1  |  229.15
++8 cm at the neckpipe end        |            -16   +8  -37   -4   -9  -30   -8   -2 |    17.6  |  226.18

@@ -1,0 +1,8762 @@
+{
+ "E4>G4 s p r0 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -224.4,
+  "early": -220.5,
+  "lands": false
+ },
+ "E4>G4 s p r50 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -224.9,
+  "early": -217.2,
+  "lands": false
+ },
+ "E4>G4 s p r100 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -224.7,
+  "early": -206.9,
+  "lands": false
+ },
+ "E4>G4 s p r150 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -222.4,
+  "early": -196.4,
+  "lands": false
+ },
+ "E4>G4 s p r200 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 9.6,
+  "early": -166.7,
+  "lands": true
+ },
+ "E4>G4 s p r250 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 11.4,
+  "early": -157.2,
+  "lands": true
+ },
+ "E4>G4 s p r300 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 9.1,
+  "early": -83.4,
+  "lands": true
+ },
+ "E4>G4 s p r350 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 7.1,
+  "early": -39.7,
+  "lands": true
+ },
+ "E4>G4 s p r0 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -224.4,
+  "early": -220.5,
+  "lands": false
+ },
+ "E4>G4 s p r50 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -224.5,
+  "early": -203.2,
+  "lands": false
+ },
+ "E4>G4 s p r100 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 11.3,
+  "early": -39.8,
+  "lands": true
+ },
+ "E4>G4 s p r150 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 11.7,
+  "early": -18.6,
+  "lands": true
+ },
+ "E4>G4 s p r200 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 203.6,
+  "early": 147.2,
+  "lands": false
+ },
+ "E4>G4 s p r250 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 203.7,
+  "early": 146.2,
+  "lands": false
+ },
+ "E4>G4 s p r300 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 203.4,
+  "early": 157.5,
+  "lands": false
+ },
+ "E4>G4 s p r350 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 199.4,
+  "early": 122.8,
+  "lands": false
+ },
+ "E4>G4 s p r0 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -225.1,
+  "early": -212.2,
+  "lands": false
+ },
+ "E4>G4 s p r50 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -224.2,
+  "early": -208.9,
+  "lands": false
+ },
+ "E4>G4 s p r100 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -224.3,
+  "early": -205.4,
+  "lands": false
+ },
+ "E4>G4 s p r150 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -223.4,
+  "early": -200.1,
+  "lands": false
+ },
+ "E4>G4 s p r200 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -221.1,
+  "early": -183.8,
+  "lands": false
+ },
+ "E4>G4 s p r250 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 9.3,
+  "early": -63.4,
+  "lands": true
+ },
+ "E4>G4 s p r300 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 8.1,
+  "early": -22.6,
+  "lands": true
+ },
+ "E4>G4 s p r350 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 7.9,
+  "early": -8.1,
+  "lands": true
+ },
+ "E4>G4 s p r0 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -225.1,
+  "early": -212.2,
+  "lands": false
+ },
+ "E4>G4 s p r50 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 7.2,
+  "early": -173.3,
+  "lands": true
+ },
+ "E4>G4 s p r100 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 11.1,
+  "early": -93.8,
+  "lands": true
+ },
+ "E4>G4 s p r150 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 200.4,
+  "early": 4.2,
+  "lands": false
+ },
+ "E4>G4 s p r200 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 201.8,
+  "early": 100.7,
+  "lands": false
+ },
+ "E4>G4 s p r250 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 202.1,
+  "early": 143.8,
+  "lands": false
+ },
+ "E4>G4 s p r300 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 24.2,
+  "early": 116.6,
+  "lands": true
+ },
+ "E4>G4 s p r350 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 11.8,
+  "early": 58.3,
+  "lands": true
+ },
+ "E4>G4 s p r0 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -222.8,
+  "early": -197.7,
+  "lands": false
+ },
+ "E4>G4 s p r50 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 12.5,
+  "early": -158.2,
+  "lands": true
+ },
+ "E4>G4 s p r100 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 11.6,
+  "early": -166.4,
+  "lands": true
+ },
+ "E4>G4 s p r150 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 11.4,
+  "early": -8.6,
+  "lands": true
+ },
+ "E4>G4 s p r200 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 10.2,
+  "early": 1.0,
+  "lands": true
+ },
+ "E4>G4 s p r250 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 9.8,
+  "early": 3.4,
+  "lands": true
+ },
+ "E4>G4 s p r300 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 12.9,
+  "early": 32.9,
+  "lands": true
+ },
+ "E4>G4 s p r350 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 13.2,
+  "early": 40.7,
+  "lands": true
+ },
+ "E4>G4 s p r0 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -222.8,
+  "early": -197.7,
+  "lands": false
+ },
+ "E4>G4 s p r50 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 12.4,
+  "early": -47.6,
+  "lands": true
+ },
+ "E4>G4 s p r100 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 13.6,
+  "early": 21.2,
+  "lands": true
+ },
+ "E4>G4 s p r150 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 19.8,
+  "early": 97.9,
+  "lands": true
+ },
+ "E4>G4 s p r200 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 203.5,
+  "early": 178.3,
+  "lands": false
+ },
+ "E4>G4 s p r250 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 203.5,
+  "early": 178.7,
+  "lands": false
+ },
+ "E4>G4 s p r300 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 203.8,
+  "early": 186.5,
+  "lands": false
+ },
+ "E4>G4 s p r350 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 203.4,
+  "early": 175.9,
+  "lands": false
+ },
+ "E4>G4 s mf r0 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": -205.1,
+  "early": -204.4,
+  "lands": false
+ },
+ "E4>G4 s mf r50 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": -205.4,
+  "early": -203.1,
+  "lands": false
+ },
+ "E4>G4 s mf r100 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": -205.1,
+  "early": -203.0,
+  "lands": false
+ },
+ "E4>G4 s mf r150 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": -204.9,
+  "early": -200.1,
+  "lands": false
+ },
+ "E4>G4 s mf r200 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.7,
+  "early": 6.6,
+  "lands": true
+ },
+ "E4>G4 s mf r250 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.9,
+  "early": 188.0,
+  "lands": false
+ },
+ "E4>G4 s mf r300 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.7,
+  "early": 192.3,
+  "lands": false
+ },
+ "E4>G4 s mf r350 d0 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.8,
+  "early": 194.3,
+  "lands": false
+ },
+ "E4>G4 s mf r0 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": -205.1,
+  "early": -204.4,
+  "lands": false
+ },
+ "E4>G4 s mf r50 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": -205.1,
+  "early": -200.0,
+  "lands": false
+ },
+ "E4>G4 s mf r100 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": -204.9,
+  "early": -197.9,
+  "lands": false
+ },
+ "E4>G4 s mf r150 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 4.3,
+  "early": 15.1,
+  "lands": true
+ },
+ "E4>G4 s mf r200 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.9,
+  "early": 195.8,
+  "lands": false
+ },
+ "E4>G4 s mf r250 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 195.2,
+  "early": 202.2,
+  "lands": false
+ },
+ "E4>G4 s mf r300 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.8,
+  "early": 204.1,
+  "lands": false
+ },
+ "E4>G4 s mf r350 d40 e0.3 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.6,
+  "early": 205.2,
+  "lands": false
+ },
+ "E4>G4 s mf r0 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": -204.9,
+  "early": -204.6,
+  "lands": false
+ },
+ "E4>G4 s mf r50 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.4,
+  "early": -7.2,
+  "lands": true
+ },
+ "E4>G4 s mf r100 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.8,
+  "early": 6.9,
+  "lands": true
+ },
+ "E4>G4 s mf r150 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.4,
+  "early": 7.3,
+  "lands": true
+ },
+ "E4>G4 s mf r200 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.4,
+  "early": 3.5,
+  "lands": true
+ },
+ "E4>G4 s mf r250 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.2,
+  "early": 6.0,
+  "lands": true
+ },
+ "E4>G4 s mf r300 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.1,
+  "early": 29.0,
+  "lands": true
+ },
+ "E4>G4 s mf r350 d0 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.1,
+  "early": 14.6,
+  "lands": true
+ },
+ "E4>G4 s mf r0 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": -204.9,
+  "early": -204.6,
+  "lands": false
+ },
+ "E4>G4 s mf r50 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.6,
+  "early": 8.9,
+  "lands": true
+ },
+ "E4>G4 s mf r100 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.5,
+  "early": 13.6,
+  "lands": true
+ },
+ "E4>G4 s mf r150 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.3,
+  "early": 6.8,
+  "lands": true
+ },
+ "E4>G4 s mf r200 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.8,
+  "early": 199.8,
+  "lands": false
+ },
+ "E4>G4 s mf r250 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.8,
+  "early": 201.6,
+  "lands": false
+ },
+ "E4>G4 s mf r300 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.9,
+  "early": 203.6,
+  "lands": false
+ },
+ "E4>G4 s mf r350 d40 e0.6 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.6,
+  "early": 204.1,
+  "lands": false
+ },
+ "E4>G4 s mf r0 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.4,
+  "early": 5.9,
+  "lands": true
+ },
+ "E4>G4 s mf r50 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.9,
+  "early": 8.4,
+  "lands": true
+ },
+ "E4>G4 s mf r100 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 4.1,
+  "early": 7.9,
+  "lands": true
+ },
+ "E4>G4 s mf r150 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.5,
+  "early": 6.7,
+  "lands": true
+ },
+ "E4>G4 s mf r200 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.2,
+  "early": 5.0,
+  "lands": true
+ },
+ "E4>G4 s mf r250 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.5,
+  "early": 7.7,
+  "lands": true
+ },
+ "E4>G4 s mf r300 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.4,
+  "early": 10.2,
+  "lands": true
+ },
+ "E4>G4 s mf r350 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.3,
+  "early": 10.4,
+  "lands": true
+ },
+ "E4>G4 s mf r0 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.4,
+  "early": 5.9,
+  "lands": true
+ },
+ "E4>G4 s mf r50 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.9,
+  "early": 9.2,
+  "lands": true
+ },
+ "E4>G4 s mf r100 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.4,
+  "early": 10.4,
+  "lands": true
+ },
+ "E4>G4 s mf r150 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.2,
+  "early": 34.7,
+  "lands": true
+ },
+ "E4>G4 s mf r200 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.7,
+  "early": 199.7,
+  "lands": false
+ },
+ "E4>G4 s mf r250 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.9,
+  "early": 201.8,
+  "lands": false
+ },
+ "E4>G4 s mf r300 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 194.8,
+  "early": 203.4,
+  "lands": false
+ },
+ "E4>G4 s mf r350 d40 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 195.2,
+  "early": 202.9,
+  "lands": false
+ },
+ "G4>G#4 s p r0 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": -177.5,
+  "early": -171.6,
+  "lands": false
+ },
+ "G4>G#4 s p r50 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.8,
+  "early": -100.5,
+  "lands": true
+ },
+ "G4>G#4 s p r100 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.6,
+  "early": -29.8,
+  "lands": true
+ },
+ "G4>G#4 s p r150 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.6,
+  "early": -16.6,
+  "lands": true
+ },
+ "G4>G#4 s p r200 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.1,
+  "early": -7.9,
+  "lands": true
+ },
+ "G4>G#4 s p r250 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.9,
+  "early": -4.6,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.7,
+  "early": 0.6,
+  "lands": true
+ },
+ "G4>G#4 s p r350 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.6,
+  "early": 1.4,
+  "lands": true
+ },
+ "G4>G#4 s p r0 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": -177.5,
+  "early": -171.6,
+  "lands": false
+ },
+ "G4>G#4 s p r50 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.6,
+  "early": -42.5,
+  "lands": true
+ },
+ "G4>G#4 s p r100 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.0,
+  "early": -12.0,
+  "lands": true
+ },
+ "G4>G#4 s p r150 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.2,
+  "early": 11.4,
+  "lands": true
+ },
+ "G4>G#4 s p r200 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.8,
+  "early": 64.2,
+  "lands": true
+ },
+ "G4>G#4 s p r250 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 2.6,
+  "early": 67.5,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.7,
+  "early": 34.1,
+  "lands": true
+ },
+ "G4>G#4 s p r350 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.4,
+  "early": 17.8,
+  "lands": true
+ },
+ "G4>G#4 s p r0 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.4,
+  "early": -114.9,
+  "lands": true
+ },
+ "G4>G#4 s p r50 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.5,
+  "early": -32.2,
+  "lands": true
+ },
+ "G4>G#4 s p r100 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.5,
+  "early": -13.4,
+  "lands": true
+ },
+ "G4>G#4 s p r150 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.4,
+  "early": -6.5,
+  "lands": true
+ },
+ "G4>G#4 s p r200 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.2,
+  "early": -2.9,
+  "lands": true
+ },
+ "G4>G#4 s p r250 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.1,
+  "early": -0.3,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.9,
+  "early": 1.8,
+  "lands": true
+ },
+ "G4>G#4 s p r350 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.7,
+  "early": 2.6,
+  "lands": true
+ },
+ "G4>G#4 s p r0 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.4,
+  "early": -114.9,
+  "lands": true
+ },
+ "G4>G#4 s p r50 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.6,
+  "early": -14.4,
+  "lands": true
+ },
+ "G4>G#4 s p r100 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.9,
+  "early": -1.6,
+  "lands": true
+ },
+ "G4>G#4 s p r150 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.5,
+  "early": 6.0,
+  "lands": true
+ },
+ "G4>G#4 s p r200 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.4,
+  "early": 12.8,
+  "lands": true
+ },
+ "G4>G#4 s p r250 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.8,
+  "early": 19.0,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.1,
+  "early": 6.0,
+  "lands": true
+ },
+ "G4>G#4 s p r350 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.0,
+  "early": -16.0,
+  "lands": true
+ },
+ "G4>G#4 s p r0 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.4,
+  "early": -25.5,
+  "lands": true
+ },
+ "G4>G#4 s p r50 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.3,
+  "early": -8.6,
+  "lands": true
+ },
+ "G4>G#4 s p r100 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.3,
+  "early": -4.1,
+  "lands": true
+ },
+ "G4>G#4 s p r150 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.3,
+  "early": -1.4,
+  "lands": true
+ },
+ "G4>G#4 s p r200 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.1,
+  "early": 0.0,
+  "lands": true
+ },
+ "G4>G#4 s p r250 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.2,
+  "early": 1.8,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.0,
+  "early": 2.0,
+  "lands": true
+ },
+ "G4>G#4 s p r350 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.9,
+  "early": 2.8,
+  "lands": true
+ },
+ "G4>G#4 s p r0 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.4,
+  "early": -25.5,
+  "lands": true
+ },
+ "G4>G#4 s p r50 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.4,
+  "early": -3.1,
+  "lands": true
+ },
+ "G4>G#4 s p r100 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.8,
+  "early": 2.8,
+  "lands": true
+ },
+ "G4>G#4 s p r150 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.5,
+  "early": 5.9,
+  "lands": true
+ },
+ "G4>G#4 s p r200 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.4,
+  "early": 11.2,
+  "lands": true
+ },
+ "G4>G#4 s p r250 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.7,
+  "early": 14.8,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 1.0,
+  "early": 14.7,
+  "lands": true
+ },
+ "G4>G#4 s p r350 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 0.9,
+  "early": 5.7,
+  "lands": true
+ },
+ "G4>G#4 s mf r0 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": -163.2,
+  "early": -162.1,
+  "lands": false
+ },
+ "G4>G#4 s mf r50 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": -163.5,
+  "early": -161.2,
+  "lands": false
+ },
+ "G4>G#4 s mf r100 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.7,
+  "early": -6.4,
+  "lands": true
+ },
+ "G4>G#4 s mf r150 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.2,
+  "early": 4.8,
+  "lands": true
+ },
+ "G4>G#4 s mf r200 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.6,
+  "early": 8.2,
+  "lands": true
+ },
+ "G4>G#4 s mf r250 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.1,
+  "early": 182.3,
+  "lands": false
+ },
+ "G4>G#4 s mf r300 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 182.8,
+  "early": 181.6,
+  "lands": false
+ },
+ "G4>G#4 s mf r350 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 182.7,
+  "early": 182.9,
+  "lands": false
+ },
+ "G4>G#4 s mf r0 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": -163.2,
+  "early": -162.1,
+  "lands": false
+ },
+ "G4>G#4 s mf r50 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": -163.6,
+  "early": -158.4,
+  "lands": false
+ },
+ "G4>G#4 s mf r100 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.1,
+  "early": 7.1,
+  "lands": true
+ },
+ "G4>G#4 s mf r150 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.4,
+  "early": 19.2,
+  "lands": true
+ },
+ "G4>G#4 s mf r200 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.1,
+  "early": 186.9,
+  "lands": false
+ },
+ "G4>G#4 s mf r250 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 182.9,
+  "early": 190.6,
+  "lands": false
+ },
+ "G4>G#4 s mf r300 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.1,
+  "early": 190.3,
+  "lands": false
+ },
+ "G4>G#4 s mf r350 d40 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 182.9,
+  "early": 191.1,
+  "lands": false
+ },
+ "G4>G#4 s mf r0 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.4,
+  "early": 2.6,
+  "lands": true
+ },
+ "G4>G#4 s mf r50 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.2,
+  "early": 5.2,
+  "lands": true
+ },
+ "G4>G#4 s mf r100 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.5,
+  "early": 7.9,
+  "lands": true
+ },
+ "G4>G#4 s mf r150 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.4,
+  "early": 7.2,
+  "lands": true
+ },
+ "G4>G#4 s mf r200 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.2,
+  "early": 36.4,
+  "lands": true
+ },
+ "G4>G#4 s mf r250 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.1,
+  "early": 180.7,
+  "lands": false
+ },
+ "G4>G#4 s mf r300 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.0,
+  "early": 166.7,
+  "lands": false
+ },
+ "G4>G#4 s mf r350 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.5,
+  "early": 19.5,
+  "lands": true
+ },
+ "G4>G#4 s mf r0 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.4,
+  "early": 2.6,
+  "lands": true
+ },
+ "G4>G#4 s mf r50 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.1,
+  "early": 7.6,
+  "lands": true
+ },
+ "G4>G#4 s mf r100 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.3,
+  "early": 13.9,
+  "lands": true
+ },
+ "G4>G#4 s mf r150 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 182.8,
+  "early": 184.6,
+  "lands": false
+ },
+ "G4>G#4 s mf r200 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 182.9,
+  "early": 189.1,
+  "lands": false
+ },
+ "G4>G#4 s mf r250 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.0,
+  "early": 189.5,
+  "lands": false
+ },
+ "G4>G#4 s mf r300 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.0,
+  "early": 190.2,
+  "lands": false
+ },
+ "G4>G#4 s mf r350 d40 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.1,
+  "early": 190.2,
+  "lands": false
+ },
+ "G4>G#4 s mf r0 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.2,
+  "early": 4.7,
+  "lands": true
+ },
+ "G4>G#4 s mf r50 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.3,
+  "early": 5.1,
+  "lands": true
+ },
+ "G4>G#4 s mf r100 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.2,
+  "early": 6.3,
+  "lands": true
+ },
+ "G4>G#4 s mf r150 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.5,
+  "early": 5.9,
+  "lands": true
+ },
+ "G4>G#4 s mf r200 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.3,
+  "early": 7.4,
+  "lands": true
+ },
+ "G4>G#4 s mf r250 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.9,
+  "early": 27.1,
+  "lands": true
+ },
+ "G4>G#4 s mf r300 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.8,
+  "early": 30.2,
+  "lands": true
+ },
+ "G4>G#4 s mf r350 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.6,
+  "early": 12.6,
+  "lands": true
+ },
+ "G4>G#4 s mf r0 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.2,
+  "early": 4.7,
+  "lands": true
+ },
+ "G4>G#4 s mf r50 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.3,
+  "early": 8.3,
+  "lands": true
+ },
+ "G4>G#4 s mf r100 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 3.2,
+  "early": 10.9,
+  "lands": true
+ },
+ "G4>G#4 s mf r150 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 182.9,
+  "early": 184.1,
+  "lands": false
+ },
+ "G4>G#4 s mf r200 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 182.9,
+  "early": 188.5,
+  "lands": false
+ },
+ "G4>G#4 s mf r250 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 250.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.0,
+  "early": 189.6,
+  "lands": false
+ },
+ "G4>G#4 s mf r300 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 182.9,
+  "early": 190.8,
+  "lands": false
+ },
+ "G4>G#4 s mf r350 d40 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 350.0,
+  "dwell": 0.04,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 183.0,
+  "early": 188.9,
+  "lands": false
+ },
+ "A4>G4 leg p r0 d0 e-1 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.9,
+  "early": 203.7,
+  "lands": false
+ },
+ "A4>G4 leg p r75 d0 e-1 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 75.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.9,
+  "early": 202.7,
+  "lands": false
+ },
+ "A4>G4 leg p r150 d0 e-1 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.8,
+  "early": 181.4,
+  "lands": false
+ },
+ "A4>G4 leg p r0 d0 e0.8 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.9,
+  "early": 201.4,
+  "lands": false
+ },
+ "A4>G4 leg p r75 d0 e0.8 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 75.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.9,
+  "early": 193.4,
+  "lands": false
+ },
+ "A4>G4 leg p r150 d0 e0.8 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 10.7,
+  "early": 56.1,
+  "lands": true
+ },
+ "A4>G4 leg mf r0 d0 e-1 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 3.1,
+  "early": 5.6,
+  "lands": true
+ },
+ "A4>G4 leg mf r75 d0 e-1 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 75.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 3.3,
+  "early": 4.3,
+  "lands": true
+ },
+ "A4>G4 leg mf r150 d0 e-1 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 3.6,
+  "early": 3.1,
+  "lands": true
+ },
+ "A4>G4 leg mf r0 d0 e0.8 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 3.1,
+  "early": 7.0,
+  "lands": true
+ },
+ "A4>G4 leg mf r75 d0 e0.8 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 75.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 3.4,
+  "early": 4.0,
+  "lands": true
+ },
+ "A4>G4 leg mf r150 d0 e0.8 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 3.5,
+  "early": 2.9,
+  "lands": true
+ },
+ "G4>F4 leg p r0 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.1,
+  "early": 5.4,
+  "lands": true
+ },
+ "G4>F4 leg p r75 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 75.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.8,
+  "early": 5.2,
+  "lands": true
+ },
+ "G4>F4 leg p r150 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.4,
+  "early": 3.3,
+  "lands": true
+ },
+ "G4>F4 leg p r0 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.1,
+  "early": 3.8,
+  "lands": true
+ },
+ "G4>F4 leg p r75 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 75.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.6,
+  "early": 4.3,
+  "lands": true
+ },
+ "G4>F4 leg p r150 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.5,
+  "early": 3.9,
+  "lands": true
+ },
+ "G4>F4 leg mf r0 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 5.7,
+  "early": 5.9,
+  "lands": true
+ },
+ "G4>F4 leg mf r75 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 75.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 4.9,
+  "early": 6.2,
+  "lands": true
+ },
+ "G4>F4 leg mf r150 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 4.9,
+  "early": 8.7,
+  "lands": true
+ },
+ "G4>F4 leg mf r0 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 5.7,
+  "early": 6.4,
+  "lands": true
+ },
+ "G4>F4 leg mf r75 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 75.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 4.9,
+  "early": 6.2,
+  "lands": true
+ },
+ "G4>F4 leg mf r150 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 4.9,
+  "early": 8.4,
+  "lands": true
+ },
+ "E4>G4 leg p r0 d0 e-1 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -224.6,
+  "early": -219.5,
+  "lands": false
+ },
+ "E4>G4 leg p r150 d0 e-1 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 12.0,
+  "early": -164.4,
+  "lands": true
+ },
+ "E4>G4 leg p r300 d0 e-1 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -212.0,
+  "early": -129.9,
+  "lands": false
+ },
+ "E4>G4 leg p r0 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": -214.6,
+  "early": -191.3,
+  "lands": false
+ },
+ "E4>G4 leg p r150 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 12.4,
+  "early": 0.5,
+  "lands": true
+ },
+ "E4>G4 leg p r300 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.8,
+  "cents": 10.0,
+  "early": 12.3,
+  "lands": true
+ },
+ "E4>G4 leg mf r0 d0 e-1 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.5,
+  "early": 6.0,
+  "lands": true
+ },
+ "E4>G4 leg mf r150 d0 e-1 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.6,
+  "early": 7.7,
+  "lands": true
+ },
+ "E4>G4 leg mf r300 d0 e-1 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.1,
+  "early": 21.7,
+  "lands": true
+ },
+ "E4>G4 leg mf r0 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.6,
+  "early": 5.6,
+  "lands": true
+ },
+ "E4>G4 leg mf r150 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.5,
+  "early": 8.2,
+  "lands": true
+ },
+ "E4>G4 leg mf r300 d0 e0.8 +0 s0": {
+  "from": "E4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": -0.0324,
+  "first": 0.9,
+  "cents": 3.1,
+  "early": 8.4,
+  "lands": true
+ },
+ "G4>A4 leg p r0 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": -187.3,
+  "early": -185.9,
+  "lands": false
+ },
+ "G4>A4 leg p r150 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": -187.2,
+  "early": -177.7,
+  "lands": false
+ },
+ "G4>A4 leg p r300 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 6.6,
+  "early": -0.9,
+  "lands": true
+ },
+ "G4>A4 leg p r0 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": -187.4,
+  "early": -183.5,
+  "lands": false
+ },
+ "G4>A4 leg p r150 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": -185.2,
+  "early": -147.1,
+  "lands": false
+ },
+ "G4>A4 leg p r300 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 6.4,
+  "early": 1.2,
+  "lands": true
+ },
+ "G4>A4 leg mf r0 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 5.8,
+  "early": 2.0,
+  "lands": true
+ },
+ "G4>A4 leg mf r150 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 6.0,
+  "early": 6.5,
+  "lands": true
+ },
+ "G4>A4 leg mf r300 d0 e-1 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 5.9,
+  "early": 6.7,
+  "lands": true
+ },
+ "G4>A4 leg mf r0 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 6.2,
+  "early": 5.2,
+  "lands": true
+ },
+ "G4>A4 leg mf r150 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 6.0,
+  "early": 6.7,
+  "lands": true
+ },
+ "G4>A4 leg mf r300 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 6.3,
+  "early": 7.3,
+  "lands": true
+ },
+ "F4>G4 leg p r0 d0 e-1 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": -225.0,
+  "early": -220.8,
+  "lands": false
+ },
+ "F4>G4 leg p r150 d0 e-1 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": -3.6,
+  "early": -183.6,
+  "lands": true
+ },
+ "F4>G4 leg p r300 d0 e-1 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 12.4,
+  "early": -50.7,
+  "lands": true
+ },
+ "F4>G4 leg p r0 d0 e0.8 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": -221.8,
+  "early": -191.0,
+  "lands": false
+ },
+ "F4>G4 leg p r150 d0 e0.8 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": -221.9,
+  "early": -196.4,
+  "lands": false
+ },
+ "F4>G4 leg p r300 d0 e0.8 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 9.9,
+  "early": 13.4,
+  "lands": true
+ },
+ "F4>G4 leg mf r0 d0 e-1 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.6,
+  "early": 5.7,
+  "lands": true
+ },
+ "F4>G4 leg mf r150 d0 e-1 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.6,
+  "early": 5.5,
+  "lands": true
+ },
+ "F4>G4 leg mf r300 d0 e-1 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 194.6,
+  "early": 193.8,
+  "lands": false
+ },
+ "F4>G4 leg mf r0 d0 e0.8 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.7,
+  "early": 5.6,
+  "lands": true
+ },
+ "F4>G4 leg mf r150 d0 e0.8 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.8,
+  "early": 6.8,
+  "lands": true
+ },
+ "F4>G4 leg mf r300 d0 e0.8 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.1,
+  "early": 9.0,
+  "lands": true
+ },
+ "D4>F4 leg p r0 d0 e-1 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": -260.2,
+  "early": -259.8,
+  "lands": false
+ },
+ "D4>F4 leg p r150 d0 e-1 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 2.9,
+  "early": -63.5,
+  "lands": true
+ },
+ "D4>F4 leg p r300 d0 e-1 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 2.8,
+  "early": -53.9,
+  "lands": true
+ },
+ "D4>F4 leg p r0 d0 e0.8 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 3.3,
+  "early": -17.8,
+  "lands": true
+ },
+ "D4>F4 leg p r150 d0 e0.8 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 3.6,
+  "early": -6.3,
+  "lands": true
+ },
+ "D4>F4 leg p r300 d0 e0.8 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 3.9,
+  "early": 2.4,
+  "lands": true
+ },
+ "D4>F4 leg mf r0 d0 e-1 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 4.9,
+  "early": 6.1,
+  "lands": true
+ },
+ "D4>F4 leg mf r150 d0 e-1 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 5.0,
+  "early": 5.6,
+  "lands": true
+ },
+ "D4>F4 leg mf r300 d0 e-1 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": -1.0,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 5.3,
+  "early": 7.6,
+  "lands": true
+ },
+ "D4>F4 leg mf r0 d0 e0.8 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 4.9,
+  "early": 6.9,
+  "lands": true
+ },
+ "D4>F4 leg mf r150 d0 e0.8 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 5.4,
+  "early": 5.9,
+  "lands": true
+ },
+ "D4>F4 leg mf r300 d0 e0.8 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "leg",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 5.1,
+  "early": 7.4,
+  "lands": true
+ },
+ "A4>G4 s p r0 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.8,
+  "early": 203.0,
+  "lands": false
+ },
+ "A4>G4 s p r50 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.9,
+  "early": 202.2,
+  "lands": false
+ },
+ "A4>G4 s p r100 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.8,
+  "early": 198.5,
+  "lands": false
+ },
+ "A4>G4 s p r150 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 12.7,
+  "early": 51.5,
+  "lands": true
+ },
+ "A4>G4 s p r200 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 14.2,
+  "early": -7.9,
+  "lands": true
+ },
+ "A4>G4 s p r0 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.9,
+  "early": 202.3,
+  "lands": false
+ },
+ "A4>G4 s p r50 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 203.8,
+  "early": 197.9,
+  "lands": false
+ },
+ "A4>G4 s p r100 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 56.2,
+  "early": 121.5,
+  "lands": false
+ },
+ "A4>G4 s p r150 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 12.0,
+  "early": 21.1,
+  "lands": true
+ },
+ "A4>G4 s p r200 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.3,
+  "cents": 15.0,
+  "early": -83.5,
+  "lands": true
+ },
+ "A4>G4 s mf r0 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 194.8,
+  "early": 196.0,
+  "lands": false
+ },
+ "A4>G4 s mf r50 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 194.7,
+  "early": 194.1,
+  "lands": false
+ },
+ "A4>G4 s mf r100 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 195.1,
+  "early": 192.6,
+  "lands": false
+ },
+ "A4>G4 s mf r150 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 3.1,
+  "early": 6.7,
+  "lands": true
+ },
+ "A4>G4 s mf r200 d20 e0.3 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": -203.2,
+  "early": -162.5,
+  "lands": false
+ },
+ "A4>G4 s mf r0 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 195.1,
+  "early": 192.4,
+  "lands": false
+ },
+ "A4>G4 s mf r50 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 3.5,
+  "early": 13.1,
+  "lands": true
+ },
+ "A4>G4 s mf r100 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": 3.5,
+  "early": 1.6,
+  "lands": true
+ },
+ "A4>G4 s mf r150 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": -204.1,
+  "early": -173.2,
+  "lands": false
+ },
+ "A4>G4 s mf r200 d20 e0.6 +0 s0": {
+  "from": "A4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   7
+  ],
+  "slide_move_m": -0.0094,
+  "first": 6.1,
+  "cents": -204.9,
+  "early": -210.7,
+  "lands": false
+ },
+ "G4>E4 s p r0 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": 1.1,
+  "early": 12.5,
+  "lands": true
+ },
+ "G4>E4 s p r50 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": 0.8,
+  "early": 4.0,
+  "lands": true
+ },
+ "G4>E4 s p r100 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": 1.1,
+  "early": 2.2,
+  "lands": true
+ },
+ "G4>E4 s p r150 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": 1.1,
+  "early": -14.5,
+  "lands": true
+ },
+ "G4>E4 s p r200 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": -271.4,
+  "early": -267.1,
+  "lands": false
+ },
+ "G4>E4 s p r0 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": 1.0,
+  "early": 4.1,
+  "lands": true
+ },
+ "G4>E4 s p r50 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": 0.7,
+  "early": 1.2,
+  "lands": true
+ },
+ "G4>E4 s p r100 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": 1.0,
+  "early": -0.1,
+  "lands": true
+ },
+ "G4>E4 s p r150 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": 0.9,
+  "early": -4.8,
+  "lands": true
+ },
+ "G4>E4 s p r200 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 7.2,
+  "cents": -271.2,
+  "early": -248.9,
+  "lands": false
+ },
+ "G4>E4 s mf r0 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 236.7,
+  "early": 239.9,
+  "lands": false
+ },
+ "G4>E4 s mf r50 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 0.7,
+  "early": 37.4,
+  "lands": true
+ },
+ "G4>E4 s mf r100 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 1.0,
+  "early": 3.6,
+  "lands": true
+ },
+ "G4>E4 s mf r150 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 1.0,
+  "early": 0.3,
+  "lands": true
+ },
+ "G4>E4 s mf r200 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 0.5,
+  "early": -1.1,
+  "lands": true
+ },
+ "G4>E4 s mf r0 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 0.6,
+  "early": 6.3,
+  "lands": true
+ },
+ "G4>E4 s mf r50 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 1.0,
+  "early": 3.0,
+  "lands": true
+ },
+ "G4>E4 s mf r100 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 0.7,
+  "early": -0.5,
+  "lands": true
+ },
+ "G4>E4 s mf r150 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 0.9,
+  "early": -2.2,
+  "lands": true
+ },
+ "G4>E4 s mf r200 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "E4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": 0.0324,
+  "first": 3.5,
+  "cents": 0.0,
+  "early": -48.1,
+  "lands": true
+ },
+ "A#4>G#4 s p r0 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 0.8,
+  "early": 1.9,
+  "lands": true
+ },
+ "A#4>G#4 s p r50 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 1.0,
+  "early": 1.1,
+  "lands": true
+ },
+ "A#4>G#4 s p r100 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 1.1,
+  "early": -0.0,
+  "lands": true
+ },
+ "A#4>G#4 s p r150 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 1.0,
+  "early": -1.3,
+  "lands": true
+ },
+ "A#4>G#4 s p r200 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 0.8,
+  "early": -2.2,
+  "lands": true
+ },
+ "A#4>G#4 s p r0 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 0.8,
+  "early": 1.9,
+  "lands": true
+ },
+ "A#4>G#4 s p r50 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 1.0,
+  "early": 1.1,
+  "lands": true
+ },
+ "A#4>G#4 s p r100 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 1.1,
+  "early": -0.0,
+  "lands": true
+ },
+ "A#4>G#4 s p r150 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 1.0,
+  "early": -1.3,
+  "lands": true
+ },
+ "A#4>G#4 s p r200 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 7.1,
+  "cents": 0.8,
+  "early": -2.2,
+  "lands": true
+ },
+ "A#4>G#4 s mf r0 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.2,
+  "early": 5.0,
+  "lands": true
+ },
+ "A#4>G#4 s mf r50 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.3,
+  "early": 2.8,
+  "lands": true
+ },
+ "A#4>G#4 s mf r100 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.3,
+  "early": 0.8,
+  "lands": true
+ },
+ "A#4>G#4 s mf r150 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.1,
+  "early": -1.0,
+  "lands": true
+ },
+ "A#4>G#4 s mf r200 d20 e0.3 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.4,
+  "early": -2.6,
+  "lands": true
+ },
+ "A#4>G#4 s mf r0 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.2,
+  "early": 5.0,
+  "lands": true
+ },
+ "A#4>G#4 s mf r50 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.3,
+  "early": 2.8,
+  "lands": true
+ },
+ "A#4>G#4 s mf r100 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.3,
+  "early": 0.8,
+  "lands": true
+ },
+ "A#4>G#4 s mf r150 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.1,
+  "early": -1.0,
+  "lands": true
+ },
+ "A#4>G#4 s mf r200 d20 e0.6 +0 s0": {
+  "from": "A#4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   8,
+   8
+  ],
+  "slide_move_m": 0.1845,
+  "first": 6.2,
+  "cents": 3.4,
+  "early": -2.6,
+  "lands": true
+ },
+ "G4>F4 s p r0 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.2,
+  "early": 15.7,
+  "lands": true
+ },
+ "G4>F4 s p r50 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.8,
+  "early": 6.6,
+  "lands": true
+ },
+ "G4>F4 s p r100 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.8,
+  "early": 4.4,
+  "lands": true
+ },
+ "G4>F4 s p r150 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 4.0,
+  "early": -4.4,
+  "lands": true
+ },
+ "G4>F4 s p r200 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": -260.5,
+  "early": -243.1,
+  "lands": false
+ },
+ "G4>F4 s p r0 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.4,
+  "early": 7.0,
+  "lands": true
+ },
+ "G4>F4 s p r50 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.8,
+  "early": 4.0,
+  "lands": true
+ },
+ "G4>F4 s p r100 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.3,
+  "early": 2.0,
+  "lands": true
+ },
+ "G4>F4 s p r150 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 3.9,
+  "early": 3.2,
+  "lands": true
+ },
+ "G4>F4 s p r200 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 7.2,
+  "cents": 4.0,
+  "early": -31.3,
+  "lands": true
+ },
+ "G4>F4 s mf r0 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 229.7,
+  "early": 236.7,
+  "lands": false
+ },
+ "G4>F4 s mf r50 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 217.5,
+  "early": 232.8,
+  "lands": false
+ },
+ "G4>F4 s mf r100 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 5.1,
+  "early": 11.9,
+  "lands": true
+ },
+ "G4>F4 s mf r150 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 4.9,
+  "early": 4.4,
+  "lands": true
+ },
+ "G4>F4 s mf r200 d20 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 5.6,
+  "early": 5.0,
+  "lands": true
+ },
+ "G4>F4 s mf r0 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 5.2,
+  "early": 13.7,
+  "lands": true
+ },
+ "G4>F4 s mf r50 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 50.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 5.0,
+  "early": 8.7,
+  "lands": true
+ },
+ "G4>F4 s mf r100 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 5.1,
+  "early": 5.7,
+  "lands": true
+ },
+ "G4>F4 s mf r150 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 150.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 4.9,
+  "early": 1.7,
+  "lands": true
+ },
+ "G4>F4 s mf r200 d20 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.02,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   6
+  ],
+  "slide_move_m": -0.0574,
+  "first": 3.5,
+  "cents": 4.6,
+  "early": -31.1,
+  "lands": true
+ },
+ "D4>F4 s p r0 d0 e0.3 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": -260.5,
+  "early": -259.1,
+  "lands": false
+ },
+ "D4>F4 s p r100 d0 e0.3 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": -260.4,
+  "early": -257.3,
+  "lands": false
+ },
+ "D4>F4 s p r200 d0 e0.3 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": -259.8,
+  "early": -236.1,
+  "lands": false
+ },
+ "D4>F4 s p r300 d0 e0.3 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 1.2,
+  "early": -150.3,
+  "lands": true
+ },
+ "D4>F4 s p r0 d0 e0.6 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": -260.3,
+  "early": -256.5,
+  "lands": false
+ },
+ "D4>F4 s p r100 d0 e0.6 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 2.9,
+  "early": -125.1,
+  "lands": true
+ },
+ "D4>F4 s p r200 d0 e0.6 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 2.9,
+  "early": -52.9,
+  "lands": true
+ },
+ "D4>F4 s p r300 d0 e0.6 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 4.0,
+  "early": -1.9,
+  "lands": true
+ },
+ "D4>F4 s mf r0 d0 e0.3 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": -234.9,
+  "early": -235.0,
+  "lands": false
+ },
+ "D4>F4 s mf r100 d0 e0.3 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": -234.5,
+  "early": -229.6,
+  "lands": false
+ },
+ "D4>F4 s mf r200 d0 e0.3 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 5.4,
+  "early": 2.4,
+  "lands": true
+ },
+ "D4>F4 s mf r300 d0 e0.3 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 5.1,
+  "early": 5.3,
+  "lands": true
+ },
+ "D4>F4 s mf r0 d0 e0.6 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": -233.0,
+  "early": -224.4,
+  "lands": false
+ },
+ "D4>F4 s mf r100 d0 e0.6 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 4.7,
+  "early": 4.3,
+  "lands": true
+ },
+ "D4>F4 s mf r200 d0 e0.6 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 5.0,
+  "early": 6.9,
+  "lands": true
+ },
+ "D4>F4 s mf r300 d0 e0.6 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 5.1,
+  "early": 7.5,
+  "lands": true
+ },
+ "F4>G4 s p r0 d0 e0.3 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": -225.0,
+  "early": -219.6,
+  "lands": false
+ },
+ "F4>G4 s p r100 d0 e0.3 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": -224.0,
+  "early": -207.0,
+  "lands": false
+ },
+ "F4>G4 s p r200 d0 e0.3 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 10.9,
+  "early": -158.7,
+  "lands": true
+ },
+ "F4>G4 s p r300 d0 e0.3 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 7.6,
+  "early": -4.8,
+  "lands": true
+ },
+ "F4>G4 s p r0 d0 e0.6 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": -224.6,
+  "early": -213.0,
+  "lands": false
+ },
+ "F4>G4 s p r100 d0 e0.6 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": -224.0,
+  "early": -203.1,
+  "lands": false
+ },
+ "F4>G4 s p r200 d0 e0.6 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 13.0,
+  "early": -96.1,
+  "lands": true
+ },
+ "F4>G4 s p r300 d0 e0.6 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 9.8,
+  "early": -7.0,
+  "lands": true
+ },
+ "F4>G4 s mf r0 d0 e0.3 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": -205.1,
+  "early": -204.4,
+  "lands": false
+ },
+ "F4>G4 s mf r100 d0 e0.3 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": -204.8,
+  "early": -202.8,
+  "lands": false
+ },
+ "F4>G4 s mf r200 d0 e0.3 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.4,
+  "early": 7.3,
+  "lands": true
+ },
+ "F4>G4 s mf r300 d0 e0.3 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 194.8,
+  "early": 192.4,
+  "lands": false
+ },
+ "F4>G4 s mf r0 d0 e0.6 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": -204.6,
+  "early": -204.5,
+  "lands": false
+ },
+ "F4>G4 s mf r100 d0 e0.6 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.8,
+  "early": 6.8,
+  "lands": true
+ },
+ "F4>G4 s mf r200 d0 e0.6 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.7,
+  "early": 7.2,
+  "lands": true
+ },
+ "F4>G4 s mf r300 d0 e0.6 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.3,
+  "early": 24.9,
+  "lands": true
+ },
+ "G4>A4 s p r0 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": -187.2,
+  "early": -185.6,
+  "lands": false
+ },
+ "G4>A4 s p r100 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": -187.6,
+  "early": -183.7,
+  "lands": false
+ },
+ "G4>A4 s p r200 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 5.4,
+  "early": -80.6,
+  "lands": true
+ },
+ "G4>A4 s p r300 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 6.5,
+  "early": -5.9,
+  "lands": true
+ },
+ "G4>A4 s p r0 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": -187.3,
+  "early": -183.5,
+  "lands": false
+ },
+ "G4>A4 s p r100 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": -187.5,
+  "early": -182.8,
+  "lands": false
+ },
+ "G4>A4 s p r200 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 5.9,
+  "early": -30.8,
+  "lands": true
+ },
+ "G4>A4 s p r300 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 6.6,
+  "early": -4.8,
+  "lands": true
+ },
+ "G4>A4 s mf r0 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": -169.7,
+  "early": -168.6,
+  "lands": false
+ },
+ "G4>A4 s mf r100 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": -169.8,
+  "early": -168.0,
+  "lands": false
+ },
+ "G4>A4 s mf r200 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 6.0,
+  "early": 4.3,
+  "lands": true
+ },
+ "G4>A4 s mf r300 d0 e0.3 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.3,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 6.1,
+  "early": 5.8,
+  "lands": true
+ },
+ "G4>A4 s mf r0 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 0.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": -169.5,
+  "early": -167.9,
+  "lands": false
+ },
+ "G4>A4 s mf r100 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 100.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 5.8,
+  "early": 7.1,
+  "lands": true
+ },
+ "G4>A4 s mf r200 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 200.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 5.7,
+  "early": 7.4,
+  "lands": true
+ },
+ "G4>A4 s mf r300 d0 e0.6 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.6,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 6.0,
+  "early": 9.7,
+  "lands": true
+ },
+ "D4>F4 s p r300 d0 e0.8 +-50 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -50.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": -0.9,
+  "early": -18.7,
+  "lands": true
+ },
+ "D4>F4 s p r300 d0 e0.8 +-25 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -25.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 1.2,
+  "early": -4.1,
+  "lands": true
+ },
+ "D4>F4 s p r300 d0 e0.8 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 3.2,
+  "early": 1.4,
+  "lands": true
+ },
+ "D4>F4 s p r300 d0 e0.8 +25 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 25.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 6.0,
+  "early": 5.2,
+  "lands": true
+ },
+ "D4>F4 s p r300 d0 e0.8 +50 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 50.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 7.6,
+  "early": 7.6,
+  "lands": true
+ },
+ "D4>F4 s p r300 d0 e0.8 +75 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 75.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": -1.2,
+  "cents": 9.8,
+  "early": 10.2,
+  "lands": true
+ },
+ "D4>F4 s mf r300 d0 e0.8 +-50 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -50.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": -0.5,
+  "early": 1.0,
+  "lands": true
+ },
+ "D4>F4 s mf r300 d0 e0.8 +-25 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -25.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 2.4,
+  "early": 3.9,
+  "lands": true
+ },
+ "D4>F4 s mf r300 d0 e0.8 +0 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 5.1,
+  "early": 6.8,
+  "lands": true
+ },
+ "D4>F4 s mf r300 d0 e0.8 +25 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 25.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 8.1,
+  "early": 10.8,
+  "lands": true
+ },
+ "D4>F4 s mf r300 d0 e0.8 +50 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 50.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 11.3,
+  "early": 12.8,
+  "lands": true
+ },
+ "D4>F4 s mf r300 d0 e0.8 +75 s0": {
+  "from": "D4",
+  "to": "F4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 75.0,
+  "seed": 0,
+  "p": [
+   5,
+   6
+  ],
+  "slide_move_m": 0.0016,
+  "first": 0.8,
+  "cents": 15.0,
+  "early": 17.9,
+  "lands": true
+ },
+ "F4>G4 s p r300 d0 e0.8 +-50 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -50.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 7.0,
+  "early": -17.9,
+  "lands": true
+ },
+ "F4>G4 s p r300 d0 e0.8 +-25 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -25.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 6.7,
+  "early": -0.3,
+  "lands": true
+ },
+ "F4>G4 s p r300 d0 e0.8 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 8.9,
+  "early": 8.6,
+  "lands": true
+ },
+ "F4>G4 s p r300 d0 e0.8 +25 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 25.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 12.7,
+  "early": 37.4,
+  "lands": true
+ },
+ "F4>G4 s p r300 d0 e0.8 +50 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 50.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 202.6,
+  "early": 111.5,
+  "lands": false
+ },
+ "F4>G4 s p r300 d0 e0.8 +75 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 75.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 3.5,
+  "cents": 210.5,
+  "early": 185.9,
+  "lands": false
+ },
+ "F4>G4 s mf r300 d0 e0.8 +-50 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -50.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": -1.9,
+  "early": -0.3,
+  "lands": true
+ },
+ "F4>G4 s mf r300 d0 e0.8 +-25 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -25.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 0.5,
+  "early": 2.9,
+  "lands": true
+ },
+ "F4>G4 s mf r300 d0 e0.8 +0 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 3.5,
+  "early": 9.5,
+  "lands": true
+ },
+ "F4>G4 s mf r300 d0 e0.8 +25 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 25.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 6.6,
+  "early": 23.4,
+  "lands": true
+ },
+ "F4>G4 s mf r300 d0 e0.8 +50 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 50.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 200.2,
+  "early": 197.8,
+  "lands": false
+ },
+ "F4>G4 s mf r300 d0 e0.8 +75 s0": {
+  "from": "F4",
+  "to": "G4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 75.0,
+  "seed": 0,
+  "p": [
+   6,
+   7
+  ],
+  "slide_move_m": 0.0574,
+  "first": 5.4,
+  "cents": 202.6,
+  "early": 197.4,
+  "lands": false
+ },
+ "G4>G#4 s p r300 d0 e0.8 +-50 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -50.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": -2.6,
+  "early": -6.0,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d0 e0.8 +-25 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -25.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": -0.8,
+  "early": -1.9,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d0 e0.8 +25 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 25.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 2.8,
+  "early": 6.4,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d0 e0.8 +50 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 50.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 4.4,
+  "early": 11.3,
+  "lands": true
+ },
+ "G4>G#4 s p r300 d0 e0.8 +75 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 75.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 7.2,
+  "cents": 8.5,
+  "early": 24.6,
+  "lands": true
+ },
+ "G4>G#4 s mf r300 d0 e0.8 +-50 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -50.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": -3.0,
+  "early": 0.4,
+  "lands": true
+ },
+ "G4>G#4 s mf r300 d0 e0.8 +-25 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -25.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 0.6,
+  "early": 8.5,
+  "lands": true
+ },
+ "G4>G#4 s mf r300 d0 e0.8 +25 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 25.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 7.5,
+  "early": 19.4,
+  "lands": true
+ },
+ "G4>G#4 s mf r300 d0 e0.8 +50 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 50.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 188.0,
+  "early": 183.8,
+  "lands": false
+ },
+ "G4>G#4 s mf r300 d0 e0.8 +75 s0": {
+  "from": "G4",
+  "to": "G#4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 75.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.1141,
+  "first": 3.5,
+  "cents": 190.2,
+  "early": 189.1,
+  "lands": false
+ },
+ "G4>A4 s p r300 d0 e0.8 +-50 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -50.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": -189.2,
+  "early": -167.3,
+  "lands": false
+ },
+ "G4>A4 s p r300 d0 e0.8 +-25 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -25.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 4.0,
+  "early": -27.3,
+  "lands": true
+ },
+ "G4>A4 s p r300 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 6.3,
+  "early": -2.1,
+  "lands": true
+ },
+ "G4>A4 s p r300 d0 e0.8 +25 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 25.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 8.6,
+  "early": 4.4,
+  "lands": true
+ },
+ "G4>A4 s p r300 d0 e0.8 +50 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 50.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 10.5,
+  "early": 9.8,
+  "lands": true
+ },
+ "G4>A4 s p r300 d0 e0.8 +75 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "p",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 75.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 7.2,
+  "cents": 12.7,
+  "early": 14.2,
+  "lands": true
+ },
+ "G4>A4 s mf r300 d0 e0.8 +-50 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -50.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": -0.5,
+  "early": 1.3,
+  "lands": true
+ },
+ "G4>A4 s mf r300 d0 e0.8 +-25 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": -25.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 2.4,
+  "early": 4.9,
+  "lands": true
+ },
+ "G4>A4 s mf r300 d0 e0.8 +0 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 0.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 6.3,
+  "early": 8.5,
+  "lands": true
+ },
+ "G4>A4 s mf r300 d0 e0.8 +25 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 25.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 9.5,
+  "early": 12.8,
+  "lands": true
+ },
+ "G4>A4 s mf r300 d0 e0.8 +50 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 50.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 13.6,
+  "early": 18.7,
+  "lands": true
+ },
+ "G4>A4 s mf r300 d0 e0.8 +75 s0": {
+  "from": "G4",
+  "to": "A4",
+  "how": "s",
+  "dyn": "mf",
+  "reach": 300.0,
+  "dwell": 0.0,
+  "ease": 0.8,
+  "raise_c": 75.0,
+  "seed": 0,
+  "p": [
+   7,
+   8
+  ],
+  "slide_move_m": 0.0094,
+  "first": 3.5,
+  "cents": 17.4,
+  "early": 23.7,
+  "lands": true
+ }
+}

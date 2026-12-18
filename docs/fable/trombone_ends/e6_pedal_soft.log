@@ -1,0 +1,46 @@
+
+A#1: TU Berlin's pp 72.1 dB
+  width 25.0 mm: 16 cells in tune and steady
+    breath 0.15: softest 72.8 dB (-2 c, mass x 0.5, tension 1.2, shut 0.0788); 2 cells
+    breath 0.20: softest 77.1 dB (-4 c, mass x 0.5, tension 1.15, shut 0.0739); 1 cells
+    breath 0.25: softest 76.0 dB (-15 c, mass x 0.7, tension 1.2, shut 0.0818); 3 cells
+    breath 0.30: softest 79.9 dB (-22 c, mass x 0.7, tension 1.15, shut 0.077); 3 cells
+    breath 0.40: softest 82.7 dB (-6 c, mass x 0.7, tension 1.15, shut 0.0791); 3 cells
+    breath 0.50: softest 80.5 dB (-18 c, mass x 1.0, tension 1.2, shut 0.0869); 4 cells
+  width 17.5 mm: 10 cells in tune and steady
+    breath 0.15: none (25 cells sound)
+    breath 0.20: softest 73.7 dB (-21 c, mass x 0.5, tension 1.2, shut 0.0834); 1 cells
+    breath 0.25: softest 76.0 dB (-6 c, mass x 0.5, tension 1.2, shut 0.0858); 2 cells
+    breath 0.30: softest 79.9 dB (-12 c, mass x 0.5, tension 1.15, shut 0.0796); 1 cells
+    breath 0.40: softest 78.2 dB (-23 c, mass x 0.7, tension 1.2, shut 0.0891); 3 cells
+    breath 0.50: softest 81.4 dB (-29 c, mass x 0.5, tension 1.2, shut 0.1344); 3 cells
+  width 13.0 mm: 3 cells in tune and steady
+    breath 0.15: none (25 cells sound)
+    breath 0.20: none (25 cells sound)
+    breath 0.25: none (25 cells sound)
+    breath 0.30: softest 75.6 dB (-29 c, mass x 0.5, tension 1.2, shut 0.0903); 1 cells
+    breath 0.40: softest 80.8 dB (-29 c, mass x 0.5, tension 1.15, shut 0.0873); 1 cells
+    breath 0.50: softest 86.7 dB (-30 c, mass x 0.5, tension 1.1, shut 0.0803); 1 cells
+
+G#1: TU Berlin's pp None dB
+  width 25.0 mm: 17 cells in tune and steady
+    breath 0.15: softest 69.9 dB (-6 c, mass x 0.5, tension 1.2, shut 0.0801); 2 cells
+    breath 0.20: softest 75.1 dB (-10 c, mass x 0.5, tension 1.15, shut 0.0752); 1 cells
+    breath 0.25: softest 73.8 dB (-22 c, mass x 0.7, tension 1.2, shut 0.0837); 3 cells
+    breath 0.30: softest 75.7 dB (-6 c, mass x 0.7, tension 1.2, shut 0.084); 4 cells
+    breath 0.40: softest 78.8 dB (+16 c, mass x 0.7, tension 1.2, shut 0.0845); 3 cells
+    breath 0.50: softest 78.7 dB (-25 c, mass x 1.0, tension 1.2, shut 0.0874); 4 cells
+  width 17.5 mm: 13 cells in tune and steady
+    breath 0.15: none (25 cells sound)
+    breath 0.20: softest 71.4 dB (-26 c, mass x 0.5, tension 1.2, shut 0.0838); 1 cells
+    breath 0.25: softest 73.7 dB (-9 c, mass x 0.5, tension 1.2, shut 0.0854); 2 cells
+    breath 0.30: softest 75.7 dB (+4 c, mass x 0.5, tension 1.2, shut 0.0858); 2 cells
+    breath 0.40: softest 76.2 dB (-29 c, mass x 0.7, tension 1.2, shut 0.0897); 4 cells
+    breath 0.50: softest 78.1 dB (-19 c, mass x 0.5, tension 1.2, shut 0.1329); 4 cells
+  width 13.0 mm: 3 cells in tune and steady
+    breath 0.15: none (25 cells sound)
+    breath 0.20: none (25 cells sound)
+    breath 0.25: none (25 cells sound)
+    breath 0.30: none (25 cells sound)
+    breath 0.40: softest 79.5 dB (-30 c, mass x 0.5, tension 1.15, shut 0.0883); 1 cells
+    breath 0.50: softest 81.1 dB (-20 c, mass x 0.5, tension 1.15, shut 0.093); 2 cells

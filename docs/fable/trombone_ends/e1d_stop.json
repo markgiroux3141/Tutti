@@ -1,0 +1,1367 @@
+[
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "as played",
+  "cents": -228.1
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +5 ms",
+  "cents": 1.1
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +10 ms",
+  "cents": 1.8
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +15 ms",
+  "cents": 1.0
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +20 ms",
+  "cents": -17.1
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +30 ms",
+  "cents": 1.6
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "lips +10 c",
+  "cents": -43.6
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "lips +25 c",
+  "cents": -9.4
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "lips +50 c",
+  "cents": 3.2
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "lips +75 c",
+  "cents": 8.6
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "puff +2 dB",
+  "cents": -229.5
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "puff +4 dB",
+  "cents": -229.5
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "puff +6 dB",
+  "cents": -231.1
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "as played",
+  "cents": -230.5
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +5 ms",
+  "cents": -230.1
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +10 ms",
+  "cents": 6.2
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +15 ms",
+  "cents": 5.0
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +20 ms",
+  "cents": 5.9
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +30 ms",
+  "cents": 4.6
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "lips +10 c",
+  "cents": -228.9
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "lips +25 c",
+  "cents": -226.9
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "lips +50 c",
+  "cents": 10.9
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "lips +75 c",
+  "cents": 10.8
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "puff +2 dB",
+  "cents": -230.6
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "puff +4 dB",
+  "cents": -230.1
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "puff +6 dB",
+  "cents": 5.9
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "as played",
+  "cents": -223.6
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +5 ms",
+  "cents": 3.6
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +10 ms",
+  "cents": 3.5
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +15 ms",
+  "cents": 3.6
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +20 ms",
+  "cents": -223.7
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +30 ms",
+  "cents": 3.4
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "lips +10 c",
+  "cents": 4.9
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "lips +25 c",
+  "cents": 5.2
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "lips +50 c",
+  "cents": 7.3
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "lips +75 c",
+  "cents": 9.1
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "puff +2 dB",
+  "cents": 3.4
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "puff +4 dB",
+  "cents": 3.1
+ },
+ {
+  "from": "F4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "puff +6 dB",
+  "cents": 3.1
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "as played",
+  "cents": -8.3
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +5 ms",
+  "cents": -78.0
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +10 ms",
+  "cents": 2.0
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +15 ms",
+  "cents": 2.0
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +20 ms",
+  "cents": -4.1
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "stop +30 ms",
+  "cents": -4.5
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "lips +10 c",
+  "cents": 2.0
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "lips +25 c",
+  "cents": 3.7
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "lips +50 c",
+  "cents": 5.6
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "lips +75 c",
+  "cents": 8.0
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "puff +2 dB",
+  "cents": -195.3
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "puff +4 dB",
+  "cents": -230.3
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "pp",
+  "case": "puff +6 dB",
+  "cents": -230.6
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "as played",
+  "cents": -229.9
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +5 ms",
+  "cents": -229.8
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +10 ms",
+  "cents": 6.6
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +15 ms",
+  "cents": 6.7
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +20 ms",
+  "cents": 6.3
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "stop +30 ms",
+  "cents": 10.7
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "lips +10 c",
+  "cents": -228.4
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "lips +25 c",
+  "cents": 9.0
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "lips +50 c",
+  "cents": 9.7
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "lips +75 c",
+  "cents": 10.2
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "puff +2 dB",
+  "cents": -229.9
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "puff +4 dB",
+  "cents": 7.5
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "p",
+  "case": "puff +6 dB",
+  "cents": 5.7
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "as played",
+  "cents": 3.8
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +5 ms",
+  "cents": 4.0
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +10 ms",
+  "cents": 3.8
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +15 ms",
+  "cents": 3.4
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +20 ms",
+  "cents": -223.4
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "stop +30 ms",
+  "cents": 3.6
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "lips +10 c",
+  "cents": 4.3
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "lips +25 c",
+  "cents": 5.5
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "lips +50 c",
+  "cents": 6.9
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "lips +75 c",
+  "cents": 9.1
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "puff +2 dB",
+  "cents": 3.2
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "puff +4 dB",
+  "cents": 3.2
+ },
+ {
+  "from": "E4",
+  "to": "G4",
+  "dyn": "mp",
+  "case": "puff +6 dB",
+  "cents": 3.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "as played",
+  "cents": -1.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "stop +5 ms",
+  "cents": 1.3
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "stop +10 ms",
+  "cents": 1.0
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "stop +15 ms",
+  "cents": -4.9
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "stop +20 ms",
+  "cents": -5.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "stop +30 ms",
+  "cents": 1.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "lips +10 c",
+  "cents": 2.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "lips +25 c",
+  "cents": 2.8
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "lips +50 c",
+  "cents": 5.2
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "lips +75 c",
+  "cents": 7.3
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "puff +2 dB",
+  "cents": -212.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "puff +4 dB",
+  "cents": -212.3
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "pp",
+  "case": "puff +6 dB",
+  "cents": -212.3
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "as played",
+  "cents": -211.5
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "stop +5 ms",
+  "cents": -9.0
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "stop +10 ms",
+  "cents": -211.5
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "stop +15 ms",
+  "cents": -211.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "stop +20 ms",
+  "cents": -211.3
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "stop +30 ms",
+  "cents": 3.0
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "lips +10 c",
+  "cents": 3.5
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "lips +25 c",
+  "cents": 5.1
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "lips +50 c",
+  "cents": 7.6
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "lips +75 c",
+  "cents": 9.2
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "puff +2 dB",
+  "cents": -211.5
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "puff +4 dB",
+  "cents": -211.5
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "p",
+  "case": "puff +6 dB",
+  "cents": -211.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "as played",
+  "cents": -205.2
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "stop +5 ms",
+  "cents": -205.1
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "stop +10 ms",
+  "cents": -205.2
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "stop +15 ms",
+  "cents": -205.1
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "stop +20 ms",
+  "cents": -205.2
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "stop +30 ms",
+  "cents": -205.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "lips +10 c",
+  "cents": 3.0
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "lips +25 c",
+  "cents": 4.2
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "lips +50 c",
+  "cents": 6.9
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "lips +75 c",
+  "cents": 9.4
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "puff +2 dB",
+  "cents": -205.2
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "puff +4 dB",
+  "cents": -205.5
+ },
+ {
+  "from": "G4",
+  "to": "A#4",
+  "dyn": "mp",
+  "case": "puff +6 dB",
+  "cents": -205.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "as played",
+  "cents": -191.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +5 ms",
+  "cents": -191.7
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +10 ms",
+  "cents": -24.0
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +15 ms",
+  "cents": 0.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +20 ms",
+  "cents": 0.4
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +30 ms",
+  "cents": -186.7
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "lips +10 c",
+  "cents": -8.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "lips +25 c",
+  "cents": 2.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "lips +50 c",
+  "cents": -1195.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "lips +75 c",
+  "cents": -1192.7
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "puff +2 dB",
+  "cents": -191.8
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "puff +4 dB",
+  "cents": -192.5
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "puff +6 dB",
+  "cents": -192.2
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "as played",
+  "cents": -191.4
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +5 ms",
+  "cents": -191.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +10 ms",
+  "cents": -191.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +15 ms",
+  "cents": -191.0
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +20 ms",
+  "cents": -190.8
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +30 ms",
+  "cents": -191.7
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "lips +10 c",
+  "cents": -190.8
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "lips +25 c",
+  "cents": 5.0
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "lips +50 c",
+  "cents": 6.5
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "lips +75 c",
+  "cents": 9.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "puff +2 dB",
+  "cents": -191.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "puff +4 dB",
+  "cents": -191.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "puff +6 dB",
+  "cents": -191.4
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "as played",
+  "cents": -186.7
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +5 ms",
+  "cents": -186.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +10 ms",
+  "cents": -186.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +15 ms",
+  "cents": -186.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +20 ms",
+  "cents": -186.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +30 ms",
+  "cents": -186.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "lips +10 c",
+  "cents": -185.1
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "lips +25 c",
+  "cents": 4.0
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "lips +50 c",
+  "cents": 6.3
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "lips +75 c",
+  "cents": 9.2
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "puff +2 dB",
+  "cents": -186.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "puff +4 dB",
+  "cents": -186.6
+ },
+ {
+  "from": "G4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "puff +6 dB",
+  "cents": 1.7
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "as played",
+  "cents": 0.2
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +5 ms",
+  "cents": 0.4
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +10 ms",
+  "cents": 0.2
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +15 ms",
+  "cents": 0.6
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +20 ms",
+  "cents": 0.5
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "stop +30 ms",
+  "cents": 0.2
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "lips +10 c",
+  "cents": 1.4
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "lips +25 c",
+  "cents": 2.3
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "lips +50 c",
+  "cents": -1195.2
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "lips +75 c",
+  "cents": -1192.7
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "puff +2 dB",
+  "cents": 0.3
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "puff +4 dB",
+  "cents": -5.0
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "pp",
+  "case": "puff +6 dB",
+  "cents": -191.4
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "as played",
+  "cents": 2.6
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +5 ms",
+  "cents": 2.9
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +10 ms",
+  "cents": 2.7
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +15 ms",
+  "cents": 3.0
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +20 ms",
+  "cents": 2.3
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "stop +30 ms",
+  "cents": -190.4
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "lips +10 c",
+  "cents": 3.6
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "lips +25 c",
+  "cents": 4.8
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "lips +50 c",
+  "cents": 6.5
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "lips +75 c",
+  "cents": 9.1
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "puff +2 dB",
+  "cents": 2.9
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "puff +4 dB",
+  "cents": -190.2
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "p",
+  "case": "puff +6 dB",
+  "cents": -190.2
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "as played",
+  "cents": -187.0
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +5 ms",
+  "cents": 1.8
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +10 ms",
+  "cents": 1.6
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +15 ms",
+  "cents": 1.9
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +20 ms",
+  "cents": 1.9
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "stop +30 ms",
+  "cents": 1.5
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "lips +10 c",
+  "cents": 2.5
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "lips +25 c",
+  "cents": 4.0
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "lips +50 c",
+  "cents": 7.1
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "lips +75 c",
+  "cents": 9.3
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "puff +2 dB",
+  "cents": 1.9
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "puff +4 dB",
+  "cents": 1.5
+ },
+ {
+  "from": "F4",
+  "to": "A4",
+  "dyn": "mp",
+  "case": "puff +6 dB",
+  "cents": 1.5
+ }
+]

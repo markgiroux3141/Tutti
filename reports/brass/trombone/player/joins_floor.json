@@ -1,0 +1,3045 @@
+{
+ "fit": "floor",
+ "rows": [
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 1.8,
+   "cents": -228.0,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 1.6,
+   "cents": -227.9,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 4.1,
+   "cents": -225.5,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -1.6,
+   "cents": -21.7,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 0,
+   "first": -0.3,
+   "cents": -230.5,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 1,
+   "first": -0.2,
+   "cents": -232.5,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 2,
+   "first": 6.0,
+   "cents": -228.6,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 3,
+   "first": -3.4,
+   "cents": -229.9,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 0,
+   "first": -0.6,
+   "cents": -223.8,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 1,
+   "first": -0.2,
+   "cents": -226.3,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 6.1,
+   "cents": 3.6,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 3,
+   "first": -4.9,
+   "cents": -223.0,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 0,
+   "first": 1.0,
+   "cents": -216.5,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.4,
+   "cents": -218.7,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 9.4,
+   "cents": -0.7,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -5.3,
+   "cents": -2.6,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.7,
+   "cents": 0.4,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.2,
+   "cents": -212.9,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 2.7,
+   "cents": -211.8,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": -0.0,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 0,
+   "first": 4.0,
+   "cents": -211.6,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 1,
+   "first": 4.1,
+   "cents": -213.8,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 2,
+   "first": 9.1,
+   "cents": -210.7,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 3,
+   "first": 4.2,
+   "cents": -211.0,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 2.2,
+   "cents": -205.0,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 1.9,
+   "cents": -207.7,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 8.5,
+   "cents": -204.4,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 1.6,
+   "cents": -204.7,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -2.7,
+   "cents": -195.3,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 1,
+   "first": -0.6,
+   "cents": -198.6,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 6.3,
+   "cents": -2.1,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A#4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -1.9,
+   "cents": -2.1,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.8,
+   "cents": -7.5,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.9,
+   "cents": -223.7,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 3.6,
+   "cents": -41.6,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -3.0,
+   "cents": -1.9,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 0,
+   "first": 0.8,
+   "cents": -230.3,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 1,
+   "first": 0.8,
+   "cents": -232.6,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 2,
+   "first": 7.3,
+   "cents": -228.4,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 3,
+   "first": -2.9,
+   "cents": -230.3,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 0.5,
+   "cents": 2.9,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 0.6,
+   "cents": -226.2,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 7.3,
+   "cents": 3.1,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 3,
+   "first": -4.8,
+   "cents": 0.4,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 0,
+   "first": 0.9,
+   "cents": -1.7,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.1,
+   "cents": -1.1,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 9.3,
+   "cents": -0.6,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -4.8,
+   "cents": -2.6,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.7,
+   "cents": -191.4,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.2,
+   "cents": -192.2,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 2.6,
+   "cents": -190.8,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": -192.7,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 0,
+   "first": 4.1,
+   "cents": -191.1,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 1,
+   "first": 4.1,
+   "cents": -192.7,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 2,
+   "first": 9.1,
+   "cents": -190.0,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 3,
+   "first": 4.1,
+   "cents": -191.7,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 2.1,
+   "cents": -187.6,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 1.9,
+   "cents": -188.5,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 8.6,
+   "cents": -185.8,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 1.7,
+   "cents": -187.6,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -2.5,
+   "cents": -178.8,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 1,
+   "first": -0.8,
+   "cents": -182.1,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 6.2,
+   "cents": -0.5,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -2.0,
+   "cents": -3.0,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 1.8,
+   "cents": 0.1,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 1.6,
+   "cents": 0.1,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 4.1,
+   "cents": 1.6,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -1.6,
+   "cents": -0.5,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 0,
+   "first": -0.3,
+   "cents": 2.5,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 1,
+   "first": -0.3,
+   "cents": 2.6,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 2,
+   "first": 6.0,
+   "cents": 3.9,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "p",
+   "seed": 3,
+   "first": -3.4,
+   "cents": 0.9,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 0,
+   "first": -0.6,
+   "cents": 1.3,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 1,
+   "first": -0.3,
+   "cents": -186.1,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 6.2,
+   "cents": 2.1,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mp",
+   "seed": 3,
+   "first": -4.9,
+   "cents": -0.6,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 0,
+   "first": 1.0,
+   "cents": -1.0,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.3,
+   "cents": -0.9,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 9.4,
+   "cents": -0.4,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "A4",
+   "how": "t",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -5.3,
+   "cents": -3.2,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.8,
+   "cents": 1.8,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.1,
+   "cents": -1.5,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 2.8,
+   "cents": 0.0,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -5.0,
+   "cents": -0.9,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 0,
+   "first": -1.2,
+   "cents": -265.8,
+   "lands": false
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 1,
+   "first": -1.2,
+   "cents": -270.0,
+   "lands": false
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 2,
+   "first": 5.2,
+   "cents": -266.8,
+   "lands": false
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 3,
+   "first": -7.9,
+   "cents": -268.3,
+   "lands": false
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 0,
+   "first": -1.0,
+   "cents": -0.9,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 0.3,
+   "cents": -4.0,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 5.7,
+   "cents": -2.4,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 3,
+   "first": -6.3,
+   "cents": -3.8,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 0,
+   "first": 0.8,
+   "cents": 0.8,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.8,
+   "cents": -2.3,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 10.1,
+   "cents": -1.4,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -5.0,
+   "cents": -2.1,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.8,
+   "cents": -24.8,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.9,
+   "cents": -94.5,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 3.6,
+   "cents": -62.1,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -2.9,
+   "cents": -10.2,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 0,
+   "first": 0.8,
+   "cents": -230.7,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 1,
+   "first": 0.9,
+   "cents": -232.6,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 2,
+   "first": 7.3,
+   "cents": -228.1,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 3,
+   "first": -2.9,
+   "cents": -229.9,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 0.5,
+   "cents": -223.6,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 0.6,
+   "cents": -226.0,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 7.3,
+   "cents": -222.3,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 3,
+   "first": -4.9,
+   "cents": -222.8,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 0,
+   "first": 0.9,
+   "cents": -2.8,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.1,
+   "cents": -219.0,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 9.3,
+   "cents": -0.1,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -4.7,
+   "cents": -3.2,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.7,
+   "cents": -189.4,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.2,
+   "cents": -186.5,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 2.6,
+   "cents": -180.2,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": -183.0,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 0,
+   "first": 4.1,
+   "cents": -190.3,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 1,
+   "first": 4.1,
+   "cents": -191.4,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 2,
+   "first": 9.1,
+   "cents": -187.0,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 3,
+   "first": 4.1,
+   "cents": -190.1,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 2.1,
+   "cents": -186.5,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 1.8,
+   "cents": -188.1,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 8.6,
+   "cents": 1.8,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 1.7,
+   "cents": -187.6,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -2.5,
+   "cents": -1.1,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 1,
+   "first": -0.8,
+   "cents": -0.6,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 6.2,
+   "cents": -0.7,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -2.0,
+   "cents": -3.1,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 1.8,
+   "cents": -24.4,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 1.6,
+   "cents": -64.1,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 4.1,
+   "cents": -25.3,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -1.6,
+   "cents": -9.4,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 0,
+   "first": -0.3,
+   "cents": -230.7,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 1,
+   "first": -0.2,
+   "cents": -232.7,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 2,
+   "first": 6.0,
+   "cents": -228.3,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 3,
+   "first": -3.4,
+   "cents": -230.4,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 0,
+   "first": -0.6,
+   "cents": -223.2,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 1,
+   "first": -0.3,
+   "cents": -226.2,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 6.3,
+   "cents": 3.1,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 3,
+   "first": -4.9,
+   "cents": -223.4,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 0,
+   "first": 1.0,
+   "cents": -216.6,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.4,
+   "cents": -219.3,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 9.3,
+   "cents": -0.0,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -5.3,
+   "cents": -212.1,
+   "lands": false
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.1,
+   "cents": 1.7,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 1,
+   "first": -0.3,
+   "cents": 2.1,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 1.5,
+   "cents": 3.1,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": 0.1,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 0,
+   "first": 2.4,
+   "cents": 8.6,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 1,
+   "first": 2.7,
+   "cents": 6.1,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 2,
+   "first": 8.9,
+   "cents": 9.1,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 3,
+   "first": 3.2,
+   "cents": 6.7,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 1.0,
+   "cents": 2.4,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 1.8,
+   "cents": 4.9,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 8.3,
+   "cents": 2.0,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": 1.1,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -1.1,
+   "cents": -2.7,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 0.3,
+   "cents": -1.5,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 8.2,
+   "cents": -1.5,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -2.9,
+   "cents": -3.3,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.8,
+   "cents": 1.9,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.2,
+   "cents": 0.9,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 2.7,
+   "cents": 1.6,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": -0.3,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 0,
+   "first": 4.0,
+   "cents": -0.3,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 1,
+   "first": 4.0,
+   "cents": -1.7,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 2,
+   "first": 9.1,
+   "cents": -1.4,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 3,
+   "first": 4.3,
+   "cents": -3.3,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 2.1,
+   "cents": -1.0,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 1.9,
+   "cents": -3.1,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 8.6,
+   "cents": -1.9,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 1.7,
+   "cents": -3.6,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -2.7,
+   "cents": 0.8,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 1,
+   "first": -0.7,
+   "cents": -2.4,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 6.2,
+   "cents": -0.8,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -1.9,
+   "cents": -2.0,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 1.3,
+   "cents": -0.2,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 1,
+   "first": -1199.2,
+   "cents": -1.0,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 3.4,
+   "cents": 0.5,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -1.3,
+   "cents": -1.7,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 0,
+   "first": 2.7,
+   "cents": 0.2,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 1,
+   "first": 3.6,
+   "cents": -1.3,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 2,
+   "first": 10.1,
+   "cents": -0.1,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 3,
+   "first": 2.5,
+   "cents": -1.7,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 1.1,
+   "cents": -0.7,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 1,
+   "first": -203.7,
+   "cents": -186.3,
+   "lands": false
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 9.4,
+   "cents": -2.7,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 0.0,
+   "cents": -3.9,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -1.1,
+   "cents": -1.7,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.3,
+   "cents": -4.6,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 9.9,
+   "cents": -3.7,
+   "lands": true
+  },
+  {
+   "from": "A#4",
+   "to": "G#4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -4.6,
+   "cents": -4.0,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.7,
+   "cents": 0.8,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.2,
+   "cents": 0.4,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 2.6,
+   "cents": 1.1,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "pp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": -1.1,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 0,
+   "first": 4.1,
+   "cents": 0.7,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 1,
+   "first": 4.1,
+   "cents": -1.7,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 2,
+   "first": 9.1,
+   "cents": 0.2,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "p",
+   "seed": 3,
+   "first": 4.1,
+   "cents": -2.3,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 2.1,
+   "cents": 0.4,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 1.9,
+   "cents": -2.4,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 8.6,
+   "cents": -0.9,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 1.7,
+   "cents": -2.7,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -2.5,
+   "cents": 0.9,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 1,
+   "first": -0.7,
+   "cents": -2.5,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 6.2,
+   "cents": -0.9,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "E4",
+   "how": "s",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -2.0,
+   "cents": -2.0,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.8,
+   "cents": 2.1,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.1,
+   "cents": -0.1,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 2.8,
+   "cents": 0.7,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -5.0,
+   "cents": -1.2,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 0,
+   "first": -1.2,
+   "cents": -265.6,
+   "lands": false
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 1,
+   "first": -1.2,
+   "cents": -270.1,
+   "lands": false
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 2,
+   "first": 5.2,
+   "cents": -267.3,
+   "lands": false
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 3,
+   "first": -7.9,
+   "cents": -268.3,
+   "lands": false
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 0,
+   "first": -1.0,
+   "cents": -0.6,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 0.1,
+   "cents": -3.7,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 5.7,
+   "cents": -1.5,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 3,
+   "first": -6.3,
+   "cents": -3.2,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 0,
+   "first": 0.8,
+   "cents": 0.9,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.8,
+   "cents": -2.4,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 10.1,
+   "cents": -1.5,
+   "lands": true
+  },
+  {
+   "from": "D4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -5.0,
+   "cents": -2.2,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.8,
+   "cents": -36.7,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.9,
+   "cents": -218.1,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 3.6,
+   "cents": -53.4,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -3.1,
+   "cents": -11.7,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 0,
+   "first": 0.8,
+   "cents": -230.1,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 1,
+   "first": 0.8,
+   "cents": -232.2,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 2,
+   "first": 7.3,
+   "cents": -228.7,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 3,
+   "first": -2.9,
+   "cents": -230.2,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 0.5,
+   "cents": 2.1,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 0.6,
+   "cents": -225.8,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 7.3,
+   "cents": -222.0,
+   "lands": false
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 3,
+   "first": -4.9,
+   "cents": 0.3,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 0,
+   "first": 0.9,
+   "cents": -2.1,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.1,
+   "cents": -1.4,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 9.3,
+   "cents": -0.8,
+   "lands": true
+  },
+  {
+   "from": "E4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -4.8,
+   "cents": -3.1,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.7,
+   "cents": -190.4,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.2,
+   "cents": -192.0,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 2.6,
+   "cents": -189.9,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": -37.8,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 0,
+   "first": 4.1,
+   "cents": -190.0,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 1,
+   "first": 4.1,
+   "cents": -191.4,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 2,
+   "first": 9.1,
+   "cents": -187.3,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 3,
+   "first": 4.1,
+   "cents": -189.6,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 2.1,
+   "cents": 1.3,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 2.1,
+   "cents": 1.9,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 8.6,
+   "cents": 2.2,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 1.7,
+   "cents": -0.5,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -2.5,
+   "cents": -0.9,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 1,
+   "first": -0.8,
+   "cents": -0.6,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 6.2,
+   "cents": -0.4,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "A4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -2.0,
+   "cents": -3.1,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 1.8,
+   "cents": -27.9,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 1.6,
+   "cents": -57.9,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 4.1,
+   "cents": -21.8,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 3,
+   "first": -1.6,
+   "cents": -7.2,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 0,
+   "first": -0.3,
+   "cents": -230.7,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 1,
+   "first": -0.2,
+   "cents": -232.5,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 2,
+   "first": 6.0,
+   "cents": -228.7,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 3,
+   "first": -3.4,
+   "cents": -230.0,
+   "lands": false
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 0,
+   "first": -0.6,
+   "cents": 2.1,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 1,
+   "first": -0.3,
+   "cents": 4.8,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 6.2,
+   "cents": 3.4,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 3,
+   "first": -4.9,
+   "cents": 0.5,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 0,
+   "first": 1.0,
+   "cents": -2.3,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 1.5,
+   "cents": -1.6,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 9.3,
+   "cents": -0.8,
+   "lands": true
+  },
+  {
+   "from": "F4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -5.3,
+   "cents": -2.9,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.1,
+   "cents": 2.1,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 1,
+   "first": -0.3,
+   "cents": 2.1,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 1.5,
+   "cents": 2.6,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": 0.5,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 0,
+   "first": 2.4,
+   "cents": 9.6,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 1,
+   "first": 2.7,
+   "cents": 6.5,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 2,
+   "first": 8.9,
+   "cents": 7.1,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 3,
+   "first": 3.3,
+   "cents": 6.2,
+   "lands": true
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 1.0,
+   "cents": -224.2,
+   "lands": false
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 1.8,
+   "cents": -226.0,
+   "lands": false
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 8.3,
+   "cents": -222.3,
+   "lands": false
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 0.9,
+   "cents": -222.3,
+   "lands": false
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -1.1,
+   "cents": -216.5,
+   "lands": false
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 1,
+   "first": 0.3,
+   "cents": -219.5,
+   "lands": false
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 8.2,
+   "cents": -210.5,
+   "lands": false
+  },
+  {
+   "from": "A4",
+   "to": "G4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -2.8,
+   "cents": -212.1,
+   "lands": false
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 0,
+   "first": 0.8,
+   "cents": 1.6,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 1,
+   "first": 0.2,
+   "cents": 1.0,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 2,
+   "first": 2.7,
+   "cents": 1.7,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "pp",
+   "seed": 3,
+   "first": 0.8,
+   "cents": -0.2,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 0,
+   "first": 4.0,
+   "cents": -0.0,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 1,
+   "first": 4.0,
+   "cents": -2.4,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 2,
+   "first": 9.1,
+   "cents": -1.3,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "p",
+   "seed": 3,
+   "first": 4.3,
+   "cents": -3.5,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 0,
+   "first": 2.1,
+   "cents": -0.7,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 1,
+   "first": 1.9,
+   "cents": -3.7,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 2,
+   "first": 8.6,
+   "cents": -1.6,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mp",
+   "seed": 3,
+   "first": 1.7,
+   "cents": -3.5,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 0,
+   "first": -2.7,
+   "cents": 1.0,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 1,
+   "first": -0.7,
+   "cents": -2.3,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 2,
+   "first": 6.2,
+   "cents": -1.1,
+   "lands": true
+  },
+  {
+   "from": "G4",
+   "to": "F4",
+   "how": "leg",
+   "dyn": "mf",
+   "seed": 3,
+   "first": -2.0,
+   "cents": -2.0,
+   "lands": true
+  }
+ ]
+}
