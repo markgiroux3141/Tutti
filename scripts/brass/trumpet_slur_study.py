@@ -41,7 +41,6 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.brass import lips
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
 from tutti.brass import trumpet_tension as tension  # noqa: E402
@@ -68,7 +67,9 @@ def line_of(name: str, vel: float) -> list[tp.LineNote]:
     elif name == "study":  # the whole study phrase, as trumpet_phrases.py renders it
         import importlib.util
 
-        spec = importlib.util.spec_from_file_location("ph", ROOT / "scripts" / "brass" / "trumpet_phrases.py")
+        spec = importlib.util.spec_from_file_location(
+            "ph", ROOT / "scripts" / "brass" / "trumpet_phrases.py"
+        )
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         line = tp.from_phrase(mod.passages()["study"].notes)
@@ -197,9 +198,10 @@ def analyse(out: dict, line: list[tp.LineNote], offs: np.ndarray) -> list[dict]:
 def _run(args):
     lname, dyn, habits, seed = args
     line = line_of(lname, lab.DYNAMICS[dyn])
-    ctl = tp.controls(line, tension.chart(), tp.seconds_of(line), habits, seed=seed)
+    moves: list = []
+    ctl = tp.controls(line, tension.chart(), tp.seconds_of(line), habits, seed=seed, moves=moves)
     horn, net = lab.net_for()
-    out = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)
+    out = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)
     if not np.all(np.isfinite(out["radiated"])):
         return f"{lname}_{dyn}_s{seed}", None, None
     rows = analyse(out, line, lip_offsets(line, habits, seed))

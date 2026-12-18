@@ -495,9 +495,10 @@ def _air_phrase(args):
     ]
     local[0].slurred = False
     seconds = tp.seconds_of(local, pc.TAIL_S)
-    ctl = tp.controls(local, tension.chart(), seconds, habits, seed=1000 * seed + k)
+    moves: list = []
+    ctl = tp.controls(local, tension.chart(), seconds, habits, seed=1000 * seed + k, moves=moves)
     horn, net = lab.net_for()
-    out = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)
+    out = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)
     return k, t0, out["radiated"], out["mouthpiece"]
 
 

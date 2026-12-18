@@ -44,7 +44,7 @@ IOWA = ref.Set(
 # (the user's ear on both: the trumpet's "a little thinner", the horn's "a little rounder and
 # fuller"; adopted once its stopped line no longer went flat as it rose). A study of the
 # first lip asks for it by name (``--lip trumpet``): its files have no lip in their names.
-# - "trumpet": the trumpet's lip (``trumpet_lab.LIP``, every value's source there), the horn's
+# - "trumpet": the trumpet's lip (``trumpet_lab.LIP_WIDE``, every value's source there), the horn's
 #   first lip: its masses scale with the note as Adachi & Sato's, its opening is a trumpet's.
 # - "horn": the horn's own lip, the trumpet's with the lip channel 3.5 mm long where the
 #   trumpet's is 2 mm (``thick_m``: the lips' thickness along the flow, which carries the
@@ -77,16 +77,22 @@ IOWA = ref.Set(
 #   dials the one that puts the radiated fundamental of B1, D2, E2 and A2 9-17 dB under the
 #   strongest harmonic at mf in tune; the horn's lip 1-8 dB, two hornists 16-25 dB).
 LIPS: dict[str, lips.Lip] = {
-    "trumpet": trumpet_lab.LIP,
-    "horn": replace(trumpet_lab.LIP, thick_m=3.5e-3),
+    "trumpet": trumpet_lab.LIP_WIDE,
+    "horn": replace(trumpet_lab.LIP_WIDE, thick_m=3.5e-3),
     "low": replace(
-        trumpet_lab.LIP, thick_m=3.5e-3, width_m=17.5e-3, mu_hz=0.5 * trumpet_lab.LIP.mu_hz
+        trumpet_lab.LIP_WIDE,
+        thick_m=3.5e-3,
+        width_m=17.5e-3,
+        mu_hz=0.5 * trumpet_lab.LIP_WIDE.mu_hz,
     ),
     "wide": replace(
-        trumpet_lab.LIP, thick_m=3.5e-3, width_m=17.5e-3, mu_hz=0.5 * trumpet_lab.LIP.mu_hz
+        trumpet_lab.LIP_WIDE,
+        thick_m=3.5e-3,
+        width_m=17.5e-3,
+        mu_hz=0.5 * trumpet_lab.LIP_WIDE.mu_hz,
     ),
-    "t30": replace(trumpet_lab.LIP, thick_m=3.0e-3),
-    "t35": replace(trumpet_lab.LIP, thick_m=3.5e-3),
+    "t30": replace(trumpet_lab.LIP_WIDE, thick_m=3.0e-3),
+    "t35": replace(trumpet_lab.LIP_WIDE, thick_m=3.5e-3),
 }
 # The main slide a player sets for each lip (the pull that puts the notes on resonances 4, 6
 # and 8 in tune at the middle of their bands of tension: horn.SLIDE_PLAYED_M's rule,

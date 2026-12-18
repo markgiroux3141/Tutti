@@ -266,7 +266,8 @@ def measure(out: dict, midi: int, t0: float, t1: float | None = None, bands: boo
 
 # --- the instrument as played ---------------------------------------------------------------------
 
-LIP = trumpet_lab.LIP  # T3.1: the trumpet's wider door lip as it is (its values' sources there)
+# T3.1: the trumpet's wider door lip as it was (its values' sources there)
+LIP = trumpet_lab.LIP_WIDE
 
 
 TUBE = json.loads((ROOT / "config" / "brass" / "tuba_bore.json").read_text(encoding="utf-8"))

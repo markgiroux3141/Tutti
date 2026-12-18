@@ -85,7 +85,9 @@ def test_short_marks_cut_the_note_and_connected_ones_keep_the_air():
         assert ctl.tongue[at(0.5) : at(0.9)].max() < 1e-6
         w = at(0.004)
         breath = np.convolve(ctl.mouth_pa, np.ones(w) / w, "same")
-        held = breath[at(0.55)]
+        # the share of the entered note's breath (G4 and A4 blow different breaths at mf since
+        # the low register's embouchure, trumpet_lab.embouchure_of)
+        held = breath[at(0.95)]
         assert abs(breath[at(0.6) : at(0.8)].min() / held - (1 - ease)) < 0.03
         assert abs(int(np.argmin(breath[at(0.6) : at(0.8)])) + at(0.6) - at(0.7)) < at(0.01)
         assert abs(breath[at(0.78)] / breath[at(0.95)] - 1) < 0.03
@@ -374,7 +376,8 @@ def test_the_level_and_the_pitch_drift_inside_their_bounds():
     def lows(c):
         return [c.mouth_pa[at(n.onset_s + 0.02) : at(n.onset_s + 0.3)].min() for n in soft]
 
-    assert min(lows(ctl)) >= 0.985 * least  # the breath's own waver is 1 % about it
+    # the breath's own waver is 2 % about it (its noise 0.006 rms since 2026-12-17)
+    assert min(lows(ctl)) >= 0.97 * least
     assert min(lows(free)) < 0.95 * least  # unbounded, the draws go on under it
     assert max(ctl.mouth_pa[i] for i in mids) > 1.05 * lab.breath_pa(65, 0.0)  # louder is free
     # the pitch: a slow wander of the lips, a few cents of pitch, neighbours alike

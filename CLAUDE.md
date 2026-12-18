@@ -300,6 +300,55 @@ imported; the instruments are maintained only here. The room engine came over on
   throat's loss (the user's call), glissando and mutes. **Every gap is listed in
   TRUMPET_PLAN.md "Status"** (2026-12-14, the user: "I'll pick up the remaining work later").
   On main since 2026-12-14 (759bbd9, merged f03a173; the `trumpet` worktree removed).
+  **The tone picked up again 2026-12-17 (branch `trumpet-tone`; the user: the second
+  oscillation "might be what I meant" by synthesized, "as well as any other tone issues";
+  TRUMPET_PLAN.md "The noise between the harmonics", reports/brass/trumpet/second/README.md):**
+  the "second oscillation" was numerical noise on every note: the lips' contact (its damping,
+  the closed channel's force) switched on whole samples, a pseudo-random kick twice a cycle,
+  largest on the loud top notes. `lips.Lip.contact_timed` (Python and Rust) times it inside
+  the step: between the harmonics at ff on D5 / F5 / B flat 5 at the
+  listening point -32 / -29 / -26 -> -47 / -47 / -46 dB (players -30 to -38), the harmonics
+  unmoved, **no refit** (every note pp to ff in tune and on its level on today's fits). The
+  player's breath noise was the clarinet's size and buried: `Habits.breath_noise` 0.006 with
+  `breath_noise_loud` 1.0 past 1.5 x 7 Pa/Hz x f puts ours within 2.3 dB of Iowa's and the
+  Philharmonia's between the harmonics at pp, mf, ff (design: fitted). **Both adopted by ear
+  (the user on reports/brass/trumpet/second/listen/, `_before` / `_after` / `_after_breath`,
+  kept: "after breath sounds better, let's adopt it"):** `trumpet_lab.LIP` is `LIP_WIDE` (the
+  lip as it was) with the contact timed, the breath law is `trumpet_player.Habits`' default;
+  the heard takes reproduce to the sample. **The horn, the trombone and the tuba are not
+  moved** (their lips are built from `trumpet_lab.LIP_WIDE`, `horn_player.Habits` pins the
+  breath noise as it was): they play the same loop and likely carry the same noise, theirs to
+  check, each with its own ear. Trumpet takes rendered before 2026-12-17 (classics/,
+  trumpet_pieces/, the older listening sets) are the trumpet before it, not re-rendered; a
+  study's stored numbers from before reproduce on `LIP_WIDE` with
+  `Habits(breath_noise=None, breath_noise_loud=0.0)`. The joins' excess between the harmonics
+  and the soft low notes' doubling (gaps 4, 5), measured again on it: unchanged, not the
+  contact's noise. **The low notes' loud tone and fundamental (gaps 1 and 3; 2026-12-18,
+  TRUMPET_PLAN.md "The low notes' source", `scripts/brass/trumpet_low.py`,
+  reports/brass/trumpet/low/README.md):** one fault, made in the mouthpiece (on E3-F4 the cup's
+  pressure has a trough a quarter of the cycle wide, its harmonics fall fast; the fundamental
+  11-26 dB over Iowa's, the loud 2-8 kHz 2-22 dB short). Of 27 trial lips the levers are the
+  mass and the width: half the mass with the opening as wide as the rim (16.5 mm, the horn's
+  low register's lesson), at today's loudness and pitch, gives 2-4 kHz + 3 to + 17 dB and 4-8
+  kHz + 9 to + 15 at ff and 3-5 dB less fundamental, at 0.5-0.67 of today's breath, which is
+  under the measured trumpeter's (F&T's GC); with the mouthpiece throat's loss (K 0.66) the ff
+  breath is 0.74-0.93 of today's and the tone holds, the mf breath stays low. **Heard
+  (reports/brass/trumpet/low/listen/, kept): "wide_light sounds better"; the low register
+  refitted on it by the note** (TRUMPET_PLAN.md "The low register's embouchure";
+  `trumpet_lab.embouchure_of` / `lip_for`: up to concert F4 16.5 mm and the mass law x 0.5,
+  from B flat 4 the lip's own, steps between; a line across the join plays both values per
+  sample through `horn_embouchure.simulate`: **every script plays through
+  `trumpet_player.controls(..., moves=)` + `trumpet_player.simulate(horn, ctl, moves, ...)`**;
+  the fit before kept as `*_narrow.json`, `trumpet_low.py --fit narrow`). Every note pp-ff
+  within 0.5 dB of GC's, none off pitch; against the players on E3-F4 the fundamental 3-3.5 dB
+  less, 2-8 kHz 6.5-10 dB nearer, but 8-16 kHz at pp / mf 9-10 dB over (new); the soft end
+  needed a search under the grid (`trumpet_dynamics.py` `SOFT_*`) to keep ppp; the player's
+  pitch draws (in tension) spread the low notes 13 c rms at mf (9 before, URMP 10-12: open).
+  The throat's loss judged not to help (brighter at ff at equal level, nothing at mf): not
+  done. **Adopted by ear on the phrase set reports/brass/trumpet/low/join/listen/ (`_narrow` /
+  `_wide`, kept; the user, 2026-12-18: "let's adopt wide").** What may carry to the horn,
+  trombone and tuba (only if their own measures and ear ask): docs/brass/BRASS_PLAN.md "From
+  the trumpet's tone pass". Committed on `trumpet-tone`, not merged to main.
 - **Tuba**: fitted to the BE994's impedance; the one-mode lip's faults are open
   (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md). The next pass is the horn's
   process on it (the door lip, the bell by boundary elements, dynamics, a player):

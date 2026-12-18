@@ -56,6 +56,10 @@ pub struct Lip {
     pub swing_open: f64,
     #[serde(default = "one")]
     pub lever: f64,
+    // The contact's switches timed inside the step (lips.py's Lip.contact_timed; 0: on whole
+    // samples, bit for bit).
+    #[serde(default)]
+    pub contact_timed: f64,
 }
 
 /// Air's dynamic viscosity, Pa s (air.py's AIR_VISCOSITY).
@@ -271,6 +275,8 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
     let inert = RHO * lip.chan_inert_m / dt;
     let visc = lip.chan_viscous * 12.0 * AIR_VISCOSITY * lip.thick_m;
     let mut v_jet = 0.0_f64;
+    let timed = lip.contact_timed != 0.0;
+    let mut ap_last = f64::NAN;
     let mut mu = lip.mu;
     let e = m.end;
 
@@ -420,19 +426,58 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
         } else {
             h + g_open * (x - lip.x_rest_m)
         };
+        // Timed: the share of the step the lips touch (the crossing on the line through the
+        // aperture's last two samples) and the overlap's mean over the step.
+        let (mut c_on, mut ap_on) = (0.0, 0.0);
+        if timed {
+            let dv = if ap_last.is_nan() {
+                0.0
+            } else {
+                (ap - ap_last).abs()
+            };
+            c_on = if dv > 0.0 {
+                (0.5 - ap / dv).clamp(0.0, 1.0)
+            } else if ap < 0.0 {
+                1.0
+            } else {
+                0.0
+            };
+            ap_on = if c_on >= 1.0 {
+                ap
+            } else {
+                -0.5 * dv * c_on * c_on
+            };
+            ap_last = ap;
+        }
         if two {
             // The swing, then the opening from the swing's position at step i.
             let wx = w * lip.swing_ratio;
             let mut gx = 0.5 * (wx / qx) * dt;
             let mut fx = (pm - p0) / mu - wx * wx * (x - lip.x_rest_m);
-            if g_open != 0.0 && lip.contact_k > 0.0 && ap < 0.0 {
+            if timed {
+                if g_open != 0.0 && lip.contact_k > 0.0 && c_on > 0.0 {
+                    fx -= g_open * lip.contact_k * w * w * ap_on;
+                    gx += c_on
+                        * 0.5
+                        * g_open
+                        * g_open
+                        * (w * lip.contact_k.sqrt() / lip.contact_q)
+                        * dt;
+                }
+            } else if g_open != 0.0 && lip.contact_k > 0.0 && ap < 0.0 {
                 // The contact through the same geometry (damping on each coordinate's own
                 // velocity: the cross terms are left out).
                 fx -= g_open * lip.contact_k * w * w * ap;
                 gx += 0.5 * g_open * g_open * (w * lip.contact_k.sqrt() / lip.contact_q) * dt;
             }
             let x_new = (2.0 * x - (1.0 - gx) * x_prev + dt * dt * fx) / (1.0 + gx);
-            let pch = if ap > 0.0 { p0 } else { lip.chan_closed * p0 };
+            let pch = if timed {
+                p0 * (1.0 - c_on * (1.0 - lip.chan_closed))
+            } else if ap > 0.0 {
+                p0
+            } else {
+                lip.chan_closed * p0
+            };
             force = 2.0 * ((pm - p0) * x * lip.lever + lip.thick_m * pch) / (lip.swing_len_m * mu);
             force -= w * w * (h - hrest);
             x_prev = x;
@@ -441,14 +486,23 @@ pub fn run(m: &BrassModel, inp: &BrassInputs) -> BrassOutputs {
             force = (pm - p0) / mu - w * w * (h - hrest);
         }
         let mut hg = 0.5 * (w / lip.q) * dt;
-        if lip.q_closed > 0.0 && ap < 0.0 {
+        if timed {
+            if lip.q_closed > 0.0 {
+                hg += c_on * (0.5 * (w / lip.q_closed) * dt - hg);
+            }
+        } else if lip.q_closed > 0.0 && ap < 0.0 {
             hg = 0.5 * (w / lip.q_closed) * dt;
         }
         if lip.stiff_m > 0.0 {
             let xs = (h - hrest) / lip.stiff_m;
             force -= w * w * (h - hrest) * xs * xs;
         }
-        if lip.contact_k > 0.0 && ap < 0.0 {
+        if timed {
+            if lip.contact_k > 0.0 && c_on > 0.0 {
+                force -= lip.contact_k * w * w * ap_on;
+                hg += c_on * 0.5 * (w * lip.contact_k.sqrt() / lip.contact_q) * dt;
+            }
+        } else if lip.contact_k > 0.0 && ap < 0.0 {
             force -= lip.contact_k * w * w * ap;
             hg += 0.5 * (w * lip.contact_k.sqrt() / lip.contact_q) * dt;
         }

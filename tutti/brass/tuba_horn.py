@@ -49,10 +49,10 @@ from tutti.brass.brass import Horn, Profile, Valve, hz
 
 CUP_W_M = 33e-3  # the PT-50's cup (tuba.CUP_R_M x 2, published)
 LIP_T3 = replace(
-    trumpet_lab.LIP,
+    trumpet_lab.LIP_WIDE,
     width_m=CUP_W_M,
-    mu_hz=0.35 * trumpet_lab.LIP.mu_hz,
-    swing_ratio=0.8 * trumpet_lab.LIP.swing_ratio,
+    mu_hz=0.35 * trumpet_lab.LIP_WIDE.mu_hz,
+    swing_ratio=0.8 * trumpet_lab.LIP_WIDE.swing_ratio,
 )
 MU_FLOOR_KG_M2 = 3.0
 LIP = replace(LIP_T3, contact_k=0.0, q_closed=1.0)

@@ -78,7 +78,7 @@ def a_weighted_db(x: np.ndarray, fs: float) -> float:
 def _level(args):
     m, ratio, over, geo = args
     pa = min(over * 7.0 * hz(m), BREATH_MAX_PA)
-    h = ls.held(lab.LIP, m, ratio, pa / (7.0 * hz(m)), seconds=1.5, nl=1.0, rad=FT_POINT,
+    h = ls.held(lab.lip_for(m), m, ratio, pa / (7.0 * hz(m)), seconds=1.5, nl=1.0, rad=FT_POINT,
                 keep=True, bands=False, geo=geo)  # fmt: skip
     out = h.pop("out")
     x = out["radiated"][int(0.6 * FS_SIM) :]
@@ -88,12 +88,17 @@ def _level(args):
     return m, over, row
 
 
-def step_level(tab: dict, geo=None, name: str = "level") -> dict:
+def step_level(tab: dict, geo=None, name: str = "level", notes=None) -> dict:
+    """``notes``: these concert notes only, the rest kept from the last result."""
     geo = geo or lab.GEO
-    jobs = [(m, tab[m]["ratio"], o, geo) for m in tr.NOTES if tab[m]["ratio"] for o in LEVEL_OVERS]
+    notes = tuple(notes or tr.NOTES)
+    jobs = [(m, tab[m]["ratio"], o, geo) for m in notes if tab[m]["ratio"] for o in LEVEL_OVERS]
     with ProcessPoolExecutor(WORKERS) as ex:
         rows = list(ex.map(_level, jobs, chunksize=1))
-    res: dict = {}
+    try:
+        res: dict = {k: v for k, v in load(name)["notes"].items() if int(k) not in notes}
+    except FileNotFoundError:
+        res = {}
     for m, o, r in rows:
         res.setdefault(str(m), {})[str(o)] = r
     for m in tr.NOTES:
@@ -109,6 +114,7 @@ def step_level(tab: dict, geo=None, name: str = "level") -> dict:
             for c in (cells[str(o)] for o in LEVEL_OVERS)
         )
         print(f"  {m} r{tab[m]['ratio']}: dB(A) {txt} | c {cts}", flush=True)
+    res = dict(sorted(res.items(), key=lambda kv: int(kv[0])))
     save(name, {"overs": LEVEL_OVERS, "notes": res})
     return res
 
@@ -209,7 +215,7 @@ def overs_of(mp: dict, m: int) -> tuple[float, ...]:
 
 def _cell(args):
     m, ry, overs, geo, nl = args
-    return m, ry, [ls.held(lab.LIP, m, ry, o, seconds=1.0, bands=False, geo=geo, nl=nl)
+    return m, ry, [ls.held(lab.lip_for(m), m, ry, o, seconds=1.0, bands=False, geo=geo, nl=nl)
                    for o in overs]  # fmt: skip
 
 
@@ -389,6 +395,15 @@ def step_table(mp: dict, geo=None, notes=None) -> dict:
     return res
 
 
+def embouchure_row(m: int, row: dict) -> dict:
+    """A table row with the embouchure its note is fitted and played on, where it is not the
+    lip's own (trumpet_lab.embouchure_of: the low register's)."""
+    emb = lab.embouchure_of(m)
+    if emb != (lab.LIP.width_m, lab.LIP.mu_hz):
+        row = {**row, "embouchure": list(emb)}
+    return row
+
+
 def step_write(check: bool) -> None:
     mp = load("map")
     lv = load("level")["notes"]
@@ -405,7 +420,10 @@ def step_write(check: bool) -> None:
         "lip": asdict(lab.LIP),
         "slide_m": lab.GEO.slide_m,
         "kick_m": getattr(lab.GEO, "kick_m", 0.0),  # the third slide's kick (trumpet_lab.Kicked)
-        "table": {m: {k: v for k, v in r.items() if k != "overs"} for m, r in tab.items()},
+        "table": {
+            m: embouchure_row(int(m), {k: v for k, v in r.items() if k != "overs"})
+            for m, r in tab.items()
+        },
         "breath": breath,
     }
     # the lips' path against the breath ("dynamics") is scripts/brass/trumpet_dynamics.py's part
@@ -424,12 +442,17 @@ def step_write(check: bool) -> None:
 
 
 def main() -> None:
+    global WORKERS
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("steps", nargs="+", choices=("level", "map", "slide", "table", "write"))
     ap.add_argument("--check", action="store_true", help="write: compare instead")
     ap.add_argument("--name", default="level", help="level: the result's name")
-    ap.add_argument("--notes", nargs="*", type=int, help="table: refit these concert notes only")
+    ap.add_argument(
+        "--notes", nargs="*", type=int, help="level, table: refit these concert notes only"
+    )
+    ap.add_argument("--workers", type=int, default=WORKERS)
     a = ap.parse_args()
+    WORKERS = a.workers
     for step in a.steps:
         print(f"== {step}", flush=True)
         if step == "level":
@@ -438,7 +461,7 @@ def main() -> None:
                 tab = {int(k): v for k, v in load("table")["notes"].items()}
             except FileNotFoundError:  # the first pass: Fable's table (0.025 steps)
                 tab = ls.table(WORKERS, verbose=False)
-            step_level(tab, name=a.name)
+            step_level(tab, name=a.name, notes=a.notes)
         elif step == "map":
             step_map()
         elif step == "slide":

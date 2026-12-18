@@ -430,7 +430,6 @@ def _ours(args):
     art, base, over, seed = args
     from dataclasses import replace
 
-    from tutti.brass import lips
     from tutti.brass import trumpet_lab as lab
     from tutti.brass import trumpet_player as tp
     from tutti.brass import trumpet_tension as tension
@@ -438,9 +437,10 @@ def _ours(args):
 
     ln = exercise(art, base)
     hab = replace(tp.EXACT, **over)
-    ctl = tp.controls(ln, tension.chart(), tp.seconds_of(ln), hab, seed)
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), tp.seconds_of(ln), hab, seed, moves=moves)
     horn, net = lab.net_for()
-    y = study.to48(lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)["radiated"])
+    y = study.to48(tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)["radiated"])
     if not np.all(np.isfinite(y)):
         return art, base, None, None, None
     shares = {"stacc": hab.stacc_share, "stmo": hab.stmo_share, "nonleg": hab.nonleg_share,

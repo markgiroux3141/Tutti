@@ -36,7 +36,6 @@ from scipy import signal
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.brass import lips
 from tutti.brass import trumpet as tr  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
@@ -163,8 +162,9 @@ def main() -> None:
             line = tp.from_phrase(notes)
             for n in line:
                 n.vel = vel
-            ctl = tp.controls(line, chart, seconds, seed=1)
-            y = lips.simulate(horn, ctl, lab.LIP, net, nl=nl, radiation=lab.RAD)["radiated"]
+            moves: list = []
+            ctl = tp.controls(line, chart, seconds, seed=1, moves=moves)
+            y = tp.simulate(horn, ctl, moves, net, nl=nl, radiation=lab.RAD)["radiated"]
             take = f"{pname}_{suffix}"
             summary["takes"].append(common.finish(NAME, take, study.to48(y), root=root))
             print(f"  {take}", flush=True)

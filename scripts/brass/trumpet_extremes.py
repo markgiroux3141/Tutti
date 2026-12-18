@@ -199,16 +199,16 @@ def _play(args):
     unbound()
     from dataclasses import replace
 
-    from tutti.brass import lips
     from tutti.brass import trumpet_player as tp
     from tutti.performance import align
 
     vel, db = (1.0, k * STEP_DB) if end == "loud" else (0.0, -k * STEP_DB)
     ln = [tp.LineNote(m, 0.2, 1.4, False, vel, db)]
     hab = replace(tp.EXACT, **(CALM if seed == 0 else {"swell_db": 0.0}), **over)
-    ctl = tp.controls(ln, tension.chart(), 1.9, hab, max(seed, 1))
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), 1.9, hab, max(seed, 1), moves=moves)
     horn, net = lab.net_for()
-    sim = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=FT_POINT)
+    sim = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=FT_POINT)
     y = sim["radiated"]
     if not np.all(np.isfinite(y)):
         return end, m, k, seed, None, None
@@ -366,7 +366,6 @@ LEVELS = {"ff": 1.0, "fff": lab.DYNAMICS["fff"], "blare": 1.5}  # velocities (bl
 def _fanfare(args):
     level, seed = args
     unbound()
-    from tutti.brass import lips
     from tutti.brass import trumpet_player as tp
     from tutti.woodwind import study
 
@@ -374,9 +373,10 @@ def _fanfare(args):
     for m, beats, art in FANFARE:
         ln.append(tp.LineNote(m, t, beats * 0.36, False, LEVELS[level], 0.0, art))
         t += beats * 0.36
-    ctl = tp.controls(ln, tension.chart(), tp.seconds_of(ln), tp.EXACT, seed)
+    moves: list = []
+    ctl = tp.controls(ln, tension.chart(), tp.seconds_of(ln), tp.EXACT, seed, moves=moves)
     horn, net = lab.net_for()
-    sim = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=FT_POINT)
+    sim = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=FT_POINT)
     y = sim["radiated"]
     if not np.all(np.isfinite(y)):
         return level, seed, None, None

@@ -61,7 +61,7 @@ def held(midi: int, ratio: float, p_pa: float, nl: float, seconds: float = 0.6) 
     ctl = brass.perform(chart, ev, seconds, ideal=True)
     ctl.mouth_pa = ctl.mouth_pa / max(float(ctl.mouth_pa.max()), 1e-9) * p_pa
     horn, net = lab.net_for()
-    return lips.simulate(horn, ctl, lab.LIP, net, nl=nl, radiation=lab.RAD_AXIS)
+    return lips.simulate(horn, ctl, lab.lip_for(midi), net, nl=nl, radiation=lab.RAD_AXIS)
 
 
 def bands(y: np.ndarray) -> list[float]:

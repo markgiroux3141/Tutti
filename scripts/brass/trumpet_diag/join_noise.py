@@ -21,7 +21,7 @@ import numpy as np
 import soundfile as sf
 from scipy import signal
 
-from tutti.brass import brass, lips
+from tutti.brass import brass
 from tutti.brass import trumpet_lab as lab
 from tutti.brass import trumpet_player as tp
 from tutti.brass import trumpet_tension as tension
@@ -59,14 +59,15 @@ def _run(args):
         habits = replace(habits, tongue_release_s=0.025, breath_lead_s=0.0, breath_on_s=0.03)
     if "gap" in mute:  # a longer silence between tongued notes (0.9 of the spacing sounds)
         habits = replace(habits, sounding_share=0.9)
-    ctl = tp.controls(notes, tension.chart(), tp.seconds_of(notes), habits, seed=1)
+    moves: list = []
+    ctl = tp.controls(notes, tension.chart(), tp.seconds_of(notes), habits, seed=1, moves=moves)
     if "together" in mute:
         ctl = valves_together(ctl, notes)
     if mute == "tongue_open":  # the tongue never closes (the breath alone shapes the joins)
         ctl = brass.Controls(ctl.mouth_pa, np.zeros_like(ctl.tongue), ctl.lip_hz, ctl.valves)
     horn, net = lab.net_for()
     nl = 0.0 if "nl0" in mute else 1.0
-    out = lips.simulate(horn, ctl, lab.LIP, net, nl=nl, radiation=lab.RAD)
+    out = tp.simulate(horn, ctl, moves, net, nl=nl, radiation=lab.RAD)
     return (pair, art, dyn, mute), {
         "x": study.to48(out["radiated"]),
         "cup": out["mouthpiece"],

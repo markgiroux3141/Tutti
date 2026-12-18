@@ -21,8 +21,8 @@ note's harmonics 1-8 against the nearer player's.
 tubist tunes on, every valve combination) in tune in the mean; the 5th resonance's notes stay
 flat, as on any brass. A table played on a pulled slide is ``table_<lip>_slide``.
 
-The lips (``LIPS``): "trumpet", the trumpet's wider door lip as it is (``trumpet_lab.LIP``, each
-value's source there); "wide", the horn's low register's lesson carried over (HORN_PLAN.md "The
+The lips (``LIPS``): "trumpet", the trumpet's wider door lip as it was (``trumpet_lab.LIP_WIDE``,
+each value's source there); "wide", the horn's low register's lesson carried over (HORN_PLAN.md "The
 low register's embouchure": the horn's lip, its channel 3.5 mm, with the opening as wide as the
 mouthpiece's cup, the PT-50's 33 mm, and half the mass; design, scaled from the horn's 17.5 mm).
 
@@ -59,18 +59,21 @@ BREATHS = (0.6, 1.0, 1.7)  # soft, mf and loud: x the provisional mf (tuba_lab.b
 SECONDS = 2.0
 CUP_W_M = 33e-3  # the PT-50's cup (tuba.CUP_R_M x 2, published)
 LIPS: dict[str, lips.Lip] = {
-    "trumpet": trumpet_lab.LIP,
+    "trumpet": trumpet_lab.LIP_WIDE,
     "wide": replace(
-        trumpet_lab.LIP, thick_m=3.5e-3, width_m=CUP_W_M, mu_hz=0.5 * trumpet_lab.LIP.mu_hz
+        trumpet_lab.LIP_WIDE,
+        thick_m=3.5e-3,
+        width_m=CUP_W_M,
+        mu_hz=0.5 * trumpet_lab.LIP_WIDE.mu_hz,
     ),  # fmt: skip
     # Round 2c's lip (tuba_lips.py "sw08+th2+m035"; TUBA_PLAN.md "T3"): the trumpet's lip with the
     # opening as wide as the cup (33 mm), the mass x 0.35 of its law and the outward resonance at
     # 0.8 x its place; the channel the trumpet's 2 mm. Design: optimized (the sweep, its file).
     "tuba": replace(
-        trumpet_lab.LIP,
+        trumpet_lab.LIP_WIDE,
         width_m=CUP_W_M,
-        mu_hz=0.35 * trumpet_lab.LIP.mu_hz,
-        swing_ratio=0.8 * trumpet_lab.LIP.swing_ratio,
+        mu_hz=0.35 * trumpet_lab.LIP_WIDE.mu_hz,
+        swing_ratio=0.8 * trumpet_lab.LIP_WIDE.swing_ratio,
     ),
 }
 TUNE_ON = (2, 3, 4, 6, 8)  # the resonances a tubist tunes the main slide on (B flats and Fs)

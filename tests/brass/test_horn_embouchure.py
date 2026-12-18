@@ -10,7 +10,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from tutti.brass import brass, horn_embouchure, lips
+from tutti.brass import brass, horn_embouchure, lips, trumpet_lab
 from tutti.brass import horn_lab as lab
 from tutti.brass import horn_player as hp
 from tutti.brass import trumpet as tr
@@ -21,10 +21,13 @@ GEO = tr.Geometry(loops_m=(0.2175, 0.1177, 0.3256), lip_mu=7.33, slide_m=-0.0128
 KEYS = ("radiated", "mouthpiece", "lips", "h", "flow", "swing")
 # The horn's lip, a one-mass lip (no mass law: the track's 0 leaves ``Lip.mu``), and a lip with
 # the lips' swept flows and the channel's air (every place the width enters the loop).
+# And the trumpet's, whose contact is timed inside the step (``Lip.contact_timed``; its low
+# register plays this loop: trumpet_player.simulate).
 LIPS = [
     lab.LIPS["horn"],
     lips.Lip(mu=7.33),
     replace(lab.LIPS["horn"], swept_m=3e-3, chan_inert_m=2e-3, chan_viscous=1.0),
+    trumpet_lab.LIP,
 ]
 
 
@@ -54,7 +57,7 @@ def test_rust_at_constant_tracks_is_rust_without(lip):
         assert np.array_equal(a[k], b[k]), k
 
 
-@pytest.mark.parametrize("lip", [LIPS[0], LIPS[2]])
+@pytest.mark.parametrize("lip", [LIPS[0], LIPS[2], LIPS[3]])
 @pytest.mark.parametrize("nl", [0.0, 1.0])
 def test_rust_agrees_with_the_reference_on_moving_tracks(lip, nl):
     pytest.importorskip("tutti_engines")

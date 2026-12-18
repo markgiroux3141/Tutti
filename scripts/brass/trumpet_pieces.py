@@ -51,7 +51,6 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from tutti.brass import lips  # noqa: E402
 from tutti.brass import trumpet as tr  # noqa: E402
 from tutti.brass import trumpet_lab as lab  # noqa: E402
 from tutti.brass import trumpet_player as tp  # noqa: E402
@@ -174,9 +173,10 @@ def _phrase(args) -> tuple[int, float, np.ndarray, list[tuple[float, float]]]:
     local[0].slurred = False
     seconds = tp.seconds_of(local, TAIL_S)
     chart = tension.chart()
-    ctl = tp.controls(local, chart, seconds, habits, seed=1000 * seed + k)
+    moves: list = []
+    ctl = tp.controls(local, chart, seconds, habits, seed=1000 * seed + k, moves=moves)
     horn, net = lab.net_for()
-    y = lips.simulate(horn, ctl, lab.LIP, net, nl=1.0, radiation=lab.RAD)["radiated"]
+    y = tp.simulate(horn, ctl, moves, net, nl=1.0, radiation=lab.RAD)["radiated"]
     # the notes as the player timed them (its onset drift), in the take's time
     played = [(n.onset_s + t0, n.dur_s) for n in tp.timed(local, habits, 1000 * seed + k)]
     return k, t0, y, played

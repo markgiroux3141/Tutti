@@ -198,3 +198,38 @@ on BR1) -> BR3 -> BR6 (a quick, very audible win) -> BR4 -> BR5 -> BR8 with BR7 
 4. Mutes before or after the radiation work.
 5. The trombone as the next brass instrument, or deepen the trumpet first.
 6. Whether brass should ever play live (BR9), or stay offline renders like the other winds.
+
+## From the trumpet's tone pass (2026-12-17/18): what may carry to the horn, trombone and tuba
+
+The user (2026-12-18): what the trumpet's tone pass changed that bears on the other brass is to be
+remembered and carried over **only if needed**. Each of those instruments was adopted by its own
+ear, so none of this is applied blind: first measure the fault against that instrument's own
+players, then an A / B for the ear. The record: docs/brass/TRUMPET_PLAN.md "The noise between the
+harmonics" and "The low notes' source".
+
+1. **The lips' contact timed inside the step** (`lips.Lip.contact_timed`, Python and Rust). On
+   whole samples the contact kicked the lips at random twice a cycle, a noise floor between the
+   harmonics that is worst on loud top notes. The horn, trombone and tuba still play the switched
+   contact (their lips are built from `trumpet_lab.LIP_WIDE`). Measure the floor with
+   `scripts/brass/trumpet_second.py`'s method; the horn's loud "second oscillation" is the first
+   place to look. On the trumpet, switching it on needed no refit (every note within 0.5 dB and
+   6.4 c of its fit).
+2. **The breath's noise at players' size** (`trumpet_player.Habits.breath_noise` 0.006,
+   `breath_noise_loud` 1.0). `horn_player.Habits` keeps the old size (the clarinet's 0.003) for
+   the horn, trombone and tuba. Measure what lies between the harmonics at pp, mf and ff against
+   their players.
+3. **Wide, light lips in the low register.** The horn has them already (the trumpet took the
+   idea from it). The trombone's 13 mm lip matches Boutin 2015's cup h2, but h2 did not show the
+   trumpet's fault (its 3rd harmonic and up did; the one-lip trumpet's B flat 3 at mf had h2 at
+   -4.4 dB re h1 against Boutin's trombone B flat 2 at -5.0). So check the trombone's low notes'
+   fundamental and loud top against TU Berlin's trombonist before moving anything. The tuba's lip
+   is already cup-wide with its mass by the note; its low fundamental is still open
+   (docs/fable/HANDOFF_TUBA_LOW.md).
+4. **The mouthpiece throat's loss**: not adopted on the trumpet. At GC's ff, at equal level, it
+   made the loud tone brighter, not darker (4-8 kHz +2.7 to +3.8 dB on C4-C5; C5's 8-16 kHz
+   +15). If it is ever adopted, it would be an engine option every brass instrument could take.
+
+Done on the way: `horn_embouchure._run_python` (the Python reference of the per-sample embouchure)
+carries the timed contact since 2026-12-18 (`tests/brass/test_horn_embouchure.py` holds it on a
+timed lip). An instrument whose lips change by the note needs this before it switches the contact
+on.
