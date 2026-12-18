@@ -164,7 +164,8 @@ def controls(line: list[LineNote], seconds: float | None = None,
     """``tuba_player.controls`` with the release on the notes ``released`` names: their lips'
     track through the slur replaced by the gesture, the breath's ease at the slur taken out
     (``slur_ease`` 0 as the note's own value) and the push put in."""
-    h = habits or tp.Habits()
+    # the player before the release was adopted into it (2026-12-17): this wrapper adds it
+    h = replace(habits or tp.Habits(), release=None)
     seconds = tp.tp.seconds_of(line) if seconds is None else seconds
     marks = released(line, h, seed, rel)
     if not marks:

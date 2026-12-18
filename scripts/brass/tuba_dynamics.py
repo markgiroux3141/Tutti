@@ -57,6 +57,26 @@ from tutti.rooms.levels import WEINZIERL_2018  # noqa: E402
 
 OUT = ROOT / "reports" / "brass" / "tuba2" / "t5"
 CONFIG = ROOT / "config" / "brass" / "tuba_play.json"
+# The low register's lip by the note (TUBA_PLAN.md "T8"): the lip's mass x this per note
+# (``tuba_horn.mass_track``), from ``scripts/brass/tuba_low.py mass``; a note not named is 1.
+MASS = ROOT / "config" / "brass" / "tuba_mass.json"
+
+
+def mass_x(m: int) -> float:
+    if not MASS.exists():
+        return 1.0
+    return float(json.loads(MASS.read_text(encoding="utf-8"))["notes"].get(str(m), 1.0))
+
+
+def merged(name: str, key: str, new: dict) -> dict:
+    """A step's notes written over the stored file's (a refit of some notes keeps the rest)."""
+    try:
+        old = load(name)[key]
+    except FileNotFoundError:
+        old = {}
+    return dict(sorted({**old, **new}.items(), key=lambda kv: int(kv[0])))
+
+
 # The breaths x ``tuba_lab.breath_mf_pa`` (a unit of pressure only): the write-up's grid,
 # 2 ** 0.5 apart, from under a tubist's pp to past his ff on every note.
 XS = (0.07, 0.1, 0.14, 0.2, 0.28, 0.4, 0.56, 0.8, 1.13, 1.6, 2.26)
@@ -98,10 +118,10 @@ def over_of(m: int, x: float) -> float:
 
 
 def _cell(args):
-    slide_m, m, keys, ry, x, nl = args
+    slide_m, m, keys, ry, x, nl, mx = args
     t, _horn, rad = tc.played(slide_m)
     r = th.held(m, ry, breath_of(m, x), t, seconds=STEEP_S if nl else SECONDS, nl=nl,
-                radiation=rad, keys=keys, bands=False)  # fmt: skip
+                radiation=rad, keys=keys, bands=False, mass_x=mx)  # fmt: skip
     keep = {k: r.get(k) for k in ("speaks", "cents", "comb_c", "cyc_sd_db", "alt_db", "rad_db",
                                   "closed")}  # fmt: skip
     keep["steady"] = bool(r.get("speaks")) and bool(ls.steady(r))
@@ -110,7 +130,8 @@ def _cell(args):
 
 
 def step_grid(notes, workers: int) -> None:
-    """The grid from the chart's trials, the missing breaths played."""
+    """The grid from the chart's trials, the missing breaths played (every breath for a note
+    with its own lip's mass: the trials are played on the lip of T5)."""
     ch = chart()
     slide_m = float(ch["slide_m"])
     trials = json.loads(tc.played_file().read_text(encoding="utf-8"))
@@ -122,19 +143,20 @@ def step_grid(notes, workers: int) -> None:
         by = res.setdefault(str(m), {})
         for ry in RYS:
             row = by.setdefault(str(ry), {})
-            got = ent["cells"].get(str(ry))
+            got = ent["cells"].get(str(ry)) if mass_x(m) == 1.0 else None
             for x in XS:
                 if got is not None and x in tc.XS:
                     c = dict(got[tc.XS.index(x)])
                     c["lw"] = None if c.get("rad_db") is None else round(c["rad_db"] + LW_DB, 2)
                     row[str(x)] = c
                 else:
-                    jobs.append((slide_m, m, keys_of(m), ry, x, 0.0))
+                    jobs.append((slide_m, m, keys_of(m), ry, x, 0.0, mass_x(m)))
     print(f"{len(jobs)} cells on the linear bore", flush=True)
     with ProcessPoolExecutor(workers) as ex:
         for m, ry, x, r in ex.map(_cell, jobs, chunksize=4):
             res[str(m)][str(ry)][str(x)] = r
-    save("grid", {"xs": XS, "rys": RYS, "slide_m": slide_m, "notes": res})
+    save("grid", {"xs": XS, "rys": RYS, "slide_m": slide_m,
+                  "notes": merged("grid", "notes", res)})  # fmt: skip
 
 
 def show_grid(m: int, by: dict) -> None:
@@ -175,11 +197,21 @@ def step_path(notes, workers: int, rounds: int = 1, guard: float = 0.025,
         cells = load("cells")
     except FileNotFoundError:
         cells = {}
+    # the lip's mass each note's cells were played with (a note whose mass moved starts again)
+    try:
+        played_mass = load("cells_mass")
+    except FileNotFoundError:
+        played_mass = {}
+    for m in notes:
+        if float(played_mass.get(str(m), 1.0)) != mass_x(m):
+            cells = {k: c for k, c in cells.items() if int(k.split("|")[0]) != m}
+            played_mass[str(m)] = mass_x(m)
+    save("cells_mass", played_mass)
     tc.played(slide_m)
 
     def run(want) -> None:
-        jobs = sorted({(slide_m, m, keys_of(m), round(ry, 5), x, 1.0) for m, ry, x in want
-                       if f"{m}|{ry:.5f}|{x}" not in cells})  # fmt: skip
+        jobs = sorted({(slide_m, m, keys_of(m), round(ry, 5), x, 1.0, mass_x(m))
+                       for m, ry, x in want if f"{m}|{ry:.5f}|{x}" not in cells})  # fmt: skip
         if not jobs:
             return
         print(f"  {len(jobs)} cells on the steepened bore", flush=True)
@@ -245,7 +277,7 @@ def step_path(notes, workers: int, rounds: int = 1, guard: float = 0.025,
             rows.append(row)
         res[str(m)] = rows
     save("path", {"xs": XS, "slide_m": slide_m, "guard": guard, "refine": bool(refine),
-                  "notes": dict(sorted(res.items(), key=lambda kv: int(kv[0])))})  # fmt: skip
+                  "notes": merged("path", "notes", res)})  # fmt: skip
     step_report(notes)
 
 
@@ -357,6 +389,8 @@ def step_write() -> None:
             "room": [hd.room_of(grid[m_s], r, bool(d.get("refine"))) for r in rows],
             "floor": [hd.floor_of(grid[m_s], r, bool(d.get("refine"))) for r in rows],
         }
+        if mass_x(m) != 1.0:
+            notes[m_s]["mass_x"] = mass_x(m)
     cfg = {
         "about": "The tuba as played (docs/brass/TUBA_PLAN.md 'T5'): the lip of tutti/brass/"
                  "tuba_horn.py, the compensating tube (config/brass/tuba_comp.json), the "
@@ -379,9 +413,9 @@ def breath_for(row: dict, m: int, vel: float) -> tuple[float, float]:
 
 
 def _check(args):
-    slide_m, m, keys, ratio, pa, vel = args
+    slide_m, m, keys, ratio, pa, vel, mx = args
     t, _horn, rad = tc.played(slide_m)
-    r = th.held(m, ratio, pa, t, seconds=2.5, nl=1.0, radiation=rad, keys=keys)
+    r = th.held(m, ratio, pa, t, seconds=2.5, nl=1.0, radiation=rad, keys=keys, mass_x=mx)
     keep = {k: r.get(k) for k in ("speaks", "cents", "comb_c", "cyc_sd_db", "alt_db", "rad_db",
                                   "closed", "bands_db", "rad_h_db", "h1_under_db")}  # fmt: skip
     keep["steady"] = bool(r.get("speaks")) and bool(ls.steady(r))
@@ -390,16 +424,20 @@ def _check(args):
     return m, vel, keep
 
 
-def step_check(workers: int) -> None:
+def step_check(workers: int, notes=None) -> None:
+    """Every note (or ``notes``, the rest kept from the stored check) held at five velocities."""
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     slide_m = float(cfg["slide_m"])
     tc.played(slide_m)
     jobs = []
     for m_s, row in cfg["notes"].items():
         m = int(m_s)
+        if notes is not None and m not in notes:
+            continue
         for v in CHECK_VELS:
             pa, ratio = breath_for(row, m, v)
-            jobs.append((slide_m, m, tuple(row["keys"]), ratio, pa, v))
+            jobs.append((slide_m, m, tuple(row["keys"]), ratio, pa, v,
+                         float(row.get("mass_x", 1.0))))  # fmt: skip
     print(f"{len(jobs)} held notes on the steepened bore", flush=True)
     out: dict = {}
     with ProcessPoolExecutor(workers) as ex:
@@ -407,6 +445,8 @@ def step_check(workers: int) -> None:
             row = cfg["notes"][str(m)]
             r["target_lw"] = round(float(np.interp(v, row["vels"], row["target_lw"])), 2)
             out.setdefault(str(m), {})[str(v)] = r
+    if notes is not None:
+        out = merged("check", "notes", out)
     summ = {}
     for v in CHECK_VELS:
         rs = [(int(m), d[str(v)]) for m, d in out.items()]
@@ -455,7 +495,7 @@ def main() -> None:
         elif step == "write":
             step_write()
         else:
-            step_check(a.workers)
+            step_check(a.workers, notes if a.notes else None)
 
 
 if __name__ == "__main__":

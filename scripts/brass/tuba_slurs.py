@@ -74,7 +74,7 @@ def _job(args):
     a, b = tuba.midi_of(OPEN[lo]), tuba.midi_of(OPEN[hi])
     seq = (a, b) if up else (b, a)  # the first note tongued, the second slurred from it
     line = [LineNote(m, 0.1 + NOTE_S * k, NOTE_S, k > 0, VELS[dyn]) for k, m in enumerate(seq)]
-    habits = replace(tp.PLAIN, slur_ease=ease, slur_practised=False)
+    habits = replace(tp.UNRELEASED, slur_ease=ease, slur_practised=False)
     old = hp.reach_cents, hp.under_cents
     hp.reach_cents = lambda _h, _follow, _p0, _note: value
     hp.under_cents = lambda _h, _p: value

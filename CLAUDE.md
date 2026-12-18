@@ -282,14 +282,31 @@ imported; the instruments are maintained only here. The room engine came over on
   D3-F3 and B flat 3-C4 cannot be lip-slurred at p / mf; no player lever (arrival, ease, slur
   length, opening, breath) gets past it. Handoff with a paste-ready prompt:
   docs/fable/HANDOFF_TUBA_SLURS.md (the user's call). No listening set of the player yet.
-  **Answered (docs/fable/TUBA_SLURS_FABLE.md, 2026-12-17; nothing adopted):** the lip is not
+  **Answered (docs/fable/TUBA_SLURS_FABLE.md, 2026-12-17):** the lip is not
   the fault (two broad resonances as on players; the tube's 5th resonance rings 106 ms and the
   lips feed whatever still rings); the player lacked a release. The candidate, a wrapper
   (`scripts/brass/fable_tuba_release.py`): on a slur up the lips go 1100 c over the old note
   for 35-50 ms, then relax to the new note's own tension (Logie's horn players: a collapse of
   the opening and a restart; sizes design: optimized). The screen 145 / 142 / 141 -> 156 of
   156, 150 of 150, 149 of 150, at the cost of a dip of 10-35 dB.
-  `reports/brass/tuba2/fable_slurs/listen/` (`_today` / `_release`) **awaits the ear**.
+  **Adopted by ear** (the user on `reports/brass/tuba2/fable_slurs/listen/`, kept: some slurs
+  flutter, "I think this is ok if these were edge cases"): `tuba_player.Release`, `RELEASE`
+  (Fable's as left: `FABLE_RELEASE`). **The tongued notes up** (TUBA_PLAN.md "The tongued C4"):
+  the release on them at every dynamic where the note has room over its tension (a gate of 60 c
+  over velocity 0.6: the arpeggio's D3 at f went a partial up with it), the soft ones whose slot
+  has a narrow floor (`Follow.floor` under 100 c) arriving 60 c over their tension while the
+  breath builds (the horn's slur arrival made a tongued note's; the tongued C4 after B flat 3
+  stayed on the 8th partial one take in two); all design: optimized on the screen's lines.
+  Left: D4 after C4 tongued at p, C4 at pp. The phrase set `reports/brass/tuba2/t7/listen/`
+  (`_player`; TinySOL's tubist on the same notes in `t7/reference/`) **awaits the ear**.
+  **T8 hit stop point 1 (2026-12-17, TUBA_PLAN.md "T8", `scripts/brass/tuba_low.py`):** the
+  fundamental of F sharp 1-D2 on valves is 6-15 dB over TU Berlin's calibrated tubist in sound
+  power (Iowa's recordings carry 9-14 dB less fundamental than sound power: TU Berlin is the
+  measure), made between the cup and the air on valved tubes the BE994's measurement never
+  covered; the lip's mass by the note (`tuba_horn.mass_track(mass_x=)`, `tuba_player.mass_x_track`,
+  `tuba_dynamics.py`'s `config/brass/tuba_mass.json`, absent: inert) moves it 3-6 dB only.
+  Handoff with a paste-ready prompt: docs/fable/HANDOFF_TUBA_LOW.md (the user's call). The
+  pedal B flat 0 plays on today's lip (no reference; not in the player).
 - **Violin** (`tutti/strings/violin/`): judged complete enough; a last pass later
   (docs/strings/VIOLIN_HANDOFF.md). Session 25 (2026-12-09) carried over the cello's articulations
   and refitted each to the Philharmonia violinist: col legno battuto (the real bow, the body's

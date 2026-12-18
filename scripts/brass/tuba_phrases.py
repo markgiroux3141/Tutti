@@ -2,7 +2,10 @@
 
     slurs      pairs a b a slurred at 0.6 s a note (lip slurs between the open horn's partials,
                slurs by the valves a fourth to an octave), slurred and tongued lines, at p, mf,
-               f, the even player (``tuba_player.PLAIN``): does each slurred note land
+               f, the even player (``tuba_player.PLAIN``): does each slurred note land;
+               ``--player`` names another (``unreleased``: T7's, the player before the slur up
+               as a release, whose takes are t7/slurs.json; ``player``: with its random part),
+               ``--seeds 1,2,3`` and ``--dyns pp,ff`` other draws and dynamics
     listen     the listening set through the player (reports/brass/tuba2/t7/listen/, -20 LUFS,
                dry and in the plate), each take's notes screened beside it (listen.json)
     reference  TinySOL's tubist's own notes laid out as the phrases that are single notes
@@ -90,30 +93,40 @@ def landing(y: np.ndarray, midi: int, t0: float, t1: float) -> dict:
 
 
 def _slur_job(args):
-    names, dyn, slurred, step = args
+    names, dyn, slurred, step, who, seed = args
+    habits = SCREEN_PLAYERS[who]
     line = [LineNote(tuba.midi_of(n), 0.1 + step * k, step - (0.0 if slurred else 0.06),
-                     slurred and k > 0, VELS[dyn]) for k, n in enumerate(names)]  # fmt: skip
+                     slurred and k > 0, ALL_VELS[dyn]) for k, n in enumerate(names)]  # fmt: skip
     if slurred:  # a slurred note's overlap is not part of its length (horn_player.line_of)
         line = [LineNote(n.midi, n.onset_s, step, n.slurred, n.vel) for n in line]
-    sim = tp.play(line, tp.PLAIN, 1)
+    sim = tp.play(line, habits, seed)
     y = np.asarray(sim["mouthpiece"])
-    played = tp.tp.timed(line, tp.PLAIN, 1)
+    played = tp.tp.timed(line, habits, seed)
     rows = [landing(y, x.midi, x.onset_s, x.onset_s + x.dur_s) for x in played[1:]]
     return {"notes": list(names), "dyn": dyn, "slurred": slurred, "step_s": step,
+            "player": who, "seed": seed,
             "lands_s": [r["lands_s"] for r in rows],
             "cents": [r["cents"] for r in rows]}  # fmt: skip
 
 
-def step_slurs(workers: int) -> None:
+SCREEN_PLAYERS = {"even": tp.PLAIN, "unreleased": tp.UNRELEASED, "player": tp.Habits()}
+ALL_VELS = {"pp": tp.DYNAMICS["pp"], **VELS, "ff": tp.DYNAMICS["ff"]}
+
+
+def step_slurs(workers: int, who: str = "even", seeds=(1,), dyns=None) -> None:
+    dyns = list(VELS) if dyns is None else list(dyns)
     have = set(tp.Follow().rows)
     pairs = [p for p in PAIRS if all(tuba.midi_of(n) in have for n in p)]
     lines = [n for n in LINES if all(tuba.midi_of(x) in have for x in n)]
-    jobs = [((a, b, a), d, True, 0.6) for a, b in pairs for d in VELS]
-    jobs += [(n, d, s, 0.5) for s in (True, False) for n in lines for d in VELS]
-    print(f"{len(jobs)} takes", flush=True)
+    jobs = [((a, b, a), d, True, 0.6, who, s) for a, b in pairs for d in dyns for s in seeds]
+    jobs += [(n, d, sl, 0.5, who, s) for sl in (True, False) for n in lines for d in dyns
+             for s in seeds]  # fmt: skip
+    print(f"{len(jobs)} takes (the player: {who}, seeds {list(seeds)}, {dyns})", flush=True)
     with ProcessPoolExecutor(workers) as ex:
         got = list(ex.map(_slur_job, jobs, chunksize=1))
-    save("slurs", got)
+    tag = ("" if who == "unreleased" and list(seeds) == [1] and dyns == list(VELS)
+           else f"_{who}_s{'-'.join(map(str, seeds))}_{'-'.join(dyns)}")  # fmt: skip
+    save("slurs" + tag, got)
     for name, mine in (("pairs a b a, slurred", [r for r in got if r["step_s"] == 0.6]),
                        ("lines, slurred", [r for r in got if r["step_s"] == 0.5 and r["slurred"]]),
                        ("lines, tongued", [r for r in got if r["step_s"] == 0.5
@@ -123,7 +136,7 @@ def step_slurs(workers: int) -> None:
         print(f"== {name}: {ok} of {n} notes within {LAND_C:.0f} c", flush=True)
         for r in mine:
             if any(c is None or abs(c) >= LAND_C for c in r["cents"]):
-                print(f"   {'-'.join(r['notes']):40s} {r['dyn']:2s} "
+                print(f"   {'-'.join(r['notes']):40s} {r['dyn']:2s} s{r['seed']} "
                       f"{[None if c is None else round(c) for c in r['cents']]} {r['lands_s']}",
                       flush=True)  # fmt: skip
 
@@ -291,9 +304,12 @@ def main() -> None:
     ap.add_argument("--phrases", default=",".join(PHRASES))
     ap.add_argument("--players", default=",".join(PLAYERS))
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--player", default="even", choices=("even", "unreleased", "player"))
+    ap.add_argument("--seeds", default="1")
+    ap.add_argument("--dyns", default=",".join(VELS))
     a = ap.parse_args()
     if a.step == "slurs":
-        step_slurs(a.workers)
+        step_slurs(a.workers, a.player, [int(s) for s in a.seeds.split(",")], a.dyns.split(","))
     elif a.step == "listen":
         step_listen(a.workers, a.phrases.split(","), a.players.split(","), a.seed)
     else:

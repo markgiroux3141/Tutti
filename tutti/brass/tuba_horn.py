@@ -64,9 +64,15 @@ def lip_at(f_lip_hz: float) -> lips.Lip:
     return replace(LIP, mu_hz=0.0, mu=max(MU_FLOOR_KG_M2, LIP.mu_hz / max(f_lip_hz, 1.0)))
 
 
-def mass_track(lip_hz: np.ndarray) -> np.ndarray:
-    """The mass law per sample (kg/m^2 x Hz, ``Lip.mu_hz``'s unit) that gives the floor."""
-    return np.maximum(LIP.mu_hz, MU_FLOOR_KG_M2 * np.maximum(np.asarray(lip_hz, float), 1.0))
+def mass_track(lip_hz: np.ndarray, mass_x=1.0) -> np.ndarray:
+    """The mass law per sample (kg/m^2 x Hz, ``Lip.mu_hz``'s unit) that gives the floor.
+
+    ``mass_x``: the low register's lip by the note (TUBA_PLAN.md "T8"), a factor on the law and
+    the floor together, one value or one per sample (1: the lip of T5, to the bit)."""
+    law = np.maximum(LIP.mu_hz, MU_FLOOR_KG_M2 * np.maximum(np.asarray(lip_hz, float), 1.0))
+    if np.isscalar(mass_x) and mass_x == 1.0:
+        return law
+    return law * np.asarray(mass_x, float)
 
 
 # --- the tube -----------------------------------------------------------------------------------
@@ -142,22 +148,24 @@ def controls(midi: int, ratio: float, mouth_pa: float, seconds: float, tube: Tub
 
 
 def simulate(tube: Tube, ctl: brass.Controls, nl: float = 0.0, radiation=None,
-             engine: str = "rust", horn: Horn | None = None) -> dict:  # fmt: skip
+             engine: str = "rust", horn: Horn | None = None, mass_x=1.0) -> dict:  # fmt: skip
     """A take on the tuba with its pistons (inside ``tuba.engine``), the lip ``LIP`` with its
-    mass per sample (``mass_track``) through the embouchure input."""
+    mass per sample (``mass_track``, ``mass_x`` the note's factor) through the embouchure
+    input."""
     horn = horn or tube.horn()
     width = np.full(ctl.mouth_pa.size, LIP.width_m)
     with tuba.engine():
-        return horn_embouchure.simulate(horn, ctl, LIP, width, mass_track(ctl.lip_hz), nl=nl,
-                                        radiation=radiation, engine=engine)  # fmt: skip
+        return horn_embouchure.simulate(horn, ctl, LIP, width, mass_track(ctl.lip_hz, mass_x),
+                                        nl=nl, radiation=radiation, engine=engine)  # fmt: skip
 
 
 def held(midi: int, ratio: float, mouth_pa: float, tube: Tube, seconds: float = 2.0,
          nl: float = 0.0, radiation=None, keys=None, bands: bool = True,
-         keep: bool = False, engine: str = "rust") -> dict:  # fmt: skip
-    """One note held, read by ``tuba_lab.measure`` over its last half."""
+         keep: bool = False, engine: str = "rust", mass_x: float = 1.0) -> dict:  # fmt: skip
+    """One note held, read by ``tuba_lab.measure`` over its last half (``mass_x``: the lip's
+    mass by the note, ``mass_track``)."""
     ctl = controls(midi, ratio, mouth_pa, seconds, tube, keys)
-    out = simulate(tube, ctl, nl, radiation, engine)
+    out = simulate(tube, ctl, nl, radiation, engine, mass_x=mass_x)
     res = lab.measure(out, midi, 0.5 * seconds, bands=bands)
     res["mouth_pa"] = round(mouth_pa, 1)
     if keep:

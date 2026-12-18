@@ -21,16 +21,20 @@ TinySOL's bass tuba ("TinySOL tuba (Recommended)"); a new worktree off main.)*
 | T2, the bell by boundary elements | **done** (2026-12-16): the bell cut at r = 80 mm (two cuts within 1.8 c), solved to 8.5 kHz; with it as the end the first fit's bore read 20.5 c rms (its 1D end had been absorbed into its shape), so the bore before the bell was refitted with the bell held (the user's call, on the recommendation): **12.4 c rms**, valves' spread 13.8 c, loops re-cut (`config/brass/tuba_bore_bem.json`). The heights above 300 Hz +3.9 dB over the measured; the refit's leadpipe on its 0.25 m floor (open). See "T2" |
 | T3, the lips and the notes at mf | **done** (2026-12-16): the lip "tuba" (the horn's wide lip, swept; design), the main slide in 6.3 mm: 36 of 36 notes hold at the provisional mf breath, -0.3 +- 6.3 c. See "T3" |
 | T4, the listening point, the first listening set | **stop point 1, answered** (2026-12-16): the top 15-30 dB over TinySOL's mf from B flat 2 up; handed to Fable (docs/fable/HANDOFF_TUBA_TOP.md), answered in docs/fable/TUBA_TOP_FABLE.md: mostly a level mismatch (the provisional mf breath plays a tubist's ff), the rest the lip's mass and a contact spring that period-doubles. A candidate lip on held notes heard: "they sound pretty good to me". Not adopted. See "T4" and "The answer to stop point 1" |
-| T5, the dynamics | not started (the write-up's step 2 is its first piece: dynamics by sound power) |
-| T6, the fingerings by playing, the compensating valves | not started |
-| T7, the player | not started |
-| T8, the low register and the pedal | not started |
+| T5, the dynamics | **done** (2026-12-16/17): Fable's lip adopted (`tuba_horn.py`, the mass floor per sample, no engine change); every note B0-F4 held from pp to ff steady, 2.3-3.2 c rms; 37 of 43 reach the tubists' pp, mf and ff (B0-C sharp 1 6 dB short of ff, D sharp 4-F4 not soft). See "T5-T6" |
+| T6, the fingerings by playing, the compensating valves | **done** (2026-12-16): the BE994's 3 + 1 compensating valves; the chart chosen by playing (B2 2 4, C3 4, G3 1 3 4; the bottom on a tubist's fingerings); the main slide kept |
+| T7, the player | **done** (2026-12-17): the horn's player on the tuba; stop point 2 (a partial holds past the next: D3 to F3, B flat 3 to C4 not lip-slurred at p / mf), answered by Fable (docs/fable/TUBA_SLURS_FABLE.md): a slur up as a release and a restart; **adopted by ear** ("I think this is ok"). Then the tongued notes up: the release on them at every dynamic where the note has room, the soft ones with a narrow floor arriving above their tension (the tongued C4 after B flat 3 lands). See "T7", "The release adopted" and "The tongued C4" |
+| T8, the low register and the pedal | **stop point 1** (2026-12-17): the fundamental of F sharp 1-D2 on valves is 6-15 dB stronger than TU Berlin's calibrated tubist's in sound power (F sharp 1 13-15, C2 6-7; B flat 1 open and D3 right, F2 6 dB weak); the cup's spectra are alike on every note, so it is made between the cup and the air on valved tubes the BE994's measurement never covered; the lip's mass by the note moves it 3-6 dB and holds fewer notes (in the code, inert). Handoff with a paste-ready prompt: docs/fable/HANDOFF_TUBA_LOW.md (the user's call). The pedal B flat 0 plays on today's lip (no reference; not in the player). See "T8" |
+| T9, the record | this file, the CLAUDE.md entry; commit at the user's word |
 
-**Open, in the order of work (TUBA_TOP_FABLE.md section 8):** the dynamics by sound power; the
-lip adopted (the closure, then the mass floor: how a line carries it is the user's call); the
-slide refitted, then the table; six notes 12-20 c off at mf (a chart by playing); the pitch
-falling 5 c toward ff; B flat 3's mf 14 dB bright, the mf's shape from F3 up, the ff 4-7 dB dark
-on F sharp 1-B flat 2, the bottom's fundamental, G sharp 3's pp, the mouth pressures.
+**Open, for the ear and after it:** the low register's fundamental (T8, the handoff); D4 after
+C4 tongued at p and C4 at pp (the soft end of their paths; "The tongued C4"); B0-C sharp 1 6 dB
+short of the tubists' ff, D sharp 4-F4 not soft (T5); short notes inside fast slurs keep the
+slur's dip (the release's `min_room`); the pedal B flat 0 not in the player (its grid, path and
+chart); the practised lip slurs (`config/brass/tuba_slurs.json`) not practised again with the
+release; every size of the release, the arrival and the gates is design, no tubist measured; the
+flutter the user heard on some slurs (edge cases, accepted: "you might expect this in a real
+instrument as well").
 
 ## The references
 
@@ -754,3 +758,202 @@ the ear.
   They failed for the same reason: the tube still rings on the old note when the tongue opens.
 - If the ear takes it: the write-up's section 9 (the release into `tuba_player.controls` as
   habits, seeds and `Habits()`, a recorded tubist's slur for the sizes, short notes).
+
+### The release adopted (2026-12-17)
+
+The user on `reports/brass/tuba2/fable_slurs/listen/` (heard: kept): "I did notice that some of
+the slurs had a little flutter to them, but I think this is ok if these were edge cases. You
+might expect this in a real instrument as well." **The release is the player's** (the
+write-up's section 9, step 1): `tuba_player.Release`, `RELEASE` (the candidate's sizes, every
+one design: optimized, with its source), `Habits.release` (on in `Habits()` and `PLAIN`),
+`released` and the gesture inside `tuba_player.controls`; the player before it is
+`_followed`, and **`UNRELEASED` is the player before the release** (T7's screens and practised
+table: `tuba_slurs.py practise` plays it, `tuba_phrases.py slurs --player unreleased` writes
+`t7/slurs.json`'s takes). `fable_tuba_release.py` plays the player with `release=None` and adds
+its own, so its stored results reproduce. tests/brass/test_tuba_player.py: the adopted player
+is the candidate's wrapper to the sample (four lines, the even player and `Habits()`), a line
+with no note up is `UNRELEASED`'s, and the notes the release names.
+
+**The flutter, measured** (on the heard set, the radiated signal; the pitch tracked in two-period
+windows through each slur up): in the first 0.2-0.5 s after some slurs up land, the pitch moves
++-20-50 c at 25-35 Hz, the spacing of the tuba's partials: two neighbouring partials beating while
+the old one dies. Clearest on D3 slurred up from B flat 2 (the call, the line B flat 2 D3 F3, the
+scale's D3), lighter on F3. Today's player did the same and more (the spread of D3's pitch over
+the note's last part 28-82 c against the release's 16-28), so it is the lips' even feeding of
+neighbouring partials (TUBA_SLURS_FABLE.md section 3), not the release; it dies inside the note.
+Kept, by the user's word.
+
+**The adopted player screened** (`tuba_phrases.py slurs --player even --dyns pp,ff` and
+`--player player --seeds 1,2,3`; kept as `t7/slurs_even_s1_pp-ff_fable.json`,
+`slurs_player_s1-2-3_p-mf-f_fable.json`,
+the log `t7_release_screen.log`; 84 and 378 takes, 1 h 22 min on 12 workers): **every slur
+lands**, the even player at pp and ff (pairs 104 of 104, lines 100 of 100) and the player with
+its random part over three seeds at p, mf, f (pairs 468 of 468, lines 450 of 450). Tongued lines
+98 of 100 and 440 of 450. The misses: **C4 tongued after B flat 3** (one open tube, the 8th
+partial to the 9th, 2 semitones apart; it stays on the 8th, -113 to -165 c) at pp with the even
+player and on seeds 1 and 3 at p, mf and f with the random part (seed 2 lands at all three), D4
+after it twice; the old player missed the same C4 at p and mf (`t7/slurs.json`), so it is older
+than the release. Three single misses, each on seed 3: F2 tongued down from G2 at p (-477 c), F3
+tongued up from D#3 at f (-252 c) and F3 up from D3 in the arpeggio at p (-263 c), the last two on
+the partial below.
+
+**The tongued C4, split** (the line F3-B flat 3-C4-D4 tongued, the player with one part of its
+random part off at a time, seeds 1 and 3 at p, mf, f; `t7_c4_split.log`, a scratch script): with
+the lips' random part off 4 of 6 land, without the breath's wander 1 of 6, without the drift 3 of
+6, without the swell 0 of 6 (as the player: the swell does not touch it); each part rescues some
+cells and loses others. **The note is on a knife edge**, about one take in two, the draw deciding
+which side; the even player lands it at p, mf, f and not at pp. C4 is the open tube's 9th
+resonance, the fingering T6 chose by playing (26 c off at its worst breath). Its other
+fingerings (1 on the 10th, 4 and 1 3 on the 12th) lie one partial over a note near B flat 3 too.
+
+### The tongued C4 (2026-12-17, the user: "let's do all of this now")
+
+Where its lips sit: C4's path lies 39 c of tension over the bottom of its slot from p to f
+(`Follow.floor`; 6 c at pp) with 170-200 c of room above, and its pitch follows the lips by
+0.14-0.27 c a cent. A tongued note's lips arrive from under their tension, and behind the tongue
+the breath is still building, where the slot's floor is narrower still: the 8th partial, still
+ringing, takes it. Four trials on the tongued lines (a scratch script, `t7_c4_arrive*.log`;
+steepened, the player's draws):
+
+| trial | lost (on the lines' tongued notes) |
+|---|---|
+| the release as adopted (to velocity 0.6) | C4 at p, mf and f on seeds 1 and 3 (and at pp), F3 at f, the arpeggio's F3 at p |
+| the release on tongued notes up at every dynamic | every f lands; C4 at p, mf as before (7 of 28 takes miss a note, 9 notes) |
+| + the lips arriving 60 c over the note's tension (no more than its room less 15 c), held 50 ms, settled over 100 ms, on every tongued note up | C4 lands at p, mf; at f / ff two notes go a partial **up** (+147, +199 c), D4 after C4 at p misses |
+| + only to velocity 0.6 and where the floor is under 60 c | **C4 lands on five seeds of five at p and mf**; left: D4 after C4 at p (3 of 5), C4 at pp, the arpeggio's F3 at p on seed 3 (5 of 28 takes) |
+
+**In the player** (`tuba_player.RELEASE`: `tongue_max_vel` 1.0, `arrive_c` 60 with its gate,
+`Release.arrive_*`, `arrivals`; design: optimized on these lines, no measurement of a tubist):
+the release on every tongued note up (the loud ones only with room over them: the gates
+below), the soft ones with a narrow floor arriving above their
+tension, the horn's slur arrival (`horn_player.reach_cents`) made a tongued note's. Fable's
+release as adopted by ear is `FABLE_RELEASE` (tests/brass/test_tuba_player.py: still its wrapper
+to the sample, and the arrival only on soft tongued notes with a narrow floor). D4 at p is the
+next knife edge: the soft end of its path (36 c of room at p), not the arrival's; over the five
+seeds it went with or without it about as often as it went after the C4s that landed.
+
+**The first screen** (`t7_arrive60_screen.log`, `t7/*_arrive60.json`; against Fable's release,
+`t7/*_fable.json`): the player's tongued lines 440 -> 445 of 450, the even player's 98 -> 98 of
+100, every slur still lands (104 + 100 even, 468 + 450 with the player). Left: D4 after C4 at p
+(seeds 1 and 3), the arpeggio's F3 at p (seed 3), the descending G2 at p (seed 3, as before),
+and one new: **the arpeggio's D3 after B flat 2 at f / ff went a partial up** (+175-210 c). The
+phrase set's one real miss: the soft phrase's F3 after D3 at p stayed on D3 (-292 c).
+
+**Two gates** (`t7_d3_arp.log`, `t7_gate.log`, six seeds a line, the scratch scripts' lines):
+
+- *The release on loud tongued notes only where the note has room over its tension*
+  (`Release.tongue_room_c` 60 over velocity 0.6). D3 has 47-48 c of room at f / ff; C4, D4 and
+  F3, which land only with the release, 69-177 c. At f on the arpeggio, the line up and the
+  middle line (18 takes) and the even player at f / ff: the release on every loud note missed 4
+  notes (D3), kept to soft notes 6 (C4 x 4, D4, F3), **with the gate none**.
+- *The arrival's floor gate* (`arrive_floor_c`): F3 at p has a floor of 68.5 c, D4 89.6. On the
+  player's soft lines (the soft phrase, the arpeggio, the line up, the middle line; six seeds;
+  about 230 notes): at 60 c 9 missed, at 75 c 7, **at 100 c 3** (the soft phrase lands on all
+  six seeds; D4 at p misses 2 of 6, was 4). The even player (the studies' player, one seed at
+  pp and p) goes the other way, 1 / 3 / 5: these notes are knife edges, and a change on one
+  note moves a miss three notes later. The player is the one heard: **100 c in `RELEASE`**.
+
+**The screen with both gates** (`t7_gates_screen.log`, `t7/slurs_*.json`): with the player
+(seeds 1-3 at p, mf, f) every slur lands (468 of 468, 450 of 450) and the tongued lines **448 of
+450** (Fable's release 440, the first arrival 445); left: D4 after C4 at p on seed 1 (-127 c) and
+the descending G2 at p on seed 3 (as with every release). The even player (pp, ff): slurs 104 of
+104 and 100 of 100, tongued 97 of 100: C4 and D4 at pp (the soft end, as before) and the
+arpeggio's D3 coming down from F3 at pp (+154 c, held on F3; new, the even player only); ff
+clean.
+
+**The listening set** (`reports/brass/tuba2/t7/listen/`, 18 phrases with the player, seed 1, the
+sound power at -20 LUFS and `_plate`; TinySOL's tubist on the same notes in `t7/reference/`):
+no note off its partial (the soft phrase's F3 lands, was -292 c); the flags left are short
+notes' attack windows (wobble over the first 150 ms) and the scale's first C2 at -34 c on its
+short window. **Awaits the ear.**
+
+## T8. The low register and the pedal (2026-12-17, `scripts/brass/tuba_low.py`, reports/brass/tuba2/t8/)
+
+**Stop point 1 (the playbook's "the fundamental stays strong with the wide lip"), reached with
+a second measure taken: the lip's dials do not reach it.** Below: the scan, the second measure,
+the sweep, the pedal.
+
+### The low register's fundamental (`tuba_low.py scan`, `t8/scan.json`)
+
+From T5's check (`t5/check.json`: every note held at pp, mf and ff on the steepened bore, the
+ten harmonics' sound power) against Iowa's and TinySOL's tubists, each recorded note used only
+within 50 c (`tuba_lab.pitch_hz`). The fundamental under the strongest harmonic (dB; ours /
+Iowa / TinySOL):
+
+| | F sharp 1 | G1 | G sharp 1 | A1 | A sharp 1 | B1 | C2 | C sharp 2 | D2 | D sharp 2 | E2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| mf | -5.0 / -24.6 / -21.6 | -9.8 / -21.7 / -19.0 | -13.5 / -24.1 / -20.4 | -22.6 / -20.2 / -18.4 | -15.9 / -13.5 / -17.7 | -9.3 / -16.1 / -15.4 | -5.8 / -17.7 / -15.0 | -5.3 / -13.8 / -13.9 | -5.8 / -15.5 / -10.0 | -8.8 / -14.1 / -6.9 | -13.2 / -10.3 / -4.3 |
+| ff | -7.9 / -31.7 / -30.6 | -11.4 / -29.2 / -27.9 | -15.1 / -28.1 / -26.3 | -24.8 / -27.4 / -22.8 | -17.3 / -23.8 / -24.3 | -11.0 / -24.8 / -20.3 | -8.6 / -24.2 / -15.9 | -7.1 / -22.2 / -18.1 | -6.8 / -22.2 / -14.5 | -10.9 / -21.2 / -14.7 | -15.6 / -19.0 / -11.3 |
+
+Against those two the fundamental read 4-20 dB too strong at mf from F sharp 1 to D2 (A1 and
+A sharp 1 right) and 7-25 dB at ff. In third octaves (each tone's shape re its own ten
+harmonics) the bands under 80 Hz were 5-18 dB over both; at 800-1600 Hz the two tubists differ
+by about 17 dB, so nothing is read there. It follows the fingering (A1 on 2 3 is right, its
+neighbours are not).
+
+### The second measure: TU Berlin's tubist, in sound power
+
+**The first reading overstated the gap.** TU Berlin's anechoic tuba (Weinzierl et al. 2017, 32
+calibrated microphones on a sphere, the power spectrum; `reports/brass/tuba2/fable/tuberlin.json`,
+Fable's) is measured as ours is. The fundamental under the strongest (dB):
+
+| note | TU Berlin pp / ff | ours pp / ff | Iowa ff | TinySOL pp / ff |
+|---|---|---|---|---|
+| F sharp 1 | -16.7 / -22.7 | -3.4 / -7.9 | -31.7 | -21.0 / -30.6 |
+| A sharp 1 | -13.8 / -19.3 | -12.3 / -17.3 | -23.8 | -16.1 / -24.3 |
+| C2 | -8.5 / -15.5 | -2.3 / -8.6 | -24.2 | -14.7 / -15.9 |
+| F2 | 0.0 / -6.2 | -6.4 / -11.8 | -20.5 | -1.8 / -11.8 |
+| A sharp 2 | 0.0 / -2.1 | -0.4 / -5.7 | -13.7 | 0.0 / -6.1 |
+| D3 | 0.0 / -2.0 | 0.0 / -1.5 | -13.3 | 0.0 / -5.0 |
+
+**Iowa's recordings carry 9-14 dB less fundamental than the sound power at every note at ff**
+(its chamber or its microphone's low end), so Iowa is not a reference for the fundamental's
+level; TinySOL lies between. Against the sound power the fault is the bottom: **F sharp 1 13-15 dB
+too strong, C2 6-7 dB; A sharp 1 right; F2 6 dB weak**, D3 right.
+
+### The lip's dials (`tuba_low.py pilot | mass`, `t8/pilot.json`, `t8/mass.json`)
+
+Each note held 2 s on the linear bore at today's mf breath, the lips' tension over 0.88-1.12 x
+today's, the radiated sound power (the player's own: the first pilot read the 1D bell's and is
+written over). The lip's mass is the new per-note factor `tuba_horn.mass_track(lip_hz, mass_x)`
+(on the law and the floor together; 1 is today's to the bit). The fundamental under the
+strongest (dB) at the tension nearest today's that holds (within 15 c, steady), with how many of
+the 13 tensions hold:
+
+| note | mass x 1 | x 0.7 | x 0.5 | x 0.35 | x 0.25 |
+|---|---|---|---|---|---|
+| B0 | 18.5 (1) | 20.8 (2) | - | - | - |
+| C1 | 16.2 (3) | 16.8 (2) | - | - | - |
+| D1 | 8.9 (3) | 11.2 (3) | 12.6 (3) | - | - |
+| F1 | 4.9 (3) | 5.9 (3) | 7.3 (3) | 8.4 (2) | - |
+| F sharp 1 | 4.4 (5) | 6.3 (4) | 7.9 (3) | 9.7 (3) | - |
+| G1 | 9.8 (5) | 10.7 (4) | 11.4 (3) | 12.2 (2) | 12.7 (2) |
+| A sharp 1 | 15.8 (3) | 16.8 (3) | 17.7 (2) | 19.4 (2) | 20.5 (1) |
+| C2 | 5.8 (3) | 7.3 (3) | 9.1 (3) | 10.2 (2) | 11.7 (2) |
+| D2 | 5.9 (5) | 6.5 (4) | 6.9 (3) | 7.9 (2) | 9.6 (2) |
+| E2 | 12.8 (5) | 15.4 (4) | 17.0 (3) | 18.4 (2) | 19.6 (1) |
+
+(all 18 notes B0-E2 in `mass.json`). **A lighter lip moves the fundamental 3-6 dB at a quarter of
+the mass, and the note holds over fewer tensions**; the bottom (B0-F1) stops holding under x 0.7
+to x 0.35. The largest opening (x 1.5, x 2) and q (x 0.75, x 1.5) move it by 0-4 dB, mostly the wrong way
+(`pilot.json`). The lip is as wide as the cup already (33 mm; the horn's answer was a wider lip,
+1.75 x its own). F sharp 1 needs 13-15 dB and gets 5; C2 needs 6-7 and gets 4-6 at x 0.35-0.25,
+on 2 tensions of 13. So the horn's route (the embouchure by the note) does not carry over: a
+question about the lip model (how much flow a tubist's lips pass, how long they stay shut on
+these notes), not about its values. Nothing adopted; the per-note mass is in the code as an
+option (`tuba_horn.mass_track`, `held(mass_x=)`, `simulate(mass_x=)`; the config row's
+`"mass_x"`, `tuba_player.Follow.mass_x`, `mass_x_track`; the fit `scripts/brass/tuba_dynamics.py`
+reads `config/brass/tuba_mass.json`, absent: every note 1, every take as before). The fit's
+files merge a refit of some notes into the stored ones now (`grid`, `path`, `check --notes`), a
+note whose mass moved has its steepened cells set aside (`t5/cells_mass.json`); T5's files as
+they stood are kept as `t5/*_t5.json` and `config/brass/tuba_play_t5.json`.
+
+### The pedal B flat 0 (`tuba_low.py pedal`, `t8/pedal_linear.json`)
+
+Open (no valve), the linear bore, the lips' tension 0.8-1.6 x the note, the breath 0.3-2 x the
+mf law's 570 Pa: **it plays on today's lip**, steady at every breath, YIN and the comb agreeing,
+-40 to -53 c at x 1.0 and +18 to +22 c at x 1.1 (so in tune near x 1.05), 72-98 dB sound power
+from 0.3 to 2 x the breath; the fundamental (29 Hz) 25-46 dB under the strongest, the strongest
+the 4th-6th harmonic. No reference: no tubist recorded it (TinySOL from F sharp 1, Iowa from
+C sharp 1, TU Berlin from F sharp 1). Into the player it needs its row in the grid and the path
+on the steepened bore, and the chart's B flat 0; not done.
