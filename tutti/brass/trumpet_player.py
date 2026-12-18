@@ -638,13 +638,14 @@ def controls(
         draws are narrowed by its slope at mf over its slope at its own breath and its pitch
         spreads as at mf (design: the players' spread is of the pitch they hear; unnarrowed the
         ff scattered 21 c rms, worst +44 c, scripts/brass/trumpet_dynamics.py check). Never
-        widened; 1 without the lips' path."""
+        widened; 1 without the lips' path. A note on another embouchure than the lip's own
+        takes ``trumpet_lab.draw_x`` of them (the pitch spread of the lips they were sized on)."""
         if not (h.lips_follow_breath and lab.follows()):
             return 1.0
         k_hz = brass.BREATH_K_PA_HZ * brass.hz(note.midi)
         here = lab.lip_slope(note.midi, lab.breath_pa(note.midi, note.vel, dyn(note)) / k_hz)
         ref = lab.lip_slope(note.midi, lab.breath_pa(note.midi, lab.DYNAMICS["mf"]) / k_hz)
-        return min(1.0, ref / max(here, 0.05))
+        return min(1.0, ref / max(here, 0.05)) * lab.draw_x(note.midi)
 
     floored = h.floor_share < 1.0 and h.lips_follow_breath and lab.follows()
 

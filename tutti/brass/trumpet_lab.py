@@ -361,6 +361,16 @@ def lip_follow(midi: int, over):
     return np.interp(lo, np.log(dyn["over"]), dyn["lip"])
 
 
+def draw_x(midi: int) -> float:
+    """The share of the player's intonation draws a note takes for its embouchure (the config's
+    "dynamics" "draw_x", ``scripts/brass/trumpet_dynamics.py write``; 1 without it). The draws
+    are in the lips' tension and were sized at mf against URMP's pitch spread on the one-width
+    lips; the wide, light lips move the pitch 1.2-2.5 x as far per cent of tension, so a note
+    on them keeps the pitch spread the one-width lips gave it (the Jesu 15.7 c note to note
+    without it, 10.7 on the one-width lips, URMP's trumpeter 9.3)."""
+    return float(config().get("dynamics", {}).get(str(midi), {}).get("draw_x", 1.0))
+
+
 def lip_slope(midi: int, over: float) -> float:
     """The pitch's move (cents) per cent of the lips' tension on the note at a breath of
     ``over`` x 7 Pa/Hz x f, along the lips' path (the horn holds the pitch, so it is 0.1-0.6;

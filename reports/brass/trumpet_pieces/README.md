@@ -108,3 +108,13 @@ docs/brass/TRUMPET_PLAN.md "A player's drift".
 
 Everything before 2026-12-04 (the two-dimensional lip's renders, the soft table, why they were
 brassier and snappier): docs/brass/TRUMPET_PLAN.md TP5, "Pieces" and "Soft playing".
+
+## Re-rendered 2026-12-18
+
+The takes here are the trumpet as merged on 2026-12-18 (the lips' contact timed, the breath's
+noise at players' size, the low register on wide, light lips: docs/brass/TRUMPET_PLAN.md). The
+takes heard before are in `before_tone/`, the same names. No note lost in any piece. The pitch's spread note to note rose (Air 9.0 -> 13.7 c, Jesu 10.6 ->
+15.7, Arioso 10.1 -> 14.7; URMP's 9.7, 9.3, 8.7): the light low lips turn the player's
+intonation draws (sized in the lips' tension) into more pitch. The Jesu on the one-width lips,
+all else as now, spread 10.7 c. Fixed the same day (`trumpet_lab.draw_x`) and re-rendered:
+Air 8.6 c, Jesu 10.3, Arioso 9.7, no note lost. The takes here are those.

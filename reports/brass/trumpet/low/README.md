@@ -104,8 +104,9 @@ the player at the listening point; ours less Iowa's and the Philharmonia's, the 
 | ff | +12.6 / +9.2 | -1.9 / -0.7 | -9.9 / -3.3 | -14.2 / -7.5 | -9.0 / -6.7 |
 
 Every note holds pp to ff within 0.5 dB of GC's level, and none is off pitch. The player's
-pitch draws spread the low notes 13 c rms at mf (before 9; the top half of the range 14.5;
-URMP's trumpeters 10-12).
+pitch draws spread the low notes 13 c rms at mf (before 9; URMP's trumpeters 10-12) until
+each note on the light lips took `trumpet_lab.draw_x` of them (the one-width fit's slope over
+today's): 9.1 c since.
 
 ## For the ear: `join/listen/`
 

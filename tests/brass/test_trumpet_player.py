@@ -250,7 +250,9 @@ def test_near_its_softest_breath_a_note_keeps_few_of_its_draws():
 
 def test_the_lips_draws_are_bounded():
     wide = replace(CALM, lip_scatter_cents=200.0)  # most draws past the bound
-    notes = marked("")
+    # on the lip's own embouchure (lower down the draws, and their bound, take
+    # trumpet_lab.draw_x of it)
+    notes = [replace(n, midi=n.midi + 7) for n in marked("")]
     still = tp.controls(notes, CHART, 2.5, replace(wide, lip_scatter_cents=0.0), seed=3).lip_hz
 
     def worst(hab: tp.Habits) -> float:

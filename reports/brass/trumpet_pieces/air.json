@@ -44,6 +44,9 @@
   "legato_breath_s": 0.03,
   "breath_wander": 0.05,
   "wander_hz": 2.5,
+  "breath_noise": 0.006,
+  "breath_noise_loud": 1.0,
+  "breath_noise_over": 1.5,
   "breath_scatter": 0.0,
   "swell_db": 0.8,
   "swell_min_s": 0.6,
@@ -142,22 +145,22 @@
  "seconds": 288.04,
  "analysis": {
   "model": {
-   "s_per_quarter": 0.896,
-   "tempo_wander_pct": 9.003,
-   "tempo_arch_pct": 6.934,
-   "final_ritard_pct": 32.413,
-   "note_timing_robust_pct": 4.211,
-   "note_timing_lag1": -0.359,
+   "s_per_quarter": 0.894,
+   "tempo_wander_pct": 8.868,
+   "tempo_arch_pct": 6.098,
+   "final_ritard_pct": 32.025,
+   "note_timing_robust_pct": 3.616,
+   "note_timing_lag1": -0.417,
    "breaths": 33,
-   "breath_taken_s_median": 0.641,
-   "breath_gap_s_median": 0.595,
-   "phrase_s_median": 4.495,
-   "level_contour_rms_db": 0.573,
-   "level_note_rms_db": 0.974,
-   "level_arch_db": 0.618,
-   "level_end_vs_start_db": 0.925,
-   "vibrato_notes": 188,
-   "vibrato_cents_rms": 2.051
+   "breath_taken_s_median": 0.646,
+   "breath_gap_s_median": 0.63,
+   "phrase_s_median": 4.465,
+   "level_contour_rms_db": 0.547,
+   "level_note_rms_db": 0.909,
+   "level_arch_db": 0.704,
+   "level_end_vs_start_db": 0.905,
+   "vibrato_notes": 193,
+   "vibrato_cents_rms": 1.908
   },
   "urmp": {
    "s_per_quarter": 0.875,
@@ -180,24 +183,24 @@
  },
  "articulation": {
   "model": {
-   "rise_ms": 10.6,
-   "rise3_ms": 17.9,
-   "release_ms": 27.7,
-   "wander_cents": 1.3,
+   "rise_ms": 7.0,
+   "rise3_ms": 10.0,
+   "release_ms": 24.8,
+   "wander_cents": 1.2,
    "level_wander_db": 0.3,
-   "swell_db": 0.6,
-   "settle_from_cents": 5.5,
-   "settle_ms": 25.0,
-   "scoop_cents": 3.6,
+   "swell_db": 0.7,
+   "settle_from_cents": 5.2,
+   "settle_ms": 20.0,
+   "scoop_cents": 4.4,
    "transitions": {
     "start": 0.118,
-    "detached": 0.022,
-    "tongued": 0.849,
-    "slurred": 0.007,
-    "repeat": 0.004
+    "detached": 0.007,
+    "tongued": 0.842,
+    "slurred": 0.032,
+    "repeat": 0.0
    },
-   "cents_sd": 9.0,
-   "level_sd_db": 2.7
+   "cents_sd": 8.6,
+   "level_sd_db": 3.3
   },
   "urmp": {
    "rise_ms": 16.6,
@@ -230,7 +233,7 @@
    6
   ],
   "model_s": [
-   0.5,
+   0.51,
    23.24
   ],
   "urmp_s": [
@@ -238,5 +241,5 @@
    28.94
   ]
  },
- "compute_s": 818.7
+ "compute_s": 356.6
 }

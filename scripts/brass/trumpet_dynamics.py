@@ -396,6 +396,19 @@ def slope_of(row: dict) -> float:
     return (ok[1][1] - ok[0][1]) / (1200 * math.log2(ok[1][0] / ok[0][0]))
 
 
+# The lips the player's intonation draws were sized on (at mf, against URMP's pitch spread):
+# the one-width fit, kept beside the config (trumpet_lab.draw_x).
+DRAWS_SIZED_ON = lab.CONFIG.with_name("trumpet_narrow.json")
+
+
+def slope_at_mf(cfg: dict, dyn: dict, m: str) -> float:
+    """A note's pitch move per cent of the lips' tension at its mf breath, along its path."""
+    row = cfg["breath"][m]
+    t = float(np.interp(lab.DYNAMICS["mf"], row["vels"], row["target_dba"]))
+    o = float(np.exp(np.interp(t, dyn["dba"], np.log(dyn["over"]))))
+    return float(np.interp(math.log(o), np.log(dyn["over"]), dyn["slope"]))
+
+
 def step_write(check: bool = False) -> None:
     path = load("path")["notes"]
     cfg = json.loads(lab.CONFIG.read_text(encoding="utf-8"))
@@ -410,6 +423,16 @@ def step_write(check: bool = False) -> None:
                   "lip": [round(r["ratio"] / tab, 5) for r in rows],
                   "dba": [r["dba"] for r in rows],
                   "slope": [round(float(x), 3) for x in slopes]}  # fmt: skip
+    # a note off the lip's own embouchure keeps the draws' pitch spread of the lips they were
+    # sized on: its slope at mf there over its slope now, never widened
+    sized = json.loads(DRAWS_SIZED_ON.read_text(encoding="utf-8"))
+    own = (lab.LIP.width_m, lab.LIP.mu_hz)
+    for m, d in dyn.items():
+        if lab.embouchure_of(int(m)) == own:
+            continue
+        was = slope_at_mf(sized, sized["dynamics"][m], m)
+        now = slope_at_mf(cfg, d, m)
+        d["draw_x"] = round(min(1.0, was / max(now, 0.05)), 3)
     if check:
         same = cfg.get("dynamics") == dyn
         print("config/brass/trumpet.json's dynamics", "are current" if same else "ARE STALE")

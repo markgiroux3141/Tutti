@@ -2360,8 +2360,18 @@ breath, all 31 notes pp to ff within +0.2 to +0.3 dB of GC's level (worst +0.5),
 24.8). **The player's draws spread the low notes more**: 13.3 c rms at mf (the one-width fit
 9.2, the top half of the range 14.5 as before; URMP's trumpeters 10-12). The draws are in the
 lips' tension, and the light lips move the pitch 1.9 x as far per cent of tension at mf (the
-config's slope 0.11-0.23 -> 0.19-0.30 c per cent): the low notes now spread as the top does.
-Not changed (open).
+config's slope 0.11-0.23 -> 0.19-0.30 c per cent). On real pieces it showed: the URMP pieces,
+re-rendered on the merged trumpet, spread 13.7 / 15.7 / 14.7 c note to note (Air, Jesu,
+Arioso) where they had spread 9.0 / 10.6 / 10.1 and URMP's trumpeters 9.7 / 9.3 / 8.7; the
+Jesu on the one-width lips, all else as merged, 10.7 c. **Fixed (the user, 2026-12-18: "let's
+do it"): a note off the lip's own embouchure takes `trumpet_lab.draw_x` of the draws** (the
+config's "dynamics" "draw_x", written by `trumpet_dynamics.py write`: its slope at mf on the
+one-width fit, `config/brass/trumpet_narrow.json`, the lips the draws were sized on, over its
+slope now, never over 1; 0.51-0.94 on E3-A4; from B flat 4 up nothing moves). The low notes
+through the player 7.7-9.2 c rms pp to ff (the one-width fit 7.9-9.2); the pieces 8.6 / 10.3 /
+9.7 c, no note lost; the classics as before (the Ave Maria's opening one unsteady note fewer).
+classics/ and trumpet_pieces/ were re-rendered on it (the takes heard before in each folder's
+`before_tone/`).
 
 **Against the players** (`trumpet_low.py now --fit wide`, `now_wide.json`; E3, G3, B flat 3,
 D4, F4 held through the player at the listening point; ours less Iowa's and the Philharmonia

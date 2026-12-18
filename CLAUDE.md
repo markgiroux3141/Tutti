@@ -318,8 +318,11 @@ imported; the instruments are maintained only here. The room engine came over on
   the heard takes reproduce to the sample. **The horn, the trombone and the tuba are not
   moved** (their lips are built from `trumpet_lab.LIP_WIDE`, `horn_player.Habits` pins the
   breath noise as it was): they play the same loop and likely carry the same noise, theirs to
-  check, each with its own ear. Trumpet takes rendered before 2026-12-17 (classics/,
-  trumpet_pieces/, the older listening sets) are the trumpet before it, not re-rendered; a
+  check, each with its own ear. classics/ and trumpet_pieces/ `<piece>` were re-rendered
+  2026-12-18 on the merged trumpet (the takes heard before in each folder's `before_tone/`;
+  no note lost; the pieces' pitch spread 8.6-10.3 c, URMP's 8.7-9.7, once the light low lips'
+  draws were sized in pitch, `trumpet_lab.draw_x`); the older listening sets are the trumpet
+  before 2026-12-17; a
   study's stored numbers from before reproduce on `LIP_WIDE` with
   `Habits(breath_noise=None, breath_noise_loud=0.0)`. The joins' excess between the harmonics
   and the soft low notes' doubling (gaps 4, 5), measured again on it: unchanged, not the
@@ -343,12 +346,13 @@ imported; the instruments are maintained only here. The room engine came over on
   within 0.5 dB of GC's, none off pitch; against the players on E3-F4 the fundamental 3-3.5 dB
   less, 2-8 kHz 6.5-10 dB nearer, but 8-16 kHz at pp / mf 9-10 dB over (new); the soft end
   needed a search under the grid (`trumpet_dynamics.py` `SOFT_*`) to keep ppp; the player's
-  pitch draws (in tension) spread the low notes 13 c rms at mf (9 before, URMP 10-12: open).
+  pitch draws on the light lips take `trumpet_lab.draw_x` (0.51-0.94, the config's "draw_x":
+  the one-width fit's slope over today's), so the low notes spread as before (9 c).
   The throat's loss judged not to help (brighter at ff at equal level, nothing at mf): not
   done. **Adopted by ear on the phrase set reports/brass/trumpet/low/join/listen/ (`_narrow` /
   `_wide`, kept; the user, 2026-12-18: "let's adopt wide").** What may carry to the horn,
   trombone and tuba (only if their own measures and ear ask): docs/brass/BRASS_PLAN.md "From
-  the trumpet's tone pass". Committed on `trumpet-tone`, not merged to main.
+  the trumpet's tone pass". Merged to main 2026-12-18 (5e44308, not pushed; the branch removed).
 - **Tuba**: fitted to the BE994's impedance; the one-mode lip's faults are open
   (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md). The next pass is the horn's
   process on it (the door lip, the bell by boundary elements, dynamics, a player):

@@ -29,3 +29,9 @@ now; they were 30-40 ms pips); the loud starts (a spike of about 3 dB for 10 ms 
 player's is known and open).
 
 Re-run: `uv run python scripts/brass/trumpet_classics.py check`, `render`, `table`.
+
+## Re-rendered 2026-12-18
+
+The takes here are the trumpet as merged on 2026-12-18 (the lips' contact timed, the breath's
+noise at players' size, the low register on wide, light lips: docs/brass/TRUMPET_PLAN.md). The
+takes heard before are in `before_tone/`, the same names. No note is lost that wasn't before; the Danse napolitaine's fast staccato flags are the same notes.
