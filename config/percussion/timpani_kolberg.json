@@ -1,0 +1,37 @@
+{
+  "_doc": "The replica: Fleischer's large Kolberg concert timpano (No. 2), docs/percussion/TIMPANI_PLAN.md. Every value carries its source.",
+  "head": {
+    "radius_m": {"value": 0.365, "source": "provisional: the kettle's 73 cm diameter (Fleischer 1/08 Tab. I) taken as the head's vibrating diameter (the bearing edge's); the head itself is larger"},
+    "thickness_m": {"value": 0.00019, "source": "Rossing 1992 (Physics Today 45(3)): 0.19 mm 'considered standard' for Mylar timpani heads; web: Remo's timpani film 7.5 mil = 0.19 mm, https://remo.com/product/rc-series-renaissance-hazy-steel-insert; Rhaouti 1999, Webb 2014 and Packer use 0.262 kg/m2 (0.19 mm of Mylar). Fleischer 1/08 6.2 writes 0.2 mm (read as rounded). Chosen between the two by the ladder (scripts/percussion/timpani_ladder.py, reports/percussion/timpani/ladder/README.md): 0.19 mm 19.8 c rms from his 21 measured modes, 0.2 mm 37.0 c"},
+    "density_kg_m3": {"value": 1390.0, "source": "web: DuPont Teijin Films, Mylar bulletin H-37232-3, Table 1, 1.390 g/cm3 (ASTM D1505), https://people.physics.carleton.ca/~msd/tpc_archival_reports/results_2004/docs/mylar.pdf"},
+    "youngs_pa": {"value": 3.7e9, "source": "web: DuPont Teijin Films, Mylar A 50-125 um product information, 125 um: 3600 MPa MD, 3800 MPa TD (ASTM D882), their mean, https://media.easycomposites.co.uk/datasheets/Mylar_A_50_to_125mic.pdf"},
+    "poisson": {"value": 0.38, "source": "web: DuPont Teijin Films, Mylar bulletin H-37232-3, 'typically 0.38 before yield', https://people.physics.carleton.ca/~msd/tpc_archival_reports/results_2004/docs/mylar.pdf"},
+    "edge": {"value": "pinned", "source": "design: the head rolls over the rounded bearing edge; a pinned rim's bending shift matches Fleischer 1/08 6.2 (the (6,1) mode up by under half a per mille at A2), a clamped one's is six times it (tutti/percussion/membrane.py)"}
+  },
+  "tensions_n_m": {
+    "E2": {"value": 1465.0, "source": "Fleischer 1/08 6.5, Tab. IX"},
+    "A2": {"value": 2668.0, "source": "Fleischer 1/08 6.2-6.4, Tab. VI-VII"},
+    "D3": {"value": 4873.0, "source": "Fleischer 1/08 6.5, Tab. X"}
+  },
+  "kettles": {
+    "A": {"height_m": 0.50, "volume_m3": 0.142, "mass_kg": 12.0, "source": "Fleischer 1/08 Tab. I (polished copper)"},
+    "B": {"height_m": 0.53, "volume_m3": 0.143, "mass_kg": 8.3, "source": "Fleischer 1/08 Tab. I (hammered copper; the kettle of his FEM/BEM model, 6.2)"},
+    "C": {"height_m": 0.47, "volume_m3": 0.133, "mass_kg": 11.2, "source": "Fleischer 1/08 Tab. I (hammered copper)"}
+  },
+  "kettle_profile": {"value": "superellipse", "source": "provisional: r(z) = R (1 - (|z| / H)^n)^(1/n), n solved so the bowl holds the measured volume at the measured height (Fleischer 1/08 Tab. I); his kettles' profiles are only photographed (Abb. 11, 36, 37). Rossing 1992 and Packer: the shape matters little at the right volume"},
+  "vent": {
+    "diameter_m": {"value": 0.026, "source": "Fleischer 1/08 6.4.2"},
+    "wall_m": {"value": 0.001, "source": "Fleischer 1/08 6.4.2 (the wall thickness; the model's wall is thin)"}
+  },
+  "air": {
+    "density_kg_m3": {"value": 1.204, "source": "provisional: model knowledge (dry air at 20 C, 1 atm)"},
+    "sound_speed_m_s": {"value": 343.2, "source": "provisional: model knowledge (dry air at 20 C; as tutti.acoustics.bor.C_AIR)"}
+  },
+  "measured": {
+    "_source": "Fleischer 1/08: Tab. VI (no kettle, A2), Tab. VIII (A2), IX (E2), X (D3); computed FEM/BEM values beside them",
+    "open_A2": {"computed": {"01": 65, "11": 121, "21": 174, "31": 227}, "measured": {"01": 65, "11": 121, "21": 174, "31": 227}},
+    "E2": {"computed": {"helmholtz": 10, "01": 104, "11": 82, "21": 124, "31": 164, "41": 204}, "measured": {"01": 104, "11": 82, "21": 125, "31": 164, "41": 204}},
+    "A2": {"computed": {"helmholtz": 13, "01": 119, "11": 110, "21": 167, "31": 221, "41": 274}, "measured": {"01": 118, "11": 110, "21": 165, "31": 216, "41": 266}},
+    "D3": {"computed": {"helmholtz": 15, "01": 134, "11": 146, "21": 223, "31": 296, "41": 367}, "measured": {"01": 135, "11": 147, "21": 224, "31": 296, "41": 366}}
+  }
+}

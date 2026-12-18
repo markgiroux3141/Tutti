@@ -101,6 +101,12 @@ are Fable's answers.
   detail work (placing, the soft flick; next: fingers and hands, hand damping, pedal changes,
   expression, ornaments). Parked 2026-12-06.
 
+## Percussion
+
+- [TIMPANI_PLAN.md](percussion/TIMPANI_PLAN.md) (+ [handoff](percussion/TIMPANI_HANDOFF.md)): the timpani, a replica of Fleischer's large
+  Kolberg drum (the head, the kettle's air, radiation, the felt mallet), its references and steps
+  (TI0-TI8; 2026-12-17: the coupled modes within 19.8 c rms of his measured modes).
+
 ## Voice
 
 - [VOICE_PLAN.md](voice/VOICE_PLAN.md): speech and singing (parked 2026-11-30).
