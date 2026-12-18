@@ -30,6 +30,11 @@ copied to the main folder's reports/brass/trumpet/classics/ and
 reports/brass/trumpet_pieces/ (its `_soft` takes there are still 2026-12-04's), with the
 worktree's fitted caches (cache/brass/); every other take is one command of its script away.
 
+**Picked up again 2026-12-17** (the user: the second oscillation "might be what I meant" by
+synthesized; "let's pick this up as well as any other tone issues"; branch `trumpet-tone`).
+Gap 2 is found, fixed and adopted by ear (the user, 2026-12-17: "after breath sounds better, let's adopt it"):
+"The noise between the harmonics", below. Next there: gaps 1 and 3.
+
 ### The gaps
 
 **The tone.**
@@ -47,6 +52,10 @@ worktree's fitted caches (cache/brass/); every other take is one command of its 
    axis (players -35); off the axis most of it goes with the top (+1 to +6 dB over the
    players'). Not traced to the lip's second motion or the path's edge; no tension within
    60 c clears D5 and F5. A candidate for what is left of "synthesized". "The loud tone".
+   **Found 2026-12-17: numerical noise from the lips' contact switched on whole samples, on
+   every note; `Lip.contact_timed` takes it to -41 / -43 / -41 dB on the axis with no refit.
+   The trumpet's lip since (`trumpet_lab.LIP`), with the breath's noise sized to the players':
+   adopted by ear, 2026-12-17. "The noise between the harmonics". Closed.**
 3. *The low notes' fundamental* (the old "h1 excess"): -12 dB re the whole at ff on E3-D4
    against the players' -15 to -30, +12 to +20 dB at pp and mf. "The loud tone".
 4. *The joins.* Every join carries 8-13 dB more between the harmonics than the players'
@@ -2089,6 +2098,108 @@ recordings' match at 40-50 deg). What moved and what didn't:
   is adopted; the player's part (the balance) was heard and made no audible difference.
 - A lesson: the first f0 inside the measure (a comb on rounded bins) read 3-17 c of pitch
   movement that wasn't there; the peaks' parabolas read 1-4 c.
+
+### The noise between the harmonics (2026-12-17)
+
+The user, 2026-12-17, of gap 2 (the second oscillation on the loud top notes): "the synthesized
+sound from the second oscillation might be what I meant". `scripts/brass/trumpet_second.py`
+(`lines`, `cells`, `range`, `breath`, `listen`); reports/brass/trumpet/second/ (its README has
+the listening guide). **Adopted by ear, 2026-12-17: the user on the listening set, "after breath sounds better, let's adopt it".**
+The trumpet's lip is `trumpet_lab.LIP` = `LIP_WIDE` (the lip as it was) with `contact_timed` 1;
+the player's breath noise is the fitted law (`trumpet_player.Habits.breath_noise` 0.006,
+`breath_noise_loud` 1.0, `breath_noise_over` 1.5). With them the set's `_after_breath` takes
+reproduce to the sample, and `LIP_WIDE` with `Habits(breath_noise=None, breath_noise_loud=0.0)`
+gives the `_before` takes to the sample. **The horn, the trombone and the tuba are not moved**:
+their lips are built from `LIP_WIDE` and `horn_player.Habits` (which the trombone's and the
+tuba's players inherit) keeps the breath noise as it was. Every trumpet take rendered before
+2026-12-17 (classics/, trumpet_pieces/, the articulations', legato's, ends' and loud sets) is
+the trumpet before this: heard files, not written over. `EXACT` / `LYRICAL_EXACT` carry the new
+breath noise (they are the player without the drift, not the player of a date); a study's
+stored numbers from before reproduce on `LIP_WIDE` with the breath noise named as above.
+
+**It is not a second oscillation.** Held at ff with nothing random, the top notes' side
+content is no pair of steady lines: it is a noise floor under the whole spectrum with humps
+30-90 Hz either side of each harmonic (the neighbouring partial's regime, lightly damped,
+ringing to the noise), different in every window. Every note has the floor, soft or loud, low
+or high; the loud top notes have the most. It is there on the linear bore (the steepening
+only lifts it with the top), at every breath and lip tension on a grid around the ff point
+(`cells`: D5, F5, B♭5, 0.63-1.25 x the ff breath, +-60 c of tension: -19 to -40 dB at the
+listening point, no clean region), and with the mouthpiece throat's loss it is 5-10 dB lower,
+not gone (`--set _throat=0.3`, `0.66`). At twice the sample rate it moves by -11 to +3 dB,
+note by note.
+
+**The cause: the lips' contact switched on whole samples.** The lips touch and part between
+two samples. What changes there was switched at the next sample: the contact's damping, the
+closed channel's force (`chan_closed` 0: the cup's pressure stops pushing the lips' facing
+sides) and the contact's spring. The channel's force alone jumps by 2 d p / (L mu), about
+45 % of the lips' own spring force at B♭5's ff, at an instant up to a sample late, differently
+each cycle: a pseudo-random impulse twice a cycle, of relative size (the sample) / (the
+period). So it is largest where a cycle has the fewest samples (B♭5: 103) and the cup's
+pressure at closure is largest: the top notes at ff.
+
+**The fix: `lips.Lip.contact_timed`** (Python and Rust, 0: on whole samples, bit for bit;
+`tests/brass/test_trumpet_lips.py`, Rust within 1e-9 of Python and the noise 10 dB down or
+more). The crossing is read on the line through the aperture's last two samples; each
+switched term acts for the share of the step the lips touch, the contact's spring on the
+overlap's mean over the step. What lies between the harmonics at ff (`trumpet_loud.py`'s
+`noise_db`, dB re the whole; nothing random but the player's breath noise):
+
+| | on the axis, before -> timed | at the listening point, before -> timed | Iowa's ff | the Philharmonia's fortissimo |
+|---|---|---|---|---|
+| E3 | -30.4 -> -36.4 | -31.9 -> -39.4 | -27.6 | -21.6 |
+| B♭3 | -33.5 -> -41.3 | -36.0 -> -44.8 | -36.7 | -29.0 |
+| F4 | -35.4 -> -43.4 | -38.4 -> -46.4 | -34.2 | -27.8 |
+| B♭4 | -31.5 -> -42.3 | -36.0 -> -45.5 | -35.2 | -34.5 |
+| D5 | -27.2 -> -42.7 | -32.1 -> -46.6 | -35.2 | -30.4 |
+| F5 | -23.2 -> -42.1 | -28.8 -> -46.6 | -37.5 | -34.0 |
+| B♭5 | -20.0 -> -40.9 | -25.7 -> -45.9 | -37.6 | -36.2 |
+
+With no breath noise at all the timed lip is 22-30 dB cleaner than the players: what is left
+of the numerics is far under anything heard. The harmonics do not move (F5's 4-8 kHz band
+-18.4 -> -18.3 dB re the whole), the cycles' spread falls (B♭5 0.17 -> 0.04 dB sd).
+
+**No refit.** Every note at pp to ff through the player on today's tension table, path and
+breath map (`range`; the calm player, 186 notes each way):
+
+| | level re GC's, median (worst) | pitch rms (worst) | unsteady | between the harmonics, E3-A4 / B♭4-B♭5 (worst) |
+|---|---|---|---|---|
+| on whole samples | +0.2 to +0.3 dB (+0.5) | 0.6-1.8 c (+6.2) | A5 at pp, A3 at ff | -34.8 to -37.5 / -27.7 to -37.6 dB (ff -20.6) |
+| timed | +0.1 to +0.3 dB (+0.5) | 0.6-1.8 c (+6.4) | the same two | -41.4 to -44.5 / -41.8 to -43.8 dB (ff -40.2) |
+
+(`range`'s measure is one long window's, the sum outside the harmonics re the harmonics.)
+
+**The breath's noise** (`breath`). The player has always put the air's turbulence on the
+mouth pressure (a noise under 2 kHz, `brass.BREATH_NOISE` 0.003 relative rms: the clarinet's
+fit, never sized for a trumpet), and the numerical noise buried it. With the contact timed
+ours is 3-7 dB cleaner than the two players between the harmonics at pp and mf and 11-15 dB
+cleaner at ff: cleaner than a trumpet. Swept (0 to 0.03 on nine notes at pp, mf, ff) a fixed
+relative size cannot fit both ends (0.006 fits pp and mf, ff wants 0.010-0.018), so the noise
+grows with the breath: `Habits.breath_noise` 0.006, `breath_noise_loud` 1.0 past
+`breath_noise_over` 1.5 x 7 Pa/Hz x f (1.1-1.6 % at ff; design: fitted to Iowa's and the
+Philharmonia trumpeter's `noise_db`; the habits' default since the ear chose it). Ours less
+the players', medians over E3-F4 / B♭4-B♭5:
+
+| | on whole samples | timed, 0.003 | timed, the fitted law |
+|---|---|---|---|
+| pp | -4.4 / +1.5 dB | -5.7 / -3.0 | +0.2 / +2.3 |
+| mf | -2.8 / +0.1 | -6.0 / -6.8 | -0.1 / -0.8 |
+| ff | -6.8 / +3.8 | -14.8 / -10.8 | -1.4 / +1.0 |
+
+Open in it: the noise's colour. Above 1 kHz the share between the harmonics re that band's own
+harmonics is 5-14 dB over the players' at pp and mf on the low notes, where ours has too
+little in the harmonics themselves (gap 1's side at soft); the 2 kHz corner is the clarinet's.
+
+**For the ear** (`listen`, reports/brass/trumpet/second/listen/, -20 LUFS, dry and with the
+plate): `held_top_ff` (D5, F5, G5, B♭5), `top_scale_f`, `fanfare_ff`, `la_rejouissance`,
+`ave_maria_climax`, `ave_maria_opening`, each one performance as `_before`, `_after` (the
+contact timed) and `_after_breath` (with the fitted breath noise). Screened: the same notes
+land in all three (the fanfare's third triplet B♭3, 0.12 s, reads 0.75 on pitch in each).
+
+**What goes with it, not looked at yet.** The joins' excess between the harmonics (gap 4) and
+the soft low notes' doubling (gap 5) were measured on the noisy lip: to measure again now
+that this is adopted. The horn, the trombone and the tuba play the same loop (the horn's "weak
+second oscillation when loud" with its own lips is a likely relative): theirs to check, each
+with its own ear, not touched here.
 
 ### Articulations (2026-12-13)
 

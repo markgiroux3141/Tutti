@@ -25,7 +25,8 @@
   "chan_inert_m": 0.0,
   "chan_viscous": 0.0,
   "swing_open": 1.0,
-  "lever": 0.5
+  "lever": 0.5,
+  "contact_timed": 1.0
  },
  "slide_m": -0.021977634109955586,
  "kick_m": 0.04208,

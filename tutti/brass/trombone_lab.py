@@ -24,19 +24,19 @@ from tutti.brass.brass import FS_SIM, hz
 # measured on trombonists (trumpet_lab.LIP_DOOR's docstring: Newton, Campbell & Gilbert 2008's
 # resonances, Bromage 2007's trombone F4 opening, Boutin et al. 2015's closed share), so the
 # trumpet's and the horn's lips are where the trombone starts:
-# - "trumpet": ``trumpet_lab.LIP`` (the trumpet's wider door);
+# - "trumpet": ``trumpet_lab.LIP_WIDE`` (the trumpet's wider door);
 # - "horn": the horn's own (the lip channel 3.5 mm, ``horn_lab.LIPS["horn"]``);
 # - "wide": the horn's low-register lip (the opening as wide as the horn's rim, 17.5 mm, half
 #   the mass), which took the horn's low end to two hornists' (HORN_PLAN.md "The notes under
 #   E2");
 # - further lips of the trombone's own are added by its sweep (scripts/brass/trombone_lips.py).
 LIPS: dict[str, lips.Lip] = {
-    "trumpet": trumpet_lab.LIP,
+    "trumpet": trumpet_lab.LIP_WIDE,
     "horn": horn_lab.LIPS["horn"],
     "wide": horn_lab.LIPS["wide"],
     # the opening as wide as the trombone mouthpiece's rim (25.4 mm, trombone.MOUTHPIECE_MM),
     # half the horn lip's mass, as "wide" on the horn (design: the horn's rule carried over)
-    "rim": replace(horn_lab.LIPS["horn"], width_m=25e-3, mu_hz=0.5 * trumpet_lab.LIP.mu_hz),
+    "rim": replace(horn_lab.LIPS["horn"], width_m=25e-3, mu_hz=0.5 * trumpet_lab.LIP_WIDE.mu_hz),
     # the horn's lip with the opening as wide as trombonists' (Boutin et al. 2015, JASA 137(3):
     # the aperture's width over its height 1.1-1.5 cm on B flat 2, 1.1-1.3 cm on F4, measured
     # through a side window on the cup; 13 mm the middle), the mass the horn lip's

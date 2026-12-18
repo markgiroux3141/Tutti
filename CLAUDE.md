@@ -300,6 +300,29 @@ imported; the instruments are maintained only here. The room engine came over on
   throat's loss (the user's call), glissando and mutes. **Every gap is listed in
   TRUMPET_PLAN.md "Status"** (2026-12-14, the user: "I'll pick up the remaining work later").
   On main since 2026-12-14 (759bbd9, merged f03a173; the `trumpet` worktree removed).
+  **The tone picked up again 2026-12-17 (branch `trumpet-tone`; the user: the second
+  oscillation "might be what I meant" by synthesized, "as well as any other tone issues";
+  TRUMPET_PLAN.md "The noise between the harmonics", reports/brass/trumpet/second/README.md):**
+  the "second oscillation" was numerical noise on every note: the lips' contact (its damping,
+  the closed channel's force) switched on whole samples, a pseudo-random kick twice a cycle,
+  largest on the loud top notes. `lips.Lip.contact_timed` (Python and Rust) times it inside
+  the step: between the harmonics at ff on D5 / F5 / B flat 5 at the
+  listening point -32 / -29 / -26 -> -47 / -47 / -46 dB (players -30 to -38), the harmonics
+  unmoved, **no refit** (every note pp to ff in tune and on its level on today's fits). The
+  player's breath noise was the clarinet's size and buried: `Habits.breath_noise` 0.006 with
+  `breath_noise_loud` 1.0 past 1.5 x 7 Pa/Hz x f puts ours within 2.3 dB of Iowa's and the
+  Philharmonia's between the harmonics at pp, mf, ff (design: fitted). **Both adopted by ear
+  (the user on reports/brass/trumpet/second/listen/, `_before` / `_after` / `_after_breath`,
+  kept: "after breath sounds better, let's adopt it"):** `trumpet_lab.LIP` is `LIP_WIDE` (the
+  lip as it was) with the contact timed, the breath law is `trumpet_player.Habits`' default;
+  the heard takes reproduce to the sample. **The horn, the trombone and the tuba are not
+  moved** (their lips are built from `trumpet_lab.LIP_WIDE`, `horn_player.Habits` pins the
+  breath noise as it was): they play the same loop and likely carry the same noise, theirs to
+  check, each with its own ear. Trumpet takes rendered before 2026-12-17 (classics/,
+  trumpet_pieces/, the older listening sets) are the trumpet before it, not re-rendered; a
+  study's stored numbers from before reproduce on `LIP_WIDE` with
+  `Habits(breath_noise=None, breath_noise_loud=0.0)`. Next there: the low notes' loud brassiness and
+  their fundamental (gaps 1 and 3; the horn's wider low-register lips are the lead).
 - **Tuba**: fitted to the BE994's impedance; the one-mode lip's faults are open
   (WOODWIND_PLAN.md "The tuba", docs/brass/BRASS_PLAN.md). The next pass is the horn's
   process on it (the door lip, the bell by boundary elements, dynamics, a player):

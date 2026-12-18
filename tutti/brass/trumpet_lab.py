@@ -105,7 +105,7 @@ LIP_DOOR = lips.Lip(
     swing_open=0.8,
     lever=0.5,
 )
-# The trumpet's lip since 2026-12-04, the wider, freer door (the user: "I like wide door a lot, we
+# The trumpet's lip from 2026-12-04, the wider, freer door (the user: "I like wide door a lot, we
 # can probably adopt this"; Fable's later option, docs/fable/TRUMPET_SOFT_LIP_FABLE.md 5.6 and
 # section 7 step 2): LIP_DOOR with
 # - a wider eye, area 10 mm a^2 / (a + 0.75 mm) (provisional: 1.4-2.7 x Bromage 2007's trombone F4
@@ -115,7 +115,17 @@ LIP_DOOR = lips.Lip(
 # Within 3.1 dB(A) of Fletcher & Tarnopolsky's levels at every pressure (LIP_DOOR: 8-10 under);
 # h1 about 1 dB under h2 (LIP_DOOR: level with it; URMP's players 3-6 under); every note steady at
 # ff. The cost: thresholds 1.6-1.9 Pa/Hz against F&T's players' 4-8 (Fable 5.6; open).
-LIP = replace(LIP_DOOR, smooth_m=0.75e-3, swing_open=1.0)
+LIP_WIDE = replace(LIP_DOOR, smooth_m=0.75e-3, swing_open=1.0)
+# The trumpet's lip since 2026-12-17: the wider door with its contact timed inside the step
+# (``lips.Lip.contact_timed``; the user on reports/brass/trumpet/second/listen/: "after breath
+# sounds better, let's adopt it"). Switched on whole samples, the contact kicked the lips by a
+# pseudo-random impulse twice a cycle: a noise floor between the harmonics of every note, 6-20
+# dB over a player's on the loud top notes ("a second oscillation"; docs/brass/TRUMPET_PLAN.md "The
+# noise between the harmonics"). No value of the lip changed and nothing was fitted again (every
+# note pp to ff within 0.5 dB and 6.4 c on the fits made with LIP_WIDE). LIP_WIDE is the lip
+# as it was, which the horn's, the trombone's and the tuba's lips are still built from (each
+# to be checked with its own ear).
+LIP = replace(LIP_WIDE, contact_timed=1.0)
 # The third slide kicked (2026-12-04; docs/brass/TRUMPET_PLAN.md TP5 "The third slide"): the horn plays
 # 1-2-3 ~24 c sharp, as a trumpet does (each loop tuned alone: trumpet.py's docstring), and the
 # table could pull concert B3 (written C#4) into tune only onto a narrow lip-tension island between

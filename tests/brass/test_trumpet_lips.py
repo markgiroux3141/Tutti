@@ -161,7 +161,8 @@ def test_the_trumpets_lip_is_fables_prototype():
                    contact_k=10.0, contact_q=1.0)  # fmt: skip
     assert trumpet_lab.LIP_DOOR == door
     # since 2026-12-04 the trumpet's: the wider, freer door (Fable's section 5.6)
-    assert trumpet_lab.LIP == replace(door, smooth_m=0.75e-3, swing_open=1.0)
+    assert trumpet_lab.LIP_WIDE == replace(door, smooth_m=0.75e-3, swing_open=1.0)
+    assert trumpet_lab.LIP == replace(trumpet_lab.LIP_WIDE, contact_timed=1.0)
 
 
 def test_nonlinear_propagation_rust_agrees_and_stays_finite():
@@ -247,6 +248,77 @@ def test_the_swing_opening_the_aperture_agrees_and_acts(case):
     assert np.min(a["h"]) < 0.0  # the lips met
     off = lips.simulate(horn, ctl, trumpet_lab.LIP_2D, net, engine="rust")
     assert np.max(np.abs(off["flow"] - b["flow"])) > 1e-3 * np.max(np.abs(off["flow"]))
+
+
+# The contact's switches timed inside the step (``Lip.contact_timed``; docs/brass/TRUMPET_PLAN.md
+# "The noise between the harmonics"): the trumpet's lip, the door, and a lip with every
+# switch the contact has (the closed Q, the closed channel's share).
+def _timed_cases():
+    from dataclasses import replace
+
+    from tutti.brass import lip_soft, trumpet_lab
+
+    return [
+        replace(trumpet_lab.LIP, contact_timed=1.0),
+        replace(lip_soft.DOOR, contact_timed=1.0, q_closed=1.5, chan_closed=0.4),
+        replace(trumpet_lab.LIP_2D, contact_timed=1.0, q_closed=2.0, chan_closed=0.25),
+    ]
+
+
+@pytest.mark.parametrize("case", range(3))
+def test_the_timed_contact_agrees_and_acts(case):
+    """Rust within 1e-9 of Python with ``contact_timed`` (off: every lip above bit for bit),
+    the lips colliding, and it changes the sound."""
+    pytest.importorskip("tutti_engines")
+    from dataclasses import replace
+
+    lip = _timed_cases()[case]
+    horn, net = _horn()
+    ctl = _controls()
+    if lip.swing_ratio < 1.0:  # the door's tension: the opening's resonance over the note
+        ctl.lip_hz = ctl.lip_hz * 1.25
+    a = lips.simulate(horn, ctl, lip, net, engine="python")
+    b = lips.simulate(horn, ctl, lip, net, engine="rust")
+    for k in ("radiated", "mouthpiece", "lips", "h", "flow", "swing"):
+        scale = max(float(np.max(np.abs(a[k]))), 1e-30)
+        err = float(np.max(np.abs(a[k] - b[k]))) / scale
+        assert err < 1e-9, (k, err)
+    assert np.max(np.abs(a["mouthpiece"])) > 100.0  # it played
+    assert np.min(a["h"]) < 0.0  # the lips met
+    off = lips.simulate(horn, ctl, replace(lip, contact_timed=0.0), net, engine="rust")
+    assert np.max(np.abs(off["flow"] - b["flow"])) > 1e-6 * np.max(np.abs(off["flow"]))
+
+
+def test_the_timed_contact_takes_the_noise_from_between_the_harmonics():
+    """Concert F5 at ff on the linear bore, nothing random: switched on whole samples, the
+    contact leaves a noise floor between the cup's harmonics (about -32 dB re the harmonics);
+    timed inside the step it is 10 dB lower or more (about -50), at the same pitch and level."""
+    pytest.importorskip("tutti_engines")
+    from dataclasses import replace
+
+    from tutti.brass import lip_soft, trumpet_lab
+    from tutti.brass.brass import FS_SIM, hz
+
+    def between(cup, f0):
+        x = cup - cup.mean()
+        p = np.abs(np.fft.rfft(x * np.hanning(x.size))) ** 2
+        f = np.fft.rfftfreq(x.size, 1 / FS_SIM)
+        r = f / f0
+        on = (np.abs(r - np.round(r)) < 0.08) & (r > 0.5)
+        sel = (f > 20.0) & (f < 16000.0)
+        return 10 * np.log10(p[sel & ~on].sum() / p[sel & on].sum())
+
+    m, over, ratio = 77, 2.89, 1.131  # the player's ff cell (config/brass/trumpet.json)
+    rows = []
+    for timed in (0.0, 1.0):
+        lip = replace(trumpet_lab.LIP, contact_timed=timed)
+        r = lip_soft.held(lip, m, ratio, over, seconds=1.2, keep=True, bands=False)
+        cup = r["out"]["mouthpiece"][int(0.5 * FS_SIM) :]
+        f0 = lip_soft.line_hz(cup, FS_SIM, 0.8 * hz(m), 1.25 * hz(m))
+        rows.append((between(cup, f0), r["cents"], r["cup_db"]))
+    (n0, c0, l0), (n1, c1, l1) = rows
+    assert n1 < n0 - 10.0, rows
+    assert abs(c1 - c0) < 5.0 and abs(l1 - l0) < 0.3, rows
 
 
 def test_the_door_lip_holds_its_pitch_where_the_trumpets_beats():

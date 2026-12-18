@@ -239,6 +239,13 @@ class Habits(tp.Habits):
     """A horn player's habits: the trumpet player's (every amount's source there; none is
     fitted to a horn player yet), and the horn's own."""
 
+    # The breath's noise as the trumpet player's was until 2026-12-17 (brass.BREATH_NOISE, the
+    # same at every dynamic): the trumpet's is sized to trumpeters since, on its lips' timed
+    # contact. The horn's, the trombone's and the tuba's takes were adopted by ear with this
+    # one and reproduce with it; theirs to size against their own players.
+    breath_noise: float | None = None
+    breath_noise_loud: float = 0.0
+
     # A slur down to another partial: the lips this far under the lower note's tension (cents
     # of the opening's resonance) by the slur's end, held, then settling over slur_settle_s.
     # Design: set on the slurred call F4 D4 B flat 3 F3 at mf (the scratch study behind

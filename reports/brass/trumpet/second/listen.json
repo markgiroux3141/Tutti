@@ -1,0 +1,122 @@
+{
+ "held_top_ff": {
+  "before": {
+   "notes": 4,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.13749999999999998
+  },
+  "after": {
+   "notes": 4,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.053500000000000006
+  },
+  "after_breath": {
+   "notes": 4,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.1005
+  }
+ },
+ "top_scale_f": {
+  "before": {
+   "notes": 16,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.068
+  },
+  "after": {
+   "notes": 16,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.035
+  },
+  "after_breath": {
+   "notes": 16,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.0595
+  }
+ },
+ "fanfare_ff": {
+  "before": {
+   "notes": 10,
+   "off_pitch": 1,
+   "unsteady_long": 1,
+   "cyc_sd_db_median": 0.14
+  },
+  "after": {
+   "notes": 10,
+   "off_pitch": 1,
+   "unsteady_long": 1,
+   "cyc_sd_db_median": 0.125
+  },
+  "after_breath": {
+   "notes": 10,
+   "off_pitch": 1,
+   "unsteady_long": 1,
+   "cyc_sd_db_median": 0.145
+  }
+ },
+ "la_rejouissance": {
+  "before": {
+   "notes": 68,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.082
+  },
+  "after": {
+   "notes": 68,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.027
+  },
+  "after_breath": {
+   "notes": 68,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.073
+  }
+ },
+ "ave_maria_climax": {
+  "before": {
+   "notes": 38,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.063
+  },
+  "after": {
+   "notes": 38,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.042499999999999996
+  },
+  "after_breath": {
+   "notes": 38,
+   "off_pitch": 0,
+   "unsteady_long": 0,
+   "cyc_sd_db_median": 0.074
+  }
+ },
+ "ave_maria_opening": {
+  "before": {
+   "notes": 29,
+   "off_pitch": 0,
+   "unsteady_long": 1,
+   "cyc_sd_db_median": 0.086
+  },
+  "after": {
+   "notes": 29,
+   "off_pitch": 0,
+   "unsteady_long": 1,
+   "cyc_sd_db_median": 0.068
+  },
+  "after_breath": {
+   "notes": 29,
+   "off_pitch": 0,
+   "unsteady_long": 1,
+   "cyc_sd_db_median": 0.075
+  }
+ }
+}

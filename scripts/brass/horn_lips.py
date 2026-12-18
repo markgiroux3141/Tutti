@@ -50,7 +50,7 @@ from tutti.brass.brass import hz  # noqa: E402
 from tutti.core import reference as ref  # noqa: E402
 
 OUT = ROOT / "reports" / "brass" / "horn" / "lips"
-BASE = trumpet_lab.LIP
+BASE = trumpet_lab.LIP_WIDE
 # The register and the breaths of the fault, and one note over it (x the players' mf pressure).
 SOFT_NOTES = ("D#4", "F4", "G4", "A4", "A#4", "C5", "D5")
 SOFT_XS = (0.4, 0.5, 0.63, 0.8)

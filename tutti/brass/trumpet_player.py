@@ -129,6 +129,17 @@ class Habits:
     # (about 2 c, 0.35 dB; design: a compromise, half the players' wander)
     breath_wander: float = 0.05
     wander_hz: float = 2.5
+    # The breath's noise: the air's turbulence as a noise on the mouth pressure under 2 kHz,
+    # relative rms, growing with the breath: x (the breath over ``breath_noise_over`` x 7 Pa/Hz
+    # x f, at least 1) ^ ``breath_noise_loud``. Design: fitted to what lies between the
+    # harmonics of Iowa's and the Philharmonia trumpeter's held notes at pp, mf and ff (ours
+    # within 2.3 dB of theirs; scripts/brass/trumpet_second.py breath, docs/brass/TRUMPET_PLAN.md
+    # "The noise between the harmonics"; the user, 2026-12-17: "after breath sounds better").
+    # None with ``breath_noise_loud`` 0: brass.BREATH_NOISE (0.003, the clarinet's fit), the
+    # player until 2026-12-17 and still the horn's, the trombone's and the tuba's.
+    breath_noise: float | None = 0.006
+    breath_noise_loud: float = 1.0
+    breath_noise_over: float = 1.5
     # Per-note support: not needed (the model's own spread across 12 notes, 15 c, is already
     # over players' 10-12 c)
     breath_scatter: float = 0.0
@@ -872,7 +883,6 @@ def controls(
         rng(seed, "trumpet player breath").standard_normal(n),
     )
     noise /= max(float(np.sqrt(np.mean(noise**2))), 1e-30)
-    mouth = mouth * (1 + brass.BREATH_NOISE * noise)
 
     def per_note(vals: np.ndarray) -> np.ndarray:
         """A value per note as a track: each note's from when the lips are its own, the steps
@@ -884,6 +894,15 @@ def controls(
             out[edges[k] : max(edges[k + 1], edges[k])] = vals[k]
         w = int(0.005 * FS_SIM)
         return np.convolve(np.pad(out, w, mode="edge"), np.ones(2 * w + 1) / (2 * w + 1), "valid")
+
+    noise_rel = brass.BREATH_NOISE if h.breath_noise is None else h.breath_noise
+    if h.breath_noise_loud:
+        # ... growing with the breath over the note's own scale (7 Pa/Hz x f)
+        over = breath.a / (7.0 * per_note(np.array([brass.hz(note.midi) for note in line])))
+        loud = np.maximum(over / h.breath_noise_over, 1.0) ** h.breath_noise_loud
+        mouth = mouth * (1 + noise_rel * loud * noise)
+    else:
+        mouth = mouth * (1 + noise_rel * noise)
 
     if h.breath_wander:
         # drawn at WANDER_RATE_HZ and interpolated (a 1-2.5 Hz filter at the sample rate is

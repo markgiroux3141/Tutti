@@ -105,6 +105,16 @@ class Lip:
     # swing_open the swing reaches the aperture directly; the lever's part grows with the breath
     # and carries the pitch with it.
     lever: float = 1.0
+    # The contact's switches timed inside the step (0: on whole samples, bit for bit). The lips
+    # touch and part between two samples, and what switches there (the contact's spring and
+    # damping, the closed channel's force, the closed Q) was switched at the next sample: up to
+    # a sample late, differently each cycle, which kicks the lips by a pseudo-random impulse
+    # twice a cycle (a noise floor between the harmonics, loudest where a cycle has the fewest
+    # samples and the cup's pressure at closure is largest: the top notes at ff;
+    # docs/brass/TRUMPET_PLAN.md "The noise between the harmonics"). 1: each acts for the share
+    # of the step the lips touch, the crossing read on the line through the aperture's last two
+    # samples.
+    contact_timed: float = 0.0
 
 
 def setup(horn: brass.Horn, ctl: brass.Controls, net: brass.Network) -> dict:
@@ -235,6 +245,8 @@ def _run_python(net: brass.Network, ctl: brass.Controls, lip: Lip, s: dict) -> d
     inert = RHO * lip.chan_inert_m / dt
     visc = lip.chan_viscous * 12 * AIR_VISCOSITY * lip.thick_m
     v_jet = 0.0
+    timed = lip.contact_timed != 0.0
+    ap_last = None
     nl = s.get("nl", 0.0)
     steep = steepen.Steepener(s["nl_layout"], nl, dt) if nl != 0.0 else None
     load = s.get("load")
@@ -282,12 +294,28 @@ def _run_python(net: brass.Network, ctl: brass.Controls, lip: Lip, s: dict) -> d
             mu = lip.mu_hz / max(fl, 1.0)
         # The aperture at step i: the opening, and what the swing opens (swing_open).
         ap = h if g_open == 0.0 else h + g_open * (x - lip.x_rest_m)
+        if timed:
+            # the share of the step the lips touch, and the overlap's mean over the step
+            dv = abs(ap - ap_last) if ap_last is not None else 0.0
+            if dv > 0.0:
+                c_on = min(max(0.5 - ap / dv, 0.0), 1.0)
+            else:
+                c_on = 1.0 if ap < 0.0 else 0.0
+            ap_on = ap if c_on >= 1.0 else -0.5 * dv * c_on * c_on
+            ap_last = ap
         if two:
             # The swing (along the flow): the mouth-minus-cup pressure on the lip's face.
             wx = w * lip.swing_ratio
             gx = 0.5 * (wx / qx) * dt
             fx = (pm - p0) / mu - wx * wx * (x - lip.x_rest_m)
-            if g_open != 0.0 and lip.contact_k > 0.0 and ap < 0.0:
+            if timed:
+                if g_open != 0.0 and lip.contact_k > 0.0 and c_on > 0.0:
+                    fx -= g_open * lip.contact_k * w * w * ap_on
+                    gx += (
+                        c_on * 0.5 * g_open * g_open
+                        * (w * math.sqrt(lip.contact_k) / lip.contact_q) * dt
+                    )  # fmt: skip
+            elif g_open != 0.0 and lip.contact_k > 0.0 and ap < 0.0:
                 # the contact through the same geometry (its damping on each coordinate's own
                 # velocity: the cross terms are left out)
                 fx -= g_open * lip.contact_k * w * w * ap
@@ -295,19 +323,29 @@ def _run_python(net: brass.Network, ctl: brass.Controls, lip: Lip, s: dict) -> d
             x_new = (2 * x - (1 - gx) * x_prev + dt * dt * fx) / (1 + gx)
             # The opening (two lips): that pressure's lever as the tip swings past the joint,
             # and the channel's pressure on the lips' facing sides.
-            pch = p0 if ap > 0.0 else lip.chan_closed * p0
+            if timed:
+                pch = p0 * (1.0 - c_on * (1.0 - lip.chan_closed))
+            else:
+                pch = p0 if ap > 0.0 else lip.chan_closed * p0
             force = 2 * ((pm - p0) * x * lip.lever + lip.thick_m * pch) / (lip.swing_len_m * mu)
             force -= w * w * (h - hrest)
             x_prev, x = x, x_new
         else:
             force = (pm - p0) / mu - w * w * (h - hrest)
         hg = 0.5 * (w / lip.q) * dt
-        if lip.q_closed > 0.0 and ap < 0.0:
+        if timed:
+            if lip.q_closed > 0.0:
+                hg += c_on * (0.5 * (w / lip.q_closed) * dt - hg)
+        elif lip.q_closed > 0.0 and ap < 0.0:
             hg = 0.5 * (w / lip.q_closed) * dt
         if lip.stiff_m > 0.0:
             xs = (h - hrest) / lip.stiff_m
             force -= w * w * (h - hrest) * xs * xs
-        if lip.contact_k > 0.0 and ap < 0.0:
+        if timed:
+            if lip.contact_k > 0.0 and c_on > 0.0:
+                force -= lip.contact_k * w * w * ap_on
+                hg += c_on * 0.5 * (w * math.sqrt(lip.contact_k) / lip.contact_q) * dt
+        elif lip.contact_k > 0.0 and ap < 0.0:
             force -= lip.contact_k * w * w * ap
             hg += 0.5 * (w * math.sqrt(lip.contact_k) / lip.contact_q) * dt
         h_new = (2 * h - (1 - hg) * h_prev + dt * dt * force) / (1 + hg)

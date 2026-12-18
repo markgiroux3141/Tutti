@@ -374,7 +374,8 @@ def test_the_level_and_the_pitch_drift_inside_their_bounds():
     def lows(c):
         return [c.mouth_pa[at(n.onset_s + 0.02) : at(n.onset_s + 0.3)].min() for n in soft]
 
-    assert min(lows(ctl)) >= 0.985 * least  # the breath's own waver is 1 % about it
+    # the breath's own waver is 2 % about it (its noise 0.006 rms since 2026-12-17)
+    assert min(lows(ctl)) >= 0.97 * least
     assert min(lows(free)) < 0.95 * least  # unbounded, the draws go on under it
     assert max(ctl.mouth_pa[i] for i in mids) > 1.05 * lab.breath_pa(65, 0.0)  # louder is free
     # the pitch: a slow wander of the lips, a few cents of pitch, neighbours alike
