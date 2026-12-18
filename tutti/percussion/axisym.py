@@ -353,6 +353,16 @@ class Sphere:
         coef = c * (1j) ** (self.ls + 1) / (k * hankel2(self.ls, k * self.radius))
         return coef @ y
 
+    def at(
+        self, p_nodes: np.ndarray, k: complex, rho: float, theta: np.ndarray, m: int
+    ) -> np.ndarray:
+        """p(rho, theta) outside the sphere, exactly (the outgoing expansion, no far-field
+        approximation)."""
+        c = self.b @ p_nodes / self.radius**2
+        y = legendre_y(int(self.ls[-1]), m, np.atleast_1d(theta))
+        coef = c * hankel2(self.ls, k * rho) / hankel2(self.ls, k * self.radius)
+        return coef @ y
+
 
 def sphere(mesh: Mesh, m: int, l_max: int, order: int = 6) -> Sphere:
     e = mesh.sphere_edges()

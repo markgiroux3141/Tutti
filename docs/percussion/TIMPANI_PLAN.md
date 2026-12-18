@@ -33,6 +33,24 @@ the performance; docs/ARCHITECTURE.md).
   and the head's loss as a viscoelastic term (h = 0.6e-6 s: each partial's decay rate
   2 h pi^2 f^2, fitted to 20-30 measured decays; "+-20 % in h are clearly audible"): TI3's loss
   starts from it, TI4's mallet is theirs.
+- **2026-12-17/18, TI3's loss, TI4 and the first listening set (heard: pitch and decay OK, no top end, "knuckles on a large drum filled with water").**
+  - The loss (reports/percussion/timpani/loss/README.md): Rhaouti's eta 0.6e-6 s kept (A2 / D3
+    rms ln 0.29 from Fleischer's nine T60s on kettle A, his own drum 0.34); D2 and the principal
+    ring 2-4 x too long for reasons outside the head and the air (the stand, the joints, the
+    support ring: Fleischer 1/08 ch. 9-10), carried by a per-partial stand-in (design: fitted).
+  - The stroke (`tutti/percussion/stroke.py`; reports/percussion/timpani/response/ and
+    mallet/README.md): the coupled modes' response by left eigenvectors (the direct solve to
+    0.07-0.45 dB under 800 Hz), ~5900 head modes above with the air's mass, their sound by
+    Rayleigh; Rhaouti's felt (on his drum his model's stroke to 1-2 %; both 20 % long against his
+    measured 7 ms); Berger's tension (1-5 c). The strike point's admittance against Fleischer 1/05
+    Abb. 38: the higher partials 3-8 dB strong re the principal, 2.6-3 dB rms at A2 once his
+    impedance head's few grams are modelled.
+  - The set (reports/percussion/timpani/first/README.md): E2 / A2 / D3 at pp / mf / ff (sound
+    power on Weinzierl's 58 / 108 dB) beside VCSL's strokes, one loudness for all. Screen: pitches
+    and decays right; against the drum's own A2 spectrum (1/08 Abb. 18) the fifth 3-5 dB weak;
+    **above 1.5 kHz the strokes are nearly empty** (Rhaouti's contact model: no hysteresis, no
+    stick, a fixed patch); no clean glide in VCSL to compare. Next: the
+    attack's top (docs/percussion/TIMPANI_HANDOFF.md).
 
 ## What makes a timpano
 

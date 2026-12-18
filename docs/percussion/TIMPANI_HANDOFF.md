@@ -1,5 +1,59 @@
 # Timpani handoff: from the coupled modes to the first stroke (2026-12-17)
 
+**Done 2026-12-18** (TIMPANI_PLAN.md "Status"): steps 1-5 below are built and the first listening
+set is in reports/percussion/timpani/first/. **The user on it (2026-12-18): "pitch and decay seem
+ok, but the sound is still very off ... almost no top end and it sounds a bit like someone tapping
+their knuckles on a large drum filled with water."** Keep that set (heard) as the "before" of the
+next one. What it left, in the order it matters by the screen and the ear:
+
+1. **The attack's top.** Above 1.5 kHz the strokes are nearly empty (VCSL's ff has lines at -39 to
+   -51 dB re the principal; ours -80 to -150). Rhaouti's contact leaves out the felt's hysteresis,
+   the stick, and the patch growing from a point; the fixed 3.6 cm window averages away
+   wavelengths under ~5 cm. Candidates, cheapest first: a Hertzian patch radius growing with the
+   compression (Rhaouti's own ink spots are the full-contact size), Stulov's hysteretic felt
+   (sourced for piano hammers), the stick as a beam. Check each against Rhaouti's measured
+   acceleration (Fig. 11: 655 m/s^2, 7 ms) before the ear.
+2. **The fifth 3-5 dB weak** against Fleischer 1/08 Abb. 18 (one stroke, one microphone); D3's
+   (0,1) 12-13 dB weak at the strike point against 1/05 Abb. 38.
+3. **The beating** of split partials (a non-uniform tension; Rhaouti 1999 Fig. 13-14): VCSL has it,
+   ours can't (axisymmetric).
+4. The rest of TI5 (directivity against Fleischer 1/05 and TU Berlin, the nine room channels),
+   then TI6 (the set).
+
+Run times: a tuning's modes 7-9 min to build, then cached (`cache/percussion/modes/`, keyed on
+`stroke.py`'s, `timpani.py`'s, `membrane.py`'s and `axisym.py`'s sources: **the format pass at the
+commit moved the key, so the first run rebuilds**, ~25 min for E2 / A2 / D3); a 6 s stroke
+20-30 s. Edits to `stroke.py` above "# --- the stroke ---" move the key again; the mallet and the
+stroke loop below it don't.
+
+Where the top is lost, to check first (cheap, no rebuild): the force pulse's own spectrum (the
+contact is 6-16 ms, smooth; Rhaouti's alpha 2.54 starts it at zero slope) against the window's
+spatial filter (`stroke.Window`: a 3.6 cm patch) against the high modes' loss (eta 0.6e-6: T60
+~0.15 s at 2 kHz). Which of the three removes most above 1.5 kHz decides the order of the fixes.
+Useful scratch measures (reproduce them in a script): the 3 s spectrum's strongest line per band re
+the strongest under 700 Hz (Rhaouti's measured drum: ~-60 dB above 700 Hz; VCSL ff 1.5-3 kHz
+-39 to -51), and the first 60 ms's energy above 2 kHz (`analysis.attack_top`).
+
+## Paste-ready prompt (the next session)
+
+```
+We're continuing the timpani in the worktree D:/Claude Code Projects/Tutti-timpani (branch
+`timpani`). Enter it with EnterWorktree(path="D:/Claude Code Projects/Tutti-timpani"). Read
+docs/percussion/TIMPANI_HANDOFF.md (its top section first), docs/percussion/TIMPANI_PLAN.md
+("Status") and reports/percussion/timpani/first/README.md, then mallet/ and response/'s READMEs.
+The first listening set is heard: pitch and decay are OK, but "almost no top end and it sounds a
+bit like someone tapping their knuckles on a large drum filled with water" (VCSL's strokes beside
+ours in first/listen/). Close that gap with physics: first find where the top above 1.5 kHz is
+lost (the force pulse, the strike window's spatial filter, the high modes' loss), then the
+contact (a patch growing from a point, the felt's hysteresis, the stick), each checked against
+Rhaouti's measured stroke (Fig. 11: 655 m/s^2, 7 ms contact) and the top's measured levels before
+it goes into a stroke. Then a new listening set beside the heard one (keep it), one loudness for
+the set, screened first. Every value sourced; run with main's .venv python and PYTHONPATH set to
+the worktree.
+```
+
+The original handoff follows.
+
 Read first: docs/percussion/TIMPANI_PLAN.md ("Status", then "The method" and "Steps"),
 reports/percussion/timpani/ladder/README.md.
 
@@ -76,7 +130,7 @@ reports/percussion/timpani/ladder/README.md.
 - Never present a fitted value as data: the radius (0.365 m) and the kettle's profile are
   provisional; the thickness was chosen between two sourced values by the ladder.
 
-## Paste-ready prompt
+## Paste-ready prompt (the session before, done)
 
 ```
 We're continuing the timpani in the worktree D:/Claude Code Projects/Tutti-timpani (branch

@@ -13,13 +13,21 @@ the pressure below minus above; the air's boundary term is -rho w^2 w above and 
 G, the sphere's outgoing condition, depends on w: each mode is found by freezing G, solving the
 linear pencil near a guess (shift-invert), and repeating at the new complex w until it settles.
 Re w is the mode's frequency, Im w its radiation decay (e^{j w t}: amplitude e^{-Im(w) t};
-T60 = ln(1000) / Im w). Radiation is the only loss here, as in Fleischer's model (1/08 6.3).
+T60 = ln(1000) / Im w).
+
+**The head's loss** (``Order.eta_s``): Rhaouti, Chaigne & Joly 1999's viscoelastic term,
+sigma w_tt = div(T grad(w + eta w_t)) (their Eq. 5), on the head's stiffness: in the modal
+basis Omega^2 -> Omega^2 (1 + j w eta), frozen at the mode's w like the sphere's condition. In
+vacuo a mode decays at eta Omega^2 / 2 = 2 eta pi^2 f^2 (their Eq. 27). With eta = 0 radiation
+is the only loss, as in Fleischer's model (1/08 6.3).
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
-from dataclasses import dataclass
+import pickle
+from dataclasses import asdict, dataclass
 from functools import cached_property
 from pathlib import Path
 
@@ -33,6 +41,7 @@ from tutti.percussion import membrane as mb
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "config" / "percussion" / "timpani_kolberg.json"
+MESH_CACHE = ROOT / "cache" / "percussion" / "meshes"
 
 
 def config(path: Path = CONFIG) -> dict:
@@ -176,6 +185,32 @@ def build_mesh(head_r: float, ket: Kettle | None, num: Numerics) -> tuple[ax.Mes
     return mesh, n_head
 
 
+def mesh_cached(head_r: float, ket: Kettle | None, num: Numerics) -> tuple[ax.Mesh, int]:
+    """``build_mesh``, kept on disk keyed by its inputs and the mesher's source bytes."""
+    src = (Path(ax.__file__).read_bytes(), Path(__file__).read_bytes())
+    key = hashlib.sha256(
+        repr((head_r, None if ket is None else asdict(ket), asdict(num))).encode()
+        + hashlib.sha256(src[0]).digest()
+        + hashlib.sha256(_mesher_source(src[1])).digest()
+    ).hexdigest()[:20]
+    f = MESH_CACHE / f"mesh_{key}.pkl"
+    if f.exists():
+        return pickle.loads(f.read_bytes())
+    out = build_mesh(head_r, ket, num)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_bytes(pickle.dumps(out))
+    return out
+
+
+def _mesher_source(src: bytes) -> bytes:
+    """The part of this file that makes a mesh (the kettle and ``build_mesh``), so edits to the
+    modes below do not miss the cache."""
+    text = src.decode("utf-8")
+    a = text.index("# --- the kettle's profile")
+    b = text.index("def mesh_cached")
+    return text[a:b].encode("utf-8")
+
+
 # --- the coupled modes --------------------------------------------------------------------------
 
 
@@ -208,6 +243,11 @@ class Order:
     rho: float
     c: float
     f_head_max_hz: float = 4000.0
+    eta_s: float = 0.0  # the head's viscoelastic loss (Rhaouti 1999 Eq. 5), s
+
+    def head_stiffness(self, omega: complex) -> np.ndarray:
+        """The head's modal stiffness at (complex) omega, the loss included."""
+        return self.modes.omega**2 * (1 + 1j * omega * self.eta_s)
 
     @cached_property
     def mat(self) -> ax.Matrices:
@@ -253,7 +293,7 @@ class Order:
         ii, jj = np.meshgrid(idx[ok], idx[ok], indexing="ij")
         Gs = sparse.csr_matrix((G.ravel(), (ii.ravel(), jj.ravel())), shape=(nf, nf))
         H = (K.astype(complex) - Gs) / self.rho
-        Om2 = sparse.diags(self.modes.omega**2)
+        Om2 = sparse.diags(self.head_stiffness(omega))
         nk = len(self.modes.omega)
         Ds = sparse.csr_matrix(self.D)
         A = sparse.bmat([[Om2, -Ds], [None, H]], format="csc")
@@ -331,3 +371,57 @@ class Order:
             ):
                 out.append(mo)
         return sorted(out, key=lambda mo: mo.hz)
+
+
+def mode_key(mo: Mode) -> str:
+    """'mn' from the label, 'helmholtz' for the air's own mode at the bottom (little head)."""
+    if mo.head_share < 0.05:
+        return "helmholtz" if mo.m == 0 and mo.hz < 40 else f"air{mo.m}_{mo.hz:.0f}"
+    return f"{mo.m}{mo.label.split(',')[1].rstrip(')')}"
+
+
+def modes_by_key(mesh, n_head, head, orders, rho, c, f_hi, eta_s=0.0) -> dict[str, Mode]:
+    """The coupled modes of the given orders up to f_hi, keyed by ``mode_key`` (of two alike,
+    the one with more head)."""
+    out: dict[str, Mode] = {}
+    for m in orders:
+        o = Order(mesh, n_head, head, m, rho, c, eta_s=eta_s)
+        for mo in o.band(3.0 if m == 0 else 30.0, f_hi):
+            k = mode_key(mo)
+            if k not in out or out[k].head_share < mo.head_share:
+                out[k] = mo
+    return out
+
+
+def tune(
+    mesh,
+    n_head,
+    head: mb.Head,
+    f11_hz: float,
+    rho: float,
+    c: float,
+    eta_s: float = 0.0,
+    tol_cents: float = 0.02,
+    max_iter: int = 12,
+) -> tuple[mb.Head, Mode]:
+    """The tension that puts the (1,1) mode, the principal, on f11_hz: a timpanist tunes the
+    note he hears. Iterates T <- T (f11 / f)^2 from the given head's tension."""
+    import dataclasses
+
+    h = head
+    guess = None
+    for _ in range(max_iter):
+        o = Order(mesh, n_head, h, 1, rho, c, eta_s=eta_s)
+        if guess is None:
+            mo = min(
+                (x for x in o.band(30.0, 2.2 * f11_hz) if x.head_share > 0.05),
+                key=lambda x: x.hz,
+            )
+        else:
+            mo = o.refine(guess)
+        err = 1200 * np.log2(mo.hz / f11_hz)
+        if abs(err) < tol_cents:
+            return h, mo
+        guess = mo.omega * f11_hz / mo.hz
+        h = dataclasses.replace(h, tension_n_m=h.tension_n_m * (f11_hz / mo.hz) ** 2)
+    raise RuntimeError(f"tension for (1,1) = {f11_hz} Hz did not settle")
